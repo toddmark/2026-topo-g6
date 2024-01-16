@@ -368,6 +368,7 @@ export default {
             onOpen: this.connected,
             onClose: this.disconnected,
             onMessage: this.onMsg,
+            onError: this.onError
           });
           this.started = true;
         });
@@ -378,6 +379,9 @@ export default {
     },
     onMsg(msg) {
       this.addMessage(msg);
+    },
+    onError(msg){
+      this.addMessage("错误: "+msg.content);
     },
     disconnected(e) {
       this.addMessage("执行完成!");
@@ -403,9 +407,9 @@ export default {
     justify-content: flex-start;
     align-items: center;
     .visitKey-btn {
-      width: 32px; 
-      height: 32px; 
-      border: 1px solid var(--basic-border-color); 
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--basic-border-color);
       text-align: center;
       margin-left: 2px;
       border-radius: 4px;

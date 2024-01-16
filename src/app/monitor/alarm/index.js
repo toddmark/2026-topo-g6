@@ -104,6 +104,71 @@ export default {
         },
         sort: { column: 'alarmTime', order: 'desc'},
       },
+      tableConfigTrapSyslog: {
+        selectMode: "multi",
+        refresh: {
+          topics: "alarm_change"
+        },
+        cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
+          if(column.property == 'resourceLabel' || column.property == 'detectorLabel') {
+            return { color: "#18AFFF"}
+          }
+        },
+        columns:[
+          { name: "alarmLabel", label: "告警名称", width:100, type:"router", router: {name: "alarmDetail", params: "id"}},
+          { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:100, widthFixed: true},
+          { name: "indicatorLabel", label: "指标名称", type: 'template', width:100, hidden: () => {
+            return this.currTreeType !== 'perf'
+          }},
+          { name: "_content", label: "日志内容", search:false , hidden: () => {
+            return this.currTreeType !== 'syslog'
+          }},
+          { name: "resourceName", label: "资源名称", width:120, type:"router", router: {name: "resourceShow", params: [{ paramKey: 'meta',  key: "resourceClass"} , {template: "resource"}, { paramKey: 'id', key: "resourceId"}]}, hidden: () => {
+            return this.currTreeType !== 'trap'
+          }},
+          { name: "theme", label: "主题", type:"template", width:180, search: false, sortable: false, hidden: () => {
+            return this.currTreeType !== 'trap'
+          }},
+          { name: "alarmTime", label: "告警时间", type: Date, width:180, widthFixed: true},
+          { name: "duration", label: "持续时长", width:150, widthFixed: true, search: false, sortable: false },
+          { name: "recoverTime", label: "恢复时间", type: Date, width:180, widthFixed: true, hidden: () => {
+            return this.config.alarmStatus == 'ALARM'
+          }},
+          { name: "recoverReason", label: "恢复原因", type: 'enum', options: [{
+            label: '自动恢复',
+            value: 'AUTO_RECOVER'
+          }, {
+            label: '人工恢复',
+            value: 'ARTIFICIAL_RECOVER'
+          }, {
+            label: '规则更新',
+            value: 'DETECTOR_UPDATE'
+          }, {
+            label: '规则移除',
+            value: 'DETECTOR_REMOVE'
+          }, {
+            label: '规则停用',
+            value: 'DETECTOR_STOP'
+          }, {
+            label: '资源停用',
+            value: 'RESOURCE_STOP'
+          }, {
+            label: '资源删除',
+            value: 'RESOURCE_DELETED'
+          }], width:100, widthFixed: true, hidden: () => {
+            return this.config.alarmStatus == 'ALARM'
+          }}],
+        operation:{
+          width: 70,
+          actions: [
+            {label: "确认", icon: "&#xe631;", act: this.popConfirmAlarm},
+            {label: "恢复", icon: "&#xe630;", act: this.recoverAlarm, validate:(row, index)=>{
+              return row.alarmStatus == 'ALARM';
+            }}
+          ]
+        },
+        sort: { column: 'alarmTime', order: 'desc'},
+      },
       page: [],
       isBeeper: false,
       dialogConfirmVisible: false,
@@ -149,7 +214,11 @@ export default {
             })
           }
           this.page = res.data.rows
-          this.tableConfig.total = res.data.total
+          if(this.currTreeType == 'perf') {
+            this.tableConfig.total = res.data.total
+          } else {
+            this.tableConfigTrapSyslog.total = res.data.total
+          }
           this.isBeeper = true
         } else {
           // this.$message.error(res.message);
@@ -241,11 +310,15 @@ export default {
     nodeClick(data,node) {
       this.currTreeId = data.id
       this.config.filters = []
-      this.tableConfig.pageNum = 1
       if(this.currTreeId < 0) {
         this.currTreeType = data.type
       } else {
         this.currTreeType = node?.parent?.data?.type
+      }
+      if(this.currTreeType == 'perf') {
+        this.tableConfig.pageNum = 1
+      } else {
+        this.tableConfigTrapSyslog.pageNum = 1
       }
       this.config.alarmType = this.currTreeType
       this.config.alarmStatus = this.currTreeId < 0? null: this.currTreeId === 1? 'ALARM': 'RECOVER'

@@ -880,7 +880,6 @@ export default {
       const tempObj = {};
       this.linksTable.forEach((item) => {
         const addKey = `${item.resourceId}-${item.index}`;
-          console.log("🚀 ~ this.linksTable.forEach ~ addKey:", addKey)
         if (!tempObj[addKey]) {
           tempObj[addKey] = {
             resourceId: item.resourceId,
