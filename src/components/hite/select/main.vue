@@ -1,7 +1,6 @@
 <template>
   <el-select
     v-model="selValue"
-    :key="vDomKey ? vDomKey : Math.random()"
     :placeholder="placeholder"
     :size="size"
     @change="changeHandle"
@@ -81,11 +80,6 @@ export default {
       type: String | Number | Boolean | Array,
       default: "",
     },
-    // el-select的key
-    vDomKey: {
-      type: String,
-      default: "",
-    },
     ignore: {
       type: Array,
       default: () => [],
@@ -137,6 +131,7 @@ export default {
     changeHandle(val) {
       this.$emit("input", val); //值回显父组件
       this.$emit("change", val); // change事件
+      this.dispatch('ElFormItem', 'el.form.change', [val]);
     },
     listDict() {
       //读不到enum属性，暂时没加key属性

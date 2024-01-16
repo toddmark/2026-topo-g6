@@ -4,7 +4,7 @@
       <div class="btns-wrapper">
         <hite-button key="back" type="primary" @click="goback">返回</hite-button>
         <hite-button v-if="ifDetailMode" key="edit" type="primary" @click="goEdit">编辑</hite-button>
-        <hite-button v-if="ifAddMode || ifEditMode" key="save" type="primary" @click="save">保存</hite-button>
+        <hite-button v-if="ifAddMode || ifEditMode" key="save" type="primary" @click="save" :disabled="ifEditMode && !unsave">保存</hite-button>
         <hite-button v-if="ifEditMode" key="add" type="primary" @click="goAdd">新增</hite-button>
       </div>
       <section class="main-content">
@@ -38,7 +38,7 @@
                   <el-col :span="12">
                     <el-row>
                       <hite-form-item label="标签" prop="tags">
-                        <hite-select v-model="form.tags" :options="tagOptions" vDomKey="tags" multiple filterable
+                        <hite-select v-model="form.tags" :options="tagOptions" multiple filterable
                           allow-create default-first-option></hite-select>
                       </hite-form-item>
                     </el-row>

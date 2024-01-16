@@ -3,13 +3,15 @@
     <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
         <div class="search-wrapper">
-          <hite-input placeholder="关键词搜索" v-model="filterText" style="flex: 1; margin-bottom: 8px; height: 32px">
-            <i slot="suffix" class="el-input__icon el-icon-search"></i>
+          <hite-input placeholder="关键词搜索" v-model="filterText" class="search-input">
+            <div class="search-suffix" slot="suffix">
+              <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
+            </div>
           </hite-input>
         </div>
         <div class="left-flexible-wrapper">
           <el-tree ref="tree" class="filter-tree" :data="metaTree" :props="treeProps"
-            :render-content="renderNode" :highlight-current="true"  :filter-node-method="filterNode"
+            :render-content="renderNode" :highlight-current="true"  :filter-node-method="(value, data, node) => this.$filterNode(value, data, node, treeProps.label)"
             :expand-on-click-node="false" node-key="name" default-expand-all @current-change="metaChange">
           </el-tree>
         </div>
@@ -27,7 +29,7 @@
         </section>
       </div>
     </left-right-template>
-    <discovery-dialog :plan="discovery.plan" :mode="discovery.mode" v-if="discovery.visible" @done="closeDiscovery"></discovery-dialog>
+    <discovery-dialog :plan="discovery.plan" :mode="discovery.mode" v-if="discovery.visible" @done="closeDiscovery" :disableItems="discovery.disableItems"></discovery-dialog>
     <hite-beeper type="websocket" :topics="['meta_object_resource_create','meta_object_resource_delete']" @beep="refreshTree"></hite-beeper>
   </div>
 </template>

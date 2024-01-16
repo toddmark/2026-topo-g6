@@ -2,6 +2,7 @@ import roleService from "@/api/systemSetting/role/roleService";
 import menuService from '@/api/systemSetting/menu/menuService.js';
 import permissionService from '@/api/permission/permissionService.js';
 import rowPermission from "@/api/data/rowPermission.json";
+import { debounce } from "lodash";
 
 export default {
   name: 'roleInfo',
@@ -36,12 +37,12 @@ export default {
             }
           }
         },
-        columns: [{ name: "name", label: "账户", width: 100, type: "router", router: { name: "accountInfo", params: "id" } },
-        { name: "status", label: "状态", width: 60, type: 'template', enum: "sso_account_status" },
-        { name: "mobile", label: "手机号", width: 110 },
-        { name: "userName", label: "人员", width: 100, type: "router", router: { name: "personDetail", params: { paramKey: "id", key: "userId" } } },
-        { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
-        { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
+        columns: [{ name: "name", label: "账户", width: 100, type: "router", router: { name: "accountInfo", params: "id" }, sortable: "auto" },
+        { name: "status", label: "状态", width: 60, type: 'template', enum: "sso_account_status", sortable: "auto" },
+        { name: "mobile", label: "手机号", width: 110, sortable: "auto" },
+        { name: "userName", label: "人员", width: 100, type: "router", router: { name: "personDetail", params: { paramKey: "id", key: "userId" } }, sortable: "auto" },
+        { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true, sortable: "auto" },
+        { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true, sortable: "auto" }],
         sort: { column: 'updatedTime', order: 'desc' },
       },
       permissionIdList: [],
@@ -62,6 +63,18 @@ export default {
       menuRowPermission: null,
       rowPermissionType: 'menu'
     }
+  },
+  watch: {
+    "form.label": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
   },
   created() {
     this.menuRowPermission = rowPermission;

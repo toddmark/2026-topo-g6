@@ -2,6 +2,7 @@
   <div>
     <hite-dialog title="资源" :visible.sync="visible" width="70%" top="10vh">
       <hite-main-table
+        class="addphynode-table"
         v-if="visible"
         ref="table"
         v-model="tableConfig"
@@ -131,6 +132,7 @@ export default {
         const row = Math.floor(index / rectSize) + 1;
         const col = (index % rectSize) + 1;
         const addModel = {
+          mac: item.mac,
           resourceClass: item.metaClass,
           resourceId: item.id,
           resourceType: "2",
@@ -263,4 +265,9 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.addphynode-table {
+  padding-top: 10px;
+  padding-left: 15px;
+  padding-right: 15px;
+}
 </style>

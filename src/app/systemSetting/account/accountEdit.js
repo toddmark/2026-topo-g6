@@ -50,7 +50,11 @@ export default {
         ],
         mobile: [
           { required: true, message: "不能为空", trigger: "blur" },
-          { min: 11, message: "不能为空", trigger: "blur" }
+          { min: 11, message: "不能为空", trigger: "blur" },
+          {
+            pattern: /^1[3-9][0-9]{9}$/,
+            message: "手机号格式错误",
+          }
         ],
         role: [
           { required: true, message: "不能为空", trigger: "blur" }
@@ -68,10 +72,10 @@ export default {
       multipleSelectionSelected: [],
       tableConfigSelected: {
         selectMode: "multi",
-        columns: [{ name: "label", label: "角色", width: 20, type: "router", router: { name: "roleInfo", params: "id" } },
+        columns: [{ name: "label", label: "角色", width: 20, type: "router", sortable: "auto", router: { name: "roleInfo", params: "id" } },
         { name: "description", label: "描述", width: 20, sortable: false },
-        { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
-        { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
+        { name: "flag", label: "标记", type: "enum", enum: "system_flag", sortable: "auto", width: 80, widthFixed: true },
+        { name: "updatedTime", label: "更新时间", type: Date, sortable: "auto", width: 180, widthFixed: true }],
         operation: {
           actions: [{ name: "delete", label: "删除", icon: "delete", act: this.roleDel }],
           width: 100
@@ -110,7 +114,6 @@ export default {
         sort: { column: 'updatedTime', order: 'desc' },
       },
       pagePerson: [],
-      initialData: null
     }
   },
   watch: {
@@ -126,7 +129,11 @@ export default {
     },
   },
   created() {
-    this.getData()
+    this.getData().then(() => {
+      this.$nextTick(() => {
+        this.$watchPropsChange(['form', 'tableRoleSelected'] )
+      })
+    })
   },
   methods: {
     closePerson(e) {
@@ -193,46 +200,42 @@ export default {
     },
 
     getData() {
-      accountService.queryAccountById(this.$route.params.id).then(res => {
-        if (res.status === 200) {
-          this.form = res.data ? res.data : {}
-          this.$nextTick(() => {
-            this.initialData = JSON.stringify(this.form)
-          })
-          if (this.form.userId == null) {
-            this.userItems = null
-          } else {
-            this.userItems = {
-              userId: this.form.userId,
-              userName: this.form.userName
+      return new Promise((resolve, reject) => {
+        const p1 = accountService.queryAccountById(this.$route.params.id).then(res => {
+          if (res.status === 200) {
+            this.form = res.data ? res.data : {}
+            if (this.form.userId == null) {
+              this.userItems = null
+            } else {
+              this.userItems = {
+                userId: this.form.userId,
+                userName: this.form.userName
+              }
             }
+          } else {
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
-        } else {
-          // this.$message.error(res.message);
-          this.$errorTip(res.message)
-        }
-      })
-      this.loadPageSelected()
-    },
-
-    loadPageSelected() {
-      accountService.getRolesByAccountId(this.$route.params.id).then(res => {
-        if (res.status === 200) {
-          if (res.data == null)
-            return false
-          this.tableRoleSelected = []
-          for (let i = 0; i < res.data.length; i++)
-            this.tableRoleSelected.push(res.data[i])
-          this.totalCountSelected = this.tableRoleSelected.length
-
-        } else {
-          // this.$message.error(res.message);
-          this.$errorTip(res.message)
-        }
+        })
+        const p2 = accountService.getRolesByAccountId(this.$route.params.id).then(res => {
+          if (res.status === 200) {
+            if (res.data == null)
+              return false
+            this.tableRoleSelected = []
+            for (let i = 0; i < res.data.length; i++)
+              this.tableRoleSelected.push(res.data[i])
+            this.totalCountSelected = this.tableRoleSelected.length
+    
+          } else {
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
+          }
+        })
+        Promise.allSettled([p1, p2]).then(() => resolve())
       })
     },
     accountBack() {
-      if(JSON.stringify(this.form) !== this.initialData) {
+      if(this.unsave) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
@@ -311,47 +314,30 @@ export default {
         this.tableDataBackToAccount["roleIdList"].push(this.tableRoleSelected[i].id)
       }
 
-      if (this.tableDataBackToAccount["roleIdList"].length == 0) {
-        this.$message({
-          message: '您未选择角色',
-          type: 'warning'
-        })
-        return false;
-      }
-      if (this.tableDataBackToAccount["name"] == "") {
-        this.$message({
-          message: '您的账户名称为空',
-          type: 'warning'
-        })
-        return false;
-      }
-      if (this.tableDataBackToAccount["mobile"] == "") {
-        this.$message({
-          message: '您的手机号为空',
-          type: 'warning'
-        })
-        return false;
-      }
-      var numReg = /^1[3-9][0-9]{9}$/;  //以1开头第二位数字为3-9 的11位数字
-      //var numReg = /^[0-9]+$/
-      var numRe = new RegExp(numReg)
-      if (this.tableDataBackToAccount["mobile"].length != 11 || !numRe.test(this.tableDataBackToAccount["mobile"])) {
-        this.$message({
-          message: '您的手机号输入格式错误',
-          type: 'warning'
-        })
-        return false;
-      }
-
       this.$refs.form.validate((valid) => {
-        valid && accountService.editAccount(this.tableDataBackToAccount).then(res => {
+        if (!valid) return;
+
+        const ifRoleEmpty = this.tableDataBackToAccount["roleIdList"].length == 0;
+
+        if (ifRoleEmpty) {
+          return this.$message({
+            message: '您未选择角色',
+            type: 'warning'
+          })
+        }
+
+        accountService.editAccount(this.tableDataBackToAccount).then(res => {
           if (res.status === 200) {
             this.$message({
               message: '编辑成功',
               type: 'success'
             });
             // this.$toPage({ name: "account", }, true)
-            this.getData()
+            this.getData().then(() => {
+              this.$nextTick(() => {
+                this.unsave = false
+              })
+            })
           } else {
             // this.$message.error(res.message);
             this.$errorTip(res.message)

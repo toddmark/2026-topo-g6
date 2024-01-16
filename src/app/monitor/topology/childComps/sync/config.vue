@@ -1,3 +1,4 @@
+// !abandon
 <template>
   <hite-dialog title="同步设置" :visible.sync="visible" width="60%">
     <!-- <Sync v-if="this.data != null" v-model="data" /> -->

@@ -2,6 +2,7 @@ import trapSettingService from '@/api/monitor/trapSettingService.js';
 import utils from '@/utils/utils.js'
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 import resourcePicker from "@/app/components/resource/picker/index.vue";
+import { debounce } from "lodash";
 
 export default {
   name: 'trapDetail',
@@ -47,6 +48,18 @@ export default {
       oidOptions: [],
     }
   },
+  watch: {
+    "form.label": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
+  },
   created() {
     this.form.id = this.$route.params.id
     this.getTrapDetail()
@@ -58,7 +71,7 @@ export default {
           this.form = res.data
           this.oids = this.form.oid != null && this.form.oid != ''? this.form.oid.split(','): []
           this.variableList = []
-          if(this.form.variable != null) {
+          if(this.form.variable != null && this.form.variable != '') {
             this.form.variable = JSON.parse(this.form.variable)
             for (let [k, v] of Object.entries(this.form.variable)) {
               this.variableList.push({

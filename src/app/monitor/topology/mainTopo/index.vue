@@ -9,7 +9,7 @@
       :graph="graph"
     />
     <div class="topo-graph">
-      <div ref="mountNode" class="mount-node" id="mountNode"></div>
+      <div ref="mountNode" class="mount-node" :id="mountNodeId"></div>
     </div>
     <RightAttrBox
       ref="rightAttrBox"
@@ -115,7 +115,7 @@ import {
   getLineListByResourceId,
 } from "@/api/topology";
 import resourceService from "@/api/cmdb/resourceService";
-import { nodeLabelOptions } from '../constant';
+import { nodeLabelOptions } from "../constant";
 
 const originConfigInit = {
   canvasX: 0,
@@ -131,7 +131,7 @@ const originConfigInit = {
   labelColor: "rgba(204, 204, 204, 1)",
   eagleEye: true,
   name: "",
-  nodeStyle: "card",
+  nodeStyle: "normal" || "card",
 };
 
 export default {
@@ -171,7 +171,9 @@ export default {
       //   syncRule: [],
       // },
       unSaveChange: false,
-      renderBackgroundImgStyle: null,
+      mountNodeId: this.topologyId
+        ? `mountNode-${this.topologyId}`
+        : "mountNode",
     };
   },
 
@@ -243,7 +245,10 @@ export default {
 
       const { syncAll, syncElement, syncLine, syncRule, name } = data;
       this.config.name = name;
-      if (!this.config.nodeLabelType || typeof this.config.nodeLabelType === 'string') {
+      if (
+        !this.config.nodeLabelType ||
+        typeof this.config.nodeLabelType === "string"
+      ) {
         this.config.nodeLabelType = [nodeLabelOptions[2].value];
       }
       if (!this.config.linkLabelType) {
@@ -283,11 +288,22 @@ export default {
             };
           }
 
+          const existedResourceIds = [];
+
           res.data.forEach((item) => {
             if (item.metaClass === "PhysicalLink") {
               rewriteObjectForLabelType(data.lines, item);
             } else {
               rewriteObjectForLabelType(data.elements, item);
+              existedResourceIds.push(item.id);
+            }
+          });
+
+          // handele delete resource
+          data.elements.forEach((element) => {
+            let deleted = false;
+            if (!existedResourceIds.includes(element.resourceId)) {
+              element.config.hasDeleted = true;
             }
           });
         })
@@ -356,7 +372,10 @@ export default {
 
       const adjustSize = {
         width: this.$refs.topoContainer?.clientWidth,
-        height: this.$refs.topoContainer?.clientHeight - 40,
+        height:
+          this.mode === "widget"
+            ? this.$refs.topoContainer?.clientHeight
+            : this.$refs.topoContainer?.clientHeight - 40,
       };
 
       let plugins = [tooltip(), grid];
@@ -367,7 +386,7 @@ export default {
       }
 
       this.graph = new G6.Graph({
-        container: "mountNode", // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
+        container: this.mountNodeId, // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
         width: adjustSize.width, // Number，必须，图的宽度
         height: adjustSize.height, // Number，必须，图的高度
 
@@ -427,7 +446,7 @@ export default {
                   this.graph.getEdges().forEach((item) => {
                     item.toBack();
                   });
-                }, 0);
+                }, 500);
 
                 if (isFloatImgById(model.id) || type === "combo") {
                   allowDrag = false;
@@ -457,7 +476,7 @@ export default {
           ],
         },
         defaultNode: {
-          type: "topo-node-card",
+          type: "topo-node",
         },
         defaultEdge: {
           type: "topo-line",
@@ -762,10 +781,13 @@ export default {
         if (newModel.resourceId) {
           // console.log("!!!", newModel.resourceId);
         }
-        if (config.isLock) {
-          item.lock();
-        } else {
-          item.unlock();
+
+        if (nodeData?.type.includes("node")) {
+          if (config.isLock) {
+            item.lock();
+          } else {
+            item.unlock();
+          }
         }
 
         this.graph.updateItem(item, newModel);
@@ -789,83 +811,90 @@ export default {
       });
     },
 
-    renderFloatImg(item) {
-      const attrbox = this.$refs["rightAttrBox"].$refs;
-      if (attrbox["floatImgNode"]) {
-        this.$refs["rightAttrBox"].toggleVisible(false);
-      }
+    // renderFloatImg(item) {
+    //   const attrbox = this.$refs["rightAttrBox"].$refs;
+    //   if (attrbox["floatImgNode"]) {
+    //     this.$refs["rightAttrBox"].toggleVisible(false);
+    //   }
 
-      const { img, label, width, height, x, y, isLock } = item;
-      const id = "floatImgNode";
-      let node = this.graph.findById(id);
+    //   const { img, label, width, height, x, y, isLock } = item;
+    //   const id = "floatImgNode";
+    //   let node = this.graph.findById(id);
 
-      if (!img) {
-        if (node) {
-          this.graph.removeItem(node);
-        }
-        return;
-      }
-      const imgDom = document.createElement("img");
-      const src = "ops/api/v1/icon/download/" + img;
-      imgDom.src = src;
-      imgDom.onload = () => {
-        const model = {
-          id,
-          type: "topo-node",
-          x: x || 0,
-          y: y || 0,
-          width: width || imgDom.width,
-          height: height || imgDom.height,
-          img,
-          label,
-          isLock: isLock || false,
-        };
+    //   if (!img) {
+    //     if (node) {
+    //       this.graph.removeItem(node);
+    //     }
+    //     return;
+    //   }
+    //   const imgDom = document.createElement("img");
+    //   const src = "ops/api/v1/icon/download/" + img;
+    //   imgDom.src = src;
+    //   imgDom.onload = () => {
+    //     const model = {
+    //       id,
+    //       type: "topo-node",
+    //       x: x || 0,
+    //       y: y || 0,
+    //       width: width || imgDom.width,
+    //       height: height || imgDom.height,
+    //       img,
+    //       label,
+    //       isLock: isLock || false,
+    //     };
 
-        if (node) {
-          this.graph.updateItem(node, model);
-          node.toBack();
-        } else {
-          node = this.graph.addItem("node", model);
-          setTimeout(() => {
-            this.graph.getEdges().forEach((item) => {
-              item.toBack();
-            });
-            node.toBack();
-          }, 1000);
-        }
+    //     if (node) {
+    //       this.graph.updateItem(node, model);
+    //       node.toBack();
+    //     } else {
+    //       node = this.graph.addItem("node", model);
+    //       setTimeout(() => {
+    //         this.graph.getEdges().forEach((item) => {
+    //           item.toBack();
+    //         });
+    //         node.toBack();
+    //       }, 1000);
+    //     }
 
-        if (item.isLock) {
-          node.lock();
-        } else {
-          node.unlock();
-        }
+    //     if (item.isLock) {
+    //       node.lock();
+    //     } else {
+    //       node.unlock();
+    //     }
 
-        // 更新需要提交的数据
-        this.config.backgroundSet.floatImg = model;
-      };
-    },
+    //     // 更新需要提交的数据
+    //     this.config.backgroundSet.floatImg = model;
+    //   };
+    // },
 
-    renderBackgroundImg(config) {
-      // !该方法的渲染层级逻辑较为繁琐，需要参考DOM节点层级实际情况再修改！注意，层级不是排列关系而是树关系。
+    renderBackgroundImg(backgroundSet) {
+      // !该方法的渲染层级逻辑较为繁琐，需要参考DOM节点层级实际情况再修改！注意，层级不是层叠而是节点树。
+      // !千万不要说什么好做，头都秃了！
       if (!this.graph) {
         return;
       }
-      if (!config) {
-        config = this.config;
+      if (!backgroundSet) {
+        backgroundSet = this.config.backgroundSet;
       } else {
-        config = { ...this.config, ...config };
+        backgroundSet = { ...this.config.backgroundSet, ...backgroundSet };
       }
+
       const currentMode = this.graph.getCurrentMode();
 
       if (currentMode === "default") {
-        if (config.backgroundSet.usePureColor) {
-          this.$refs.mountNode.style = `background-color: ${config.backgroundSet.color};`;
-        } else if (config.backgroundSet.bgImg) {
-          const imgUrl = `background-image: url(ops/api/v1/icon/download/${config.backgroundSet.bgImg});`;
-          const { bgStyle, bgImg } = config.backgroundSet;
+        if (backgroundSet.usePureColor) {
+          this.$refs.mountNode.style = `background-color: ${backgroundSet.color};`;
+        } else if (backgroundSet.bgImg) {
+          const imgUrl = `background-image: url(ops/api/v1/icon/download/${backgroundSet.bgImg});`;
+          const { bgStyle, bgImg } = backgroundSet;
           if (bgStyle || bgImg) {
             this.$refs.mountNode.style = imgUrl + bgStyle;
           }
+        } else {
+          // !to origin
+          const correctDOM = this.$refs.mountNode.firstChild;
+          correctDOM.style.removeProperty("background-image");
+          this.$refs.mountNode.removeAttribute("style");
         }
       } else {
         // 编辑态
@@ -873,13 +902,16 @@ export default {
         this.$refs.mountNode.style = "";
         const correctDOM = this.$refs.mountNode.firstChild;
         const correctDOMStyle = correctDOM.getAttribute("style");
-        if (config.backgroundSet.usePureColor) {
-          correctDOM.style.backgroundColor = config.backgroundSet.color;
+
+        if (backgroundSet.usePureColor) {
+          correctDOM.style.backgroundColor = backgroundSet.color;
           correctDOM.style.removeProperty("background-image");
-        } else if (config.backgroundSet.bgImg) {
+        } else if (backgroundSet.bgImg) {
           correctDOM.style.backgroundColor = "var(--basic-bg-color)";
-          correctDOM.style.backgroundImage = `url(ops/api/v1/icon/download/${config.backgroundSet.bgImg})`;
-        } else if(config.backgroundSet.bgImg ==='') {
+          correctDOM.style.backgroundImage = `url(ops/api/v1/icon/download/${backgroundSet.bgImg})`;
+          const styleString = correctDOM.getAttribute('style');
+          correctDOM.style = styleString + backgroundSet.bgStyle;
+        } else if (backgroundSet.bgImg === "") {
           correctDOM.style.backgroundColor = "var(--basic-bg-color)";
           correctDOM.style.removeProperty("background-image");
         }
@@ -1123,6 +1155,7 @@ export default {
       color: var(--basic-font-color);
       position: relative;
       height: 20px;
+      justify-content: space-between;
       .label {
         display: inline-block;
         white-space: pre;
@@ -1143,5 +1176,8 @@ export default {
 .g6-grid-container {
   background-position: center;
   background-repeat: no-repeat;
+}
+.g6-grid {
+  opacity: 0.5;
 }
 </style>

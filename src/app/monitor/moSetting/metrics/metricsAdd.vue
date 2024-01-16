@@ -90,7 +90,10 @@
                           :options="is_counter_options"
                         ></hite-select>
                         <hite-select v-if="scope.column.name === 'unit'" v-model="scope.row.unit" :enum="'monitor_indicator_unit'"></hite-select>
-                        <enum-select v-if="scope.column.name === 'dict' && scope.row.dataType == 'enum'" v-model="scope.row.dict"></enum-select>
+                        <div class="enum-col" v-if="scope.column.name === 'dict' && scope.row.dataType == 'enum'">
+                          <i class="col-required">*</i>
+                          <enum-select v-model="scope.row.dict" style="flex: 1;"></enum-select>
+                        </div>
                         <hite-checkbox v-if="scope.column.name =='isKey'" v-model="scope.row.isKey"></hite-checkbox>
                         <hite-checkbox v-if="scope.column.name =='isConfig'" v-model="scope.row.isConfig" :disabled="scope.row.isPerformance == false"></hite-checkbox>
                         <hite-checkbox v-if="scope.column.name =='isPerformance'" v-model="scope.row.isPerformance" :disabled="scope.row.isConfig == false"></hite-checkbox>
@@ -112,5 +115,14 @@
 
 <style lang="scss" scoped>
 .metricsAdd-container {
+  .enum-col {
+    display: flex;
+    .col-required {
+      color: #F56C6C; 
+      margin-right: 4px; 
+      font-style: normal;
+      line-height: 32px;
+    }
+  }
 }
 </style>

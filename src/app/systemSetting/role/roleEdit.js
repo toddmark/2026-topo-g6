@@ -95,11 +95,10 @@ export default {
       resourceLevel: 1,
       menuRowPermission: null,
       rowPermissionType: 'menu',
-      initialData: null
     }
   },
   watch: {
-    "form.name": {
+    "form.label": {
       handler: debounce(function (val) {
         const { path } = this.$route;
         this.$updateVisitedView({
@@ -112,101 +111,117 @@ export default {
   },
   created() {
     this.menuRowPermission = rowPermission;
-    this.getData()
-  },
-  mounted() {
-    this.init()
+    this.getData().then(() => {
+      this.$nextTick(() => {
+        this.$watchPropsChange(['form', 'tableAccountSelected', 'tableDataBackToRole'] )
+      })
+    })
   },
   methods: {
-    init() {
-      this.getPermissionByRoleId()
-    },
     getPermissionByRoleId() {
-      permissionService.getPermissionByRoleId([this.$route.params.id]).then(res => {
-        if (res.status == 200) {
-          this.rolePermissions = {}
-          this.tableDataBackToRole.permissionIdList = []
-          this.tableDataBackToRole.dataPermissionList = []
-          res.data && res.data.forEach(item => {
-            if(item.type !== 'data') {
-              this.tableDataBackToRole.permissionIdList.push(item.id)
-            } else {
-              const dataObj = {
-                dataExpression: item.dataExpression,
-                id: item.id,
-                label: item.label,
-                name: item.name
+      return new Promise((resolve, reject) => {
+        permissionService.getPermissionByRoleId([this.$route.params.id]).then(res => {
+          if (res.status == 200) {
+            this.rolePermissions = {}
+            this.tableDataBackToRole.permissionIdList = []
+            this.tableDataBackToRole.dataPermissionList = []
+            res.data && res.data.forEach(item => {
+              if(item.type !== 'data') {
+                this.tableDataBackToRole.permissionIdList.push(item.id)
+              } else {
+                const dataObj = {
+                  dataExpression: item.dataExpression,
+                  id: item.id,
+                  label: item.label,
+                  name: item.name
+                }
+                this.tableDataBackToRole.dataPermissionList.push(dataObj)
+                this.dataPermissionObj[item.name] = dataObj
               }
-              this.tableDataBackToRole.dataPermissionList.push(dataObj)
-              this.dataPermissionObj[item.name] = dataObj
-            }
-          })
-          permissionService.getPermissionByType({type: 'menu'}).then(res => {
-            if (res.status == 200) {
-              this.allMenuPermissions = {}
-              res.data.forEach(item => {
-                this.allMenuPermissions[item.name] = item
+            })
+            const p1 = new Promise((resolve1, reject1) => {
+              permissionService.getPermissionByType({type: 'menu'}).then(res => {
+                if (res.status == 200) {
+                  this.allMenuPermissions = {}
+                  res.data.forEach(item => {
+                    this.allMenuPermissions[item.name] = item
+                  })
+                  this.getMenuTree().then(resolve1, reject1)
+                } else {
+                  reject1()
+                  // this.$message.error(res.message);
+                  this.$errorTip(res.message)
+                }
               })
-              this.getMenuTree()
-            } else {
-              // this.$message.error(res.message);
-              this.$errorTip(res.message)
-            }
-          })
-          permissionService.getPermissionByType({type: 'cmdb'}).then(res => {
-            if (res.status == 200) {
-              this.allResourcePermissions = {}
-              res.data.forEach(item => {
-                this.allResourcePermissions[item.name] = item
+
+            })
+            const p2 = new Promise((resolve2, reject2) => {
+              permissionService.getPermissionByType({type: 'cmdb'}).then(res => {
+                if (res.status == 200) {
+                  this.allResourcePermissions = {}
+                  res.data.forEach(item => {
+                    this.allResourcePermissions[item.name] = item
+                  })
+                  this.getResourceTree().then(resolve2, reject2)
+                } else {
+                  reject2()
+                  // this.$message.error(res.message);
+                  this.$errorTip(res.message)
+                }
               })
-              this.getResourceTree()
-            } else {
-              // this.$message.error(res.message);
-              this.$errorTip(res.message)
-            }
-          })
-          document.querySelectorAll('.tree-type li').forEach(item => {
-            item.onclick = e => {
-              document.querySelectorAll('.tree-type li').forEach(li => {
-                li.classList.remove('active')
-              })
-              this.treeType = item.dataset['type']
-              item.classList.add('active')
-            }
-          })
-        } else {
-          // this.$message.error(res.message);
-          this.$errorTip(res.message)
-        }
+            })
+            document.querySelectorAll('.tree-type li').forEach(item => {
+              item.onclick = e => {
+                document.querySelectorAll('.tree-type li').forEach(li => {
+                  li.classList.remove('active')
+                })
+                this.treeType = item.dataset['type']
+                item.classList.add('active')
+              }
+            })
+            Promise.allSettled([p1, p2]).then(() => resolve())
+          } else {
+            reject()
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
+          }
+        })
       })
     },
     getResourceTree() {
-      this.resourceTreeData = this.__getMetaClass("Resource").children;
-      this.addPermissionId(this.resourceTreeData, 'resource', 1)
-      this.$nextTick(() => {
-        this.initCheckMenu(this.resourceTreeData, 'resource')
-        document.querySelectorAll('.resource-tree .el-tree-node__content').forEach(item => {
-          item.style.marginLeft = item.style.paddingLeft
-          item.style.paddingLeft = '0px'
+      return new Promise((resolve, reject) => {
+        this.resourceTreeData = this.__getMetaClass("Resource").children;
+        this.addPermissionId(this.resourceTreeData, 'resource', 1)
+        this.$nextTick(() => {
+          this.initCheckMenu(this.resourceTreeData, 'resource')
+          document.querySelectorAll('.resource-tree .el-tree-node__content').forEach(item => {
+            item.style.marginLeft = item.style.paddingLeft
+            item.style.paddingLeft = '0px'
+          })
+          resolve()
         })
       })
     },
     getMenuTree() {
-      menuService.queryMenu().then(res => {
-        if (res.status == 200) {
-          this.menuTreeData = res.data
-          this.addPermissionId(this.menuTreeData, 'menu', 1)
-          this.$nextTick(() => {
-            this.initCheckMenu(this.menuTreeData, 'menu')
-            document.querySelectorAll('.menu-tree .el-tree-node__content').forEach(item => {
-              item.style.marginLeft = item.style.paddingLeft
-              item.style.paddingLeft = '0px'
+      return new Promise((resolve, reject) => {
+        menuService.queryMenu().then(res => {
+          if (res.status == 200) {
+            this.menuTreeData = res.data
+            this.addPermissionId(this.menuTreeData, 'menu', 1)
+            this.$nextTick(() => {
+              this.initCheckMenu(this.menuTreeData, 'menu')
+              document.querySelectorAll('.menu-tree .el-tree-node__content').forEach(item => {
+                item.style.marginLeft = item.style.paddingLeft
+                item.style.paddingLeft = '0px'
+              })
+              resolve()
             })
-          })
-        } else {
-          // this.$message.error(res.message);
-          this.$errorTip(res.message)
-        }
+          } else {
+            reject()
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
+          }
+        })
       })
     },
     initCheckMenu(datas, type) {
@@ -426,22 +441,23 @@ export default {
       }
     },
     getData() {
-      roleService.queryRoleById(this.$route.params.id).then(res => {
-        if (res.status === 200) {
-          this.form = res.data ? res.data : {}
-          this.$nextTick(() => {
-            this.initialData = JSON.stringify(this.form)
-          })
-        } else {
-          // this.$message.error(res.message);
-          this.$errorTip(res.message)
-        }
+      return new Promise((resolve, reject) => {
+        const p1 = roleService.queryRoleById(this.$route.params.id).then(res => {
+          if (res.status === 200) {
+            this.form = res.data ? res.data : {}
+          } else {
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
+          }
+        })
+        const p2 = this.loadPageSelected()
+        const p3 = this.getPermissionByRoleId()
+        Promise.allSettled([p1, p2, p3]).then(() => resolve())
       })
-      this.loadPageSelected()
     },
 
     loadPageSelected() {
-      roleService.getAccountsByRoleId(this.$route.params.id).then(res => {
+      return roleService.getAccountsByRoleId(this.$route.params.id).then(res => {
         if (res.status === 200) {
           if (res.data == null)
             return false
@@ -458,7 +474,7 @@ export default {
     },
 
     roleBack() {
-      if(JSON.stringify(this.form) !== this.initialData) {
+      if(this.unsave) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
@@ -528,8 +544,9 @@ export default {
         return false
       }
 
-      if (this.form.label == "")
+      if (this.form.label == "") {
         this.form.label = this.form.name
+      }
       this.tableDataBackToRole["id"] = this.$route.params.id
       this.tableDataBackToRole["name"] = this.form.name;
       this.tableDataBackToRole["label"] = this.form.label;
@@ -549,7 +566,11 @@ export default {
           });
           // roleService.refreshCache(this.$route.params.id)
           // this.$toPage({ name: "role", }, true)
-          this.getData()
+          this.getData().then(() => {
+            this.$nextTick(() => {
+              this.unsave = false
+            })
+          });
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)

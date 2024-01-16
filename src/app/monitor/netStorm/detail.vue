@@ -230,6 +230,7 @@
 
 <script>
 import stormService from "@/api/monitor/netStormSetting.js";
+import { debounce } from "lodash";
 
 export default {
   name: "HportalNetStorm",
@@ -262,7 +263,18 @@ export default {
       status,
     };
   },
-
+  watch: {
+    "form.label": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
+  },
   computed: {
     device() {
       const enableDevice = this.linksTable.filter((item) => item.enable);

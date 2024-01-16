@@ -490,7 +490,9 @@ export default {
       })
     },
     refreshWidget(item) {
-      item.config.hasSetting && this.$refs[item.i][0].refreshChart()
+      if(item.config.hasSetting && !item.busy) {
+        this.$refs[item.i][0].refreshChart()
+      }
     },
     settingWidget(item) {
       this.currWidget = item
@@ -540,6 +542,9 @@ export default {
       this.isUnfold = !this.isUnfold
       this.switchIcon = this.isUnfold? 'to-left': 'to-right'
     },
+    isBusy(item, val) {
+      this.$set(item, 'busy', val)
+    }
   },
   beforeDestroy() {
     window.removeEventListener('resize', this.resize)

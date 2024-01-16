@@ -40,7 +40,7 @@ export default {
           { name: "dataType", label: "数据类型", width: 110, widthFixed:true, type: 'template', isRequired: true, sortable: false },
           { name: "dict", label: "枚举", width: 180, widthFixed:true, type: 'template', sortable: false },
           // { name: "isCounter", label: "计算类型", width: 100, type: 'template', isRequired: true, sortable: false },
-          { name: "unit", label: "单位", width: 120, widthFixed:true, type: 'input', sortable: false },
+          { name: "unit", label: "单位", width: 120, widthFixed:true, type: 'template', sortable: false },
           { name: "isConfig", label: "配置项", width: 70, widthFixed:true, type: 'template', sortable: false },
           { name: "isPerformance", label: "性能项", width: 70, widthFixed:true, type: 'template', sortable: false },
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
@@ -96,7 +96,6 @@ export default {
         },
         sort: { column: 'updatedTime', order: 'desc' },
       },
-      initialData: null,
       filterExpressVisible: false,
       filterConditions: null,
       queryResourceClass: '',
@@ -104,12 +103,13 @@ export default {
     }
   },
   watch: {
-    "form.name": {
+    "form.label": {
       handler: debounce(function (val) {
         const { path } = this.$route;
+        const metaLabel = this.__getMetaLabel(this.$route.params.selectClass)
         this.$updateVisitedView({
           path,
-          subTitle: val,
+          subTitle: metaLabel + val,
         });
       }, 300),
       immediate: true,
@@ -118,28 +118,47 @@ export default {
   created() {
     this.queryResourceClass = this.$route.params.selectClass
     this.form.id = this.$route.params.id
-    this.getById()
+    this.getById().then(() => {
+      this.$nextTick(() => {
+        this.$watchPropsChange(['form'] )
+      })
+    })
   },
 
   methods: {
     getById() {
-      metricsService.getMetrics(this.form.id).then(res => {
-        if(res.status == 200) {
-          this.form = res.data
-          programService.getProgramByResourceClassAndName(this.queryResourceClass, this.form.name).then(res => {
-            this.programData = res.data
-            this.$nextTick(() => {
-              this.initialData = JSON.stringify(this.form)
+      return new Promise((resolve, reject) => {
+        metricsService.getMetrics(this.form.id).then(res => {
+          if(res.status == 200) {
+            this.form = res.data
+            if(this.form.resourceClass != this.queryResourceClass) {
+              this.form.flag = '1'
+              if(this.form.items && this.form.items.length > 0) {
+                this.form.items.forEach(item => {
+                  item.flag = '1'
+                })
+              }     
+            }
+            programService.getProgramByResourceClassAndName(this.queryResourceClass, this.form.name).then(res => {
+              if (res.status === 200) {
+                this.programData = res.data
+                resolve()
+
+              } else {
+                reject()
+                this.$errorTip(res.message)
+              }
             })
-          })
-        } else {
-          // this.$message.error(res.message);
-          this.$errorTip(res.message)
-        }
+          } else {
+            reject()
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
+          }
+        })
       })
     },
     goback() {
-      if(JSON.stringify(this.form) !== this.initialData) {
+      if(this.unsave) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
@@ -287,24 +306,60 @@ export default {
             return false;
           }
 
-
           if (this.form.label == '') {
             this.form.label = this.form.name
           }
-
-          metricsService.editMetrics(this.form).then(res => {
-            if (res.status === 200) {
-              this.$message({
-                message: "保存成功",
-                type: 'success'
-              });
-              // this.$toPage({ name: 'metrics' }, true)
-              this.getById()
-            } else {
-              // this.$message.error(res.message);
-              this.$errorTip(res.message)
-            }
-          })
+          if(this.form.resourceClass != this.queryResourceClass) {
+            metricsService.inheritMetrics(this.form.id, this.queryResourceClass).then(resp => {
+              if(resp.status === 200) {
+                let params = resp.data
+                params.label = this.form.label
+                params.description = this.form.description
+                params.items = this.form.items
+                metricsService.editMetrics(params).then(res => {
+                  if (res.status === 200) {
+                    this.$message({
+                      message: "保存成功",
+                      type: 'success'
+                    });
+                    this.$toPage({
+                      name: 'metricsEdit',
+                      params: {
+                        selectClass: res.data.resourceClass,
+                        id: res.data.id
+                      }
+                    }, true)
+                  } else {
+                    // this.$message.error(res.message);
+                    this.$errorTip(res.message)
+                  }
+                })
+              } else {
+                this.$errorTip('继承失败:'+resp.message);
+              }
+            })
+          } else {
+            let params = JSON.parse(JSON.stringify(this.form))
+            params.resourceClass = this.queryResourceClass
+            metricsService.editMetrics(params).then(res => {
+              if (res.status === 200) {
+                this.$message({
+                  message: "保存成功",
+                  type: 'success'
+                });
+                // this.$toPage({ name: 'metrics' }, true)
+                this.form.id = res.data.id
+                this.getById().then(() => {
+                  this.$nextTick(() => {
+                    this.unsave = false
+                  })
+                })
+              } else {
+                // this.$message.error(res.message);
+                this.$errorTip(res.message)
+              }
+            })
+          }
         } else {
           return false;
         }

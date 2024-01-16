@@ -6,7 +6,19 @@
           <template #headers>
             <hite-button type="primary" @click="batchDelReports">删除</hite-button>
           </template>
+          <template slot-scope="scope" slot="row">
+            <span :class="changeStatusColor(scope.row.status)" v-if="scope.column.name==='status'">
+              <hite-enum :value="scope.row.status" :options="scope.column.options"></hite-enum>
+            </span>
+            <span v-if="scope.column.name==='label' && scope.row.status==='1'">
+              <span class="router-link" @click="viewReport(scope.row)">{{ scope.row.label }}</span>
+            </span>
+            <span v-if="scope.column.name==='label' && scope.row.status!=='1'">
+              <span>{{ scope.row.label }}</span>
+            </span>
+          </template>
         </hite-main-table>
+        <hite-beeper type="websocket" topics="health_report_change" @beep="refreshData"></hite-beeper>
       </div>
     </div>
   </div>
@@ -17,6 +29,21 @@
 
 <style lang="scss">
 .health-reports-container {
+  .succeed {
+    color: #339F28 !important;
+  }
 
+  .failed {
+    color: #FC3C3C !important;
+  }
+
+  .executing {
+    color: #F2AE00 !important;
+  }
+
+  .router-link {
+    color: #18AFFF;
+    cursor: pointer;
+  }
 }
 </style>

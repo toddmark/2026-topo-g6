@@ -204,13 +204,5 @@
       }
     }
   }
-  .dialog-wrapper {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    .dialog-table {
-      padding: 16px 0 0;
-    }
-  }
 
 </style>

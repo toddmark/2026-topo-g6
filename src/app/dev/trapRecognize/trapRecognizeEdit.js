@@ -1,5 +1,6 @@
 import trapRecognizeService from '@/api/dev/trapRecognizeService.js'
 import OidSelect from '@/app/components/oid/select/index.vue'
+import { debounce } from "lodash";
 
 export default {
   name: 'trapRecognizeAdd',
@@ -30,23 +31,35 @@ export default {
           { required: true, message: '端口状态值不能为空', trigger: 'change' }
         ],
       },
-      initialData: null
     }
+  },
+  watch: {
+    "form.oid": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
   },
   created() {
     this.form.id = this.$route.params.id
-    this.getTrapRecognize()
+    this.getTrapRecognize().then(() => {
+      this.$nextTick(() => {
+        this.$watchPropsChange(['form'] )
+      })
+    })
   },
   methods: {
     getTrapRecognize() {
-      trapRecognizeService.getTrapRecognize(this.form.id).then(res => {
+      return trapRecognizeService.getTrapRecognize(this.form.id).then(res => {
         if(res.status == 200) {
           this.form = res.data
           this.$set(this.form, 'value', Object.keys(this.form.status)[0])
           this.$set(this.form, 'portStatus', Object.values(this.form.status)[0])
-          this.$nextTick(() => {
-            this.initialData = JSON.stringify(this.form)
-          })
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
@@ -54,7 +67,7 @@ export default {
       })
     },
     goback() {
-      if(JSON.stringify(this.form) !== this.initialData) {
+      if(this.unsave) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
@@ -86,7 +99,11 @@ export default {
                 message: '保存成功',
                 type: 'success'
               });
-              this.getTrapRecognize()
+              this.getTrapRecognize().then(() => {
+                this.$nextTick(() => {
+                  this.unsave = false
+                })
+              })
             } else {
               this.$errorTip(res.message)
             }

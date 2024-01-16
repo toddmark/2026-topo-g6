@@ -22,7 +22,8 @@ export default {
   },
   data() {
     return {
-      showChart: true
+      showChart: true,
+      busy: false
     }
   },
   created() {
@@ -46,6 +47,10 @@ export default {
       this.$nextTick(() => {
         this.showChart = true
       })
+    },
+    isBusy(val) {
+      this.busy = val
+      this.$emit('isBusy', val)
     }
   },
 };

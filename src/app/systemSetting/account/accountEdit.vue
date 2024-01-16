@@ -3,7 +3,7 @@
     <div class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="accountBack">返回</hite-button>
-        <hite-button type="primary" @click="saveAccount">保存</hite-button>
+        <hite-button type="primary" @click="saveAccount" :disabled="!unsave">保存</hite-button>
         <hite-button
           type="primary"
           permission="sso:account:add"

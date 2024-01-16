@@ -1,11 +1,10 @@
-import RuleBase from './ruleBase.vue'
+import HealthRuleBase from './ruleBase.vue'
 import healthRuleService from '@/api/operation/healthRuleService.js';
-import './mock.js';
 
 export default {
-  name: 'reportRuleView',
+  name: 'healthRuleView',
   components: {
-    'rule-base': RuleBase
+    'rule-base': HealthRuleBase
   },
   data() {
     return {

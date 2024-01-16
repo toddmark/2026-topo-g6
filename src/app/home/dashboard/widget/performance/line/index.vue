@@ -137,7 +137,7 @@
     },
     methods: {
       init() {
-        widgetService.queryWidgetByName('performance', {
+        widgetService.queryWidgetByName.call(this, 'performance', {
           beginTime: this.beginTime,
           endTime: this.endTime,
           config: this.settingData,
@@ -523,6 +523,7 @@
                 orient: 'horizontal',
                 bottom: 20,
                 xAxisIndex: 0,
+                showDetail: false,
                 labelFormatter: params => {
                   let str = utils.timestampToString(params, 'MM-dd HH:mm')
                   return str
@@ -566,7 +567,7 @@
         })
       },
       repaitChart() {
-        return widgetService.queryWidgetByName('performance', {
+        return widgetService.queryWidgetByName.call(this, 'performance', {
           beginTime: this.beginTime,
           endTime: this.endTime,
           config: this.settingData,
@@ -942,7 +943,7 @@
         })
       },
       repaitTable() {
-        widgetService.queryWidgetByName(this.tableType == '2'? 'performance_actual':'performance', {
+        widgetService.queryWidgetByName.call(this, this.tableType == '2'? 'performance_actual':'performance', {
           beginTime: this.beginTime,
           endTime: this.endTime,
           config: this.settingData,

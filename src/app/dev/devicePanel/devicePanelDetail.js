@@ -8,6 +8,7 @@ import G6 from "@antv/g6";
 import portEvent from "@/app/dev/devicePanel/g6Assets/portEvent";
 import ResourceModel from "@/app/components/resource-model/index.vue";
 import { randomName } from "@/utils";
+import { debounce } from "lodash";
 
 export default {
   name: "devicePanelDetail",
@@ -117,6 +118,16 @@ export default {
     //   },
     //   deep: true
     // }
+    "form.label": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
   },
   computed: {
     panelWidth() {

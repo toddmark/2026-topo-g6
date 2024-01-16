@@ -73,7 +73,6 @@ export default {
         sort: { column: 'updatedTime', order: 'desc' },
       },
       indicatorPage: [],
-      initialData: null,
       templateOptions: []
     }
   },
@@ -93,30 +92,36 @@ export default {
     this.form.resourceClass = this.$route.query.resourceClass
     this.form.id = this.$route.params.id
     this.getNodeTemplateList()
-    this.getAlarmRule()
+    this.getAlarmRule().then(() => {
+      this.$nextTick(() => {
+        this.$watchPropsChange(['form'] )
+      })
+    })
   },
   methods: {
     getAlarmRule() {
-      alarmRuleService.getAlarmRule(this.form.id).then(res => {
-        if(res.status == 200) {
-          this.form = res.data
-          this.$nextTick(() => {
-            this.initialData = JSON.stringify(this.form)
-          })
-          if(this.form.indicator) {
-            metricsService.getMetrics(this.form.indicator.id).then(res => {
-              if(res.status == 200) {
-                this.columns = res.data.items
-              } else {
-                // this.$message.error(res.message);
-                this.$errorTip(res.message)
-              }
-            })
+      return new Promise((resolve, reject) => {
+        alarmRuleService.getAlarmRule(this.form.id).then(res => {
+          if(res.status == 200) {
+            this.form = res.data
+            if(this.form.indicator) {
+              metricsService.getMetrics(this.form.indicator.id).then(res => {
+                if(res.status == 200) {
+                  this.columns = res.data.items
+                  resolve()
+                } else {
+                  reject()
+                  // this.$message.error(res.message);
+                  this.$errorTip(res.message)
+                }
+              })
+            }
+          } else {
+            reject()
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
-        } else {
-          // this.$message.error(res.message);
-          this.$errorTip(res.message)
-        }
+        })
       })
     },
     getIndicatorList(config) {
@@ -157,7 +162,7 @@ export default {
       })
     },
     goback() {
-      if(JSON.stringify(this.form) !== this.initialData) {
+      if(this.unsave) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
@@ -191,7 +196,9 @@ export default {
                 type: 'success'                                
               });
               // this.$toPage({ name: 'alarmRule' }, true)
-              this.getAlarmRule()
+              this.getAlarmRule().then(res => {
+                this.unsave = false
+              })
             } else {
               // this.$message.error(res.message);
               this.$errorTip(res.message)

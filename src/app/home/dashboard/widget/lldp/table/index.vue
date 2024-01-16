@@ -83,7 +83,7 @@
         })
       },
       repaitTable() {
-        return widgetService.queryWidgetByName('lldp', {
+        return widgetService.queryWidgetByName.call(this, 'lldp', {
           resourceClass: this.settingData.resourceClass,
           resourceId: this.settingData.resourceId,
           config: this.settingData,

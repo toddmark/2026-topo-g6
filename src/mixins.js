@@ -35,6 +35,8 @@ Vue.mixin({
       $pageDirty: false,
       $$banMessage: false,
       $$dirtyInfo: "页面有未保存的更改，确定要离开么?",
+      unsave: false,
+      unsaveCloseInfo: "页面有未保存的更改，确定要离开么?"
     }
   },
   computed: {
@@ -104,7 +106,7 @@ Vue.mixin({
       }
       if (close) {
         if (this.$pageDirty == true) {
-          this.$confirm(this.$$dirtyInfo, "提示", {
+          this.$confirm(this.unsaveCloseInfo, "提示", {
             cancelButtonClass: "el-button--mini",
             confirmButtonClass: "el-button--mini",
             cancelButtonText: "取消",
@@ -150,7 +152,7 @@ Vue.mixin({
     },
     $closeCurrent(callback) { // 关闭当前页，地址栏就是本页面
       if (this.$pageDirty) {
-        this.$confirm(this.$$dirtyInfo, "提示", {
+        this.$confirm(this.unsaveCloseInfo, "提示", {
           cancelButtonClass: "el-button--mini",
           confirmButtonClass: "el-button--mini",
           cancelButtonText: "取消",
@@ -167,8 +169,14 @@ Vue.mixin({
       }
     },
     $closePage(routeInfo, callback) { // 关闭页面，不一定当前页面就是当前页
-      if (this.$pageDirty) {
-        this.$confirm(this.$$dirtyInfo, "提示", {
+      let root = this.$root;
+      let appMain = this.findAppMain(root.$children);
+      const instance = this._findRouterComponentInstance(routeInfo.path, appMain)
+      if(!instance) {
+        return
+      }
+      if (instance.unsave) {
+        this.$confirm(this.unsaveCloseInfo, "提示", {
           cancelButtonClass: "el-button--mini",
           confirmButtonClass: "el-button--mini",
           cancelButtonText: "取消",
@@ -345,6 +353,8 @@ Vue.mixin({
       if (data.success == 0) {
         if (data.fail > 0) {
           this.$error("删除失败 " + data.fail + " 条 。失败原因: [" + data.message + "]");
+        } else {
+          this.$success("删除成功");
         }
       } else {
         if (data.fail == 0) {
@@ -368,6 +378,46 @@ Vue.mixin({
         confirmButtonText: '确定',
         cancelButtonText: '取消',
       })
+    },
+    $filterNode(value, data, node, labelProp) { // 树组件过滤函数
+      if (!value) return true;
+      let nodeLabel = ''
+      if(labelProp != null) {
+        let type = typeof labelProp
+        if(type == 'function') {
+          nodeLabel = labelProp(data)
+        } else {
+          labelProp = labelProp || 'label'
+          nodeLabel = data[labelProp]
+        }
+      } else {
+        labelProp = labelProp || 'label'
+        nodeLabel = data[labelProp]
+      }
+      return nodeLabel != null && nodeLabel != '' && nodeLabel.toUpperCase().indexOf(value.toUpperCase()) !== -1;
+    },
+    $watchPropsChange(props, callback) {
+      if(Array.isArray(props)) {
+        if(props && props.length > 0) {
+          props.forEach(prop => {
+            this.$watch(prop, (newVal, oldVal) => {
+              callback && callback(newVal, oldVal)
+              this.unsave = true
+            }, {
+              deep: true
+            })
+          })
+        }
+      } else {
+        if(props != null && props != '') {
+          this.$watch([props], (newVal, oldVal) => {
+            callback && callback(newVal, oldVal)
+            this.unsave = true
+          }, {
+            deep: true
+          })
+        }
+      }
     },
     __newFilter(column, comparison, params, condition) {
       return filterUtils.newFilter(column, comparison, params, condition)
@@ -458,6 +508,35 @@ Vue.mixin({
       } else if (level == "5") {
         return "alarm-level-urgency-color"
       }
+    },
+    _findRouterComponentInstance(path, appMain) { // 获取路由对应的vue实例
+      if (appMain == null) {
+        console.log("no find appMain");
+        return;
+      }
+      let cs = appMain.$children;
+      let componentInstance = null;
+      for (let c of cs) {
+        if (c.$vnode && c.$vnode.parent && c.$vnode.parent.componentInstance && c.$vnode.parent.componentInstance.cache) {
+          componentInstance = c.$vnode.parent.componentInstance;
+        }
+      }
+      if (componentInstance == null) {
+        return;
+      }
+      let cache = componentInstance.cache;
+      let keys = componentInstance.keys;
+
+      let key = ""
+      keys.map(item => {
+        if (item == path) {
+          key = item;
+        }
+      })
+      if (cache[key]) {
+        return cache[key].componentInstance
+      }
+      return
     },
     /**
      * 时间戳转化成时长  用于持续时长
@@ -720,6 +799,22 @@ Vue.mixin({
         $("body").append(a); // 修复firefox中无法触发click
         a.click();
         $(a).remove()
+      }
+    },
+    
+    dispatch(componentName, eventName, params) {
+      var parent = this.$parent || this.$root;
+      var name = parent.$options.componentName;
+
+      while (parent && (!name || name !== componentName)) {
+        parent = parent.$parent;
+
+        if (parent) {
+          name = parent.$options.componentName;
+        }
+      }
+      if (parent) {
+        parent.$emit.apply(parent, [eventName].concat(params));
       }
     },
 

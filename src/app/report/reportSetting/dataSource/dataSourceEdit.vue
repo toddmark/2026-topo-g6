@@ -3,7 +3,7 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button type="primary" @click="save">保存</hite-button>
+        <hite-button type="primary" @click="save" :disabled="!unsave">保存</hite-button>
         <hite-button type="primary" permission="report:dataSource:add" @click="dataSourceAdd">新增</hite-button>
       </div>
       <section class="main-content">
@@ -28,8 +28,8 @@
                     <hite-select v-model="form.dsType" enum="report_ds_type" placeholder="请选择"></hite-select>
                   </hite-form-item>
                 </hite-col>
-                <JDBC v-if="form.dsType === 'JDBC'" ref="JDBC" :dsForm="dsForm"></JDBC>
-                <PERFORMANCE v-else-if="form.dsType === 'PERFORMANCE'" ref="PERFORMANCE" :dsForm="dsForm"></PERFORMANCE>
+                <JDBC v-if="form.dsType === 'JDBC'" ref="JDBC" :dsForm="dsForm" @dsChange="dsChange"></JDBC>
+                <PERFORMANCE v-else-if="form.dsType === 'PERFORMANCE'" ref="PERFORMANCE" :dsForm="dsForm" @dsChange="dsChange"></PERFORMANCE>
               </main> 
             </hite-collapse-item>
           </hite-collapse>

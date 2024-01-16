@@ -35,7 +35,6 @@
 <script>
    import widgetService from '@/api/home/widget/widgetService.js';
    import resourcePicker from "@/app/components/resource/picker/index.vue";
-   import metricsService from '@/api/monitor/metricsService.js';
    import errNotice from "@/app/home/components/err-notice/index.vue"
    import { pageSizes } from '@/app/home/common/index.js'
 
@@ -85,7 +84,7 @@
         })
       },
       repaitTable() {
-        return widgetService.queryWidgetByName('concerned_indicators', {
+        return widgetService.queryWidgetByName.call(this, 'concerned_indicators', {
           resourceClass: this.settingData.resourceClass,
           resourceId: this.settingData.resourceId,
           config: this.settingData,

@@ -13,7 +13,11 @@ export default {
     mode:{
       type: String,
       default: "free"
-    }
+    },
+    disableItems: {
+      type: Object,
+      default: () => ({}),
+    },
   },
   components: {
     metaResource,
@@ -26,7 +30,42 @@ export default {
       }else{
         return {jsonData: radarLight};
       }
-    }
+    },
+    rules() {
+      const rules = {};
+
+      if (this.params.method !== "refresh") {
+        rules.ipRanges = [{ type: "array", required: true, message: "不能为空", trigger: "change" }];
+      }
+
+      // method 切换时，清空 ipRanges 校验
+      this.$nextTick(() => {
+        this?.$refs?.form?.clearValidate("ipRanges");
+      });
+
+      return rules;
+    },
+    disabled() {
+      return this.mode == 'static';
+    },
+    metaDisabled() {
+      const { meta } = this.disableItems;
+      const ifBool = typeof meta === "boolean";
+      
+      return ifBool ? meta : this.disabled;
+    },
+    metaClassesDisabled() {
+      const { metaClasses } = this.disableItems;
+      const ifBool = typeof metaClasses === "boolean";
+      
+      return ifBool ? metaClasses : this.disabled;
+    },
+    excludeMetaClassesDisabled() {
+      const { excludeMetaClasses } = this.disableItems;
+      const ifBool = typeof excludeMetaClasses === "boolean";
+      
+      return ifBool ? excludeMetaClasses : this.disabled;
+    },
   },
   created() {
   },
@@ -37,9 +76,6 @@ export default {
     return {
       params: params,
       meta: "custom",
-      rules:{
-        ipRanges: [{ required: true, message: "不能为空", trigger: "blur" }]
-      },
       visible: true,
     };
   },

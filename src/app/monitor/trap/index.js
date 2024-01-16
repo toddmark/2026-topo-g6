@@ -1,5 +1,6 @@
 import trapSettingService from '@/api/monitor/trapSettingService.js';
 import filterUtils from "@/utils/filterUtils";
+import { getArray } from "@/utils/index";
 
 export default {
   name: 'trap',
@@ -79,13 +80,12 @@ export default {
             for(let i = 0; i < data.length; i++) {
               const item = data[i]
               if(item.name == 'Resource') {
-                this.treeData = item.child
-                this.sortTreeData(this.treeData)
+                this.treeData = this.sortTreeData(item.child);
               } else if(item.name == '-1') {
                 otherItem = item
               }
             }
-            if(otherItem != null) {
+            if(otherItem != null && otherItem.count > 0) {
               this.treeData.push({
                 name: "-1",
                 label: "其它",
@@ -99,14 +99,20 @@ export default {
       })
     },
     sortTreeData(data) {
+      data = getArray(data);
+      
       data.sort(function(a, b) {
         return a.sortIndex - b.sortIndex
       });
-      if(data && data.length > 0) {
-        for (let item of data) {
-          this.sortTreeData(item.child)
+
+      return data.reduce((list, item) => {
+        if (item.count > 0) {
+          item.child = this.sortTreeData(item.child);
+          list.push(item);
         }
-      }
+
+        return list;
+      }, []);
     },
     queryTrapList(config) {
       if(!config) {
@@ -167,6 +173,18 @@ export default {
         trapSettingService.deleteTrap(this.multipleSelection).then(res => {
           if(res.status === 200) {
             this.$deleteInfo(res.data);
+
+            const selectionLength = selection.length;
+            const pageLength = this.page.length;
+            const ifDeleteAllInCurrentPage = selectionLength === pageLength;
+            const ifNotFirstPage = this.tableConfig.pageNum > 1;
+            const totalPage = Math.ceil(this.tableConfig.total / this.tableConfig.pageSize);
+            const ifLastPage = this.tableConfig.pageNum === totalPage;
+
+            if (ifDeleteAllInCurrentPage && ifLastPage && ifNotFirstPage) {
+              this.tableConfig.pageNum--;
+            }
+
             this.$refs.table.reloadData();
           } else {
             // this.$message({
@@ -203,10 +221,6 @@ export default {
           this.addMetaClass(item.name, arr)
         }
       }
-    },
-    filterNode(value, data) {
-      if (!value) return true;
-      return data.label.indexOf(value) !== -1;
     },
     refreshData() {
       this.refreshTree()

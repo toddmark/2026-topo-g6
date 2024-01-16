@@ -105,6 +105,9 @@ aside {
 .dialog-form {
   padding: 20px 24px 10px;
 }
+.dialog-tabs {
+  padding: 5px 16px 10px 16px;
+}
 
 .btns-wrapper {
   margin-bottom: 8px;
@@ -245,6 +248,25 @@ aside {
   border-radius: 4px;
 }
 
+.search-wrapper {
+  margin-bottom: 11px;
+}
+
+.search-input {
+  >.el-input__inner {
+    padding: 0 30px 0 12px;
+  }
+  >.el-input__suffix {
+    // padding: 0 8px;
+    right: 0;
+  }
+  .search-suffix {
+    cursor: pointer;
+    height: 100%;
+    padding: 0 8px;
+  }
+}
+
 .static-table-container {
   .static-table-wrapper {
     background: transparent;
@@ -373,7 +395,7 @@ aside {
     .cellClassName {
       border-color: var(--header-row-class-name-border-color);
       padding: 0;
-      height: 36px;
+      height: 37px;
       line-height: 36px;
       .cell {
         padding-left: 12px;
@@ -465,12 +487,6 @@ aside {
     }
     .input-with-select {
       width: 400px;
-    }
-    .search-wrapper {
-      cursor: pointer;
-      height: 100%;
-      padding: 0 8px;
-      margin-right: -8px;
     }
     .el-radio-group {
       .el-radio-button {
@@ -643,5 +659,66 @@ aside {
         height: 30px;
       }
     }
+  }
+}
+
+div.tox-tinymce {
+  border-radius: 4px;
+}
+
+//* level-radio
+.common-level-radios {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  & > .el-radio {
+    margin-right: 4px;
+    &:last-child {
+      margin-right: 0;
+    }
+    .el-radio__label {
+      padding-left: 8px;
+    }
+  }
+
+  .urgency,
+  .senior,
+  .lurgency,
+  .general,
+  .hint {
+    display: inline-block;
+    padding: 0 11px;
+    height: 24px;
+    line-height: 24px;
+    border-radius: 4px 4px 4px 4px;
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  .urgency {
+    background: #f84040;
+    color: #ffffff;
+  }
+
+  .senior {
+    background: #ac2de9;
+    color: #ffffff;
+  }
+
+  .lurgency {
+    background: #f88240;
+    color: #ffffff;
+  }
+
+  .general {
+    background: #f2eb40;
+    color: #90793d;
+  }
+
+  .hint {
+    background: #44b2ff;
+    color: #ffffff;
   }
 }

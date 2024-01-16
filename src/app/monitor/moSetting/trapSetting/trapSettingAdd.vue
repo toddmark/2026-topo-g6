@@ -133,7 +133,7 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-form-item label="恢复条件" prop="restoreConfig">
+                <hite-form-item label="参数设置" prop="restoreConfig" v-if="form.restoreCustom">
                   <hite-filter-panel v-model="form.restoreConfig" :columns="[]" :headerTitles="['参数', 'OID', '比较符', '阈值', '关联条件']" columnType="input"></hite-filter-panel>
                 </hite-form-item>
               </main>

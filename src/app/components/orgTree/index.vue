@@ -1,11 +1,10 @@
 <template>
    <div class="tree-container">
       <div class="search-wrapper">
-        <hite-input
-          placeholder="关键词搜索"
-          v-model="filterText"
-          style="flex: 1; height: 32px;"
-        >
+        <hite-input placeholder="关键词搜索" v-model="filterText" class="search-input">
+          <div class="search-suffix" slot="suffix">
+            <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
+          </div>
         </hite-input>
       </div>
       <div class="tree-wrapper">
@@ -17,7 +16,7 @@
           :expand-on-click-node="false"
           node-key="id"
           default-expand-all
-          :filter-node-method="filterNode"
+          :filter-node-method="(value, data, node) => this.$filterNode(value, data, node, defaultProps.label)"
           @node-click="nodeClick"
           ref="tree">
         </hite-tree>
@@ -91,10 +90,6 @@
           return this.getFirstLeafId(data.children[0])
         }
       },
-      filterNode(value, data) {
-        if (!value) return true;
-        return data.name.indexOf(value) !== -1;
-      },
       remove(data) {
         this.$refs.tree.remove(data)
       },
@@ -115,16 +110,6 @@
     // padding: 20px 16px;
     display: flex;
     flex-direction: column;
-    .search-wrapper {
-      display: flex;
-      align-items: center;
-      margin-bottom: 11px;
-      .el-icon {
-        font-size: 16px;
-        padding: 5px;
-        margin-left: 5px;
-      }
-    }
     .tree-wrapper {
       flex: 1;
       overflow: auto;

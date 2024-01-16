@@ -1,5 +1,6 @@
 import kbKnowledgeService from "@/api/kb/kbKnowledge/kbKnowledgeService.js";
 import { getObject } from "@/utils/index";
+import { debounce } from "lodash";
 
 export default {
   name: 'knowledgeAdd',
@@ -9,6 +10,18 @@ export default {
       originalContent: "",
       tags: "",
     };
+  },
+  watch: {
+    "label": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
   },
   created() {
     this.routeName = this.$route.name;

@@ -24,7 +24,11 @@ export default {
     }
   },
   created() {
-    this.get();
+    this.get().then(() => {
+      this.$nextTick(() => {
+        this.$watchPropsChange(['plan', 'meta'] )
+      })
+    });
   },
   data() {
     return {
@@ -45,10 +49,29 @@ export default {
   },
   methods: {
     goBack() {
-      this.$toPage("discoveryPlan", true);
+      if(this.unsave) {
+        this.$confirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.$toPage({
+            name: 'discoveryPlan'
+          }, true)
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      } else {
+        this.$toPage({
+          name: 'discoveryPlan'
+        }, true)
+      }
     },
     get() {
-      planService.get(this.id).then(res => {
+      return planService.get(this.id).then(res => {
         if (res.status == 200) {
           this.plan = res.data;
           if (this.plan.metaClasses == null || this.plan.metaClasses.length == 0) {
@@ -69,6 +92,9 @@ export default {
             if (res.status == 200) {
               this.$success("保存成功");
               this.plan = res.data;
+              this.$nextTick(() => {
+                this.unsave = false
+              })
             } else {
               this.$error("保存失败", res);
             }

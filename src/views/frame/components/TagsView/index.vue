@@ -35,13 +35,7 @@
       >
         <hite-tooltip effect="dark" :content="getTabText(tag)" placement="top">
           <span class="tab-title" @click="changeTopNav(tag)">
-            <span class="tab-item-title">{{ tag.title }}</span>
-            <template v-if="tag.subTitle">
-              <span class="tab-item-title tab-item-divide" key="divide">-</span>
-              <span class="tab-item-title tab-item-subTitle" key="subTitle">{{
-                tag.subTitle
-              }}</span>
-            </template>
+            <span class="tab-item-title">{{ getTabText(tag) }}</span>
           </span>
         </hite-tooltip>
         <div class="tab-item-btns">
@@ -173,9 +167,11 @@ export default {
           ).offsetWidth;
           const dragWrapper = document.querySelector(".drag-wrapper");
           const wrapperWidth = dragWrapper.offsetWidth;
-          if (containerWidth < wrapperWidth) {
+          const ifScroll = containerWidth < wrapperWidth;
+          if (ifScroll) {
             for (let i = 0; i < this.visitedViews.length; i++) {
-              if (this.visitedViews[i].name === val.name) {
+              const ifExistInVisitedViews = this.visitedViews[i].path === val.path;
+              if (ifExistInVisitedViews) {
                 const posEle = document.querySelector(".tab-item-index" + i);
                 let transform = dragWrapper.style.transform;
                 transform = transform.substring(11, transform.length - 3);
@@ -518,7 +514,7 @@ export default {
       title && titleList.push(title);
       subTitle && titleList.push(subTitle);
 
-      return titleList.join("-");
+      return titleList.join("");
     },
   },
 };
@@ -594,6 +590,9 @@ export default {
         color: var(--basic-font-color);
         height: 100%;
         line-height: 34px;
+        max-width: 100px;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       .tab-item-subTitle {
         max-width: 56px;

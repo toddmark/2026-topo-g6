@@ -3,7 +3,7 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button type="primary" @click="save">保存</hite-button>
+        <hite-button type="primary" @click="save" :disabled="!unsave">保存</hite-button>
         <hite-button type="primary" permission="report:rule:add" @click="reportRuleAdd">新增</hite-button>
       </div>
       <section class="main-content">
@@ -203,14 +203,6 @@
         padding-left: 2px;
         padding-right: 2px;
       }
-    }
-  }
-  .dialog-wrapper {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    .dialog-table {
-      padding: 16px 0 0;
     }
   }
   

@@ -2,6 +2,7 @@ import programService from "@/api/monitor/programService";
 import metricsService from '@/api/monitor/metricsService.js';
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 import enumSelect from '@/app/components/enum/select';
+import { debounce } from "lodash";
 
 export default {
   name: 'metricsDetail',
@@ -92,17 +93,37 @@ export default {
       columnOptions: []
     }
   },
+  watch: {
+    "form.label": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        const metaLabel = this.__getMetaLabel(this.$route.params.selectClass)
+        this.$updateVisitedView({
+          path,
+          subTitle: metaLabel + val,
+        });
+      }, 300),
+      immediate: true,
+    },
+  },
   created() {
     this.queryResourceClass = this.$route.params.selectClass
     this.form.id = this.$route.params.id
     this.getById()
   },
-
   methods: {
     getById() {
       metricsService.getMetrics(this.form.id).then(res => {
         if(res.status == 200) {
           this.form = res.data
+          if(this.form.resourceClass != this.queryResourceClass) {
+            this.form.flag = '1'
+            if(this.form.items && this.form.items.length > 0) {
+              this.form.items.forEach(item => {
+                item.flag = '1'
+              })
+            }     
+          }
           programService.getProgramByResourceClassAndName(this.queryResourceClass, this.form.name).then(res => {
             this.programData = res.data
           })
@@ -120,10 +141,8 @@ export default {
     goEdit() {
       this.$toPage({
         name: 'metricsEdit',
-        query: {
-          selectClass: this.queryResourceClass
-        },
         params: {
+          selectClass: this.queryResourceClass,
           id: this.form.id
         }
       }, true)

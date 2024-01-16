@@ -4,6 +4,7 @@ import BarChart from './chartItems/barChart.vue'
 import LineChart from './chartItems/lineChart.vue'
 import PieChart from './chartItems/pieChart.vue'
 import domtoimage from 'dom-to-image';
+import { debounce } from "lodash";
 
 export default {
   name: 'reportItemsDetail',
@@ -16,11 +17,8 @@ export default {
     return {
       id: null,
       type: null,
-      immediate: null,
+      reportName: "",
       dialogDownloadVisible: false,
-      colNum: 30,
-      rowHeight: 30,
-      colWidth: 0,
       scaleRatio: 1,
       layout: [],
       page: null,
@@ -35,6 +33,18 @@ export default {
         tableHeight: undefined,
       },
     }
+  },
+  watch: {
+    "reportName": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
   },
   created() {
   },
@@ -72,6 +82,7 @@ export default {
       reportItemsService.queryReportItemsById(this.id).then(res => {
         if(res.status == 200){
           this.reportType = !res.data.reportType? []: res.data.reportType.split(',')
+          this.reportName = res.data.reportName
         }else{
           // this.$message.error(res.message);
           this.$errorTip(res.message)

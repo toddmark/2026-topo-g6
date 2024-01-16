@@ -45,6 +45,10 @@ body.dark {
   --select-el-tag_color: #ffffff;
   --select-el-tag_bg: #414654;
 
+  //* dropdown
+  --el-dropdown-menu__item-hover-bg: rgba(20,123,244,0.4);
+  --el-dropdown-menu__item-hover-color: #FFFFFF;
+
   //* tree
   --el-tree-node__content-active-color: #39ADFF;
   --el-tree-node__content-hover-color: #fff;
@@ -188,6 +192,10 @@ body.dark {
   //* loading
   --el-loading-mask-bg: #323640;
   --el-loading-mask-opacity: 0.8;
+
+  //* color-picker
+  --font-color-outer-wrapper-bg: #1C1E24;
+  --font-color-outer-wrapper-border: #343A45;
 
   //* 仪表盘
   --dashboard-bg: #1E2128;

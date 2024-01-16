@@ -78,7 +78,7 @@
         this.pageDataGroup(this.orderColName, this.orderRank)
       },
       repaitTable() {
-        return widgetService.queryWidgetByName('vlan', {
+        return widgetService.queryWidgetByName.call(this, 'vlan', {
           resourceId: this.settingData.resourceId,
           config: this.settingData,
         }).then(res => {

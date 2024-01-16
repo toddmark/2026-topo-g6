@@ -3,13 +3,15 @@
     <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
         <div class="search-wrapper">
-          <hite-input placeholder="关键词搜索" v-model="filterText" style="flex: 1; height: 32px;">
-            <svg-icon icon-class="search" slot="suffix" class-name="icon-search" />
+          <hite-input placeholder="关键词搜索" v-model="filterText" class="search-input">
+            <div class="search-suffix" slot="suffix">
+              <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
+            </div>
           </hite-input>
         </div>
         <div class="tree-wrapper">
           <hite-tree class="filter-tree" :data="treeData" :props="defaultProps" :highlight-current="true"
-            :expand-on-click-node="false" node-key="name" default-expand-all :filter-node-method="filterNode"
+            :expand-on-click-node="false" node-key="name" default-expand-all :filter-node-method="(value, data, node) => this.$filterNode(value, data, node, defaultProps.label)"
             @current-change="nodeClick" ref="tree">
           </hite-tree>
         </div>
@@ -32,6 +34,7 @@
 import syslogSettingService from "@/api/monitor/syslogSettingService.js";
 import filterUtils from "@/utils/filterUtils";
 import { syslogLevel, syslogType } from "../moSetting/sampling/constant";
+import { getArray } from "@/utils/index";
 
 export default {
   name: "trap",
@@ -60,6 +63,7 @@ export default {
         columns: [
           {
             name: "_resourceLabel",
+            search: false,
             label: "资源名称",
             width: 100,
             type: "router",
@@ -84,13 +88,6 @@ export default {
             widthFixed: true,
           },
           {
-            name: "type",
-            label: "类型",
-            width: 100,
-            type: "enum",
-            options: syslogType.map((item, index) => ({ value: index, label: item })),
-          },
-          {
             name: "level",
             label: "等级",
             width: 100,
@@ -98,8 +95,15 @@ export default {
             options: syslogLevel.map((item, index) => ({ value: index, label: item })),
           },
           {
+            name: "type",
+            label: "类型",
+            width: 100,
+            type: "enum",
+            options: syslogType.map((item, index) => ({ value: index, label: item })),
+          },
+          {
             name: "content",
-            label: "内容",
+            label: "日志内容",
             width: 200,
           },
         ],
@@ -154,13 +158,12 @@ export default {
             for(let i = 0; i < data.length; i++) {
               const item = data[i]
               if(item.name == 'Resource') {
-                this.treeData = item.child
-                this.sortTreeData(this.treeData)
+                this.treeData = this.sortTreeData(item.child);
               } else if(item.name == '-1') {
                 otherItem = item
               }
             }
-            if(otherItem != null) {
+            if(otherItem != null && otherItem.count > 0) {
               this.treeData.push({
                 name: "-1",
                 label: "其它",
@@ -174,14 +177,20 @@ export default {
       })
     },
     sortTreeData(data) {
+      data = getArray(data);
+      
       data.sort(function(a, b) {
         return a.sortIndex - b.sortIndex
       });
-      if(data && data.length > 0) {
-        for (let item of data) {
-          this.sortTreeData(item.child)
+
+      return data.reduce((list, item) => {
+        if (item.count > 0) {
+          item.child = this.sortTreeData(item.child);
+          list.push(item);
         }
-      }
+
+        return list;
+      }, []);
     },
     queryList(config) {
       if(!config) {
@@ -261,6 +270,18 @@ export default {
           .then((res) => {
             if (res.status === 200) {
               this.$deleteInfo(res.data);
+              
+              const selectionLength = selection.length;
+              const pageLength = this.page.length;
+              const ifDeleteAllInCurrentPage = selectionLength === pageLength;
+              const ifNotFirstPage = this.tableConfig.pageNum > 1;
+              const totalPage = Math.ceil(this.tableConfig.total / this.tableConfig.pageSize);
+              const ifLastPage = this.tableConfig.pageNum === totalPage;
+
+              if (ifDeleteAllInCurrentPage && ifLastPage && ifNotFirstPage) {
+                this.tableConfig.pageNum--;
+              }
+
               this.$refs.table.reloadData();
             } else {
               // this.$message({
@@ -299,10 +320,6 @@ export default {
         }
       }
     },
-    filterNode(value, data) {
-      if (!value) return true;
-      return data.label.indexOf(value) !== -1;
-    },
     refreshData() {
       this.refreshTree()
       this.$refs.table.reloadData();
@@ -314,16 +331,6 @@ export default {
 <style lang="scss">
 ::v-deep {
   .leftsideBody {
-    .search-wrapper {
-      display: flex;
-      align-items: center;
-      margin-bottom: 11px;
-      .el-icon {
-        font-size: 16px;
-        padding: 5px;
-        margin-left: 5px;
-      }
-    }
     .tree-wrapper {
       flex: 1;
       overflow: auto;

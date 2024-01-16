@@ -28,7 +28,6 @@ export default {
         ],
       },
       dsForm: null,
-      initialData: null
     }
   },
   watch: {
@@ -45,11 +44,15 @@ export default {
   },
   created() {
     this.id = this.$route.params.id
-    this.getData()
+    this.getData().then(() => {
+      this.$nextTick(() => {
+        this.$watchPropsChange(['form'] )
+      })
+    })
   },
   methods: {
     getData() {
-      dataSourceService.queryDataSourceById(this.id).then(res => {
+      return dataSourceService.queryDataSourceById(this.id).then(res => {
         if(res.status == 200) {
           const data = res.data? res.data: {}
           this.form = {
@@ -76,10 +79,6 @@ export default {
               description: data.description, 
             }
           }
-          this.$nextTick(() => {
-            const tempForm = Object.assign({}, this.form, this.dsForm)
-            this.initialData = JSON.stringify(tempForm)
-          })
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
@@ -93,8 +92,7 @@ export default {
       } else if(this.form.dsType === 'PERFORMANCE') {
         dsForm = this.$refs.PERFORMANCE.getForm()
       }
-      const tempForm = Object.assign({}, this.form, dsForm)
-      if(JSON.stringify(tempForm) !== this.initialData) {
+      if(this.unsave) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
@@ -143,7 +141,11 @@ export default {
                   message: '保存成功',
                   type: 'success'
                 });
-                this.getData()
+                this.getData().then(() => {
+                  this.$nextTick(() => {
+                    this.unsave = false
+                  })
+                })
               } else {
                 // this.$message.error(res.message);
                 this.$errorTip(res.message)
@@ -157,6 +159,9 @@ export default {
         this.$refs.form.validate()
         return false;
       }
+    },
+    dsChange() {
+      this.unsave = true
     }
   },
 };

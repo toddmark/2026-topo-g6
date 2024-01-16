@@ -61,7 +61,6 @@ export default {
         sort: { column: 'updatedTime', order: 'desc' },
       },
       page: [],
-      initialData: null
     }
   },
   watch: {
@@ -78,7 +77,11 @@ export default {
   },
   created() {
     this.id = this.$route.params.id
-    this.getData()
+    this.getData().then(() => {
+      this.$nextTick(() => {
+        this.$watchPropsChange(['form'] )
+      })
+    })
   },
   methods: {
     loadPage(config) {
@@ -110,12 +113,9 @@ export default {
       else return "red-column";
     },
     getData() {
-      personService.getPersonById(this.id).then(res => {
+      return personService.getPersonById(this.id).then(res => {
         if(res.status === 200) {
           this.form = res.data? res.data: {}
-          this.$nextTick(() => {
-            this.initialData = JSON.stringify(this.form)
-          })
           if(this.form.accountId == null) {
             this.accountItems = null
           } else {
@@ -131,7 +131,7 @@ export default {
       })
     },
     goback() {
-      if(JSON.stringify(this.form) !== this.initialData) {
+      if(this.unsave) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
@@ -185,7 +185,11 @@ export default {
                 type: 'success'
               });
               // this.$toPage({name: 'person'}, true)
-              this.getData()
+              this.getData().then(() => {
+                this.$nextTick(() => {
+                  this.unsave = false
+                })
+              });
             } else {
               // this.$message.error(res.message);
               this.$errorTip(res.message)

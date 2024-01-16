@@ -79,11 +79,10 @@ export default {
         },
         sort: {},
       },
-      initialData: null
     }
   },
   watch: {
-    "form.name": {
+    "form.label": {
       handler: debounce(function (val) {
         const { path } = this.$route;
         this.$updateVisitedView({
@@ -96,20 +95,21 @@ export default {
   },
   created() {
     this.name = this.$route.params.name
-    this.getData()
+    this.getData().then(() => {
+      this.$nextTick(() => {
+        this.$watchPropsChange(['form'] )
+      })
+    })
   },
 
   methods: {
     getData() {
-      dictionaryService.getDictionaryInfo(this.name).then(res => {
+      return dictionaryService.getDictionaryInfo(this.name).then(res => {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
           if (!this.form.options) {
             this.form.options = []
           }
-          this.$nextTick(() => {
-            this.initialData = JSON.stringify(this.form)
-          })
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
@@ -117,7 +117,7 @@ export default {
       })
     },
     goback() {
-      if(JSON.stringify(this.form) !== this.initialData) {
+      if(this.unsave) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
@@ -213,7 +213,11 @@ export default {
                 type: 'success'
               });
               // this.$toPage({ name: 'dictionary' }, true)
-              this.getData()
+              this.getData().then(() => {
+                this.$nextTick(() => {
+                  this.unsave = false
+                })
+              });
             } else
               // this.$message.error(res.message)
               this.$errorTip(res.message)

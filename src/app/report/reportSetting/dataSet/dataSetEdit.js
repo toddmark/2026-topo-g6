@@ -61,8 +61,7 @@ export default {
         sort: { column: 'updatedTime',order: 'desc'},
       },
       page: [],
-      selectedDataSource: null,
-      initialData: null
+      selectedDataSource: null
     }
   },
   watch: {
@@ -79,24 +78,33 @@ export default {
   },
   created() {
     this.id = this.$route.params.id
-    this.getData()
+    this.getData().then(() => {
+      this.$nextTick(() => {
+        this.$watchPropsChange(['form'] )
+      })
+    })
   },
   methods: {
     getData() {
-      dataSetService.queryDataSetById(this.id).then(res => {
-        if(res.status == 200){
-          this.form = res.data? res.data: {}
-          this.$nextTick(() => {
-            this.initialData = JSON.stringify(this.form)
-          })
-          dataSourceService.queryDataSourceById(this.form.reportDataSourceId).then(res => {
-            this.selectedDataSource = res.data
-            this.reportDataSourceName = res.data.name
-          })
-        }else{
-          // this.$message.error(res.message);
-          this.$errorTip(res.message)
-        }
+      return new Promise((resolve, reject) => {
+        dataSetService.queryDataSetById(this.id).then(res => {
+          if(res.status == 200){
+            this.form = res.data? res.data: {}
+            if(this.form.reportDataSourceId != null) {
+              dataSourceService.queryDataSourceById(this.form.reportDataSourceId).then(res => {
+                this.selectedDataSource = res.data
+                this.reportDataSourceName = res.data.name
+                resolve()
+              })
+            } else {
+              resolve()
+            }
+          }else{
+            reject()
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
+          }
+        })
       })
     },
     getDataSourceList(config) {
@@ -114,7 +122,7 @@ export default {
       })
     },
     goback() {
-      if(JSON.stringify(this.form) !== this.initialData) {
+      if(this.unsave) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
@@ -208,7 +216,11 @@ export default {
                 type: 'success'
               });
               // this.$toPage({name: 'dataSet'}, true)
-              this.getData()
+              this.getData().then(() => {
+                this.$nextTick(() => {
+                  this.unsave = false
+                })
+              })
             }else{
               // this.$message.error(res.message);
               this.$errorTip(res.message)

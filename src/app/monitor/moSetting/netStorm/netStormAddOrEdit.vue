@@ -4,7 +4,11 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button v-show="!ifDetailMode" type="primary" @click="save"
+        <hite-button
+          v-show="!ifDetailMode"
+          type="primary"
+          @click="save"
+          :disabled="!unsave && ifEditMode"
           >保存</hite-button
         >
         <hite-button type="primary" @click="testEvent">测试</hite-button>
@@ -33,7 +37,10 @@
                   </el-col>
                   <el-col :span="12">
                     <hite-form-item label="规则状态">
-                      <el-switch :disabled="ifDetailMode" v-model="form.enable" />
+                      <el-switch
+                        :disabled="ifDetailMode"
+                        v-model="form.enable"
+                      />
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
@@ -53,11 +60,16 @@
                         controls-position="right"
                         v-model="form.collectorInPkt"
                         :readonly="ifDetailMode"
+                        :min="1"
+                        :max="99999999"
                       ></el-input-number>
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
-                    <hite-form-item label="进广播包(pps)">
+                    <hite-form-item
+                      label="进广播包(pps)"
+                      class="el-form-item-with-ckb"
+                    >
                       <el-checkbox
                         :disabled="ifDetailMode"
                         v-model="form.inPktEnable"
@@ -67,11 +79,16 @@
                         controls-position="right"
                         :disabled="ifDetailMode"
                         v-model="form.inPkt"
+                        :min="1"
+                        :max="99999999"
                       ></el-input-number>
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
-                    <hite-form-item label="出广播包(pps)">
+                    <hite-form-item
+                      label="出广播包(pps)"
+                      class="el-form-item-with-ckb"
+                    >
                       <el-checkbox
                         :disabled="ifDetailMode"
                         v-model="form.outPktEnable"
@@ -81,11 +98,16 @@
                         controls-position="right"
                         :disabled="ifDetailMode"
                         v-model="form.outPkt"
+                        :min="1"
+                        :max="99999999"
                       ></el-input-number>
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
-                    <hite-form-item label="进丢包数(pps)">
+                    <hite-form-item
+                      label="进丢包数(pps)"
+                      class="el-form-item-with-ckb"
+                    >
                       <el-checkbox
                         :disabled="ifDetailMode"
                         v-model="form.inDiscardEnable"
@@ -95,11 +117,16 @@
                         controls-position="right"
                         :disabled="ifDetailMode"
                         v-model="form.inDiscard"
+                        :min="1"
+                        :max="99999999"
                       ></el-input-number>
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
-                    <hite-form-item label="出丢包数(pps)">
+                    <hite-form-item
+                      label="出丢包数(pps)"
+                      class="el-form-item-with-ckb"
+                    >
                       <el-checkbox
                         :disabled="ifDetailMode"
                         v-model="form.outDiscardEnable"
@@ -109,11 +136,16 @@
                         controls-position="right"
                         :disabled="ifDetailMode"
                         v-model="form.outDiscard"
+                        :min="1"
+                        :max="99999999"
                       ></el-input-number>
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
-                    <hite-form-item label="设备CPU使用率(%)">
+                    <hite-form-item
+                      label="设备CPU使用率(%)"
+                      class="el-form-item-with-ckb"
+                    >
                       <el-checkbox
                         :disabled="ifDetailMode"
                         v-model="form.cpuEnable"
@@ -123,6 +155,7 @@
                         controls-position="right"
                         :disabled="ifDetailMode"
                         v-model="form.cpu"
+                        :max="100"
                       ></el-input-number>
                     </hite-form-item>
                   </el-col>
@@ -174,6 +207,12 @@
                       <span class="detect-info">设备: {{ this.device }}</span>
                       <span class="detect-info">端口: {{ this.port }}</span>
                     </hite-form-item>
+                    <el-button
+                      @click="customPointDialog = true"
+                      class="custom-point"
+                      type="primary"
+                      >自定义监测点</el-button
+                    >
                   </el-col>
                   <el-col :span="24">
                     <hite-form-item label="">
@@ -209,7 +248,9 @@
                             <template slot="header" slot-scope="scope">
                               <hite-switch
                                 v-model="switchAll"
-                                :active-color="$$theme === 'light' ? '#1890FF' : '#147BF4'"
+                                :active-color="
+                                  $$theme === 'light' ? '#1890FF' : '#147BF4'
+                                "
                                 inactive-color="#ff4949"
                                 active-text="启用"
                                 inactive-text="停用"
@@ -219,17 +260,14 @@
                             <template slot-scope="scope">
                               <hite-switch
                                 v-model="scope.row.enable"
-                                :active-color="$$theme === 'light' ? '#1890FF' : '#147BF4'"
+                                :active-color="
+                                  $$theme === 'light' ? '#1890FF' : '#147BF4'
+                                "
                                 inactive-color="#ff4949"
                                 active-text="启用"
                                 inactive-text="停用"
                                 @change="
-                                  (val) =>
-                                    changewitchSingle(
-                                      val,
-                                      scope.row.linkId,
-                                      scope.row.type
-                                    )
+                                  (val) => changewitchSingle(val, scope.row)
                                 "
                               />
                             </template>
@@ -373,6 +411,33 @@
         </div>
       </hite-dialog>
 
+      <!-- 监测点弹窗 -->
+      <hite-dialog
+        title="添加自定义监测点"
+        :visible.sync="customPointDialog"
+        width="60%"
+      >
+        <div class="custom-point-content">
+          <resource-picker
+            class="switch-picker"
+            :meta="`switch`"
+            v-model="resourceId"
+            @change="resourceChange"
+          ></resource-picker>
+
+          <hite-static-table
+            ref="portsTable"
+            :value="portsTable"
+            :config="portsTableConfig"
+          >
+          </hite-static-table>
+        </div>
+        <div slot="footer" class="dialog-footer">
+          <hite-button @click="customPointDialog = false">取消</hite-button>
+          <hite-button @click="confirmCustomPoint">确定</hite-button>
+        </div>
+      </hite-dialog>
+
       <hite-beeper
         type="websocket"
         :topics="`storm_test_result`"
@@ -383,15 +448,19 @@
 </template>
 
 <script>
+import resourcePicker from "@/app/components/resource/picker/index.vue";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import stormService from "@/api/monitor/netStormSetting.js";
 import { debounce } from "lodash";
 import jsonData from "@/app/monitor/topology/g6Assets/loading.json";
+import resourceService from "@/api/cmdb/resourceService";
+import server from "@/api/server";
 
 export default {
   name: "HportalNetStomAddOrEdit",
   components: {
     samplingSelect,
+    resourcePicker,
   },
   created() {},
   data() {
@@ -404,14 +473,14 @@ export default {
         label: "",
         interval: 5,
         collectorId: null,
-        collectorInPkt: "",
-        inPkt: "",
+        collectorInPkt: "1000",
+        inPkt: "1000",
         inPktEnable: true,
-        outPkt: "",
+        outPkt: "1000",
         outPktEnable: true,
-        inDiscard: "",
+        inDiscard: "1000",
         inDiscardEnable: true,
-        outDiscard: "",
+        outDiscard: "1000",
         outDiscardEnable: true,
         cpu: "",
         cpuEnable: true,
@@ -449,6 +518,43 @@ export default {
       rules: {
         label: [{ required: true, message: "不能为空", trigger: "blur" }],
       },
+      customPointDialog: false,
+      resourceId: null,
+      resourceName: "",
+      portsTable: [],
+      portsTableConfig: {
+        selectMode: "multi",
+        columns: [
+          {
+            name: "name",
+            label: "端口名称",
+            width: 40,
+            type: "text",
+            sortable: false,
+          },
+          {
+            name: "index",
+            label: "端口索引",
+            width: 40,
+            type: "index",
+            sortable: false,
+          },
+          {
+            name: "type",
+            label: "端口类型",
+            width: 40,
+            type: "text",
+            sortable: false,
+          },
+          {
+            name: "vlan",
+            label: "Vlan",
+            width: 40,
+            type: "text",
+            sortable: false,
+          },
+        ],
+      },
     };
   },
 
@@ -477,7 +583,9 @@ export default {
       } = this.form;
       return (
         this.device * (cpuEnable + connectedEnable) +
-        this.port * (inPktEnable + outPktEnable + inDiscardEnable + outDiscardEnable) + 1
+        this.port *
+          (inPktEnable + outPktEnable + inDiscardEnable + outDiscardEnable) +
+        1
       );
     },
     totalPoints() {
@@ -500,6 +608,9 @@ export default {
   watch: {
     "form.label": {
       handler: debounce(function (val) {
+        if (!this.form.id) {
+          return;
+        }
         const { path } = this.$route;
         this.$updateVisitedView({
           path,
@@ -511,51 +622,98 @@ export default {
   },
 
   mounted() {
-    stormService.getNodeInfo().then((res) => {
-      const nodeData = res.data;
-      if (nodeData) {
-        const id = this.$route.params.id;
-        if (id) {
-          stormService.getInfo(id).then((res) => {
-            if (res.data) {
-              this.form = res.data;
-              this.reRenderLinkTalbe(nodeData);
-            }
-          });
-        } else {
-          this.reRenderLinkTalbe(nodeData);
-        }
-      }
+    this.getDetail().then(() => {
+      this.$nextTick(() => {
+        this.ifEditMode && this.$watchPropsChange(["form", "linksTable"]);
+      });
     });
   },
 
   methods: {
-    reRenderLinkTalbe(nodeData) {
-      this.recombineLinksTable(nodeData);
+    getDetail() {
+      return new Promise((resolve, reject) => {
+        stormService.getNodeInfo().then((res) => {
+          const nodeData = res.data;
+          if (nodeData) {
+            const id = this.$route.params.id;
+            if (id) {
+              stormService.getInfo(id).then((res) => {
+                if (res.status === 200) {
+                  this.form = res.data;
+                  this.reRenderLinkTalbe(
+                    nodeData,
+                    res.data.stormNodeConfigList
+                  );
+                  resolve();
+                } else {
+                  reject();
+                  this.$errorTip(res.message);
+                }
+              });
+            } else {
+              reject();
+              this.reRenderLinkTalbe(nodeData);
+            }
+          }
+        });
+      });
+    },
+
+    reRenderLinkTalbe(nodeData, serverConfigList) {
+      this.recombineLinksTable(nodeData, serverConfigList);
 
       const links = this.form.stormNodeConfigList.reduce((acc, curr) => {
         acc[curr.resourceId] = curr;
         return acc;
       }, {});
+
       this.linksTable.map((item) => {
+        // console.log("🚀 ~ this.linksTable.map ~ item:", item);
         const linkIds = Object.keys(links);
-        if (linkIds.includes(item.linkId.toString())) {
-          if (item.type === "from") {
-            item.enable = links[item.linkId].fromEnable;
-          } else {
-            item.enable = links[item.linkId].toEnable;
+        if (item.linkId) {
+          if (linkIds.includes(item.linkId.toString())) {
+            if (item.type === "from") {
+              item.enable = links[item.linkId].fromEnable;
+            } else {
+              item.enable = links[item.linkId].toEnable;
+            }
           }
+        } else {
+          // 处理自定义端口，无 linkId 的情况
         }
         return item;
       });
     },
+
     goback() {
-      this.$toPage(
-        {
-          name: "stormSetting",
-        },
-        true
-      );
+      if (this.unsave) {
+        this.$confirm("有数据未保存，要返回吗?", "提示", {
+          confirmButtonText: "继续",
+          cancelButtonText: "取消",
+          type: "warning",
+        })
+          .then(() => {
+            this.$toPage(
+              {
+                name: "stormSetting",
+              },
+              true
+            );
+          })
+          .catch(() => {
+            this.$message({
+              type: "info",
+              message: "已取消操作",
+            });
+          });
+      } else {
+        this.$toPage(
+          {
+            name: "stormSetting",
+          },
+          true
+        );
+      }
     },
     save() {
       const saveCallBack = (res) => {
@@ -564,16 +722,23 @@ export default {
             message: "保存成功",
             type: "success",
           });
+          this.getDetail().then(() => {
+            this.$nextTick(() => {
+              this.unsave = false;
+            });
+          });
           if (res.data) {
-            // this.$toPage(
-            //   {
-            //     name: "stormSetting",
-            //     params: {
-            //       id: res.data,
-            //     },
-            //   },
-            //   true
-            // );
+            if (!this.form.id) {
+              this.$toPage(
+                {
+                  name: "stormSettingEdit",
+                  params: {
+                    id: res.data.id,
+                  },
+                },
+                true
+              );
+            }
           }
         } else {
           // this.$message.error(res.message);
@@ -586,8 +751,10 @@ export default {
         .filter((item) => item.fromEnable || item.toEnable)
         .map((item) => ({
           ...item,
-          resourceId: item.linkId,
+          resourceId: item.linkId || item.resourceId,
         }));
+
+      // return;
       if (this.form.id) {
         stormService.edit(this.form).then((res) => {
           saveCallBack(res);
@@ -626,7 +793,7 @@ export default {
       });
     },
 
-    recombineLinksTable(data) {
+    recombineLinksTable(data, serverConfigList) {
       const result = [];
       data.forEach((item, index) => {
         const {
@@ -642,6 +809,8 @@ export default {
           toPortVlan,
           fromResourceId,
           toResourceId,
+          fromPortIndex,
+          toPortIndex,
         } = item;
         let tempFromObj = {
           linkId,
@@ -651,6 +820,7 @@ export default {
           port: fromPortName,
           vlan: fromPortVlan,
           type: "from",
+          index: fromPortIndex,
         };
         let tempToObj = {
           linkId,
@@ -660,35 +830,49 @@ export default {
           port: toPortName,
           vlan: toPortVlan,
           type: "to",
+          index: toPortIndex,
         };
-        let isExist = false;
-        let existItem = null;
-        this.form.stormNodeConfigList.forEach((nodeItem) => {
-          isExist = nodeItem.linkId === item.linkId;
-          if (isExist) {
-            existItem = nodeItem;
-          }
-        });
-        if (isExist) {
-          if (fromResourceId) {
-            tempFromObj.enable = existItem.fromEnable;
-            result.push(tempFromObj);
-          }
-          if (toResourceId) {
-            tempToObj.enable = existItem.toEnable;
-            result.push(tempToObj);
-          }
-        } else {
-          if (fromResourceId) {
-            tempFromObj.enable = false;
-            result.push(tempFromObj);
-          }
-          if (toResourceId) {
-            tempToObj.enable = false;
-            result.push(tempToObj);
-          }
+        if (fromResourceId) {
+          tempFromObj.enable = false;
+          result.push(tempFromObj);
+        }
+        if (toResourceId) {
+          tempToObj.enable = false;
+          result.push(tempToObj);
         }
       });
+
+      const currentListResource = result.map(
+        (item) => `${item.resourceId}-${item.index}`
+      );
+
+      if (serverConfigList?.length > 0) {
+        serverConfigList.forEach((item) => {
+          if (item.portIndex) {
+            const tempObj = {
+              linkId: item.resourceInstance.id,
+              linkLabel: "",
+              resource: item.resourceInstance.label,
+              resourceId: item.resourceInstance.id,
+              port: item.portInstance.name,
+              vlan: item.portInstance.vlan,
+              type: "from",
+              index: item.portInstance.index,
+              enable: true,
+            };
+            const existIndex = `${tempObj.resourceId}-${tempObj.index}`;
+            if (currentListResource.includes(existIndex)) {
+              const findResultOne = result.filter(
+                (item) => `${item.resourceId}-${item.index}` === existIndex
+              );
+              findResultOne[0].enable = true;
+            } else {
+              result.push(tempObj);
+            }
+          }
+        });
+      }
+
       this.linksTable = result;
     },
 
@@ -698,6 +882,7 @@ export default {
         if (!tempObj[item.linkId]) {
           tempObj[item.linkId] = {
             linkId: item.linkId,
+            index: null || item.index,
             fromEnable: false,
             toEnable: false,
           };
@@ -723,22 +908,25 @@ export default {
       this.recombineStormNodeConfigList(val);
     },
 
-    changewitchSingle(val, id, type) {
-      // console.log("🚀 ~ changewitchSingle ~ val, id, type:", val, id, type);
+    changewitchSingle(val, row) {
+      const { resourceId, type, index } = row;
       let isExist = false;
       let nowItem = null;
       this.form.stormNodeConfigList.forEach((item) => {
-        isExist = item.linkId === id;
+        isExist =
+          `${item.resourceId}-${item.portIndex}` === `${resourceId}-${index}`;
         if (isExist) {
           nowItem = item;
         }
       });
+
       if (nowItem) {
         nowItem[`${type}Enable`] = val;
       } else {
-        nowItem = { linkId: id };
+        nowItem = { resourceId };
         nowItem.fromEnable = type === "from" ? val : false;
         nowItem.toEnable = type === "to" ? val : false;
+        nowItem.portIndex = null || index;
         this.form.stormNodeConfigList.push(nowItem);
       }
     },
@@ -749,6 +937,12 @@ export default {
       //   colspan: 1,
       // };
       if (columnIndex === 0) {
+        if (!row.linkId) {
+          return {
+            rowspan: 1,
+            colspan: 1,
+          };
+        }
         if (rowIndex % 2 === 0) {
           return {
             rowspan: 2,
@@ -757,7 +951,7 @@ export default {
         } else {
           return {
             rowspan: 0,
-            colspan: 0,
+            colspan: 1,
           };
         }
       }
@@ -769,6 +963,47 @@ export default {
       if (val.storm_test_result.length > 0) {
         this.testResultForm = JSON.parse(val.storm_test_result[0]);
       }
+    },
+
+    resourceChange(id, val) {
+      console.log("🚀 ~ resourceChange ~ val:", val);
+      this.resourceId = val.id;
+      this.resourceName = val.label;
+      resourceService.getResourceById(id, "ports").then((res) => {
+        const existPorts = this.linksTable.map(
+          (item) => `${item.resourceId}-${item.index}`
+        );
+        this.portsTable = [];
+        const resPorts = res.data.ports;
+        for (let i = 0; i < resPorts.length; i++) {
+          const checkID = `${this.resourceId}-${resPorts[i].index}`;
+          if (!existPorts.includes(checkID)) {
+            this.portsTable.push(resPorts[i]);
+          } else {
+            // console.info('已去除', checkID);
+          }
+        }
+      });
+    },
+
+    confirmCustomPoint() {
+      this.customPointDialog = false;
+      const needConcat = [];
+      const selection = this.$refs.portsTable.getSelection();
+      selection.forEach((item) => {
+        needConcat.push({
+          enable: false,
+          index: item.index,
+          linkId: this.resourceId,
+          linkLabel: "",
+          port: item.name,
+          resource: this.resourceName,
+          resourceId: this.resourceId,
+          type: "from",
+          vlan: item.vlan,
+        });
+      });
+      this.linksTable = this.linksTable.concat(needConcat);
     },
   },
 };
@@ -809,17 +1044,55 @@ export default {
   padding: 20px;
 }
 .storm-table-top {
-  ::v-deep .el-form-item__content {
-    border: 1px solid var(--header-row-class-name-border-color);
-    border-bottom: none;
-    position: relative;
-    top: 5px;
-    padding-left: 15px;
-    padding-top: 2px;
+  ::v-deep {
+    .el-form-item__content {
+      border: 1px solid var(--header-row-class-name-border-color);
+      border-bottom: none;
+      position: relative;
+      top: 5px;
+      padding-left: 15px;
+      padding-top: 2px;
+      height: 36px;
+      line-height: 32px;
+    }
+    .el-form-item__label {
+      position: relative;
+      top: 5px;
+      height: 36px;
+      line-height: 36px;
+    }
   }
 }
 .total-text {
   position: relative;
   top: 4px;
+}
+
+::v-deep {
+  .el-form-item-with-ckb {
+    .el-form-item__content {
+      display: flex;
+      .el-checkbox {
+        margin-right: 4px;
+        display: flex;
+        align-items: center;
+      }
+      .el-input-number {
+        width: 100% !important;
+      }
+    }
+  }
+}
+.custom-point {
+  position: absolute;
+  right: 50px;
+  top: 10px;
+}
+.switch-picker {
+  margin-bottom: 10px;
+  width: 200px;
+}
+.custom-point-content {
+  padding: 10px;
 }
 </style>

@@ -2,6 +2,7 @@ import resourceService from '@/api/cmdb/resourceService.js';
 import formService from '@/api/form/formService.js';
 import formDataService from "@/api/form/formDataService.js";
 import discoveryDialog from "@/app/discovery/quick/dialog.vue";
+import { getArray } from "@/utils/index";
 
 export default {
   props: {
@@ -50,8 +51,9 @@ export default {
       },
       discovery: {
         visible: false,
-        plan: {}
-      }
+        plan: {},
+        disableItems: {},
+      },
     }
   },
   methods: {
@@ -106,6 +108,19 @@ export default {
         this.discovery.plan.meta = "custom";
         this.discovery.plan.metaClasses = [data.name];
       }
+
+      const children = getArray(data.children);
+
+      if (children.length) {
+        this.discovery.disableItems = {};
+      } else {
+        this.discovery.disableItems = {
+          meta: true,
+          metaClasses: true,
+          excludeMetaClasses: true,
+        };
+      }
+
       this.discovery.mode = "free";
       this.discovery.visible = true;
     },
@@ -241,10 +256,6 @@ export default {
         // this.$message.error("删除失败:" + err);
         this.$errorTip("删除失败:" + err);
       })
-    },
-    filterNode(value, data) {
-      if (!value) return true;
-      return data.label.indexOf(value) !== -1;
     },
   },
   watch: {

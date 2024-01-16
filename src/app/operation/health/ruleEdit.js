@@ -1,11 +1,10 @@
-import RuleBase from './ruleBase.vue'
+import HealthRuleBase from './ruleBase.vue'
 import healthRuleService from '@/api/operation/healthRuleService.js';
-import './mock.js';
 
 export default {
-  name: 'reportRuleEdit',
+  name: 'healthRuleEdit',
   components: {
-    'rule-base': RuleBase
+    'rule-base': HealthRuleBase
   },
   data() {
     return {
@@ -18,12 +17,16 @@ export default {
     }
   },
   mounted() {
-    this.getData(this.$route.params.id)
+    this.getData(this.$route.params.id).then(() => {
+      this.$nextTick(() => {
+        this.$watchPropsChange(['rule'] )
+      })
+    })
   },
   computed: {},
   methods: {
     getData(id) {
-      healthRuleService.getRule(id).then(res => {
+      return healthRuleService.getRule(id).then(res => {
         if (res.status === 200) {
           this.rule = res.data;
         } else {
@@ -32,10 +35,25 @@ export default {
       })
     },
     goBack() {
-      this.$refs.base.checkChangedAndGo();
+      if(this.unsave) {
+        this.$confirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.$refs.base.checkChangedAndGo();
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      } else {
+        this.$refs.base.checkChangedAndGo();
+      }  
     },
     saveRule() {
-      this.$refs.base.validate((valid) => {
+      this.$refs.base.validate((valid,unPassFields) => {
         if (valid) {
           healthRuleService.editRule(this.rule).then(res => {
             if (res.status === 200) {
@@ -43,20 +61,28 @@ export default {
                 message: '保存成功',
                 type: 'success'
               });
-              this.getData(this.rule.id);
+              this.getData(this.rule.id).then(() => {
+                this.$nextTick(() => {
+                  this.unsave = false
+                })
+              });
             } else {
               this.$errorTip(res.message)
             }
           })
         } else {
-          return false;
+          if(unPassFields==='resource'){
+            this.$errorTip("资源名称与管理IP不能同时为空")
+          }else {
+            return false;
+          }
         }
       });
     },
     addRule() {
       this.$toPage({
         name: 'healthRuleAdd'
-      }, true)
+      })
     }
   }
 };

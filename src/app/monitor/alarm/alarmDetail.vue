@@ -30,6 +30,7 @@
                     <hite-form-item label="告警名称" prop="alarmLabel">
                       <hite-input
                         v-model="form.alarmLabel"
+                        type="textarea" :rows="1"
                         readonly="readonly"
                       ></hite-input>
                     </hite-form-item>
@@ -280,16 +281,20 @@
                   <svg-icon
                     :icon-class="$$theme == 'dark'? 'fishbone-add-kb-dark': 'fishbone-add-kb-light'"
                     class="fishbone-add-kb"
+                    title="新增知识"
                     style="width: 40px; height: 40px;"
+                    @click="openAddKbDialog"
                   />
                   <svg-icon
                     :icon-class="$$theme == 'dark'? 'fishbone-kb-search-dark': 'fishbone-kb-search-light'"
                     class="fishbone-kb-search"
+                    title="知识查询"
                     style="width: 52px; height: 52px;"
+                    @click="openSearchKbDialog"
                   />
                   
                   <a
-                    @click="$toPage({name: 'alarmHistoryPage', params: { resourceId: form.resourceId, detectorId: form.detectorId, }})"
+                    @click="$toPage({name: 'alarmHistoryPage', params: { resourceId: form.resourceId, detectorId: form.detectorId }, query: { alarmType: form.alarmType }})"
                     style="color:#39ADFF"
                     class="to-more-page"
                     v-if="showMore"
@@ -532,6 +537,60 @@
         >
       </div>
     </hite-dialog>
+    <hite-dialog class="common-dialog alarm-detail-kb-dialog" :visible.sync="addKbData.addkbFormVisible" title="新增知识" width="65%" top="9vh" :show-close="true" :before-close="closeAddKbDialog">
+      <div class="dialog-wrapper" v-loading="addKbData.addKbFormLoading">
+        <hite-form ref="addkbForm" label-width="75px" :model="addKbData.addkbForm" :rules="addKbData.addkbFormRules" style="padding: 5px 8px 5px 10px;">
+          <hite-collapse>
+            <hite-collapse-item title="基本配置" name="1">
+              <el-row class="first-row">
+                <el-col :span="12">
+                  <hite-form-item label="知识名称" prop="label">
+                    <hite-input v-model="addKbData.addkbForm.label" maxlength="50" placeholder="请输入"></hite-input>
+                  </hite-form-item>
+                </el-col>
+                <el-col :span="12">
+                  <hite-form-item label="标记" prop="flag">
+                    <hite-select v-model="addKbData.addkbForm.flag" enum="system_flag" disabled></hite-select>
+                  </hite-form-item>
+                </el-col>
+                <el-col :span="12">
+                  <hite-form-item label="分类" prop="categoryId">
+                    <hite-select v-model="addKbData.addkbForm.categoryId" :options="addKbData.categoryOptions" placeholder="请选择" />
+                  </hite-form-item>
+                </el-col>
+                <el-col :span="12">
+                  <hite-form-item label="标签" prop="tags">
+                    <hite-select v-model="addKbData.addkbForm.tags" :options="addKbData.tagOptions" vDomKey="tags" multiple filterable
+                      allow-create default-first-option></hite-select>
+                  </hite-form-item>
+                </el-col>
+              </el-row>
+              <el-row>
+                <el-col :span="24">
+                  <hite-form-item label="描述" prop="description">
+                    <hite-input type="textarea" :rows="2" v-model="addKbData.addkbForm.description" maxlength="500"
+                      placeholder="请输入"></hite-input>
+                  </hite-form-item>
+                </el-col>
+              </el-row>
+            </hite-collapse-item>
+            <hite-collapse-item title="知识配置" name="2" v-loading="addKbData.tinymceLoading" element-loading-text="加载中">
+              <el-row class="first-row">
+                <el-col :span="24">
+                  <hite-form-item label="内容" prop="originalContent">
+                    <tinymce v-if="addKbData.addkbFormVisible" :height="533" v-model="addKbData.addkbForm.originalContent" @load-finish="tinymceLoadFinish" />
+                  </hite-form-item>
+                </el-col>
+              </el-row>
+            </hite-collapse-item>
+          </hite-collapse>
+        </hite-form>
+      </div>
+      <span slot="footer" class="dialog-footer" v-loading="addKbData.addKbFormLoading" element-loading-text=" " element-loading-spinner=" ">
+        <el-button @click="closeAddKbDialog">取消</el-button>
+        <el-button type="primary" :loading="addKbData.btnLoading" @click="confirmAddKbDialog">确定</el-button>
+      </span>
+    </hite-dialog>
     <hite-beeper
       v-if="isBeeper && this.form.alarmStatus === 'ALARM'"
       type="timer"
@@ -681,6 +740,9 @@
                   left: 108px;
                   font-size: 14px;
                   font-weight: 400;
+                  z-index: 99;
+                  line-height: 26px;
+                  padding: 0 4px;
                 }
               }
             }
@@ -690,7 +752,7 @@
                 transform: rotate(0);
               }
               to {
-                transform: rotate(360deg);
+                transform: rotate(-360deg);
               }
               
             }
@@ -759,7 +821,7 @@
         color: var(--basic-font-color);
         line-height: 22px;
         margin-bottom: 4px;
-        > span:first-child {
+        > span:not(:last-child) {
           margin-right: 24px;
         }
       }
@@ -854,6 +916,16 @@
         display: inline-block;
       }
     }
+  }
+}
+</style>
+<style lang="scss">
+.alarm-detail-kb-dialog {
+  .el-row {
+    padding-left: 38px;
+  }
+  .el-collapse-item__content {
+    padding: 16px 0;
   }
 }
 </style>

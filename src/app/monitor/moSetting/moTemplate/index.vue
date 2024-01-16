@@ -33,7 +33,7 @@
               @click="setToDefault">设为缺省</hite-button> -->
             <hite-button key="7" type="primary" v-show="mode !== 'edit' && form.id != null && !form.isDefault && form.flag === '1'"
               @click="delMoTemplate">删除</hite-button>
-            <resource-count key="8" v-if="form.id != null" :template="form" :templates="templateOptions" style="padding-left: 8px;"></resource-count>
+            <resource-count :key="form.id" v-if="form.id != null" :template="form" :templates="templateOptions" style="padding-left: 8px;"></resource-count>
           </div>
         </div>
         <section class="right-flexible-wrapper">
@@ -63,7 +63,7 @@
                     </hite-col>
                     <hite-col :span="12">
                       <hite-form-item label="缺省" prop="isDefault">
-                        <hite-checkbox v-model="form.isDefault" :disabled="mode == 'review'"></hite-checkbox>
+                        <hite-checkbox v-model="form.isDefault" :disabled="mode == 'review' || oriIsDefault"></hite-checkbox>
                       </hite-form-item>
                     </hite-col>
                   </hite-row>
@@ -335,17 +335,6 @@
 
 <style lang="scss" scoped>
 .moTemplate-container {
-  .search-wrapper {
-    display: flex;
-    align-items: center;
-    margin-bottom: 11px;
-
-    .el-icon {
-      font-size: 16px;
-      padding: 5px;
-      margin-left: 5px;
-    }
-  }
 
   .left-flexible-wrapper {
     .filter-tree {

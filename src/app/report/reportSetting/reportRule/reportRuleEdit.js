@@ -108,7 +108,6 @@ export default {
       },
       page: [],
       selectedTemplate: null,
-      initialData: null,
       cycleTypeOptions: [{
           label: '日',
           value: 'day'
@@ -204,7 +203,11 @@ export default {
   },
   created() {
     this.id = this.$route.params.id
-    this.getData()
+    this.getData().then(() => {
+      this.$nextTick(() => {
+        this.$watchPropsChange(['form'] )
+      })
+    })
   },
   computed: {
     outerExportType: { // 解决el-checkout-group v-model值不能点引用的问题
@@ -251,20 +254,27 @@ export default {
       this.form.cron = val
     },
     getData() {
-      reportRuleService.queryReportRuleById(this.id).then(res => {
-        if(res.status == 200) {
-          this.form = res.data? res.data: {}
-          this.$nextTick(() => {
-            this.initialData = JSON.stringify(this.form)
-          })
-          reportTemplateService.queryReportTemplateById(this.form.reportTemplateId).then(res => {
-            this.selectedTemplate = res.data
-            this.reportTemplateName = this.selectedTemplate.name
-          })
-        } else {
-          // this.$message.error(res.message);
-          this.$errorTip(res.message)
-        }
+      return new Promise((resolve, reject) => {
+        reportRuleService.queryReportRuleById(this.id).then(res => {
+          if(res.status == 200) {
+            this.form = res.data? res.data: {}
+            reportTemplateService.queryReportTemplateById(this.form.reportTemplateId).then(res => {
+              if (res.status === 200) {
+                this.selectedTemplate = res.data
+                this.reportTemplateName = this.selectedTemplate.name
+                resolve()
+              } else {
+                reject()
+                // this.$message.error(res.message);
+                this.$errorTip(res.message)
+              }
+            })
+          } else {
+            reject()
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
+          }
+        })
       })
     },
     getReportTemplateList(config) {
@@ -279,7 +289,7 @@ export default {
       })
     },
     goback() {
-      if(JSON.stringify(this.form) !== this.initialData) {
+      if(this.unsave) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
@@ -315,7 +325,11 @@ export default {
                   message: '保存成功',
                   type: 'success'
                 });
-                this.getData()
+                this.getData().then(() => {
+                  this.$nextTick(() => {
+                    this.unsave = false
+                  })
+                });
               } else {
                 // this.$message.error(res.message);
                 this.$errorTip(res.message)

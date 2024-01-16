@@ -3,7 +3,7 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button type="primary" @click="save">保存</hite-button>
+        <hite-button type="primary" @click="save" :disabled="!unsave">保存</hite-button>
         <hite-button type="primary" permission="report:dataSet:add" @click="dataSetAdd">新增</hite-button>
         <hite-button type="primary" permission="report:dataSet:test" @click="testDataSet">测试</hite-button>
       </div>
@@ -43,7 +43,7 @@
                 </hite-row>
                 <hite-row>
                   <hite-form-item label="SQL" prop="script">
-                    <hite-input v-model="form.script" type="textarea" placeholder="请输入"></hite-input>
+                    <hite-input v-model="form.script" type="textarea" placeholder="请输入" :maxlength="null"></hite-input>
                   </hite-form-item>
                 </hite-row>
                 <hite-row>

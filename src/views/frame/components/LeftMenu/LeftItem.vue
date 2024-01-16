@@ -18,31 +18,32 @@
   </div>
   <div style="display: contents;" v-else>
     <menu-item :icon="item.icon" :item="item" :level="level" :activeName="activeName" v-if="(item.children == null || item.children.length == 0) && level === 2"/>
-    <el-popover
-      placement="right"
-      width="200"
-      v-else-if="level === 2"
-      popper-class="menu-popper"
-      :visible-arrow="false"
-      :class="['secondPopper', item.children.findIndex(c => c.name === activeName) >= 0? 'activeSecondPopper': '']"
-      @show="showPopoverMenu"
-      trigger="hover">
-      <el-submenu :index="item.name">
-        <el-menu-item :index="child.name" v-for="(child, index) in item.children" :key="index" @click="toPage(child)">
-          <span class="menu-text text-title">{{ child.title }}</span>
-        </el-menu-item>
-      </el-submenu>
-      <span class="complex-icon" slot="reference">
-        <hite-img :code="item.icon" class="menu-text text-svg" 
-          style="transform: translateX(-200px);"
-          :style="item.name === activeName? 'filter: drop-shadow(#39ADFF 200px 0)': 'filter: drop-shadow(#262626 200px 0)'" 
-          v-if="theme == 'light'" />
-          <hite-img :code="item.icon" class="menu-text text-svg"
-          style="transform: translateX(-200px);"
-          :style="item.name === activeName? 'filter: drop-shadow(#FFFFFF 200px 0)': 'filter: drop-shadow(#B0B6C8 200px 0)'" 
-          v-else />
-      </span>
-    </el-popover>
+    <el-tooltip v-else-if="level === 2" class="item" :effect="$$theme" :content="item.title" placement="top-start" :enterable="false">
+      <el-popover
+        placement="right-start"
+        width="200"
+        popper-class="menu-popper"
+        :visible-arrow="false"
+        :class="['secondPopper', item.children.findIndex(c => c.name === activeName) >= 0? 'activeSecondPopper': '']"
+        @show="showPopoverMenu"
+        trigger="hover">
+        <el-submenu :index="item.name">
+          <el-menu-item :index="child.name" v-for="(child, index) in item.children" :key="index" @click="toPage(child)">
+            <span class="menu-text text-title">{{ child.title }}</span>
+          </el-menu-item>
+        </el-submenu>
+        <span class="complex-icon" slot="reference">
+          <hite-img :code="item.icon" class="menu-text text-svg" 
+            style="transform: translateX(-200px);"
+            :style="item.name === activeName? 'filter: drop-shadow(#39ADFF 200px 0)': 'filter: drop-shadow(#262626 200px 0)'" 
+            v-if="theme == 'light'" />
+            <hite-img :code="item.icon" class="menu-text text-svg"
+            style="transform: translateX(-200px);"
+            :style="item.name === activeName? 'filter: drop-shadow(#FFFFFF 200px 0)': 'filter: drop-shadow(#B0B6C8 200px 0)'" 
+            v-else />
+        </span>
+      </el-popover>
+    </el-tooltip>
   </div>
 </template>
 

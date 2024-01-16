@@ -171,7 +171,7 @@ export default {
     },
     editProp(row) {
       this.isPropEdit = true
-      this.propForm = row
+      this.propForm = JSON.parse(JSON.stringify(row))
       this.addPropertiesVisible = true
     },
     delProp({name}) {

@@ -3,12 +3,14 @@
     <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
         <div class="search-wrapper">
-          <hite-input placeholder="关键词搜索" v-model="filterText" style="flex: 1; margin-bottom: 8px; height: 32px">
-            <i slot="suffix" class="el-input__icon el-icon-search"></i>
+          <hite-input placeholder="关键词搜索" v-model="filterText" class="search-input" style="margin-bottom: 8px;">
+            <div class="search-suffix" slot="suffix">
+              <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
+            </div>
           </hite-input>
         </div>
         <div class="left-flexible-wrapper">
-          <hite-tree class="filter-tree" :data="metaTree" :props="treeProps" :highlight-current="true"  :filter-node-method="filterNode"
+          <hite-tree class="filter-tree" :data="metaTree" :props="treeProps" :highlight-current="true"  :filter-node-method="(value, data, node) => this.$filterNode(value, data, node, treeProps.label)"
             :expand-on-click-node="false" node-key="name" default-expand-all @current-change="metaChange" ref="tree">
           </hite-tree>
         </div>

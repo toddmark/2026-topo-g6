@@ -10,6 +10,10 @@ const state = {
   size: Cookies.get('size') || 'medium',
   showDialog: false,
   theme: window.localStorage.getItem('theme') || 'dark',
+  // 右上角搜索dialog
+  showHelpCenterDialog: false,
+  // 右上角搜索关键字
+  keywordInUserbar: "",
   dialog: 0,
   // 系统名称
   systemName: "",
@@ -74,6 +78,12 @@ const mutations = {
       document.querySelector("link[rel='shortcut icon']").href = `ops/api/v1/icon/download/${systemFavicon}`;
     }
   },
+  SET_SHOW_HELP_CENTER_DIALOG: (state, showHelpCenterDialog) => {
+    state.showHelpCenterDialog = showHelpCenterDialog;
+  },
+  SET_KEYWORD_IN_USERBAR: (state, keywordInUserbar) => {
+    state.keywordInUserbar = keywordInUserbar;
+  },
 }
 
 const actions = {
@@ -130,6 +140,18 @@ const actions = {
         reject(error)
       })
     })
+  },
+  openHelpCenterDialog({ commit }) {
+    commit('SET_SHOW_HELP_CENTER_DIALOG', true);
+  },
+  closeHelpCenterDialog({ commit }) {
+    commit('SET_SHOW_HELP_CENTER_DIALOG', false);
+  },
+  setKeywordInUserbar({ commit }, keywordInUserbar) {
+    commit('SET_KEYWORD_IN_USERBAR', keywordInUserbar);
+  },
+  clearKeywordInUserbar({ commit }) {
+    commit('SET_KEYWORD_IN_USERBAR', "");
   },
 }
 

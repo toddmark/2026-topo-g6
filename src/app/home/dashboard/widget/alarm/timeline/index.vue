@@ -319,7 +319,7 @@
         })
       },
       repaitChart() {
-        return widgetService.queryWidgetByName('alarm', {
+        return widgetService.queryWidgetByName.call(this, 'alarm', {
           resourceClass: this.settingData.resourceClass != null && this.settingData.resourceClass.length > 0? this.settingData.resourceClass.join(','): null,
           resourceId: this.settingData.resourceId != null && this.settingData.resourceId.length > 0? this.settingData.resourceId.join(','): null,
           alarmLevel: this.currLevel == -1? 0: this.currLevel,
@@ -350,6 +350,11 @@
               }
             })
             this.tempForm = this.form.alarmList && this.form.alarmList.length > 0? this.form.alarmList.slice(0, 99): []
+            if(this.tempForm && this.tempForm.length > 0) {
+              this.tempForm.forEach(item => {
+                this.$set(item, 'duration', this.__formatDuration(item.createdTime, item.recoverTime))
+              })
+            }
             this.showMore = this.tempForm.length > 99
             this.checkFirstToday()
           } else {
@@ -399,6 +404,7 @@
         this.dialogConfirmVisible = true
       },
       confirmAlarm() {
+        this.$emit('isBusy', true)
         this.$refs.confirmForm.validate(async (valid) => {
           if (valid) {
             if(this.confirmForm.fileCode) {
@@ -415,8 +421,10 @@
                 // this.$message.error(res.message);
                 this.$errorTip(res.message)
               } 
+              this.$emit('isBusy', false)
             })
           } else {
+            this.$emit('isBusy', false)
             return false
           }
         })
@@ -430,6 +438,7 @@
           cancelButtonText: '取消',
           type: 'warning'
         }).then(() => {
+          this.$emit('isBusy', true)
           alarmService.recoverAlarm(ids).then(res => {
             if(res.status === 200) {
               this.$message({
@@ -439,7 +448,8 @@
             } else {
               // this.$message.error(res.message);
               this.$errorTip(res.message)
-            } 
+            }
+            this.$emit('isBusy', false)
           })
         }).catch(() => {
           this.$message({
@@ -508,6 +518,7 @@
             });
             return
           }
+          this.$emit('isBusy', true)
           const formData = new FormData()
           formData.append('file', file)
           fileService.upload(formData, this.fileCategory).then(res => {
@@ -519,6 +530,7 @@
               // this.$message.error(res.message);
               this.$errorTip(res.message)
             }
+            this.$emit('isBusy', false)
           })
         }
       },

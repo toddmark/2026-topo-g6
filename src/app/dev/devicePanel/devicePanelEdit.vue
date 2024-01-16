@@ -3,7 +3,7 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button type="primary" @click="save">保存</hite-button>
+        <hite-button type="primary" :disabled="!unsave" @click="save">保存</hite-button>
         <hite-button type="primary" @click="goAdd">新增</hite-button>
       </div>
       <section class="main-content">
@@ -136,11 +136,10 @@
                 </div>
                 <div class="bar-item">
                   <span class="item-label">标注颜色</span>
-                  <div class="item-content">
+                  <div style="margin-left: 8px;">
                     <hite-color-picker
                       v-model="form.fontColor"
                       @change="activeChangeColor"
-                      class="color-picker"
                     />
                   </div>
                 </div>
@@ -160,10 +159,7 @@
                     </div>
                     <hite-svg-theme
                       slot="reference"
-                      :icon="{
-                        dark: '#icon-duiqifangshi2',
-                        light: '#icon-duiqifangshi1',
-                      }"
+                      :icon="'#icon-duiqifangshi1'"
                       style="width: 24px; height: 24px;"
                     />
                   </el-popover>
@@ -614,7 +610,7 @@
                 <span>
                   <el-dropdown placement="bottom-start">
                     <hite-img :code="hybridElectricLink" alt="" style="width: 32px; height: 32px; vertical-align: middle;" />
-                    <el-dropdown-menu slot="dropdown"  class="port-sel-dropdown-menu">
+                    <el-dropdown-menu slot="dropdown" class="port-sel-dropdown-menu" v-if="portSettingVisible">
                       <el-dropdown-item>
                         <div class="img-wrapper">
                           <span class="img-title">

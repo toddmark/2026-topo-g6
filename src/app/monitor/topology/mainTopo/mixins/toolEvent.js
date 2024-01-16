@@ -47,21 +47,25 @@ export default {
             this.unSaveChange = false;
           }
 
+          this.graph.changeData();
           Grid.hide();
           this.graph.getCombos().forEach(item => {
             item.update({});
           })
           this.renderBackgroundImg();
+          this.sortLayerOrder();
           break;
         case "edit":
           topoToolVue.isEdit = true;
           this.graph.setMode("editNode");
+
+          this.graph.changeData();
+          Grid.show();
           this.graph.getCombos().forEach(item => {
             item.update({});
           })
-
-          Grid.show();
           this.renderBackgroundImg();
+          this.sortLayerOrder();
           break;
         case "save":
           this.save();
@@ -226,6 +230,10 @@ export default {
           updateNodes.map(item => {
             this.graph.updateItem(item.node, item.model);
           });
+          this.$nextTick(() => {
+            // http://192.168.7.24:8585/browse/NMS2-1390?filter=10306
+            this.graph.changeData()
+          });
           break;
         case "labelColor":
           this.changeLabelColor(topoToolVue.toolConfig.labelColor);
@@ -270,7 +278,16 @@ export default {
           this.graph.changeData(renderData);
           break;
         case "edgeLabel":
-          this.config.linkLabelType = value;
+          this.graph.getEdges()?.forEach(item => {
+            const model = item.getModel();
+            item.update({
+              showLabel: this.config.linkLabelType.length > 0,
+              config: {
+                ...model.config,
+                linkLabelType: this.config.linkLabelType
+              }
+            })
+          });
           this.graph.changeData(renderData);
           break;
         case "search":
@@ -279,29 +296,59 @@ export default {
           }
 
           let items = this.graph.findAll('node', (node) => {
-            const model = node.get('model');
+            const textShapes = node.getContainer().getChildren().filter(item => {
+              if (item.get('name')) {
+                return item.get('name').includes('text-shape');
+              }
+              return false;
+            })
+            let result = false;
+
+            textShapes.forEach((text) => {
+              const target = text.attr("text");
+              if (target.toString().includes(topoToolVue.searchLabel)) {
+                result = true;
+              }
+            });
             // return node.get('model').label === topoToolVue.searchLabel && node.getModel().showLabel;
-            return model.label.includes(topoToolVue.searchLabel) && model.showLabel;
+            return result;
           });
 
-          if (!items) {
-            item = this.graph.find('edge', (edge) => {
-              return edge.get('model').label === topoToolVue.searchLabel;
-            })
-          }
+          const tempEdges = this.graph.findAll('edge', (edge) => {
+            const textShapes = edge.getContainer().getChildren().filter(item => item.get('name').includes('text-shape'))
+            let result = false;
 
-          if (!items) {
+            textShapes.forEach((text) => {
+              const target = text.attr("text");
+              if (target.toString().includes(topoToolVue.searchLabel)) {
+                result = true;
+              }
+            });
+            return result;
+          })
+
+          items = items.concat(tempEdges);
+
+          if (items.length === 0) {
             this.$message.error("没有找到");
             return;
           };
 
           this.graph.getNodes()?.map(item => {
             item.setState("selected", false);
+            item.update({});
+          });
+
+          this.graph.getEdges()?.map(item => {
+            item.setState("selected", false);
           });
 
           if (items.length >= 1) {
             items.forEach(item => {
               item.setState("selected", true);
+              // this.$nextTick(() => {
+              //   item.update({})
+              // })
             })
             this.lastSearchItem = items[0];
             executeAnimation(items[0], this.graph);

@@ -345,11 +345,6 @@ export default {
         }
       });
     },
-    // 过滤显示树节点
-    filterNode(value, data) {
-      if (!value) return true;
-      return data[this.defaultProps.label].indexOf(value) !== -1;
-    },
     // 检查是否未保存
     checkIfChange() {
       return new Promise((resolve, reject) => {

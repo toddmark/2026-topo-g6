@@ -8,13 +8,18 @@ const queryWidgetList = (params) => {
   })
 }
 
-const queryWidgetByName = (name, params) => {
+const queryWidgetByName = function(name, params) {
+  this.$emit && this.$emit('isBusy', true)
   return opsRequest({
     url: '/api/v1/index/widget/data/' + name,
     method: 'post',
     data: params
+  }).then((res) => {
+    this.$emit && this.$emit('isBusy', false)
+    return res
   })
 }
+
 const queryWidgetById = (id) => {
   return opsRequest({
     url: '/api/v1/index/widget/' + id,

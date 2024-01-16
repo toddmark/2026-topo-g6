@@ -82,7 +82,6 @@ export default {
           { required: true, validator: checkParamsCommunity, trigger: 'blur' }
         ],
       },
-      initialData: null,
       act: getDefaultConfig(),
       showResource: false,
     }
@@ -94,7 +93,11 @@ export default {
   },
   created() {
     this.name = this.$route.params.name
-    this.getData()
+    this.getData().then(() => {
+      this.$nextTick(() => {
+        this.$watchPropsChange(['form'] )
+      })
+    })
   },
   watch: {
     "form.resourceClass": {
@@ -126,12 +129,9 @@ export default {
   },
   methods: {
     getData() {
-      visitKeyService.getVisitKeyInfo(this.name).then(res => {
+      return visitKeyService.getVisitKeyInfo(this.name).then(res => {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
-          this.$nextTick(() => {
-            this.initialData = JSON.stringify(this.form)
-          })
           let sto = this.__getMetaClass(this.form.resourceClass)
           this.properties.splice(0, this.properties.length)
           for (var key in sto.properties) {
@@ -144,7 +144,7 @@ export default {
       })
     },
     goback() {
-      if(JSON.stringify(this.form) !== this.initialData) {
+      if(this.unsave) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
@@ -181,7 +181,11 @@ export default {
                 type: 'success'
               });
               // this.$toPage({ name: 'visitKey' }, true)
-              this.getData()
+              this.getData().then(() => {
+                this.$nextTick(() => {
+                  this.unsave = false
+                })
+              })
             } else
               // this.$message.error(res.message)
               this.$errorTip(res.message)

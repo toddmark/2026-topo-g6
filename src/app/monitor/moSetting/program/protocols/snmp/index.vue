@@ -21,7 +21,7 @@
                 <div class="version-wrapper">
                   <hite-select v-model="config.params.parameters.snmpVersion" :options="versionOpts" />
                   <div class="visitKey-btn" @click="dialogVisitKeyVisible = true;">
-                    <i class="iconfont">&#xe693;</i>
+                    <i class="iconfont" style="padding-left: 12px; padding-right: 12px;">&#xe693;</i>
                   </div>
                 </div>
               </hite-form-item>
@@ -132,7 +132,7 @@
         </hite-form>
       </div>
       <span slot="footer" class="dialog-footer">
-        <el-button @click="closeTool">关闭</el-button>
+        <el-button @click="closeTool">取消</el-button>
         <el-button type="primary" :loading="started" @click="executeTool">执行</el-button>
       </span>
     </hite-dialog>
@@ -353,8 +353,8 @@ export default {
     align-items: center;
 
     .visitKey-btn {
-      width: 32px;
-      height: 32px;
+      // width: 32px;
+      // height: 32px;
       border: 1px solid var(--basic-border-color);
       text-align: center;
       margin-left: 2px;

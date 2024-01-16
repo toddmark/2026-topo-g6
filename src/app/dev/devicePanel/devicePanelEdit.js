@@ -113,8 +113,7 @@ export default {
       alignType: "",
       category: 'panel.background',
       theme: 'dark',
-      mountNodeId: randomName(12),
-      initialData: null
+      mountNodeId: randomName(12)
     }
   },
   created() {
@@ -143,7 +142,7 @@ export default {
     //   },
     //   deep: true
     // }
-    "form.name": {
+    "form.label": {
       handler: debounce(function (val) {
         const { path } = this.$route;
         this.$updateVisitedView({
@@ -174,7 +173,9 @@ export default {
     init() {
       this.getData().then(() => {
         this.$nextTick(() => {
-          this.initG6()
+          this.initG6().then(() => {
+            this.$watchPropsChange(['form'])
+          })
         })
       })
     },
@@ -193,9 +194,6 @@ export default {
             portType: dm.type,
             
           }))
-          this.$nextTick(() => {
-            this.initialData = JSON.stringify(this.form)
-          })
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
@@ -203,109 +201,120 @@ export default {
       })
     },
     initG6() {
-      const grid = new G6.Grid();
-      if (this.graph) {
-        this.graph.destroy();
-      }
-      const _this = this
-      const menu = new G6.Menu({
-        className: 'port-context-menu',
-        offsetX: 6,
-        offsetY: 6,
-        itemTypes: ['node'],
-        getContent(e) {
-          return `<ul class="port-context-menu-ul">
-            <li data-op-type="rotate">旋转</li>
-            <li data-op-type="del">删除</li>
-          </ul>`
-        },
-        handleMenuClick(target, item) {
-          const opType = target.dataset['opType']
-          if(opType != null && opType == 'del') {
-            const model = item.getModel()
-            const index = _this.graphData.nodes.findIndex(node => node.id === model.id)
-            if(index >= 0) {
-              _this.graphData.nodes.splice(index, 1)
-            }
-            _this.repaitG6WidthData()
-          } else if(opType != null && opType == 'rotate') {
-            const model = item.getModel()
-            const node = _this.graphData.nodes.find(node => node.id === model.id)
-            if(node) {
-              node.direction++
-              if(node.direction >= 5) {
-                node.direction = 1
-              }
-              item.update(node)
-            }
-          }
-        },
-      });
-      this.graph = new G6.Graph({
-        container: this.mountNodeId, // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
-        width: this.panelWidth - 5,
-        height: this.panelHeight - 5,
-        linkCenter: true,
-        modes: {
-          default: [
-            "drag-node",
-            {
-              type: "click-select",
-              multiple: true,
-              trigger: "ctrl",
-            },
-          ],
-        },
-        nodeStateStyles: {
-          // hover: {
-          //   fill: "rgba(0,179,254,0.6)",
-          //   lineWidth: 1,
-          //   radius: 3,
-          //   stroke: "#00B5FF",
-          // },
-          selected: {
-            fill: "rgba(0,179,254,0.6)",
-            lineWidth: 1,
-            radius: 3,
-            stroke: "#00B5FF",
+      return new Promise((resolve, reject) => {
+        const grid = new G6.Grid();
+        if (this.graph) {
+          this.graph.destroy();
+        }
+        const _this = this
+        const menu = new G6.Menu({
+          className: 'port-context-menu',
+          offsetX: 6,
+          offsetY: 6,
+          itemTypes: ['node'],
+          getContent(e) {
+            return `<ul class="port-context-menu-ul">
+              <li data-op-type="rotate">旋转</li>
+              <li data-op-type="del">删除</li>
+            </ul>`
           },
-        },
-        plugins: [grid, menu],
-      });
-      // const data = {
-      //   nodes: [...this.graphData.nodes]
-      // }
-      this.graph.data(this.graphData)
-      this.graph.render()
-      // this.graph.get('canvas').set('localRefresh', false);
-      // const node = this.graph.findById('-1');
-      // node.lock();
-      // this.graph.on('node:dblclick', (evt) => {
-      //   const { item } = evt;
-      //   const model = item.getModel()
-      //   const node = this.graphData.nodes.find(node => node.id === model.id)
-      //   if(node) {
-      //     node.direction++
-      //     if(node.direction >= 5) {
-      //       node.direction = 1
-      //     }
-      //     item.update(node)
-      //   }
-      // })
-      this.initPortEvent();
+          handleMenuClick(target, item) {
+            const opType = target.dataset['opType']
+            if(opType != null && opType == 'del') {
+              const model = item.getModel()
+              const index = _this.graphData.nodes.findIndex(node => node.id === model.id)
+              if(index >= 0) {
+                _this.graphData.nodes.splice(index, 1)
+              }
+              _this.repaitG6WidthData()
+            } else if(opType != null && opType == 'rotate') {
+              const model = item.getModel()
+              const node = _this.graphData.nodes.find(node => node.id === model.id)
+              if(node) {
+                node.direction++
+                if(node.direction >= 5) {
+                  node.direction = 1
+                }
+                item.update(node)
+              }
+            }
+          },
+        });
+        this.graph = new G6.Graph({
+          container: this.mountNodeId, // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
+          width: this.panelWidth - 5,
+          height: this.panelHeight - 5,
+          linkCenter: true,
+          modes: {
+            default: [
+              "drag-node",
+              {
+                type: "click-select",
+                multiple: true,
+                trigger: "ctrl",
+              },
+            ],
+          },
+          nodeStateStyles: {
+            // hover: {
+            //   fill: "rgba(0,179,254,0.6)",
+            //   lineWidth: 1,
+            //   radius: 3,
+            //   stroke: "#00B5FF",
+            // },
+            selected: {
+              fill: "rgba(0,179,254,0.6)",
+              lineWidth: 1,
+              radius: 3,
+              stroke: "#00B5FF",
+            },
+          },
+          plugins: [grid, menu],
+        });
+        // const data = {
+        //   nodes: [...this.graphData.nodes]
+        // }
+        this.graph.data(this.graphData)
+        this.graph.on('afterrender', () => {
+          resolve()
+        })
+        this.graph.render()
+        // this.graph.get('canvas').set('localRefresh', false);
+        // const node = this.graph.findById('-1');
+        // node.lock();
+        // this.graph.on('node:dblclick', (evt) => {
+        //   const { item } = evt;
+        //   const model = item.getModel()
+        //   const node = this.graphData.nodes.find(node => node.id === model.id)
+        //   if(node) {
+        //     node.direction++
+        //     if(node.direction >= 5) {
+        //       node.direction = 1
+        //     }
+        //     item.update(node)
+        //   }
+        // })
+        this.initPortEvent();
+      })
     },
     repaitG6WidthData() {
-      this.graph.data(this.graphData)
-      this.graph.render()
+      if(this.graph) {
+        this.graph.data(this.graphData)
+        this.graph.render()
+      }
     },
     repaitG6() {
-      this.graph.render()
+      if(this.graph) {
+        this.graph.render()
+      }
     },
     resizeG6() {
-      this.graph.changeSize(this.panelWidth - 5, this.panelHeight - 5)
+      if(this.graph) {
+        this.graph.changeSize(this.panelWidth - 5, this.panelHeight - 5)
+      }
     },
     goback() {
-      if(JSON.stringify(this.form) !== this.initialData) {
+      if(this.unsave) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
@@ -405,7 +414,11 @@ export default {
                 message: "保存成功",
                 type: 'success'     
               });
-              this.getData()
+              this.getData().then(() => {
+                this.$nextTick(() => {
+                  this.unsave = false
+                })
+              })
             } else {
               // this.$message.error(res.message)
               this.$errorTip(res.message)

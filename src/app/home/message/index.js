@@ -29,6 +29,8 @@ export default {
       treeData,
       // 当前选中节点的数据
       selectedData: treeData[0],
+      // 请求锁
+      requestId: "",
     };
   },
   mounted() {
@@ -38,11 +40,20 @@ export default {
     typeClick(type) {
       this.type = type;
     },
-    loadPage(config) {
+    async loadPage(config) {
+      // 闭包存储
+      const requestId = Date.now();
+      this.requestId = requestId;
+
       let params = JSON.parse(JSON.stringify(config));
       params.type = this.selectedData.type;
       params.status = this.selectedData.status;
       userService.pageMessage(params).then(res => {
+        // requestId 不等于 this.requestId，说明不是最新的请求，那么不执行后续代码
+        if (requestId !== this.requestId) {
+          return;
+        }
+
         if (res.status == 200) {
           for (let row of res.data.rows) {
             let content = {};

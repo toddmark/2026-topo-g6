@@ -1,6 +1,7 @@
 import formService from "@/api/form/formService.js";
 import formDataService from "@/api/form/formDataService.js";
 import formBody from "@/app/form/running/body.vue";
+import { debounce } from "lodash";
 
 export default {
   components: {
@@ -53,5 +54,15 @@ export default {
     },
   },
   watch: {
+    "object.label": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
+    },
   }
 };

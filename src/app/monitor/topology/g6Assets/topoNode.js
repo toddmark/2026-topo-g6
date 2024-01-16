@@ -1,4 +1,6 @@
 import G6 from "@antv/g6";
+import { nodeLabelOptions } from "../constant";
+
 
 const TopoNode = (options) => {
   const { labelColor, alarmLevel, ref } = options;
@@ -58,7 +60,6 @@ const TopoNode = (options) => {
             color = option?.color || '#66bc57';
           }
 
-
           if (performanceValue) {
             group.addShape('circle', {
               attrs: {
@@ -97,41 +98,162 @@ const TopoNode = (options) => {
           draggable: true,
         });
 
-        if (config.resourceInfo) {
-          const switchLabel = ref.config.nodeLabelType;
-          const { customLabel, metaClass, ip } = config.resourceInfo;
+        //!频繁改动的需求导致数据类型变化
+        if (!config.nodeLabelType) {
+          config.nodeLabelType = [nodeLabelOptions[2].value];
+        }
 
-          switch (switchLabel) {
-            case "label":
-              label = label || customLabel;
-              break;
-            case "meta":
-              label = config.resourceInfo.label;
-              break;
-            case "ip":
-              label = ip;
-              break;
-            default:
-              break;
-          }
+        if (config.nodeLabelType?.length > 0) {
+          showLabel = true;
+        } else {
+          showLabel = false;
         }
 
         if (showLabel) {
           const { text } = style;
-          group.addShape('text', {
+
+          if (config.isVirtualNode) {
+            // 中文字符
+            const regStr = /[\u4e00-\u9fa5]/g;
+            let ruleStrLen = regStr.test(label) ? 8 : 15;
+            ruleStrLen = Math.round(width * ruleStrLen / 50);
+
+            group.addShape('text', {
+              attrs: {
+                // ...style,
+                x: width / 2,
+                y: Math.round(height + 16),
+                // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
+                textAlign: 'center',
+                textBaseline: 'middle',
+                text: label.length > 10 ? (label.substr(0, ruleStrLen)) : label,
+                fontSize: 12 || Math.round(width * 12 / 50),
+                fill: text?.color || labelColor || '#eee',
+              },
+              draggable: true,
+              zIndex: 999,
+              name: 'node-text-shape',
+            });
+
+          } else {
+
+            const { customLabel, metaClass, ip } = config?.resourceInfo || {};
+            let indexHeight = 0;
+            for (let i = 0; i < config.nodeLabelType.length; i++) {
+              const whichLabel = config.nodeLabelType[i];
+
+              switch (whichLabel) {
+                case nodeLabelOptions[0].value:
+                  label = 'lab' + label || customLabel || "";
+                  break;
+                case nodeLabelOptions[1].value:
+                  // resourceName
+                  label = 'res' + config.resourceInfo?.label || "";
+                  break;
+                case nodeLabelOptions[2].value:
+                  // ip
+                  label = 'ip' + ip || "";
+                  break;
+                case nodeLabelOptions[3].value:
+                  // mac
+                  label = 'mac' + cfg.mac || '';
+                  break;
+              }
+
+              if (label) {
+                indexHeight += 16;
+              }
+
+              // 中文字符
+              const regStr = /[\u4e00-\u9fa5]/g;
+              let ruleStrLen = regStr.test(label) ? 8 : 15;
+              ruleStrLen = Math.round(width * ruleStrLen / 50);
+              group.addShape('text', {
+                attrs: {
+                  // ...style,
+                  x: width / 2,
+                  y: Math.round(height + indexHeight),
+                  // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
+                  textAlign: 'center',
+                  textBaseline: 'middle',
+                  text: label.length > 10 ? (label.substr(0, ruleStrLen)) : label,
+                  fontSize: 12 || Math.round(width * 12 / 50),
+                  fill: text?.color || labelColor || '#eee',
+                },
+                draggable: true,
+                zIndex: 999,
+                name: 'node-text-shape',
+              });
+
+            }
+          }
+        }
+        //
+        // if (config.resourceInfo) {
+        //   const switchLabel = ref.config.nodeLabelType;
+        //   const { customLabel, metaClass, ip } = config.resourceInfo;
+
+        //   switch (switchLabel) {
+        //     case "label":
+        //       label = label || customLabel;
+        //       break;
+        //     case "meta":
+        //       label = config.resourceInfo.label;
+        //       break;
+        //     case "ip":
+        //       label = ip;
+        //       break;
+        //     default:
+        //       break;
+        //   }
+        // }
+
+        // if (showLabel) {
+        //   const { text } = style;
+        //   group.addShape('text', {
+        //     attrs: {
+        //       // ...style,
+        //       x: width / 2,
+        //       y: (height + 16) || Math.round(height + width * 16 / 50),
+        //       textAlign: 'center',
+        //       textBaseline: 'middle',
+        //       text: label,
+        //       fontSize: 14 || Math.round(width * 14 / 50),
+        //       fill: text?.color || labelColor || '#eee',
+        //     },
+        //     name: 'node-text-shape',
+        //   });
+        // }
+
+        if (config.hasDeleted) {
+          // delete icon
+          group.addShape('rect', {
             attrs: {
-              // ...style,
-              x: width / 2,
-              y: (height + 16) || Math.round(height + width * 16 / 50),
-              textAlign: 'center',
-              textBaseline: 'middle',
-              text: label,
-              fontSize: 14 || Math.round(width * 14 / 50),
-              fill: text?.color || labelColor || '#eee',
+              x: 0,
+              y: 0,
+              width,
+              height,
+              radius: 4, // 左上、右上、右下、左下
+              fill: "#303030",
+              fillOpacity: 0.2,
             },
-            name: 'node-text-shape',
+            name: 'delete-node-rect-shape',
+            draggable: true,
+          });
+
+          group.addShape('image', {
+            attrs: {
+              x: (width - 40) / 2,
+              y: (height - 40) / 2,
+              width: 40,
+              height: 40,
+              img: '/static/images/topo/hasDelete.svg',
+            },
+            name: 'delete-node-image-shape',
+            draggable: true,
           });
         }
+
         return keyShape;
       },
 
@@ -160,6 +282,7 @@ const TopoNode = (options) => {
         group.sort(); // 排序，根据zIndex 排序
         const delayBase = Math.random() * 2000;
         let zoom = ref?.graph.getZoom();
+
         if (zoom < 1) {
           zoom = 1 / zoom / 4;
         } else {
@@ -196,7 +319,7 @@ const TopoNode = (options) => {
           showLabel, showHalo, style, resourceId, x, y,
           alarmCount, performanceValue, config, maxLevel } = cfg;
 
-        if (id !== 'floatImgNode' && alarmCount > 0) {
+        if (alarmCount > 0) {
           if (alarmLevel) {
             if (maxLevel >= alarmLevel) {
               this.renderBreathShape(cfg, group);

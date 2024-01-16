@@ -150,7 +150,7 @@ export default {
   methods: {
     init() {
       this.$nextTick(() => {
-        widgetService.queryWidgetByName('basic_info', {
+        widgetService.queryWidgetByName.call(this, 'basic_info', {
           resourceClass: this.settingData.resourceClass,
           resourceId: this.settingData.resourceId,
           config: this.settingData,
@@ -184,7 +184,7 @@ export default {
       })
     },
     repaitTable() {
-      widgetService.queryWidgetByName('basic_info', {
+      widgetService.queryWidgetByName.call(this, 'basic_info', {
         resourceClass: this.settingData.resourceClass,
         resourceId: this.settingData.resourceId,
         config: this.settingData,
@@ -223,7 +223,20 @@ export default {
         const excessSecond = (item.collectionValue / 100 + interval) % (24 * 60 * 60)
         const hour = Math.floor(excessSecond / (60 * 60))
         const minuter = Math.floor(excessSecond % (60 * 60) / 60)
-        let res = day + '天' + hour + '小时' + minuter + '分'
+        let res = "";
+
+        if (day) {
+          res += `${day}天`;
+        }
+
+        if (hour) {
+          res += `${hour}小时`;
+        }
+
+        if (minuter) {
+          res += `${minuter}分`;
+        }
+
         item.upTime = res
       } else {
         item.upTime = ''

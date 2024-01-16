@@ -17,6 +17,9 @@ export default {
     scriptService.get(this.$route.params.name).then(res => {
       if(res.status == 200){
         this.discovery = res.data;
+        this.$nextTick(() => {
+          this.$watchPropsChange(['discovery'] )
+        })
       }else{
         this.$error("读取失败", res);
       }
@@ -51,13 +54,31 @@ export default {
   },
   methods: {
     goBack(){
-      this.$toPage("discoveryScript", true);
+      if(this.unsave) {
+        this.$confirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.$toPage("discoveryScript", true);
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      } else {
+        this.$toPage("discoveryScript", true);
+      }
     },
     save(){
       scriptService.save(this.discovery).then(res => {
         if(res.status == 200){
           this.$success("保存成功");
           this.discovery = res.data;
+          this.$nextTick(() => {
+            this.unsave = false
+          })
         }else{
           this.$error("保存失败", res);
         }

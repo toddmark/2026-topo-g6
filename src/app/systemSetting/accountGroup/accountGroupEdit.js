@@ -106,7 +106,6 @@ export default {
       },
       pageRoleAll: [],
       dialogRoleVisible: false,
-      initialData: null
     }
   },
   watch: {
@@ -132,7 +131,11 @@ export default {
     }
   },
   created() {
-    this.getData()
+    this.getData().then(() => {
+      this.$nextTick(() => {
+        this.$watchPropsChange(['form', 'tableAccountSelected', 'tableRoleSelected'] )
+      })
+    })
   },
   methods: {
     loadPageAccountAll(config) {
@@ -158,7 +161,7 @@ export default {
       })
     },
     loadPageAccountSelected() {
-      accountGroupService.getAccountsByGroupId(this.$route.params.id).then(res => {
+      return accountGroupService.getAccountsByGroupId(this.$route.params.id).then(res => {
         if (res.status === 200) {
           if (res.data == null)
             return false
@@ -173,7 +176,7 @@ export default {
       })
     },
     loadPageRoleSelected() {
-      accountGroupService.getRolesByGroupId(this.$route.params.id).then(res => {
+      return accountGroupService.getRolesByGroupId(this.$route.params.id).then(res => {
         if (res.status === 200) {
           if (res.data == null)
             return false
@@ -189,23 +192,23 @@ export default {
     },
 
     getData() {
-      accountGroupService.queryAccountGroupById(this.$route.params.id).then(res => {
-        if (res.status === 200) {
-          this.form = res.data ? res.data : {}
-          this.$nextTick(() => {
-            this.initialData = JSON.stringify(this.form)
-          })
-        } else {
-          // this.$message.error(res.message);
-          this.$errorTip(res.message)
-        }
+      return new Promise((resolve, reject) => {
+        const p1 = accountGroupService.queryAccountGroupById(this.$route.params.id).then(res => {
+          if (res.status === 200) {
+            this.form = res.data ? res.data : {}
+          } else {
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
+          }
+        })
+        const p2 = this.loadPageAccountSelected()
+        const p3 = this.loadPageRoleSelected()
+        Promise.allSettled([p1, p2, p3]).then(() => resolve())
       })
-      this.loadPageAccountSelected()
-      this.loadPageRoleSelected()
     },
 
     accountGroupBack() {
-      if(JSON.stringify(this.form) !== this.initialData) {
+      if(this.unsave) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
@@ -350,31 +353,35 @@ export default {
         this.tableDataBackToAccountGroup["roleIdList"].push(this.tableRoleSelected[i].id)
       }
 
-      if (this.tableDataBackToAccountGroup["name"] == "") {
-        this.$message({
-          message: '账户组名称漏填',
-          type: 'warning'
-        })
-        return false;
-      }
-      if (this.tableDataBackToAccountGroup["accountIdList"].length == 0
-        && this.tableDataBackToAccountGroup["roleIdList"].length == 0) {
-        this.showAccountWarning = true;
-        return false;
-      }
-      accountGroupService.editAccountGroup(this.tableDataBackToAccountGroup).then(res => {
-        if (res.status === 200) {
-          this.$message({
-            message: '编辑成功',
-            type: 'success'
-          })
-          // this.$toPage({ name: "accountGroup", }, true);
-          this.getData()
-        } else {
-          // this.$message.error(res.message)
-          this.$errorTip(res.message)
+      this.$refs.form.validate((valid) => {
+        if (!valid) return;
+
+        if (this.tableDataBackToAccountGroup["accountIdList"].length == 0
+          && this.tableDataBackToAccountGroup["roleIdList"].length == 0) {
+          this.showAccountWarning = true;
+          return false;
         }
+
+        accountGroupService.editAccountGroup(this.tableDataBackToAccountGroup).then(res => {
+          if (res.status === 200) {
+            this.$message({
+              message: '编辑成功',
+              type: 'success'
+            })
+            // this.$toPage({ name: "accountGroup", }, true);
+            this.getData().then(() => {
+              this.$nextTick(() => {
+                this.unsave = false
+              })
+            })
+          } else {
+            // this.$message.error(res.message)
+            this.$errorTip(res.message)
+          }
+        })
       })
+
+      
     },
   },
 };

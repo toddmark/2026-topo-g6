@@ -64,7 +64,7 @@ export default {
   methods: {
     init() {
       this.$nextTick(() => {
-        widgetService.queryWidgetByName('network_hardware', {
+        widgetService.queryWidgetByName.call(this, 'network_hardware', {
           resourceClass: this.settingData.resourceClass,
           resourceId: this.settingData.resourceId,
           hardwareType: 'fan',
@@ -81,7 +81,7 @@ export default {
       })
     },
     repaitTable() {
-      widgetService.queryWidgetByName('network_hardware', {
+      widgetService.queryWidgetByName.call(this, 'network_hardware', {
         resourceClass: this.settingData.resourceClass,
         resourceId: this.settingData.resourceId,
         hardwareType: 'fan',

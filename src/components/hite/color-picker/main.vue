@@ -1,11 +1,11 @@
 <template>
   <div class="hite-color-picker-container">
-    <div
-      :style="`background-color:${colors};`"
-      slot="reference"
-      class="color-eye readonly"
-      v-if="readonly"
-    ></div>
+    <div class="font-color-outer-wrapper" v-if="readonly">
+      <div
+        :style="`background-color:${colors};`"
+        class="color-eye readonly"
+      ></div>
+    </div>
     <el-popover
       placement="bottom"
       :visible-arrow="false"
@@ -19,11 +19,12 @@
         @input="changeColor"
       />
       <hite-input class="hite-color-picker-input" v-model="colors" />
-      <div
-        :style="`background-color:${colors};`"
-        slot="reference"
-        class="color-eye"
-      ></div>
+      <div class="font-color-outer-wrapper" slot="reference">
+        <div
+          :style="`background-color:${colors};`"
+          class="color-eye"
+        ></div>
+      </div>
     </el-popover>
   </div>
 </template>
@@ -78,12 +79,26 @@ export default {
 
 <style lang="scss">
 .hite-color-picker-container {
+  width: 20px;
+  height: 20px;
+  .font-color-outer-wrapper {
+    width: 20px;
+    height: 20px;
+    background: var(--font-color-outer-wrapper-bg);
+    border-radius: 2px 2px 2px 2px;
+    opacity: 1;
+    border: 1px solid var(--font-color-outer-wrapper-border);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
   .color-eye {
     cursor: pointer;
-    width: 18px;
-    height: 18px;
+    width: 14px;
+    height: 14px;
     background: #fff;
-    border-radius: 4px;
+    border-radius: 1px 1px 1px 1px;
+    border: 1px solid #8E8E8E;
     &.readonly {
       cursor: default;
     }

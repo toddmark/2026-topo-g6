@@ -2,6 +2,7 @@ import recordService from "@/api/discovery/recordService.js";
 import resourceMeta from '@/app/components/meta/resource/index.vue';
 import discoveryService from "@/api/discovery/discover.js";
 import planInfo from "./plan.vue";
+import { debounce } from "lodash";
 
 export default {
   props: {
@@ -210,6 +211,16 @@ export default {
           // })
         }
       });
+    },
+    "record.name": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
     },
   },
 };

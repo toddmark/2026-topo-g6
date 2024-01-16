@@ -1,5 +1,4 @@
 import healthReportService from '@/api/operation/healthReportService.js'
-import './mock.js';
 
 export default {
   name: 'healthReports',
@@ -12,10 +11,11 @@ export default {
       tableConfig: {
         selectMode: "multi",
         columns: [
-          {name: "label", label: "报告名称", width: 120, type: "router", router: {name: "healthReportView", params: "id"}},
+          {name: "label", label: "报告名称", width: 120, type: "template", router: {name: "healthReportView", params: "id"}},
           {name: "healthRuleLabel", label: "健康规则", width: 120},
           {name: "reportTime", label: "生成时间", type: Date, width: 180, widthFixed: true},
-          {name: "duration", label: "总耗时(秒)", width: 60, widthFixed: true}
+          {name: "duration", label: "总耗时(秒)", width: 120, widthFixed: true},
+          {name: "status",label: "执行结果",type: "template",options:[{ value: '0', label: '失败' }, {value:'1', label: '成功' }, { value: '2', label: '执行中' }],width: 120,widthFixed: true},
         ],
         operation: {
           width: 60,
@@ -24,7 +24,7 @@ export default {
             {name: "del", label: "删除", icon: "delete", permission: "health:report:del", act: this.delReport}
           ]
         },
-        sort: {column: 'created', order: 'desc'},
+        sort: {column: 'updatedTime', order: 'desc'},
       },
       page: [],
       multipleSelection: []
@@ -86,6 +86,19 @@ export default {
           id: row.id
         }
       }, true)
+    },
+    changeStatusColor(status){
+      if(status==='0'){
+        return "failed"
+      } else if(status==='1'){
+        return "succeed";
+      } else {
+        return "executing";
+      }
+    },
+    refreshData() {
+      this.tableConfig.pageNum = 1
+      this.$refs.table && this.$refs.table.reloadData()
     }
   }
 }

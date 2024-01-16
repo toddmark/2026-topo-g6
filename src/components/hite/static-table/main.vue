@@ -50,7 +50,7 @@
               <hite-tooltip effect="dark" :content="column.label" :disabled="column.label == null || column.label == ''" placement="top-start">
                 <span class="table-header-title">{{ column.label }}</span>
               </hite-tooltip>
-              <i style="color: #F56C6C; margin-left: 4px;" v-if="column.isRequired">*</i>
+              <i style="font-style: normal; color: #F56C6C; margin-left: 4px;" v-if="column.isRequired">*</i>
             </template>
             <template slot-scope="scope" v-if="column.type != 'nest'">
               <template v-if="column.type === 'expand'">

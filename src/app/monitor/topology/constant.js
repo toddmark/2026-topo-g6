@@ -105,10 +105,17 @@ export const nodeLabelOptions = [{
 }, {
   value: "MACaddress",
   label: "MAC地址",
-}]
+}];
+
+export const linkLabelOptions = [
+  // { value: "none", label: "不显示" },
+  { value: "label", label: "链路名称" },
+  // { value: "meta", label: "资源名称" },
+  { value: "port", label: "端口" },
+];
 
 export const topoNodeData = {
-  type: "topo-node-card",
+  type: "topo-node",
   width: 50,
   height: 50,
   style: {

@@ -3,7 +3,7 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button type="primary" @click="save">保存</hite-button>
+        <hite-button type="primary" :disabled="!unsave" @click="save">保存</hite-button>
         <hite-button type="primary" permission="monitor:indicator:add" @click="metricsAdd">新增</hite-button>
       </div>
       <section class="main-content">
@@ -39,7 +39,7 @@
                   <hite-col :span="12">
                     <hite-form-item label="来源" prop="resourceClass">
                       <resource-meta
-                        v-model="form.resourceClass"
+                        v-model="queryResourceClass"
                         :root="root"
                         disabled
                       ></resource-meta>
@@ -88,7 +88,10 @@
                         ></hite-select>
                         <hite-select v-if="scope.column.name === 'isCounter'" v-model="scope.row.isCounter" :options="is_counter_options"></hite-select>
                         <hite-select v-if="scope.column.name === 'unit'" v-model="scope.row.unit" :enum="'monitor_indicator_unit'"></hite-select>
-                        <enum-select v-if="scope.column.name === 'dict' && scope.row.dataType == 'enum'" v-model="scope.row.dict"></enum-select>
+                        <div class="enum-col" v-if="scope.column.name === 'dict' && scope.row.dataType == 'enum'">
+                          <i class="col-required">*</i>
+                          <enum-select v-model="scope.row.dict" style="flex: 1;"></enum-select>
+                        </div>
                         <hite-checkbox v-if="scope.column.name =='isKey'" v-model="scope.row.isKey"></hite-checkbox>
                         <hite-checkbox v-if="scope.column.name =='isConfig'" v-model="scope.row.isConfig" :disabled="scope.row.isPerformance == false"></hite-checkbox>
                         <hite-checkbox v-if="scope.column.name =='isPerformance'" v-model="scope.row.isPerformance" :disabled="scope.row.isConfig == false"></hite-checkbox>
@@ -130,17 +133,14 @@
 
 <style lang="scss" scoped>
 .metricsEdit-container {
-  .el-table {
-    background-color: #2c303b;
-    border: none;
-    border-collapse: collapse;
-  }
-
-  .dialog-wrapper {
-    height: 100%;
+  .enum-col {
     display: flex;
-    flex-direction: column;
+    .col-required {
+      color: #F56C6C; 
+      margin-right: 4px; 
+      font-style: normal;
+      line-height: 32px;
+    }
   }
-
 }
 </style>

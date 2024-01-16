@@ -215,15 +215,15 @@
     </hite-dialog>
     <user-prefer :visible="dialogUserPreferVisible" @update:visible="newVal => dialogUserPreferVisible = newVal"
       @close="newVal => dialogUserPreferVisible = newVal" />
-    <hite-dialog class="helper-center-dialog__userbar" title="搜索" :visible.sync="showHelpCenterDialog" width="1000px"
-      :showClose="true" closeOnPressEscape>
-      <help-center v-if="showHelpCenterDialog" @select-card="handleCardSelect"/>
+    <hite-dialog class="helper-center-dialog__userbar" title="搜索" :visible="showHelpCenterDialog" width="1000px"
+      :showClose="true" closeOnPressEscape :before-close="handleBeforeClose">
+      <help-center v-if="showHelpCenterDialog" :keyword="keywordInUserbar" @select-card="handleCardSelect"/>
     </hite-dialog>
   </div>
 </template>
 
 <script>
-import { mapGetters } from 'vuex'
+import { mapGetters, mapState, mapActions } from 'vuex'
 import Breadcrumb from '@/components/element-admin/Breadcrumb';
 import Hamburger from '@/components/element-admin/Hamburger';
 // import ThemeChange from './ThemeChange';
@@ -304,10 +304,13 @@ export default {
         fileName: ""
       },
       formData: null,
-      showHelpCenterDialog: false,
     }
   },
   computed: {
+    ...mapState({
+      showHelpCenterDialog: state => state.app.showHelpCenterDialog,
+      keywordInUserbar: state => state.app.keywordInUserbar,
+    }),
     ...mapGetters([
       'sidebar',
       'avatar',
@@ -321,6 +324,11 @@ export default {
   mounted() {
   },
   methods: {
+    ...mapActions({
+      openHelpCenterDialog: 'app/openHelpCenterDialog',
+      closeHelpCenterDialog: 'app/closeHelpCenterDialog',
+      clearKeywordInUserbar: 'app/clearKeywordInUserbar',
+    }),
     openUserInfoDialog() {
       this.dialogUserInfoVisible = true
     },
@@ -443,18 +451,16 @@ export default {
         });
       }
     },
-    openHelpCenterDialog() {
-      this.showHelpCenterDialog = true;
-    },
-    closeHelpCenterDialog() {
-      this.showHelpCenterDialog = false;
+    handleBeforeClose() {
+      this.closeHelpCenterDialog();
+      this.clearKeywordInUserbar();
     },
     handleCardSelect(info) {
       const { category, _data } = info.data;
       const { categoryId, id } = _data;
 
       if ([USER_MANUAL, NETWORK_MANAGEMENT_KNOWLEDGE].includes(category)) {
-        this.closeHelpCenterDialog();
+        this.handleBeforeClose();
         this.$toPage({
           name: 'kbSearchDetail',
           params: {
@@ -486,6 +492,7 @@ export default {
     align-items: center;
     cursor: pointer;
     user-select: none;
+    margin-bottom: 0;
     .iconfont {
       margin-top: 4px;
       font-size: 20px;

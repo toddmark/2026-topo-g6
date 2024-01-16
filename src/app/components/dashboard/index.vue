@@ -25,11 +25,11 @@
               <div class="title">{{ item.label }}</div>
               <div class="btn-action">
                 <span
-                  class="btn-action-btn"
+                  :class="['btn-action-btn', { busy: item.busy }]"
                   @click="refreshWidget(item)"
                 >
                   <svg-icon
-                    class="icon-item refresh"
+                    :class="['icon-item refresh', { busy: item.busy }]"
                     icon-class="refresh"
                     title="刷新"
                   />
@@ -37,7 +37,9 @@
               </div>
             </div>
             <div class="widget-item-body">
-              <component :is="item.name + '-chart'" :key="item.i" :ref="item.i" :settingData="item.config" :params="params" v-if="item.config.hasSetting"/>
+              <component :is="item.name + '-chart'" :key="item.i" :ref="item.i" 
+                :settingData="item.config" :params="params" @isBusy="val => isBusy(item, val)"
+                v-if="item.config.hasSetting"/>
               <p class="no-setting" v-else>请配置面板</p>
             </div>
           </div>
@@ -69,8 +71,8 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        height: 40px;
-        padding: 0 18px 0 20px;
+        height: 36px;
+        padding: 0 18px 0 16px;
         background: var(--dashboard-widget-item-header-bg);
         border: 1px solid var(--dashboard-widget-item-border);
         border-radius: 8px 8px 0 0;
@@ -86,12 +88,20 @@
           background: #1890FF;
         }
         .title {
-          font-size: 16px;
+          font-size: 14px;
           font-weight: 600;
           color: var(--basic-font-color);
         }
         .btn-action .btn-action-btn {
           cursor: pointer;
+          &.busy {
+            cursor: not-allowed;
+          }
+          .icon-item {
+            &.busy {
+              animation: wheel-rotate 2s linear infinite;
+            }
+          }
         }
       }
       .widget-item-body {
@@ -169,6 +179,15 @@
     .widgetChart-container {
       margin: 0 auto;
     }
+  }
+  @keyframes wheel-rotate {
+    from {
+      transform: rotate(0);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+    
   }
 }
 </style>

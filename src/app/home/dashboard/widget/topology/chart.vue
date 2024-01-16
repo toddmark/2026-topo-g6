@@ -1,7 +1,7 @@
 <template >
   <div class="container widgetChart-container">
     <template v-if="showChart">
-      <MainTopo mode="widget" :topologyId="topologyId" />
+      <MainTopo mode="widget" :topologyId="topologyId" @isBusy="isBusy"/>
     </template>
   </div>
 </template>
@@ -20,6 +20,7 @@ export default {
   data() {
     return {
       showChart: true,
+      busy: false,
       topologyId: "",
     };
   },
@@ -38,6 +39,10 @@ export default {
         this.showChart = true;
       });
     },
+    isBusy(val) {
+      this.busy = val
+      this.$emit('isBusy', val)
+    }
   },
 };
 </script>

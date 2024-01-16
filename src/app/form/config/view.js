@@ -1,6 +1,7 @@
 import formService from "@/api/form/formService";
 import metaResource from "@/app/components/meta/resource/index.vue";
 import metaSelect from "@/app/components/meta/select/index.vue";
+import { debounce } from "lodash";
 
 export default {
   components: {metaResource, metaSelect},
@@ -15,6 +16,18 @@ export default {
             },
             localName: this.name
         }
+    },
+    watch: {
+      "form.label": {
+        handler: debounce(function (val) {
+          const { path } = this.$route;
+          this.$updateVisitedView({
+            path,
+            subTitle: val,
+          });
+        }, 300),
+        immediate: true,
+      },
     },
     created() {
         this.formName = this.$route.params.name

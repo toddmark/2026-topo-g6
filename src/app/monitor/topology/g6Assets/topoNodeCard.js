@@ -147,6 +147,7 @@ const TopoNode = (options) => {
 
         if (showLabel) {
           const { text } = style;
+
           group.addShape('rect', {
             attrs: {
               x: 0,
@@ -186,8 +187,8 @@ const TopoNode = (options) => {
           } else {
 
             const { customLabel, metaClass, ip } = config?.resourceInfo || {};
+            let indexHeight = 0;
             for (let i = 0; i < config.nodeLabelType.length; i++) {
-              const indexHeight = 50 / 3 * i;
               const whichLabel = config.nodeLabelType[i];
 
               switch (whichLabel) {
@@ -195,16 +196,22 @@ const TopoNode = (options) => {
                   label = label || customLabel || "";
                   break;
                 case nodeLabelOptions[1].value:
+                  // resourceName
                   label = config.resourceInfo?.label || "";
                   break;
                 case nodeLabelOptions[2].value:
+                  // ip
                   label = ip || "";
                   break;
                 case nodeLabelOptions[3].value:
-                  label = cfg.mac || '(空mac)';
+                  // mac
+                  label = cfg.mac || '';
                   break;
               }
 
+              if (label) {
+                indexHeight += 50 / 3;
+              }
 
               // 中文字符
               const regStr = /[\u4e00-\u9fa5]/g;
@@ -215,7 +222,7 @@ const TopoNode = (options) => {
                 attrs: {
                   // ...style,
                   x: (width + width + 2) / 2,
-                  y: Math.round(height + height / 2 - 50 / 8 + indexHeight),
+                  y: Math.round(height +  2 + indexHeight),
                   // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
                   textAlign: 'center',
                   textBaseline: 'middle',

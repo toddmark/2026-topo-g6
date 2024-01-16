@@ -41,14 +41,30 @@
           </template>
         </div>
       </el-tab-pane>
+      <el-tab-pane :name="DISPOSAL_PLAN" :key="DISPOSAL_PLAN">
+        <span class="label__customize" slot="label">处置方案</span>
+        <div class="help-center-content">
+          <template v-if="disposalPlanList.length">
+            <div class="cards">
+              <div class="card" v-for="item in disposalPlanList" :key="item.title">
+                <ManualCard :data="item" v-on="$listeners" />
+              </div>
+            </div>
+          </template>
+          <template v-else>
+            <div class="empty"></div>
+          </template>
+        </div>
+      </el-tab-pane>
     </el-tabs>
   </div>
 </template>
 <script>
 import { debounce } from "lodash";
+import { getString } from "@/utils/index";
 import kbKnowledgeService from "@/api/kb/kbKnowledge/kbKnowledgeService";
 import ManualCard from "./ManualCard/index.vue";
-import { USER_MANUAL, NETWORK_MANAGEMENT_KNOWLEDGE } from "./constant";
+import { USER_MANUAL, NETWORK_MANAGEMENT_KNOWLEDGE, DISPOSAL_PLAN } from "./constant";
 import { formatList } from "./util";
 
 export default {
@@ -59,7 +75,11 @@ export default {
     ifShowLoading: {
       type: Boolean,
       default: true,
-    }
+    },
+    keyword: {
+      type: String,
+      value: "",
+    },
   },
   data() {
     return {
@@ -70,14 +90,24 @@ export default {
       category: USER_MANUAL,
       USER_MANUAL,
       NETWORK_MANAGEMENT_KNOWLEDGE,
+      DISPOSAL_PLAN,
       manualList: [],
       systemKnowledgeList: [],
+      disposalPlanList: [],
     }
   },
   computed: {
     ifLoading() {
       return this.ifShowLoading && this.loading;
     },
+  },
+  watch: {
+    keyword: {
+      handler(newValue) {
+        this.form.word = getString(newValue);
+      },
+      immediate: true,
+    }
   },
   mounted() {
     this.$refs.wordInput.focus();
@@ -90,10 +120,11 @@ export default {
       this.searchKnowledge({ category: this.category });
     }, 500),
     searchKnowledge({ category }) {
-      const word = this.form.word.trim();
+      const word = getString(this.form.word).trim();
       const category2ListKey = {
         [USER_MANUAL]: "manualList",
         [NETWORK_MANAGEMENT_KNOWLEDGE]: "systemKnowledgeList",
+        [DISPOSAL_PLAN]: "disposalPlanList",
       };
       const listKey = category2ListKey[category];
 

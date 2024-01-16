@@ -3,9 +3,28 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button v-if="ifShowEditBtn" key="edit" type="primary" @click="goEdit">编辑</hite-button>
-        <hite-button v-if="ifAddMode || ifEditMode" key="save" type="primary" @click="save">保存</hite-button>
-        <hite-button v-if="ifDetailMode || ifEditMode" key="add" type="primary" @click="goAdd">新增</hite-button>
+        <hite-button
+          v-if="ifShowEditBtn && !form.enable"
+          key="edit"
+          type="primary"
+          @click="goEdit"
+          >编辑</hite-button
+        >
+        <hite-button
+          v-if="ifAddMode || ifEditMode"
+          key="save"
+          type="primary"
+          @click="save"
+          :disabled="!unsave && ifEditMode"
+          >保存</hite-button
+        >
+        <hite-button
+          v-if="ifDetailMode || ifEditMode"
+          key="add"
+          type="primary"
+          @click="goAdd"
+          >新增</hite-button
+        >
       </div>
       <section class="main-content">
         <hite-form
@@ -75,7 +94,7 @@
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="Syslog等级" prop="protocol">
+                    <hite-form-item label="等级" prop="protocol">
                       <hite-select
                         v-model="form.level"
                         first
@@ -106,7 +125,7 @@
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="Syslog类型" prop="type">
+                    <hite-form-item label="类型" prop="type">
                       <hite-select
                         placeholder="请选择"
                         v-model="form.type"
@@ -163,7 +182,11 @@
                     >自定义</hite-checkbox
                   >
                 </hite-form-item>
-                <hite-form-item label="参数设置" prop="restoreConfig">
+                <hite-form-item
+                  label="参数设置"
+                  prop="restoreCondition"
+                  v-if="form.restoreCustom"
+                >
                   <conditionTableVue
                     :data="form.restoreCondition"
                     :readonly="ifDetailMode"
@@ -212,7 +235,12 @@ export default {
       rules: {
         label: [{ required: true, message: "不能为空", trigger: "blur" }],
         alarmCondition: [
-          { required: true, message: "不能为空", trigger: "blur" },
+          {
+            required: true,
+            message: "不能为空",
+            trigger: "blur",
+            validator: this.checkCondition,
+          },
         ],
       },
       snmpOptions: [
@@ -235,6 +263,9 @@ export default {
   watch: {
     "form.label": {
       handler: debounce(function (val) {
+        if (!this.form.id) {
+          return;
+        }
         const { path } = this.$route;
         this.$updateVisitedView({
           path,
@@ -268,7 +299,17 @@ export default {
     this.routeName = this.$route.name;
     const id = this.$route.params.id;
     if (id) {
-      syslogSettingService.syslogAlarmConfigId(id).then((res) => {
+      this.getDetail(id).then(() => {
+        this.$nextTick(() => {
+          this.ifEditMode && this.$watchPropsChange(['form', 'ips'] )
+        })
+      })
+    }
+  },
+
+  methods: {
+    getDetail(id) {
+      return syslogSettingService.syslogAlarmConfigId(id).then((res) => {
         if (res.data) {
           const { ip } = res.data;
           this.form = res.data;
@@ -276,34 +317,48 @@ export default {
             this.ips = res.data.ip.split(",");
           }
         }
-      });
-    }
-  },
-
-  methods: {
+      })
+    },
     goback() {
+      if(this.unsave) {
+        this.$confirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.$toPage({
+            name: 'logRule'
+          }, true)
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      } else {
+        this.$toPage({
+          name: 'logRule'
+        }, true)
+      }
+    },
+
+    // 跳转到编辑页
+    goEdit() {
       this.$toPage(
         {
-          name: "logRule",
+          name: "syslogSettingEdit",
+          params: {
+            id: this.form.id,
+          },
         },
         true
       );
     },
 
-    // 跳转到编辑页
-    goEdit() {
-      this.$toPage({
-        name: 'syslogSettingEdit',
-        params: {
-          id: this.form.id
-        }
-      }, true)
-    },
-
     // 跳转到添加页
     goAdd() {
       this.$toPage({
-        name: 'syslogSettingAdd',
+        name: "syslogSettingAdd",
       });
     },
 
@@ -312,37 +367,50 @@ export default {
       this.form.ip = this.ips?.join(",");
       this.$refs.form.validate((valid) => {
         if (valid) {
-          const saveCallBack = (res) => {
-            if (res.status === 200) {
-              this.$message({
-                message: "保存成功",
-                type: "success",
-              });
-              if (res.data) {
-                this.$toPage(
-                  {
-                    name: "syslogSettingEdit",
-                    params: {
-                      id: res.data,
-                    },
-                  },
-                  true
-                );
-              }
-            } else {
-              // this.$message.error(res.message);
-              this.$errorTip(res.message);
-            }
-          };
+          if (!this.form.restoreCustom && this.form.restoreCondition) {
+            this.form.restoreCondition = [];
+          }
           if (this.form.id) {
             syslogSettingService
               .editSyslogAlarmConfig(this.form, this.form.id)
               .then((res) => {
-                saveCallBack(res);
+                if (res.status === 200) {
+                  this.$message({
+                    message: "保存成功",
+                    type: "success",
+                  });
+                  this.getDetail(this.form.id).then(() => {
+                    this.$nextTick(() => {
+                      this.unsave = false
+                    })
+                  })
+                } else {
+                  // this.$message.error(res.message);
+                  this.$errorTip(res.message);
+                }
               });
           } else {
             syslogSettingService.syslogAlarmConfig(this.form).then((res) => {
-              saveCallBack(res);
+              if (res.status === 200) {
+                this.$message({
+                  message: "保存成功",
+                  type: "success",
+                });
+                if (res.data) {
+                  this.$toPage(
+                    {
+                      name: "syslogSettingEdit",
+                      params: {
+                        id: res.data,
+                      },
+                    },
+                    true
+                  );
+                }
+              } else {
+                // this.$message.error(res.message);
+                this.$errorTip(res.message);
+              }
             });
           }
         } else {
@@ -352,8 +420,26 @@ export default {
     },
 
     changeCondition(type, data) {
-      console.log("🚀 ~ changeCondition ~ type, data:", type, data);
       this.form[type] = data;
+    },
+
+    checkCondition(rule, value, callback) {
+      const { required, message } = rule;
+      if (required && !value) {
+        return callback(message);
+      } else {
+        for (let item of value) {
+          if (!item.params) {
+            return callback("请输入条件");
+          }
+        }
+
+        if (value.length === 0) {
+          return callback("请输入条件");
+        }
+      }
+
+      callback();
     },
   },
 };

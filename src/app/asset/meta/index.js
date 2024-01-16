@@ -74,12 +74,12 @@ export default {
       },
       tempAddRules: {
         name: [
-          { required: true, message: '不能为空', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' },
         ],
       },
       propRules: {
         name: [
-          { required: true, message: '不能为空', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' },
         ],
         dataType: [
           { required: true, message: '不能为空', trigger: 'change' }
@@ -359,10 +359,6 @@ export default {
         ]
       })
     },
-    filterNode(value, data) {
-      if (!value) return true;
-      return data.label.indexOf(value) !== -1;
-    },
     newMoTypeNode(e, data, node) {
       if (e.stopPropagation) {
         e.stopPropagation()
@@ -468,6 +464,7 @@ export default {
               message: '类型标识必须为英文、下划线或数字',
               type: 'warning',
             });
+            return false
           }
           if (this.tempForm.name != '' && /^\d/.test(this.tempForm.name)) {
             this.$message({

@@ -4,6 +4,7 @@ import metaResource from "@/app/components/meta/resource/index.vue";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import radarDark from "../radar-dark.json"
 import radarLight from "../radar-light.json"
+import { debounce } from "lodash";
 
 export default {
   props: {
@@ -91,6 +92,16 @@ export default {
           this.plan.metaClasses.splice(0, this.plan.metaClasses.length);
         }
       }
+    },
+    "plan.label": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
     },
   },
 };

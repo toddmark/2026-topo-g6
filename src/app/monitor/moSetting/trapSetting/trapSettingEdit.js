@@ -43,7 +43,7 @@ export default {
         trapType: "",
         restoreTrapType: "",
         restoreOid: "",
-        restoreCustom: "",
+        restoreCustom: false,
         version: ""
       },
       alarmEvent: [],
@@ -75,7 +75,6 @@ export default {
       oidOptions: [],
       restoreOidOptions: [],
       showfilterPanel: true,
-      initialData: null
     }
   },
   watch: {
@@ -92,12 +91,16 @@ export default {
   },
   created() {
     this.form.id = this.$route.params.id
-    this.init()
+    this.init().then(() => {
+      this.$nextTick(() => {
+        this.$watchPropsChange(['form', 'ips', 'oids', 'alarmEvent', 'restoreOids', 'restoreEvent'] )
+      })
+    })
   },
   methods: {
     init() {
       this.showfilterPanel = false
-      trapSettingService.getTrapAlarm(this.form.id).then(res => {
+      return trapSettingService.getTrapAlarm(this.form.id).then(res => {
         if(res.status == 200) {
           this.form = res.data
           this.alarmEvent = this.form.alarmEvent != null && this.form.alarmEvent != ''? this.form.alarmEvent.split(','): []
@@ -120,7 +123,6 @@ export default {
           })
           this.ips = this.form.ip != null && this.form.ip != ''? this.form.ip.split(','): []
           this.$nextTick(() => {
-          //   this.initialData = JSON.stringify(this.form)
             this.showfilterPanel = true
           })
         } else {
@@ -130,26 +132,26 @@ export default {
       })
     },
     goback() {
-      // if(JSON.stringify(this.form) !== this.initialData) {
-      //   this.$confirm('有数据未保存，要返回吗?', '提示', {
-      //     confirmButtonText: '继续',
-      //     cancelButtonText: '取消',
-      //     type: 'warning'
-      //   }).then(() => {
-      //     this.$toPage({
-      //       name: 'trapSetting'
-      //     }, true)
-      //   }).catch(() => {
-      //     this.$message({
-      //       type: 'info',
-      //       message: '已取消操作'
-      //     })
-      //   })
-      // } else {
+      if(this.unsave) {
+        this.$confirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.$toPage({
+            name: 'logRule'
+          }, true)
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      } else {
         this.$toPage({
           name: 'logRule'
         }, true)
-      // }
+      }
     },
     save() {
       this.form.oid = this.oids?.join(',')
@@ -159,13 +161,20 @@ export default {
       this.form.restoreEvent = this.restoreEvent && this.restoreEvent.length > 0? this.restoreEvent.join(','): ""
       this.$refs.form.validate((valid) => {
         if (valid) {
+          if(!this.form.restoreCustom && this.form.restoreConfig) {
+            this.form.restoreConfig.filters = []
+          }
           trapSettingService.editTrapAlarm(this.form).then(res => {
             if (res.status === 200) {
               this.$message({
                 message: "保存成功",
                 type: 'success'                                
               });
-              this.init()
+              this.init().then(() => {
+                this.$nextTick(() => {
+                  this.unsave = false
+                })
+              })
             } else {
               // this.$message.error(res.message);
               this.$errorTip(res.message)

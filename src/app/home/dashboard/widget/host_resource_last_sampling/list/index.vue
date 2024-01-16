@@ -1,8 +1,8 @@
 <template>
   <div class="last_sampling-container">
-    <disk :settingData="settingData" v-if="settingData.hardwareType === 'disk'"/>
-    <memory :settingData="settingData" v-else-if="settingData.hardwareType === 'memory'"/>
-    <port :settingData="settingData" v-else-if="settingData.hardwareType === 'port'"/>
+    <disk :settingData="settingData" v-if="settingData.hardwareType === 'disk'" @isBusy="isBusy"/>
+    <memory :settingData="settingData" v-else-if="settingData.hardwareType === 'memory'" @isBusy="isBusy"/>
+    <port :settingData="settingData" v-else-if="settingData.hardwareType === 'port'" @isBusy="isBusy"/>
   </div>
 </template>
 <script>
@@ -29,6 +29,9 @@ export default {
   mounted() {
   },
   methods: {
+    isBusy(val) {
+      this.$emit('isBusy', val)
+    }
   },
 };
 </script>

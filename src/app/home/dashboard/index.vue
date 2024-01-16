@@ -19,44 +19,32 @@
         </ul>
       </div>
       <div slot="rightside"  class="rightsideBody">
-        <div class="action-box-view-wrapper" v-if="state === 'view' && dashboardList && dashboardList.length > 0">
+        <div class="action-box-edit-wrapper" v-if="dashboardList && dashboardList.length > 0">
           <div class="action-box">
-            <!-- <div class="img-icon" title="编辑" @click="editDashboard">
-              <i class="iconfont" style="font-size: 16px; line-height: 22px; color: #39ADFF;">&#xe68a;</i>
-            </div> -->
-            <el-tooltip content="编辑" placement="bottom">
-              <span @click="editDashboard" class="tools-item">
-                <hite-svg-theme icon="#icon-bianji" />
-              </span>
-            </el-tooltip>
-          </div>
-        </div>
-        <div class="action-box-edit-wrapper" v-else-if="state === 'edit' && dashboardList && dashboardList.length > 0">
-          <div class="action-box">
-            <!-- <div class="img-icon" title="返回" @click="goback">
-              <svg-icon icon-class="backup" style="width: 22px; height: 22px;" class-name="backup" />
-            </div> -->
-            <el-tooltip content="返回" placement="bottom">
-              <span @click="goback" class="tools-item">
-                <hite-svg-theme icon="#icon-tuichubianji" />
-              </span>
-            </el-tooltip>
-            <!-- <div class="img-icon" title="保存" @click="save">
-              <i class="iconfont" style="font-size: 16px; line-height: 22px; color: #39ADFF;">&#xe67f;</i>
-            </div> -->
-            <el-tooltip content="保存" placement="bottom">
-              <span @click="save" class="tools-item">
-                <hite-svg-theme icon="#icon-baocun" />
-              </span>
-            </el-tooltip>
-            <!-- <div class="img-icon" title="添加面板" @click="addWidget">
-              <svg-icon icon-class="add-widget" style="width: 22px; height: 22px;" class-name="add-widget" />
-            </div> -->
-            <el-tooltip content="添加面板" placement="bottom">
-              <span @click="addWidget" class="tools-item">
-                <hite-svg-theme icon="#icon-add-widget" />
-              </span>
-            </el-tooltip>
+            <template v-if="state === 'view'">
+              <el-tooltip content="编辑" placement="bottom">
+                <span @click="editDashboard" class="tools-item">
+                  <hite-svg-theme icon="#icon-bianji" />
+                </span>
+              </el-tooltip>
+            </template>
+            <template v-if="state === 'edit'">
+              <el-tooltip content="返回" placement="bottom">
+                <span @click="goback" class="tools-item">
+                  <hite-svg-theme icon="#icon-tuichubianji" />
+                </span>
+              </el-tooltip>
+              <el-tooltip content="保存" placement="bottom">
+                <span @click="save" class="tools-item">
+                  <hite-svg-theme icon="#icon-baocun" />
+                </span>
+              </el-tooltip>
+              <el-tooltip content="添加面板" placement="bottom">
+                <span @click="addWidget" class="tools-item">
+                  <hite-svg-theme icon="#icon-add-widget" />
+                </span>
+              </el-tooltip>
+            </template>
           </div>
         </div>
         <div class="main-context" ref="mainContext">
@@ -89,11 +77,11 @@
                   <div class="title">{{ item.label }}</div>
                   <div class="btn-action">
                     <span
-                      class="btn-action-btn"
+                      :class="['btn-action-btn', { busy: item.busy }]"
                       @click="refreshWidget(item)"
                     >
                       <svg-icon
-                        class="icon-item refresh"
+                        :class="['icon-item refresh', { busy: item.busy }]"
                         icon-class="refresh"
                         title="刷新"
                       />
@@ -134,7 +122,9 @@
                   </div>
                 </div>
                 <div class="widget-item-body">
-                  <component :is="item.name + '-chart'" :key="item.i" :ref="item.i" :settingData="item.config" :dashboardType="dashboardType" v-if="item.config.hasSetting"/>
+                  <component :is="item.name + '-chart'" :key="item.i" :ref="item.i" 
+                    :settingData="item.config" :dashboardType="dashboardType" @isBusy="val => isBusy(item, val)"
+                    v-if="item.config.hasSetting"/>
                   <p class="no-setting" v-else>请配置面板</p>
                 </div>
               </div>
@@ -354,8 +344,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            height: 40px;
-            padding: 0 18px 0 20px;
+            height: 36px;
+            padding: 0 18px 0 16px;
             background: var(--dashboard-widget-item-header-bg);
             border: 1px solid var(--dashboard-widget-item-border);
             border-radius: 8px 8px 0 0;
@@ -371,12 +361,20 @@
               background: #1890FF;
             }
             .title {
-              font-size: 16px;
+              font-size: 14px;
               font-weight: 600;
               color: var(--basic-font-color);
             }
             .btn-action .btn-action-btn {
               cursor: pointer;
+              &.busy {
+                cursor: not-allowed;
+              }
+              .icon-item {
+                &.busy {
+                  animation: wheel-rotate 2s linear infinite;
+                }
+              }
             }
           }
           .widget-item-body {
@@ -426,6 +424,15 @@
         }
       }
 
+    }
+    @keyframes wheel-rotate {
+      from {
+        transform: rotate(0);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+      
     }
   }
   .widgetDialog-container {

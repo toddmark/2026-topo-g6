@@ -7,6 +7,7 @@
 <!--        <hite-button type="primary" @click="exportWord">导出为Word</hite-button>-->
       </div>
       <div class="main-content" style="display: flex;flex-direction: row;">
+        <div class="outer-line" style="display: flex;flex-direction: column;">
         <div class="health-view-report-content" ref="healthViewReportContent" style="display: flex;flex-direction: column;">
           <div class="report-header" style="display: flex;flex-direction: row;">
             <div class="report-score-chart" ref="reportScoreChart" style="display: flex;">
@@ -18,7 +19,7 @@
                   {{ report.title }}
                 </div>
                 <div class="report-time" style="display: flex;">
-                  生成时间: {{ report.reportTime }}
+                  生成时间: {{ __formatTime(report.reportTime, "YYYY-MM-DD HH:mm:ss") }}
                 </div>
               </div>
               <div class="report-title-down" style="display: flex;flex-direction: column;">
@@ -43,14 +44,14 @@
           </div>
           <div class="report-details" v-if="reportComputed.issueCount>0" style="display: flex;flex-direction: column;">
             <div v-for="category in report.categoryList" :key="category.name" v-if="category.itemList && category.itemList.length" class="report-detail" style="display: flex;flex-direction: column;" >
-              <div class="category">
-                <svg-icon :icon-class="'health_'+category.name" style="width: 13px; height: 13px; border-radius: 0 0 0 0;" />
+              <div class="category" style="display: flex; align-items: center;">
+                <img :src="'/static/images/health/health_'+category.name+'.svg'" style="width: 16px; height: 16px;" />
                 <span class="category-label">{{category.description}}</span>
               </div>
-              <div v-for="item in category.itemList" :key="item.name" v-if="item.ipList && item.ipList.length" class="item">
-                <span class="item-icon"></span>
-                <span class="item-label">{{item.label}}：</span>
-                <span v-for="ip in item.ipList" :key="ip" class="ip">{{ip}}</span>
+              <div v-for="item in category.itemList" :key="item.name" v-if="item.ipList && item.ipList.length" class="item" style="display: flex;flex-wrap: wrap;">
+                <span class="item-icon" style="display: flex;"></span>
+                <span class="item-label" style="display: flex;">{{item.label}}：</span>
+                <span v-for="ip in item.ipList" :key="ip" class="ip" style="display: flex;">{{ip}}</span>
               </div>
             </div>
           </div>
@@ -58,6 +59,9 @@
             <img src="/static/images/health_100.svg"  style="width: 800px; height: 320px; display: flex;" />
             <div class="score_100_font" style="display: flex;">当前网络环境健康</div>
           </div>
+          <div class="report-end">
+          </div>
+        </div>
         </div>
       </div>
     </section>
@@ -68,16 +72,25 @@
 </script>
 
 <style lang="scss" scoped>
+.outer-line{
+  position: relative;
+  border-radius: 5px;
+  border: 1px solid var(--basic-border-color);
+  min-width: 1302px;
+  max-width: 1302px;
+  height: fit-content;
+}
+
 .health-view-report-content {
   position: relative;
   margin-left: 0;
   padding: 5px 50px 5px 50px;
   min-width: 1300px;
   max-width: 1300px;
-  min-height: 1000px;
-  box-shadow: var(--knowledge-search-box-shadow);
+  height: fit-content;
   border-radius: 5px;
-  border: 1px solid var(--basic-border-color);
+  background: #FFFFFF;
+  color: #2C3140;
 
   .high-score {
     color: #52BC47
@@ -115,6 +128,10 @@
     .report-summary-text-issue{
       color: #FC3C3C;
     }
+  }
+
+  .report-end{
+    height: 200px;
   }
 
   .report-detail{
