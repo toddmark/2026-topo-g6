@@ -3,6 +3,7 @@ import { validateIp } from "@/components/hite/ip/rule";
 import { splitString, getArray } from "@/utils/index";
 import conditionTableVue from "@/app/monitor/moSetting/syslogSetting/conditionTable";
 import { syslogLevel, syslogType } from "./constant";
+import { getDefaultSamplingForm, getDefaultTrapReceiveForm, getDefaultSyslogReceiveForm } from "./utils";
 
 export default {
   name: 'sampling',
@@ -32,7 +33,7 @@ export default {
         columns: [
           { name: 'arrow', label: "", type: 'expand', sortable: false, width: 50 },
           { name: "appId", label: "采集器标识", width: 250, widthFixed: true },
-          { name: "label", label: "采集指标名称", width: 200, widthFixed: true },
+          { name: "label", label: "采集器名称", width: 200, widthFixed: true },
           { name: "ip", label: "IP地址", width: 150, widthFixed: true },
           { name: "status", label: "管理状态", type: "template", width: 120 },
           { name: "description", label: "描述", width: 350 },
@@ -106,10 +107,7 @@ export default {
       // sampling指标采集dialog -- start
       samplingDialogVisible: false,
       samplingDialogLoading: false,
-      samplingForm: {
-        ipRange: [],
-        description: "",
-      },
+      samplingForm: getDefaultSamplingForm(),
       samplingFormRules: {
         ipRange: { type: "array", required: true, message: "不能为空", trigger: "change" },
       },
@@ -117,13 +115,7 @@ export default {
       // trap接收设置dialog -- start
       trapReceiveDialogVisible: false,
       trapReceiveDialogLoading: false,
-      trapReceiveForm: {
-        id: null,
-        enable: true,
-        validity: 31,
-        port: [],
-        ip: [],
-      },
+      trapReceiveForm: getDefaultTrapReceiveForm(),
       trapReceiveFormRules: {
         port: { type: "array", required: true, message: "不能为空", trigger: "change" },
       },
@@ -131,20 +123,7 @@ export default {
       // syslog接收设置dialog -- start
       syslogReceiveDialogVisible: false,
       syslogReceiveDialogLoading: false,
-      syslogReceiveForm: {
-        id: null,
-        enable: false,
-        // 保存时间字段使用枚举值（枚举项：1周、1个月<默认>、3个月）
-        validity: 31,
-        port: [],
-        ip: [],
-        config: {},
-        // 等级默认勾选第一排4个
-        level: syslogLevel.slice(0, 4).map((item, index) => index.toString()),
-        // 类型默认全部勾选
-        type: syslogType.map((item, index) => index.toString()),
-        conditions: [],
-      },
+      syslogReceiveForm: getDefaultSyslogReceiveForm(),
       syslogReceiveFormRules: {
         port: { type: "array", required: true, message: "不能为空", trigger: "change" },
         conditions: [
@@ -330,6 +309,8 @@ export default {
     },
     // 指标采集dialog show
     showSamplingDialog(row) {
+      this.$refs?.samplingForm?.clearValidate();
+
       const { _parentRow: { appId } } = row;
       this.samplingDialogVisible = true;
       this.samplingDialogLoading = true;
@@ -381,10 +362,14 @@ export default {
     // 指标采集dialog取消
     cancelSamplingReceive() {
       this.samplingDialogVisible = false;
-      this.$refs.samplingForm.resetFields();
+    },
+    samplingDialogClosed() {
+      this.samplingForm = getDefaultSamplingForm();
     },
     // trap接收dialog show
     showTrapReceive(row) {
+      this.$refs?.trapReceiveForm?.clearValidate();
+
       const { _parentRow: { appId } } = row;
       this.trapReceiveDialogVisible = true;
       this.trapReceiveDialogLoading = true;
@@ -418,7 +403,6 @@ export default {
     },
     // trap接收dialog确认
     confirmTrapReceive() {
-
       this.$refs.trapReceiveForm.validate((valid) => {
         if (!valid) return;
 
@@ -443,10 +427,14 @@ export default {
     // trap接收dialog取消
     cancelTrapReceive() {
       this.trapReceiveDialogVisible = false;
-      this.$refs.trapReceiveForm.resetFields();
+    },
+    trapReceiveDialogClosed() {
+      this.trapReceiveForm = getDefaultTrapReceiveForm();
     },
     // syslog接收dialog show
     showSyslogReceive(row) {
+      this.$refs?.syslogReceiveForm?.clearValidate();
+
       const { _parentRow: { appId }, id, } = row;
       this.syslogReceiveDialogVisible = true;
       this.syslogReceiveDialogLoading = true;
@@ -510,9 +498,10 @@ export default {
     // syslog接收dialog取消
     cancelSyslogReceive() {
       this.syslogReceiveDialogVisible = false;
-      this.$refs.syslogReceiveForm.resetFields();
     },
-
+    syslogReceiveDialogClosed() {
+      this.syslogReceiveForm = getDefaultSyslogReceiveForm();
+    },
     changeCondition(data) {
       this.syslogReceiveForm.conditions = data;
     },
