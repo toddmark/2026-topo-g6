@@ -35,26 +35,20 @@
                         <el-table-column type="selection" fixed="left" label width="50" align="center"
                                          :selectable="()=>true">
                         </el-table-column>
-                        <el-table-column :show-overflow-tooltip="true" :sortable="false" prop="'params'" width="250"
-                                         min-width="250">
+                        <el-table-column :show-overflow-tooltip="true" :sortable="false" prop="'params'" min-width="300">
                           <template slot="header"><span class="table-header-title">参数</span></template>
                           <template slot-scope="scope">{{scope.row.params}}</template>
                         </el-table-column>
-                        <el-table-column :show-overflow-tooltip="true" :sortable="false" prop="'description'"
-                                         min-width="100">
-                          <template slot="header"><span class="table-header-title">描述</span></template>
-                          <template slot-scope="scope">{{scope.row.description}}</template>
-                        </el-table-column>
                         <el-table-column :show-overflow-tooltip="true" :sortable="false" prop="'conditions'"
-                                         width="250">
+                                         width="300">
                           <template slot="header"><span class="table-header-title">条件</span></template>
                           <template slot-scope="scope">
                             <hite-select v-if="scope.row.editable && scope.row.enable" v-model="scope.row.conditions" :disabled="true" enum="health_settings_condition"></hite-select>
                             <span v-else>&nbsp; -</span>
                           </template>
                         </el-table-column>
-                        <el-table-column :show-overflow-tooltip="false" :sortable="false" prop="'value'" width="250"
-                                         min-width="250">
+                        <el-table-column :show-overflow-tooltip="false" :sortable="false" prop="'value'" width="300"
+                                         min-width="300">
                           <template slot="header"><span class="table-header-title">阈值</span><i style="color: #F56C6C; margin-left: 4px;">*</i></template>
                           <template slot-scope="scope">
                             <span class="col-template" style="white-space: nowrap">
@@ -76,8 +70,8 @@
                             </span>
                           </template>
                         </el-table-column>
-                        <el-table-column :show-overflow-tooltip="false" :sortable="false" prop="'value'" width="200"
-                                         min-width="200">
+                        <el-table-column :show-overflow-tooltip="false" :sortable="false" prop="'value'" width="300"
+                                         min-width="300">
                           <template slot="header"><span class="table-header-title">权重(%)</span><i style="color: #F56C6C; margin-left: 4px;">*</i></template>
                           <template slot-scope="scope">
                             <hite-form :model="scope.row" :rules="{weight: [{required: true, message: '不能为空', trigger: 'blur'}]}" label-position="right" :ref="category.name+'_'+scope.row.id+'_weight'" class="content-form">
