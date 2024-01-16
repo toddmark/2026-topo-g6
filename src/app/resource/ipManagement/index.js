@@ -141,12 +141,13 @@ export default {
     },
     queryHistoryList(config) {
       console.log("queryHistoryList");
-      config = { ...this.ipHistoryDialog.form, ...config };
+      const model = JSON.parse(JSON.stringify(config));
+      model.filters = this.__andFilter( model.filters, "ip", "EQ", this.ipHistoryDialog.form.ip);
 
       this.ipHistoryDialog.loading = true;
 
       ipManagementService
-        .queryHistoryPage(config)
+        .queryHistoryPage(model)
         .then((res) => {
           if (res.status == 200) {
             this.ipHistoryDialog.page = res.data.rows;

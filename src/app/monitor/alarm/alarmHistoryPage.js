@@ -12,12 +12,13 @@ export default {
         fileName: ""
       },
       config: {
+        alarmType: null,
         alarmStatus: 'RECOVER',
         resourceId: null,
         detectorId: null
       },
       multipleSelection: [],
-      recoverTableConfig: {
+      tableConfig: {
         selectMode: "multi",
         refresh: {
           topics: "alarm_change"
@@ -30,15 +31,76 @@ export default {
         columns:[
           { name: "alarmLabel", label: "告警名称", width:100, type:"router", router: {name: "alarmDetail", params: "id"}},
           { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:100, widthFixed: true},
-          { name: "indicatorLabel", label: "指标名称", type: 'template', width:100},
-          { name: "resourceName", label: "资源名称", width:120, type:"router", router: {name: "resourceShow", params: [{ paramKey: 'meta',  key: "resourceClass"} , {template: "resource"}, { paramKey: 'id', key: "resourceId"}]}},
-          { name: "theme", label: "主题", type:"template", width:180, search: false, sortable: false, },
+          { name: "indicatorLabel", label: "指标名称", type: 'template', width:100, hidden: () => {
+            return this.config.alarmType !== 'perf'
+          }},
+          { name: "_content", label: "日志内容", search:false , hidden: () => {
+            return this.config.alarmType !== 'syslog'
+          }},
+          { name: "resourceName", label: "资源名称", width:120, type:"router", router: {name: "resourceShow", params: [{ paramKey: 'meta',  key: "resourceClass"} , {template: "resource"}, { paramKey: 'id', key: "resourceId"}]}, hidden: () => {
+            return this.config.alarmType !== 'trap'
+          }},
+          { name: "theme", label: "主题", type:"template", width:180, search: false, sortable: false, hidden: () => {
+            return this.config.alarmType !== 'trap'
+          }},
           { name: "alarmTime", label: "告警时间", type: Date, width:160, widthFixed: true},
           { name: "duration", label: "持续时长", width:150, widthFixed: true, search: false, sortable: false },
           { name: "recoverTime", label: "恢复时间", type: Date, width:180, widthFixed: true},
           { name: "recoverReason", label: "恢复原因", type: 'enum', enum: "alarm_recover_reason", width:80}
         ],
         sort: { column: 'alarmTime',order: 'desc'},
+      },
+      tableConfigTrapSyslog: {
+        selectMode: "multi",
+        refresh: {
+          topics: "alarm_change"
+        },
+        cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
+          if(column.property == 'resourceLabel' || column.property == 'detectorLabel') {
+            return { color: "#18AFFF"}
+          }
+        },
+        columns:[
+          { name: "alarmLabel", label: "告警名称", width:100, type:"router", router: {name: "alarmDetail", params: "id"}},
+          { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:100, widthFixed: true},
+          { name: "indicatorLabel", label: "指标名称", type: 'template', width:100, hidden: () => {
+            return this.config.alarmType !== 'perf'
+          }},
+          { name: "_content", label: "日志内容", search:false , hidden: () => {
+            return this.config.alarmType !== 'syslog'
+          }},
+          { name: "resourceName", label: "资源名称", width:120, type:"router", router: {name: "resourceShow", params: [{ paramKey: 'meta',  key: "resourceClass"} , {template: "resource"}, { paramKey: 'id', key: "resourceId"}]}, hidden: () => {
+            return this.config.alarmType !== 'trap'
+          }},
+          { name: "theme", label: "主题", type:"template", width:180, search: false, sortable: false, hidden: () => {
+            return this.config.alarmType !== 'trap'
+          }},
+          { name: "alarmTime", label: "告警时间", type: Date, width:180, widthFixed: true},
+          { name: "duration", label: "持续时长", width:150, widthFixed: true, search: false, sortable: false },
+          { name: "recoverTime", label: "恢复时间", type: Date, width:180, widthFixed: true},
+          { name: "recoverReason", label: "恢复原因", type: 'enum', options: [{
+              label: '自动恢复',
+              value: 'AUTO_RECOVER'
+            }, {
+              label: '人工恢复',
+              value: 'ARTIFICIAL_RECOVER'
+            }, {
+              label: '规则更新',
+              value: 'DETECTOR_UPDATE'
+            }, {
+              label: '规则移除',
+              value: 'DETECTOR_REMOVE'
+            }, {
+              label: '规则停用',
+              value: 'DETECTOR_STOP'
+            }, {
+              label: '资源停用',
+              value: 'RESOURCE_STOP'
+            }, {
+              label: '资源删除',
+              value: 'RESOURCE_DELETED'
+            }], width:100, widthFixed: true}],
+        sort: { column: 'alarmTime', order: 'desc'},
       },
       page: [],
       isBeeper: false,
@@ -57,6 +119,7 @@ export default {
   created() {
     this.config.resourceId = this.$route.params.resourceId
     this.config.detectorId = this.$route.params.detectorId
+    this.config.alarmType = this.$route.query.alarmType
   },
   methods: {
     loadPage(config){
@@ -69,7 +132,11 @@ export default {
             })
           }
           this.page = res.data.rows
-          this.recoverTableConfig.total = res.data.total
+          if(this.config.alarmType == 'perf') {
+            this.tableConfig.total = res.data.total
+          } else {
+            this.tableConfigTrapSyslog.total = res.data.total
+          }
           this.isBeeper = true
         } else {
           // this.$message.error(res.message);
