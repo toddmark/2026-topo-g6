@@ -1,5 +1,4 @@
 import healthDevSettingService from "@/api/operation/healthDevSettingService";
-import healthRuleService from "@/api/operation/healthRuleService";
 
 export default {
   name: 'healthSettings',
@@ -28,14 +27,6 @@ export default {
         if (res.status === 200) {
           this.settings = res.data;
           this.settings.forEach((category) => {
-            if (category.itemList && category.itemList.length) {
-              category.itemList.forEach(item => {
-                let itemOption = this.$store.getters.dictionaryInfo['health_category_item'].options.find(option => option.value === item.name);
-                if (itemOption) {
-                  item.description = itemOption.description;
-                }
-              });
-            }
             setTimeout(() => {
               category.itemList.filter(item => item.enable).forEach(row => {
                 this.$refs[category.name][0].toggleRowSelection(row, true);
