@@ -332,6 +332,7 @@ export default {
               line-height: 26px;
               flex: 1;
               overflow: hidden;
+              word-break: break-all;
               .content-label {
                 font-weight: 600;
               }
