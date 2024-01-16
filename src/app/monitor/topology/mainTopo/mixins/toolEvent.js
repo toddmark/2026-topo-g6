@@ -128,11 +128,16 @@ export default {
           const appDom = document.getElementsByClassName("app-main")[0];
           const bgColor = window.getComputedStyle(appDom).backgroundColor;
           const finalBgcolor = this.config?.backgroundSet?.color || bgColor;
+          const currentZoom = this.graph.getZoom();
+          this.graph.zoomTo(1);
           this.graph.downloadFullImage(this.graphTitle, "image/png", {
             backgroundColor: finalBgcolor,
             padding: [15, 15, 15, 15],
           });
+          this.graph.zoomTo(currentZoom);
+
           break;
+
         case "layoutType":
           let layoutConfig = {
             "concentric": {
