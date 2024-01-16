@@ -114,3 +114,14 @@ export const importRecord = (allData) => {
     data,
   });
 };
+
+// 全部加入白名单
+export const addAllToWhiteList = (allData) => {
+  const { recordId, ...data } = allData;
+
+  return cmdbRequest({
+    url: `api/v1/ip/manager/scan/record/addWhiteList/${recordId}`,
+    method: "post",
+    data,
+  });
+};

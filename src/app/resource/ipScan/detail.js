@@ -147,17 +147,22 @@ export default {
         type: "warning",
       })
         .then(() => {
-          // ipScanService.addManagerWhiteList([row.id]).then((res) => {
-          //   if (res.status === 200) {
-          //     this.$message({
-          //       message: "成功",
-          //       type: "success",
-          //     });
-          //     this.refresh();
-          //   } else {
-          //     this.$errorTip(res.message);
-          //   }
-          // });
+          ipScanService
+            .addAllToWhiteList({
+              recordId: this.$route.params.id,
+              full: true,
+            })
+            .then((res) => {
+              if (res.status === 200) {
+                this.$message({
+                  message: "成功",
+                  type: "success",
+                });
+                this.refresh();
+              } else {
+                this.$errorTip(res.message);
+              }
+            });
         })
         .catch(() => {});
     },

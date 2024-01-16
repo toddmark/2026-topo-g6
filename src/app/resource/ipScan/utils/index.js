@@ -8,9 +8,9 @@ const defaultScanParametersDialog = {
     scanStatus: "0",
     scanInterval: 60,
     alertStatus: "0",
-    importAlertLevel: "5",
-    macBindingAlertLevel: "5",
-    portBindingAlertLevel: "5",
+    importAlertLevel: "3",
+    macBindingAlertLevel: "3",
+    portBindingAlertLevel: "3",
     switchIdList: [],
   },
   rules: {
