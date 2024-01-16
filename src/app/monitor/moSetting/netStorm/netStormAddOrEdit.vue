@@ -683,6 +683,9 @@ export default {
         }
         return item;
       });
+
+      const isAllTrue = this.linksTable.every(item => item.enable);
+      this.switchAll = isAllTrue;
     },
 
     goback() {
@@ -895,7 +898,7 @@ export default {
         }
         item.enable = val;
       });
-      console.log('tempobj',tempObj);
+
       const newList = Object.entries(tempObj).map((item) => {
         return item[1];
       });
@@ -1006,6 +1009,7 @@ export default {
         });
       });
       this.linksTable = this.linksTable.concat(needConcat);
+      this.switchAll = false;
     },
   },
 };
