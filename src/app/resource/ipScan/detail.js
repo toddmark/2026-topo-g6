@@ -180,6 +180,10 @@ export default {
 
         ipScanService.addManagerWhiteList(data).then((res) => {
           if (res.status === 200) {
+            this.$message({
+              message: "成功",
+              type: "success",
+            });
             this.$refs.scanInfoTable.reloadData();
           } else {
             this.$errorTip(res.message);
@@ -188,7 +192,7 @@ export default {
       } catch {}
     },
     handleMoveOutIconClick(row) {
-      this.addManagerWhiteList({ data: { ipList: [row.ip] } });
+      this.addManagerWhiteList({ data: [row.ip] });
     },
     moveToWhiteList() {
       const selection = this.$refs.scanInfoTable.getSelection();
@@ -199,7 +203,7 @@ export default {
 
       const ipList = selection.map((item) => item.ip);
 
-      this.addManagerWhiteList({ data: { ipList } });
+      this.addManagerWhiteList({ data: ipList });
     },
     getChildTablePage(expand) {
       let memberList = getArray(expand.row.memberList);

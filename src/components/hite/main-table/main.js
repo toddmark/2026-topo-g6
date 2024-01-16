@@ -95,7 +95,7 @@ export default {
           } else if (column.options != undefined && column.options.length > 0) {
             this.optionMap[column.name] = column.options
           }
-          if (column.search === false || column.search === "false") {
+          if (column.search === false || column.search === "false" || column.type === "expand") {
           } else {
             let value = column.name;
             if (column.column != null) {
