@@ -105,16 +105,16 @@ const listResourceLinks = (resources) => {
 
 const topoPeek = (elements) => {
   let ids = [];
-  if(elements != null && elements.length > 0){
-    for(let ele of elements){
+  if (elements != null && elements.length > 0) {
+    for (let ele of elements) {
       let id = ele.resourceId;
-      if(id != null && id != ""){
+      if (id != null && id != "") {
         ids.push(id)
       }
     }
   }
 
-  if(ids.length == 0){
+  if (ids.length == 0) {
     // return;
   }
   return cmdbRequest({
@@ -140,6 +140,13 @@ const group = (model, property) => {
   })
 }
 
+const getResourceById = (id, comp) => {
+  return cmdbRequest({
+    url: `/api/v1/resource/object/${id}?components=${comp}`,
+    method: 'get',
+  })
+}
+
 export default {
   tree,
   page,
@@ -150,5 +157,6 @@ export default {
   updateStatus,
   topoPeek,
   getComponentsByIndicator,
-  group
+  group,
+  getResourceById
 }
