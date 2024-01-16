@@ -505,6 +505,7 @@ export default {
             });
           } else {
             this.tipInfoTreeData = serverData;
+            config.tipInfo = serverData;
           }
           this.origin.tipInfo = JSON.parse(JSON.stringify(serverData));
           this.$refs.tipInfoList?.setCheckedKeys(this.tipInfoTreeData);
@@ -513,6 +514,9 @@ export default {
     },
 
     tipInfoCheck(data) {
+      if(this.form.config.hasDeleted) {
+        return;
+      }
       this.form.config.tipInfo = data;
       this.$emit("updateNodeInfo", this.form);
       this.$emit("updateNodeInfo", this.form);
