@@ -84,10 +84,10 @@ export default {
   .font-color-outer-wrapper {
     width: 20px;
     height: 20px;
-    background: #F2F5F6;
+    background: var(--font-color-outer-wrapper-bg);
     border-radius: 2px 2px 2px 2px;
     opacity: 1;
-    border: 1px solid #C1C1C1;
+    border: 1px solid var(--font-color-outer-wrapper-border);
     display: flex;
     justify-content: center;
     align-items: center;
