@@ -514,9 +514,6 @@ export default {
     },
 
     tipInfoCheck(data) {
-      if(this.form.config.hasDeleted) {
-        return;
-      }
       this.form.config.tipInfo = data;
       this.$emit("updateNodeInfo", this.form);
       this.$emit("updateNodeInfo", this.form);
