@@ -249,6 +249,9 @@ export default {
     refresh() {
       this.queryScanRecordById();
       this.$refs.scanInfoTable.reloadData();
+      if (this.record.status == "processing") {
+        this.cost = this.__formatDuration(this.record.startTime);
+      }
     },
     refreshCost() {
       if (this.form.status == "processing") {

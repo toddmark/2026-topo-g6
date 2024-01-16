@@ -98,6 +98,13 @@
       topics="ip_scan"
       @beep="refresh"
     ></hite-beeper>
+    <hite-beeper
+      :id="'ip_scan_detail_' + $route.params.id"
+      v-if="this.form.status === 'processing'"
+      :type="'timer'"
+      :timeout="1"
+      @beep="refreshCost"
+    ></hite-beeper>
   </div>
 </template>
 

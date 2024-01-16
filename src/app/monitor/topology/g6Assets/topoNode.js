@@ -1,6 +1,7 @@
 import G6 from "@antv/g6";
 import { nodeLabelOptions } from "../constant";
 
+
 const TopoNode = (options) => {
   const { labelColor, alarmLevel, ref } = options;
   G6.registerNode(
@@ -143,7 +144,7 @@ const TopoNode = (options) => {
 
               switch (whichLabel) {
                 case nodeLabelOptions[0].value:
-                  label ='l' + label || customLabel || "";
+                  label = 'lab' + label || customLabel || "";
                   break;
                 case nodeLabelOptions[1].value:
                   // resourceName
@@ -155,7 +156,7 @@ const TopoNode = (options) => {
                   break;
                 case nodeLabelOptions[3].value:
                   // mac
-                  label ='mac' + cfg.mac || '';
+                  label = 'mac' + cfg.mac || '';
                   break;
               }
 

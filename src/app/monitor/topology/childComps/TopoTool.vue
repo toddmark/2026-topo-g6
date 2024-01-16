@@ -1048,7 +1048,8 @@ export default {
   }
 }
 .topo-color-picker {
-  margin-left: 2px;
+  margin-left: 4px;
+  margin-right: 4px;
   position: relative;
   top: 2px;
 }
