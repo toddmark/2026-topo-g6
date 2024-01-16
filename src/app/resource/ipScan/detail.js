@@ -148,7 +148,7 @@ export default {
       })
         .then(() => {
           ipScanService
-            .importRecord({ recordId: this.$route.params.id, full: true })
+            .importRecord({ recordId: this.$route.params.id, params: { full: true } })
             .then((res) => {
               if (res.status === 200) {
                 this.$message({

@@ -683,6 +683,9 @@ export default {
         }
         return item;
       });
+
+      const isAllTrue = this.linksTable.every(item => item.enable);
+      this.switchAll = isAllTrue;
     },
 
     goback() {
@@ -879,21 +882,23 @@ export default {
     recombineStormNodeConfigList(val) {
       const tempObj = {};
       this.linksTable.forEach((item) => {
-        if (!tempObj[item.linkId]) {
-          tempObj[item.linkId] = {
-            linkId: item.linkId,
-            index: null || item.index,
+        const addKey = `${item.resourceId}-${item.index}`;
+        if (!tempObj[addKey]) {
+          tempObj[addKey] = {
+            resourceId: item.resourceId,
+            portIndex: null || item.index,
             fromEnable: false,
             toEnable: false,
           };
         }
         if (item.type === "from") {
-          tempObj[item.linkId].fromEnable = val;
+          tempObj[addKey].fromEnable = val;
         } else {
-          tempObj[item.linkId].toEnable = val;
+          tempObj[addKey].toEnable = val;
         }
         item.enable = val;
       });
+
       const newList = Object.entries(tempObj).map((item) => {
         return item[1];
       });
@@ -1004,6 +1009,7 @@ export default {
         });
       });
       this.linksTable = this.linksTable.concat(needConcat);
+      this.switchAll = false;
     },
   },
 };

@@ -412,7 +412,7 @@ export default {
               res.data.tableConfig,
               {}
             );
-            this.resource.config.selectMode = "single";
+            this.resource.config.selectMode = "multi";
             this.$refs.resourceTable.reloadData();
           } else {
             this.$error("加载表单失败", res);
@@ -450,8 +450,9 @@ export default {
     },
     confirmResource() {
       let selection = this.$refs.resourceTable.getSelection();
+      selection = getArray(selection);
 
-      if (selection == null) {
+      if (selection.length === 0) {
         this.$message({
           message: "请选择资源",
           type: "warning",
@@ -460,22 +461,20 @@ export default {
       }
 
       const { switchIdList } = this.scanParametersDialog.form;
-      const ifSelected = switchIdList.find(
-        (resource) => resource.resourceId == selection.id
-      );
+      const selectedMap = switchIdList.reduce((selectedMap, item) => {
+        selectedMap[item.resourceId] = true;
 
-      if (ifSelected) {
-        this.$message({
-          message: "该资源已选择",
-          type: "warning",
-        });
-        return;
-      }
+        return selectedMap;
+      }, {});
 
-      selection.resourceId = selection.id;
-      selection.resourceLabel = selection.label;
+      selection.forEach((item) => {
+        if (!selectedMap[item.id]) {
+          item.resourceId = item.id;
+          item.resourceLabel = item.label;
 
-      switchIdList.push(selection);
+          switchIdList.push(item);
+        }
+      });
 
       this.switchIdListValidateActor();
 
