@@ -144,19 +144,19 @@ const TopoNode = (options) => {
 
               switch (whichLabel) {
                 case nodeLabelOptions[0].value:
-                  label = 'lab' + label || customLabel || "";
+                  label = label || customLabel || "";
                   break;
                 case nodeLabelOptions[1].value:
                   // resourceName
-                  label = 'res' + config.resourceInfo?.label || "";
+                  label = config.resourceInfo?.label || "";
                   break;
                 case nodeLabelOptions[2].value:
                   // ip
-                  label = 'ip' + ip || "";
+                  label = ip || "";
                   break;
                 case nodeLabelOptions[3].value:
                   // mac
-                  label = 'mac' + cfg.mac || '';
+                  label = cfg.mac || '';
                   break;
               }
 
