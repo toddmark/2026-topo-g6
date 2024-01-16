@@ -125,3 +125,12 @@ export const addAllToWhiteList = (allData) => {
     data,
   });
 };
+
+// 关闭扫描任务，扫描页面
+export const stop = (recordId) => {
+  return cmdbRequest({
+    url: `api/v1/ip/manager/scan/stop/${recordId}`,
+    method: "post",
+    data: {},
+  });
+};

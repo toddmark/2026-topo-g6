@@ -848,25 +848,27 @@ export default {
 
       if (serverConfigList?.length > 0) {
         serverConfigList.forEach((item) => {
-          const tempObj = {
-            linkId: item.resourceInstance.id,
-            linkLabel: "",
-            resource: item.resourceInstance.label,
-            resourceId: item.resourceInstance.id,
-            port: item.portInstance.name,
-            vlan: item.portInstance.vlan,
-            type: "from",
-            index: item.portInstance.index,
-            enable: true,
-          };
-          const existIndex = `${tempObj.resourceId}-${tempObj.index}`;
-          if (currentListResource.includes(existIndex)) {
-            const findResultOne = result.filter(
-              (item) => `${item.resourceId}-${item.index}` === existIndex
-            );
-            findResultOne[0].enable = true;
-          } else {
-            result.push(tempObj);
+          if (item.portIndex) {
+            const tempObj = {
+              linkId: item.resourceInstance.id,
+              linkLabel: "",
+              resource: item.resourceInstance.label,
+              resourceId: item.resourceInstance.id,
+              port: item.portInstance.name,
+              vlan: item.portInstance.vlan,
+              type: "from",
+              index: item.portInstance.index,
+              enable: true,
+            };
+            const existIndex = `${tempObj.resourceId}-${tempObj.index}`;
+            if (currentListResource.includes(existIndex)) {
+              const findResultOne = result.filter(
+                (item) => `${item.resourceId}-${item.index}` === existIndex
+              );
+              findResultOne[0].enable = true;
+            } else {
+              result.push(tempObj);
+            }
           }
         });
       }
@@ -911,13 +913,14 @@ export default {
       let isExist = false;
       let nowItem = null;
       this.form.stormNodeConfigList.forEach((item) => {
-        isExist = `${item.resourceId}-${item.index}` === `${resourceId}-${index}`;
+        isExist =
+          `${item.resourceId}-${item.portIndex}` === `${resourceId}-${index}`;
         if (isExist) {
           nowItem = item;
         }
       });
+
       if (nowItem) {
-        console.log("link", resourceId);
         nowItem[`${type}Enable`] = val;
       } else {
         nowItem = { resourceId };

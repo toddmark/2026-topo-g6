@@ -52,6 +52,16 @@ export default {
         operation: {
           actions: [
             {
+              name: "stop",
+              label: "终止扫描",
+              icon: "stop",
+              act: this.stop,
+              hide: true,
+              validate: (row, index) => {
+                return row.status === "processing";
+              },
+            },
+            {
               name: "delete",
               label: "删除",
               icon: "delete",
@@ -185,6 +195,29 @@ export default {
     },
     refresh() {
       this.$refs.table.reloadData();
+    },
+    stop(row, index) {
+      this.$confirm("确认终止扫描吗?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          ipScanService
+            .stop(row.id)
+            .then((res) => {
+              if (res.status == 200) {
+                this.$refs.table.reloadData();
+                this.$success("终止成功");
+              } else {
+                this.$error("终止失败", res);
+              }
+            })
+            .catch((err) => {
+              this.$error("终止失败", err);
+            });
+        })
+        .catch(() => {});
     },
     deleteRow(row) {
       this.$confirm("确认删除吗?", "提示", {

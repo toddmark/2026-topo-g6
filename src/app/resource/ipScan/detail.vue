@@ -7,6 +7,12 @@
         <hite-button type="primary" @click="moveAllToWhiteList"
           >全部加入白名单</hite-button
         >
+        <hite-button
+          type="primary"
+          @click="stop"
+          v-if="form.status == 'processing'"
+          >终止扫描</hite-button
+        >
       </div>
       <div class="main-content">
         <hite-collapse>
