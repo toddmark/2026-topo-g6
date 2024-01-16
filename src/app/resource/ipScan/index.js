@@ -11,7 +11,7 @@ export default {
         refresh: {
           topics: "monitor_discovery_record",
         },
-        selectMode: "multi",
+        selectMode: false,
         columns: [
           {
             name: "label",

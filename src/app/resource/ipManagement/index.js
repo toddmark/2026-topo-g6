@@ -88,6 +88,9 @@ export default {
               label: "移出白名单",
               icon: "&#xe6a2",
               act: this.handleMoveOutIconClick,
+              validate: (row, index) => {
+                return row.status === "normal";
+              },
             },
           ],
         },
@@ -178,7 +181,7 @@ export default {
         .catch(() => {});
     },
     moveOut(row) {
-      const data = { ipList: [row.ip] };
+      const data = [row.ip];
 
       return ipScanService.deleteManagerWhiteList(data).then((res) => {
         if (res.status === 200) {
