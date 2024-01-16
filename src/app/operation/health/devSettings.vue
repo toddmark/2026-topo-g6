@@ -38,20 +38,18 @@
                                            :selectable="()=>true">
                           </el-table-column>
                           <el-table-column :show-overflow-tooltip="true" :sortable="false" prop="'params'"
-                                           min-width="300">
+                                           min-width="200">
                             <template slot="header"><span class="table-header-title">参数</span></template>
                             <template slot-scope="scope">{{ scope.row.params }}</template>
                           </el-table-column>
-                          <el-table-column :show-overflow-tooltip="true" :sortable="false" prop="'conditions'"
-                                           width="300">
+                          <el-table-column :show-overflow-tooltip="true" :sortable="false" prop="'conditions'" min-width="200">
                             <template slot="header"><span class="table-header-title">条件</span></template>
                             <template slot-scope="scope">
-                              <sapn v-if="scope.row.editable && scope.row.enable">&nbsp; {{ scope.row.conditions }}</sapn>
-                              <span v-else>&nbsp; -</span>
+                              <sapn>&nbsp; {{ scope.row.conditions }}</sapn>
                             </template>
                           </el-table-column>
-                          <el-table-column :show-overflow-tooltip="false" :sortable="false" prop="'value'" width="300"
-                                           min-width="300">
+                          <el-table-column :show-overflow-tooltip="false" :sortable="false" prop="'value'"
+                                           min-width="200">
                             <template slot="header"><span class="table-header-title">阈值</span><i
                               style="color: #F56C6C; margin-left: 4px;">*</i></template>
                             <template slot-scope="scope">
@@ -74,12 +72,12 @@
                                 </hite-form-item>
                                 </hite-form>
                               </hite-row>
-                              <span v-else>&nbsp; -</span>
+                              <span v-else>&nbsp; {{scope.row.value}}</span>
                             </span>
                             </template>
                           </el-table-column>
-                          <el-table-column :show-overflow-tooltip="false" :sortable="false" prop="'value'" width="300"
-                                           min-width="300">
+                          <el-table-column :show-overflow-tooltip="false" :sortable="false" prop="'value'"
+                                           min-width="200">
                             <template slot="header"><span class="table-header-title">权重(%)</span><i
                               style="color: #F56C6C; margin-left: 4px;">*</i></template>
                             <template slot-scope="scope">
