@@ -43,7 +43,7 @@
                                          width="300">
                           <template slot="header"><span class="table-header-title">条件</span></template>
                           <template slot-scope="scope">
-                            <hite-select v-if="scope.row.editable && scope.row.enable" v-model="scope.row.conditions" :disabled="true" enum="health_settings_condition"></hite-select>
+                            <hite-select v-if="scope.row.editable && scope.row.enable" v-model="scope.row.conditions" :disabled="true" enum="system_comparison"></hite-select>
                             <span v-else>&nbsp; -</span>
                           </template>
                         </el-table-column>

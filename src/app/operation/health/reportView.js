@@ -128,7 +128,6 @@ export default {
             category.label = option.label;
             if (category.itemList && category.itemList.length) {
               category.itemList.forEach(item => {
-                console.info(this.$store.getters.dictionaryInfo['health_category_item']);
                 let itemOption = this.$store.getters.dictionaryInfo['health_category_item'].options.find(i => i.value === item.name)
                 if (itemOption) {
                   item.label = itemOption.label;
