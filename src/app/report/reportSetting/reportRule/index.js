@@ -171,7 +171,7 @@ export default {
       reportRuleService.execReportRule(id).then(res => {
         if(res.status === 200) {
           this.$message({
-            message: '生成报表成功',
+            message: '操作成功',
             type: 'success'
           });
         } else {
@@ -179,7 +179,7 @@ export default {
           //   message: '生成报表失败：' + res.message,
           //   type: 'error'
           // });
-          this.$errorTip('生成报表失败：' + res.message);
+          this.$errorTip('操作失败：' + res.message);
         }
       })
     },

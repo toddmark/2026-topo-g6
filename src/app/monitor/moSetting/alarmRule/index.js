@@ -9,6 +9,7 @@ export default {
   computed: {
   },
   created() {
+    this.config.resourceClass = this.$route.query.resourceClass
   },
   data(){
     return {
@@ -62,9 +63,15 @@ export default {
   },
   methods: {
     getFirstLeaf(data) {
-      this.config.resourceClass = data.name
+      if(this.config.resourceClass) {
+        this.$nextTick(() => {
+          this.$refs.table.reloadData()
+        })
+      } else {
+        this.config.resourceClass = data.name
+      }
       this.$nextTick(() => {
-        this.$refs.resourceTree.setCurrentKey(data.id)
+        this.$refs.resourceTree.setCurrentKey(this.config.resourceClass)
       })
     },
     getResourceMetrics(data) {

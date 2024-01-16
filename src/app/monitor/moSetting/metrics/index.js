@@ -56,7 +56,7 @@ export default {
       this.config.selectClass = data.name
       this.rightId = data.id
       this.$nextTick(() => {
-        this.$refs.resourceTree.setCurrentKey(data.id)
+        this.$refs.resourceTree.setCurrentKey(data.name)
       })
     },
     getResourceMetrics(data) {
@@ -64,7 +64,7 @@ export default {
       this.tableConfig.pageNum = 1
       this.rightId = data.id
       this.$nextTick(() => {
-        this.$refs.resourceTree.setCurrentKey(data.id)
+        this.$refs.resourceTree.setCurrentKey(data.name)
       })
       this.$refs.table.reloadData();
     },

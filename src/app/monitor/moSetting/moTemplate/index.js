@@ -272,7 +272,7 @@ export default {
       oriId: null,
       oriIsDefault: false,
       formJson: '',
-      nodeId: null,
+      nodeName: null,
       copyVisible: false,
       onlineValues: ['ip_status', 'alive'],
       onlineComparison: 'EQ',
@@ -434,12 +434,12 @@ export default {
       this.tempAlarmRuleData = JSON.parse(JSON.stringify(row))
     },
     getFirstLeaf(data) {
-      this.nodeId = data.id
+      this.nodeName = data.name
       this.form.resourceClass = data.name
       this.getDefaultForm()
       this.getNodeTemplateList()
       this.$nextTick(() => {
-        this.$refs.resourceTree.setCurrentKey(data.id)
+        this.$refs.resourceTree.setCurrentKey(data.name)
       })
     },
     getMetricsList() {
@@ -465,7 +465,7 @@ export default {
       })
     },
     moNodeClick(data) {
-      if(data.id == this.nodeId) {
+      if(data.name == this.nodeName) {
         return
       }
       if(this.formJson !== JSON.stringify(this.form)) {
@@ -475,14 +475,14 @@ export default {
           type: 'warning'
         }).then(() => {
           this.$refs.form.clearValidate()
-          this.nodeId = data.id
+          this.nodeName = data.name
           this.mode = 'review'
           this.showIndicatorTable = false
           this.form.resourceClass = data.name
           this.getDefaultForm(true)
           this.getNodeTemplateList()
           this.$nextTick(() => {
-            this.$refs.resourceTree.setCurrentKey(data.id);
+            this.$refs.resourceTree.setCurrentKey(data.name);
           })
         }).catch(() => {
           this.$message({
@@ -490,19 +490,19 @@ export default {
             message: '已取消操作'
           })
           this.$nextTick(() => {
-            this.$refs.resourceTree.setCurrentKey(this.nodeId);
+            this.$refs.resourceTree.setCurrentKey(this.nodeName);
           })  
         })
       } else {
         this.$refs.form.clearValidate()
-        this.nodeId = data.id
+        this.nodeName = data.name
         this.mode = 'review'
         this.showIndicatorTable = false
         this.form.resourceClass = data.name
         this.getDefaultForm(true)
         this.getNodeTemplateList()
         this.$nextTick(() => {
-          this.$refs.resourceTree.setCurrentKey(data.id);
+          this.$refs.resourceTree.setCurrentKey(data.name);
         })
       }
     },
@@ -922,7 +922,7 @@ export default {
             this.getDefaultForm(true)
             this.getNodeTemplateList()
             this.$nextTick(() => {
-              this.$refs.resourceTree.setCurrentKey(data.id);
+              this.$refs.resourceTree.setCurrentKey(this.form.resourceClass);
             })
           } else {
             // this.$message({

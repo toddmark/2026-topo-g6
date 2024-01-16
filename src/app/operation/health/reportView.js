@@ -59,12 +59,25 @@ export default {
       this.scoreChart = echarts.init(this.$refs.reportScoreChart, 'hiteTheme')
       const series = [{
         type: 'radar',
+        itemStyle:{
+          color: '#FFFFFF',
+          borderColor:'#1DBBFF',
+          borderWidth: 1
+        },
+        lineStyle:{
+          color: '#1DBBFF'
+        },
+        areaStyle:{
+          shadowColor: '#1DBBFF',
+          shadowBlur: 10,
+          opacity:0.1
+        },
+        label: {
+          show: true,
+          position: 'top'
+        },
         data: [{
-          value: this.reportComputed.chartValue,
-          label: {
-            show: true,
-            position: 'inside'
-          }
+          value: this.reportComputed.chartValue
         }]
       }];
       this.scoreChartOption = {

@@ -44,8 +44,8 @@
           </div>
           <div class="report-details" v-if="reportComputed.issueCount>0" style="display: flex;flex-direction: column;">
             <div v-for="category in report.categoryList" :key="category.name" v-if="category.itemList && category.itemList.length" class="report-detail" style="display: flex;flex-direction: column;" >
-              <div class="category">
-                <svg-icon :icon-class="'health_'+category.name" style="width: 13px; height: 13px; border-radius: 0 0 0 0;" />
+              <div class="category" style="display: flex; align-items: center;">
+                <img :src="'/static/images/health/health_'+category.name+'.svg'" style="width: 16px; height: 16px;" />
                 <span class="category-label">{{category.description}}</span>
               </div>
               <div v-for="item in category.itemList" :key="item.name" v-if="item.ipList && item.ipList.length" class="item" style="display: flex;flex-wrap: wrap;">

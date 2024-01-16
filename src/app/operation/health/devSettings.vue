@@ -62,7 +62,7 @@
                                 <hite-form :model="scope.row" :rules="{value: [{required: true, message: '不能为空', trigger: 'blur'}]}" label-position="right" :ref="category.name+'_'+scope.row.id+'_value'" class="content-form">
                                 <hite-form-item prop="value" >
                                 <hite-col :span="scope.row.unit?19:24">
-                                  <el-input-number v-model="scope.row.value" controls-position="right"></el-input-number>
+                                  <el-input-number :precision="0" :min="0" v-model="scope.row.value" controls-position="right"></el-input-number>
                                 </hite-col>
                                 <hite-col :span="5" v-if="scope.row.unit" style="padding: 5px 0 0 5px">
                                   <span>

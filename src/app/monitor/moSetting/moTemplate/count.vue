@@ -2,9 +2,9 @@
   <a>
     <hite-button @click="openSetting" label="关联资源">
     </hite-button>
-    <hite-dialog title="关联资源" :visible.sync="show" width="1300px" height="70%" top="9vh" :append-to-body="false">
+    <hite-dialog title="关联资源" :visible.sync="show" width="1300px" height="70%" top="9vh" :append-to-body="false" showClose @close="closeSetting">
       <div class="dialog-wrapper" v-if="show">
-        <div class="dialog-table">
+        <div class="dialog-tabs">
           <el-tabs type="card" class="value-table" v-model="current" tab-position="top">
             <el-tab-pane :label="'已命中(' + hits + ')'" name="hits">
               <hite-main-table ref="table" v-if="current == 'hits'" v-model="pageModel" :page="page" @load="loadHits">
@@ -51,9 +51,9 @@
           </el-tabs>
         </div>
       </div>
-      <div slot="footer" class="dialog-footer">
+      <!-- <div slot="footer" class="dialog-footer">
         <hite-button @click="closeSetting">关闭</hite-button>
-      </div>
+      </div> -->
     </hite-dialog>
   </a>
 </template>
