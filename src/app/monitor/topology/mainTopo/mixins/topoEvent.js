@@ -22,7 +22,6 @@ export default {
           service.getData(resourceId, params).then(res => {
             const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
             const liItems = tooltipDom.children[0]?.children;
-
             if (res.data) {
               liItems && liItems.forEach(item => {
                 const name = item.getAttribute('data-attr');
