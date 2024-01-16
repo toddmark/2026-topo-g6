@@ -7,6 +7,7 @@
 <!--        <hite-button type="primary" @click="exportWord">导出为Word</hite-button>-->
       </div>
       <div class="main-content" style="display: flex;flex-direction: row;">
+        <div class="outer-line" style="display: flex;flex-direction: column;">
         <div class="health-view-report-content" ref="healthViewReportContent" style="display: flex;flex-direction: column;">
           <div class="report-header" style="display: flex;flex-direction: row;">
             <div class="report-score-chart" ref="reportScoreChart" style="display: flex;">
@@ -61,6 +62,7 @@
           <div class="report-end">
           </div>
         </div>
+        </div>
       </div>
     </section>
   </div>
@@ -70,6 +72,15 @@
 </script>
 
 <style lang="scss" scoped>
+.outer-line{
+  position: relative;
+  border-radius: 5px;
+  border: 1px solid var(--basic-border-color);
+  min-width: 1302px;
+  max-width: 1302px;
+  height: fit-content;
+}
+
 .health-view-report-content {
   position: relative;
   margin-left: 0;
@@ -77,9 +88,7 @@
   min-width: 1300px;
   max-width: 1300px;
   height: fit-content;
-  box-shadow: var(--knowledge-search-box-shadow);
   border-radius: 5px;
-  border: 1px solid var(--basic-border-color);
   background: #FFFFFF;
   color: #2C3140;
 
