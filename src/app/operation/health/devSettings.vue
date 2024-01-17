@@ -20,7 +20,7 @@
                         <hite-row class="special-cell">
                           <hite-col :span="6" style="margin: 5px">
                             <hite-form-item label="权重(%)" prop="weight" label-width="70px">
-                              <el-input-number :precision="0" :min="0" :max="100" v-model="category.weight"
+                              <el-input-number :disabled="!category.enable" :precision="0" :min="0" :max="100" v-model="category.weight"
                                                controls-position="right"></el-input-number>
                             </hite-form-item>
                           </hite-col>
@@ -45,7 +45,7 @@
                           <el-table-column :show-overflow-tooltip="true" :sortable="false" prop="'conditions'" min-width="200">
                             <template slot="header"><span class="table-header-title">条件</span></template>
                             <template slot-scope="scope">
-                              <sapn>&nbsp; {{ scope.row.conditions }}</sapn>
+                              <span>&nbsp; {{ scope.row.conditions }}</span>
                             </template>
                           </el-table-column>
                           <el-table-column :show-overflow-tooltip="false" :sortable="false" prop="'value'"

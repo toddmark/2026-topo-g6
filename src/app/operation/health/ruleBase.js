@@ -1,5 +1,6 @@
 import resourcePicker from "@/app/components/resource/picker/index.vue";
-import { debounce } from "lodash";
+import healthDevSettingService from "@/api/operation/healthDevSettingService";
+import {debounce} from "lodash";
 
 export default {
   name: 'healthRuleBase',
@@ -14,16 +15,17 @@ export default {
         title: [
           {required: true, message: '不能为空', trigger: 'blur'}
         ]
-      }
+      },
+      categoryList: []
     }
   },
   watch: {
     "form.label": {
       handler: debounce(function (val) {
-        if(!this.form.id) {
+        if (!this.form.id) {
           return
         }
-        const { path } = this.$route;
+        const {path} = this.$route;
         this.$updateVisitedView({
           path,
           subTitle: val,
@@ -33,12 +35,24 @@ export default {
     },
   },
   computed: {},
+  mounted() {
+    this.initCategory();
+  },
   methods: {
+    initCategory() {
+      healthDevSettingService.getSettings().then(res => {
+        res.data.forEach((category) => {
+          if (category.itemList.some(item => item.enable)) {
+            this.categoryList.push(category.name);
+          }
+        })
+      });
+    },
     validate(callback) {
       this.$refs.form.validate((valid, unPassFields) => {
-        if(valid && !this.hasResource()){
+        if (valid && !this.hasResource()) {
           callback(false, 'resource')
-        }else{
+        } else {
           callback(valid, unPassFields)
         }
       })
@@ -47,7 +61,7 @@ export default {
       return this.readonlyList && this.readonlyList.includes(name);
     },
     checkChangedAndGo(callback) {
-      if(!callback){
+      if (!callback) {
         callback = () => {
           this.$toPage({
             name: 'healthRules'
@@ -56,8 +70,8 @@ export default {
       }
       callback();
     },
-    hasResource(){
-      return this.form.resourceType!=='custom' || (this.form.resourceIdList && this.form.resourceIdList.length) || (this.form.ipList && this.form.ipList.length)
+    hasResource() {
+      return this.form.resourceType !== 'custom' || (this.form.resourceIdList && this.form.resourceIdList.length) || (this.form.ipList && this.form.ipList.length)
     }
   }
 };
