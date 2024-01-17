@@ -232,7 +232,7 @@ const TopoNode = (options) => {
                 },
                 draggable: true,
                 zIndex: 999,
-                name: 'card-node-text-shape',
+                name: `card-node-text-shape-${i}`,
               });
 
             }

@@ -59,18 +59,18 @@ export default {
       this.scoreChart = echarts.init(this.$refs.reportScoreChart, 'hiteTheme')
       const series = [{
         type: 'radar',
-        itemStyle:{
+        itemStyle: {
           color: '#FFFFFF',
-          borderColor:'#1DBBFF',
+          borderColor: '#1DBBFF',
           borderWidth: 1
         },
-        lineStyle:{
+        lineStyle: {
           color: '#1DBBFF'
         },
-        areaStyle:{
+        areaStyle: {
           shadowColor: '#1DBBFF',
           shadowBlur: 10,
-          opacity:0.1
+          opacity: 0.1
         },
         label: {
           show: true,
@@ -108,7 +108,7 @@ export default {
       let options = this.$store.getters.dictionaryInfo['health_category'].options.slice().reverse();
       let last = options.pop();
       options.unshift(last);
-      this.reportComputed.chartIndicator = options.map((option) => {
+      let chartIndicator = options.map((option) => {
         return {
           name: option.label,
           min: 0,
@@ -116,7 +116,7 @@ export default {
         };
       });
       this.reportComputed.issueCount = 0;
-      this.reportComputed.chartValue = options.map((option) => {
+      let chartValue = options.map((option) => {
         if (this.report.categoryList) {
           let category = this.report.categoryList.find(category => category.name === option.value);
           if (category) {
@@ -134,10 +134,29 @@ export default {
                 }
               });
             }
-            return Math.ceil(category.score * 100 / category.weight);
+            if (category.weight > 0) {
+              return Math.ceil(category.score * 100 / category.weight);
+            } else {
+              return null;
+            }
           }
         }
         return 100;
+      });
+
+      //要求将null值放到一起
+      let emptyIndicator = [];
+      for (let i = 0; i < 6; i++) {
+        if (chartValue[i] !== null) {
+          this.reportComputed.chartIndicator.push(chartIndicator[i]);
+          this.reportComputed.chartValue.push(chartValue[i]);
+        } else {
+          emptyIndicator.push(chartIndicator[i]);
+        }
+      }
+      emptyIndicator.forEach(indicator => {
+        this.reportComputed.chartIndicator.splice(1,0,indicator);
+        this.reportComputed.chartValue.splice(1,0,null);
       });
     },
     goBack() {
@@ -180,9 +199,9 @@ export default {
       }, 100);
     },
     scoreColor() {
-      if (this.report.score >= 90) {
+      if (this.report.score >= 80) {
         return "high-score";
-      } else if (this.report.score <= 70) {
+      } else if (this.report.score < 60) {
         return "low-score";
       } else {
         return "middle-score";

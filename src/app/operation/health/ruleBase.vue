@@ -43,8 +43,8 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="体检维度" prop="categoryList">
-                      <hite-checkbox-group v-model="form.categoryList" :disabled="isReadonly('categoryList')">
-                        <hite-checkbox :label="item.value" v-for="item in $store.getters.dictionaryInfo['health_category'].options" :key="item.id" :disabled="form.categoryList.length===1 && form.categoryList[0]===item.value" >{{item.label}}</hite-checkbox>
+                      <hite-checkbox-group v-model="categoryList" :disabled="true">
+                        <hite-checkbox :label="item.value" v-for="item in $store.getters.dictionaryInfo['health_category'].options" :key="item.id" >{{item.label}}</hite-checkbox>
                       </hite-checkbox-group>
                     </hite-form-item>
                   </hite-col>
@@ -78,8 +78,19 @@
 .health-rule-base-container {
   ::v-deep {
     .el-checkbox__input.is-disabled + span.el-checkbox__label {
-      color: var(--basic-font-color)
+      color: var(--basic-font-color) !important;
     }
+
+    .el-checkbox .el-checkbox__input.is-disabled.is-checked .el-checkbox__inner {
+      background-color: var(--headerCellClassName-is-checked-checkbox__inner-bg) !important;
+      border-color: var(--headerCellClassName-is-checked-checkbox__inner-border) !important;
+    }
+
+    .el-checkbox .el-checkbox__input.is-disabled .el-checkbox__inner {
+      background: var(--headerCellClassName-checkbox__inner-bg) !important;
+      border: 1px solid var(--basic-border-color) !important;
+    }
+
   }
 }
 </style>

@@ -155,6 +155,7 @@
                         controls-position="right"
                         :disabled="ifDetailMode"
                         v-model="form.cpu"
+                        :min="1"
                         :max="100"
                       ></el-input-number>
                     </hite-form-item>
