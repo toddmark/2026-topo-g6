@@ -18,7 +18,7 @@ export default {
         ipList: [],
         flag: "1"
       },
-      readonlyList: ["categoryList"]
+      readonlyList: []
     }
   },
   mounted() {
