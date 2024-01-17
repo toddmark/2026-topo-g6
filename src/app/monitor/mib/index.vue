@@ -478,16 +478,12 @@
         <hite-button type="primary" @click="confirmImport">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="资源" :visible.sync="resourceFormVisible" width="1100px" @close="closeResourceDialog">
+    <hite-dialog title="选择资源" :visible.sync="resourceFormVisible" width="1100px" @close="closeResourceDialog">
       <div class="dialog-wrapper">
-        <hite-form :model="resourceForm" label-position="left" label-width="80px" ref="resourceForm" class="dialog-form">
-          <hite-row>
-            <hite-form-item label="选择资源" prop="resourceId">
-              <hite-main-table ref="resourceTable" v-if="resourceFormVisible" :searchBar="false" v-model="resource.config" :page="resource.page" @load="loadResourcePage">
-              </hite-main-table>
-            </hite-form-item>
-          </hite-row>
-        </hite-form>
+        <div class="dialog-table">
+          <hite-main-table ref="resourceTable" v-if="resourceFormVisible" v-model="resource.config" :page="resource.page" @load="loadResourcePage">
+          </hite-main-table>
+        </div>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="closeResourceDialog">取消</hite-button>
