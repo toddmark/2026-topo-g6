@@ -206,11 +206,17 @@ export default {
       handlerTypeOpts,
       versionOpts,
       rules: {
+        oid: [
+          { required: true, message: '不能为空', trigger: 'change' }
+        ],
         port: [
           { required: true, message: '不能为空', trigger: 'blur' }
         ],
         ipAddress: [
           { required: true, message: '请输入IP地址', trigger: 'change', validator: validateIp }
+        ],
+        version: [
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
         readCommunity: [
           { required: true, message: '不能为空', trigger: 'blur' }
