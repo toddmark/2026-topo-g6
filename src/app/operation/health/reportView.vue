@@ -6,7 +6,7 @@
         <hite-button type="primary" @click="exportPdf">导出为PDF</hite-button>
 <!--        <hite-button type="primary" @click="exportWord">导出为Word</hite-button>-->
       </div>
-      <div class="main-content" style="display: flex;flex-direction: row;">
+      <div class="main-content" style="display: flex;flex-direction: column;align-content: center;flex-wrap: wrap">
         <div class="outer-line" style="display: flex;flex-direction: column;">
         <div class="health-view-report-content" ref="healthViewReportContent" style="display: flex;flex-direction: column;">
           <div class="report-header" style="display: flex;flex-direction: row;">
