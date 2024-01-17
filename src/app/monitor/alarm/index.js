@@ -97,7 +97,7 @@ export default {
           width: 70,
           actions: [
             {label: "确认", icon: "&#xe631;", act: this.popConfirmAlarm},
-            {label: "恢复", icon: "&#xe630;", act: this.recoverAlarm, validate:(row, index)=>{
+            {label: "人工恢复", icon: "&#xe630;", act: this.recoverAlarm, validate:(row, index)=>{
               return row.alarmStatus == 'ALARM';
             }}
           ]
