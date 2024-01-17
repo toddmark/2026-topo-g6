@@ -55,10 +55,10 @@ export default {
       childTableConfig: {
         selectMode: "",
         columns: [
-          { name: "name", label: "服务名称", width: 250, widthFixed: true },
-          { name: "enable", label: "接收状态", type: "template", width: 100, widthFixed: true },
-          { name: "ipRange", label: "IP范围", type: "template", width: 250, widthFixed: true },
-          { name: "description", label: "描述", width: 350 },
+          { name: "name", label: "服务名称", sortable:"auto", width: 250, widthFixed: true },
+          { name: "enable", label: "接收状态", sortable:"auto", type: "template", width: 100, widthFixed: true },
+          { name: "ipRange", label: "IP范围", sortable:"auto", type: "template", width: 250, widthFixed: true },
+          { name: "description", label: "描述", sortable:"auto", width: 350 },
         ],
         operation:{
           width: 71,
