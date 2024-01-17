@@ -16,38 +16,96 @@ export const getAllCount = async () => {
   // 获取已读告警数
   const alarmReadCountReq = userService.getMessageCount({ type: 1, status: 1 });
   // 获取未读告警数
-  const alarmUnreadCountReq = userService.getMessageCount({ type: 1, status: 2 });
-  const requestList = [alarmReadCountReq, alarmUnreadCountReq];
+  const alarmUnreadCountReq = userService.getMessageCount({
+    type: 1,
+    status: 2,
+  });
+  // 获取已读通知数
+  const noticeReadCountReq = userService.getMessageCount({
+    type: 2,
+    status: 1,
+  });
+  // 获取未读通知数
+  const noticeUnreadCountReq = userService.getMessageCount({
+    type: 2,
+    status: 2,
+  });
+  const requestList = [
+    alarmReadCountReq,
+    alarmUnreadCountReq,
+    noticeReadCountReq,
+    noticeUnreadCountReq,
+  ];
 
   try {
     const promiseList = await Promise.allSettled(requestList);
-    const [alarmReadCountProm, alarmUnreadCountProm] = promiseList;
+    const [
+      alarmReadCountProm,
+      alarmUnreadCountProm,
+      noticeReadCountProm,
+      noticeUnreadCountProm,
+    ] = promiseList;
     const alarmReadCount = getData(alarmReadCountProm);
     const alarmUnreadCount = getData(alarmUnreadCountProm);
+    const noticeReadCount = getData(noticeReadCountProm);
+    const noticeUnreadCount = getData(noticeUnreadCountProm);
 
-    return { alarmReadCount, alarmUnreadCount };
+    return {
+      alarmReadCount,
+      alarmUnreadCount,
+      noticeReadCount,
+      noticeUnreadCount,
+    };
   } catch (err) {
-    return { alarmReadCount: 0, alarmUnreadCount: 0 }
+    return {
+      alarmReadCount: 0,
+      alarmUnreadCount: 0,
+      noticeReadCount: 0,
+      noticeUnreadCount: 0,
+    };
   }
 };
 
-export const getTreeData = ({ alarmReadCount = 0, alarmUnreadCount = 0 } = {}) => {
+export const getTreeData = ({
+  alarmReadCount = 0,
+  alarmUnreadCount = 0,
+  noticeReadCount = 0,
+  noticeUnreadCount = 0,
+} = {}) => {
   const treeData = [
     {
-      label: '告警',
+      label: "告警",
       type: 1,
       children: [
         {
-          label: '未读',
+          label: "未读",
           type: 1,
           status: 2,
           count: alarmUnreadCount,
         },
         {
-          label: '已读',
+          label: "已读",
           type: 1,
           status: 1,
           count: alarmReadCount,
+        },
+      ],
+    },
+    {
+      label: "通知",
+      type: 2,
+      children: [
+        {
+          label: "未读",
+          type: 2,
+          status: 2,
+          count: noticeUnreadCount,
+        },
+        {
+          label: "已读",
+          type: 2,
+          status: 1,
+          count: noticeReadCount,
         },
       ],
     },
@@ -58,8 +116,8 @@ export const getTreeData = ({ alarmReadCount = 0, alarmUnreadCount = 0 } = {}) =
     root: treeData,
     cb({ node }) {
       node.id = initialId++;
-    }
-  })
+    },
+  });
 
   return { treeData };
 };
@@ -72,7 +130,12 @@ export const getTreeDataWithCount = async () => {
     return { treeData, counts };
   } catch (err) {
     console.err(err);
-    const counts = { alarmReadCount: 0, alarmUnreadCount: 0 };
+    const counts = {
+      alarmReadCount: 0,
+      alarmUnreadCount: 0,
+      noticeUnreadCount: 0,
+      noticeReadCount: 0,
+    };
     const treeData = getTreeData(counts);
     return { treeData, counts };
   }
