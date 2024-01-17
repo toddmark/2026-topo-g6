@@ -1,13 +1,13 @@
 <template>
   <div class="pieChart-container">
-    <div :id="'main' + index" :style="'height:'+ chartHeight + 'px; width:' + chartWidth + 'px'"></div>
+    <div ref="chart" :style="'height:'+ chartHeight + 'px; width:' + chartWidth + 'px'"></div>
   </div>
 </template>
 <script>
    import * as echarts from 'echarts';
    export default {
     name: 'pieChart',
-    props: ['data', 'index', 'chartHeight', 'chartWidth'],
+    props: ['data', 'chartHeight', 'chartWidth'],
     data() {
       return {
         myChart: null
@@ -23,22 +23,27 @@
       const _this = this
       window.addEventListener("setItemEvent",function(e){
         if(e.key === "theme"){
-          _this.init()
+          _this.$nextTick(() => {
+            _this.init()
+          })
         }
       })
     },
     methods: {
       init() {
-        this.myChart = echarts.init(document.getElementById('main' + this.index), 'hiteTheme')
+        this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
         this.myChart.setOption({
           title: this.data.dataSource.title,
           toolbox: {
             show: false
           },
           legend: {
+            show: this.data.chartLegend,
+            top: this.data.chartLegendPosition == 'Top' || this.data.chartLegendPosition == 'Bottom'? this.data.chartLegendPosition.toLowerCase(): 'middle',
+            left: this.data.chartLegendPosition == 'Left' || this.data.chartLegendPosition == 'Right'? this.data.chartLegendPosition.toLowerCase(): 'center',
             type: 'scroll',
             textStyle: {
-              color: "#262626"
+              color: this.$$theme == 'dark'? "#FFFFFF": "#262626"
             },
           },
           grid: {
@@ -49,11 +54,14 @@
           },
           tooltip: this.data.dataSource.tooltip,
           series: [
-          {
+            {
               type: 'pie',
               radius: '50%',
               data: this.data.dataSource.series,
-            }
+              label: {
+                color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+              },
+            },
           ]
         })
       }

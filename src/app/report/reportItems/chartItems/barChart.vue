@@ -1,13 +1,13 @@
 <template>
   <div class="barChart-container">
-    <div :id="'main' + index" :style="'height:'+ chartHeight + 'px; width:' + chartWidth + 'px'"></div>
+    <div ref="chart" :style="'height:'+ chartHeight + 'px; width:' + chartWidth + 'px'"></div>
   </div>
 </template>
 <script>
    import * as echarts from 'echarts';
    export default {
     name: 'barChart',
-    props: ['data', 'index', 'chartHeight', 'chartWidth'],
+    props: ['data', 'chartHeight', 'chartWidth'],
     data() {
       return {
         myChart: null
@@ -23,23 +23,28 @@
       const _this = this
       window.addEventListener("setItemEvent",function(e){
         if(e.key === "theme"){
-          _this.init()
+          _this.$nextTick(() => {
+            _this.init()
+          })
         }
       })
     },
     methods: {
       init() {
-        this.myChart = echarts.init(document.getElementById('main' + this.index), 'hiteTheme')
+        this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
+        console.log('this.data:', this.data);
         this.myChart.setOption({
           title: this.data.dataSource.title,
           toolbox: {
             show: false
           },
           legend: {
+            show: this.data.chartLegend,
+            top: this.data.chartLegendPosition == 'Top' || this.data.chartLegendPosition == 'Bottom'? this.data.chartLegendPosition.toLowerCase(): 'middle',
+            left: this.data.chartLegendPosition == 'Left' || this.data.chartLegendPosition == 'Right'? this.data.chartLegendPosition.toLowerCase(): 'center',
             type: 'scroll',
-            show: true,
             textStyle: {
-              color: "#262626"
+              color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
             },
           },
           grid: {
@@ -50,12 +55,33 @@
           },
           tooltip: {},
           xAxis: {
-            type: 'category',
-            data: this.data.dataSource.xAxis,
+            type: this.data.dataSource.xAxis.type,
+            data: this.data.dataSource.xAxis.data,
+            axisLine: {
+              "lineStyle": {
+                "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+              }
+            },
+            axisLabel: {
+              color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+            }
           },
           yAxis: {
             type: 'value',
+            splitLine: {
+              lineStyle: {
+                color: [
+                  this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                ]
+              }
+            },
+            axisTick: {
+              lineStyle: {
+                color: this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+              }
+            },
             axisLabel: {
+              color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
               formatter: function (value) {
                 if(parseFloat(value).toString() === "NaN") {
                   return value
