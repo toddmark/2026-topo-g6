@@ -5,6 +5,8 @@
 </template>
 <script>
    import * as echarts from 'echarts';
+   import utils from "@/utils/utils.js";
+
    export default {
     name: 'barChart',
     props: ['data', 'chartHeight', 'chartWidth'],
@@ -32,7 +34,6 @@
     methods: {
       init() {
         this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
-        console.log('this.data:', this.data);
         this.myChart.setOption({
           title: this.data.dataSource.title,
           toolbox: {
@@ -49,14 +50,16 @@
           },
           grid: {
             top: 60,
-            left: 20,
-            right: 20,
+            left: 50,
+            right: 60,
             bottom: 20,
           },
           tooltip: {},
           xAxis: {
             type: this.data.dataSource.xAxis.type,
             data: this.data.dataSource.xAxis.data,
+            min: this.data.dataSource.xAxis.data[0],
+            max: this.data.dataSource.xAxis.data[this.data.dataSource.xAxis.data.length - 1],
             axisLine: {
               "lineStyle": {
                 "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
@@ -64,6 +67,15 @@
             },
             axisLabel: {
               color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+              // showMinLabel: true,
+              showMaxLabel: true,
+              hideOverlap: false,
+              formatter: function (value) {
+                return utils.timestampToString(value, "YYYY-MM-dd HH:mm:ss");;
+              }
+            },
+            axisTick: {
+              // interval: 0
             }
           },
           yAxis: {
