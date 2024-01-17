@@ -56,8 +56,10 @@ export default {
           this.$errorTip("各大项的权重之和不等于100");
           return;
         }
+        let noItem = true;
         for(const category of this.settings){
           if(category.itemList.some(item=>item.enable)) {
+            noItem = false;
             totalWeight = category.itemList.reduce((accumulator, item) => {
               if (item.enable) {
                 accumulator += item.weight
@@ -69,6 +71,10 @@ export default {
               return;
             }
           }
+        }
+        if(noItem){
+          this.$errorTip("请至少勾选一个检测项");
+          return;
         }
 
         healthDevSettingService.saveSettings(this.settings).then(res => {
