@@ -234,7 +234,6 @@ import personService from "@/api/systemSetting/person/personService.js";
 import accountService from "@/api/systemSetting/account/accountService";
 import userService from "@/api/userService.js";
 import aboutService from "@/api/systemSetting/about/aboutService.js";
-import { USER_MANUAL, NETWORK_MANAGEMENT_KNOWLEDGE } from "@/app/components/HelpCenter/constant";
 
 export default {
   components: {
@@ -456,19 +455,17 @@ export default {
       this.clearKeywordInUserbar();
     },
     handleCardSelect(info) {
-      const { category, _data } = info.data;
+      const { _data } = info.data;
       const { categoryId, id } = _data;
 
-      if ([USER_MANUAL, NETWORK_MANAGEMENT_KNOWLEDGE].includes(category)) {
-        this.handleBeforeClose();
-        this.$toPage({
-          name: 'kbSearchDetail',
-          params: {
-            categoryId,
-            id,
-          }
-        });
-      }
+      this.handleBeforeClose();
+      this.$toPage({
+        name: 'kbSearchDetail',
+        params: {
+          categoryId,
+          id,
+        }
+      });
     },
   }
 }
