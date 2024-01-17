@@ -199,9 +199,9 @@ export default {
       }, 100);
     },
     scoreColor() {
-      if (this.report.score >= 90) {
+      if (this.report.score >= 80) {
         return "high-score";
-      } else if (this.report.score <= 70) {
+      } else if (this.report.score < 60) {
         return "low-score";
       } else {
         return "middle-score";
