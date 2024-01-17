@@ -18,7 +18,7 @@
                     <div class="static-table-container">
                       <el-row>
                         <hite-row class="special-cell">
-                          <hite-col :span="4" style="margin: 5px">
+                          <hite-col :span="6" style="margin: 5px">
                             <hite-form-item label="权重(%)" prop="weight" label-width="70px">
                               <el-input-number :precision="0" :min="0" :max="100" v-model="category.weight"
                                                controls-position="right"></el-input-number>
@@ -60,7 +60,7 @@
                                            label-position="right" :ref="category.name+'_'+scope.row.id+'_value'"
                                            class="content-form">
                                 <hite-form-item prop="value">
-                                <hite-col :span="scope.row.unit?19:24">
+                                <hite-col :span="19">
                                   <el-input-number :precision="0" :min="0" v-model="scope.row.value"
                                                    controls-position="right"></el-input-number>
                                 </hite-col>
