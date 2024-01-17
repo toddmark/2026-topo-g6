@@ -11,7 +11,7 @@
         <div class="loading-icon">
           <hite-lottie :options="lottieOptions" />
         </div>
-        <div class="loading-text">拓扑图渲染中...</div>
+        <div class="loading-text">{{ loadingText }}</div>
       </div>
     </div>
   </div>
@@ -35,12 +35,12 @@ export default {
         jsonData,
       },
       loading: false,
+      loadingText: "拓扑图渲染中...",
       time: new Date(),
     };
   },
 
-  mounted() {
-  },
+  mounted() {},
 
   methods: {
     changeCurrentTopo(id) {
@@ -54,8 +54,14 @@ export default {
     getLeftTree() {
       return this.$refs.leftTree;
     },
-    changeLoading(boolean) {
+    changeLoading(boolean, text) {
       const interval = new Date() - this.time;
+
+      if (text) {
+        this.loadingText = text;
+      } else {
+        this.loadingText = "拓扑图渲染中...";
+      }
       if (interval < 300) {
         // 免得接口太快什么都看不清像是bug
         setTimeout(() => {

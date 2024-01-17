@@ -235,7 +235,6 @@
         </span>
       </el-tooltip>
 
-
       <!-- 添加物理图元 -->
       <fragment v-if="isEdit">
         <el-tooltip
@@ -319,8 +318,20 @@
                 <span class="label">{{ item.label }}</span>
               </p>
             </div> -->
+            <div class="topo-tools-align-type-style">
+              <hite-checkbox-group
+                v-model="nodeLabelType"
+                @change="changeNodeLabelType"
+              >
+                <p v-for="item in nodeLabelOptions">
+                  <hite-checkbox class="topo-tool-check" :label="item.value">{{
+                    item.label
+                  }}</hite-checkbox>
+                </p>
+              </hite-checkbox-group>
+            </div>
 
-            <hite-select
+            <!-- <hite-select
               v-model="toolConfig.nodeLabelType"
               collapse-tags
               multiple
@@ -332,7 +343,7 @@
                 :value="item.value"
                 :label="item.label"
               ></el-option>
-            </hite-select>
+            </hite-select> -->
             <hite-svg-theme slot="reference" :icon="'#icon-tuyuanxiabiao'" />
           </el-popover>
         </span>
@@ -351,7 +362,19 @@
                 <span class="label">{{ item.label }}</span>
               </p>
             </div> -->
-            <hite-select
+            <div class="topo-tools-align-type-style">
+              <hite-checkbox-group
+                v-model="linkLabelType"
+                @change="changeLinkLabelType"
+              >
+                <p v-for="item in linkLabelOptions">
+                  <hite-checkbox class="topo-tool-check" :label="item.value">{{
+                    item.label
+                  }}</hite-checkbox>
+                </p>
+              </hite-checkbox-group>
+            </div>
+            <!-- <hite-select
               v-model="toolConfig.linkLabelType"
               collapse-tags
               multiple
@@ -363,7 +386,7 @@
                 :value="item.value"
                 :label="item.label"
               ></el-option>
-            </hite-select>
+            </hite-select> -->
             <hite-svg-theme slot="reference" :icon="'#icon-lianluxiabiao'" />
           </el-popover>
         </span>
@@ -383,6 +406,7 @@
           >
             <div class="topo-tools-align-type-style">
               <meta-resource
+                :panelMode="true"
                 v-model="toolConfig.syncResourceClass"
                 :multiple="true"
               ></meta-resource>
@@ -569,6 +593,8 @@ export default {
           mode: "",
         },
       },
+      nodeLabelType: [],
+      linkLabelType: [],
     };
   },
 
@@ -580,6 +606,12 @@ export default {
   watch: {
     topoConfig(newVal) {
       this.toolConfig = newVal;
+      if (newVal.nodeLabelType) {
+        this.nodeLabelType = newVal.nodeLabelType;
+      }
+      if (newVal.linkLabelType) {
+        this.linkLabelType = newVal.linkLabelType;
+      }
       if (Number(newVal.alarmLevel) === 0) {
         this.alarmLevelRadio = 0;
         this.alarmLevelSlider = 1;
@@ -773,6 +805,16 @@ export default {
       if (id != null) {
         this.$toPage({ name: "discoveryRecordDetail", params: { id: id } });
       }
+    },
+
+    changeNodeLabelType(val) {
+      this.toolConfig.nodeLabelType = val;
+      this.clickToolItem("nodeLabel");
+    },
+
+    changeLinkLabelType(val) {
+      this.toolConfig.linkLabelType = val;
+      this.clickToolItem("edgeLabel");
     },
   },
 };
@@ -1052,5 +1094,8 @@ export default {
   margin-right: 4px;
   position: relative;
   top: 2px;
+}
+.topo-tool-check {
+  width: 100%;
 }
 </style>

@@ -13,7 +13,7 @@ const TopoEdge = (options) => {
     let switchLabel = config?.linkLabelType || [];
     if (config?.resourceInfo) {
       // 物理链路
-      const { customLabel, metaClass, ip, fromPortName, toPortName, label } = config.resourceInfo;
+      let { customLabel, metaClass, ip, fromPortName, toPortName, label } = config.resourceInfo;
 
       if (switchLabel.length === 0) {
         resultText = "";
@@ -22,6 +22,12 @@ const TopoEdge = (options) => {
         resultText += customLabel
       }
       if (switchLabel.includes("port")) {
+        if (!fromPortName) {
+          fromPortName = "";
+        }
+        if (!toPortName) {
+          toPortName = "";
+        }
         const spaceHolder = '          ';
         resultText = fromPortName + spaceHolder + resultText + spaceHolder + toPortName;
       }

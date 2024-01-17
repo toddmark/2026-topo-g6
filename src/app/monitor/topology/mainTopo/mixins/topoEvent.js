@@ -200,12 +200,6 @@ export default {
         // edges.forEach((item) => {
         //   item.clearStates("selected");
         // });
-        setTimeout(() => {
-          // !处理搜索后多标签渲染错误的问题, 怀疑属于 g6 渲染问题
-          this.graph.getNodes()?.forEach(item => {
-            item.update({});
-          });
-        }, 0)
         this.$refs["rightAttrBox"].toggleVisible(false);
       });
 
@@ -417,6 +411,12 @@ export default {
           this.sortLayerOrder();
         }
       });
+
+      // 全局动画完成后触发
+      graph.on("afteranimate", (evt) => {
+        this.graph.fitView(20, false, true);
+        this.changeLoading(false);
+      })
 
 
       window.onresize = () => {

@@ -1,3 +1,4 @@
+import G6 from "@antv/g6";
 import { getAlignType, executeAnimation, isFloatImgById, Grid } from "../../g6Assets/utils";
 
 export default {
@@ -18,7 +19,7 @@ export default {
      * @returns
      */
     emitToolsClick(topoToolVue, type, value) {
-      const renderData = this.graph.save();
+      const renderData = this.graph?.save() || {};
       if (!this.graph) {
         return;
       }
@@ -55,6 +56,7 @@ export default {
           this.renderBackgroundImg();
           this.sortLayerOrder();
           break;
+
         case "edit":
           topoToolVue.isEdit = true;
           this.graph.setMode("editNode");
@@ -67,9 +69,11 @@ export default {
           this.renderBackgroundImg();
           this.sortLayerOrder();
           break;
+
         case "save":
           this.save();
           break;
+
         case "find":
           topoToolVue.discovery.visible = true;
           break;
@@ -81,9 +85,11 @@ export default {
         case "addPhyNode":
           this.$refs['addPhyNode'].visible = true;
           break;
+
         case "addEdge":
           this.addEdge(topoToolVue.activeType === "addEdge");
           break;
+
         case "delete":
           this.$confirm("是否删除所选节点或链路？", "提示").then(res => {
             this.delete();
@@ -129,17 +135,23 @@ export default {
           const bgColor = window.getComputedStyle(appDom).backgroundColor;
           const finalBgcolor = this.config?.backgroundSet?.color || bgColor;
           const currentZoom = this.graph.getZoom();
+          this.changeLoading(true, "拓扑图导出中...");
           this.graph.zoomTo(1);
-          this.graph.downloadFullImage(this.graphTitle, "image/png", {
-            backgroundColor: finalBgcolor,
-            padding: [15, 15, 15, 15],
-          });
-          this.graph.zoomTo(currentZoom);
+
+          setTimeout(() => {
+            this.graph.downloadFullImage(this.graphTitle, "image/png", {
+              backgroundColor: finalBgcolor,
+              padding: [15, 15, 15, 15],
+            });
+            this.graph.zoomTo(currentZoom);
+            this.changeLoading(false);
+          }, 500)
 
           break;
 
         case "layoutType":
           let layoutConfig = {
+            // label: "同心圆",
             "concentric": {
               type: "concentric",
               nodeSize: 100,             // 可选
@@ -147,6 +159,7 @@ export default {
               strictRadial: false,       // 可选
               workerEnabled: false
             },
+            // label: "辐射",
             "radial": {
               type: "radial",
               nodeSize: 600,
@@ -154,23 +167,28 @@ export default {
               strictRadial: false,       // 可选
               workerEnabled: false
             },
+            // label: "环形",
             "circular": {
               type: 'circular',
               radius: this.topoData.nodes.length * 10 + 100,
             },
+            // label: "树形",
             "dagre": {
               type: 'dagre',
               nodesep: 100,
-              ranksep: 2000,
+              ranksep: 100,
               controlPoints: true
             },
+            // label: "网格",
             "grid": {
+              // center: [0, 0],
               type: 'grid',
               begin: [0, 0],
               nodeSize: 150,
               preventOverlap: true,
               preventOverlapPadding: 600
             },
+            // label: "弹力",
             "force": {
               type: 'force',
               linkDistance: 150,
@@ -179,51 +197,69 @@ export default {
               preventOverlap: true,
               nodeSize: 600,
             },
-            "force2": {
-              type: 'force2',
-              linkDistance: 150,
-              nodeStrength: 100,
-              edgeStrength: 1,
-              preventOverlap: true,
-              nodeSize: 600,
-              animate: true,
-              gravity: 100
-            },
-            "forceAtlas2": {
-              type: 'forceAtlas2',
-            },
-            "gForce": {
-              type: 'forceAtlas2',
-            },
-            "mds": {
-              type: 'mds',
-            },
-            "mds": {
-              type: 'mds',
-              linkDistance: 200
-            },
-            "fruchterman": {
-              type: 'fruchterman',
-              gravity: 1,
-              speed: 10,
-              gpuEnabled: true
-            },
+            // "force2": {
+            //   type: 'force2',
+            //   linkDistance: 150,
+            //   nodeStrength: 100,
+            //   edgeStrength: 1,
+            //   preventOverlap: true,
+            //   nodeSize: 600,
+            //   animate: true,
+            //   gravity: 100
+            // },
+            // "forceAtlas2": {
+            //   type: 'forceAtlas2',
+            // },
+            // "gForce": {
+            //   type: 'forceAtlas2',
+            // },
+            // "mds": {
+            //   type: 'mds',
+            // },
+            // "mds": {
+            //   type: 'mds',
+            //   linkDistance: 200
+            // },
+            // "fruchterman": {
+            //   type: 'fruchterman',
+            //   gravity: 1,
+            //   speed: 10,
+            //   gpuEnabled: true
+            // },
           };
-          this.$message.info("布局中...");
-          // console.log("🚀 ~ emitToolsClick ~ topoToolVue.layoutType:", topoToolVue.layoutType)
-          if (!layoutConfig[topoToolVue.layoutType]) {
-            layoutConfig = { type: topoToolVue.layoutType };
-            this.graph.updateLayout(layoutConfig);
-          } else {
-            this.graph.updateLayout(layoutConfig[topoToolVue.layoutType]);
+          //
+          if (renderData.nodes.length > 200) {
+            this.changeLoading(true, "拓扑布局中...")
           }
-          setTimeout(() => {
-            this.$message.success("布局完成！");
-            this.graph.fitView(20);
-          }, 1000);
-          // immature
-          // this.graph.setMode('editNode');
+
+          const subgraphLayout = new G6.Layout[topoToolVue.layoutType](layoutConfig[topoToolVue.layoutType]);
+          // 初始化布局，灌入子图数据
+          subgraphLayout.init({
+            nodes: renderData.nodes.filter(item => !item.config.isLock),
+            edges: renderData.edges,
+          });
+
+
+          // 执行布局
+          subgraphLayout.execute();
+
+          // 图实例根据数据更新节点位置
+          this.graph.positionsAnimate();
+
+          // this.$message.info("布局中...");
+
+          // if (!layoutConfig[topoToolVue.layoutType]) {
+          //   layoutConfig = { type: topoToolVue.layoutType };
+          //   this.graph.updateLayout(layoutConfig);
+          // } else {
+          //   this.graph.updateLayout(layoutConfig[topoToolVue.layoutType]);
+          // }
+          // this.graph.fitView(20);
+          // setTimeout(() => {
+          //   this.$message.success("布局完成！");
+          // }, 1000);
           break;
+
         case "alignType":
           const nodes = this.graph.findAllByState('node', 'selected');
           if (nodes.length < 2) {
@@ -237,21 +273,27 @@ export default {
           });
           this.$nextTick(() => {
             // http://192.168.7.24:8585/browse/NMS2-1390?filter=10306
-            this.graph.changeData()
+            this.graph.changeData();
+            this.sortLayerOrder();
           });
           break;
+
         case "labelColor":
           this.changeLabelColor(topoToolVue.toolConfig.labelColor);
           break;
+
         case "bgSet":
           this.$refs["backgroundSetDialog"].dialogVisible = true;
           break;
+
         case "syncSet":
           // this.$refs["syncSetDialog"].visible = true;
           break;
+
         case "sync":
           this.$refs["syncDialog"].visible = true;
           break;
+
         case "nodeStyleNormal":
           this.graph.getNodes().forEach(item => {
             item.update({ type: 'topo-node' });
@@ -259,6 +301,7 @@ export default {
           this.rePaint();
           this.config.nodeStyle = "normal";
           break;
+
         case "nodeStyleCard":
           this.graph.getNodes().forEach(item => {
             const { id } = item.getModel();
@@ -269,6 +312,7 @@ export default {
           this.rePaint();
           this.config.nodeStyle = "card";
           break;
+
         case "nodeLabel":
           this.graph.getNodes()?.forEach(item => {
             const model = item.getModel();
@@ -282,6 +326,7 @@ export default {
           });
           this.graph.changeData(renderData);
           break;
+
         case "edgeLabel":
           this.graph.getEdges()?.forEach(item => {
             const model = item.getModel();
@@ -295,6 +340,7 @@ export default {
           });
           this.graph.changeData(renderData);
           break;
+
         case "search":
           if (this.lastSearchItem) {
             this.lastSearchItem.setState("selected", false);
