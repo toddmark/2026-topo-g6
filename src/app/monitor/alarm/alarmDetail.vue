@@ -465,7 +465,7 @@
       </section>
     </section>
     <hite-dialog
-      title="确认告警"
+      title="留言"
       :visible.sync="dialogConfirmVisible"
       width="30%"
     >
