@@ -1375,36 +1375,36 @@
 
   .el-pager {
     font-weight: 400;
+    li {
+      height: 32px;
+      line-height: 32px;
+      background: transparent;
+      color: var(--pagination-color); //字体颜色
+  
+      &.active {
+        //选中时字体颜色、背景色变化
+        color: var(--basic-font-color);
+        background: transparent;
+      }
+      &.btn-quicknext {
+        height: 32px;
+        line-height: 32px;
+      }
+      &:last-child {
+        height: 32px;
+        line-height: 32px;
+      }
+    }
   }
 
-  .el-pager li {
+  .btn-prev, .btn-next {
     height: 32px;
     line-height: 32px;
-    background: transparent;
-    color: var(--pagination-color); //字体颜色
-
-    &.active {
-      //选中时字体颜色、背景色变化
-      color: var(--basic-font-color);
-      background: transparent;
-    }
-  }
-
-  .btn-next {
     color: var(--pagination-color);
     background: transparent;
-
     .el-icon {
       // font-weight: 400;
-    }
-  }
-
-  .btn-prev {
-    color: var(--pagination-color);
-    background: transparent;
-
-    .el-icon {
-      // font-weight: 400;
+      line-height: 34px;
     }
   }
 

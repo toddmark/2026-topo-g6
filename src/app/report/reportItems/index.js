@@ -43,7 +43,7 @@ export default {
           }
         },
         columns:[
-          { name: "reportName", label: "报表名称", width:120, type:"router", router: {name: "reportItemsDetail", params: "id"}}, 
+          { name: "reportName", label: "报表名称", width:120, type:"template"}, 
           { name: "category", label: "报表类型", type:"enum", enum: "report_category", width:100, hidden: () => {
             return this.currLevel == 2 || this.currLevel == 3
           }},

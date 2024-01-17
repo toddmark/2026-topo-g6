@@ -239,7 +239,7 @@ export default {
       return this.hasDiscovery(data.metaClass);
     },
     hasDiscovery(meta){
-      return meta === "ipDevice" || (!this.__isMeta(meta, 'Link') && !this.__isMeta(meta, 'Subnet') && !this.__isMeta(meta, 'device'));
+      return meta === "ipDevice" || meta === 'unknownSwitch' || (!this.__isMeta(meta, 'Link') && !this.__isMeta(meta, 'Subnet') && !this.__isMeta(meta, 'device'));
     },
     editAction(row) {
       this.$toPage({ name: "resourceEdit", params: { id: row.id, meta: row.metaClass } });
