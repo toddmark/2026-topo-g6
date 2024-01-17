@@ -653,13 +653,13 @@ Vue.mixin({
         s = now - d * 86400 - h * 3600 - m * 60
       }
       let res = "";
-      if (s >= 0) {
+      if (s > 0) {
         res = s + "秒";
       }
-      if (m >= 0) {
+      if (m > 0) {
         res = m + "分" + res;
       }
-      if (h >= 0) {
+      if (h > 0) {
         res = h + "时" + res;
       }
       if (d > 0) {
