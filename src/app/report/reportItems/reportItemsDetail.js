@@ -24,6 +24,7 @@ export default {
       page: null,
       elements: [],
       dataList: {},
+      subDatasets: [],
       dataUrl: '',
       reportType: [],
       testTableConfig: {
@@ -89,12 +90,13 @@ export default {
         }
       })
       this.layout = []
-      return reportItemsService.previewRecord(this.id).then(res => {
+      reportItemsService.previewRecord(this.id).then(res => {
         if(res.status == 200){
           let retJson = JSON.parse(res.data)
           this.elements = retJson.elements
           this.dataList = retJson.dataList
           this.page = retJson.page
+          this.subDatasets = retJson.subDatasets
           const pReg = /\$P{([a-zA-Z_0-9\.]+)}/
           const fReg = /\$F{([a-zA-Z_0-9\.]+)}/
           this.elements.forEach((item, index) => {
@@ -164,6 +166,9 @@ export default {
                   title: {
                     text: title,
                     show: !!title,
+                    textStyle: {
+                      color: this.$$theme == 'dark'? "#FFFFFF": "#262626"
+                    },
                   },
                   series: series
                 }
@@ -225,12 +230,27 @@ export default {
                     data: obj[key]
                   })
                 }
-                
+                let xAxisType = 'category'
+                if(this.subDatasets != null && this.subDatasets.length > 0) {
+                  const subDataset = this.subDatasets.find(sd => sd.name == item.subDataset)
+                  if(subDataset && subDataset.fields && subDataset.fields.length > 0) {
+                    const field = subDataset.fields.find(f => f.name == categoryExpression.finalStr)
+                    if(field) {
+                      xAxisType = field.type == 'java.util.Date'? 'time': 'category'
+                    }
+                  }
+                }
                 item.dataSource = {
-                  xAxis,
+                  xAxis: {
+                    type: xAxisType,
+                    data: xAxis
+                  },
                   title: {
                     text: title,
-                    show: !!title
+                    show: !!title,
+                    textStyle: {
+                      color: this.$$theme == 'dark'? "#FFFFFF": "#262626"
+                    },
                   },
                   series: series
                 }
@@ -291,11 +311,27 @@ export default {
                     data: obj[key]
                   })
                 }
+                let xAxisType = 'category'
+                if(this.subDatasets != null && this.subDatasets.length > 0) {
+                  const subDataset = this.subDatasets.find(sd => sd.name == item.subDataset)
+                  if(subDataset && subDataset.fields && subDataset.fields.length > 0) {
+                    const field = subDataset.fields.find(f => f.name == categoryExpression.finalStr)
+                    if(field) {
+                      xAxisType = field.type == 'java.util.Date'? 'time': 'category'
+                    }
+                  }
+                }
                 item.dataSource = {
-                  xAxis,
+                  xAxis: {
+                    type: xAxisType,
+                    data: xAxis
+                  },
                   title: {
                     text: title,
-                    show: !!title
+                    show: !!title,
+                    textStyle: {
+                      color: this.$$theme == 'dark'? "#FFFFFF": "#262626"
+                    },
                   },
                   series: series
                 }
