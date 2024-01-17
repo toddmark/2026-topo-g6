@@ -174,7 +174,7 @@ export default {
                 }
               } else if(item.type == 'barChart') {
                 const series = []
-                const xAxis = []
+                let xAxis = []
                 const seriesExpression = this.extractExpress(fReg, item.seriesExpression)
                 const categoryExpression = this.extractExpress(fReg, item.categoryExpression)
                 const valueExpression = this.extractExpress(fReg, item.valueExpression)
@@ -256,7 +256,7 @@ export default {
                 }
               } else if(item.type == 'lineChart') {
                 const series = []
-                const xAxis = []
+                let xAxis = []
                 const seriesExpression = this.extractExpress(fReg, item.seriesExpression)
                 const categoryExpression = this.extractExpress(fReg, item.categoryExpression)
                 const valueExpression = this.extractExpress(fReg, item.valueExpression)
