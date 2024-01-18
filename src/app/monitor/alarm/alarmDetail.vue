@@ -294,7 +294,7 @@
                   />
                   
                   <a
-                    @click="$toPage({name: 'alarmHistoryPage', params: { resourceId: form.resourceId, detectorId: form.detectorId }, query: { alarmType: form.alarmType }})"
+                    @click="openMore"
                     style="color:#39ADFF"
                     class="to-more-page"
                     v-if="showMore"

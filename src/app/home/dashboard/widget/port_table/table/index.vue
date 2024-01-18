@@ -37,9 +37,10 @@
           @size-change="physicalHandleSizeChange"
           @current-change="physicalHandleCurrentChange"
           :current-page.sync="physicalTableConfig.pageNum"
+          small
           :page-sizes="pageSizes"
           :page-size="physicalTableConfig.pageSize"
-          layout="total, sizes, prev, pager, next, jumper"
+          layout="total, sizes, prev, pager, next"
           :total="physicalTableConfig.total"
           popper-class="select_bottom"
           v-if="activeName === 'physical' && physicalPage && physicalPage.length > 0"
@@ -49,9 +50,10 @@
           @size-change="sfpHandleSizeChange"
           @current-change="sfpHandleCurrentChange"
           :current-page.sync="sfpTableConfig.pageNum"
+          small
           :page-sizes="pageSizes"
           :page-size="sfpTableConfig.pageSize"
-          layout="total, sizes, prev, pager, next, jumper"
+          layout="total, sizes, prev, pager, next"
           :total="sfpTableConfig.total"
           popper-class="select_bottom"
           v-else-if="activeName === 'sfp' && sfpPage && sfpPage.length > 0"
@@ -61,9 +63,10 @@
           @size-change="logicHandleSizeChange"
           @current-change="logicHandleCurrentChange"
           :current-page.sync="logicTableConfig.pageNum"
+          small
           :page-sizes="pageSizes"
           :page-size="logicTableConfig.pageSize"
-          layout="total, sizes, prev, pager, next, jumper"
+          layout="total, sizes, prev, pager, next"
           :total="logicTableConfig.total"
           popper-class="select_bottom"
           v-else-if="activeName === 'logic' && logicPage && logicPage.length > 0"
@@ -327,6 +330,7 @@
 <style lang="scss" scoped>
   .table-container {
     width: 100%;
+    min-width: 480px;
     height: 100%;
     padding-left: 8px;
     padding-right: 8px;

@@ -7,9 +7,9 @@
         <div class="dialog-tabs">
           <el-tabs type="card" class="value-table" v-model="current" tab-position="top">
             <el-tab-pane :label="'已命中(' + hits + ')'" name="hits">
-              <hite-main-table ref="table" v-if="current == 'hits'" v-model="pageModel" :page="page" @load="loadHits">
+              <hite-main-table ref="table" v-if="current == 'hits'" v-model="pageModel" :page="page" @load="loadHits" @selectionChange="selectionChange">
                 <template #headers>
-                  <hite-select v-model="x" :options="ops" filterable placeholder="请选择" @change="batchSetTemplate" style="width: 280px;"></hite-select>
+                  <hite-select v-model="x" :options="ops" filterable placeholder="请选择" :disabled="selectNum <= 0" @change="batchSetTemplate" style="width: 280px;"></hite-select>
                 </template>
                 <template v-slot:row="scope">
                   <div v-if="scope.column.name == 'monitorTemplate'">
@@ -28,9 +28,9 @@
               </hite-main-table>
             </el-tab-pane>
             <el-tab-pane :label="'待选(' + other + ')'" name="other">
-              <hite-main-table ref="table" v-if="current == 'other'" v-model="pageModel" :page="page" @load="loadOther">
+              <hite-main-table ref="table" v-if="current == 'other'" v-model="pageModel" :page="page" @load="loadOther" @selectionChange="selectionChange">
                 <template #headers>
-                  <hite-select v-model="x" :options="ops" filterable placeholder="请选择" @change="batchSetTemplate" style="width: 280px;"></hite-select>
+                  <hite-select v-model="x" :options="ops" filterable placeholder="请选择" :disabled="selectNum <= 0" @change="batchSetTemplate" style="width: 280px;"></hite-select>
                 </template>
                 <template v-slot:row="scope">
                   <div v-if="scope.column.name == 'monitorTemplate'">
@@ -92,6 +92,7 @@ export default {
       page: [],
       ops: [],
       otherOps: [],
+      selectNum: 0
     }
   },
   computed: {
@@ -241,6 +242,15 @@ export default {
       }).catch(err => {
         this.$error("设置失败", err);
       })
+    },
+    selectionChange() {
+      let selection = this.$refs.table.getSelection();
+      if (selection != null && selection.length > 0) {
+        this.selectNum = selection.length
+      } else {
+        this.selectNum = 0
+        this.x = null;
+      }
     }
   },
 };

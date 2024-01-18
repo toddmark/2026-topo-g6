@@ -99,7 +99,7 @@
                   </el-row>
                   <el-row>
                     <el-col :span="12">
-                      <hite-form-item label="系统LOGO" prop="systemLogo">
+                      <hite-form-item class="form-item-logo" label="系统LOGO" prop="systemLogo">
                         <div class="avater">
                           <img-setting ref="systemLogoImgSetting" v-model="form.systemLogo" category="product.logo" auto-commit :imgSize="24" :disabled="!edite">
                             <template #blank>
@@ -113,7 +113,7 @@
                       </hite-form-item>
                     </el-col>
                     <el-col :span="12">
-                      <hite-form-item label="浏览器LOGO" prop="systemFavicon">
+                      <hite-form-item class="form-item-logo" label="浏览器LOGO" prop="systemFavicon">
                         <div class="avater">
                           <img-setting ref="systemFaviconImgSetting" v-model="form.systemFavicon" :acceptList="['.ico']" category="product.favicon" auto-commit :imgSize="24" :disabled="!edite">
                             <template #blank>
@@ -259,12 +259,12 @@
       height: 80px !important;
     }
 
-    .img-cover {
-      display: none !important;
-    }
-
     .img-noImg {
       border-color: var(--basic-border-color);
+    }
+
+    .form-item-logo {
+      margin-top: 7px;
     }
   }
 </style>

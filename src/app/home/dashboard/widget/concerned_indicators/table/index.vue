@@ -19,9 +19,10 @@
           @size-change="multiHandleSizeChange"
           @current-change="multiHandleCurrentChange"
           :current-page.sync="tableConfig.pageNum"
+          small
           :page-sizes="pageSizes"
           :page-size="tableConfig.pageSize"
-          layout="total, sizes, prev, pager, next, jumper"
+          layout="total, sizes, prev, pager, next"
           :total="tableConfig.total"
           popper-class="select_bottom"
         >
@@ -166,6 +167,7 @@
 <style lang="scss" scoped>
   .table-container {
     width: 100%;
+    min-width: 480px;
     height: 100%;
     padding-left: 8px;
     padding-right: 8px;
