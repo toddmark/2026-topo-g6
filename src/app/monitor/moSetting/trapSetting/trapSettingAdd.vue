@@ -71,7 +71,7 @@
                 </hite-row>
                 <hite-row>
                   <hite-col :span="24">
-                    <hite-form-item label="IP" prop="ip">
+                    <hite-form-item label="管理IP" prop="ip">
                       <hite-ip-range v-model="ips" :multiple="true"></hite-ip-range>
                     </hite-form-item>
                   </hite-col>
