@@ -256,5 +256,8 @@ export default {
   .el-tree-node {
     position: relative;
   }
+  .clear-input .tag-item .tag-item-text {
+    color: var(--basic-font-color);
+  }
 }
 </style>

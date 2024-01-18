@@ -22,7 +22,7 @@
           ref="form"
           class="content-form"
         >
-          <hite-collapse>
+          <hite-collapse v-model="showCollapse">
             <hite-collapse-item title="基本设置" name="1">
               <main class="content">
                 <el-row>
@@ -183,7 +183,7 @@
               <main class="content">
                 <el-row
                   :style="`visibility: ${
-                    device + port > 0 ? 'visible' : 'hidden'
+                    device + port >= 0 ? 'visible' : 'hidden'
                   }`"
                 >
                   <el-col :span="12">
@@ -556,6 +556,7 @@ export default {
           },
         ],
       },
+      showCollapse: ["1", "2"],
     };
   },
 
@@ -586,7 +587,7 @@ export default {
         this.device * (cpuEnable + connectedEnable) +
         this.port *
           (inPktEnable + outPktEnable + inDiscardEnable + outDiscardEnable) +
-        1
+        0
       );
     },
     totalPoints() {
@@ -623,6 +624,10 @@ export default {
   },
 
   mounted() {
+    const id = this.$route.params.id;
+    if (id) {
+      this.showCollapse = [];
+    }
     this.getDetail().then(() => {
       this.$nextTick(() => {
         this.ifEditMode && this.$watchPropsChange(["form", "linksTable"]);
@@ -638,6 +643,7 @@ export default {
           if (nodeData) {
             const id = this.$route.params.id;
             if (id) {
+              this.showCollapse=["1","2"];
               stormService.getInfo(id).then((res) => {
                 if (res.status === 200) {
                   this.form = res.data;
@@ -685,7 +691,7 @@ export default {
         return item;
       });
 
-      const isAllTrue = this.linksTable.every(item => item.enable);
+      const isAllTrue = this.linksTable.every((item) => item.enable);
       this.switchAll = isAllTrue;
     },
 

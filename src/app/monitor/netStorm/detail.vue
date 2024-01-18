@@ -277,16 +277,12 @@ export default {
   },
   computed: {
     device() {
-      const enableDevice = this.linksTable.filter((item) => item.enable);
-      return enableDevice.length;
+      const enableDevice = new Set(this.linksTable.map((item) => item.resourceId)).size;
+      return enableDevice;
     },
     port() {
-      const enableDevice = this.linksTable.filter((item) => item.enable);
-      const { inPkt, outPkt, inDiscard, outDiscard, cpu } = this.form;
-      return (
-        enableDevice.length *
-        (inPkt + outPkt + inDiscard + outDiscard + cpu + 1 + 1)
-      );
+      const enableDevice = this.linksTable.length;
+      return enableDevice;
     },
     // 是否是新增模式
     ifAddMode() {

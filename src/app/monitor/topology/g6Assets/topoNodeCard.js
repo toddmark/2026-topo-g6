@@ -85,7 +85,7 @@ const TopoNode = (options) => {
           draggable: true,
         });
 
-        if (id !== 'floatImgNode' && alarmCount > 0) {
+        if (id !== 'floatImgNode' && alarmCount > 0 && !config.hasDeleted) {
 
           group.addShape('marker', {
             attrs: {
