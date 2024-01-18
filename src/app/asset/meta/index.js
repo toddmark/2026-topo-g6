@@ -567,12 +567,13 @@ export default {
       })
     },
     renderContent(h, { node, data, store }) {
+      const ifSwitchOrServer = ["Switch", "Host"].includes(data.name);
       return (
         <span class="custom-tree-node">
           <span>{node.label}</span>
           <span class="node-btns">
             {(!this.toAdd) && <svg-icon icon-class="add" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newMoTypeNode(e, data, node)} />}
-            {(!this.toAdd) && <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.delMoTypeNode(e, data, node)} />}
+            {(!this.toAdd) && !ifSwitchOrServer && <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.delMoTypeNode(e, data, node)} />}
           </span>
         </span>
       );
