@@ -162,21 +162,40 @@ export default {
         });
         return
       }
-      selection = selection.filter(sel => {
+
+      let ifExistAdmin = false;
+      let ifExistSelf = false;
+
+      selection = selection.filter((sel) => {
         // 是否自定义
         const ifCustom = sel.flag == "1";
         // 是否不是当前账号
         const ifNotSelf = sel.id !== this.$store.getters.userInfo.id;
 
+        ifExistAdmin = ifExistAdmin || !ifCustom;
+        ifExistSelf = ifExistSelf || !ifNotSelf;
+
         return ifCustom && ifNotSelf;
       })
       if (selection.length === 0) {
+        const messageList = [];
+
+        if (ifExistAdmin) {
+          messageList.push('系统账户');
+        }
+
+        if (ifExistSelf) {
+          messageList.push('当前账户');
+        }
+
+
         this.$message({
-          message: '没有自定义账户，不能进行删除',
+          message: `${messageList.join("或")}，不能进行删除`,
           type: 'warning'
         });
         return
       }
+
       this.$confirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',

@@ -758,5 +758,14 @@ export default {
     tinymceLoadFinish() {
       this.addKbData.tinymceLoading = false;
     },
+    openMore() {
+      const { form } = this;
+      const { alarmType, alarmLabel } = form;
+      
+      this.$toPage({
+        name: "alarm",
+        params: { alarmLabel, alarmType },
+      });
+    },
   },
 };

@@ -36,16 +36,16 @@
           <hite-svg-theme icon="#icon-zhengtusuoxiao" />
         </span>
       </el-tooltip>
-      <!-- 还原 -->
-      <el-tooltip content="实际大小" placement="bottom">
-        <span @click="clickToolItem('restore')" class="tools-item">
-          <hite-svg-theme icon="#icon-huanyuan" />
-        </span>
-      </el-tooltip>
       <!-- 自适应 -->
       <el-tooltip content="自适应" placement="bottom">
         <span @click="clickToolItem('adjust')" class="tools-item">
           <hite-svg-theme icon="#icon-zishiying" />
+        </span>
+      </el-tooltip>
+      <!-- 还原 -->
+      <el-tooltip content="实际大小" placement="bottom">
+        <span @click="clickToolItem('restore')" class="tools-item">
+          <hite-svg-theme icon="#icon-huanyuan" />
         </span>
       </el-tooltip>
       <!-- 全屏 -->

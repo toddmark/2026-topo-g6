@@ -233,7 +233,6 @@ export default {
           }
 
           const subgraphLayout = new G6.Layout[topoToolVue.layoutType](layoutConfig[topoToolVue.layoutType]);
-          // 初始化布局，灌入子图数据
           subgraphLayout.init({
             nodes: renderData.nodes.filter(item => !item.config.isLock),
             edges: renderData.edges,
@@ -298,18 +297,15 @@ export default {
           this.graph.getNodes().forEach(item => {
             item.update({ type: 'topo-node' });
           })
-          this.rePaint();
+          // this.rePaint();
           this.config.nodeStyle = "normal";
           break;
 
         case "nodeStyleCard":
           this.graph.getNodes().forEach(item => {
-            const { id } = item.getModel();
-            if (!isFloatImgById(id)) {
-              item.update({ type: 'topo-node-card' });
-            }
+            item.update({ type: 'topo-node-card' });
           })
-          this.rePaint();
+          // this.rePaint();
           this.config.nodeStyle = "card";
           break;
 

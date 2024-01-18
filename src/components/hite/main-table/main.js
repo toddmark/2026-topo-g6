@@ -95,8 +95,17 @@ export default {
           } else if (column.options != undefined && column.options.length > 0) {
             this.optionMap[column.name] = column.options
           }
+
+          let searchable = true;
+
           if (column.search === false || column.search === "false" || column.type === "expand") {
-          } else {
+            searchable = false;
+          } else if (typeof column.hidden === "function") {
+            const ifHidden = column.hidden();
+            searchable = !ifHidden;
+          }
+
+          if (searchable) {
             let value = column.name;
             if (column.column != null) {
               value = column.column;

@@ -320,7 +320,9 @@ const TopoNode = (options) => {
           showLabel, showHalo, style, resourceId, x, y,
           alarmCount, performanceValue, config, maxLevel } = cfg;
 
-        if (alarmCount > 0) {
+        const mode = ref.graph.getCurrentMode();
+
+        if (alarmCount > 0 && !config.hasDeleted && mode === 'default') {
           if (alarmLevel) {
             if (maxLevel >= alarmLevel) {
               this.renderBreathShape(cfg, group);

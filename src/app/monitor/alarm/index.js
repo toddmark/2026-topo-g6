@@ -96,7 +96,7 @@ export default {
         operation:{
           width: 70,
           actions: [
-            {label: "确认", icon: "&#xe631;", act: this.popConfirmAlarm},
+            {label: "留言", icon: "&#xe631;", act: this.popConfirmAlarm},
             {label: "人工恢复", icon: "&#xe630;", act: this.recoverAlarm, validate:(row, index)=>{
               return row.alarmStatus == 'ALARM';
             }}
@@ -161,7 +161,7 @@ export default {
         operation:{
           width: 70,
           actions: [
-            {label: "确认", icon: "&#xe631;", act: this.popConfirmAlarm},
+            {label: "留言", icon: "&#xe631;", act: this.popConfirmAlarm},
             {label: "恢复", icon: "&#xe630;", act: this.recoverAlarm, validate:(row, index)=>{
               return row.alarmStatus == 'ALARM';
             }}
@@ -178,20 +178,56 @@ export default {
         ],
       },
       fileCategory: 'alarm',
-      showTable: true
+      showTable: true,
+      immediate: false,
+      ifFirstTimeLoadOnActivated: true,
     }
 
   },
   computed: {
   },
-  created() {
-    this.config.alarmStatus = null
-    this.initAlarmCount();
-  },
-  mounted() {
-    this.$nextTick(() => {
+  activated() {
+    // 接收
+    // alarmType -> this.currTreeType & this.config.alarmType
+    const { alarmType, alarmLabel } = this.$route.params;
+
+    if (alarmType) {
+      this.currTreeType = alarmType;
+      this.config.alarmType = alarmType;
+      this.config.alarmStatus = null
+    }
+
+    if (alarmLabel) {
+      this.$refs.table.search.mode = "keywords";
+      this.$refs.table.search.keywords = alarmLabel;
+      if (!this.ifFirstTimeLoadOnActivated) {
+        this.$refs.table.onKeywordSearch();
+      }
+    }
+
+    const ifHasValue = alarmType || alarmLabel;
+
+    if (ifHasValue) {
+      const currentNode = this.alarmTreeData.find((node) => node.type === this.currTreeType);
+        
+      if (currentNode) {
+        this.currTreeId = currentNode.id;
+        if (!this.ifFirstTimeLoadOnActivated) {
+          this.$refs.tree.setCurrentKey(this.currTreeId);
+        }
+      }
+    }
+
+    if (this.ifFirstTimeLoadOnActivated) {
+      this.ifFirstTimeLoadOnActivated = false;
+      this.immediate = true;
+
+      this.config.alarmStatus = null
+      this.initAlarmCount();
       this.$refs.tree.setCurrentKey(this.currTreeId);
-    })
+      this.$refs.table.onKeywordSearch();
+    }
+
   },
   methods: {
     loadPage(config){
