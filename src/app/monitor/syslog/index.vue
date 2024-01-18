@@ -233,7 +233,7 @@ export default {
           syslogSettingService.deleteSyslog([row.id]).then((res) => {
             if (res.status === 200) {
               this.$deleteInfo(res.data);
-              this.$refs.table.reloadData();
+              this.refreshData();
             } else {
               // this.$message({
               //   message: "删除失败:" + res.message,
@@ -282,7 +282,7 @@ export default {
                 this.tableConfig.pageNum--;
               }
 
-              this.$refs.table.reloadData();
+              this.refreshData();
             } else {
               // this.$message({
               //   message: "删除失败:" + res.message,
