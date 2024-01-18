@@ -100,9 +100,7 @@ export default {
 
           if (column.search === false || column.search === "false" || column.type === "expand") {
             searchable = false;
-          }
-
-          if (typeof column.hidden === "function") {
+          } else if (typeof column.hidden === "function") {
             const ifHidden = column.hidden();
             searchable = !ifHidden;
           }

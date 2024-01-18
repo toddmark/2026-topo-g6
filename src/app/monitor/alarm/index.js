@@ -194,6 +194,7 @@ export default {
     if (alarmType) {
       this.currTreeType = alarmType;
       this.config.alarmType = alarmType;
+      this.config.alarmStatus = null
     }
 
     if (alarmLabel) {
