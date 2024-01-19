@@ -102,7 +102,7 @@
             </el-option>
           </hite-select>
         </el-form-item>
-        <hite-form-item label="线条粗细" iStyle=".">
+        <hite-form-item label="粗细" iStyle=".">
           <el-input-number
             v-model="form.style.lineWidth"
             @change="updateNodeInfo"

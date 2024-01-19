@@ -556,22 +556,26 @@ export default {
 
       this.aftercreateedge();
 
+      // 数据初始化
       graph.data(this.topoData); // 读取 Step 2 中的数据源到图上
 
-      graph.render(); // 渲染图
+      // 保存之后会重新走 initG6 逻辑需要处理编辑态
+      if (this.$refs["topoTool"].isEdit) {
+        this.graph.setMode("editNode");
+        // this.graph.changeData();
+        Grid.show();
+      } else {
+        Grid.hide();
+      }
+
+      // 画布渲染
+      graph.render();
 
       if (this.config.zoom || this.config.canvasX || this.config.canvasY) {
         graph.zoom(this.config.zoom);
         graph.translate(this.config.canvasX, this.config.canvasY);
       }
 
-      // 保存之后会重新走 initG6 逻辑需要处理编辑态
-      if (this.$refs["topoTool"].isEdit) {
-        this.graph.setMode("editNode");
-        Grid.show();
-      } else {
-        Grid.hide();
-      }
 
       this.renderBackgroundImg(this.config);
 

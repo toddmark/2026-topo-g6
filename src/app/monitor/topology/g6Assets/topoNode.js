@@ -30,6 +30,7 @@ const TopoNode = (options) => {
         img = img || 'topology_node_default';
 
         const mode = ref.graph.getCurrentMode();
+        console.log("🚀 ~ draw ~ mode:", mode)
 
         if (showHalo && resourceId && mode === 'default') {
           const { type, option, name } = config.performance;
@@ -52,25 +53,37 @@ const TopoNode = (options) => {
                 color = colorList[2];
               }
             }
+
+            if (performanceValue) {
+              group.addShape('circle', {
+                attrs: {
+                  x: width / 2,
+                  y: width / 2,
+                  r: width / 10 + width * 0.4,
+                  fill: color,
+                },
+                name: 'circle-shape',
+              });
+            }
           }
 
           // console.log('ref', ref);
 
           if (type === 'options') {
             color = option?.color || '#66bc57';
+            if (performanceValue === option.value.toString()) {
+              group.addShape('circle', {
+                attrs: {
+                  x: width / 2,
+                  y: width / 2,
+                  r: width / 10 + width * 0.4,
+                  fill: color,
+                },
+                name: 'circle-shape',
+              });
+            }
           }
 
-          if (performanceValue) {
-            group.addShape('circle', {
-              attrs: {
-                x: width / 2,
-                y: width / 2,
-                r: width / 10 + width * 0.4,
-                fill: color,
-              },
-              name: 'circle-shape',
-            });
-          }
         }
 
         group.addShape('image', {

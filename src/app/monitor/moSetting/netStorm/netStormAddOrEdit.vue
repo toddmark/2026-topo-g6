@@ -268,7 +268,7 @@
                                 active-text="启用"
                                 inactive-text="停用"
                                 @change="
-                                  (val) => changewitchSingle(val, scope.row)
+                                  (val) => changeSwitchSingle(val, scope.row)
                                 "
                               />
                             </template>
@@ -644,13 +644,13 @@ export default {
           if (nodeData) {
             const id = this.$route.params.id;
             if (id) {
-              this.showCollapse=["1","2"];
+              this.showCollapse = ["1", "2"];
               stormService.getInfo(id).then((res) => {
                 if (res.status === 200) {
                   this.form = res.data;
                   this.reRenderLinkTalbe(
-                    nodeData,
-                    res.data.stormNodeConfigList
+                    nodeData
+                    // res.data.stormNodeConfigList
                   );
                   resolve();
                 } else {
@@ -670,20 +670,31 @@ export default {
     reRenderLinkTalbe(nodeData, serverConfigList) {
       this.recombineLinksTable(nodeData, serverConfigList);
 
-      const links = this.form.stormNodeConfigList.reduce((acc, curr) => {
-        acc[curr.resourceId] = curr;
-        return acc;
-      }, {});
+      const links = {};
+      this.form.stormNodeConfigList?.forEach((item) => {
+        if (links[item.resourceId]) {
+          if (item.fromEnable) {
+            links[item.resourceId].fromEnable = true;
+          }
+          if (item.toEnable) {
+            links[item.resourceId].toEnable = true;
+          }
+        } else {
+          links[item.resourceId] = {
+            fromEnable: item.fromEnable,
+            toEnable: item.toEnable,
+          };
+        }
+      });
 
       this.linksTable.map((item) => {
-        // console.log("🚀 ~ this.linksTable.map ~ item:", item);
-        const linkIds = Object.keys(links);
-        if (item.linkId) {
-          if (linkIds.includes(item.linkId.toString())) {
+        if (!item.portIndex) {
+          // 处理 link 链路两端的值
+          if (links[item.resourceId]) {
             if (item.type === "from") {
-              item.enable = links[item.linkId].fromEnable;
+              item.enable = links[item.resourceId].fromEnable;
             } else {
-              item.enable = links[item.linkId].toEnable;
+              item.enable = links[item.resourceId].toEnable;
             }
           }
         } else {
@@ -827,21 +838,21 @@ export default {
           linkId,
           linkLabel,
           resource: fromResourceLabel,
-          resourceId: fromResourceId,
+          resourceId: linkId || fromResourceId,
           port: fromPortName,
           vlan: fromPortVlan,
           type: "from",
-          index: fromPortIndex,
+          // index: fromPortIndex,
         };
         let tempToObj = {
           linkId,
           linkLabel,
           resource: toResourceLabel,
-          resourceId: toResourceId,
+          resourceId: linkId || toResourceId,
           port: toPortName,
           vlan: toPortVlan,
           type: "to",
-          index: toPortIndex,
+          // index: toPortIndex,
         };
         if (fromResourceId) {
           tempFromObj.enable = false;
@@ -921,13 +932,12 @@ export default {
       this.recombineStormNodeConfigList(val);
     },
 
-    changewitchSingle(val, row) {
+    changeSwitchSingle(val, row) {
       const { resourceId, type, index } = row;
       let isExist = false;
       let nowItem = null;
       this.form.stormNodeConfigList.forEach((item) => {
-        isExist =
-          `${item.resourceId}-${item.portIndex}` === `${resourceId}-${index}`;
+        isExist = row.resourceId === item.resourceId;
         if (isExist) {
           nowItem = item;
         }
@@ -939,7 +949,7 @@ export default {
         nowItem = { resourceId };
         nowItem.fromEnable = type === "from" ? val : false;
         nowItem.toEnable = type === "to" ? val : false;
-        nowItem.portIndex = null || index;
+        nowItem.portIndex = index ? index : null;
         this.form.stormNodeConfigList.push(nowItem);
       }
     },
