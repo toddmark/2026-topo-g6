@@ -18,7 +18,7 @@
       </div>
       <div class="rightsideCollapseBody" slot="rightside">
         <div class="btns-wrapper">
-          <hite-button type="primary" @click="saveMoType">保存</hite-button>
+          <hite-button type="primary" @click="saveMoType" :disabled="!unsave">保存</hite-button>
         </div>
         <section class="right-flexible-wrapper">
           <div class="tab-content">
@@ -329,7 +329,7 @@
         <hite-button type="primary" @click="confirmComponentType">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-beeper type="websocket" topics="meta_class_resource" @beep="getData(true)"></hite-beeper>
+    <hite-beeper type="websocket" topics="meta_class_resource" @beep="refreshResourceTree(true)"></hite-beeper>
   </div>
 </template>
 

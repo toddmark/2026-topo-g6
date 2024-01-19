@@ -22,7 +22,7 @@
           <div class="btns-wrapper">
             <hite-button key="1" type="primary" v-show="mode == 'add' || mode == 'edit'" @click="goBack">返回</hite-button>
             <hite-button key="2" type="primary" v-show="mode == 'add' || mode == 'edit'"
-              @click="saveMoTemplate">保存</hite-button>
+              @click="saveMoTemplate" :disabled="mode == 'edit' && !unsave">保存</hite-button>
             <hite-button key="3" type="primary" class="to-add-btn" v-show="mode == 'review' || mode == 'edit'"
               @click="toAdd">新增</hite-button>
             <hite-button key="4" type="primary" v-show="mode == 'review' && form.id != null"
@@ -97,7 +97,7 @@
                   <hite-form-item label="指标" prop="indicators">
                     <hite-static-table ref="indicatorTable" v-if="showIndicatorTable"
                       :config="mode == 'review' ? indicatorTableConfig : indicatorTableConfigOp" v-model="indicatorPage"
-                      :disabled="mode === 'review'">
+                      :disabled="mode === 'review'" @onManualSelectChange="indicatorTableSelectionChange">
                       <template v-slot:row="scope">
                         <a v-if="scope.column.name == 'label'"
                           @click="$router.push({ name: 'metricsDetail', params: { selectClass: form.resourceClass, id: scope.row.indicatorId } })"

@@ -436,7 +436,11 @@ export default {
     getFirstLeaf(data) {
       this.nodeName = data.name
       this.form.resourceClass = data.name
-      this.getDefaultForm()
+      this.getDefaultForm().then(() => {
+        this.$nextTick(() => {
+          this.$watchPropsChange(['form', 'onlineValues', 'onlineComparison', 'onlineParams', 'indicatorPage', 'alarmRulePage'] )
+        })
+      })
       this.getNodeTemplateList()
       this.$nextTick(() => {
         this.$refs.resourceTree.setCurrentKey(data.name)
@@ -468,7 +472,7 @@ export default {
       if(data.name == this.nodeName) {
         return
       }
-      if(this.formJson !== JSON.stringify(this.form)) {
+      if(this.unsave) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
@@ -479,7 +483,11 @@ export default {
           this.mode = 'review'
           this.showIndicatorTable = false
           this.form.resourceClass = data.name
-          this.getDefaultForm(true)
+          this.getDefaultForm(true).then(() => {
+            this.$nextTick(() => {
+              this.unsave = false
+            })
+          })
           this.getNodeTemplateList()
           this.$nextTick(() => {
             this.$refs.resourceTree.setCurrentKey(data.name);
@@ -499,7 +507,11 @@ export default {
         this.mode = 'review'
         this.showIndicatorTable = false
         this.form.resourceClass = data.name
-        this.getDefaultForm(true)
+        this.getDefaultForm(true).then(() => {
+          this.$nextTick(() => {
+            this.unsave = false
+          })
+        })
         this.getNodeTemplateList()
         this.$nextTick(() => {
           this.$refs.resourceTree.setCurrentKey(data.name);
@@ -539,6 +551,9 @@ export default {
             } else {
               this.$refs.indicatorTable.toggleRowSelection(row, false)
             }
+          })
+          this.$nextTick(() => {
+            this.unsave = false
           })
         } else {
           // this.$message.error(ps[1].message);
@@ -684,7 +699,9 @@ export default {
                   type: 'success'
                 })
                 this.form.id = res.data.id
-                this.templateChange(this.form.id)
+                this.templateChange(this.form.id).then(res => {
+                  this.unsave = false
+                })
                 this.mode = 'review'
                 this.getNodeTemplateList()
               } else {
@@ -699,7 +716,9 @@ export default {
                   message: '成功',
                   type: 'success'
                 })
-                this.templateChange(this.form.id)
+                this.templateChange(this.form.id).then(res => {
+                  this.unsave = false
+                })
                 this.mode = 'review'
                 this.getNodeTemplateList()
               } else {
@@ -823,6 +842,7 @@ export default {
       this.formJson = JSON.stringify(this.form)
       this.$nextTick(() => {
         this.$refs.indicatorTable.clearSelection()
+        this.unsave = false
       })
     },
     toEdit() {
@@ -839,7 +859,7 @@ export default {
       this.copyForm.label = this.form.label + '复制'
     },
     goBack() {
-      if(this.formJson !== JSON.stringify(this.form)) {
+      if(this.unsave) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
@@ -919,7 +939,11 @@ export default {
             this.$refs.form.clearValidate()
             this.mode = 'review'
             this.showIndicatorTable = false
-            this.getDefaultForm(true)
+            this.getDefaultForm(true).then(() => {
+              this.$nextTick(() => {
+                this.unsave = false
+              })
+            })
             this.getNodeTemplateList()
             this.$nextTick(() => {
               this.$refs.resourceTree.setCurrentKey(this.form.resourceClass);
@@ -969,6 +993,9 @@ export default {
     onlineValuesChange(param) {
       this.onlineComparison = ''
       this.onlineParams = ''
+    },
+    indicatorTableSelectionChange() {
+      this.unsave = true
     }
   },
 };
