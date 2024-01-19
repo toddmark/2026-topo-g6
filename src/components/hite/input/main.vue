@@ -84,7 +84,7 @@
         default: false
       },
       maxlength:{
-        type: Number,
+        type: [String, Number],
         default() {
           if(this.type == 'textarea') {
             return 255

@@ -153,7 +153,6 @@ export default {
       isPropEdit: false,
       propDetailVisible: false,
       propDetailData: {},
-      originalData: '',
       dialogComponentTypeVisible: false,
       componentTypeTableConfig: {
         selectMode: "single",
@@ -188,7 +187,11 @@ export default {
     },
   },
   created() {
-    this.getData()
+    this.getData().then(() => {
+      this.$nextTick(() => {
+        this.$watchPropsChange(['asset'] )
+      })
+    })
   },
   computed: {
     assetList() {
@@ -276,17 +279,19 @@ export default {
       })
     },
     getData(hasForm) {
-      this.getTreeData().then(() => {
-        if(hasForm) {
-          this.getAsset(this.asset.name)
-        } else if(this.treeData && this.treeData.length > 0) {
-          this.getAsset(this.treeData[0].name)
-        }
-        this.toAdd = false
+      return new Promise((resolve, reject) => {
+        this.getTreeData().then(() => {
+          if(hasForm) {
+            this.getAsset(this.asset.name).then(resolve, reject)
+          } else if(this.treeData && this.treeData.length > 0) {
+            this.getAsset(this.treeData[0].name).then(resolve, reject)
+          }
+          this.toAdd = false
+        })
       })
     },
     metaChange(data) {
-      if(data.name !== this.asset.name && this.originalData !== JSON.stringify(this.asset)) {
+      if(this.unsave) {
         this.$confirm('有数据未保存，要继续吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
@@ -308,11 +313,15 @@ export default {
     },
     getNodeInfo(name) {
       this.toAdd = false
-      this.getAsset(name)
-      this.tabName = 'overview'
+      this.getAsset(name).then(() => {
+        this.tabName = 'overview'
+        this.$nextTick(() => {
+          this.unsave = false
+        })
+      })
     },
     getAsset(name) {
-      assetService.getClass(name).then(res => {
+      return assetService.getClass(name).then(res => {
         if (res.status == 200) {
           this.asset = res.data
           const propertiesArray = Object.values(this.asset.properties)
@@ -332,7 +341,6 @@ export default {
             }
           })
           this.$nextTick(() => {
-            this.originalData = JSON.stringify(this.asset)
             this.$refs.tree.setCurrentKey(this.asset.name);
           })
         } else {
@@ -382,7 +390,7 @@ export default {
         e.cancelBubble = true
       }
       let parent = data == null? "Asset":data.name;
-      if(this.originalData !== JSON.stringify(this.asset)) {
+      if(this.unsave) {
         this.$confirm('有数据未保存，要继续吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
@@ -479,15 +487,16 @@ export default {
               this.asset.description = this.tempForm.description
               this.asset.flag = this.tempForm.flag
               this.asset.children = this.tempForm.children
-              this.refreshAssetTree(true)
-  
               this.dialogAddVisible = false
               this.tabName = 'overview'
               this.propertiesValues = {}
               this.systemPropertiesValues = []
               this.ownPropertiesValues = []
               this.toAdd = false
-                this.$nextTick(() => { this.$refs.tree.setCurrentKey(this.tempForm.name) })
+              this.$nextTick(() => { 
+                this.$refs.tree.setCurrentKey(this.tempForm.name)
+                this.refreshAssetTree(true)
+              })
             } else
               this.$error("新增失败", res)
           })
@@ -559,7 +568,7 @@ export default {
           if(this.propForm.label === '') {
             this.propForm.label = this.propForm.name
           }
-          this.asset.properties[this.propForm.name] = this.propForm
+          this.$set(this.asset.properties, this.propForm.name, this.propForm)
           this.addPropertiesVisible = false
         } else {
           return false
@@ -579,7 +588,9 @@ export default {
       );
     },
     refreshAssetTree(hasForm) {
-      this.getData(hasForm)
+      this.getData(hasForm).then(() => {
+        this.unsave = false
+      })
     },
     saveMoType() {
       this.$refs.asset.validate(async (valid) => {

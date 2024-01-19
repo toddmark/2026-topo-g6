@@ -4,6 +4,7 @@
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goBack">返回</hite-button>
         <hite-button type="primary" @click="exportPdf">导出为PDF</hite-button>
+        <hite-button type="primary" @click="exportPdf2">打印</hite-button>
 <!--        <hite-button type="primary" @click="exportWord">导出为Word</hite-button>-->
       </div>
       <div class="main-content" style="display: flex;flex-direction: column;align-content: center;flex-wrap: wrap">
