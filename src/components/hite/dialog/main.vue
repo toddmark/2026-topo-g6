@@ -1,5 +1,6 @@
 <template>
   <el-dialog
+    v-el-drag-dialog
     :title="title"
     :modal="modal"
     :modalAppendToBody="appendToBody"
