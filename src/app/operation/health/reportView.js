@@ -106,6 +106,7 @@ export default {
       }];
       this.scoreChartOption = {
         radar: {
+          shape: 'circle',
           indicator: this.reportComputed.chartIndicator
         },
         series: series
