@@ -224,10 +224,14 @@ export default {
           doc.write(el.outerHTML);
           doc.close();
           iframe.contentWindow.focus();
-          this.initChart(doc.getElementsByClassName("report-score-chart")[0])
+          let chart = doc.getElementsByClassName("report-score-chart")[0];
+          chart.innerHTML = '';
+          chart.removeAttribute('_echarts_instance_');
+          chart.id = "print_chart_"+Math.random();
+          this.initChart(chart)
         }
         setTimeout(() => {
-          iframe.contentWindow.print()
+          iframe.contentWindow.print();
           if (navigator.userAgent.indexOf("MSIE") > 0) {
             document.body.removeChild(iframe);
           }
