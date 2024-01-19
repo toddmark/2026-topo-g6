@@ -1,6 +1,6 @@
 <template>
   <div>
-    <hite-dialog title="资源" :visible.sync="visible" width="70%" top="10vh">
+    <hite-dialog title="资源" :visible.sync="visible" width="70%" top="10vh" @close="visible = false">
       <hite-main-table
         class="addphynode-table"
         v-if="visible"

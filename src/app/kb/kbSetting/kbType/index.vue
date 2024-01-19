@@ -72,7 +72,7 @@
     </left-right-template>
 
     <!-- 新增时提示必填项 -->
-    <hite-dialog title="知识分类" :visible.sync="dialogAddVisible" width="30%">
+    <hite-dialog title="知识分类" :visible.sync="dialogAddVisible" width="30%" @close="cancelDialogAdd">
       <hite-form :model="addForm" :rules="rules" label-position="right" label-width="120px" ref="addForm"
         class="dialog-form">
         <hite-form-item label="分类名称" prop="label">

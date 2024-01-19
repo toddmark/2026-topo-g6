@@ -223,6 +223,7 @@
               title="拓扑图"
               :visible.sync="virtualNodeDialog"
               width="40%"
+              @close="virtualNodeDialog = false"
             >
               <el-tree
                 ref="virtualNodeTree"

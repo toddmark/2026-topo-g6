@@ -5,7 +5,7 @@
         <hite-button type="primary" @click="openAdd()">新增</hite-button>
       </template>
     </hite-main-table>
-    <hite-dialog title="参数" :visible.sync="add.visible" width="30%">
+    <hite-dialog title="参数" :visible.sync="add.visible" width="30%" @close="closeAdd">
       <hite-form v-if="add.visible" :model="add.data" :rules="rules" label-position="right" label-width="120px" ref="add"
         class="dialog-form">
         <hite-form-item label="oid" prop="name">

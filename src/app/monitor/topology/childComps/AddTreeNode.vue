@@ -4,6 +4,7 @@
     :visible.sync="dialogVisible"
     width="40%"
     :before-close="handleClose"
+    @close="dialogVisible = false"
   >
     <hite-form
       @submit.native.prevent

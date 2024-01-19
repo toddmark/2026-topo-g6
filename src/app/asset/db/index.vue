@@ -29,7 +29,7 @@
         </section>
       </div>
     </left-right-template>
-    <hite-dialog :title="currentNode && (currentNode.label + '-' ) + '同步资产'" :visible.sync="sync.visible" width="1300px" height="80%" :append-to-body="false">
+    <hite-dialog :title="currentNode && (currentNode.label + '-' ) + '同步资产'" :visible.sync="sync.visible" width="1300px" height="80%" :append-to-body="false" @close="closeSync">
       <div class="dialog-content">
         <div class="sync-left">
           <div class="sync-left-top">

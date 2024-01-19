@@ -66,7 +66,7 @@
       </el-main>
     </el-container>
     <hite-beeper ref="meta-beeper" :id="'meta-beeper'" :topics="topics" @beep="reloadCache"></hite-beeper>
-    <hite-dialog title="提示" :visible.sync="accountChangeVisible" width="30%" custom-class="account-change-dialog">
+    <hite-dialog title="提示" :visible.sync="accountChangeVisible" width="30%" custom-class="account-change-dialog" @close="accountChangeVisible = false">
       <p class="text">
         <svg-icon
           icon-class="blue-warn"

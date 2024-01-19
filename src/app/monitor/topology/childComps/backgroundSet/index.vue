@@ -1,5 +1,5 @@
 <template>
-  <hite-dialog title="背景设置" :visible.sync="dialogVisible" width="75%">
+  <hite-dialog title="背景设置" :visible.sync="dialogVisible" width="75%" @close="dialogVisible = false">
     <div class="background-set-content">
       <hite-form :inline="true">
         <hite-form-item label="形式">

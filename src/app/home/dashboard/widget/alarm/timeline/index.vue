@@ -208,7 +208,7 @@
         </p>
       </div>
     </div>
-    <hite-dialog title="确认告警" :visible.sync="dialogConfirmVisible" width="30%">
+    <hite-dialog title="确认告警" :visible.sync="dialogConfirmVisible" width="30%" @close="dialogConfirmVisible = false">
       <hite-form :model="confirmForm" :rules="confirmRules" label-position="right" label-width="80px" ref="confirmForm"
         class="dialog-form">
         <hite-form-item label="附件" prop="fileCode" style="margin-bottom: 3px;">

@@ -6,7 +6,7 @@
       </el-button>
     </el-badge>
 
-    <hite-dialog :visible.sync="dialogTableVisible" width="80%">
+    <hite-dialog :visible.sync="dialogTableVisible" width="80%" @close="dialogTableVisible = false">
       <div slot="title">
         <span style="padding-right: 10px;">Error Log</span>
         <el-button size="mini" type="primary" icon="el-icon-delete" @click="clearAll">Clear All</el-button>

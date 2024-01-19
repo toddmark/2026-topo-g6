@@ -6,7 +6,7 @@
         </hite-main-table>
       </div>
     </div>
-    <hite-dialog title="面板" :visible.sync="dialogPreviewVisible" width="1000px">
+    <hite-dialog title="面板" :visible.sync="dialogPreviewVisible" width="1000px" @close="dialogPreviewVisible = false">
       <div class="dialog-wrapper">
         <template v-if="currStep === 'showSetting'">
           <component :is="chartName + '-setting'" :ref="chartName + 'Setting'" :data="{label: previewLabel,config: {id: previewId }}" :dashboardType="dashboardType"/>

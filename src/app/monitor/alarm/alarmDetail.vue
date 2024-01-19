@@ -468,6 +468,7 @@
       title="留言"
       :visible.sync="dialogConfirmVisible"
       width="30%"
+      @close="dialogConfirmVisible = false"
     >
       <hite-form
         :model="confirmForm"
@@ -513,6 +514,7 @@
       title="历史数据"
       :visible.sync="showRecoverChartVisible"
       width="1000px"
+      @close="showRecoverChartVisible = false"
     >
       <div class="dialog-wrapper">
         <history-chart v-if="showRecoverChartVisible" :data="newMetricsForm" />
@@ -527,6 +529,7 @@
       title="实时数据"
       :visible.sync="showAlarmChartVisible"
       width="1000px"
+      @close="showAlarmChartVisible = false"
     >
       <div class="dialog-wrapper">
         <alarm-chart v-if="showAlarmChartVisible" :data="newMetricsForm" />
@@ -537,7 +540,7 @@
         >
       </div>
     </hite-dialog>
-    <hite-dialog class="common-dialog alarm-detail-kb-dialog" :visible.sync="addKbData.addkbFormVisible" title="新增知识" width="65%" top="9vh" :show-close="true" :before-close="closeAddKbDialog">
+    <hite-dialog class="common-dialog alarm-detail-kb-dialog" :visible.sync="addKbData.addkbFormVisible" title="新增知识" width="65%" top="9vh" :show-close="true" :before-close="closeAddKbDialog" @close="closeAddKbDialog">
       <div class="dialog-wrapper" v-loading="addKbData.addKbFormLoading">
         <hite-form ref="addkbForm" label-width="75px" :model="addKbData.addkbForm" :rules="addKbData.addkbFormRules" style="padding: 5px 8px 5px 10px;">
           <hite-collapse>

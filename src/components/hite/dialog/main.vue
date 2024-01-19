@@ -64,7 +64,7 @@
       },
       showClose: {
         type: Boolean,
-        default: false
+        default: true
       },
       width: String,
       fullscreen: Boolean,

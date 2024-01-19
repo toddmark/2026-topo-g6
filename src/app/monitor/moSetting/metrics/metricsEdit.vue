@@ -115,7 +115,7 @@
         </hite-form>
       </section>
     </section>
-    <hite-dialog  title="匹配条件" :visible.sync="filterExpressVisible" width="880px">
+    <hite-dialog  title="匹配条件" :visible.sync="filterExpressVisible" width="880px" @close="filterExpressVisible = false">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-filter-panel v-model="filterConditions" :columns="columnOptions" :headerTitles="['参数', '属性名称', '比较符', '阈值', '关联条件']" readonly></hite-filter-panel>

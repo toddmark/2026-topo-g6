@@ -7,7 +7,7 @@
       </div>
     </hite-reference>
     <hite-input v-model="this.form.label" readonly v-else/>
-    <hite-dialog :visible.sync="select.show" title="表单" width="65%" top="9vh">
+    <hite-dialog :visible.sync="select.show" title="表单" width="65%" top="9vh" @close="closeSelect">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="table" v-if="select.show" v-model="select.config" :page="select.page" @load="loadPage"
@@ -20,7 +20,7 @@
         <el-button type="primary" :disabled="select.item == null" @click="confirmSelect">确定</el-button>
       </span>
     </hite-dialog>
-    <hite-dialog :visible.sync="detail.show" title="表单详情" width="65%" top="9vh">
+    <hite-dialog :visible.sync="detail.show" title="表单详情" width="65%" top="9vh" @close="closeDetail">
       <span>表单预览组件，暂时放空</span>
       <span slot="footer" class="dialog-footer">
         <el-button type="primary" @click="closeDetail">确定</el-button>

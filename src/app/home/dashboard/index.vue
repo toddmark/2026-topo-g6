@@ -144,7 +144,7 @@
       width="30%"
       :show-close="false"
       :close-on-click-modal="false"
-      @close="dialogAddDashboardVisible = false"
+      @close="dialogDel"
       :close-on-press-escape="false"
       destroy-on-close
     >
@@ -165,7 +165,7 @@
         <hite-button type="primary" @click="dialogAdd">保存</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="面板" :visible.sync="dialogAddWidgetVisible" width="1275px" height="80%">
+    <hite-dialog title="面板" :visible.sync="dialogAddWidgetVisible" width="1275px" height="80%" @close="closeDialogAddWidget">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="table" v-model="widgetTableConfig" v-if="dialogAddWidgetVisible" :page="widgetPage" @load="getWidgetList">
@@ -177,7 +177,7 @@
         <hite-button type="primary" @click="confirmWidget">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="面板" :visible.sync="dialogSettingWidgetVisible" width="1000px">
+    <hite-dialog title="面板" :visible.sync="dialogSettingWidgetVisible" width="1000px" @close="dialogSettingWidgetVisible = false">
       <div class="dialog-wrapper">
         <component :is="currWidget.name + '-setting'" v-if="dialogSettingWidgetVisible" :ref="currWidget.name + 'Setting'" :data="currWidget" :dashboardType="dashboardType"/>
       </div>

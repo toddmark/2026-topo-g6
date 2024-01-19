@@ -80,6 +80,7 @@
       :close-on-click-modal="false"
       :close-on-press-escape="false"
       destroy-on-close
+      @close="ipDesignVisible = false"
       >
       <hite-form
         :model="ipDesignForm"
@@ -120,6 +121,7 @@
       :close-on-click-modal="false"
       :close-on-press-escape="false"
       destroy-on-close
+      @close="unusedIpsVisible = false"
       >
       <div class="dialog-wrapper">
         <div class="dialog-table">
