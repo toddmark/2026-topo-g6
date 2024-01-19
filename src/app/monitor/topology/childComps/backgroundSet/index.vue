@@ -1,5 +1,5 @@
 <template>
-  <el-dialog title="背景设置" :visible.sync="dialogVisible" width="75%">
+  <hite-dialog title="背景设置" :visible.sync="dialogVisible" width="75%">
     <div class="background-set-content">
       <hite-form :inline="true">
         <hite-form-item label="形式">
@@ -110,7 +110,7 @@
     <span slot="footer" class="dialog-footer">
       <el-button @click="dialogVisible = false">关闭</el-button>
     </span>
-  </el-dialog>
+  </hite-dialog>
 </template>
 
 <script>

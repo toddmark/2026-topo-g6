@@ -219,7 +219,7 @@
                 </div>
               </template>
             </el-input>
-            <el-dialog
+            <hite-dialog
               title="拓扑图"
               :visible.sync="virtualNodeDialog"
               width="40%"
@@ -238,7 +238,7 @@
                   >关闭</el-button
                 >
               </span>
-            </el-dialog>
+            </hite-dialog>
           </hite-form-item>
         </el-collapse-item>
       </fragment>

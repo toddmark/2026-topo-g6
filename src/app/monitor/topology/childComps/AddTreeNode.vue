@@ -1,5 +1,5 @@
 <template>
-  <el-dialog
+  <hite-dialog
     :title="`${isEdit ? '编辑' : '新建'}${title}`"
     :visible.sync="dialogVisible"
     width="40%"
@@ -21,7 +21,7 @@
       <el-button @click="dialogVisible = false">取消</el-button>
       <el-button type="primary" @click="confirm">确定</el-button>
     </span>
-  </el-dialog>
+  </hite-dialog>
 </template>
 
 <script>
