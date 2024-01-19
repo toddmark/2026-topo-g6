@@ -23,15 +23,15 @@ export default class ToolExecutor {
 
   connect = ({ samplingId, type, onOpen = defaultFn, onClose = defaultFn, onMessage = defaultFn, onError = defaultFn, onEnd = defaultFn } = {}) => {
     return new Promise((resolve, reject) => {
-      this.url = server.getServer().monitor + "/ws/tool?samplingId=" + samplingId + "&type=" + type;
+      let sessionId = store.getters.token;
+      this.url = server.getServer().monitor + "/ws/tool?samplingId=" + samplingId + "&type=" + type + '&Token=' + sessionId;
       this.sock = new SockJS(this.url, [], {});
       this.stomp = Stomp.over(this.sock);
-      let sessionId = store.getters.token;
-      const headers = {
-        "Token":sessionId
-      };
+      // const headers = {
+      //   "Token":sessionId
+      // };
 
-      this.stomp.connect(headers);
+      this.stomp.connect();
 
       this.sock.onopen = () => {
         console.log('onopen');
