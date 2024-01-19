@@ -12,7 +12,7 @@
             <i class="iconfont" style="width: 16px; height: 16px;"
               :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'">&#xe623;</i>
           </div>
-          <div class="btn-wrapper btn-wrapper--save" title="保存" v-if="editable && hasPermission" @click="save"
+          <div class="btn-wrapper btn-wrapper--save" :class="{disabled: !unsave}" title="保存" v-if="editable && hasPermission" @click="save"
             v-loading="editLoading">
             <i class="iconfont" style="width: 16px; height: 16px;"
               :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'">&#xe67f;</i>
@@ -90,7 +90,7 @@
         <hite-button type="primary" @click="saveDialogAdd" :loading="addLoading">保存</hite-button>
       </div>
     </hite-dialog>
-    <hite-beeper type="websocket" topics="department_change" @beep="getCategoryTree"></hite-beeper>
+    <!-- <hite-beeper type="websocket" topics="department_change" @beep="getCategoryTree"></hite-beeper> -->
   </div>
 </template>
   
@@ -113,6 +113,13 @@
       border-radius: 4px 4px 4px 4px;
       margin-left: 8px;
       cursor: pointer;
+      &.disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        .iconfont {
+          opacity: 0.6;
+        }
+      }
     }
 
     .btn-wrapper--save {

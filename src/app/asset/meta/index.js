@@ -189,7 +189,7 @@ export default {
   created() {
     this.getData().then(() => {
       this.$nextTick(() => {
-        this.$watchPropsChange(['asset'] )
+        this.$watchPropsChange(['asset', 'syncForm'] )
       })
     })
   },
@@ -321,52 +321,55 @@ export default {
       })
     },
     getAsset(name) {
-      return assetService.getClass(name).then(res => {
-        if (res.status == 200) {
-          this.asset = res.data
-          const propertiesArray = Object.values(this.asset.properties)
-          this.propertiesValues = {}
-          this.systemPropertiesValues = []
-          this.ownPropertiesValues = []
-          propertiesArray.forEach(item => {
-            if(item.source === 'Asset') {
-              this.systemPropertiesValues.push(item)
-            } else if(item.source === this.asset.name) {
-              this.ownPropertiesValues.push(item)
-            } else {
-              if(!this.propertiesValues[item.source]) {
-                this.propertiesValues[item.source] = []
+      return new Promise((resolve, reject) => {
+        const p1 = assetService.getClass(name).then(res => {
+          if (res.status == 200) {
+            this.asset = res.data
+            const propertiesArray = Object.values(this.asset.properties)
+            this.propertiesValues = {}
+            this.systemPropertiesValues = []
+            this.ownPropertiesValues = []
+            propertiesArray.forEach(item => {
+              if(item.source === 'Asset') {
+                this.systemPropertiesValues.push(item)
+              } else if(item.source === this.asset.name) {
+                this.ownPropertiesValues.push(item)
+              } else {
+                if(!this.propertiesValues[item.source]) {
+                  this.propertiesValues[item.source] = []
+                }
+                this.propertiesValues[item.source].push(item)
               }
-              this.propertiesValues[item.source].push(item)
-            }
-          })
-          this.$nextTick(() => {
-            this.$refs.tree.setCurrentKey(this.asset.name);
-          })
-        } else {
-          this.$error("读取失败", res);
-        }
-      })
-      assetService.querySyncList(name).then(res => {
-        if (res.status == 200) {
-          this.syncForm.syncList = res.data
-          this.syncForm.syncList && this.syncForm.syncList.length > 0 && this.syncForm.syncList.forEach((item, index) => {
-            this.$set(item, 'properties', [])
-            if(item.resourceClass != null && item.resourceClass != '') {
-              let res = this.__getMetaClass(item.resourceClass);
-              if (JSON.stringify(res.properties) == "{}") {
-                this.$error(val + "里没有field值")
-              }
-              else {
-                for (var key in res.properties) {
-                  item.properties.push({ label: res.properties[key].label, value: res.properties[key].name, type: res.properties[key].dataType });
+            })
+            this.$nextTick(() => {
+              this.$refs.tree.setCurrentKey(this.asset.name);
+            })
+          } else {
+            this.$error("读取失败", res);
+          }
+        })
+        const p2 = assetService.querySyncList(name).then(res => {
+          if (res.status == 200) {
+            this.syncForm.syncList = res.data
+            this.syncForm.syncList && this.syncForm.syncList.length > 0 && this.syncForm.syncList.forEach((item, index) => {
+              this.$set(item, 'properties', [])
+              if(item.resourceClass != null && item.resourceClass != '') {
+                let res = this.__getMetaClass(item.resourceClass);
+                if (JSON.stringify(res.properties) == "{}") {
+                  this.$error(val + "里没有field值")
+                }
+                else {
+                  for (var key in res.properties) {
+                    item.properties.push({ label: res.properties[key].label, value: res.properties[key].name, type: res.properties[key].dataType });
+                  }
                 }
               }
-            }
-          })
-        } else {
-          this.$error("读取失败", res.message);
-        }
+            })
+          } else {
+            this.$error("读取失败", res.message);
+          }
+        })
+        Promise.allSettled([p1, p2]).then(resolve, reject)
       })
     },
     refreshSyncRules() {

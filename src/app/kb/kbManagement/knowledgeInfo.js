@@ -99,7 +99,7 @@ export default {
         // 查询标签选项
         const p3 = this.queryTags();
         ps.push(p3)
-        Promise.allSettled(ps).then(() => resolve())
+        Promise.allSettled(ps).then(resolve, reject)
       })
     },
     queryDetail(id) {

@@ -166,7 +166,7 @@ export default {
                   }
                 }               
               })
-              Promise.allSettled(ps).then(() => resolve())
+              Promise.allSettled(ps).then(resolve, reject)
             } else {
               resolve()
             }

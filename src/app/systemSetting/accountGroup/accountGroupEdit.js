@@ -203,7 +203,7 @@ export default {
         })
         const p2 = this.loadPageAccountSelected()
         const p3 = this.loadPageRoleSelected()
-        Promise.allSettled([p1, p2, p3]).then(() => resolve())
+        Promise.allSettled([p1, p2, p3]).then(resolve, reject)
       })
     },
 

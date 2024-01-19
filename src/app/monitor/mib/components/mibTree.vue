@@ -220,7 +220,7 @@ export default {
       } else {
         e.cancelBubble = true
       }
-      this.$confirm('确认删除吗?', '提示', {
+      this.$confirm('删除后，会刷新MIB树，未保存的页面数据将丢失，确认删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
@@ -228,8 +228,7 @@ export default {
         mibService.deleteMib(data.id).then(res => {
           if(res.status === 200) {
             this.$deleteInfo(res.data);
-            this.$emit('node-del', data, node)
-            this.reload()
+            this.$emit('node-del', data, node)          
           } else {
             // this.$message.error(res.message);
             this.$errorTip(res.message)

@@ -179,7 +179,7 @@ export default {
                 item.classList.add('active')
               }
             })
-            Promise.allSettled([p1, p2]).then(() => resolve())
+            Promise.allSettled([p1, p2]).then(resolve, reject)
           } else {
             reject()
             // this.$message.error(res.message);
@@ -452,7 +452,7 @@ export default {
         })
         const p2 = this.loadPageSelected()
         const p3 = this.getPermissionByRoleId()
-        Promise.allSettled([p1, p2, p3]).then(() => resolve())
+        Promise.allSettled([p1, p2, p3]).then(resolve, reject)
       })
     },
 

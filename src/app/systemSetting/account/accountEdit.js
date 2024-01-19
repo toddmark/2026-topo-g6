@@ -231,7 +231,7 @@ export default {
             this.$errorTip(res.message)
           }
         })
-        Promise.allSettled([p1, p2]).then(() => resolve())
+        Promise.allSettled([p1, p2]).then(resolve, reject)
       })
     },
     accountBack() {
