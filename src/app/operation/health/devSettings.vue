@@ -125,11 +125,11 @@
     margin-top: 2px;
     margin-bottom: 2px;
   }
-}
 
-::v-deep {
-  .not-enabled-item {
-    background-color: var(--el-checkbox__input-is-disabled-checkbox__inner-border) !important;
+  ::v-deep {
+    .not-enabled-item {
+      background-color: var(--el-checkbox__input-is-disabled-checkbox__inner-border) !important;
+    }
   }
 }
 

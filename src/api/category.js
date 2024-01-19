@@ -126,7 +126,7 @@ const queryCategory = async (route, categories, pNavs, pRouteNames) => {
         subRoute.component = (resolve) => require([`@/app/${category.url}`], resolve)
         subRoute.props = category.parameters.props;
         Object.assign(subRoute.props, { name: subRoute.name })
-        buildFormChild(route, subRoute, subRoute.path, subRoute.meta.navs, subRoute.meta.routeNames);
+        buildFormChild(route, subRoute, subRoute.path, subRoute.meta.navs, subRoute.meta.routeNames, category.name);
       } else {
         subRoute.component = (resolve) => require([`@/app/${category.url}`], resolve)
         if (category.parameters != null) {
@@ -148,20 +148,20 @@ const queryCategory = async (route, categories, pNavs, pRouteNames) => {
   }
 }
 
-function buildFormChild(route, subRoute, path, navs, pRouteNames) {
-  route.push(buildAdd(subRoute, path, navs, pRouteNames));
-  route.push(buildEdit(subRoute, path, navs, pRouteNames));
-  route.push(buildDetail(subRoute, path, navs, pRouteNames));
+function buildFormChild(route, subRoute, path, navs, pRouteNames, menuName) {
+  route.push(buildAdd(subRoute, path, navs, pRouteNames,menuName));
+  route.push(buildEdit(subRoute, path, navs, pRouteNames,menuName));
+  route.push(buildDetail(subRoute, path, navs, pRouteNames,menuName));
 }
 
-function buildAdd(subRoute, path, navs, pRouteNames) {
+function buildAdd(subRoute, path, navs, pRouteNames,menuName) {
   return {
     path: path + "/" + path + "Add",
     component: (resolve) => require([`@/app/${"form/config/add.vue"}`], resolve),
     name: subRoute.name + "Add",
     alwaysShow: true,
     meta: {
-      title: "新增" + subRoute.name + "表单", noCache: false, navs, routeNames: [...pRouteNames, subRoute.name + "Add"], isLeaf: true
+      title: "新增" + subRoute.name + "表单", noCache: false, navs, routeNames: [...pRouteNames, subRoute.name + "Add"], isLeaf: true,menuName
     },
     props: {
       category: subRoute.props.category,
@@ -171,14 +171,14 @@ function buildAdd(subRoute, path, navs, pRouteNames) {
   }
 }
 
-function buildEdit(subRoute, path, navs, pRouteNames) {
+function buildEdit(subRoute, path, navs, pRouteNames,menuName) {
   return {
     path: path + "/" + path + "Edit/:name",
     component: (resolve) => require([`@/app/${"form/config/edit.vue"}`], resolve),
     name: subRoute.name + "Edit",
     alwaysShow: true,
     meta: {
-      title: "编辑" + subRoute.name + "表单", noCache: false, navs, routeNames: [...pRouteNames, subRoute.name + "Edit"], isLeaf: true
+      title: "编辑" + subRoute.name + "表单", noCache: false, navs, routeNames: [...pRouteNames, subRoute.name + "Edit"], isLeaf: true,menuName
     },
     props: {
       category: subRoute.props.category,
@@ -188,14 +188,14 @@ function buildEdit(subRoute, path, navs, pRouteNames) {
   }
 }
 
-function buildDetail(subRoute, path, navs, pRouteNames) {
+function buildDetail(subRoute, path, navs, pRouteNames,menuName) {
   return {
     path: path + "/" + path + "Detail/:name",
     component: (resolve) => require([`@/app/${"form/config/view.vue"}`], resolve),
     name: subRoute.name + "Detail",
     alwaysShow: true,
     meta: {
-      title: "表单" + subRoute.name + "详情", noCache: false, navs, routeNames: [...pRouteNames, subRoute.name + "Detail"], isLeaf: true
+      title: "表单" + subRoute.name + "详情", noCache: false, navs, routeNames: [...pRouteNames, subRoute.name + "Detail"], isLeaf: true,menuName
     },
     props: {
       category: subRoute.props.category,
