@@ -44,7 +44,7 @@
                   <el-row>
                     <el-col :span="12">
                       <hite-form-item label="分类名称" prop="label">
-                        <hite-input v-model="editForm.label" maxlength="50" :placeholder="editable ? '请输入' : ''"
+                        <hite-input v-model="editForm.label" :maxlength="50" :placeholder="editable ? '请输入' : ''"
                           :readonly="!editable"></hite-input>
                       </hite-form-item>
                     </el-col>
@@ -58,7 +58,7 @@
                     <el-col :span="24">
                       <hite-form-item label="描述">
                         <hite-input type="textarea" :rows="2" :placeholder="editable ? '请输入' : ''"
-                          v-model="editForm.description" maxlength="500" :readonly="!editable">
+                          v-model="editForm.description" :maxlength="500" :readonly="!editable">
                         </hite-input>
                       </hite-form-item>
                     </el-col>
@@ -76,13 +76,13 @@
       <hite-form :model="addForm" :rules="rules" label-position="right" label-width="120px" ref="addForm"
         class="dialog-form">
         <hite-form-item label="分类名称" prop="label">
-          <hite-input v-model="addForm.label" maxlength="50" placeholder="请输入"></hite-input>
+          <hite-input v-model="addForm.label" :maxlength="50" placeholder="请输入"></hite-input>
         </hite-form-item>
         <!-- <hite-form-item label="标记" prop="flag">
             <hite-select v-model="addForm.flag" enum="system_flag" disabled></hite-select>
         </hite-form-item>
         <hite-form-item label="描述" prop="description">
-          <hite-input type="textarea" :rows="2" v-model="addForm.description" maxlength="500"
+          <hite-input type="textarea" :rows="2" v-model="addForm.description" :maxlength="500"
             placeholder="请输入"></hite-input>
         </hite-form-item> -->
       </hite-form>
