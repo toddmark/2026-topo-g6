@@ -26,7 +26,7 @@
         </el-dropdown-menu>
       </el-dropdown>
     </div>
-    <hite-dialog title="个人信息" :visible.sync="dialogUserInfoVisible" :width="userInfo.userId != null && userInfo.userId != ''? '1000px': '500px'" height="336px">
+    <hite-dialog title="个人信息" :visible.sync="dialogUserInfoVisible" :width="userInfo.userId != null && userInfo.userId != ''? '1000px': '500px'" height="336px" @close="dialogUserInfoVisible = false">
       <div class="dialog-wrapper">
         <div class="tip-avatar">
           <div class="user-avatar">
@@ -118,7 +118,7 @@
         <hite-button type="primary" @click="dialogUserInfoVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="重置密码" :visible.sync="dialogResetPasswordVisible" width="560px" height="336px">
+    <hite-dialog title="重置密码" :visible.sync="dialogResetPasswordVisible" width="560px" height="336px" @close="resetPasswordDialog">
       <div class="dialog-wrapper dialog-form">
         <div class="tip">
           <div class="tip-icon">
@@ -179,7 +179,7 @@
       @confirm="newVal => showThemeChange = newVal"
       @close="newVal => showThemeChange = newVal"
     /> -->
-    <hite-dialog title="许可证" :visible.sync="dialogLicenseVisible" width="560px" height="222px">
+    <hite-dialog title="许可证" :visible.sync="dialogLicenseVisible" width="560px" height="222px" @close="closeLicense">
       <div class="dialog-wrapper dialog-form">
         <div class="certificate-steps">
             <div class="step-item">

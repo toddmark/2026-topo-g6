@@ -160,7 +160,7 @@
         </hite-form>
       </section>
     </section>
-    <hite-dialog title="指标" :visible.sync="newMetricsVisible" width="560px">
+    <hite-dialog title="指标" :visible.sync="newMetricsVisible" width="560px" @close="newMetricsVisible = false">
       <div class="dialog-wrapper">
         <hite-form :model="newMetricsForm" :rules="newMetricsRules" label-position="left" label-width="80px" ref="alarmRuleForm" class="dialog-form">
           <hite-row>

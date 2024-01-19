@@ -10,7 +10,7 @@
         </hite-main-table>
       </div>
     </div>
-    <hite-dialog title="预览" :visible.sync="dialogPreviewVisible" width="60%">
+    <hite-dialog title="预览" :visible.sync="dialogPreviewVisible" width="60%" @close="dialogPreviewVisible = false">
       <div class="dialog-wrapper">
         <hite-img :code="this.previewCode" v-if="dialogPreviewVisible" style="height: 100%; width: 100%;" />
       </div>
@@ -18,7 +18,7 @@
         <hite-button @click="dialogPreviewVisible = false">关闭</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="导入" :visible.sync="dialogImportVisible" width="30%">
+    <hite-dialog title="导入" :visible.sync="dialogImportVisible" width="30%" @close="dialogImportVisible = false">
       <hite-form
         :model="importForm"
         :rules="importRules"

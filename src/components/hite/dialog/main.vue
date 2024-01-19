@@ -1,5 +1,6 @@
 <template>
   <el-dialog
+    v-el-drag-dialog
     :title="title"
     :modal="modal"
     :modalAppendToBody="appendToBody"
@@ -64,7 +65,7 @@
       },
       showClose: {
         type: Boolean,
-        default: false
+        default: true
       },
       width: String,
       fullscreen: Boolean,

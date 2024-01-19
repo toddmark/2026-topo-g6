@@ -57,6 +57,7 @@
       width="65%"
       top="9vh"
       :show-close="true"
+      @close="handleHistoryDialogCancel"
     >
       <div class="dialog-wrapper" v-loading="ipHistoryDialog.loading">
         <hite-form

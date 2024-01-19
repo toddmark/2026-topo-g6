@@ -10,14 +10,14 @@
         </template>
       </hite-static-table>
     </hite-form-item>
-    <hite-dialog :visible.sync="add.show" v-if="add.show" :title="element.label" width="65%" top="9vh">
+    <hite-dialog :visible.sync="add.show" v-if="add.show" :title="element.label" width="65%" top="9vh" @close="closeAdd">
       <form-body v-if="add.show"  v-model="add.data" ref="add_form" :form="formInstance" :mode="{ type: 'add' }" style="height: 600px"></form-body>
       <span slot="footer" class="dialog-footer">
         <el-button type="primary" @click="closeAdd">取消</el-button>
         <el-button type="primary" @click="confirmAdd">确定</el-button>
       </span>
     </hite-dialog>
-    <hite-dialog :visible.sync="select.show" :title="element.label" width="65%" top="9vh">
+    <hite-dialog :visible.sync="select.show" :title="element.label" width="65%" top="9vh" @close="closeSelect">
       <object-pick ref="pick" :meta="element.parameters.meta" :template="'COMPONENT'" :form-name="element.parameters.form" :title="element.label" :limit="element.parameters.limit" :used="[]"
         @selectionChange="onSelectionChange">
       </object-pick>
@@ -26,14 +26,14 @@
         <el-button type="primary" :disabled="select.selection.length == 0"  @click="confirmSelect">确定</el-button>
       </span>
     </hite-dialog>
-    <hite-dialog :visible.sync="edit.show" :title="element.label" width="65%" top="9vh">
+    <hite-dialog :visible.sync="edit.show" :title="element.label" width="65%" top="9vh" @close="closeEdit">
       <form-body v-if="edit.show" v-model="edit.data" ref="edit_form" :form="formInstance" :mode="{ type: 'edit' }" style="height: 600px"></form-body>
       <span slot="footer" class="dialog-footer">
         <el-button type="primary" @click="closeEdit">关闭</el-button>
         <el-button type="primary" @click="confirmEdit">确定</el-button>
       </span>
     </hite-dialog>
-    <hite-dialog :visible.sync="view.show" :title="element.label" width="65%" top="9vh">
+    <hite-dialog :visible.sync="view.show" :title="element.label" width="65%" top="9vh" @close="closeView">
       <form-body v-if="view.show" v-model="view.data" ref="edit_form" :form="formInstance" :mode="{ type: 'view' }" style="height: 600px" :readonly="true"></form-body>
       <span slot="footer" class="dialog-footer">
         <el-button type="primary" @click="closeView">关闭</el-button>

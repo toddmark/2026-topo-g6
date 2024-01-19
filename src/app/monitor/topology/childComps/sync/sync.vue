@@ -1,6 +1,6 @@
 // !abandon
 <template>
-  <hite-dialog title="同步" :visible.sync="visible" width="1300px" height="80%">
+  <hite-dialog title="同步" :visible.sync="visible" width="1300px" height="80%" @close="closeSync">
     <div class="dialog-content">
       <div class="sync-table">
         <div class="sync-body">

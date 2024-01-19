@@ -6,7 +6,7 @@
       </div>
     </div>
 
-    <hite-dialog :visible.sync="script.visible" title="脚本" width="600">
+    <hite-dialog :visible.sync="script.visible" title="脚本" width="600" @close="closeScript">
       <editor v-model="script.text" @init="editorInit" lang="javascript" theme="chrome" min-width="1500" height="700"
         :options="{ enableBasicAutocompletion: true, enableSnippets: true, enableLiveAutocompletion: true, tabSize: 2 }">
       </editor>

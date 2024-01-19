@@ -122,7 +122,6 @@ export default {
       isPropEdit: false,
       propDetailVisible: false,
       propDetailData: {},
-      originalData: '',
       dialogComponentTypeVisible: false,
       componentTypeTableConfig: {
         selectMode: "single",
@@ -145,7 +144,12 @@ export default {
     },
   },
   created() {
-    this.getData()
+    this.getData().then(() => {
+      this.$nextTick(() => {
+        this.unsave = false
+        this.$watchPropsChange(['meta'] )
+      })
+    })
   },
   methods: {
     openPropDialog(data) {
@@ -158,7 +162,7 @@ export default {
         name: "",
         label: "",
         dataType: "STRING",
-        source: "",
+        source: this.meta.name,
         length: 255,
         decimals: 2,
         notNull: false,
@@ -167,7 +171,6 @@ export default {
         settings: {},
         flag: "1",
       }
-      this.propForm.source = this.meta.name
       this.addPropertiesVisible = true
     },
     getTreeData() {
@@ -194,15 +197,16 @@ export default {
       })
     },
     getData(hasForm) {
-      this.getTreeData().then(() => {
-        const name = hasForm? this.meta.name: this.treeData[0].name
-        this.getMeta(name)
-        this.toAdd = false
+      return new Promise((resolve, reject) => {
+        this.getTreeData().then(() => {
+          const name = hasForm? this.meta.name: this.treeData[0].name
+          this.toAdd = false
+          this.getMeta(name).then(resolve, reject)
+        })
       })
-
     },
     metaChange(data) {
-      if(data.name !== this.meta.name && this.originalData !== JSON.stringify(this.meta)) {
+      if(this.unsave) {
         this.$confirm('有数据未保存，要继续吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
@@ -224,8 +228,11 @@ export default {
     },
     getNodeInfo(name) {
       this.toAdd = false
-      this.getMeta(name).then(res => {
+      this.getMeta(name).then(() => {
         this.tabName = 'overview'
+        this.$nextTick(() => {
+          this.unsave = false
+        })
       })
     },
     getMeta(name) {
@@ -246,7 +253,6 @@ export default {
             // }
           })
           this.$nextTick(() => {
-            this.originalData = JSON.stringify(this.meta)
             this.$refs.tree.setCurrentKey(this.meta.name);
           })
         } else {
@@ -261,7 +267,7 @@ export default {
       } else {
         e.cancelBubble = true
       }
-      if(this.originalData !== JSON.stringify(this.meta)) {
+      if(this.unsave) {
         this.$confirm('有数据未保存，要继续吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
@@ -290,18 +296,18 @@ export default {
         })
       } else {
         this.tempForm = {
-        name: "",
-        label: "",
-        parent: data.name,
-        template: "RESOURCE",
-        icon: "",
-        description: "",
-        flag: "1",
-        children: [],
-        settings:{}
-      }
-      this.dialogAddVisible = true
-      this.toAdd = true
+          name: "",
+          label: "",
+          parent: data.name,
+          template: "RESOURCE",
+          icon: "",
+          description: "",
+          flag: "1",
+          children: [],
+          settings:{}
+        }
+        this.dialogAddVisible = true
+        this.toAdd = true
       }
     },
     delMoTypeNode(e, data, node) {
@@ -343,7 +349,7 @@ export default {
         type: 'warning'
       }).then(() => { 
         this.propertiesValues[this.meta.name].splice(this.propertiesValues[this.meta.name].findIndex(item => item.name == name), 1)
-        Reflect.deleteProperty(this.meta.properties, name)
+        this.$delete(this.meta.properties, name)
       })
     },
     dialogAdd() {
@@ -367,12 +373,14 @@ export default {
               this.meta.description = this.tempForm.description
               this.meta.flag = this.tempForm.flag
               this.meta.children = this.tempForm.children
-              this.refreshResourceTree(true)
               this.dialogAddVisible = false
               this.tabName = 'overview'
               this.propertiesValues = {}
               this.toAdd = false
-                this.$nextTick(() => { this.$refs.tree.setCurrentKey(this.tempForm.name) })
+              this.$nextTick(() => {
+                this.$refs.tree.setCurrentKey(this.tempForm.name) 
+                this.refreshResourceTree(true)
+              })
             } else
               // this.$message.error(res.message)
               this.$errorTip(res.message)
@@ -385,7 +393,6 @@ export default {
     dialogDel() {
       this.dialogAddVisible = false
       this.toAdd = false
-      // this.getNodeInfo(this.meta.name)
       this.$nextTick(() => {
         this.$refs.tree.setCurrentKey(this.meta.name)
       })
@@ -446,7 +453,7 @@ export default {
           if(this.propForm.label === '') {
             this.propForm.label = this.propForm.name
           }
-          this.meta.properties[this.propForm.name] = this.propForm
+          this.$set(this.meta.properties, this.propForm.name, this.propForm)
           this.addPropertiesVisible = false
         } else {
           return false
@@ -465,7 +472,9 @@ export default {
       );
     },
     refreshResourceTree(hasForm) {
-      this.getData(hasForm)
+      this.getData(hasForm).then(() => {
+        this.unsave = false
+      })
     },
     saveMoType() {
       this.$refs.meta.validate(async (valid) => {

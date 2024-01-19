@@ -284,7 +284,7 @@
         </hite-form>
       </section>
 
-      <hite-dialog title="测试" :visible.sync="testLoading" width="60%">
+      <hite-dialog title="测试" :visible.sync="testLoading" width="60%" @close="testLoading = false">
         <div class="test-result" v-if="testResult">
           <div class="loading-container">
             <div class="loading-icon">
@@ -417,6 +417,7 @@
         title="添加自定义监测点"
         :visible.sync="customPointDialog"
         width="60%"
+        @close="customPointDialog = false"
       >
         <div class="custom-point-content">
           <resource-picker

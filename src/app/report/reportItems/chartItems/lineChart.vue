@@ -49,7 +49,8 @@
           },
           legend: {
             show: this.data.chartLegend,
-            top: this.data.chartLegendPosition == 'Top' || this.data.chartLegendPosition == 'Bottom'? this.data.chartLegendPosition.toLowerCase(): 'middle',
+            top: this.data.chartLegendPosition == 'Top'? (this.data.dataSource.title.show? 30: 0): 'middle',
+            bottom: this.data.chartLegendPosition == 'Bottom'? 10: 'middle',
             left: this.data.chartLegendPosition == 'Left' || this.data.chartLegendPosition == 'Right'? this.data.chartLegendPosition.toLowerCase(): 'center',
             type: 'scroll',
             data: legendData,
@@ -58,7 +59,7 @@
             },
           },
           grid: {
-            top: 60,
+            top: this.data.dataSource.title.show? 70: 40,
             left: 50,
             right: 60,
             bottom: 20,

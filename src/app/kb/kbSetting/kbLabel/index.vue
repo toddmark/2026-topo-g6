@@ -71,7 +71,7 @@
     </left-right-template>
 
     <!-- 新增时提示必填项 -->
-    <hite-dialog title="知识标签" :visible.sync="dialogAddVisible" width="30%">
+    <hite-dialog title="知识标签" :visible.sync="dialogAddVisible" width="30%" @close="cancelDialogAdd">
       <hite-form :model="addForm" :rules="addRules" label-position="right" label-width="120px" ref="addForm"
         class="dialog-form">
         <hite-form-item label="标签名称" prop="label">

@@ -10,6 +10,11 @@ Vue.use(Element, { size: "mini", zIndex: 3000 });
 Vue.use(Hite);
 Vue.use(Template);
 
+/** dirctive start **/
+import elDragDialog from "@/directive/el-drag-dialog";
+Vue.use(elDragDialog);
+/** dirctive end **/
+
 if (process.env.NODE_ENV === "development") {
   Vue.component('keep-alive', keepAlive);
 }

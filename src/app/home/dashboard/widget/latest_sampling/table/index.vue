@@ -27,7 +27,7 @@
         </hite-static-table>
       </div>
     </div>
-    <hite-dialog title="历史数据" :visible.sync="showHistoryChartVisible" width="1000px">
+    <hite-dialog title="历史数据" :visible.sync="showHistoryChartVisible" width="1000px" @close="showHistoryChartVisible = false">
       <div class="dialog-wrapper">
         <history-chart v-if="showHistoryChartVisible" :data="indicatorItemsChartForm" @isBusy="isBusy"/>
       </div>
@@ -35,7 +35,7 @@
         <hite-button type="primary" @click="showHistoryChartVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="实时数据" :visible.sync="showRealTimeChartVisible" width="1000px">
+    <hite-dialog title="实时数据" :visible.sync="showRealTimeChartVisible" width="1000px" @close="showRealTimeChartVisible = false">
       <div class="dialog-wrapper">
         <real-time-chart v-if="showRealTimeChartVisible" 
           :indicatorName="indicatorItemsChartForm.indicatorName" 

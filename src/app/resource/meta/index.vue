@@ -18,7 +18,7 @@
       </div>
       <div class="rightsideCollapseBody" slot="rightside">
         <div class="btns-wrapper">
-          <hite-button type="primary" @click="saveMoType">保存</hite-button>
+          <hite-button type="primary" @click="saveMoType" :disabled="!unsave">保存</hite-button>
         </div>
         <section class="right-flexible-wrapper">
           <div class="tab-content">
@@ -130,7 +130,7 @@
         </section>
       </div>
     </left-right-template>
-    <hite-dialog title="提示" :visible.sync="dialogAddVisible" width="30%">
+    <hite-dialog title="提示" :visible.sync="dialogAddVisible" width="30%" @close="dialogDel">
       <hite-form :model="tempForm" :rules="tempAddRules" label-position="right" label-width="120px" ref="form1"
         class="dialog-form">
         <hite-form-item label="类型标识" prop="name">
@@ -145,7 +145,7 @@
         <hite-button type="primary" @click="dialogAdd">保存</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog :title="isPropEdit ? '编辑属性' : '新增属性'" :visible.sync="addPropertiesVisible" width="60%">
+    <hite-dialog :title="isPropEdit ? '编辑属性' : '新增属性'" :visible.sync="addPropertiesVisible" width="60%" @close="dialogPropertiesDel">
       <hite-form :model="propForm" :rules="propRules" label-position="right" label-width="120px" ref="form2"
         class="dialog-form">
         <hite-row>
@@ -239,7 +239,7 @@
         <hite-button type="primary" @click="dialogPropertiesAdd">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="属性" :visible.sync="propDetailVisible" width="1000">
+    <hite-dialog title="属性" :visible.sync="propDetailVisible" width="1000" @close="propDetailVisible = false">
       <hite-form :model="propDetailData" label-position="right" label-width="120px" ref="form2" class="dialog-form">
         <hite-row>
           <hite-col :span="12">
@@ -316,7 +316,7 @@
         <hite-button type="primary" @click="propDetailVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="部件类型" :visible.sync="dialogComponentTypeVisible" width="1275px" height="80%">
+    <hite-dialog title="部件类型" :visible.sync="dialogComponentTypeVisible" width="1275px" height="80%" @close="dialogComponentTypeVisible = false">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="table" v-model="componentTypeTableConfig" :page="componentTypePage"
@@ -329,7 +329,7 @@
         <hite-button type="primary" @click="confirmComponentType">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-beeper type="websocket" topics="meta_class_resource" @beep="getData(true)"></hite-beeper>
+    <hite-beeper type="websocket" topics="meta_class_resource" @beep="refreshResourceTree(true)"></hite-beeper>
   </div>
 </template>
 

@@ -46,7 +46,7 @@
         </hite-main-table>
       </div>
     </div>
-    <hite-dialog class="common-dialog" :visible.sync="add.visible" title="新增采集器" width="65%" top="9vh" :show-close="true">
+    <hite-dialog class="common-dialog" :visible.sync="add.visible" title="新增采集器" width="65%" top="9vh" :show-close="true" @close="closeAdd">
       <main class="content">
         <hite-form v-if="add.visible" ref="add" label-width="90px" :model="add.data" :rules="add.rules" style="padding: 16px 53px 11px 85px;">
           <el-row>
@@ -90,7 +90,7 @@
         <el-button type="primary" @click="confirmAdd">确定</el-button>
       </span>
     </hite-dialog>
-    <hite-dialog class="common-dialog" :visible.sync="edit.visible" title="编辑采集器" width="65%" top="9vh" :show-close="true">
+    <hite-dialog class="common-dialog" :visible.sync="edit.visible" title="编辑采集器" width="65%" top="9vh" :show-close="true" @close="closeEdit">
       <main class="content">
         <hite-form v-if="edit.visible" ref="edit" :model="edit.data" :rules="edit.rules" label-width="90px" style="padding: 16px 53px 11px 85px;">
           <el-row>

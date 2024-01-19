@@ -127,7 +127,7 @@
         </section>
       </div>
     </left-right-template>
-    <hite-dialog title="仪表盘" :visible.sync="dialogDashBoardVisible" width="80%" height="80%">
+    <hite-dialog title="仪表盘" :visible.sync="dialogDashBoardVisible" width="80%" height="80%" @close="dialogDashBoardVisible = false">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="dashBoardTable" v-model="dashboardTableConfig" :page="dashboardPage"
@@ -140,7 +140,7 @@
         <hite-button type="primary" @click="confirmDashBoard">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="预览" class="systemSetting-menu-preview-dialog" :visible.sync="dialogReviewVisible" width="80%" height="80%">
+    <hite-dialog title="预览" class="systemSetting-menu-preview-dialog" :visible.sync="dialogReviewVisible" width="80%" height="80%" @close="dialogReviewVisible = false">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <iframe :src="iframeSrc" style="height: 100%; width: 100%" />
@@ -151,7 +151,7 @@
       </div>
     </hite-dialog>
     <!-- 新增时提示必填项 -->
-    <hite-dialog title="提示" :visible.sync="dialogAddVisible" width="30%">
+    <hite-dialog title="提示" :visible.sync="dialogAddVisible" width="30%" @close="dialogDel">
       <hite-form :model="tempForm" :rules="addRules" label-position="right" label-width="120px" ref="addForm"
         class="dialog-form">
         <hite-form-item label="菜单标识" prop="name">

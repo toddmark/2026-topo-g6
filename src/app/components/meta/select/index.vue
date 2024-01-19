@@ -7,7 +7,7 @@
       </div>
     </hite-reference>
     <hite-input v-model="this.meta.label" readonly v-else/>
-    <hite-dialog :visible.sync="select.show" title="类型" width="65%" top="9vh">
+    <hite-dialog :visible.sync="select.show" title="类型" width="65%" top="9vh" @close="closeSelect">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="table" v-if="select.show" v-model="select.config" :page="select.page" @load="loadPage"

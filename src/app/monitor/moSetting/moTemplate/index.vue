@@ -22,7 +22,7 @@
           <div class="btns-wrapper">
             <hite-button key="1" type="primary" v-show="mode == 'add' || mode == 'edit'" @click="goBack">返回</hite-button>
             <hite-button key="2" type="primary" v-show="mode == 'add' || mode == 'edit'"
-              @click="saveMoTemplate">保存</hite-button>
+              @click="saveMoTemplate" :disabled="mode == 'edit' && !unsave">保存</hite-button>
             <hite-button key="3" type="primary" class="to-add-btn" v-show="mode == 'review' || mode == 'edit'"
               @click="toAdd">新增</hite-button>
             <hite-button key="4" type="primary" v-show="mode == 'review' && form.id != null"
@@ -97,7 +97,7 @@
                   <hite-form-item label="指标" prop="indicators">
                     <hite-static-table ref="indicatorTable" v-if="showIndicatorTable"
                       :config="mode == 'review' ? indicatorTableConfig : indicatorTableConfigOp" v-model="indicatorPage"
-                      :disabled="mode === 'review'">
+                      :disabled="mode === 'review'" @onManualSelectChange="indicatorTableSelectionChange">
                       <template v-slot:row="scope">
                         <a v-if="scope.column.name == 'label'"
                           @click="$router.push({ name: 'metricsDetail', params: { selectClass: form.resourceClass, id: scope.row.indicatorId } })"
@@ -131,7 +131,7 @@
         </section>
       </div>
     </left-right-template>
-    <hite-dialog title="高级设置" :visible.sync="dialogSetIndicatorVisible" width="560px" height="336px">
+    <hite-dialog title="高级设置" :visible.sync="dialogSetIndicatorVisible" width="560px" height="336px" @close="dialogSetIndicatorVisible = false">
       <div class="dialog-wrapper">
         <hite-form :model="tempData" :rules="indicatorRules" label-position="left" label-width="80px" ref="indicatorForm"
           class="passwd-content-form dialog-form">
@@ -157,7 +157,7 @@
         <hite-button type="primary" @click="confirmSetIndicator">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="设置" :visible.sync="dialogSetAlarmRuleVisible" width="560px" height="336px">
+    <hite-dialog title="设置" :visible.sync="dialogSetAlarmRuleVisible" width="560px" height="336px" @close="dialogSetAlarmRuleVisible = false">
       <div class="dialog-wrapper">
         <hite-form :model="tempAlarmRuleData" :rules="alarmRuleRules" label-position="left" label-width="80px"
           ref="alarmRuleForm" class="passwd-content-form dialog-form">
@@ -173,7 +173,7 @@
         <hite-button type="primary" @click="confirmSetAlarmRule">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="告警规则" :visible.sync="dialogRulesVisible" width="1275px" height="80%">
+    <hite-dialog title="告警规则" :visible.sync="dialogRulesVisible" width="1275px" height="80%" @close="dialogRulesVisible = false">
       <div class="dialog-wrapper rule-select" v-if="dialogRulesVisible">
         <div class="dialog-table">
           <hite-main-table ref="selectRulesTable" v-model="selectRulesTableConfig" :page="selectRulesPage"
@@ -198,7 +198,7 @@
         <hite-button type="primary" @click="confirmRules">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="规则" :visible.sync="dialogNewRuleVisible" width="80%">
+    <hite-dialog title="规则" :visible.sync="dialogNewRuleVisible" width="80%" @close="dialogNewRuleVisible = false">
       <div class="dialog-wrapper">
         <div class="container newAlarmRule-container">
           <section class="main-collapse-wrapper">
@@ -310,7 +310,7 @@
         <hite-button type="primary" @click="saveConfirmRules">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="复制模板" :visible.sync="copyVisible" width="560px">
+    <hite-dialog title="复制模板" :visible.sync="copyVisible" width="560px" @close="closeCopyDialog">
       <div class="dialog-wrapper">
         <hite-form :model="copyForm" :rules="copyRules" label-position="left" label-width="80px" ref="copyForm"
           class="dialog-form">

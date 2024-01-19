@@ -1,6 +1,6 @@
 // !abandon
 <template>
-  <hite-dialog title="同步设置" :visible.sync="visible" width="60%">
+  <hite-dialog title="同步设置" :visible.sync="visible" width="60%" @close="closeSync">
     <!-- <Sync v-if="this.data != null" v-model="data" /> -->
     <hite-form v-if="data != null" label-width="120px">
       <main class="form-content">

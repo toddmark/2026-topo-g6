@@ -420,7 +420,7 @@
         <hite-button type="primary" :disabled="started" @click="test">执行</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="访问凭据" :visible.sync="dialogVisitKeyVisible" width="90%" height="80%">
+    <hite-dialog title="访问凭据" :visible.sync="dialogVisitKeyVisible" width="90%" height="80%" @close="dialogVisitKeyVisible = false">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table
@@ -437,7 +437,7 @@
         <hite-button type="primary" @click="confirmVisitKey">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="导入" :visible.sync="dialogImportVisible" width="30%">
+    <hite-dialog title="导入" :visible.sync="dialogImportVisible" width="30%" @close="dialogImportVisible = false">
       <hite-form
         :model="importForm"
         :rules="importRules"
