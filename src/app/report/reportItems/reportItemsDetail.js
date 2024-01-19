@@ -166,6 +166,7 @@ export default {
                   title: {
                     text: title,
                     show: !!title,
+                    left: 'center',
                     textStyle: {
                       color: this.$$theme == 'dark'? "#FFFFFF": "#262626"
                     },
@@ -248,6 +249,7 @@ export default {
                   title: {
                     text: title,
                     show: !!title,
+                    left: 'center',
                     textStyle: {
                       color: this.$$theme == 'dark'? "#FFFFFF": "#262626"
                     },
@@ -329,6 +331,8 @@ export default {
                   title: {
                     text: title,
                     show: !!title,
+                    left: 'center',
+                    top: 0,
                     textStyle: {
                       color: this.$$theme == 'dark'? "#FFFFFF": "#262626"
                     },
