@@ -98,6 +98,9 @@ export default {
         .then(() => {
           this.editable = false;
           this.editForm = { ...this.formBeforeEdit };
+          this.$nextTick(() => {
+            this.unsave = false
+          })
         }).catch(() => {
           console.log("cancel");
         });
