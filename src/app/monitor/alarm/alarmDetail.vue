@@ -532,7 +532,7 @@
       @close="showAlarmChartVisible = false"
     >
       <div class="dialog-wrapper">
-        <alarm-chart v-if="showAlarmChartVisible" :data="newMetricsForm" />
+        <real-time-chart v-if="showAlarmChartVisible" :data="newMetricsForm" />
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button type="primary" @click="showAlarmChartVisible = false"

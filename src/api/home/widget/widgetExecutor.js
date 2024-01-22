@@ -21,7 +21,7 @@ export default class WidgetExecutor {
     }
   };
 
-  connect = ({ resourceId, onOpen = defaultFn, onClose = defaultFn, onMessage = defaultFn, onError = defaultFn, onEnd = defaultFn } = {}) => {
+  connect = ({ resourceId, onOpen = defaultFn, onClose = defaultFn, onMessage = defaultFn } = {}) => {
     return new Promise((resolve, reject) => {
       let sessionId = store.getters.token;
       this.url = server.getServer().monitor + "/ws/widget/data?resourceId=" + resourceId + '&Token=' + sessionId;
@@ -39,16 +39,9 @@ export default class WidgetExecutor {
       }
 
       this.sock.onmessage = (message) => {
-        console.log('widgetExecutor onmessage message:', message);
         if (message.type == "message") {
           let data = JSON.parse(message.data);
-          if (data.progress == "end") {
-            onEnd({ message, data });
-          } else if (data.progress == "error") {
-            onError({ message, data, content: data.content });
-          } else {
-            onMessage(data.content);
-          }
+          onMessage(data);
         }
       }
 
