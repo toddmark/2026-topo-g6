@@ -37,7 +37,7 @@ export default {
             {name: "del", label: "删除", icon: "delete", act: this.delTrap}
           ]
         },
-        sort: { column: 'updatedTime',order: 'desc'},
+        sort: { column: 'id',order: 'desc'},
       },
       page: [],
       multipleSelection: []
