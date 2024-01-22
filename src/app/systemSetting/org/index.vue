@@ -8,7 +8,7 @@
               <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
             </div>
           </hite-input>
-          <div class="btn-wrapper" title="保存" v-if="edite && visible" @click="saveOrgTree">
+          <div class="btn-wrapper" :class="{disabled: (!unsave && !hasNewOrg) }" title="保存" v-if="edite && visible" @click="saveOrgTree">
             <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe67f;</i>
           </div>
           <div class="btn-wrapper" title="刷新" v-if="edite && visible" @click="refreshOrgTree">
@@ -17,8 +17,6 @@
           <div class="btn-wrapper" title="编辑" v-else-if="visible" @click="canEditor">
             <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe68a;</i>
           </div>
-          <!-- <div class="btn-wrapper">
-          </div> -->
         </div>
         <div class="left-flexible-wrapper">
           <hite-tree
@@ -187,6 +185,13 @@
         border-radius: 4px 4px 4px 4px;
         margin-left: 8px;
         cursor: pointer;
+        &.disabled {
+          opacity: 0.6;
+          cursor: not-allowed;
+          .iconfont {
+            opacity: 0.6;
+          }
+        }
       }
     }
     .left-flexible-wrapper {

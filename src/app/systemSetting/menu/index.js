@@ -109,6 +109,7 @@ export default {
         sort: { column: 'updatedTime',order: 'desc'},
       },
       dashboardPage: [],
+      hasNewOrg: false,
     }
 
   },
@@ -132,22 +133,29 @@ export default {
   },
   created() {
     this.iconList = {}
-    this.init()
+    this.init().then(() => {
+      this.$nextTick(() => {
+        this.$watchPropsChange(['form'] )
+      })
+    });
   },
   methods: {
     init() {
-      this.getData().then(() => {
-        this.form = this.treeData[0]
-        if(this.form.type === 'dashboard' && this.form.parameters.props.dashboardName) {
-          this.fetchDashboardLabel(this.form.parameters.props.dashboardName)
-        }
-        this.$nextTick(() => {
-          this.$refs.tree.setCurrentKey(this.form.name);
-        })
+      return new Promise((resolve, reject) => {
+        this.edite = false
+        this.toAdd = false
+        this.isSelectNodeLeaf = false
+        this.getData().then(() => {
+          this.form = this.treeData[0]
+          resolve()
+          if(this.form.type === 'dashboard' && this.form.parameters.props.dashboardName) {
+            this.fetchDashboardLabel(this.form.parameters.props.dashboardName)
+          }
+          this.$nextTick(() => {
+            this.$refs.tree.setCurrentKey(this.form.name);
+          })
+        }) 
       })
-      this.edite = false
-      this.toAdd = false
-      this.isSelectNodeLeaf = false
     },
     refresh() {
       this.getData().then(() => {
@@ -157,6 +165,8 @@ export default {
         }
         this.$nextTick(() => {
           this.$refs.tree.setCurrentKey(this.form.name);
+          this.unsave = false
+          this.hasNewOrg = false
         })
       })
     },
@@ -189,7 +199,7 @@ export default {
       })
     },
     fetchDashboardLabel(name) {
-      dashboardService.queryDashboardByName(name).then(res => {
+      return dashboardService.queryDashboardByName(name).then(res => {
         if(res.status == 200) {
           this.dashboardLabel = res.data.label
         } else {
@@ -225,6 +235,9 @@ export default {
       if (this.form.title == '') {
         this.form.title = this.form.name     
       }
+      this.$nextTick(() => {
+        this.unsave = false
+      })
     },
     menuTypeChange(val) {
       if(val === 'dashboard' && (!this.form.parameters || !this.form.parameters.props || !this.form.parameters.props.dashboardName)) {
@@ -310,7 +323,11 @@ export default {
           this.tempData.children.push(this.tempForm)
           this.dialogAddVisible = false
           this.toAdd = true
-          this.$nextTick(() => { this.$refs.tree.setCurrentKey(this.tempForm.name) })
+          this.hasNewOrg = true
+          this.$nextTick(() => { 
+            this.$refs.tree.setCurrentKey(this.tempForm.name)
+            this.unsave = false
+          })
         } else {
           return false
         }
@@ -371,6 +388,7 @@ export default {
       );
     },
     saveMenu() {
+      if(!this.unsave && !this.hasNewOrg) return;
       this.$refs.form.validate(async (valid) => {
         if (valid) {
           this.$confirm('保存后，会刷新浏览器，未保存的页面数据将丢失，确认保存吗?', '提示', {

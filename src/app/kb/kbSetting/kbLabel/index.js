@@ -107,6 +107,7 @@ export default {
     },
     // 保存
     save() {
+      if (!this.unsave) return;
       if (this.editLoading) return;
       
       this.$refs.editForm.validate((valid) => {
