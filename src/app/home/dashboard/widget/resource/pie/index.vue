@@ -96,6 +96,7 @@
                 label: {
                   show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
                   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                  position: 'inside',
                   formatter(params) {
                     return params.value != 0? params.value: ''
                   },
@@ -188,6 +189,7 @@
                 label: {
                   show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
                   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                  position: 'inside',
                   formatter(params) {
                     return params.value != 0? params.value: ''
                   },

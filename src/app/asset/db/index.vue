@@ -38,7 +38,7 @@
           </div>
           <div class="sync-body">
             <div class="body-title">待选资源</div>
-            <hite-main-table ref="resourceTable" v-model="resourceTableConfig" :pagination-brief="true" :page="resourcePage" @load="getResourceList">
+            <hite-main-table ref="resourceTable" v-model="resourceTableConfig" v-if="sync.visible" :pagination-brief="true" :page="resourcePage" @load="getResourceList">
             </hite-main-table>
           </div>
         </div>

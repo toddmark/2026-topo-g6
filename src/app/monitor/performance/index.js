@@ -61,10 +61,40 @@ export default {
     rowAction(row, index, action) {
       if (action == "config") {
         this.goConfig(row);
+      } else if (action == "start") {
+        this.start(row);
+      } else if (action == "stop") {
+        this.stop(row);
       }
     },
     goConfig(row) {
       this.$toPage({ name: "resourceView", params: { id: row.id, meta: row.metaClass}});
+    },
+    start(row){
+      // let data = {id: row.id, metaClass: row.metaClass, monitorState: "1"}
+      resourceService.updateStatus("1", row).then(res => {
+        if(res.status == 200){
+          this.$refs.table.reloadData();
+          this.$success("启用成功");
+        }else{
+          this.$error("启用失败", res);
+        }
+      }).catch(err => {
+        this.$error("启用失败", err);
+      })
+    },
+    stop(row){
+      // let data = {id: row.id, metaClass: row.metaClass, monitorState: "0"}
+      resourceService.updateStatus("0", row).then(res => {
+        if(res.status == 200){
+          this.$refs.table.reloadData();
+          this.$success("停用成功");
+        }else{
+          this.$error("停用失败", res);
+        }
+      }).catch(err => {
+        this.$error("停用失败", err);
+      })
     },
   },
   watch: {
@@ -79,7 +109,14 @@ export default {
             if (res.status == 200) {
               let operation = {
                 actions: [
-                  { name: "config", label: "查看资源", icon: "setting", act: this.rowAction }]
+                  { name: "config", label: "查看资源", icon: "setting", act: this.rowAction },
+                  { name: "start", label: "启用", icon: "start", act: this.rowAction, hide: true, validate:(row, index)=>{
+                    return row.monitorState == "0";
+                  }},
+                  { name: "stop", label: "停用", icon: "stop", act: this.rowAction, hide: true, validate:(row, index)=>{
+                    return row.monitorState == "1";
+                  }}
+                ]
               };
               this.tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);
               this.tableLoaded = true;

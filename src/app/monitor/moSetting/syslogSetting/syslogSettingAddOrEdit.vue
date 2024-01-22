@@ -237,8 +237,14 @@ export default {
         alarmCondition: [
           {
             required: true,
-            message: "不能为空",
-            trigger: "blur",
+            trigger: "change",
+            validator: this.checkCondition,
+          },
+        ],
+        restoreCondition: [
+          {
+            required: true,
+            trigger: "change",
             validator: this.checkCondition,
           },
         ],

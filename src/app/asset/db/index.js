@@ -56,7 +56,7 @@ export default {
           this.metaTree = tree.children;
           this.currentNode = this.metaTree[0];
           this.nodeChangeGetTableConfig(this.currentNode.name)
-          this.$refs.resourceTable && this.getRuleOptions()
+          this.getRuleOptions()
           this.$nextTick(() => {
             this.$refs.tree.setCurrentKey(this.currentNode.name);
           });
@@ -115,7 +115,7 @@ export default {
       this.currentNode = data;
       this.nodeChangeGetTableConfig(this.currentNode.name)
       this.tableConfig.pageNum = 1
-      this.$refs.resourceTable && this.getRuleOptions()
+      this.getRuleOptions()
       this.$nextTick(() => {
         this.$refs.tree.setCurrentKey(this.currentNode.name);
       });
