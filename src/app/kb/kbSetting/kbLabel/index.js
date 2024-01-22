@@ -69,7 +69,7 @@ export default {
       editLoading: false,
     }
   },
-  activated() {
+  created() {
     this.init({ selectedId: this.editForm.id }).then(() => {
       this.$nextTick(() => {
         this.$watchPropsChange(['editForm'] )
@@ -382,6 +382,9 @@ export default {
           }
         </div>
       );
+    },
+    refresh() {
+      this.init({ selectedId: this.editForm.id })
     },
   },
 };

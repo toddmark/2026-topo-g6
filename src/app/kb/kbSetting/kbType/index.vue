@@ -91,7 +91,7 @@
         <hite-button type="primary" @click="saveDialogAdd" :loading="addLoading">保存</hite-button>
       </div>
     </hite-dialog>
-    <!-- <hite-beeper type="websocket" topics="department_change" @beep="getCategoryTree"></hite-beeper> -->
+    <hite-beeper type="websocket" topics="knowledge_category_change" @beep="refresh"></hite-beeper>
   </div>
 </template>
 
