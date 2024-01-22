@@ -69,7 +69,8 @@ export default {
           opacity: 0.1
         },
         label: {
-          show: true
+          show: true,
+          color: '#26262699'
         },
         labelLayout: function (params) {
           //获取图片中心点坐标
@@ -137,7 +138,8 @@ export default {
         return {
           name: option.label,
           min: 0,
-          max: 100
+          max: 100,
+          color: '#262626'
         };
       });
       this.reportComputed.issueCount = 0;
