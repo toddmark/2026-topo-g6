@@ -178,56 +178,20 @@ export default {
         ],
       },
       fileCategory: 'alarm',
-      showTable: true,
-      immediate: false,
-      ifFirstTimeLoadOnActivated: true,
+      showTable: true
     }
 
   },
   computed: {
   },
-  activated() {
-    // 接收
-    // alarmType -> this.currTreeType & this.config.alarmType
-    const { alarmType, alarmLabel } = this.$route.params;
-
-    if (alarmType) {
-      this.currTreeType = alarmType;
-      this.config.alarmType = alarmType;
-      this.config.alarmStatus = null
-    }
-
-    if (alarmLabel) {
-      this.$refs.table.search.mode = "keywords";
-      this.$refs.table.search.keywords = alarmLabel;
-      if (!this.ifFirstTimeLoadOnActivated) {
-        this.$refs.table.onKeywordSearch();
-      }
-    }
-
-    const ifHasValue = alarmType || alarmLabel;
-
-    if (ifHasValue) {
-      const currentNode = this.alarmTreeData.find((node) => node.type === this.currTreeType);
-        
-      if (currentNode) {
-        this.currTreeId = currentNode.id;
-        if (!this.ifFirstTimeLoadOnActivated) {
-          this.$refs.tree.setCurrentKey(this.currTreeId);
-        }
-      }
-    }
-
-    if (this.ifFirstTimeLoadOnActivated) {
-      this.ifFirstTimeLoadOnActivated = false;
-      this.immediate = true;
-
-      this.config.alarmStatus = null
-      this.initAlarmCount();
+  created() {
+    this.config.alarmStatus = null
+    this.initAlarmCount();
+  },
+  mounted() {
+    this.$nextTick(() => {
       this.$refs.tree.setCurrentKey(this.currTreeId);
-      this.$refs.table.onKeywordSearch();
-    }
-
+    })
   },
   methods: {
     loadPage(config){
