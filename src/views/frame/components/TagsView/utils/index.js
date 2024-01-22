@@ -6,13 +6,13 @@ export const getTabDomInfo = () => {
   const tabItemsTotalWidth = [].reduce.call(
     tabItemContainers,
     (totalWidth, item) => {
-      totalWidth += item.offsetWidth;
+      totalWidth += item.getBoundingClientRect().width;
       return totalWidth;
     },
     0
   );
   const tagsViewContainer = document.querySelector(".tags-view-container");
-  const containerWidth = tagsViewContainer.offsetWidth;
+  const containerWidth = tagsViewContainer.getBoundingClientRect().width;
   const ifScroll = tabItemsTotalWidth > containerWidth;
 
   return {

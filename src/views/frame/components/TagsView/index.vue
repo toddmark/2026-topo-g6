@@ -228,7 +228,7 @@ export default {
             this.showSwitch = false;
             info.dragWrapper.style.transform = "translateX(0px)";
           }
-        });
+        }, 0);
       },
     },
   },
