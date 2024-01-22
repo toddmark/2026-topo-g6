@@ -87,6 +87,7 @@
 </template>
 
 <script>
+import { debounce } from "lodash";
 import vuedraggable from "vuedraggable";
 import { requestFullScreen, randomName } from "@/utils";
 import { getString } from "@/utils/index";
@@ -221,14 +222,8 @@ export default {
     "$store.state.tagsView.visitedViews": {
       handler(val) {
         this.$nextTick(() => {
-          const info = getTabDomInfo();
-          if (info.ifScroll) {
-            this.showSwitch = true;
-          } else {
-            this.showSwitch = false;
-            info.dragWrapper.style.transform = "translateX(0px)";
-          }
-        }, 0);
+          this.handleVisitedViewChange();
+        });
       },
     },
   },
@@ -243,14 +238,39 @@ export default {
     } else {
       container.onmousewheel = this.tabsRoll;
     }
+
+    this.addResizeObserver();
   },
   beforeDestroy() {
     window.removeEventListener("click", this.hideCustomMenu);
     const container = this.$refs.tagsViewContainer;
     container.removeEventListener("mousewheel", this.tabsRoll);
     container.onmousewheel = null;
+
+    this.removeResizeObserver();
   },
   methods: {
+    handleVisitedViewChange() {
+      const info = getTabDomInfo();
+      if (info.ifScroll) {
+        this.showSwitch = true;
+      } else {
+        this.showSwitch = false;
+        info.dragWrapper.style.transform = "translateX(0px)";
+      }
+    },
+    hanldeTagsViewContainerResize: debounce(function () {
+      this.handleVisitedViewChange();
+    }, 250),
+    addResizeObserver() {
+      const dom = this.$refs.tagsViewContainer;   // 假设this.$refs.target返回是VueComponent对象
+      this.observer = new ResizeObserver(this.hanldeTagsViewContainerResize);
+      this.observer.observe(dom, { box: "border-box" });
+    },
+    removeResizeObserver() {
+      this.observer?.disconnect();
+      this.observer = null;
+    },
     tabsRoll(e) {
       if (!this.showSwitch) {
         return;
