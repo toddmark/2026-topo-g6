@@ -14,52 +14,54 @@
     </div>
     <vuedraggable
       class="drag-wrapper"
-      :style="
-        showSwitch ? 'padding: 2px 28px 2px 24px' : 'padding: 2px 4px 2px 0px'
-      "
+      :style="{
+        padding: showSwitch ? '2px 28px 2px 24px' : '2px 4px 2px 0px',
+        right: showSwitch ? 'unset' : '0'
+      }
+        "
       v-model="visitedViews"
       chosen-class="chosen"
       force-fallback="true"
       group="people"
       animation="1000"
     >
-      <div
-        class="tab-item"
-        :class="[
-          'tab-item-index' + index,
-          tag.path === $route.path ? 'active' : '',
-        ]"
-        v-for="(tag, index) in visitedViews"
-        :key="tag.fullPath"
-        @contextmenu.prevent="openMenu(tag, $event)"
-      >
-        <hite-tooltip effect="dark" :content="getTabText(tag)" placement="top">
-          <span class="tab-title" @click="changeTopNav(tag)">
-            <span class="tab-item-title">{{ getTabText(tag) }}</span>
-          </span>
-        </hite-tooltip>
-        <div class="tab-item-btns">
-          <!-- <span
-            class="tab-item-btn"
-            v-if="isActive(tag.path)"
-            @click="fullScreen(tag)"
-          >
-            <i class="icon-item iconfont" title="全屏">&#xe61c;</i>
-          </span> -->
-          <span
-            class="tab-item-btn"
-            v-if="isActive(tag.path)"
-            @click="refresh(tag)"
-          >
-            <i class="icon-item iconfont" title="刷新">&#xe61d;</i>
-          </span>
-          <span
-            class="tab-item-btn"
-            @click="handleClose(tag, index)"
-            v-if="visitedViews.length > 1 || tag.name !== 'overview'"
-          >
-            <i class="icon-item iconfont" title="关闭">&#xe62f;</i>
-          </span>
+      <!-- tab-item-container 不要设置其他样式，有其他样式在.tab-item中设置 -->
+      <div class="tab-item-container" :class="['tab-item-index' + index]" v-for="(tag, index) in visitedViews" :key="tag.fullPath">
+        <div
+          class="tab-item"
+          :class="[
+            tag.path === $route.path ? 'active' : '',
+          ]"
+          @contextmenu.prevent="openMenu(tag, $event)"
+        >
+          <hite-tooltip effect="dark" :content="getTabText(tag)" placement="top">
+            <span class="tab-title" @click="changeTopNav(tag)">
+              <span class="tab-item-title">{{ getTabText(tag) }}</span>
+            </span>
+          </hite-tooltip>
+          <div class="tab-item-btns">
+            <!-- <span
+              class="tab-item-btn"
+              v-if="isActive(tag.path)"
+              @click="fullScreen(tag)"
+            >
+              <i class="icon-item iconfont" title="全屏">&#xe61c;</i>
+            </span> -->
+            <span
+              class="tab-item-btn"
+              v-if="isActive(tag.path)"
+              @click="refresh(tag)"
+            >
+              <i class="icon-item iconfont" title="刷新">&#xe61d;</i>
+            </span>
+            <span
+              class="tab-item-btn"
+              @click="handleClose(tag, index)"
+              v-if="visitedViews.length > 1 || tag.name !== 'overview'"
+            >
+              <i class="icon-item iconfont" title="关闭">&#xe62f;</i>
+            </span>
+          </div>
         </div>
       </div>
     </vuedraggable>
@@ -88,6 +90,7 @@
 import vuedraggable from "vuedraggable";
 import { requestFullScreen, randomName } from "@/utils";
 import { getString } from "@/utils/index";
+import { getTabDomInfo } from "./utils";
 
 export default {
   components: {
@@ -162,12 +165,10 @@ export default {
       }
       this.$nextTick(() => {
         setTimeout(() => {
-          const containerWidth = document.querySelector(
-            ".tags-view-container"
-          ).offsetWidth;
-          const dragWrapper = document.querySelector(".drag-wrapper");
-          const wrapperWidth = dragWrapper.offsetWidth;
-          const ifScroll = containerWidth < wrapperWidth;
+          const info = getTabDomInfo();
+          const dragWrapper = info.dragWrapper;
+          const containerWidth = info.containerWidth;
+          const ifScroll = info.ifScroll;
           if (ifScroll) {
             for (let i = 0; i < this.visitedViews.length; i++) {
               const ifExistInVisitedViews = this.visitedViews[i].path === val.path;
@@ -220,16 +221,12 @@ export default {
     "$store.state.tagsView.visitedViews": {
       handler(val) {
         this.$nextTick(() => {
-          const dragWrapper = document.querySelector(".drag-wrapper");
-          const wrapperWidth = dragWrapper.offsetWidth;
-          const containerWidth = document.querySelector(
-            ".tags-view-container"
-          ).offsetWidth;
-          if (containerWidth < wrapperWidth) {
+          const info = getTabDomInfo();
+          if (info.ifScroll) {
             this.showSwitch = true;
           } else {
             this.showSwitch = false;
-            dragWrapper.style.transform = "translateX(0px)";
+            info.dragWrapper.style.transform = "translateX(0px)";
           }
         });
       },
@@ -565,6 +562,12 @@ export default {
     position: absolute;
     left: 0;
     top: 0;
+    right: 0;
+    .tab-item-container {
+      flex: 1;
+      max-width: 250px;
+      min-width: 150px;
+    }
     .tab-item {
       white-space: nowrap;
       opacity: 1;
@@ -574,25 +577,29 @@ export default {
       height: 36px;
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
       border-radius: 4px;
       .tab-title {
-        display: inline-flex;
+        flex: 1;
         padding-left: 16px;
         padding-right: 6px;
         cursor: pointer;
         height: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: var(--basic-font-color);
+        &:hover {
+          color: var(--tags-view-item-active-color);
+        }
       }
       .tab-item-title {
-        display: inline-block;
+        display: inline;
         font-size: 14px;
         font-weight: 400;
         color: var(--basic-font-color);
         height: 100%;
         line-height: 34px;
-        max-width: 100px;
-        overflow: hidden;
-        text-overflow: ellipsis;
       }
       .tab-item-subTitle {
         max-width: 56px;
