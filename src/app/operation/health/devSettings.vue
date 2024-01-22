@@ -2,7 +2,7 @@
   <div class="container health-dev-settings-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="saveSettings">保存</hite-button>
+        <hite-button type="primary" @click="saveSettings" :disabled="!unsave">保存</hite-button>
       </div>
       <section class="main-content">
         <hite-collapse>
@@ -29,7 +29,7 @@
                       <div class="table-wrapper">
                         <el-table :ref="category.name" :highlight-current-row="false" fit
                                   :stripe="false" border lazy :data="category.itemList"
-                                  @selection-change="handleEnable(category,$event)"
+                                  @select="handleEnable(category,$event)"
                                   header-row-class-name="headerRowClassName"
                                   :row-class-name="handleRowClass"
                                   cell-class-name="cellClassName"

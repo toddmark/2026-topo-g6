@@ -10,7 +10,11 @@ export default {
     }
   },
   mounted() {
-    this.getData();
+    this.getData().then(() => {
+      this.$nextTick(() => {
+        this.$watchPropsChange(['settings'] )
+      })
+    });
   },
   computed: {},
   methods: {
@@ -27,23 +31,27 @@ export default {
       }
     },
     getData() {
-      healthDevSettingService.getSettings().then(res => {
-        if (res.status === 200) {
-          this.settings = res.data;
-          this.settings.forEach((category) => {
-            this.$set(category, 'enable', category.itemList.some(item => item.enable))
-            if (!category.enable) {
-              category.weight = 0;
-            }
-            setTimeout(() => {
-              category.itemList.filter(item => item.enable).forEach(row => {
-                this.$refs[category.name][0].toggleRowSelection(row, true);
-              });
-            })
-          });
-        } else {
-          this.$errorTip(res.message)
-        }
+      return new Promise((resolve, reject) => {
+        healthDevSettingService.getSettings().then(res => {
+          if (res.status === 200) {
+            this.settings = res.data;
+            this.settings.forEach((category) => {
+              this.$set(category, 'enable', category.itemList.some(item => item.enable))
+              if (!category.enable) {
+                category.weight = 0;
+              }
+              this.$nextTick(() => {
+                category.itemList.filter(item => item.enable).forEach(row => {
+                  this.$refs[category.name][0].toggleRowSelection(row, true);
+                });
+                resolve()
+              })
+            });
+          } else {
+            reject()
+            this.$errorTip(res.message)
+          }
+        })
       })
     },
     saveSettings() {
@@ -91,6 +99,9 @@ export default {
               message: '保存成功',
               type: 'success'
             });
+            this.$nextTick(() => {
+              this.unsave = false
+            })
           } else {
             this.$errorTip(res.message)
           }
