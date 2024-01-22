@@ -72,20 +72,17 @@
                   <hite-col :span="12" v-if="form.timeRange === 'custom'">
                     <div class="no-label-item">
                       <el-date-picker
-                        v-model="dateTimeRange"
+                        v-model="form.dateTimeRange"
                         type="datetimerange"
                         range-separator="至"
                         start-placeholder="开始日期"
                         end-placeholder="结束日期"
                         :picker-options="pickerOptions"
                         :default-time="['00:00:00', '00:00:00']"
-                        popper-class="hidden-minus-date-picker"
-                        format="yyyy-MM-dd HH"
+                        format="yyyy-MM-dd HH:mm:ss"
                         >
                       </el-date-picker>
                     </div>
-                    <!-- <hite-form-item label="" prop="dateTimeRange">
-                    </hite-form-item> -->
                   </hite-col>
                   <hite-col :span="12" v-if="form.timeRange === 'few'">
                     <div class="no-label-item">
@@ -94,8 +91,6 @@
                         <span>小时</span>
                       </div>
                     </div>
-                    <!-- <hite-form-item label="" prop="few">
-                    </hite-form-item> -->
                   </hite-col>
                 </hite-row>
               </main> 
@@ -128,27 +123,5 @@
       font-size: 14px;
     }
 
-  }
-</style>
-<style lang="scss">
-  .hidden-minus-date-picker {
-    .el-date-range-picker__time-header {
-      .el-date-range-picker__editors-wrap {
-        .el-date-range-picker__time-picker-wrap:nth-child(n + 2) {
-          .el-time-panel {
-            .el-time-panel__content {
-              .el-time-spinner {
-                .el-time-spinner__wrapper {
-                  width: 100%;
-                  &:nth-child(n + 2) {
-                    display: none;
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
   }
 </style>

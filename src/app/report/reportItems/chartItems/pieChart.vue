@@ -61,6 +61,12 @@
               data: this.data.dataSource.series,
               label: {
                 color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                formatter: params => {
+                  if(params == null) {
+                    return ''
+                  }
+                  return params.name + ':' + params.data.label.labelName  + '(' +params.percent + '%)'
+                }
               },
             },
           ]

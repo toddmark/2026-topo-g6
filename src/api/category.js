@@ -161,7 +161,7 @@ function buildAdd(subRoute, path, navs, pRouteNames,menuName) {
     name: subRoute.name + "Add",
     alwaysShow: true,
     meta: {
-      title: "新增" + subRoute.name + "表单", noCache: false, navs, routeNames: [...pRouteNames, subRoute.name + "Add"], isLeaf: true,menuName
+      title: "新增" + subRoute.meta.title, noCache: false, navs, routeNames: [...pRouteNames, subRoute.name + "Add"], isLeaf: true,menuName
     },
     props: {
       category: subRoute.props.category,
@@ -178,7 +178,7 @@ function buildEdit(subRoute, path, navs, pRouteNames,menuName) {
     name: subRoute.name + "Edit",
     alwaysShow: true,
     meta: {
-      title: "编辑" + subRoute.name + "表单", noCache: false, navs, routeNames: [...pRouteNames, subRoute.name + "Edit"], isLeaf: true,menuName
+      title: "编辑" + subRoute.meta.title, noCache: false, navs, routeNames: [...pRouteNames, subRoute.name + "Edit"], isLeaf: true,menuName
     },
     props: {
       category: subRoute.props.category,
@@ -195,7 +195,7 @@ function buildDetail(subRoute, path, navs, pRouteNames,menuName) {
     name: subRoute.name + "Detail",
     alwaysShow: true,
     meta: {
-      title: "表单" + subRoute.name + "详情", noCache: false, navs, routeNames: [...pRouteNames, subRoute.name + "Detail"], isLeaf: true,menuName
+      title: subRoute.meta.title + "详情", noCache: false, navs, routeNames: [...pRouteNames, subRoute.name + "Detail"], isLeaf: true,menuName
     },
     props: {
       category: subRoute.props.category,

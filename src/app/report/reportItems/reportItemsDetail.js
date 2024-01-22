@@ -168,7 +168,8 @@ export default {
                     show: !!title,
                     left: 'center',
                     textStyle: {
-                      color: this.$$theme == 'dark'? "#FFFFFF": "#262626"
+                      color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                      fontSize: 14,
                     },
                   },
                   series: series
@@ -251,7 +252,8 @@ export default {
                     show: !!title,
                     left: 'center',
                     textStyle: {
-                      color: this.$$theme == 'dark'? "#FFFFFF": "#262626"
+                      color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                      fontSize: 14,
                     },
                   },
                   series: series
@@ -334,7 +336,8 @@ export default {
                     left: 'center',
                     top: 0,
                     textStyle: {
-                      color: this.$$theme == 'dark'? "#FFFFFF": "#262626"
+                      color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                      fontSize: 14,
                     },
                   },
                   series: series
@@ -407,7 +410,7 @@ export default {
       if(this.type == 'HTML') {
         domtoimage.toPng(document.getElementById('echarts-container'), {bgcolor: '#fff'}).then(dataUrl => {
           this.dataUrl = dataUrl
-          this.downloadFile('报表记录.png')
+          this.downloadFile('报表记录.html')
         }).catch(error => {
           console.error('生成失败', error);
         })
@@ -416,8 +419,16 @@ export default {
       }
     },
     downloadFile(fileName, content) {
-      var aLink = document.createElement('a');
-      aLink.href = this.dataUrl
+      const html = `<!DOCTYPE html>
+        <html lang="en">
+          <img  src="${this.dataUrl}">
+        </html>
+      `
+      let aLink = document.createElement('a');
+      let url = window.URL.createObjectURL(
+        new Blob([html])
+      );
+      aLink.href = url
       aLink.download = fileName
       aLink.click()
       aLink.remove();
