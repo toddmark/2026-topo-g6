@@ -36,6 +36,7 @@ export default {
           { name: "label", label: "采集器名称", width: 200, widthFixed: true },
           { name: "ip", label: "IP地址", width: 150, widthFixed: true },
           { name: "status", label: "管理状态", type: "template", width: 120 },
+          { name: "runningStatus", label: "运行状态", type: "template", width: 120 },
           { name: "description", label: "描述", width: 350 },
           // { name: "type", label: "类型", type: "enum", options: [{ value: "sampling", label: "采集器" }, { value: "trap", label: "Trap接收器" }], width: 120, widthFixed: true },
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
