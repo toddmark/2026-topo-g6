@@ -27,11 +27,11 @@ export default {
         label: "",
         showLabel: '1',
         frequency: -1,
-        resourceClass: '',
+        resourceClass: null,
         resourceId: null,
         alarmLevel: [],
         alarmType: [],
-        recentRecoverInterval: '',
+        recentRecoverInterval: null,
         showRecentRecoverInterval: false
       },
       rules: {
@@ -72,7 +72,6 @@ export default {
         this.form.resourceId = this.localData.config.resourceId
         this.form.alarmLevel = this.localData.config.alarmLevel? this.localData.config.alarmLevel: []
         this.form.alarmType = this.localData.config.alarmType? this.localData.config.alarmType: []
-        console.log('this.form.alarmType:', this.form.alarmType);
         this.form.recentRecoverInterval = this.localData.config.recentRecoverInterval
         this.form.showRecentRecoverInterval = this.localData.config.showRecentRecoverInterval
       } else {
@@ -93,8 +92,19 @@ export default {
         e.target.value = 999
       }
     },
+    resourceIdChange(res, val) {
+      if(res && res.length == 1 && res[0] === -1) {
+        this.form.resourceClass = null
+      }
+    },
+    showRecentRecoverIntervalChange(val) {
+      if(!val) {
+        this.form.recentRecoverInterval = null
+      } else if(this.form.recentRecoverInterval == null || this.form.recentRecoverInterval == '') {
+        this.form.recentRecoverInterval = 2
+      }
+    },
     getForm(callback) {
-      console.log('this.form:', this.form);
       this.$refs.form.validate((valid) => {
         if (valid) {
           callback(this.form)
