@@ -1083,16 +1083,13 @@ export default {
         this.graph.getEdges()?.forEach((item) => {
           const model = item.getModel();
           if (linesChangeResourceIds.includes(model.resourceId)) {
-            // 数据更新 0 实线 非0 虚线
-            model.style.lineDash =
-              linesChange[model.resourceId].stpStatus.toString() === "0" ? 1 : 4;
 
             // 画布更新
             const style = model.style;
             item.update({
               style: {
                 ...style,
-                lineDash: style.lineDash === 1 ? 1 : [4],
+                lineDash: linesChange[model.resourceId].stpStatus.toString() === "0" ? 1 : [4],
               },
             });
           }
