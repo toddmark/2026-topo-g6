@@ -371,30 +371,34 @@
               >
                 <template v-for="(item, index) in form.confirmDataList">
                   <div
-                    class="left-msg-container"
+                    class="left-msg-container side-msg-container"
                     v-if="index % 2 === 0"
                     :key="item.id"
                   >
                     <div class="msg-head">
-                      <span class="confirm-name"
-                        >确认人：{{ item.account }}</span
-                      >
+                      <hite-tooltip effect="dark" :content="item.account" placement="top">
+                        <span class="confirm-name"
+                          >确认人：{{ item.account }}</span
+                        >
+                      </hite-tooltip>
                       <span class="confirm-time"
                         >确认时间：{{ formatterTime(item.time) }}</span
                       >
-                      <span
-                        class="confirm-file"
-                        v-if="item.fileCode != null && item.fileCode != ''"
-                      >
-                        附件：
-                        <a
-                          style="color: #39adff; line-height: 32px"
-                          @click="downFile(item.fileCode)"
+                      <hite-tooltip effect="dark" :content="item.fileName" placement="top">
+                        <span
+                          class="confirm-file"
+                          v-if="item.fileCode != null && item.fileCode != ''"
                         >
-                          <i class="el-icon-document"></i
-                          ><span>{{ item.fileName }}</span>
-                        </a>
-                      </span>
+                          <span class="confirm-file-title">附件：</span>
+                          <a
+                            style="color: #39adff; line-height: 32px"
+                            @click="downFile(item.fileCode)"
+                          >
+                            <i class="el-icon-document"></i
+                            ><span>{{ item.fileName }}</span>
+                          </a>
+                        </span>
+                      </hite-tooltip>
                     </div>
                     <div class="msg-body">
                       <div class="confirm-avatar">
@@ -414,24 +418,28 @@
                       </div>
                     </div>
                   </div>
-                  <div class="right-msg-container" v-else :key="item.id">
+                  <div class="right-msg-container side-msg-container" v-else :key="item.id">
                     <div class="msg-head">
-                      <span
-                        class="confirm-file"
-                        v-if="item.fileCode != null && item.fileCode != ''"
-                      >
-                        附件：
-                        <a
-                          style="color: #39adff; line-height: 32px"
-                          @click="downFile(item.fileCode)"
+                      <hite-tooltip effect="dark" :content="item.fileName" placement="top">
+                        <span
+                          class="confirm-file"
+                          v-if="item.fileCode != null && item.fileCode != ''"
                         >
-                          <i class="el-icon-document"></i
-                          ><span>{{ item.fileName }}</span>
-                        </a>
-                      </span>
-                      <span class="confirm-name"
-                        >确认人：{{ item.account }}</span
-                      >
+                          <span class="confirm-file-title">附件：</span>
+                          <a
+                            style="color: #39adff; line-height: 32px"
+                            @click="downFile(item.fileCode)"
+                          >
+                            <i class="el-icon-document"></i
+                            ><span>{{ item.fileName }}</span>
+                          </a>
+                        </span>
+                      </hite-tooltip>
+                      <hite-tooltip effect="dark" :content="item.account" placement="top">
+                        <span class="confirm-name"
+                          >确认人：{{ item.account }}</span
+                        >
+                      </hite-tooltip>
                       <span class="confirm-time"
                         >确认时间：{{ formatterTime(item.time) }}</span
                       >
@@ -772,6 +780,28 @@
   
   .msg-container {
     padding: 24px 92px;
+    .side-msg-container {
+      .msg-head {
+        display: flex;
+        align-items: center;
+        .confirm-file, .confirm-name {
+          overflow: hidden;
+          white-space: nowrap;
+          text-overflow: ellipsis;
+          max-width: 150px;
+        }
+        .confirm-file {
+          color: rgb(57, 173, 255);
+          .confirm-file-title {
+            color: var(--basic-font-color);
+          }
+        }
+      }
+      .msg-body .confirm-msg {
+        word-break: break-all;
+      }
+    }
+
     .left-msg-container {
       width: 57%;
       margin-right: auto;
@@ -784,6 +814,7 @@
         color: var(--basic-font-color);
         line-height: 22px;
         margin-bottom: 4px;
+        justify-content: start;
         > span:nth-child(n + 2) {
           margin-left: 24px;
         }
@@ -824,6 +855,7 @@
         color: var(--basic-font-color);
         line-height: 22px;
         margin-bottom: 4px;
+        justify-content: end;
         > span:not(:last-child) {
           margin-right: 24px;
         }
@@ -846,7 +878,7 @@
           color: var(--basic-font-color);
           line-height: 22px;
           word-wrap: break-word;
-          text-align: right;
+          text-align: left;
           background: rgba(166, 166, 166, 0.2);
           border-radius: 4px 4px 4px 4px;
         }
