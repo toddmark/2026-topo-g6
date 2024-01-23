@@ -758,6 +758,7 @@
             .type-name {
               display: inline-block;
               font-size: 14px;
+              color: var(--basic-font-color);
               width: 100%;
               height: 100%;
               overflow: hidden;
