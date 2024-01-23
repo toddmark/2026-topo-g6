@@ -30,7 +30,7 @@ const TopoNode = (options) => {
         img = img || 'topology_node_default';
 
         const mode = ref.graph.getCurrentMode();
-        console.log("🚀 ~ draw ~ mode:", mode)
+        // console.log("🚀 ~ draw ~ mode:", mode)
 
         if (showHalo && resourceId && mode === 'default') {
           const { type, option, name } = config.performance;
@@ -239,7 +239,7 @@ const TopoNode = (options) => {
         //   });
         // }
 
-        if (config.hasDeleted) {
+        if (!config.isVirtualNode && config.hasDeleted) {
           // delete icon
           group.addShape('rect', {
             attrs: {
@@ -248,7 +248,7 @@ const TopoNode = (options) => {
               width,
               height,
               radius: 4, // 左上、右上、右下、左下
-              fill: "#303030",
+              fill: "#8AB2FF",
               fillOpacity: 0.2,
             },
             name: 'delete-node-rect-shape',
@@ -290,14 +290,16 @@ const TopoNode = (options) => {
             fill: circleBg[maxLevel],
             opacity: 1,
           },
-          // must be assigned in G6 3.3 and later versions. it can be any string you want, but should be unique in a custom item type
+          // must be assigned in G6 3.3 and later versions. it can be any string you want
+          // but should be unique in a custom item type
           name: 'back1-shape',
         });
+
         group.sort(); // 排序，根据zIndex 排序
         const delayBase = Math.random() * 2000;
         let zoom = ref?.graph.getZoom();
 
-        if (zoom < 1) {
+        if (zoom < 0.5) {
           zoom = 1 / zoom / 4;
         } else {
           zoom = 1;
@@ -316,7 +318,7 @@ const TopoNode = (options) => {
           },
           {
             repeat: true, // 循环
-            duration: 1500,
+            duration: 2000,
             easing: 'easeCubic',
             delay: delayBase, // 无延迟
           },

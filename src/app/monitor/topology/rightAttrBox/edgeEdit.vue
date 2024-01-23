@@ -47,7 +47,11 @@
             ></el-option>
           </hite-select>
         </hite-form-item>
-        <hite-form-item label="线条形状" iStyle=".">
+        <hite-form-item
+          label="线条形状"
+          iStyle="."
+          class="edge-edit-line-shape"
+        >
           <hite-select
             v-model="form.shape"
             @change="updateNodeInfo"
@@ -67,8 +71,11 @@
               </span>
             </el-option>
           </hite-select>
+          <div class="line-shape-selected">
+            <img :src="`/static/images/topo/arrow/${form.shape}.svg`" />
+          </div>
         </hite-form-item>
-        <hite-form-item label="实/虚线" iStyle=".">
+        <hite-form-item label="实\虚线" iStyle="." class="edge-edit-line-shape">
           <hite-select
             v-model="form.style.lineDash"
             @change="updateNodeInfo"
@@ -86,6 +93,11 @@
               </span>
             </el-option>
           </hite-select>
+          <div class="line-shape-selected">
+            <img
+              :src="`/static/images/topo/arrow/${form.style.lineDash === 1 ? 'topo-line' : 'dash'}.svg`"
+            />
+          </div>
         </hite-form-item>
         <el-form-item v-if="false" label="箭头">
           <hite-select v-model="form.config.arrow" placeholder="请选择">
@@ -227,7 +239,7 @@ export default {
       ],
       form: {
         label: "",
-        shape: "",
+        shape: "topo-line",
         config: {
           arrow: "",
           tipInfo: [],
@@ -294,7 +306,7 @@ export default {
           });
         }
 
-        if(this.form.label) {
+        if (this.form.label) {
           this.origin.label = this.form.label;
         }
       } else {
@@ -393,6 +405,17 @@ export default {
   ::v-deep .el-input-number__decrease {
     border: none;
     line-height: 30px;
+  }
+}
+.edge-edit-line-shape {
+  position: relative;
+  ::v-deep .el-input__inner {
+    padding-left: 60px;
+  }
+  .line-shape-selected {
+    position: absolute;
+    top: 4px;
+    left: 18px;
   }
 }
 </style>

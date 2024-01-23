@@ -10,10 +10,14 @@
     @node-drop="nodeDrop"
     node-key="id"
     :default-checked-keys="defaultCheckedKeys"
+    class="drag-check-list"
   >
     <span class="custom-tree-node" slot-scope="{ node, data }">
+      <span class="custom-tree-node-icon left">
+        <svg-icon icon-class="three-dot" style="width: 16px; height: 16px" />
+      </span>
       <span>{{ node.label }}</span>
-      <span class="custom-tree-node-icon">
+      <span class="custom-tree-node-icon right">
         <svg-icon icon-class="three-dot" style="width: 16px; height: 16px" />
       </span>
     </span>
@@ -76,9 +80,26 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.custom-tree-node {
+  .left {
+    left: 0;
+  }
+  .right {
+    right: 0;
+  }
+}
 .custom-tree-node-icon {
   position: absolute;
-  left: 0;
   top: 4px;
+}
+.drag-check-list {
+  ::v-deep .el-tree-node {
+    border: 1px solid var(--basic-border-color);
+    margin-bottom: 2px;
+  }
+  ::v-deep .el-tree-node__content > .el-tree-node__expand-icon {
+    padding-left: 0;
+    padding-right: 3px;
+  }
 }
 </style>

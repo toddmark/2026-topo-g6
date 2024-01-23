@@ -53,6 +53,11 @@
     ></hite-beeper>
     <hite-beeper
       type="websocket"
+      topics="topology_line_change"
+      @beep="listenLineDashStyle"
+    ></hite-beeper>
+    <hite-beeper
+      type="websocket"
       topics="topology_element_add"
       @beep="socketGraphChange"
     ></hite-beeper>
@@ -101,6 +106,7 @@ import {
   combosToServer,
   combosToG6,
   isFloatImgById,
+  isVirtualNode,
   Grid,
 } from "../g6Assets/utils";
 
@@ -218,8 +224,15 @@ export default {
     //         "link_status.per": 95,
     //       },
     //     ],
+    //     topology_line_change: [
+    //       {
+    //         resourceId: 1144,
+    //         stpStatus: "xx",
+    //       },
+    //     ],
     //   };
-    //   this.listenWebsocket(mock);
+    //   // this.listenWebsocket(mock);
+    //   this.listenLineDashStyle(mock);
     // }, 4000);
   },
 
@@ -302,8 +315,10 @@ export default {
           // handele delete resource
           data.elements.forEach((element) => {
             let deleted = false;
-            if (!existedResourceIds.includes(element.resourceId)) {
-              element.config.hasDeleted = true;
+            if (!isVirtualNode(element)) {
+              if (!existedResourceIds.includes(element.resourceId)) {
+                element.config.hasDeleted = true;
+              }
             }
           });
         })
@@ -575,7 +590,6 @@ export default {
         graph.zoom(this.config.zoom);
         graph.translate(this.config.canvasX, this.config.canvasY);
       }
-
 
       this.renderBackgroundImg(this.config);
 
@@ -894,7 +908,8 @@ export default {
       }
 
       const currentMode = this.graph.getCurrentMode();
-      const miniMapDom = document.getElementsByClassName("topo-tools-minimap")[0];
+      const miniMapDom =
+        document.getElementsByClassName("topo-tools-minimap")[0];
 
       if (currentMode === "default") {
         if (backgroundSet.usePureColor) {
@@ -1048,6 +1063,36 @@ export default {
               style: {
                 ...style,
                 stroke: color,
+              },
+            });
+          }
+        });
+      }
+    },
+
+    listenLineDashStyle(val) {
+      if (val.topology_line_change) {
+        const linesChange = val.topology_line_change?.reduce((acc, cur, i) => {
+          acc[cur.resourceId] = cur;
+          return acc;
+        }, {});
+        const linesChangeResourceIds = val.topology_line_change.map(
+          (item) => item.resourceId
+        );
+
+        this.graph.getEdges()?.forEach((item) => {
+          const model = item.getModel();
+          if (linesChangeResourceIds.includes(model.resourceId)) {
+            // 数据更新 0 实线 非0 虚线
+            model.style.lineDash =
+              linesChange[model.resourceId].stpStatus.toString() === "0" ? 1 : 4;
+
+            // 画布更新
+            const style = model.style;
+            item.update({
+              style: {
+                ...style,
+                lineDash: style.lineDash === 1 ? 1 : [4],
               },
             });
           }

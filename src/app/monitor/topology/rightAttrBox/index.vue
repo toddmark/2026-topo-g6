@@ -219,7 +219,9 @@ export default {
       height: 100%;
     }
     .el-form-item__label {
+      text-align: right;
       font-weight: normal;
+      padding-right: 22px;
     }
     .el-collapse-item__arrow {
       margin-left: 10px;

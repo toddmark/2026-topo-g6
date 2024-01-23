@@ -127,21 +127,6 @@
         </span>
       </el-tooltip>
 
-      <!-- 下标（文字）颜色 -->
-      <el-tooltip content="下标颜色" placement="bottom">
-        <hite-color-picker
-          v-model="toolConfig.labelColor"
-          @change="activeChangeColor"
-          class="topo-color-picker"
-        />
-        <!-- <el-color-picker
-            class="color-picker"
-            v-model="toolConfig.labelColor"
-            @change="activeChangeColor"
-            show-alpha
-          ></el-color-picker> -->
-      </el-tooltip>
-
       <fragment v-if="isEdit">
         <!-- 背景设置 -->
         <el-tooltip content="背景设置" placement="bottom">
@@ -420,6 +405,21 @@
             />
           </el-popover>
         </span>
+      </el-tooltip>
+
+      <!-- 下标（文字）颜色 -->
+      <el-tooltip content="下标颜色" placement="bottom">
+        <hite-color-picker
+          v-model="toolConfig.labelColor"
+          @change="activeChangeColor"
+          class="topo-color-picker"
+        />
+        <!-- <el-color-picker
+            class="color-picker"
+            v-model="toolConfig.labelColor"
+            @change="activeChangeColor"
+            show-alpha
+          ></el-color-picker> -->
       </el-tooltip>
 
       <!-- 自动发现 -->
