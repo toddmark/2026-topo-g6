@@ -172,6 +172,7 @@ export default {
           if (res.status == 200) {
               this.$success("导入成功");
               this.closeImport();
+              this.$refs.table.reloadData();
           } else {
               // this.$message({
               //     message: "导入失败：" + res.message,
