@@ -50,9 +50,9 @@ export default {
 
           this.graph.changeData();
           Grid.hide();
-          this.graph.getCombos().forEach(item => {
-            item.update({});
-          })
+          // this.graph.getCombos().forEach(item => {
+          //   item.update({});
+          // })
           this.renderBackgroundImg();
           this.sortLayerOrder();
           break;
