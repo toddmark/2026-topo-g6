@@ -5,12 +5,13 @@
         <div class="tree-wrapper">
           <hite-tree
             class="filter-tree"
-            :data="alarmTreeData"
+            :data="treeData"
             :props="defaultProps"
             :highlight-current="true"
             :expand-on-click-node="false"
             node-key="id"
             default-expand-all
+            :render-content="renderContent"
             @node-click="nodeClick"
             ref="tree">
           </hite-tree>
