@@ -6,6 +6,13 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "39071282",
+      "name": "留言 ",
+      "font_class": "a-liuyan3",
+      "unicode": "e6a4",
+      "unicode_decimal": 59044
+    },
+    {
       "icon_id": "38890933",
       "name": "移出白名单",
       "font_class": "yichubaimingdan",
