@@ -145,8 +145,10 @@ const edgesToServer = (g6EdgesData) => {
     if (style) {
       if (style.lineDash instanceof Array) {
         style.lineDash = style.lineDash[0] || 1;
+        tempLine.stpStatus = "1";
       } else {
         style.lineDash = 1;
+        tempLine.stpStatus = "0";
       }
     }
 
@@ -166,7 +168,7 @@ const edgesToServer = (g6EdgesData) => {
 const edgesToG6 = (serverEdgesData, topoConfig) => {
   const result = [];
   serverEdgesData.forEach(item => {
-    let { shape, label, config, style, id, fromId, toId, fromResourceId, toResourceId, tempFromId, tempToId, type } = item;
+    let { shape, label, config, style, id, fromId, toId, fromResourceId, toResourceId, tempFromId, tempToId, type, stpStatus } = item;
 
     let tempId = "";
     if (id === undefined) {
@@ -204,6 +206,13 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
     // label 为空就不会渲染，需要所有的label 必须渲染的处理
     if (!label) {
       edge.label = " ";
+    }
+
+    if (stpStatus === "0") {
+      // 0 实线 非0 虚线
+      edge.style.lineDash = 1;
+    } else {
+      edge.style.lineDash = [4];
     }
 
     result.push(edge);
