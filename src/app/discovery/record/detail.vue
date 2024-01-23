@@ -37,7 +37,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="发现进度" class="el-form-item-progress">
-                      <hite-progress :stroke-width="22" :percentage="record.progress"
+                      <hite-progress :stroke-width="22" :percentage="record.progress" :showAnimation="false"
                         :format="format"></hite-progress>
                     </hite-form-item>
                   </hite-col>
