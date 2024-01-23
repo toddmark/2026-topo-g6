@@ -18,7 +18,7 @@
           'px; padding:' +
           Math.ceil(imgSize / 7) +
           'px;'
-          " :class="{ active: select == item }" @click="(e) => onSelect(item, e)">
+          " :class="{ active: select == item, 'pic-frame-svg-icon': ifSvgIcon }" @click="(e) => onSelect(item, e)">
           <hite-img :code="item" :key="item" />
         </div>
       </div>
@@ -106,6 +106,9 @@ export default {
     },
     accept() {
       return this.acceptList.join(", ");
+    },
+    ifSvgIcon() {
+      return this.category === "menu.system";
     },
   },
   data() {
@@ -280,18 +283,18 @@ export default {
 
 .imgSetting-container {
   padding: 8px !important;
-  background: #21242c !important;
-  border: 1px solid #495778 !important;
+  background: var(--img-setting-bg-popover-bg) !important;
+  border: 1px solid var(--img-setting-bg-popover-border-color) !important;
 
   &[x-placement^="top"] {
     margin-bottom: 8px;
 
     .popper__arrow {
-      border-top-color: #495778;
+      border-top-color: var(--img-setting-bg-popover-border-color);
     }
 
     .popper__arrow::after {
-      border-top-color: #21242c;
+      border-top-color: var(--img-setting-bg-popover-bg);
     }
   }
 
@@ -299,11 +302,11 @@ export default {
     margin-top: 8px;
 
     .popper__arrow {
-      border-bottom-color: #495778 !important;
+      border-bottom-color: var(--img-setting-bg-popover-border-color) !important;
     }
 
     .popper__arrow::after {
-      border-bottom-color: #21242c !important;
+      border-bottom-color: var(--img-setting-bg-popover-bg) !important;
     }
   }
 
@@ -352,6 +355,14 @@ export default {
         >img {
           width: 100%;
           height: 100%;
+        }
+
+        &.pic-frame-svg-icon {
+          >img {
+            color: var(--basic-font-color);
+            filter: drop-shadow(var(--img-setting-bg-popover-svg-color) 100000px 0px);
+            transform: translateX(-100000px);
+          }
         }
       }
     }
