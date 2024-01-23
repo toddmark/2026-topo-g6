@@ -1,6 +1,12 @@
 <template>
   <div>
-    <hite-dialog title="资源" :visible.sync="visible" width="70%" top="10vh" @close="visible = false">
+    <hite-dialog
+      title="资源"
+      :visible.sync="visible"
+      width="70%"
+      top="10vh"
+      @close="visible = false"
+    >
       <hite-main-table
         class="addphynode-table"
         v-if="visible"
@@ -255,7 +261,17 @@ export default {
             const resourceInfo =
               res.data.filter((dItem) => dItem.id === item.resourceId)[0] || {};
             newModel.config.resourceInfo = { ...resourceInfo };
+            if (resourceInfo.stpStatus) {
+              newModel.stpStatus = resourceInfo.stpStatus;
+              if (resourceInfo.stpStatus !== "0") {
+                newModel.style.lineDash = 1;
+              } else {
+                newModel.style.lineDash = [4];
+              }
+            }
+
             this.graph.addItem("edge", newModel);
+            this.graph.emit("aftercreateedge");
           });
         });
       });

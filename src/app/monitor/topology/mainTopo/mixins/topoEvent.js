@@ -387,7 +387,9 @@ export default {
 
       graph.on("aftercreateedge", (evt) => {
         // 处理层级
-        evt.edge.toBack();
+        if(evt) {
+          evt.edge.toBack();
+        }
         // 调用了该方法以后，会将所有的 edge.type 描述为 "quadratic" 属性
         this.aftercreateedge();
 
