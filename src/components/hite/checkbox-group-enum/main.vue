@@ -61,6 +61,7 @@
       },
       change(model) {
         this.$emit('change', model);
+        this.$parent.$emit('el.form.change')
       },
     }
   };
