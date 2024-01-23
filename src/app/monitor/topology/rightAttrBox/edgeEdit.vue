@@ -317,6 +317,11 @@ export default {
     handleChange(val) {},
     updateNodeInfo() {
       // 更新单个节点的画布信息
+      if(this.form.style.lineDash === 1) {
+        this.form.stpStatus = "0";
+      } else if(this.form.style.lineDash === 4) {
+        this.form.stpStatus = "1";
+      }
       const result = edgesToG6([this.form], this.topoConfig)[0];
       this.$emit("updateNodeInfo", result);
     },

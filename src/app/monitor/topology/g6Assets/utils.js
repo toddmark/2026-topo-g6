@@ -208,6 +208,7 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
       edge.label = " ";
     }
 
+    console.log('stpStatus',stpStatus);
     if (stpStatus === "0") {
       // 0 实线 非0 虚线
       edge.style.lineDash = 1;
