@@ -29,6 +29,18 @@ export default {
       if(this.params.resourceId != null && this.params.resourceId != '') {
         this.settingData.resourceId = [this.params.resourceId]
       }
+      if(this.params.alarmLevel != null && this.params.alarmLevel != '') {
+        this.settingData.alarmLevel = this.params.alarmLevel
+      }
+      if(this.params.alarmType != null && this.params.alarmType != '') {
+        this.settingData.alarmType = this.params.alarmType
+      }
+      if(this.params.recentRecoverInterval != null && this.params.recentRecoverInterval != '') {
+        this.settingData.recentRecoverInterval = this.params.recentRecoverInterval
+      }
+      if(this.params.showRecentRecoverInterval != null && this.params.showRecentRecoverInterval != '') {
+        this.settingData.showRecentRecoverInterval = this.params.showRecentRecoverInterval
+      }
     }
   },
   computed: {
