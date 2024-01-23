@@ -908,6 +908,18 @@
     font-size: 12px !important;
     color: var(--basic-font-color);
   }
+
+  &.no-animation {
+    .el-progress-bar {
+      .el-progress-bar__outer {
+        .el-progress-bar__inner {
+          &::before {
+            animation-name: none;
+          }
+        }
+      }
+    }
+  }
 }
 
 // ####### element progress组件样式结束 ##########

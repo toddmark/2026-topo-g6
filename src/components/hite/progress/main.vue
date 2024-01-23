@@ -12,7 +12,7 @@
     :defineBackColor="defineBackColor"
     :textColor="textColor"
     :format="format"
-    class="hite-progress"
+    :class="['hite-progress', { 'no-animation': !showAnimation }]"
   >
     <template v-slot:reference>
       <slot name="reference"></slot>
@@ -73,6 +73,10 @@
       textColor: {
         type: [String, Array, Function],
         default: '#606266'
+      },
+      showAnimation: {
+        type: Boolean,
+        default: true
       },
       format: Function
     }
