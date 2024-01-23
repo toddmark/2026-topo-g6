@@ -4,7 +4,7 @@
       :placeholder="!readonly? '请选择': ''" :readonly="readonly || para" :multiple="multiple" :validate="validate" ref="reference">    
       <span class="append-icon" v-if="!readonly">
         <i v-if="para == false" class="iconfont open-icon" style="font-size: 16px; color: #39ADFF;" @click="openSelect">&#xe693;</i>
-        <hite-checkbox v-if="multiple == false && showPara" v-model="para" :readonly="readonly" :style="para == false? 'margin-left: 20px;': ''"></hite-checkbox>
+        <hite-checkbox v-if="showPara" v-model="para" :readonly="readonly" :style="para == false? 'margin-left: 20px;': ''"></hite-checkbox>
       </span>
     </hite-reference>
     <hite-dialog :visible.sync="select.visible" title="资源" width="75%" top="9vh" @close="closeSelect">
