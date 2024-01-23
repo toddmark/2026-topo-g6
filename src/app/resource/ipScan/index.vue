@@ -51,6 +51,7 @@
       :visible="scanParametersDialog.visible"
       width="1000px"
       height="80%"
+      @close="closeScanParametersDialog"
     >
       <div class="dialog-wrapper" v-loading="scanParametersDialog.loading">
         <hite-form

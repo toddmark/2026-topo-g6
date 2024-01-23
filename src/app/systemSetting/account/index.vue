@@ -42,6 +42,7 @@
           width="560px"
           height="336px"
           destroy-on-close
+          @close="dialogVisible = false"
         >
           <div class="dialog-wrapper">
             <div class="tip">

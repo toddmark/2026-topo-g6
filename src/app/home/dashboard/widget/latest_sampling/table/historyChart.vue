@@ -16,16 +16,15 @@
             end-placeholder="结束日期"
             :picker-options="pickerOptions"
             :default-time="['00:00:00', '00:00:00']"
-            format="yyyy-MM-dd HH"
+            format="yyyy-MM-dd HH:mm:ss"
             @change="datePickerChange"
-            popper-class="hidden-minus-date-picker"
             class="date-picker">
           </el-date-picker>
         </el-radio>
       </el-radio-group>
     </div>
     <div ref="chart" style="width: 100%; height: calc(100% - 48px);"></div>
-    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="60" @beep="repaitChart"></hite-beeper>
+    <hite-beeper v-if="isBeeper && frequency != -1" type="timer" :timeout="60" @beep="repaitChart"></hite-beeper>
   </div>
 </template>
 <script>
@@ -38,6 +37,9 @@
     props: {
       data: {
         type: Object
+      },
+      frequency: {
+        type: Number
       }
     },
     data() {
@@ -732,6 +734,10 @@
         }
       },
       datePickerChange(val) {
+        if(val == null) { // 清空了
+          this.myChart.clear()
+          return
+        }
         this.form.beginTime = this.timeRangeForm.dateTimeRange && this.timeRangeForm.dateTimeRange[0]? new Date(this.timeRangeForm.dateTimeRange[0]).getTime(): null
         this.form.endTime = this.timeRangeForm.dateTimeRange && this.timeRangeForm.dateTimeRange[1]? new Date(this.timeRangeForm.dateTimeRange[1]).getTime(): null
         this.repaitChart()
@@ -793,6 +799,7 @@
       margin-bottom: 8px;
       padding-left: 20px;
       .date-picker {
+        width: fit-content;
         height: 32px;
         line-height: 24px;
         ::v-deep {
@@ -803,28 +810,6 @@
             line-height: 24px;
           }
 
-        }
-      }
-    }
-  }
-</style>
-<style lang="scss">
-  .hidden-minus-date-picker {
-    .el-date-range-picker__time-header {
-      .el-date-range-picker__editors-wrap {
-        .el-date-range-picker__time-picker-wrap:nth-child(n + 2) {
-          .el-time-panel {
-            .el-time-panel__content {
-              .el-time-spinner {
-                .el-time-spinner__wrapper {
-                  width: 100%;
-                  &:nth-child(n + 2) {
-                    display: none;
-                  }
-                }
-              }
-            }
-          }
         }
       }
     }

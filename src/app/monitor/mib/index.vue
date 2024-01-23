@@ -19,7 +19,7 @@
           <hite-button type="primary" v-if="form.id != null && (currNodeType == 1 || currNodeType == 2)" @click="openTest">测试</hite-button>
           <hite-button type="primary" v-if="mode == 'edit' && currNodeType == 'document'" @click="toReview">返回</hite-button>
           <hite-button type="primary" v-if="mode == 'review' && form.id != null && currNodeType == 'document'" @click="toEdit">编辑厂商</hite-button>
-          <hite-button type="primary" v-if="mode == 'edit' && currNodeType == 'document'" @click="saveMib">保存</hite-button>
+          <hite-button type="primary" v-if="mode == 'edit' && currNodeType == 'document'" :disabled="!unsave" @click="saveMib">保存</hite-button>
         </div>
         <section class="right-flexible-wrapper">
           <hite-form :model="form" :rules="mode == 'edit'? rules: null" label-position="right" label-width="120px" ref="form" class="content-form">
@@ -34,6 +34,7 @@
                           :options="manufacturerOptions"
                           placeholder="请选择"
                           :disabled="mode == 'review'"
+                          @change="manufacturerChange"
                           clearable
                         ></hite-select>
                       </hite-form-item>
@@ -420,7 +421,7 @@
         <hite-button type="primary" :disabled="started" @click="test">执行</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="访问凭据" :visible.sync="dialogVisitKeyVisible" width="90%" height="80%">
+    <hite-dialog title="访问凭据" :visible.sync="dialogVisitKeyVisible" width="90%" height="80%" @close="dialogVisitKeyVisible = false">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table
@@ -437,7 +438,7 @@
         <hite-button type="primary" @click="confirmVisitKey">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="导入" :visible.sync="dialogImportVisible" width="30%">
+    <hite-dialog title="导入" :visible.sync="dialogImportVisible" width="30%" @close="dialogImportVisible = false">
       <hite-form
         :model="importForm"
         :rules="importRules"
@@ -478,16 +479,12 @@
         <hite-button type="primary" @click="confirmImport">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="资源" :visible.sync="resourceFormVisible" width="1100px" @close="closeResourceDialog">
+    <hite-dialog title="选择资源" :visible.sync="resourceFormVisible" width="1100px" @close="closeResourceDialog">
       <div class="dialog-wrapper">
-        <hite-form :model="resourceForm" label-position="left" label-width="80px" ref="resourceForm" class="dialog-form">
-          <hite-row>
-            <hite-form-item label="选择资源" prop="resourceId">
-              <hite-main-table ref="resourceTable" v-if="resourceFormVisible" :searchBar="false" v-model="resource.config" :page="resource.page" @load="loadResourcePage">
-              </hite-main-table>
-            </hite-form-item>
-          </hite-row>
-        </hite-form>
+        <div class="dialog-table">
+          <hite-main-table ref="resourceTable" v-if="resourceFormVisible" v-model="resource.config" :page="resource.page" @load="loadResourcePage">
+          </hite-main-table>
+        </div>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="closeResourceDialog">取消</hite-button>

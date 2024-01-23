@@ -27,7 +27,7 @@
         </div>
       </div>
     </left-right-template>
-    <hite-dialog title="指标显示" :visible.sync="add.visible" width="900px" height="80%">
+    <hite-dialog title="指标显示" :visible.sync="add.visible" width="900px" height="80%" @close="closeAdd">
       <div class="dialog-content">
         <hite-form label-width="120px" style="padding-top:20px" v-if="add.visible">
           <hite-row :span="24" style="padding-right: 50px">
@@ -46,11 +46,11 @@
                 <resource-meta v-model="add.data.metaClass"></resource-meta>
               </hite-form-item>
             </hite-col>
-            <hite-col :span="12">
+            <!-- <hite-col :span="12">
               <hite-form-item label="类型">
                 <hite-radio-group v-model="add.data.config.type" :options="configTypes"></hite-radio-group>
               </hite-form-item>
-            </hite-col>
+            </hite-col> -->
           </hite-row>
           <hite-row v-if="add.data.type == 1">
             <hite-row v-if="add.data.config.type == 'range'">
@@ -87,7 +87,7 @@
         <hite-button type="primary" @click="confirmAdd">确认</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="" :visible.sync="edit.visible" width="900px" height="80%">
+    <hite-dialog title="" :visible.sync="edit.visible" width="900px" height="80%" @close="closeEdit">
       <div class="dialog-content">
         <hite-form label-width="120px" style="padding-top:20px" v-if="edit.visible">
           <hite-row :span="24" style="padding-right: 50px">
@@ -106,11 +106,11 @@
                 <resource-meta v-model="edit.data.metaClass" :disabled="true"></resource-meta>
               </hite-form-item>
             </hite-col>
-            <hite-col :span="12">
+            <!-- <hite-col :span="12">
               <hite-form-item label="类型">
                 <hite-radio-group v-model="edit.data.config.type" :options="configTypes"></hite-radio-group>
               </hite-form-item>
-            </hite-col>
+            </hite-col> -->
           </hite-row>
           <hite-row v-if="edit.data.type == 1">
             <hite-row v-if="edit.data.config.type == 'range'">
@@ -146,7 +146,7 @@
         <hite-button type="primary" @click="closeEdit">关闭</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="" :visible.sync="view.visible" width="900px" height="80%">
+    <hite-dialog title="" :visible.sync="view.visible" width="900px" height="80%" @close="closeView">
       <div class="dialog-content">
         <hite-form label-width="120px" style="padding-top:20px" v-if="view.visible">
           <hite-row :span="24" style="padding-right: 50px">
@@ -165,12 +165,12 @@
                 <resource-meta v-model="view.data.metaClass" :disabled="true"></resource-meta>
               </hite-form-item>
             </hite-col>
-            <hite-col :span="12">
+            <!-- <hite-col :span="12">
               <hite-form-item label="类型">
                 <hite-radio-group v-model="view.data.config.type" :options="configTypes"
                   :disabled="true"></hite-radio-group>
               </hite-form-item>
-            </hite-col>
+            </hite-col> -->
           </hite-row>
           <hite-row v-if="view.data.type == 1">
             <hite-row v-if="add.data.config.type == 'range'">

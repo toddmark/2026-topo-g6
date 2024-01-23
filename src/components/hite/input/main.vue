@@ -84,7 +84,14 @@
         default: false
       },
       maxlength:{
-        default: 50
+        type: [String, Number],
+        default() {
+          if(this.type == 'textarea') {
+            return 255
+          } else {
+            return 255
+          }
+        }
       },
       tabindex: String
     },

@@ -53,6 +53,11 @@
     ></hite-beeper>
     <hite-beeper
       type="websocket"
+      topics="topology_line_change"
+      @beep="listenLineDashStyle"
+    ></hite-beeper>
+    <hite-beeper
+      type="websocket"
       topics="topology_element_add"
       @beep="socketGraphChange"
     ></hite-beeper>
@@ -101,6 +106,7 @@ import {
   combosToServer,
   combosToG6,
   isFloatImgById,
+  isVirtualNode,
   Grid,
 } from "../g6Assets/utils";
 
@@ -218,8 +224,15 @@ export default {
     //         "link_status.per": 95,
     //       },
     //     ],
+    //     topology_line_change: [
+    //       {
+    //         resourceId: 1144,
+    //         stpStatus: "xx",
+    //       },
+    //     ],
     //   };
-    //   this.listenWebsocket(mock);
+    //   // this.listenWebsocket(mock);
+    //   this.listenLineDashStyle(mock);
     // }, 4000);
   },
 
@@ -253,7 +266,7 @@ export default {
       }
       if (!this.config.linkLabelType) {
         // none port
-        this.config.linkLabelType = "none";
+        this.config.linkLabelType = [];
       }
       // this.syncSet = {
       //   syncAll,
@@ -302,8 +315,10 @@ export default {
           // handele delete resource
           data.elements.forEach((element) => {
             let deleted = false;
-            if (!existedResourceIds.includes(element.resourceId)) {
-              element.config.hasDeleted = true;
+            if (!isVirtualNode(element)) {
+              if (!existedResourceIds.includes(element.resourceId)) {
+                element.config.hasDeleted = true;
+              }
             }
           });
         })
@@ -556,21 +571,24 @@ export default {
 
       this.aftercreateedge();
 
+      // 数据初始化
       graph.data(this.topoData); // 读取 Step 2 中的数据源到图上
-
-      graph.render(); // 渲染图
-
-      if (this.config.zoom || this.config.canvasX || this.config.canvasY) {
-        graph.zoom(this.config.zoom);
-        graph.translate(this.config.canvasX, this.config.canvasY);
-      }
 
       // 保存之后会重新走 initG6 逻辑需要处理编辑态
       if (this.$refs["topoTool"].isEdit) {
         this.graph.setMode("editNode");
+        // this.graph.changeData();
         Grid.show();
       } else {
         Grid.hide();
+      }
+
+      // 画布渲染
+      graph.render();
+
+      if (this.config.zoom || this.config.canvasX || this.config.canvasY) {
+        graph.zoom(this.config.zoom);
+        graph.translate(this.config.canvasX, this.config.canvasY);
       }
 
       this.renderBackgroundImg(this.config);
@@ -626,6 +644,16 @@ export default {
           item.node.toBack();
         });
       }, 1000);
+
+      // render minimap
+      if (this.config.backgroundSet) {
+        const miniMapDom =
+          document.getElementsByClassName("topo-tools-minimap")[0];
+        const { usePureColor, color } = this.config.backgroundSet;
+        if (usePureColor) {
+          miniMapDom.style.backgroundColor = color;
+        }
+      }
 
       // mixins
       this.initTopoEvent();
@@ -869,7 +897,7 @@ export default {
 
     renderBackgroundImg(backgroundSet) {
       // !该方法的渲染层级逻辑较为繁琐，需要参考DOM节点层级实际情况再修改！注意，层级不是层叠而是节点树。
-      // !千万不要说什么好做，头都秃了！
+      // !头都秃了
       if (!this.graph) {
         return;
       }
@@ -880,15 +908,20 @@ export default {
       }
 
       const currentMode = this.graph.getCurrentMode();
+      const miniMapDom =
+        document.getElementsByClassName("topo-tools-minimap")[0];
 
       if (currentMode === "default") {
         if (backgroundSet.usePureColor) {
           this.$refs.mountNode.style = `background-color: ${backgroundSet.color};`;
+          miniMapDom.style.backgroundColor = backgroundSet.color;
         } else if (backgroundSet.bgImg) {
           const imgUrl = `background-image: url(ops/api/v1/icon/download/${backgroundSet.bgImg});`;
           const { bgStyle, bgImg } = backgroundSet;
           if (bgStyle || bgImg) {
             this.$refs.mountNode.style = imgUrl + bgStyle;
+            // const minimapStyle = miniMapDom.getAttribute("style");
+            // minimapStyle.style = minimapStyle + imgUrl + bgStyle;
           }
         } else {
           // !to origin
@@ -906,14 +939,21 @@ export default {
         if (backgroundSet.usePureColor) {
           correctDOM.style.backgroundColor = backgroundSet.color;
           correctDOM.style.removeProperty("background-image");
+          miniMapDom.style.backgroundColor = backgroundSet.color;
         } else if (backgroundSet.bgImg) {
           correctDOM.style.backgroundColor = "var(--basic-bg-color)";
           correctDOM.style.backgroundImage = `url(ops/api/v1/icon/download/${backgroundSet.bgImg})`;
-          const styleString = correctDOM.getAttribute('style');
+          const styleString = correctDOM.getAttribute("style");
           correctDOM.style = styleString + backgroundSet.bgStyle;
+
+          // miniMapDom.style.backgroundImage = `url(ops/api/v1/icon/download/${backgroundSet.bgImg})`;
+          // const minimapStyle = miniMapDom.getAttribute("style");
+          // miniMapDom.style = minimapStyle + backgroundSet.bgStyle;
         } else if (backgroundSet.bgImg === "") {
           correctDOM.style.backgroundColor = "var(--basic-bg-color)";
           correctDOM.style.removeProperty("background-image");
+
+          miniMapDom.style.backgroundColor = "";
         }
       }
     },
@@ -1023,6 +1063,33 @@ export default {
               style: {
                 ...style,
                 stroke: color,
+              },
+            });
+          }
+        });
+      }
+    },
+
+    listenLineDashStyle(val) {
+      if (val.topology_line_change) {
+        const linesChange = val.topology_line_change?.reduce((acc, cur, i) => {
+          acc[cur.resourceId] = cur;
+          return acc;
+        }, {});
+        const linesChangeResourceIds = val.topology_line_change.map(
+          (item) => item.resourceId
+        );
+
+        this.graph.getEdges()?.forEach((item) => {
+          const model = item.getModel();
+          if (linesChangeResourceIds.includes(model.resourceId)) {
+
+            // 画布更新
+            const style = model.style;
+            item.update({
+              style: {
+                ...style,
+                lineDash: linesChange[model.resourceId].stpStatus.toString() === "0" ? 1 : [4],
               },
             });
           }

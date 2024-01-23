@@ -2,7 +2,7 @@
   <div class="container health-dev-settings-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="saveSettings">保存</hite-button>
+        <hite-button type="primary" @click="saveSettings" :disabled="!unsave">保存</hite-button>
       </div>
       <section class="main-content">
         <hite-collapse>
@@ -18,9 +18,9 @@
                     <div class="static-table-container">
                       <el-row>
                         <hite-row class="special-cell">
-                          <hite-col :span="4" style="margin: 5px">
+                          <hite-col :span="6" style="margin: 5px">
                             <hite-form-item label="权重(%)" prop="weight" label-width="70px">
-                              <el-input-number :precision="0" :min="0" :max="100" v-model="category.weight"
+                              <el-input-number :disabled="!category.enable" :precision="0" :min="0" :max="100" v-model="category.weight"
                                                controls-position="right"></el-input-number>
                             </hite-form-item>
                           </hite-col>
@@ -29,7 +29,7 @@
                       <div class="table-wrapper">
                         <el-table :ref="category.name" :highlight-current-row="false" fit
                                   :stripe="false" border lazy :data="category.itemList"
-                                  @selection-change="handleEnable(category,$event)"
+                                  @select="handleEnable(category,$event)"
                                   header-row-class-name="headerRowClassName"
                                   :row-class-name="handleRowClass"
                                   cell-class-name="cellClassName"
@@ -45,7 +45,7 @@
                           <el-table-column :show-overflow-tooltip="true" :sortable="false" prop="'conditions'" min-width="200">
                             <template slot="header"><span class="table-header-title">条件</span></template>
                             <template slot-scope="scope">
-                              <sapn>&nbsp; {{ scope.row.conditions }}</sapn>
+                              <span>&nbsp; {{ scope.row.conditions }}</span>
                             </template>
                           </el-table-column>
                           <el-table-column :show-overflow-tooltip="false" :sortable="false" prop="'value'"
@@ -60,7 +60,7 @@
                                            label-position="right" :ref="category.name+'_'+scope.row.id+'_value'"
                                            class="content-form">
                                 <hite-form-item prop="value">
-                                <hite-col :span="scope.row.unit?19:24">
+                                <hite-col :span="19">
                                   <el-input-number :precision="0" :min="0" v-model="scope.row.value"
                                                    controls-position="right"></el-input-number>
                                 </hite-col>
@@ -125,11 +125,11 @@
     margin-top: 2px;
     margin-bottom: 2px;
   }
-}
 
-::v-deep {
-  .not-enabled-item {
-    background-color: var(--el-checkbox__input-is-disabled-checkbox__inner-border) !important;
+  ::v-deep {
+    .not-enabled-item {
+      background-color: var(--el-checkbox__input-is-disabled-checkbox__inner-border) !important;
+    }
   }
 }
 

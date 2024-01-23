@@ -13,6 +13,7 @@ const tooltip = () => {
       if (isEdit === 'true') {
         return false;
       }
+
       const model = evt.item.getModel();
       if (['node-image-shape', 'edge-shape',
         'text-shape', 'card-node-rect-shape', 'delete-node-image-shape'].includes(evt.target.cfg.name) && model.resourceId) {

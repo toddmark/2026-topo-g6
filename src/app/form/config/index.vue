@@ -11,7 +11,7 @@
         </hite-main-table>
       </div>
     </div>
-    <hite-dialog title="导入" :visible.sync="importConfig.visible">
+    <hite-dialog title="导入" :visible.sync="importConfig.visible" @close="closeImport">
       <el-form v-if="importConfig.visible">
         <el-row>
           <el-col :span="21">

@@ -236,7 +236,7 @@ export default {
           },
           label: {
             color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-            position: 'inner'
+            position: 'outside'
           },
           labelLayout: {
             hideOverlap: true

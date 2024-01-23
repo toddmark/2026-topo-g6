@@ -133,7 +133,6 @@ export default {
             this.form = res.data
             if(this.form.resourceClass != this.queryResourceClass) {
               this.form.flag = '1'
-              this.unsave = true
               if(this.form.items && this.form.items.length > 0) {
                 this.form.items.forEach(item => {
                   item.flag = '1'
@@ -144,7 +143,6 @@ export default {
               if (res.status === 200) {
                 this.programData = res.data
                 resolve()
-
               } else {
                 reject()
                 this.$errorTip(res.message)

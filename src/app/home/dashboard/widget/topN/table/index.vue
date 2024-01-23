@@ -92,7 +92,7 @@
               }
               return {
                 name: metricsItem.name, 
-                label: metricsItem.alias, 
+                label: metricsItem.alias + (colInfo && colInfo.unit != null && colInfo.unit != ''? '('+ metricsItem.unit +')': ''), 
                 width: 100,
                 type: colInfo && colInfo.dataType === 'enum'? 'enum': colInfo && colInfo.unit && colInfo.unit == '%'? 'template': 'String',
                 enum: colInfo && colInfo.dict? colInfo.dict: '',

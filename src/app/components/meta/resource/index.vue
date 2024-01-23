@@ -1,15 +1,54 @@
 <template>
   <div>
-    <hite-input v-if="disabled == true && value == 'Resource'" :value="'资源'" :readonly="true"></hite-input>
-    <el-cascader v-else ref="casc" v-model="casValue" :options="options" :disabled="disabled" :root="root"
-      :placeholder="placeholder" clearable :readonly="readonly" :props="{
+    <hite-input
+      v-if="disabled == true && value == 'Resource'"
+      :value="'资源'"
+      :readonly="true"
+    ></hite-input>
+    <el-cascader-panel
+      v-if="panelMode"
+      ref="casc"
+      v-model="casValue"
+      :options="options"
+      :disabled="disabled"
+      :root="root"
+      :placeholder="placeholder"
+      clearable
+      :readonly="readonly"
+      :props="{
         checkStrictly: true,
         emitPath: false,
         expandTrigger: 'hover',
         value: 'name',
         label: 'label',
         multiple: multiple,
-      }" :show-all-levels="false" @change="changeHandle">
+      }"
+      :show-all-levels="false"
+      @change="changeHandle"
+    >
+      <slot></slot>
+    </el-cascader-panel>
+    <el-cascader
+      v-else
+      ref="casc"
+      v-model="casValue"
+      :options="options"
+      :disabled="disabled"
+      :root="root"
+      :placeholder="placeholder"
+      clearable
+      :readonly="readonly"
+      :props="{
+        checkStrictly: true,
+        emitPath: false,
+        expandTrigger: 'hover',
+        value: 'name',
+        label: 'label',
+        multiple: multiple,
+      }"
+      :show-all-levels="false"
+      @change="changeHandle"
+    >
       <slot></slot>
     </el-cascader>
   </div>
@@ -51,12 +90,16 @@ export default {
     multiple: {
       type: Boolean,
       default: false,
-    }
+    },
+    panelMode: {
+      type: Boolean,
+      default: false,
+    },
   },
   data() {
     return {
       casValue: "",
-      options: []
+      options: [],
     };
   },
   watch: {
@@ -73,15 +116,14 @@ export default {
       immediate: true,
     },
   },
-  created() {
-  },
-  mounted() { },
+  created() {},
+  mounted() {},
   methods: {
     changeHandle(val) {
       if (!this.multiple) this.$refs.casc.dropDownVisible = false;
       this.$emit("input", val);
       let meta = this.__getMetaClass(val);
-      this.$emit("change", val,);
+      this.$emit("change", val);
     },
     getData() {
       let rt = this.root == "" ? "Resource" : this.root;

@@ -64,18 +64,22 @@ export default {
       editLoading: false,
     }
   },
-  activated() {
-    this.init({ selectedId: this.editForm.id });
+  created() {
+    this.init({ selectedId: this.editForm.id }).then(() => {
+      this.$nextTick(() => {
+        this.$watchPropsChange(['editForm'] )
+      })
+    })
   },
   methods: {
     // 初始化
     init({ selectedId } = {}) {
       // 查询初始数据
       return this.getCategoryTree()
-        .then(() => {
-          // 查询节点信息，并选中
-          this.getCategoryInfoAndSelect({ selectedId });
-        });
+          .then(() => {
+            // 查询节点信息，并选中
+           return this.getCategoryInfoAndSelect({ selectedId });
+          });
     },
     /**
      * operation area start
@@ -90,12 +94,16 @@ export default {
         .then(() => {
           this.editable = false;
           this.editForm = { ...this.formBeforeEdit };
+          this.$nextTick(() => {
+            this.unsave = false
+          })
         }).catch(() => {
           console.log("cancel");
         });
     },
     // 保存
     save() {
+      if (!this.unsave) return;
       if (this.editLoading) return;
       
       this.$refs.editForm.validate((valid) => {
@@ -160,7 +168,7 @@ export default {
         return this.$error("当前文件夹下存在子级无法删除！");
       }
 
-      this.$confirm('确定删除吗?', '提示', {
+      this.$confirm('删除后，会刷新知识树，未保存的页面数据将丢失，确定删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
@@ -168,7 +176,9 @@ export default {
         return this.deleteCategory([data.id]);
       }).then(() => {
         // 刷新左侧树
-        return this.init({ selectedId: this.editForm.id })
+        return this.init().then(() => {
+          this.unsave = false
+        })
       }).catch((err) => {
         if (err === "cancel") {
           this.$message({
@@ -199,7 +209,9 @@ export default {
               // 新增成功关闭弹窗
               this.cancelDialogAdd();
               // 刷新左侧树
-              return this.init({ selectedId: addId });
+              return this.init({ selectedId: addId }).then(() => {
+                this.unsave = false
+              });
             })
             .catch(() => {
               this.addLoading = false;
@@ -214,7 +226,9 @@ export default {
       this.checkIfChange()
         .then(() => {
           this.$refs.editForm.clearValidate();
-          this.getCategoryInfo(data.id);
+          this.getCategoryInfo(data.id).then(() => {
+            this.unsave = false
+          });
         }).catch((err) => {
           // 仍然选中自己
           this.$refs.tree.setCurrentKey(this.editForm.id);
@@ -384,6 +398,9 @@ export default {
           }
         </div>
       );
+    },
+    refresh() {
+      this.init({ selectedId: this.editForm.id });
     },
   },
 };

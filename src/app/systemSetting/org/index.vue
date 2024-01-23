@@ -8,7 +8,7 @@
               <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
             </div>
           </hite-input>
-          <div class="btn-wrapper" title="保存" v-if="edite && visible" @click="saveOrgTree">
+          <div class="btn-wrapper" :class="{disabled: (!unsave && !hasNewOrg) }" title="保存" v-if="edite && visible" @click="saveOrgTree">
             <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe67f;</i>
           </div>
           <div class="btn-wrapper" title="刷新" v-if="edite && visible" @click="refreshOrgTree">
@@ -17,8 +17,6 @@
           <div class="btn-wrapper" title="编辑" v-else-if="visible" @click="canEditor">
             <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe68a;</i>
           </div>
-          <!-- <div class="btn-wrapper">
-          </div> -->
         </div>
         <div class="left-flexible-wrapper">
           <hite-tree
@@ -99,7 +97,7 @@
                   </el-row>
                   <el-row>
                     <el-col :span="12">
-                      <hite-form-item label="系统LOGO" prop="systemLogo">
+                      <hite-form-item class="form-item-logo" label="系统LOGO" prop="systemLogo">
                         <div class="avater">
                           <img-setting ref="systemLogoImgSetting" v-model="form.systemLogo" category="product.logo" auto-commit :imgSize="24" :disabled="!edite">
                             <template #blank>
@@ -113,7 +111,7 @@
                       </hite-form-item>
                     </el-col>
                     <el-col :span="12">
-                      <hite-form-item label="浏览器LOGO" prop="systemFavicon">
+                      <hite-form-item class="form-item-logo" label="浏览器LOGO" prop="systemFavicon">
                         <div class="avater">
                           <img-setting ref="systemFaviconImgSetting" v-model="form.systemFavicon" :acceptList="['.ico']" category="product.favicon" auto-commit :imgSize="24" :disabled="!edite">
                             <template #blank>
@@ -146,7 +144,7 @@
         </section>
       </div>
     </left-right-template>
-    <hite-dialog title="负责人" :visible.sync="dialogPersonVisible" width="1275px" height="80%">
+    <hite-dialog title="负责人" :visible.sync="dialogPersonVisible" width="1275px" height="80%" @close="dialogPersonVisible = false">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getPersonList">
@@ -187,6 +185,13 @@
         border-radius: 4px 4px 4px 4px;
         margin-left: 8px;
         cursor: pointer;
+        &.disabled {
+          opacity: 0.6;
+          cursor: not-allowed;
+          .iconfont {
+            opacity: 0.6;
+          }
+        }
       }
     }
     .left-flexible-wrapper {
@@ -259,12 +264,12 @@
       height: 80px !important;
     }
 
-    .img-cover {
-      display: none !important;
-    }
-
     .img-noImg {
       border-color: var(--basic-border-color);
+    }
+
+    .form-item-logo {
+      margin-top: 7px;
     }
   }
 </style>

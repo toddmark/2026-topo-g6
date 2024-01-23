@@ -75,7 +75,7 @@
         </hite-form>
       </section>
     </section>
-    <hite-dialog title="链路" :visible.sync="linkTableVisible" width="720px">
+    <hite-dialog title="链路" :visible.sync="linkTableVisible" width="720px" @close="linkTableVisible = false">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="linkTable" v-if="linkTableLoaded" v-model="linkTableConfig" :page="linkPage" paginationBrief @load="loadLinkPage">
@@ -87,7 +87,7 @@
         <hite-button type="primary" @click="confirmLink">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="性能指标项" :visible.sync="newMetricsVisible" width="1300px">
+    <hite-dialog title="性能指标项" :visible.sync="newMetricsVisible" width="1300px" @close="newMetricsVisible = false">
       <div class="dialog-content">
         <div class="sync-left">
           <div class="sync-left-top">

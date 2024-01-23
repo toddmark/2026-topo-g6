@@ -42,7 +42,7 @@
                 </hite-row>
                 <hite-row>
                   <hite-form-item label="SQL" prop="script">
-                    <hite-input v-model="form.script" type="textarea" placeholder="请输入" :maxlength="null"></hite-input>
+                    <hite-input v-model="form.script" type="textarea" placeholder="请输入"></hite-input>
                   </hite-form-item>
                 </hite-row>
                 <hite-row>
@@ -56,7 +56,7 @@
         </hite-form>
       </section>
     </section>
-    <hite-dialog title="数据源" :visible.sync="dialogReportDataSourceVisible" width="1275px" height="80%">
+    <hite-dialog title="数据源" :visible.sync="dialogReportDataSourceVisible" width="1275px" height="80%" @close="dialogReportDataSourceVisible = false">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getDataSourceList">
@@ -68,7 +68,7 @@
         <hite-button type="primary" @click="confirmAccount">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="测试结果" :visible.sync="dialogTestVisible" width="80%">
+    <hite-dialog title="测试结果" :visible.sync="dialogTestVisible" width="80%" @close="closeTestDialog">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-static-table ref="accountTable" v-model="testTableData" :config="testTableConfig">

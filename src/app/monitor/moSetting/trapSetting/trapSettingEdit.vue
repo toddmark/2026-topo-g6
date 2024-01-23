@@ -73,7 +73,7 @@
                 </hite-row>
                 <hite-row>
                   <hite-col :span="24">
-                    <hite-form-item label="IP" prop="ip">
+                    <hite-form-item label="管理IP" prop="ip">
                       <hite-ip-range v-model="ips" :multiple="true"></hite-ip-range>
                     </hite-form-item>
                   </hite-col>
@@ -135,9 +135,11 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-form-item label="参数设置" prop="restoreConfig" v-if="form.restoreCustom">
-                  <hite-filter-panel v-model="form.restoreConfig" v-if="showfilterPanel" :columns="[]" :headerTitles="['参数', 'OID', '比较符', '阈值', '关联条件']" columnType="input"></hite-filter-panel>
-                </hite-form-item>
+                <hite-row>
+                  <hite-form-item label="参数设置" prop="restoreConfig" v-if="form.restoreCustom">
+                    <hite-filter-panel v-model="form.restoreConfig" v-if="showfilterPanel" :columns="[]" :headerTitles="['参数', 'OID', '比较符', '阈值', '关联条件']" columnType="input"></hite-filter-panel>
+                  </hite-form-item>
+                </hite-row>
               </main>
             </hite-collapse-item>
           </hite-collapse>

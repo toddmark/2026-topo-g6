@@ -1,6 +1,6 @@
 <template>
   <div>
-    <hite-dialog :visible.sync="config.visible" :title="config.tool.label" width="1000px" top="20vh">
+    <hite-dialog :visible.sync="config.visible" :title="config.tool.label" width="1000px" top="20vh" @close="closeTool">
       <div class="protocols-tools-content">
         <hite-form ref="form" :model="config.params" label-width="120px" :disabled="started" :rules="rules">
           <hite-row :span="24" :gutter="20" style="margin-right: 25px">
@@ -17,13 +17,13 @@
             </hite-col>
             <hite-col :span="12">
               <hite-form-item label="用户名" prop="parameters.username" key="parameters.username">
-                <hite-input v-model="config.params.parameters.username" placeholder="请输入" maxlength="50"></hite-input>
+                <hite-input v-model="config.params.parameters.username" placeholder="请输入" :maxlength="50"></hite-input>
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
               <hite-form-item label="密码" prop="parameters.password" key="parameters.password">
                 <hite-input v-model="config.params.parameters.password" type="parameters.password" :show-password="false"
-                  placeholder="请输入" maxlength="255"></hite-input>
+                  placeholder="请输入" :maxlength="255"></hite-input>
               </hite-form-item>
             </hite-col>
           </hite-row>

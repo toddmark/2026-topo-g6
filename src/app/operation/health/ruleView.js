@@ -13,7 +13,7 @@ export default {
         resourceIdList: [],
         ipList: []
       },
-      readonlyList: ["label","title","description","resourceType","categoryList","ipList","resourceIdList"]
+      readonlyList: ["label","title","description","resourceType","ipList","resourceIdList"]
     }
   },
   mounted() {

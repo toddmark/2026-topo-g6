@@ -180,6 +180,7 @@
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table
+            v-if="dialogAccountVisible"
             ref="tableAccountAll"
             v-model="tableConfigAccountAll"
             :page="pageAccountAll"
@@ -215,6 +216,7 @@
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table
+            v-if="dialogRoleVisible"
             ref="tableRoleAll"
             v-model="tableConfigRoleAll"
             :page="pageRoleAll"

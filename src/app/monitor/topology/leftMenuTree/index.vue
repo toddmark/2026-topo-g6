@@ -498,17 +498,18 @@ export default {
   padding-top: 8px;
   padding-bottom: 120px;
   overflow: auto;
-  width: 280px;
+  width: 100%;
   flex-shrink: 0;
   // border-right: 1px solid #d9d9d9;
-  border-right: 1px solid var(--leftside-body-border-color);
+  // border-right: 1px solid var(--leftside-body-border-color);
   height: 100vh;
   background-color: var(--basic-bg-color);
   .search-panel {
-    width: 100%;
+    position: relative;
+    width: 80%;
   }
   .tree-search {
-    width: 212px;
+    // width: 212px;
     margin-bottom: 8px;
   }
   .hite-iconfont {
@@ -516,7 +517,8 @@ export default {
     height: 18px;
   }
   .add-operate-icon {
-    float: right;
+    position: absolute;
+    right: -45px;
     padding: 2px;
     /* border: 1px solid #d9d9d9; */
     margin-right: 8px;

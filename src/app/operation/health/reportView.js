@@ -51,30 +51,55 @@ export default {
         }
       })
     },
-    initChart() {
-      if (this.scoreChart) {
-        this.updateChart();
-        return;
-      }
-      this.scoreChart = echarts.init(this.$refs.reportScoreChart, 'hiteTheme')
+    initChart(element) {
+      this.scoreChart = echarts.init(element, 'hiteTheme')
       const series = [{
         type: 'radar',
-        itemStyle:{
+        itemStyle: {
           color: '#FFFFFF',
-          borderColor:'#1DBBFF',
+          borderColor: '#1DBBFF',
           borderWidth: 1
         },
-        lineStyle:{
+        lineStyle: {
           color: '#1DBBFF'
         },
-        areaStyle:{
+        areaStyle: {
           shadowColor: '#1DBBFF',
           shadowBlur: 10,
-          opacity:0.1
+          opacity: 0.1
         },
         label: {
           show: true,
-          position: 'top'
+          color: '#26262699'
+        },
+        labelLayout: function (params) {
+          //获取图片中心点坐标
+          let dot = [element.offsetWidth / 2, element.offsetHeight / 2];
+          //获取数据点的中心坐标
+          let p = [params.rect.x + params.rect.width / 2, params.rect.y + params.rect.height / 2];
+          //将数据点的中心坐标向图片中心点推近20px
+          let diff = 20;
+          let width = Math.abs(dot[0] - p[0]);
+          let height = Math.abs(dot[1] - p[1]);
+          let hypot = Math.sqrt(width * width + height * height);
+          let multi = diff / hypot;
+          if (p[0] > dot[0]) { //数据点在中心右侧
+            p[0] = p[0] - width * multi;
+          } else if (p[0] < dot[0]) { //数据点在中心左侧
+            p[0] = p[0] + width * multi;
+          }
+          if (p[1] > dot[1]) { //数据点在中心上侧
+            p[1] = p[1] - height * multi;
+          } else if (p[1] < dot[1]) { //数据点在中心下侧
+            p[1] = p[1] + height * multi;
+          }
+          //返回坐标
+          return {
+            x: p[0],
+            y: p[1],
+            verticalAlign: 'middle',
+            align: 'center'
+          }
         },
         data: [{
           value: this.reportComputed.chartValue
@@ -82,6 +107,7 @@ export default {
       }];
       this.scoreChartOption = {
         radar: {
+          shape: 'circle',
           indicator: this.reportComputed.chartIndicator
         },
         series: series
@@ -100,7 +126,7 @@ export default {
           }]
         });
       } else {
-        this.initChart();
+        this.initChart(this.$refs.reportScoreChart);
       }
     },
     initReportComputed() {
@@ -108,15 +134,16 @@ export default {
       let options = this.$store.getters.dictionaryInfo['health_category'].options.slice().reverse();
       let last = options.pop();
       options.unshift(last);
-      this.reportComputed.chartIndicator = options.map((option) => {
+      let chartIndicator = options.map((option) => {
         return {
           name: option.label,
           min: 0,
-          max: 100
+          max: 100,
+          color: '#262626'
         };
       });
       this.reportComputed.issueCount = 0;
-      this.reportComputed.chartValue = options.map((option) => {
+      let chartValue = options.map((option) => {
         if (this.report.categoryList) {
           let category = this.report.categoryList.find(category => category.name === option.value);
           if (category) {
@@ -134,10 +161,29 @@ export default {
                 }
               });
             }
-            return Math.ceil(category.score * 100 / category.weight);
+            if (category.weight > 0) {
+              return Math.ceil(category.score * 100 / category.weight);
+            } else {
+              return null;
+            }
           }
         }
         return 100;
+      });
+
+      //要求将null值放到一起
+      let emptyIndicator = [];
+      for (let i = 0; i < 6; i++) {
+        if (chartValue[i] !== null) {
+          this.reportComputed.chartIndicator.push(chartIndicator[i]);
+          this.reportComputed.chartValue.push(chartValue[i]);
+        } else {
+          emptyIndicator.push(chartIndicator[i]);
+        }
+      }
+      emptyIndicator.forEach(indicator => {
+        this.reportComputed.chartIndicator.splice(1, 0, indicator);
+        this.reportComputed.chartValue.splice(1, 0, null);
       });
     },
     goBack() {
@@ -167,6 +213,35 @@ export default {
         });
       }, 100);
     },
+    exportPdf2() {
+      this.loading = true;
+      setTimeout(() => {
+        let iframe = document.getElementById("print-iframe");
+        if (!iframe) {
+          iframe = document.createElement('IFRAME');
+          iframe.setAttribute("id", "print-iframe");
+          iframe.setAttribute("style", "position:absolute;width:0px;height:0px;left:-2000px;top:-5000px");
+          document.body.appendChild(iframe);
+          let doc = iframe.contentWindow.document;
+          let el = this.$refs.healthViewReportContent;
+          doc.write(el.outerHTML);
+          doc.close();
+          iframe.contentWindow.focus();
+          let chart = doc.getElementsByClassName("report-score-chart")[0];
+          chart.innerHTML = '';
+          chart.removeAttribute('_echarts_instance_');
+          chart.id = "print_chart_"+Math.random();
+          this.initChart(chart)
+        }
+        setTimeout(() => {
+          iframe.contentWindow.print();
+          if (navigator.userAgent.indexOf("MSIE") > 0) {
+            document.body.removeChild(iframe);
+          }
+          this.loading = false;
+        }, 1000);
+      }, 100);
+    },
     exportWord() {
       this.loading = true;
       setTimeout(() => {
@@ -180,12 +255,12 @@ export default {
       }, 100);
     },
     scoreColor() {
-      if (this.report.score >= 90) {
-        return "high-score";
-      } else if (this.report.score <= 70) {
-        return "low-score";
+      if (this.report.score >= 80) {
+        return "color: #52BC47;";
+      } else if (this.report.score < 60) {
+        return "color: #FC3C3C;";
       } else {
-        return "middle-score";
+        return "color: #bba22a;";
       }
     }
   }

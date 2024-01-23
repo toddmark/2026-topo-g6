@@ -191,7 +191,8 @@ export default {
         this.currNodeId = data.nodeId
         this.currNode = node
         this.currNodeType = data.iconType
-        if(this.originCategory != null && this.originCategory != this.form.category) {
+        // if(this.originCategory != null && this.originCategory != this.form.category) {
+        if(this.unsave) {
           this.$confirm('有数据未保存，确认继续吗?', '提示', {
             confirmButtonText: '继续',
             cancelButtonText: '取消',
@@ -200,6 +201,7 @@ export default {
             this.getMibDetail(data.iconType, data.id).then(() => {
               this.$refs.form.clearValidate()
               this.mode = 'review'
+              this.unsave = false
             })
           }).catch(() => {
             this.$message({
@@ -211,51 +213,81 @@ export default {
           this.getMibDetail(data.iconType, data.id).then(() => {
             this.$refs.form.clearValidate()
             this.mode = 'review'
+            this.unsave = false
           })
         }
       },
       nodeDel(data, node) {
         // 判断右侧详情对应的节点，是否是删除的文件的子孙节点
-        if(this.currNode != null) { 
-          let isSon = false
-          if(this.currNode.data.id == data.id) {
-            isSon = true
-          } else {
-            let p =this.currNode.parent
-            while(p != null && p.data != null) {
-              if(p.data.id == data.id) {
-                isSon = true
-                break
-              }
-              p = p.parent
-            }
-          }
-          if(isSon) { // 是子孙节点，则文件删除，右侧清空
-            this.form = {
-              id: null,
-              category: '',
-              fileName: '',
-              mibName: '',
-              baseInfo: {},
-              name: '',
-              oid: '',
-              composedType: '',
-              baseType: '',
-              status: '',
-              access: '',
-              smiType: '',
-              size: '',
-              model: '',
-              enumList: null,
-              description: ''
-            }
-            this.currId = null
-            this.currNodeId = null
-            this.currNode = null
-            this.currNodeType = null
-            this.originCategory = null
-          }
+        // if(this.currNode != null) { 
+        //   let isSon = false
+        //   if(this.currNode.data.id == data.id) {
+        //     isSon = true
+        //   } else {
+        //     let p =this.currNode.parent
+        //     while(p != null && p.data != null) {
+        //       if(p.data.id == data.id) {
+        //         isSon = true
+        //         break
+        //       }
+        //       p = p.parent
+        //     }
+        //   }
+        //   if(isSon) { // 是子孙节点，则文件删除，右侧清空
+        //     this.form = {
+        //       id: null,
+        //       category: '',
+        //       fileName: '',
+        //       mibName: '',
+        //       baseInfo: {},
+        //       name: '',
+        //       oid: '',
+        //       composedType: '',
+        //       baseType: '',
+        //       status: '',
+        //       access: '',
+        //       smiType: '',
+        //       size: '',
+        //       model: '',
+        //       enumList: null,
+        //       description: ''
+        //     }
+        //     this.currId = null
+        //     this.currNodeId = null
+        //     this.currNode = null
+        //     this.currNodeType = null
+        //     this.originCategory = null
+        //   }
+        // }
+          this.form = {
+            id: null,
+            category: '',
+            fileName: '',
+            mibName: '',
+            baseInfo: {},
+            name: '',
+            oid: '',
+            composedType: '',
+            baseType: '',
+            status: '',
+            access: '',
+            smiType: '',
+            size: '',
+            model: '',
+            enumList: null,
+            description: ''
         }
+        this.currId = null
+        this.currNodeId = null
+        this.currNode = null
+        this.currNodeType = null
+        this.originCategory = null
+        this.$refs.mibTree.reload()
+        this.$refs.form.clearValidate()
+        this.mode = 'review'
+        this.$nextTick(() => {
+          this.unsave = false
+        })
       },
       getMibDetail(iconType, id) {
         if(iconType == 'document') { // 文件节点
@@ -404,6 +436,9 @@ export default {
         this.testResultTable = []
         // this.listenTest = false
       },
+      manufacturerChange() {
+        this.unsave = true
+      },
       versionChange(version) {
         // if(version == 1 || version == 2) {
         //   this.testForm.snmpV3Param.userName = null
@@ -425,7 +460,7 @@ export default {
         this.$refs.form.clearValidate()
       },
       toReview() {
-        if(this.originCategory != this.form.category) {
+        if(this.unsave) {
           this.$confirm('有数据未保存，确认返回吗?', '提示', {
             confirmButtonText: '继续',
             cancelButtonText: '取消',
@@ -434,6 +469,7 @@ export default {
             this.getMibDetail(this.currNodeType, this.currId).then(() => {
               this.$refs.form.clearValidate()
               this.mode = 'review'
+              this.unsave = false
             })
           }).catch(() => {
             this.$message({
@@ -482,6 +518,9 @@ export default {
                   this.currNode = null
                   this.currNodeType = null
                   this.originCategory = null
+                  this.$nextTick(() => {
+                    this.unsave = false
+                  })
                 }
               } else {
                 // this.$message.error(res.message);

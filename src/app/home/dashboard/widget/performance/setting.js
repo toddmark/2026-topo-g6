@@ -70,7 +70,6 @@ export default {
     }
 
     return {
-      dateTimeRange: [],
       id: null,
       localData: JSON.parse(JSON.stringify(this.data)),
       root: "",

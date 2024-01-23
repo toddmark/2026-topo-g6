@@ -1,5 +1,5 @@
 <template>
-  <div class="widgetChart-container basic_info-container">
+  <div class="basic_info-container">
     <server :settingData="settingData" v-if="settingData.resouceGenera === 'host'" @isBusy="isBusy"/>
     <network :settingData="settingData" v-else-if="settingData.resouceGenera === 'network'" @isBusy="isBusy"/>
   </div>

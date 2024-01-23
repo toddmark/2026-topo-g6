@@ -34,7 +34,7 @@ export default {
     };
   },
   mounted() {
-    this.refreshData()
+    this.refreshCount()
   },
   methods: {
     typeClick(type) {
@@ -66,7 +66,7 @@ export default {
           }
           this.page = res.data.rows;
           this.alarmConfig.total = res.data.total;
-          this.selectedData.count = res.data.total;
+          this.refreshCount();
         } else {
           // this.$message.error("读取消息失败：" + res.message);
           this.$errorTip("读取消息失败：" + res.message);
@@ -179,13 +179,16 @@ export default {
         this.$refs.table?.reloadData();
       });
     },
-    refreshData() {
-      getTreeDataWithCount().then(({ treeData }) => {
+    refreshCount() {
+      return getTreeDataWithCount().then(({ treeData }) => {
         this.treeData = treeData;
         this.$nextTick(() => {
           this.$refs.tree.setCurrentKey(this.selectedData.id); // 默认选中
         });
       });
+    },
+    refreshData() {
+      this.refreshCount();
       this.$refs.table?.reloadData();
     },
     renderContent(h, { node, data }) {

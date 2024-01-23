@@ -17,7 +17,11 @@ export default {
     computed: {
     },
     created() {
-      this.init();
+      this.init().then(() => {
+        this.$nextTick(() => {
+          this.$watchPropsChange(['form'] )
+        })
+      });
     },
     data(){
       return {
@@ -69,48 +73,49 @@ export default {
         },
         page: [],
         selectedPerson: null,
-        initialData: null
+        hasNewOrg: false
       }
 
     },
     methods: {
       init() {
-        orgService.queryOrgTree().then(res => {
-          if(res.status === 200) {
-            this.treeData = markNodeLevel({ root: res.data });
-            if(this.treeData && this.treeData.length > 0) {
-              this.currId = this.treeData[0].id
-              orgService.queryOrgInfo(this.currId).then(res => {
-                if(res.status === 200) {
-                  this.form = JSON.parse(JSON.stringify(this.searchNodeData(this.treeData, this.currId)))
-                  this.form.category = res.data.category
-                  this.form.description = res.data.description
-                  this.form.name = res.data.name
-                  this.form.userId = res.data.userId
-                  this.form.userName = res.data.userName
-                  this.form.id = res.data.id
-                  this.form.parentId = res.data.parentId
-                  this.$nextTick(() => {
-                    this.initialData = JSON.stringify(this.form)
-                  })
-                } else {
-                  // this.$message.error(res.message);
-                  this.$errorTip(res.message)
-                }
-              })
-              this.$nextTick(() => {
-                this.$refs.tree.setCurrentKey(this.currId);
-              })
+        return new Promise((resolve, reject) => {
+          orgService.queryOrgTree().then(res => {
+            if(res.status === 200) {
+              this.treeData = markNodeLevel({ root: res.data });
+              if(this.treeData && this.treeData.length > 0) {
+                this.currId = this.treeData[0].id
+                orgService.queryOrgInfo(this.currId).then(res => {
+                  if(res.status === 200) {
+                    this.form = JSON.parse(JSON.stringify(this.searchNodeData(this.treeData, this.currId)))
+                    this.form.category = res.data.category
+                    this.form.description = res.data.description
+                    this.form.name = res.data.name
+                    this.form.userId = res.data.userId
+                    this.form.userName = res.data.userName
+                    this.form.id = res.data.id
+                    this.form.parentId = res.data.parentId
+                    resolve()
+                  } else {
+                    reject()
+                    // this.$message.error(res.message);
+                    this.$errorTip(res.message)
+                  }
+                })
+                this.$nextTick(() => {
+                  this.$refs.tree.setCurrentKey(this.currId);
+                })
+              }
+            } else {
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
             }
-          } else {
-            // this.$message.error(res.message);
-            this.$errorTip(res.message)
+          })
+          const permissions = this.$store.getters.permissions
+          if(permissions.includes('sso:department:save')) {
+            this.visible = true
           }
         })
-        const permissions = this.$store.getters.permissions
-        if(permissions.includes('sso:department:save')) {
-          this.visible = true
-        }
       },
       getPersonList(config) {
         personService.queryPersonList(config).then(res => {
@@ -129,7 +134,10 @@ export default {
       refreshOrgTree() {
         this.getData().then(() => {
           if(this.toAdd || (typeof this.currId === 'string' && this.currId.startsWith('SEQ_'))) {
-            this.init()
+            this.init().then(() => {
+              this.unsave = false
+              this.hasNewOrg = false
+            })
           } else if(this.currId != null) {
             orgService.queryOrgInfo(this.currId).then(res => {
               if(res.status === 200) {
@@ -143,7 +151,8 @@ export default {
                 this.form.parentId = res.data.parentId
                 this.$nextTick(() => {
                   this.$refs.tree.setCurrentKey(this.currId);
-                  this.initialData = JSON.stringify(this.form)
+                  this.unsave = false
+                  this.hasNewOrg = false
                 })
               } else {
                 // this.$message.error(res.message);
@@ -164,8 +173,8 @@ export default {
         })
       },
       getOrgInfo(data) {
-        if(this.initialData !== JSON.stringify(this.form)) {
-          this.$confirm('有数据未保存，要返回吗?', '提示', {
+        if(this.unsave) {
+          this.$confirm('有数据未保存，要继续吗?', '提示', {
             confirmButtonText: '继续',
             cancelButtonText: '取消',
             type: 'warning'
@@ -184,7 +193,7 @@ export default {
                   this.form.id = res.data.id
                   this.form.parentId = res.data.parentId
                   this.$nextTick(() => {
-                    this.initialData = JSON.stringify(this.form)
+                    this.unsave = false
                   })
                 } else {
                   // this.$message.error(res.message);
@@ -194,6 +203,9 @@ export default {
             } else {
               this.toAdd = true
               this.form = JSON.parse(JSON.stringify(data))
+              this.$nextTick(() => {
+                this.unsave = false
+              })
             }
           }).catch(() => {
             this.$message({
@@ -219,7 +231,7 @@ export default {
                 this.form.id = res.data.id
                 this.form.parentId = res.data.parentId
                 this.$nextTick(() => {
-                  this.initialData = JSON.stringify(this.form)
+                  this.unsave = false
                 })
               } else {
                 // this.$message.error(res.message);
@@ -229,6 +241,9 @@ export default {
           } else {
             this.toAdd = true
             this.form = JSON.parse(JSON.stringify(data))
+            this.$nextTick(() => {
+              this.unsave = false
+            })
           }
         }
       },
@@ -251,8 +266,10 @@ export default {
         }
         data.children.push(this.form)
         this.currId = this.form.id
+        this.hasNewOrg = true
         this.$nextTick(() => {
           this.$refs.tree.setCurrentKey(this.form.id)
+          this.unsave = false
         })
       },
       delFlagIds(datas) {
@@ -283,6 +300,7 @@ export default {
         }
       },
       saveOrgTree() {
+        if(!this.unsave && !this.hasNewOrg) return;
         this.$refs.form.validate(async (valid) => {
           if (valid) {
             // 根节点校验平台信息
@@ -362,6 +380,9 @@ export default {
               this.$refs.tree.setCurrentKey(this.currId);
             })
           }
+          this.$nextTick(() => {
+            this.unsave = false
+          })
         } else {
           if(node.level == 1 && this.treeData.length === 1) {
             this.$message({
@@ -383,6 +404,9 @@ export default {
                 this.$refs.tree.setCurrentKey(this.currId);
               })
             }
+            this.$nextTick(() => {
+              this.unsave = false
+            })
           }).catch(() => {
             this.$message({
               type: 'info',

@@ -22,7 +22,7 @@
           ref="form"
           class="content-form"
         >
-          <hite-collapse>
+          <hite-collapse v-model="showCollapse">
             <hite-collapse-item title="基本设置" name="1">
               <main class="content">
                 <el-row>
@@ -155,6 +155,7 @@
                         controls-position="right"
                         :disabled="ifDetailMode"
                         v-model="form.cpu"
+                        :min="1"
                         :max="100"
                       ></el-input-number>
                     </hite-form-item>
@@ -182,7 +183,7 @@
               <main class="content">
                 <el-row
                   :style="`visibility: ${
-                    device + port > 0 ? 'visible' : 'hidden'
+                    device + port >= 0 ? 'visible' : 'hidden'
                   }`"
                 >
                   <el-col :span="12">
@@ -267,7 +268,7 @@
                                 active-text="启用"
                                 inactive-text="停用"
                                 @change="
-                                  (val) => changewitchSingle(val, scope.row)
+                                  (val) => changeSwitchSingle(val, scope.row)
                                 "
                               />
                             </template>
@@ -283,7 +284,7 @@
         </hite-form>
       </section>
 
-      <hite-dialog title="测试" :visible.sync="testLoading" width="60%">
+      <hite-dialog title="测试" :visible.sync="testLoading" width="60%" @close="testLoading = false">
         <div class="test-result" v-if="testResult">
           <div class="loading-container">
             <div class="loading-icon">
@@ -416,6 +417,7 @@
         title="添加自定义监测点"
         :visible.sync="customPointDialog"
         width="60%"
+        @close="customPointDialog = false"
       >
         <div class="custom-point-content">
           <resource-picker
@@ -482,7 +484,7 @@ export default {
         inDiscardEnable: true,
         outDiscard: "1000",
         outDiscardEnable: true,
-        cpu: "",
+        cpu: "80",
         cpuEnable: true,
         connectedEnable: true,
         stormNodeConfigList: [],
@@ -555,6 +557,7 @@ export default {
           },
         ],
       },
+      showCollapse: [],
     };
   },
 
@@ -585,7 +588,7 @@ export default {
         this.device * (cpuEnable + connectedEnable) +
         this.port *
           (inPktEnable + outPktEnable + inDiscardEnable + outDiscardEnable) +
-        1
+        0
       );
     },
     totalPoints() {
@@ -622,6 +625,10 @@ export default {
   },
 
   mounted() {
+    const id = this.$route.params.id;
+    if (id) {
+      this.showCollapse = [];
+    }
     this.getDetail().then(() => {
       this.$nextTick(() => {
         this.ifEditMode && this.$watchPropsChange(["form", "linksTable"]);
@@ -637,12 +644,13 @@ export default {
           if (nodeData) {
             const id = this.$route.params.id;
             if (id) {
+              this.showCollapse = ["1", "2"];
               stormService.getInfo(id).then((res) => {
                 if (res.status === 200) {
                   this.form = res.data;
                   this.reRenderLinkTalbe(
-                    nodeData,
-                    res.data.stormNodeConfigList
+                    nodeData
+                    // res.data.stormNodeConfigList
                   );
                   resolve();
                 } else {
@@ -662,20 +670,31 @@ export default {
     reRenderLinkTalbe(nodeData, serverConfigList) {
       this.recombineLinksTable(nodeData, serverConfigList);
 
-      const links = this.form.stormNodeConfigList.reduce((acc, curr) => {
-        acc[curr.resourceId] = curr;
-        return acc;
-      }, {});
+      const links = {};
+      this.form.stormNodeConfigList?.forEach((item) => {
+        if (links[item.resourceId]) {
+          if (item.fromEnable) {
+            links[item.resourceId].fromEnable = true;
+          }
+          if (item.toEnable) {
+            links[item.resourceId].toEnable = true;
+          }
+        } else {
+          links[item.resourceId] = {
+            fromEnable: item.fromEnable,
+            toEnable: item.toEnable,
+          };
+        }
+      });
 
       this.linksTable.map((item) => {
-        // console.log("🚀 ~ this.linksTable.map ~ item:", item);
-        const linkIds = Object.keys(links);
-        if (item.linkId) {
-          if (linkIds.includes(item.linkId.toString())) {
+        if (!item.portIndex) {
+          // 处理 link 链路两端的值
+          if (links[item.resourceId]) {
             if (item.type === "from") {
-              item.enable = links[item.linkId].fromEnable;
+              item.enable = links[item.resourceId].fromEnable;
             } else {
-              item.enable = links[item.linkId].toEnable;
+              item.enable = links[item.resourceId].toEnable;
             }
           }
         } else {
@@ -684,7 +703,7 @@ export default {
         return item;
       });
 
-      const isAllTrue = this.linksTable.every(item => item.enable);
+      const isAllTrue = this.linksTable.every((item) => item.enable);
       this.switchAll = isAllTrue;
     },
 
@@ -823,7 +842,7 @@ export default {
           port: fromPortName,
           vlan: fromPortVlan,
           type: "from",
-          index: fromPortIndex,
+          // index: fromPortIndex,
         };
         let tempToObj = {
           linkId,
@@ -833,7 +852,7 @@ export default {
           port: toPortName,
           vlan: toPortVlan,
           type: "to",
-          index: toPortIndex,
+          // index: toPortIndex,
         };
         if (fromResourceId) {
           tempFromObj.enable = false;
@@ -913,13 +932,12 @@ export default {
       this.recombineStormNodeConfigList(val);
     },
 
-    changewitchSingle(val, row) {
+    changeSwitchSingle(val, row) {
       const { resourceId, type, index } = row;
       let isExist = false;
       let nowItem = null;
       this.form.stormNodeConfigList.forEach((item) => {
-        isExist =
-          `${item.resourceId}-${item.portIndex}` === `${resourceId}-${index}`;
+        isExist = row.resourceId === item.resourceId;
         if (isExist) {
           nowItem = item;
         }
@@ -931,7 +949,7 @@ export default {
         nowItem = { resourceId };
         nowItem.fromEnable = type === "from" ? val : false;
         nowItem.toEnable = type === "to" ? val : false;
-        nowItem.portIndex = null || index;
+        nowItem.portIndex = index ? index : null;
         this.form.stormNodeConfigList.push(nowItem);
       }
     },

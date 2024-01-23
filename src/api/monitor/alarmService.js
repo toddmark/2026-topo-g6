@@ -22,10 +22,11 @@ const getAlarm = (id) => {
   })
 }
 
-const getAlarmCount = () => {
+const getAlarmCount = (params) => {
   return monitorRequest({
     url: '/api/v1/alarm/count',
     method: 'get',
+    params,
   })
 }
 

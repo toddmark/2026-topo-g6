@@ -114,7 +114,7 @@
                   if(params == null) {
                     return ''
                   }
-                  return params.name + '：' + params.value + '(' + params.percent + '%)'
+                  return params.marker + params.name + '：' + params.value + '(' + params.percent + '%)'
                 },
               },           
               series: [
@@ -133,7 +133,10 @@
                   label: {
                     show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
                     formatter(params) {
-                      return params.value != 0? params.value: ''
+                      if(params == null) {
+                        return ''
+                      }
+                      return params.name + '：' + params.value + '(' + params.percent + '%)'
                     },
                     show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
                   },

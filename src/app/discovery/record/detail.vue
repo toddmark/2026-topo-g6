@@ -37,7 +37,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="发现进度" class="el-form-item-progress">
-                      <hite-progress :stroke-width="22" :percentage="record.progress"
+                      <hite-progress :stroke-width="22" :percentage="record.progress" :showAnimation="false"
                         :format="format"></hite-progress>
                     </hite-form-item>
                   </hite-col>
@@ -102,7 +102,7 @@
           </hite-form>
         </hite-collapse>
       </div>
-      <hite-dialog :title="'规则参数'" :visible="record.param.visible" width="1000px" height="80%">
+      <hite-dialog :title="'规则参数'" :visible="record.param.visible" width="1000px" height="80%" @close="record.param.visible = false">
         <div style="padding:2px 12px 2px 12px;">
           <main class="content" style="padding:12px 1px 1px 1px;">
             <plan-info :params="record.param"></plan-info>

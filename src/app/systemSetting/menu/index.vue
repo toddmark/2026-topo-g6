@@ -8,7 +8,7 @@
               <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
             </div>
           </hite-input>
-          <div class="btn-wrapper" title="保存" v-if="!isReadonly && visible" @click="saveMenu">
+          <div class="btn-wrapper" :class="{disabled: (!unsave && !hasNewOrg) }" title="保存" v-if="!isReadonly && visible" @click="saveMenu">
             <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe67f;</i>
           </div>
           <div class="btn-wrapper" title="编辑" v-if="isReadonly && visible" @click="canEditor">
@@ -127,7 +127,7 @@
         </section>
       </div>
     </left-right-template>
-    <hite-dialog title="仪表盘" :visible.sync="dialogDashBoardVisible" width="80%" height="80%">
+    <hite-dialog title="仪表盘" :visible.sync="dialogDashBoardVisible" width="80%" height="80%" @close="dialogDashBoardVisible = false">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="dashBoardTable" v-model="dashboardTableConfig" :page="dashboardPage"
@@ -140,7 +140,7 @@
         <hite-button type="primary" @click="confirmDashBoard">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="预览" class="systemSetting-menu-preview-dialog" :visible.sync="dialogReviewVisible" width="80%" height="80%">
+    <hite-dialog title="预览" class="systemSetting-menu-preview-dialog" :visible.sync="dialogReviewVisible" width="80%" height="80%" @close="dialogReviewVisible = false">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <iframe :src="iframeSrc" style="height: 100%; width: 100%" />
@@ -151,7 +151,7 @@
       </div>
     </hite-dialog>
     <!-- 新增时提示必填项 -->
-    <hite-dialog title="提示" :visible.sync="dialogAddVisible" width="30%">
+    <hite-dialog title="提示" :visible.sync="dialogAddVisible" width="30%" @close="dialogDel">
       <hite-form :model="tempForm" :rules="addRules" label-position="right" label-width="120px" ref="addForm"
         class="dialog-form">
         <hite-form-item label="菜单标识" prop="name">
@@ -189,6 +189,13 @@
       border-radius: 4px 4px 4px 4px;
       margin-left: 8px;
       cursor: pointer;
+      &.disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        .iconfont {
+          opacity: 0.6;
+        }
+      }
     }
   }
 

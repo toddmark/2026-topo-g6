@@ -5,7 +5,12 @@
       <hite-row :span="24">
         <hite-col :span="24">
           <hite-form-item prop="word" key="word">
-            <hite-input ref="wordInput" class="word" v-model="form.word" maxlength="20" placeholder="关键词搜索" @input="search"></hite-input>
+            <hite-input ref="wordInput" class="word" v-model="form.word" :maxlength="20" placeholder="关键词搜索" @input="search">
+              <div class="search-wrapper" slot="suffix" @click="search">
+                <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);"
+                  :style="$$theme == 'dark' ? 'color: #FFFFFF' : 'color: #8C8C8C'">&#xe683;</i>
+              </div>
+            </hite-input>
           </hite-form-item>
         </hite-col>
       </hite-row>

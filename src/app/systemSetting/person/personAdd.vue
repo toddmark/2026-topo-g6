@@ -88,7 +88,7 @@
       </section>
     </section>
 
-    <hite-dialog title="账户" :visible.sync="dialogAccountVisible" width="90%" height="80%">
+    <hite-dialog title="账户" :visible.sync="dialogAccountVisible" width="90%" height="80%" @close="dialogAccountVisible = false">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table
@@ -138,7 +138,7 @@
         <hite-button type="primary" @click="confirmAccount">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="部门" :visible.sync="dialogDepartmentVisible" width="40%" height="80%">
+    <hite-dialog title="部门" :visible.sync="dialogDepartmentVisible" width="40%" height="80%" @close="dialogDepartmentVisible = false">
       <div class="dialog-wrapper dialog-form">
         <org-tree 
           :nodeClick="getOrgS"

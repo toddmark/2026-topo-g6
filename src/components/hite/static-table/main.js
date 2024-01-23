@@ -56,7 +56,7 @@ export default {
       default() {
         return false;
       }
-    }
+    },
   },
   data() {
     return {
@@ -409,6 +409,15 @@ export default {
         return this.config.limit;
       }
     },
+    selectable() {
+      const ifFunction = typeof this.config.selectable === "function";
+
+      if (ifFunction) {
+        return this.config.selectable;
+      } else {
+        return () => !this.disabled;
+      }
+    },
   },
   mounted() {
     if(this.config.dragRow) {
@@ -419,7 +428,16 @@ export default {
     value: {
       handler(v) {
         if (this.config.selectMode == "multi") {
-          this.selection = [];
+          const ifFunction = typeof this.config.isSelect === "function";
+
+          if (ifFunction) {
+            v.forEach((row) => {
+              const ifSelected = Boolean(this.config.isSelect(row));
+              this.$nextTick(() => this.$refs.table?.toggleRowSelection(row, ifSelected));
+            });
+          } else {
+            this.selection = [];
+          }
         } else if (this.config.selectMode == "single") {
           this.selection = null;
           if (this.config.selection != null) {

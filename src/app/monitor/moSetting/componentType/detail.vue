@@ -76,6 +76,7 @@
       :close-on-click-modal="false"
       :close-on-press-escape="false"
       destroy-on-close
+      @close="propDetailVisible = false"
     >
       <hite-form
         :model="propDetailData"

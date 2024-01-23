@@ -1,7 +1,7 @@
 <template>
   <div class="lineChart-container">
-    <div style="display: contents;" v-show="(lineTable == 'line' && form && form.length > 0) || (lineTable == 'table' && tableList && tableList.length > 0) ">
-      <div ref="chart" style="width: 100%; height: 100%;" v-show="lineTable == 'line'" key="line"></div>
+    <template  v-if="(lineTable == 'line' && form && form.length > 0) || (lineTable == 'table' && tableList && tableList.length > 0) ">
+      <div ref="chart" class="line-chart" v-show="lineTable == 'line'" key="line"></div>
       <div class="wd-table-wrapper" key="table" v-show="lineTable == 'table'">
         <div class="table-header">
           <div class="front-sec">
@@ -45,6 +45,7 @@
             @size-change="multiHandleSizeChange"
             @current-change="multiHandleCurrentChange"
             :current-page.sync="tableConfig.pageNum"
+            small
             :page-sizes="pageSizes"
             :page-size="tableConfig.pageSize"
             layout="total, sizes, prev, pager, next"
@@ -54,7 +55,7 @@
           </el-pagination>
         </div>
       </div>
-    </div>
+    </template>
     <no-data v-if="!((lineTable == 'line' && form && form.length > 0) || (lineTable == 'table' && tableList && tableList.length > 0))"></no-data>
     <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency" @beep="beeperRepait"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
@@ -1131,19 +1132,26 @@
 <style lang="scss" scoped>
   .lineChart-container {
     width: 100%;
-    min-width: 410px;
+    // min-width: 410px;
     height: 100%;
+    overflow: auto;
     padding-left: 8px;
     padding-right: 8px;
     padding-top: 3px;
     padding-bottom: 3px;
     margin: 0 auto;
     background: var(--dashboard-chart-bg);
+    .line-chart {
+      width: 100%;
+      min-width: 410px;
+      height: 100%;
+    }
     .wd-table-wrapper {
       display: flex;
       flex-direction: column;
       position: relative;
       height: 100%;
+      min-width: 480px;
       .table-header {
         display: flex;
         align-items: center;

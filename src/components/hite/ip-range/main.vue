@@ -18,7 +18,7 @@
               <svg-icon :icon-class="icon" style="width: 16px; height: 16px" :class-name="icon" />
             </div>
 
-            <el-dropdown-menu slot="dropdown" :split-button="true" class="ip-range-dropdown-menu">
+            <el-dropdown-menu slot="dropdown" ref="dropdownMenu" :split-button="true" class="ip-range-dropdown-menu">
               <div class="dropdown-menu-main">
                 <div class="dropdown-menu-main-header">
                   <el-tabs v-if="ifHasBeenShown" v-model="add.mode" class="dropdown-menu-main-header-tabs" @tab-click="handleModeTabClick">
@@ -47,7 +47,7 @@
         <svg-icon :icon-class="icon" style="width: 16px; height: 16px" :class-name="icon" />
       </div>
 
-      <el-dropdown-menu slot="dropdown" :split-button="true" class="ip-range-dropdown-menu">
+      <el-dropdown-menu slot="dropdown" ref="dropdownMenu" :split-button="true" class="ip-range-dropdown-menu">
         <div class="dropdown-menu-main">
           <div class="dropdown-menu-main-header">
             <el-tabs v-if="ifHasBeenShown" v-model="add.mode" class="dropdown-menu-main-header-tabs" @tab-click="handleModeTabClick">
@@ -303,15 +303,11 @@ export default {
       this.confirmAdd();
     },
     handleModeTabClick() {
-      // 重复点击同一个tab，不会触发重新渲染
-      if (this.add.lastSelectedMode === this.add.mode) return;
-
       this.add.lastSelectedMode = this.add.mode;
-      // // 目的是利用再显示重新渲染dropdown的位置
-      this.$refs.drop.hide();
-      setTimeout(() => {
-        this.$refs.drop.show();
-      }, 200);
+      // 重新渲染dropdown-menu的位置
+      this.$nextTick(() => {
+        this.$refs.dropdownMenu.updatePopper();
+      });
     },
     handleEnterKeyDown(e) {
       const key = e.keyCode
@@ -360,10 +356,9 @@ export default {
       display: inline-block;
       font-size: 14px;
       font-weight: 400;
-      color: #18afff;
+      color: var(--basic-font-color);
       height: 100%;
       vertical-align: middle;
-      cursor: pointer;
       white-space: pre;
       overflow: hidden;
       text-overflow: ellipsis;

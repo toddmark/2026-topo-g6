@@ -1,6 +1,6 @@
 <template>
   <div>
-    <hite-dialog :visible.sync="config.visible" key="snmp-dialog" :title="config.tool.label" width="1000px" top="20vh">
+    <hite-dialog :visible.sync="config.visible" key="snmp-dialog" :title="config.tool.label" width="1000px" top="20vh" @close="closeTool">
       <div class="protocols-tools-content">
         <hite-form ref="form" :model="config.params" label-width="120px" :disabled="started" :rules="rules">
           <hite-row :span="24" :gutter="20" style="margin-right: 25px">
@@ -30,7 +30,7 @@
             <template v-if="config.params.parameters.snmpVersion === '3'">
               <hite-col :span="12">
                 <hite-form-item label="用户名" prop="parameters.username" key="parameters.username">
-                  <hite-input v-model="config.params.parameters.username" placeholder="请输入" maxlength="50"></hite-input>
+                  <hite-input v-model="config.params.parameters.username" placeholder="请输入" :maxlength="50"></hite-input>
                 </hite-form-item>
               </hite-col>
               <hite-col :span="12">
@@ -60,7 +60,7 @@
               </hite-col>
               <hite-col :span="12">
                 <hite-form-item label="认证密码" prop="parameters.authPass" key="parameters.authPass">
-                  <hite-input v-model="config.params.parameters.authPass" placeholder="请输入" maxlength="255"></hite-input>
+                  <hite-input v-model="config.params.parameters.authPass" placeholder="请输入" :maxlength="255"></hite-input>
                 </hite-form-item>
               </hite-col>
               <template v-if="config.params.parameters.security == 3">
@@ -88,7 +88,7 @@
                 <hite-col :span="12">
                   <hite-form-item label="加密密码" prop="parameters.privPass" key="parameters.privPass">
                     <hite-input v-model="config.params.parameters.privPass" placeholder="请输入"
-                      maxlength="255"></hite-input>
+                      :maxlength="255"></hite-input>
                   </hite-form-item>
                 </hite-col>
               </template>
@@ -111,7 +111,7 @@
               <hite-col :span="12">
                 <hite-form-item label="读共同体名" prop="communityRead" key="communityRead">
                   <hite-input v-model="config.params.parameters.communityRead" placeholder="请输入"
-                    maxlength="50"></hite-input>
+                    :maxlength="50"></hite-input>
                 </hite-form-item>
               </hite-col>
             </template>
@@ -136,7 +136,7 @@
         <el-button type="primary" :loading="started" @click="executeTool">执行</el-button>
       </span>
     </hite-dialog>
-    <hite-dialog title="访问凭据" :visible.sync="dialogVisitKeyVisible" key="visitKey-dialog" width="90%" height="80%">
+    <hite-dialog title="访问凭据" :visible.sync="dialogVisitKeyVisible" key="visitKey-dialog" width="90%" height="80%" @close="dialogVisitKeyVisible = false">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="visitKeyTable" v-model="visitKeyTableConfig" :page="visitKeyPage"

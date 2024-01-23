@@ -27,11 +27,24 @@ export default {
         label: "",
         showLabel: '1',
         frequency: -1,
-        resourceClass: '',
+        resourceClass: null,
         resourceId: null,
+        alarmLevel: [],
+        alarmType: [],
+        recentRecoverInterval: null,
+        showRecentRecoverInterval: false
       },
       rules: {
         label: [
+          { required: true, message: '不能为空', trigger: 'blur' }
+        ],
+        alarmLevel: [
+          { required: true, message: '不能为空', trigger: 'change' }
+        ],
+        alarmType: [
+          { required: true, message: '不能为空', trigger: 'change' }
+        ],
+        recentRecoverInterval: [
           { required: true, message: '不能为空', trigger: 'blur' }
         ],
       },
@@ -57,9 +70,38 @@ export default {
         this.form.frequency = this.localData.frequency
         this.form.resourceClass = this.localData.config.resourceClass
         this.form.resourceId = this.localData.config.resourceId
+        this.form.alarmLevel = this.localData.config.alarmLevel? this.localData.config.alarmLevel: []
+        this.form.alarmType = this.localData.config.alarmType? this.localData.config.alarmType: []
+        this.form.recentRecoverInterval = this.localData.config.recentRecoverInterval
+        this.form.showRecentRecoverInterval = this.localData.config.showRecentRecoverInterval
       } else {
         this.form.id = this.localData.config.id
         this.form.label = this.localData.label
+      }
+    },
+    focusValid(e) {
+      e.target.value = e.target.value.replace(/^0+/, '')
+      if(e.target.value != null && e.target.value != '') {
+        e.target.value = e.target.value.replace(/[^\d]/g,'')
+      }
+    },
+    blurValid(e) {
+      if(parseInt(e.target.value) <= 0 ) {
+        e.target.value = 1
+      } else if(parseInt(e.target.value) > 999) {
+        e.target.value = 999
+      }
+    },
+    resourceIdChange(res, val) {
+      if(res && res.length == 1 && res[0] === -1) {
+        this.form.resourceClass = null
+      }
+    },
+    showRecentRecoverIntervalChange(val) {
+      if(!val) {
+        this.form.recentRecoverInterval = null
+      } else if(this.form.recentRecoverInterval == null || this.form.recentRecoverInterval == '') {
+        this.form.recentRecoverInterval = 2
       }
     },
     getForm(callback) {

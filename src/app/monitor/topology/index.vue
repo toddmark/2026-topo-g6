@@ -1,17 +1,23 @@
 <template>
-  <div class="topology-edit-container">
-    <LeftMenuTree ref="leftTree" @changeCurrentTopo="changeCurrentTopo" />
-    <MainTopo
-      ref="mainTopo"
-      :getLeftTree="getLeftTree"
-      :changeLoading="changeLoading"
-    />
+  <div class="topology-edit-container container">
+    <left-right-template :leftWidth="280" height="100%">
+      <div class="leftsideBody" slot="leftside">
+        <LeftMenuTree ref="leftTree" @changeCurrentTopo="changeCurrentTopo" />
+      </div>
+      <div slot="rightside">
+        <MainTopo
+          ref="mainTopo"
+          :getLeftTree="getLeftTree"
+          :changeLoading="changeLoading"
+        />
+      </div>
+    </left-right-template>
     <div class="loading" v-show="loading">
       <div class="loading-container">
         <div class="loading-icon">
           <hite-lottie :options="lottieOptions" />
         </div>
-        <div class="loading-text">拓扑图渲染中...</div>
+        <div class="loading-text">{{ loadingText }}</div>
       </div>
     </div>
   </div>
@@ -35,12 +41,12 @@ export default {
         jsonData,
       },
       loading: false,
+      loadingText: "拓扑图渲染中...",
       time: new Date(),
     };
   },
 
-  mounted() {
-  },
+  mounted() {},
 
   methods: {
     changeCurrentTopo(id) {
@@ -54,8 +60,14 @@ export default {
     getLeftTree() {
       return this.$refs.leftTree;
     },
-    changeLoading(boolean) {
+    changeLoading(boolean, text) {
       const interval = new Date() - this.time;
+
+      if (text) {
+        this.loadingText = text;
+      } else {
+        this.loadingText = "拓扑图渲染中...";
+      }
       if (interval < 300) {
         // 免得接口太快什么都看不清像是bug
         setTimeout(() => {
@@ -71,9 +83,13 @@ export default {
 
 <style lang="scss" scoped>
 .topology-edit-container {
+  width: 100%;
   display: flex;
   // height: 817px;
   overflow: hidden;
+  .left-right-template-container {
+    width: 100%;
+  }
 
   .loading {
     position: absolute;
@@ -101,6 +117,9 @@ export default {
     &-text {
       text-align: center;
     }
+  }
+  .leftsideBody {
+    padding-top: 0;
   }
 }
 </style>

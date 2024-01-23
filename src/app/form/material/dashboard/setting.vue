@@ -23,7 +23,7 @@
         </div>
       </hite-input>
     </el-form-item>
-    <hite-dialog title="仪表盘" :visible.sync="dialogDashBoardVisible" width="80%" height="80%">
+    <hite-dialog title="仪表盘" :visible.sync="dialogDashBoardVisible" width="80%" height="80%" @close="dialogDashBoardVisible = false">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="dashBoardTable" v-model="dashboardTableConfig" :page="dashboardPage" @load="getDashboardList">

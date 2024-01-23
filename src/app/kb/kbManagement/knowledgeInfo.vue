@@ -17,7 +17,7 @@
                   <el-col :span="12">
                     <el-row>
                       <hite-form-item label="知识名称" prop="label">
-                        <hite-input v-model="form.label" maxlength="50" placeholder="请输入"></hite-input>
+                        <hite-input v-model="form.label" :maxlength="50" placeholder="请输入"></hite-input>
                       </hite-form-item>
                     </el-row>
                   </el-col>
@@ -52,7 +52,7 @@
                 <el-row>
                   <el-col :span="24">
                     <hite-form-item label="描述" prop="description">
-                      <hite-input type="textarea" :rows="2" v-model="form.description" maxlength="500"
+                      <hite-input type="textarea" :rows="2" v-model="form.description" :maxlength="500"
                         placeholder="请输入"></hite-input>
                     </hite-form-item>
                   </el-col>

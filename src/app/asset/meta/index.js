@@ -6,6 +6,7 @@ import metaSelect from '@/app/components/meta/select';
 import formSelect from '@/app/components/form/select';
 import enumSelect from '@/app/components/enum/select';
 import resourceMeta from '@/app/components/meta/resource/index.vue'
+import { nameValidator } from "./utils/validate";
 
 export default {
   name: 'moType',
@@ -65,7 +66,6 @@ export default {
       },
       dialogAddVisible: false,
       addPropertiesVisible: false,
-      isNameRepeated: false,
       toAdd: false,
       rules: {
         name: [
@@ -75,6 +75,22 @@ export default {
       tempAddRules: {
         name: [
           { required: true, message: '不能为空', trigger: 'blur' },
+          {
+            pattern: /^[a-zA-Z0-9_]+$/,
+            message: "类型标识必须为英文、下划线或数字",
+          },
+          {
+            pattern: /^(?![0-9])/,
+            message: "类型标识不能以数字开头",
+          },
+          {
+            pattern: /^(?!\_)/,
+            message: "类型标识不能以下划线开头",
+          },
+          {
+            validator: (rule, value, callback) => nameValidator({rule, value, callback, vm: this}),
+            trigger: 'blur'
+          },
         ],
       },
       propRules: {
@@ -137,7 +153,6 @@ export default {
       isPropEdit: false,
       propDetailVisible: false,
       propDetailData: {},
-      originalData: '',
       dialogComponentTypeVisible: false,
       componentTypeTableConfig: {
         selectMode: "single",
@@ -172,7 +187,11 @@ export default {
     },
   },
   created() {
-    this.getData()
+    this.getData().then(() => {
+      this.$nextTick(() => {
+        this.$watchPropsChange(['asset', 'syncForm'] )
+      })
+    })
   },
   computed: {
     assetList() {
@@ -260,17 +279,19 @@ export default {
       })
     },
     getData(hasForm) {
-      this.getTreeData().then(() => {
-        if(hasForm) {
-          this.getAsset(this.asset.name)
-        } else if(this.treeData && this.treeData.length > 0) {
-          this.getAsset(this.treeData[0].name)
-        }
-        this.toAdd = false
+      return new Promise((resolve, reject) => {
+        this.getTreeData().then(() => {
+          if(hasForm) {
+            this.getAsset(this.asset.name).then(resolve, reject)
+          } else if(this.treeData && this.treeData.length > 0) {
+            this.getAsset(this.treeData[0].name).then(resolve, reject)
+          }
+          this.toAdd = false
+        })
       })
     },
     metaChange(data) {
-      if(data.name !== this.asset.name && this.originalData !== JSON.stringify(this.asset)) {
+      if(this.unsave) {
         this.$confirm('有数据未保存，要继续吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
@@ -292,57 +313,63 @@ export default {
     },
     getNodeInfo(name) {
       this.toAdd = false
-      this.getAsset(name)
-      this.tabName = 'overview'
+      this.getAsset(name).then(() => {
+        this.tabName = 'overview'
+        this.$nextTick(() => {
+          this.unsave = false
+        })
+      })
     },
     getAsset(name) {
-      assetService.getClass(name).then(res => {
-        if (res.status == 200) {
-          this.asset = res.data
-          const propertiesArray = Object.values(this.asset.properties)
-          this.propertiesValues = {}
-          this.systemPropertiesValues = []
-          this.ownPropertiesValues = []
-          propertiesArray.forEach(item => {
-            if(item.source === 'Asset') {
-              this.systemPropertiesValues.push(item)
-            } else if(item.source === this.asset.name) {
-              this.ownPropertiesValues.push(item)
-            } else {
-              if(!this.propertiesValues[item.source]) {
-                this.propertiesValues[item.source] = []
+      return new Promise((resolve, reject) => {
+        const p1 = assetService.getClass(name).then(res => {
+          if (res.status == 200) {
+            this.asset = res.data
+            const propertiesArray = Object.values(this.asset.properties)
+            this.propertiesValues = {}
+            this.systemPropertiesValues = []
+            this.ownPropertiesValues = []
+            propertiesArray.forEach(item => {
+              if(item.source === 'Asset') {
+                this.systemPropertiesValues.push(item)
+              } else if(item.source === this.asset.name) {
+                this.ownPropertiesValues.push(item)
+              } else {
+                if(!this.propertiesValues[item.source]) {
+                  this.propertiesValues[item.source] = []
+                }
+                this.propertiesValues[item.source].push(item)
               }
-              this.propertiesValues[item.source].push(item)
-            }
-          })
-          this.$nextTick(() => {
-            this.originalData = JSON.stringify(this.asset)
-            this.$refs.tree.setCurrentKey(this.asset.name);
-          })
-        } else {
-          this.$error("读取失败", res);
-        }
-      })
-      assetService.querySyncList(name).then(res => {
-        if (res.status == 200) {
-          this.syncForm.syncList = res.data
-          this.syncForm.syncList && this.syncForm.syncList.length > 0 && this.syncForm.syncList.forEach((item, index) => {
-            this.$set(item, 'properties', [])
-            if(item.resourceClass != null && item.resourceClass != '') {
-              let res = this.__getMetaClass(item.resourceClass);
-              if (JSON.stringify(res.properties) == "{}") {
-                this.$error(val + "里没有field值")
-              }
-              else {
-                for (var key in res.properties) {
-                  item.properties.push({ label: res.properties[key].label, value: res.properties[key].name, type: res.properties[key].dataType });
+            })
+            this.$nextTick(() => {
+              this.$refs.tree.setCurrentKey(this.asset.name);
+            })
+          } else {
+            this.$error("读取失败", res);
+          }
+        })
+        const p2 = assetService.querySyncList(name).then(res => {
+          if (res.status == 200) {
+            this.syncForm.syncList = res.data
+            this.syncForm.syncList && this.syncForm.syncList.length > 0 && this.syncForm.syncList.forEach((item, index) => {
+              this.$set(item, 'properties', [])
+              if(item.resourceClass != null && item.resourceClass != '') {
+                let res = this.__getMetaClass(item.resourceClass);
+                if (JSON.stringify(res.properties) == "{}") {
+                  this.$error(val + "里没有field值")
+                }
+                else {
+                  for (var key in res.properties) {
+                    item.properties.push({ label: res.properties[key].label, value: res.properties[key].name, type: res.properties[key].dataType });
+                  }
                 }
               }
-            }
-          })
-        } else {
-          this.$error("读取失败", res.message);
-        }
+            })
+          } else {
+            this.$error("读取失败", res.message);
+          }
+        })
+        Promise.allSettled([p1, p2]).then(resolve, reject)
       })
     },
     refreshSyncRules() {
@@ -366,7 +393,7 @@ export default {
         e.cancelBubble = true
       }
       let parent = data == null? "Asset":data.name;
-      if(this.originalData !== JSON.stringify(this.asset)) {
+      if(this.unsave) {
         this.$confirm('有数据未保存，要继续吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
@@ -427,17 +454,6 @@ export default {
         })        
       })
     },
-    nameIsRepeated(node = []) {
-      for (let item of node) {
-        if (this.asset.name == item.name) {
-          this.isNameRepeated = true
-          return
-        }
-        if (item.children !=null && item.children.length > 0) {
-          this.nameIsRepeated(item.children)
-        }
-      }
-    },
     editProp(row) {
       this.isPropEdit = true
       this.propForm = row
@@ -456,67 +472,37 @@ export default {
     dialogAdd() {
       this.$refs.form1.validate((valid) => {
         if (valid) {
-          this.isNameRepeated = false
-          var numReg = /^[a-zA-Z0-9_]+$/
-          var numRe = new RegExp(numReg)
-          if (this.tempForm.name != '' && !numRe.test(this.tempForm.name)) {
-            this.$message({
-              message: '类型标识必须为英文、下划线或数字',
-              type: 'warning',
-            });
-            return false
+          if (this.tempForm.label == '') {
+            this.tempForm.label = this.tempForm.name
           }
-          if (this.tempForm.name != '' && /^\d/.test(this.tempForm.name)) {
-            this.$message({
-              message: '类型标识不能以数字开头',
-              type: 'warning',
-            })
-            return false
-          }
-          if (this.tempForm.name != '' && /^\_/.test(this.tempForm.name)) {
-            this.$message({
-              message: '类型标识不能以下划线开头',
-              type: 'warning',
-            })
-            return false
-          }
-          if (this.nameIsRepeated(this.treeData)) {
-            this.$message({
-              message: '类型标识不能重复',
-              type: 'warning',
-            });
-          } else {
-            if (this.tempForm.label == '') {
-              this.tempForm.label = this.tempForm.name
-            }
-            // 调一下新增接口
-            assetService.createClass(this.tempForm.parent, this.tempForm).then(res => {
-              if (res.status === 200) {
-                this.$message({
-                  message: '成功',
-                  type: 'success'
-                })
-                this.asset.name = this.tempForm.name
-                this.asset.label = this.tempForm.label
-                this.asset.parent = this.tempForm.parent
-                this.asset.template = this.tempForm.template
-                this.asset.icon = this.tempForm.icon
-                this.asset.description = this.tempForm.description
-                this.asset.flag = this.tempForm.flag
-                this.asset.children = this.tempForm.children
+          // 调一下新增接口
+          assetService.createClass(this.tempForm.parent, this.tempForm).then(res => {
+            if (res.status === 200) {
+              this.$message({
+                message: '成功',
+                type: 'success'
+              })
+              this.asset.name = this.tempForm.name
+              this.asset.label = this.tempForm.label
+              this.asset.parent = this.tempForm.parent
+              this.asset.template = this.tempForm.template
+              this.asset.icon = this.tempForm.icon
+              this.asset.description = this.tempForm.description
+              this.asset.flag = this.tempForm.flag
+              this.asset.children = this.tempForm.children
+              this.dialogAddVisible = false
+              this.tabName = 'overview'
+              this.propertiesValues = {}
+              this.systemPropertiesValues = []
+              this.ownPropertiesValues = []
+              this.toAdd = false
+              this.$nextTick(() => { 
+                this.$refs.tree.setCurrentKey(this.tempForm.name)
                 this.refreshAssetTree(true)
-    
-                this.dialogAddVisible = false
-                this.tabName = 'overview'
-                this.propertiesValues = {}
-                this.systemPropertiesValues = []
-                this.ownPropertiesValues = []
-                this.toAdd = false
-                  this.$nextTick(() => { this.$refs.tree.setCurrentKey(this.tempForm.name) })
-              } else
-                this.$error("新增失败", res)
-            })
-          }
+              })
+            } else
+              this.$error("新增失败", res)
+          })
         } else {
           return false;
         } 
@@ -585,7 +571,7 @@ export default {
           if(this.propForm.label === '') {
             this.propForm.label = this.propForm.name
           }
-          this.asset.properties[this.propForm.name] = this.propForm
+          this.$set(this.asset.properties, this.propForm.name, this.propForm)
           this.addPropertiesVisible = false
         } else {
           return false
@@ -593,18 +579,21 @@ export default {
       })
     },
     renderContent(h, { node, data, store }) {
+      const ifSwitchOrServer = ["Switch", "Host"].includes(data.name);
       return (
         <span class="custom-tree-node">
           <span>{node.label}</span>
           <span class="node-btns">
             {(!this.toAdd) && <svg-icon icon-class="add" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newMoTypeNode(e, data, node)} />}
-            {(!this.toAdd) && <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.delMoTypeNode(e, data, node)} />}
+            {(!this.toAdd) && !ifSwitchOrServer && <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.delMoTypeNode(e, data, node)} />}
           </span>
         </span>
       );
     },
     refreshAssetTree(hasForm) {
-      this.getData(hasForm)
+      this.getData(hasForm).then(() => {
+        this.unsave = false
+      })
     },
     saveMoType() {
       this.$refs.asset.validate(async (valid) => {

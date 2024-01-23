@@ -20,7 +20,7 @@
         </hite-main-table>
       </div>
     </div>
-    <hite-dialog :title="'规则参数'" :visible="plan.visible" width="1000px" height="80%">
+    <hite-dialog :title="'规则参数'" :visible="plan.visible" width="1000px" height="80%" @close="closePlan">
       <div style="padding:2px 12px 2px 12px;" v-if="plan.visible">
         <main class="content" style="padding:12px 1px 1px 1px;">
           <plan-info :params="plan.data"></plan-info>

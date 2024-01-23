@@ -24,6 +24,7 @@ export default {
       page: null,
       elements: [],
       dataList: {},
+      subDatasets: [],
       dataUrl: '',
       reportType: [],
       testTableConfig: {
@@ -89,12 +90,13 @@ export default {
         }
       })
       this.layout = []
-      return reportItemsService.previewRecord(this.id).then(res => {
+      reportItemsService.previewRecord(this.id).then(res => {
         if(res.status == 200){
           let retJson = JSON.parse(res.data)
           this.elements = retJson.elements
           this.dataList = retJson.dataList
           this.page = retJson.page
+          this.subDatasets = retJson.subDatasets
           const pReg = /\$P{([a-zA-Z_0-9\.]+)}/
           const fReg = /\$F{([a-zA-Z_0-9\.]+)}/
           this.elements.forEach((item, index) => {
@@ -158,18 +160,23 @@ export default {
                       if(params == null) {
                         return ''
                       }
-                      return params.name + ':' + params.data.label.labelName  + '(' +params.percent + '%)'
+                      return params.marker + params.name + ':' + params.data.label.labelName  + '(' +params.percent + '%)'
                     }
                   },
                   title: {
                     text: title,
                     show: !!title,
+                    left: 'center',
+                    textStyle: {
+                      color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                      fontSize: 14,
+                    },
                   },
                   series: series
                 }
               } else if(item.type == 'barChart') {
                 const series = []
-                const xAxis = []
+                let xAxis = []
                 const seriesExpression = this.extractExpress(fReg, item.seriesExpression)
                 const categoryExpression = this.extractExpress(fReg, item.categoryExpression)
                 const valueExpression = this.extractExpress(fReg, item.valueExpression)
@@ -225,18 +232,35 @@ export default {
                     data: obj[key]
                   })
                 }
-                
+                let xAxisType = 'category'
+                if(this.subDatasets != null && this.subDatasets.length > 0) {
+                  const subDataset = this.subDatasets.find(sd => sd.name == item.subDataset)
+                  if(subDataset && subDataset.fields && subDataset.fields.length > 0) {
+                    const field = subDataset.fields.find(f => f.name == categoryExpression.finalStr)
+                    if(field) {
+                      xAxisType = field.type == 'java.util.Date'? 'time': 'category'
+                    }
+                  }
+                }
                 item.dataSource = {
-                  xAxis,
+                  xAxis: {
+                    type: xAxisType,
+                    data: xAxis
+                  },
                   title: {
                     text: title,
-                    show: !!title
+                    show: !!title,
+                    left: 'center',
+                    textStyle: {
+                      color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                      fontSize: 14,
+                    },
                   },
                   series: series
                 }
               } else if(item.type == 'lineChart') {
                 const series = []
-                const xAxis = []
+                let xAxis = []
                 const seriesExpression = this.extractExpress(fReg, item.seriesExpression)
                 const categoryExpression = this.extractExpress(fReg, item.categoryExpression)
                 const valueExpression = this.extractExpress(fReg, item.valueExpression)
@@ -291,11 +315,30 @@ export default {
                     data: obj[key]
                   })
                 }
+                let xAxisType = 'category'
+                if(this.subDatasets != null && this.subDatasets.length > 0) {
+                  const subDataset = this.subDatasets.find(sd => sd.name == item.subDataset)
+                  if(subDataset && subDataset.fields && subDataset.fields.length > 0) {
+                    const field = subDataset.fields.find(f => f.name == categoryExpression.finalStr)
+                    if(field) {
+                      xAxisType = field.type == 'java.util.Date'? 'time': 'category'
+                    }
+                  }
+                }
                 item.dataSource = {
-                  xAxis,
+                  xAxis: {
+                    type: xAxisType,
+                    data: xAxis
+                  },
                   title: {
                     text: title,
-                    show: !!title
+                    show: !!title,
+                    left: 'center',
+                    top: 0,
+                    textStyle: {
+                      color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                      fontSize: 14,
+                    },
                   },
                   series: series
                 }
@@ -367,7 +410,7 @@ export default {
       if(this.type == 'HTML') {
         domtoimage.toPng(document.getElementById('echarts-container'), {bgcolor: '#fff'}).then(dataUrl => {
           this.dataUrl = dataUrl
-          this.downloadFile('报表记录.png')
+          this.downloadFile('报表记录.html')
         }).catch(error => {
           console.error('生成失败', error);
         })
@@ -376,8 +419,16 @@ export default {
       }
     },
     downloadFile(fileName, content) {
-      var aLink = document.createElement('a');
-      aLink.href = this.dataUrl
+      const html = `<!DOCTYPE html>
+        <html lang="en">
+          <img  src="${this.dataUrl}">
+        </html>
+      `
+      let aLink = document.createElement('a');
+      let url = window.URL.createObjectURL(
+        new Blob([html])
+      );
+      aLink.href = url
       aLink.download = fileName
       aLink.click()
       aLink.remove();

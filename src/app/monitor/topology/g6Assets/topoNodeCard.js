@@ -85,7 +85,7 @@ const TopoNode = (options) => {
           draggable: true,
         });
 
-        if (id !== 'floatImgNode' && alarmCount > 0) {
+        if (id !== 'floatImgNode' && alarmCount > 0 && !config.hasDeleted) {
 
           group.addShape('marker', {
             attrs: {
@@ -232,7 +232,7 @@ const TopoNode = (options) => {
                 },
                 draggable: true,
                 zIndex: 999,
-                name: 'card-node-text-shape',
+                name: `card-node-text-shape-${i}`,
               });
 
             }

@@ -68,6 +68,16 @@ export default {
       multipleSelectionAll: [],
       tableConfigAll: {
         selectMode: "multi",
+        isSelect: (row) => {
+          const ifSelected = this.selectedAccountMap[row.id];
+          return ifSelected;
+        },
+        selectable: (row) => {
+          const ifSelected = this.selectedAccountMap[row.id];
+          const selectable = !ifSelected;
+          
+          return selectable;
+        },
         refresh: {
           topics: "account_change"
         },
@@ -96,6 +106,17 @@ export default {
       menuRowPermission: null,
       rowPermissionType: 'menu',
     }
+  },
+  computed: {
+    selectedAccountMap() {
+      return this.tableAccountSelected.reduce((selectedAccountMap, selectedAccount) => {
+        const { id } = selectedAccount;
+
+        selectedAccountMap[id] = true;
+
+        return selectedAccountMap;
+      }, {});
+    },
   },
   watch: {
     "form.label": {
@@ -179,7 +200,7 @@ export default {
                 item.classList.add('active')
               }
             })
-            Promise.allSettled([p1, p2]).then(() => resolve())
+            Promise.allSettled([p1, p2]).then(resolve, reject)
           } else {
             reject()
             // this.$message.error(res.message);
@@ -452,7 +473,7 @@ export default {
         })
         const p2 = this.loadPageSelected()
         const p3 = this.getPermissionByRoleId()
-        Promise.allSettled([p1, p2, p3]).then(() => resolve())
+        Promise.allSettled([p1, p2, p3]).then(resolve, reject)
       })
     },
 

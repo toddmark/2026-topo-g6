@@ -41,18 +41,18 @@ function sendAction(operation, topics) {
 function connectWS() {
   cache.status = 0;
   return new Promise((resolve, reject) => {
-    if (!url) {
-      url = server.getServer().ops + "/ws/notify";
-    }
     let sessionId = store.getters.token;
+    if (!url) {
+      url = server.getServer().ops + "/ws/notify" + '?Token=' + sessionId;
+    }
     cache.sessionId = sessionId;
     sock = new SockJS(url, [], {
     });
     stomp = Stomp.over(sock);
-    let headers = {
-      "Token":sessionId
-    };
-    stomp.connect(headers);
+    // let headers = {
+    //   "Token":sessionId
+    // };
+    stomp.connect();
     sock.onopen = function () {
       console.log('已连接');
       // saveCache();

@@ -2,7 +2,7 @@ import { mapActions } from 'vuex'
 import metricsService from '@/api/monitor/metricsService.js';
 import alarmService from '@/api/monitor/alarmService.js'
 import resourcePicker from "@/app/components/resource/picker/index.vue";
-import AlarmChart from "@/app/monitor/alarm/chart/index.vue";
+import RealTimeChart from "@/app/monitor/alarm/chart/realTimeChart.vue";
 import HistoryChart from "@/app/monitor/alarm/chart/historyIndex.vue";
 import utils from '@/utils/utils.js'
 import { getArray } from "@/utils/index.js";
@@ -23,7 +23,7 @@ export default {
   name: 'alarmDetail',
   components: {
     resourcePicker,
-    AlarmChart,
+    RealTimeChart,
     HistoryChart,
     conditionTableVue,
     Tinymce,
@@ -346,6 +346,7 @@ export default {
               this.indicatorItemPage.push({
                 resourceClass: this.form.resourceClass,
                 resourceId: this.form.resourceId,
+                indicatorId: res.data.id,
                 indicatorName: res.data.name,
                 indicatorLabel: res.data.label,
                 itemName: indicatorItemName,
@@ -484,10 +485,14 @@ export default {
       this.newMetricsForm.resourceClass = row.resourceClass
       this.newMetricsForm.resourceId = row.resourceId
       this.newMetricsForm.indicatorId = row.indicatorId
+      this.newMetricsForm.indicatorName = row.indicatorName
       this.newMetricsForm.itemName = row.itemName
       this.newMetricsForm.alias = row.keyValue != null && row.keyValue != '' ? row.indicatorLabel + '-' + row.itemLabel + '-' + row.keyValue : row.indicatorLabel + '-' + row.itemLabel
       this.newMetricsForm.unit = row.unit
       this.newMetricsForm.keyValue = row.keyValue
+      this.newMetricsForm.lastValue = row.value
+      this.newMetricsForm.lastTime = this.form.alarmTime
+      console.log('this.newMetricsForm:', this.newMetricsForm);
       this.showAlarmChartVisible = true
     },
     formatterTime(time) {

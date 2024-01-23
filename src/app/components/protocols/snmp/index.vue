@@ -1,6 +1,6 @@
 <template>
   <div>
-    <hite-dialog :visible.sync="config.visible" key="snmp-dialog" :title="config.tool.label" width="1000px" top="20vh">
+    <hite-dialog :visible.sync="config.visible" key="snmp-dialog" :title="config.tool.label" width="1000px" top="20vh" @close="closeTool">
       <div class="protocols-tools-content">
         <hite-form ref="form" :model="config.params" label-width="120px" :disabled="started" :rules="rules">
           <hite-row :span="24" :gutter="20" style="margin-right: 25px">
@@ -35,7 +35,7 @@
             <template v-if="config.params.version == 3">
               <hite-col :span="12">
                 <hite-form-item label="用户名" prop="snmpV3Param.userName" key="snmpV3Param.userName">
-                  <hite-input v-model="config.params.snmpV3Param.userName" placeholder="请输入" maxlength="50"></hite-input>
+                  <hite-input v-model="config.params.snmpV3Param.userName" placeholder="请输入" :maxlength="50"></hite-input>
                 </hite-form-item>
               </hite-col>
               <hite-col :span="12">
@@ -65,7 +65,7 @@
               </hite-col>
               <hite-col :span="12">
                 <hite-form-item label="认证密码" prop="snmpV3Param.authPass" key="snmpV3Param.authPass">
-                  <hite-input v-model="config.params.snmpV3Param.authPass" placeholder="请输入" maxlength="255"></hite-input>
+                  <hite-input v-model="config.params.snmpV3Param.authPass" placeholder="请输入" :maxlength="255"></hite-input>
                 </hite-form-item>
               </hite-col>
               <template v-if="config.params.snmpV3Param.security == 3">
@@ -93,7 +93,7 @@
                 <hite-col :span="12">
                   <hite-form-item label="加密密码" prop="snmpV3Param.privPass" key="snmpV3Param.privPass">
                     <hite-input v-model="config.params.snmpV3Param.privPass" placeholder="请输入"
-                      maxlength="255"></hite-input>
+                      :maxlength="255"></hite-input>
                   </hite-form-item>
                 </hite-col>
               </template>
@@ -116,14 +116,14 @@
               <template v-if="config.params.handlerType == 4">
                 <hite-col :span="12">
                   <hite-form-item label="写共同体名" prop="writeCommunity" key="writeCommunity">
-                    <hite-input v-model="config.params.writeCommunity" placeholder="请输入" maxlength="50"></hite-input>
+                    <hite-input v-model="config.params.writeCommunity" placeholder="请输入" :maxlength="50"></hite-input>
                   </hite-form-item>
                 </hite-col>
               </template>
               <template v-else>
                 <hite-col :span="12">
                   <hite-form-item label="读共同体名" prop="readCommunity" key="readCommunity">
-                    <hite-input v-model="config.params.readCommunity" placeholder="请输入" maxlength="50"></hite-input>
+                    <hite-input v-model="config.params.readCommunity" placeholder="请输入" :maxlength="50"></hite-input>
                   </hite-form-item>
                 </hite-col>
               </template>
@@ -162,7 +162,7 @@
         <el-button type="primary" :loading="started" @click="executeTool">执行</el-button>
       </span>
     </hite-dialog>
-    <hite-dialog title="访问凭据" :visible.sync="dialogVisitKeyVisible" key="visitKey-dialog" width="90%" height="80%">
+    <hite-dialog title="访问凭据" :visible.sync="dialogVisitKeyVisible" key="visitKey-dialog" width="90%" height="80%" @close="dialogVisitKeyVisible = false">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="visitKeyTable" v-model="visitKeyTableConfig" :page="visitKeyPage"
@@ -179,6 +179,7 @@
 </template>
 
 <script>
+import { getString } from "@/utils/index";
 import ToolExecutor from '@/api/operation/toolExecutor.js';
 import visitKeyService from "@/api/monitor/visitKeyService";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
@@ -206,11 +207,17 @@ export default {
       handlerTypeOpts,
       versionOpts,
       rules: {
+        oid: [
+          { required: true, message: '不能为空', trigger: 'change' }
+        ],
         port: [
           { required: true, message: '不能为空', trigger: 'blur' }
         ],
         ipAddress: [
           { required: true, message: '请输入IP地址', trigger: 'change', validator: validateIp }
+        ],
+        version: [
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
         readCommunity: [
           { required: true, message: '不能为空', trigger: 'blur' }
@@ -378,6 +385,10 @@ export default {
       this.toolExecutor.send(this.config.params);
     },
     onMsg(msg) {
+      const ifHasTableViewString = msg.startsWith("table@");
+
+      if (ifHasTableViewString) return;
+
       this.addMessage(msg);
     },
     onError(msg){

@@ -161,6 +161,12 @@ export default {
           }else{
             this.data = {};
           }
+        }else{
+            this.data.splice(0,this.data.length);
+          if(val){
+            this.data.push({id: -1, label: "${资源}"});
+            console.log(this.data);
+          }
         }
       }
     }
@@ -176,7 +182,13 @@ export default {
       let dataChange = false
       if (this.multiple) {
         if (val != null && val.length > 0) {
-          dataChange = true
+          dataChange = true;
+          for(let id of val){
+            if(id == -1){
+              this.ids[-1] = {id: -1, label: "${资源}"};
+              break;
+            }
+          }
           let config = { "pageNum": 1, "pageSize": val.length, "filters": [{ column: "id", comparison: "IN", params: val }] };
           formDataService.page(this.formName, config).then(res => {
             if (res.status == 200) {

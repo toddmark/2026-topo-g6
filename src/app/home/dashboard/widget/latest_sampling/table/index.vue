@@ -27,21 +27,17 @@
         </hite-static-table>
       </div>
     </div>
-    <hite-dialog title="历史数据" :visible.sync="showHistoryChartVisible" width="1000px">
+    <hite-dialog title="历史数据" :visible.sync="showHistoryChartVisible" width="1000px" @close="showHistoryChartVisible = false">
       <div class="dialog-wrapper">
-        <history-chart v-if="showHistoryChartVisible" :data="indicatorItemsChartForm" @isBusy="isBusy"/>
+        <history-chart v-if="showHistoryChartVisible" :data="indicatorItemsChartForm" :frequency="this.settingData.frequency"  @isBusy="isBusy"/>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button type="primary" @click="showHistoryChartVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="实时数据" :visible.sync="showRealTimeChartVisible" width="1000px">
+    <hite-dialog title="实时数据" :visible.sync="showRealTimeChartVisible" width="1000px" @close="showRealTimeChartVisible = false">
       <div class="dialog-wrapper">
-        <real-time-chart v-if="showRealTimeChartVisible" 
-          :indicatorName="indicatorItemsChartForm.indicatorName" 
-          :resourceId="settingData.resourceId" :itemName="indicatorItemsChartForm.itemName" 
-          :unit="indicatorItemsChartForm.unit" :keyValue="indicatorItemsChartForm.keyValue" 
-          :alias="indicatorItemsChartForm.alias" @isBusy="isBusy"/>
+        <real-time-chart v-if="showRealTimeChartVisible" :data="indicatorItemsChartForm" @isBusy="isBusy"/>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button type="primary" @click="showRealTimeChartVisible = false">确定</hite-button>
@@ -113,6 +109,7 @@
         indicatorItemsChartForm: {
           resourceClass: '',
           resourceId: null,
+          indicatorId: null,
           indicatorName: '',
           itemName: '',
           itemLabel: '',
@@ -208,6 +205,7 @@
             indicatorName: row.name,
             indicatorLabel: row.label,
             itemName: i.name,
+            lastTime: row.collectorTime,
             label: i.label,
             unit: i.unit,
             dataType: i.dataType,
@@ -220,6 +218,7 @@
       showHistoryChart(row) {
         this.indicatorItemsChartForm.resourceClass = row.resourceClass
         this.indicatorItemsChartForm.resourceId = row.resourceId
+        this.indicatorItemsChartForm.indicatorId = row.indicatorId
         this.indicatorItemsChartForm.indicatorName = row.indicatorName
         this.indicatorItemsChartForm.itemName = row.itemName
         this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != ''? row.indicatorLabel + '-' + row.label + '-' + row.keyValue: row.indicatorLabel + '-' + row.label
@@ -230,11 +229,14 @@
       showRealTimeChart(row) {
         this.indicatorItemsChartForm.resourceClass = row.resourceClass
         this.indicatorItemsChartForm.resourceId = row.resourceId
+        this.indicatorItemsChartForm.indicatorId = row.indicatorId
         this.indicatorItemsChartForm.indicatorName = row.indicatorName
         this.indicatorItemsChartForm.itemName = row.itemName
         this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != ''? row.indicatorLabel + '-' + row.label + '-' + row.keyValue: row.indicatorLabel + '-' + row.label
         this.indicatorItemsChartForm.unit = row.unit
         this.indicatorItemsChartForm.keyValue = row.keyValue
+        this.indicatorItemsChartForm.lastValue = row.lastValue
+        this.indicatorItemsChartForm.lastTime = row.lastTime
         this.showRealTimeChartVisible = true
       },
       changeType(val, enumValue) {
@@ -291,6 +293,7 @@
                         indicatorName: row.name,
                         indicatorLabel: row.label,
                         itemName: i.name,
+                        lastTime: row.collectorTime,
                         label: i.label,
                         unit: i.unit,
                         dataType: i.dataType,
@@ -329,6 +332,7 @@
                         indicatorName: row.name,
                         indicatorLabel: row.label,
                         itemName: i.name,
+                        lastTime: row.collectorTime,
                         label: i.label,
                         unit: i.unit,
                         dataType: i.dataType,

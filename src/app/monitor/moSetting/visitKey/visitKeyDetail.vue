@@ -155,7 +155,7 @@
       </section>
     </section>
     <tools-dialog :config="act"></tools-dialog>
-    <hite-dialog title="命中清单" :visible.sync="showResource" width="75%" height="80%">
+    <hite-dialog title="命中清单" :visible.sync="showResource" width="75%" height="80%" @close="showResource = false">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <resource-list v-if="showResource" :meta="form.resourceClass" :conditions="form.conditions"></resource-list>

@@ -9,14 +9,14 @@
         <div class="echarts-wrapper">
           <div class="echarts-container" id="echarts-container">
             <template v-for="(item, index) in layout">
-              <div v-if="elements[index].type=='text'" :key="item.i" :style="'text-align: center; position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'">
+              <div v-if="elements[index].type=='text'" :key="item.i" :style="'text-align: '+ (elements[index].textAlignment? elements[index].textAlignment.toLowerCase(): 'center') +'; position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'">
                 <div class="text-content" :style="'width:'+elements[index].width+'px; height:'+elements[index].height+'px; font-size:' + (elements[index].fontSize? elements[index].fontSize : 14) + 'px; font-weight: ' + (elements[index].isBold? 700 : 400) + '; text-align: ' + (elements[index].textAlignment === 'Left'? 'left': elements[index].textAlignment === 'Right'? 'right': 'center') ">
                   {{ elements[index].dataSource? elements[index].dataSource: " " }}
                 </div>
               </div>
-              <pie-chart :data="elements[index]" :index="index" :chartHeight="item.h" :chartWidth="item.w" v-else-if="elements[index].type=='pieChart'" :key="item.i +'p'"  :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'"/>
-              <bar-chart :data="elements[index]" :index="index" :chartHeight="item.h" :chartWidth="item.w" v-else-if="elements[index].type=='barChart'" :key="item.i +'b'"  :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'"/>
-              <line-chart :data="elements[index]" :index="index" :chartHeight="item.h" :chartWidth="item.w" v-else-if="elements[index].type=='lineChart'" :key="item.i +'l'" :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'"/>
+              <pie-chart :data="elements[index]" :chartHeight="item.h" :chartWidth="item.w" v-else-if="elements[index].type=='pieChart'" :key="item.i +'p'"  :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'"/>
+              <bar-chart :data="elements[index]" :chartHeight="item.h" :chartWidth="item.w" v-else-if="elements[index].type=='barChart'" :key="item.i +'b'"  :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'"/>
+              <line-chart :data="elements[index]" :chartHeight="item.h" :chartWidth="item.w" v-else-if="elements[index].type=='lineChart'" :key="item.i +'l'" :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'"/>
               <div v-if="elements[index].type=='table'" class="wd-table-wrapper" :key="item.i +'t'" :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'">
                 <hite-static-table ref="accountTable" v-model="elements[index].dataSource" :config="elements[index].tableConfig">
                 </hite-static-table>
@@ -27,7 +27,7 @@
       </section>
     </section>
 
-    <hite-dialog title="下载" :visible.sync="dialogDownloadVisible" width="40%" height="80%" :append-to-body="false">
+    <hite-dialog title="下载" :visible.sync="dialogDownloadVisible" width="40%" height="80%" :append-to-body="false" @close="closeDownloadDialog">
       <div class="dialog-wrapper">
         <div class="dialog-content">
           <label for="fileType" class="fileType-label">文件类型</label>
@@ -56,13 +56,13 @@
     .text-content {
       display: inline-block;
       white-space: nowrap;
-      font-size: 14px;
+      color: var(--basic-font-color);
     }
     .main-content {
       padding-bottom: 25px;
     }
     .echarts-wrapper {
-      background: #fff;
+      background: var(--dashboard-chart-bg);;
       padding: 20px 40px;
       height: 100%;
       overflow: auto;
