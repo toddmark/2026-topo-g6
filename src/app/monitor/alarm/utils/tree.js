@@ -83,8 +83,9 @@ export const getTreeData = ({
   trapHisCount = 0,
   syslogCurrCount = 0,
   syslogHisCount = 0,
+  targetTypes = [],
 } = {}) => {
-  const treeData = [
+  let treeData = [
     {
       id: -1,
       label: "性能告警",
@@ -141,12 +142,18 @@ export const getTreeData = ({
     },
   ];
 
+  if (targetTypes.length > 0) {
+    treeData = treeData.filter((node) => {
+      return targetTypes.includes(node.type);
+    });
+  }
+
   return { treeData };
 };
 
-export const getTreeDataWithCount = async () => {
+export const getTreeDataWithCount = async ({ targetTypes = [] } = {}) => {
   const counts = await getAllCount();
-  const { treeData } = getTreeData(counts);
+  const { treeData } = getTreeData({ ...counts, targetTypes });
 
   return { treeData, counts };
 };

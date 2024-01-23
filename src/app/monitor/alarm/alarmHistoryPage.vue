@@ -1,61 +1,79 @@
 <template>
   <div class="container alarmHistoryPage-container">
-    <div class="main-wrapper">
-      <div class="main-content">
-        <hite-main-table ref="table" :config="config.alarmType == 'perf'? tableConfig: tableConfigTrapSyslog" :page="page" @load="loadPage">
-          <template v-slot:row="data">
-            <hite-enum
-              v-if="data.column.name === 'alarmLevel'"
-              :class="__getAlarmLevelColor(data.row.alarmLevel)"
-              :value="data.row.alarmLevel"
-              enum="monitor_detector_level"
-            ></hite-enum>
-            <template v-if="data.column.name === 'theme'">
-              {{ data.row.alarmValue != null && data.row.alarmValue != '' && JSON.parse(data.row.alarmValue).label }}
-            </template>
-            <template v-if="data.column.name === 'indicatorLabel'">
-              {{ data.row.indicatorKey + data.row.indicatorLabel }}
-            </template>
-            <template v-if="data.column.name == 'resourceLabel'">
-              <a 
-                @click="data.row.recoverReason != 'RESOURCE_DELETED'? $toPage({name: 'performanceDetail', params:{meta: data.row.resourceClass, template: 'resource', id: data.row.resourceId}}): clickTip('资源已删除')" 
-                style="color:#18AFFF">
-                {{ data.row.resourceLabel}}
-              </a>
-            </template>
-            <template v-if="data.column.name == 'detectorLabel'">
-              <a
-                  @click="data.row.recoverReason != 'DETECTOR_DELETED'? $toPage({name: 'trapSettingDetail', params:{id: data.row.detectorId}}): clickTip('规则已删除')"
-                  style="color:#18AFFF"
-                  v-if="data.row.alarmType === 'trap'"
-                  >
-                  {{ data.row.detectorLabel}}
-                </a>
-                <a
-                  @click="data.row.recoverReason != 'DETECTOR_DELETED'? $toPage({name: 'syslogSettingEdit', params:{id: data.row.detectorId}}): clickTip('规则已删除')"
-                  style="color:#18AFFF"
-                  v-else-if="data.row.alarmType === 'syslog'"
-                  >
-                  {{ data.row.detectorLabel}}
-                </a>
-                <a
-                  @click="data.row.recoverReason != 'DETECTOR_DELETED'? $toPage({name: 'alarmRuleDetail', params:{id: data.row.detectorId}}): clickTip('规则已删除')"
-                  style="color:#18AFFF"
-                  v-else
-                  >
-                  {{ data.row.detectorLabel}}
-                </a>
-            </template>
-            <hite-enum
-              v-if="data.column.name === 'confirmStatus'"
-              :style="'color: ' + getConfirmStatusColor(data.row.confirmStatus)"
-              :value="data.row.confirmStatus"
-              enum="alarm_confirm_status"
-            ></hite-enum>
-          </template>
-        </hite-main-table>
+    <left-right-template :leftWidth="250" height="100%" mode="switch">
+      <div slot="leftside" class="leftsideBody">
+        <div class="tree-wrapper">
+          <hite-tree
+            class="filter-tree"
+            :data="treeData"
+            :props="defaultProps"
+            :highlight-current="true"
+            :expand-on-click-node="false"
+            node-key="id"
+            default-expand-all
+            :render-content="renderContent"
+            @node-click="nodeClick"
+            ref="tree">
+          </hite-tree>
+        </div>
       </div>
-    </div>
+      <div slot="rightside" class="rightsideBody">
+        <div class="right-flexible-wrapper">
+          <hite-main-table ref="table" :config="config.alarmType == 'perf'? tableConfig: tableConfigTrapSyslog" v-if="showTable" :page="page" @load="loadPage">
+            <template v-slot:row="data">
+              <hite-enum
+                v-if="data.column.name === 'alarmLevel'"
+                :class="__getAlarmLevelColor(data.row.alarmLevel)"
+                :value="data.row.alarmLevel"
+                enum="monitor_detector_level"
+              ></hite-enum>
+              <template v-if="data.column.name === 'theme'">
+                {{ data.row.alarmValue != null && data.row.alarmValue != '' && JSON.parse(data.row.alarmValue).label }}
+              </template>
+              <template v-if="data.column.name === 'indicatorLabel'">
+                {{ data.row.indicatorKey + data.row.indicatorLabel }}
+              </template>
+              <template v-if="data.column.name == 'resourceLabel'">
+                <a 
+                  @click="data.row.recoverReason != 'RESOURCE_DELETED'? $toPage({name: 'performanceDetail', params:{meta: data.row.resourceClass, template: 'resource', id: data.row.resourceId}}): clickTip('资源已删除')" 
+                  style="color:#18AFFF">
+                  {{ data.row.resourceLabel}}
+                </a>
+              </template>
+              <template v-if="data.column.name == 'detectorLabel'">
+                <a
+                    @click="data.row.recoverReason != 'DETECTOR_DELETED'? $toPage({name: 'trapSettingDetail', params:{id: data.row.detectorId}}): clickTip('规则已删除')"
+                    style="color:#18AFFF"
+                    v-if="data.row.alarmType === 'trap'"
+                    >
+                    {{ data.row.detectorLabel}}
+                  </a>
+                  <a
+                    @click="data.row.recoverReason != 'DETECTOR_DELETED'? $toPage({name: 'syslogSettingEdit', params:{id: data.row.detectorId}}): clickTip('规则已删除')"
+                    style="color:#18AFFF"
+                    v-else-if="data.row.alarmType === 'syslog'"
+                    >
+                    {{ data.row.detectorLabel}}
+                  </a>
+                  <a
+                    @click="data.row.recoverReason != 'DETECTOR_DELETED'? $toPage({name: 'alarmRuleDetail', params:{id: data.row.detectorId}}): clickTip('规则已删除')"
+                    style="color:#18AFFF"
+                    v-else
+                    >
+                    {{ data.row.detectorLabel}}
+                  </a>
+              </template>
+              <hite-enum
+                v-if="data.column.name === 'confirmStatus'"
+                :style="'color: ' + getConfirmStatusColor(data.row.confirmStatus)"
+                :value="data.row.confirmStatus"
+                enum="alarm_confirm_status"
+              ></hite-enum>
+            </template>
+          </hite-main-table>
+        </div>
+      </div>
+    </left-right-template>
     <hite-dialog title="确认告警" :visible.sync="dialogConfirmVisible" width="30%" @close="dialogConfirmVisible = false">
       <hite-form :model="confirmForm" :rules="confirmRules" label-position="right" label-width="80px" ref="confirmForm"
         class="dialog-form">
