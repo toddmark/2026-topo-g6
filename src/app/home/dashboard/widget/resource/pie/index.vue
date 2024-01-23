@@ -124,7 +124,7 @@
                   if(params == null) {
                     return ''
                   }
-                  return params.name + '-' + params.seriesName + '：' + params.value + '(' + params.percent + '%)'
+                  return params.marker + params.name + '-' + params.seriesName + '：' + params.value + '(' + params.percent + '%)'
                 },
               },   
               series: series,
