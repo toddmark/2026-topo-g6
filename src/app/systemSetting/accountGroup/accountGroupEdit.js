@@ -56,6 +56,16 @@ export default {
       multipleSelectionAccountAll: [],
       tableConfigAccountAll: {
         selectMode: "multi",
+        isSelect: (row) => {
+          const ifSelected = this.selectedAccountMap[row.id];
+          return ifSelected;
+        },
+        selectable: (row) => {
+          const ifSelected = this.selectedAccountMap[row.id];
+          const selectable = !ifSelected;
+          
+          return selectable;
+        },
         refresh: {
           topics: "account_change"
         },
@@ -95,6 +105,16 @@ export default {
       multipleSelectionRoleAll: [],
       tableConfigRoleAll: {
         selectMode: "multi",
+        isSelect: (row) => {
+          const ifSelected = this.selectedRoleMap[row.id];
+          return ifSelected;
+        },
+        selectable: (row) => {
+          const ifSelected = this.selectedRoleMap[row.id];
+          const selectable = !ifSelected;
+          
+          return selectable;
+        },
         refresh: {
           topics: "role_change"
         },
@@ -107,6 +127,26 @@ export default {
       pageRoleAll: [],
       dialogRoleVisible: false,
     }
+  },
+  computed: {
+    selectedAccountMap() {
+      return this.tableAccountSelected.reduce((selectedAccountMap, selectedAccount) => {
+        const { id } = selectedAccount;
+
+        selectedAccountMap[id] = true;
+
+        return selectedAccountMap;
+      }, {});
+    },
+    selectedRoleMap() {
+      return this.tableRoleSelected.reduce((selectedRoleMap, selectedRole) => {
+        const { id } = selectedRole;
+
+        selectedRoleMap[id] = true;
+
+        return selectedRoleMap;
+      }, {});
+    },
   },
   watch: {
     totalCountAccount: {

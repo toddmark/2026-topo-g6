@@ -87,6 +87,16 @@ export default {
       multipleSelectionAll: [],
       tableConfigAll: {
         selectMode: "multi",
+        isSelect: (row) => {
+          const ifSelected = this.selectedRoleMap[row.id];
+          return ifSelected;
+        },
+        selectable: (row) => {
+          const ifSelected = this.selectedRoleMap[row.id];
+          const selectable = !ifSelected;
+          
+          return selectable;
+        },
         refresh: {
           topics: "role_change"
         },
@@ -126,6 +136,17 @@ export default {
         });
       }, 300),
       immediate: true,
+    },
+  },
+  computed: {
+    selectedRoleMap() {
+      return this.tableRoleSelected.reduce((selectedRoleMap, selectedRole) => {
+        const { id } = selectedRole;
+
+        selectedRoleMap[id] = true;
+
+        return selectedRoleMap;
+      }, {});
     },
   },
   created() {

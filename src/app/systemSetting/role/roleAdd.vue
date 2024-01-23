@@ -183,6 +183,7 @@
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table
+            v-if="dialogTableVisible"
             ref="tableAll"
             v-model="tableConfigAll"
             :page="pageAll"

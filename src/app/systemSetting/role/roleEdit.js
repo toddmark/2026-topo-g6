@@ -68,6 +68,16 @@ export default {
       multipleSelectionAll: [],
       tableConfigAll: {
         selectMode: "multi",
+        isSelect: (row) => {
+          const ifSelected = this.selectedAccountMap[row.id];
+          return ifSelected;
+        },
+        selectable: (row) => {
+          const ifSelected = this.selectedAccountMap[row.id];
+          const selectable = !ifSelected;
+          
+          return selectable;
+        },
         refresh: {
           topics: "account_change"
         },
@@ -96,6 +106,17 @@ export default {
       menuRowPermission: null,
       rowPermissionType: 'menu',
     }
+  },
+  computed: {
+    selectedAccountMap() {
+      return this.tableAccountSelected.reduce((selectedAccountMap, selectedAccount) => {
+        const { id } = selectedAccount;
+
+        selectedAccountMap[id] = true;
+
+        return selectedAccountMap;
+      }, {});
+    },
   },
   watch: {
     "form.label": {
