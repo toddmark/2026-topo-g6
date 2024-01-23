@@ -226,8 +226,8 @@ export default {
     //     ],
     //     topology_line_change: [
     //       {
-    //         resourceId: 922,
-    //         stpStatus: "0",
+    //         resourceId: 1144,
+    //         stpStatus: "xx",
     //       },
     //     ],
     //   };
@@ -1085,7 +1085,7 @@ export default {
           if (linesChangeResourceIds.includes(model.resourceId)) {
             // 数据更新 0 实线 非0 虚线
             model.style.lineDash =
-              linesChange[model.resourceId].stpStatus.toString() !== "0" ? 1 : 4;
+              linesChange[model.resourceId].stpStatus.toString() === "0" ? 1 : 4;
 
             // 画布更新
             const style = model.style;
