@@ -3,7 +3,8 @@
     <div class="wd-table-wrapper">
       <div class="tabs-frame" ref="tabs-frame">
         <el-tabs v-model="activeName">
-          <el-tab-pane label="电口" name="physical" v-if="physicalPage && physicalPage.length > 0" style="min-width: ">
+          <el-tab-pane name="physical" v-if="physicalPage && physicalPage.length > 0" style="min-width: ">
+            <span class="label__customize" slot="label">电口</span>
             <hite-static-table
               ref="physicalTable"
               :value="physicalPageCopy.slice((physicalTableConfig.pageNum - 1) * physicalTableConfig.pageSize, physicalTableConfig.pageNum * physicalTableConfig.pageSize)"
@@ -12,7 +13,8 @@
             >
             </hite-static-table>
           </el-tab-pane>
-          <el-tab-pane label="光口" name="sfp" v-if="sfpPage && sfpPage.length > 0">
+          <el-tab-pane name="sfp" v-if="sfpPage && sfpPage.length > 0">
+            <span class="label__customize" slot="label">光口</span>
             <hite-static-table
               ref="sfpTable"
               :value="sfpPageCopy.slice((sfpTableConfig.pageNum - 1) * sfpTableConfig.pageSize, sfpTableConfig.pageNum * sfpTableConfig.pageSize)"
@@ -21,7 +23,8 @@
             >
             </hite-static-table>
           </el-tab-pane>
-          <el-tab-pane label="逻辑口" name="logic" v-if="logicPage && logicPage.length > 0">
+          <el-tab-pane name="logic" v-if="logicPage && logicPage.length > 0">
+            <span class="label__customize" slot="label">逻辑口</span>
             <hite-static-table
               ref="logicTable"
               :value="logicPageCopy.slice((logicTableConfig.pageNum - 1) * logicTableConfig.pageSize, logicTableConfig.pageNum * logicTableConfig.pageSize)"
@@ -348,6 +351,15 @@
       .tabs-frame {
         flex: 1;
         overflow: hidden;
+        ::v-deep {
+          .el-tabs__item {
+            padding: 0;
+            .label__customize {
+              display: inline-block;
+              padding: 0 14px;
+            }
+          }
+        }
       }
     }
   }
