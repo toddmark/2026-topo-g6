@@ -177,7 +177,7 @@
     <hite-dialog class="cronTab-dialog" title="定时设置" :visible.sync="cronPopover" width="815px" height="80%" @close="cronPopover = false">
       <div class="dialog-wrapper">
         <div class="dialog-table">
-          <vcrontab @hide="cronPopover=false" @fill="changeCron" :expression="form.cron" class="cron-tab" :hideComponent="['year']"></vcrontab>
+          <vcrontab @hide="cronPopover=false" @fill="changeCron" :expression="form.cron" class="cron-tab" :hideComponent="['year', 'second']"></vcrontab>
         </div>
       </div>
     </hite-dialog>

@@ -35,6 +35,7 @@
                       <resource-meta
                         v-model="form.resourceClass"
                         :root="root"
+                        childFilter="network, host"
                         ref="resourceClass"
                         @change="resourceClassChange"
                       ></resource-meta>

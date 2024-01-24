@@ -96,7 +96,7 @@ export default {
       tabActive: 0,
       myindex: 0,
       contabValueObj: {
-        second: "*",
+        second: "0",
         min: "*",
         hour: "*",
         day: "*",
@@ -282,7 +282,7 @@ export default {
       // 还原选择项
       ("准备还原");
       this.contabValueObj = {
-        second: "*",
+        second: "0",
         min: "*",
         hour: "*",
         day: "*",
