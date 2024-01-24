@@ -70,6 +70,21 @@ export default {
     goConfig(row) {
       this.$toPage({ name: "resourceView", params: { id: row.id, meta: row.metaClass}});
     },
+    batch(val){
+      let selection = this.$refs.table.getSelection();
+      if(selection.length == 0) {
+        this.$message({
+          message: '请至少选择一条记录',
+          type: 'warning'
+        });
+        return
+      }
+      if(val){
+        this.start(selection);
+      } else {
+        this.stop(selection);
+      }
+    },
     start(row){
       // let data = {id: row.id, metaClass: row.metaClass, monitorState: "1"}
       resourceService.updateStatus("1", row).then(res => {

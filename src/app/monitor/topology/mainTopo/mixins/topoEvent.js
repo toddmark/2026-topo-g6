@@ -26,10 +26,10 @@ export default {
               liItems && liItems.forEach(item => {
                 const name = item.getAttribute('data-attr');
                 const valueDom = item.getElementsByClassName('value')[0];
-                if (name.includes('Usage')) {
+                if (name.includes('usage')) {
                   // render progressbar
                   const numValue = parseInt(res.data[name]) || 0;
-                  const progressHTML = `<div style="width: 170px;"
+                  const progressHTML = `<div style="width: 170px;position: absolute; left:0; top: -42px;"
                     class="el-progress el-progress--line is-success el-progress--text-inside"
                   >
                     <div class="el-progress-bar">
@@ -226,7 +226,7 @@ export default {
         const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
         if (tooltipDom) {
           // !快速滑动时，动画的延迟会让前后数据重叠，所以，直接干掉数据节点,调试tooltip数据时，建议注释下行代码
-          tooltipDom.innerHTML = '';
+          // tooltipDom.innerHTML = '';
         }
       });
 

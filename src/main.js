@@ -6,14 +6,15 @@ import Hite from "@/components/hite";
 import Template from "@/components/template";
 import keepAlive from "@/components/element-admin/KeepAlive";
 import warehouseLoader from "@/app/form/material/loader.js";
-Vue.use(Element, { size: "mini", zIndex: 3000 });
-Vue.use(Hite);
-Vue.use(Template);
 
 /** dirctive start **/
 import elDragDialog from "@/directive/el-drag-dialog";
 Vue.use(elDragDialog);
 /** dirctive end **/
+
+Vue.use(Element, { size: "mini", zIndex: 3000 });
+Vue.use(Hite);
+Vue.use(Template);
 
 if (process.env.NODE_ENV === "development") {
   Vue.component('keep-alive', keepAlive);
