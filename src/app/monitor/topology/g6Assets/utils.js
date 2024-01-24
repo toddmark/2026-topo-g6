@@ -168,7 +168,8 @@ const edgesToServer = (g6EdgesData) => {
 const edgesToG6 = (serverEdgesData, topoConfig) => {
   const result = [];
   serverEdgesData.forEach(item => {
-    let { shape, label, config, style, id, fromId, toId, fromResourceId, toResourceId, tempFromId, tempToId, type, stpStatus } = item;
+    let { shape, label, config, style, id, fromId, toId,
+      fromResourceId, toResourceId, tempFromId, tempToId, type, stpStatus } = item;
 
     let tempId = "";
     if (id === undefined) {
@@ -208,7 +209,6 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
       edge.label = " ";
     }
 
-    console.log('stpStatus',stpStatus);
     if (stpStatus === "0") {
       // 0 实线 非0 虚线
       edge.style.lineDash = 1;
@@ -398,7 +398,8 @@ const combosToG6 = (serverCombosData, topoConfig) => {
     // 非常重要的偏移修复，不要乱动！
     // http://192.168.7.24:8585/browse/NMS2-720
     if (combo.parentId === 0) {
-      const parentIds = serverCombosData.filter(item => item.type === 'group').map(item => item.parentId);
+      const parentIds = serverCombosData.filter(item => item.type === 'group')
+        .map(item => item.parentId);
       // 有子元素的分组，才需要修正偏移
       if (parentIds.includes(Number(combo.id))) {
         // console.log('!!!', combo.id, serverCombosData.map(item => item.parentId));
@@ -449,7 +450,9 @@ const Grid = {
   show: () => {
     const appMain = document.getElementsByClassName("app-main")[0];
     const gridDiv = document.getElementsByClassName("g6-grid-container")[0];
+    const templateDiv = document.getElementsByClassName("template_resize_container")[0];
     appMain.style.background = "none";
+    templateDiv.style.background = "none";
     gridDiv.style.display = "block";
     gridDiv.style.backgroundColor =
       "var(--basic-bg-color)";
@@ -457,7 +460,9 @@ const Grid = {
   hide: () => {
     const appMain = document.getElementsByClassName("app-main")[0];
     const gridDiv = document.getElementsByClassName("g6-grid-container")[0];
+    const templateDiv = document.getElementsByClassName("template_resize_container")[0];
     appMain.style.background = "";
+    templateDiv.style.background = "";
     gridDiv.style.display = "none";
   }
 }
