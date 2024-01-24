@@ -5,6 +5,7 @@
         <resource-tree 
           :nodeClick="getResourceMetrics"
           ref="resourceTree"
+          v-if="!firstCreated"
           @getFirstLeaf="getFirstLeaf"
         />
       </div>

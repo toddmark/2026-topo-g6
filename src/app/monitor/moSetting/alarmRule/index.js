@@ -9,7 +9,16 @@ export default {
   computed: {
   },
   created() {
+  },
+  activated() {
     this.config.resourceClass = this.$route.query.resourceClass
+    if(this.firstCreated) {
+      this.firstCreated = false
+    } else {
+      if (this.config.resourceClass) {
+        this.getFirstLeaf()
+      }
+    }
   },
   data(){
     return {
@@ -58,6 +67,7 @@ export default {
         sort: { column: 'updatedTime',order: 'desc'},
       },
       page: [],
+      firstCreated: true
     }
 
   },
