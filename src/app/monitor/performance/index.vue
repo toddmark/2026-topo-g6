@@ -4,7 +4,7 @@
       <div class="leftsideBody" slot="leftside">
         <div class="left-flexible-wrapper">
           <hite-tree class="filter-tree" :data="metaTree" :props="treeProps" :highlight-current="true"
-              :expand-on-click-node="false" node-key="name" default-expand-all @current-change="metaChange" ref="tree">
+            :expand-on-click-node="false" node-key="name" default-expand-all @current-change="metaChange" ref="tree">
           </hite-tree>
         </div>
       </div>
@@ -12,6 +12,10 @@
         <section class="right-flexible-wrapper">
           <div class="form-wrapper">
             <hite-main-table ref="table" v-if="tableLoaded" v-model="tableConfig" :page="page" @load="loadPage">
+              <template #headers>
+                <hite-button type="primary" @click="batch(true);">启用</hite-button>
+                <hite-button type="primary" @click="batch(false);">停用</hite-button>
+              </template>
             </hite-main-table>
           </div>
         </section>
@@ -30,6 +34,7 @@
       background-color: transparent;
     }
   }
+
   .rightsideBody {
     .form-wrapper {
       height: 100%;
