@@ -180,8 +180,8 @@
           },
           axisLabel: {
             color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-            showMinLabel: true,
-            showMaxLabel: true,
+            // showMinLabel: true,
+            // showMaxLabel: true,
             // hideOverlap: false,
             formatter: value => {
               if(parseFloat(value).toString() === "NaN") {
@@ -261,8 +261,8 @@
                     },
                     axisLabel: {
                       color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                      showMinLabel: true,
-                      showMaxLabel: true,
+                      // showMinLabel: true,
+                      // showMaxLabel: true,
                       // hideOverlap: false,
                       formatter: value => {
                         if(parseFloat(value).toString() === "NaN") {
@@ -308,8 +308,8 @@
                     },
                     axisLabel: {
                       color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                      showMinLabel: true,
-                      showMaxLabel: true,
+                      // showMinLabel: true,
+                      // showMaxLabel: true,
                       // hideOverlap: false,
                       formatter: value => {
                         if(parseFloat(value).toString() === "NaN") {
@@ -412,8 +412,8 @@
             },
             axisLabel: {
               color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-              showMinLabel: true,
-              showMaxLabel: true,
+              // showMinLabel: true,
+              // showMaxLabel: true,
               // hideOverlap: false,
               formatter: function (value, index) {
                   return utils.timestampToString(value, 'MM-dd HH:mm:ss')
