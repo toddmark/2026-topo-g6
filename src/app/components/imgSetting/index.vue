@@ -28,7 +28,7 @@
         <div class="img-cover-box" :class="[imgCoverBoxCls]" :style="{ width: wh + 'px', height: wh + 'px' }">
           <template v-if="icon != ''">
             <div class="img-container" style="height: 100%; width: 100%;">
-              <hite-img :code="icon" style="height: 100%; width: 100%; border-radius: 8px" />
+              <hite-img :code="icon" class="main-icon"/>
             </div>
           </template>
           <template v-else>
@@ -241,6 +241,11 @@ export default {
 <style lang="scss">
 .img-cover-box {
   position: relative;
+  .main-icon {
+    height: 100%; 
+    width: 100%; 
+    border-radius: 8px;
+  }
 }
 .img-cover-box--has-icon {
   &:hover {

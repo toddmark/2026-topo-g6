@@ -113,6 +113,7 @@ export default {
       alignType: "",
       category: 'panel.background',
       theme: 'dark',
+      hybridCode: '',
       mountNodeId: randomName(12)
     }
   },
@@ -437,6 +438,7 @@ export default {
       if(hybridWorkingImgs != null && hybridWorkingImgs != '') {
         this.hybridElectricLink = hybridWorkingImgs.split(',')[0] || ""
         this.hybridOpticalLink = hybridWorkingImgs.split(',')[1] || ""
+        this.hybridCode = this.hybridElectricLink
       }
       this.$nextTick(() => {
         this.portSettingVisible = true
@@ -506,6 +508,9 @@ export default {
     },
     activeChangeColor(val) {
       this.repaitG6()
+    },
+    handleCommand(command) {
+      this.hybridCode = command
     }
   },
 };

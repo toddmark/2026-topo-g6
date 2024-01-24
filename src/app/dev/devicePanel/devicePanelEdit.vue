@@ -479,7 +479,7 @@
         </hite-form>
       </section>
     </section>
-    <hite-dialog title="端口配置" :visible.sync="portSettingVisible" width="790px" :appendToBody="false" @close="portSettingVisible = false">
+    <hite-dialog title="端口配置" :visible.sync="portSettingVisible" width="800px" :appendToBody="false" @close="portSettingVisible = false">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <div class="table">
@@ -517,41 +517,49 @@
                 <span>
                   <el-input-number v-model="portSettingForm['electric'].height" :min="1" controls-position="right" style="width: 200px;"></el-input-number>
                 </span>
-                <span>
-                  <img-setting
-                    ref="imgSetting"
-                    v-model="portSettingForm['electric'].working"
-                    :wh="32"
-                    category="panel.port"
-                  >
-                  </img-setting>
+                <span class="port-img-span">
+                  <div class="img-frame">
+                    <img-setting
+                      ref="imgSetting"
+                      v-model="portSettingForm['electric'].working"
+                      :wh="28"
+                      category="panel.port"
+                    >
+                    </img-setting>
+                  </div>
                 </span>
-                <span>
-                  <img-setting
-                    ref="imgSetting"
-                    v-model="portSettingForm['electric'].notWorking"
-                    :wh="32"
-                    category="panel.port"
-                  >
-                  </img-setting>
+                <span class="port-img-span">
+                  <div class="img-frame">
+                    <img-setting
+                      ref="imgSetting"
+                      v-model="portSettingForm['electric'].notWorking"
+                      :wh="28"
+                      category="panel.port"
+                    >
+                    </img-setting>
+                  </div>
                 </span>
-                <span>
-                  <img-setting
-                    ref="imgSetting"
-                    v-model="portSettingForm['electric'].shutDown"
-                    :wh="32"
-                    category="panel.port"
-                  >
-                  </img-setting>
+                <span class="port-img-span">
+                  <div class="img-frame">
+                    <img-setting
+                      ref="imgSetting"
+                      v-model="portSettingForm['electric'].shutDown"
+                      :wh="28"
+                      category="panel.port"
+                    >
+                    </img-setting>
+                  </div>
                 </span>
-                <span>
-                  <img-setting
-                    ref="imgSetting"
-                    v-model="portSettingForm['electric'].blank"
-                    :wh="32"
-                    category="panel.port"
-                  >
-                  </img-setting>
+                <span class="port-img-span">
+                  <div class="img-frame">
+                    <img-setting
+                      ref="imgSetting"
+                      v-model="portSettingForm['electric'].blank"
+                      :wh="28"
+                      category="panel.port"
+                    >
+                    </img-setting>
+                  </div>
                 </span>
               </div>
               <div class="tr">
@@ -562,41 +570,49 @@
                 <span>
                   <el-input-number v-model="portSettingForm['optical'].height" :min="1" controls-position="right" style="width: 200px;"></el-input-number>
                 </span>
-                <span>
-                  <img-setting
-                    ref="imgSetting"
-                    v-model="portSettingForm['optical'].working"
-                    :wh="32"
-                    category="panel.port"
-                  >
-                  </img-setting>
+                <span class="port-img-span">
+                  <div class="img-frame">
+                    <img-setting
+                      ref="imgSetting"
+                      v-model="portSettingForm['optical'].working"
+                      :wh="28"
+                      category="panel.port"
+                    >
+                    </img-setting>
+                  </div>
                 </span>
-                <span>
-                  <img-setting
-                    ref="imgSetting"
-                    v-model="portSettingForm['optical'].notWorking"
-                    :wh="32"
-                    category="panel.port"
-                  >
-                  </img-setting>
+                <span class="port-img-span">
+                  <div class="img-frame">
+                    <img-setting
+                      ref="imgSetting"
+                      v-model="portSettingForm['optical'].notWorking"
+                      :wh="28"
+                      category="panel.port"
+                    >
+                    </img-setting>
+                  </div>
                 </span>
-                <span>
-                  <img-setting
-                    ref="imgSetting"
-                    v-model="portSettingForm['optical'].shutDown"
-                    :wh="32"
-                    category="panel.port"
-                  >
-                  </img-setting>
+                <span class="port-img-span">
+                  <div class="img-frame">
+                    <img-setting
+                      ref="imgSetting"
+                      v-model="portSettingForm['optical'].shutDown"
+                      :wh="28"
+                      category="panel.port"
+                    >
+                    </img-setting>
+                  </div>
                 </span>
-                <span>
-                  <img-setting
-                    ref="imgSetting"
-                    v-model="portSettingForm['optical'].blank"
-                    :wh="32"
-                    category="panel.port"
-                  >
-                  </img-setting>
+                <span class="port-img-span">
+                  <div class="img-frame">
+                    <img-setting
+                      ref="imgSetting"
+                      v-model="portSettingForm['optical'].blank"
+                      :wh="28"
+                      category="panel.port"
+                    >
+                    </img-setting>
+                  </div>
                 </span>
               </div>
               <div class="tr">
@@ -607,44 +623,49 @@
                 <span>
                   <el-input-number v-model="portSettingForm['hybrid'].height" :min="1" controls-position="right" style="width: 200px;"></el-input-number>
                 </span>
-                <span>
-                  <el-dropdown placement="bottom-start">
-                    <hite-img :code="hybridElectricLink" alt="" style="width: 32px; height: 32px; vertical-align: middle;" />
-                    <el-dropdown-menu slot="dropdown" class="port-sel-dropdown-menu" v-if="portSettingVisible">
-                      <el-dropdown-item>
-                        <div class="img-wrapper">
-                          <span class="img-title">
-                            电口连接
-                          </span>
-                          <div class="img-icon">
-                            <img-setting
-                              ref="imgSetting"
-                              v-model="hybridElectricLink"
-                              :wh="32"
-                              category="panel.port"
-                            >
-                            </img-setting>
+                <span class="port-img-span">
+                  <div class="hybrid-section">
+                    <div class="img-frame">
+                      <hite-img :code="hybridCode" alt="" style="width: 28px; height: 28px;" />
+                    </div>
+                    <el-dropdown placement="bottom-start" @command="handleCommand">
+                      <span class="hibrid-spinner"><i class="spinner-icon el-icon-caret-bottom"></i></span>
+                      <el-dropdown-menu slot="dropdown" class="port-sel-dropdown-menu" v-if="portSettingVisible">
+                        <el-dropdown-item :command="hybridElectricLink">
+                          <div class="img-wrapper">
+                            <span class="img-title">
+                              电口连接
+                            </span>
+                            <div class="img-icon">
+                              <img-setting
+                                ref="imgSetting"
+                                v-model="hybridElectricLink"
+                                :wh="32"
+                                category="panel.port"
+                              >
+                              </img-setting>
+                            </div>
                           </div>
-                        </div>
-                      </el-dropdown-item>
-                      <el-dropdown-item>
-                        <div class="img-wrapper">
-                          <span class="img-title">
-                            光口连接
-                          </span>
-                          <div class="img-icon">
-                            <img-setting
-                              ref="imgSetting"
-                              v-model="hybridOpticalLink"
-                              :wh="32"
-                              category="panel.port"
-                            >
-                            </img-setting>
+                        </el-dropdown-item>
+                        <el-dropdown-item :command="hybridOpticalLink">
+                          <div class="img-wrapper">
+                            <span class="img-title">
+                              光口连接
+                            </span>
+                            <div class="img-icon">
+                              <img-setting
+                                ref="imgSetting"
+                                v-model="hybridOpticalLink"
+                                :wh="32"
+                                category="panel.port"
+                              >
+                              </img-setting>
+                            </div>
                           </div>
-                        </div>
-                      </el-dropdown-item>
-                    </el-dropdown-menu>
-                  </el-dropdown>
+                        </el-dropdown-item>
+                      </el-dropdown-menu>
+                    </el-dropdown>
+                  </div>
                   <!-- <img-setting
                     ref="imgSetting"
                     v-model="portSettingForm['hybrid'].working"
@@ -653,32 +674,38 @@
                   >
                   </img-setting> -->
                 </span>
-                <span>
-                  <img-setting
-                    ref="imgSetting"
-                    v-model="portSettingForm['hybrid'].notWorking"
-                    :wh="32"
-                    category="panel.port"
-                  >
-                  </img-setting>
+                <span class="port-img-span">
+                  <div class="img-frame">
+                    <img-setting
+                      ref="imgSetting"
+                      v-model="portSettingForm['hybrid'].notWorking"
+                      :wh="28"
+                      category="panel.port"
+                    >                   
+                    </img-setting>
+                  </div>
                 </span>
-                <span>
-                  <img-setting
-                    ref="imgSetting"
-                    v-model="portSettingForm['hybrid'].shutDown"
-                    :wh="32"
-                    category="panel.port"
-                  >
-                  </img-setting>
+                <span class="port-img-span">
+                  <div class="img-frame">
+                    <img-setting
+                      ref="imgSetting"
+                      v-model="portSettingForm['hybrid'].shutDown"
+                      :wh="28"
+                      category="panel.port"
+                    >
+                    </img-setting>
+                  </div>
                 </span>
-                <span>
-                  <img-setting
-                    ref="imgSetting"
-                    v-model="portSettingForm['hybrid'].blank"
-                    :wh="32"
-                    category="panel.port"
-                  >
-                  </img-setting>
+                <span class="port-img-span">
+                  <div class="img-frame">
+                    <img-setting
+                      ref="imgSetting"
+                      v-model="portSettingForm['hybrid'].blank"
+                      :wh="28"
+                      category="panel.port"
+                    >
+                    </img-setting>
+                  </div>
                 </span>
               </div>
             </div>
@@ -925,6 +952,46 @@
           vertical-align: middle;
           &:last-child {
             padding-right: 16px;
+          }
+          &.port-img-span {
+            padding-left: 24px;
+          }
+        }
+        .img-frame {
+          width: 32px;
+          height: 32px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          border-radius: 2px 2px 2px 2px;
+          border: 1px solid var(--basic-border-color);
+          background: var(--el-dialog__body-bg);
+          ::v-deep {
+            .el-popover__reference-wrapper {
+              .img-cover-box {
+                .main-icon {
+                  border-radius: 0;
+                }
+              }
+            }
+          }
+        }
+        .hybrid-section {
+          display: flex;
+          justify-content: flex-start;
+          align-items: center;
+          margin-right: -18px;
+          .hibrid-spinner {
+            display: inline-block;
+            height: 32px;
+            line-height: 32px;
+            padding-left: 3px;
+            padding-right: 3px;
+            cursor: pointer;
+            .spinner-icon {
+              font-size: 10px;
+              color: var(--basic-font-color);
+            }
           }
         }
       }
