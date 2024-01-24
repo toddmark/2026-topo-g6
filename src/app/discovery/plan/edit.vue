@@ -78,7 +78,7 @@
     </div>
     <hite-dialog :title="'自动发现'" :visible="sampling.visible" width="1000px" height="80%" @close="closeSampling">
       <div style="padding:2px 12px 2px 12px;" v-if="sampling.visible">
-        <hite-form ref="form" :model="params" label-width="120px" :rules="rules">
+        <hite-form ref="discoverForm" :model="params" label-width="120px" :rules="rules">
           <main class="content" style="padding:12px 1px 1px 1px;">
             <hite-row>
               <hite-col :span="12">
