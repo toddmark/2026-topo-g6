@@ -97,7 +97,7 @@
           <div class="sync-body">
             <div class="body-title">待选指标项({{ indicatorItemsPage? indicatorItemsPage.length: 0 }})</div>
             <div class="left-table">
-              <hite-static-table ref="indicatorItemsTable" :config="indicatorItemsTableConfig" :value="indicatorItemsPage">
+              <hite-static-table class="newMetrics-static-table" ref="indicatorItemsTable" :config="indicatorItemsTableConfig" :value="indicatorItemsPage">
               </hite-static-table>
             </div>
           </div>
@@ -111,7 +111,7 @@
               <hite-button type="primary" @click="batchDelSelIndicatorItems">删除</hite-button>
             </div>
             <div class="right-table">
-              <hite-static-table ref="selIndicatorItemsTable" :config="indicatorItemsTableConfig" :value="form.selIndicatorItemsPage">
+              <hite-static-table class="newMetrics-static-table" ref="selIndicatorItemsTable" :config="indicatorItemsTableConfig" :value="form.selIndicatorItemsPage">
               </hite-static-table>
             </div>
           </div>
@@ -226,20 +226,26 @@
       }
     }
     
-    ::v-deep .static-table-container {
-      .table-wrapper {
-        margin-right: -1px;
-        .static-table-wrapper {
-          // border: 0 none;
-          border-right: 1px solid var(--static-table-wrapper-border-color);
-          &::after {
-            width: 0;
-            height: 0;
-            display: none;
-          };
+    ::v-deep {
+      .static-table-container {
+        .table-wrapper {
+          .static-table-wrapper {
+            // border: 0 none;
+            border-right: 1px solid var(--static-table-wrapper-border-color);
+            &::after {
+              width: 0;
+              height: 0;
+              display: none;
+            };
+            .headerRowClassName th:nth-last-of-type(2) {
+              border-right: none;
+            }
+            .el-table__body td.el-table__cell:last-of-type {
+              border-right: none;
+            }
+          }
         }
       }
-    
     }
     .left-table {
       flex: 1;

@@ -97,7 +97,7 @@
                   <hite-form-item label="指标" prop="indicators">
                     <hite-static-table ref="indicatorTable" v-if="showIndicatorTable"
                       :config="mode == 'review' ? indicatorTableConfig : indicatorTableConfigOp" v-model="indicatorPage"
-                      :disabled="mode === 'review'" @onManualSelectChange="indicatorTableSelectionChange">
+                      :disabled="mode === 'review'" @onManualSelectAllChange="indicatorTableSelectionChange" @onManualSelectChange="indicatorTableSelectionChange">
                       <template v-slot:row="scope">
                         <a v-if="scope.column.name == 'label'"
                           @click="$router.push({ name: 'metricsDetail', params: { selectClass: form.resourceClass, id: scope.row.indicatorId } })"

@@ -142,7 +142,6 @@
       title="仪表盘"
       :visible.sync="dialogAddDashboardVisible"
       width="30%"
-      :show-close="false"
       :close-on-click-modal="false"
       @close="dialogDel"
       :close-on-press-escape="false"

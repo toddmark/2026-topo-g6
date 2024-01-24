@@ -151,6 +151,10 @@ export default {
       this.selection = val;
       this.$emit('selectionChange', this.selection);
     },
+    onManualSelectAllChange(selection) {
+      this.selection = selection;
+      this.$emit('onManualSelectAllChange', this.selection);
+    },
     onManualSelectChange(selection) {
       this.selection = selection;
       this.$emit('onManualSelectChange', this.selection);

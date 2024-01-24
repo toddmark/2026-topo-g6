@@ -318,12 +318,16 @@ export default {
       },
       deep: true
     },
-  },
-  computed: {
-    pageSize() {
-      const pageSize = this.config.pageSize || this.$$pageSizes[0];
+    "config.pageSize": {
+      handler(val) {
+        const ifIncludesConfigPageSize = this.$$pageSizes.includes(val);
       
-      return pageSize;
-    }
-  }
+        if (!ifIncludesConfigPageSize) {
+          this.config.pageSize = this.$$pageSizes[0];
+        }
+      },
+      immediate: true,
+      deep: true,
+    },
+  },
 }

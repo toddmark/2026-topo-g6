@@ -83,6 +83,10 @@ export default {
       type: String,
       default: "",
     },
+    childFilter: { // 配置了此属性，只显示节点下对应的节点列表
+      type: String,
+      default: null,
+    },
     showRoot: {
       type: Boolean,
       default: false,
@@ -131,7 +135,12 @@ export default {
       let res = this.__getMetaClass(rt);
       this.options.splice(0, this.options.length);
       if (res && res.children && res.children.length > 0) {
-        this.options = this.getTreeData(res.children);
+        if(this.childFilter != null && this.childFilter != '') {
+          const childFilterArr = this.childFilter.split(',').map(filter => filter.trim())
+          res.children = res.children.filter(child => childFilterArr.includes(child.name))
+        }
+        console.log('res.children:', res.children);
+        this.options.push(...this.getTreeData(res.children));
       }
     },
     //需要去循环封装好的数据，将没有值的children设置为undefined，这样就可以解决显示"没有数据"的问题

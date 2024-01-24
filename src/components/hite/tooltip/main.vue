@@ -73,6 +73,10 @@
       visibleArrow: Boolean,
       popperOptions: {
         type: Object
+      },
+      type: {
+        type: String,
+        default: null
       }
     },
     data() {
@@ -91,14 +95,32 @@
     },
     methods: {
       tooltipMouseEnter(e) {
-        const wrappedElement = e.currentTarget;
-        const range = document.createRange();
-        range.setStart(wrappedElement, 0);
-        range.setEnd(wrappedElement, wrappedElement.childNodes.length);
-        const rangeWidth = range.getBoundingClientRect().width;
+        let wrappedElement = null
+        let tooltipChildNode = e.target.classList.contains('el-tooltip')? e.target: e.target.querySelector('.el-tooltip');
+        if(tooltipChildNode && this.type == 'table-header') {
+          const parentNode = tooltipChildNode.parentNode
+          if(parentNode.classList.contains('cell')) {
+            wrappedElement = parentNode
+          }
+        } else {
+          wrappedElement = tooltipChildNode
+        }
+        if(!wrappedElement || wrappedElement.childNodes.length == 0) {
+          this.tooltipHide = true
+          return
+        }
+        let rangeWidth = 0
+        if(this.type == 'table-header') {
+          rangeWidth = tooltipChildNode.getBoundingClientRect().width
+        } else {
+          const range = document.createRange();
+          range.setStart(wrappedElement, 0);
+          range.setEnd(wrappedElement, wrappedElement.childNodes.length);
+          rangeWidth = range.getBoundingClientRect().width;
+        }
         const padding = (parseInt(this.getStyle(wrappedElement, 'paddingLeft'), 10) || 0) +
         (parseInt(this.getStyle(wrappedElement, 'paddingRight'), 10) || 0);
-        if ((Math.ceil(rangeWidth + padding) >= wrappedElement.offsetWidth) || wrappedElement.scrollWidth > wrappedElement.offsetWidth) {
+        if ((rangeWidth + padding) > wrappedElement.getBoundingClientRect().width || wrappedElement.scrollWidth > wrappedElement.offsetWidth) {
           if(!this.disabled) {
             this.tooltipHide = false
           } else {

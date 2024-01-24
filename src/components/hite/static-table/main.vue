@@ -13,6 +13,7 @@
         :height="config.tableHeight && config.tableHeight > 0 ? config.tableHeight : undefined" fit
         :stripe="$$theme == 'light' ? true : false" border lazy :data="value" :default-sort="config.sort"
         @sort-change="sortChange" @current-change="onSingleSelect" @selection-change="onSelectionChange"
+        @select-all="onManualSelectAllChange"
         @select="onManualSelectChange"
         @expand-change="expandChange"
         :row-key="rowKey"
@@ -47,7 +48,7 @@
             :min-width="(column.widthFixed ? 100 : column.width)" :type="column.type == 'expand' ? 'expand' : null"
             :class-name="(column.type === 'router' && !$$dialogOpen) ? 'router-tool-tip-color' : ''">
             <template slot="header">
-              <hite-tooltip effect="dark" :content="column.label" :disabled="column.label == null || column.label == ''" placement="top-start">
+              <hite-tooltip effect="dark" type="table-header" :content="column.label" :disabled="column.label == null || column.label == ''" placement="top-start">
                 <span class="table-header-title">{{ column.label }}</span>
               </hite-tooltip>
               <i style="font-style: normal; color: #F56C6C; margin-left: 4px;" v-if="column.isRequired">*</i>
