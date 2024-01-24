@@ -198,6 +198,9 @@ export default {
     initAlarmCount() {
       return getTreeDataWithCount().then(({ treeData }) => {
         this.treeData = treeData;
+        this.$nextTick(() => {
+          this.$refs.tree.setCurrentKey(this.currTreeId);
+        })
       });
     },
     renderContent(h, { node, data }) {
