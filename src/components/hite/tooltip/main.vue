@@ -98,7 +98,7 @@
         const rangeWidth = range.getBoundingClientRect().width;
         const padding = (parseInt(this.getStyle(wrappedElement, 'paddingLeft'), 10) || 0) +
         (parseInt(this.getStyle(wrappedElement, 'paddingRight'), 10) || 0);
-        if ((rangeWidth + padding > wrappedElement.offsetWidth || wrappedElement.scrollWidth > wrappedElement.offsetWidth)) {
+        if ((Math.ceil(rangeWidth + padding) >= wrappedElement.offsetWidth) || wrappedElement.scrollWidth > wrappedElement.offsetWidth) {
           if(!this.disabled) {
             this.tooltipHide = false
           } else {
