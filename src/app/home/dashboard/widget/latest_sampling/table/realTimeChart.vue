@@ -151,13 +151,13 @@
         xAxisArr.sort()
         yAxisOptions.push({
           type: 'value',
-          name: this.chartData[leftYAxisIndexs[0]].unit,
-          nameLocation: 'end',
-          nameTextStyle: {
-            align: 'center',
-            color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-          },
-          nameGap: 15,
+          // name: this.chartData[leftYAxisIndexs[0]].unit,
+          // nameLocation: 'end',
+          // nameTextStyle: {
+          //   align: 'center',
+          //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+          // },
+          // nameGap: 15,
           position: 'left',
           axisLine: {
             show: true,
@@ -186,9 +186,14 @@
               if(parseFloat(value).toString() === "NaN") {
                 return value
               }
-              let v = Math.floor(100 * parseFloat(value)) / 100
-              v = this.numUnitTransf(v)
-              return v
+              // let v = Math.floor(100 * parseFloat(value)) / 100
+              // v = this.numUnitTransf(v)
+              // return v
+              if(this.chartData[leftYAxisIndexs[0]].unit != '%') {
+                return this.__tFormatUnit(value, this.chartData[leftYAxisIndexs[0]].unit)
+              } else { // %的不转换
+                return value + this.chartData[leftYAxisIndexs[0]].unit
+              }
             }
           }
         })
@@ -233,13 +238,13 @@
                   unitIndxObj['no-unit'] = unitIndx
                   yAxisOptions.push({
                     type: 'value',
-                    name: item.unit,
-                    nameLocation: 'end',
-                    nameTextStyle: {
-                      color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                    },
+                    // name: item.unit,
+                    // nameLocation: 'end',
+                    // nameTextStyle: {
+                    //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                    // },
                     position: 'right',
-                    offset : 50 * (unitIndx - 1),
+                    offset : 70 * (unitIndx - 1),
                     axisLine: {
                       show: true,
                       "lineStyle": {
@@ -267,9 +272,14 @@
                         if(parseFloat(value).toString() === "NaN") {
                           return value
                         }
-                        let v = Math.floor(100 * parseFloat(value)) / 100
-                        v = this.numUnitTransf(v)
-                        return v
+                        // let v = Math.floor(100 * parseFloat(value)) / 100
+                        // v = this.numUnitTransf(v)
+                        // return v
+                        if(item.unit != '%') {
+                          return this.__tFormatUnit(value, item.unit)
+                        } else { // %的不转换
+                          return value + item.unit
+                        }
                       }
                     }
                   })
@@ -286,7 +296,7 @@
                       color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                     },
                     position: 'right',
-                    offset : 50 * (unitIndx - 1),
+                    offset : 70 * (unitIndx - 1),
                     axisLine: {
                       show: true,
                       "lineStyle": {
@@ -314,9 +324,14 @@
                         if(parseFloat(value).toString() === "NaN") {
                           return value
                         }
-                        let v = Math.floor(100 * parseFloat(value)) / 100
-                        v = this.numUnitTransf(v)
-                        return v
+                        // let v = Math.floor(100 * parseFloat(value)) / 100
+                        // v = this.numUnitTransf(v)
+                        // return v
+                        if(item.unit != '%') {
+                          return this.__tFormatUnit(value, item.unit)
+                        } else { // %的不转换
+                          return value + item.unit
+                        }
                       }
                     }
                   })
