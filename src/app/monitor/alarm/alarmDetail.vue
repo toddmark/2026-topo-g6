@@ -522,7 +522,7 @@
     <hite-dialog
       title="历史数据"
       :visible.sync="showRecoverChartVisible"
-      width="1000px"
+      width="900px"
       @close="showRecoverChartVisible = false"
     >
       <div class="dialog-wrapper">
@@ -537,7 +537,7 @@
     <hite-dialog
       title="实时数据"
       :visible.sync="showAlarmChartVisible"
-      width="1000px"
+      width="900px"
       @close="showAlarmChartVisible = false"
     >
       <div class="dialog-wrapper">

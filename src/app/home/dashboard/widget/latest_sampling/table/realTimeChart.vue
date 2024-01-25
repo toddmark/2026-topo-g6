@@ -1,10 +1,19 @@
 <template>
   <div class="realTimeChart-container">
     <div ref="chart" style="width: 100%; height: 100%;"></div>
+    <div class="loading" v-show="loading">
+      <div class="loading-container">
+        <div class="loading-icon">
+          <hite-lottie :options="lottieOptions" />
+        </div>
+        <div class="loading-text">加载中...</div>
+      </div>
+    </div>
   </div>
 </template>
 <script>
    import * as echarts from 'echarts';
+   import jsonData from "@/app/monitor/topology/g6Assets/loading.json";
    import utils from '@/utils/utils.js'
    import WidgetExecutor from '@/api/home/widget/widgetExecutor.js';
 
@@ -22,6 +31,10 @@
         myChart: null,
         chartData: [],
         options: null,
+        lottieOptions: {
+          jsonData,
+        },
+        loading: false,
         widgetExecutor: null
       }
     },
@@ -44,29 +57,30 @@
           onMessage: this.onMsg,
         });
         this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
-        const config = {
-          resourceClass: this.data.resourceClass,
-          resourceId: this.data.resourceId,
-          indicatorId: this.data.indicatorId,
-          name: this.data.indicatorName,
-          itemName: this.data.itemName,
-          alias: this.data.alias,
-          unit: this.data.unit,
-          key: this.data.keyValue
-        }
-        this.chartData = [{
-          config: JSON.stringify(config),
-          data: [
-            {
-              time: this.data.lastTime,
-              value: this.data.lastValue
-            },
-          ],
-          label: this.data.alias,
-          unit: this.data.unit,
-          key: this.data.keyValue
-        }]
-        this.initChart()
+        this.loading = true
+        // const config = {
+        //   resourceClass: this.data.resourceClass,
+        //   resourceId: this.data.resourceId,
+        //   indicatorId: this.data.indicatorId,
+        //   name: this.data.indicatorName,
+        //   itemName: this.data.itemName,
+        //   alias: this.data.alias,
+        //   unit: this.data.unit,
+        //   key: this.data.keyValue
+        // }
+        // this.chartData = [{
+        //   config: JSON.stringify(config),
+        //   data: [
+        //     {
+        //       time: this.data.lastTime,
+        //       value: this.data.lastValue
+        //     },
+        //   ],
+        //   label: this.data.alias,
+        //   unit: this.data.unit,
+        //   key: this.data.keyValue
+        // }]
+        // this.initChart()
       },
       connected(){
         this.widgetExecutor.send({
@@ -88,6 +102,9 @@
       onMsg(msg){
         this.chartData = [msg]
         this.initChart()
+        this.$nextTick(() => {
+          this.loading = false
+        })
       },
       initChart() {
         if(!this.chartData || this.chartData.length === 0) {
@@ -497,5 +514,34 @@
     padding-top: 8px;
     margin: 0 auto;
     background: var(--dashboard-chart-bg);
+    position: relative;
+    .loading {
+      position: absolute;
+      z-index: 9;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--dashboard-err-notice-mask-bg);
+      &-container {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        margin-left: -150px;
+        margin-top: -70px;
+        width: 300px;
+        height: 140px;
+        background: var(--dashboard-real-time-chart-loading-center-bg);
+        border-radius: 8px;
+      }
+      &-icon {
+        width: 100%;
+        height: 90px;
+      }
+      &-text {
+        text-align: center;
+        color: var(--basic-font-color);
+      }
+    }
   }
 </style>

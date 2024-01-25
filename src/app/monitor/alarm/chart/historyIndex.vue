@@ -396,8 +396,8 @@
                 }
               }],
               grid: {
-                left: 20,
-                right: 20,
+                left: 50,
+                right: 60,
                 top: 60,
                 bottom: 60,
               },
@@ -822,7 +822,7 @@
       height: 32px;
       margin-top: 8px;
       margin-bottom: 8px;
-      padding-left: 20px;
+      padding-left: 50px;
       .date-picker {
         width: fit-content;
         height: 32px;
