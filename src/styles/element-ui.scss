@@ -499,7 +499,7 @@
   }
 
   .el-scrollbar {
-    .el-select-dropdown__item.is-disabled{
+    .el-select-dropdown__item.is-disabled {
       &:hover {
         background-color: initial;
       }
@@ -767,22 +767,28 @@
   line-height: 22px;
   font-weight: 400;
   padding: 8px;
+
   &.is-dark {
     background: #373C48;
     color: #FFFFFF;
+
     &[x-placement^=right] .popper__arrow::after {
       border-right-color: #373C48 !important;
     }
+
     &[x-placement^=top] .popper__arrow::after {
       border-top-color: #373C48 !important;
     }
   }
+
   &.is-light {
     background: #373C48;
     color: #FFFFFF;
+
     &[x-placement^=right] .popper__arrow::after {
       border-right-color: #373C48 !important;
     }
+
     &[x-placement^=top] .popper__arrow::after {
       border-top-color: #373C48 !important;
     }
@@ -976,6 +982,7 @@
         }
 
         .el-tabs__nav-scroll {
+
           // padding-left: 8px;
           // padding-right: 8px;
           .el-tabs__nav {
@@ -1015,6 +1022,7 @@
           height: 1px;
           background-color: var(--el-collapse-item-border-color);
         }
+
         .el-tabs__active-bar {
           transform: translateX(-50%);
         }
@@ -1198,6 +1206,7 @@
     height: 40px;
     line-height: 40px;
     margin-bottom: 2px;
+
     &.el-menu-item-hide-left {
       padding: 0 !important;
       text-align: center;
@@ -1387,21 +1396,24 @@
 
   .el-pager {
     font-weight: 400;
+
     li {
       height: 32px;
       line-height: 32px;
       background: transparent;
       color: var(--pagination-color); //字体颜色
-  
+
       &.active {
         //选中时字体颜色、背景色变化
         color: var(--basic-font-color);
         background: transparent;
       }
+
       &.btn-quicknext {
         height: 32px;
         line-height: 32px;
       }
+
       &:last-child {
         height: 32px;
         line-height: 32px;
@@ -1409,11 +1421,13 @@
     }
   }
 
-  .btn-prev, .btn-next {
+  .btn-prev,
+  .btn-next {
     height: 32px;
     line-height: 32px;
     color: var(--pagination-color);
     background: transparent;
+
     .el-icon {
       // font-weight: 400;
       line-height: 34px;
@@ -1510,75 +1524,77 @@
     margin-bottom: 8px;
   }
 
-  .el-cascader-panel {
 
-    //将el-radio覆盖在label上
-    .el-radio {
-      width: 100%;
-      height: 100%;
-      position: absolute;
-      left: 0px;
-    }
+}
 
-    .el-radio__input,
-    .el-radio__label {
-      display: none;
-    }
+.el-cascader-panel {
 
-    .el-cascader-menu {
-      border-right: 1px solid var(--basic-border-color);
-
-      &:last-child {
-        border-right: none;
-      }
-
-      .el-cascader-menu__list {
-        padding-left: 5px;
-        padding-right: 5px;
-      }
-
-      .el-cascader-node {
-        padding-left: 20px;
-        padding-right: 5px;
-        border-radius: 4px 4px 4px 4px;
-        font-size: 14px;
-        font-weight: 400;
-        color: var(--basic-font-color);
-        background-color: var(--select-el-input__inner-bg);
-
-        &:hover {
-          background-color: var(--select-dropdown__item-hover-bg);
-        }
-
-        .el-checkbox {
-          margin-right: 8px;
-        }
-
-        .el-cascader-node__prefix {
-          left: 3px;
-        }
-
-        .el-cascader-node__label {
-          padding: 0;
-        }
-
-        // &.is-active {
-        //   .el-cascader-node__label {
-        //     padding-left: 18px;
-        //   }
-        // }
-      }
-    }
+  //将el-radio覆盖在label上
+  .el-radio {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    left: 0px;
   }
 
-  .popper__arrow {
-    border-bottom-color: var(--basic-border-color);
-    border-top-color: var(--basic-border-color);
+  .el-radio__input,
+  .el-radio__label {
+    display: none;
+  }
 
-    &::after {
-      border-bottom-color: var(--select-el-input__inner-bg);
-      border-top-color: var(--select-el-input__inner-bg);
+  .el-cascader-menu {
+    border-right: 1px solid var(--basic-border-color);
+
+    &:last-child {
+      border-right: none;
     }
+
+    .el-cascader-menu__list {
+      padding-left: 5px;
+      padding-right: 5px;
+    }
+
+    .el-cascader-node {
+      padding-left: 20px;
+      padding-right: 5px;
+      border-radius: 4px 4px 4px 4px;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--basic-font-color);
+      background-color: var(--select-el-input__inner-bg);
+
+      &:hover {
+        background-color: var(--select-dropdown__item-hover-bg);
+      }
+
+      .el-checkbox {
+        margin-right: 8px;
+      }
+
+      .el-cascader-node__prefix {
+        left: 3px;
+      }
+
+      .el-cascader-node__label {
+        padding: 0;
+      }
+
+      // &.is-active {
+      //   .el-cascader-node__label {
+      //     padding-left: 18px;
+      //   }
+      // }
+    }
+  }
+}
+
+.popper__arrow {
+  border-bottom-color: var(--basic-border-color);
+  border-top-color: var(--basic-border-color);
+
+  &::after {
+    border-bottom-color: var(--select-el-input__inner-bg);
+    border-top-color: var(--select-el-input__inner-bg);
   }
 }
 
@@ -1649,20 +1665,25 @@
   border-radius: 4px 4px 4px 4px;
   border: 1px solid var(--user-setting-border);
   padding: 6px 0px 3px;
+
   .el-dropdown-menu__item {
     padding: 0 24px;
     font-size: 14px;
     font-weight: 400;
     line-height: 32px;
     color: var(--basic-font-color);
-    &:not(.is-disabled):hover, &:focus {
+
+    &:not(.is-disabled):hover,
+    &:focus {
       background-color: var(--el-dropdown-menu__item-hover-bg);
       color: var(--el-dropdown-menu__item-hover-color);
     }
   }
+
   .popper__arrow {
     border-bottom-color: var(--user-setting-border);
     border-top-color: var(--user-setting-border);
+
     &::after {
       border-bottom-color: var(--user-setting-bg);
       border-top-color: var(--user-setting-bg);

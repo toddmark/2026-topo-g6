@@ -281,13 +281,14 @@ const TopoNode = (options) => {
         y = height / 2;
         const circleBg = ['', '#44b2ff', '#f2eb40', '#f88240', '#ac2de9', '#f84040',];
         const r = Math.round(width / 4);
+
         const back1 = group.addShape('circle', {
           zIndex: -3,
           attrs: {
             x,
             y,
             r: 0,
-            fill: circleBg[maxLevel],
+            fill: circleBg[maxLevel || 1],
             opacity: 1,
           },
           // must be assigned in G6 3.3 and later versions. it can be any string you want
@@ -311,8 +312,10 @@ const TopoNode = (options) => {
             const diff = ratio <= 0.5 ? ratio : (1 - ratio);
             let radius = r * 4;
             // 返回这一帧需要变化的参数集，这里只包含了半径
+
+            const finalR = Math.round(radius * diff * 2 * zoom)
             return {
-              r: Math.round(radius * diff * 2 * zoom),
+              r: finalR > 50 ? 50 : finalR,
               opacity: 0.5,
             };
           },
@@ -336,10 +339,9 @@ const TopoNode = (options) => {
           alarmCount, performanceValue, config, maxLevel } = cfg;
 
         const mode = ref.graph.getCurrentMode();
-
         if (alarmCount > 0 && !config.hasDeleted && mode === 'default') {
           if (alarmLevel) {
-            if (maxLevel >= alarmLevel) {
+            if (maxLevel && maxLevel >= alarmLevel) {
               this.renderBreathShape(cfg, group);
             }
           } else {

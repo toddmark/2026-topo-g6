@@ -478,8 +478,11 @@ export default {
                   "combo-",
                   "circle-shape",
                   "node-text-shape",
-                ].some((item) => target?.cfg?.name.includes(item));
-                if (condition) {
+                  "card-node-image-shape",
+                ].some((item) => target?.cfg?.name?.includes(item));
+                // console.log('item',target?.cfg?.name);
+
+                if (condition || target?.cfg?.name === undefined) {
                   allowDrop = false;
                 }
                 if (isFloatImgById(id)) {

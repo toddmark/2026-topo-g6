@@ -132,7 +132,13 @@ export default {
         case "snapshot":
           const appDom = document.getElementsByClassName("app-main")[0];
           const bgColor = window.getComputedStyle(appDom).backgroundColor;
-          const finalBgcolor = this.config?.backgroundSet?.color || bgColor;
+          let finalBgcolor = bgColor;
+          const {backgroundSet} = this.config;
+          if(backgroundSet?.color && backgroundSet.usePureColor) {
+            finalBgcolor = backgroundSet?.color;
+          } else {
+            finalBgcolor = bgColor;
+          }
           const currentZoom = this.graph.getZoom();
           this.changeLoading(true, "拓扑图导出中...");
           this.graph.zoomTo(1);
