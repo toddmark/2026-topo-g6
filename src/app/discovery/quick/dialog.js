@@ -5,6 +5,10 @@ import radarDark from "../radar-dark.json"
 import radarLight from "../radar-light.json"
 
 export default {
+  components: {
+    metaResource,
+    samplingSelect
+  },
   props: {
     plan: {
       type: Object,
@@ -19,9 +23,15 @@ export default {
       default: () => ({}),
     },
   },
-  components: {
-    metaResource,
-    samplingSelect
+  data() {
+    let params = JSON.parse(JSON.stringify(this.plan));
+    params.mode = "res_comp";
+    params.importMode = "auto";
+    return {
+      params: params,
+      meta: "custom",
+      visible: true,
+    };
   },
   computed: {
     radar(){
@@ -68,16 +78,6 @@ export default {
     },
   },
   created() {
-  },
-  data() {
-    let params = JSON.parse(JSON.stringify(this.plan));
-    params.mode = "res_comp";
-    params.importMode = "auto";
-    return {
-      params: params,
-      meta: "custom",
-      visible: true,
-    };
   },
   methods: {
     onMethodChange(val){

@@ -43,7 +43,7 @@
           </hite-col>
           <hite-col :span="22" :gutter="20">
             <hite-form-item label="发现类型">
-              <hite-radio-group :value="'custom'"
+              <hite-radio-group v-model="meta"
                 :options="[{ value: 'all', label: '所有' }, { value: 'custom', label: '自定义' }]" disabled>
               </hite-radio-group>
             </hite-form-item>

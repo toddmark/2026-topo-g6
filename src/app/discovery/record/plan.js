@@ -3,14 +3,23 @@ import radarDark from "../radar-dark.json"
 import radarLight from "../radar-light.json"
 
 export default {
+  components: {
+    metaResource,
+  },
   props: {
     params: {
       type: Object,
       required: true
     },
   },
-  components: {
-    metaResource,
+  data() {
+    let meta = "custom";
+    if(this.params.metaClasses == null || this.params.metaClasses.length == 0){
+      meta = "all";
+    }
+    return {
+      meta: meta
+    };
   },
   computed: {
     radar(){
@@ -22,10 +31,6 @@ export default {
     }
   },
   created() {
-  },
-  data() {
-    return {
-    };
   },
   methods: {
   },

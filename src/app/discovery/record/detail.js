@@ -19,6 +19,7 @@ export default {
   data() {
     return {
       record: { param: {}},
+      ruleVisible:false,
       cost: "",
       topic: "monitor_discovery_result_" + this.$route.params.id,
       treeProps: { children: 'children', label: (data) => {
@@ -57,7 +58,6 @@ export default {
     getRecord() {
       recordService.get(this.$route.params.id).then(res => {
         if (res.status == 200) {
-          res.data.param.visible = false;
           this.record = res.data;
           if (this.record.status != "processing") {
             this.cost = this.__formatDuration(this.record.startTime, this.record.endTime);

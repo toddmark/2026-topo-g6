@@ -129,8 +129,18 @@ export default {
         this.resourceTableConfig.total = 0
         return
       }
-      config.metaClass = this.currentNode.name
-      assetService.querySyncResourceList(this.syncId, config).then(res => {
+
+      let model = JSON.parse(JSON.stringify(config));
+      model.metaClass = this.currentNode.name;
+      if(this.selResourcePage.length > 0){
+        let ids = [];
+        for(let res of this.selResourcePage){
+          ids.push(res.id);
+        }
+        model.filters = this.__andFilter( model.filters, "id", "N_I", ids);
+      }
+
+      assetService.querySyncResourceList(this.syncId, model).then(res => {
         if (res.status == 200) {
           this.resourcePage = res.data.rows;
           this.resourceTableConfig.total = res.data.total;
@@ -181,7 +191,7 @@ export default {
         const index = this.selResourcePage.findIndex(item => item.id === sel.id)
         index >= 0 && this.selResourcePage.splice(index, 1)
       })
-
+      this.$refs.resourceTable.reloadData();
     },
     addResource() {
       let selection = this.$refs.resourceTable.getSelection()
@@ -192,6 +202,7 @@ export default {
       selection.forEach(item => {
         this.selResourcePage.push(item)
       })
+      this.$refs.resourceTable.reloadData()
     },
     rowAction(row, index, action) {
       if (action == "edit") {

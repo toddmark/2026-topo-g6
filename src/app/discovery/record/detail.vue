@@ -18,7 +18,7 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="规则名称">
-                      <hite-link :border="true" @click="record.param.visible = true">{{ record.planName }}</hite-link>
+                      <hite-link :border="true" @click="ruleVisible = true">{{ record.planName }}</hite-link>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -102,14 +102,14 @@
           </hite-form>
         </hite-collapse>
       </div>
-      <hite-dialog :title="'规则参数'" :visible="record.param.visible" width="1000px" height="80%" @close="record.param.visible = false">
+      <hite-dialog :title="'规则参数'" :visible="ruleVisible" width="1000px" height="80%" @close="ruleVisible = false">
         <div style="padding:2px 12px 2px 12px;">
           <main class="content" style="padding:12px 1px 1px 1px;">
             <plan-info :params="record.param"></plan-info>
           </main>
         </div>
         <div slot="footer" class="dialog-footer">
-          <hite-button @click="record.param.visible = false">关闭</hite-button>
+          <hite-button @click="ruleVisible = false">关闭</hite-button>
         </div>
       </hite-dialog>
     </div>
