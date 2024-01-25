@@ -402,7 +402,7 @@
               }],
               grid: {
                 left: 50,
-                right: 60,
+                right: 80,
                 top: 60,
                 bottom: 60,
               },

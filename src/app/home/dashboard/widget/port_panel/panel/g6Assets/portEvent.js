@@ -12,7 +12,7 @@ export default {
   mounted() {
     const _this = this
     G6.registerNode(
-      'port-node',
+      'port-node' + _this.mountNodeId,
       {
         /**
          * 绘制节点，包含文本

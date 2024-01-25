@@ -530,7 +530,7 @@
             this.graphData.nodes.push({
               id: dm.id + '',
               label: index + 1, 
-              type: "port-node",
+              type: "port-node" + this.mountNodeId,
               direction: dm.direction,
               x: dm.x,
               y: dm.y,
@@ -544,7 +544,7 @@
             this.graphData.nodes.push({
               id: dm.id + '',
               label: index + 1, 
-              type: "port-node",
+              type: "port-node" + this.mountNodeId,
               direction: dm.direction,
               x: dm.x,
               y: dm.y,
@@ -558,7 +558,7 @@
             this.graphData.nodes.push({
               id: dm.id + '',
               label: index + 1, 
-              type: "port-node",
+              type: "port-node" + this.mountNodeId,
               direction: dm.direction,
               x: dm.x,
               y: dm.y,
@@ -572,7 +572,7 @@
               this.graphData.nodes.push({
                 id: dm.id + '',
                 label: index + 1, 
-                type: "port-node",
+                type: "port-node" + this.mountNodeId,
                 direction: dm.direction,
                 x: dm.x,
                 y: dm.y,

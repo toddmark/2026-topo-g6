@@ -546,8 +546,8 @@
                 }
               }],
               grid: {
-                left: 20,
-                right: 20,
+                left: 50,
+                right: 80,
                 top: 60,
                 bottom: 60,
               },
