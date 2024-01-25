@@ -1,6 +1,8 @@
 function addMousedown(el, binding, vnode) {
   const dialogHeaderEl = el.querySelector(".el-dialog__header");
   const dragDom = el.querySelector(".el-dialog");
+  //清除选择头部文字效果
+  dialogHeaderEl.onselectstart = new Function("return false");
   dialogHeaderEl.style.cssText += ";cursor:move;";
   dragDom.style.cssText += ";top:0px;";
 
@@ -24,10 +26,10 @@ function addMousedown(el, binding, vnode) {
     const screenWidth = document.body.clientWidth;
     const screenHeight = document.body.clientHeight;
 
-    const minDragDomLeft = dragDom.offsetLeft;
+    const minDragDomLeft = -dragDom.offsetLeft;
     const maxDragDomLeft = screenWidth - dragDom.offsetLeft - dragDomWidth;
 
-    const minDragDomTop = dragDom.offsetTop;
+    const minDragDomTop = -dragDom.offsetTop;
     const maxDragDomTop = screenHeight - dragDom.offsetTop - dragDomHeight;
 
     // 获取到的值带px 正则匹配替换
@@ -48,15 +50,15 @@ function addMousedown(el, binding, vnode) {
       let top = e.clientY - disY;
 
       // 边界处理
-      if (-left > minDragDomLeft) {
-        left = -minDragDomLeft;
-      } else if (left > maxDragDomLeft) {
+      if (left < minDragDomLeft) {
+        left = minDragDomLeft;
+      } else if (maxDragDomLeft > 0 && left > maxDragDomLeft) {
         left = maxDragDomLeft;
       }
 
-      if (-top > minDragDomTop) {
-        top = -minDragDomTop;
-      } else if (top > maxDragDomTop) {
+      if (top < minDragDomTop) {
+        top = minDragDomTop;
+      } else if (maxDragDomTop > 0 && top > maxDragDomTop) {
         top = maxDragDomTop;
       }
 
