@@ -52,6 +52,7 @@ export default {
               }
             }]
         },
+        defaultExpandAll: true,
       },
       childTableConfig: {
         selectMode: "",

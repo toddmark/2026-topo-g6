@@ -2,7 +2,7 @@
   <div class="container">
     <div class="main-wrapper">
       <div class="main-content">
-        <hite-main-table ref="samplingTable" :config="tableConfig" :page="page" @load="loadPage">
+        <hite-main-table ref="samplingTable" default-expand-all :config="tableConfig" :page="page" @load="loadPage">
           <template #headers>
             <hite-button type="primary" @click="addClick">新增</hite-button>
           </template>
