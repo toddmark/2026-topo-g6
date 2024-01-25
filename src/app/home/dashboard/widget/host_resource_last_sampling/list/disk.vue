@@ -17,17 +17,17 @@
           <div class="hardware-info-row">
             <div class="hardware-info-item">
               <span class="info-title">读速度：</span>
-              <hite-tooltip effect="dark" :content="Number.isNaN(Number(item.rbps.value))? 0: item.rbps.value + item.rbps.unit" placement="top-start">
+              <hite-tooltip effect="dark" :content="Number.isNaN(Number(item.rbps.value))? 0: __tFormatUnit(item.rbps.value, item.rbps.unit)" placement="top-start">
                 <span class="info-text">
-                  {{ Number.isNaN(Number(item.rbps.value))? 0: item.rbps.value + item.rbps.unit }}
+                  {{ Number.isNaN(Number(item.rbps.value))? 0: __tFormatUnit(item.rbps.value, item.rbps.unit) }}
                 </span>
               </hite-tooltip>
             </div>
             <div class="hardware-info-item">
               <span class="info-title">写速度：</span>
-              <hite-tooltip effect="dark" :content="Number.isNaN(Number(item.wbps.value))? 0: item.wbps.value + item.rbps.unit" placement="top-start">
+              <hite-tooltip effect="dark" :content="Number.isNaN(Number(item.wbps.value))? 0: __tFormatUnit(item.wbps.value, item.wbps.unit)" placement="top-start">
                 <span class="info-text">
-                  {{ Number.isNaN(Number(item.wbps.value))? 0: item.wbps.value + item.rbps.unit }}
+                  {{ Number.isNaN(Number(item.wbps.value))? 0: __tFormatUnit(item.wbps.value, item.wbps.unit) }}
                 </span>
               </hite-tooltip>
             </div>
@@ -35,24 +35,24 @@
           <div class="hardware-info-row">
             <div class="hardware-info-item">
               <span class="info-title">总容量：</span>
-              <hite-tooltip effect="dark" :content="(Number.isNaN(Number(item.total.value))? 0: item.total.value) + item.total.unit" placement="top-start">
+              <hite-tooltip effect="dark" :content="Number.isNaN(Number(item.total.value))? 0: __tFormatUnit(item.total.value, item.total.unit)" placement="top-start">
                 <span class="info-text">
-                  {{ Number.isNaN(Number(item.total.value))? 0: item.total.value + item.total.unit }}
+                  {{ Number.isNaN(Number(item.total.value))? 0: __tFormatUnit(item.total.value, item.total.unit) }}
                 </span>
               </hite-tooltip>
             </div>
             <div class="hardware-info-item">
               <span class="info-title">已用：</span>
-              <hite-tooltip effect="dark" :content="(Number.isNaN(Number(item.used.value))? 0: item.used.value) + item.used.unit" placement="top-start">
+              <hite-tooltip effect="dark" :content="Number.isNaN(Number(item.used.value))? 0: __tFormatUnit(item.used.value, item.used.unit)" placement="top-start">
                 <span class="info-text">
-                  {{ Number.isNaN(Number(item.used.value))? 0: item.used.value + item.used.unit }}
+                  {{ Number.isNaN(Number(item.used.value))? 0: __tFormatUnit(item.used.value, item.used.unit) }}
                 </span>
               </hite-tooltip>
             </div>
             <div class="hardware-info-item">
               <span class="info-title">剩余：</span>
-              <hite-tooltip effect="dark" :content="((Number.isNaN(Number(item.total.value))? 0: item.total.value) - (Number.isNaN(Number(item.used.value))? 0: item.used.value)) +  item.used.unit"  placement="top-start">
-                <span class="info-text">{{ ((Number.isNaN(Number(item.total.value))? 0: item.total.value) - (Number.isNaN(Number(item.used.value))? 0: item.used.value)) +  item.used.unit }}</span>
+              <hite-tooltip effect="dark" :content="__tFormatUnit(((Number.isNaN(Number(item.total.value))? 0: item.total.value) - (Number.isNaN(Number(item.used.value))? 0: item.used.value)),  item.used.unit)"  placement="top-start">
+                <span class="info-text">{{ __tFormatUnit(((Number.isNaN(Number(item.total.value))? 0: item.total.value) - (Number.isNaN(Number(item.used.value))? 0: item.used.value)),  item.used.unit) }}</span>
               </hite-tooltip>
             </div>
           </div>

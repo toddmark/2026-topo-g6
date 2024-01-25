@@ -21,8 +21,8 @@
             </div>
             <div class="hardware-info-item">
               <span class="info-title">转速：</span>
-              <hite-tooltip effect="dark" :content="item.value != null && item.value != ''? (item.value + item.unit) : '--'" :disabled="item.value == null || item.value == ''" placement="top-start">
-                <span class="info-text">{{ item.value != null && item.value != ''? (item.value + item.unit) : '--' }}</span>
+              <hite-tooltip effect="dark" :content="item.value != null && item.value != ''? this.__tFormatUnit(item.value, item.unit) : '--'" :disabled="item.value == null || item.value == ''" placement="top-start">
+                <span class="info-text">{{ item.value != null && item.value != ''? this.__tFormatUnit(item.value, item.unit) : '--' }}</span>
               </hite-tooltip>
             </div>
           </div>

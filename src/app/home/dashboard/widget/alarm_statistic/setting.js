@@ -27,7 +27,7 @@ export default {
         frequency: -1,
         alarmLevel: ['1', '2', '3', '4', '5'],
         chartType: "bar",
-        graphProps: ['showUnit'],
+        graphProps: [],
       },
       rules: {
         label: [

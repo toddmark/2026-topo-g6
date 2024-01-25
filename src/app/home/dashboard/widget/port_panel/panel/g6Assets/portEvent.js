@@ -375,23 +375,23 @@ export default {
           </li>
           <li>
             <span class="label">带宽：</span>
-            <span class="text">${data.ifSpeed != null? data.ifSpeed: ''}</span>
+            <span class="text">${data.ifSpeed != null? this.changeUnit(data.ifSpeed, data.ifSpeedUnit): ''}</span>
           </li>
           <li>
             <span class="label">负载：</span>
-            <span class="text">${data.bwUsage != null? data.bwUsage: ''}</span>
+            <span class="text">${data.bwUsage != null? this.changeUnit(data.bwUsage, data.bwUsageUnit): ''}</span>
           </li>
           <li>
             <span class="label">流量速率：</span>
-            <span class="text">${data.flowRate != null? data.flowRate: ''}</span>
+            <span class="text">${data.flowRate != null? this.changeUnit(data.flowRate, data.flowRateUnit): ''}</span>
           </li>
           <li>
             <span class="label">丢包率：</span>
-            <span class="text">${data.per != null? data.per: ''}</span>
+            <span class="text">${data.per != null? this.changeUnit(data.per, data.perUnit): ''}</span>
           </li>
           <li>
             <span class="label">误码率：</span>
-            <span class="text">${data.ber != null? data.ber: ''}</span>
+            <span class="text">${data.ber != null? this.changeUnit(data.ber, data.berUnit): ''}</span>
           </li>
         </ul>
       `
@@ -424,23 +424,32 @@ export default {
           </li>
           <li>
             <span class="label">名义速率：</span>
-            <span class="text">${data.bitRate != null? data.bitRate: ''}</span>
+            <span class="text">${data.bitRate != null? this.changeUnit(data.bitRate, data.bitRateUnit): ''}</span>
           </li>
           <li>
             <span class="label">发送功率：</span>
-            <span class="text">${data.txPowerBm != null? data.txPowerBm: ''}</span>
+            <span class="text">${data.txPowerBm != null? this.changeUnit(data.txPowerBm, data.txPowerBmUnit): ''}</span>
           </li>
           <li>
             <span class="label">接收功率：</span>
-            <span class="text">${data.rxPowerBm != null? data.rxPowerBm: ''}</span>
+            <span class="text">${data.rxPowerBm != null? this.changeUnit(data.rxPowerBm, data.rxPowerBmUnit): ''}</span>
           </li>
           <li>
             <span class="label">温度：</span>
-            <span class="text">${data.temperature != null? data.temperature: ''}</span>
+            <span class="text">${data.temperature != null? this.changeUnit(data.temperature, data.temperatureUnit): ''}</span>
           </li>
         </ul>
       `
       }
     },
+    changeUnit(value, unit) {
+      if(unit == null || unit == '') {
+        return value
+      } else if(unit == '%') {
+        return value + unit
+      } else {
+        return this.__tFormatUnit(value, unit)
+      }
+    }
   },
 }
