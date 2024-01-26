@@ -4,6 +4,7 @@
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goBack">返回</hite-button>
         <hite-button type="primary" @click="save" :disabled="!unsave">保存</hite-button>
+        <hite-button type="primary" @click="goAdd">新增</hite-button>
         <hite-button type="primary" @click="start">开始发现</hite-button>
       </div>
       <div class="main-content">

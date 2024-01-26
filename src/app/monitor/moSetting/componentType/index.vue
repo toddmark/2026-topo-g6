@@ -4,7 +4,7 @@
       <div class="main-content">
         <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="queryComponentTypeList">
           <template #headers>     
-            <hite-button type="primary" permission="monitor:componentType:add" @click="addComponentType">新增</hite-button>
+            <hite-button type="primary" @click="addComponentType">新增</hite-button>
           </template>
         </hite-main-table>
       </div>

@@ -12,7 +12,7 @@
                 <hite-radio-group v-model="params.mode" :enum="'discovery_mode'" disabled />
               </hite-form-item>
               <hite-form-item label="入库方式">
-                <hite-radio-group v-model="params.importMode" :enum="'discovery_import_mode'" disabled/>
+                <hite-radio-group v-model="params.importMode" :enum="'discovery_import_mode'" disabled />
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
@@ -26,31 +26,39 @@
 
       <hite-collapse-item title="发现范围" name="2">
         <main class="content" style="padding:12px 1px 1px 1px;">
-          <hite-col :span="11">
+          <hite-col :span="12">
             <hite-form-item label="发现方式">
               <hite-radio-group v-model="params.method" :enum="'discovery_method'" disabled />
             </hite-form-item>
           </hite-col>
-          <hite-col :span="11">
+          <hite-col :span="12">
             <hite-form-item v-if="params.method == 'recursion'" label="发现深度">
               <el-input-number v-model="params.depthLimit" :min="2" :max="5" controls-position="right" disabled />
             </hite-form-item>
           </hite-col>
-          <hite-col :span="22" :gutter="20">
+          <hite-col :span="24">
             <hite-form-item v-if="params.method == 'direct'" label="生效IP网段" prop="ipRanges">
               <hite-ip-range v-model="params.ipRanges" :multiple="true" disabled></hite-ip-range>
             </hite-form-item>
           </hite-col>
-          <hite-col :span="22" :gutter="20">
+          <hite-col :span="24" style="display: flex;">
             <hite-form-item label="发现类型">
               <hite-radio-group v-model="meta"
                 :options="[{ value: 'all', label: '所有' }, { value: 'custom', label: '自定义' }]" disabled>
               </hite-radio-group>
             </hite-form-item>
+            <hite-form-item label="" label-width="0px" v-if="meta == 'custom'" style="width: calc(100% - 282px)">
+              <meta-resource v-model="params.metaClasses" :multiple="true" disabled></meta-resource>
+            </hite-form-item>
           </hite-col>
-          <hite-col :span="22" :gutter="20">
+          <!-- <hite-col :span="22" :gutter="20">
             <hite-form-item label="资源类型">
               <meta-resource v-model="params.metaClasses" :multiple="true" disabled></meta-resource>
+            </hite-form-item>
+          </hite-col> -->
+          <hite-col :span="24">
+            <hite-form-item label="排除类型">
+              <meta-resource v-model="params.excludeMetaClasses" :multiple="true" disabled></meta-resource>
             </hite-form-item>
           </hite-col>
         </main>
