@@ -452,7 +452,9 @@ const Grid = {
     const gridDiv = document.getElementsByClassName("g6-grid-container")[0];
     const templateDiv = document.getElementsByClassName("template_resize_container")[0];
     appMain.style.background = "none";
-    templateDiv.style.background = "none";
+    if (templateDiv) {
+      templateDiv.style.background = "none";
+    }
     gridDiv.style.display = "block";
     gridDiv.style.backgroundColor =
       "var(--basic-bg-color)";
@@ -462,7 +464,9 @@ const Grid = {
     const gridDiv = document.getElementsByClassName("g6-grid-container")[0];
     const templateDiv = document.getElementsByClassName("template_resize_container")[0];
     appMain.style.background = "";
-    templateDiv.style.background = "";
+    if (templateDiv) {
+      templateDiv.style.background = "";
+    }
     gridDiv.style.display = "none";
   }
 }

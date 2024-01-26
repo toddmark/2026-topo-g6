@@ -304,6 +304,7 @@ export default {
           })
           // this.rePaint();
           this.config.nodeStyle = "normal";
+          this.graph.changeData();
           break;
 
         case "nodeStyleCard":
@@ -312,6 +313,7 @@ export default {
           })
           // this.rePaint();
           this.config.nodeStyle = "card";
+          this.graph.changeData();
           break;
 
         case "nodeLabel":

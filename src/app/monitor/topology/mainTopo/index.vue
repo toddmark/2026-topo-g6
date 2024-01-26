@@ -578,7 +578,7 @@ export default {
       graph.data(this.topoData); // 读取 Step 2 中的数据源到图上
 
       // 保存之后会重新走 initG6 逻辑需要处理编辑态
-      if (this.$refs["topoTool"].isEdit) {
+      if (this.$refs["topoTool"]?.isEdit) {
         this.graph.setMode("editNode");
         // this.graph.changeData();
         Grid.show();
