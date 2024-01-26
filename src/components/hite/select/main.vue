@@ -199,7 +199,7 @@ export default {
         this.options.length == 0
       ) {
         this.finalOptions = [];
-        console.log("建议不要这样使用hiteselect组件:请直接自己写el-options");
+        // console.log("建议不要这样使用hiteselect组件:请直接自己写el-options");
       } else {
         this.$message({
           message: "hiteselect组件使用错误:",

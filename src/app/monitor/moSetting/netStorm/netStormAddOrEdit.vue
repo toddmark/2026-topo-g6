@@ -22,7 +22,7 @@
           ref="form"
           class="content-form"
         >
-          <hite-collapse v-model="showCollapse">
+          <hite-collapse>
             <hite-collapse-item title="基本设置" name="1">
               <main class="content">
                 <el-row>
@@ -49,7 +49,7 @@
                         controls-position="right"
                         :disabled="ifDetailMode"
                         v-model="form.interval"
-                        :min="1"
+                        :min="0"
                       />
                     </hite-form-item>
                   </el-col>
@@ -60,7 +60,7 @@
                         controls-position="right"
                         v-model="form.collectorInPkt"
                         :readonly="ifDetailMode"
-                        :min="1"
+                        :min="0"
                         :max="99999999"
                       ></el-input-number>
                     </hite-form-item>
@@ -79,7 +79,7 @@
                         controls-position="right"
                         :disabled="ifDetailMode"
                         v-model="form.inPkt"
-                        :min="1"
+                        :min="0"
                         :max="99999999"
                       ></el-input-number>
                     </hite-form-item>
@@ -98,7 +98,7 @@
                         controls-position="right"
                         :disabled="ifDetailMode"
                         v-model="form.outPkt"
-                        :min="1"
+                        :min="0"
                         :max="99999999"
                       ></el-input-number>
                     </hite-form-item>
@@ -117,7 +117,7 @@
                         controls-position="right"
                         :disabled="ifDetailMode"
                         v-model="form.inDiscard"
-                        :min="1"
+                        :min="0"
                         :max="99999999"
                       ></el-input-number>
                     </hite-form-item>
@@ -136,7 +136,7 @@
                         controls-position="right"
                         :disabled="ifDetailMode"
                         v-model="form.outDiscard"
-                        :min="1"
+                        :min="0"
                         :max="99999999"
                       ></el-input-number>
                     </hite-form-item>
@@ -155,7 +155,7 @@
                         controls-position="right"
                         :disabled="ifDetailMode"
                         v-model="form.cpu"
-                        :min="1"
+                        :min="0"
                         :max="100"
                       ></el-input-number>
                     </hite-form-item>
@@ -190,7 +190,7 @@
                     <hite-form-item label="风暴认定(%)" class="storm-detect">
                       <el-input-number
                         controls-position="right"
-                        :min="1"
+                        :min="0"
                         :max="100"
                         v-model="form.stormRate"
                       />
@@ -557,7 +557,6 @@ export default {
           },
         ],
       },
-      showCollapse: [],
     };
   },
 
@@ -627,7 +626,6 @@ export default {
   mounted() {
     const id = this.$route.params.id;
     if (id) {
-      this.showCollapse = [];
     }
     this.getDetail().then(() => {
       this.$nextTick(() => {
@@ -644,7 +642,6 @@ export default {
           if (nodeData) {
             const id = this.$route.params.id;
             if (id) {
-              this.showCollapse = ["1", "2"];
               stormService.getInfo(id).then((res) => {
                 if (res.status === 200) {
                   this.form = res.data;

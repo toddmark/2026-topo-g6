@@ -249,9 +249,12 @@ export default {
   }
 }
 .combo-edit-picker {
-  ::v-deep .color-eye {
+  ::v-deep .font-color-outer-wrapper {
     width: 180px;
     height: 32px;
+  }
+  ::v-deep .color-eye {
+    width: 170px;
   }
 }
 </style>

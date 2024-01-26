@@ -8,7 +8,7 @@
         <slot name="rightside"></slot>
       </template>
     </template-switch>
-    <template-resize :leftWidth="leftWidth" :height="height" v-else>
+    <template-resize :leftWidth="leftWidth" :height="height" v-else v-bind="$attrs">
       <template v-slot:leftside>
         <slot name="leftside"></slot>
       </template>
@@ -52,7 +52,7 @@ export default {
   },
   created() { },
   mounted() {
-    
+
   },
   methods: {
   },

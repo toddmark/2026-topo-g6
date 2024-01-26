@@ -467,6 +467,7 @@ export default {
       } else {
         this.$refs.virtualNodeTree.setCheckedNodes([data]);
       }
+
       this.form.config.virtualNode = {
         id: data.id,
         isLeaf: data.isLeaf,

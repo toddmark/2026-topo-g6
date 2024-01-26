@@ -1,6 +1,6 @@
 <template>
   <div class="topology-edit-container container">
-    <left-right-template :leftWidth="280" height="100%">
+    <left-right-template :leftWidth="280" height="100%" :showSwitch="true">
       <div class="leftsideBody" slot="leftside">
         <LeftMenuTree ref="leftTree" @changeCurrentTopo="changeCurrentTopo" />
       </div>

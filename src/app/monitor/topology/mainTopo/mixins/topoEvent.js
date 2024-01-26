@@ -408,8 +408,9 @@ export default {
         }
 
         if (evt.action === "zoom") {
-          const nowData = this.graph.save();
-          this.graph.changeData(nowData);
+          //! save changeData不能频繁调用，有严重的性能问题
+          // const nowData = this.graph.save();
+          // this.graph.changeData(nowData);
           this.sortLayerOrder();
         }
       });
