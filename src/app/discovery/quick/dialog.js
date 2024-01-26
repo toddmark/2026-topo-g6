@@ -5,6 +5,10 @@ import radarDark from "../radar-dark.json"
 import radarLight from "../radar-light.json"
 
 export default {
+  components: {
+    metaResource,
+    samplingSelect
+  },
   props: {
     plan: {
       type: Object,
@@ -19,9 +23,18 @@ export default {
       default: () => ({}),
     },
   },
-  components: {
-    metaResource,
-    samplingSelect
+  data() {
+    let params = JSON.parse(JSON.stringify(this.plan));
+    params.mode = "res_comp";
+    params.importMode = "auto";
+    return {
+      params: params,
+      meta: "custom",
+      visible: true,
+      rules:{
+        ipRanges: [{ type: "array", required: true, message: "不能为空", trigger: "change" }]
+      }
+    };
   },
   computed: {
     radar(){
@@ -31,20 +44,20 @@ export default {
         return {jsonData: radarLight};
       }
     },
-    rules() {
-      const rules = {};
+    // rules() {
+    //   const rules = {};
 
-      if (this.params.method !== "refresh") {
-        rules.ipRanges = [{ type: "array", required: true, message: "不能为空", trigger: "change" }];
-      }
+    //   if (this.params.method !== "refresh") {
+    //     rules.;
+    //   }
 
-      // method 切换时，清空 ipRanges 校验
-      this.$nextTick(() => {
-        this?.$refs?.form?.clearValidate("ipRanges");
-      });
+    //   // method 切换时，清空 ipRanges 校验
+    //   this.$nextTick(() => {
+    //     this?.$refs?.form?.clearValidate("ipRanges");
+    //   });
 
-      return rules;
-    },
+    //   return rules;
+    // },
     disabled() {
       return this.mode == 'static';
     },
@@ -68,16 +81,6 @@ export default {
     },
   },
   created() {
-  },
-  data() {
-    let params = JSON.parse(JSON.stringify(this.plan));
-    params.mode = "res_comp";
-    params.importMode = "auto";
-    return {
-      params: params,
-      meta: "custom",
-      visible: true,
-    };
   },
   methods: {
     onMethodChange(val){

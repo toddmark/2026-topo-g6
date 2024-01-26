@@ -733,6 +733,9 @@ Vue.mixin({
           u = "p";
         } else if (s == "T") {
           u = "P";
+        } else { // 单位不带数量级前缀
+          unit = 'K' + unit
+          u = 'K'
         }
         if (u != "") {
           u = u + unit.slice(1);

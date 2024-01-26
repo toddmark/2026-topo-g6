@@ -25,8 +25,6 @@
 </template>
 
 <script src="./index.js"></script>
-
-
 <style lang="scss">
 .resource-container {
   .leftsideBody {

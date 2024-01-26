@@ -8,7 +8,7 @@ import utils from '@/utils/utils.js'
 import { getArray } from "@/utils/index.js";
 import { levelOrderTraversal } from "@/utils/tree";
 import fileService from "@/api/file/fileService.js";
-import trapSettingService from '@/api/monitor/trapSettingService.js';
+import moTemplateService from "@/api/monitor/moTemplateService.js";
 import kbLabelService from "@/api/kb/kbSetting/kbLabel/kbLabelService";
 import kbTypeService from '@/api/kb/kbSetting/kbType/kbTypeService';
 import kbKnowledgeService from "@/api/kb/kbKnowledge/kbKnowledgeService";
@@ -160,7 +160,11 @@ export default {
       syslogType,
       isCollectionType: false,
       fishboneData: [],
-      showMore: false
+      showMore: false,
+      alarmRuleDetailVisible: false,
+      delayOptions: [{value:0, label:"0次"},{value:1, label:"1次"},{value:2, label:"2次"},{value:3, label:"3次"}],
+      templateOptions: [],
+      columns: [],
     }
   },
   watch: {
@@ -189,6 +193,7 @@ export default {
       alarmService.getAlarm(this.form.id).then(res => {
         if (res.status == 200) {
           this.form = res.data ? res.data : {}
+          this.getNodeTemplateList()
           this.fishboneData = []
           if(this.form.historyAlarmList && this.form.historyAlarmList.length > 0) {
             const index = this.form.historyAlarmList.findIndex(h => h.id == this.form.id)
@@ -213,13 +218,6 @@ export default {
               })
             } else if(index == 0) { // 当前告警在historyAlarmList中就是第一条，说明后面没有告警了
               this.showMore = false
-              // this.fishboneData.push({
-              //   id: this.form.id,
-              //   isCurrent: true,
-              //   alarmTime: this.form.alarmTime,
-              //   alarmStatus: this.form.alarmStatus,
-              //   left: 0
-              // })
               let len = Math.min(this.form.historyAlarmList.length, 8)
               for(let i = 0; i < len; i++) {
                 const item = this.form.historyAlarmList[i]
@@ -233,23 +231,6 @@ export default {
               }
             } else { // 当前告警在historyAlarmList中，非第一条，说明后面产生的告警少于8条
               this.showMore = false
-              // for(let i = 0; i < index; i ++) {
-              //   const item = this.form.historyAlarmList[i]
-              //   this.fishboneData.push({
-              //     id: item.id,
-              //     isCurrent: false,
-              //     alarmTime: item.alarmTime,
-              //     alarmStatus: item.alarmStatus,
-              //     left: 0
-              //   })
-              // }
-              // this.fishboneData.push({
-              //   id: this.form.id,
-              //   isCurrent: true,
-              //   alarmTime: this.form.alarmTime,
-              //   alarmStatus: this.form.alarmStatus,
-              //   left: 0
-              // })
               let len = Math.min(this.form.historyAlarmList.length, 8)
               for(let i = 0; i < len; i++) {
                 const item = this.form.historyAlarmList[i]
@@ -297,20 +278,6 @@ export default {
                   description: ''
                 })
               }
-              // trapSettingService.getTrapSetting().then(res => {
-              //   if (res.status == 200) {
-              //     if (res.data.config != null) {
-              //       this.variableList.forEach(v => {
-              //         if (Object.hasOwn(res.data.config, v.key)) {
-              //           v.description = res.data.config[v.key]
-              //         }
-              //       })
-              //     }
-              //   } else {
-              //     // this.$message.error(res.message);
-              //     this.$errorTip(res.message)
-              //   }
-              // })
             }
             this.showfilterPanel = true
           }
@@ -762,6 +729,36 @@ export default {
     },
     tinymceLoadFinish() {
       this.addKbData.tinymceLoading = false;
+    },
+    popAlarmRuleDetail() {
+      this.alarmRuleDetailVisible = true
+    },
+    getNodeTemplateList() {
+      if(!this.form.detectorExpression.resourceClass) {
+        this.templateOptions = []
+        return
+      }
+      return moTemplateService.queryTemplateList({
+        filters: [],
+        pageNum: 1,
+        pageSize: 100,
+        resourceClass: this.form.detectorExpression.resourceClass
+      }).then(res => {
+        if (res.status == 200) {
+          const templateList = res.data.rows
+          this.templateOptions = []
+          templateList && templateList.length > 0 && templateList.forEach(item => {
+            this.templateOptions.push({
+              label: item.label,
+              value: item.id,
+              isDefault: item.isDefault,
+            })
+          })
+        } else {
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
+        }
+      })
     },
   },
 };

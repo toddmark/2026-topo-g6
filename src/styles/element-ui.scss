@@ -1492,6 +1492,7 @@
 .select_bottom {
   position: absolute;
   background: var(--select-el-input__inner-bg);
+  border-color: var(--basic-border-color);
 
   .el-select-dropdown__item {
     color: var(--basic-font-color);

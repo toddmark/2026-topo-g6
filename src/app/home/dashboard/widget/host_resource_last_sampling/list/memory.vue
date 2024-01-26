@@ -7,9 +7,9 @@
             <span class="header-label">
               已用物理内存：
             </span>
-            <hite-tooltip effect="dark" :content="Number.isNaN(Number(form.used.value))? 0: form.used.value + form.used.unit" placement="top-start">
+            <hite-tooltip effect="dark" :content="Number.isNaN(Number(form.used.value))? 0: this.__tFormatUnit(form.used.value, form.used.unit)" placement="top-start">
               <span class="header-value">
-                {{ Number.isNaN(Number(form.used.value))? 0: form.used.value + form.used.unit }}
+                {{ Number.isNaN(Number(form.used.value))? 0: this.__tFormatUnit(form.used.value, form.used.unit) }}
               </span>
             </hite-tooltip>
           </div>
@@ -17,9 +17,9 @@
             <span class="header-label">
               物理内存总数：
             </span>
-            <hite-tooltip effect="dark" :content="Number.isNaN(Number(form.total.value))? 0: form.total.value + form.total.unit" placement="top-start">
+            <hite-tooltip effect="dark" :content="Number.isNaN(Number(form.total.value))? 0: this.__tFormatUnit(form.total.value, form.total.unit)" placement="top-start">
               <span class="header-value">
-                {{ Number.isNaN(Number(form.total.value))? 0: form.total.value + form.total.unit }}
+                {{ Number.isNaN(Number(form.total.value))? 0: this.__tFormatUnit(form.total.value, form.total.unit) }}
               </span>
             </hite-tooltip>
           </div>
@@ -39,9 +39,9 @@
             <span class="header-label">
               {{ form.resourceClass == 'windows'? '已用虚拟内存：': '已用SWAP：' }}
             </span>
-            <hite-tooltip effect="dark" :content="Number.isNaN(Number(form.swapUsed.value))? 0: form.swapUsed.value + form.swapUsed.unit" placement="top-start">
+            <hite-tooltip effect="dark" :content="Number.isNaN(Number(form.swapUsed.value))? 0: this.__tFormatUnit(form.swapUsed.value, form.swapUsed.unit)" placement="top-start">
               <span class="header-value">
-                {{ Number.isNaN(Number(form.swapUsed.value))? 0: form.swapUsed.value + form.swapUsed.unit }}
+                {{ Number.isNaN(Number(form.swapUsed.value))? 0: this.__tFormatUnit(form.swapUsed.value, form.swapUsed.unit) }}
               </span>
             </hite-tooltip>
           </div>
@@ -49,9 +49,9 @@
             <span class="header-label">
               {{ form.resourceClass == 'windows'? '虚拟内存总数：': 'SWAP总数：' }}
             </span>
-            <hite-tooltip effect="dark" :content="Number.isNaN(Number(form.swapTotal.value))? 0: form.swapTotal.value + form.swapTotal.unit" placement="top-start">
+            <hite-tooltip effect="dark" :content="Number.isNaN(Number(form.swapTotal.value))? 0: this.__tFormatUnit(form.swapTotal.value, form.swapTotal.unit)" placement="top-start">
               <span class="header-value">
-                {{ Number.isNaN(Number(form.swapTotal.value))? 0: form.swapTotal.value + form.swapTotal.unit }}
+                {{ Number.isNaN(Number(form.swapTotal.value))? 0: this.__tFormatUnit(form.swapTotal.value, form.swapTotal.unit) }}
               </span>
             </hite-tooltip>
           </div>

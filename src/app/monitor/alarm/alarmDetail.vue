@@ -192,7 +192,8 @@
                 <hite-row v-if="form.alarmType == 'perf'">
                   <hite-col :span="12">
                     <hite-form-item label="告警规则" prop="detectorLabel">
-                      <hite-link :border="true" @click="toAlarmRuleDetail">{{ form.detectorLabel }}</hite-link>
+                      <!-- <hite-link :border="true" @click="toAlarmRuleDetail">{{ form.detectorLabel }}</hite-link> -->
+                      <hite-link :border="true" @click="popAlarmRuleDetail">{{ form.detectorLabel }}</hite-link>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
@@ -221,9 +222,9 @@
                   </hite-col>
                 </hite-row>
                 <hite-row v-if="form.alarmType == 'perf'">
-                  <hite-form-item label="参数设置" prop="detectorExpression">
+                  <hite-form-item label="参数设置">
                     <hite-filter-panel
-                      v-model="form.detectorExpression"
+                      v-model="form.detectorExpression.expressions"
                       :columns="columns"
                       v-if="showfilterPanel"
                       :headerTitles="[
@@ -238,9 +239,9 @@
                   </hite-form-item>
                 </hite-row>
                 <hite-row v-if="form.alarmType == 'trap'">
-                  <hite-form-item label="参数设置" prop="detectorExpression">
+                  <hite-form-item label="参数设置">
                     <hite-filter-panel
-                      :value="form.detectorExpression"
+                      :value="form.detectorExpression.expressions"
                       :columns="[]"
                       v-if="showfilterPanel"
                       :headerTitles="[
@@ -521,7 +522,7 @@
     <hite-dialog
       title="历史数据"
       :visible.sync="showRecoverChartVisible"
-      width="1000px"
+      width="900px"
       @close="showRecoverChartVisible = false"
     >
       <div class="dialog-wrapper">
@@ -536,7 +537,7 @@
     <hite-dialog
       title="实时数据"
       :visible.sync="showAlarmChartVisible"
-      width="1000px"
+      width="900px"
       @close="showAlarmChartVisible = false"
     >
       <div class="dialog-wrapper">
@@ -601,6 +602,126 @@
         <el-button @click="closeAddKbDialog">取消</el-button>
         <el-button type="primary" :loading="addKbData.btnLoading" @click="confirmAddKbDialog">确定</el-button>
       </span>
+    </hite-dialog>
+    <hite-dialog title="告警规则详情" :visible.sync="alarmRuleDetailVisible" width="80%" @close="alarmRuleDetailVisible = false">
+      <div class="dialog-wrapper">
+        <div class="container alarmRuleDetail-container">
+          <section class="main-collapse-wrapper">
+            <section class="main-content">
+              <hite-form
+                :model="form"
+                :rules="rules"
+                label-position="right"
+                label-width="120px"
+                ref="form"
+                class="content-form"
+              >
+                <hite-collapse>
+                  <hite-collapse-item title="基本信息" name="1">
+                    <main class="content">
+                      <hite-row>
+                        <hite-col :span="12">
+                          <hite-form-item label="告警规则" prop="label">
+                            <hite-input v-model="form.detectorExpression.label" readonly="readonly"></hite-input>
+                          </hite-form-item>
+                        </hite-col>
+                        <hite-col :span="12">
+                          <hite-form-item label="标记">
+                            <hite-select v-model="form.detectorExpression.flag" enum="system_flag" disabled></hite-select>
+                          </hite-form-item>
+                        </hite-col>
+                      </hite-row>
+                      <hite-row>
+                        <hite-col :span="12">
+                          <hite-form-item label="告警等级" prop="level">
+                            <el-radio-group v-model="form.detectorExpression.level" disabled class="level-radios" style="padding-right: 20px;">
+                              <el-radio :label="5"><span class="urgency">紧急</span></el-radio>
+                              <el-radio :label="4"><span class="senior">高级</span></el-radio>
+                              <el-radio :label="3"><span class="lurgency">普通</span></el-radio>
+                              <el-radio :label="2"><span class="general">警告</span></el-radio>
+                              <el-radio :label="1"><span class="hint">提示</span></el-radio>
+                            </el-radio-group>
+                          </hite-form-item>
+                        </hite-col>
+                        <hite-col :span="12">
+                          <hite-form-item label="告警类型" prop="type">
+                            <hite-select v-model="form.detectorExpression.type" enum="monitor_detector_type" disabled></hite-select>
+                          </hite-form-item>
+                        </hite-col>
+                      </hite-row>
+                      <hite-row>
+                        <hite-col :span="12">
+                          <hite-form-item label="告警延迟">
+                            <!-- <el-input-number v-model="form.alarmDelay" controls-position="right" disabled></el-input-number> -->
+                            <hite-select v-model="form.detectorExpression.alarmDelay" :options="delayOptions" disabled></hite-select>
+                          </hite-form-item>
+                        </hite-col>
+                        <hite-col :span="12">
+                          <hite-form-item label="恢复延迟" prop="recoverDelay">
+                            <!-- <el-input-number v-model="form.recoverDelay" controls-position="right" disabled></el-input-number> -->
+                            <hite-select v-model="form.detectorExpression.recoverDelay" :options="delayOptions" disabled></hite-select>
+                          </hite-form-item>
+                        </hite-col>
+                      </hite-row>
+                      <hite-row>
+                        <hite-col :span="12">
+                          <hite-form-item label="监控规则" prop="templates">
+                            <hite-select v-model="form.detectorExpression.templates" :options="templateOptions" multiple disabled></hite-select>
+                          </hite-form-item>
+                        </hite-col>
+                        <hite-col :span="12">
+                          <hite-form-item label="人工恢复" prop="manualRecover">
+                            <hite-checkbox v-model="form.detectorExpression.manualRecover" disabled></hite-checkbox>
+                          </hite-form-item>
+                        </hite-col>
+                      </hite-row>
+                      <hite-row>
+                        <hite-col>
+                          <hite-form-item label="描述" prop="description">
+                            <hite-input v-model="form.detectorExpression.description" type="textarea" readonly="readonly"></hite-input>
+                          </hite-form-item>
+                        </hite-col>
+                      </hite-row>
+                    </main>
+                  </hite-collapse-item>
+                  <hite-collapse-item title="告警信息" name="2">
+                    <main class="content">
+                      <hite-row>
+                        <hite-col :span="12">
+                          <hite-form-item label="指标名称" prop="indicator">
+                            <hite-input :value="form.detectorExpression.indicator?form.detectorExpression.indicator.label: ''" readonly="readonly"></hite-input>
+                          </hite-form-item>
+                        </hite-col>
+                      </hite-row>
+                      <hite-row>
+                        <hite-form-item label="参数设置" prop="expressions" v-if="form.detectorExpression.indicator !=null && form.detectorExpression.indicator != ''">
+                          <hite-filter-panel v-model="form.detectorExpression.expressions" :columns="columns" :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']" readonly></hite-filter-panel>
+                        </hite-form-item>
+                      </hite-row>
+                    </main>
+                  </hite-collapse-item>
+                  <hite-collapse-item title="恢复信息" name="3">
+                    <main class="content">
+                      <hite-form-item label="恢复信息">
+                        <hite-radio-group v-model="form.detectorExpression.customRecover" disabled>
+                          <el-radio :label="false">不满足告警条件</el-radio>
+                          <el-radio :label="true">自定义</el-radio>
+                        </hite-radio-group>
+                      </hite-form-item>
+                      <hite-form-item label="参数设置" prop="recoverExpressions" v-if="form.detectorExpression.customRecover && form.detectorExpression.indicator !=null && form.detectorExpression.indicator != ''">
+                        <hite-filter-panel v-model="form.detectorExpression.recoverExpressions" :columns="columns" :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']" readonly></hite-filter-panel>
+                      </hite-form-item>
+                    </main>
+                  </hite-collapse-item>
+                </hite-collapse>
+              </hite-form>
+            </section>
+          </section>
+        </div>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="primary" @click="alarmRuleDetailVisible = false">确定</hite-button>
+      </div>
     </hite-dialog>
     <hite-beeper
       v-if="isBeeper && this.form.alarmStatus === 'ALARM'"
