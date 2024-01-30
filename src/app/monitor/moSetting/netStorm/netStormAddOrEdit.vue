@@ -295,9 +295,17 @@
                           </el-table-column>
                           <el-table-column prop="linkLabel" label="物理链路">
                           </el-table-column>
-                          <el-table-column prop="vlan" label="Vlan" width="100">
+                          <el-table-column
+                            prop="portVlan"
+                            label="Vlan"
+                            width="100"
+                          >
                           </el-table-column>
-                          <el-table-column prop="port" label="端口" width="200">
+                          <el-table-column
+                            prop="portLabel"
+                            label="端口"
+                            width="200"
+                          >
                           </el-table-column>
                           <el-table-column label="操作" width="110">
                             <template slot="header" slot-scope="scope">
@@ -664,12 +672,15 @@ export default {
     },
     port() {
       const enableDevice = this.linksTable.filter(
-        (item) => item.enable && item.port
+        (item) => item.enable && item.portLabel
       );
       return enableDevice.length;
     },
     vlan() {
-      return 131;
+      const enableDevice = this.linksTable.filter(
+        (item) => item.enable && item.portVlan
+      );
+      return enableDevice.length;
     },
     summerPoints() {
       const {
@@ -722,8 +733,6 @@ export default {
 
   mounted() {
     const id = this.$route.params.id;
-    if (id) {
-    }
     this.getDetail().then(() => {
       this.$nextTick(() => {
         this.ifEditMode && this.$watchPropsChange(["form", "linksTable"]);
@@ -737,12 +746,12 @@ export default {
         stormService.getNodeInfo().then((res) => {
           const nodeData = res.data;
           if (nodeData) {
+            this.renderLinkTable(nodeData);
             const id = this.$route.params.id;
             if (id) {
               stormService.getInfo(id).then((res) => {
                 if (res.status === 200) {
                   this.form = res.data;
-                  this.renderLinkTable(nodeData);
                   // this.reRenderLinkTalbe(
                   //   nodeData
                   //   // res.data.stormNodeConfigList
@@ -873,23 +882,28 @@ export default {
       };
 
       this.form.collectorCount = this.device + this.port;
-      this.form.stormNodeConfigList = this.form.stormNodeConfigList
-        .filter((item) => item.fromEnable || item.toEnable)
-        .map((item) => ({
-          ...item,
-          resourceId: item.linkId || item.resourceId,
-        }));
+      // this.form.stormNodeConfigList = this.form.stormNodeConfigList
+      //   .filter((item) => item.fromEnable || item.toEnable)
+      //   .map((item) => ({
+      //     ...item,
+      //     resourceId: item.linkId || item.resourceId,
+      //   }));
 
       // return;
-      if (this.form.id) {
-        stormService.edit(this.form).then((res) => {
-          saveCallBack(res);
-        });
-      } else {
-        stormService.create(this.form).then((res) => {
-          saveCallBack(res);
-        });
-      }
+
+      this.$refs.form.validate((valid) => {
+        if (valid) {
+          if (this.form.id) {
+            stormService.edit(this.form).then((res) => {
+              saveCallBack(res);
+            });
+          } else {
+            stormService.create(this.form).then((res) => {
+              saveCallBack(res);
+            });
+          }
+        }
+      });
     },
 
     testEvent() {
@@ -1033,28 +1047,25 @@ export default {
         item.enable = val;
         return item;
       });
-      this.recombineStormNodeConfigList(val);
+      // this.recombineStormNodeConfigList(val);
     },
 
     changeSwitchSingle(val, row) {
+
       const { resourceId, type, index } = row;
       let isExist = false;
-      let nowItem = null;
-      this.form.stormNodeConfigList.forEach((item) => {
+      let removeIndex = 0;
+      this.form.stormNodeConfigList.forEach((item, index) => {
         isExist = row.resourceId === item.resourceId;
         if (isExist) {
-          nowItem = item;
+          removeIndex = index;
         }
       });
 
-      if (nowItem) {
-        nowItem[`${type}Enable`] = val;
+      if (!isExist && val) {
+        this.form.stormNodeConfigList.push(row);
       } else {
-        nowItem = { resourceId };
-        nowItem.fromEnable = type === "from" ? val : false;
-        nowItem.toEnable = type === "to" ? val : false;
-        nowItem.portIndex = index ? index : null;
-        this.form.stormNodeConfigList.push(nowItem);
+        this.form.stormNodeConfigList.splice(removeIndex, 1);
       }
     },
 
