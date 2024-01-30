@@ -10,7 +10,7 @@ export default {
     return {
       rule: {
         label: "",
-        title: "海得工业网管智能软件监测报告",
+        title: "海得工业智能网管软件网络健康检测报告",
         description: "",
         resourceType: "all",
         categoryList: this.$store.getters.dictionaryInfo['health_category'].options.map(item=>item.value),
