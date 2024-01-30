@@ -20,7 +20,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="告警规则" prop="label">
-                      <hite-input v-model="form.label" placeholder="请输入"></hite-input>
+                      <hite-input v-model="form.label" placeholder="请输入" maxlength="50" ></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
