@@ -574,7 +574,7 @@ export default {
       form: {
         id: null,
         label: "",
-        alarmLevel: "",
+        alarmLevel: 1,
         interval: 5,
         collectorId: null,
         collectorInPkt: "1500",
@@ -743,7 +743,7 @@ export default {
   methods: {
     getDetail() {
       return new Promise((resolve, reject) => {
-        stormService.getNodeInfo().then((res) => {
+        stormService.getNodeInfo({linkIds: [], resourceIds: []}).then((res) => {
           const nodeData = res.data;
           if (nodeData) {
             this.renderLinkTable(nodeData);
