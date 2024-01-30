@@ -11,11 +11,11 @@ export default {
       tableConfig: {
         selectMode: "multi",
         columns: [
-          {name: "label", label: "报告名称", width: 120, type: "template", router: {name: "healthReportView", params: "id"}},
-          {name: "healthRuleLabel", label: "健康规则", width: 120 , search:false},
-          {name: "reportTime", label: "生成时间", type: Date, width: 180, widthFixed: true},
-          {name: "duration", label: "总耗时(秒)", width: 120, widthFixed: true,search:false},
-          {name: "status",label: "执行结果",type: "template",options:[{ value: '0', label: '失败' }, {value:'1', label: '成功' }, { value: '2', label: '执行中' }],width: 120,widthFixed: true},
+          {name: "label", label: "报告名称", type: "template", router: {name: "healthReportView", params: "id"}},
+          {name: "healthRuleLabel", label: "健康规则", search:false},
+          {name: "reportTime", label: "生成时间", type: Date},
+          {name: "duration", label: "总耗时(秒)", search:false},
+          {name: "status",label: "执行结果",type: "template",options:[{ value: '0', label: '失败' }, {value:'1', label: '成功' }, { value: '2', label: '执行中' }]},
         ],
         operation: {
           width: 60,
