@@ -146,36 +146,37 @@ export default {
       });
       this.reportComputed.issueCount = 0;
       let chartValue = options.map((option) => {
-        if (this.report.categoryList) {
-          let category = this.report.categoryList.find(category => category.name === option.value);
-          if (category) {
-            if (category.itemList && category.itemList.length > 0) {
-              category.itemList = category.itemList.filter(item => item.ipList && item.ipList.length > 0);
-              category.itemList.sort((a,b)=>{
-                let itemA = items.find(item => item.value === a.name);
-                let itemB = items.find(item => item.value === b.name);
-                return (itemA?itemA.id:0) - (itemB?itemB.id:0);
-              });
-              this.reportComputed.issueCount += category.itemList.length;
-            }
-            category.description = option.description;
-            category.label = option.label;
-            if (category.itemList && category.itemList.length) {
-              category.itemList.forEach(item => {
-                let itemOption = this.$store.getters.dictionaryInfo['health_category_item'].options.find(i => i.value === item.name)
-                if (itemOption) {
-                  item.label = itemOption.label;
-                }
-              });
-            }
-            if (category.weight > 0) {
-              return Math.ceil(category.score * 100 / category.weight);
-            } else {
-              return null;
-            }
-          }
+        if (!this.report.categoryList) {
+          return 100;
         }
-        return 100;
+        let category = this.report.categoryList.find(category => category.name === option.value);
+        if (!category) {
+          return 100;
+        }
+        if (category.weight <= 0) {
+          category.itemList = [];
+          return null;
+        }
+        if (category.itemList && category.itemList.length > 0) {
+          category.itemList = category.itemList.filter(item => item.ipList && item.ipList.length > 0);
+          category.itemList.sort((a, b) => {
+            let itemA = items.find(item => item.value === a.name);
+            let itemB = items.find(item => item.value === b.name);
+            return (itemA ? itemA.id : 0) - (itemB ? itemB.id : 0);
+          });
+          this.reportComputed.issueCount += category.itemList.length;
+        }
+        category.description = option.description;
+        category.label = option.label;
+        if (category.itemList && category.itemList.length) {
+          category.itemList.forEach(item => {
+            let itemOption = this.$store.getters.dictionaryInfo['health_category_item'].options.find(i => i.value === item.name)
+            if (itemOption) {
+              item.label = itemOption.label;
+            }
+          });
+        }
+        return Math.ceil(category.score * 100 / category.weight);
       });
 
       //要求将null值放到一起
