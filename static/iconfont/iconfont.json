@@ -6,6 +6,20 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "39143878",
+      "name": "子网",
+      "font_class": "a-Group7088",
+      "unicode": "e6a6",
+      "unicode_decimal": 59046
+    },
+    {
+      "icon_id": "39108562",
+      "name": "中止",
+      "font_class": "zhongzhi1",
+      "unicode": "e6a5",
+      "unicode_decimal": 59045
+    },
+    {
       "icon_id": "39071282",
       "name": "留言 ",
       "font_class": "a-liuyan3",
