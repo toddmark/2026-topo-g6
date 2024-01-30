@@ -313,6 +313,7 @@ export default {
         .then(() => {
           const { snmpSetParam, ...reqData } = this.config.params;
           this.started = true;
+          this.addMessage("开始执行!");
           programService.testProgram(reqData)
             .then((res) => {
               const { status, data } = res;
@@ -321,12 +322,13 @@ export default {
                 this.addMessage(message);
               } else {
                 const msg = res.message || "失败";
-                // this.$message.error(msg);
+                this.addMessage(msg);
                 this.$errorTip(msg);
               }
             })
             .finally(() => {
               this.started = false;
+              this.addMessage("执行完成!");
             });
         });
     },
