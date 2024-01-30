@@ -3,8 +3,8 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button type="primary" @click="goBack">返回</hite-button>
-        <hite-button type="primary" @click="exportPdf">导出为PDF</hite-button>
-        <hite-button type="primary" @click="exportPdf2">打印</hite-button>
+        <hite-button type="primary" @click="exportPdf">导出PDF</hite-button>
+<!--        <hite-button type="primary" @click="exportPdf2">打印</hite-button>-->
 <!--        <hite-button type="primary" @click="exportWord">导出为Word</hite-button>-->
       </div>
       <div class="main-content" style="display: flex;flex-direction: column;align-content: center;flex-wrap: wrap">
@@ -46,12 +46,14 @@
             <div v-for="category in report.categoryList" :key="category.name" v-if="category.itemList && category.itemList.length" class="report-detail" style="display: flex;flex-direction: column;background: #FBFBFB;border-radius: 4px 4px 4px 4px;margin-top: 5px;padding: 16px 45px 1px 45px;" >
               <div class="category" style="display: flex; align-items: center;padding-bottom: 11px;">
                 <img :src="'/static/images/health/health_'+category.name+'.svg'" style="width: 16px; height: 16px;" />
-                <span class="category-label" style="font-size: 14px;font-weight: 600;color: #262626;line-height: 22px;">{{category.description}}</span>
+                <span class="category-label" style="font-size: 14px;font-weight: 600;color: #262626;line-height: 22px;padding-left: 8px">{{category.description}}</span>
               </div>
-              <div v-for="item in category.itemList" :key="item.name" v-if="item.ipList && item.ipList.length" class="item" style="display: flex;flex-wrap: wrap;padding-bottom: 10px;">
-                <span class="item-icon" style="background-color: rgba(57, 173, 255, 0.6);border-radius: 50%;width: 4px;height: 4px;margin: 5px 4px 4px 5px;display: inline-block"></span>
-                <span class="item-label" style="display: flex;font-size: 14px;font-weight: 400;color: #262626;line-height: 22px;">{{item.label}}：</span>
-                <span v-for="ip in item.ipList" :key="ip" class="ip" style="display: flex;font-size: 14px;font-weight: 400;color: #262626;line-height: 22px;height: 24px;background: #F4F4F5;border-radius: 4px 4px 4px 4px;opacity: 1;border: 1px solid #E9E9EB;margin-left: 4px;padding: 1px 8px 1px 8px;">{{ip}}</span>
+              <div v-for="item in category.itemList" :key="item.name" v-if="item.ipList && item.ipList.length" class="item" style="display: flex;padding-bottom: 10px;">
+                <img :src="'/static/images/health/health_point.svg'" style="width: 16px; height: 16px;padding: 8px 5px 2px 5px" />
+                <span style="padding-left: 8px;display: flex;flex-wrap: wrap;">
+                  <span class="item-label" style="display: flex;font-size: 14px;font-weight: 400;color: #262626;line-height: 22px;">{{item.label}}：</span>
+                  <span v-for="ip in item.ipList" :key="ip" class="ip" style="display: flex;font-size: 14px;font-weight: 400;color: #262626;line-height: 22px;height: 24px;background: #F4F4F5;border-radius: 4px 4px 4px 4px;opacity: 1;border: 1px solid #E9E9EB;margin-left: 4px;padding: 1px 8px 1px 8px;">{{ip}}</span>
+                </span>
               </div>
             </div>
           </div>
