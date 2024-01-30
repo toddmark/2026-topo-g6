@@ -65,7 +65,7 @@ export default {
         operation:{
           width: 70,
           actions: [
-            {label: "留言", icon: "&#xe631;", act: this.popConfirmAlarm},
+            {label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm},
             {label: "人工恢复", icon: "&#xe630;", act: this.recoverAlarm, validate:(row, index)=>{
               return row.alarmStatus == 'ALARM';
             }}
@@ -130,7 +130,7 @@ export default {
         operation:{
           width: 70,
           actions: [
-            {label: "留言", icon: "&#xe631;", act: this.popConfirmAlarm},
+            {label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm},
             {label: "恢复", icon: "&#xe630;", act: this.recoverAlarm, validate:(row, index)=>{
               return row.alarmStatus == 'ALARM';
             }}
