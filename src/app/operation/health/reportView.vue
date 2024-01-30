@@ -32,7 +32,7 @@
                   </div>
                 </div>
                 <div class="report-count" style="display: flex;height: 24px;font-size: 16px;font-weight: 400;color: #262626;line-height: 24px;">
-                  共扫描了 {{report.deviceCount}} 台设备，有&nbsp;<span class="low-score">{{reportComputed.issueCount}}</span>&nbsp;个问题需要处理，建议您关注。
+                  共扫描了 {{report.deviceCount}} 台设备，有&nbsp;<span class="low-score" style="color: #FC3C3C;">{{reportComputed.issueCount}}</span>&nbsp;个问题需要处理，建议您关注。
                 </div>
               </div>
 
