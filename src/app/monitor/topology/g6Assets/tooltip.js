@@ -16,7 +16,7 @@ const tooltip = () => {
 
       const model = evt.item.getModel();
       if (['node-image-shape', 'edge-shape',
-        'text-shape', 'card-node-rect-shape', 'delete-node-image-shape'].includes(evt.target.cfg.name) && model.resourceId) {
+        'text-shape', 'card-node-rect-key-shape', 'delete-node-image-shape'].includes(evt.target.cfg.name) && model.resourceId) {
         let isShowArr = model.config?.tipInfo?.filter(item => item.checked) || [];
         if (isShowArr.length > 0) {
           return true;

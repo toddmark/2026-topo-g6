@@ -105,6 +105,24 @@ export const getTreeData = ({
       ],
     },
     {
+      id: -4,
+      label: "网络风暴告警",
+      type: "perf",
+      count: perfSum,
+      children: [
+        {
+          id: 1,
+          label: "当前告警",
+          count: perfCurrCount,
+        },
+        {
+          id: 2,
+          label: "历史告警",
+          count: perfHisCount,
+        },
+      ],
+    },
+    {
       id: -2,
       label: "Trap告警",
       type: "trap",

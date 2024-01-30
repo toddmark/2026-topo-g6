@@ -1,5 +1,6 @@
 import G6 from "@antv/g6";
 import { nodeLabelOptions } from "../constant";
+import { AlarmLevel } from "./utils";
 
 
 const TopoNode = (options) => {
@@ -350,7 +351,7 @@ const TopoNode = (options) => {
                 x: width,
                 y: 0,
                 r: width / 5,
-                fill: "#f00",
+                fill: AlarmLevel[maxLevel].color || "#f00",
                 symbol: 'circle',
               },
               // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性

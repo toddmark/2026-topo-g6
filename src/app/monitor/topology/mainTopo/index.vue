@@ -385,6 +385,10 @@ export default {
         }
       };
 
+      const dragComboShouldEnd = (e, targetItem, self) => {
+        return false;
+      }
+
       const adjustSize = {
         width: this.$refs.topoContainer?.clientWidth,
         height:
@@ -421,7 +425,11 @@ export default {
               multiple: true,
               trigger: "ctrl",
             },
-            "drag-combo",
+            // "drag-combo",
+            {
+              type: "drag-combo",
+              shouldEnd: dragComboShouldEnd,
+            }
             // "collapse-expand-combo",
           ],
           editNode: [
@@ -437,7 +445,11 @@ export default {
               multiple: true,
               trigger: "ctrl",
             },
-            "drag-combo",
+            // "drag-combo",
+            {
+              type: "drag-combo",
+              shouldEnd: dragComboShouldEnd,
+            }
             // "collapse-expand-combo",
           ],
           editEdge: [
@@ -1086,13 +1098,15 @@ export default {
         this.graph.getEdges()?.forEach((item) => {
           const model = item.getModel();
           if (linesChangeResourceIds.includes(model.resourceId)) {
-
             // 画布更新
             const style = model.style;
             item.update({
               style: {
                 ...style,
-                lineDash: linesChange[model.resourceId].stpStatus.toString() === "0" ? 1 : [4],
+                lineDash:
+                  linesChange[model.resourceId].stpStatus.toString() === "0"
+                    ? 1
+                    : [4],
               },
             });
           }

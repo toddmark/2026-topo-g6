@@ -40,10 +40,11 @@ const getInfo = (id) => {
   })
 }
 
-const getNodeInfo = (id) => {
+const getNodeInfo = (params) => {
   return monitorRequest({
     url: `/api/v1/monitor/storm/node/data`,
-    method: 'get',
+    method: 'post',
+    data: params,
   })
 }
 

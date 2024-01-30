@@ -14,7 +14,7 @@ export default {
       const { config, resourceId } = item.getModel();
       const mode = this.graph.getCurrentMode();
 
-      if (resourceId && mode === 'default' && config?.tipInfo) {
+      if (resourceId && mode === 'default' && config?.tipInfo?.length > 0) {
         try {
           const params = config.tipInfo.map(item => {
             return item.name
@@ -212,7 +212,12 @@ export default {
         graph.setItemState(item, "hover", true);
 
         // 处理 tooltip 中的数据展示
-        this.getTipInfo(evt);
+        const name = evt.target.get('name');
+
+        // 这里的值来源 toponode 和 toponodecard 的 keyShape
+        if (["node-image-shape", "card-node-rect-key-shape"].includes(name)) {
+          this.getTipInfo(evt);
+        }
 
         // const edges = item.getEdges();
         // edges.forEach((edge) => {
@@ -387,7 +392,7 @@ export default {
 
       graph.on("aftercreateedge", (evt) => {
         // 处理层级
-        if(evt) {
+        if (evt) {
           evt.edge.toBack();
         }
         // 调用了该方法以后，会将所有的 edge.type 描述为 "quadratic" 属性
