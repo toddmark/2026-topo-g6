@@ -133,6 +133,7 @@ export default {
     initReportComputed() {
       //雷达图上顺序为从顶点逆时针一圈，但中国习惯按顺时针排列，所以换下顺序
       let options = this.$store.getters.dictionaryInfo['health_category'].options.slice().reverse();
+      let items = this.$store.getters.dictionaryInfo['health_category_item'].options;
       let last = options.pop();
       options.unshift(last);
       let chartIndicator = options.map((option) => {
@@ -150,6 +151,11 @@ export default {
           if (category) {
             if (category.itemList && category.itemList.length > 0) {
               category.itemList = category.itemList.filter(item => item.ipList && item.ipList.length > 0);
+              category.itemList.sort((a,b)=>{
+                let itemA = items.find(item => item.value === a.name);
+                let itemB = items.find(item => item.value === b.name);
+                return (itemA?itemA.id:0) - (itemB?itemB.id:0);
+              });
               this.reportComputed.issueCount += category.itemList.length;
             }
             category.description = option.description;
