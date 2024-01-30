@@ -1,5 +1,6 @@
 import G6 from "@antv/g6";
 import { getAlignType, executeAnimation, isFloatImgById, Grid } from "../../g6Assets/utils";
+import { mode } from "crypto-js";
 
 export default {
 
@@ -133,8 +134,8 @@ export default {
           const appDom = document.getElementsByClassName("app-main")[0];
           const bgColor = window.getComputedStyle(appDom).backgroundColor;
           let finalBgcolor = bgColor;
-          const {backgroundSet} = this.config;
-          if(backgroundSet?.color && backgroundSet.usePureColor) {
+          const { backgroundSet } = this.config;
+          if (backgroundSet?.color && backgroundSet.usePureColor) {
             finalBgcolor = backgroundSet?.color;
           } else {
             finalBgcolor = bgColor;
@@ -240,7 +241,7 @@ export default {
           const subgraphLayout = new G6.Layout[topoToolVue.layoutType](layoutConfig[topoToolVue.layoutType]);
           subgraphLayout.init({
             nodes: renderData.nodes.filter(item => !item.config.isLock),
-            edges: renderData.edges,
+            // edges: renderData.edges,
           });
 
 
@@ -350,20 +351,28 @@ export default {
           }
 
           let items = this.graph.findAll('node', (node) => {
+            const model = node.getModel();
             const textShapes = node.getContainer().getChildren().filter(item => {
               if (item.get('name')) {
                 return item.get('name').includes('text-shape');
               }
               return false;
             })
+
             let result = false;
 
             textShapes.forEach((text) => {
               const target = text.attr("text");
+
               if (target.toString().includes(topoToolVue.searchLabel)) {
                 result = true;
               }
             });
+
+            if (model.label === topoToolVue.searchLabel) {
+              return true;
+            }
+
             // return node.get('model').label === topoToolVue.searchLabel && node.getModel().showLabel;
             return result;
           });

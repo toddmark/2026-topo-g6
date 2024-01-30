@@ -6,17 +6,17 @@
       :class="showAddList && 'active'"
       :data-isedit="isEdit.toString()"
     >
-      <el-tooltip v-if="isEdit" content="退出编辑" placement="bottom">
+      <el-tooltip key="preview" v-if="isEdit" content="退出编辑" placement="bottom">
         <span @click="clickToolItem('preview')" class="tools-item">
           <hite-svg-theme icon="#icon-tuichubianji" />
         </span>
       </el-tooltip>
-      <el-tooltip v-if="isEdit" content="保存" placement="bottom">
+      <el-tooltip key="save" v-if="isEdit" content="保存" placement="bottom">
         <span @click="clickToolItem('save')" class="tools-item">
           <hite-svg-theme icon="#icon-baocun" />
         </span>
       </el-tooltip>
-      <el-tooltip v-if="!isEdit" content="编辑" placement="bottom">
+      <el-tooltip key="edit" v-if="!isEdit" content="编辑" placement="bottom">
         <span @click="clickToolItem('edit')" class="tools-item">
           <hite-svg-theme icon="#icon-bianji" />
         </span>
@@ -25,38 +25,38 @@
       <el-divider class="tools-divider" direction="vertical"></el-divider>
 
       <!-- 整图放大 -->
-      <el-tooltip content="放大" placement="bottom">
+      <el-tooltip key="zoomOut" content="放大" placement="bottom">
         <span @click="clickToolItem('zoomOut')" class="tools-item">
           <hite-svg-theme icon="#icon-zhengtufangda" />
         </span>
       </el-tooltip>
       <!-- 整图缩小 -->
-      <el-tooltip content="缩小" placement="bottom">
+      <el-tooltip key="zoomIn" content="缩小" placement="bottom">
         <span @click="clickToolItem('zoomIn')" class="tools-item">
           <hite-svg-theme icon="#icon-zhengtusuoxiao" />
         </span>
       </el-tooltip>
       <!-- 自适应 -->
-      <el-tooltip content="自适应" placement="bottom">
+      <el-tooltip key="adjust" content="自适应" placement="bottom">
         <span @click="clickToolItem('adjust')" class="tools-item">
           <hite-svg-theme icon="#icon-zishiying" />
         </span>
       </el-tooltip>
       <!-- 还原 -->
-      <el-tooltip content="实际大小" placement="bottom">
+      <el-tooltip key="restore" content="实际大小" placement="bottom">
         <span @click="clickToolItem('restore')" class="tools-item">
           <hite-svg-theme icon="#icon-huanyuan" />
         </span>
       </el-tooltip>
       <!-- 全屏 -->
-      <el-tooltip content="全屏" placement="bottom">
+      <el-tooltip key="fullscreen" content="全屏" placement="bottom">
         <span @click="clickToolItem('fullscreen')" class="tools-item">
           <hite-svg-theme :icon="'#icon-quanping-1'" />
         </span>
       </el-tooltip>
 
       <!-- 鹰眼 -->
-      <el-tooltip content="鹰眼" placement="bottom">
+      <el-tooltip key="eagleEye" content="鹰眼" placement="bottom">
         <span
           v-if="toolConfig.eagleEye"
           @click="clickToolItem('eagleEye')"
@@ -69,14 +69,14 @@
         </span>
       </el-tooltip>
       <!-- 快照 -->
-      <el-tooltip content="快照" placement="bottom">
+      <el-tooltip key="snapshot" content="快照" placement="bottom">
         <span @click="clickToolItem('snapshot')" class="tools-item">
           <hite-svg-theme :icon="'#icon-kuaizhao'" />
         </span>
       </el-tooltip>
 
       <!-- 卡片风格 -->
-      <el-tooltip content="图元风格" placement="bottom">
+      <el-tooltip key="nodeStyleCard" content="图元风格" placement="bottom">
         <span class="tools-item">
           <el-popover
             placement="bottom-start"
@@ -129,14 +129,14 @@
 
       <fragment v-if="isEdit">
         <!-- 背景设置 -->
-        <el-tooltip content="背景设置" placement="bottom">
+        <el-tooltip key="bgSet" content="背景设置" placement="bottom">
           <span @click="clickToolItem('bgSet')" class="tools-item">
             <hite-svg-theme :icon="'#icon-beijingshezhi'" />
           </span>
         </el-tooltip>
 
         <!-- 告警设置 -->
-        <el-tooltip content="告警设置" placement="bottom">
+        <el-tooltip key="alarmLevel" content="告警设置" placement="bottom">
           <span class="tools-item">
             <el-popover
               placement="bottom-start"
@@ -187,7 +187,7 @@
         direction="vertical"
       ></el-divider>
 
-      <el-tooltip content="排列方式" placement="bottom">
+      <el-tooltip key="layoutType" content="排列方式" placement="bottom">
         <span class="tools-item">
           <el-popover placement="bottom-start" trigger="click">
             <div class="topo-tools-align-type-style">
@@ -204,7 +204,7 @@
       </el-tooltip>
 
       <!-- 对齐方式 -->
-      <el-tooltip content="对齐方式" placement="bottom">
+      <el-tooltip key="alignType" content="对齐方式" placement="bottom">
         <span class="tools-item">
           <el-popover placement="bottom-start" trigger="click">
             <div class="topo-tools-align-type-style">
@@ -223,6 +223,7 @@
       <!-- 添加物理图元 -->
       <fragment v-if="isEdit">
         <el-tooltip
+          key="addPhyNode"
           content="点击添加物理图元"
           placement="bottom"
           v-if="toolConfig.name !== 'whole_network_topology'"
@@ -231,7 +232,7 @@
             <hite-svg-theme icon="#icon-tianjiajiedian" />
           </span>
         </el-tooltip>
-        <el-tooltip content="拖拽添加示意图元" placement="bottom">
+        <el-tooltip key="virtualNode" content="拖拽添加示意图元" placement="bottom">
           <span
             class="tools-item"
             @dragstart="dragStartElement('virtualNode')"
@@ -242,7 +243,7 @@
           </span>
         </el-tooltip>
 
-        <el-tooltip content="拖拽添加组" placement="bottom">
+        <el-tooltip key="combo" content="拖拽添加组" placement="bottom">
           <span
             @dragstart="dragStartElement('combo')"
             @dragend="dragEndElement"
@@ -253,7 +254,7 @@
           </span>
         </el-tooltip>
         <!-- 画线 -->
-        <el-tooltip content="添加链路" placement="bottom">
+        <el-tooltip key="addEdge" content="添加链路" placement="bottom">
           <span
             @click="clickToolItem('addEdge')"
             class="tools-item"
@@ -264,7 +265,7 @@
         </el-tooltip>
 
         <!-- 删除 -->
-        <el-tooltip content="删除" placement="bottom">
+        <el-tooltip key="delete" content="删除" placement="bottom">
           <span @click="clickToolItem('delete')" class="tools-item">
             <hite-svg-theme :icon="'#icon-shanchu'" />
           </span>
@@ -291,7 +292,7 @@
         <!-- <el-divider class="tools-divider" direction="vertical"></el-divider> -->
       </fragment>
       <!-- 图元下标 -->
-      <el-tooltip content="图元下标" placement="bottom">
+      <el-tooltip key="node-label" content="图元下标" placement="bottom">
         <span class="tools-item">
           <el-popover placement="bottom-start" trigger="click">
             <!-- <div class="topo-tools-align-type-style">
@@ -335,7 +336,7 @@
       </el-tooltip>
 
       <!-- 链路下标 -->
-      <el-tooltip content="链路下标" placement="bottom">
+      <el-tooltip key="link-label" content="链路下标" placement="bottom">
         <span class="tools-item">
           <el-popover placement="bottom-start" trigger="click">
             <!-- <div class="topo-tools-align-type-style">
@@ -380,6 +381,7 @@
       <!-- 同步设置 -->
       <el-tooltip
         v-if="!isEdit && toolConfig.name !== 'whole_network_topology'"
+        key="syncSet"
         content="同步设置"
         placement="bottom"
       >
@@ -408,7 +410,7 @@
       </el-tooltip>
 
       <!-- 下标（文字）颜色 -->
-      <el-tooltip content="下标颜色" placement="bottom">
+      <el-tooltip key="label-color" content="下标颜色" placement="bottom">
         <hite-color-picker
           v-model="toolConfig.labelColor"
           @change="activeChangeColor"
@@ -989,6 +991,14 @@ export default {
     .label {
       position: relative;
       top: -10px;
+    }
+  }
+
+  .el-cascader-panel {
+    .el-cascader-menu {
+      .el-cascader-node {
+        background-color: var(--basic-bg-color);
+      }
     }
   }
 }

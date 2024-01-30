@@ -1,6 +1,7 @@
 
 import G6 from "@antv/g6";
 import { nodeLabelOptions } from "../constant";
+import { AlarmLevel } from "./utils";
 
 const TopoNode = (options) => {
   const { labelColor, theme, ref } = options;
@@ -24,7 +25,7 @@ const TopoNode = (options) => {
       draw(cfg, group) {
         let { id, width, height, img, label,
           showLabel, showHalo, style, resourceId, x, y,
-          alarmCount, performanceValue, config } = cfg;
+          alarmCount, performanceValue, config, maxLevel } = cfg;
         width = width || 50;
         height = height || 50;
         img = img || 'topology_node_default';
@@ -81,7 +82,7 @@ const TopoNode = (options) => {
             fill: theme === "dark" ? "#000" : "#fff",
             fillOpacity: 0.1,
           },
-          name: 'card-node-rect-shape',
+          name: 'card-node-rect-key-shape',
           draggable: true,
         });
 
@@ -92,7 +93,7 @@ const TopoNode = (options) => {
               x: width * 2,
               y: 0,
               r: width / 5,
-              fill: "#f00",
+              fill: AlarmLevel[maxLevel].color || "#f00",
               symbol: 'circle',
             },
             // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
@@ -157,6 +158,7 @@ const TopoNode = (options) => {
               fill: color,
               radius: [0, 0, 4, 4],
             },
+            name: 'card-node-text-rect-shape',
             draggable: true,
           });
 
@@ -222,7 +224,7 @@ const TopoNode = (options) => {
                 attrs: {
                   // ...style,
                   x: (width + width + 2) / 2,
-                  y: Math.round(height +  2 + indexHeight),
+                  y: Math.round(height + 2 + indexHeight),
                   // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
                   textAlign: 'center',
                   textBaseline: 'middle',
@@ -240,6 +242,35 @@ const TopoNode = (options) => {
         }
 
         group.sort();
+
+        if (!config.isVirtualNode && config.hasDeleted) {
+          // delete icon
+          group.addShape('rect', {
+            attrs: {
+              x: 0,
+              y: 0,
+              width: width + width,
+              height: height + height / 2,
+              radius: 4, // 左上、右上、右下、左下
+              fill: "#8AB2FF",
+              fillOpacity: 0.2,
+            },
+            name: 'delete-node-rect-shape',
+            draggable: true,
+          });
+
+          group.addShape('image', {
+            attrs: {
+              x: (width + width - 40) / 2,
+              y: height / 4,
+              width: 40,
+              height: 40,
+              img: '/static/images/topo/hasDelete.svg',
+            },
+            name: 'delete-node-image-shape',
+            draggable: true,
+          });
+        }
         return keyShape;
       },
       /**

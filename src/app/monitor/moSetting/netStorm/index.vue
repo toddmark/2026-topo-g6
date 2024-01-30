@@ -44,28 +44,57 @@ export default {
         columns: [
           {
             name: "label",
-            label: "规则",
-            width: 350,
+            label: "规则名称",
+            width: 200,
             type: "router",
             router: { name: "stormSettingPreview", params: "id" },
           },
           {
-            name: "interval",
-            label: "频率",
-            width: 180,
-            widthFixed: true,
-          },
-          {
-            name: "enable",
-            label: "状态",
+            name: "alarmLevel",
+            label: "告警等级",
             type: "template",
             options: [
               { value: 1, label: "启用" },
               { value: 0, label: "停用" },
             ],
-            width: 80,
+            width: 100,
           },
-          { name: "collectorCount", label: "对象总数", width: 250 },
+          {
+            name: "enable",
+            label: "规则状态",
+            type: "template",
+            options: [
+              { value: 1, label: "启用" },
+              { value: 0, label: "停用" },
+            ],
+            width: 100,
+          },
+          {
+            name: "interval",
+            label: "监测频率",
+            width: 100,
+          },
+          {
+            name: "stormRate",
+            label: "触发门限",
+            width: 100,
+          },
+          {
+            name: "deviceCount",
+            label: "设备数量",
+            width: 180,
+          },
+          {
+            name: "portCount",
+            label: "端口数量",
+            width: 180,
+          },
+          {
+            name: "vlanCount",
+            label: "VLAN数量",
+            width: 180,
+          },
+          // { name: "collectorCount", label: "对象总数", width: 250 },
         ],
         operation: {
           actions: [

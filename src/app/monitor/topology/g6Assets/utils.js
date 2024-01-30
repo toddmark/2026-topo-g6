@@ -396,17 +396,20 @@ const combosToG6 = (serverCombosData, topoConfig) => {
     }
 
     // 非常重要的偏移修复，不要乱动！
+    // !需求变更
+
     // http://192.168.7.24:8585/browse/NMS2-720
-    if (combo.parentId === 0) {
-      const parentIds = serverCombosData.filter(item => item.type === 'group')
-        .map(item => item.parentId);
-      // 有子元素的分组，才需要修正偏移
-      if (parentIds.includes(Number(combo.id))) {
-        // console.log('!!!', combo.id, serverCombosData.map(item => item.parentId));
-        combo.x += 15;
-        combo.y -= 60;
-      }
-    }
+    // if (combo.parentId === 0) {
+    //   const parentIds = serverCombosData.filter(item => item.type === 'group')
+    //     .map(item => item.parentId);
+    //   // 有子元素的分组，才需要修正偏移
+    //   if (parentIds.includes(Number(combo.id))) {
+    //     console.log('!!!', combo.id, serverCombosData.map(item => item.parentId));
+    //     combo.x += 15;
+    //     combo.y -= 60;
+    //   }
+    // }
+
     result.push(combo);
   });
 
@@ -471,6 +474,14 @@ const Grid = {
   }
 }
 
+const AlarmLevel = {
+  1: { color: "#44B2FF", name: "hint", label: "提示" },
+  2: { color: "#D9C300", name: "general", label: "警告" },
+  3: { color: "#F88240", name: "lurgency", label: "普通" },
+  4: { color: "#AC2DE9", name: "senior", label: "高级" },
+  5: { color: "#F84040", name: "urgency", label: "紧急" },
+};
+
 export {
   nodesToServer,
   nodesToG6,
@@ -483,4 +494,5 @@ export {
   isFloatImgById,
   isVirtualNode,
   Grid,
+  AlarmLevel,
 }
