@@ -72,6 +72,7 @@ export default {
           show: true,
           color: '#26262699'
         },
+        silent: true,
         labelLayout: function (params) {
           //获取图片中心点坐标
           let dot = [element.offsetWidth / 2, element.offsetHeight / 2];
@@ -230,7 +231,7 @@ export default {
           let chart = doc.getElementsByClassName("report-score-chart")[0];
           chart.innerHTML = '';
           chart.removeAttribute('_echarts_instance_');
-          chart.id = "print_chart_"+Math.random();
+          chart.id = "print_chart_" + Math.random();
           this.initChart(chart)
         }
         setTimeout(() => {
