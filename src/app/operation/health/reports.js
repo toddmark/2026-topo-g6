@@ -2,9 +2,7 @@ import healthReportService from '@/api/operation/healthReportService.js'
 
 export default {
   name: 'healthReports',
-  components: {
-
-  },
+  components: {},
   computed: {},
   data() {
     return {
@@ -12,10 +10,15 @@ export default {
         selectMode: "multi",
         columns: [
           {name: "label", label: "报告名称", type: "template", router: {name: "healthReportView", params: "id"}},
-          {name: "healthRuleLabel", label: "健康规则", search:false},
+          {name: "healthRuleLabel", label: "健康规则", search: false},
           {name: "reportTime", label: "生成时间", type: Date},
-          {name: "duration", label: "总耗时(秒)", search:false},
-          {name: "status",label: "执行结果",type: "template",options:[{ value: '0', label: '失败' }, {value:'1', label: '成功' }, { value: '2', label: '执行中' }]},
+          {name: "duration", label: "总耗时(秒)", search: false},
+          {
+            name: "status",
+            label: "执行结果",
+            type: "template",
+            options: [{value: '0', label: '失败'}, {value: '1', label: '成功'}, {value: '2', label: '执行中'}]
+          },
         ],
         operation: {
           width: 60,
@@ -37,6 +40,11 @@ export default {
     queryReports(config) {
       healthReportService.queryReports(config).then(res => {
         if (res.status === 200) {
+          res.data.rows.forEach(row => {
+            if (row.duration <= 0) {
+              row.duration = 1;
+            }
+          });
           this.page = res.data.rows
           this.tableConfig.total = res.data.total
         } else {
@@ -87,10 +95,10 @@ export default {
         }
       }, true)
     },
-    changeStatusColor(status){
-      if(status==='0'){
+    changeStatusColor(status) {
+      if (status === '0') {
         return "failed"
-      } else if(status==='1'){
+      } else if (status === '1') {
         return "succeed";
       } else {
         return "executing";
