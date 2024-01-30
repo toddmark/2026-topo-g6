@@ -52,7 +52,7 @@
                 <img :src="'/static/images/health/health_point.svg'" style="width: 16px; height: 16px;padding: 8px 5px 2px 5px" />
                 <span style="padding-left: 8px;display: flex;flex-wrap: wrap;">
                   <span class="item-label" style="display: flex;font-size: 14px;font-weight: 400;color: #262626;line-height: 22px;">{{item.label}}：</span>
-                  <span v-for="ip in item.ipList" :key="ip" class="ip" style="display: flex;font-size: 14px;font-weight: 400;color: #262626;line-height: 22px;height: 24px;background: #F4F4F5;border-radius: 4px 4px 4px 4px;opacity: 1;border: 1px solid #E9E9EB;margin-left: 4px;padding: 1px 8px 1px 8px;">{{ip}}</span>
+                  <span v-for="ip in item.ipList" :key="ip" class="ip" style="display: flex;font-size: 14px;font-weight: 400;color: #262626;line-height: 22px;height: 24px;background: #F4F4F5;border-radius: 4px 4px 4px 4px;opacity: 1;border: 1px solid #E9E9EB;margin-right: 4px;margin-bottom: 10px; padding: 1px 8px 1px 8px;">{{ip}}</span>
                 </span>
               </div>
             </div>
