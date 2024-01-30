@@ -77,7 +77,6 @@
 .outer-line{
   position: relative;
   border-radius: 5px;
-  border: 1px solid var(--basic-border-color);
   min-width: 1302px;
   max-width: 1302px;
   height: fit-content;
