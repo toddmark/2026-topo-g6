@@ -26,7 +26,7 @@
         </div>
       </div>
     </left-right-template>
-    <hite-beeper type="websocket" topics="monitor_trap_change" @beep="refreshData"></hite-beeper>
+    <!-- <hite-beeper type="websocket" topics="monitor_trap_change" @beep="refreshData"></hite-beeper> -->
   </div>
 </template>
 
