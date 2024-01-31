@@ -150,7 +150,7 @@
                 </hite-row>
               </main>
             </hite-collapse-item>
-            <hite-collapse-item title="告警条件" name="2">
+            <hite-collapse-item title="告警信息" name="2">
               <main class="content">
                 <hite-row>
                   <hite-form-item label="参数设置" prop="alarmCondition">

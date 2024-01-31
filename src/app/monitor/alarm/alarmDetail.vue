@@ -34,12 +34,7 @@
                 >
                   <hite-col :span="12">
                     <hite-form-item label="告警名称" prop="alarmLabel">
-                      <hite-input
-                        v-model="form.alarmLabel"
-                        type="textarea"
-                        :rows="1"
-                        readonly="readonly"
-                      ></hite-input>
+                      <hite-input v-model="form.alarmLabel" :readonly="true"></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
@@ -78,7 +73,10 @@
                   "
                 >
                   <hite-col :span="12">
-                    <hite-form-item label="资源名称" prop="resourceId">
+                    <hite-form-item v-if="['trap', 'syslog'].includes(this.form.alarmType) && form.resourceId == null" label="IP地址">
+                      <hite-input v-model="form.resourceIp" :readonly="true"></hite-input>
+                    </hite-form-item>
+                    <hite-form-item v-else label="资源名称" prop="resourceId">
                       <resource-picker
                         v-model="form.resourceId"
                         :meta="'Resource'"
@@ -324,7 +322,7 @@
                 </hite-row>
                 <hite-row v-if="form.alarmType == 'syslog'">
                   <hite-col :span="24">
-                    <hite-form-item label="告警条件">
+                    <hite-form-item label="告警信息">
                       <conditionTableVue
                         :data="form.syslogExpression"
                         :readonly="true"

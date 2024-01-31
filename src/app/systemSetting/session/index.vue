@@ -22,7 +22,7 @@
                 v-if="ifAdministrator"
                 permission="sso:session:del"
                 @click="sessionExitAll"
-                >强退</hite-button
+                >强制退出</hite-button
               >
             </div>
           </div>
