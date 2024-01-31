@@ -92,7 +92,7 @@ export default {
             //   type: 'success'
             // });
             this.$deleteInfo(res.data);
-            this.$refs.table.reloadData();
+            // this.$refs.table.reloadData();
           } else {
             // this.$message({
             //   message: '删除失败:'+res.message,
@@ -128,7 +128,7 @@ export default {
             //   type: 'success'
             // });
             this.$deleteInfo(res.data);
-            this.$refs.table.reloadData();
+            // this.$refs.table.reloadData();
           } else {
             // this.$message({
             //   message: '删除失败:'+res.message,
