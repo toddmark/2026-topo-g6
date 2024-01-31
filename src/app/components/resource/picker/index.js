@@ -16,7 +16,7 @@ export default {
     },
     ignore:{
       require: false,
-      default: "Link,Subnet"
+      default: "Link,Subnet,device"
     },
     filters: {
       required: false,
