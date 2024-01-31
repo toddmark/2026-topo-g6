@@ -767,7 +767,7 @@ Vue.mixin({
     $download(service, url) {
       url = service + url;
       let token = this.$store.getters.token;
-      axios.get(url, {
+      return axios.get(url, {
         responseType: 'arraybuffer',
         headers: { 'token': token }
       }).then(response => {
