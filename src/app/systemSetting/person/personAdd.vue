@@ -64,20 +64,20 @@
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
-                    <hite-form-item label="身份证号" prop="idCard">
-                      <hite-input v-model="form.idCard" placeholder="请输入"></hite-input>
+                    <hite-form-item label="通讯地址" prop="address">
+                      <hite-input v-model="form.address" placeholder="请输入"></hite-input>
                     </hite-form-item>
                   </el-col>
                 </el-row>
                 <el-row>
                   <el-col :span="12">
-                    <hite-form-item label="通讯地址" prop="address">
-                      <hite-input v-model="form.address" placeholder="请输入"></hite-input>
+                    <hite-form-item label="户籍地址" prop="residence">
+                      <hite-input v-model="form.residence" placeholder="请输入"></hite-input>
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
-                    <hite-form-item label="户籍地址" prop="residence">
-                      <hite-input v-model="form.residence" placeholder="请输入"></hite-input>
+                    <hite-form-item label="身份证号" prop="idCard">
+                      <hite-input v-model="form.idCard" placeholder="请输入"></hite-input>
                     </hite-form-item>
                   </el-col>
                 </el-row>
