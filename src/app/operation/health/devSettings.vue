@@ -45,7 +45,7 @@
                           <el-table-column :show-overflow-tooltip="true" :sortable="false" prop="'conditions'" min-width="200">
                             <template slot="header"><span class="table-header-title">条件</span></template>
                             <template slot-scope="scope">
-                              <span>&nbsp; {{ scope.row.conditions }}</span>
+                              <span>{{ scope.row.conditions }}</span>
                             </template>
                           </el-table-column>
                           <el-table-column :show-overflow-tooltip="false" :sortable="false" prop="'value'"
@@ -72,7 +72,7 @@
                                 </hite-form-item>
                                 </hite-form>
                               </hite-row>
-                              <span v-if="!scope.row.editable && scope.row.enable">&nbsp; {{scope.row.value}}</span>
+                              <span v-if="!scope.row.editable && scope.row.enable">{{scope.row.value}}</span>
                               <span v-if="!scope.row.enable">&nbsp; -</span>
                             </span>
                             </template>
@@ -136,6 +136,11 @@
   ::v-deep {
     .not-enabled-item {
       background-color: var(--el-checkbox__input-is-disabled-checkbox__inner-border) !important;
+    }
+
+    .cell {
+      padding-left: 10px !important;
+      padding-right: 10px !important;
     }
   }
 }

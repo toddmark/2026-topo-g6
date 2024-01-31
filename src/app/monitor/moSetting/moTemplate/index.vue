@@ -142,7 +142,7 @@
           </hite-row>
           <hite-row>
             <hite-form-item label="重试次数" prop="retries">
-              <el-input-number v-model="tempData.retries" :min="0" controls-position="right"></el-input-number>
+              <el-input-number v-model="tempData.retries" :min="0" :max="10" controls-position="right"></el-input-number>
             </hite-form-item>
           </hite-row>
           <hite-row>

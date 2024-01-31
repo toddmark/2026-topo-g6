@@ -632,9 +632,6 @@ aside {
 }
 
 .common-dialog {
-  .el-dialog {
-    max-width: 1000px;
-  }
   .el-dialog__header {
     height: 36px;
     display: flex;
@@ -657,6 +654,23 @@ aside {
       height: 36px;
       .el-button {
         height: 30px;
+        min-width: unset !important;
+        font-size: 12px;
+      }
+    }
+  }
+}
+
+div.common-tooltip {
+  &.el-tooltip__popper {
+    background-color: var(--basic-bg-color);
+    color: var(--basic-font-color);
+    border: 1px solid var(--basic-border-color);
+    box-shadow: 0px 0px 16px 0px rgba(0,0,0,0.25);
+    &[x-placement^=bottom] .popper__arrow {
+      border-bottom-color: var(--basic-bg-color);
+      &::after {
+        border-bottom-color: var(--basic-bg-color);
       }
     }
   }

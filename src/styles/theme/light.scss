@@ -143,6 +143,8 @@ body.light {
   --el-progress-bar__outer-bg: #F0F3FB;
   --el-progress-bar__outer-border: 1px solid #E2E6EF;
   --el-progress-bar__inner-border-radius: 100px 100px 160px 100px;
+  --el-progress-bar-green: #52BC47;
+  --el-progress-bar-red: #F84040;
 
   //* ip-range
   --ip-range-split-color: #8C8C8C;
@@ -253,6 +255,11 @@ body.light {
   --roleinfo-left-tab-color: #262626;
   --roleinfo-left-tab-active-bg-color: rgba(20, 123, 244, 0.1);
   --roleinfo-left-tab-active-color: #39ADFF;
+
+  // IP管理 定位信息
+  --ip-address-status-bg-color: #FBFBFB;
+  --ip-address-status-item-bg-color: #F2F2F2;
+  --ip-address-status-progress-outer-bg: #F6F6F6;
   
   /*
     页面变量名
