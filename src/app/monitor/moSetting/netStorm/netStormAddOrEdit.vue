@@ -574,7 +574,7 @@ export default {
       form: {
         id: null,
         label: "",
-        alarmLevel: 1,
+        alarmLevel: 3,
         interval: 5,
         collectorId: null,
         collectorInPkt: "1500",
