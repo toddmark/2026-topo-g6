@@ -18,6 +18,9 @@ export default {
   },
   computed: {},
   methods: {
+    thresholdRequired(category){
+      return category.enable && category.itemList.some(item => item.editable && item.enable);
+    },
     handleRowClass({row}) {
       return row.enable ? ["enabled-item", "rowClassName"] : ["not-enabled-item", "rowClassName"]
     },

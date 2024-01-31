@@ -51,7 +51,7 @@
                           <el-table-column :show-overflow-tooltip="false" :sortable="false" prop="'value'"
                                            min-width="200">
                             <template slot="header"><span class="table-header-title">阈值</span><i
-                              style="color: #F56C6C; margin-left: 4px;" v-if="category.enable">*</i></template>
+                              style="color: #F56C6C; margin-left: 4px;" v-if="thresholdRequired(category)">*</i></template>
                             <template slot-scope="scope">
                             <span class="col-template" style="white-space: nowrap">
                               <hite-row v-if="scope.row.editable && scope.row.enable">
