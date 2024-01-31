@@ -2,8 +2,8 @@
   <div class="container ipDesignDetail-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button type="primary" @click="createIP" v-if="form.name!== 'Component'">IP规划</hite-button>
+        <hite-button @click="goback">返回</hite-button>
+        <hite-button @click="createIP" v-if="form.name!== 'Component'">IP规划</hite-button>
       </div>
       <section class="main-content">
         <hite-form
@@ -111,25 +111,14 @@
         <hite-row>
           <hite-col :span="24">
             <hite-form-item label="IP范围" prop="ipRangeStart">
-              <!-- <div class="ips-wrapper">
-                <input :value="ip1" ref="ip1" @keyup="e => focusValid(e, 1)" class="native-input" />
-                <span class="dot">.</span>
-                <input :value="ip2" ref="ip2" @keyup="e => focusValid(e, 2)" class="native-input" />
-                <span class="dot">.</span>
-                <input :value="ip3" ref="ip3" @keyup="e => focusValid(e, 3)" class="native-input" />
-                <span class="dot">.</span>
-                <input :value="ip4" ref="ip4" @keyup="e => focusValid(e, 4)" class="native-input" />
-                <span class="dot split">/</span>
-                <input :value="ip5" ref="ip5" @keyup="e => focusValid(e, 5)" class="native-input" />
-              </div> -->
               <hite-ip-range v-model="ipDesignForm.range" icon="icon-ip" :modes="['subnet','range']" default-mode="subnet"></hite-ip-range>
             </hite-form-item>
           </hite-col>
         </hite-row>
       </hite-form>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="ipDesignVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmIpDesign">确定</hite-button>
+        <hite-button type="default" @click="ipDesignVisible = false">取消</hite-button>
+        <hite-button @click="confirmIpDesign">确定</hite-button>
       </div>
     </hite-dialog>
   </div>

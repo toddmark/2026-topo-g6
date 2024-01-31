@@ -18,10 +18,9 @@
       </div>
 
       <div class="sync-buttons">
-        <hite-button type="primary" @click="addSync">&gt;</hite-button>
+        <hite-button @click="addSync">&gt;</hite-button>
         <hite-button
           style="margin-left: 0px; margin-top: 20px"
-          type="primary"
           @click="deletes"
           >&lt;</hite-button
         >
@@ -43,7 +42,6 @@
     <div slot="footer" class="dialog-footer">
       <hite-button @click="closeSync">取消</hite-button>
       <hite-button
-        type="primary"
         :disabled="syncResources.length == 0"
         @click="confirmSync"
         >同步</hite-button

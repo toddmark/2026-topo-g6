@@ -2,8 +2,8 @@
   <div class="container reportItemsDetail-container">
     <section class="main-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button type="primary" permission="report:record:download"  @click="downloadDialog">下载</hite-button>
+        <hite-button @click="goback">返回</hite-button>
+        <hite-button permission="report:record:download"  @click="downloadDialog">下载</hite-button>
       </div>
       <section class="main-content">
         <div class="echarts-wrapper">
@@ -41,7 +41,7 @@
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="closeDownloadDialog">取消</hite-button>
-        <hite-button type="primary" @click="download">下载</hite-button>
+        <hite-button @click="download">下载</hite-button>
       </div>
     </hite-dialog>
   </div>

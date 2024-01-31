@@ -2,8 +2,8 @@
   <div class="container roleAdd-container">
     <div class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="roleBack">返回</hite-button>
-        <hite-button type="primary" @click="saveRole">保存</hite-button>
+        <hite-button @click="roleBack">返回</hite-button>
+        <hite-button @click="saveRole">保存</hite-button>
       </div>
       <div class="main-content">
         <hite-collapse>
@@ -204,8 +204,8 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogTableVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="chooseAccountAll">确定</hite-button>
+        <hite-button type="default" @click="dialogTableVisible = false">取消</hite-button>
+        <hite-button @click="chooseAccountAll">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="行权限" :visible.sync="dialogRowPermissonVisible" width="1100px" height="80%" @close="closeRowPermisson">
@@ -213,8 +213,8 @@
         <hite-filter-panel v-model="vmodel" v-if="dialogRowPermissonVisible" :columns="columns" :mode="'tree'"></hite-filter-panel>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="closeRowPermisson">取消</hite-button>
-        <hite-button type="primary" @click="confirmRowPermission">确定</hite-button>
+        <hite-button type="default" @click="closeRowPermisson">取消</hite-button>
+        <hite-button @click="confirmRowPermission">确定</hite-button>
       </div>
     </hite-dialog>
   </div>

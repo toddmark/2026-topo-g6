@@ -2,10 +2,8 @@
   <div class="container health-view-report-container" v-loading="loading">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="goBack">返回</hite-button>
-        <hite-button type="primary" @click="exportPdf">导出PDF</hite-button>
-<!--        <hite-button type="primary" @click="exportPdf2">打印</hite-button>-->
-<!--        <hite-button type="primary" @click="exportWord">导出为Word</hite-button>-->
+        <hite-button @click="goBack">返回</hite-button>
+        <hite-button @click="exportPdf">导出PDF</hite-button>
       </div>
       <div class="main-content" style="display: flex;flex-direction: column;align-content: center;flex-wrap: wrap">
         <div class="outer-line" style="display: flex;flex-direction: column;">

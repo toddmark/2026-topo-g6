@@ -36,7 +36,7 @@
         <div class="right-flexible-wrapper">
           <hite-main-table ref="table" v-model="tableConfig" :showOperation="activeId === -1" :page="page" @load="queryIpList" :immediate="false">
             <template #headers>
-              <hite-button type="primary" @click="showUnusedIps" v-if="activeId !== -1">未使用IP: {{ unusedIpsCount }}</hite-button>
+              <hite-button @click="showUnusedIps" v-if="activeId !== -1">未使用IP: {{ unusedIpsCount }}</hite-button>
             </template>
             <template v-slot:row="data">
               <div
@@ -110,8 +110,8 @@
         </hite-row>
       </hite-form>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="ipDesignVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmIpDesign(true)">确定</hite-button>
+        <hite-button type="default" @click="ipDesignVisible = false">取消</hite-button>
+        <hite-button @click="confirmIpDesign(true)">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog
@@ -130,8 +130,8 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="unusedIpsVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="unusedIpsVisible = false">确定</hite-button>
+        <hite-button type="default" @click="unusedIpsVisible = false">取消</hite-button>
+        <hite-button @click="unusedIpsVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-beeper type="websocket" topics="ip_partition_change" @beep="refreshIpDesignList"></hite-beeper>

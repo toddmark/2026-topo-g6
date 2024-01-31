@@ -12,10 +12,8 @@
         <div class="right-flexible-wrapper">
           <hite-main-table ref="table" v-model="tableConfig" :config="config" :page="page" @load="getPersonList">
             <template #headers>
-              <hite-button type="primary" permission="sso:user:add" @click="addPerson">新增</hite-button>
-              <hite-button type="primary" permission="sso:user:del" @click="batchDelPerson">删除</hite-button>
-              <!-- <hite-button type="primary" @click="importPerson">导入</hite-button>
-              <hite-button type="primary" @click="exportPerson">导出</hite-button> -->
+              <hite-button permission="sso:user:add" @click="addPerson">新增</hite-button>
+              <hite-button permission="sso:user:del" @click="batchDelPerson">删除</hite-button>
             </template>
             <template v-slot:row="data">
               <hite-org-nav

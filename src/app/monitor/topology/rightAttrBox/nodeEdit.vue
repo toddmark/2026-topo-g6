@@ -252,8 +252,8 @@
                 </div>
               </el-tree>
               <span slot="footer" class="dialog-footer">
-                <el-button type="primary" @click="virtualNodeDialog = false"
-                  >关闭</el-button
+                <hite-button @click="virtualNodeDialog = false"
+                  >关闭</hite-button
                 >
               </span>
             </hite-dialog>

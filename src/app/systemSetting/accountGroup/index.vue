@@ -10,13 +10,11 @@
         >
           <template #headers>
             <hite-button
-              type="primary"
               permission="sso:group:add"
               @click="accountGroupAdd"
               >新增</hite-button
             >
             <hite-button
-              type="primary"
               permission="sso:group:del"
               @click="accountGroupDelAll"
               >删除</hite-button

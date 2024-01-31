@@ -2,13 +2,12 @@
   <div class="container">
     <div class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="goBack">返回</hite-button>
-        <hite-button type="primary" @click="cover">覆盖</hite-button>
-        <hite-button type="primary" @click="moveAllToWhiteList"
+        <hite-button @click="goBack">返回</hite-button>
+        <hite-button @click="cover">覆盖</hite-button>
+        <hite-button @click="moveAllToWhiteList"
           >全部加入白名单</hite-button
         >
         <hite-button
-          type="primary"
           @click="stop"
           v-if="form.status == 'processing'"
           >终止扫描</hite-button
@@ -62,7 +61,7 @@
                   @load="queryScanResultById"
                 >
                   <template #headers>
-                    <hite-button type="primary" @click="moveToWhiteList"
+                    <hite-button @click="moveToWhiteList"
                       >加入白名单</hite-button
                     >
                   </template>
