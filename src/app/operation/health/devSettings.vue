@@ -112,6 +112,12 @@
 
 <style lang="scss" scoped>
 .health-dev-settings-container {
+
+  .content{
+    margin-left: 5%;
+    margin-right: 5%;
+  }
+
   .static-table-container {
     margin-bottom: 10px;
 
