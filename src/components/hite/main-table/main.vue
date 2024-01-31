@@ -115,7 +115,7 @@
         </el-row>
       </div>
       <div class="search-group" v-if="search.mode == 'advanced'">
-        <hite-button type="primary" @click="onFilterSearch">确认搜索</hite-button>
+        <hite-button @click="onFilterSearch">确认搜索</hite-button>
       </div>
     </template>
     <div class="table-content">
