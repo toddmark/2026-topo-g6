@@ -16,6 +16,10 @@ export const getAllCount = async () => {
       let syslogCurrCount = 0;
       let syslogHisCount = 0;
       if (data && data.length > 0) {
+        // 性能告警 perf
+        // Trap告警 trap
+        // Syslog告警 syslog
+        // IP告警 ip
         data.forEach((d) => {
           if (d.alarmType == "syslog") {
             if (d.alarmStatus == "ALARM") {
@@ -77,12 +81,15 @@ export const getTreeData = ({
   perfSum = 0,
   trapSum = 0,
   syslogSum = 0,
+  netStormSum = 123,
   perfCurrCount = 0,
   perfHisCount = 0,
   trapCurrCount = 0,
   trapHisCount = 0,
   syslogCurrCount = 0,
   syslogHisCount = 0,
+  netStormCurrCount = 321,
+  netStormHisCount = 322,
   targetTypes = [],
 } = {}) => {
   let treeData = [
@@ -107,18 +114,18 @@ export const getTreeData = ({
     {
       id: -4,
       label: "网络风暴告警",
-      type: "perf",
-      count: perfSum,
+      type: "netstorm",
+      count: netStormSum,
       children: [
         {
           id: 1,
           label: "当前告警",
-          count: perfCurrCount,
+          count: netStormCurrCount,
         },
         {
           id: 2,
           label: "历史告警",
-          count: perfHisCount,
+          count: netStormHisCount,
         },
       ],
     },

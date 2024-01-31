@@ -19,7 +19,7 @@
       </div>
       <div slot="rightside" class="rightsideBody">
         <div class="right-flexible-wrapper">
-          <hite-main-table ref="table" :config="this.currTreeType == 'perf'? tableConfig: tableConfigTrapSyslog" v-if="showTable" :page="page" @load="loadPage">
+          <hite-main-table ref="table" :config="whichTable[currTreeType]" v-if="showTable" :page="page" @load="loadPage">
             <template #headers v-if="this.currTreeId != 2">
               <hite-button type="primary" @click="batchRecoverAlarm">人工恢复</hite-button>
             </template>
