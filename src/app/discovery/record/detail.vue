@@ -2,8 +2,8 @@
   <div class="container">
     <div class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="goBack">返回</hite-button>
-        <hite-button type="primary" @click="stop" v-if="record.status == 'processing'">终止发现</hite-button>
+        <hite-button @click="goBack">返回</hite-button>
+        <hite-button @click="stop" v-if="record.status == 'processing'">终止发现</hite-button>
       </div>
       <div class="main-content">
         <hite-collapse>
@@ -68,12 +68,8 @@
                             <hite-main-table ref="table" v-if="tableLoaded" v-model="tableConfig" :page="page"
                               @load="loadPage" style="height: calc(100vh - 480px);">
                               <template #headers>
-                                <hite-button type="primary" @click="batchImport">入库</hite-button>
+                                <hite-button @click="batchImport">入库</hite-button>
                               </template>
-                              <!-- <template v-slot:row="scope">
-                                <el-link :underline="false" type="primary" v-if="scope.column.name == 'name'">{{ scope.row.name }}</el-link>
-                                <el-link :underline="false" type="primary" v-if="scope.column.name == 'label'">{{ scope.row.label }}</el-link>
-                              </template> -->
                             </hite-main-table>
                           </el-scrollbar>
                         </div>

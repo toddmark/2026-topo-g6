@@ -12,8 +12,8 @@
         </div>
       </div>
       <span slot="footer" class="dialog-footer">
-        <el-button @click="closeMibDialog">取消</el-button>
-        <el-button type="primary" @click="confirmSelect">确定</el-button>
+        <el-button  type="default" @click="closeMibDialog">取消</el-button>
+        <el-button @click="confirmSelect">确定</el-button>
       </span>
     </hite-dialog>
   </div>

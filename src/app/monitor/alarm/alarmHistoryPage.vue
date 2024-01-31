@@ -94,8 +94,8 @@
         </hite-form-item>
       </hite-form>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogConfirmVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmAlarm">确定</hite-button>
+        <hite-button type="default" @click="dialogConfirmVisible = false">取消</hite-button>
+        <hite-button @click="confirmAlarm">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-beeper v-if="isBeeper" type="timer" :timeout="1" @beep="refreshDuration"></hite-beeper>

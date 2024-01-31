@@ -15,7 +15,7 @@
         <div class="right-flexible-wrapper">
           <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="loadPage">
             <template #headers>
-              <hite-button type="primary" @click="openAdd">新增</hite-button>
+              <hite-button @click="openAdd">新增</hite-button>
             </template>
             <template v-slot:row="scope">
               <a @click="openView(scope.row.id)" style="color:#18AFFF" v-if="scope.column.name == 'name'">{{
@@ -83,8 +83,8 @@
         </hite-form>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="closeAdd">取消</hite-button>
-        <hite-button type="primary" @click="confirmAdd">确认</hite-button>
+        <hite-button type="default" @click="closeAdd">取消</hite-button>
+        <hite-button @click="confirmAdd">确认</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="" :visible.sync="edit.visible" width="900px" height="80%" @close="closeEdit">
@@ -143,7 +143,7 @@
         </hite-form>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button type="primary" @click="closeEdit">关闭</hite-button>
+        <hite-button @click="closeEdit">关闭</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="" :visible.sync="view.visible" width="900px" height="80%" @close="closeView">
@@ -191,7 +191,7 @@
         </hite-form>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button type="primary" @click="closeView">关闭</hite-button>
+        <hite-button @click="closeView">关闭</hite-button>
       </div>
     </hite-dialog>
   </div>

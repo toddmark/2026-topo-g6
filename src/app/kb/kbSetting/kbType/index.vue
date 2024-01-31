@@ -87,8 +87,8 @@
         </hite-form-item> -->
       </hite-form>
       <div slot="footer" class="dialog-footer">
-        <el-button @click="cancelDialogAdd">取消</el-button>
-        <hite-button type="primary" @click="saveDialogAdd" :loading="addLoading">保存</hite-button>
+        <hite-button type="default" @click="cancelDialogAdd">取消</hite-button>
+        <hite-button @click="saveDialogAdd" :loading="addLoading">保存</hite-button>
       </div>
     </hite-dialog>
     <hite-beeper type="websocket" topics="knowledge_category_change" @beep="refresh"></hite-beeper>

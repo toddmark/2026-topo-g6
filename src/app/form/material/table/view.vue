@@ -15,8 +15,8 @@
         <form-body v-if="add.show"  v-model="add.data" ref="add_form" :form="formInstance" :mode="{ type: 'add' }" style="height: 600px"></form-body>
       </div>
       <div slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="closeAdd">取消</el-button>
-        <el-button type="primary" @click="confirmAdd">确定</el-button>
+        <hite-button type="default" @click="closeAdd">取消</hite-button>
+        <hite-button @click="confirmAdd">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog :visible.sync="select.show" :title="element.label" width="65%" top="9vh" @close="closeSelect">
@@ -26,8 +26,8 @@
         </object-pick>
       </div>
       <div slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="closeSelect">取消</el-button>
-        <el-button type="primary" :disabled="select.selection.length == 0"  @click="confirmSelect">确定</el-button>
+        <hite-button type="default" @click="closeSelect">取消</hite-button>
+        <hite-button :disabled="select.selection.length == 0"  @click="confirmSelect">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog :visible.sync="edit.show" :title="element.label" width="65%" top="9vh" @close="closeEdit">
@@ -35,8 +35,8 @@
         <form-body v-if="edit.show" v-model="edit.data" ref="edit_form" :form="formInstance" :mode="{ type: 'edit' }" style="height: 600px"></form-body>
       </div>
       <div slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="closeEdit">关闭</el-button>
-        <el-button type="primary" @click="confirmEdit">确定</el-button>
+        <hite-button type="default" @click="closeEdit">关闭</hite-button>
+        <hite-button @click="confirmEdit">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog :visible.sync="view.show" :title="element.label" width="65%" top="9vh" @close="closeView">
@@ -44,7 +44,7 @@
         <form-body v-if="view.show" v-model="view.data" ref="edit_form" :form="formInstance" :mode="{ type: 'view' }" style="height: 600px" :readonly="true"></form-body>
       </div>
       <div slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="closeView">关闭</el-button>
+        <hite-button @click="closeView">关闭</hite-button>
       </div>
     </hite-dialog>
   </hite-form>
