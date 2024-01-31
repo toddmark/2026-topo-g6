@@ -29,7 +29,7 @@
                       <div class="table-wrapper">
                         <el-table :ref="category.name" :highlight-current-row="false" fit
                                   :stripe="false" border lazy :data="category.itemList"
-                                  @select="handleEnable(category,$event)"
+                                  @selection-change="handleEnable(category,$event)"
                                   header-row-class-name="headerRowClassName"
                                   :row-class-name="handleRowClass"
                                   cell-class-name="cellClassName"
