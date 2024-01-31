@@ -186,7 +186,7 @@ const TopoNode = (options) => {
                 attrs: {
                   // ...style,
                   x: width / 2,
-                  y: Math.round(height + indexHeight),
+                  y: Math.round(height + indexHeight - 8),
                   // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
                   textAlign: 'center',
                   textBaseline: 'middle',
@@ -267,6 +267,21 @@ const TopoNode = (options) => {
             name: 'delete-node-image-shape',
             draggable: true,
           });
+        }
+
+        if (cfg.resourceId === 1567000000) {
+          group.addShape('text', {
+            attrs: {
+              x: width/2,
+              y: 0,
+              textAlign: 'center',
+              textBaseline: 'middle',
+              text: 'RM',
+              fill: 'white',
+              fontSize: Math.round(width * 12 / 50),
+            },
+            name: "rm-text-shape"
+          })
         }
 
         return keyShape;

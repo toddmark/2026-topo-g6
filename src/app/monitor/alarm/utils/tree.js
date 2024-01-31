@@ -9,17 +9,21 @@ export const getAllCount = async () => {
       let perfSum = 0;
       let trapSum = 0;
       let syslogSum = 0;
+      let netStormSum = 0;
       let perfCurrCount = 0;
       let perfHisCount = 0;
       let trapCurrCount = 0;
       let trapHisCount = 0;
       let syslogCurrCount = 0;
       let syslogHisCount = 0;
+      let netStormCurrCount = 0;
+      let netStormHisCount = 0;
       if (data && data.length > 0) {
         // 性能告警 perf
         // Trap告警 trap
         // Syslog告警 syslog
         // IP告警 ip
+        // 风暴告警 storm
         data.forEach((d) => {
           if (d.alarmType == "syslog") {
             if (d.alarmStatus == "ALARM") {
@@ -42,6 +46,12 @@ export const getAllCount = async () => {
               perfHisCount = d.count;
             }
             perfSum += d.count;
+          } else if (d.alarmType == "storm") {
+            if (d.alarmStatus == "ALARM") {
+              netStormCurrCount = d.count;
+            } else {
+              netStormHisCount = d.count;
+            }
           }
         });
       }
@@ -50,12 +60,15 @@ export const getAllCount = async () => {
         perfSum,
         trapSum,
         syslogSum,
+        netStormSum,
         perfCurrCount,
         perfHisCount,
         trapCurrCount,
         trapHisCount,
         syslogCurrCount,
         syslogHisCount,
+        netStormCurrCount,
+        netStormHisCount,
       };
     } else {
       // this.$message.error(res.message);
@@ -81,15 +94,15 @@ export const getTreeData = ({
   perfSum = 0,
   trapSum = 0,
   syslogSum = 0,
-  netStormSum = 123,
+  netStormSum = 0,
   perfCurrCount = 0,
   perfHisCount = 0,
   trapCurrCount = 0,
   trapHisCount = 0,
   syslogCurrCount = 0,
   syslogHisCount = 0,
-  netStormCurrCount = 321,
-  netStormHisCount = 322,
+  netStormCurrCount = 0,
+  netStormHisCount = 0,
   targetTypes = [],
 } = {}) => {
   let treeData = [
@@ -114,7 +127,7 @@ export const getTreeData = ({
     {
       id: -4,
       label: "网络风暴告警",
-      type: "netstorm",
+      type: "storm",
       count: netStormSum,
       children: [
         {

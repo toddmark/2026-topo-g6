@@ -9,8 +9,12 @@
           v-if="form.alarmStatus === 'ALARM'"
           >人工恢复</hite-button
         >
-        <hite-button type="primary" @click="popConfirmAlarm"
-          >留言</hite-button
+        <hite-button type="primary" @click="popConfirmAlarm">留言</hite-button>
+        <hite-button
+          v-if="form.alarmType === 'storm'"
+          type="primary"
+          @click="showStormAlarmPlay"
+          >风暴播放</hite-button
         >
       </div>
       <section class="main-content">
@@ -25,12 +29,18 @@
           <hite-collapse>
             <hite-collapse-item title="基本信息" name="1">
               <main class="content">
-                <hite-row>
+                <!-- first row -->
+                <hite-row
+                  v-if="
+                    ['perf', 'trap', 'syslog'].includes(this.form.alarmType)
+                  "
+                >
                   <hite-col :span="12">
                     <hite-form-item label="告警名称" prop="alarmLabel">
                       <hite-input
                         v-model="form.alarmLabel"
-                        type="textarea" :rows="1"
+                        type="textarea"
+                        :rows="1"
                         readonly="readonly"
                       ></hite-input>
                     </hite-form-item>
@@ -49,7 +59,27 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-row>
+
+                <!-- first row -->
+                <hite-row v-if="['storm'].includes(form.alarmType)">
+                  <hite-col :span="24">
+                    <hite-form-item label="告警名称" prop="alarmLabel">
+                      <hite-input
+                        v-model="form.alarmLabel"
+                        type="textarea"
+                        :rows="1"
+                        readonly="readonly"
+                      ></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+
+                <!-- second row -->
+                <hite-row
+                  v-if="
+                    ['perf', 'trap', 'syslog'].includes(this.form.alarmType)
+                  "
+                >
                   <hite-col :span="12">
                     <hite-form-item label="资源名称" prop="resourceId">
                       <resource-picker
@@ -70,6 +100,33 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
+
+                <!-- second row -->
+                <hite-row v-if="['storm'].includes(form.alarmType)">
+                  <hite-col :span="12">
+                    <hite-form-item label="告警类型" prop="alarmType">
+                      <hite-select
+                        v-model="form.alarmType"
+                        enum="monitor_detector_type"
+                        disabled
+                      ></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="告警等级" prop="alarmLevel">
+                      <div
+                        class="level-bg"
+                        :class="getLevelStatusColor(form.alarmLevel)"
+                      >
+                        <hite-enum
+                          :value="form.alarmLevel"
+                          enum="monitor_detector_level"
+                        ></hite-enum>
+                      </div>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="告警时间" prop="alarmTime">
@@ -109,7 +166,10 @@
                 </hite-row>
               </main>
             </hite-collapse-item>
-            <hite-collapse-item title="告警值" name="2">
+            <hite-collapse-item
+              title="告警值"
+              name="2"
+            >
               <main class="content">
                 <hite-row v-if="form.alarmType == 'syslog'">
                   <hite-col :span="12">
@@ -184,25 +244,37 @@
                 </hite-form-item>
               </main>
             </hite-collapse-item>
+
             <hite-collapse-item
               title="告警规则"
               name="3"
+              v-if="['perf', 'trap', 'syslog'].includes(this.form.alarmType)"
             >
               <main class="content">
                 <hite-row v-if="form.alarmType == 'perf'">
                   <hite-col :span="12">
                     <hite-form-item label="告警规则" prop="detectorLabel">
                       <!-- <hite-link :border="true" @click="toAlarmRuleDetail">{{ form.detectorLabel }}</hite-link> -->
-                      <hite-link :border="true" @click="popAlarmRuleDetail">{{ form.detectorLabel }}</hite-link>
+                      <hite-link :border="true" @click="popAlarmRuleDetail">{{
+                        form.detectorLabel
+                      }}</hite-link>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="指标名称" prop="indicatorLabel">
-                      <hite-link :border="true" @click="toMetricsDetail">{{ form.indicatorLabel }}</hite-link>
+                      <hite-link :border="true" @click="toMetricsDetail">{{
+                        form.indicatorLabel
+                      }}</hite-link>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-row v-if="form.alarmType == 'trap' && form.alarmValue && form.alarmValue.version == 'V1'">
+                <hite-row
+                  v-if="
+                    form.alarmType == 'trap' &&
+                    form.alarmValue &&
+                    form.alarmValue.version == 'V1'
+                  "
+                >
                   <hite-col :span="12">
                     <hite-form-item label="Trap类型" prop="type">
                       <hite-select
@@ -276,84 +348,145 @@
               <main class="fishbone-box">
                 <div class="fishbone">
                   <svg-icon
-                    :icon-class="$$theme == 'dark'? 'fishbone-body-dark': 'fishbone-body-light'"
-                    style="width: 1241px; height: 353px;"
+                    :icon-class="
+                      $$theme == 'dark'
+                        ? 'fishbone-body-dark'
+                        : 'fishbone-body-light'
+                    "
+                    style="width: 1241px; height: 353px"
                   />
                   <svg-icon
-                    :icon-class="$$theme == 'dark'? 'fishbone-add-kb-dark': 'fishbone-add-kb-light'"
+                    :icon-class="
+                      $$theme == 'dark'
+                        ? 'fishbone-add-kb-dark'
+                        : 'fishbone-add-kb-light'
+                    "
                     class="fishbone-add-kb"
                     title="新增知识"
-                    style="width: 40px; height: 40px;"
+                    style="width: 40px; height: 40px"
                     @click="openAddKbDialog"
                   />
                   <svg-icon
-                    :icon-class="$$theme == 'dark'? 'fishbone-kb-search-dark': 'fishbone-kb-search-light'"
+                    :icon-class="
+                      $$theme == 'dark'
+                        ? 'fishbone-kb-search-dark'
+                        : 'fishbone-kb-search-light'
+                    "
                     class="fishbone-kb-search"
                     title="知识查询"
-                    style="width: 52px; height: 52px;"
+                    style="width: 52px; height: 52px"
                     @click="openSearchKbDialog"
                   />
-                  
+
                   <a
-                    @click="$toPage({name: 'alarmHistoryPage', params: { resourceId: form.resourceId, detectorId: form.detectorId }, query: { alarmType: form.alarmType }})"
-                    style="color:#39ADFF"
+                    @click="
+                      $toPage({
+                        name: 'alarmHistoryPage',
+                        params: {
+                          resourceId: form.resourceId,
+                          detectorId: form.detectorId,
+                        },
+                        query: { alarmType: form.alarmType },
+                      })
+                    "
+                    style="color: #39adff"
                     class="to-more-page"
                     v-if="showMore"
                   >
                     更多
                   </a>
-  
+
                   <template v-for="(item, index) in fishboneData">
-                    <div class="fishbone-data-item fishbone-data-item-top" :style="'left: ' + item.left + 'px'" :key="item.id" v-if="index % 2 == 0">
+                    <div
+                      class="fishbone-data-item fishbone-data-item-top"
+                      :style="'left: ' + item.left + 'px'"
+                      :key="item.id"
+                      v-if="index % 2 == 0"
+                    >
                       <div class="fishbone-data-item-text">
                         <div class="fishbone-data-item-text-icon">
                           <svg-icon
-                            :icon-class="$$theme == 'dark'? 'fishbone-text-dark': 'fishbone-text-light'"
+                            :icon-class="
+                              $$theme == 'dark'
+                                ? 'fishbone-text-dark'
+                                : 'fishbone-text-light'
+                            "
                             class="fishbone-text"
-                            style="width: 194px; height: 36px;"
+                            style="width: 194px; height: 36px"
                           />
                         </div>
-                        <div :class="['fishbone-data-item-text-content', { 'current': item.isCurrent }]" @click="goDetail(item)">{{ formatterTime(item.alarmTime) }}</div>
+                        <div
+                          :class="[
+                            'fishbone-data-item-text-content',
+                            { current: item.isCurrent },
+                          ]"
+                          @click="goDetail(item)"
+                        >
+                          {{ formatterTime(item.alarmTime) }}
+                        </div>
                       </div>
                       <div class="fishbone-data-item-line">
                         <svg-icon
                           icon-class="fishbone-line-top"
                           class="fishbone-line-top"
-                          style="width: 38px; height: 67px;"
+                          style="width: 38px; height: 67px"
                         />
-                        <div class="fishbone-line-unrecover-div" v-if="item.alarmStatus == 'ALARM'">
+                        <div
+                          class="fishbone-line-unrecover-div"
+                          v-if="item.alarmStatus == 'ALARM'"
+                        >
                           <svg-icon
                             icon-class="fishbone-line-unrecover"
                             class="fishbone-line-unrecover"
-                            style="width: 20px; height: 20px;"
+                            style="width: 20px; height: 20px"
                           />
                         </div>
                       </div>
                     </div>
-                    <div class="fishbone-data-item fishbone-data-item-bottom" :style="'left: ' + item.left + 'px'" :key="item.id" v-else>
+                    <div
+                      class="fishbone-data-item fishbone-data-item-bottom"
+                      :style="'left: ' + item.left + 'px'"
+                      :key="item.id"
+                      v-else
+                    >
                       <div class="fishbone-data-item-line">
                         <svg-icon
                           icon-class="fishbone-line-bottom"
                           class="fishbone-line-bottom"
-                          style="width: 37px; height: 67px;"
+                          style="width: 37px; height: 67px"
                         />
-                        <div class="fishbone-line-unrecover-div" v-if="item.alarmStatus == 'ALARM'">
+                        <div
+                          class="fishbone-line-unrecover-div"
+                          v-if="item.alarmStatus == 'ALARM'"
+                        >
                           <svg-icon
                             icon-class="fishbone-line-unrecover"
                             class="fishbone-line-unrecover"
-                            style="width: 20px; height: 20px;"
+                            style="width: 20px; height: 20px"
                           />
                         </div>
                       </div>
                       <div class="fishbone-data-item-text">
                         <div class="fishbone-data-item-text-icon">
                           <svg-icon
-                            :icon-class="$$theme == 'dark'? 'fishbone-text-dark': 'fishbone-text-light'"
+                            :icon-class="
+                              $$theme == 'dark'
+                                ? 'fishbone-text-dark'
+                                : 'fishbone-text-light'
+                            "
                             class="fishbone-text"
-                            style="width: 194px; height: 36px;"
+                            style="width: 194px; height: 36px"
                           />
                         </div>
-                        <div :class="['fishbone-data-item-text-content', { 'current': item.isCurrent }]" @click="goDetail(item)">{{ formatterTime(item.alarmTime) }}</div>
+                        <div
+                          :class="[
+                            'fishbone-data-item-text-content',
+                            { current: item.isCurrent },
+                          ]"
+                          @click="goDetail(item)"
+                        >
+                          {{ formatterTime(item.alarmTime) }}
+                        </div>
                       </div>
                     </div>
                   </template>
@@ -377,7 +510,11 @@
                     :key="item.id"
                   >
                     <div class="msg-head">
-                      <hite-tooltip effect="dark" :content="item.account" placement="top">
+                      <hite-tooltip
+                        effect="dark"
+                        :content="item.account"
+                        placement="top"
+                      >
                         <span class="confirm-name"
                           >确认人：{{ item.account }}</span
                         >
@@ -385,7 +522,11 @@
                       <span class="confirm-time"
                         >确认时间：{{ formatterTime(item.time) }}</span
                       >
-                      <hite-tooltip effect="dark" :content="item.fileName" placement="top">
+                      <hite-tooltip
+                        effect="dark"
+                        :content="item.fileName"
+                        placement="top"
+                      >
                         <span
                           class="confirm-file"
                           v-if="item.fileCode != null && item.fileCode != ''"
@@ -403,7 +544,8 @@
                     </div>
                     <div class="msg-body">
                       <div class="confirm-avatar">
-                        <hite-img :code="__getAvatar(item.account)"
+                        <hite-img
+                          :code="__getAvatar(item.account)"
                           v-if="__getAvatar(item.account) != ''"
                           style="height: 100%; width: 100%"
                         />
@@ -419,9 +561,17 @@
                       </div>
                     </div>
                   </div>
-                  <div class="right-msg-container side-msg-container" v-else :key="item.id">
+                  <div
+                    class="right-msg-container side-msg-container"
+                    v-else
+                    :key="item.id"
+                  >
                     <div class="msg-head">
-                      <hite-tooltip effect="dark" :content="item.fileName" placement="top">
+                      <hite-tooltip
+                        effect="dark"
+                        :content="item.fileName"
+                        placement="top"
+                      >
                         <span
                           class="confirm-file"
                           v-if="item.fileCode != null && item.fileCode != ''"
@@ -436,7 +586,11 @@
                           </a>
                         </span>
                       </hite-tooltip>
-                      <hite-tooltip effect="dark" :content="item.account" placement="top">
+                      <hite-tooltip
+                        effect="dark"
+                        :content="item.account"
+                        placement="top"
+                      >
                         <span class="confirm-name"
                           >确认人：{{ item.account }}</span
                         >
@@ -450,7 +604,8 @@
                         {{ item.confirmInfo }}
                       </div>
                       <div class="confirm-avatar">
-                        <hite-img :code="__getAvatar(item.account)"
+                        <hite-img
+                          :code="__getAvatar(item.account)"
                           v-if="__getAvatar(item.account) != ''"
                           style="height: 100%; width: 100%"
                         />
@@ -549,48 +704,97 @@
         >
       </div>
     </hite-dialog>
-    <hite-dialog class="common-dialog alarm-detail-kb-dialog" :visible.sync="addKbData.addkbFormVisible" title="新增知识" width="65%" top="9vh" :show-close="true" :before-close="closeAddKbDialog" @close="closeAddKbDialog">
+    <hite-dialog
+      class="common-dialog alarm-detail-kb-dialog"
+      :visible.sync="addKbData.addkbFormVisible"
+      title="新增知识"
+      width="65%"
+      top="9vh"
+      :show-close="true"
+      :before-close="closeAddKbDialog"
+      @close="closeAddKbDialog"
+    >
       <div class="dialog-wrapper" v-loading="addKbData.addKbFormLoading">
-        <hite-form ref="addkbForm" label-width="75px" :model="addKbData.addkbForm" :rules="addKbData.addkbFormRules" style="padding: 5px 8px 5px 10px;">
+        <hite-form
+          ref="addkbForm"
+          label-width="75px"
+          :model="addKbData.addkbForm"
+          :rules="addKbData.addkbFormRules"
+          style="padding: 5px 8px 5px 10px"
+        >
           <hite-collapse>
             <hite-collapse-item title="基本配置" name="1">
               <el-row class="first-row">
                 <el-col :span="12">
                   <hite-form-item label="知识名称" prop="label">
-                    <hite-input v-model="addKbData.addkbForm.label" maxlength="50" placeholder="请输入"></hite-input>
+                    <hite-input
+                      v-model="addKbData.addkbForm.label"
+                      maxlength="50"
+                      placeholder="请输入"
+                    ></hite-input>
                   </hite-form-item>
                 </el-col>
                 <el-col :span="12">
                   <hite-form-item label="标记" prop="flag">
-                    <hite-select v-model="addKbData.addkbForm.flag" enum="system_flag" disabled></hite-select>
+                    <hite-select
+                      v-model="addKbData.addkbForm.flag"
+                      enum="system_flag"
+                      disabled
+                    ></hite-select>
                   </hite-form-item>
                 </el-col>
                 <el-col :span="12">
                   <hite-form-item label="分类" prop="categoryId">
-                    <hite-select v-model="addKbData.addkbForm.categoryId" :options="addKbData.categoryOptions" placeholder="请选择" />
+                    <hite-select
+                      v-model="addKbData.addkbForm.categoryId"
+                      :options="addKbData.categoryOptions"
+                      placeholder="请选择"
+                    />
                   </hite-form-item>
                 </el-col>
                 <el-col :span="12">
                   <hite-form-item label="标签" prop="tags">
-                    <hite-select v-model="addKbData.addkbForm.tags" :options="addKbData.tagOptions" vDomKey="tags" multiple filterable
-                      allow-create default-first-option></hite-select>
+                    <hite-select
+                      v-model="addKbData.addkbForm.tags"
+                      :options="addKbData.tagOptions"
+                      vDomKey="tags"
+                      multiple
+                      filterable
+                      allow-create
+                      default-first-option
+                    ></hite-select>
                   </hite-form-item>
                 </el-col>
               </el-row>
               <el-row>
                 <el-col :span="24">
                   <hite-form-item label="描述" prop="description">
-                    <hite-input type="textarea" :rows="2" v-model="addKbData.addkbForm.description" maxlength="500"
-                      placeholder="请输入"></hite-input>
+                    <hite-input
+                      type="textarea"
+                      :rows="2"
+                      v-model="addKbData.addkbForm.description"
+                      maxlength="500"
+                      placeholder="请输入"
+                    ></hite-input>
                   </hite-form-item>
                 </el-col>
               </el-row>
             </hite-collapse-item>
-            <hite-collapse-item title="知识配置" name="2" v-loading="addKbData.tinymceLoading" element-loading-text="加载中">
+            <hite-collapse-item
+              title="知识配置"
+              name="2"
+              v-loading="addKbData.tinymceLoading"
+              element-loading-text="加载中"
+            >
               <el-row class="first-row">
                 <el-col :span="24">
                   <hite-form-item label="内容" prop="originalContent">
-                    <tinymce v-if="addKbData.addkbFormVisible" :height="533" v-model="addKbData.addkbForm.originalContent" @load-finish="tinymceLoadFinish" />
+                    <tinymce
+                      v-if="addKbData.addkbFormVisible"
+                      :height="533"
+                      v-model="addKbData.addkbForm.originalContent"
+                      @load-finish="tinymceLoadFinish"
+                    />
                   </hite-form-item>
                 </el-col>
               </el-row>
@@ -598,12 +802,28 @@
           </hite-collapse>
         </hite-form>
       </div>
-      <span slot="footer" class="dialog-footer" v-loading="addKbData.addKbFormLoading" element-loading-text=" " element-loading-spinner=" ">
+      <span
+        slot="footer"
+        class="dialog-footer"
+        v-loading="addKbData.addKbFormLoading"
+        element-loading-text=" "
+        element-loading-spinner=" "
+      >
         <el-button @click="closeAddKbDialog">取消</el-button>
-        <el-button type="primary" :loading="addKbData.btnLoading" @click="confirmAddKbDialog">确定</el-button>
+        <el-button
+          type="primary"
+          :loading="addKbData.btnLoading"
+          @click="confirmAddKbDialog"
+          >确定</el-button
+        >
       </span>
     </hite-dialog>
-    <hite-dialog title="告警规则详情" :visible.sync="alarmRuleDetailVisible" width="80%" @close="alarmRuleDetailVisible = false">
+    <hite-dialog
+      title="告警规则详情"
+      :visible.sync="alarmRuleDetailVisible"
+      width="80%"
+      @close="alarmRuleDetailVisible = false"
+    >
       <div class="dialog-wrapper">
         <div class="container alarmRuleDetail-container">
           <section class="main-collapse-wrapper">
@@ -622,30 +842,56 @@
                       <hite-row>
                         <hite-col :span="12">
                           <hite-form-item label="告警规则" prop="label">
-                            <hite-input v-model="form.detectorExpression.label" readonly="readonly"></hite-input>
+                            <hite-input
+                              v-model="form.detectorExpression.label"
+                              readonly="readonly"
+                            ></hite-input>
                           </hite-form-item>
                         </hite-col>
                         <hite-col :span="12">
                           <hite-form-item label="标记">
-                            <hite-select v-model="form.detectorExpression.flag" enum="system_flag" disabled></hite-select>
+                            <hite-select
+                              v-model="form.detectorExpression.flag"
+                              enum="system_flag"
+                              disabled
+                            ></hite-select>
                           </hite-form-item>
                         </hite-col>
                       </hite-row>
                       <hite-row>
                         <hite-col :span="12">
                           <hite-form-item label="告警等级" prop="level">
-                            <el-radio-group v-model="form.detectorExpression.level" disabled class="level-radios" style="padding-right: 20px;">
-                              <el-radio :label="5"><span class="urgency">紧急</span></el-radio>
-                              <el-radio :label="4"><span class="senior">高级</span></el-radio>
-                              <el-radio :label="3"><span class="lurgency">普通</span></el-radio>
-                              <el-radio :label="2"><span class="general">警告</span></el-radio>
-                              <el-radio :label="1"><span class="hint">提示</span></el-radio>
+                            <el-radio-group
+                              v-model="form.detectorExpression.level"
+                              disabled
+                              class="level-radios"
+                              style="padding-right: 20px"
+                            >
+                              <el-radio :label="5"
+                                ><span class="urgency">紧急</span></el-radio
+                              >
+                              <el-radio :label="4"
+                                ><span class="senior">高级</span></el-radio
+                              >
+                              <el-radio :label="3"
+                                ><span class="lurgency">普通</span></el-radio
+                              >
+                              <el-radio :label="2"
+                                ><span class="general">警告</span></el-radio
+                              >
+                              <el-radio :label="1"
+                                ><span class="hint">提示</span></el-radio
+                              >
                             </el-radio-group>
                           </hite-form-item>
                         </hite-col>
                         <hite-col :span="12">
                           <hite-form-item label="告警类型" prop="type">
-                            <hite-select v-model="form.detectorExpression.type" enum="monitor_detector_type" disabled></hite-select>
+                            <hite-select
+                              v-model="form.detectorExpression.type"
+                              enum="monitor_detector_type"
+                              disabled
+                            ></hite-select>
                           </hite-form-item>
                         </hite-col>
                       </hite-row>
@@ -653,32 +899,52 @@
                         <hite-col :span="12">
                           <hite-form-item label="告警延迟">
                             <!-- <el-input-number v-model="form.alarmDelay" controls-position="right" disabled></el-input-number> -->
-                            <hite-select v-model="form.detectorExpression.alarmDelay" :options="delayOptions" disabled></hite-select>
+                            <hite-select
+                              v-model="form.detectorExpression.alarmDelay"
+                              :options="delayOptions"
+                              disabled
+                            ></hite-select>
                           </hite-form-item>
                         </hite-col>
                         <hite-col :span="12">
                           <hite-form-item label="恢复延迟" prop="recoverDelay">
                             <!-- <el-input-number v-model="form.recoverDelay" controls-position="right" disabled></el-input-number> -->
-                            <hite-select v-model="form.detectorExpression.recoverDelay" :options="delayOptions" disabled></hite-select>
+                            <hite-select
+                              v-model="form.detectorExpression.recoverDelay"
+                              :options="delayOptions"
+                              disabled
+                            ></hite-select>
                           </hite-form-item>
                         </hite-col>
                       </hite-row>
                       <hite-row>
                         <hite-col :span="12">
                           <hite-form-item label="监控规则" prop="templates">
-                            <hite-select v-model="form.detectorExpression.templates" :options="templateOptions" multiple disabled></hite-select>
+                            <hite-select
+                              v-model="form.detectorExpression.templates"
+                              :options="templateOptions"
+                              multiple
+                              disabled
+                            ></hite-select>
                           </hite-form-item>
                         </hite-col>
                         <hite-col :span="12">
                           <hite-form-item label="人工恢复" prop="manualRecover">
-                            <hite-checkbox v-model="form.detectorExpression.manualRecover" disabled></hite-checkbox>
+                            <hite-checkbox
+                              v-model="form.detectorExpression.manualRecover"
+                              disabled
+                            ></hite-checkbox>
                           </hite-form-item>
                         </hite-col>
                       </hite-row>
                       <hite-row>
                         <hite-col>
                           <hite-form-item label="描述" prop="description">
-                            <hite-input v-model="form.detectorExpression.description" type="textarea" readonly="readonly"></hite-input>
+                            <hite-input
+                              v-model="form.detectorExpression.description"
+                              type="textarea"
+                              readonly="readonly"
+                            ></hite-input>
                           </hite-form-item>
                         </hite-col>
                       </hite-row>
@@ -689,13 +955,38 @@
                       <hite-row>
                         <hite-col :span="12">
                           <hite-form-item label="指标名称" prop="indicator">
-                            <hite-input :value="form.detectorExpression.indicator?form.detectorExpression.indicator.label: ''" readonly="readonly"></hite-input>
+                            <hite-input
+                              :value="
+                                form.detectorExpression.indicator
+                                  ? form.detectorExpression.indicator.label
+                                  : ''
+                              "
+                              readonly="readonly"
+                            ></hite-input>
                           </hite-form-item>
                         </hite-col>
                       </hite-row>
                       <hite-row>
-                        <hite-form-item label="参数设置" prop="expressions" v-if="form.detectorExpression.indicator !=null && form.detectorExpression.indicator != ''">
-                          <hite-filter-panel v-model="form.detectorExpression.expressions" :columns="columns" :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']" readonly></hite-filter-panel>
+                        <hite-form-item
+                          label="参数设置"
+                          prop="expressions"
+                          v-if="
+                            form.detectorExpression.indicator != null &&
+                            form.detectorExpression.indicator != ''
+                          "
+                        >
+                          <hite-filter-panel
+                            v-model="form.detectorExpression.expressions"
+                            :columns="columns"
+                            :headerTitles="[
+                              '参数',
+                              '指标项名称',
+                              '比较符',
+                              '阈值',
+                              '关联条件',
+                            ]"
+                            readonly
+                          ></hite-filter-panel>
                         </hite-form-item>
                       </hite-row>
                     </main>
@@ -703,13 +994,35 @@
                   <hite-collapse-item title="恢复信息" name="3">
                     <main class="content">
                       <hite-form-item label="恢复信息">
-                        <hite-radio-group v-model="form.detectorExpression.customRecover" disabled>
+                        <hite-radio-group
+                          v-model="form.detectorExpression.customRecover"
+                          disabled
+                        >
                           <el-radio :label="false">不满足告警条件</el-radio>
                           <el-radio :label="true">自定义</el-radio>
                         </hite-radio-group>
                       </hite-form-item>
-                      <hite-form-item label="参数设置" prop="recoverExpressions" v-if="form.detectorExpression.customRecover && form.detectorExpression.indicator !=null && form.detectorExpression.indicator != ''">
-                        <hite-filter-panel v-model="form.detectorExpression.recoverExpressions" :columns="columns" :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']" readonly></hite-filter-panel>
+                      <hite-form-item
+                        label="参数设置"
+                        prop="recoverExpressions"
+                        v-if="
+                          form.detectorExpression.customRecover &&
+                          form.detectorExpression.indicator != null &&
+                          form.detectorExpression.indicator != ''
+                        "
+                      >
+                        <hite-filter-panel
+                          v-model="form.detectorExpression.recoverExpressions"
+                          :columns="columns"
+                          :headerTitles="[
+                            '参数',
+                            '指标项名称',
+                            '比较符',
+                            '阈值',
+                            '关联条件',
+                          ]"
+                          readonly
+                        ></hite-filter-panel>
                       </hite-form-item>
                     </main>
                   </hite-collapse-item>
@@ -720,9 +1033,12 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button type="primary" @click="alarmRuleDetailVisible = false">确定</hite-button>
+        <hite-button type="primary" @click="alarmRuleDetailVisible = false"
+          >确定</hite-button
+        >
       </div>
     </hite-dialog>
+    <StormAlarmPlay ref="stormAlarmPlay" />
     <hite-beeper
       v-if="isBeeper && this.form.alarmStatus === 'ALARM'"
       type="timer"
@@ -785,7 +1101,7 @@
                       height: 22px;
                       font-size: 14px;
                       font-weight: 400;
-                      color: #39ADFF;
+                      color: #39adff;
                       line-height: 22px;
                       text-align: center;
                       cursor: pointer;
@@ -801,7 +1117,7 @@
                     height: 20px;
                     animation: wheel-rotate 2s linear infinite;
                   }
-                  
+
                   &.fishbone-data-item-top {
                     top: 70px;
                     .fishbone-data-item-line {
@@ -843,7 +1159,6 @@
                       margin-top: -1px;
                     }
                   }
-               
                 }
                 .more-symbol-wrapper {
                   position: absolute;
@@ -860,7 +1175,7 @@
                     background: #656565;
                     // border-radius: 0px 0px 0px 0px;
                     border-radius: 50%;
-                    border: 1px solid #E9ECF1;
+                    border: 1px solid #e9ecf1;
                     &:nth-child(n + 2) {
                       margin-left: 3px;
                     }
@@ -886,7 +1201,6 @@
               to {
                 transform: rotate(-360deg);
               }
-              
             }
           }
         }
@@ -898,14 +1212,15 @@
       cursor: pointer;
     }
   }
-  
+
   .msg-container {
     padding: 24px 92px;
     .side-msg-container {
       .msg-head {
         display: flex;
         align-items: center;
-        .confirm-file, .confirm-name {
+        .confirm-file,
+        .confirm-name {
           overflow: hidden;
           white-space: nowrap;
           text-overflow: ellipsis;

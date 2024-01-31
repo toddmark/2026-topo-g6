@@ -178,8 +178,23 @@ export default {
           }
         },
         columns: [
-          { name: "alarmLabel", label: "123告警名称", width: 100, type: "router", router: { name: "alarmDetail", params: "id" } },
-        ]
+          { name: "alarmLabel", label: "告警名称", width: 200, type: "router", router: { name: "alarmDetail", params: "id" } },
+          { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width: 100, widthFixed: true },
+          { name: "alarmTime", label: "告警时间", type: Date, width: 380, widthFixed: true },
+          { name: "duration", label: "持续时长", width: 350, widthFixed: true, search: false, sortable: false },
+        ],
+        operation: {
+          width: 70,
+          actions: [
+            { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm },
+            {
+              label: "人工恢复", icon: "&#xe630;", act: this.recoverAlarm, validate: (row, index) => {
+                return row.alarmStatus == 'ALARM';
+              }
+            }
+          ]
+        },
+        sort: { column: 'alarmTime', order: 'desc' },
       },
       page: [],
       isBeeper: false,
@@ -200,7 +215,7 @@ export default {
         'perf': this.tableConfig,
         'syslog': this.tableConfigTrapSyslog,
         'trap': this.tableConfigTrapSyslog,
-        'netstorm': this.tableConfigNetstorm,
+        'storm': this.tableConfigNetstorm,
       }
     }
   },

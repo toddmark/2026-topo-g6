@@ -145,10 +145,10 @@ const edgesToServer = (g6EdgesData) => {
     if (style) {
       if (style.lineDash instanceof Array) {
         style.lineDash = style.lineDash[0] || 1;
-        tempLine.stpStatus = "1";
+        // tempLine.stpStatus = "1";
       } else {
         style.lineDash = 1;
-        tempLine.stpStatus = "0";
+        // tempLine.stpStatus = "0";
       }
     }
 

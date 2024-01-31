@@ -4,6 +4,7 @@ import alarmService from '@/api/monitor/alarmService.js'
 import resourcePicker from "@/app/components/resource/picker/index.vue";
 import RealTimeChart from "@/app/monitor/alarm/chart/realTimeChart.vue";
 import HistoryChart from "@/app/monitor/alarm/chart/historyIndex.vue";
+import StormAlarmPlay from "@/app/monitor/alarm/chart/stormAlarmPlay.vue";
 import utils from '@/utils/utils.js'
 import { getArray } from "@/utils/index.js";
 import { levelOrderTraversal } from "@/utils/tree";
@@ -27,6 +28,7 @@ export default {
     HistoryChart,
     conditionTableVue,
     Tinymce,
+    StormAlarmPlay,
   },
   data() {
     return {
@@ -116,20 +118,26 @@ export default {
           { name: "indicatorLabel", label: "指标名称", width: 100 },
           // { name: "itemName", label: "指标项标识", width: 80 },
           { name: "itemLabel", label: "指标项名称", width: 100 },
-          { name: "keyValue", label: "键值", width: 80, hidden: () => {
-            return !this.isCollectionType
-          }},
+          {
+            name: "keyValue", label: "键值", width: 80, hidden: () => {
+              return !this.isCollectionType
+            }
+          },
           { name: "value", label: "采集值", type: 'template', width: 100 }
         ],
         operation: {
           width: 80,
           actions: [
-            { label: "历史数据", icon: "&#xe633;", act: this.showRecoverChart, hide:true, validate: (row, index) => {
-              return row.dataType != 'string' && row.dataType != 'enum' && row.dataType != 'timetick';
-            }},
-            { label: "实时数据", icon: "&#xe632;", act: this.showAlarmChart, hide:true, validate: (row, index) => {
-              return row.dataType != 'string' && row.dataType != 'enum' && row.dataType != 'timetick';
-            }}
+            {
+              label: "历史数据", icon: "&#xe633;", act: this.showRecoverChart, hide: true, validate: (row, index) => {
+                return row.dataType != 'string' && row.dataType != 'enum' && row.dataType != 'timetick';
+              }
+            },
+            {
+              label: "实时数据", icon: "&#xe632;", act: this.showAlarmChart, hide: true, validate: (row, index) => {
+                return row.dataType != 'string' && row.dataType != 'enum' && row.dataType != 'timetick';
+              }
+            }
           ]
         },
         sort: { column: 'value', order: 'desc' },
@@ -162,7 +170,7 @@ export default {
       fishboneData: [],
       showMore: false,
       alarmRuleDetailVisible: false,
-      delayOptions: [{value:0, label:"0次"},{value:1, label:"1次"},{value:2, label:"2次"},{value:3, label:"3次"}],
+      delayOptions: [{ value: 0, label: "0次" }, { value: 1, label: "1次" }, { value: 2, label: "2次" }, { value: 3, label: "3次" }],
       templateOptions: [],
       columns: [],
     }
@@ -195,11 +203,11 @@ export default {
           this.form = res.data ? res.data : {}
           this.getNodeTemplateList()
           this.fishboneData = []
-          if(this.form.historyAlarmList && this.form.historyAlarmList.length > 0) {
+          if (this.form.historyAlarmList && this.form.historyAlarmList.length > 0) {
             const index = this.form.historyAlarmList.findIndex(h => h.id == this.form.id)
-            if(index < 0) { // 当前告警不在historyAlarmList中，说明后面产生的告警多于8条
+            if (index < 0) { // 当前告警不在historyAlarmList中，说明后面产生的告警多于8条
               this.showMore = true
-              for(let i = 0; i < 7; i++) {
+              for (let i = 0; i < 7; i++) {
                 const item = this.form.historyAlarmList[i]
                 this.fishboneData.push({
                   id: item.id,
@@ -216,14 +224,14 @@ export default {
                 alarmStatus: this.form.alarmStatus,
                 left: 0
               })
-            } else if(index == 0) { // 当前告警在historyAlarmList中就是第一条，说明后面没有告警了
+            } else if (index == 0) { // 当前告警在historyAlarmList中就是第一条，说明后面没有告警了
               this.showMore = false
               let len = Math.min(this.form.historyAlarmList.length, 8)
-              for(let i = 0; i < len; i++) {
+              for (let i = 0; i < len; i++) {
                 const item = this.form.historyAlarmList[i]
                 this.fishboneData.push({
                   id: item.id,
-                  isCurrent: i === index? true: false,
+                  isCurrent: i === index ? true : false,
                   alarmTime: item.alarmTime,
                   alarmStatus: item.alarmStatus,
                   left: 0
@@ -232,11 +240,11 @@ export default {
             } else { // 当前告警在historyAlarmList中，非第一条，说明后面产生的告警少于8条
               this.showMore = false
               let len = Math.min(this.form.historyAlarmList.length, 8)
-              for(let i = 0; i < len; i++) {
+              for (let i = 0; i < len; i++) {
                 const item = this.form.historyAlarmList[i]
                 this.fishboneData.push({
                   id: item.id,
-                  isCurrent: i === index? true: false,
+                  isCurrent: i === index ? true : false,
                   alarmTime: item.alarmTime,
                   alarmStatus: item.alarmStatus,
                   left: 0
@@ -537,7 +545,7 @@ export default {
       })
     },
     goDetail(item) {
-      if(item.isCurrent) {
+      if (item.isCurrent) {
         return
       }
       this.$toPage({
@@ -549,92 +557,92 @@ export default {
     },
     ensureLineLeftPosition() {
       const fishboneLen = this.fishboneData.length
-      for(let i = 0; i < fishboneLen; i++) {
+      for (let i = 0; i < fishboneLen; i++) {
         const item = this.fishboneData[i]
-        if(fishboneLen == 1) {
+        if (fishboneLen == 1) {
           item.left = 542 - 60
-        } else if(fishboneLen == 2) {
-          if(i == 0) {
+        } else if (fishboneLen == 2) {
+          if (i == 0) {
             item.left = 640 - 60
-          } else if(i == 1) {
+          } else if (i == 1) {
             item.left = 444 - 60
           }
-        } else if(fishboneLen == 3) {
-          if(i == 0) {
+        } else if (fishboneLen == 3) {
+          if (i == 0) {
             item.left = 798 - 60
-          } else if(i == 1) {
+          } else if (i == 1) {
             item.left = 602 - 60
-          } else if(i == 2) {
+          } else if (i == 2) {
             item.left = 406 - 60
           }
-        } else if(fishboneLen == 4) {
-          if(i == 0) {
+        } else if (fishboneLen == 4) {
+          if (i == 0) {
             item.left = 836 - 60
-          } else if(i == 1) {
+          } else if (i == 1) {
             item.left = 640 - 60
-          } else if(i == 2) {
+          } else if (i == 2) {
             item.left = 444 - 60
-          } else if(i == 3) {
+          } else if (i == 3) {
             item.left = 248 - 60
           }
-        } else if(fishboneLen == 5) {
-          if(i == 0) {
+        } else if (fishboneLen == 5) {
+          if (i == 0) {
             item.left = 1029 - 60
-          } else if(i == 1) {
+          } else if (i == 1) {
             item.left = 820 - 60
-          } else if(i == 2) {
+          } else if (i == 2) {
             item.left = 612 - 60
-          } else if(i == 3) {
+          } else if (i == 3) {
             item.left = 405 - 60
-          } else if(i == 4) {
+          } else if (i == 4) {
             item.left = 197 - 60
           }
-        } else if(fishboneLen == 6) {
-          if(i == 0) {
+        } else if (fishboneLen == 6) {
+          if (i == 0) {
             item.left = 1028 - 60
-          } else if(i == 1) {
+          } else if (i == 1) {
             item.left = 857 - 60
-          } else if(i == 2) {
+          } else if (i == 2) {
             item.left = 685 - 60
-          } else if(i == 3) {
+          } else if (i == 3) {
             item.left = 515 - 60
-          } else if(i == 4) {
+          } else if (i == 4) {
             item.left = 343 - 60
-          } else if(i == 5) {
+          } else if (i == 5) {
             item.left = 172 - 60
           }
-        } else if(fishboneLen == 7) {
-          if(i == 0) {
+        } else if (fishboneLen == 7) {
+          if (i == 0) {
             item.left = 1031 - 60
-          } else if(i == 1) {
+          } else if (i == 1) {
             item.left = 887 - 60
-          } else if(i == 2) {
+          } else if (i == 2) {
             item.left = 745 - 60
-          } else if(i == 3) {
+          } else if (i == 3) {
             item.left = 601 - 60
-          } else if(i == 4) {
+          } else if (i == 4) {
             item.left = 459 - 60
-          } else if(i == 5) {
+          } else if (i == 5) {
             item.left = 316 - 60
-          } else if(i == 6) {
+          } else if (i == 6) {
             item.left = 172 - 60
           }
-        } else if(fishboneLen == 8) {
-          if(i == 0) {
+        } else if (fishboneLen == 8) {
+          if (i == 0) {
             item.left = 1032 - 60
-          } else if(i == 1) {
+          } else if (i == 1) {
             item.left = 908 - 60
-          } else if(i == 2) {
+          } else if (i == 2) {
             item.left = 792 - 60
-          } else if(i == 3) {
+          } else if (i == 3) {
             item.left = 664 - 60
-          } else if(i == 4) {
+          } else if (i == 4) {
             item.left = 541 - 60
-          } else if(i == 5) {
+          } else if (i == 5) {
             item.left = 416 - 60
-          } else if(i == 6) {
+          } else if (i == 6) {
             item.left = 296 - 60
-          } else if(i == 7) {
+          } else if (i == 7) {
             item.left = 170 - 60
           }
         }
@@ -662,18 +670,20 @@ export default {
         if (res.status === 200) {
           const data = getArray(res.data);
           const categoryOptions = [];
-          
-          levelOrderTraversal({ root: data, cb: ({ node }) => {
-            if (node.parentId !== 0) {
-              const { label, id: value } = node;
-              const option = {
-                label,
-                value,
-              };
-              categoryOptions.push(option);
+
+          levelOrderTraversal({
+            root: data, cb: ({ node }) => {
+              if (node.parentId !== 0) {
+                const { label, id: value } = node;
+                const option = {
+                  label,
+                  value,
+                };
+                categoryOptions.push(option);
+              }
             }
-          } });
-          
+          });
+
           this.addKbData.categoryOptions = categoryOptions;
         } else {
           this.$errorTip(res.message)
@@ -683,7 +693,7 @@ export default {
     async openAddKbDialog() {
       this.addKbData.addkbFormVisible = true;
       this.addKbData.addKbFormLoading = true;
-      
+
       const queryTagProm = this.queryTags();
       const queryCategoryProm = this.queryCategories();
       const PromiseList = [queryTagProm, queryCategoryProm];
@@ -710,9 +720,9 @@ export default {
           }).catch(err => {
             this.$errorTip("保存失败", err);
           })
-          .finally(() => {
-            this.addKbData.btnLoading = false;
-          })
+            .finally(() => {
+              this.addKbData.btnLoading = false;
+            })
         }
       });
     },
@@ -734,7 +744,7 @@ export default {
       this.alarmRuleDetailVisible = true
     },
     getNodeTemplateList() {
-      if(!this.form.detectorExpression.resourceClass) {
+      if (!this.form.detectorExpression.resourceClass) {
         this.templateOptions = []
         return
       }
@@ -760,5 +770,8 @@ export default {
         }
       })
     },
+    showStormAlarmPlay() {
+      this.$refs.stormAlarmPlay.showDialog();
+    }
   },
 };
