@@ -76,6 +76,9 @@ export default {
         username: [
           { required: true, message: '不能为空', trigger: 'blur' }
         ],
+        password: [
+          { required: true, message: '不能为空', trigger: 'blur' }
+        ],
       },
       showPwd: false,
     };

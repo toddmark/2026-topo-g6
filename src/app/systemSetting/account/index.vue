@@ -10,19 +10,15 @@
         >
           <template #headers>
             <hite-button
-              type="primary"
               permission="sso:account:add"
               @click="accountAdd"
               >新增</hite-button
             >
             <hite-button
-              type="primary"
               permission="sso:account:del"
               @click="accountDelAll"
               >删除</hite-button
             >
-            <!-- <hite-button type="primary">导入</hite-button>
-            <hite-button type="primary">导出</hite-button> -->
           </template>
           <template slot-scope="scope" slot="row">
             <span
@@ -118,8 +114,8 @@
             </hite-form>
           </div>
           <div slot="footer" class="dialog-footer">
-            <hite-button @click="dialogVisible = false">取消</hite-button>
-            <hite-button type="primary" @click="confirmPassword">确定</hite-button
+            <hite-button type="default" @click="dialogVisible = false">取消</hite-button>
+            <hite-button @click="confirmPassword">确定</hite-button
             >
           </div>
         </hite-dialog>

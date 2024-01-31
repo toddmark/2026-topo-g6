@@ -81,14 +81,30 @@
       color: var(--basic-font-color) !important;
     }
 
+    .el-checkbox {
+      cursor: default !important;
+    }
+    .el-checkbox__input{
+      cursor: default !important;
+    }
+
     .el-checkbox .el-checkbox__input.is-disabled.is-checked .el-checkbox__inner {
-      background-color: var(--headerCellClassName-is-checked-checkbox__inner-bg) !important;
-      border-color: var(--headerCellClassName-is-checked-checkbox__inner-border) !important;
+      //background-color: var(--headerCellClassName-is-checked-checkbox__inner-bg) !important;
+      //border-color: var(--headerCellClassName-is-checked-checkbox__inner-border) !important;
     }
 
     .el-checkbox .el-checkbox__input.is-disabled .el-checkbox__inner {
       background: var(--headerCellClassName-checkbox__inner-bg) !important;
       border: 1px solid var(--basic-border-color) !important;
+      cursor: default !important;
+    }
+
+    .el-checkbox .el-checkbox__input.is-disabled .el-checkbox__inner::after {
+      cursor: default !important;
+    }
+
+    .el-checkbox .el-checkbox__input.is-disabled + span.el-checkbox__label {
+      cursor: default !important;
     }
 
   }

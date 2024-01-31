@@ -20,18 +20,18 @@
           </el-select>
           <!-- </div> -->
           <div class="btns-wrapper">
-            <hite-button key="1" type="primary" v-show="mode == 'add' || mode == 'edit'" @click="goBack">返回</hite-button>
-            <hite-button key="2" type="primary" v-show="mode == 'add' || mode == 'edit'"
+            <hite-button key="1" v-show="mode == 'add' || mode == 'edit'" @click="goBack">返回</hite-button>
+            <hite-button key="2" v-show="mode == 'add' || mode == 'edit'"
               @click="saveMoTemplate" :disabled="mode == 'edit' && !unsave">保存</hite-button>
-            <hite-button key="3" type="primary" class="to-add-btn" v-show="mode == 'review' || mode == 'edit'"
+            <hite-button key="3" class="to-add-btn" v-show="mode == 'review' || mode == 'edit'"
               @click="toAdd">新增</hite-button>
-            <hite-button key="4" type="primary" v-show="mode == 'review' && form.id != null"
+            <hite-button key="4" v-show="mode == 'review' && form.id != null"
               @click="toCopy">复制</hite-button>
-            <hite-button key="5" type="primary" v-show="mode == 'review' && form.id != null"
+            <hite-button key="5" v-show="mode == 'review' && form.id != null"
               @click="toEdit">编辑</hite-button>
-            <!-- <hite-button key="6" type="primary" v-show="mode == 'review' && form.id != null && !form.isDefault"
+            <!-- <hite-button key="6" v-show="mode == 'review' && form.id != null && !form.isDefault"
               @click="setToDefault">设为缺省</hite-button> -->
-            <hite-button key="7" type="primary" v-show="mode !== 'edit' && form.id != null && !form.isDefault && form.flag === '1'"
+            <hite-button key="7" v-show="mode !== 'edit' && form.id != null && !form.isDefault && form.flag === '1'"
               @click="delMoTemplate">删除</hite-button>
             <resource-count :key="form.id" v-if="form.id != null" :template="form" :templates="templateOptions" style="padding-left: 8px;"></resource-count>
           </div>
@@ -153,8 +153,8 @@
         </hite-form>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogSetIndicatorVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmSetIndicator">确定</hite-button>
+        <hite-button type="default" @click="dialogSetIndicatorVisible = false">取消</hite-button>
+        <hite-button @click="confirmSetIndicator">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="设置" :visible.sync="dialogSetAlarmRuleVisible" width="560px" height="336px" @close="dialogSetAlarmRuleVisible = false">
@@ -169,8 +169,8 @@
         </hite-form>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogSetAlarmRuleVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmSetAlarmRule">确定</hite-button>
+        <hite-button type="default" @click="dialogSetAlarmRuleVisible = false">取消</hite-button>
+        <hite-button @click="confirmSetAlarmRule">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="告警规则" :visible.sync="dialogRulesVisible" width="1275px" height="80%" @close="dialogRulesVisible = false">
@@ -194,8 +194,8 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogRulesVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmRules">确定</hite-button>
+        <hite-button type="default" @click="dialogRulesVisible = false">取消</hite-button>
+        <hite-button @click="confirmRules">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="规则" :visible.sync="dialogNewRuleVisible" width="80%" @close="dialogNewRuleVisible = false">
@@ -306,8 +306,8 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogNewRuleVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="saveConfirmRules">确定</hite-button>
+        <hite-button type="default" @click="dialogNewRuleVisible = false">取消</hite-button>
+        <hite-button @click="saveConfirmRules">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="复制模板" :visible.sync="copyVisible" width="560px" @close="closeCopyDialog">
@@ -322,8 +322,8 @@
         </hite-form>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="closeCopyDialog">取消</hite-button>
-        <hite-button type="primary" @click="confirmCopy">确定</hite-button>
+        <hite-button type="default" @click="closeCopyDialog">取消</hite-button>
+        <hite-button @click="confirmCopy">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-beeper type="websocket" topics="meta_class_resource" @beep="getResourceTreeData"></hite-beeper>

@@ -2,9 +2,9 @@
   <div class="container metricsEdit-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button type="primary" :disabled="!unsave" @click="save">保存</hite-button>
-        <hite-button type="primary" permission="monitor:indicator:add" @click="metricsAdd">新增</hite-button>
+        <hite-button @click="goback">返回</hite-button>
+        <hite-button :disabled="!unsave" @click="save">保存</hite-button>
+        <hite-button permission="monitor:indicator:add" @click="metricsAdd">新增</hite-button>
       </div>
       <section class="main-content">
         <hite-form
@@ -122,7 +122,7 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button type="primary" @click="filterExpressVisible = false">确定</hite-button>
+        <hite-button @click="filterExpressVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
   </div>

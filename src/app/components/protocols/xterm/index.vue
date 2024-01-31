@@ -1,9 +1,9 @@
 <template>
   <div class="xterm-tool">
     <p>
-      <el-button type="primary" plain @click="closeSSHInfo">清除</el-button>
-      <el-button type="primary" plain @click="exportSSHInfo">导出</el-button>
-      <el-button type="primary" plain @click="reconnect()">重连</el-button>
+      <el-button plain @click="closeSSHInfo">清除</el-button>
+      <el-button plain @click="exportSSHInfo">导出</el-button>
+      <el-button plain @click="reconnect()">重连</el-button>
     </p>
     <div class="window" id="windowCmd">
       <div class="xterm-cmd">

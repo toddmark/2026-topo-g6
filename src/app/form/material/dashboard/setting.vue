@@ -31,8 +31,8 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogDashBoardVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmDashBoard">确定</hite-button>
+        <hite-button type="default" @click="dialogDashBoardVisible = false">取消</hite-button>
+        <hite-button @click="confirmDashBoard">确定</hite-button>
       </div>
     </hite-dialog>
   </el-form>

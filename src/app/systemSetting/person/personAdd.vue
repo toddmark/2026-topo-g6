@@ -2,8 +2,8 @@
   <div class="container personAdd-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button type="primary" @click="save">保存</hite-button>
+        <hite-button @click="goback">返回</hite-button>
+        <hite-button @click="save">保存</hite-button>
       </div>
       <section class="main-content">
         <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form" class="content-form">
@@ -134,8 +134,8 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogAccountVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmAccount">确定</hite-button>
+        <hite-button type="default" @click="dialogAccountVisible = false">取消</hite-button>
+        <hite-button @click="confirmAccount">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="部门" :visible.sync="dialogDepartmentVisible" width="40%" height="80%" @close="dialogDepartmentVisible = false">
@@ -146,8 +146,8 @@
         />
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogDepartmentVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmDepartment">确定</hite-button>
+        <hite-button type="default" @click="dialogDepartmentVisible = false">取消</hite-button>
+        <hite-button @click="confirmDepartment">确定</hite-button>
       </div>
     </hite-dialog>
 </div>

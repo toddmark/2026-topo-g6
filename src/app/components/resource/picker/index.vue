@@ -16,8 +16,8 @@
         </div>
       </div>
       <span slot="footer" class="dialog-footer">
-        <el-button @click="closeSelect">取消</el-button>
-        <el-button type="primary" :disabled="select.item == null" @click="confirmSelect">确定</el-button>
+        <el-button type="default" @click="closeSelect">取消</el-button>
+        <el-button type="default" :disabled="select.item == null" @click="confirmSelect">确定</el-button>
       </span>
     </hite-dialog>
     <hite-dialog :visible.sync="detail.visible" title="资源详情" width="75%" top="9vh" @close="closeDetail">
@@ -27,7 +27,7 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="closeDetail">确定</el-button>
+        <el-button @click="closeDetail">确定</el-button>
       </div>
     </hite-dialog>
   </div>

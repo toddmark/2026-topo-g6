@@ -2,15 +2,14 @@
   <div class="container programEdit-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button type="primary" @click="save" :disabled="!unsave">保存</hite-button>
+        <hite-button @click="goback">返回</hite-button>
+        <hite-button @click="save" :disabled="!unsave">保存</hite-button>
         <hite-button
-          type="primary"
           permission="monitor:program:add"
           @click="goAdd"
           >新增</hite-button
         >
-        <hite-button v-if="ifShowTestBtn" type="primary" key="test" @click="openTest">测试</hite-button>
+        <hite-button v-if="ifShowTestBtn" key="test" @click="openTest">测试</hite-button>
       </div>
       <section class="main-content">
         <hite-form
@@ -197,8 +196,8 @@
         </hite-form>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="newMetricsVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmNewMetrics">确定</hite-button>
+        <hite-button type="default" @click="newMetricsVisible = false">取消</hite-button>
+        <hite-button @click="confirmNewMetrics">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="指标" :visible.sync="dialogIndicatorVisible" width="1275px" @close="dialogIndicatorVisible = false">
@@ -212,8 +211,8 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogIndicatorVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmIndicator">确定</hite-button>
+        <hite-button type="default" @click="dialogIndicatorVisible = false">取消</hite-button>
+        <hite-button @click="confirmIndicator">确定</hite-button>
       </div>
     </hite-dialog>
     <tools-dialog :config="act"></tools-dialog>

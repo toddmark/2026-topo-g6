@@ -3,7 +3,7 @@
     <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
         <div class="search-wrapper">
-          <hite-input placeholder="关键词搜索" v-model="filterText" class="search-input">
+          <hite-input placeholder="关键字查询" v-model="filterText" class="search-input">
             <div class="search-suffix" slot="suffix">
               <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
             </div>
@@ -18,7 +18,7 @@
       </div>
       <div class="rightsideCollapseBody" slot="rightside">
         <div class="btns-wrapper">
-          <hite-button type="primary" @click="saveMoType" :disabled="!unsave">保存</hite-button>
+          <hite-button @click="saveMoType" :disabled="!unsave">保存</hite-button>
         </div>
         <section class="right-flexible-wrapper">
           <div class="tab-content">
@@ -141,8 +141,8 @@
         </hite-form-item>
       </hite-form>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogDel()">取消</hite-button>
-        <hite-button type="primary" @click="dialogAdd">保存</hite-button>
+        <hite-button type="default" @click="dialogDel()">取消</hite-button>
+        <hite-button @click="dialogAdd">保存</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog :title="isPropEdit ? '编辑属性' : '新增属性'" :visible.sync="addPropertiesVisible" width="60%" @close="dialogPropertiesDel">
@@ -235,8 +235,8 @@
         </hite-row>
       </hite-form>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogPropertiesDel()">取消</hite-button>
-        <hite-button type="primary" @click="dialogPropertiesAdd">确定</hite-button>
+        <hite-button type="default" @click="dialogPropertiesDel()">取消</hite-button>
+        <hite-button @click="dialogPropertiesAdd">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="属性" :visible.sync="propDetailVisible" width="1000" @close="propDetailVisible = false">
@@ -312,8 +312,8 @@
         </hite-row>
       </hite-form>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="propDetailVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="propDetailVisible = false">确定</hite-button>
+        <hite-button type="default" @click="propDetailVisible = false">取消</hite-button>
+        <hite-button @click="propDetailVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="部件类型" :visible.sync="dialogComponentTypeVisible" width="1275px" height="80%" @close="dialogComponentTypeVisible = false">
@@ -325,8 +325,8 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogComponentTypeVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmComponentType">确定</hite-button>
+        <hite-button type="default" @click="dialogComponentTypeVisible = false">取消</hite-button>
+        <hite-button @click="confirmComponentType">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-beeper type="websocket" topics="meta_class_resource" @beep="refreshResourceTree(true)"></hite-beeper>

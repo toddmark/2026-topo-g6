@@ -32,7 +32,7 @@
         <history-chart v-if="showHistoryChartVisible" :data="indicatorItemsChartForm" :frequency="this.settingData.frequency"  @isBusy="isBusy"/>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button type="primary" @click="showHistoryChartVisible = false">确定</hite-button>
+        <hite-button @click="showHistoryChartVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="实时数据" :visible.sync="showRealTimeChartVisible" width="900px" @close="showRealTimeChartVisible = false">
@@ -40,7 +40,7 @@
         <real-time-chart v-if="showRealTimeChartVisible" :data="indicatorItemsChartForm" @isBusy="isBusy"/>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button type="primary" @click="showRealTimeChartVisible = false">确定</hite-button>
+        <hite-button @click="showRealTimeChartVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaitTable"></hite-beeper>

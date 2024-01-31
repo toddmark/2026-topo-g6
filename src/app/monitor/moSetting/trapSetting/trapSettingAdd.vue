@@ -2,8 +2,8 @@
   <div class="container trapSettingAdd-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button type="primary" @click="save">保存</hite-button>
+        <hite-button @click="goback">返回</hite-button>
+        <hite-button @click="save">保存</hite-button>
       </div>
       <section class="main-content">
         <hite-form
@@ -100,7 +100,7 @@
                   </hite-col>
                 </hite-row>
                 <hite-row>
-                  <hite-form-item label="参数设置" prop="alarmConfig">
+                  <hite-form-item label="参数设置">
                     <hite-filter-panel v-model="form.alarmConfig" :columns="[]" :headerTitles="['参数', 'OID', '比较符', '阈值', '关联条件']" columnType="input"></hite-filter-panel>
                   </hite-form-item>
                 </hite-row>

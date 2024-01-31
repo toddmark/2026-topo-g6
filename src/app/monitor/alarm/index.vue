@@ -21,7 +21,7 @@
         <div class="right-flexible-wrapper">
           <hite-main-table ref="table" :config="whichTable[currTreeType]" v-if="showTable" :page="page" @load="loadPage">
             <template #headers v-if="this.currTreeId != 2">
-              <hite-button type="primary" @click="batchRecoverAlarm">人工恢复</hite-button>
+              <hite-button @click="batchRecoverAlarm">人工恢复</hite-button>
             </template>
             <template v-slot:row="data">
               <hite-enum
@@ -77,7 +77,7 @@
         </div>
       </div>
     </left-right-template>
-    <hite-dialog title="确认告警" :visible.sync="dialogConfirmVisible" width="30%" @close="dialogConfirmVisible = false">
+    <hite-dialog title="留言" :visible.sync="dialogConfirmVisible" width="30%" @close="dialogConfirmVisible = false">
       <hite-form :model="confirmForm" :rules="confirmRules" label-position="right" label-width="80px" ref="confirmForm"
         class="dialog-form">
         <hite-form-item label="附件" prop="fileCode" style="margin-bottom: 3px;">
@@ -97,8 +97,8 @@
         </hite-form-item>
       </hite-form>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogConfirmVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmAlarm">确定</hite-button>
+        <hite-button type="default" @click="dialogConfirmVisible = false">取消</hite-button>
+        <hite-button @click="confirmAlarm">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-beeper type="websocket" topics="alarm_change" @beep="initAlarmCount"></hite-beeper>

@@ -3,7 +3,7 @@
     <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
         <div class="search-wrapper">
-          <hite-input placeholder="关键词搜索" v-model="filterText" class="search-input">
+          <hite-input placeholder="关键字查询" v-model="filterText" class="search-input">
             <div class="search-suffix" slot="suffix">
               <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
             </div>
@@ -76,7 +76,7 @@
                     <el-tab-pane label="属性" name="properties" class="left-tab-pane">
                       <div class="right-tab-content">
                         <hite-collapse>
-                          <hite-collapse-item :title="asset.label" name="2">
+                          <hite-collapse-item :title="asset.label" name="0">
                             <main class="content">
                               <hite-form-item label="属性">
                                 <div>
@@ -97,7 +97,7 @@
                               </hite-form-item>
                             </main>
                           </hite-collapse-item>
-                          <hite-collapse-item :title="source ? assetList[source].label : ''" :name="(index + 5) + ''"
+                          <hite-collapse-item :title="source ? assetList[source].label : ''" :name="(index + 1) + ''"
                             v-for="(source, index) in Object.keys(propertiesValues)" :key="source">
                             <main class="content">
                               <hite-form-item label="属性">
@@ -140,7 +140,7 @@
                         <hite-collapse>
                           <hite-collapse-item :title="'同步规则'" name="4">
                             <main class="content">
-                              <hite-button type="primary" @click="createRule">新增</hite-button>
+                              <hite-button @click="createRule">新增</hite-button>
                               <hite-form :model="syncForm" :rules="syncRules" label-position="right" label-width="120px"
                                 ref="syncForm">
                                 <div class="resource-list">
@@ -210,7 +210,7 @@
       </hite-form>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="dialogDel()">取消</hite-button>
-        <hite-button type="primary" @click="dialogAdd">保存</hite-button>
+        <hite-button @click="dialogAdd">保存</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog :title="isPropEdit ? '编辑属性' : '新增属性'" :visible.sync="addPropertiesVisible" width="1000" @close="dialogPropertiesDel">
@@ -285,8 +285,8 @@
         </hite-row>
       </hite-form>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogPropertiesDel()">取消</hite-button>
-        <hite-button type="primary" @click="dialogPropertiesAdd">确定</hite-button>
+        <hite-button  type="default" @click="dialogPropertiesDel()">取消</hite-button>
+        <hite-button @click="dialogPropertiesAdd">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="属性" :visible.sync="propDetailVisible" width="1000" @close="propDetailVisible = false">
@@ -361,8 +361,8 @@
         </hite-row>
       </hite-form>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="propDetailVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="propDetailVisible = false">确定</hite-button>
+        <hite-button  type="default" @click="propDetailVisible = false">取消</hite-button>
+        <hite-button @click="propDetailVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="部件类型" :visible.sync="dialogComponentTypeVisible" width="1275px" height="80%" @close="dialogComponentTypeVisible = false">
@@ -374,8 +374,8 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogComponentTypeVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmComponentType">确定</hite-button>
+        <hite-button  type="default" @click="dialogComponentTypeVisible = false">取消</hite-button>
+        <hite-button @click="confirmComponentType">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-beeper type="websocket" topics="meta_class_resource" @beep="refreshAssetTree(true)"></hite-beeper>

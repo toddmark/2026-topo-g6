@@ -7,8 +7,9 @@ import ImgSetting from "@/app/components/imgSetting";
 import G6 from "@antv/g6";
 import portEvent from "@/app/dev/devicePanel/g6Assets/portEvent";
 import ResourceModel from "@/app/components/resource-model/index.vue";
-import { randomName } from "@/utils";
-import { debounce } from "lodash";
+import {randomName} from "@/utils";
+import {debounce} from "lodash";
+import sync from "@/app/monitor/topology/childComps/sync/sync.vue";
 
 export default {
   name: "devicePanelEdit",
@@ -74,15 +75,18 @@ export default {
       resourceClass: 'network',
       rules: {
         name: [
-          { required: true, message: '不能为空', trigger: 'blur' }
+          {required: true, message: '不能为空', trigger: 'blur'}
         ]
       },
       graph: null,
-      graphData: { nodes: [] },
+      graphData: {nodes: []},
       dragElementType: "",
       portSettingVisible: false,
       panelTypeOptions: [{label: '网络设备', value: 1}],
-      shardTypeOptions: [{label: '上', value: 1}, {label: '右', value: 2}, {label: '下', value: 3}, {label: '左', value: 4}],
+      shardTypeOptions: [{label: '上', value: 1}, {label: '右', value: 2}, {label: '下', value: 3}, {
+        label: '左',
+        value: 4
+      }],
       // showTypeOptions: [{label: '序号', value: 1}, {label: '端口索引', value: 2}, {label: '不显示', value: 3}],
       showTypeOptions: [{label: '序号', value: 1}, {label: '不显示', value: 3}],
       fontColorOptions: [{label: '白色', value: '#FFFFFF'}, {label: '黑色', value: '#000000'}],
@@ -90,22 +94,22 @@ export default {
         {
           value: "left",
           label: "左对齐",
-          icon: { dark: '#icon-duiqifangshi-zuoduiqi2', light: '#icon-duiqifangshi-zuoduiqi1' },
+          icon: {dark: '#icon-duiqifangshi-zuoduiqi2', light: '#icon-duiqifangshi-zuoduiqi1'},
         },
         {
           value: "right",
           label: "右对齐",
-          icon: { dark: '#icon-duiqifangshi-youduiqi2', light: '#icon-duiqifangshi-youduiqi1' },
+          icon: {dark: '#icon-duiqifangshi-youduiqi2', light: '#icon-duiqifangshi-youduiqi1'},
         },
         {
           value: "top",
           label: "顶部对齐",
-          icon: { dark: '#icon-duiqifangshi-dingbuduiqi2', light: '#icon-duiqifangshi-dingbuduiqi1' },
+          icon: {dark: '#icon-duiqifangshi-dingbuduiqi2', light: '#icon-duiqifangshi-dingbuduiqi1'},
         },
         {
           value: "bottom",
           label: "底部对齐",
-          icon: { dark: '#icon-duiqifangshi-dibuduiqi2', light: '#icon-duiqifangshi-dibuduiqi1' },
+          icon: {dark: '#icon-duiqifangshi-dibuduiqi2', light: '#icon-duiqifangshi-dibuduiqi1'},
         },
       ],
       hybridElectricLink: "", // 光电混合的电口连接
@@ -121,10 +125,10 @@ export default {
     this.form.id = this.$route.params.id
     this.theme = window.localStorage.getItem('theme') || 'dark'
     const _this = this
-    window.addEventListener("setItemEvent",function(e){
-      if(e.key === "theme"){
+    window.addEventListener("setItemEvent", function (e) {
+      if (e.key === "theme") {
         _this.theme = e.newValue
-        if(_this.graph) {
+        if (_this.graph) {
           _this.repaitG6()
         }
       }
@@ -145,7 +149,7 @@ export default {
     // }
     "form.label": {
       handler: debounce(function (val) {
-        const { path } = this.$route;
+        const {path} = this.$route;
         this.$updateVisitedView({
           path,
           subTitle: val,
@@ -156,14 +160,14 @@ export default {
   },
   computed: {
     panelWidth() {
-      if(this.form.shardType == 1 || this.form.shardType == 3) {
+      if (this.form.shardType == 1 || this.form.shardType == 3) {
         return this.form.width
       } else {
         return this.form.width * this.form.shardPercent / 100
       }
     },
     panelHeight() {
-      if(this.form.shardType == 1 || this.form.shardType == 3) {
+      if (this.form.shardType == 1 || this.form.shardType == 3) {
         return this.form.height * this.form.shardPercent / 100
       } else {
         return this.form.height
@@ -176,6 +180,11 @@ export default {
         this.$nextTick(() => {
           this.initG6().then(() => {
             this.$watchPropsChange(['form'])
+            this.$watch("graphData.nodes", debounce(function () {
+              this.syncGraphData();
+            }, 300), {
+              deep: true
+            })
           })
         })
       })
@@ -184,17 +193,18 @@ export default {
       return devicePanelService.getPanel(this.form.id).then(res => {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
-          this.resourceIdArr = this.form.resourceIds != null && this.form.resourceIds != ''? this.form.resourceIds.split(','): []
+          this.resourceIdArr = this.form.resourceIds != null && this.form.resourceIds != '' ? this.form.resourceIds.split(',') : []
           this.graphData.nodes = this.form.detailModelList.map((dm, index) => ({
             id: dm.id + '',
-            label: index + 1, 
+            label: index + 1,
             type: "port-node-design",
             direction: dm.direction,
             x: dm.x,
             y: dm.y,
             portType: dm.type,
-            
+
           }))
+          this.syncGraphData();
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
@@ -221,19 +231,19 @@ export default {
           },
           handleMenuClick(target, item) {
             const opType = target.dataset['opType']
-            if(opType != null && opType == 'del') {
+            if (opType != null && opType == 'del') {
               const model = item.getModel()
               const index = _this.graphData.nodes.findIndex(node => node.id === model.id)
-              if(index >= 0) {
+              if (index >= 0) {
                 _this.graphData.nodes.splice(index, 1)
               }
               _this.repaitG6WidthData()
-            } else if(opType != null && opType == 'rotate') {
+            } else if (opType != null && opType == 'rotate') {
               const model = item.getModel()
               const node = _this.graphData.nodes.find(node => node.id === model.id)
-              if(node) {
+              if (node) {
                 node.direction++
-                if(node.direction >= 5) {
+                if (node.direction >= 5) {
                   node.direction = 1
                 }
                 item.update(node)
@@ -299,23 +309,23 @@ export default {
       })
     },
     repaitG6WidthData() {
-      if(this.graph) {
+      if (this.graph) {
         this.graph.data(this.graphData)
         this.graph.render()
       }
     },
     repaitG6() {
-      if(this.graph) {
+      if (this.graph) {
         this.graph.render()
       }
     },
     resizeG6() {
-      if(this.graph) {
+      if (this.graph) {
         this.graph.changeSize(this.panelWidth - 5, this.panelHeight - 5)
       }
     },
     goback() {
-      if(this.unsave) {
+      if (this.unsave) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
@@ -341,79 +351,81 @@ export default {
         name: 'devicePanelAdd'
       });
     },
+    syncGraphData() {
+      this.form.detailModelList = this.graphData.nodes.map((node) => ({
+        id: node.id.startsWith('temp_') ? undefined : JSON.parse(node.id),
+        direction: node.direction,
+        type: node.portType,
+        x: node.x,
+        y: node.y
+      }))
+    },
     save() {
       this.$refs.form.validate(async (valid) => {
         if (valid) {
-          if(this.form.manufacturer == '' && this.form.model == '' &&  this.form.resourceIds == '') {
+          if (this.form.manufacturer == '' && this.form.model == '' && this.form.resourceIds == '') {
             this.$message({
               message: '厂商型号或者资源至少要选一项',
               type: 'warning'
             });
             return
           }
-          if(this.form.resourceIds != null && this.form.resourceIds != '') {
+          if (this.form.resourceIds != null && this.form.resourceIds != '') {
             this.form.manufacturer = ''
             this.form.model = ''
-          } else if(this.form.manufacturer != null && this.form.manufacturer != '') {
+          } else if (this.form.manufacturer != null && this.form.manufacturer != '') {
             this.form.resourceIds = ''
           }
-          if (this.form.label == ''){
+          if (this.form.label == '') {
             this.form.label = this.form.name
           }
           const codes = []
-          if(this.form.background != null && this.form.background != '') {
+          if (this.form.background != null && this.form.background != '') {
             codes.push(this.form.background)
           }
-          if(this.form.portIcon != null) {
-            if(this.form.portIcon.electric.working != null || this.form.portIcon.electric.working != '') {
+          if (this.form.portIcon != null) {
+            if (this.form.portIcon.electric.working != null || this.form.portIcon.electric.working != '') {
               codes.push(this.form.portIcon.electric.working)
             }
-            if(this.form.portIcon.electric.notWorking != null || this.form.portIcon.electric.notWorking != '') {
+            if (this.form.portIcon.electric.notWorking != null || this.form.portIcon.electric.notWorking != '') {
               codes.push(this.form.portIcon.electric.notWorking)
             }
-            if(this.form.portIcon.electric.shutDown != null || this.form.portIcon.electric.shutDown != '') {
+            if (this.form.portIcon.electric.shutDown != null || this.form.portIcon.electric.shutDown != '') {
               codes.push(this.form.portIcon.electric.shutDown)
             }
 
-            if(this.form.portIcon.optical.working != null || this.form.portIcon.optical.working != '') {
+            if (this.form.portIcon.optical.working != null || this.form.portIcon.optical.working != '') {
               codes.push(this.form.portIcon.optical.working)
             }
-            if(this.form.portIcon.optical.notWorking != null || this.form.portIcon.optical.notWorking != '') {
+            if (this.form.portIcon.optical.notWorking != null || this.form.portIcon.optical.notWorking != '') {
               codes.push(this.form.portIcon.optical.notWorking)
             }
-            if(this.form.portIcon.optical.shutDown != null || this.form.portIcon.optical.shutDown != '') {
+            if (this.form.portIcon.optical.shutDown != null || this.form.portIcon.optical.shutDown != '') {
               codes.push(this.form.portIcon.optical.shutDown)
             }
 
-            if(this.form.portIcon.hybrid.working != null || this.form.portIcon.hybrid.working != '') {
+            if (this.form.portIcon.hybrid.working != null || this.form.portIcon.hybrid.working != '') {
               const imgCodes = this.form.portIcon.hybrid.working.split(',')
               imgCodes.forEach(code => {
                 codes.push(code)
               })
             }
-            if(this.form.portIcon.hybrid.notWorking != null || this.form.portIcon.hybrid.notWorking != '') {
+            if (this.form.portIcon.hybrid.notWorking != null || this.form.portIcon.hybrid.notWorking != '') {
               codes.push(this.form.portIcon.hybrid.notWorking)
             }
-            if(this.form.portIcon.hybrid.shutDown != null || this.form.portIcon.hybrid.shutDown != '') {
+            if (this.form.portIcon.hybrid.shutDown != null || this.form.portIcon.hybrid.shutDown != '') {
               codes.push(this.form.portIcon.hybrid.shutDown)
             }
           }
-          if(codes.length > 0) {
+          if (codes.length > 0) {
             await iconService.batchConfirmUpload(codes)
           }
-
-          this.form.detailModelList = this.graphData.nodes.map((node) => ({
-            id: node.id.startsWith('temp_')? undefined: JSON.parse(node.id),
-            direction: node.direction,
-            type: node.portType,
-            x: node.x,
-            y: node.y
-          }))
+          this.syncGraphData();
           devicePanelService.updatePanel(this.form).then(res => {
             if (res.status === 200) {
               this.$message({
                 message: "保存成功",
-                type: 'success'     
+                type: 'success'
               });
               this.getData().then(() => {
                 this.$nextTick(() => {
@@ -435,7 +447,7 @@ export default {
       this.hybridElectricLink = ""
       this.hybridOpticalLink = ""
       const hybridWorkingImgs = this.portSettingForm['hybrid'].working
-      if(hybridWorkingImgs != null && hybridWorkingImgs != '') {
+      if (hybridWorkingImgs != null && hybridWorkingImgs != '') {
         this.hybridElectricLink = hybridWorkingImgs.split(',')[0] || ""
         this.hybridOpticalLink = hybridWorkingImgs.split(',')[1] || ""
         this.hybridCode = this.hybridElectricLink
@@ -457,7 +469,7 @@ export default {
       const file = e.target.files[0]
       if (file) {
         const mb = file.size / (1024 * 1024)
-        if(mb > 10) {
+        if (mb > 10) {
           this.$message({
             message: '文件不能超过10M，请重新上传！',
             type: 'warning'
@@ -498,7 +510,7 @@ export default {
       selectNodes.forEach((item) => {
         item.clearStates("selected");
       });
-      
+
       updateNodes.map(item => {
         this.graph.updateItem(item.node, item.model);
       });

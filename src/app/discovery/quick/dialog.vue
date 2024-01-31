@@ -73,8 +73,8 @@
       </hite-collapse>
     </div>
     <div slot="footer" class="dialog-footer">
-      <el-button @click="close()">取消</el-button>
-      <hite-button type="primary" @click="start">开始发现</hite-button>
+      <hite-button type="default" @click="close()">取消</hite-button>
+      <hite-button @click="start">开始发现</hite-button>
     </div>
   </hite-dialog>
 </template>

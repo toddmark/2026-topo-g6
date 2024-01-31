@@ -19,8 +19,8 @@
       </hite-form-item>
     </hite-form>
     <span slot="footer" class="dialog-footer">
-      <el-button @click="dialogVisible = false">取消</el-button>
-      <el-button type="primary" @click="confirm">确定</el-button>
+      <hite-button type="default" @click="dialogVisible = false">取消</hite-button>
+      <hite-button @click="confirm">确定</hite-button>
     </span>
   </hite-dialog>
 </template>

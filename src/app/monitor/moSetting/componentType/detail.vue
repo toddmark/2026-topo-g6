@@ -2,9 +2,9 @@
   <div class="container componentTypeDetail-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button type="primary" permission="monitor:componentType:add" @click="goAdd">新增</hite-button>
-        <hite-button type="primary" permission="monitor:componentType:edit" @click="goEdit" v-if="form.name!== 'Component'">编辑</hite-button>
+        <hite-button @click="goback">返回</hite-button>
+        <hite-button permission="monitor:componentType:add" @click="goAdd">新增</hite-button>
+        <hite-button permission="monitor:componentType:edit" @click="goEdit" v-if="form.name!== 'Component'">编辑</hite-button>
       </div>
       <section class="main-content">
         <hite-form
@@ -151,8 +151,8 @@
         </hite-row>
       </hite-form>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="propDetailVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="propDetailVisible = false">确定</hite-button>
+        <hite-button type="default" @click="propDetailVisible = false">取消</hite-button>
+        <hite-button @click="propDetailVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
   </div>

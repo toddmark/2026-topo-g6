@@ -1,5 +1,6 @@
 import userService from '@/api/userService'
 import { getToken, setToken, removeToken } from '@/utils/auth'
+import websocket from "@/utils/websocket.js";
 import router, { resetRouter } from '@/router'
 
 const state = {
@@ -106,7 +107,7 @@ const actions = {
         // reset visited views and cached views
         // to fixed https://github.com/PanJiaChen/vue-element-admin/issues/2485
         dispatch('tagsView/delAllViews', null, { root: true })
-
+        websocket.close()
         resolve()
       }).catch(error => {
         reject(error)

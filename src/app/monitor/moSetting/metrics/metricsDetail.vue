@@ -2,8 +2,8 @@
   <div class="container metricsDetail-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button type="primary" permission="monitor:indicator:edit" @click="goEdit">编辑</hite-button>
+        <hite-button @click="goback">返回</hite-button>
+        <hite-button permission="monitor:indicator:edit" @click="goEdit">编辑</hite-button>
       </div>
       <section class="main-content">
         <hite-form
@@ -113,7 +113,7 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button type="primary" @click="filterExpressVisible = false">确定</hite-button>
+        <hite-button @click="filterExpressVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
   </div>

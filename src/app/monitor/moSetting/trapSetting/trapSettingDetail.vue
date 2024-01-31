@@ -3,9 +3,9 @@
     <hite-no-data v-if="status == 404" info="规则已删除!"></hite-no-data>
     <section class="main-collapse-wrapper" v-else>
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button v-if="!this.form.enable" key="edit" type="primary" @click="goEdit">编辑</hite-button>
-        <hite-button key="add" type="primary" @click="goAdd">新增</hite-button>
+        <hite-button @click="goback">返回</hite-button>
+        <hite-button v-if="!this.form.enable" key="edit" @click="goEdit">编辑</hite-button>
+        <hite-button key="add" @click="goAdd">新增</hite-button>
       </div>
       <section class="main-content">
         <hite-form

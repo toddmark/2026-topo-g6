@@ -10,13 +10,11 @@
         >
           <template #headers>
             <hite-button
-              type="primary"
               permission="sso:dictionary:add"
               @click="goAdd"
               >新增</hite-button
             >
             <hite-button
-              type="primary"
               permission="sso:dictionary:del"
               @click="batchDelDictionary"
               >删除</hite-button

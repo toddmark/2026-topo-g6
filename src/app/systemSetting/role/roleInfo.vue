@@ -2,9 +2,9 @@
   <div class="container roleInfo-container">
     <div class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="roleBack">返回</hite-button>
-        <hite-button type="primary" permission="sso:role:edit" @click="roleEdit" v-if="form.flag === '1'">编辑</hite-button>
-        <hite-button type="primary" permission="sso:role:add" @click="roleAdd">新增</hite-button>
+        <hite-button @click="roleBack">返回</hite-button>
+        <hite-button permission="sso:role:edit" @click="roleEdit" v-if="form.flag === '1'">编辑</hite-button>
+        <hite-button permission="sso:role:add" @click="roleAdd">新增</hite-button>
       </div>
       <div class="main-content">
         <hite-collapse>
@@ -158,8 +158,8 @@
         <hite-filter-panel v-model="vmodel" v-if="dialogRowPermissonVisible" :columns="columns" :mode="'tree'" readonly></hite-filter-panel>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="closeRowPermisson">取消</hite-button>
-        <hite-button type="primary" @click="confirmRowPermission">确定</hite-button>
+        <hite-button type="default" @click="closeRowPermisson">取消</hite-button>
+        <hite-button @click="confirmRowPermission">确定</hite-button>
       </div>
     </hite-dialog>
   </div>

@@ -99,7 +99,7 @@
             </div>
           </div>
         </div>
-        <hite-button :loading="loading" type="primary" class="login-btn" @click.native.prevent="confirmCertificate">确定</hite-button>
+        <hite-button :loading="loading" class="login-btn" @click.native.prevent="confirmCertificate">确定</hite-button>
       </template>
     </div>
     <div class="copy-right">
@@ -124,7 +124,7 @@
       </div>
       <p class="text">{{ loginMsg && loginMsg.msg }}</p>
       <div slot="footer" class="dialog-footer">
-        <hite-button type="primary" @click="lockAccountVisible = false">确认</hite-button>
+        <hite-button @click="lockAccountVisible = false">确认</hite-button>
       </div>
     </hite-dialog>
   </div>

@@ -158,8 +158,8 @@
         </hite-form>
       </div>
       <span slot="footer" class="dialog-footer">
-        <el-button @click="closeTool">取消</el-button>
-        <el-button type="primary" :loading="started" @click="executeTool">执行</el-button>
+        <el-button type="default" @click="closeTool">取消</el-button>
+        <el-button :loading="started" @click="executeTool">执行</el-button>
       </span>
     </hite-dialog>
     <hite-dialog title="访问凭据" :visible.sync="dialogVisitKeyVisible" key="visitKey-dialog" width="90%" height="80%" @close="dialogVisitKeyVisible = false">
@@ -171,8 +171,8 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <el-button @click="dialogVisitKeyVisible = false">取消</el-button>
-        <hite-button type="primary" @click="confirmVisitKey">确定</hite-button>
+        <el-button type="default" @click="dialogVisitKeyVisible = false">取消</el-button>
+        <hite-button @click="confirmVisitKey">确定</hite-button>
       </div>
     </hite-dialog>
   </div>

@@ -11,8 +11,8 @@
         :options="{ enableBasicAutocompletion: true, enableSnippets: true, enableLiveAutocompletion: true, tabSize: 2 }">
       </editor>
       <div slot="footer" class="dialog-footer">
-        <el-button type="primary" @click="closeScript">取消</el-button>
-        <el-button type="primary" @click="confirmScript">确定</el-button>
+        <el-button type="default" @click="closeScript">取消</el-button>
+        <el-button @click="confirmScript">确定</el-button>
       </div>
     </hite-dialog>
   </div>

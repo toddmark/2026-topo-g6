@@ -10,8 +10,8 @@
           @load="loadPage"
         >
           <template #headers>
-            <hite-button type="primary" @click="addClick">新增</hite-button>
-            <hite-button type="primary" @click="batchDel">删除</hite-button>
+            <hite-button @click="addClick">新增</hite-button>
+            <hite-button @click="batchDel">删除</hite-button>
           </template>
           <template v-slot:row="data">
             <span

@@ -13,8 +13,8 @@
         <div class="right-flexible-wrapper">
           <hite-main-table ref="table" v-model="tableConfig" :config="config" :page="page" @load="getAlarmRuleList">
             <template #headers>
-              <hite-button type="primary" @click="addAlarmRule">新增</hite-button>
-              <hite-button type="primary" @click="batchDelAlarmRule">删除</hite-button>
+              <hite-button @click="addAlarmRule">新增</hite-button>
+              <hite-button @click="batchDelAlarmRule">删除</hite-button>
             </template>
             <template v-slot:row="data">
               <hite-enum

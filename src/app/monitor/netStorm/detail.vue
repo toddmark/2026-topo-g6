@@ -4,7 +4,7 @@
     <hite-no-data v-if="status == 404" info="规则已删除!"></hite-no-data>
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="goback">返回</hite-button>
+        <hite-button @click="goback">返回</hite-button>
       </div>
       <section class="main-content storm-setting">
         <hite-form
