@@ -4,7 +4,7 @@
       <div class="main-content">
         <hite-main-table ref="samplingTable" default-expand-all :config="tableConfig" :page="page" @load="loadPage">
           <template #headers>
-            <hite-button type="primary" @click="addClick">新增</hite-button>
+            <hite-button @click="addClick">新增</hite-button>
           </template>
           <template v-slot:row="data">
             <span
@@ -92,8 +92,8 @@
         </hite-form>
       </main>
       <span slot="footer" class="dialog-footer">
-        <el-button @click="closeAdd">取消</el-button>
-        <el-button type="primary" @click="confirmAdd">确定</el-button>
+        <hite-button type="default" @click="closeAdd">取消</hite-button>
+        <hite-button @click="confirmAdd">确定</hite-button>
       </span>
     </hite-dialog>
     <hite-dialog class="common-dialog" :visible.sync="edit.visible" title="编辑采集器" width="65%" top="9vh" :show-close="true" @close="closeEdit">
@@ -136,8 +136,8 @@
         </hite-form>
       </main>
       <span slot="footer" class="dialog-footer">
-        <el-button @click="closeEdit">取消</el-button>
-        <el-button type="primary" @click="confirmEdit">确定</el-button>
+        <hite-button type="default" @click="closeEdit">取消</hite-button>
+        <hite-button  @click="confirmEdit">确定</hite-button>
       </span>
     </hite-dialog>
     <hite-dialog class="common-dialog" title="指标采集设置" :visible.sync="samplingDialogVisible" width="800px" @closed="samplingDialogClosed">
@@ -151,8 +151,8 @@
         </hite-form>
       </div>
       <div slot="footer" class="dialog-footer" v-loading="samplingDialogLoading" element-loading-text=" " element-loading-spinner=" ">
-        <el-button @click="cancelSamplingReceive">取消</el-button>
-        <el-button type="primary" @click="confirmSamplingReceive">保存</el-button>
+        <hite-button type="default" @click="cancelSamplingReceive">取消</hite-button>
+        <hite-button @click="confirmSamplingReceive">保存</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog class="common-dialog" title="Trap接收设置" :visible.sync="trapReceiveDialogVisible" width="800px" @closed="trapReceiveDialogClosed">
@@ -188,8 +188,8 @@
         </hite-form>
       </div>
       <div slot="footer" class="dialog-footer" v-loading="trapReceiveDialogLoading" element-loading-text=" " element-loading-spinner=" ">
-        <el-button @click="cancelTrapReceive">取消</el-button>
-        <el-button type="primary" @click="confirmTrapReceive">保存</el-button>
+        <hite-button type="default" @click="cancelTrapReceive">取消</hite-button>
+        <hite-button @click="confirmTrapReceive">保存</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog class="common-dialog" title="Syslog接收设置" :visible.sync="syslogReceiveDialogVisible" width="900px" @closed="syslogReceiveDialogClosed">
@@ -305,8 +305,8 @@
         </hite-form>
       </div>
       <div slot="footer" class="dialog-footer" v-loading="syslogReceiveDialogLoading" element-loading-text=" " element-loading-spinner=" ">
-        <el-button @click="cancelSyslogReceive">取消</el-button>
-        <el-button type="primary" @click="confirmSyslogReceive">保存</el-button>
+        <hite-button type="default" @click="cancelSyslogReceive">取消</hite-button>
+        <hite-button @click="confirmSyslogReceive">保存</hite-button>
       </div>
     </hite-dialog>
   </div>

@@ -9,10 +9,10 @@
           @load="getSyslogAlarmList"
         >
           <template #headers>
-            <hite-button type="primary" @click="addTrapSetting"
+            <hite-button @click="addTrapSetting"
               >新增</hite-button
             >
-            <hite-button type="primary" @click="batchDelTrapSetting"
+            <hite-button @click="batchDelTrapSetting"
               >删除</hite-button
             >
           </template>

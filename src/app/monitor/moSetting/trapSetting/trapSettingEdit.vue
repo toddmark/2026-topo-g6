@@ -2,9 +2,9 @@
   <div class="container trapSettingEdit-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button type="primary" @click="save" :disabled="!unsave">保存</hite-button>
-        <hite-button key="add" type="primary" @click="goAdd">新增</hite-button>
+        <hite-button @click="goback">返回</hite-button>
+        <hite-button @click="save" :disabled="!unsave">保存</hite-button>
+        <hite-button key="add" @click="goAdd">新增</hite-button>
       </div>
       <section class="main-content">
         <hite-form

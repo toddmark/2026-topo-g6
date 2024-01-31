@@ -2,16 +2,15 @@
   <div class="container syslog-setting-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="goback">返回</hite-button>
+        <hite-button @click="goback">返回</hite-button>
         <hite-button
           v-show="!ifDetailMode"
-          type="primary"
           @click="save"
           :disabled="!unsave && ifEditMode"
           >保存</hite-button
         >
-        <hite-button type="primary" @click="testEvent">测试</hite-button>
-        <hite-button v-if="ifEditMode" type="primary" @click="addNewRule"
+        <hite-button @click="testEvent">测试</hite-button>
+        <hite-button v-if="ifEditMode" @click="addNewRule"
           >新增</hite-button
         >
       </div>
@@ -263,7 +262,6 @@
                     <el-button
                       @click="customPointDialog = true"
                       class="custom-point"
-                      type="primary"
                       >配置监测点</el-button
                     >
                   </el-col>

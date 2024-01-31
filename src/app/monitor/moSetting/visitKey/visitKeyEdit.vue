@@ -2,12 +2,12 @@
   <div class="container visitKeyEdit-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" key="back" @click="goback">返回</hite-button>
-        <hite-button type="primary" key="save" :disabled="!unsave" @click="save">保存</hite-button>
-        <hite-button key="add" type="primary" permission="monitor:credential:add"
+        <hite-button key="back" @click="goback">返回</hite-button>
+        <hite-button key="save" :disabled="!unsave" @click="save">保存</hite-button>
+        <hite-button key="add" permission="monitor:credential:add"
           @click="goAdd">新增</hite-button>
-        <hite-button type="primary" @click="showResource = true">命中清单</hite-button>
-        <hite-button v-if="ifShowTestBtn" type="primary" key="test" @click="openTest">测试</hite-button>
+        <hite-button @click="showResource = true">命中清单</hite-button>
+        <hite-button v-if="ifShowTestBtn" key="test" @click="openTest">测试</hite-button>
       </div>
       <section class="main-content">
         <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form"
@@ -171,7 +171,7 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button type="primary" @click="showResource = false">关闭</hite-button>
+        <hite-button @click="showResource = false">关闭</hite-button>
       </div>
     </hite-dialog>
   </div>
