@@ -2,11 +2,11 @@
   <div class="container visitKeyEdit-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button type="primary" permission="monitor:credential:edit"
+        <hite-button @click="goback">返回</hite-button>
+        <hite-button permission="monitor:credential:edit"
           @click="goEdit">编辑</hite-button>
-        <hite-button type="primary" @click="showResource = true">命中清单</hite-button>
-        <hite-button v-if="ifShowTestBtn" type="primary" key="test" @click="openTest">测试</hite-button>
+        <hite-button @click="showResource = true">命中清单</hite-button>
+        <hite-button v-if="ifShowTestBtn" key="test" @click="openTest">测试</hite-button>
       </div>
       <section class="main-content">
         <hite-form :model="form" label-position="right" label-width="120px" ref="form" class="content-form">
@@ -162,7 +162,7 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button type="primary" @click="showResource = false">关闭</hite-button>
+        <hite-button @click="showResource = false">关闭</hite-button>
       </div>
     </hite-dialog>
   </div>

@@ -17,8 +17,8 @@
       >
       </hite-main-table>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="visible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirm">确定</hite-button>
+        <hite-button type="default" @click="visible = false">取消</hite-button>
+        <hite-button @click="confirm">确定</hite-button>
       </div>
     </hite-dialog>
   </div>

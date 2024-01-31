@@ -76,8 +76,8 @@
         <span class="desc">当前账户信息变动需要登出系统，是否立即执行？</span>
       </p>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="accountChangeVisible=false">稍后执行</hite-button>
-        <hite-button type="primary" @click="toLogout">立即登出</hite-button>
+        <hite-button type="default"  @click="accountChangeVisible=false">稍后执行</hite-button>
+        <hite-button @click="toLogout">立即登出</hite-button>
       </div>
     </hite-dialog>
   </el-container>

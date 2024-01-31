@@ -2,10 +2,10 @@
   <div class="container">
     <div class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="goBack">返回</hite-button>
-        <hite-button type="primary" @click="save" :disabled="!unsave">保存</hite-button>
-        <hite-button type="primary" @click="goAdd">新增</hite-button>
-        <hite-button type="primary" @click="start">开始发现</hite-button>
+        <hite-button @click="goBack">返回</hite-button>
+        <hite-button @click="save" :disabled="!unsave">保存</hite-button>
+        <hite-button @click="goAdd">新增</hite-button>
+        <hite-button @click="start">开始发现</hite-button>
       </div>
       <div class="main-content">
         <hite-collapse>
@@ -93,8 +93,8 @@
         </hite-form>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="closeSampling">取消</hite-button>
-        <hite-button type="primary" @click="startPlan">开始发现</hite-button>
+        <hite-button type="default" @click="closeSampling">取消</hite-button>
+        <hite-button @click="startPlan">开始发现</hite-button>
       </div>
     </hite-dialog>
   </div>

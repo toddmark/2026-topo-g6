@@ -136,8 +136,8 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogDashBoardVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmDashBoard">确定</hite-button>
+        <hite-button type="default" @click="dialogDashBoardVisible = false">取消</hite-button>
+        <hite-button @click="confirmDashBoard">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="预览" class="systemSetting-menu-preview-dialog" :visible.sync="dialogReviewVisible" width="80%" height="80%" @close="dialogReviewVisible = false">
@@ -162,8 +162,8 @@
         </hite-form-item>
       </hite-form>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogDel()">取消</hite-button>
-        <hite-button type="primary" @click="dialogAdd">保存</hite-button>
+        <hite-button type="default" @click="dialogDel()">取消</hite-button>
+        <hite-button @click="dialogAdd">保存</hite-button>
       </div>
     </hite-dialog>
     <hite-beeper type="websocket" topics="menu" @beep="getData"></hite-beeper>

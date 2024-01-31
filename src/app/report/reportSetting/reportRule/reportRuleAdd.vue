@@ -2,8 +2,8 @@
   <div class="container reportRuleAdd-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button type="primary" @click="save">保存</hite-button>
+        <hite-button @click="goback">返回</hite-button>
+        <hite-button @click="save">保存</hite-button>
       </div>
       <section class="main-content">
         <hite-form :model="form" :rules="rules" label-position="right" label-width="100px" ref="form" class="content-form">
@@ -169,8 +169,8 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogReportTemplateVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmReportTemplate">确定</hite-button>
+        <hite-button type="default" @click="dialogReportTemplateVisible = false">取消</hite-button>
+        <hite-button @click="confirmReportTemplate">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog class="cronTab-dialog" title="定时设置" :visible.sync="cronPopover" width="815px" height="80%" @close="cronPopover = false">

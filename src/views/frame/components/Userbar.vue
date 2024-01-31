@@ -119,7 +119,7 @@
         </hite-form>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button type="primary" @click="dialogUserInfoVisible = false">确定</hite-button>
+        <hite-button @click="dialogUserInfoVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="重置密码" :visible.sync="dialogResetPasswordVisible" width="560px" height="336px"
@@ -176,7 +176,7 @@
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="resetPasswordDialog">取消</hite-button>
-        <hite-button type="primary" @click="confirmPassword">确定</hite-button>
+        <hite-button @click="confirmPassword">确定</hite-button>
       </div>
     </hite-dialog>
     <!-- <theme-change
@@ -216,8 +216,8 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="closeLicense">取消</hite-button>
-        <hite-button type="primary" @click="confirmLicense">确定</hite-button>
+        <hite-button type="default" @click="closeLicense">取消</hite-button>
+        <hite-button @click="confirmLicense">确定</hite-button>
       </div>
     </hite-dialog>
     <user-prefer :visible="dialogUserPreferVisible" @update:visible="newVal => dialogUserPreferVisible = newVal"

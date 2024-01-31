@@ -71,9 +71,9 @@
       <CrontabResult :ex="contabValueString"></CrontabResult>
 
       <div class="pop_btn">
-        <hite-button size="small" @click="hidePopup">取消</hite-button>
+        <hite-button size="small" type="default" @click="hidePopup">取消</hite-button>
         <hite-button size="small" type="warning" @click="clearCron">重置</hite-button>
-        <hite-button size="small" type="primary" @click="submitFill">确定</hite-button>
+        <hite-button size="small" @click="submitFill">确定</hite-button>
       </div>
     </div>
   </div>

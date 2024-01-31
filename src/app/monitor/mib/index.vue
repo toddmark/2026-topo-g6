@@ -16,10 +16,10 @@
       </div>
       <div class="rightsideCollapseBody" slot="rightside">
         <div class="btns-wrapper">
-          <hite-button type="primary" v-if="form.id != null && (currNodeType == 1 || currNodeType == 2)" @click="openTest">测试</hite-button>
-          <hite-button type="primary" v-if="mode == 'edit' && currNodeType == 'document'" @click="toReview">返回</hite-button>
-          <hite-button type="primary" v-if="mode == 'review' && form.id != null && currNodeType == 'document'" @click="toEdit">编辑厂商</hite-button>
-          <hite-button type="primary" v-if="mode == 'edit' && currNodeType == 'document'" :disabled="!unsave" @click="saveMib">保存</hite-button>
+          <hite-button v-if="form.id != null && (currNodeType == 1 || currNodeType == 2)" @click="openTest">测试</hite-button>
+          <hite-button v-if="mode == 'edit' && currNodeType == 'document'" @click="toReview">返回</hite-button>
+          <hite-button v-if="mode == 'review' && form.id != null && currNodeType == 'document'" @click="toEdit">编辑厂商</hite-button>
+          <hite-button v-if="mode == 'edit' && currNodeType == 'document'" :disabled="!unsave" @click="saveMib">保存</hite-button>
         </div>
         <section class="right-flexible-wrapper">
           <hite-form :model="form" :rules="mode == 'edit'? rules: null" label-position="right" label-width="120px" ref="form" class="content-form">
@@ -417,8 +417,8 @@
         </hite-form>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="closeTestDialog">取消</hite-button>
-        <hite-button type="primary" :disabled="started" @click="test">执行</hite-button>
+        <hite-button type="default" @click="closeTestDialog">取消</hite-button>
+        <hite-button :disabled="started" @click="test">执行</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="访问凭据" :visible.sync="dialogVisitKeyVisible" width="90%" height="80%" @close="dialogVisitKeyVisible = false">
@@ -434,8 +434,8 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogVisitKeyVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmVisitKey">确定</hite-button>
+        <hite-button type="default" @click="dialogVisitKeyVisible = false">取消</hite-button>
+        <hite-button @click="confirmVisitKey">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="导入" :visible.sync="dialogImportVisible" width="30%" @close="dialogImportVisible = false">
@@ -475,8 +475,8 @@
         </hite-form-item>
       </hite-form>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogImportVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmImport">确定</hite-button>
+        <hite-button type="default" @click="dialogImportVisible = false">取消</hite-button>
+        <hite-button @click="confirmImport">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="选择资源" :visible.sync="resourceFormVisible" width="1100px" @close="closeResourceDialog">
@@ -487,8 +487,8 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="closeResourceDialog">取消</hite-button>
-        <hite-button type="primary" @click="confirmResource">确定</hite-button>
+        <hite-button type="default" @click="closeResourceDialog">取消</hite-button>
+        <hite-button @click="confirmResource">确定</hite-button>
       </div>
     </hite-dialog>
   </div>

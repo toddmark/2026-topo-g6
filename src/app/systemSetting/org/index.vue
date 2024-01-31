@@ -159,8 +159,8 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogPersonVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmAccount">确定</hite-button>
+        <hite-button type="default" @click="dialogPersonVisible = false">取消</hite-button>
+        <hite-button @click="confirmAccount">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-beeper type="websocket" topics="department_change" @beep="getData"></hite-beeper>

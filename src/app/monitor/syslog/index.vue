@@ -20,7 +20,7 @@
         <div class="right-flexible-wrapper">
           <hite-main-table v-if="showTable" ref="table" v-model="tableConfig" :page="page" @load="queryList">
             <template #headers>     
-              <hite-button type="primary" @click="batchDelTrap">删除</hite-button>
+              <hite-button @click="batchDelTrap">删除</hite-button>
             </template>
           </hite-main-table>
         </div>

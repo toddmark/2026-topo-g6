@@ -116,8 +116,8 @@
           :options="{ enableBasicAutocompletion: true, enableSnippets: true, enableLiveAutocompletion: true, tabSize: 2 }">
         </editor>
         <div slot="footer" class="dialog-footer">
-          <hite-button @click="closeText">取消</hite-button>
-          <hite-button type="primary" @click="confirmText">确定</hite-button>
+          <hite-button type="default" @click="closeText">取消</hite-button>
+          <hite-button @click="confirmText">确定</hite-button>
         </div>
       </hite-dialog>
     </hite-collapse-item>

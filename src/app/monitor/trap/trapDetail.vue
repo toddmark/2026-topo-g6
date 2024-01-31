@@ -2,7 +2,7 @@
   <div class="container trapDetail-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="goback">返回</hite-button>
+        <hite-button @click="goback">返回</hite-button>
       </div>
       <section class="main-content">
         <hite-form

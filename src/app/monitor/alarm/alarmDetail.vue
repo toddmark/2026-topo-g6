@@ -2,14 +2,13 @@
   <div class="container alarmDetail-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button
-          type="primary"
+        <hite-button @click="goback">返回</hite-button>
+        <hite-button 
           @click="recoverAlarm"
           v-if="form.alarmStatus === 'ALARM'"
           >人工恢复</hite-button
         >
-        <hite-button type="primary" @click="popConfirmAlarm"
+        <hite-button @click="popConfirmAlarm"
           >留言</hite-button
         >
       </div>
@@ -515,8 +514,8 @@
         </hite-form-item>
       </hite-form>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogConfirmVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmAlarm">确定</hite-button>
+        <hite-button type="default" @click="dialogConfirmVisible = false">取消</hite-button>
+        <hite-button @click="confirmAlarm">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog
@@ -529,8 +528,7 @@
         <history-chart v-if="showRecoverChartVisible" :data="newMetricsForm" />
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button type="primary" @click="showRecoverChartVisible = false"
-          >确定</hite-button
+        <hite-button @click="showRecoverChartVisible = false">确定</hite-button
         >
       </div>
     </hite-dialog>
@@ -544,8 +542,7 @@
         <real-time-chart v-if="showAlarmChartVisible" :data="newMetricsForm" />
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button type="primary" @click="showAlarmChartVisible = false"
-          >确定</hite-button
+        <hite-button @click="showAlarmChartVisible = false">确定</hite-button
         >
       </div>
     </hite-dialog>
@@ -599,8 +596,8 @@
         </hite-form>
       </div>
       <span slot="footer" class="dialog-footer" v-loading="addKbData.addKbFormLoading" element-loading-text=" " element-loading-spinner=" ">
-        <el-button @click="closeAddKbDialog">取消</el-button>
-        <el-button type="primary" :loading="addKbData.btnLoading" @click="confirmAddKbDialog">确定</el-button>
+        <el-button type="default" @click="closeAddKbDialog">取消</el-button>
+        <el-button :loading="addKbData.btnLoading" @click="confirmAddKbDialog">确定</el-button>
       </span>
     </hite-dialog>
     <hite-dialog title="告警规则详情" :visible.sync="alarmRuleDetailVisible" width="80%" @close="alarmRuleDetailVisible = false">
@@ -720,7 +717,7 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button type="primary" @click="alarmRuleDetailVisible = false">确定</hite-button>
+        <hite-button @click="alarmRuleDetailVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-beeper

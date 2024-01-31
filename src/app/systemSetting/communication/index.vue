@@ -10,8 +10,8 @@
       </div>
       <div class="rightsideCollapseBody" slot="rightside">
         <div class="btns-wrapper">
-          <hite-button type="primary" @click="saveCom">保存</hite-button>
-          <hite-button type="primary" @click="openTestCom">测试</hite-button>
+          <hite-button @click="saveCom">保存</hite-button>
+          <hite-button @click="openTestCom">测试</hite-button>
         </div>
         <section class="right-flexible-wrapper">
           <hite-form :model="form" :rules="rules" label-position="right" label-width="140px" ref="form" class="content-form">
@@ -97,8 +97,8 @@
         </hite-form>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogTestVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="testCom">确定</hite-button>
+        <hite-button type="default" @click="dialogTestVisible = false">取消</hite-button>
+        <hite-button @click="testCom">确定</hite-button>
       </div>
     </hite-dialog>
   </div>

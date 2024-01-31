@@ -13,8 +13,8 @@
         <section class="right-flexible-wrapper">
           <hite-main-table ref="table" v-model="alarmConfig" :page="page" @load="loadPage">
             <template #headers>
-              <hite-button type="primary" @click="readAll">全部已读</hite-button>
-              <hite-button type="primary" @click="batchDel">删除</hite-button>
+              <hite-button @click="readAll">全部已读</hite-button>
+              <hite-button @click="batchDel">删除</hite-button>
             </template>
             <template v-slot:row="scope">
               <a @click="readAndGoDetail(scope.row)" style="color:#18AFFF" v-if="scope.column.name == 'title'">{{ scope.row.title }}</a>

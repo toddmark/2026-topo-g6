@@ -2,18 +2,16 @@
   <div class="container syslog-setting-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="goback">返回</hite-button>
+        <hite-button @click="goback">返回</hite-button>
         <hite-button
           v-if="ifShowEditBtn && !form.enable"
           key="edit"
-          type="primary"
           @click="goEdit"
           >编辑</hite-button
         >
         <hite-button
           v-if="ifAddMode || ifEditMode"
           key="save"
-          type="primary"
           @click="save"
           :disabled="!unsave && ifEditMode"
           >保存</hite-button
@@ -21,7 +19,6 @@
         <hite-button
           v-if="ifDetailMode || ifEditMode"
           key="add"
-          type="primary"
           @click="goAdd"
           >新增</hite-button
         >

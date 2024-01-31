@@ -16,8 +16,8 @@
         </template>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogPreviewVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="showChart">确定</hite-button>
+        <hite-button type="default" @click="dialogPreviewVisible = false">取消</hite-button>
+        <hite-button @click="showChart">确定</hite-button>
       </div>
     </hite-dialog>
   </div>

@@ -2,7 +2,7 @@
   <div class="container health-dev-settings-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="saveSettings" :disabled="!unsave">保存</hite-button>
+        <hite-button @click="saveSettings" :disabled="!unsave">保存</hite-button>
       </div>
       <section class="main-content">
         <hite-collapse>

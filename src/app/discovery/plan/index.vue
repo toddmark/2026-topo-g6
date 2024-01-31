@@ -4,7 +4,7 @@
       <div class="main-content">
         <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="loadPage">
           <template #headers>
-            <hite-button type="primary" @click="goAdd">新增</hite-button>
+            <hite-button @click="goAdd">新增</hite-button>
           </template>
         </hite-main-table>
       </div>
@@ -24,8 +24,8 @@
         </hite-form>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="closeSampling">取消</hite-button>
-        <hite-button type="primary" @click="startPlan">开始发现</hite-button>
+        <hite-button type="default" @click="closeSampling">取消</hite-button>
+        <hite-button @click="startPlan">开始发现</hite-button>
       </div>
     </hite-dialog>
   </div>

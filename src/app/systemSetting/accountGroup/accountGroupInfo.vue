@@ -2,15 +2,13 @@
   <div class="container accountGroupInfo-container">
     <div class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="accountGroupBack">返回</hite-button>
+        <hite-button @click="accountGroupBack">返回</hite-button>
         <hite-button
-          type="primary"
           permission="sso:group:edit"
           @click="accountGroupEdit"
           >编辑</hite-button
         >
         <hite-button
-          type="primary"
           permission="sso:group:add"
           @click="accountGroupAdd"
           >新增</hite-button

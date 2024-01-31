@@ -2,10 +2,9 @@
   <div class="container accountGroupEdit-container">
     <div class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="accountGroupBack">返回</hite-button>
-        <hite-button type="primary" @click="saveAccountGroup" :disabled="!unsave">保存</hite-button>
+        <hite-button @click="accountGroupBack">返回</hite-button>
+        <hite-button @click="saveAccountGroup" :disabled="!unsave">保存</hite-button>
         <hite-button
-          type="primary"
           permission="sso:group:add"
           @click="accountGroupAdd"
           >新增</hite-button
@@ -207,8 +206,8 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogAccountVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="chooseAccountAll">确定</hite-button>
+        <hite-button type="default" @click="dialogAccountVisible = false">取消</hite-button>
+        <hite-button @click="chooseAccountAll">确定</hite-button>
       </div>
     </hite-dialog>
 
@@ -232,8 +231,8 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogRoleVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="chooseRoleAll">确定</hite-button>
+        <hite-button type="default" @click="dialogRoleVisible = false">取消</hite-button>
+        <hite-button @click="chooseRoleAll">确定</hite-button>
       </div>
     </hite-dialog>
   </div>
