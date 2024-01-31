@@ -100,7 +100,7 @@
                   </hite-col>
                 </hite-row>
                 <hite-row>
-                  <hite-form-item label="参数设置" prop="alarmConfig">
+                  <hite-form-item label="参数设置">
                     <hite-filter-panel v-model="form.alarmConfig" :columns="[]" :headerTitles="['参数', 'OID', '比较符', '阈值', '关联条件']" columnType="input"></hite-filter-panel>
                   </hite-form-item>
                 </hite-row>

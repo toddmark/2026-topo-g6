@@ -3,7 +3,7 @@
     <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
         <div class="search-wrapper">
-          <hite-input placeholder="关键词搜索" v-model="filterText" class="search-input">
+          <hite-input placeholder="关键字查询" v-model="filterText" class="search-input">
             <div class="search-suffix" slot="suffix">
               <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
             </div>
@@ -76,7 +76,7 @@
                     <el-tab-pane label="属性" name="properties" class="left-tab-pane">
                       <div class="right-tab-content">
                         <hite-collapse>
-                          <hite-collapse-item :title="asset.label" name="2">
+                          <hite-collapse-item :title="asset.label" name="0">
                             <main class="content">
                               <hite-form-item label="属性">
                                 <div>
@@ -97,7 +97,7 @@
                               </hite-form-item>
                             </main>
                           </hite-collapse-item>
-                          <hite-collapse-item :title="source ? assetList[source].label : ''" :name="(index + 5) + ''"
+                          <hite-collapse-item :title="source ? assetList[source].label : ''" :name="(index + 1) + ''"
                             v-for="(source, index) in Object.keys(propertiesValues)" :key="source">
                             <main class="content">
                               <hite-form-item label="属性">
