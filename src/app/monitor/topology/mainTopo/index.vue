@@ -1104,7 +1104,7 @@ export default {
               style: {
                 ...style,
                 lineDash:
-                  linesChange[model.resourceId].stpStatus.toString() === "0"
+                  linesChange[model.resourceId].stpStatus?.toString() === "0"
                     ? 1
                     : [4],
               },

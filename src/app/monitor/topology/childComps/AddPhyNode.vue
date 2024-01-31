@@ -217,6 +217,7 @@ export default {
             // 资源都存在于拓扑图中，就可以划线
 
             let edge = {
+              ...item,
               id: `temp_${item.id}`,
               config: { resourceInfo: null },
               source: "",
