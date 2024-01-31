@@ -195,6 +195,7 @@
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table
+            v-if="dialogPersonVisible"
             ref="tablePerson"
             v-model="tableConfigPerson"
             :page="pagePerson"

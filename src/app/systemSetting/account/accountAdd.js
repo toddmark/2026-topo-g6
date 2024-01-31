@@ -154,6 +154,11 @@ export default {
         let filter = { filters: config.filters, condition: "AND" };
         filters.push(filter);
       }
+
+      if (this.selectionPerson?.id != null) {
+        filters = this.__andFilter(filters, "id", "N_I", [this.form.userId]);
+      }
+
       config.filters = filters;
       personService.queryPersonList(config).then(res => {
         if (res.status == 200) {
