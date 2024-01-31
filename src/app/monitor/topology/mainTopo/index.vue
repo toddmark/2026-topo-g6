@@ -53,8 +53,13 @@
     ></hite-beeper>
     <hite-beeper
       type="websocket"
-      topics="topology_line_change"
+      topics="topology_line_stp_status_change"
       @beep="listenLineDashStyle"
+    ></hite-beeper>
+    <hite-beeper
+      type="websocket"
+      topics="topology_line_working_state_change"
+      @beep="listenLineColorStyle"
     ></hite-beeper>
     <hite-beeper
       type="websocket"
@@ -195,45 +200,51 @@ export default {
       console.error("error", error);
     }
 
-    // setInterval(() => {
-    //   const mock = {
-    //     topology_alarm: [
-    //       {
-    //         elementId: 357,
-    //         resourceId: 5723,
-    //         count: Math.round(Math.random() * 100) + 50,
-    //         maxLevel: 4,
-    //       },
-    //       {
-    //         elementId: 411,
-    //         resourceId: 382,
-    //         count: Math.round(Math.random() * 100) + 50,
-    //         maxLevel: 1,
-    //       },
-    //       {
-    //         elementId: 411,
-    //         resourceId: 448,
-    //         count: Math.round(Math.random() * 100) + 50,
-    //         maxLevel: 1,
-    //       },
-    //     ],
-    //     topology_indicator: [
-    //       {
-    //         elementId: 3,
-    //         resourceId: 61,
-    //         "link_status.per": 95,
-    //       },
-    //     ],
-    //     topology_line_change: [
-    //       {
-    //         resourceId: 1144,
-    //         stpStatus: "xx",
-    //       },
-    //     ],
-    //   };
-    //   // this.listenWebsocket(mock);
-    //   this.listenLineDashStyle(mock);
-    // }, 4000);
+    setInterval(() => {
+      const mock = {
+        topology_alarm: [
+          {
+            elementId: 357,
+            resourceId: 5723,
+            count: Math.round(Math.random() * 100) + 50,
+            maxLevel: 4,
+          },
+          {
+            elementId: 411,
+            resourceId: 382,
+            count: Math.round(Math.random() * 100) + 50,
+            maxLevel: 1,
+          },
+          {
+            elementId: 411,
+            resourceId: 448,
+            count: Math.round(Math.random() * 100) + 50,
+            maxLevel: 1,
+          },
+        ],
+        topology_indicator: [
+          {
+            elementId: 3,
+            resourceId: 61,
+            "link_status.per": 95,
+          },
+        ],
+        topology_line_change: [
+          {
+            resourceId: 1144,
+            stpStatus: "xx",
+          },
+        ],
+        topology_line_working_state_change: [
+          {
+            resourceId: 2986,
+            workingState: "offline",
+          },
+        ],
+      };
+      // this.listenWebsocket(mock);
+      this.listenLineColorStyle(mock);
+    }, 4000);
   },
 
   updated() {},
@@ -387,7 +398,7 @@ export default {
 
       const dragComboShouldEnd = (e, targetItem, self) => {
         return false;
-      }
+      };
 
       const adjustSize = {
         width: this.$refs.topoContainer?.clientWidth,
@@ -429,7 +440,7 @@ export default {
             {
               type: "drag-combo",
               shouldEnd: dragComboShouldEnd,
-            }
+            },
             // "collapse-expand-combo",
           ],
           editNode: [
@@ -449,7 +460,7 @@ export default {
             {
               type: "drag-combo",
               shouldEnd: dragComboShouldEnd,
-            }
+            },
             // "collapse-expand-combo",
           ],
           editEdge: [
@@ -1086,12 +1097,15 @@ export default {
     },
 
     listenLineDashStyle(val) {
-      if (val.topology_line_change) {
-        const linesChange = val.topology_line_change?.reduce((acc, cur, i) => {
-          acc[cur.resourceId] = cur;
-          return acc;
-        }, {});
-        const linesChangeResourceIds = val.topology_line_change.map(
+      if (val.topology_line_stp_status_change) {
+        const linesChange = val.topology_line_stp_status_change?.reduce(
+          (acc, cur, i) => {
+            acc[cur.resourceId] = cur;
+            return acc;
+          },
+          {}
+        );
+        const linesChangeResourceIds = val.topology_line_stp_status_change.map(
           (item) => item.resourceId
         );
 
@@ -1108,6 +1122,30 @@ export default {
                     ? 1
                     : [4],
               },
+            });
+          }
+        });
+      }
+    },
+
+    listenLineColorStyle(val) {
+      if (val.topology_line_working_state_change) {
+        const linesChange = val.topology_line_working_state_change?.reduce(
+          (acc, cur, i) => {
+            acc[cur.resourceId] = cur;
+            return acc;
+          },
+          {}
+        );
+        const linesChangeResourceIds =
+          val.topology_line_working_state_change.map((item) => item.resourceId);
+
+        this.graph.getEdges()?.forEach((item) => {
+          const model = item.getModel();
+          if (linesChangeResourceIds.includes(model.resourceId)) {
+            // 画布更新
+            item.update({
+              workingState: linesChange[model.resourceId].workingState,
             });
           }
         });

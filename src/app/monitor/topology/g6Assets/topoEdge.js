@@ -17,6 +17,10 @@ const TopoEdge = (options) => {
     */
     if (workingState === "offline") {
       path.attrs.stroke = "#f00";
+      path.attrs.lineDash = 1;
+    } else if (stpStatus !== "0") {
+      path.attrs.stroke = "#5dbc50";
+      path.attrs.lineDash = [4];
     } else {
       path.attrs.stroke = "#5dbc50";
     }
