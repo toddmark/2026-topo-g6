@@ -176,6 +176,7 @@ export default {
   .word {
     width: 400px;
     margin-top: 5px;
+    cursor: pointer;
   }
 
 
