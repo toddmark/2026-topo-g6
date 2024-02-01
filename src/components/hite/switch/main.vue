@@ -49,11 +49,11 @@
       inactiveText: String,
       activeColor: {
         type: String,
-        default: '#13ce66'
+        default: ''
       },
       inactiveColor: {
         type: String,
-        default: '#ff4949'
+        default: ''
       },
       activeValue: {
         type: [Boolean, String, Number],
