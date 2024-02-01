@@ -64,6 +64,7 @@ export default {
           { name: "ip", label: "IP地址", width: 120, type: "IP", }, 
           { name: "enabled", label: "开启", type: "enum", options:[{value:true, label: "是"}], width: 100, },
           { name: "sources", label: "来源", type: "enum", options:[{value:"RESOURCE", label: "是"}], width: 200, },
+          { name: "state", label: "状态", width: 100, },
           { "name": "updatedTime", "label": "更新时间", "type": "Date" }
         ],
         sort: { column: "updatedTime", order: "desc" },
