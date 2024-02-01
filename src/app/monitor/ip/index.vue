@@ -101,7 +101,7 @@ export default {
       })
     },
     saveSetting(){
-      ipRuleService.saveSetting(this.setting.settings).then(res => {
+      ipRuleService.setConfig(this.setting.settings).then(res => {
         if (res.status == 200) {
           this.closeSetting();
         } else {
@@ -112,7 +112,7 @@ export default {
       })
     },
     closeSetting(){
-      this.setting.visible = true;
+      this.setting.visible = false;
       this.setting.settings = null;
     }
   },
