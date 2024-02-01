@@ -9,16 +9,25 @@
           </template>
           <template v-slot:row="data">
             <template v-if="data.column.name == 'devStatus'">
-              <div :class="data.row.devStatus === '1' ? 'green-column' : 'red-column'
-                ">
-                <hite-enum :value="data.row.devStatus" enum="dev_status"></hite-enum>
-              </div>
+              <template v-if="data.row.devStatus">
+                <div
+                  :class="data.row.devStatus === 'online' ? 'green-column' : data.row.devStatus === 'offline' ? 'red-column' : ''">
+                  <hite-enum :value="data.row.devStatus" enum="dev_status"></hite-enum>
+                </div>
+              </template>
+              <template v-else>-</template>
             </template>
             <template v-else-if="data.column.name == 'ipStatus'">
-              <div :class="data.row.ipStatus === '1' ? 'green-column' : 'red-column'
-                ">
-                <hite-enum :value="data.row.ipStatus" enum="monitor_working_state"></hite-enum>
-              </div>
+              <template v-if="data.row.ipStatus">
+                <div
+                  :class="data.row.ipStatus === 'online' ? 'green-column' : data.row.ipStatus === 'offline' ? 'red-column' : ''">
+                  <hite-enum :value="data.row.ipStatus" enum="monitor_working_state"></hite-enum>
+                </div>
+              </template>
+              <template v-else>-</template>
+            </template>
+            <template v-else-if="data.column.name == 'refreshTime'">
+              {{ data.row.refreshTime ? __formatTime(data.row.refreshTime, "YYYY-MM-DD HH:mm:ss") : '-' }}
             </template>
           </template>
         </hite-main-table>
