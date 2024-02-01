@@ -8,9 +8,9 @@ const defaultConfigDialog = {
   toBeSelectedTableConfig: {
     selectMode: "multi",
     columns: [
-      { name: "label", label: "管理IP", width: 120 },
-      { name: "metaClass", label: "厂商", type: "meta", width: 80 },
-      { name: "ip", label: "IP地址", type: "型号", width: 100 },
+      { name: "ip", label: "管理IP", width: 160 },
+      { name: "manufacturer", label: "厂商", type: "meta", width: 160 },
+      { name: "model", label: "型号", width: 160 },
     ],
     sort: { column: "id", order: "desc" },
   },
@@ -19,15 +19,21 @@ const defaultConfigDialog = {
   selectedTableConfig: {
     selectMode: "multi",
     columns: [
-      { name: "label", label: "资源名称", width: 120, sortable: "auto" },
+      { name: "ip", label: "管理IP", width: 160, sortable: "auto" },
       {
-        name: "metaClass",
-        label: "资源类型",
+        name: "manufacturer",
+        label: "厂商",
         type: "meta",
-        width: 80,
+        width: 160,
         sortable: "auto",
       },
-      { name: "ip", label: "IP地址", type: "ip", width: 100, sortable: "auto" },
+      {
+        name: "model",
+        label: "型号",
+        type: "ip",
+        width: 160,
+        sortable: "auto",
+      },
     ],
     total: 0,
   },
