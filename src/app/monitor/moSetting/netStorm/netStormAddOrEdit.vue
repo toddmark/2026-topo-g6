@@ -10,9 +10,7 @@
           >保存</hite-button
         >
         <hite-button @click="testEvent">测试</hite-button>
-        <hite-button v-if="ifEditMode" @click="addNewRule"
-          >新增</hite-button
-        >
+        <hite-button v-if="ifEditMode" @click="addNewRule">新增</hite-button>
       </div>
       <section class="main-content storm-setting">
         <hite-form
@@ -68,7 +66,7 @@
                   </el-col>
                   <el-col :span="12">
                     <hite-form-item label="规则状态">
-                      <el-switch
+                      <hite-switch
                         :disabled="ifDetailMode"
                         v-model="form.enable"
                       />
@@ -307,16 +305,6 @@
                           </el-table-column>
                           <el-table-column label="操作" width="110">
                             <template slot="header" slot-scope="scope">
-                              <!-- <hite-switch
-                                v-model="switchAll"
-                                :active-color="
-                                  $$theme === 'light' ? '#1890FF' : '#147BF4'
-                                "
-                                inactive-color="#ff4949"
-                                active-text="启用"
-                                inactive-text="停用"
-                                @change="changeSwitchAll"
-                              /> -->
                               <el-popover
                                 placement="bottom"
                                 trigger="hover"
@@ -353,10 +341,6 @@
                             <template slot-scope="scope">
                               <hite-switch
                                 v-model="scope.row.enable"
-                                :active-color="
-                                  $$theme === 'light' ? '#1890FF' : '#147BF4'
-                                "
-                                inactive-color="#ff4949"
                                 active-text="启用"
                                 inactive-text="停用"
                                 @change="
@@ -741,31 +725,29 @@ export default {
   methods: {
     getDetail() {
       return new Promise((resolve, reject) => {
-        stormService.getNodeInfo({linkIds: [], resourceIds: []}).then((res) => {
-          const nodeData = res.data;
-          if (nodeData) {
-            this.renderLinkTable(nodeData);
-            const id = this.$route.params.id;
-            if (id) {
-              stormService.getInfo(id).then((res) => {
-                if (res.status === 200) {
-                  this.form = res.data;
-                  // this.reRenderLinkTalbe(
-                  //   nodeData
-                  //   // res.data.stormNodeConfigList
-                  // );
-                  resolve();
-                } else {
-                  reject();
-                  this.$errorTip(res.message);
-                }
-              });
-            } else {
-              reject();
-              // this.reRenderLinkTalbe(nodeData);
+        stormService
+          .getNodeInfo({ linkIds: [], resourceIds: [] })
+          .then((res) => {
+            const nodeData = res.data;
+            if (nodeData) {
+              this.renderLinkTable(nodeData);
+              const id = this.$route.params.id;
+              if (id) {
+                stormService.getInfo(id).then((res) => {
+                  if (res.status === 200) {
+                    this.form = res.data;
+                    this.updateLinkTable(res.data.stormNodeConfigList);
+                    resolve();
+                  } else {
+                    reject();
+                    this.$errorTip(res.message);
+                  }
+                });
+              } else {
+                reject();
+              }
             }
-          }
-        });
+          });
       });
     },
 
@@ -775,48 +757,14 @@ export default {
         return {
           ...item,
           enable: false,
+          id: `${item.resourceId}-${item.portId}`
         };
       });
     },
-    // reRenderLinkTalbe(nodeData, serverConfigList) {
-    //   this.recombineLinksTable(nodeData, serverConfigList);
 
-    //   const links = {};
-    //   this.form.stormNodeConfigList?.forEach((item) => {
-    //     if (links[item.resourceId]) {
-    //       if (item.fromEnable) {
-    //         links[item.resourceId].fromEnable = true;
-    //       }
-    //       if (item.toEnable) {
-    //         links[item.resourceId].toEnable = true;
-    //       }
-    //     } else {
-    //       links[item.resourceId] = {
-    //         fromEnable: item.fromEnable,
-    //         toEnable: item.toEnable,
-    //       };
-    //     }
-    //   });
-
-    //   this.linksTable.map((item) => {
-    //     if (!item.portIndex) {
-    //       // 处理 link 链路两端的值
-    //       if (links[item.resourceId]) {
-    //         if (item.type === "from") {
-    //           item.enable = links[item.resourceId].fromEnable;
-    //         } else {
-    //           item.enable = links[item.resourceId].toEnable;
-    //         }
-    //       }
-    //     } else {
-    //       // 处理自定义端口，无 linkId 的情况
-    //     }
-    //     return item;
-    //   });
-
-    //   const isAllTrue = this.linksTable.every((item) => item.enable);
-    //   this.switchAll = isAllTrue;
-    // },
+    updateLinkTable(data) {
+      console.log("🚀 ~ data:", data);
+    },
 
     goback() {
       if (this.unsave) {
@@ -1049,12 +997,11 @@ export default {
     },
 
     changeSwitchSingle(val, row) {
-
       const { resourceId, type, index } = row;
       let isExist = false;
       let removeIndex = 0;
       this.form.stormNodeConfigList.forEach((item, index) => {
-        isExist = row.resourceId === item.resourceId;
+        isExist = `${row.id}` === `${item.resourceId}-${item.portId}`;
         if (isExist) {
           removeIndex = index;
         }

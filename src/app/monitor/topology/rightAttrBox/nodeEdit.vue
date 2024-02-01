@@ -23,8 +23,6 @@
         <hite-form-item label="图元下标" iStyle="." v-if="!form.resourceId">
           <hite-switch
             v-model="form.showLabel"
-            active-color="#13ce66"
-            inactive-color="#ff4949"
             :active-value="true"
             :inactive-value="false"
             @change="updateNodeInfo"
@@ -71,15 +69,13 @@
           />
         </hite-form-item>
         <hite-form-item label="锁定位置">
-          <el-switch
+          <hite-switch
             v-model="form.config.isLock"
-            active-color="#13ce66"
-            inactive-color="#ff4949"
             :active-value="true"
             :inactive-value="false"
             @change="updateNodeInfo"
           >
-          </el-switch>
+          </hite-switch>
         </hite-form-item>
         <hite-form-item label="图元位置" iStyle=".">
           <div class="pos-input">
@@ -143,15 +139,13 @@
             ></resource-picker>
           </hite-form-item>
           <hite-form-item v-if="form.resourceId" label="光圈设置" iStyle=".">
-            <el-switch
+            <hite-switch
               v-model="form.showHalo"
-              active-color="#13ce66"
-              inactive-color="#ff4949"
               :active-value="true"
               :inactive-value="false"
               @change="showHaloChange"
             >
-            </el-switch>
+            </hite-switch>
           </hite-form-item>
           <hite-form-item
             v-if="form.resourceId && form.showHalo"

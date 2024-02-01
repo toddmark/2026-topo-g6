@@ -45,7 +45,7 @@
       </div>
       <span slot="footer" class="dialog-footer">
         <el-button type="default" @click="closeTool">取消</el-button>
-        <el-button :loading="started" @click="executeTool">执行</el-button>
+        <el-button type="primary" :loading="started" @click="executeTool">执行</el-button>
       </span>
     </hite-dialog>
     <hite-dialog class="xterm-dialog" :title="`${config.params.ipAddress} SSH命令下发`" :visible.sync="xtermVisiable"
@@ -109,6 +109,10 @@ export default {
     },
     closeTool() {
       this.config.visible = false;
+
+      // xterm显示的时候不要重置config
+      if (this.xtermVisiable) return;
+
       this.$nextTick(() => {
         this.config.tool = {};
         this.config.params = {};
@@ -132,8 +136,8 @@ export default {
               if (res.status === 200) {
                 this.result = true;
                 setTimeout(() => {
-                  this.config.visible = false;
                   this.xtermVisiable = true;
+                  this.config.visible = false;
                 }, 600)
               } else {
                 const msg = res.message || "失败";

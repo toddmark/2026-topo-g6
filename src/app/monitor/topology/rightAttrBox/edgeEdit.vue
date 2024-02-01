@@ -23,8 +23,6 @@
         <hite-form-item v-if="!form.resourceId" label="线路下标" iStyle=".">
           <hite-switch
             v-model="form.showLabel"
-            active-color="#13ce66"
-            inactive-color="#ff4949"
             :active-value="true"
             :inactive-value="false"
             @change="updateNodeInfo"
@@ -133,28 +131,6 @@
             readonly
           ></resource-picker>
         </hite-form-item>
-        <!-- <hite-form-item v-if="form.resourceId" label="颜色变化">
-          <el-switch
-            v-model="form.showHalo"
-            active-color="#13ce66"
-            inactive-color="#ff4949"
-            :active-value="true"
-            :inactive-value="false"
-            @change="updateNodeInfo"
-          >
-          </el-switch>
-        </hite-form-item>
-        <hite-form-item
-          v-if="form.resourceId && form.showHalo"
-          label="性能指标"
-        >
-          <indicator-config
-            v-if="form.resourceId"
-            :value="form.config.performance"
-            :meta="form.resourceClass"
-            @change="performanceSet"
-          ></indicator-config>
-        </hite-form-item> -->
       </el-collapse-item>
       <el-collapse-item v-if="form.resourceId" name="3">
         <template slot="title">
