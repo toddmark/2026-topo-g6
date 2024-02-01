@@ -6,7 +6,7 @@ export default {
   components: {},
   computed: {
     ifShowCurrentAlert() {
-      return this.alertTypeDisplay || this.alertLevelDisplay;
+      return this.alertTypeDisplay && this.alertLevelDisplay;
     },
     alertTypeDisplay() {
       const alertTypeDisplay = [];

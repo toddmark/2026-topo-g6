@@ -80,7 +80,7 @@
                 </hite-row>               
               </main>
             </hite-collapse-item>
-            <hite-collapse-item title="告警条件" name="2">
+            <hite-collapse-item title="告警信息" name="2">
               <main class="content">
                 <hite-row v-if="form.version == 'V1'">
                   <hite-col :span="12">
@@ -108,7 +108,7 @@
                 </hite-row>
               </main>
             </hite-collapse-item>
-            <hite-collapse-item title="恢复条件" name="3">
+            <hite-collapse-item title="恢复信息" name="3">
               <main class="content">
                 <hite-row v-if="form.version == 'V1'">
                   <hite-col :span="12">

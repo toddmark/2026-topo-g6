@@ -120,8 +120,8 @@
                         </hite-collapse>
                       </div>
                     </el-tab-pane>
-                    <el-tab-pane label="权限" name="permission" class="left-tab-pane"></el-tab-pane>
-                    <el-tab-pane label="自动发现" name="auto" class="left-tab-pane"></el-tab-pane>
+                    <!-- <el-tab-pane label="权限" name="permission" class="left-tab-pane"></el-tab-pane>
+                    <el-tab-pane label="自动发现" name="auto" class="left-tab-pane"></el-tab-pane> -->
                   </el-tabs>
                 </div>
               </hite-form>

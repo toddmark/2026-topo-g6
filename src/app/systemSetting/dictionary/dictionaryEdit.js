@@ -45,37 +45,37 @@ export default {
         { name: "flag", type: "enum", label: "标记", width: 100, sortable: false, enum: "system_flag" }],
         operation: {
           width: 200,
-          actions: [
-          {
-            name: "moveUp", label: "上移", icon: "dictionary-top", immediate: true, act: this.moveUp, validate: (row, index) => {
-              if (index == 0) return false
-              else return true
+          actions: [,
+            {
+              name: "delete", label: "删除", icon: "delete", act: this.delOption, validate: (row, index) => {
+                return row.flag == "1";
+              }
+            },
+            {
+              name: "moveUp", label: "上移", icon: "dictionary-top", immediate: true, act: this.moveUp, validate: (row, index) => {
+                if (index == 0) return false
+                else return true
+              }
+            },
+            {
+              name: "toTop", label: "置顶", icon: "dictionary-upload", immediate: true, act: this.toTop, validate: (row, index) => {
+                if (index == 0) return false
+                else return true
+              }
+            },
+            {
+              name: "moveDown", label: "下移", icon: "dictionary-bottom", immediate: true, act: this.moveDown, validate: (row, index) => {
+                if (index == this.form.options.length - 1) return false
+                else return true
+              }
+            },
+            {
+              name: "toBottom", label: "置底", icon: "dictionary-download", immediate: true, act: this.toBottom, validate: (row, index) => {
+                if (index == this.form.options.length - 1) return false
+                else return true
+              }
             }
-          },
-          {
-            name: "toTop", label: "置顶", icon: "dictionary-upload", immediate: true, act: this.toTop, validate: (row, index) => {
-              if (index == 0) return false
-              else return true
-            }
-          },
-          {
-            name: "moveDown", label: "下移", icon: "dictionary-bottom", immediate: true, act: this.moveDown, validate: (row, index) => {
-              if (index == this.form.options.length - 1) return false
-              else return true
-            }
-          },
-          {
-            name: "toBottom", label: "置底", icon: "dictionary-download", immediate: true, act: this.toBottom, validate: (row, index) => {
-              if (index == this.form.options.length - 1) return false
-              else return true
-            }
-          },
-          { 
-            name: "delete", label: "删除", icon: "delete", act: this.delOption, validate: (row, index) => {
-              return row.flag == "1";
-            }
-          },
-        ]
+          ]
         },
         sort: {},
       },
@@ -97,7 +97,7 @@ export default {
     this.name = this.$route.params.name
     this.getData().then(() => {
       this.$nextTick(() => {
-        this.$watchPropsChange(['form'] )
+        this.$watchPropsChange(['form'])
       })
     })
   },
@@ -117,7 +117,7 @@ export default {
       })
     },
     goback() {
-      if(this.unsave) {
+      if (this.unsave) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
@@ -170,14 +170,14 @@ export default {
             var numRe = new RegExp(numReg)
             if (this.form.dataType == "number" && !numRe.test(val.value)) {
               this.$message({
-                message: '数据类型为number时,选项值需要为number',
+                message: '选项值必须是数字',
                 type: 'warning',
               });
               return false;
             }
             if (this.form.dataType == "boolean" && val.value != "true" && val.value != "false") {
               this.$message({
-                message: '数据类型为boolean时,选项值需要为boolean',
+                message: '选项值只能是true或false',
                 type: 'warning',
               });
               return false;

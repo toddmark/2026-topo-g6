@@ -24,7 +24,7 @@ export default {
       currentPageSelected: 1,
       totalCountSelected: 0,
       pageSizesSelected: [15, 30, 50, 100],
-      pageSizeSelected: 10,
+      pageSizeSelected: 15,
 
       tableConfigSelected: {
         selectMode: "null",

@@ -44,6 +44,7 @@ export default {
         operation: {
           width: 200,
           actions: [
+          { name: "delete", label: "删除", icon: "delete", act: this.delOption },
           {
             name: "moveUp", label: "上移", icon: "dictionary-top", immediate: true, act: this.moveUp, validate: (row, index) => {
               if (index == 0) return false
@@ -68,7 +69,6 @@ export default {
               else return true
             }
           },
-          { name: "delete", label: "删除", icon: "delete", act: this.delOption },
         ]
         },
       },
@@ -145,14 +145,14 @@ export default {
             var numRe = new RegExp(numReg)
             if (this.form.dataType == "number" && !numRe.test(val.value)) {
               this.$message({
-                message: '数据类型为number时,选项值需要为number',
+                message: '选项值必须是数字',
                 type: 'warning',
               });
               return false;
             }
             if (this.form.dataType == "boolean" && val.value != "true" && val.value != "false") {
               this.$message({
-                message: '数据类型为boolean时,选项值需要为boolean',
+                message: '选项值只能是true或false',
                 type: 'warning',
               });
               return false;
