@@ -73,7 +73,8 @@ export default {
         },
         page: [],
         selectedPerson: null,
-        hasNewOrg: false
+        hasNewOrg: false,
+        hasDelOrg: false,
       }
 
     },
@@ -137,6 +138,7 @@ export default {
             this.init().then(() => {
               this.unsave = false
               this.hasNewOrg = false
+              this.hasDelOrg = false
             })
           } else if(this.currId != null) {
             orgService.queryOrgInfo(this.currId).then(res => {
@@ -153,6 +155,7 @@ export default {
                   this.$refs.tree.setCurrentKey(this.currId);
                   this.unsave = false
                   this.hasNewOrg = false
+                  this.hasDelOrg = false
                 })
               } else {
                 // this.$message.error(res.message);
@@ -300,7 +303,7 @@ export default {
         }
       },
       saveOrgTree() {
-        if(!this.unsave && !this.hasNewOrg) return;
+        if(!this.unsave && !this.hasNewOrg && !this.hasDelOrg) return;
         this.$refs.form.validate(async (valid) => {
           if (valid) {
             // 根节点校验平台信息
@@ -397,6 +400,7 @@ export default {
             type: 'warning'
           }).then(() => {
             this.$refs.tree.remove(data)
+            this.hasDelOrg = true
             if(this.currId === data.id) { 
               this.form = JSON.parse(JSON.stringify(this.treeData[0]))
               this.currId = this.treeData[0].id
