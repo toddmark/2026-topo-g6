@@ -16,8 +16,8 @@ export default {
     },
     {
       label: "单位",
-      value: "",
-      enable: false,
+      value: "张三矿业",
+      enable: true,
       sort: 1
     },
     {
@@ -40,8 +40,8 @@ export default {
     },
     {
       label: "二维码",
-      value: "",
-      enable: false,
+      value: "a34105df6e9f42a7af381f3df94a64ad",
+      enable: true,
       sort: 5
     }
   ],

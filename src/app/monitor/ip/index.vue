@@ -10,44 +10,32 @@
       </div>
     </div>
     
-    <hite-dialog title="IP监控参数" :visible.sync="sync.visible" width="1000px" height="80%" :append-to-body="false" @close="closeSetting">
+    <hite-dialog title="IP监控参数" :visible.sync="setting.visible" width="1000px" height="80%" :append-to-body="false" @close="closeSetting">
       <div class="dialog-content">
-        <hite-form ref="form" :model="settings" label-width="120px" :rules="rules">
+        <hite-form v-if="setting.visible" ref="form" :model="setting.settings" label-width="120px" :rules="rules">
           <hite-row :span="24" :gutter="20" style="margin-right: 25px">
             <hite-col :span="12">
-              <hite-form-item label="IP地址" prop="ipAddress" key="ipAddress">
-                <ip-picker v-model="config.params.ipAddress" />
-              </hite-form-item>
-            </hite-col>
-            <hite-col :span="12">
-              <hite-form-item label="端口" prop="port" key="port">
-                <el-input-number v-model="config.params.port" :min="1" :max="8000" :controls="false" placeholder="请输入"
+              <hite-form-item label="间隔(s)" prop="interval">
+                <el-input-number v-model="setting.settings.interval" :min="1" :max="5" :controls="false" placeholder="请输入"
                   style="width:100%;" />
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
-              <hite-form-item label="用户名" prop="userName" key="userName">
-                <hite-input v-model="config.params.userName" placeholder="请输入" :maxlength="50"></hite-input>
+              <hite-form-item label="超时时间(ms)" prop="timeout">
+                <el-input-number v-model="setting.settings.timeout" :min="100" :max="10000" :controls="false" placeholder="请输入"
+                  style="width:100%;" />
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
-              <hite-form-item label="密码" prop="password" key="password">
-                <hite-input v-model="config.params.password" type="password" :show-password="false" placeholder="请输入"
-                  :maxlength="255"></hite-input>
+              <hite-form-item label="包数" prop="packageCount">
+                <el-input-number v-model="setting.settings.packageCount" :min="1" :max="20" :controls="false" placeholder="请输入"
+                  style="width:100%;" />
               </hite-form-item>
             </hite-col>
-          </hite-row>
-          <hite-row :span="24" :gutter="20" style="margin-right: 25px">
             <hite-col :span="12">
-              <hite-form-item label="采集器" prop="samplingId" key="samplingId">
-                <sampling-select v-model="config.params.samplingId"></sampling-select>
-              </hite-form-item>
-            </hite-col>
-          </hite-row>
-          <hite-row v-if="result" :span="24" :gutter="20" style="margin-right: 25px">
-            <hite-col :span="24">
-              <hite-form-item label="执行结果" key="result">
-                <div class="excute-result"><i class="el-icon-success"></i>访问正常</div>
+              <hite-form-item label="包大小(字节)" prop="packageSize">
+                <el-input-number v-model="setting.settings.packageSize" :min="10" :max="5000" :controls="false" placeholder="请输入"
+                  style="width:100%;" />
               </hite-form-item>
             </hite-col>
           </hite-row>
@@ -55,7 +43,7 @@
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button  type="default" @click="closeSetting">关闭</hite-button>
-        <hite-button @click="confirmSetting">保存</hite-button>
+        <hite-button @click="saveSetting">保存</hite-button>
       </div>
     </hite-dialog>
   </div>
@@ -74,13 +62,17 @@ export default {
         selectMode: "none",
         columns: [ 
           { name: "ip", label: "IP地址", width: 120, type: "IP", }, 
-          { name: "sources", label: "来源", width: 120, },
+          { name: "enabled", label: "开启", type: "enum", options:[{value:true, label: "是"}], width: 100, },
+          { name: "sources", label: "来源", type: "enum", options:[{value:"RESOURCE", label: "是"}], width: 200, },
           { "name": "updatedTime", "label": "更新时间", "type": "Date" }
         ],
         sort: { column: "updatedTime", order: "desc" },
       },
       page: [],
-      settings: {},
+      setting: {
+        visible: false,
+        settings: null
+      },
       rules: {}
     };
   },
@@ -96,6 +88,33 @@ export default {
         }
       });
     },
+    openSetting(){
+      ipRuleService.getConfig().then(res => {
+        if (res.status == 200) {
+          this.setting.settings = res.data;
+          this.setting.visible = true;
+        } else {
+          this.$error("读取失败", res);
+        }
+      }).catch(err => {
+        this.$error("读取失败", err);
+      })
+    },
+    saveSetting(){
+      ipRuleService.setConfig(this.setting.settings).then(res => {
+        if (res.status == 200) {
+          this.closeSetting();
+        } else {
+          this.$error("保存失败", res);
+        }
+      }).catch(err => {
+          this.$error("保存失败", res);
+      })
+    },
+    closeSetting(){
+      this.setting.visible = false;
+      this.setting.settings = null;
+    }
   },
 };
 </script>
