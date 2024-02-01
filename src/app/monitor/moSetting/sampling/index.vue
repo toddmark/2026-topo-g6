@@ -40,12 +40,6 @@
                 >
                   {{ getTramEnableText(data.row) }}
                 </span>
-                <span
-                  v-if="data.column.name === 'ipRange'"
-                  class="column-ipRange"
-                >
-                  {{ data.row.ipRange.join(", ") || "-" }}
-                </span>
               </template>
             </hite-static-table>
           </template>
