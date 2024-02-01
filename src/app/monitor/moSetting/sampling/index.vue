@@ -59,8 +59,6 @@
               <hite-form-item label="管理状态" prop="status">
                 <hite-switch
                   v-model="add.data.status"
-                  :active-color="$$theme === 'light' ? '#1890FF' : '#147BF4'"
-                  inactive-color="#ff4949"
                   active-value="1"
                   inactive-value="0"
                   active-text="启用"
@@ -103,8 +101,6 @@
               <hite-form-item label="管理状态" prop="status">
                 <hite-switch
                   v-model="edit.data.status"
-                  :active-color="$$theme === 'light' ? '#1890FF' : '#147BF4'"
-                  inactive-color="#ff4949"
                   active-value="1"
                   inactive-value="0"
                   active-text="启用"
@@ -156,9 +152,7 @@
             <hite-col :span="12">
               <hite-form-item label="接收状态" prop="enable" key="enable">
                 <hite-switch
-                  v-model="trapReceiveForm.enable"
-                  active-color="#13ce66"
-                  inactive-color="#ff4949">
+                  v-model="trapReceiveForm.enable">
                 </hite-switch>
               </hite-form-item>
             </hite-col>
@@ -199,11 +193,7 @@
           <hite-row>
             <hite-col :span="12">
               <hite-form-item label="接收状态" prop="enable">
-                <hite-switch
-                  v-model="syslogReceiveForm.enable"
-                  active-color="#13ce66"
-                  inactive-color="#ff4949"
-                >
+                <hite-switch v-model="syslogReceiveForm.enable">
                 </hite-switch>
               </hite-form-item>
             </hite-col>

@@ -157,8 +157,7 @@
                                       </hite-col>
                                       <hite-col :span="12">
                                         <hite-form-item label="自动同步" :prop="'syncList.' + index + '.type'">
-                                          <hite-switch v-model="item.type" active-color="#13ce66" inactive-color="#ff4949"
-                                            active-value="1" inactive-value="2">
+                                          <hite-switch v-model="item.type" active-value="1" inactive-value="2">
                                           </hite-switch>
                                         </hite-form-item>
                                       </hite-col>

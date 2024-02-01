@@ -37,12 +37,7 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="显示空白栏位">
-                      <hite-switch
-                        v-model="form.showSpace"
-                        active-color="#13ce66"
-                        inactive-color="#ff4949"
-                        active-text="是"
-                        inactive-text="否">
+                      <hite-switch v-model="form.showSpace" active-text="是" inactive-text="否">
                       </hite-switch>
                     </hite-form-item>
                   </hite-col>

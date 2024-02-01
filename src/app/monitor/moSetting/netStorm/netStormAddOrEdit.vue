@@ -66,7 +66,7 @@
                   </el-col>
                   <el-col :span="12">
                     <hite-form-item label="规则状态">
-                      <el-switch
+                      <hite-switch
                         :disabled="ifDetailMode"
                         v-model="form.enable"
                       />
@@ -305,16 +305,6 @@
                           </el-table-column>
                           <el-table-column label="操作" width="110">
                             <template slot="header" slot-scope="scope">
-                              <!-- <hite-switch
-                                v-model="switchAll"
-                                :active-color="
-                                  $$theme === 'light' ? '#1890FF' : '#147BF4'
-                                "
-                                inactive-color="#ff4949"
-                                active-text="启用"
-                                inactive-text="停用"
-                                @change="changeSwitchAll"
-                              /> -->
                               <el-popover
                                 placement="bottom"
                                 trigger="hover"
@@ -351,10 +341,6 @@
                             <template slot-scope="scope">
                               <hite-switch
                                 v-model="scope.row.enable"
-                                :active-color="
-                                  $$theme === 'light' ? '#1890FF' : '#147BF4'
-                                "
-                                inactive-color="#ff4949"
                                 active-text="启用"
                                 inactive-text="停用"
                                 @change="
