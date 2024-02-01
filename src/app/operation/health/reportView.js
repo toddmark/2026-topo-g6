@@ -6,10 +6,12 @@ import html2canvas from 'html2canvas';
 import JsPdf from 'jspdf';
 import {debounce} from "lodash";
 import HiteCol from "@/components/hite/col/main.vue";
+import HealthRuleBase from "@/app/operation/health/ruleBase";
+import imgSetting from '@/app/components/imgSetting'
 
 export default {
   name: 'healthReportView',
-  components: {HiteCol},
+  components: {HiteCol,imgSetting},
   computed: {},
   data() {
     return {
@@ -44,6 +46,12 @@ export default {
       healthReportService.getReport(id).then(res => {
         if (res.status === 200) {
           this.report = {...this.report, ...res.data};
+          if (this.report.healthReportStyle && this.report.healthReportStyle.length) {
+            this.report.healthReportStyle.sort((a, b) => a.sort - b.sort);
+          } else {
+            this.report.healthReportStyle = JSON.parse(JSON.stringify(HealthRuleBase.reportStyles));
+            // this.report.healthReportStyle.forEach(item => item.enable = false);
+          }
           this.report.score = Math.ceil(this.report.score);
           this.updateChart();
         } else {

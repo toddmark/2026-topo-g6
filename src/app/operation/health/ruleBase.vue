@@ -24,12 +24,6 @@
                   </hite-col>
                 </hite-row>
                 <hite-row>
-                  <hite-form-item label="健康标题" prop="title">
-                    <hite-input v-model="form.title" placeholder="请输入" maxlength="50"
-                                :readonly="isReadonly('title')"/>
-                  </hite-form-item>
-                </hite-row>
-                <hite-row>
                   <hite-form-item label="描述" prop="description">
                     <hite-input v-model="form.description" type="textarea" :rows="3" placeholder="请输入"
                                 maxlength="255" :readonly="isReadonly('description')"/>
