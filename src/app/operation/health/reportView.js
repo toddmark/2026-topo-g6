@@ -23,6 +23,13 @@ export default {
         chartIndicator: [],
         chartValue: [],
         issueCount: 0
+      },
+      watermarkOptions : {
+        content: 'watermark',
+        gap: [20, 20],
+        offset: [10, 10],
+        zIndex: 5,
+        rotate: -20,
       }
     }
   },
@@ -50,7 +57,7 @@ export default {
             this.report.healthReportStyle.sort((a, b) => a.sort - b.sort);
           } else {
             this.report.healthReportStyle = JSON.parse(JSON.stringify(HealthRuleBase.reportStyles));
-            // this.report.healthReportStyle.forEach(item => item.enable = false);
+            this.report.healthReportStyle.forEach(item => item.enable = false);
           }
           this.report.score = Math.ceil(this.report.score);
           this.updateChart();

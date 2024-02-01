@@ -131,13 +131,13 @@
                     <hite-form-item label="二维码">
                       <div style="display: flex">
                         <hite-checkbox style="margin-right: 5px" v-model="form.healthReportStyle[5].enable" :disabled="isReadonly('二维码')"/>
-                        <div class="avater">
+                        <div class="avatar">
                           <img-setting ref="imgSetting" v-model="form.healthReportStyle[5].value" category="health.qrcode" auto-commit :imgSize="24" :disabled="!form.healthReportStyle[5].enable || isReadonly('二维码')">
                             <template #blank>
                               <i class="iconfont iconfont-add">&#xe623;</i>
                             </template>
                           </img-setting>
-                          <div class="avater-word" v-if="form.healthReportStyle[5].enable && !isReadonly('二维码')">
+                          <div class="avatar-word" v-if="form.healthReportStyle[5].enable && !isReadonly('二维码')">
                             <span>建议大小：100x100</span>
                           </div>
                         </div>
@@ -195,7 +195,7 @@
   }
 
   .qrcode {
-    .avater {
+    .avatar {
       display: flex;
     }
 
@@ -204,7 +204,7 @@
       font-size: 16px;
     }
 
-    .avater-word {
+    .avatar-word {
       font-size: 14px;
       margin-left: 8px;
       display: flex;
