@@ -6,9 +6,9 @@
         <hite-button @click="exportPdf">导出PDF</hite-button>
       </div>
       <div class="main-content" style="display: flex;flex-direction: column;align-content: center;flex-wrap: wrap">
-        <div class="outer-line" style="display: flex;flex-direction: column;">
+        <div class="outer-line" ref="healthViewReportContent" style="display: flex;flex-direction: column;">
         <watermark ref="watermark" :input-text="report.healthReportStyle[2].value" v-if="report.healthReportStyle && report.healthReportStyle.length && report.healthReportStyle[2].enable && report.healthReportStyle[2].value" />
-        <div class="health-view-report-content" ref="healthViewReportContent" style="display: flex;flex-direction: column;position: relative;margin-left: 0;padding: 5px 50px 5px 50px;min-width: 1300px;max-width: 1300px;height: fit-content;border-radius: 5px;background: #FFFFFF;color: #2C3140;">
+        <div class="health-view-report-content" style="display: flex;flex-direction: column;position: relative;margin-left: 0;padding: 5px 50px 5px 50px;min-width: 1300px;max-width: 1300px;height: fit-content;border-radius: 5px;background: #FFFFFF;color: #2C3140;">
           <div class="report-header" style="display: flex;flex-direction: row;">
             <div class="report-score-chart" ref="reportScoreChart" style="display: flex;width: 412px;height: 350px;">
             </div>
