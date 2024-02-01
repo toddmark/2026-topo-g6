@@ -57,9 +57,13 @@
       reload() {
         this.getData().then(res => {
           this.$nextTick(() => {
-            if(this.nodeId != null && this.nodeId != '') {
-              this.$refs.tree.setCurrentKey(this.nodeId)
+            let { nodeId } = this;
+
+            if(nodeId == null || nodeId == '') {
+              nodeId = this.treeData[0].id;
             }
+
+            this.$refs.tree.setCurrentKey(nodeId)
           })
         });
       },
