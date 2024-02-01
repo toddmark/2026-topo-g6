@@ -60,7 +60,7 @@ export default {
           { required: true, message: "不能为空", trigger: "blur" }
         ],
         email: [
-          { type: 'email', message: '不能为空', trigger: ['blur', 'change'] }
+          { type: 'email', message: '请输入正确的邮箱地址', trigger: ['blur', 'change'] },
         ]
       },
       userItems: null,
