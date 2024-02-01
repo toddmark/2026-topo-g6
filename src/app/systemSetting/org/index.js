@@ -312,13 +312,13 @@ export default {
               const ifHasSystemInfo = systemName.trim().length || systemLogo;
               
               if (!ifHasSystemInfo) {
-                return this.$message.error("请填写系统名称或系统LOGO");
+                return this.$message.error("请填写系统名称或配置系统LOGO");
               }
   
               const ifHasBrowserInfo = systemTitle.trim().length || systemFavicon;
   
               if (!ifHasBrowserInfo) {
-                return this.$message.error("请填写浏览器名称或浏览器LOGO");
+                return this.$message.error("请填写浏览器名称或配置浏览器LOGO");
               }
             }
 

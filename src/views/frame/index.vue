@@ -5,12 +5,6 @@
         <div class="header_logo">
           <div class="log-div">
             <img v-if="systemLogo" style="width: 38px; height: 39px; vertical-align: middle;" :src="'ops/api/v1/icon/download/' + systemLogo" />
-            <svg-icon
-              v-else
-              icon-class="hite-logo"
-              style="width: 38px; height: 39px; vertical-align: middle;"
-              class-name="hite-logo"
-            />
           </div>
           <div class="system-name">{{ systemName }}</div>
         </div>
