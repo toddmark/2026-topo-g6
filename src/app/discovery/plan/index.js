@@ -26,12 +26,12 @@ export default {
         operation: {
           actions: [
             {
-              name: "start", label: "启动", icon: "start", act: this.start, hide: true, validate: (row, index) => {
+              name: "start", label: "启动", icon: "&#xe630;", act: this.start, hide: true, validate: (row, index) => {
                 return row.status == "waiting";
               }
             },
             {
-              name: "stop", label: "停止", icon: "stop", act: this.stop, hide: true, validate: (row, index) => {
+              name: "stop", label: "停止", icon: "&#xe6a5;", act: this.stop, hide: true, validate: (row, index) => {
                 return row.status == "running";
               }
             },
