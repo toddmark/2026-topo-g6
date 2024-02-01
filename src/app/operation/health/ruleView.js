@@ -11,9 +11,10 @@ export default {
       rule: {
         categoryList: [],
         resourceIdList: [],
-        ipList: []
+        ipList: [],
+        healthReportStyle:[{},{},{},{},{},{}]
       },
-      readonlyList: ["label","title","description","resourceType","ipList","resourceIdList"]
+      readonlyList: ["label","description","resourceType","ipList","resourceIdList","健康标题","单位","水印","支持热线","出品方","二维码"]
     }
   },
   mounted() {
@@ -25,6 +26,10 @@ export default {
       healthRuleService.getRule(id).then(res => {
         if (res.status === 200) {
           this.rule = res.data;
+          if(!this.rule.healthReportStyle || !this.rule.healthReportStyle.length){
+            this.rule.healthReportStyle = JSON.parse(JSON.stringify(HealthRuleBase.reportStyles));
+            this.rule.healthReportStyle.forEach(item=>item.enable=false);
+          }
         } else {
           this.$errorTip(res.message)
         }
