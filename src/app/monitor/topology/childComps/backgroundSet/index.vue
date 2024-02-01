@@ -57,7 +57,7 @@
         <div class="tab-content">
           <el-form :inline="true">
             <el-form-item label="纯色背景">
-              <el-switch v-model="backgroundSet.usePureColor"> </el-switch>
+              <hite-switch v-model="backgroundSet.usePureColor"> </hite-switch>
             </el-form-item>
             <el-form-item label="选择颜色">
               <el-color-picker

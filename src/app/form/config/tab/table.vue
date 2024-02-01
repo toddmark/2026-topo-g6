@@ -43,12 +43,12 @@
                   <el-row>
                     <el-col :span="12">
                       <el-form-item label="可排序" :prop="'tableConfig.columns.'+index+'.sortable'">
-                        <el-switch v-model="column.sortable"></el-switch>
+                        <hite-switch v-model="column.sortable"></hite-switch>
                       </el-form-item>
                     </el-col>
                     <el-col :span="12">
                       <el-form-item label="可搜索" :prop="'tableConfig.columns.'+index+'.search'">
-                        <el-switch v-model="column.search"></el-switch>
+                        <hite-switch v-model="column.search"></hite-switch>
                       </el-form-item>
                     </el-col>
                   </el-row>

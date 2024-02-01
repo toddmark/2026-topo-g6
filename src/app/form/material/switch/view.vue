@@ -1,7 +1,7 @@
 <template>
   <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
     <hite-form-item :label="label" prop="currentValue">
-      <el-switch v-if="localParameters.type == 'switch'" v-model="shell.currentValue" :disabled="localReadonly" @change="onChange" :style="localStyle" > </el-switch>
+      <hite-switch v-if="localParameters.type == 'switch'" v-model="shell.currentValue" :disabled="localReadonly" @change="onChange" :style="localStyle" > </hite-switch>
       <el-checkbox v-else v-model="shell.currentValue" :disabled="localReadonly" @change="onChange" :style="localStyle" > </el-checkbox>
     </hite-form-item>
   </hite-form>
@@ -100,7 +100,7 @@ export default {
   computed: {
     rules() {
       let rules = JSON.parse(JSON.stringify(this.element.rules));
-        //<el-switch v-model="element.parameters.required"></el-switch>选了会生造一个required属性
+        //<hite-switch v-model="element.parameters.required"></hite-switch>选了会生造一个required属性
       if (rules.currentValue.length > 1) {
         if (rules.currentValue[1].pattern == "") {
           rules.currentValue.splice(1, 1);

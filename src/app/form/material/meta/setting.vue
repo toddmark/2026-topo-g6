@@ -14,7 +14,7 @@
       <el-input v-model="element.description" type="textarea" :autosize="{ minRows: 2, maxRows: 3 }"></el-input>
     </el-form-item>
     <el-form-item label="必填">
-      <el-switch v-model="element.parameters.required"></el-switch>
+      <hite-switch v-model="element.parameters.required"></hite-switch>
     </el-form-item>
     <el-form-item label="关联字段">
       <property-select v-model="element.property" :meta-class="metaClass" :meta-template="metaTemplate"
