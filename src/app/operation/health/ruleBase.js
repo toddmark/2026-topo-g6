@@ -1,18 +1,54 @@
 import resourcePicker from "@/app/components/resource/picker/index.vue";
+import imgSetting from '@/app/components/imgSetting'
 import healthDevSettingService from "@/api/operation/healthDevSettingService";
 import {debounce} from "lodash";
 
 export default {
   name: 'healthRuleBase',
-  components: {resourcePicker},
+  components: {resourcePicker,imgSetting},
   props: ["form", "readonlyList"],
+  reportStyles: [
+    {
+      label: "健康标题",
+      value: "海得工业智能网管软件网络健康检测报告",
+      enable: true,
+      sort: 0
+    },
+    {
+      label: "单位",
+      value: "",
+      enable: false,
+      sort: 1
+    },
+    {
+      label: "水印",
+      value: "上海海得控制系统股份有限公司",
+      enable: true,
+      sort: 2
+    },
+    {
+      label: "支持热线",
+      value: "400-996-7557转4",
+      enable: true,
+      sort: 3
+    },
+    {
+      label: "出品方",
+      value: "上海海得控制系统股份有限公司",
+      enable: true,
+      sort: 4
+    },
+    {
+      label: "二维码",
+      value: "",
+      enable: false,
+      sort: 5
+    }
+  ],
   data() {
     return {
       rules: {
         label: [
-          {required: true, message: '不能为空', trigger: 'blur'}
-        ],
-        title: [
           {required: true, message: '不能为空', trigger: 'blur'}
         ]
       },
