@@ -10,8 +10,6 @@
 </template>
 <script>
 import metricsService from '@/api/monitor/metricsService.js';
-import { splitString } from '@/utils';
-import { splice } from 'sockjs-client/lib/transport-list';
 
 export default {
   model: {
@@ -25,8 +23,8 @@ export default {
       require: true,
       default: 'Resource'
     },
-    type: {
-      default: ''
+    limit: {
+      type: Object,
     },
     readonly: {
       type: Boolean,
@@ -62,7 +60,7 @@ export default {
         if (val == null || val == "") {
           this.casValue.splice(0, this.casValue.length);
         } else {
-          this.casValue = val.splitString(".");
+          this.casValue = val.split(".");
         }
       },
     },
@@ -70,27 +68,46 @@ export default {
   methods: {
     getMetricsList() {
       const config = { filters: [], pageNum: 1, pageSize: 10000, sort: { column: "updatedTime", order: "desc" }, selectClass: this.meta }
-      if (this.type != null && this.type != "") {
-        config.filters = [this.__newFilter("type", "EQ", this.type)];
-      }
       return metricsService.queryMetricsList(config, true).then(res => {
         if (res.status == 200) {
           this.indicatorOptions = []
           const indicatorList = res.data.rows
           if (indicatorList && indicatorList.length > 0) {
-            this.indicatorOptions = indicatorList.filter(ic => ic.items && ic.items.length > 0 && ic.items.filter(im => im.isPerformance && im.dataType != 'string' && im.dataType != 'enum' && im.dataType != 'timetick').length > 0).map(i => ({
-              label: '[' + i.label + ']',
-              value: i.name,
-              params: i,
-              children: i.items && i.items.length > 0 ? i.items.filter(im => im.isPerformance && im.dataType != 'string' && im.dataType != 'enum' && im.dataType != 'timetick').map(item => ({
-                label: '[' + item.label + ']',
-                value: item.name,
-                params: item
-              })) : []
-            }))
+            console.log("sss");
+            for (let ind of indicatorList) {
+              if (this.limit != null) {
+                if (this.limit.type != null) {
+                  if (ind.type != this.limit.type) {
+                    continue;
+                  }
+                }
+              }
+              if (ind.items && ind.items.length > 0) {
+                let items = [];
+                for (let it of ind.items) {
+                  if (this.limit != null) {
+                    if (this.limit.isPerformance != null) {
+                      if (it.isPerformance != this.limit.isPerformance) {
+                        continue;
+                      }
+                    }
+                    if (this.limit.ignore != null && this.limit.ignore.length > 0) {
+                      if (this.limit.ignore.indexOf(it.dataType) >= 0) {
+                        continue;
+                      }
+                    }
+                  }
+                  let item = { label: '[' + it.label + ']', value: it.name, params: it }
+                  items.push(item);
+                }
+                if (items.length > 0) {
+                  let indicator = { label: '[' + ind.label + ']', value: ind.name, params: ind, children: items };
+                  this.indicatorOptions.push(indicator);
+                }
+              }
+            }
           }
         } else {
-          // this.$message.error(res.message);
           this.$errorTip(res.message)
         }
       })
@@ -103,14 +120,14 @@ export default {
       }
       this.$emit('input', res);
       let params = {};
-      if(val && val.length > 0) {
+      if (val && val.length > 0) {
         const indicator = this.indicatorOptions.find(i => i.value == val[0])
-        if(indicator) {
+        if (indicator) {
           params.indicator = indicator.params
-          if(indicator.children != null && indicator.children.length > 0 && val.length > 1) {
+          if (indicator.children != null && indicator.children.length > 0 && val.length > 1) {
             const indicatorItem = indicator.children.find(c => c.value == val[1])
-            if(indicatorItem) {
-              params.item = indicatorItem.params
+            if (indicatorItem) {
+              params.item = indicatorItem.params;
             }
           }
         }

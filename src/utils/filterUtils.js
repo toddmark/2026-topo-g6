@@ -54,22 +54,40 @@ function translateColumn(column) {
       } else {
         type = STRING;
       }
+      break;
     case 'NUMBER':
     case 'INTEGER':
     case 'LONG':
     case 'FLOAT':
     case 'DOUBLE':
       type = 'NUMBER';
+      break;
     case 'META':
       type = 'META';
+      break;
     case 'TIMESTAMP':
     case 'DATE':
     case 'TIME':
       type = "DATE";
+      break;
     case 'ENUM':
       type = "ENUM";
+      if(column.options != null) {
+        type = "ENUM";
+        info.options = column.options;
+      } else if(column.enum != null ){
+        type = "ENUM";
+        info.enum = column.enum;
+      } else if(column.dict != null ){
+        info.enum = column.dict;
+        type = "ENUM";
+      } else {
+        type = STRING;
+      }
+      break;
     default:
       type = "STRING";
+      break;
   }
 
   info.type = type;
