@@ -107,21 +107,21 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-row>
-                      <hite-form-item label="支持热线">
+                      <hite-form-item label="技术支持">
                         <div style="display: flex">
-                          <hite-checkbox style="margin-right: 5px" v-model="form.healthReportStyle[3].enable" :disabled="isReadonly('支持热线')"/>
+                          <hite-checkbox style="margin-right: 5px" v-model="form.healthReportStyle[3].enable" :disabled="isReadonly('技术支持')"/>
                           <hite-input style="flex-grow: 1" v-if="form.healthReportStyle[3].enable" v-model="form.healthReportStyle[3].value"
-                                      maxlength="50" :readonly="isReadonly('支持热线')"/>
+                                      maxlength="50" :readonly="isReadonly('技术支持')"/>
                           <hite-input style="flex-grow: 1" v-else :readonly="true" value="不显示"/>
                         </div>
                       </hite-form-item>
                     </hite-row>
                     <hite-row>
-                      <hite-form-item label="出品方">
+                      <hite-form-item label="报告出品">
                         <div style="display: flex">
-                          <hite-checkbox style="margin-right: 5px" v-model="form.healthReportStyle[4].enable" :disabled="isReadonly('出品方')"/>
+                          <hite-checkbox style="margin-right: 5px" v-model="form.healthReportStyle[4].enable" :disabled="isReadonly('报告出品')"/>
                           <hite-input style="flex-grow: 1" v-if="form.healthReportStyle[4].enable" v-model="form.healthReportStyle[4].value"
-                                      maxlength="50" :readonly="isReadonly('出品方')"/>
+                                      maxlength="50" :readonly="isReadonly('报告出品')"/>
                           <hite-input style="flex-grow: 1" v-else :readonly="true" value="不显示"/>
                         </div>
                       </hite-form-item>

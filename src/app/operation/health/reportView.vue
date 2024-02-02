@@ -68,10 +68,10 @@
               <img-setting ref="imgSetting" v-model="report.healthReportStyle[5].value" category="health.qrcode" auto-commit :imgSize="24" :disabled="true" />
             </div>
             <div class="hotline" style="display: flex;height: 22px;font-size: 14px;font-weight: 400;color: #262626;line-height: 22px;" v-if="report.healthReportStyle && report.healthReportStyle.length && report.healthReportStyle[3].enable && report.healthReportStyle[3].value">
-              支持热线: {{ report.healthReportStyle[3].value }}
+              技术支持: {{ report.healthReportStyle[3].value }}
             </div>
             <div class="distributor" style="display: flex;height: 22px;font-size: 14px;font-weight: 400;color: #262626;line-height: 22px;" v-if="report.healthReportStyle && report.healthReportStyle.length && report.healthReportStyle[4].enable && report.healthReportStyle[4].value">
-              出品方: {{ report.healthReportStyle[4].value }}
+              报告出品: {{ report.healthReportStyle[4].value }}
             </div>
           </div>
         </div>

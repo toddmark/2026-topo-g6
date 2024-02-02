@@ -27,20 +27,20 @@ export default {
       sort: 2
     },
     {
-      label: "支持热线",
+      label: "技术支持",
       value: "400-996-7557转4",
       enable: true,
       sort: 3
     },
     {
-      label: "出品方",
+      label: "报告出品",
       value: "上海海得控制系统股份有限公司",
       enable: true,
       sort: 4
     },
     {
       label: "二维码",
-      value: "a34105df6e9f42a7af381f3df94a64ad",
+      value: "health_hite_qrcode",
       enable: true,
       sort: 5
     }
