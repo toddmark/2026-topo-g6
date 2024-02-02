@@ -1,10 +1,12 @@
 import resourceMeta from '@/app/components/meta/resource/index.vue'
+import indicatorItem from '@/app/home/dashboard/widget/performance/components/indicatorItemCascader.vue'
 import params from './params.vue'
 
 export default {
   name: "HiteFilterPanel",
   components: {
     resourceMeta,
+    indicatorItem,
     params
   },
   model: {
@@ -19,7 +21,11 @@ export default {
       type: Array,
       required: true
     },
-    columnChild: {
+    columnType: {
+      type: String,
+      default: "String"
+    },
+    meta: {
       type: String,
       default: ""
     },

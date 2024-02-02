@@ -24,12 +24,17 @@
             </div>
             <!-- 列名 -->
             <div style="flex: 1; overflow: hidden; text-overflow: ellipsis;" :class="{ 'left-border': showHeader }">
-              <template v-if="!readonly">
-                <hite-select v-model="data.column" :options="columns" @change="v => columnChange(v, data)"
-                  v-if="columns.length > 0" first></hite-select>
-                <hite-input v-model="data.column" v-else></hite-input>
+              <template v-if="columnType == 'indicator'">
+                <indicator-item v-model="data.column" :meta="meta" @change="v => columnChange(v, data)" :disabled="readonly"></indicator-item>
               </template>
-              <hite-enum v-model="data.column" :options="columns" v-else> </hite-enum>
+              <template v-else>
+                <template v-if="!readonly">
+                  <hite-select v-model="data.column" :options="columns" @change="v => columnChange(v, data)"
+                    v-if="columns.length > 0" first :readonly="readonly"></hite-select>
+                  <hite-input v-model="data.column" v-else></hite-input>
+                </template>
+                <hite-enum v-model="data.column" :options="columns" v-else> </hite-enum>
+              </template>
             </div>
             <!-- 比较符 -->
             <div style="width:140px;" :class="{ 'left-border': showHeader }">
@@ -47,7 +52,8 @@
             </div>
             <!-- 参数 -->
             <div style="flex: 2; overflow: hidden; text-overflow: ellipsis;" :class="{ 'left-border': showHeader }">
-              <params :column="data.$$column" :comparison="data.comparison" v-model="data.params" :readonly="readonly" style="width:100%"></params>
+              <params :column="data.$$column" :comparison="data.comparison" v-model="data.params" :readonly="readonly"
+                style="width:100%"></params>
             </div>
             <!-- 关联条件 -->
             <div style="width:100px;" v-if="levelData[node.level][levelData[node.level].length - 1] !== data.index"
@@ -226,4 +232,5 @@
       color: var(--basic-font-color);
     }
   }
-}</style>
+}
+</style>
