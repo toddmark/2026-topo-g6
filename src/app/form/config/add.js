@@ -23,7 +23,11 @@ export default {
       },
       rules: {
         name: [
-          { required: true, message: '不能为空', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' },
+          {
+            pattern: /^[a-zA-Z0-9_]+$/,
+            message: "类型标识必须为英文、下划线或数字",
+          },
         ],
         "dataSource.name": [
           { required: true, message: '不能为空', trigger: 'blur' }
@@ -39,10 +43,10 @@ export default {
       this.$router.go(-1)
     },
     save() {
-      if(this.form.dataSource.name == null || this.form.dataSource.name == ""){
-        this.$error("类型不能为空");
-        return;
-      }
+      // if(this.form.dataSource.name == null || this.form.dataSource.name == ""){
+      //   this.$error("类型不能为空");
+      //   return;
+      // }
       this.$refs.form.validate((valid) => {
         if (valid) {
           if (this.form.label == ''){

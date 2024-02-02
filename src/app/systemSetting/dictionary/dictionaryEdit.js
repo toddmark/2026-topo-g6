@@ -45,7 +45,7 @@ export default {
         { name: "flag", type: "enum", label: "标记", width: 100, sortable: false, enum: "system_flag" }],
         operation: {
           width: 200,
-          actions: [,
+          actions: [
             {
               name: "delete", label: "删除", icon: "delete", act: this.delOption, validate: (row, index) => {
                 return row.flag == "1";
