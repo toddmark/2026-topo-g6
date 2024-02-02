@@ -308,7 +308,6 @@
                       <hite-filter-panel
                         v-if="showfilterPanel"
                         v-model="form.detectorExpression.offlineExpressions"
-                        :columns="[]"
                         :level-limit="2"
                         column-type="indicator"
                         :meta="form.detectorExpression.resourceClass"

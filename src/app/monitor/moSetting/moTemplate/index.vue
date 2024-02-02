@@ -123,7 +123,7 @@
                     </hite-col>
                   </hite-row>
                   <hite-form-item label="离线参数" prop="offlineExpressions">
-                    <hite-filter-panel v-model="form.offlineExpressions" :readonly="mode === 'review'" :columns="[]" :level-limit="2" column-type="indicator" :meta="form.resourceClass" :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']"></hite-filter-panel>
+                    <hite-filter-panel v-model="form.offlineExpressions" :readonly="mode === 'review'" :level-limit="2" column-type="indicator" :meta="form.resourceClass" :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']"></hite-filter-panel>
                   </hite-form-item>
                 </main>
               </hite-collapse-item>
