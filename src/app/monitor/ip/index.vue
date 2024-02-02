@@ -16,13 +16,13 @@
           <hite-row :span="24" :gutter="20" style="margin-right: 25px">
             <hite-col :span="12">
               <hite-form-item label="间隔(s)" prop="interval">
-                <el-input-number v-model="setting.settings.interval" :min="1" :max="5" :controls="false" placeholder="请输入"
+                <el-input-number v-model="setting.settings.interval" :min="1" :max="60" :controls="false" placeholder="请输入"
                   style="width:100%;" />
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
               <hite-form-item label="超时时间(ms)" prop="timeout">
-                <el-input-number v-model="setting.settings.timeout" :min="100" :max="10000" :controls="false" placeholder="请输入"
+                <el-input-number v-model="setting.settings.timeout" :min="300" :max="10000" :controls="false" placeholder="请输入"
                   style="width:100%;" />
               </hite-form-item>
             </hite-col>

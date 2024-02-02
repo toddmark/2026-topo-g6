@@ -19,6 +19,10 @@ export default {
       type: Array,
       required: true
     },
+    columnChild: {
+      type: String,
+      default: ""
+    },
     mode: {
       type: String,
       default: "list"
