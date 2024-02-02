@@ -282,6 +282,15 @@ export default {
           if (res.data) {
             this.$set(this.form, 'duration', this.__formatDuration(this.form.alarmTime, this.form.recoverTime))
             this.form.alarmType == 'perf' && this.form.indicatorId != null && this.form.indicatorId != '' && this.getMetrics()
+            if (this.form.alarmType == 'perf') {
+              if (this.form.detectorExpression?.isOffOnline) {
+                this.showfilterPanel = true;
+              } else {
+                if (this.form.indicatorId != null && this.form.indicatorId != '') {
+                  this.getMetrics();
+                }
+              }
+            }
           }
           if (this.form.alarmStatus == 'ALARM') {
             this.isBeeper = true
