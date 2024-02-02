@@ -6,9 +6,9 @@
         <hite-button @click="exportPdf">导出PDF</hite-button>
       </div>
       <div class="main-content" style="display: flex;flex-direction: column;align-content: center;flex-wrap: wrap">
-        <div class="outer-line" style="display: flex;flex-direction: column;">
-        <div class="health-view-report-content" ref="healthViewReportContent" style="display: flex;flex-direction: column;position: relative;margin-left: 0;padding: 5px 50px 5px 50px;min-width: 1300px;max-width: 1300px;height: fit-content;border-radius: 5px;background: #FFFFFF;color: #2C3140;">
-          <div class="watermark" style="display: flex;flex-direction: column;">
+        <div class="outer-line" ref="healthViewReportContent" style="display: flex;flex-direction: column;">
+        <watermark ref="watermark" :input-text="report.healthReportStyle[2].value" v-if="report.healthReportStyle && report.healthReportStyle.length && report.healthReportStyle[2].enable && report.healthReportStyle[2].value" />
+        <div class="health-view-report-content" style="display: flex;flex-direction: column;position: relative;margin-left: 0;padding: 5px 50px 5px 50px;min-width: 1300px;max-width: 1300px;height: fit-content;border-radius: 5px;background: #FFFFFF;color: #2C3140;">
           <div class="report-header" style="display: flex;flex-direction: row;">
             <div class="report-score-chart" ref="reportScoreChart" style="display: flex;width: 412px;height: 350px;">
             </div>
@@ -63,16 +63,15 @@
             <img src="/static/images/health_100.svg"  style="width: 800px; height: 320px; display: flex;" />
             <div class="score_100_font" style="display: flex;height: 24px;font-size: 16px;color: #262626;line-height: 24px;">当前网络环境健康</div>
           </div>
-          </div>
           <div class="report-end" style="min-height: 200px;display: flex;flex-direction: column;align-items: center;">
             <div class="avatar" style="display: flex;margin-top: 19px;margin-bottom: 5px" v-if="report.healthReportStyle && report.healthReportStyle.length && report.healthReportStyle[5].enable && report.healthReportStyle[5].value">
-              <img-setting ref="imgSetting" v-model="report.healthReportStyle[5].value" category="health.qrcode" auto-commit :imgSize="24" disabled="true" />
+              <img-setting ref="imgSetting" v-model="report.healthReportStyle[5].value" category="health.qrcode" auto-commit :imgSize="24" :disabled="true" />
             </div>
             <div class="hotline" style="display: flex;height: 22px;font-size: 14px;font-weight: 400;color: #262626;line-height: 22px;" v-if="report.healthReportStyle && report.healthReportStyle.length && report.healthReportStyle[3].enable && report.healthReportStyle[3].value">
-              支持热线: {{ report.healthReportStyle[3].value }}
+              技术支持: {{ report.healthReportStyle[3].value }}
             </div>
             <div class="distributor" style="display: flex;height: 22px;font-size: 14px;font-weight: 400;color: #262626;line-height: 22px;" v-if="report.healthReportStyle && report.healthReportStyle.length && report.healthReportStyle[4].enable && report.healthReportStyle[4].value">
-              出品方: {{ report.healthReportStyle[4].value }}
+              报告出品: {{ report.healthReportStyle[4].value }}
             </div>
           </div>
         </div>

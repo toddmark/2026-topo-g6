@@ -8,10 +8,11 @@ import {debounce} from "lodash";
 import HiteCol from "@/components/hite/col/main.vue";
 import HealthRuleBase from "@/app/operation/health/ruleBase";
 import imgSetting from '@/app/components/imgSetting'
+import watermark from '@/app/components/watermark'
 
 export default {
   name: 'healthReportView',
-  components: {HiteCol,imgSetting},
+  components: {HiteCol, imgSetting, watermark},
   computed: {},
   data() {
     return {
@@ -23,13 +24,6 @@ export default {
         chartIndicator: [],
         chartValue: [],
         issueCount: 0
-      },
-      watermarkOptions : {
-        content: 'watermark',
-        gap: [20, 20],
-        offset: [10, 10],
-        zIndex: 5,
-        rotate: -20,
       }
     }
   },

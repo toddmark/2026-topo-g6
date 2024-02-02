@@ -18,9 +18,9 @@ export default {
           topics: "report_template_change"
         },
         columns:[
-          { name: "name", label: "模板名称", width:120}, 
-          { name: "version", label: "模板版本", width:80}, 
-          { name: "description", label: "描述", width:150, sortable:false}, 
+          { name: "name", label: "模板名称", width:120},
+          { name: "version", label: "模板版本", width:80},
+          { name: "description", label: "描述", width:150, sortable:false},
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
           { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true},
         ],
@@ -62,6 +62,7 @@ export default {
         ],
       },
       previewCode: '',
+      importLoading:false
     }
 
   },
@@ -106,7 +107,7 @@ export default {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
-      }).then(() => {    
+      }).then(() => {
         this.multipleSelection = selection.map(item => item.id);
         reportTemplateService.delReportTemplate(this.multipleSelection).then(res => {
           if(res.status === 200) {
@@ -128,7 +129,7 @@ export default {
         this.$message({
           type: 'info',
           message: '已取消操作'
-        })        
+        })
       })
     },
     delReportTemplate(row) {
@@ -164,7 +165,7 @@ export default {
         this.$message({
           type: 'info',
           message: '已取消操作'
-        })        
+        })
       })
     },
     openImport() {
@@ -202,9 +203,10 @@ export default {
     confirmImport() {
       this.$refs.importForm.validate(async (valid) => {
         if (valid) {
+          this.importLoading = true;
           const formData = new FormData()
           formData.append('file', this.$refs.fileInput.files[0])
-          
+
           reportTemplateService.uploadReportTemplateFile(formData).then(res => {
             if(res.status === 200) {
               this.$message({
@@ -213,9 +215,11 @@ export default {
               });
               this.$refs.table.reloadData();
               this.dialogImportVisible = false
+              this.importLoading = false;
             } else {
               // this.$message.error(res.message);
               this.$errorTip(res.message)
+              this.importLoading = false;
             }
           })
         } else {
