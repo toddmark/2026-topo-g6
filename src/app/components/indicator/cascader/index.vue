@@ -1,24 +1,17 @@
 <template>
   <div class="indicator-select">
-    <el-cascader
-      v-model="casValue"
-      :options="indicatorOptions"
-      :disabled="disabled"
-      clearable
-      :readonly="readonly"
-      separator=""
-      :props="cascaderProps"
-      :show-all-levels="true"
-      @change="valuesChange"
-    >
+    <el-cascader v-model="casValue" :options="indicatorOptions" :disabled="disabled" clearable :readonly="readonly"
+      separator="" :props="cascaderProps" :show-all-levels="true" @change="valuesChange">
       <template slot-scope="{ data }">
-        <span>{{ data.label != null && data.label != ''? data.label.slice(1, data.label.length - 1): '' }}</span>
+        <span>{{ data.label != null && data.label != '' ? data.label.slice(1, data.label.length - 1) : '' }}</span>
       </template>
     </el-cascader>
   </div>
 </template>
 <script>
 import metricsService from '@/api/monitor/metricsService.js';
+import { splitString } from '@/utils';
+import { splice } from 'sockjs-client/lib/transport-list';
 
 export default {
   model: {
@@ -32,6 +25,9 @@ export default {
       require: true,
       default: 'Resource'
     },
+    type: {
+      default: ''
+    },
     readonly: {
       type: Boolean,
       default: false
@@ -40,18 +36,11 @@ export default {
       type: Boolean,
       default: false
     },
-    indicatorKey: {
-      type: String,
-      default: "name",
-    },
-    indicatorItemKey: {
-      type: String,
-      default: "name",
-    },
   },
   data() {
+    let val = (this.value == null || this.value == "") ? [] : this.value.split(".");
     return {
-      casValue: [],
+      casValue: val,
       indicatorOptions: [],
       cascaderProps: {
         checkStrictly: false,
@@ -70,28 +59,34 @@ export default {
     },
     value: {
       handler(val) {
-        this.casValue = val;
+        if (val == null || val == "") {
+          this.casValue.splice(0, this.casValue.length);
+        } else {
+          this.casValue = val.splitString(".");
+        }
       },
-      immediate: true,
     },
   },
   methods: {
     getMetricsList() {
       const config = { filters: [], pageNum: 1, pageSize: 10000, sort: { column: "updatedTime", order: "desc" }, selectClass: this.meta }
+      if (this.type != null && this.type != "") {
+        config.filters = [this.__newFilter("type", "EQ", this.type)];
+      }
       return metricsService.queryMetricsList(config, true).then(res => {
-        if(res.status == 200) {
+        if (res.status == 200) {
           this.indicatorOptions = []
           const indicatorList = res.data.rows
-          if(indicatorList && indicatorList.length > 0) {
+          if (indicatorList && indicatorList.length > 0) {
             this.indicatorOptions = indicatorList.filter(ic => ic.items && ic.items.length > 0 && ic.items.filter(im => im.isPerformance && im.dataType != 'string' && im.dataType != 'enum' && im.dataType != 'timetick').length > 0).map(i => ({
               label: '[' + i.label + ']',
-              value: i[this.indicatorKey],
+              value: i.name,
               params: i,
-              children: i.items && i.items.length > 0? i.items.filter(im => im.isPerformance && im.dataType != 'string' && im.dataType != 'enum' && im.dataType != 'timetick').map(item => ({
+              children: i.items && i.items.length > 0 ? i.items.filter(im => im.isPerformance && im.dataType != 'string' && im.dataType != 'enum' && im.dataType != 'timetick').map(item => ({
                 label: '[' + item.label + ']',
-                value: item[this.indicatorItemKey],
+                value: item.name,
                 params: item
-              })): []
+              })) : []
             }))
           }
         } else {
@@ -101,21 +96,26 @@ export default {
       })
     },
     valuesChange(val) {
-      this.$emit('input', val)
-      let res = JSON.parse(JSON.stringify(val))
+      let res = "";
+      if (val == null || val.length == 0) {
+      } else {
+        res = val[0] + "." + val[1];
+      }
+      this.$emit('input', res);
+      let params = {};
       if(val && val.length > 0) {
         const indicator = this.indicatorOptions.find(i => i.value == val[0])
         if(indicator) {
-          res[0] = indicator.params
+          params.indicator = indicator.params
           if(indicator.children != null && indicator.children.length > 0 && val.length > 1) {
             const indicatorItem = indicator.children.find(c => c.value == val[1])
             if(indicatorItem) {
-              res[1] = indicatorItem.params
+              params.item = indicatorItem.params
             }
           }
         }
       }
-      this.$emit('change', res)
+      this.$emit('change', res, params)
     }
   }
 }

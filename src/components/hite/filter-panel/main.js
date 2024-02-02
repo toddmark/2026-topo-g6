@@ -1,5 +1,5 @@
 import resourceMeta from '@/app/components/meta/resource/index.vue'
-import indicatorItem from '@/app/home/dashboard/widget/performance/components/indicatorItemCascader.vue'
+import indicatorItem from '@/app/components/indicator/cascader/index.vue'
 import params from './params.vue'
 
 export default {
@@ -23,7 +23,7 @@ export default {
     },
     columnType: {
       type: String,
-      default: "String"
+      default: "select"
     },
     meta: {
       type: String,

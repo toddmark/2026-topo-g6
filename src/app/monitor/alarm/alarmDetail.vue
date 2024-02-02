@@ -345,7 +345,7 @@
                   <hite-form-item label="参数设置">
                     <hite-filter-panel
                       :value="form.detectorExpression.expressions"
-                      :columns="[]"
+                      :column-type="'input'"
                       v-if="showfilterPanel"
                       :headerTitles="[
                         '参数',

@@ -27,11 +27,13 @@
               <template v-if="columnType == 'indicator'">
                 <indicator-item v-model="data.column" :meta="meta" @change="v => columnChange(v, data)" :disabled="readonly"></indicator-item>
               </template>
+              <template v-else-if="columnType == 'input'">
+                <hite-input v-if="!readonly" v-model="data.column"></hite-input>
+                <span v-else>{{data.column}}</span>
+              </template>
               <template v-else>
                 <template v-if="!readonly">
-                  <hite-select v-model="data.column" :options="columns" @change="v => columnChange(v, data)"
-                    v-if="columns.length > 0" first :readonly="readonly"></hite-select>
-                  <hite-input v-model="data.column" v-else></hite-input>
+                  <hite-select v-model="data.column" :options="columns" @change="v => columnChange(v, data)" first :readonly="readonly"></hite-select>
                 </template>
                 <hite-enum v-model="data.column" :options="columns" v-else> </hite-enum>
               </template>
