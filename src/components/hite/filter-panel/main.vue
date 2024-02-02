@@ -68,7 +68,7 @@
             <!-- 添加/删除按钮 -->
             <div class="row-btn" style="width:80px;" v-if="!readonly" :class="{ 'left-border': showHeader }">
               <i class="row-icon el-icon-plus" @click="addFilter(data, node.level)"
-                v-if="mode == 'tree' && node.level < levelLimit"></i>
+                v-if="levelLimit > 1 && node.level < levelLimit"></i>
               <i class="row-icon el-icon-delete" @click="deleteFilter(node, data)"></i>
             </div>
           </div>

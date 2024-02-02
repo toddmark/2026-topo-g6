@@ -29,10 +29,6 @@ export default {
       type: String,
       default: ""
     },
-    mode: {
-      type: String,
-      default: "list"
-    },
     headerTitles: {
       type: Array,
       default() {

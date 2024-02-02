@@ -148,7 +148,7 @@
               <main class="content">
                 <hite-form-item label="资源条件" prop="conditions" key="conditions"
                   v-if="form.resourceClass != null && form.resourceClass != ''">
-                  <hite-filter-panel v-model="form.conditions" :mode="'tree'" :columns="properties"
+                  <hite-filter-panel v-model="form.conditions" :level-limit="3" :columns="properties"
                     :headerTitles="['参数', '属性名称', '比较符', '阈值', '关联条件']"></hite-filter-panel>
                 </hite-form-item>
               </main>
