@@ -59,7 +59,7 @@
               </div> -->
             </div>
             <div class="ip-address-status-list">
-              <hite-tooltip v-for="item in ipList" popper-class="common-tooltip ip-address-tooltip" :key="item.index"
+              <hite-tooltip v-for="(item, index) in ipList" popper-class="common-tooltip ip-address-tooltip" :key="index"
                 :disabled="![ONLINE_STATUS, OFFLINE_STATUS].includes(item.ipStatus)" placement="bottom-start"
                 visibleArrow>
                 <div slot="content">
@@ -94,13 +94,14 @@
                       <div class="tooltip-form-label">在线状态：</div>
                       <div class="tooltip-form-value"
                         :class="{ 'tooltip-form-value-green': item.ipStatus === ONLINE_STATUS, 'tooltip-form-value-red': item.ipStatus === OFFLINE_STATUS }">
-                        {{ item.ipStatus === ONLINE_STATUS ? "是" : item.ipStatus === OFFLINE_STATUS ? "否" : "" }}</div>
+                        <hite-enum :value="item.ipStatus" enum="ip_monitor_status"></hite-enum>
+                      </div>
                     </div>
                   </div>
                 </div>
                 <div class="ip-address-status-item"
                   :class="{ 'ip-address-status-item-online': item.ipStatus === ONLINE_STATUS, 'ip-address-status-item-offline': item.ipStatus === OFFLINE_STATUS }">
-                  {{ item.id }}
+                  {{ index }}
                 </div>
               </hite-tooltip>
             </div>
@@ -182,6 +183,11 @@
       }
     }
   }
+}
+
+.tree-wrapper {
+  flex: 1;
+  overflow: auto;
 }
 
 .right-flexible-wrapper {

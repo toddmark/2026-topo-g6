@@ -63,8 +63,6 @@ export default {
   },
   created() {
     this.init();
-
-    window.refresh = this.refresh;
   },
   methods: {
     // 初始化
