@@ -1,5 +1,6 @@
 import alarmRuleService from '@/api/monitor/alarmRuleService.js';
 import ResourceTree from '@/app/components/resource/tree';
+import {debounce} from "lodash";
 
 export default {
   name: 'alarmRule',
@@ -11,7 +12,9 @@ export default {
   created() {
   },
   activated() {
-    this.config.resourceClass = this.$route.query.resourceClass
+    if(this.$route.query.resourceClass){
+      this.config.resourceClass = this.$route.query.resourceClass
+    }
     if(this.firstCreated) {
       this.firstCreated = false
     } else {
@@ -19,6 +22,14 @@ export default {
         this.getFirstLeaf()
       }
     }
+  },
+  watch : {
+    "config.resourceClass": {
+      handler: debounce(function (val) {
+        this.$router.push(`${this.$route.path}?resourceClass=${this.config.resourceClass}`)
+      }, 300),
+      immediate: true,
+    },
   },
   data(){
     return {
@@ -53,8 +64,8 @@ export default {
         columns:[
           { name: "label", label: "告警规则", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
           { name: "level", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:100 , widthFixed: true},
-          { name: "indicator", label: "指标名称", width:120, type:"template", search: false }, 
-          { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
+          { name: "indicator", label: "指标名称", width:120, type:"template", search: false },
+          { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80},
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
           { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true}],
         operation:{
@@ -156,7 +167,7 @@ export default {
           this.$message({
             type: 'info',
             message: '已取消操作'
-          })        
+          })
         })
       })
     },
@@ -192,7 +203,7 @@ export default {
           this.$message({
             type: 'info',
             message: '已取消操作'
-          })        
+          })
         })
       })
     },
