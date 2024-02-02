@@ -389,6 +389,12 @@
   .search-wrapper {
     display: flex;
     align-items: center;
+
+    .search-input {
+      flex-grow: 1;
+      width: 0;
+    }
+
   }
 
   .left-flexible-wrapper {

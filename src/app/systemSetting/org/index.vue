@@ -79,7 +79,7 @@
                       </hite-form-item>
                     </el-col>
                   </el-row>
-                </main> 
+                </main>
               </hite-collapse-item>
               <hite-collapse-item v-if="form.parentId == null" title="平台信息" name="2">
                 <main class="content">
@@ -137,7 +137,7 @@
                       </hite-form-item>
                     </el-col>
                   </el-row>
-                </main> 
+                </main>
               </hite-collapse-item>
             </hite-collapse>
           </hite-form>
@@ -151,7 +151,7 @@
             <template v-slot:row="data">
               <hite-org-nav
                 v-if="data.column.name =='departmentId'"
-                :orgId="data.row.departmentId"  
+                :orgId="data.row.departmentId"
                 >
               </hite-org-nav>
             </template>
@@ -175,6 +175,12 @@
     .search-wrapper {
       display: flex;
       align-items: center;
+
+      .search-input {
+        flex-grow: 1;
+        width: 0;
+      }
+
       .btn-wrapper {
         width: 32px;
         height: 32px;
@@ -199,7 +205,7 @@
         background-color: transparent;
       }
     }
-    
+
     .text {
       font-size: 14px;
     }
@@ -233,8 +239,8 @@
     display: flex;
     flex-direction: column;
   }
-  
-  
+
+
 </style>
 <style lang="scss" scoped>
   .avater {

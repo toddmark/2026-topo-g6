@@ -60,8 +60,8 @@
                 </div>
               </template>
               <template v-if="data.column.name =='connectedTo.resourceId'">
-                <a 
-                  @click="$toPage({name: 'resourceShow', params:{meta: data.row.connectedTo.resourceClass, template: 'resource', id: data.row.connectedTo.resourceId}})" 
+                <a
+                  @click="$toPage({name: 'resourceShow', params:{meta: data.row.connectedTo.resourceClass, template: 'resource', id: data.row.connectedTo.resourceId}})"
                   style="color:#18AFFF"
                   v-if="data.row.connectedTo != null"
                   >
@@ -146,6 +146,12 @@
     .search-wrapper {
       display: flex;
       align-items: center;
+
+      .search-input {
+        flex-grow: 1;
+        width: 0;
+      }
+
       .btn-wrapper {
         width: 32px;
         height: 32px;

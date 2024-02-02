@@ -179,6 +179,11 @@
     display: flex;
     align-items: center;
 
+    .search-input {
+      flex-grow: 1;
+      width: 0;
+    }
+
     .btn-wrapper {
       width: 32px;
       height: 32px;
