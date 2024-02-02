@@ -78,22 +78,6 @@
               </hite-collapse-item>
               <hite-collapse-item title="指标信息" name="2">
                 <main class="content">
-                  <hite-form-item label="通断配置" prop="onlineConfig">
-                    <div class="simple-filter-panel">
-                      <div style="flex: 1; overflow: hidden; text-overflow: ellipsis;">
-                        <indicator-item v-model="onlineValues" :meta="form.resourceClass" indicatorKey="name"
-                          :disabled="mode == 'review'" :readonly="mode == 'review'"
-                          @change="onlineValuesChange"></indicator-item>
-                      </div>
-                      <div style="width:120px; margin-left: 8px;">
-                        <hite-select v-model="onlineComparison" :enum="'system_comparison'"
-                          :disabled="mode == 'review'"></hite-select>
-                      </div>
-                      <div style="flex: 1; overflow: hidden; text-overflow: ellipsis; margin-left: 8px;">
-                        <hite-input v-model="onlineParams" :readonly="mode == 'review'"></hite-input>
-                      </div>
-                    </div>
-                  </hite-form-item>
                   <hite-form-item label="指标" prop="indicators">
                     <hite-static-table ref="indicatorTable" v-if="showIndicatorTable"
                       :config="mode == 'review' ? indicatorTableConfig : indicatorTableConfigOp" v-model="indicatorPage"
