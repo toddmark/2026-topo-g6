@@ -80,12 +80,12 @@ const querySwitchPage = (data) => {
   });
 };
 
-// 获取全部配置交换机列表
+// 获取全部配置交换机列表/
 const querySwitchPageAll = (data) => {
   return cmdbRequest({
-    url: "api/v1/ip/manager/config/switch/page",
+    url: "api/v1/ip/manager/config/switch/list",
     method: "post",
-    data: { pageNum: 1, pageSize: 10000 },
+    data,
   });
 };
 

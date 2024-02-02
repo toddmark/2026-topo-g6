@@ -270,7 +270,7 @@ export default {
         .querySwitchPageAll()
         .then((res) => {
           if (res.status == 200) {
-            const rows = res.data.rows.map((row) => {
+            const rows = res.data.map((row) => {
               row._id = row.id;
               row.id = row.resourceId;
               return row;
@@ -280,11 +280,7 @@ export default {
             this.$refs.toBeSelectedTable.reloadData();
           } else {
             this.$errorTip(res.message);
-            this.cancelConfigDialog();
           }
-        })
-        .catch(() => {
-          this.cancelConfigDialog();
         })
         .finally(() => {
           this.configDialog.loading = false;
@@ -310,7 +306,6 @@ export default {
               type: "success",
             });
             this.cancelConfigDialog();
-            this.$refs.table.reloadData();
           } else {
             this.$errorTip(res.message);
           }
@@ -363,12 +358,13 @@ export default {
             message: "移出成功",
             type: "success",
           });
-
-          this.$refs.table.reloadData();
         } else {
           this.$errorTip("移出失败:" + res.message);
         }
       });
+    },
+    refresh() {
+      this.$refs.table.reloadData();
     },
   },
 };

@@ -207,8 +207,6 @@ export default {
             message: "移出名单成功",
             type: "success",
           });
-
-          this.$refs.table.reloadData();
         } else {
           this.$errorTip("移出名单失败:" + res.message);
         }
@@ -247,20 +245,6 @@ export default {
     },
     openScanParametersDialog() {
       this.scanParametersDialog.visible = true;
-      this.scanParametersDialog.loading = true;
-
-      const queryConfigScanProm = this.queryConfigScan();
-      const prommiseList = [];
-      prommiseList.push(queryConfigScanProm);
-
-      Promise.all(prommiseList)
-        .catch((err) => {
-          console.error(err);
-          this.closeScanParametersDialog();
-        })
-        .finally(() => {
-          this.scanParametersDialog.loading = false;
-        });
     },
     closeScanParametersDialog() {
       this.scanParametersDialog = getDefaultScanParametersDialog();
@@ -283,8 +267,6 @@ export default {
               message: "保存成功",
               type: "success",
             });
-            this.queryConfigScan();
-            this.$refs.table.reloadData();
             this.closeScanParametersDialog();
           } else {
             this.$errorTip(updateConfigScanResponse.message);
@@ -295,6 +277,12 @@ export default {
           this.scanParametersDialog.cfmBtnLoading = false;
         }
       });
+    },
+    refreshAlertConfig() {
+      this.queryConfigScan();
+    },
+    refreshTable() {
+      this.$refs.table.reloadData();
     },
   },
 };
