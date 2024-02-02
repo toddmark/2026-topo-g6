@@ -252,21 +252,30 @@
             >
               <main class="content">
                 <hite-row v-if="form.alarmType == 'perf'">
-                  <hite-col :span="12">
-                    <hite-form-item label="告警规则" prop="detectorLabel">
-                      <!-- <hite-link :border="true" @click="toAlarmRuleDetail">{{ form.detectorLabel }}</hite-link> -->
-                      <hite-link :border="true" @click="popAlarmRuleDetail">{{
-                        form.detectorLabel
-                      }}</hite-link>
-                    </hite-form-item>
-                  </hite-col>
-                  <hite-col :span="12">
-                    <hite-form-item label="指标名称" prop="indicatorLabel">
-                      <hite-link :border="true" @click="toMetricsDetail">{{
-                        form.indicatorLabel
-                      }}</hite-link>
-                    </hite-form-item>
-                  </hite-col>
+                  <template v-if="form.detectorExpression.isOffOnline">
+                    <hite-col :span="12">
+                      <hite-form-item label="告警规则" prop="detectorLabel">
+                        <hite-input value="离线规则" readonly></hite-input>
+                      </hite-form-item>
+                    </hite-col>
+                  </template>
+                  <template v-else>
+                    <hite-col :span="12">
+                      <hite-form-item label="告警规则" prop="detectorLabel">
+                        <!-- <hite-link :border="true" @click="toAlarmRuleDetail">{{ form.detectorLabel }}</hite-link> -->
+                        <hite-link :border="true" @click="popAlarmRuleDetail">{{
+                          form.detectorLabel
+                        }}</hite-link>
+                      </hite-form-item>
+                    </hite-col>
+                    <hite-col :span="12">
+                      <hite-form-item label="指标名称" prop="indicatorLabel">
+                        <hite-link :border="true" @click="toMetricsDetail">{{
+                          form.indicatorLabel
+                        }}</hite-link>
+                      </hite-form-item>
+                    </hite-col>
+                  </template>
                 </hite-row>
                 <hite-row
                   v-if="
@@ -294,21 +303,43 @@
                   </hite-col>
                 </hite-row>
                 <hite-row v-if="form.alarmType == 'perf'">
-                  <hite-form-item label="参数设置">
-                    <hite-filter-panel
-                      v-model="form.detectorExpression.expressions"
-                      :columns="columns"
-                      v-if="showfilterPanel"
-                      :headerTitles="[
-                        '参数',
-                        '指标项名称',
-                        '比较符',
-                        '阈值',
-                        '关联条件',
-                      ]"
-                      readonly
-                    ></hite-filter-panel>
-                  </hite-form-item>
+                  <template v-if="form.detectorExpression.isOffOnline">
+                    <hite-form-item label="参数设置">
+                      <hite-filter-panel
+                        v-if="showfilterPanel"
+                        v-model="form.detectorExpression.offlineExpressions"
+                        :columns="[]"
+                        :level-limit="2"
+                        column-type="indicator"
+                        :meta="form.detectorExpression.resourceClass"
+                        :headerTitles="[
+                          '参数',
+                          '指标项名称',
+                          '比较符',
+                          '阈值',
+                          '关联条件',
+                        ]"
+                        readonly
+                      ></hite-filter-panel>
+                    </hite-form-item>
+                  </template>
+                  <template v-else>
+                    <hite-form-item label="参数设置">
+                      <hite-filter-panel
+                        v-model="form.detectorExpression.expressions"
+                        :columns="columns"
+                        v-if="showfilterPanel"
+                        :headerTitles="[
+                          '参数',
+                          '指标项名称',
+                          '比较符',
+                          '阈值',
+                          '关联条件',
+                        ]"
+                        readonly
+                      ></hite-filter-panel>
+                    </hite-form-item>
+                  </template>
                 </hite-row>
                 <hite-row v-if="form.alarmType == 'trap'">
                   <hite-form-item label="参数设置">

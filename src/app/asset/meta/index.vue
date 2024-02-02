@@ -174,7 +174,7 @@
                                       v-if="item.resourceClass != null && item.resourceClass != ''"
                                       :prop="'syncList.' + index + '.conditions'"
                                       :key="'syncList.' + index + '.conditions'">
-                                      <hite-filter-panel v-model="item.conditions" :mode="'tree'"
+                                      <hite-filter-panel v-model="item.conditions" :level-limit="3"
                                         :columns="item.properties" :headerTitles="['参数', '属性名称', '比较符', '阈值', '关联条件']"
                                         v-if="item.resourceClass != null && item.resourceClass != ''"></hite-filter-panel>
                                     </hite-form-item>

@@ -33,6 +33,12 @@ export default {
       }
       callback();
     };
+    var validateOfflineExpressions = (rule, value, callback) => {
+      if(!this.form.offlineExpressions.filters || this.form.offlineExpressions.filters.length === 0) {
+        callback(new Error('请添加离线参数'));
+      }
+      callback();
+    };
     return {
       filterText: '',
       root: "",
@@ -46,7 +52,8 @@ export default {
         updatedTime: "",
         indicators: [],
         detectors: [],
-        onlineConfig: {}
+        alarmLevel: 5,
+        offlineExpressions: {},
       },
       delayOptions: [{value:0, label:"0次"},{value:1, label:"1次"},{value:2, label:"2次"},{value:3, label:"3次"}],
       templateList: [],
@@ -93,6 +100,9 @@ export default {
       rules: {
         label: [
           { required: true, message: '不能为空', trigger: 'blur' }
+        ],
+        offlineExpressions: [
+          { required: true, validator: validateOfflineExpressions, trigger: 'change'  }
         ],
         // indicators: [
         //   { required: true, validator: validateIndicators, trigger: 'none' }
@@ -274,9 +284,6 @@ export default {
       formJson: '',
       nodeName: null,
       copyVisible: false,
-      onlineValues: ['ip_status', 'alive'],
-      onlineComparison: 'EQ',
-      onlineParams: '1',
       catIntervalOptions: [{
         label: '--',
         value: 0
@@ -438,7 +445,7 @@ export default {
       this.form.resourceClass = data.name
       this.getDefaultForm().then(() => {
         this.$nextTick(() => {
-          this.$watchPropsChange(['form', 'onlineValues', 'onlineComparison', 'onlineParams', 'indicatorPage', 'alarmRulePage'] )
+          this.$watchPropsChange(['form', 'indicatorPage', 'alarmRulePage'] )
         })
       })
       this.getNodeTemplateList()
@@ -524,14 +531,6 @@ export default {
       return Promise.all([p1, p2]).then(ps => {
         if (ps[1].status == 200) {
           this.form = ps[1].data
-          this.onlineValues = ['ip_status', 'alive']
-          this.onlineComparison = 'EQ'
-          this.onlineParams = '1'
-          if(this.form.onlineConfig != null) {
-            this.onlineValues = [this.form.onlineConfig.indicator, this.form.onlineConfig.indicatorItem]
-            this.onlineComparison = this.form.onlineConfig.comparison
-            this.onlineParams = this.form.onlineConfig.params
-          }
           this.formJson = JSON.stringify(this.form)
           this.alarmRulePage = {}
           this.form.detectors.forEach(detector => {
@@ -568,14 +567,6 @@ export default {
         if (ps[1].status == 200) {
           if(ps[1].data) {
             this.form = ps[1].data
-            this.onlineValues = ['ip_status', 'alive']
-            this.onlineComparison = 'EQ'
-            this.onlineParams = '1'
-            if(this.form.onlineConfig != null) {
-              this.onlineValues = [this.form.onlineConfig.indicator, this.form.onlineConfig.indicatorItem]
-              this.onlineComparison = this.form.onlineConfig.comparison
-              this.onlineParams = this.form.onlineConfig.params
-            }
             this.formJson = JSON.stringify(this.form)
             this.alarmRulePage = {}
             this.form.detectors.forEach(detector => {
@@ -670,22 +661,6 @@ export default {
       if(this.alarmRulePage) {
         for(let vs of Object.values(this.alarmRulePage)) {
           this.form.detectors.push(...vs)
-        }
-      }
-
-      if(this.onlineValues != null && this.onlineValues.length > 0) {
-        this.form.onlineConfig = {
-          comparison: this.onlineComparison,
-          indicator: this.onlineValues[0],
-          indicatorItem: this.onlineValues[1],
-          params: this.onlineParams
-        }
-      } else {
-        this.form.onlineConfig = {
-          comparison: null,
-          indicator: "",
-          indicatorItem: "",
-          params: ""
         }
       }
 
@@ -833,11 +808,9 @@ export default {
         updatedTime: "",
         indicators: [],
         detectors: [],
-        onlineConfig: {}
+        alarmLevel: 5,
+        offlineExpressions: {},
       }
-      this.onlineValues = ['ip_status', 'alive']
-      this.onlineComparison = 'EQ'
-      this.onlineParams = '1'
       this.alarmRulePage = {}
       this.formJson = JSON.stringify(this.form)
       this.$nextTick(() => {
@@ -989,10 +962,6 @@ export default {
     },
     getResourceTreeData() {
       this.$refs.resourceTree.reload()
-    },
-    onlineValuesChange(param) {
-      this.onlineComparison = ''
-      this.onlineParams = ''
     },
     indicatorTableSelectionChange() {
       this.unsave = true

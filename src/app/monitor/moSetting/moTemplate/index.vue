@@ -78,22 +78,6 @@
               </hite-collapse-item>
               <hite-collapse-item title="指标信息" name="2">
                 <main class="content">
-                  <hite-form-item label="通断配置" prop="onlineConfig">
-                    <div class="simple-filter-panel">
-                      <div style="flex: 1; overflow: hidden; text-overflow: ellipsis;">
-                        <indicator-item v-model="onlineValues" :meta="form.resourceClass" indicatorKey="name"
-                          :disabled="mode == 'review'" :readonly="mode == 'review'"
-                          @change="onlineValuesChange"></indicator-item>
-                      </div>
-                      <div style="width:120px; margin-left: 8px;">
-                        <hite-select v-model="onlineComparison" :enum="'system_comparison'"
-                          :disabled="mode == 'review'"></hite-select>
-                      </div>
-                      <div style="flex: 1; overflow: hidden; text-overflow: ellipsis; margin-left: 8px;">
-                        <hite-input v-model="onlineParams" :readonly="mode == 'review'"></hite-input>
-                      </div>
-                    </div>
-                  </hite-form-item>
                   <hite-form-item label="指标" prop="indicators">
                     <hite-static-table ref="indicatorTable" v-if="showIndicatorTable"
                       :config="mode == 'review' ? indicatorTableConfig : indicatorTableConfigOp" v-model="indicatorPage"
@@ -123,6 +107,23 @@
                         </div>
                       </template>
                     </hite-static-table>
+                  </hite-form-item>
+                  
+                  <hite-row>
+                    <hite-col :span="16">
+                      <hite-form-item label="离线告警等级" prop="alarmLevel">
+                        <el-radio-group v-model="form.alarmLevel" :disabled="mode === 'review'" class="common-level-radios" style="padding-right: 20px;">
+                          <el-radio :label="5"><span class="urgency">紧急</span></el-radio>
+                          <el-radio :label="4"><span class="senior">高级</span></el-radio>
+                          <el-radio :label="3"><span class="lurgency">普通</span></el-radio>
+                          <el-radio :label="2"><span class="general">警告</span></el-radio>
+                          <el-radio :label="1"><span class="hint">提示</span></el-radio>
+                        </el-radio-group>
+                      </hite-form-item>
+                    </hite-col>
+                  </hite-row>
+                  <hite-form-item label="离线参数" prop="offlineExpressions">
+                    <hite-filter-panel v-model="form.offlineExpressions" :readonly="mode === 'review'" :columns="[]" :level-limit="2" column-type="indicator" :meta="form.resourceClass" :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']"></hite-filter-panel>
                   </hite-form-item>
                 </main>
               </hite-collapse-item>

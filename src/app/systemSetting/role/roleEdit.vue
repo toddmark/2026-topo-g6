@@ -215,7 +215,7 @@
     </hite-dialog>
     <hite-dialog title="行权限" :visible.sync="dialogRowPermissonVisible" width="1100px" height="80%" @close="closeRowPermisson">
       <div class="dialog-wrapper dialog-form">
-        <hite-filter-panel v-model="vmodel" v-if="dialogRowPermissonVisible" :columns="columns" :mode="'tree'"></hite-filter-panel>
+        <hite-filter-panel v-model="vmodel" v-if="dialogRowPermissonVisible" :columns="columns" :level-limit="3"></hite-filter-panel>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeRowPermisson">取消</hite-button>
