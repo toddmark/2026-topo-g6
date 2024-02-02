@@ -33,6 +33,12 @@ export default {
       }
       callback();
     };
+    var validateOfflineExpressions = (rule, value, callback) => {
+      if(!this.form.offlineExpressions.filters || this.form.offlineExpressions.filters.length === 0) {
+        callback(new Error('请添加离线参数'));
+      }
+      callback();
+    };
     return {
       filterText: '',
       root: "",
@@ -46,7 +52,9 @@ export default {
         updatedTime: "",
         indicators: [],
         detectors: [],
-        onlineConfig: {}
+        onlineConfig: {},
+        alarmLevel: 5,
+        offlineExpressions: {},
       },
       delayOptions: [{value:0, label:"0次"},{value:1, label:"1次"},{value:2, label:"2次"},{value:3, label:"3次"}],
       templateList: [],
@@ -93,6 +101,9 @@ export default {
       rules: {
         label: [
           { required: true, message: '不能为空', trigger: 'blur' }
+        ],
+        offlineExpressions: [
+          { required: true, validator: validateOfflineExpressions, trigger: 'change'  }
         ],
         // indicators: [
         //   { required: true, validator: validateIndicators, trigger: 'none' }
@@ -833,7 +844,9 @@ export default {
         updatedTime: "",
         indicators: [],
         detectors: [],
-        onlineConfig: {}
+        onlineConfig: {},
+        alarmLevel: 5,
+        offlineExpressions: {},
       }
       this.onlineValues = ['ip_status', 'alive']
       this.onlineComparison = 'EQ'
