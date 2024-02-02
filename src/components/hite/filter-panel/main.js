@@ -41,7 +41,7 @@ export default {
     },
     levelLimit: {
       type: Number,
-      default: 3
+      default: 1
     },
     readonly: {
       type: Boolean,
