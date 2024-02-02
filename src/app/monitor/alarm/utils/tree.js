@@ -10,6 +10,7 @@ export const getAllCount = async () => {
       let trapSum = 0;
       let syslogSum = 0;
       let netStormSum = 0;
+      let ipSum = 0;
       let perfCurrCount = 0;
       let perfHisCount = 0;
       let trapCurrCount = 0;
@@ -18,6 +19,8 @@ export const getAllCount = async () => {
       let syslogHisCount = 0;
       let netStormCurrCount = 0;
       let netStormHisCount = 0;
+      let ipCurrCount = 0;
+      let ipHisCount = 0;
       if (data && data.length > 0) {
         // 性能告警 perf
         // Trap告警 trap
@@ -52,6 +55,13 @@ export const getAllCount = async () => {
             } else {
               netStormHisCount = d.count;
             }
+          } else if (d.alarmType == "ip") {
+            if (d.alarmStatus == "ALARM") {
+              ipCurrCount = d.count;
+            } else {
+              ipHisCount = d.count;
+            }
+            ipSum += d.count;
           }
         });
       }
@@ -61,6 +71,7 @@ export const getAllCount = async () => {
         trapSum,
         syslogSum,
         netStormSum,
+        ipSum,
         perfCurrCount,
         perfHisCount,
         trapCurrCount,
@@ -69,6 +80,8 @@ export const getAllCount = async () => {
         syslogHisCount,
         netStormCurrCount,
         netStormHisCount,
+        ipCurrCount,
+        ipHisCount,
       };
     } else {
       // this.$message.error(res.message);
@@ -95,6 +108,7 @@ export const getTreeData = ({
   trapSum = 0,
   syslogSum = 0,
   netStormSum = 0,
+  ipSum = 0,
   perfCurrCount = 0,
   perfHisCount = 0,
   trapCurrCount = 0,
@@ -103,6 +117,8 @@ export const getTreeData = ({
   syslogHisCount = 0,
   netStormCurrCount = 0,
   netStormHisCount = 0,
+  ipCurrCount = 0,
+  ipHisCount = 0,
   targetTypes = [],
 } = {}) => {
   let treeData = [
@@ -175,6 +191,24 @@ export const getTreeData = ({
           id: 2,
           label: "历史告警",
           count: syslogHisCount,
+        },
+      ],
+    },
+    {
+      id: -5,
+      label: "IP告警",
+      type: "ip",
+      count: ipSum,
+      children: [
+        {
+          id: 1,
+          label: "当前告警",
+          count: ipCurrCount,
+        },
+        {
+          id: 2,
+          label: "历史告警",
+          count: ipHisCount,
         },
       ],
     },

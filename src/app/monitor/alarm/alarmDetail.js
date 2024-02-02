@@ -6,7 +6,7 @@ import RealTimeChart from "@/app/monitor/alarm/chart/realTimeChart.vue";
 import HistoryChart from "@/app/monitor/alarm/chart/historyIndex.vue";
 import StormAlarmPlay from "@/app/monitor/alarm/chart/stormAlarmPlay.vue";
 import utils from '@/utils/utils.js'
-import { getArray } from "@/utils/index.js";
+import { getArray, isObject } from "@/utils/index.js";
 import { levelOrderTraversal } from "@/utils/tree";
 import fileService from "@/api/file/fileService.js";
 import moTemplateService from "@/api/monitor/moTemplateService.js";
@@ -163,7 +163,19 @@ export default {
         ],
         sort: {},
       },
+      ipTableConfig: {
+        selectMode: false,
+        columns: [
+          { name: "ip", label: "IP地址", sortable: false },
+          { name: "mac", label: "MAC地址", sortable: false },
+          { name: "linkResource", label: "接入设备", sortable: false },
+          { name: "linkPort", label: "接入端口", sortable: false }
+        ],
+        sort: {},
+      },
       variableList: [],
+      ipAlarmValueList: [],
+      ipAlarmRuleList: [],
       syslogLevel,
       syslogType,
       isCollectionType: false,
@@ -293,6 +305,17 @@ export default {
           if (this.form.alarmType === 'syslog') {
             this.form.syslogExpression = JSON.parse(res.data.syslogExpression);
           }
+
+          if (this.form.alarmType === "ip") {
+            if (isObject(this.form.alarmValue) && Object.keys(this.form.alarmValue).length > 0) {
+              this.ipAlarmValueList = [this.form.alarmValue];
+            }
+
+            if (res.data.detectorExpression) {
+              this.ipAlarmRuleList = [res.data.detectorExpression]
+            }
+          }
+
           this.ensureLineLeftPosition()
         } else {
           // this.$message.error(res.message);
