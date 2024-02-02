@@ -61,7 +61,8 @@
         <hite-button :loading="scanParametersDialog.cfmBtnLoading" @click="updateScanParameters">保存</hite-button>
       </div>
     </hite-dialog>
-
+    <hite-beeper type="websocket" topics="ip_scan_alert_config" @beep="refreshAlertConfig"></hite-beeper>
+    <hite-beeper type="websocket" topics="ip_manager_white_list" @beep="refreshTable"></hite-beeper>
   </div>
 </template>
 

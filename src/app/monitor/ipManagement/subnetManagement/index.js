@@ -63,6 +63,8 @@ export default {
   },
   created() {
     this.init();
+
+    window.refresh = this.refresh;
   },
   methods: {
     // 初始化
@@ -187,6 +189,9 @@ export default {
       //   offline: 8,
       //   unused: 175,
       // };
+    },
+    refresh() {
+      this.init({ selectedKey: this.selectedData.subnet });
     },
   },
 };

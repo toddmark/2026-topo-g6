@@ -108,6 +108,7 @@
         </div>
       </div>
     </left-right-template>
+    <hite-beeper type="websocket" topics="ip_scan" @beep="refresh"></hite-beeper>
   </div>
 </template>
 

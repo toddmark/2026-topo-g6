@@ -69,6 +69,7 @@
         <hite-button :loading="configDialog.confirmBtnLoading" @click="confirmConfigDialog">保存</hite-button>
       </div>
     </hite-dialog>
+    <hite-beeper type="websocket" topics="ip_scan_switch_config" @beep="refresh"></hite-beeper>
   </div>
 </template>
 
