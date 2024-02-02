@@ -348,7 +348,10 @@ export default {
           containLabel: true
         },
       });
-    }
+    },
+    handleLicenseInvalid() {
+      this.toLogout();
+    },
   },
   beforeCreate() {
     let menu = { data: JSON.parse(localStorage.getItem("menu")), childrenMenus: {} }
