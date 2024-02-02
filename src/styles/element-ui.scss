@@ -1572,6 +1572,10 @@
         margin-right: 8px;
       }
 
+      .el-checkbox__inner::after{
+        border-color: var(--select-el-input__inner-bg);
+      }
+
       .el-cascader-node__prefix {
         left: 3px;
       }
