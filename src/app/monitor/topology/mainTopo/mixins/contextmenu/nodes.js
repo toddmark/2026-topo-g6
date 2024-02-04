@@ -53,7 +53,7 @@ export const getNodes = (mainTopo, item) => {
 
   if (nodes.length >= 2) {
     result.push({
-      label: "创建网络风暴",
+      label: "创建网络风暴规则",
       onClick: () => {
         mainTopo.$toPage({
           name: "stormSettingAdd",
