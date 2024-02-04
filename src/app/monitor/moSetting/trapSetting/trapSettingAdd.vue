@@ -59,7 +59,7 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="规则状态">
-                      <hite-switch v-model="form.enable" 
+                      <hite-switch v-model="form.enable"
                         active-text="启用"
                         inactive-text="停用">
                       </hite-switch>
@@ -108,7 +108,7 @@
                 <hite-row v-if="form.version == 'V1'">
                   <hite-col :span="12">
                     <hite-form-item label="Trap类型">
-                      <hite-select v-model="form.restoreTrapType" enum="generic_trap" placeholder="请选择"></hite-select>
+                      <hite-select v-model="form.restoreTrapType" enum="generic_trap" placeholder="请选择" first></hite-select>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
