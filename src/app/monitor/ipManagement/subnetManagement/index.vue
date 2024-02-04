@@ -58,60 +58,60 @@
                 </div>
               </div> -->
             </div>
-            <div class="ip-address-status-list-container">
+            <div class="ip-address-status-list-container" v-if="ipList.length > 0">
               <div class="ip-address-status-list-sidebar">
-                <div class="ip-address-status-list-sidebar-label" v-for="sidebarItem in subNetGroup" :key="sidebarItem.id">
+                <div class="ip-address-status-list-sidebar-label" v-for="sidebarItem in subNetGroup"
+                  :key="sidebarItem.id">
                   {{ sidebarItem.label }}
                 </div>
               </div>
               <div class="ip-address-status-list">
-                <hite-tooltip v-for="(item, index) in ipList" popper-class="common-tooltip ip-address-tooltip" :key="index"
-                  :disabled="![ONLINE_STATUS, OFFLINE_STATUS].includes(item.ipStatus)" placement="bottom-start"
-                  visibleArrow>
-                  <div slot="content">
-                    <div class="tooltip-form">
-                      <div class="tooltip-form-item">
-                        <div class="tooltip-form-label">IP地址：</div>
-                        <div class="tooltip-form-value">{{ item.ip }}</div>
-                      </div>
-                      <div class="tooltip-form-item">
-                        <div class="tooltip-form-label">MAC地址：</div>
-                        <div class="tooltip-form-value">{{ item.mac }}</div>
-                      </div>
-                      <div class="tooltip-form-item">
-                        <div class="tooltip-form-label">接入设备：</div>
-                        <div class="tooltip-form-value">{{ item.linkResource }}</div>
-                      </div>
-                      <div class="tooltip-form-item">
-                        <div class="tooltip-form-label">接入端口：</div>
-                        <div class="tooltip-form-value">{{ item.linkPort }}</div>
-                      </div>
-                      <div class="tooltip-form-item">
-                        <div class="tooltip-form-label">接入Vlan：</div>
-                        <div class="tooltip-form-value">{{ item.linkVlan }}</div>
-                      </div>
-                      <div class="tooltip-form-item">
-                        <div class="tooltip-form-label">准入：</div>
-                        <div class="tooltip-form-value"
-                          :class="{ 'tooltip-form-value-green': item.whitelisted, 'tooltip-form-value-red': !item.whitelisted }">
-                          {{ item.whitelisted ? "是" : "否" }}</div>
-                      </div>
-                      <div class="tooltip-form-item">
-                        <div class="tooltip-form-label">在线状态：</div>
-                        <div class="tooltip-form-value"
-                          :class="{ 'tooltip-form-value-green': item.ipStatus === ONLINE_STATUS, 'tooltip-form-value-red': item.ipStatus === OFFLINE_STATUS }">
-                          {{ item.ipStatus === ONLINE_STATUS ? "在线" : item.ipStatus === OFFLINE_STATUS ? "离线" : "" }}
+                <div class="ip-address-status-item-container" v-for="(item, index) in ipList" :key="index">
+                  <hite-tooltip popper-class="common-tooltip ip-address-tooltip" :key="item.ip" :disabled="item.disabled"
+                    placement="bottom-start" visibleArrow>
+                    <div slot="content">
+                      <div class="tooltip-form">
+                        <div class="tooltip-form-item">
+                          <div class="tooltip-form-label">IP地址：</div>
+                          <div class="tooltip-form-value">{{ item.ip }}</div>
+                        </div>
+                        <div class="tooltip-form-item">
+                          <div class="tooltip-form-label">MAC地址：</div>
+                          <div class="tooltip-form-value">{{ item.mac }}</div>
+                        </div>
+                        <div class="tooltip-form-item">
+                          <div class="tooltip-form-label">接入设备：</div>
+                          <div class="tooltip-form-value">{{ item.linkResource }}</div>
+                        </div>
+                        <div class="tooltip-form-item">
+                          <div class="tooltip-form-label">接入端口：</div>
+                          <div class="tooltip-form-value">{{ item.linkPort }}</div>
+                        </div>
+                        <div class="tooltip-form-item">
+                          <div class="tooltip-form-label">接入Vlan：</div>
+                          <div class="tooltip-form-value">{{ item.linkVlan }}</div>
+                        </div>
+                        <div class="tooltip-form-item">
+                          <div class="tooltip-form-label">准入：</div>
+                          <div class="tooltip-form-value"
+                            :class="{ 'tooltip-form-value-green': item.whitelisted, 'tooltip-form-value-red': !item.whitelisted }">
+                            {{ item.whitelisted ? "是" : "否" }}</div>
+                        </div>
+                        <div class="tooltip-form-item">
+                          <div class="tooltip-form-label">在线状态：</div>
+                          <div class="tooltip-form-value"
+                            :class="{ 'tooltip-form-value-green': item.ipStatus === ONLINE_STATUS, 'tooltip-form-value-red': item.ipStatus === OFFLINE_STATUS }">
+                            {{ item.ipStatus === ONLINE_STATUS ? "在线" : item.ipStatus === OFFLINE_STATUS ? "离线" : "" }}
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-                  <div class="ip-address-status-item-container">
                     <div class="ip-address-status-item"
                       :class="{ 'ip-address-status-item-online': item.ipStatus === ONLINE_STATUS, 'ip-address-status-item-offline': item.ipStatus === OFFLINE_STATUS }">
                       <div class="ip-address-status-item-label">{{ index }}</div>
                     </div>
-                  </div>
-                </hite-tooltip>
+                  </hite-tooltip>
+                </div>
               </div>
             </div>
           </div>
@@ -328,9 +328,11 @@
     margin-top: 13px;
     margin-bottom: 13px;
     width: fit-content;
+
     .ip-address-status-list-sidebar {
       display: grid;
       grid-template-rows: repeat(12, 1fr);
+
       .ip-address-status-list-sidebar-label {
         display: flex;
         align-items: center;
@@ -338,6 +340,7 @@
         color: var(--basic-font-color);
       }
     }
+
     .ip-address-status-list {
       background: var(--ip-address-status-bg-color);
       padding: 0 3px;
@@ -348,12 +351,14 @@
       grid-template-rows: repeat(12, 1fr);
       grid-gap: 4px;
       transform: translateZ(0);
+
       .ip-address-status-item-container {
         width: 60px;
         height: 54px;
         display: flex;
         align-items: center;
         justify-content: center;
+
         .ip-address-status-item {
           width: 50px;
           height: 34px;
@@ -437,6 +442,8 @@
     }
 
     .tooltip-form-value {
+      word-break: break-all;
+
       &.tooltip-form-value-green {
         color: var(--el-progress-bar-green);
       }

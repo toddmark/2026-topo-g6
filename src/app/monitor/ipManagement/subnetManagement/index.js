@@ -190,6 +190,8 @@ export default {
               } else {
                 counts.unused++;
               }
+
+              item.disabled = ![this.ONLINE_STATUS, this.OFFLINE_STATUS].includes(item.ipStatus);
             });
             this.ipList = data;
             this.counts = counts;
