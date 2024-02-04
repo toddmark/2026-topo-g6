@@ -18,8 +18,10 @@ export default {
         selectMode: "null",
         spanMethod: undefined,
         columns: [
-          { name: "resourceClass", label: "资源类型", type: 'meta', search: false, sortable: false },
-          { name: "subResourceClass", label: "", type: 'meta', search: false, sortable: false },
+          { label: "资源类型", type: 'nest', search: false, sortable: false, nestColumns: [
+            { name: "resourceClass", label: "", type: 'meta', search: false, sortable: false},
+            { name: "subResourceClass", label: "", type: 'meta', search: false, sortable: false},
+          ] },
           { name: "used", label: "已用节点", search: false, sortable: false },
           { name: 'sumTotal', label: "合计", search: false, sortable: false }
         ],
@@ -161,6 +163,13 @@ export default {
           this.$errorTip(res.message)
         }
       })
-    }
+    },
+    rowClass({ row, column, rowIndex, columnIndex }) {
+      if (rowIndex === 1) {
+        return {
+          display: 'none',
+        };
+      }
+    },
   },
 };

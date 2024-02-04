@@ -18,6 +18,7 @@
         @expand-change="expandChange"
         :row-key="rowKey"
         :default-expand-all="config.defaultExpandAll"
+        :header-cell-style="headerCellStyle"
         @row-click="rowClick" @row-dblclick="rowDBClick" header-row-class-name="headerRowClassName"
         :header-cell-class-name="headerCellClassNameFun" :cell-style="config.cellStyleFun ? config.cellStyleFun : null"
         :row-class-name="config.selectMode == 'single' ? 'rowClassNameCursorPoint' : 'rowClassName'"

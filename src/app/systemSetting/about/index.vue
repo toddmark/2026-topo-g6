@@ -45,6 +45,7 @@
               <hite-static-table
                   ref="usedTable"
                   no-hover
+                  :header-cell-style="rowClass"
                   :value="usedTable"
                   :config="usedTableConfig"
                 >
