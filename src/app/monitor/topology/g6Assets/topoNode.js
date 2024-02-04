@@ -272,7 +272,7 @@ const TopoNode = (options) => {
         if (cfg.resourceId === 1567000000) {
           group.addShape('text', {
             attrs: {
-              x: width/2,
+              x: width / 2,
               y: 0,
               textAlign: 'center',
               textBaseline: 'middle',
@@ -355,18 +355,20 @@ const TopoNode = (options) => {
           alarmCount, performanceValue, config, maxLevel } = cfg;
 
         const mode = ref.graph.getCurrentMode();
+
         if (alarmCount > 0 && !config.hasDeleted && mode === 'default') {
           if (alarmLevel) {
             if (maxLevel && maxLevel >= alarmLevel) {
               this.renderBreathShape(cfg, group);
             }
           } else {
+
             group.addShape('marker', {
               attrs: {
                 x: width,
                 y: 0,
                 r: width / 5,
-                fill: AlarmLevel[maxLevel].color || "#f00",
+                fill: AlarmLevel[maxLevel]?.color || "#f00",
                 symbol: 'circle',
               },
               // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性

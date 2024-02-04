@@ -332,7 +332,7 @@ export default {
         this.tableConfigTrapSyslog.pageNum = 1
       }
       this.config.alarmType = this.currTreeType
-      this.config.alarmStatus = this.currTreeId < 0 ? null : this.currTreeId === 1 ? 'ALARM' : 'RECOVER'
+      this.config.alarmStatus = this.currTreeId < 0 ? null : this.currTreeId%2 === 1 ? 'ALARM' : 'RECOVER'
       this.isBeeper = false
       this.showTable = false
       this.$nextTick(() => {

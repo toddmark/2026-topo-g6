@@ -13,6 +13,7 @@ import moTemplateService from "@/api/monitor/moTemplateService.js";
 import kbLabelService from "@/api/kb/kbSetting/kbLabel/kbLabelService";
 import kbTypeService from '@/api/kb/kbSetting/kbType/kbTypeService';
 import kbKnowledgeService from "@/api/kb/kbKnowledge/kbKnowledgeService";
+import samplingSelect from "@/app/components/sampling-select/index.vue";
 
 import Tinymce from "@/components/element-admin/Tinymce";
 import { syslogLevel, syslogType } from '../moSetting/sampling/constant';
@@ -23,6 +24,7 @@ import { debounce } from "lodash";
 export default {
   name: 'alarmDetail',
   components: {
+    samplingSelect,
     resourcePicker,
     RealTimeChart,
     HistoryChart,
@@ -174,6 +176,17 @@ export default {
         sort: {},
       },
       variableList: [],
+      stormAlarmTableConfig: {
+        selectMode: false,
+        height: 330,
+        columns: [
+          { name: "resourceLabel", label: "资源名称", width: 120, sortable: false },
+          { name: "ip", label: "管理IP", width: 120, sortable: false },
+          { name: "indicator", label: "指标名称", width: 120, sortable: false },
+          { name: "value", label: "监测值", width: 180, sortable: false }
+        ],
+        sort: {},
+      },
       ipAlarmValueList: [],
       ipAlarmRuleList: [],
       syslogLevel,
@@ -199,6 +212,69 @@ export default {
       immediate: true,
     },
   },
+  computed: {
+    stormAlarmTable() {
+      const result = [];
+      this.form.alarmValue.map(item => {
+        if (item.resourceId) {
+          // console.log("🚀 ~ stormAlarmTable ~ Object.keys(item):", Object.keys(item), item.ip)
+          for (let key of Object.keys(item)) {
+            if (key === 'connector') {
+              const originData = {
+                resourceLabel: item.resourceLabel,
+                ip: item.ip,
+              }
+              if (item[key]) {
+                if (item.cpu) {
+                  result.push({
+                    ...originData,
+                    indicator: "CPU平均使用率",
+                    value: `${item.cpu}%`
+                  })
+                }
+                if(item.inPkt) {
+                  result.push({
+                    ...originData,
+                    indicator: "最大进广播包",
+                    value: `${item.inPkt}pps`
+                  })
+                }
+                if(item.outPkt) {
+                  result.push({
+                    ...originData,
+                    indicator: "最大出广播包",
+                    value: `${item.outPkt}pps`
+                  })
+                }
+                if(item.outDiscard) {
+                  result.push({
+                    ...originData,
+                    indicator: "端口发送丢包数",
+                    value: `${item.inDiscard}pps`
+                  })
+                }
+                if(item.inDiscard) {
+                  result.push({
+                    ...originData,
+                    indicator: "端口接受丢包数",
+                    value: `${item.inDiscard}pps`
+                  })
+                }
+              } else {
+                result.push({
+                  ...originData,
+                  indicator: "通断状态",
+                  value: "断开"
+                })
+              }
+            }
+          }
+        }
+      });
+
+      return result;
+    },
+  },
   created() {
     this.form.id = this.$route.params.id
     this.getAlarm()
@@ -213,6 +289,9 @@ export default {
       alarmService.getAlarm(this.form.id).then(res => {
         if (res.status == 200) {
           this.form = res.data ? res.data : {}
+          if (!this.form.detectorExpression) {
+            this.form.detectorExpression = {};
+          }
           this.getNodeTemplateList()
           this.fishboneData = []
           if (this.form.historyAlarmList && this.form.historyAlarmList.length > 0) {

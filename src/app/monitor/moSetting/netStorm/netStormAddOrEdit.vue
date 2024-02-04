@@ -253,15 +253,16 @@
                 <el-row>
                   <el-col :span="24">
                     <hite-form-item label="监测点" class="storm-table-top">
+                      <el-button type="text" @click="customPointDialog = true"
+                        >增加</el-button
+                      >
+                      <el-button type="text">删除</el-button>
+                      <el-button type="text">启用</el-button>
+                      <el-button type="text">停用</el-button>
                       <span class="detect-info">设备: {{ this.device }}</span>
                       <span class="detect-info">端口: {{ this.port }}</span>
                       <span class="detect-info">VLAN: {{ this.vlan }}</span>
                     </hite-form-item>
-                    <el-button
-                      @click="customPointDialog = true"
-                      class="custom-point"
-                      >配置监测点</el-button
-                    >
                   </el-col>
                   <el-col :span="24">
                     <hite-form-item label="">
@@ -277,16 +278,19 @@
                           :span-method="objectSpanMethod"
                           border
                         >
+                          <el-table-column type="selection"> </el-table-column>
                           <el-table-column
                             prop="resourceLabel"
                             label="资源名称"
                             width="240"
+                            sortable
                           >
                           </el-table-column>
                           <el-table-column
                             prop="resourceIp"
                             label="管理IP"
                             width="140"
+                            sortable
                           >
                           </el-table-column>
                           <el-table-column prop="linkLabel" label="物理链路">
@@ -304,48 +308,30 @@
                           >
                           </el-table-column>
                           <el-table-column label="操作" width="110">
-                            <template slot="header" slot-scope="scope">
-                              <el-popover
-                                placement="bottom"
-                                trigger="hover"
-                                width="100"
-                              >
-                                <div class="linktable-operate">
-                                  <p>
-                                    <el-link
-                                      class="option"
-                                      type="primary"
-                                      @click="changeSwitchAll(true)"
-                                      >全部启用</el-link
-                                    >
-                                  </p>
-                                  <p>
-                                    <el-link
-                                      class="option"
-                                      type="primary"
-                                      @click="changeSwitchAll(false)"
-                                      >全部停用</el-link
-                                    >
-                                  </p>
-                                </div>
-                                <el-link
-                                  class="linktable-header-operate"
-                                  slot="reference"
-                                  :underline="false"
-                                  >操作<i
-                                    class="el-icon-arrow-down el-icon--right"
-                                  ></i>
-                                </el-link>
-                              </el-popover>
-                            </template>
                             <template slot-scope="scope">
-                              <hite-switch
+                              <!-- <hite-switch
                                 v-model="scope.row.enable"
                                 active-text="启用"
                                 inactive-text="停用"
                                 @change="
                                   (val) => changeSwitchSingle(val, scope.row)
                                 "
+                              /> -->
+                              <svg-icon
+                                title="123"
+                                icon-class="start"
+                                style="width: 16px; height: 16px"
+                                :style="{
+                                  opacity: scope.row.disabled ? '0.6' : '1',
+                                }"
+                              />
+                              <svg-icon
+                                title="删除"
+                                icon-class="delete"
+                                style="width: 16px; height: 16px"
+                                :style="{
+                                  opacity: scope.row.disabled ? '0.6' : '1',
+                                }"
                               />
                             </template>
                           </el-table-column>
@@ -714,12 +700,26 @@ export default {
   },
 
   mounted() {
-    const id = this.$route.params.id;
-    this.getDetail().then(() => {
-      this.$nextTick(() => {
-        this.ifEditMode && this.$watchPropsChange(["form", "linksTable"]);
+    const { id, resourceId } = this.$route.params;
+
+    console.log("🚀 ~ mounted ~ id:", this.$route.params);
+    if (resourceId) {
+      this.form.label = "拓扑快捷创建";
+      stormService
+        .getNodeInfo({ linkIds: [], resourceIds: resourceId })
+        .then((res) => {
+          const nodeData = res.data;
+          if (nodeData) {
+            this.renderLinkTable(nodeData);
+          }
+        });
+    } else {
+      this.getDetail().then(() => {
+        this.$nextTick(() => {
+          this.ifEditMode && this.$watchPropsChange(["form", "linksTable"]);
+        });
       });
-    });
+    }
   },
 
   methods: {
@@ -757,7 +757,7 @@ export default {
         return {
           ...item,
           enable: false,
-          id: `${item.resourceId}-${item.portId}`
+          id: `${item.resourceId}-${item.portIndex}`,
         };
       });
     },
@@ -989,7 +989,7 @@ export default {
     },
 
     changeSwitchAll(val) {
-      this.linksTable.map((item) => {
+      this.linksTable = this.linksTable.map((item) => {
         item.enable = val;
         return item;
       });
@@ -1068,6 +1068,12 @@ export default {
           }
         }
       });
+
+      stormService
+        .getNodeInfo({ linkIds: [], resourceIds: [val.id] })
+        .then((res) => {
+          console.log("res", res);
+        });
     },
 
     confirmCustomPoint() {
@@ -1090,6 +1096,7 @@ export default {
       this.linksTable = this.linksTable.concat(needConcat);
       this.switchAll = false;
     },
+
     addNewRule() {
       this.$toPage({
         name: "stormSettingAdd",
