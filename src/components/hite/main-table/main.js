@@ -110,7 +110,15 @@ export default {
             if (column.column != null) {
               value = column.column;
             }
-            this.search.columns.push({ value: value, type: column.type, label: column.label, isBoolean: column.isBoolean ? true : false, enumName: column.enum, options: column.options, meta: column.type === 'meta' ? true : false });
+            this.search.columns.push({
+              value: value,
+              type: column.type,
+              label: column.label,
+              isBoolean: column.isBoolean ? true : false,
+              enumName: column.enum,
+              options: column.options,
+              meta: column.type === 'meta' ? true : false
+            });
           }
         }
       }
@@ -131,7 +139,15 @@ export default {
       this.loadPage();
     },
     addFilter() {
-      this.search.filters.push({ column: "", comparison: "EQ", params: "", paramsFR: "", paramsBC: "", paramsArr: [], condition: "AND" });
+      this.search.filters.push({
+        column: "",
+        comparison: "EQ",
+        params: "",
+        paramsFR: "",
+        paramsBC: "",
+        paramsArr: [],
+        condition: "AND"
+      });
     },
     delFilter(index) {
       this.search.filters.splice(index, 1);
@@ -155,6 +171,7 @@ export default {
       this.$emit('rowDBClick', val);
     },
     onPageNumChange(pageNum) {
+      console.log("asss")
       this.config.pageNum = pageNum;
       this.loadPage();
     },
@@ -201,7 +218,13 @@ export default {
                     ks.push(enumValue)
                   }
                 }
-                ks && ks.length > 0 && config.filters.push({ column: col.value, type: col.type, comparison: "IN", params: ks, condition: "or" })
+                ks && ks.length > 0 && config.filters.push({
+                  column: col.value,
+                  type: col.type,
+                  comparison: "IN",
+                  params: ks,
+                  condition: "or"
+                })
               } else if (col.options != undefined && col.options.length > 0) {
                 let arr = [];
                 for (let option of col.options) {
@@ -209,7 +232,13 @@ export default {
                     arr.push(option.value)
                   }
                 }
-                arr && arr.length > 0 && config.filters.push({ column: col.value, type: col.type, comparison: "IN", params: arr, condition: "or" })
+                arr && arr.length > 0 && config.filters.push({
+                  column: col.value,
+                  type: col.type,
+                  comparison: "IN",
+                  params: arr,
+                  condition: "or"
+                })
               } else if (col.meta) {
                 const ks = []
                 for (let entry of Object.entries(this.resourceNameLabelMap)) {
@@ -217,9 +246,21 @@ export default {
                     ks.push(entry[0])
                   }
                 }
-                ks && ks.length > 0 && config.filters.push({ column: col.value, type: col.type, comparison: "IN", params: ks, condition: "or" })
+                ks && ks.length > 0 && config.filters.push({
+                  column: col.value,
+                  type: col.type,
+                  comparison: "IN",
+                  params: ks,
+                  condition: "or"
+                })
               } else {
-                config.filters.push({ column: col.value, type: col.type, comparison: "like", params: this.search.keywords, condition: "or" });
+                config.filters.push({
+                  column: col.value,
+                  type: col.type,
+                  comparison: "like",
+                  params: this.search.keywords,
+                  condition: "or"
+                });
               }
             }
           }
@@ -232,7 +273,7 @@ export default {
               if (ft.paramsArr !== undefined && ft.paramsArr.length != 0 && (ft.comparison == "IN" || ft.comparison == "N_I")) {
                 ft.params = JSON.stringify(ft.paramsArr)
               }
-              let newobj = { ...ft }
+              let newobj = {...ft}
               delete newobj.paramsFR
               delete newobj.paramsBC
               delete newobj.paramsArr
@@ -294,6 +335,15 @@ export default {
     },
     rankChange() {
       this.$emit('rank-change')
+    },
+    handlerTotalChanged(val) {
+      let curPage = this.config.pageNum || 1;
+      let curPageSize = this.config.pageSize || this.$$pageSizes[0];
+      let maxPage = Math.max(1, Math.ceil(val / curPageSize));
+      if (curPage > maxPage) {
+        this.config.pageNum = maxPage;
+        this.loadPage();
+      }
     }
   },
   watch: {
@@ -302,7 +352,7 @@ export default {
         if (val == "keywords") {
           this.search.filters.splice(0, this.search.filters.length);
         } else {
-          this.search.filters.push({ column: "", comparison: "EQ", params: "", condition: "AND" });
+          this.search.filters.push({column: "", comparison: "EQ", params: "", condition: "AND"});
           this.search.keywords = "";
         }
       }
@@ -315,13 +365,15 @@ export default {
     },
     "config.total": {
       handler(val) {
+        this.handlerTotalChanged(val);
       },
+      immediate: true,
       deep: true
     },
     "config.pageSize": {
       handler(val) {
         const ifIncludesConfigPageSize = this.$$pageSizes.includes(val);
-      
+
         if (!ifIncludesConfigPageSize) {
           this.config.pageSize = this.$$pageSizes[0];
         }

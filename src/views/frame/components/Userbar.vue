@@ -8,8 +8,8 @@
     <div class="userbar-right">
       <div class="avatar-wraper" @click="openUserInfoDialog">
         <div class="avater-img">
-          <hite-img :code="personForm.avatar" v-if="personForm.avatar" style="height: 100%; width: 100%;" />
-          <img referrerpolicy="no-referrer" src="@/icons/img/avatar.png" v-else style="width: 100%; height: 100%;" />
+          <hite-img :code="personForm.avatar" v-if="personForm.avatar" style="height: 100%; width: 100%;"/>
+          <img referrerpolicy="no-referrer" src="@/icons/img/avatar.png" v-else style="width: 100%; height: 100%;"/>
         </div>
       </div>
       <el-dropdown>
@@ -17,7 +17,7 @@
           <i class="el-icon-caret-bottom" style="color: #E3E4EA;"></i>
         </span>
         <el-dropdown-menu slot="dropdown" class="user-setting">
-          <el-dropdown-item @click.native="openUserInfoDialog">{{userInfo.name}}</el-dropdown-item>
+          <el-dropdown-item @click.native="openUserInfoDialog">{{ userInfo.name }}</el-dropdown-item>
           <el-dropdown-item @click.native="dialogResetPasswordVisible=true">重置密码</el-dropdown-item>
           <el-dropdown-item @click.native="dialogUserPreferVisible=true">个人偏好</el-dropdown-item>
           <el-dropdown-item @click.native="dialogLicenseVisible=true">许可证</el-dropdown-item>
@@ -26,19 +26,23 @@
         </el-dropdown-menu>
       </el-dropdown>
     </div>
-    <hite-dialog title="个人信息" :visible.sync="dialogUserInfoVisible" :width="userInfo.userId != null && userInfo.userId != ''? '1000px': '500px'" height="336px" @close="dialogUserInfoVisible = false">
+    <hite-dialog title="个人信息" :visible.sync="dialogUserInfoVisible"
+                 :width="userInfo.userId != null && userInfo.userId != ''? '1000px': '500px'" height="336px"
+                 @close="dialogUserInfoVisible = false">
       <div class="dialog-wrapper">
         <div class="tip-avatar">
           <div class="user-avatar">
-            <hite-img :code="personForm.avatar" v-if="personForm.avatar" style="height: 100%; width: 100%;" />
-            <img referrerpolicy="no-referrer" src="@/icons/img/avatar.png" v-else style="width: 100%; height: 100%;" />
+            <hite-img :code="personForm.avatar" v-if="personForm.avatar" style="height: 100%; width: 100%;"/>
+            <img referrerpolicy="no-referrer" src="@/icons/img/avatar.png" v-else style="width: 100%; height: 100%;"/>
           </div>
           <div class="user-sub-avatar">
-            <svg-icon icon-class="female-logo" style="width: 100%; height: 100%;" v-if="personForm.gender && personForm.gender === '2'" />
-            <svg-icon icon-class="male-logo" style="width: 100%; height: 100%;" v-else />
+            <svg-icon icon-class="female-logo" style="width: 100%; height: 100%;"
+                      v-if="personForm.gender && personForm.gender === '2'"/>
+            <svg-icon icon-class="male-logo" style="width: 100%; height: 100%;" v-else/>
           </div>
         </div>
-        <hite-form :model="personForm" label-position="right" label-width="98px" ref="personForm" class="user-content-form">
+        <hite-form :model="personForm" label-position="right" label-width="98px" ref="personForm"
+                   class="user-content-form">
           <hite-row>
             <hite-col :span="12" v-if="userInfo.userId != null && userInfo.userId != ''">
               <hite-form-item label="姓名">
@@ -80,16 +84,16 @@
             <hite-col :span="12" v-if="userInfo.userId != null && userInfo.userId != ''">
               <hite-form-item label="通讯地址">
                 <hite-input
-                v-model="personForm.address"
-                readonly="readonly"
+                  v-model="personForm.address"
+                  readonly="readonly"
                 />
               </hite-form-item>
             </hite-col>
             <hite-col :span="userInfo.userId != null && userInfo.userId != ''? 12: 24">
               <hite-form-item label="邮箱">
                 <hite-input
-                v-model="accountForm.email"
-                readonly="readonly"
+                  v-model="accountForm.email"
+                  readonly="readonly"
                 />
               </hite-form-item>
             </hite-col>
@@ -98,16 +102,16 @@
             <hite-col :span="12">
               <hite-form-item label="户籍地址">
                 <hite-input
-                v-model="personForm.residence"
-                readonly="readonly"
+                  v-model="personForm.residence"
+                  readonly="readonly"
                 />
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
               <hite-form-item label="身份证号">
                 <hite-input
-                v-model="personForm.idCard"
-                readonly="readonly"
+                  v-model="personForm.idCard"
+                  readonly="readonly"
                 />
               </hite-form-item>
             </hite-col>
@@ -115,62 +119,64 @@
         </hite-form>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button type="primary" @click="dialogUserInfoVisible = false">确定</hite-button>
+        <hite-button @click="dialogUserInfoVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="重置密码" :visible.sync="dialogResetPasswordVisible" width="560px" height="336px" @close="resetPasswordDialog">
+    <hite-dialog title="重置密码" :visible.sync="dialogResetPasswordVisible" width="560px" height="336px"
+                 @close="resetPasswordDialog">
       <div class="dialog-wrapper dialog-form">
         <div class="tip">
           <div class="tip-icon">
-            <img src="@/icons/img/tips.png" style="width: 16px;height: 16px;vertical-align: middle;" />
+            <img src="@/icons/img/tips.png" style="width: 16px;height: 16px;vertical-align: middle;"/>
             <span class="tip-content">格式要求：字母(区分大小写)+数字+特殊字符组合的6-20位密码</span>
           </div>
         </div>
-        <hite-form :model="form" :rules="rules" label-position="left" label-width="80px" ref="passform" class="passwd-content-form">
-            <hite-row>
-              <hite-form-item label="原始密码" prop="old">
-                <hite-input v-model="form.old" :type="showPwd? 'text': 'password'" placeholder="请输入">
-                  <svg-icon
-                    :icon-class="showPwd? 'eye-see': 'eye-hidden'"
-                    slot="suffix"
-                    style="width: 16px; height: 16px"
-                    :class-name="showPwd? 'eye-see': 'eye-hidden'"
-                    @click="showPwd = !showPwd"
-                  />
-                </hite-input>
-              </hite-form-item>
-            </hite-row>
-            <hite-row>
-              <hite-form-item label="更改密码" prop="password">
-                <hite-input v-model="form.password" :type="showUpdatePwd? 'text': 'password'" placeholder="请输入">
-                  <svg-icon
-                    :icon-class="showUpdatePwd? 'eye-see': 'eye-hidden'"
-                    slot="suffix"
-                    style="width: 16px; height: 16px"
-                    :class-name="showUpdatePwd? 'eye-see': 'eye-hidden'"
-                    @click="showUpdatePwd = !showUpdatePwd"
-                  />
-                </hite-input>
-              </hite-form-item>
-            </hite-row>
-            <hite-row>
-              <hite-form-item label="重复密码" prop="confirmPwd">
-                <hite-input v-model="form.confirmPwd" :type="showConfirmPwd? 'text': 'password'" placeholder="请输入">
-                  <svg-icon
-                    :icon-class="showConfirmPwd? 'eye-see': 'eye-hidden'"
-                    slot="suffix"
-                    style="width: 16px; height: 16px"
-                    :class-name="showConfirmPwd? 'eye-see': 'eye-hidden'"
-                    @click="showConfirmPwd = !showConfirmPwd"
-                  />
-                </hite-input>
-              </hite-form-item>
-            </hite-row>
+        <hite-form :model="form" :rules="rules" label-position="left" label-width="80px" ref="passform"
+                   class="passwd-content-form">
+          <hite-row>
+            <hite-form-item label="原始密码" prop="old">
+              <hite-input v-model="form.old" :type="showPwd? 'text': 'password'" placeholder="请输入">
+                <svg-icon
+                  :icon-class="showPwd? 'eye-see': 'eye-hidden'"
+                  slot="suffix"
+                  style="width: 16px; height: 16px"
+                  :class-name="showPwd? 'eye-see': 'eye-hidden'"
+                  @click="showPwd = !showPwd"
+                />
+              </hite-input>
+            </hite-form-item>
+          </hite-row>
+          <hite-row>
+            <hite-form-item label="更改密码" prop="password">
+              <hite-input v-model="form.password" :type="showUpdatePwd? 'text': 'password'" placeholder="请输入">
+                <svg-icon
+                  :icon-class="showUpdatePwd? 'eye-see': 'eye-hidden'"
+                  slot="suffix"
+                  style="width: 16px; height: 16px"
+                  :class-name="showUpdatePwd? 'eye-see': 'eye-hidden'"
+                  @click="showUpdatePwd = !showUpdatePwd"
+                />
+              </hite-input>
+            </hite-form-item>
+          </hite-row>
+          <hite-row>
+            <hite-form-item label="重复密码" prop="confirmPwd">
+              <hite-input v-model="form.confirmPwd" :type="showConfirmPwd? 'text': 'password'" placeholder="请输入">
+                <svg-icon
+                  :icon-class="showConfirmPwd? 'eye-see': 'eye-hidden'"
+                  slot="suffix"
+                  style="width: 16px; height: 16px"
+                  :class-name="showConfirmPwd? 'eye-see': 'eye-hidden'"
+                  @click="showConfirmPwd = !showConfirmPwd"
+                />
+              </hite-input>
+            </hite-form-item>
+          </hite-row>
         </hite-form>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="resetPasswordDialog">取消</hite-button>
-        <hite-button type="primary" @click="confirmPassword">确定</hite-button>
+        <hite-button @click="confirmPassword">确定</hite-button>
       </div>
     </hite-dialog>
     <!-- <theme-change
@@ -182,48 +188,49 @@
     <hite-dialog title="许可证" :visible.sync="dialogLicenseVisible" width="560px" height="222px" @close="closeLicense">
       <div class="dialog-wrapper dialog-form">
         <div class="certificate-steps">
-            <div class="step-item">
-              <div class="step-item-line">
-                <div class="step-item-line-ball">1</div>
-              </div>
-              <div class="step-item-text">
-                <a style="color:#46A0FC; line-height: 24px;" @click="downloadCategory">点击</a><span style="line-height: 24px;">下载产品标识</span>
-              </div>
+          <div class="step-item">
+            <div class="step-item-line">
+              <div class="step-item-line-ball">1</div>
             </div>
-            <div class="step-item">
-              <div class="step-item-line">
-                <div class="step-item-line-ball">2</div>
-              </div>
-              <div class="step-item-text">
-                <a style="color:#46A0FC; line-height: 24px;" @click="uploadFile">点击</a><span style="line-height: 24px;">上传许可证</span>
-                <form ref="fileform" style="display: none;">
-                  <input type="file" ref="fileInput" accept=".lic" @change="fileChange" />
-                </form>
-                <div class="file-list" v-if="confirmForm.fileName">
-                  <i class="el-icon-document"></i>
-                  <span>{{ confirmForm.fileName }}</span>
-                  <i class="file-success iconfont">&#xe63a;</i>
-                </div>
+            <div class="step-item-text">
+              <a style="color:#46A0FC; line-height: 24px;" @click="downloadCategory">点击</a><span
+              style="line-height: 24px;">下载产品标识</span>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-item-line">
+              <div class="step-item-line-ball">2</div>
+            </div>
+            <div class="step-item-text">
+              <a style="color:#46A0FC; line-height: 24px;" @click="uploadFile">点击</a><span style="line-height: 24px;">上传许可证</span>
+              <form ref="fileform" style="display: none;">
+                <input type="file" ref="fileInput" accept=".lic" @change="fileChange"/>
+              </form>
+              <div class="file-list" v-if="confirmForm.fileName">
+                <i class="el-icon-document"></i>
+                <span>{{ confirmForm.fileName }}</span>
+                <i class="file-success iconfont">&#xe63a;</i>
               </div>
             </div>
           </div>
+        </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="closeLicense">取消</hite-button>
-        <hite-button type="primary" @click="confirmLicense">确定</hite-button>
+        <hite-button type="default" @click="closeLicense">取消</hite-button>
+        <hite-button @click="confirmLicense">确定</hite-button>
       </div>
     </hite-dialog>
     <user-prefer :visible="dialogUserPreferVisible" @update:visible="newVal => dialogUserPreferVisible = newVal"
-      @close="newVal => dialogUserPreferVisible = newVal" />
+                 @close="newVal => dialogUserPreferVisible = newVal"/>
     <hite-dialog class="helper-center-dialog__userbar" title="搜索" :visible="showHelpCenterDialog" width="1000px"
-      :showClose="true" closeOnPressEscape :before-close="handleBeforeClose">
+                 :showClose="true" closeOnPressEscape :before-close="handleBeforeClose">
       <help-center v-if="showHelpCenterDialog" :keyword="keywordInUserbar" @select-card="handleCardSelect"/>
     </hite-dialog>
   </div>
 </template>
 
 <script>
-import { mapGetters, mapState, mapActions } from 'vuex'
+import {mapGetters, mapState, mapActions} from 'vuex'
 import Breadcrumb from '@/components/element-admin/Breadcrumb';
 import Hamburger from '@/components/element-admin/Hamburger';
 // import ThemeChange from './ThemeChange';
@@ -248,18 +255,26 @@ export default {
     const checkConfirmPwd = (rule, value, callback) => {
       if (value === '') {
         callback(new Error('请输入重复密码'));
-      } else if(value !== this.form.password) {
+      } else if (value !== this.form.password) {
         callback(new Error('重复密码与更改密码不一致！'));
       } else {
         callback();
       }
-    }
+    };
+    const checkWrongPwd = (rule, value, callback) => {
+      if(this.form.oldWrongPwd === value){
+        callback(new Error('原始密码错误'));
+      }else{
+        callback();
+      }
+    };
     return {
       name: '',
       form: {
         old: '',
         password: '',
-        confirmPwd: ''
+        confirmPwd: '',
+        oldWrongPwd: null
       },
       userInfo: {},
       personForm: {
@@ -273,22 +288,21 @@ export default {
         address: '',
         residence: '',
       },
-      accountForm: {
-
-      },
+      accountForm: {},
       rules: {
         old: [
-          { required: true, message: '不能为空', trigger: 'blur' }
+          {required: true, message: '不能为空', trigger: 'blur'},
+          {wrongPassword: true, trigger: 'change', validator: checkWrongPwd}
         ],
         password: [
-          { required: true, message: '不能为空', trigger: 'blur' },
+          {required: true, message: '不能为空', trigger: 'blur'},
           {
             pattern: /^(?=.*[a-zA-Z])(?=.*\d)(?=.*[@#$%^&*()_+!-]).{6,20}$/,
             message: "密码应当为字母(区分大小写)+数字+特殊字符组合的6-20位",
           }
         ],
         confirmPwd: [
-          { required: true, trigger: 'blur', validator: checkConfirmPwd },
+          {required: true, trigger: 'blur', validator: checkConfirmPwd},
         ],
       },
       dialogResetPasswordVisible: false,
@@ -332,10 +346,10 @@ export default {
       this.dialogUserInfoVisible = true
     },
     getPersonInfo() {
-      if(this.userInfo.userId != null && this.userInfo.userId != '') {
+      if (this.userInfo.userId != null && this.userInfo.userId != '') {
         personService.getPersonInfo().then(res => {
-          if(res.status === 200) {
-            this.personForm = res.data? res.data: {}
+          if (res.status === 200) {
+            this.personForm = res.data ? res.data : {}
           } else {
             // this.$message.error(res.message);
             this.$errorTip(res.message)
@@ -379,8 +393,9 @@ export default {
     confirmPassword() {
       this.$refs.passform.validate(async (valid) => {
         if (valid) {
-          userService.editPassword(this.form).then(async(res) => {
-            if(res.status === 200) {
+          this.form.oldWrongPwd = null;
+          userService.editPassword(this.form).then(async (res) => {
+            if (res.status === 200) {
               this.$message({
                 message: '更改密码成功',
                 type: 'success'
@@ -388,6 +403,10 @@ export default {
               this.dialogResetPasswordVisible = false
               await this.$store.dispatch('user/userLogout')
               this.$router.push(`/login?redirect=${this.$route.fullPath}`)
+            } else if (res.status === 2000) {
+              this.form.oldWrongPwd = this.form.old;
+              this.$refs.passform.validate(()=>{});
+              return false;
             } else {
               // this.$message.error(res.message);
               this.$errorTip(res.message)
@@ -408,9 +427,9 @@ export default {
       const file = e.target.files[0]
       this.formData = new FormData()
       this.formData.append('file', file)
-      if(file) {
+      if (file) {
         const mb = file.size / (1024 * 1024)
-        if(mb > 5) {
+        if (mb > 5) {
           this.$message({
             message: '文件不能超过5M，请重新上传！',
             type: 'warning'
@@ -429,7 +448,7 @@ export default {
       this.formData = null
     },
     confirmLicense() {
-      if(this.formData != null) {
+      if (this.formData != null) {
         aboutService.licenseUpload(this.formData).then(res => {
           if (res.status == 200) {
             this.dialogLicenseVisible = false
@@ -455,8 +474,8 @@ export default {
       this.clearKeywordInUserbar();
     },
     handleCardSelect(info) {
-      const { _data } = info.data;
-      const { categoryId, id } = _data;
+      const {_data} = info.data;
+      const {categoryId, id} = _data;
 
       this.handleBeforeClose();
       this.$toPage({
@@ -473,12 +492,12 @@ export default {
 
 <style lang="scss" scoped>
 .userbar-container {
-  position:absolute;
+  position: absolute;
   right: 2px;
   top: 6px;
   width: 162px;
   display: flex;
-  justify-content:space-between;
+  justify-content: space-between;
   align-items: center;
   background: var(--head-menu-bg);
 
@@ -490,6 +509,7 @@ export default {
     cursor: pointer;
     user-select: none;
     margin-bottom: 0;
+
     .iconfont {
       margin-top: 4px;
       font-size: 20px;
@@ -502,8 +522,10 @@ export default {
     justify-content: center;
     align-items: center;
   }
+
   .avatar-wraper {
     padding: 0 2px;
+
     .avater-img {
       width: 36px;
       height: 36px;
@@ -513,11 +535,13 @@ export default {
     }
   }
 }
+
 .el-popper.user-setting {
   background: var(--user-setting-bg);
   border-radius: 4px 4px 4px 4px;
   border: 1px solid var(--user-setting-border);
   padding: 6px 0px 3px;
+
   .el-dropdown-menu__item {
     height: 32px;
     font-size: 14px;
@@ -525,29 +549,35 @@ export default {
     color: #39ADFF;
     line-height: 32px;
     padding: 0 24px;
+
     &:not(.is-disabled):hover, &:focus {
       background-color: var(--user-setting-item-hover-bg);
       // color: #46a6ff;
     }
   }
+
   ::v-deep .popper__arrow {
     border-bottom-color: var(--user-setting-border);
     border-top-color: var(--user-setting-border);
+
     &::after {
       border-bottom-color: var(--user-setting-bg);
       border-top-color: var(--user-setting-bg);
     }
   }
 }
+
 .tip {
   margin-left: -8px;
   margin-right: -8px;
+
   .tip-icon {
     height: 48px;
     line-height: 48px;
     padding: 0 16px;
-    background: rgba(20,123,244,0.3);
+    background: rgba(20, 123, 244, 0.3);
     border-radius: 2px 2px 2px 2px;
+
     .tip-content {
       margin-left: 8px;
       font-size: 14px;
@@ -556,6 +586,7 @@ export default {
     }
   }
 }
+
 .tip-avatar {
 
   position: relative;
@@ -563,12 +594,14 @@ export default {
   height: 120px;
   margin-left: auto;
   margin-right: auto;
+
   .user-avatar {
     width: 100%;
     height: 100%;
     border-radius: 50%;
     overflow: hidden;
   }
+
   .user-sub-avatar {
     width: 36px;
     height: 36px;
@@ -579,25 +612,31 @@ export default {
     bottom: 0;
   }
 }
+
 .passwd-content-form {
   margin-top: 16px;
   padding-left: 20px;
   padding-right: 20px;
 }
+
 .user-content-form {
   margin-top: 24px;
   padding-right: 34px;
 }
+
 .certificate-steps {
   margin: 4px auto 30px;
   width: 210px;
+
   .step-item {
     display: flex;
     align-items: stretch;
+
     .step-item-line {
       position: relative;
       width: 24px;
       margin-right: 21px;
+
       .step-item-line-ball {
         width: 24px;
         height: 24px;
@@ -614,6 +653,7 @@ export default {
         left: 0;
         z-index: 1;
       }
+
       &::after {
         position: absolute;
         content: '';
@@ -626,6 +666,7 @@ export default {
         z-index: 0;
       }
     }
+
     .step-item-text {
       height: 24px;
       font-size: 14px;
@@ -633,11 +674,13 @@ export default {
       color: var(--basic-font-color);
       line-height: 24px;
     }
+
     &:not(:last-child) {
       .step-item-text {
         margin-bottom: 25px;
       }
     }
+
     .file-list {
       height: 32px;
       line-height: 32px;
@@ -646,17 +689,24 @@ export default {
       animation: fadeInAnimation ease .3s;
       animation-iteration-count: 1;
       animation-fill-mode: forwards;
+
       .file-success, .file-remove {
         font-size: 12px;
       }
+
       .file-success {
         display: inline-block;
         color: #52BC47;
       }
     }
+
     @keyframes fadeInAnimation {
-        0% { opacity: 0; }
-        100% { opacity: 1; }
+      0% {
+        opacity: 0;
+      }
+      100% {
+        opacity: 1;
+      }
     }
   }
 }
@@ -667,6 +717,7 @@ div.helper-center-dialog__userbar {
   .el-dialog {
     border-radius: 8px;
   }
+
   .el-dialog__header {
     height: 37px;
     display: flex;

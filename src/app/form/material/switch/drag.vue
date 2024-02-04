@@ -1,8 +1,8 @@
 <template>
   <hite-form ref="control_view" :label-width="labelWidth" :labelPosition="labelPosition">
     <hite-form-item :label="label">
-      <el-switch v-if="element.parameters.type == 'switch'" v-model="value" :disabled="localReadonly" @click.native="onSelect(element)">
-      </el-switch>
+      <hite-switch v-if="element.parameters.type == 'switch'" v-model="value" :disabled="localReadonly" @click.native="onSelect(element)">
+      </hite-switch>
       <el-checkbox v-else v-model="value" :disabled="localReadonly" @click.native="onSelect(element)"></el-checkbox>
     </hite-form-item>
   </hite-form>

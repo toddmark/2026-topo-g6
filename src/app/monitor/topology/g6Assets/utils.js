@@ -145,10 +145,8 @@ const edgesToServer = (g6EdgesData) => {
     if (style) {
       if (style.lineDash instanceof Array) {
         style.lineDash = style.lineDash[0] || 1;
-        tempLine.stpStatus = "1";
       } else {
         style.lineDash = 1;
-        tempLine.stpStatus = "0";
       }
     }
 
@@ -169,7 +167,7 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
   const result = [];
   serverEdgesData.forEach(item => {
     let { shape, label, config, style, id, fromId, toId,
-      fromResourceId, toResourceId, tempFromId, tempToId, type, stpStatus } = item;
+      fromResourceId, toResourceId, tempFromId, tempToId, type } = item;
 
     let tempId = "";
     if (id === undefined) {
@@ -177,6 +175,24 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
     } else {
       tempId = `${id.toString().includes('edge') ? id : (id || resourceId) + '-edge'}`;
     }
+
+    const { label: cfgResLabel, metaClass, ip, fromPortName, toPortName } = config.resourceInfo;
+    let resultLabel = '';
+    const switchLabel = topoConfig.linkLabelType || [];
+
+    if (switchLabel.length === 0) {
+      resultLabel = ""
+    }
+
+    if (switchLabel.includes("label")) {
+      resultLabel += cfgResLabel + '\n';
+    }
+
+    if (switchLabel.includes("port")) {
+      resultLabel += `[${fromPortName}]-[${toPortName}]\n`;
+    }
+
+    label = resultLabel;
 
     const edgeType = {
       line: "topo-line",
@@ -207,13 +223,6 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
     // label 为空就不会渲染，需要所有的label 必须渲染的处理
     if (!label) {
       edge.label = " ";
-    }
-
-    if (stpStatus === "0") {
-      // 0 实线 非0 虚线
-      edge.style.lineDash = 1;
-    } else {
-      edge.style.lineDash = [4];
     }
 
     result.push(edge);
@@ -396,17 +405,20 @@ const combosToG6 = (serverCombosData, topoConfig) => {
     }
 
     // 非常重要的偏移修复，不要乱动！
+    // !需求变更
+
     // http://192.168.7.24:8585/browse/NMS2-720
-    if (combo.parentId === 0) {
-      const parentIds = serverCombosData.filter(item => item.type === 'group')
-        .map(item => item.parentId);
-      // 有子元素的分组，才需要修正偏移
-      if (parentIds.includes(Number(combo.id))) {
-        // console.log('!!!', combo.id, serverCombosData.map(item => item.parentId));
-        combo.x += 15;
-        combo.y -= 60;
-      }
-    }
+    // if (combo.parentId === 0) {
+    //   const parentIds = serverCombosData.filter(item => item.type === 'group')
+    //     .map(item => item.parentId);
+    //   // 有子元素的分组，才需要修正偏移
+    //   if (parentIds.includes(Number(combo.id))) {
+    //     console.log('!!!', combo.id, serverCombosData.map(item => item.parentId));
+    //     combo.x += 15;
+    //     combo.y -= 60;
+    //   }
+    // }
+
     result.push(combo);
   });
 
@@ -452,7 +464,9 @@ const Grid = {
     const gridDiv = document.getElementsByClassName("g6-grid-container")[0];
     const templateDiv = document.getElementsByClassName("template_resize_container")[0];
     appMain.style.background = "none";
-    templateDiv.style.background = "none";
+    if (templateDiv) {
+      templateDiv.style.background = "none";
+    }
     gridDiv.style.display = "block";
     gridDiv.style.backgroundColor =
       "var(--basic-bg-color)";
@@ -462,10 +476,20 @@ const Grid = {
     const gridDiv = document.getElementsByClassName("g6-grid-container")[0];
     const templateDiv = document.getElementsByClassName("template_resize_container")[0];
     appMain.style.background = "";
-    templateDiv.style.background = "";
+    if (templateDiv) {
+      templateDiv.style.background = "";
+    }
     gridDiv.style.display = "none";
   }
 }
+
+const AlarmLevel = {
+  1: { color: "#44B2FF", name: "hint", label: "提示" },
+  2: { color: "#D9C300", name: "general", label: "警告" },
+  3: { color: "#F88240", name: "lurgency", label: "普通" },
+  4: { color: "#AC2DE9", name: "senior", label: "高级" },
+  5: { color: "#F84040", name: "urgency", label: "紧急" },
+};
 
 export {
   nodesToServer,
@@ -479,4 +503,5 @@ export {
   isFloatImgById,
   isVirtualNode,
   Grid,
+  AlarmLevel,
 }

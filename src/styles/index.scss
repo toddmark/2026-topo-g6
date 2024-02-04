@@ -315,7 +315,7 @@ aside {
     .el-table__body tr.current-row>td {
       background: var(--el-table__body-tr-current-row-bg);
     }
-    
+
     .el-table__fixed,
     .el-table__fixed-right {
       height: 100% !important;
@@ -449,6 +449,12 @@ aside {
         border-top: 1px solid var(--static-table-wrapper-border-color);
       }
     }
+
+
+  }
+
+  .el-table--border th.el-table__cell.gutter:last-of-type {
+    border-bottom: 1px solid var(--static-table-wrapper-border-color) !important;
   }
 
   .no-data {
@@ -470,8 +476,9 @@ aside {
     color: var(--basic-font-color);
     border-bottom: 1px solid var(--header-row-class-name-border-color);
   }
-
 }
+
+
 
 .main-table-container {
   height: 100%;
@@ -632,9 +639,6 @@ aside {
 }
 
 .common-dialog {
-  .el-dialog {
-    max-width: 1000px;
-  }
   .el-dialog__header {
     height: 36px;
     display: flex;
@@ -657,6 +661,23 @@ aside {
       height: 36px;
       .el-button {
         height: 30px;
+        min-width: unset !important;
+        font-size: 12px;
+      }
+    }
+  }
+}
+
+div.common-tooltip {
+  &.el-tooltip__popper {
+    background-color: var(--basic-bg-color);
+    color: var(--basic-font-color);
+    border: 1px solid var(--basic-border-color);
+    box-shadow: 0px 0px 16px 0px rgba(0,0,0,0.25);
+    &[x-placement^=bottom] .popper__arrow {
+      border-bottom-color: var(--basic-bg-color);
+      &::after {
+        border-bottom-color: var(--basic-bg-color);
       }
     }
   }
@@ -699,27 +720,27 @@ div.tox-tinymce {
 
   .urgency {
     background: #f84040;
-    color: #ffffff;
+    color: #ffffff !important;
   }
 
   .senior {
     background: #ac2de9;
-    color: #ffffff;
+    color: #ffffff !important;
   }
 
   .lurgency {
     background: #f88240;
-    color: #ffffff;
+    color: #ffffff !important;
   }
 
   .general {
     background: #f2eb40;
-    color: #90793d;
+    color: #90793d !important;
   }
 
   .hint {
     background: #44b2ff;
-    color: #ffffff;
+    color: #ffffff !important;
   }
 }
 

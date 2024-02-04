@@ -14,7 +14,7 @@ export default {
       const { config, resourceId } = item.getModel();
       const mode = this.graph.getCurrentMode();
 
-      if (resourceId && mode === 'default' && config?.tipInfo) {
+      if (resourceId && mode === 'default' && config?.tipInfo?.length > 0) {
         try {
           const params = config.tipInfo.map(item => {
             return item.name
@@ -212,7 +212,12 @@ export default {
         graph.setItemState(item, "hover", true);
 
         // 处理 tooltip 中的数据展示
-        this.getTipInfo(evt);
+        const name = evt.target.get('name');
+
+        // 这里的值来源 toponode 和 toponodecard 的 keyShape
+        if (["node-image-shape", "card-node-rect-key-shape"].includes(name)) {
+          this.getTipInfo(evt);
+        }
 
         // const edges = item.getEdges();
         // edges.forEach((edge) => {
@@ -226,7 +231,7 @@ export default {
         const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
         if (tooltipDom) {
           // !快速滑动时，动画的延迟会让前后数据重叠，所以，直接干掉数据节点,调试tooltip数据时，建议注释下行代码
-          // tooltipDom.innerHTML = '';
+          tooltipDom.innerHTML = '';
         }
       });
 
@@ -387,7 +392,7 @@ export default {
 
       graph.on("aftercreateedge", (evt) => {
         // 处理层级
-        if(evt) {
+        if (evt) {
           evt.edge.toBack();
         }
         // 调用了该方法以后，会将所有的 edge.type 描述为 "quadratic" 属性
@@ -408,8 +413,9 @@ export default {
         }
 
         if (evt.action === "zoom") {
-          const nowData = this.graph.save();
-          this.graph.changeData(nowData);
+          //! save changeData不能频繁调用，有严重的性能问题
+          // const nowData = this.graph.save();
+          // this.graph.changeData(nowData);
           this.sortLayerOrder();
         }
       });

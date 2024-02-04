@@ -10,408 +10,449 @@
           @expand-change="expandChange"
         >
           <template v-slot:row="scope">
-            <a v-if="scope.column.name == 'label'" @click="$router.push({name: 'metricsDetail', params:{selectClass: settingData.resourceClass, id: scope.row.id}})" style="color:#18AFFF">{{ scope.row.label }}</a>
+            <a v-if="scope.column.name == 'label'"
+               @click="$router.push({name: 'metricsDetail', params:{selectClass: settingData.resourceClass, id: scope.row.id}})"
+               style="color:#18AFFF">{{ scope.row.label }}</a>
           </template>
           <template v-slot:expand="expand">
             <div>
-              <div class="collction-select" v-if="expand.row.type === 'collection' && expand.row.items && expand.row.items.length > 0 && expand.row.value && expand.row.value.length > 0">
+              <div class="collction-select"
+                   v-if="expand.row.type === 'collection' && expand.row.items && expand.row.items.length > 0 && expand.row.value && expand.row.value.length > 0">
                 <span class="title">键值</span>
                 <div class="select-btn">
-                  <hite-select v-model="expand.row.componentId" :options="expand.row.keyOptions" placeholder="请选择" @change="keyValueChange(expand.row)"></hite-select>
+                  <hite-select v-model="expand.row.componentId" :options="expand.row.keyOptions" placeholder="请选择"
+                               @change="keyValueChange(expand.row)"></hite-select>
                 </div>
               </div>
-              <hite-static-table ref="indicatorItemsTable" :config="indicatorItemsTableConfig" v-model="expand.row.itemPage" no-hover>
+              <hite-static-table ref="indicatorItemsTable" :config="indicatorItemsTableConfig"
+                                 v-model="expand.row.itemPage" no-hover>
               </hite-static-table>
             </div>
           </template>
         </hite-static-table>
       </div>
     </div>
-    <hite-dialog title="历史数据" :visible.sync="showHistoryChartVisible" width="1000px" @close="showHistoryChartVisible = false">
+    <hite-dialog title="历史数据" :visible.sync="showHistoryChartVisible" width="900px"
+                 @close="showHistoryChartVisible = false">
       <div class="dialog-wrapper">
-        <history-chart v-if="showHistoryChartVisible" :data="indicatorItemsChartForm" :frequency="this.settingData.frequency"  @isBusy="isBusy"/>
+        <history-chart v-if="showHistoryChartVisible" :data="indicatorItemsChartForm"
+                       :frequency="this.settingData.frequency" @isBusy="isBusy"/>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button type="primary" @click="showHistoryChartVisible = false">确定</hite-button>
+        <hite-button @click="showHistoryChartVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="实时数据" :visible.sync="showRealTimeChartVisible" width="1000px" @close="showRealTimeChartVisible = false">
+    <hite-dialog title="实时数据" :visible.sync="showRealTimeChartVisible" width="900px"
+                 @close="showRealTimeChartVisible = false">
       <div class="dialog-wrapper">
         <real-time-chart v-if="showRealTimeChartVisible" :data="indicatorItemsChartForm" @isBusy="isBusy"/>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button type="primary" @click="showRealTimeChartVisible = false">确定</hite-button>
+        <hite-button @click="showRealTimeChartVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaitTable"></hite-beeper>
+    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency"
+                 @beep="repaitTable"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
 <script>
-   import widgetService from '@/api/home/widget/widgetService.js';
-   import HistoryChart from "./historyChart.vue";
-   import RealTimeChart from "./realTimeChart.vue";
-   import errNotice from "@/app/home/components/err-notice/index.vue"
-   import metricsService from "@/api/monitor/metricsService.js"
+import widgetService from '@/api/home/widget/widgetService.js';
+import HistoryChart from "./historyChart.vue";
+import RealTimeChart from "./realTimeChart.vue";
+import errNotice from "@/app/home/components/err-notice/index.vue"
+import metricsService from "@/api/monitor/metricsService.js"
 
-   export default {
-    name: 'tableChart',
-    components: {
-      HistoryChart,
-      RealTimeChart,
-      errNotice
-    },
-    props: {
-      settingData: {
-        type: Object
-      }
-    },
-    data() {
-      return {
-        form: null,
-        isBeeper: false,
-        indicatorTableConfig: {
-          selectMode: false,
-          columns:[
-            { name: 'arrow', label: "", type: 'expand', sortable: false, width:50 },
-            { name: "name", label: "采集指标标识", width:100, sortable:"auto"},
-            { name: "label", label: "采集指标名称", width:100, type:"template", sortable:"auto" },
-            { name: "interval", label: "采集频率", type: 'enum', enum: 'monitor_sampling_interval', width:80, sortable:"auto"},
-            { name: "type", label: "指标分类", type: 'enum', enum: 'monitor_indicator_type', width:80, sortable:"auto"},
-            { name: "collectorTime", label: "最近采集时间", type: Date, width:180, widthFixed: true, sortable:"auto"}
-          ],
-          tableHeight: undefined,
-          sort: { column: 'collectorTime',order: 'desc'},
-        },
-        indicatorPage: [],
-        indicatorItemsTableConfig: {
-          selectMode: false,
-          columns: [
-            { name: "itemName", label: "指标项标识", width: 100, sortable:"auto" },
-            { name: "label", label: "指标项名称", width: 100, sortable:"auto" },
-            { name: "unit", label: "单位", width: 70, widthFixed:true, sortable:"auto" },
-            { name: "preValue", label: "上一次取值", width: 100, sortable:"auto" },
-            { name: "lastValue", label: "最近采集值", width: 100, sortable:"auto" },
-          ],
-          operation: {
+export default {
+  name: 'tableChart',
+  components: {
+    HistoryChart,
+    RealTimeChart,
+    errNotice
+  },
+  props: {
+    settingData: {
+      type: Object
+    }
+  },
+  data() {
+    return {
+      form: null,
+      isBeeper: false,
+      indicatorTableConfig: {
+        selectMode: false,
+        columns: [
+          {name: 'arrow', label: "", type: 'expand', sortable: false, width: 50},
+          {name: "name", label: "采集指标标识", width: 100, sortable: "auto"},
+          {name: "label", label: "采集指标名称", width: 100, type: "template", sortable: "auto"},
+          {
+            name: "interval",
+            label: "采集频率",
+            type: 'enum',
+            enum: 'monitor_sampling_interval',
             width: 80,
-            actions: [
-              { label: "历史数据", icon: "&#xe633;", act: this.showHistoryChart, hide:true, validate: (row, index) => {
-                return row.dataType != 'string' && row.dataType != 'enum' && row.dataType != 'timetick';
-              }},
-              { label: "实时数据", icon: "&#xe632;", act: this.showRealTimeChart, hide:true, validate: (row, index) => {
-                return row.dataType != 'string' && row.dataType != 'enum' && row.dataType != 'timetick';
-              }}
-            ]
+            sortable: "auto"
           },
-          sort: {},
+          {name: "type", label: "指标分类", type: 'enum', enum: 'monitor_indicator_type', width: 80, sortable: "auto"},
+          {name: "collectorTime", label: "最近采集时间", type: Date, width: 180, widthFixed: true, sortable: "auto"}
+        ],
+        tableHeight: undefined,
+        sort: {column: 'collectorTime', order: 'desc'},
+      },
+      expandRows: [],
+      indicatorPage: [],
+      indicatorItemsTableConfig: {
+        selectMode: false,
+        columns: [
+          {name: "itemName", label: "指标项标识", width: 100, sortable: "auto"},
+          {name: "label", label: "指标项名称", width: 100, sortable: "auto"},
+          {name: "unit", label: "单位", width: 70, widthFixed: true, sortable: "auto"},
+          {name: "preValue", label: "上一次取值", width: 100, sortable: "auto"},
+          {name: "lastValue", label: "最近采集值", width: 100, sortable: "auto"},
+        ],
+        operation: {
+          width: 80,
+          actions: [
+            {
+              label: "历史数据", icon: "&#xe633;", act: this.showHistoryChart, hide: true, validate: (row, index) => {
+                return row.dataType != 'string' && row.dataType != 'enum' && row.dataType != 'timetick';
+              }
+            },
+            {
+              label: "实时数据", icon: "&#xe632;", act: this.showRealTimeChart, hide: true, validate: (row, index) => {
+                return row.dataType != 'string' && row.dataType != 'enum' && row.dataType != 'timetick';
+              }
+            }
+          ]
         },
-        indicatorItemsChartForm: {
-          resourceClass: '',
-          resourceId: null,
-          indicatorId: null,
-          indicatorName: '',
-          itemName: '',
-          itemLabel: '',
-          unit: '',
-          keyValue: '',
-          alias: ''
-        },
-        showHistoryChartVisible: false,
-        showRealTimeChartVisible: false,
-        orderColName: null,
-        orderRank: null
+        sort: {},
+      },
+      indicatorItemsChartForm: {
+        resourceClass: '',
+        resourceId: null,
+        indicatorId: null,
+        indicatorName: '',
+        itemName: '',
+        itemLabel: '',
+        unit: '',
+        keyValue: '',
+        alias: ''
+      },
+      showHistoryChartVisible: false,
+      showRealTimeChartVisible: false,
+      orderColName: null,
+      orderRank: null
+    }
+  },
+  mounted() {
+    this.init()
+  },
+  methods: {
+    init() {
+      this.repaitTable().then(() => {
+        this.isBeeper = true
+        this.$nextTick(() => {
+          const tableHeight = this.$refs['wd-table-content'].clientHeight
+          this.indicatorTableConfig.tableHeight = tableHeight
+        })
+      })
+    },
+    repaitTable() {
+      return widgetService.queryWidgetByName.call(this, 'latest_sampling', {
+        resourceClass: this.settingData.resourceClass,
+        resourceId: this.settingData.resourceId,
+        config: this.settingData,
+        indicator: this.settingData.indicator.join(','),
+      }).then(res => {
+        if (res.status == 200) {
+          this.indicatorPage = res.data
+          this.orderColName != null && this.orderPage(this.orderColName, this.orderRank)
+
+          this.expandRows.forEach(row => {
+            let expandRow = this.indicatorPage.find(r=>r.id===row.id);
+            if(expandRow) {
+              this.loadExpandData(expandRow);
+            }
+          });
+        } else {
+          this.$refs.errNotice.open(res.message)
+        }
+      });
+    },
+    sortChange(sort) {
+      if (!sort) {
+        return
+      }
+      this.orderColName = sort.column
+      this.orderRank = sort.order
+      this.orderPage(this.orderColName, this.orderRank)
+    },
+    orderPage(orderColName, orderRank) {
+      if (this.indicatorPage.length > 0) {
+        this.indicatorPage.sort((a, b) => {
+          if (orderRank === 'desc') {
+            if (Number.isNaN(Number(b[orderColName]))) {
+              return (b[orderColName] + '').localeCompare(a[orderColName] + '')
+            } else {
+              return b[orderColName] - a[orderColName]
+            }
+          } else {
+            if (Number.isNaN(Number(a[orderColName]))) {
+              return (a[orderColName] + '').localeCompare(b[orderColName] + '')
+            } else {
+              return a[orderColName] - b[orderColName]
+            }
+          }
+        })
       }
     },
-    mounted() {
-      this.init()
-    },
-    methods: {
-      init() {
-        this.repaitTable().then(() => {
-          this.isBeeper = true
-          this.$nextTick(() => {
-            const tableHeight = this.$refs['wd-table-content'].clientHeight
-            this.indicatorTableConfig.tableHeight = tableHeight
-          })
-        })
-      },
-      repaitTable() {
-        return widgetService.queryWidgetByName.call(this, 'latest_sampling', {
+    keyValueChange(row) {
+      const currValue = row.value.find(v => v.componentId === row.componentId)
+      this.$set(row, 'itemPage', row.items.map(i => {
+        let preValue = currValue?.preData?.[i.name]
+        let lastValue = currValue?.data?.[i.name]
+        if (i.dict != null && i.dict != '') {
+          if ((preValue != null && preValue != '') || (lastValue != null && lastValue != '')) {
+            const dictionaryCache = this.$store.getters.dictionaryInfo
+            const options = dictionaryCache[i.dict].options
+            for (let val of options) {
+              const enumValue = this.changeType(dictionaryCache[i.dict], val.value)
+              if (preValue != null && preValue != '' && preValue === enumValue) {
+                preValue = val.label
+              }
+              if (lastValue != null && lastValue != '' && lastValue === enumValue) {
+                lastValue = val.label
+              }
+            }
+          }
+        }
+        return {
           resourceClass: this.settingData.resourceClass,
           resourceId: this.settingData.resourceId,
-          config: this.settingData,
-          indicator: this.settingData.indicator.join(','),
-        }).then(res => {
-          if(res.status == 200) {
-            this.indicatorPage = res.data
-            this.orderColName != null && this.orderPage(this.orderColName, this.orderRank)
-          } else {
-            this.$refs.errNotice.open(res.message)
-          }
-        })
-      },
-      sortChange(sort) {
-        if(!sort) {
-          return
+          indicatorId: row.id,
+          indicatorName: row.name,
+          indicatorLabel: row.label,
+          itemName: i.name,
+          lastTime: row.collectorTime,
+          label: i.label,
+          unit: i.unit,
+          dataType: i.dataType,
+          keyValue: currValue?.componentId,
+          preValue: preValue,
+          lastValue: lastValue,
         }
-        this.orderColName = sort.column
-        this.orderRank = sort.order
-        this.orderPage(this.orderColName, this.orderRank)
-      },
-      orderPage(orderColName, orderRank) {
-        if(this.indicatorPage.length > 0) {
-          this.indicatorPage.sort((a, b) => {
-            if(orderRank === 'desc') {
-              if(Number.isNaN(Number(b[orderColName]))) {
-                return (b[orderColName] + '').localeCompare(a[orderColName] + '')
-              } else {
-                return b[orderColName] - a[orderColName]
+      }))
+    },
+    showHistoryChart(row) {
+      this.indicatorItemsChartForm.resourceClass = row.resourceClass
+      this.indicatorItemsChartForm.resourceId = row.resourceId
+      this.indicatorItemsChartForm.indicatorId = row.indicatorId
+      this.indicatorItemsChartForm.indicatorName = row.indicatorName
+      this.indicatorItemsChartForm.itemName = row.itemName
+      this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != '' ? row.indicatorLabel + '-' + row.label + '-' + row.keyValue : row.indicatorLabel + '-' + row.label
+      this.indicatorItemsChartForm.unit = row.unit
+      this.indicatorItemsChartForm.keyValue = row.keyValue
+      this.showHistoryChartVisible = true
+    },
+    showRealTimeChart(row) {
+      this.indicatorItemsChartForm.resourceClass = row.resourceClass
+      this.indicatorItemsChartForm.resourceId = row.resourceId
+      this.indicatorItemsChartForm.indicatorId = row.indicatorId
+      this.indicatorItemsChartForm.indicatorName = row.indicatorName
+      this.indicatorItemsChartForm.itemName = row.itemName
+      this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != '' ? row.indicatorLabel + '-' + row.label + '-' + row.keyValue : row.indicatorLabel + '-' + row.label
+      this.indicatorItemsChartForm.unit = row.unit
+      this.indicatorItemsChartForm.keyValue = row.keyValue
+      this.indicatorItemsChartForm.lastValue = row.lastValue
+      this.indicatorItemsChartForm.lastTime = row.lastTime
+      this.showRealTimeChartVisible = true
+    },
+    changeType(val, enumValue) {
+      if (val.dataType === "number") {
+        enumValue = +enumValue;
+      } else if (val.dataType === "boolean" && enumValue === "true") {
+        enumValue = true;
+      } else if (val.dataType === "boolean" && enumValue === "false") {
+        enumValue = false;
+      }
+      return enumValue
+    },
+    loadExpandData(row) { //加载row行的展开数据
+      this.$emit('isBusy', true)
+      metricsService.getLatestSamplingValue(this.settingData.resourceId, row.name).then(res => {
+        if (res.status === 200) {
+          const values = res.data[row.name]
+          this.$set(row, 'value', values)
+          if (values && values.length > 0) {
+            if (row.type === 'collection') { // 多实例
+              if (row.componentId == null) {
+                this.$set(row, 'componentId', values[0].componentId)
               }
-            } else {
-              if(Number.isNaN(Number(a[orderColName]))) {
-                return (a[orderColName] + '').localeCompare(b[orderColName] + '')
-              } else {
-                return a[orderColName] - b[orderColName]
-              }
-            }
-          })
-        } 
-      },
-      keyValueChange(row) {
-        const currValue = row.value.find(v => v.componentId === row.componentId)
-        this.$set(row, 'itemPage', row.items.map(i => {
-          let preValue = currValue?.preData?.[i.name]
-          let lastValue = currValue?.data?.[i.name]
-          if(i.dict != null && i.dict != '') {
-            if((preValue!= null && preValue != '') || (lastValue!= null && lastValue != '')) {
-              const dictionaryCache = this.$store.getters.dictionaryInfo
-              const options = dictionaryCache[i.dict].options
-              for (let val of options) {
-                const enumValue = this.changeType(dictionaryCache[i.dict], val.value)
-                if (preValue != null && preValue != '' && preValue === enumValue) {
-                  preValue = val.label
-                }
-                if (lastValue != null && lastValue != '' && lastValue === enumValue) {
-                  lastValue = val.label
-                }
-              }
-            }
-          }
-          return {
-            resourceClass: this.settingData.resourceClass,
-            resourceId: this.settingData.resourceId,
-            indicatorId: row.id,
-            indicatorName: row.name,
-            indicatorLabel: row.label,
-            itemName: i.name,
-            lastTime: row.collectorTime,
-            label: i.label,
-            unit: i.unit,
-            dataType: i.dataType,
-            keyValue: currValue?.componentId ,
-            preValue: preValue,
-            lastValue: lastValue,
-          }
-        }))
-      },
-      showHistoryChart(row) {
-        this.indicatorItemsChartForm.resourceClass = row.resourceClass
-        this.indicatorItemsChartForm.resourceId = row.resourceId
-        this.indicatorItemsChartForm.indicatorId = row.indicatorId
-        this.indicatorItemsChartForm.indicatorName = row.indicatorName
-        this.indicatorItemsChartForm.itemName = row.itemName
-        this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != ''? row.indicatorLabel + '-' + row.label + '-' + row.keyValue: row.indicatorLabel + '-' + row.label
-        this.indicatorItemsChartForm.unit = row.unit
-        this.indicatorItemsChartForm.keyValue = row.keyValue
-        this.showHistoryChartVisible = true
-      },
-      showRealTimeChart(row) {
-        this.indicatorItemsChartForm.resourceClass = row.resourceClass
-        this.indicatorItemsChartForm.resourceId = row.resourceId
-        this.indicatorItemsChartForm.indicatorId = row.indicatorId
-        this.indicatorItemsChartForm.indicatorName = row.indicatorName
-        this.indicatorItemsChartForm.itemName = row.itemName
-        this.indicatorItemsChartForm.alias = row.keyValue != null && row.keyValue != ''? row.indicatorLabel + '-' + row.label + '-' + row.keyValue: row.indicatorLabel + '-' + row.label
-        this.indicatorItemsChartForm.unit = row.unit
-        this.indicatorItemsChartForm.keyValue = row.keyValue
-        this.indicatorItemsChartForm.lastValue = row.lastValue
-        this.indicatorItemsChartForm.lastTime = row.lastTime
-        this.showRealTimeChartVisible = true
-      },
-      changeType(val, enumValue) {
-        if (val.dataType === "number"){
-          enumValue = +enumValue;
-        } else if (val.dataType === "boolean" && enumValue === "true"){
-          enumValue = true;
-        }else if (val.dataType === "boolean" && enumValue === "false"){
-          enumValue = false;
-        }
-        return enumValue
-      },
-      expandChange(row, expandedRows) {
-        const index = expandedRows.findIndex(er => er.id == row.id)
-        if(index >= 0) { // 展开
-          this.$emit('isBusy', true)
-          metricsService.getLatestSamplingValue(this.settingData.resourceId, row.name).then(res => {
-            if(res.status == 200) {
-              const values = res.data[row.name]
-              this.$set(row, 'value', values)
-              if(values && values.length > 0) {
-                if(row.type === 'collection') { // 多实例
-                  if(row.componentId == null) {
-                    this.$set(row, 'componentId', values[0].componentId)
-                  }
-                  const currValue = values.find(v => v.componentId === row.componentId)
-                  if(row.items && row.items.length > 0) {
-                    row.keyOptions = values.map(v => ({
-                      label: v.componentId,
-                      value: v.componentId
-                    }))
-                    this.$set(row, 'itemPage', row.items.map(i => {
-                      let preValue = currValue?.preData?.[i.name]
-                      let lastValue = currValue?.data?.[i.name]
-                      if(i.dataType == 'enum' && i.dict != null && i.dict != '') {
-                        if((preValue!= null && preValue != '') || (lastValue!= null && lastValue != '')) {
-                          const dictionaryCache = this.$store.getters.dictionaryInfo
-                          const options = dictionaryCache[i.dict].options
-                          for (let val of options) {
-                            const enumValue = this.changeType(dictionaryCache[i.dict], val.value)
-                            if (preValue != null && preValue != '' && preValue === enumValue) {
-                              preValue = val.label
-                            }
-                            if (lastValue != null && lastValue != '' && lastValue === enumValue) {
-                              lastValue = val.label
-                            }
-                          }
+              const currValue = values.find(v => v.componentId === row.componentId)
+              if (row.items && row.items.length > 0) {
+                row.keyOptions = values.map(v => ({
+                  label: v.componentId,
+                  value: v.componentId
+                }))
+                this.$set(row, 'itemPage', row.items.map(i => {
+                  let preValue = currValue?.preData?.[i.name]
+                  let lastValue = currValue?.data?.[i.name]
+                  if (i.dataType === 'enum' && i.dict != null && i.dict !== '') {
+                    if ((preValue != null && preValue !== '') || (lastValue != null && lastValue !== '')) {
+                      const dictionaryCache = this.$store.getters.dictionaryInfo
+                      const options = dictionaryCache[i.dict].options
+                      for (let val of options) {
+                        const enumValue = this.changeType(dictionaryCache[i.dict], val.value)
+                        if (preValue != null && preValue !== '' && preValue === enumValue) {
+                          preValue = val.label
+                        }
+                        if (lastValue != null && lastValue !== '' && lastValue === enumValue) {
+                          lastValue = val.label
                         }
                       }
-                      return {
-                        resourceClass: this.settingData.resourceClass,
-                        resourceId: this.settingData.resourceId,
-                        indicatorId: row.id,
-                        indicatorName: row.name,
-                        indicatorLabel: row.label,
-                        itemName: i.name,
-                        lastTime: row.collectorTime,
-                        label: i.label,
-                        unit: i.unit,
-                        dataType: i.dataType,
-                        keyValue: currValue?.componentId ,
-                        preValue: preValue,
-                        lastValue: lastValue,
-                      }
-                    }))
-                  } else {
-                    this.$set(row, 'itemPage', [])
+                    }
                   }
-                } else { // 单实例
-                  if(row.items && row.items.length > 0) {
-                    this.$set(row, 'itemPage', row.items.map(i => {
-                      let preValue = values[0].preData?.[i.name]
-                      let lastValue = values[0].data?.[i.name]
-                      if(i.dataType == 'enum' && i.dict != null && i.dict != '') {
-                        if((preValue!= null && preValue != '') || (lastValue!= null && lastValue != '')) {
-                          const dictionaryCache = this.$store.getters.dictionaryInfo
-                          const options = dictionaryCache[i.dict].options
-                          for (let val of options) {
-                            const enumValue = this.changeType(dictionaryCache[i.dict], val.value)
-                            if (preValue != null && preValue != '' && preValue === enumValue) {
-                              preValue = val.label
-                            }
-                            if (lastValue != null && lastValue != '' && lastValue === enumValue) {
-                              lastValue = val.label
-                            }
-                          }
-                        }
-                      }
-                      return  {
-                        resourceClass: this.settingData.resourceClass,
-                        resourceId: this.settingData.resourceId,
-                        indicatorId: row.id,
-                        indicatorName: row.name,
-                        indicatorLabel: row.label,
-                        itemName: i.name,
-                        lastTime: row.collectorTime,
-                        label: i.label,
-                        unit: i.unit,
-                        dataType: i.dataType,
-                        preValue: preValue,
-                        lastValue: lastValue,
-                      }
-                    }))
-                  } else {
-                    this.$set(row, 'itemPage', [])
+                  return {
+                    resourceClass: this.settingData.resourceClass,
+                    resourceId: this.settingData.resourceId,
+                    indicatorId: row.id,
+                    indicatorName: row.name,
+                    indicatorLabel: row.label,
+                    itemName: i.name,
+                    lastTime: row.collectorTime,
+                    label: i.label,
+                    unit: i.unit,
+                    dataType: i.dataType,
+                    keyValue: currValue?.componentId,
+                    preValue: preValue,
+                    lastValue: lastValue,
                   }
-                }
+                }))
               } else {
                 this.$set(row, 'itemPage', [])
               }
-            } else {
-              this.$refs.errNotice.open(res.message)
+            } else { // 单实例
+              if (row.items && row.items.length > 0) {
+                this.$set(row, 'itemPage', row.items.map(i => {
+                  let preValue = values[0].preData?.[i.name]
+                  let lastValue = values[0].data?.[i.name]
+                  if (i.dataType === 'enum' && i.dict != null && i.dict !== '') {
+                    if ((preValue != null && preValue !== '') || (lastValue != null && lastValue !== '')) {
+                      const dictionaryCache = this.$store.getters.dictionaryInfo
+                      const options = dictionaryCache[i.dict].options
+                      for (let val of options) {
+                        const enumValue = this.changeType(dictionaryCache[i.dict], val.value)
+                        if (preValue != null && preValue !== '' && preValue === enumValue) {
+                          preValue = val.label
+                        }
+                        if (lastValue != null && lastValue !== '' && lastValue === enumValue) {
+                          lastValue = val.label
+                        }
+                      }
+                    }
+                  }
+                  return {
+                    resourceClass: this.settingData.resourceClass,
+                    resourceId: this.settingData.resourceId,
+                    indicatorId: row.id,
+                    indicatorName: row.name,
+                    indicatorLabel: row.label,
+                    itemName: i.name,
+                    lastTime: row.collectorTime,
+                    label: i.label,
+                    unit: i.unit,
+                    dataType: i.dataType,
+                    preValue: preValue,
+                    lastValue: lastValue,
+                  }
+                }))
+              } else {
+                this.$set(row, 'itemPage', [])
+              }
             }
-            this.$emit('isBusy', false)
-          })
+          } else {
+            this.$set(row, 'itemPage', [])
+          }
+        } else {
+          this.$refs.errNotice.open(res.message)
         }
-      },
-      isBusy(val) {
-        this.$emit('isBusy', val)
+        this.$emit('isBusy', false)
+      })
+    },
+    expandChange(row, expandedRows) {
+      this.expandRows = expandedRows;
+      const index = expandedRows.findIndex(er => er.id == row.id)
+      if (index >= 0) {
+        this.loadExpandData(row)
       }
     },
-  }
+    isBusy(val) {
+      this.$emit('isBusy', val)
+    }
+  },
+}
 </script>
 <style lang="scss" scoped>
-  .table-container {
-    width: 100%;
+.table-container {
+  width: 100%;
+  height: 100%;
+  padding-left: 8px;
+  padding-right: 8px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  margin: 0 auto;
+  background: var(--dashboard-chart-bg);
+  display: flex;
+  flex-direction: column;
+
+  .wd-table-wrapper {
     height: 100%;
-    padding-left: 8px;
-    padding-right: 8px;
-    padding-top: 8px;
-    padding-bottom: 8px;
-    margin: 0 auto;
-    background: var(--dashboard-chart-bg);
+    border: 1px solid transparent;
     display: flex;
     flex-direction: column;
-    .wd-table-wrapper {
-      height: 100%;
-      border: 1px solid transparent;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      .wd-table-content {
-        flex: 1;
-        overflow: hidden;
-        border: 1px solid var(--static-table-wrapper-border-color);
-        ::v-deep .static-table-container {
-          margin-right: -1px;
-          .static-table-wrapper{
-            border: 0 none;
-            &::before, &::after {
-              height: 0;
-            }
-            .el-table__expanded-cell[class*=cell] {
-              padding: 8px 8px 8px 47px;
-            }
+    position: relative;
+
+    .wd-table-content {
+      flex: 1;
+      overflow: hidden;
+      border: 1px solid var(--static-table-wrapper-border-color);
+
+      ::v-deep .static-table-container {
+        margin-right: -1px;
+
+        .static-table-wrapper {
+          border: 0 none;
+
+          &::before, &::after {
+            height: 0;
+          }
+
+          .el-table__expanded-cell[class*=cell] {
+            padding: 8px 8px 8px 47px;
           }
         }
-        .collction-select {
-          display: flex;
-          border: 1px solid var(--static-table-wrapper-border-color);;
-          border-bottom: 0 none;
-          padding-top: 4px;
-          padding-bottom: 4px;
-          .title {
-            margin-left: 14px;
-            margin-right: 8px;
-            white-space: nowrap;
-            color: var(--basic-font-color);
-            line-height: 32px;
-          }
-          .select-btn {
-            width: 360px;
-          }
+      }
+
+      .collction-select {
+        display: flex;
+        border: 1px solid var(--static-table-wrapper-border-color);;
+        border-bottom: 0 none;
+        padding-top: 4px;
+        padding-bottom: 4px;
+
+        .title {
+          margin-left: 14px;
+          margin-right: 8px;
+          white-space: nowrap;
+          color: var(--basic-font-color);
+          line-height: 32px;
+        }
+
+        .select-btn {
+          width: 360px;
         }
       }
     }
   }
+}
 </style>

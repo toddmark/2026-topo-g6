@@ -2,7 +2,7 @@
   <div class="container kb-search-detail">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button key="back" type="primary" @click="goback">返回</hite-button>
+        <hite-button key="back" @click="goback">返回</hite-button>
       </div>
       <section class="main-content">
         <div class="title">{{ label }}</div>

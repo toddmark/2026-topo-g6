@@ -10,13 +10,13 @@ export default {
     return {
       rule: {
         label: "",
-        title: "海得工业网管智能软件监测报告",
         description: "",
         resourceType: "all",
         categoryList: this.$store.getters.dictionaryInfo['health_category'].options.map(item=>item.value),
         resourceIdList: [],
         ipList: [],
-        flag: "1"
+        flag: "1",
+        healthReportStyle:JSON.parse(JSON.stringify(HealthRuleBase.reportStyles))
       },
       readonlyList: []
     }

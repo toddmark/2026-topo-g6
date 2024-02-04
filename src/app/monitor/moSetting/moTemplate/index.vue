@@ -20,18 +20,18 @@
           </el-select>
           <!-- </div> -->
           <div class="btns-wrapper">
-            <hite-button key="1" type="primary" v-show="mode == 'add' || mode == 'edit'" @click="goBack">返回</hite-button>
-            <hite-button key="2" type="primary" v-show="mode == 'add' || mode == 'edit'"
+            <hite-button key="1" v-show="mode == 'add' || mode == 'edit'" @click="goBack">返回</hite-button>
+            <hite-button key="2" v-show="mode == 'add' || mode == 'edit'"
               @click="saveMoTemplate" :disabled="mode == 'edit' && !unsave">保存</hite-button>
-            <hite-button key="3" type="primary" class="to-add-btn" v-show="mode == 'review' || mode == 'edit'"
+            <hite-button key="3" class="to-add-btn" v-show="mode == 'review' || mode == 'edit'"
               @click="toAdd">新增</hite-button>
-            <hite-button key="4" type="primary" v-show="mode == 'review' && form.id != null"
+            <hite-button key="4" v-show="mode == 'review' && form.id != null"
               @click="toCopy">复制</hite-button>
-            <hite-button key="5" type="primary" v-show="mode == 'review' && form.id != null"
+            <hite-button key="5" v-show="mode == 'review' && form.id != null"
               @click="toEdit">编辑</hite-button>
-            <!-- <hite-button key="6" type="primary" v-show="mode == 'review' && form.id != null && !form.isDefault"
+            <!-- <hite-button key="6" v-show="mode == 'review' && form.id != null && !form.isDefault"
               @click="setToDefault">设为缺省</hite-button> -->
-            <hite-button key="7" type="primary" v-show="mode !== 'edit' && form.id != null && !form.isDefault && form.flag === '1'"
+            <hite-button key="7" v-show="mode !== 'edit' && form.id != null && !form.isDefault && form.flag === '1'"
               @click="delMoTemplate">删除</hite-button>
             <resource-count :key="form.id" v-if="form.id != null" :template="form" :templates="templateOptions" style="padding-left: 8px;"></resource-count>
           </div>
@@ -78,22 +78,6 @@
               </hite-collapse-item>
               <hite-collapse-item title="指标信息" name="2">
                 <main class="content">
-                  <hite-form-item label="通断配置" prop="onlineConfig">
-                    <div class="simple-filter-panel">
-                      <div style="flex: 1; overflow: hidden; text-overflow: ellipsis;">
-                        <indicator-item v-model="onlineValues" :meta="form.resourceClass" indicatorKey="name"
-                          :disabled="mode == 'review'" :readonly="mode == 'review'"
-                          @change="onlineValuesChange"></indicator-item>
-                      </div>
-                      <div style="width:120px; margin-left: 8px;">
-                        <hite-select v-model="onlineComparison" :enum="'system_comparison'"
-                          :disabled="mode == 'review'"></hite-select>
-                      </div>
-                      <div style="flex: 1; overflow: hidden; text-overflow: ellipsis; margin-left: 8px;">
-                        <hite-input v-model="onlineParams" :readonly="mode == 'review'"></hite-input>
-                      </div>
-                    </div>
-                  </hite-form-item>
                   <hite-form-item label="指标" prop="indicators">
                     <hite-static-table ref="indicatorTable" v-if="showIndicatorTable"
                       :config="mode == 'review' ? indicatorTableConfig : indicatorTableConfigOp" v-model="indicatorPage"
@@ -124,6 +108,23 @@
                       </template>
                     </hite-static-table>
                   </hite-form-item>
+                  
+                  <hite-row>
+                    <hite-col :span="24">
+                      <hite-form-item label="离线告警等级" prop="alarmLevel">
+                        <el-radio-group v-model="form.alarmLevel" :disabled="mode === 'review'" class="common-level-radios" style="padding-right: 20px;">
+                          <el-radio :label="5"><span class="urgency">紧急</span></el-radio>
+                          <el-radio :label="4"><span class="senior">高级</span></el-radio>
+                          <el-radio :label="3"><span class="lurgency">普通</span></el-radio>
+                          <el-radio :label="2"><span class="general">警告</span></el-radio>
+                          <el-radio :label="1"><span class="hint">提示</span></el-radio>
+                        </el-radio-group>
+                      </hite-form-item>
+                    </hite-col>
+                  </hite-row>
+                  <hite-form-item v-if="showOffAlarmConfig" label="离线参数" prop="offAlarmConfig">
+                    <hite-filter-panel v-model="form.offAlarmConfig" :readonly="mode === 'review'" :columns="[]" :level-limit="2" column-type="indicator" :meta="form.resourceClass" :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']"></hite-filter-panel>
+                  </hite-form-item>
                 </main>
               </hite-collapse-item>
             </hite-collapse>
@@ -142,7 +143,7 @@
           </hite-row>
           <hite-row>
             <hite-form-item label="重试次数" prop="retries">
-              <el-input-number v-model="tempData.retries" :min="0" controls-position="right"></el-input-number>
+              <el-input-number v-model="tempData.retries" :min="0" :max="10" controls-position="right"></el-input-number>
             </hite-form-item>
           </hite-row>
           <hite-row>
@@ -153,8 +154,8 @@
         </hite-form>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogSetIndicatorVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmSetIndicator">确定</hite-button>
+        <hite-button type="default" @click="dialogSetIndicatorVisible = false">取消</hite-button>
+        <hite-button @click="confirmSetIndicator">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="设置" :visible.sync="dialogSetAlarmRuleVisible" width="560px" height="336px" @close="dialogSetAlarmRuleVisible = false">
@@ -169,8 +170,8 @@
         </hite-form>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogSetAlarmRuleVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmSetAlarmRule">确定</hite-button>
+        <hite-button type="default" @click="dialogSetAlarmRuleVisible = false">取消</hite-button>
+        <hite-button @click="confirmSetAlarmRule">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="告警规则" :visible.sync="dialogRulesVisible" width="1275px" height="80%" @close="dialogRulesVisible = false">
@@ -194,8 +195,8 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogRulesVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmRules">确定</hite-button>
+        <hite-button type="default" @click="dialogRulesVisible = false">取消</hite-button>
+        <hite-button @click="confirmRules">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="规则" :visible.sync="dialogNewRuleVisible" width="80%" @close="dialogNewRuleVisible = false">
@@ -306,8 +307,8 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogNewRuleVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="saveConfirmRules">确定</hite-button>
+        <hite-button type="default" @click="dialogNewRuleVisible = false">取消</hite-button>
+        <hite-button @click="saveConfirmRules">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="复制模板" :visible.sync="copyVisible" width="560px" @close="closeCopyDialog">
@@ -322,8 +323,8 @@
         </hite-form>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="closeCopyDialog">取消</hite-button>
-        <hite-button type="primary" @click="confirmCopy">确定</hite-button>
+        <hite-button type="default" @click="closeCopyDialog">取消</hite-button>
+        <hite-button @click="confirmCopy">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-beeper type="websocket" topics="meta_class_resource" @beep="getResourceTreeData"></hite-beeper>
@@ -411,6 +412,9 @@
   }
 
   .right-flexible-wrapper {
+    .common-level-radios {
+      justify-content: flex-start;
+    }
     .urgency {
       color: #F84040;
     }

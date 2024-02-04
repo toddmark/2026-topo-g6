@@ -3,7 +3,7 @@
     <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
         <div class="search-wrapper">
-          <hite-input placeholder="关键词搜索" v-model="filterText" class="search-input" style="margin-bottom: 8px;">
+          <hite-input placeholder="关键字查询" v-model="filterText" class="search-input" style="margin-bottom: 8px;">
             <div class="search-suffix" slot="suffix">
               <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
             </div>
@@ -20,9 +20,9 @@
           <div class="form-wrapper">
             <hite-main-table ref="table" v-if="tableConfig != null" v-model="tableConfig" :page="page" @load="loadPage">
               <template #headers>
-                <hite-button type="primary" @click="addClick">新增</hite-button>
-                <hite-button type="primary" @click="syncClick">同步</hite-button>
-                <hite-button type="primary" @click="batchDelete">删除</hite-button>
+                <hite-button @click="addClick">新增</hite-button>
+                <hite-button @click="syncClick">同步</hite-button>
+                <hite-button @click="batchDelete">删除</hite-button>
               </template>
             </hite-main-table>
           </div>
@@ -48,7 +48,7 @@
           <div class="sync-body">
             <div class="body-title">已选资源</div>
             <div class="del-div">
-              <hite-button type="primary" @click="batchDelSelResource">删除</hite-button>
+              <hite-button @click="batchDelSelResource">删除</hite-button>
             </div>
             <div class="right-table">
               <hite-static-table ref="selResourceTable" :config="selResourceTableConfig" :value="selResourcePage">
@@ -58,9 +58,9 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="closeSync">取消</hite-button>
-        <hite-button type="primary" @click="confirmAllSync">同步所有</hite-button>
-        <hite-button type="primary" @click="confirmSync">同步已选</hite-button>
+        <hite-button  type="default" @click="closeSync">取消</hite-button>
+        <hite-button @click="confirmAllSync">同步所有</hite-button>
+        <hite-button @click="confirmSync">同步已选</hite-button>
       </div>
     </hite-dialog>
     <hite-beeper type="websocket" topics="meta_object_asset_change" @beep="refreshData"></hite-beeper>

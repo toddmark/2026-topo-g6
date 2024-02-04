@@ -23,8 +23,6 @@
         <hite-form-item label="图元下标" iStyle="." v-if="!form.resourceId">
           <hite-switch
             v-model="form.showLabel"
-            active-color="#13ce66"
-            inactive-color="#ff4949"
             :active-value="true"
             :inactive-value="false"
             @change="updateNodeInfo"
@@ -71,15 +69,13 @@
           />
         </hite-form-item>
         <hite-form-item label="锁定位置">
-          <el-switch
+          <hite-switch
             v-model="form.config.isLock"
-            active-color="#13ce66"
-            inactive-color="#ff4949"
             :active-value="true"
             :inactive-value="false"
             @change="updateNodeInfo"
           >
-          </el-switch>
+          </hite-switch>
         </hite-form-item>
         <hite-form-item label="图元位置" iStyle=".">
           <div class="pos-input">
@@ -143,15 +139,13 @@
             ></resource-picker>
           </hite-form-item>
           <hite-form-item v-if="form.resourceId" label="光圈设置" iStyle=".">
-            <el-switch
+            <hite-switch
               v-model="form.showHalo"
-              active-color="#13ce66"
-              inactive-color="#ff4949"
               :active-value="true"
               :inactive-value="false"
               @change="showHaloChange"
             >
-            </el-switch>
+            </hite-switch>
           </hite-form-item>
           <hite-form-item
             v-if="form.resourceId && form.showHalo"
@@ -226,6 +220,7 @@
               @close="virtualNodeDialog = false"
             >
               <el-tree
+                class="virtual-node-tree"
                 ref="virtualNodeTree"
                 :check-strictly="true"
                 show-checkbox
@@ -233,10 +228,26 @@
                 node-key="treeId"
                 @check="virtualNodeTreeCheck"
                 :default-checked-keys="virtualNodeDefaultCheckedKeys"
-              ></el-tree>
+              >
+                <div
+                  class="custom-tree-node"
+                  :data-treeId="`${data.id}-${data.isLeaf}`"
+                  slot-scope="{ data }"
+                >
+                  <div class="node-icon">
+                    <svg v-if="!data.isLeaf" class="hite-iconfont">
+                      <use xlink:href="#icon-wenjianjia"></use>
+                    </svg>
+                    <svg v-if="data.isLeaf" class="hite-iconfont">
+                      <use xlink:href="#icon-tu"></use>
+                    </svg>
+                    <span>{{ data.label }}</span>
+                  </div>
+                </div>
+              </el-tree>
               <span slot="footer" class="dialog-footer">
-                <el-button type="primary" @click="virtualNodeDialog = false"
-                  >关闭</el-button
+                <hite-button @click="virtualNodeDialog = false"
+                  >关闭</hite-button
                 >
               </span>
             </hite-dialog>
@@ -467,6 +478,7 @@ export default {
       } else {
         this.$refs.virtualNodeTree.setCheckedNodes([data]);
       }
+
       this.form.config.virtualNode = {
         id: data.id,
         isLeaf: data.isLeaf,
@@ -553,6 +565,31 @@ export default {
   position: absolute;
   left: 0;
   top: 4px;
+}
+
+.virtual-node-tree {
+  .custom-tree-node {
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-right: 6px;
+    &:hover {
+      .node-operate {
+        display: block;
+      }
+    }
+  }
+  .node-icon {
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hite-iconfont {
+    width: 18px;
+    height: 18px;
+  }
 }
 </style>
 

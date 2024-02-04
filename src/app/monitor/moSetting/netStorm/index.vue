@@ -10,8 +10,8 @@
           @load="loadPage"
         >
           <template #headers>
-            <hite-button type="primary" @click="addClick">新增</hite-button>
-            <hite-button type="primary" @click="batchDel">删除</hite-button>
+            <hite-button @click="addClick">新增</hite-button>
+            <hite-button @click="batchDel">删除</hite-button>
           </template>
           <template v-slot:row="data">
             <span
@@ -20,6 +20,12 @@
             >
               {{ data.row.enable ? "启用" : "停用" }}
             </span>
+            <hite-enum
+              v-if="data.column.name === 'alarmLevel'"
+              :class="__getAlarmLevelColor(data.row.alarmLevel)"
+              :value="data.row.alarmLevel"
+              enum="monitor_detector_level"
+            ></hite-enum>
           </template>
         </hite-main-table>
       </div>
@@ -44,28 +50,58 @@ export default {
         columns: [
           {
             name: "label",
-            label: "规则",
-            width: 350,
+            label: "告警名称",
+            width: 200,
             type: "router",
             router: { name: "stormSettingPreview", params: "id" },
           },
           {
-            name: "interval",
-            label: "频率",
-            width: 180,
-            widthFixed: true,
+            name: "alarmLevel",
+            label: "告警等级",
+            type: "template",
+            enum: "monitor_detector_level",
+            width: 100,
           },
           {
             name: "enable",
-            label: "状态",
+            label: "规则状态",
             type: "template",
-            options: [
-              { value: 1, label: "启用" },
-              { value: 0, label: "停用" },
-            ],
-            width: 80,
+            width: 100,
           },
-          { name: "collectorCount", label: "对象总数", width: 250 },
+          {
+            name: "interval",
+            label: "监测频率(S)",
+            width: 100,
+          },
+          {
+            name: "stormRate",
+            label: "触发门限(%)",
+            width: 100,
+          },
+          {
+            name: "deviceCount",
+            label: "资源数量",
+            width: 100,
+          },
+          {
+            name: "portCount",
+            label: "端口数量",
+            width: 100,
+          },
+          {
+            name: "vlanCount",
+            label: "VLAN数量",
+            width: 100,
+          },
+          {
+            name: "updatedTime",
+            label: "更新时间",
+            type: Date,
+            sortable: "auto",
+            width: 180,
+            widthFixed: true,
+          },
+          // { name: "collectorCount", label: "对象总数", width: 250 },
         ],
         operation: {
           actions: [

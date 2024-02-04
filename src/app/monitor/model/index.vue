@@ -16,7 +16,7 @@
           <section class="right-flexible-wrapper" style="padding:10px">
             <hite-static-table ref="table" :config="config" v-model="data">
               <template #headers>
-                <hite-button type="primary" @click="openAdd()">新增</hite-button>
+                <hite-button @click="openAdd()">新增</hite-button>
               </template>
 
               <template v-slot:expand="expand">
@@ -42,8 +42,8 @@
           </hite-form-item>
         </hite-form>
         <div slot="footer" class="dialog-footer">
-          <hite-button @click="closeAdd">取消</hite-button>
-          <hite-button type="primary" @click="confirmAdd">确定</hite-button>
+          <hite-button type="default" @click="closeAdd">取消</hite-button>
+          <hite-button @click="confirmAdd">确定</hite-button>
         </div>
       </hite-dialog>
       <hite-dialog title="模块" :visible.sync="edit.visible" width="30%" @close="closeEdit">
@@ -56,8 +56,8 @@
           </hite-form-item>
         </hite-form>
         <div slot="footer" class="dialog-footer">
-          <hite-button @click="closeEdit">取消</hite-button>
-          <hite-button type="primary" @click="confirmEdit">确定</hite-button>
+          <hite-button type="default" @click="closeEdit">取消</hite-button>
+          <hite-button @click="confirmEdit">确定</hite-button>
         </div>
       </hite-dialog>
     </el-tab-pane>

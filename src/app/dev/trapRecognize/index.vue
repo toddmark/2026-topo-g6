@@ -20,8 +20,8 @@
         <div class="right-flexible-wrapper">
           <hite-main-table ref="table" :config="currTreeNode && currTreeNode.name == 'ifOperStatus'? operStatusTableConfig: tableConfig" v-if="showTable" :page="page" @load="loadPage">
             <template #headers>
-              <hite-button type="primary" permission="sso:user:add" @click="addTrapRecognize">新增</hite-button>
-              <hite-button type="primary" permission="sso:user:del" @click="batchDelTrapRecognize">删除</hite-button>
+              <hite-button permission="sso:user:add" @click="addTrapRecognize">新增</hite-button>
+              <hite-button permission="sso:user:del" @click="batchDelTrapRecognize">删除</hite-button>
             </template>
             <template v-slot:row="data">
               <template v-if="data.column.name == 'resourceLabel'">

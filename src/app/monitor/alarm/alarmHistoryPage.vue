@@ -74,7 +74,7 @@
         </div>
       </div>
     </left-right-template>
-    <hite-dialog title="确认告警" :visible.sync="dialogConfirmVisible" width="30%" @close="dialogConfirmVisible = false">
+    <hite-dialog title="留言" :visible.sync="dialogConfirmVisible" width="30%" @close="dialogConfirmVisible = false">
       <hite-form :model="confirmForm" :rules="confirmRules" label-position="right" label-width="80px" ref="confirmForm"
         class="dialog-form">
         <hite-form-item label="附件" prop="fileCode" style="margin-bottom: 3px;">
@@ -89,13 +89,13 @@
             <i class="file-remove iconfont" @click="removeFile">&#xe62f;</i>
           </div>
         </hite-form-item>
-        <hite-form-item label="确认信息" prop="confirmInfo">
+        <hite-form-item label="留言信息" prop="confirmInfo">
           <hite-input v-model="confirmForm.confirmInfo" placeholder="请输入" type="textarea" maxlength="1000" :rows="4"></hite-input>
         </hite-form-item>
       </hite-form>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogConfirmVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmAlarm">确定</hite-button>
+        <hite-button type="default" @click="dialogConfirmVisible = false">取消</hite-button>
+        <hite-button @click="confirmAlarm">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-beeper v-if="isBeeper" type="timer" :timeout="1" @beep="refreshDuration"></hite-beeper>

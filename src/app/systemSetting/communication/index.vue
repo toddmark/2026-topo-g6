@@ -10,8 +10,8 @@
       </div>
       <div class="rightsideCollapseBody" slot="rightside">
         <div class="btns-wrapper">
-          <hite-button type="primary" @click="saveCom">保存</hite-button>
-          <hite-button type="primary" @click="openTestCom">测试</hite-button>
+          <hite-button @click="saveCom">保存</hite-button>
+          <hite-button @click="openTestCom">测试</hite-button>
         </div>
         <section class="right-flexible-wrapper">
           <hite-form :model="form" :rules="rules" label-position="right" label-width="140px" ref="form" class="content-form">
@@ -47,7 +47,7 @@
                     <el-col :span="12">
                       <el-row>
                         <hite-form-item label="重试次数" prop="retries">
-                          <el-input-number v-model="form.retries" :min="0" controls-position="right"></el-input-number>
+                          <el-input-number v-model="form.retries" :min="0" :max="10" controls-position="right"></el-input-number>
                         </hite-form-item>
                       </el-row>
                     </el-col>
@@ -97,8 +97,8 @@
         </hite-form>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogTestVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="testCom">确定</hite-button>
+        <hite-button type="default" @click="dialogTestVisible = false">取消</hite-button>
+        <hite-button @click="testCom">确定</hite-button>
       </div>
     </hite-dialog>
   </div>

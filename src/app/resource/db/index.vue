@@ -3,7 +3,7 @@
     <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
         <div class="search-wrapper">
-          <hite-input placeholder="关键词搜索" v-model="filterText" class="search-input">
+          <hite-input placeholder="关键字查询" v-model="filterText" class="search-input">
             <div class="search-suffix" slot="suffix">
               <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
             </div>
@@ -21,8 +21,8 @@
           <div class="form-wrapper">
             <hite-main-table ref="table" v-if="tableLoaded" v-model="tableConfig" :page="page" @load="loadPage">
               <template #headers>
-                <hite-button type="primary" @click="addClick" v-if="notAbstract">新增</hite-button>
-                <hite-button type="primary" @click="batchDelete">删除</hite-button>
+                <hite-button @click="addClick" v-if="notAbstract">新增</hite-button>
+                <hite-button @click="batchDelete">删除</hite-button>
               </template>
             </hite-main-table>
           </div>

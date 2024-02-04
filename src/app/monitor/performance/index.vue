@@ -13,8 +13,8 @@
           <div class="form-wrapper">
             <hite-main-table ref="table" v-if="tableLoaded" v-model="tableConfig" :page="page" @load="loadPage">
               <template #headers>
-                <hite-button type="primary" @click="batch(true);">启用</hite-button>
-                <hite-button type="primary" @click="batch(false);">停用</hite-button>
+                <hite-button @click="batch(true);">启用</hite-button>
+                <hite-button @click="batch(false);">停用</hite-button>
               </template>
             </hite-main-table>
           </div>
@@ -25,8 +25,6 @@
 </template>
 
 <script src="./index.js"></script>
-
-
 <style lang="scss">
 .resource-container {
   .leftsideBody {

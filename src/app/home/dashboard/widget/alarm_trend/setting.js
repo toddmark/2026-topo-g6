@@ -42,7 +42,7 @@ export default {
         frequency: -1,
         alarmLevel: ['1', '2', '3', '4', '5'],
         chartType: "bar",
-        graphProps: ['showUnit', 'showLegend', 'showTag'],
+        graphProps: ['showLegend', 'showTag'],
         timeRange: '1',
         fewHours: 1,
         dateTimeRange: null,

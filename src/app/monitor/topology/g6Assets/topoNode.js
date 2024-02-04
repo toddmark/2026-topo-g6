@@ -1,5 +1,6 @@
 import G6 from "@antv/g6";
 import { nodeLabelOptions } from "../constant";
+import { AlarmLevel } from "./utils";
 
 
 const TopoNode = (options) => {
@@ -150,7 +151,7 @@ const TopoNode = (options) => {
 
           } else {
 
-            const { customLabel, metaClass, ip } = config?.resourceInfo || {};
+            const { customLabel, metaClass, ip, mac } = config?.resourceInfo || {};
             let indexHeight = 0;
             for (let i = 0; i < config.nodeLabelType.length; i++) {
               const whichLabel = config.nodeLabelType[i];
@@ -169,7 +170,7 @@ const TopoNode = (options) => {
                   break;
                 case nodeLabelOptions[3].value:
                   // mac
-                  label = cfg.mac || '';
+                  label = mac || cfg.mac || '';
                   break;
               }
 
@@ -185,7 +186,7 @@ const TopoNode = (options) => {
                 attrs: {
                   // ...style,
                   x: width / 2,
-                  y: Math.round(height + indexHeight),
+                  y: Math.round(height + indexHeight - 8),
                   // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
                   textAlign: 'center',
                   textBaseline: 'middle',
@@ -268,6 +269,21 @@ const TopoNode = (options) => {
           });
         }
 
+        if (cfg.resourceId === 1567000000) {
+          group.addShape('text', {
+            attrs: {
+              x: width / 2,
+              y: 0,
+              textAlign: 'center',
+              textBaseline: 'middle',
+              text: 'RM',
+              fill: 'white',
+              fontSize: Math.round(width * 12 / 50),
+            },
+            name: "rm-text-shape"
+          })
+        }
+
         return keyShape;
       },
 
@@ -281,13 +297,14 @@ const TopoNode = (options) => {
         y = height / 2;
         const circleBg = ['', '#44b2ff', '#f2eb40', '#f88240', '#ac2de9', '#f84040',];
         const r = Math.round(width / 4);
+
         const back1 = group.addShape('circle', {
           zIndex: -3,
           attrs: {
             x,
             y,
             r: 0,
-            fill: circleBg[maxLevel],
+            fill: circleBg[maxLevel || 1],
             opacity: 1,
           },
           // must be assigned in G6 3.3 and later versions. it can be any string you want
@@ -311,8 +328,10 @@ const TopoNode = (options) => {
             const diff = ratio <= 0.5 ? ratio : (1 - ratio);
             let radius = r * 4;
             // 返回这一帧需要变化的参数集，这里只包含了半径
+
+            const finalR = Math.round(radius * diff * 2 * zoom)
             return {
-              r: Math.round(radius * diff * 2 * zoom),
+              r: finalR > 50 ? 50 : finalR,
               opacity: 0.5,
             };
           },
@@ -339,16 +358,17 @@ const TopoNode = (options) => {
 
         if (alarmCount > 0 && !config.hasDeleted && mode === 'default') {
           if (alarmLevel) {
-            if (maxLevel >= alarmLevel) {
+            if (maxLevel && maxLevel >= alarmLevel) {
               this.renderBreathShape(cfg, group);
             }
           } else {
+
             group.addShape('marker', {
               attrs: {
                 x: width,
                 y: 0,
                 r: width / 5,
-                fill: "#f00",
+                fill: AlarmLevel[maxLevel]?.color || "#f00",
                 symbol: 'circle',
               },
               // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性

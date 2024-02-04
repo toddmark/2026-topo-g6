@@ -52,13 +52,14 @@ export default {
               }
             }]
         },
+        defaultExpandAll: true,
       },
       childTableConfig: {
         selectMode: "",
         columns: [
           { name: "name", label: "服务名称", sortable:"auto", width: 250, widthFixed: true },
           { name: "enable", label: "接收状态", sortable:"auto", type: "template", width: 100, widthFixed: true },
-          { name: "ipRange", label: "IP范围", sortable:"auto", type: "template", width: 250, widthFixed: true },
+          { name: "_ipRange", label: "IP范围", sortable:"auto", width: 250, widthFixed: true },
           { name: "description", label: "描述", sortable:"auto", width: 350 },
         ],
         operation:{
@@ -290,6 +291,7 @@ export default {
         }
 
         item._parentRow = expand.row;
+        item._ipRange = item.ipRange.join(", ") || "-";
 
         return item;
       });

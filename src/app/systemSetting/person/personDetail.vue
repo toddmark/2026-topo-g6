@@ -2,8 +2,8 @@
   <div class="container personDetail-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button type="primary" permission="sso:user:edit" @click="goEdit">编辑</hite-button>
+        <hite-button @click="goback">返回</hite-button>
+        <hite-button permission="sso:user:edit" @click="goEdit">编辑</hite-button>
       </div>
       <section class="main-content">
         <hite-form :model="form" label-position="right" label-width="120px" ref="form" class="content-form">
@@ -52,20 +52,20 @@
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
-                    <hite-form-item label="身份证号" prop="idCard">
-                      <hite-input v-model="form.idCard" readonly="readonly"></hite-input>
+                    <hite-form-item label="通讯地址" prop="address">
+                      <hite-input v-model="form.address" readonly="readonly"></hite-input>
                     </hite-form-item>
                   </el-col>
                 </el-row>
                 <el-row>
                   <el-col :span="12">
-                    <hite-form-item label="通讯地址" prop="address">
-                      <hite-input v-model="form.address" readonly="readonly"></hite-input>
+                    <hite-form-item label="户籍地址" prop="residence">
+                      <hite-input v-model="form.residence" readonly="readonly"></hite-input>
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
-                    <hite-form-item label="户籍地址" prop="residence">
-                      <hite-input v-model="form.residence" readonly="readonly"></hite-input>
+                    <hite-form-item label="身份证号" prop="idCard">
+                      <hite-input v-model="form.idCard" readonly="readonly"></hite-input>
                     </hite-form-item>
                   </el-col>
                 </el-row>

@@ -2,8 +2,8 @@
     <div class="container formAdd-container">
       <section class="main-collapse-wrapper">
         <div class="btns-wrapper">
-          <hite-button type="primary" @click="goback">返回</hite-button>
-          <hite-button type="primary" @click="save">保存</hite-button>
+          <hite-button @click="goback">返回</hite-button>
+          <hite-button @click="save">保存</hite-button>
         </div>
         <section class="main-content">
           <hite-form
@@ -21,10 +21,7 @@
                   <hite-row>
                     <hite-col :span="12">
                       <hite-form-item label="表单标识" prop="name">
-                        <hite-input
-                          v-model="form.name"
-                          placeholder="请输入"
-                          maxlength="20"
+                        <hite-input v-model="form.name" placeholder="请输入" maxlength="20"
                         ></hite-input>
                       </hite-form-item>
                     </hite-col>
@@ -49,7 +46,7 @@
                       </hite-form-item>
                     </hite-col>
                     <hite-col :span="12">
-                      <hite-form-item v-if="form.category == 'resource'" label="资源类型">
+                      <hite-form-item v-if="form.category == 'resource'" label="资源类型" prop="dataSource.name">
                         <meta-resource v-model="form.dataSource.name"></meta-resource>
                       </hite-form-item>
                       <hite-form-item v-else-if="form.category == 'component'" label="部件类型">

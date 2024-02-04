@@ -2,8 +2,8 @@
   <div class="container trapSettingAdd-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button type="primary" @click="save">保存</hite-button>
+        <hite-button @click="goback">返回</hite-button>
+        <hite-button @click="save">保存</hite-button>
       </div>
       <section class="main-content">
         <hite-form
@@ -59,10 +59,7 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="规则状态">
-                      <hite-switch
-                        v-model="form.enable"
-                        active-color="#13ce66"
-                        inactive-color="#ff4949"
+                      <hite-switch v-model="form.enable"
                         active-text="启用"
                         inactive-text="停用">
                       </hite-switch>
@@ -78,7 +75,7 @@
                 </hite-row>
               </main>
             </hite-collapse-item>
-            <hite-collapse-item title="告警条件" name="2">
+            <hite-collapse-item title="告警信息" name="2">
               <main class="content">
                 <hite-row v-if="form.version == 'V1'">
                   <hite-col :span="12">
@@ -100,18 +97,18 @@
                   </hite-col>
                 </hite-row>
                 <hite-row>
-                  <hite-form-item label="参数设置" prop="alarmConfig">
-                    <hite-filter-panel v-model="form.alarmConfig" :columns="[]" :headerTitles="['参数', 'OID', '比较符', '阈值', '关联条件']" columnType="input"></hite-filter-panel>
+                  <hite-form-item label="参数设置">
+                    <hite-filter-panel v-model="form.alarmConfig" :headerTitles="['参数', 'OID', '比较符', '阈值', '关联条件']" columnType="input"></hite-filter-panel>
                   </hite-form-item>
                 </hite-row>
               </main>
             </hite-collapse-item>
-            <hite-collapse-item title="恢复条件" name="3">
+            <hite-collapse-item title="恢复信息" name="3">
               <main class="content">
                 <hite-row v-if="form.version == 'V1'">
                   <hite-col :span="12">
                     <hite-form-item label="Trap类型">
-                      <hite-select v-model="form.restoreTrapType" enum="generic_trap" placeholder="请选择"></hite-select>
+                      <hite-select v-model="form.restoreTrapType" enum="generic_trap" placeholder="请选择" first></hite-select>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
@@ -135,7 +132,7 @@
                 </hite-row>
                 <hite-row>
                   <hite-form-item label="参数设置" prop="restoreConfig" v-if="form.restoreCustom">
-                    <hite-filter-panel v-model="form.restoreConfig" :columns="[]" :headerTitles="['参数', 'OID', '比较符', '阈值', '关联条件']" columnType="input"></hite-filter-panel>
+                    <hite-filter-panel v-model="form.restoreConfig" :headerTitles="['参数', 'OID', '比较符', '阈值', '关联条件']" columnType="input"></hite-filter-panel>
                   </hite-form-item>
                 </hite-row>
               </main>

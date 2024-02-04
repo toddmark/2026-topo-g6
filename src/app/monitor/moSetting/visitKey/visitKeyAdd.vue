@@ -2,10 +2,10 @@
   <div class="container visitKeyAdd-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button type="primary" @click="save">保存</hite-button>
-        <hite-button type="primary" @click="showResource = true">命中清单</hite-button>
-        <hite-button v-if="ifShowTestBtn" type="primary" key="test" @click="openTest">测试</hite-button>
+        <hite-button @click="goback">返回</hite-button>
+        <hite-button @click="save">保存</hite-button>
+        <hite-button @click="showResource = true">命中清单</hite-button>
+        <hite-button v-if="ifShowTestBtn" key="test" @click="openTest">测试</hite-button>
       </div>
       <section class="main-content">
         <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form"
@@ -148,7 +148,7 @@
               <main class="content">
                 <hite-form-item label="资源条件" prop="conditions" key="conditions"
                   v-if="form.resourceClass != null && form.resourceClass != ''">
-                  <hite-filter-panel v-model="form.conditions" :mode="'tree'" :columns="properties"
+                  <hite-filter-panel v-model="form.conditions" :level-limit="3" :columns="properties"
                     :headerTitles="['参数', '属性名称', '比较符', '阈值', '关联条件']"></hite-filter-panel>
                 </hite-form-item>
               </main>
@@ -166,7 +166,7 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button type="primary" @click="showResource = false">关闭</hite-button>
+        <hite-button @click="showResource = false">关闭</hite-button>
       </div>
     </hite-dialog>
   </div>

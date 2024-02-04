@@ -2,18 +2,16 @@
   <div class="container syslog-setting-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="goback">返回</hite-button>
+        <hite-button @click="goback">返回</hite-button>
         <hite-button
           v-if="ifShowEditBtn && !form.enable"
           key="edit"
-          type="primary"
           @click="goEdit"
           >编辑</hite-button
         >
         <hite-button
           v-if="ifAddMode || ifEditMode"
           key="save"
-          type="primary"
           @click="save"
           :disabled="!unsave && ifEditMode"
           >保存</hite-button
@@ -21,7 +19,6 @@
         <hite-button
           v-if="ifDetailMode || ifEditMode"
           key="add"
-          type="primary"
           @click="goAdd"
           >新增</hite-button
         >
@@ -111,10 +108,7 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="规则状态">
-                      <hite-switch
-                        v-model="form.enable"
-                        active-color="#13ce66"
-                        inactive-color="#ff4949"
+                      <hite-switch v-model="form.enable"
                         active-text="启用"
                         inactive-text="停用"
                         :disabled="true"
@@ -153,7 +147,7 @@
                 </hite-row>
               </main>
             </hite-collapse-item>
-            <hite-collapse-item title="告警条件" name="2">
+            <hite-collapse-item title="告警信息" name="2">
               <main class="content">
                 <hite-row>
                   <hite-form-item label="参数设置" prop="alarmCondition">
@@ -169,7 +163,7 @@
               </main>
             </hite-collapse-item>
             <hite-collapse-item
-              title="恢复条件"
+              title="恢复信息"
               name="3"
               v-if="form.alarmCondition.length > 0"
             >

@@ -2,7 +2,7 @@
   <div>
     <hite-main-table ref="table" v-model="config" :page="data" @load="loadPage">
       <template #headers>
-        <hite-button type="primary" @click="openAdd()">新增</hite-button>
+        <hite-button @click="openAdd()">新增</hite-button>
       </template>
     </hite-main-table>
     <hite-dialog title="参数" :visible.sync="add.visible" width="30%" @close="closeAdd">
@@ -17,7 +17,7 @@
       </hite-form>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="closeAdd">取消</hite-button>
-        <hite-button type="primary" @click="confirmAdd">确定</hite-button>
+        <hite-button @click="confirmAdd">确定</hite-button>
       </div>
     </hite-dialog>
   </div>

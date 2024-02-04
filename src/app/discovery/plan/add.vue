@@ -2,8 +2,8 @@
   <div class="container">
     <div class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="goBack">返回</hite-button>
-        <hite-button type="primary" @click="save">保存</hite-button>
+        <hite-button @click="goBack">返回</hite-button>
+        <hite-button @click="save">保存</hite-button>
       </div>
       <div class="main-content">
         <hite-collapse>
@@ -44,12 +44,11 @@
                   </hite-form-item>
                 </hite-col>
                 <hite-col :span="24" :gutter="20">
-                  <hite-form-item label="生效IP网段">
+                  <hite-form-item label="生效IP网段" prop="ipRanges">
                     <hite-ip-range v-model="plan.ipRanges" :multiple="true"></hite-ip-range>
                   </hite-form-item>
                   <hite-form-item label="排除IP网段">
                     <hite-ip-range v-model="plan.excludeIpRanges" :multiple="true"></hite-ip-range>
-                    <!-- <el-select v-model="plan.excludeIpRanges" multiple allow-create filterable default-first-option placeholder="请输入IP网段"></el-select> -->
                   </hite-form-item>
                 </hite-col>
                 <hite-col :span="24" style="display: flex;">

@@ -48,6 +48,11 @@ export default {
     }
   },
   methods: {
+    goAdd() {
+      this.$toPage({
+        name: 'discoveryPlanAdd'
+      })
+    },
     goBack() {
       if(this.unsave) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {

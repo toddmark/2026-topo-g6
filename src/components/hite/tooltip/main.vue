@@ -96,7 +96,7 @@
     methods: {
       tooltipMouseEnter(e) {
         let wrappedElement = null
-        let tooltipChildNode = e.target.classList.contains('el-tooltip')? e.target: e.target.querySelector('.el-tooltip');
+        let tooltipChildNode = e.currentTarget.classList.contains('el-tooltip') ? e.currentTarget: e.currentTarget.querySelector('.el-tooltip');
         if(tooltipChildNode && this.type == 'table-header') {
           const parentNode = tooltipChildNode.parentNode
           if(parentNode.classList.contains('cell')) {

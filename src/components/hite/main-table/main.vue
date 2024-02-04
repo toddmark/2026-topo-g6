@@ -27,7 +27,7 @@
 
           <div v-if="(enumMap[filter.column] != undefined && enumMap[filter.column] != '') || filter.meta" >
             <el-col :span="4">
-              <hite-select v-model="filter.comparison" :enum="'system_comparison'" :ignore="['GT','LT','GE','LE','LIKE','NOT_LIKE','BT','IS_N','IS_NN']"  @change="changeCom(index)" first>
+              <hite-select v-model="filter.comparison" :enum="'meta_comparison'" @change="changeCom(index)" first>
               </hite-select>
             </el-col>
           </div>
@@ -115,7 +115,7 @@
         </el-row>
       </div>
       <div class="search-group" v-if="search.mode == 'advanced'">
-        <hite-button type="primary" @click="onFilterSearch">确认搜索</hite-button>
+        <hite-button @click="onFilterSearch">确认搜索</hite-button>
       </div>
     </template>
     <div class="table-content">

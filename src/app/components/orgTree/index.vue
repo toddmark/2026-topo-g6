@@ -1,7 +1,7 @@
 <template>
    <div class="tree-container">
       <div class="search-wrapper">
-        <hite-input placeholder="关键词搜索" v-model="filterText" class="search-input">
+        <hite-input placeholder="关键字查询" v-model="filterText" class="search-input">
           <div class="search-suffix" slot="suffix">
             <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
           </div>
@@ -57,9 +57,13 @@
       reload() {
         this.getData().then(res => {
           this.$nextTick(() => {
-            if(this.nodeId != null && this.nodeId != '') {
-              this.$refs.tree.setCurrentKey(this.nodeId)
+            let { nodeId } = this;
+
+            if(nodeId == null || nodeId == '') {
+              nodeId = this.treeData[0].id;
             }
+
+            this.$refs.tree.setCurrentKey(nodeId)
           })
         });
       },

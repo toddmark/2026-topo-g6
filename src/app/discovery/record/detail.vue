@@ -2,8 +2,8 @@
   <div class="container">
     <div class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="goBack">返回</hite-button>
-        <hite-button type="primary" @click="stop" v-if="record.status == 'processing'">终止发现</hite-button>
+        <hite-button @click="goBack">返回</hite-button>
+        <hite-button @click="stop" v-if="record.status == 'processing'">终止发现</hite-button>
       </div>
       <div class="main-content">
         <hite-collapse>
@@ -18,7 +18,7 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="规则名称">
-                      <hite-link :border="true" @click="record.param.visible = true">{{ record.planName }}</hite-link>
+                      <hite-link :border="true" @click="ruleVisible = true">{{ record.planName }}</hite-link>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -68,12 +68,8 @@
                             <hite-main-table ref="table" v-if="tableLoaded" v-model="tableConfig" :page="page"
                               @load="loadPage" style="height: calc(100vh - 480px);">
                               <template #headers>
-                                <hite-button type="primary" @click="batchImport">入库</hite-button>
+                                <hite-button @click="batchImport">入库</hite-button>
                               </template>
-                              <!-- <template v-slot:row="scope">
-                                <el-link :underline="false" type="primary" v-if="scope.column.name == 'name'">{{ scope.row.name }}</el-link>
-                                <el-link :underline="false" type="primary" v-if="scope.column.name == 'label'">{{ scope.row.label }}</el-link>
-                              </template> -->
                             </hite-main-table>
                           </el-scrollbar>
                         </div>
@@ -102,14 +98,14 @@
           </hite-form>
         </hite-collapse>
       </div>
-      <hite-dialog :title="'规则参数'" :visible="record.param.visible" width="1000px" height="80%" @close="record.param.visible = false">
+      <hite-dialog :title="'规则参数'" :visible="ruleVisible" width="1000px" height="80%" @close="ruleVisible = false">
         <div style="padding:2px 12px 2px 12px;">
           <main class="content" style="padding:12px 1px 1px 1px;">
             <plan-info :params="record.param"></plan-info>
           </main>
         </div>
         <div slot="footer" class="dialog-footer">
-          <hite-button @click="record.param.visible = false">关闭</hite-button>
+          <hite-button @click="ruleVisible = false">关闭</hite-button>
         </div>
       </hite-dialog>
     </div>

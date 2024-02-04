@@ -132,8 +132,8 @@
         </hite-form>
       </div>
       <span slot="footer" class="dialog-footer">
-        <el-button @click="closeTool">取消</el-button>
-        <el-button type="primary" :loading="started" @click="executeTool">执行</el-button>
+        <el-button type="default" @click="closeTool">取消</el-button>
+        <el-button :loading="started" @click="executeTool">执行</el-button>
       </span>
     </hite-dialog>
     <hite-dialog title="访问凭据" :visible.sync="dialogVisitKeyVisible" key="visitKey-dialog" width="90%" height="80%" @close="dialogVisitKeyVisible = false">
@@ -145,8 +145,8 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <el-button @click="dialogVisitKeyVisible = false">取消</el-button>
-        <hite-button type="primary" @click="confirmVisitKey">确定</hite-button>
+        <el-button type="default" @click="dialogVisitKeyVisible = false">取消</el-button>
+        <hite-button @click="confirmVisitKey">确定</hite-button>
       </div>
     </hite-dialog>
   </div>
@@ -313,6 +313,7 @@ export default {
         .then(() => {
           const { snmpSetParam, ...reqData } = this.config.params;
           this.started = true;
+          this.addMessage("开始执行!");
           programService.testProgram(reqData)
             .then((res) => {
               const { status, data } = res;
@@ -321,12 +322,13 @@ export default {
                 this.addMessage(message);
               } else {
                 const msg = res.message || "失败";
-                // this.$message.error(msg);
+                this.addMessage(msg);
                 this.$errorTip(msg);
               }
             })
             .finally(() => {
               this.started = false;
+              this.addMessage("执行完成!");
             });
         });
     },

@@ -20,10 +20,9 @@
               <!-- 修改 -->
               <hite-button
                 v-if="ifAdministrator"
-                type="primary"
                 permission="sso:session:del"
                 @click="sessionExitAll"
-                >强退</hite-button
+                >强制退出</hite-button
               >
             </div>
           </div>
@@ -69,7 +68,7 @@
             </hite-row>
           </div>
           <div class="search-group" v-if="search.mode == 'advanced'">
-            <hite-button type="primary" @click="onFilterSearch"
+            <hite-button @click="onFilterSearch"
               >确认搜索</hite-button
             >
           </div>

@@ -3,7 +3,7 @@ import resourceMeta from '@/app/components/meta/resource/index.vue'
 import resourcePicker from "@/app/components/resource/picker/index.vue";
 import resourceService from "@/api/cmdb/resourceService.js";
 import enumSelect from '@/app/components/enum/select';
-import indicatorItemCascader from '@/app/home/dashboard/widget/performance/components/indicatorItemCascader.vue'
+import indicatorItemCascader from '@/app/components/indicator/cascader/index.vue'
 import { min } from 'lodash';
 
 export default {
@@ -27,13 +27,13 @@ export default {
       if (value === null || value === '') {
         callback(new Error('请选择时间范围'));
       } else if (value === 'few') {
-        if(this.form.fewHours == null || this.form.fewHours == '' || this.form.fewHours <= 0) {
+        if (this.form.fewHours == null || this.form.fewHours == '' || this.form.fewHours <= 0) {
           callback(new Error('请选择时间范围'));
         } else {
           callback();
         }
       } else if (value === 'custom') {
-        if(this.form.dateTimeRange == null || this.form.dateTimeRange == '') {
+        if (this.form.dateTimeRange == null || this.form.dateTimeRange == '') {
           callback(new Error('请选择时间范围'));
         } else {
           callback();
@@ -45,24 +45,32 @@ export default {
     const checkIndicatorPageSelected = (rule, value, callback) => {
       if (value === null || value.length == 0) {
         callback(new Error('请添加性能指标'));
-      } else  {
-        for(let i = 0; i < value.length; i++) {
+      } else {
+        let existItems = [];
+        for (let i = 0; i < value.length; i++) {
           const valueItem = value[i]
-          if(valueItem.resourceClass == null || valueItem.resourceClass == '') {
+          if (valueItem.resourceClass == null || valueItem.resourceClass == '') {
             callback(new Error('有资源类型漏选！'));
             break;
-          } else if(valueItem.resourceId == null && this.dashboardType == 'dashboard') {
+          } else if (valueItem.resourceId == null && this.dashboardType == 'dashboard') {
             callback(new Error('有资源漏选！'));
             break;
-          } else if(valueItem.indicatorName == null) {
+          } else if (valueItem.indicatorName == null) {
             callback(new Error('有指标漏选！'));
             break;
-          } else if(valueItem.itemName == null || valueItem.itemName == '') {
+          } else if (valueItem.itemName == null || valueItem.itemName == '') {
             callback(new Error('有指标项漏选！'));
             break;
-          } else if(valueItem.config.indicatorType == 'collection' && (valueItem.key == null || valueItem.key == '' )) {
+          } else if (valueItem.config.indicatorType == 'collection' && (valueItem.key == null || valueItem.key == '')) {
             callback(new Error('有键值未填写！'));
             break;
+          }
+          let itemSignature = valueItem.resourceClass+"/"+valueItem.resourceId+"/"+valueItem.indicatorName+"/"+valueItem.key;
+          if(existItems.some(item=>item===itemSignature)){
+            callback(new Error('存在重复的项！'));
+            break;
+          }else{
+            existItems.push(itemSignature);
           }
         }
         callback();
@@ -97,21 +105,21 @@ export default {
         ]
       },
       timeRangeOptions: [
-        { value: '1', label: '近24小时'},
-        { value: '3', label: '近3天'},
-        { value: '7', label: '近7天'},
-        { value: '30', label: '近30天'},
-        { value: 'custom', label: '自定义'},
-        { value: 'few', label: '最近'},
+        { value: '1', label: '近24小时' },
+        { value: '3', label: '近3天' },
+        { value: '7', label: '近7天' },
+        { value: '30', label: '近30天' },
+        { value: 'custom', label: '自定义' },
+        { value: 'few', label: '最近' },
       ],
       indicatorSelectedConfig: {
         selectMode: false,
         columns: [
-          { name: "resourceId", label: "资源名称", type:"template", width:180, sortable:false}, 
-          { name: "resourceClass", label: "资源类型", type:"template", width:100, sortable:false}, 
-          { name: "itemName", label: "指标", type:"template", width:180, sortable:false}, 
-          { name: "key", label: "索引", width:120, type:"template", sortable:false}, 
-          { name: "alias", label: "别名", width:150, type:"input", sortable:false}, 
+          { name: "resourceId", label: "资源名称", type: "template", width: 180, sortable: false },
+          { name: "resourceClass", label: "资源类型", type: "template", width: 100, sortable: false },
+          { name: "itemName", label: "指标", type: "template", width: 180, sortable: false },
+          { name: "key", label: "索引", width: 120, type: "template", sortable: false },
+          { name: "alias", label: "别名", width: 150, type: "input", sortable: false },
         ],
         operation: {
           width: 60,
@@ -127,7 +135,7 @@ export default {
           this.pk = minDate;
         },
         disabledDate: (time) => {
-          if(!this.pk == null){
+          if (!this.pk == null) {
             return false;
           } else if ((time - this.pk) > 3 * 24 * 60 * 60 * 1000) {
             return true;
@@ -154,7 +162,7 @@ export default {
   },
   methods: {
     addIndicatorItem() {
-      if(this.form.indicatorPageSelected && this.form.indicatorPageSelected.length >= 6) {
+      if (this.form.indicatorPageSelected && this.form.indicatorPageSelected.length >= 6) {
         this.$message({
           message: '最多添加6个指标项',
           type: 'warning'
@@ -172,12 +180,12 @@ export default {
         config: {
           keyOptions: [],
           indicatorType: '',
-          indicatorItemArr: []
+          indicatorItemArr: ""
         }
       })
     },
     getData() {
-      if(this.localData.config.hasSetting) {
+      if (this.localData.config.hasSetting) {
         this.form.id = this.localData.config.id
         this.form.label = this.localData.label
         this.form.showLabel = this.localData.showLabel
@@ -201,9 +209,9 @@ export default {
       })
     },
     timeRangeChange(val) {
-      if(val === 'custom') {
+      if (val === 'custom') {
         this.form.dateTimeRange = null
-      } else if(val === 'few') {
+      } else if (val === 'few') {
         this.form.fewHours = 1
       }
     },
@@ -214,7 +222,7 @@ export default {
       this.form.indicatorPageSelected.splice(index, 1)
     },
     resourceChange(row, id, val) {
-      if(row.resourceId == null) {
+      if (row.resourceId == null) {
         row.resourceClass = ''
         row.indicatorName = ''
         row.itemName = ''
@@ -223,8 +231,8 @@ export default {
         row.alias = ''
         row.config.keyOptions = []
         row.config.indicatorType = ''
-        row.config.indicatorItemArr = []
-      } else if(row.resourceId == -1) {
+        row.config.indicatorItemArr = ""
+      } else if (row.resourceId == -1) {
         row.resourceClass = ''
         row.indicatorName = ''
         row.itemName = ''
@@ -233,7 +241,7 @@ export default {
         row.alias = ''
         row.config.keyOptions = []
         row.config.indicatorType = ''
-        row.config.indicatorItemArr = []
+        row.config.indicatorItemArr = ""
       } else {
         row.resourceClass = val.metaClass
         row.indicatorName = ''
@@ -243,7 +251,7 @@ export default {
         row.alias = ''
         row.config.keyOptions = []
         row.config.indicatorType = ''
-        row.config.indicatorItemArr = []
+        row.config.indicatorItemArr = ""
       }
     },
     resourceClassChange(row) {
@@ -254,54 +262,56 @@ export default {
       row.alias = ''
       row.config.keyOptions = []
       row.config.indicatorType = ''
-      row.config.indicatorItemArr = []
+      row.config.indicatorItemArr = ""
     },
     indicatorItemChange(row, params) {
       console.log('indicatorItemChange');
-      if(params && params.length > 0) {
-        row.indicatorName = params[0].name
-        const indicatorType = params[0].type
-        row.config.keyOptions = []
-        if(indicatorType == 'collection') {
-          resourceService.getComponentsByIndicator({
-            id: row.resourceId,
-            indicatorList: [
-              row.indicatorName
-            ]
-          }).then(res => {
-            if(res.status == 200) {
-              const data = res.data
-              if(data != null && data[row.indicatorName] != null && data[row.indicatorName].length > 0) {
-                row.config.keyOptions = data[row.indicatorName].map(item => {
-                  const keyStr = item.key
-                  const index = keyStr.indexOf(':')
-                  return {
-                    label: keyStr.slice(index + 1),
-                    value: keyStr.slice(0, index)
-                  }
-                })
+      if (params) {
+        if (params.indicator != null) {
+          row.indicatorName = params.indicator.name
+          const indicatorType = params.indicator.type
+          row.config.keyOptions = []
+          if (indicatorType == 'collection') {
+            resourceService.getComponentsByIndicator({
+              id: row.resourceId,
+              indicatorList: [
+                row.indicatorName
+              ]
+            }).then(res => {
+              if (res.status == 200) {
+                const data = res.data
+                if (data != null && data[row.indicatorName] != null && data[row.indicatorName].length > 0) {
+                  row.config.keyOptions = data[row.indicatorName].map(item => {
+                    const keyStr = item.key
+                    const index = keyStr.indexOf(':')
+                    return {
+                      label: keyStr.slice(index + 1),
+                      value: keyStr.slice(0, index)
+                    }
+                  })
+                }
+              } else {
+                this.$message.error(res.message);
+                this.$errorTip(res.message)
               }
-            } else {
-              this.$message.error(res.message);
-              this.$errorTip(res.message)
-            }
-          })
+            })
+          }
         }
-        if(params.length > 1) {
-          row.itemName = params[1].name 
+        if (params.item != null) {
+          row.itemName = params.item.name
           row.config.indicatorType = indicatorType
-          row.config.indicatorItemArr = [row.indicatorName, row.itemName]
+          row.config.indicatorItemArr = row.indicatorName + "." + row.itemName
         } else {
-          row.itemName = "" 
+          row.itemName = ""
           row.config.indicatorType = indicatorType
-          row.config.indicatorItemArr = [row.indicatorName]
+          // row.config.indicatorItemArr = row.indicatorName
         }
       } else {
         row.indicatorName = ""
-        row.itemName =  ""
+        row.itemName = ""
         row.config.keyOptions = []
         row.config.indicatorType = ''
-        row.config.indicatorItemArr = []
+        row.config.indicatorItemArr = ""
       }
       row.key = ""
       row.unit = ""

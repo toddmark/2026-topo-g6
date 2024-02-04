@@ -14,7 +14,7 @@
       <el-input v-model="element.description" type="textarea" :autosize="{ minRows: 2, maxRows: 3 }"></el-input>
     </el-form-item>
     <el-form-item label="必填">
-      <el-switch v-model="element.parameters.required"></el-switch>
+      <hite-switch v-model="element.parameters.required"></hite-switch>
     </el-form-item>
     <el-form-item label="仪表盘">
       <hite-input :value="element.parameters.dashboardLabel" readonly="readonly" placeholder="请选择">
@@ -31,8 +31,8 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogDashBoardVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmDashBoard">确定</hite-button>
+        <hite-button type="default" @click="dialogDashBoardVisible = false">取消</hite-button>
+        <hite-button @click="confirmDashBoard">确定</hite-button>
       </div>
     </hite-dialog>
   </el-form>

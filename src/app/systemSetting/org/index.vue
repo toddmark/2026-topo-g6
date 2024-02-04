@@ -3,12 +3,12 @@
     <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
         <div class="search-wrapper">
-          <hite-input placeholder="关键词搜索" v-model="filterText" class="search-input">
+          <hite-input placeholder="关键字查询" v-model="filterText" class="search-input">
             <div class="search-suffix" slot="suffix">
               <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
             </div>
           </hite-input>
-          <div class="btn-wrapper" :class="{disabled: (!unsave && !hasNewOrg) }" title="保存" v-if="edite && visible" @click="saveOrgTree">
+          <div class="btn-wrapper" :class="{disabled: (!unsave && !hasNewOrg && !hasDelOrg) }" title="保存" v-if="edite && visible" @click="saveOrgTree">
             <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe67f;</i>
           </div>
           <div class="btn-wrapper" title="刷新" v-if="edite && visible" @click="refreshOrgTree">
@@ -44,7 +44,7 @@
                 <main class="content">
                   <el-row>
                     <el-col :span="12">
-                      <hite-form-item label="组织名称"  prop="name">
+                      <hite-form-item label="组织"  prop="name">
                         <hite-input v-model="form.name" :placeholder="edite? '请输入':''" :readonly="!edite"></hite-input>
                       </hite-form-item>
                     </el-col>
@@ -79,7 +79,7 @@
                       </hite-form-item>
                     </el-col>
                   </el-row>
-                </main> 
+                </main>
               </hite-collapse-item>
               <hite-collapse-item v-if="form.parentId == null" title="平台信息" name="2">
                 <main class="content">
@@ -137,7 +137,7 @@
                       </hite-form-item>
                     </el-col>
                   </el-row>
-                </main> 
+                </main>
               </hite-collapse-item>
             </hite-collapse>
           </hite-form>
@@ -151,7 +151,7 @@
             <template v-slot:row="data">
               <hite-org-nav
                 v-if="data.column.name =='departmentId'"
-                :orgId="data.row.departmentId"  
+                :orgId="data.row.departmentId"
                 >
               </hite-org-nav>
             </template>
@@ -159,8 +159,8 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogPersonVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmAccount">确定</hite-button>
+        <hite-button type="default" @click="dialogPersonVisible = false">取消</hite-button>
+        <hite-button @click="confirmAccount">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-beeper type="websocket" topics="department_change" @beep="getData"></hite-beeper>
@@ -175,6 +175,12 @@
     .search-wrapper {
       display: flex;
       align-items: center;
+
+      .search-input {
+        flex-grow: 1;
+        width: 0;
+      }
+
       .btn-wrapper {
         width: 32px;
         height: 32px;
@@ -199,7 +205,7 @@
         background-color: transparent;
       }
     }
-    
+
     .text {
       font-size: 14px;
     }
@@ -233,8 +239,8 @@
     display: flex;
     flex-direction: column;
   }
-  
-  
+
+
 </style>
 <style lang="scss" scoped>
   .avater {

@@ -1,17 +1,16 @@
-
 <template>
   <div class="container syslog-setting-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="goback">返回</hite-button>
+        <hite-button @click="goback">返回</hite-button>
         <hite-button
           v-show="!ifDetailMode"
-          type="primary"
           @click="save"
           :disabled="!unsave && ifEditMode"
           >保存</hite-button
         >
-        <hite-button type="primary" @click="testEvent">测试</hite-button>
+        <hite-button @click="testEvent">测试</hite-button>
+        <hite-button v-if="ifEditMode" @click="addNewRule">新增</hite-button>
       </div>
       <section class="main-content storm-setting">
         <hite-form
@@ -22,12 +21,12 @@
           ref="form"
           class="content-form"
         >
-          <hite-collapse v-model="showCollapse">
+          <hite-collapse>
             <hite-collapse-item title="基本设置" name="1">
               <main class="content">
                 <el-row>
                   <el-col :span="12">
-                    <hite-form-item label="监测规则" prop="label">
+                    <hite-form-item label="规则名称" prop="label">
                       <hite-input
                         v-model="form.label"
                         placeholder="请输入"
@@ -36,240 +35,335 @@
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
+                    <hite-form-item label="告警等级">
+                      <hite-radio-group
+                        v-model="form.alarmLevel"
+                        :disabled="ifDetailMode"
+                      >
+                        <hite-radio
+                          v-for="item in Object.keys(AlarmLevel).reverse()"
+                          :key="AlarmLevel[item].name"
+                          :label="Number(item)"
+                        >
+                          <span
+                            class="alarmlevel-label"
+                            :style="`background-color: ${AlarmLevel[item].color};`"
+                            >{{ AlarmLevel[item].label }}
+                          </span>
+                        </hite-radio>
+                      </hite-radio-group>
+                    </hite-form-item>
+                  </el-col>
+                  <el-col :span="12">
+                    <hite-form-item label="监测频率(秒)">
+                      <el-input-number
+                        controls-position="right"
+                        :disabled="ifDetailMode"
+                        v-model="form.interval"
+                        :min="0"
+                      />
+                    </hite-form-item>
+                  </el-col>
+                  <el-col :span="12">
                     <hite-form-item label="规则状态">
-                      <el-switch
+                      <hite-switch
                         :disabled="ifDetailMode"
                         v-model="form.enable"
                       />
                     </hite-form-item>
                   </el-col>
-                  <el-col :span="12">
-                    <hite-form-item label="频率（秒）">
-                      <el-input-number
-                        controls-position="right"
+                  <el-col :span="24">
+                    <hite-form-item label="描述">
+                      <hite-input
                         :disabled="ifDetailMode"
-                        v-model="form.interval"
-                        :min="1"
+                        v-model="form.description"
+                        type="textarea"
                       />
-                    </hite-form-item>
-                  </el-col>
-                  <el-col :span="12">
-                    <hite-form-item label="采集器进广播包(pps)">
-                      <el-input-number
-                        :disabled="ifDetailMode"
-                        controls-position="right"
-                        v-model="form.collectorInPkt"
-                        :readonly="ifDetailMode"
-                        :min="1"
-                        :max="99999999"
-                      ></el-input-number>
-                    </hite-form-item>
-                  </el-col>
-                  <el-col :span="12">
-                    <hite-form-item
-                      label="进广播包(pps)"
-                      class="el-form-item-with-ckb"
-                    >
-                      <el-checkbox
-                        :disabled="ifDetailMode"
-                        v-model="form.inPktEnable"
-                      ></el-checkbox>
-                      <el-input-number
-                        class="w95"
-                        controls-position="right"
-                        :disabled="ifDetailMode"
-                        v-model="form.inPkt"
-                        :min="1"
-                        :max="99999999"
-                      ></el-input-number>
-                    </hite-form-item>
-                  </el-col>
-                  <el-col :span="12">
-                    <hite-form-item
-                      label="出广播包(pps)"
-                      class="el-form-item-with-ckb"
-                    >
-                      <el-checkbox
-                        :disabled="ifDetailMode"
-                        v-model="form.outPktEnable"
-                      ></el-checkbox>
-                      <el-input-number
-                        class="w95"
-                        controls-position="right"
-                        :disabled="ifDetailMode"
-                        v-model="form.outPkt"
-                        :min="1"
-                        :max="99999999"
-                      ></el-input-number>
-                    </hite-form-item>
-                  </el-col>
-                  <el-col :span="12">
-                    <hite-form-item
-                      label="进丢包数(pps)"
-                      class="el-form-item-with-ckb"
-                    >
-                      <el-checkbox
-                        :disabled="ifDetailMode"
-                        v-model="form.inDiscardEnable"
-                      ></el-checkbox>
-                      <el-input-number
-                        class="w95"
-                        controls-position="right"
-                        :disabled="ifDetailMode"
-                        v-model="form.inDiscard"
-                        :min="1"
-                        :max="99999999"
-                      ></el-input-number>
-                    </hite-form-item>
-                  </el-col>
-                  <el-col :span="12">
-                    <hite-form-item
-                      label="出丢包数(pps)"
-                      class="el-form-item-with-ckb"
-                    >
-                      <el-checkbox
-                        :disabled="ifDetailMode"
-                        v-model="form.outDiscardEnable"
-                      ></el-checkbox>
-                      <el-input-number
-                        class="w95"
-                        controls-position="right"
-                        :disabled="ifDetailMode"
-                        v-model="form.outDiscard"
-                        :min="1"
-                        :max="99999999"
-                      ></el-input-number>
-                    </hite-form-item>
-                  </el-col>
-                  <el-col :span="12">
-                    <hite-form-item
-                      label="设备CPU使用率(%)"
-                      class="el-form-item-with-ckb"
-                    >
-                      <el-checkbox
-                        :disabled="ifDetailMode"
-                        v-model="form.cpuEnable"
-                      ></el-checkbox>
-                      <el-input-number
-                        class="w95"
-                        controls-position="right"
-                        :disabled="ifDetailMode"
-                        v-model="form.cpu"
-                        :min="1"
-                        :max="100"
-                      ></el-input-number>
-                    </hite-form-item>
-                  </el-col>
-                  <el-col :span="12">
-                    <hite-form-item label="设备联通状态">
-                      <el-checkbox
-                        :disabled="ifDetailMode"
-                        v-model="form.connectedEnable"
-                      ></el-checkbox>
-                    </hite-form-item>
-                  </el-col>
-                  <el-col :span="12">
-                    <hite-form-item label="采集器">
-                      <samplingSelect
-                        :disabled="ifDetailMode"
-                        v-model="form.collectorId"
-                      ></samplingSelect>
                     </hite-form-item>
                   </el-col>
                 </el-row>
               </main>
             </hite-collapse-item>
-            <hite-collapse-item title="资源设置" name="2">
+            <hite-collapse-item title="参数设置" name="2">
               <main class="content">
-                <el-row
+                <el-row>
+                  <div class="net-storm-card clearfix">
+                    <span class="title">采集器指标</span>
+                    <el-col :span="12">
+                      <hite-form-item label="接收广播包(pps)">
+                        <el-input-number
+                          :disabled="ifDetailMode"
+                          controls-position="right"
+                          v-model="form.collectorInPkt"
+                          :readonly="ifDetailMode"
+                          :min="0"
+                          :max="99999999"
+                        ></el-input-number>
+                      </hite-form-item>
+                    </el-col>
+                    <el-col :span="12">
+                      <hite-form-item label="采集器">
+                        <samplingSelect
+                          :disabled="ifDetailMode"
+                          v-model="form.collectorId"
+                        ></samplingSelect>
+                      </hite-form-item>
+                    </el-col>
+                  </div>
+
+                  <div class="net-storm-card clearfix">
+                    <span class="title">设备指标</span>
+                    <el-col :span="12">
+                      <hite-form-item
+                        label="CPU平均使用率(%)"
+                        class="el-form-item-with-ckb"
+                      >
+                        <!-- <el-checkbox
+                          :disabled="ifDetailMode"
+                          v-model="form.cpuEnable"
+                        ></el-checkbox> -->
+                        <el-input-number
+                          class="w95"
+                          controls-position="right"
+                          :disabled="ifDetailMode"
+                          v-model="form.cpu"
+                          :min="0"
+                          :max="100"
+                        ></el-input-number>
+                      </hite-form-item>
+                    </el-col>
+                    <el-col :span="12">
+                      <hite-form-item label="运行状态">
+                        <el-checkbox
+                          :disabled="ifDetailMode"
+                          v-model="form.connectedEnable"
+                        ></el-checkbox>
+                      </hite-form-item>
+                    </el-col>
+                    <el-col :span="12">
+                      <hite-form-item
+                        label="端口接收广播包(pps)"
+                        class="el-form-item-with-ckb"
+                      >
+                        <!-- <el-checkbox
+                          :disabled="ifDetailMode"
+                          v-model="form.inPktEnable"
+                        ></el-checkbox> -->
+                        <el-input-number
+                          class="w95"
+                          controls-position="right"
+                          :disabled="ifDetailMode"
+                          v-model="form.inPkt"
+                          :min="0"
+                          :max="99999999"
+                        ></el-input-number>
+                      </hite-form-item>
+                    </el-col>
+                    <el-col :span="12">
+                      <hite-form-item
+                        label="端口发送广播包(pps)"
+                        class="el-form-item-with-ckb"
+                      >
+                        <!-- <el-checkbox
+                          :disabled="ifDetailMode"
+                          v-model="form.outPktEnable"
+                        ></el-checkbox> -->
+                        <el-input-number
+                          class="w95"
+                          controls-position="right"
+                          :disabled="ifDetailMode"
+                          v-model="form.outPkt"
+                          :min="0"
+                          :max="99999999"
+                        ></el-input-number>
+                      </hite-form-item>
+                    </el-col>
+                    <el-col :span="12">
+                      <hite-form-item
+                        label="端口接受丢包数(pps)"
+                        class="el-form-item-with-ckb"
+                      >
+                        <!-- <el-checkbox
+                          :disabled="ifDetailMode"
+                          v-model="form.inDiscardEnable"
+                        ></el-checkbox> -->
+                        <el-input-number
+                          class="w95"
+                          controls-position="right"
+                          :disabled="ifDetailMode"
+                          v-model="form.inDiscard"
+                          :min="0"
+                          :max="99999999"
+                        ></el-input-number>
+                      </hite-form-item>
+                    </el-col>
+                    <el-col :span="12">
+                      <hite-form-item
+                        label="端口发送丢包数(pps)"
+                        class="el-form-item-with-ckb"
+                      >
+                        <!-- <el-checkbox
+                          :disabled="ifDetailMode"
+                          v-model="form.outDiscardEnable"
+                        ></el-checkbox> -->
+                        <el-input-number
+                          class="w95"
+                          controls-position="right"
+                          :disabled="ifDetailMode"
+                          v-model="form.outDiscard"
+                          :min="0"
+                          :max="99999999"
+                        ></el-input-number>
+                      </hite-form-item>
+                    </el-col>
+                  </div>
+
+                  <div class="net-storm-card clearfix">
+                    <span class="title">风暴触发设置</span>
+                    <el-col :span="12">
+                      <hite-form-item
+                        label="风暴触发门限(%)"
+                        class="storm-detect"
+                      >
+                        <el-input-number
+                          controls-position="right"
+                          :min="0"
+                          :max="100"
+                          v-model="form.stormRate"
+                        />
+                      </hite-form-item>
+                    </el-col>
+                  </div>
+                </el-row>
+              </main>
+            </hite-collapse-item>
+            <hite-collapse-item title="资源设置" name="3">
+              <main class="content">
+                <!-- <el-row
                   :style="`visibility: ${
                     device + port >= 0 ? 'visible' : 'hidden'
                   }`"
                 >
-                  <el-col :span="12">
-                    <hite-form-item label="风暴认定(%)" class="storm-detect">
-                      <el-input-number
-                        controls-position="right"
-                        :min="1"
-                        :max="100"
-                        v-model="form.stormRate"
-                      />
-                    </hite-form-item>
-                  </el-col>
                   <el-col :span="12" class="total-text">
                     <span>{{ this.totalPoints }}</span>
                     <span>/</span>
                     <span>{{ this.summerPoints }}</span>
                   </el-col>
-                </el-row>
+                </el-row> -->
                 <el-row>
                   <el-col :span="24">
                     <hite-form-item label="监测点" class="storm-table-top">
-                      <span class="detect-info">设备: {{ this.device }}</span>
-                      <span class="detect-info">端口: {{ this.port }}</span>
+                      <el-button type="text" @click="customPointDialog = true"
+                        >增加</el-button
+                      >
+                      <el-button @click="headerOperate('delete')" type="text"
+                        >删除</el-button
+                      >
+                      <el-button @click="headerOperate('start')" type="text"
+                        >启用</el-button
+                      >
+                      <el-button @click="headerOperate('stop')" type="text"
+                        >停用</el-button
+                      >
+                      <div class="header-show">
+                        <span class="detect-info">设备: {{ this.device }}</span>
+                        <span class="detect-info">端口: {{ this.port }}</span>
+                        <span class="detect-info">VLAN: {{ this.vlan }}</span>
+                      </div>
                     </hite-form-item>
-                    <el-button
-                      @click="customPointDialog = true"
-                      class="custom-point"
-                      type="primary"
-                      >自定义监测点</el-button
-                    >
                   </el-col>
                   <el-col :span="24">
                     <hite-form-item label="">
                       <div class="static-table-container">
                         <el-table
+                          ref="linksTable"
                           class="static-table-wrapper"
                           :data="linksTable"
                           style="width: 100%"
-                          max-height="500"
                           header-row-class-name="headerRowClassName"
                           row-class-name="rowClassName"
                           cell-class-name="cellClassName"
                           :span-method="objectSpanMethod"
+                          @selection-change="linksTableSelect"
                           border
                         >
+                          <el-table-column type="selection"> </el-table-column>
                           <el-table-column
-                            prop="linkLabel"
-                            label="核心链路"
-                            width="300"
-                          >
-                          </el-table-column>
-                          <el-table-column
-                            prop="resource"
-                            label="设备"
+                            prop="resourceLabel"
+                            label="资源名称"
                             width="240"
+                            sortable
                           >
                           </el-table-column>
-                          <el-table-column prop="port" label="端口">
+                          <el-table-column
+                            prop="resourceIp"
+                            label="管理IP"
+                            width="140"
+                            sortable
+                          >
                           </el-table-column>
-                          <el-table-column prop="vlan" label="Vlan">
+                          <el-table-column prop="linkLabel" label="物理链路">
                           </el-table-column>
-                          <el-table-column label="全部开关" width="110">
-                            <template slot="header" slot-scope="scope">
-                              <hite-switch
-                                v-model="switchAll"
-                                :active-color="
-                                  $$theme === 'light' ? '#1890FF' : '#147BF4'
-                                "
-                                inactive-color="#ff4949"
-                                active-text="启用"
-                                inactive-text="停用"
-                                @change="changeSwitchAll"
-                              />
-                            </template>
+                          <el-table-column
+                            prop="portVlan"
+                            label="Vlan"
+                            width="100"
+                          >
+                          </el-table-column>
+                          <el-table-column
+                            prop="portLabel"
+                            label="端口"
+                            width="200"
+                          >
+                          </el-table-column>
+                          <el-table-column
+                            prop="enable"
+                            label="状态"
+                            width="100"
+                          >
                             <template slot-scope="scope">
-                              <hite-switch
+                              <span
+                                style="color: #52bc47"
+                                v-if="scope.row.enable"
+                                >启用</span
+                              >
+                              <span
+                                style="color: #f84040"
+                                v-else="scope.row.enable"
+                                >停用</span
+                              >
+                            </template>
+                          </el-table-column>
+                          <el-table-column label="操作" width="110">
+                            <template slot-scope="scope">
+                              <!-- <hite-switch
                                 v-model="scope.row.enable"
-                                :active-color="
-                                  $$theme === 'light' ? '#1890FF' : '#147BF4'
-                                "
-                                inactive-color="#ff4949"
                                 active-text="启用"
                                 inactive-text="停用"
-                                @change="
-                                  (val) => changeSwitchSingle(val, scope.row)
-                                "
+                              /> -->
+                              <svg-icon
+                                v-if="!scope.row.enable"
+                                class="operate-btn"
+                                title="启用"
+                                icon-class="start"
+                                style="width: 16px; height: 16px"
+                                @click="changeSwitchSingle(true, scope.row)"
+                              />
+                              <svg-icon
+                                v-else
+                                class="operate-btn"
+                                title="停用"
+                                icon-class="stop"
+                                style="width: 16px; height: 16px"
+                                @click="changeSwitchSingle(false, scope.row)"
+                              />
+                              <svg-icon
+                                :class="`operate-btn ${
+                                  scope.row.flag === '0' ? 'disabled' : ''
+                                }`"
+                                title="删除"
+                                icon-class="delete"
+                                style="width: 16px; height: 16px"
                               />
                             </template>
                           </el-table-column>
@@ -284,7 +378,12 @@
         </hite-form>
       </section>
 
-      <hite-dialog title="测试" :visible.sync="testLoading" width="60%" @close="testLoading = false">
+      <hite-dialog
+        title="测试"
+        :visible.sync="testLoading"
+        width="60%"
+        @close="testLoading = false"
+      >
         <div class="test-result" v-if="testResult">
           <div class="loading-container">
             <div class="loading-icon">
@@ -414,7 +513,7 @@
 
       <!-- 监测点弹窗 -->
       <hite-dialog
-        title="添加自定义监测点"
+        title="配置监测点"
         :visible.sync="customPointDialog"
         width="60%"
         @close="customPointDialog = false"
@@ -423,7 +522,7 @@
           <resource-picker
             class="switch-picker"
             :meta="`switch`"
-            v-model="resourceId"
+            v-model="resourceObj.resourceId"
             @change="resourceChange"
           ></resource-picker>
 
@@ -457,6 +556,7 @@ import { debounce } from "lodash";
 import jsonData from "@/app/monitor/topology/g6Assets/loading.json";
 import resourceService from "@/api/cmdb/resourceService";
 import server from "@/api/server";
+import { AlarmLevel } from "../../topology/g6Assets/utils";
 
 export default {
   name: "HportalNetStomAddOrEdit",
@@ -467,24 +567,26 @@ export default {
   created() {},
   data() {
     return {
+      AlarmLevel,
       lottieOptions: {
         jsonData,
       },
       form: {
         id: null,
         label: "",
+        alarmLevel: 5,
         interval: 5,
         collectorId: null,
-        collectorInPkt: "1000",
-        inPkt: "1000",
+        collectorInPkt: "1500",
+        inPkt: "1500",
         inPktEnable: true,
-        outPkt: "1000",
+        outPkt: "1500",
         outPktEnable: true,
         inDiscard: "1000",
         inDiscardEnable: true,
         outDiscard: "1000",
         outDiscardEnable: true,
-        cpu: "80",
+        cpu: "85",
         cpuEnable: true,
         connectedEnable: true,
         stormNodeConfigList: [],
@@ -494,6 +596,7 @@ export default {
       },
       testResultForm: {},
       linksTable: [],
+      linkTableSelection: [],
       switchAll: false,
       testLoading: false,
       testResult: false,
@@ -521,8 +624,7 @@ export default {
         label: [{ required: true, message: "不能为空", trigger: "blur" }],
       },
       customPointDialog: false,
-      resourceId: null,
-      resourceName: "",
+      resourceObj: {},
       portsTable: [],
       portsTableConfig: {
         selectMode: "multi",
@@ -557,7 +659,6 @@ export default {
           },
         ],
       },
-      showCollapse: [],
     };
   },
 
@@ -571,9 +672,25 @@ export default {
     },
     port() {
       const enableDevice = this.linksTable.filter(
-        (item) => item.enable && item.port
+        (item) => item.enable && item.portLabel
       );
       return enableDevice.length;
+    },
+    vlan() {
+      const enableDevice = this.linksTable.filter(
+        (item) => item.enable && item.portVlan
+      );
+
+      let allVlan = [];
+      enableDevice.forEach((item) => {
+        if (item.portVlan.includes(",")) {
+          allVlan = allVlan.concat(item.portVlan.split(","));
+        } else {
+          allVlan.push(item.portVlan);
+        }
+      });
+
+      return new Set(allVlan).size;
     },
     summerPoints() {
       const {
@@ -625,86 +742,70 @@ export default {
   },
 
   mounted() {
-    const id = this.$route.params.id;
-    if (id) {
-      this.showCollapse = [];
-    }
-    this.getDetail().then(() => {
-      this.$nextTick(() => {
-        this.ifEditMode && this.$watchPropsChange(["form", "linksTable"]);
+    const { id, resourceId } = this.$route.params;
+
+    if (resourceId) {
+      this.form.label = "拓扑快捷创建";
+      stormService
+        .getNodeInfo({ linkIds: [], resourceIds: resourceId })
+        .then((res) => {
+          const nodeData = res.data;
+          if (nodeData) {
+            this.renderLinkTable(nodeData);
+          }
+        });
+    } else {
+      this.getDetail().then(() => {
+        this.$nextTick(() => {
+          this.ifEditMode && this.$watchPropsChange(["form", "linksTable"]);
+        });
       });
-    });
+    }
   },
 
   methods: {
     getDetail() {
       return new Promise((resolve, reject) => {
-        stormService.getNodeInfo().then((res) => {
-          const nodeData = res.data;
-          if (nodeData) {
-            const id = this.$route.params.id;
-            if (id) {
-              this.showCollapse = ["1", "2"];
-              stormService.getInfo(id).then((res) => {
-                if (res.status === 200) {
-                  this.form = res.data;
-                  this.reRenderLinkTalbe(
-                    nodeData
-                    // res.data.stormNodeConfigList
-                  );
-                  resolve();
-                } else {
-                  reject();
-                  this.$errorTip(res.message);
-                }
-              });
-            } else {
-              reject();
-              this.reRenderLinkTalbe(nodeData);
+        stormService
+          .getNodeInfo({ linkIds: [], resourceIds: [] })
+          .then((res) => {
+            const nodeData = res.data;
+            if (nodeData) {
+              this.renderLinkTable(nodeData);
+              const id = this.$route.params.id;
+              if (id) {
+                stormService.getInfo(id).then((res) => {
+                  if (res.status === 200) {
+                    this.form = res.data;
+                    this.updateLinkTable(res.data.stormNodeConfigList);
+                    resolve();
+                  } else {
+                    reject();
+                    this.$errorTip(res.message);
+                  }
+                });
+              } else {
+                reject();
+              }
             }
-          }
-        });
+          });
       });
     },
 
-    reRenderLinkTalbe(nodeData, serverConfigList) {
-      this.recombineLinksTable(nodeData, serverConfigList);
-
-      const links = {};
-      this.form.stormNodeConfigList?.forEach((item) => {
-        if (links[item.resourceId]) {
-          if (item.fromEnable) {
-            links[item.resourceId].fromEnable = true;
-          }
-          if (item.toEnable) {
-            links[item.resourceId].toEnable = true;
-          }
-        } else {
-          links[item.resourceId] = {
-            fromEnable: item.fromEnable,
-            toEnable: item.toEnable,
-          };
-        }
+    renderLinkTable(data) {
+      // console.log("🚀 ~ renderLinkTable ~ data:", data)
+      this.linksTable = data.map((item) => {
+        return {
+          ...item,
+          enable: false,
+          flag: "0", // 0 非自定义
+          id: `${item.resourceId}-${item.portIndex}`,
+        };
       });
+    },
 
-      this.linksTable.map((item) => {
-        if (!item.portIndex) {
-          // 处理 link 链路两端的值
-          if (links[item.resourceId]) {
-            if (item.type === "from") {
-              item.enable = links[item.resourceId].fromEnable;
-            } else {
-              item.enable = links[item.resourceId].toEnable;
-            }
-          }
-        } else {
-          // 处理自定义端口，无 linkId 的情况
-        }
-        return item;
-      });
-
-      const isAllTrue = this.linksTable.every((item) => item.enable);
-      this.switchAll = isAllTrue;
+    updateLinkTable(data) {
+      this.linksTable = data;
     },
 
     goback() {
@@ -737,6 +838,7 @@ export default {
         );
       }
     },
+
     save() {
       const saveCallBack = (res) => {
         if (res.status === 200) {
@@ -769,23 +871,26 @@ export default {
       };
 
       this.form.collectorCount = this.device + this.port;
-      this.form.stormNodeConfigList = this.form.stormNodeConfigList
-        .filter((item) => item.fromEnable || item.toEnable)
-        .map((item) => ({
-          ...item,
-          resourceId: item.linkId || item.resourceId,
-        }));
+      this.form.stormNodeConfigList = this.linksTable;
+      this.form.deviceCount = this.device;
+      this.form.portCount = this.port;
+      this.form.vlanCount = this.vlan;
 
       // return;
-      if (this.form.id) {
-        stormService.edit(this.form).then((res) => {
-          saveCallBack(res);
-        });
-      } else {
-        stormService.create(this.form).then((res) => {
-          saveCallBack(res);
-        });
-      }
+
+      this.$refs.form.validate((valid) => {
+        if (valid) {
+          if (this.form.id) {
+            stormService.edit(this.form).then((res) => {
+              saveCallBack(res);
+            });
+          } else {
+            stormService.create(this.form).then((res) => {
+              saveCallBack(res);
+            });
+          }
+        }
+      });
     },
 
     testEvent() {
@@ -815,88 +920,88 @@ export default {
       });
     },
 
-    recombineLinksTable(data, serverConfigList) {
-      const result = [];
-      data.forEach((item, index) => {
-        const {
-          linkId,
-          linkLabel,
-          fromPortId,
-          toPortId,
-          fromResourceLabel,
-          toResourceLabel,
-          fromPortName,
-          toPortName,
-          fromPortVlan,
-          toPortVlan,
-          fromResourceId,
-          toResourceId,
-          fromPortIndex,
-          toPortIndex,
-        } = item;
-        let tempFromObj = {
-          linkId,
-          linkLabel,
-          resource: fromResourceLabel,
-          resourceId: fromResourceId,
-          port: fromPortName,
-          vlan: fromPortVlan,
-          type: "from",
-          // index: fromPortIndex,
-        };
-        let tempToObj = {
-          linkId,
-          linkLabel,
-          resource: toResourceLabel,
-          resourceId: toResourceId,
-          port: toPortName,
-          vlan: toPortVlan,
-          type: "to",
-          // index: toPortIndex,
-        };
-        if (fromResourceId) {
-          tempFromObj.enable = false;
-          result.push(tempFromObj);
-        }
-        if (toResourceId) {
-          tempToObj.enable = false;
-          result.push(tempToObj);
-        }
-      });
+    // recombineLinksTable(data, serverConfigList) {
+    //   const result = [];
+    //   data.forEach((item, index) => {
+    //     const {
+    //       linkId,
+    //       linkLabel,
+    //       fromPortId,
+    //       toPortId,
+    //       fromResourceLabel,
+    //       toResourceLabel,
+    //       fromPortName,
+    //       toPortName,
+    //       fromPortVlan,
+    //       toPortVlan,
+    //       fromResourceId,
+    //       toResourceId,
+    //       fromPortIndex,
+    //       toPortIndex,
+    //     } = item;
+    //     let tempFromObj = {
+    //       linkId,
+    //       linkLabel,
+    //       resource: fromResourceLabel,
+    //       resourceId: fromResourceId,
+    //       port: fromPortName,
+    //       vlan: fromPortVlan,
+    //       type: "from",
+    //       // index: fromPortIndex,
+    //     };
+    //     let tempToObj = {
+    //       linkId,
+    //       linkLabel,
+    //       resource: toResourceLabel,
+    //       resourceId: toResourceId,
+    //       port: toPortName,
+    //       vlan: toPortVlan,
+    //       type: "to",
+    //       // index: toPortIndex,
+    //     };
+    //     if (fromResourceId) {
+    //       tempFromObj.enable = false;
+    //       result.push(tempFromObj);
+    //     }
+    //     if (toResourceId) {
+    //       tempToObj.enable = false;
+    //       result.push(tempToObj);
+    //     }
+    //   });
 
-      const currentListResource = result.map(
-        (item) => `${item.resourceId}-${item.index}`
-      );
+    //   const currentListResource = result.map(
+    //     (item) => `${item.resourceId}-${item.index}`
+    //   );
 
-      if (serverConfigList?.length > 0) {
-        serverConfigList.forEach((item) => {
-          if (item.portIndex) {
-            const tempObj = {
-              linkId: item.resourceInstance.id,
-              linkLabel: "",
-              resource: item.resourceInstance.label,
-              resourceId: item.resourceInstance.id,
-              port: item.portInstance.name,
-              vlan: item.portInstance.vlan,
-              type: "from",
-              index: item.portInstance.index,
-              enable: true,
-            };
-            const existIndex = `${tempObj.resourceId}-${tempObj.index}`;
-            if (currentListResource.includes(existIndex)) {
-              const findResultOne = result.filter(
-                (item) => `${item.resourceId}-${item.index}` === existIndex
-              );
-              findResultOne[0].enable = true;
-            } else {
-              result.push(tempObj);
-            }
-          }
-        });
-      }
+    //   if (serverConfigList?.length > 0) {
+    //     serverConfigList.forEach((item) => {
+    //       if (item.portIndex) {
+    //         const tempObj = {
+    //           linkId: item.resourceInstance.id,
+    //           linkLabel: "",
+    //           resource: item.resourceInstance.label,
+    //           resourceId: item.resourceInstance.id,
+    //           port: item.portInstance.name,
+    //           vlan: item.portInstance.vlan,
+    //           type: "from",
+    //           index: item.portInstance.index,
+    //           enable: true,
+    //         };
+    //         const existIndex = `${tempObj.resourceId}-${tempObj.index}`;
+    //         if (currentListResource.includes(existIndex)) {
+    //           const findResultOne = result.filter(
+    //             (item) => `${item.resourceId}-${item.index}` === existIndex
+    //           );
+    //           findResultOne[0].enable = true;
+    //         } else {
+    //           result.push(tempObj);
+    //         }
+    //       }
+    //     });
+    //   }
 
-      this.linksTable = result;
-    },
+    //   this.linksTable = result;
+    // },
 
     recombineStormNodeConfigList(val) {
       const tempObj = {};
@@ -925,40 +1030,23 @@ export default {
     },
 
     changeSwitchAll(val) {
-      this.linksTable.map((item) => {
+      this.linksTable = this.linksTable.map((item) => {
         item.enable = val;
         return item;
       });
-      this.recombineStormNodeConfigList(val);
+      // this.recombineStormNodeConfigList(val);
     },
 
     changeSwitchSingle(val, row) {
-      const { resourceId, type, index } = row;
-      let isExist = false;
-      let nowItem = null;
-      this.form.stormNodeConfigList.forEach((item) => {
-        isExist = row.resourceId === item.resourceId;
-        if (isExist) {
-          nowItem = item;
-        }
-      });
-
-      if (nowItem) {
-        nowItem[`${type}Enable`] = val;
-      } else {
-        nowItem = { resourceId };
-        nowItem.fromEnable = type === "from" ? val : false;
-        nowItem.toEnable = type === "to" ? val : false;
-        nowItem.portIndex = index ? index : null;
-        this.form.stormNodeConfigList.push(nowItem);
-      }
+      row.enable = val;
     },
 
     objectSpanMethod({ row, column, rowIndex, columnIndex }) {
-      // return {
-      //   rowspan: 1,
-      //   colspan: 1,
-      // };
+      return {
+        rowspan: 1,
+        colspan: 1,
+      };
+
       if (columnIndex === 0) {
         if (!row.linkId) {
           return {
@@ -989,9 +1077,9 @@ export default {
     },
 
     resourceChange(id, val) {
-      console.log("🚀 ~ resourceChange ~ val:", val);
-      this.resourceId = val.id;
-      this.resourceName = val.label;
+      // console.log("🚀 ~ resourceChange ~ val:", val);
+      this.resourceObj = val;
+      const { resourceId } = val;
       resourceService.getResourceById(id, "ports").then((res) => {
         const existPorts = this.linksTable.map(
           (item) => `${item.resourceId}-${item.index}`
@@ -999,7 +1087,7 @@ export default {
         this.portsTable = [];
         const resPorts = res.data.ports;
         for (let i = 0; i < resPorts.length; i++) {
-          const checkID = `${this.resourceId}-${resPorts[i].index}`;
+          const checkID = `${resourceId}-${resPorts[i].index}`;
           if (!existPorts.includes(checkID)) {
             this.portsTable.push(resPorts[i]);
           } else {
@@ -1007,27 +1095,75 @@ export default {
           }
         }
       });
+
+      // stormService
+      //   .getNodeInfo({ linkIds: [], resourceIds: [val.id] })
+      //   .then((res) => {
+      //     console.log("res", res);
+      //   });
     },
 
     confirmCustomPoint() {
       this.customPointDialog = false;
       const needConcat = [];
       const selection = this.$refs.portsTable.getSelection();
+      const currentLinksId = this.linksTable.map((item) => item.id);
+
       selection.forEach((item) => {
-        needConcat.push({
-          enable: false,
-          index: item.index,
-          linkId: this.resourceId,
-          linkLabel: "",
-          port: item.name,
-          resource: this.resourceName,
-          resourceId: this.resourceId,
-          type: "from",
-          vlan: item.vlan,
-        });
+        console.log("🚀 ~ selection.forEach ~ item:", item);
+        const selectedId = `${this.resourceObj.id}-${item.index}`;
+        if (!currentLinksId.includes(selectedId)) {
+          needConcat.push({
+            id: selectedId,
+            portVlan: item.vlan,
+            portLabel: item.name,
+            portIndex: item.index,
+            resourceLabel: this.resourceObj.label,
+            resourceId: this.resourceObj.id,
+            resourceName: this.resourceObj.name,
+            resourceClass: this.resourceObj.metaClass,
+            resourceIp: this.resourceObj.ip,
+            enable: false,
+            flag: "1",
+          });
+        }
       });
+
       this.linksTable = this.linksTable.concat(needConcat);
       this.switchAll = false;
+      this.portsTable = [];
+    },
+
+    addNewRule() {
+      this.$toPage({
+        name: "stormSettingAdd",
+      });
+    },
+
+    headerOperate(type) {
+      const selection = this.linkTableSelection;
+      switch (type) {
+        case "delete":
+          if (selection.some((item) => item.flag === "0")) {
+            this.$message.warning("存在不能删除的类型！");
+            return;
+          }
+          break;
+        case "start":
+          selection.forEach((item) => {
+            item.enable = true;
+          });
+          break;
+        case "stop":
+          selection.forEach((item) => {
+            item.enable = false;
+          });
+          break;
+      }
+    },
+
+    linksTableSelect(val) {
+      this.linkTableSelection = val;
     },
   },
 };
@@ -1118,5 +1254,51 @@ export default {
 }
 .custom-point-content {
   padding: 10px;
+}
+.alarmlevel-label {
+  display: inline-block;
+  width: 50px;
+  height: 24px;
+  text-align: center;
+  line-height: 24px;
+  border-radius: 4px;
+}
+.net-storm-card {
+  position: relative;
+  margin-bottom: 20px;
+  padding-top: 20px;
+  padding-bottom: 10px;
+  padding-left: 10px;
+  border: 1px solid var(--basic-border-color);
+  border-radius: 4px;
+  .title {
+    position: absolute;
+    top: -12px;
+    left: 12px;
+    background-color: var(--basic-bg-color);
+  }
+}
+.linktable-operate {
+  p {
+    text-align: center;
+  }
+  .option {
+    color: var(--basic-font-color);
+  }
+}
+.linktable-header-operate {
+  color: var(--basic-font-color);
+}
+.header-show {
+  display: inline-block;
+  margin-left: 15px;
+}
+.operate-btn {
+  cursor: pointer;
+  margin-right: 5px;
+  &.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
 }
 </style>

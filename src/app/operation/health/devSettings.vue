@@ -2,14 +2,14 @@
   <div class="container health-dev-settings-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="saveSettings" :disabled="!unsave">保存</hite-button>
+        <hite-button @click="saveSettings" :disabled="!unsave">保存</hite-button>
       </div>
       <section class="main-content">
         <hite-collapse>
           <hite-collapse-item title="参数设置" name="1">
             <main class="content">
               <hite-row v-for="category in settings" :key="category.name">
-                <hite-form :model="category" :rules="{weight: [{required: true, message: '不能为空', trigger: 'blur'}]}"
+                <hite-form :model="category" :rules="{weight: [{required: category.enable, message: '不能为空', trigger: 'blur'}]}"
                            label-position="right" :ref="category.name" class="content-form">
                   <hite-col :span="1" style="margin-top: 10px">
                     {{ category.label }}
@@ -20,8 +20,8 @@
                         <hite-row class="special-cell">
                           <hite-col :span="6" style="margin: 5px">
                             <hite-form-item label="权重(%)" prop="weight" label-width="70px">
-                              <el-input-number :disabled="!category.enable" :precision="0" :min="0" :max="100" v-model="category.weight"
-                                               controls-position="right"></el-input-number>
+                              <el-input-number :precision="0" :min="0" :max="100" v-model="category.weight"
+                                               controls-position="right" :disabled="!category.enable"></el-input-number>
                             </hite-form-item>
                           </hite-col>
                         </hite-row>
@@ -29,7 +29,7 @@
                       <div class="table-wrapper">
                         <el-table :ref="category.name" :highlight-current-row="false" fit
                                   :stripe="false" border lazy :data="category.itemList"
-                                  @select="handleEnable(category,$event)"
+                                  @selection-change="handleEnable(category,$event)"
                                   header-row-class-name="headerRowClassName"
                                   :row-class-name="handleRowClass"
                                   cell-class-name="cellClassName"
@@ -45,13 +45,13 @@
                           <el-table-column :show-overflow-tooltip="true" :sortable="false" prop="'conditions'" min-width="200">
                             <template slot="header"><span class="table-header-title">条件</span></template>
                             <template slot-scope="scope">
-                              <span>&nbsp; {{ scope.row.conditions }}</span>
+                              <span>{{ scope.row.conditions }}</span>
                             </template>
                           </el-table-column>
                           <el-table-column :show-overflow-tooltip="false" :sortable="false" prop="'value'"
                                            min-width="200">
                             <template slot="header"><span class="table-header-title">阈值</span><i
-                              style="color: #F56C6C; margin-left: 4px;">*</i></template>
+                              style="color: #F56C6C; margin-left: 4px;" v-if="thresholdRequired(category)">*</i></template>
                             <template slot-scope="scope">
                             <span class="col-template" style="white-space: nowrap">
                               <hite-row v-if="scope.row.editable && scope.row.enable">
@@ -72,22 +72,23 @@
                                 </hite-form-item>
                                 </hite-form>
                               </hite-row>
-                              <span v-else>&nbsp; {{scope.row.value}}</span>
+                              <span v-if="!scope.row.editable && scope.row.enable">{{scope.row.value}}</span>
+                              <span v-if="!scope.row.enable">&nbsp; -</span>
                             </span>
                             </template>
                           </el-table-column>
                           <el-table-column :show-overflow-tooltip="false" :sortable="false" prop="'value'"
                                            min-width="200">
                             <template slot="header"><span class="table-header-title">权重(%)</span><i
-                              style="color: #F56C6C; margin-left: 4px;">*</i></template>
+                              style="color: #F56C6C; margin-left: 4px;" v-if="category.enable">*</i></template>
                             <template slot-scope="scope">
                               <hite-form :model="scope.row"
                                          :rules="{weight: [{required: true, message: '不能为空', trigger: 'blur'}]}"
                                          label-position="right" :ref="category.name+'_'+scope.row.id+'_weight'"
-                                         class="content-form">
+                                         class="content-form" v-if="scope.row.enable">
                                 <hite-form-item prop="weight">
                                   <el-input-number :precision="0" :min="0" :max="100" v-model="scope.row.weight"
-                                                   v-if="scope.row.enable" controls-position="right"></el-input-number>
+                                                    controls-position="right"></el-input-number>
                                 </hite-form-item>
                               </hite-form>
                               <span v-if="!scope.row.enable">&nbsp; -</span>
@@ -112,6 +113,12 @@
 
 <style lang="scss" scoped>
 .health-dev-settings-container {
+
+  .content{
+    margin-left: 5%;
+    margin-right: 5%;
+  }
+
   .static-table-container {
     margin-bottom: 10px;
 
@@ -129,6 +136,11 @@
   ::v-deep {
     .not-enabled-item {
       background-color: var(--el-checkbox__input-is-disabled-checkbox__inner-border) !important;
+    }
+
+    .cell {
+      padding-left: 10px !important;
+      padding-right: 10px !important;
     }
   }
 }

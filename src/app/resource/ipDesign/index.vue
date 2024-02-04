@@ -3,7 +3,7 @@
     <left-right-template :leftWidth="290" height="100%">
       <div class="leftsideBody" slot="leftside">
         <div class="search-wrapper">
-          <hite-input placeholder="关键词搜索" v-model="filterText" class="search-input">
+          <hite-input placeholder="关键字查询" v-model="filterText" class="search-input">
             <div class="search-suffix" slot="suffix">
               <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
             </div>
@@ -36,7 +36,7 @@
         <div class="right-flexible-wrapper">
           <hite-main-table ref="table" v-model="tableConfig" :showOperation="activeId === -1" :page="page" @load="queryIpList" :immediate="false">
             <template #headers>
-              <hite-button type="primary" @click="showUnusedIps" v-if="activeId !== -1">未使用IP: {{ unusedIpsCount }}</hite-button>
+              <hite-button @click="showUnusedIps" v-if="activeId !== -1">未使用IP: {{ unusedIpsCount }}</hite-button>
             </template>
             <template v-slot:row="data">
               <div
@@ -60,8 +60,8 @@
                 </div>
               </template>
               <template v-if="data.column.name =='connectedTo.resourceId'">
-                <a 
-                  @click="$toPage({name: 'resourceShow', params:{meta: data.row.connectedTo.resourceClass, template: 'resource', id: data.row.connectedTo.resourceId}})" 
+                <a
+                  @click="$toPage({name: 'resourceShow', params:{meta: data.row.connectedTo.resourceClass, template: 'resource', id: data.row.connectedTo.resourceId}})"
                   style="color:#18AFFF"
                   v-if="data.row.connectedTo != null"
                   >
@@ -110,8 +110,8 @@
         </hite-row>
       </hite-form>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="ipDesignVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmIpDesign(true)">确定</hite-button>
+        <hite-button type="default" @click="ipDesignVisible = false">取消</hite-button>
+        <hite-button @click="confirmIpDesign(true)">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog
@@ -130,8 +130,8 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="unusedIpsVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="unusedIpsVisible = false">确定</hite-button>
+        <hite-button type="default" @click="unusedIpsVisible = false">取消</hite-button>
+        <hite-button @click="unusedIpsVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-beeper type="websocket" topics="ip_partition_change" @beep="refreshIpDesignList"></hite-beeper>
@@ -146,6 +146,12 @@
     .search-wrapper {
       display: flex;
       align-items: center;
+
+      .search-input {
+        flex-grow: 1;
+        width: 0;
+      }
+
       .btn-wrapper {
         width: 32px;
         height: 32px;

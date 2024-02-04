@@ -98,7 +98,7 @@ export default {
   computed: {
     rules() {
       let rules = JSON.parse(JSON.stringify(this.element.rules));
-        //<el-switch v-model="element.parameters.required"></el-switch>选了会生造一个required属性
+        //<hite-switch v-model="element.parameters.required"></hite-switch>选了会生造一个required属性
       if (rules.currentValue.length > 1) {
         if (rules.currentValue[1].pattern == "") {
           rules.currentValue.splice(1, 1);

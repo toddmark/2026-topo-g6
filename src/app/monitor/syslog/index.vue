@@ -3,7 +3,7 @@
     <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
         <div class="search-wrapper">
-          <hite-input placeholder="关键词搜索" v-model="filterText" class="search-input">
+          <hite-input placeholder="关键字查询" v-model="filterText" class="search-input">
             <div class="search-suffix" slot="suffix">
               <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
             </div>
@@ -19,14 +19,14 @@
       <div class="rightsideBody" slot="rightside">
         <div class="right-flexible-wrapper">
           <hite-main-table v-if="showTable" ref="table" v-model="tableConfig" :page="page" @load="queryList">
-            <template #headers>     
-              <hite-button type="primary" @click="batchDelTrap">删除</hite-button>
+            <template #headers>
+              <hite-button @click="batchDelTrap">删除</hite-button>
             </template>
           </hite-main-table>
         </div>
       </div>
     </left-right-template>
-    <hite-beeper type="websocket" topics="monitor_trap_change" @beep="refreshData"></hite-beeper>
+    <!-- <hite-beeper type="websocket" topics="monitor_trap_change" @beep="refreshData"></hite-beeper> -->
   </div>
 </template>
 
@@ -62,17 +62,26 @@ export default {
         // },
         columns: [
           {
-            name: "_resourceLabel",
+            name: "content",
+            label: "日志内容",
+            width: 200,
+            sortable: false,
             search: false,
-            label: "资源名称",
-            width: 100,
             type: "router",
-            router: { name: "syslogDetail", params: "id" },
+            router: { name: "syslogDetail", params: "id" }
           },
           {
-            name: "ip",
+            name: "manageIp",
             label: "管理IP",
+            type: "router",
             width: 120,
+            router: {
+              name: "resourceShow",
+              params: [{paramKey: 'meta', key: "resourceClass"}, {template: "resource"}, {
+                paramKey: 'id',
+                key: "resourceId"
+              }]
+            }
           },
           {
             name: "resourceClass",
@@ -88,13 +97,6 @@ export default {
             widthFixed: true,
           },
           {
-            name: "level",
-            label: "等级",
-            width: 100,
-            type: "enum",
-            options: syslogLevel.map((item, index) => ({ value: index, label: item })),
-          },
-          {
             name: "type",
             label: "类型",
             width: 100,
@@ -102,9 +104,11 @@ export default {
             options: syslogType.map((item, index) => ({ value: index, label: item })),
           },
           {
-            name: "content",
-            label: "日志内容",
-            width: 200,
+            name: "level",
+            label: "等级",
+            width: 100,
+            type: "enum",
+            options: syslogLevel.map((item, index) => ({ value: index, label: item })),
           },
         ],
         operation: {
@@ -173,12 +177,12 @@ export default {
           }
         } else {
           this.$errorTip(res.message);
-        } 
+        }
       })
     },
     sortTreeData(data) {
       data = getArray(data);
-      
+
       data.sort(function(a, b) {
         return a.sortIndex - b.sortIndex
       });
@@ -203,7 +207,7 @@ export default {
           this.page = res.data.rows.map((item) => {
             const { resourceClass, ip } = item;
             let _resourceLabel = '';
-            
+
             if (resourceClass) {
               _resourceLabel += `${resourceClass}`;
             }
@@ -270,7 +274,7 @@ export default {
           .then((res) => {
             if (res.status === 200) {
               this.$deleteInfo(res.data);
-              
+
               const selectionLength = selection.length;
               const pageLength = this.page.length;
               const ifDeleteAllInCurrentPage = selectionLength === pageLength;

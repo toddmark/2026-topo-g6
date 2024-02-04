@@ -1,0 +1,390 @@
+<template>
+  <hite-dialog
+    title="风暴播放"
+    :visible.sync="dialogVisible"
+    width="1100px"
+    @close="dialogVisible = false"
+  >
+    <div class="dialog-wrapper">
+      <div class="topo-graph">
+        <div ref="mountNode" class="mount-node" id="storm-play-topo"></div>
+      </div>
+      <div class="lineChart-container">
+        <div style="width: 1000px; height: 70px" ref="chart" />
+      </div>
+      <div class="play-control">
+        <el-slider
+          v-model="sliderValue"
+          :min="0"
+          :max="playlist.length > 0 ? playlist.length - 1 : 1"
+          :format-tooltip="formatTooltip"
+        >
+        </el-slider>
+        <div class="play-buttons">
+          <i class="button el-icon-caret-left" @click="stepClick('left')"></i>
+
+          <i
+            v-if="timer === null"
+            class="button el-icon-video-play"
+            @click="playStorm"
+          ></i>
+          <i v-else class="button el-icon-video-pause" @click="pauseStorm"></i>
+
+          <i class="button el-icon-caret-right" @click="stepClick('right')"></i>
+        </div>
+
+        <hite-static-table ref="table" :value="tableList" :config="tableConfig">
+          <template v-slot:row="data">
+            <template v-if="data.column.name === 'connector'">
+              <span v-if="data.row.connector">连通</span>
+              <span v-else class="exception-text">断开</span>
+            </template>
+            <template v-if="data.column.name === 'cpu'">
+              <span :class="data.row.cpuException && 'exception-text'">{{
+                data.row.cpu
+              }}</span>
+            </template>
+            <template v-if="data.column.name === 'inPkt'">
+              <span :class="data.row.inPktException && 'exception-text'">{{
+                data.row.inPkt
+              }}</span>
+            </template>
+            <template v-if="data.column.name === 'outPkt'">
+              <span :class="data.row.outPktException && 'exception-text'">{{
+                data.row.outPkt
+              }}</span>
+            </template>
+            <template v-if="data.column.name === 'outDiscard'">
+              <span :class="data.row.outDiscardException && 'exception-text'">{{
+                data.row.outDiscard
+              }}</span>
+            </template>
+          </template>
+        </hite-static-table>
+      </div>
+    </div>
+    <div slot="footer" class="dialog-footer">
+      <hite-button type="primary" @click="dialogVisible = false"
+        >确定</hite-button
+      >
+    </div>
+  </hite-dialog>
+</template>
+
+<script>
+import * as echarts from "echarts";
+import G6 from "@antv/g6";
+import utils from "@/utils/utils.js";
+
+import stormService from "@/api/monitor/netStormSetting.js";
+import registryTopoNode from "@/app/monitor/topology/g6Assets/topoNode.js";
+
+export default {
+  name: "HportalStormAlarmPlay",
+  components: {},
+  data() {
+    return {
+      dialogVisible: false,
+      graph: null,
+      playlist: [],
+      sliderValue: 0,
+      option: {},
+      timer: null,
+      tableConfig: {
+        selectMode: false,
+        height: 330,
+        columns: [
+          { name: "resourceLabel", label: "设备", width: 200, sortable: true },
+          {
+            name: "connector",
+            label: "连通状态",
+            width: 120,
+            sortable: true,
+            type: "template",
+          },
+          {
+            name: "cpu",
+            type: "template",
+            label: "CPU使用率(%)",
+            width: 120,
+            sortable: true,
+          },
+          { name: "portName", label: "端口", width: 180, sortable: true },
+          {
+            name: "inPkt",
+            type: "template",
+            label: "进广播包(pps)",
+            sortable: true,
+          },
+          {
+            name: "outPkt",
+            type: "template",
+            label: "出广播包(pps)",
+            sortable: true,
+          },
+          {
+            name: "outDiscard",
+            type: "template",
+            label: "出丢包数(pps)",
+            sortable: true,
+          },
+          { name: "vlan", label: "vlan", sortable: true },
+        ],
+        sort: {},
+      },
+      tableList: [],
+    };
+  },
+
+  mounted() {},
+
+  watch: {
+    sliderValue(val) {
+      if (val < this.playlist.length) {
+        const topoData = this.getCurrentTopoAlarmStorm(this.playlist[val]);
+        this.tableList = this.playlist[val].stormDataList;
+
+        topoData.forEach((item) => {
+          const node = this.graph.findById(item.id);
+          node.update({
+            alarmCount: item.alarmCount,
+          });
+        });
+      }
+    },
+  },
+
+  methods: {
+    showDialog() {
+      this.dialogVisible = !this.dialogVisible;
+      if (this.dialogVisible) {
+        const id = this.$route.params.id;
+        stormService.playStormAlarmById(id).then((res) => {
+          this.initPlayStorm(res.data);
+        });
+      }
+    },
+
+    initPlayStorm(serverData) {
+      this.playlist = serverData.stormPlayNodeList;
+
+      registryTopoNode({ ref: this });
+      const allResourceId = [];
+      const data = {
+        nodes: serverData.deviceList.map((item) => {
+          allResourceId.push(item.id);
+          return {
+            id: item.id.toString(),
+            label: item.ip,
+            img: this.__getMetaIcon(item.metaClass),
+            showLabel: true,
+            width: 50,
+            config: {
+              isVirtualNode: true,
+            },
+            alarmCount: 0,
+          };
+        }),
+
+        edges: serverData.linkInstanceList
+          .filter(
+            (item) =>
+              allResourceId.includes(item.fromId) &&
+              allResourceId.includes(item.toId)
+          )
+          .map((item) => {
+            return {
+              id: item.id.toString(),
+              source: item.fromId.toString(),
+              target: item.toId.toString(),
+            };
+          }),
+      };
+
+      this.graph = new G6.Graph({
+        container: "storm-play-topo",
+        width: 1000,
+        height: 500,
+        linkCenter: true,
+        layout: {
+          type: "grid",
+        },
+        defaultNode: {
+          type: "topo-node",
+        },
+        defaultEdge: {
+          type: "line",
+          style: {
+            stroke: "#66bc57",
+          },
+        },
+        modes: {
+          default: [""],
+        },
+      });
+
+      this.graph.data(data);
+      this.graph.render();
+
+      setTimeout(() => {
+        this.graph.fitView(20);
+      }, 100);
+
+      // init chart
+      this.myChart = echarts.init(this.$refs.chart, "hiteTheme");
+      this.option = {
+        xAxis: {
+          type: "category",
+          data: [],
+          axisLine: {
+            lineStyle: {
+              color: this.$$theme == "dark" ? "#555B67" : "#DEDEDE",
+            },
+          },
+          axisLabel: {
+            color: this.$$theme == "dark" ? "#FFFFFF" : "#262626",
+            // showMinLabel: true,
+            showMaxLabel: true,
+            hideOverlap: false,
+            formatter: function (value) {
+              return utils.timestampToString(value, "YYYY-MM-dd HH:mm:ss");
+            },
+          },
+        },
+        yAxis: {
+          type: "value",
+          show: false,
+        },
+        series: [
+          {
+            data: [],
+            type: "line",
+          },
+        ],
+      };
+      this.option.xAxis.data = serverData.stormPlayNodeList.map((item) => {
+        return item.collectorTime;
+      });
+
+      this.option.series[0].data = serverData.stormPlayNodeList.map((item) => {
+        const xaxisList = this.getCurrentTopoAlarmStorm(item);
+        const sum = xaxisList.reduce((acc, cur) => {
+          return acc + cur.alarmCount;
+        }, 0);
+
+        return sum;
+      });
+
+      this.myChart.setOption(this.option);
+    },
+
+    formatTooltip(val) {
+      if (!this.playlist[val]) {
+        return val;
+      }
+      return utils.timestampToString(
+        this.playlist[val].collectorTime,
+        "YYYY-MM-dd HH:mm:ss"
+      );
+    },
+
+    playStorm() {
+      if (this.timer) {
+        this.pauseStorm();
+      } else {
+        this.timer = setInterval(() => {
+          this.sliderValue++;
+          if (this.sliderValue === this.playlist.length) {
+            this.pauseStorm();
+          }
+        }, 1000);
+      }
+    },
+
+    pauseStorm() {
+      clearInterval(this.timer);
+      this.timer = null;
+    },
+
+    stepClick(type) {
+      if (type === "left") {
+        this.sliderValue -= 10;
+      } else {
+        this.sliderValue += 10;
+      }
+      if (this.sliderValue < 0) {
+        this.sliderValue = 0;
+      }
+      if (this.sliderValue > this.playlist.length - 1) {
+        this.sliderValue = this.playlist.length - 1;
+      }
+    },
+
+    getCurrentTopoAlarmStorm(timeObj) {
+      // 统计任意时间节点下，当前拓扑中错误数量
+      const result = [];
+      timeObj.stormDataList.map((item) => {
+        let alarmCount = 0;
+        const keys = [
+          "connector",
+          "inDiscardException",
+          "inPktException",
+          "outDiscardException",
+          "outPktException",
+          "cpuException",
+        ];
+
+        keys.forEach((key) => {
+          if (key === "connector") {
+            if (item[key] === false) {
+              alarmCount++;
+            }
+          } else {
+            if (item[key] === true) {
+              alarmCount++;
+            }
+          }
+        });
+
+        result.push({
+          id: item.resourceId.toString(),
+          alarmCount,
+        });
+      });
+
+      return result;
+    },
+  },
+};
+</script>
+
+<style lang="scss" scoped>
+.topo-graph {
+  padding: 4px;
+  .mount-node {
+    text-align: center;
+  }
+}
+
+.play-control {
+  padding: 0 50px 20px;
+  .play-buttons {
+    text-align: center;
+    color: var(--basic-font-color);
+    font-size: 24px;
+    .button {
+      cursor: pointer;
+      &:hover {
+        color: #6cb2fd;
+      }
+    }
+  }
+}
+
+.lineChart-container {
+  padding: 0 70px;
+}
+.exception-text {
+  color: #e52626;
+}
+</style>

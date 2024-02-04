@@ -40,10 +40,11 @@ const getInfo = (id) => {
   })
 }
 
-const getNodeInfo = (id) => {
+const getNodeInfo = (params) => {
   return monitorRequest({
     url: `/api/v1/monitor/storm/node/data`,
-    method: 'get',
+    method: 'post',
+    data: params,
   })
 }
 
@@ -78,6 +79,13 @@ const stormAlarmById = (id) => {
   })
 }
 
+//风暴播放 - 资源以及链路数据
+const playStormAlarmById = (alarmId) => {
+  return monitorRequest({
+    url: `/api/v1/monitor/storm/alarm/storm/topology/${alarmId}`,
+    method: 'get',
+  })
+}
 
 export default {
   create,
@@ -90,5 +98,5 @@ export default {
   test,
   stormAlarmPage,
   stormAlarmById,
-
+  playStormAlarmById,
 }

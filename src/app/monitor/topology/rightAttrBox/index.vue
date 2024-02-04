@@ -259,7 +259,7 @@ export default {
     position: relative;
   }
   .clear-input .tag-item .tag-item-text {
-    color: var(--basic-font-color);
+    // color: var(--basic-font-color);
   }
 }
 </style>

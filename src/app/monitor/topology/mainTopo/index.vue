@@ -53,8 +53,13 @@
     ></hite-beeper>
     <hite-beeper
       type="websocket"
-      topics="topology_line_change"
+      topics="topology_line_stp_status_change"
       @beep="listenLineDashStyle"
+    ></hite-beeper>
+    <hite-beeper
+      type="websocket"
+      topics="topology_line_working_state_change"
+      @beep="listenLineColorStyle"
     ></hite-beeper>
     <hite-beeper
       type="websocket"
@@ -224,14 +229,21 @@ export default {
     //         "link_status.per": 95,
     //       },
     //     ],
-    //     topology_line_change: [
+    //     topology_line_stp_status_change: [
     //       {
-    //         resourceId: 1144,
+    //         resourceId: 2986,
     //         stpStatus: "xx",
+    //       },
+    //     ],
+    //     topology_line_working_state_change: [
+    //       {
+    //         resourceId: 2986,
+    //         workingState: "offline",
     //       },
     //     ],
     //   };
     //   // this.listenWebsocket(mock);
+    //   // this.listenLineColorStyle(mock);
     //   this.listenLineDashStyle(mock);
     // }, 4000);
   },
@@ -297,7 +309,6 @@ export default {
             // !要复写原 currentObj.config,不要产生新的
             currentObj.config.resourceInfo = {
               ...item,
-              customLabel: currentObj.label,
             };
           }
 
@@ -385,6 +396,10 @@ export default {
         }
       };
 
+      const dragComboShouldEnd = (e, targetItem, self) => {
+        return false;
+      };
+
       const adjustSize = {
         width: this.$refs.topoContainer?.clientWidth,
         height:
@@ -421,7 +436,11 @@ export default {
               multiple: true,
               trigger: "ctrl",
             },
-            "drag-combo",
+            // "drag-combo",
+            {
+              type: "drag-combo",
+              shouldEnd: dragComboShouldEnd,
+            },
             // "collapse-expand-combo",
           ],
           editNode: [
@@ -437,7 +456,11 @@ export default {
               multiple: true,
               trigger: "ctrl",
             },
-            "drag-combo",
+            // "drag-combo",
+            {
+              type: "drag-combo",
+              shouldEnd: dragComboShouldEnd,
+            },
             // "collapse-expand-combo",
           ],
           editEdge: [
@@ -478,8 +501,11 @@ export default {
                   "combo-",
                   "circle-shape",
                   "node-text-shape",
-                ].some((item) => target?.cfg?.name.includes(item));
-                if (condition) {
+                  "card-node-image-shape",
+                ].some((item) => target?.cfg?.name?.includes(item));
+                // console.log('item',target?.cfg?.name);
+
+                if (condition || target?.cfg?.name === undefined) {
                   allowDrop = false;
                 }
                 if (isFloatImgById(id)) {
@@ -535,9 +561,11 @@ export default {
             fill: "rgba(0,179,254,0.6)",
             lineWidth: 1,
             radius: 3,
-            stroke: "#00B5FF",
+            // stroke: "#00B5FF",
+            stroke: "#66bc57"
           },
         },
+
         nodeStateStyles: {
           selected: {
             fill: "rgba(0,179,254,0.6)",
@@ -546,10 +574,12 @@ export default {
             stroke: "#00B5FF",
           },
         },
+
         edgeStateStyles: {
           selected: {
             lineWidth: 4,
-            stroke: "#00B5FF",
+            // stroke: "#00B5FF",
+            stroke: "#66bc57"
           },
         },
 
@@ -575,7 +605,7 @@ export default {
       graph.data(this.topoData); // 读取 Step 2 中的数据源到图上
 
       // 保存之后会重新走 initG6 逻辑需要处理编辑态
-      if (this.$refs["topoTool"].isEdit) {
+      if (this.$refs["topoTool"]?.isEdit) {
         this.graph.setMode("editNode");
         // this.graph.changeData();
         Grid.show();
@@ -1071,26 +1101,48 @@ export default {
     },
 
     listenLineDashStyle(val) {
-      if (val.topology_line_change) {
-        const linesChange = val.topology_line_change?.reduce((acc, cur, i) => {
-          acc[cur.resourceId] = cur;
-          return acc;
-        }, {});
-        const linesChangeResourceIds = val.topology_line_change.map(
+      if (val.topology_line_stp_status_change) {
+        const linesChange = val.topology_line_stp_status_change?.reduce(
+          (acc, cur, i) => {
+            acc[cur.resourceId] = cur;
+            return acc;
+          },
+          {}
+        );
+        const linesChangeResourceIds = val.topology_line_stp_status_change.map(
           (item) => item.resourceId
         );
 
         this.graph.getEdges()?.forEach((item) => {
           const model = item.getModel();
           if (linesChangeResourceIds.includes(model.resourceId)) {
-
             // 画布更新
-            const style = model.style;
             item.update({
-              style: {
-                ...style,
-                lineDash: linesChange[model.resourceId].stpStatus.toString() === "0" ? 1 : [4],
-              },
+              stpStatus: linesChange[model.resourceId].stpStatus,
+            });
+          }
+        });
+      }
+    },
+
+    listenLineColorStyle(val) {
+      if (val.topology_line_working_state_change) {
+        const linesChange = val.topology_line_working_state_change?.reduce(
+          (acc, cur, i) => {
+            acc[cur.resourceId] = cur;
+            return acc;
+          },
+          {}
+        );
+        const linesChangeResourceIds =
+          val.topology_line_working_state_change.map((item) => item.resourceId);
+
+        this.graph.getEdges()?.forEach((item) => {
+          const model = item.getModel();
+          if (linesChangeResourceIds.includes(model.resourceId)) {
+            // 画布更新
+            item.update({
+              workingState: linesChange[model.resourceId].workingState,
             });
           }
         });

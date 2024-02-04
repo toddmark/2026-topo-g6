@@ -1,85 +1,115 @@
 <template>
   <el-container style="padding: 0" class="app">
-    <el-header class="app_header" style="padding: 0; height: 48px;">
+    <el-header class="app_header" style="padding: 0; height: 48px">
       <div class="header-main">
         <div class="header_logo">
           <div class="log-div">
             <img v-if="systemLogo" style="width: 38px; height: 39px; vertical-align: middle;" :src="'ops/api/v1/icon/download/' + systemLogo" />
-            <svg-icon
-              v-else
-              icon-class="hite-logo"
-              style="width: 38px; height: 39px; vertical-align: middle;"
-              class-name="hite-logo"
-            />
           </div>
           <div class="system-name">{{ systemName }}</div>
         </div>
         <div class="header_menu">
           <div
-            :class="[{isActive: item.name === currentTopNav}, 'top-nav']"
+            :class="[{ isActive: item.name === currentTopNav }, 'top-nav']"
             v-for="(item, index) in categories"
             @click="setLeftMenu(item, index)"
-            :key="index" >
+            :key="index"
+          >
             <span>{{ item.title }}</span>
           </div>
         </div>
       </div>
       <userbar />
     </el-header>
-    <el-container style="position: relative; padding: 0; height: calc(100vh - 48px)">
-      <el-aside style="padding: 0" :width="lwidth+'px'"  class="left_menu_container">
-        <left-menu ref="leftmenu" v-if="currentItems != null && currentItems.length > 0" :items="currentItems"/>
+    <el-container
+      style="position: relative; padding: 0; height: calc(100vh - 48px)"
+    >
+      <el-aside
+        style="padding: 0"
+        :width="lwidth + 'px'"
+        class="left_menu_container"
+      >
+        <left-menu
+          ref="leftmenu"
+          v-if="currentItems != null && currentItems.length > 0"
+          :items="currentItems"
+        />
         <div class="hidden-right">
           <div class="hidden-right-inner"></div>
         </div>
       </el-aside>
       <el-main class="right_main_section">
-        <el-container style="padding: 0; height: 100%;">
-          <el-header style="padding: 0px 0px; height: auto;">
+        <el-container style="padding: 0; height: 100%">
+          <el-header style="padding: 0px 0px; height: auto">
             <div class="breadcrumb-nav">
               <div class="menu-switch" @click="closeLeft">
                 <svg-icon
-                  :icon-class="showLeft? 'menu-drawer-pinch': 'menu-drawer-unfold'"
-                  :key="showLeft? 'menu-drawer-pinch': 'menu-drawer-unfold'"
-                  style="width: 16px; height: 16px;"
+                  :icon-class="
+                    showLeft ? 'menu-drawer-pinch' : 'menu-drawer-unfold'
+                  "
+                  :key="showLeft ? 'menu-drawer-pinch' : 'menu-drawer-unfold'"
+                  style="width: 16px; height: 16px"
                   v-if="theme === 'dark'"
                 />
                 <svg-icon
-                  :icon-class="showLeft? 'menu-drawer-pinch-dark': 'menu-drawer-unfold-dark'"
-                  :key="showLeft? 'menu-drawer-pinch-dark': 'menu-drawer-unfold-dark'"
-                  style="width: 16px; height: 16px;"
+                  :icon-class="
+                    showLeft
+                      ? 'menu-drawer-pinch-dark'
+                      : 'menu-drawer-unfold-dark'
+                  "
+                  :key="
+                    showLeft
+                      ? 'menu-drawer-pinch-dark'
+                      : 'menu-drawer-unfold-dark'
+                  "
+                  style="width: 16px; height: 16px"
                   v-else
                 />
               </div>
-              <breadcrumb class="item"/>
+              <breadcrumb class="item" />
             </div>
             <div>
-              <tags-view @changeTopNav="initLeftMenu"/>
+              <tags-view @changeTopNav="initLeftMenu" />
             </div>
           </el-header>
-          <el-main style="padding: 0; border-top: 1px solid var(--breadcrumb-nav-bg-border-color); overflow: hidden;">
-              <div class="app_main_container">
-                <app-main />
-              </div>
-            </el-main>
+          <el-main
+            style="
+              padding: 0;
+              border-top: 1px solid var(--breadcrumb-nav-bg-border-color);
+              overflow: hidden;
+            "
+          >
+            <div class="app_main_container">
+              <app-main />
+            </div>
+          </el-main>
         </el-container>
       </el-main>
     </el-container>
     <hite-beeper ref="meta-beeper" :id="'meta-beeper'" :topics="topics" @beep="reloadCache"></hite-beeper>
-    <hite-dialog title="提示" :visible.sync="accountChangeVisible" width="30%" custom-class="account-change-dialog" @close="accountChangeVisible = false">
+    <hite-beeper type="websocket" topics="license_invalid" @beep="handleLicenseInvalid"></hite-beeper>
+    <hite-dialog title="提示" :visible.sync="accountChangeVisible" width="400px" custom-class="account-change-dialog" @close="accountChangeVisible = false">
       <p class="text">
         <svg-icon
           icon-class="blue-warn"
-          style="width: 24; height: 24; vertical-align: middle;"
+          style="width: 24; height: 24; vertical-align: middle"
           class-name="blue-warn"
         />
         <span class="desc">当前账户信息变动需要登出系统，是否立即执行？</span>
       </p>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="accountChangeVisible=false">稍后执行</hite-button>
-        <hite-button type="primary" @click="toLogout">立即登出</hite-button>
+        <hite-button type="default" @click="accountChangeVisible = false"
+          >稍后执行</hite-button
+        >
+        <hite-button @click="toLogout">立即登出</hite-button>
       </div>
     </hite-dialog>
+
+    <NetStorm :alarmInfo="alarmInfo" />
+    <hite-beeper
+      topics="storm_alarm_notice"
+      @beep="listenStormNotice"
+    ></hite-beeper>
   </el-container>
 </template>
 
@@ -127,7 +157,7 @@
   }
 
   .right_main_section {
-    padding: 0; 
+    padding: 0;
     border-left: 1px solid var(--right-main-section-border-left);
   }
 
@@ -150,7 +180,7 @@
   .breadcrumb-nav {
     margin: 0;
     padding: 0;
-    background: var(--breadcrumb-nav-bg); 
+    background: var(--breadcrumb-nav-bg);
     border-bottom: 1px solid var(--breadcrumb-nav-bg-border-color);
     display: flex;
     align-items: center;
@@ -204,7 +234,7 @@
       padding-left: 30px;
       padding-right: 30px;
       min-width: 50px;
-      cursor:pointer;
+      cursor: pointer;
       box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.1);
       // span是字体位置
       span {

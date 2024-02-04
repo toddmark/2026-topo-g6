@@ -34,7 +34,7 @@ export default {
         excludeMetaClasses: [],
         depthLimit: 3
       },
-      meta: "custom",
+      meta: "all",
       rules: {
         label: [{ required: true, message: "不能为空", trigger: "blur" }],
         ipRanges: [{ required: true, message: "不能为空", trigger: "blur" }],

@@ -2,8 +2,8 @@
   <div class="container">
     <div class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="goBack">返回</hite-button>
-        <hite-button type="primary" :disabled="!unsave" @click="save">保存</hite-button>
+        <hite-button @click="goBack">返回</hite-button>
+        <hite-button :disabled="!unsave" @click="save">保存</hite-button>
       </div>
       <div class="main-content">
         <hite-collapse>

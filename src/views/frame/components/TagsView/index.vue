@@ -478,18 +478,32 @@ export default {
             ? this.$store.state.tagsView.visitedViews.length
             : 0;
         if (length > 0) {
-          const nextTag =
-            length >= index + 1
-              ? this.$store.state.tagsView.visitedViews[index]
-              : this.$store.state.tagsView.visitedViews[index - 1];
-          this.$router.push({
-            path: nextTag.path,
-            query: this.querys(nextTag),
-            fullPath: nextTag.fullPath,
-          });
-          setTimeout(() => {
-            this.$emit("changeTopNav");
-          }, 0);
+          let nextTag = null;
+          
+          const ifDeleteCurrentTag = tag.fullPath === this.$route.fullPath;
+
+          if (ifDeleteCurrentTag) {
+            const nextSiblingTag = this.$store.state.tagsView.visitedViews[index];
+
+            if (nextSiblingTag) {
+              nextTag = nextSiblingTag;
+            } else {
+              const previousSibling = this.$store.state.tagsView.visitedViews[index - 1];
+              nextTag = previousSibling;
+            }
+          }
+
+          if (nextTag) {
+            this.$router.push({
+              path: nextTag.path,
+              query: this.querys(nextTag),
+              fullPath: nextTag.fullPath,
+            });
+
+            setTimeout(() => {
+              this.$emit("changeTopNav");
+            }, 0);
+          }
         } else {
           const pathName = "overview";
           this.$toPage({ name: pathName });
@@ -603,18 +617,21 @@ export default {
         flex: 1;
         padding-left: 16px;
         padding-right: 6px;
+        position: relative;
         cursor: pointer;
         height: 100%;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
         color: var(--basic-font-color);
         &:hover {
           color: var(--tags-view-item-active-color);
         }
       }
       .tab-item-title {
-        display: inline;
+        position: absolute;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        left: 16px;
+        right: 6px;
         font-size: 14px;
         font-weight: 400;
         color: var(--basic-font-color);
@@ -656,6 +673,9 @@ export default {
       &.active {
         background: var(--tags-view-item-active-bg);
         border-color: var(--tags-view-border-color);
+        .tab-title {
+          color: var(--tags-view-item-active-color);
+        }
         .tab-item-title {
           font-weight: 600;
           color: var(--tags-view-item-active-color);
@@ -667,6 +687,9 @@ export default {
       &:hover {
         background: var(--tags-view-item-active-bg);
         border-color: var(--tags-view-border-color);
+        .tab-title {
+          color: var(--tags-view-item-active-color);
+        }
         .tab-item-title {
           font-weight: 600;
           color: var(--tags-view-item-active-color);

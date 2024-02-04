@@ -83,8 +83,8 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="linkTableVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmLink">确定</hite-button>
+        <hite-button type="default" @click="linkTableVisible = false">取消</hite-button>
+        <hite-button @click="confirmLink">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="性能指标项" :visible.sync="newMetricsVisible" width="1300px" @close="newMetricsVisible = false">
@@ -108,7 +108,7 @@
           <div class="sync-body">
             <div class="body-title">已选指标项({{ form.selIndicatorItemsPage? form.selIndicatorItemsPage.length: 0 }})</div>
             <div class="del-div">
-              <hite-button type="primary" @click="batchDelSelIndicatorItems">删除</hite-button>
+              <hite-button @click="batchDelSelIndicatorItems">删除</hite-button>
             </div>
             <div class="right-table">
               <hite-static-table class="newMetrics-static-table" ref="selIndicatorItemsTable" :config="indicatorItemsTableConfig" :value="form.selIndicatorItemsPage">
@@ -118,8 +118,8 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="newMetricsVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmNewMetrics">确定</hite-button>
+        <hite-button type="default" @click="newMetricsVisible = false">取消</hite-button>
+        <hite-button @click="confirmNewMetrics">确定</hite-button>
       </div>
     </hite-dialog>
   </div>

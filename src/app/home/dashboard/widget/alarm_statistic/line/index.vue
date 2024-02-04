@@ -57,13 +57,6 @@
             this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
             const levelArr = JSON.parse(JSON.stringify(this.settingData.alarmLevel)).sort((a,b)=>{return b-a})
             this.options = {
-              title: {
-                show: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1,
-                subtext: '个',
-                subtextStyle: {
-                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                },
-              },
               toolbox: {
                 show: false
               },

@@ -2,8 +2,8 @@
   <div class="container accountAdd-container">
     <div class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="accountBack">返回</hite-button>
-        <hite-button type="primary" @click="saveAccount">保存</hite-button>
+        <hite-button @click="accountBack">返回</hite-button>
+        <hite-button @click="saveAccount">保存</hite-button>
       </div>
       <div class="main-content">
         <hite-collapse>
@@ -175,8 +175,8 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogRoleVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="chooseRoleAll">确定</hite-button>
+        <hite-button type="default" @click="dialogRoleVisible = false">取消</hite-button>
+        <hite-button @click="chooseRoleAll">确定</hite-button>
       </div>
     </hite-dialog>
 
@@ -190,6 +190,7 @@
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table
+            v-if="dialogPersonVisible"
             ref="tablePerson"
             v-model="tableConfigPerson"
             :page="pagePerson"
@@ -206,8 +207,8 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogPersonVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="choosePerson">确定</hite-button>
+        <hite-button type="default" @click="dialogPersonVisible = false">取消</hite-button>
+        <hite-button @click="choosePerson">确定</hite-button>
       </div>
     </hite-dialog>
 

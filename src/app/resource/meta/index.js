@@ -113,8 +113,8 @@ export default {
         operation: {
           width: 80,
           actions: [
-            { label: "修改", icon: "edit", permission: "monitor:program:edit", act: this.editProp , hide:true, validate: (row) =>{ return row.source == this.meta.name}},
-            { label: "删除", icon: "delete", permission: "monitor:program:del", act: this.delProp , hide:true, validate: (row) =>{ return row.source == this.meta.name}}
+            { label: "修改", icon: "edit", permission: "monitor:program:edit", act: this.editProp , validate: (row) =>{ return row.source == this.meta.name}},
+            { label: "删除", icon: "delete", permission: "monitor:program:del", act: this.delProp , validate: (row) =>{ return row.source == this.meta.name}}
           ]
         },
       },
@@ -466,7 +466,7 @@ export default {
           <span>{node.label}</span>
           <span class="node-btns">
             {(!this.toAdd) && <svg-icon icon-class="add" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newMoTypeNode(e, data, node)} />}
-            {(!this.toAdd) && <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.delMoTypeNode(e, data, node)} />}
+            {((!this.toAdd) && data.flag != '0') && <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.delMoTypeNode(e, data, node)} />}
           </span>
         </span>
       );

@@ -142,6 +142,8 @@ body.dark {
   --el-progress-bar__outer-bg: #4E525E;
   --el-progress-bar__outer-border: 0 none;
   --el-progress-bar__inner-border-radius: 100px;
+  --el-progress-bar-green: #52BC47;
+  --el-progress-bar-red: #F84040;
 
   //* ip-range
   --ip-range-split-color: rgba(255, 255, 255, 0.6);
@@ -210,10 +212,11 @@ body.dark {
   --dashboard-action-box-bg: #313541;
   --dashboard-action-box-hover-bg: rgba(49,53,65,0.8);
   --dashboard-chart-bg: #2C303B;
-  --dashboard-err-notice-mask-bg:rgba(0,0,0,0.5);
+  --dashboard-err-notice-mask-bg: #16181E;
   --dashboard-err-notice-bg: rgba(52,58,69,0.9);
   --dashboard-err-notice-box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.25);
   --dashboard-err-notice-border: 1px solid #3D4355;
+  --dashboard-real-time-chart-loading-center-bg:  rgba(52,58,69,0.9);
 
   //* 工具管理
   --operation-tool-card-bg: #2C303B;
@@ -252,6 +255,13 @@ body.dark {
   --roleinfo-left-tab-active-bg-color: #2C303B;
   --roleinfo-left-tab-active-color: #39ADFF;
 
+  // IP管理 定位信息
+  --ip-address-status-bg-color: #20242F;
+  --ip-address-status-item-bg-color: #636775;
+  --ip-address-status-progress-outer-bg: #5B606D;
+  --ip-unused-url: url(/static/images/ip/ip-unused-dark.svg);
+  --ip-start-end-url: url(/static/images/ip/ip-start-end-dark.svg);
+
   /*
     页面变量名
   */
@@ -262,7 +272,7 @@ body.dark {
   --about-content-bg: rgba(61,65,78,0.6);
   --about-footer-p-color: rgba(255,255,255,0.6);
   --about-title-underline-color: #0758EE;
-  
-  --topo-search-suggestion-border: #495778;
-  --topo-search-suggestion-bg: #21242C;
+
+  --topo-search-suggestion-border: var(--basic-border-color);
+  --topo-search-suggestion-bg: var(--basic-bg-color);
 }

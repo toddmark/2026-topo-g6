@@ -2,8 +2,8 @@
   <div class="container alarmRuleEdit-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button type="primary" @click="save" :disabled="!unsave">保存</hite-button>
+        <hite-button @click="goback">返回</hite-button>
+        <hite-button @click="save" :disabled="!unsave">保存</hite-button>
       </div>
       <section class="main-content">
         <hite-form
@@ -20,7 +20,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="告警规则" prop="label">
-                      <hite-input v-model="form.label" placeholder="请输入"></hite-input>
+                      <hite-input v-model="form.label" placeholder="请输入" maxlength="50"></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
@@ -124,8 +124,8 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogIndicatorVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmIndicator">确定</hite-button>
+        <hite-button type="default" @click="dialogIndicatorVisible = false">取消</hite-button>
+        <hite-button @click="confirmIndicator">确定</hite-button>
       </div>
     </hite-dialog>
   </div>

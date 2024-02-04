@@ -7,8 +7,8 @@
           <hite-row class="content-row" :gutter="32">
             <hite-col :span="12">
               <div class="content-text">
-                <div class="label">授权单位：</div>
-                <div class="value">上海海得控制系统股份有限公司</div>
+                <div class="label">授权版本：</div>
+                <div class="value">海得工业智能网管软件{{ version ? ' V' + version : '' }}</div>
               </div>
             </hite-col>
             <hite-col :span="12">
@@ -21,87 +21,81 @@
           <hite-row class="content-row" :gutter="32">
             <hite-col :span="12">
               <div class="content-text">
-                <div class="label">系统版本：</div>
-                <div class="value">{{ version ? 'V' + version : '' }}</div>
-              </div>
-            </hite-col>
-            <!-- <hite-col :span="12">
-              <div class="content-text">
-                <div class="label">发布时间：</div>
-                <div class="value">{{ releaseTime }}</div>
-              </div>
-            </hite-col> -->
-          </hite-row>
-        </div>
-      </div>
-      <div class="content content-main">
-        <div class="content-title"><h2>授权信息</h2></div>
-        <div class="content-row-wrapper">
-          <hite-row class="content-row" :gutter="32">
-            <hite-col :span="12">
-              <div class="content-text">
                 <div class="label">许可类型：</div>
-                <div class="value">{{ form.type === 'official'? '正式': form.type === 'trial'? '试用': '' }}</div>
+                <div class="value">{{ type2Label[form.type] ? type2Label[form.type] : "" }}</div>
               </div>
             </hite-col>
             <hite-col :span="12">
               <div class="content-text">
-                <div class="label">授权时效：</div>
-                <div class="value">{{ form.endDate ? `${form.endDate}到期` : "" }}</div>
+                <div class="label">许可期限：</div>
+                <div class="value">{{ computedEndDate }}</div>
               </div>
             </hite-col>
           </hite-row>
-          <hite-row class="content-row content-row-licensed" :gutter="32">
+          <hite-row class="content-row" :gutter="32">
             <hite-col :span="24">
               <div class="content-text">
-                <div class="label">许可内容：</div>
+                <div class="label">许可定义：</div>
                 <div class="value">{{ licensedContent }}</div>
               </div>
             </hite-col>
           </hite-row>
-          <hite-row class="content-row content-row-usedNode" :gutter="32">
+          <hite-row class="content-row" :gutter="32">
             <hite-col :span="24">
-              <div class="content-text">
-                <div class="label label-usedNode">已用节点：</div>
-                <div class="value">
-                  <hite-static-table
-                      ref="usedTable"
-                      no-hover
-                      :value="usedTable"
-                      :config="usedTableConfig"
-                    >
-                  </hite-static-table>
-                </div>
-              </div>
+              <hite-static-table
+                  ref="usedTable"
+                  no-hover
+                  :header-cell-style="rowClass"
+                  :value="usedTable"
+                  :config="usedTableConfig"
+                >
+              </hite-static-table>
             </hite-col>
           </hite-row>
         </div>
       </div>
       <div class="content content-footer">
-        <div class="content-title"><h2>联系海得</h2></div>
-        <div class="content-row-wrapper">
-          <hite-row class="content-row" :gutter="32">
-            <hite-col :span="12">
-              <div class="content-text">
-                <div class="label">联系电话：</div>
-                <div class="value">021-60572333<span class="tel-desc">（总机）</span></div>
-              </div>
-            </hite-col>
-            <hite-col :span="12">
-              <div class="content-text">
-                <div class="label">公司官网：</div>
-                <div class="value">www.hite.com.cn</div>
-              </div>
-            </hite-col>
-          </hite-row>
-          <hite-row class="content-row" :gutter="32">
-            <hite-col :span="24">
-              <div class="content-text">
-                <div class="label">公司地址：</div>
-                <div class="value">上海市闵行区漕河泾开发区浦江高科技园新骏环路777号</div>
-              </div>
-            </hite-col>
-          </hite-row>
+        <div class="content-left">
+          <div class="content-title"><h2>服务信息</h2></div>
+          <div class="content-row-wrapper">
+            <template v-if="form.type === 'forever'">
+              <hite-row class="content-row" :gutter="32">
+                <hite-col :span="24">
+                  <div class="content-text">
+                    <div class="label">服务期限：</div>
+                    <div class="value">{{ form.serviceDate }}</div>
+                  </div>
+                </hite-col>
+              </hite-row>
+            </template>
+            <hite-row class="content-row" :gutter="32">
+              <hite-col :span="24">
+                <div class="content-text">
+                  <div class="label">服务单位：</div>
+                  <div class="value">上海海得控制系统股份有限公司</div>
+                </div>
+              </hite-col>
+            </hite-row>
+            <hite-row class="content-row" :gutter="32">
+              <hite-col :span="24">
+                <div class="content-text">
+                  <div class="label">公司电话：</div>
+                  <div class="value">400-996-7557转4</div>
+                </div>
+              </hite-col>
+            </hite-row>
+            <hite-row class="content-row" :gutter="32">
+              <hite-col :span="24">
+                <div class="content-text">
+                  <div class="label">公司网址：</div>
+                  <div class="value">www.hite.com.cn</div>
+                </div>
+              </hite-col>
+            </hite-row>
+          </div>
+        </div>
+        <div class="content-right">
+          <img class="qr-code" src="@/icons/img/hite-qrcode.png" alt="海得控制" style="height: 140px; width: 140px;" />
         </div>
       </div>
       <div class="about-footer">
@@ -191,7 +185,17 @@
         padding-bottom: 25px;
       }
       .content-footer {
-        padding-bottom: 28px;
+        margin-top: 8px;
+        padding-bottom: 17px;
+        display: flex;
+        .content-left {
+          flex: 1;
+        }
+        .content-right {
+          .qr-code {
+            margin-top: 8px;
+          }
+        }
       }
       .about-footer {
         margin-top: 17px;

@@ -3,7 +3,7 @@
     <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
         <div class="search-wrapper">
-          <hite-input placeholder="关键词搜索" v-model="filterText" class="search-input">
+          <hite-input placeholder="关键字查询" v-model="filterText" class="search-input">
             <div class="search-suffix" slot="suffix">
               <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
             </div>
@@ -60,7 +60,7 @@
                           <div class="avater">
                             <img-setting ref="imgSetting" v-model="form.icon" category="menu.system" :imgSize="24" :disabled="isReadonly">
                               <template #blank>
-                                <hite-img code="sys_menu_default" style="height: 100%; width: 100%; border-radius: 8px;" />
+                                <i class="iconfont iconfont-add">&#xe623;</i>
                               </template>
                             </img-setting>
                             <div class="avater-word" v-if="form.icon == '' && !isReadonly">
@@ -136,8 +136,8 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogDashBoardVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmDashBoard">确定</hite-button>
+        <hite-button type="default" @click="dialogDashBoardVisible = false">取消</hite-button>
+        <hite-button @click="confirmDashBoard">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="预览" class="systemSetting-menu-preview-dialog" :visible.sync="dialogReviewVisible" width="80%" height="80%" @close="dialogReviewVisible = false">
@@ -162,8 +162,8 @@
         </hite-form-item>
       </hite-form>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogDel()">取消</hite-button>
-        <hite-button type="primary" @click="dialogAdd">保存</hite-button>
+        <hite-button type="default" @click="dialogDel()">取消</hite-button>
+        <hite-button @click="dialogAdd">保存</hite-button>
       </div>
     </hite-dialog>
     <hite-beeper type="websocket" topics="menu" @beep="getData"></hite-beeper>
@@ -178,6 +178,11 @@
   .search-wrapper {
     display: flex;
     align-items: center;
+
+    .search-input {
+      flex-grow: 1;
+      width: 0;
+    }
 
     .btn-wrapper {
       width: 32px;
@@ -278,6 +283,11 @@
     .avater {
       display: flex;
       //align-items: center;
+    }
+
+    .iconfont-add {
+      color: #C7D0E5;
+      font-size: 16px;
     }
 
     .avater-img {
@@ -392,7 +402,6 @@
       overflow: hidden;
     }
     .img-noImg {
-      background: #ffffff;
       overflow: hidden;
     }
     img {

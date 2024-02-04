@@ -74,8 +74,13 @@ const mutations = {
 
     document.querySelector("#hite-sw-title").innerHTML = systemTitle;
 
+    const faviconDom = document.querySelector("link[rel='shortcut icon']");
+    
     if (systemFavicon) {
-      document.querySelector("link[rel='shortcut icon']").href = `ops/api/v1/icon/download/${systemFavicon}`;
+      faviconDom.href = `ops/api/v1/icon/download/${systemFavicon}`;
+    } else {
+      // add ts to refresh favicon to empty
+      faviconDom.href = `/favicon_empty.ico?ts=${Date.now()}`;
     }
   },
   SET_SHOW_HELP_CENTER_DIALOG: (state, showHelpCenterDialog) => {

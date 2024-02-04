@@ -144,7 +144,7 @@ export default {
   },
   mounted() {
     this.resetInputHeight()
-    
+
     const resizeObserver = new ResizeObserver(items=> {
       items.forEach(() => {
         this.resetInputHeight()
@@ -266,7 +266,8 @@ export default {
     display: inline-table;
     ::v-deep {
       .el-input__inner[readonly] {
-        background: var(--reference-input-readonly-bg);
+        // 统一禁用底色
+        // background: var(--reference-input-readonly-bg);
       }
     }
   }

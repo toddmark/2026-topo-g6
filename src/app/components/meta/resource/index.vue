@@ -1,12 +1,12 @@
 <template>
   <div>
     <hite-input
-      v-if="disabled == true && value == 'Resource'"
+      v-if="disabled === true && value === 'Resource'"
       :value="'资源'"
       :readonly="true"
     ></hite-input>
     <el-cascader-panel
-      v-if="panelMode"
+      v-if="panelMode && !(disabled === true && value === 'Resource')"
       ref="casc"
       v-model="casValue"
       :options="options"
@@ -29,7 +29,7 @@
       <slot></slot>
     </el-cascader-panel>
     <el-cascader
-      v-else
+      v-if="!panelMode && !(disabled === true && value === 'Resource')"
       ref="casc"
       v-model="casValue"
       :options="options"
@@ -131,7 +131,7 @@ export default {
     },
     getData() {
       let rt = this.root == "" ? "Resource" : this.root;
-      console.log(rt);
+      // console.log(rt);
       let res = this.__getMetaClass(rt);
       this.options.splice(0, this.options.length);
       if (res && res.children && res.children.length > 0) {
@@ -139,7 +139,7 @@ export default {
           const childFilterArr = this.childFilter.split(',').map(filter => filter.trim())
           res.children = res.children.filter(child => childFilterArr.includes(child.name))
         }
-        console.log('res.children:', res.children);
+        // console.log('res.children:', res.children);
         this.options.push(...this.getTreeData(res.children));
       }
     },

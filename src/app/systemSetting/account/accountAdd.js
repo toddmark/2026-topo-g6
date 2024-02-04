@@ -58,7 +58,7 @@ export default {
           { required: true, message: "不能为空", trigger: "blur" }
         ],
         email: [
-          { type: 'email', message: '不能为空', trigger: ['blur', 'change'] }
+          { type: 'email', message: '请输入正确的邮箱地址', trigger: ['blur', 'change'] },
         ]
       },
       userItems: null,
@@ -154,6 +154,11 @@ export default {
         let filter = { filters: config.filters, condition: "AND" };
         filters.push(filter);
       }
+
+      if (this.selectionPerson?.id != null) {
+        filters = this.__andFilter(filters, "id", "N_I", [this.form.userId]);
+      }
+
       config.filters = filters;
       personService.queryPersonList(config).then(res => {
         if (res.status == 200) {

@@ -1,5 +1,6 @@
 import { mapState } from "vuex";
-import { Userbar, LeftMenu, AppMain, TagsView } from "./components";
+import { Userbar, LeftMenu, AppMain, TagsView, NetStorm } from "./components";
+
 import ResizeMixin from "./mixin/ResizeHandler";
 import Breadcrumb from "@/components/element-admin/Breadcrumb";
 import store from '@/store'
@@ -20,7 +21,8 @@ export default {
     LeftMenu,
     AppMain,
     TagsView,
-    Breadcrumb
+    Breadcrumb,
+    NetStorm,
   },
   data() {
     return {
@@ -39,7 +41,8 @@ export default {
       accountRoleChangeTopic: null,
       sessionDeleteTopic: null,
       accountChangeVisible: false,
-      theme: 'dark'
+      theme: 'dark',
+      alarmInfo: {},
     }
   },
   mixins: [ResizeMixin],
@@ -57,11 +60,11 @@ export default {
     },
     showLeft() {
       const showLeft = store.getters.showLeftMenu
-      if(!showLeft) {
+      if (!showLeft) {
         this.beforeLwidth = this.lwidth
         this.lwidth = 52
       } else {
-        if(this.beforeLwidth) {
+        if (this.beforeLwidth) {
           this.lwidth = this.beforeLwidth
         }
       }
@@ -70,10 +73,10 @@ export default {
   },
   watch: {
     "$route": {
-      handler(val){
-        if(val != null && val.matched != null && val.matched.length > 0 && val.matched[0] != null){
+      handler(val) {
+        if (val != null && val.matched != null && val.matched.length > 0 && val.matched[0] != null) {
           let rt = val.matched[0].name;
-          if(this.currentTopNav != rt){
+          if (this.currentTopNav != rt) {
             this.initLeftMenu();
           }
         }
@@ -93,12 +96,23 @@ export default {
     this.theme = window.localStorage.getItem('theme') || 'dark'
     this.updateWidth()
     const _this = this
-    window.addEventListener("setItemEvent",function(e){
-      if(e.key === "theme"){
+    window.addEventListener("setItemEvent", function (e) {
+      if (e.key === "theme") {
         _this.theme = e.newValue
       }
     })
     this.registerTheme()
+
+    // setInterval(() => {
+    //   const mock = { "alarmLabel": "test", "alarmLevel": 3, "alarmStatus": "ALARM", "alarmTime": 1707015047010, "alarmType": "storm", "alarmValue": "399", "code": "6ddc8294f0a9477e899670829dd808ef", "createdBy": "", "createdTime": 1707015047612, "detectorExpression": "{\"alarmLevel\":3,\"collectorInPkt\":1500,\"collectorInPktEnable\":true,\"collectorInPktWeight\":0,\"connectedEnable\":true,\"connectedWeight\":1,\"cpu\":85,\"cpuEnable\":true,\"cpuWeight\":1,\"enable\":true,\"id\":4,\"inDiscard\":1000,\"inDiscardEnable\":true,\"inDiscardWeight\":1,\"inPkt\":1500,\"inPktEnable\":true,\"inPktWeight\":1,\"interval\":5,\"label\":\"test\",\"name\":\"\",\"outDiscard\":1000,\"outDiscardEnable\":true,\"outDiscardWeight\":1,\"outPkt\":1500,\"outPktEnable\":true,\"outPktWeight\":1,\"stormRate\":30}", "detectorId": 4, "detectorLabel": "test", "id": 6496, "updatedBy": "", "updatedTime": 1707015047612 };
+    //   mock.alarmTime = new Date().getTime();
+    //   mock.alarmLevel = Math.ceil(Math.random() * 5);
+    //   let data = {
+    //     "storm_alarm_notice": JSON.stringify(mock),
+    //   }
+
+    //   this.listenStormNotice(data);
+    // }, 2000)
   },
   methods: {
     initLeftMenu() {
@@ -110,7 +124,7 @@ export default {
             this.childrenMenus[item.name] = item;
             this.$store.state.menus.childrenMenus = item;
             this.currentItems.splice(0, this.currentItems.length);
-            for(let c of item.children){
+            for (let c of item.children) {
               this.currentItems.push(c);
             }
             break
@@ -151,7 +165,7 @@ export default {
     closeLeft() {
       // this.isUnfold = !this.isUnfold
       const showLeftMenu = store.getters.showLeftMenu
-      store.commit( "menu/SET_SHOW_LEFT_MENU", !showLeftMenu)
+      store.commit("menu/SET_SHOW_LEFT_MENU", !showLeftMenu)
       // this.switchIcon = this.isUnfold? 'to-left': 'to-right'
       // if (!this.isUnfold) {
       //   this.beforeLastCloseWidth = this.lwidth
@@ -165,7 +179,7 @@ export default {
       this.childrenMenus[item.name] = item;
       this.$store.state.menus.childrenMenus = item;
       this.currentItems.splice(0, this.currentItems.length);
-      for(let c of item.children){
+      for (let c of item.children) {
         this.currentItems.push(c);
       }
       item.children && item.children.length > 0 && this.getSecendMenus(item);
@@ -183,11 +197,11 @@ export default {
     changeMenuItem(menuItem) {
       this.menuItem = menuItem
     },
-    reloadCache(messages){
-      if(messages && Object.keys(messages).includes(this.accountRoleChangeTopic)) {
+    reloadCache(messages) {
+      if (messages && Object.keys(messages).includes(this.accountRoleChangeTopic)) {
         this.accountChangeVisible = true
       }
-      if(messages && Object.keys(messages).includes(this.sessionDeleteTopic)) {
+      if (messages && Object.keys(messages).includes(this.sessionDeleteTopic)) {
         console.log('views/frame/index.js reloadCache');
         this.toLogout()
       }
@@ -206,7 +220,7 @@ export default {
           "symbolSize": 0,
           "smooth": false,
           label: {
-            color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+            color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
           },
           labelLayout: {
             hideOverlap: true
@@ -218,7 +232,7 @@ export default {
         "bar": {
           barMaxWidth: 100,
           label: {
-            color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+            color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
             align: 'center',
             position: 'top'
           },
@@ -235,7 +249,7 @@ export default {
             }
           },
           label: {
-            color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+            color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
             position: 'outside'
           },
           labelLayout: {
@@ -246,19 +260,19 @@ export default {
           "axisLine": {
             "show": true,
             "lineStyle": {
-              "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+              "color": this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
             }
           },
           "axisLabel": {
             "show": true,
             "hideOverlap": true,
-            color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+            color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
           },
           "splitLine": {
             "show": false,
             "lineStyle": {
               "color": [
-                this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
               ]
             }
           },
@@ -267,21 +281,21 @@ export default {
           alignTicks: true,
           "axisLabel": {
             "show": true,
-            color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+            color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
           },
           "splitLine": {
             "show": true,
             lineStyle: {
               type: 'dashed',
               color: [
-                this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
               ],
             }
           },
           "axisTick": {
             "show": true,
             "lineStyle": {
-              "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+              "color": this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
             }
           },
         },
@@ -289,19 +303,19 @@ export default {
           "axisLine": {
             "show": true,
             "lineStyle": {
-              "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+              "color": this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
             }
           },
           "axisTick": {
             "show": true,
             "lineStyle": {
-              "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+              "color": this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
             }
           },
           "axisLabel": {
             "show": true,
             "hideOverlap": true,
-            color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+            color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
           },
           "splitLine": {
             "show": false,
@@ -317,7 +331,7 @@ export default {
           left: 8,
           top: 2,
           subtextStyle: {
-            color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+            color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
           },
         },
         "legend": {
@@ -329,7 +343,7 @@ export default {
           padding: [2, 50],
           top: 9,
           textStyle: {
-            color: this.$$theme == 'dark'? "#FFFFFF": "#262626"
+            color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626"
           }
         },
         "tooltip": {
@@ -348,7 +362,22 @@ export default {
           containLabel: true
         },
       });
-    }
+    },
+
+    listenStormNotice(val) {
+      if (val.storm_alarm_notice) {
+        try {
+          this.alarmInfo = JSON.parse(val.storm_alarm_notice);
+        } catch (error) {
+          console.error("🚀 ~ listenStormNotice ~ error:", error)
+
+        }
+      }
+    },
+
+    handleLicenseInvalid() {
+      this.toLogout();
+    },
   },
   beforeCreate() {
     let menu = { data: JSON.parse(localStorage.getItem("menu")), childrenMenus: {} }

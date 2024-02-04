@@ -458,6 +458,7 @@ Vue.mixin({
     },
     __getResourceIcon(resource) {
       let icon = resource.icon;
+      console.log("xxx")
       if (icon == null || icon == "") {
         return this.__getMetaIcon(resource.metaClass);
       } else {
@@ -479,7 +480,7 @@ Vue.mixin({
       if (type != null) {
         let icon = type.icon;
         if (icon == null || icon == "") {
-          return this.__getMetaIcon(parent);
+          return this.__getMetaIcon(type.parent);
         } else {
           return icon;
         }
@@ -733,6 +734,9 @@ Vue.mixin({
           u = "p";
         } else if (s == "T") {
           u = "P";
+        } else { // 单位不带数量级前缀
+          unit = 'K' + unit
+          u = 'K'
         }
         if (u != "") {
           u = u + unit.slice(1);
@@ -764,7 +768,7 @@ Vue.mixin({
     $download(service, url) {
       url = service + url;
       let token = this.$store.getters.token;
-      axios.get(url, {
+      return axios.get(url, {
         responseType: 'arraybuffer',
         headers: { 'token': token }
       }).then(response => {

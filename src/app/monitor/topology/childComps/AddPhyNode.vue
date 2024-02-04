@@ -17,8 +17,8 @@
       >
       </hite-main-table>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="visible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirm">确定</hite-button>
+        <hite-button type="default" @click="visible = false">取消</hite-button>
+        <hite-button @click="confirm">确定</hite-button>
       </div>
     </hite-dialog>
   </div>
@@ -217,6 +217,7 @@ export default {
             // 资源都存在于拓扑图中，就可以划线
 
             let edge = {
+              ...item,
               id: `temp_${item.id}`,
               config: { resourceInfo: null },
               source: "",
@@ -263,11 +264,6 @@ export default {
             newModel.config.resourceInfo = { ...resourceInfo };
             if (resourceInfo.stpStatus) {
               newModel.stpStatus = resourceInfo.stpStatus;
-              if (resourceInfo.stpStatus.toString() === "0") {
-                newModel.style.lineDash = 1;
-              } else {
-                newModel.style.lineDash = [4];
-              }
             }
 
             this.graph.addItem("edge", newModel);

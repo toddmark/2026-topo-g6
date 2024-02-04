@@ -2,9 +2,9 @@
   <div class="container">
     <div class="main-wrapper">
       <div class="main-content">
-        <hite-main-table ref="samplingTable" :config="tableConfig" :page="page" @load="loadPage">
+        <hite-main-table ref="samplingTable" default-expand-all :config="tableConfig" :page="page" @load="loadPage">
           <template #headers>
-            <hite-button type="primary" @click="addClick">新增</hite-button>
+            <hite-button @click="addClick">新增</hite-button>
           </template>
           <template v-slot:row="data">
             <span
@@ -40,12 +40,6 @@
                 >
                   {{ getTramEnableText(data.row) }}
                 </span>
-                <span
-                  v-if="data.column.name === 'ipRange'"
-                  class="column-ipRange"
-                >
-                  {{ data.row.ipRange.join(", ") || "-" }}
-                </span>
               </template>
             </hite-static-table>
           </template>
@@ -65,8 +59,6 @@
               <hite-form-item label="管理状态" prop="status">
                 <hite-switch
                   v-model="add.data.status"
-                  :active-color="$$theme === 'light' ? '#1890FF' : '#147BF4'"
-                  inactive-color="#ff4949"
                   active-value="1"
                   inactive-value="0"
                   active-text="启用"
@@ -92,8 +84,8 @@
         </hite-form>
       </main>
       <span slot="footer" class="dialog-footer">
-        <el-button @click="closeAdd">取消</el-button>
-        <el-button type="primary" @click="confirmAdd">确定</el-button>
+        <hite-button type="default" @click="closeAdd">取消</hite-button>
+        <hite-button @click="confirmAdd">确定</hite-button>
       </span>
     </hite-dialog>
     <hite-dialog class="common-dialog" :visible.sync="edit.visible" title="编辑采集器" width="65%" top="9vh" :show-close="true" @close="closeEdit">
@@ -109,8 +101,6 @@
               <hite-form-item label="管理状态" prop="status">
                 <hite-switch
                   v-model="edit.data.status"
-                  :active-color="$$theme === 'light' ? '#1890FF' : '#147BF4'"
-                  inactive-color="#ff4949"
                   active-value="1"
                   inactive-value="0"
                   active-text="启用"
@@ -136,8 +126,8 @@
         </hite-form>
       </main>
       <span slot="footer" class="dialog-footer">
-        <el-button @click="closeEdit">取消</el-button>
-        <el-button type="primary" @click="confirmEdit">确定</el-button>
+        <hite-button type="default" @click="closeEdit">取消</hite-button>
+        <hite-button  @click="confirmEdit">确定</hite-button>
       </span>
     </hite-dialog>
     <hite-dialog class="common-dialog" title="指标采集设置" :visible.sync="samplingDialogVisible" width="800px" @closed="samplingDialogClosed">
@@ -151,8 +141,8 @@
         </hite-form>
       </div>
       <div slot="footer" class="dialog-footer" v-loading="samplingDialogLoading" element-loading-text=" " element-loading-spinner=" ">
-        <el-button @click="cancelSamplingReceive">取消</el-button>
-        <el-button type="primary" @click="confirmSamplingReceive">保存</el-button>
+        <hite-button type="default" @click="cancelSamplingReceive">取消</hite-button>
+        <hite-button @click="confirmSamplingReceive">保存</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog class="common-dialog" title="Trap接收设置" :visible.sync="trapReceiveDialogVisible" width="800px" @closed="trapReceiveDialogClosed">
@@ -162,9 +152,7 @@
             <hite-col :span="12">
               <hite-form-item label="接收状态" prop="enable" key="enable">
                 <hite-switch
-                  v-model="trapReceiveForm.enable"
-                  active-color="#13ce66"
-                  inactive-color="#ff4949">
+                  v-model="trapReceiveForm.enable">
                 </hite-switch>
               </hite-form-item>
             </hite-col>
@@ -188,8 +176,8 @@
         </hite-form>
       </div>
       <div slot="footer" class="dialog-footer" v-loading="trapReceiveDialogLoading" element-loading-text=" " element-loading-spinner=" ">
-        <el-button @click="cancelTrapReceive">取消</el-button>
-        <el-button type="primary" @click="confirmTrapReceive">保存</el-button>
+        <hite-button type="default" @click="cancelTrapReceive">取消</hite-button>
+        <hite-button @click="confirmTrapReceive">保存</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog class="common-dialog" title="Syslog接收设置" :visible.sync="syslogReceiveDialogVisible" width="900px" @closed="syslogReceiveDialogClosed">
@@ -205,11 +193,7 @@
           <hite-row>
             <hite-col :span="12">
               <hite-form-item label="接收状态" prop="enable">
-                <hite-switch
-                  v-model="syslogReceiveForm.enable"
-                  active-color="#13ce66"
-                  inactive-color="#ff4949"
-                >
+                <hite-switch v-model="syslogReceiveForm.enable">
                 </hite-switch>
               </hite-form-item>
             </hite-col>
@@ -305,8 +289,8 @@
         </hite-form>
       </div>
       <div slot="footer" class="dialog-footer" v-loading="syslogReceiveDialogLoading" element-loading-text=" " element-loading-spinner=" ">
-        <el-button @click="cancelSyslogReceive">取消</el-button>
-        <el-button type="primary" @click="confirmSyslogReceive">保存</el-button>
+        <hite-button type="default" @click="cancelSyslogReceive">取消</hite-button>
+        <hite-button @click="confirmSyslogReceive">保存</hite-button>
       </div>
     </hite-dialog>
   </div>

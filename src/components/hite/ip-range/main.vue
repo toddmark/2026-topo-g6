@@ -10,7 +10,7 @@
         </div>
       </template>
     </div>
-    <el-input ref="reference" type="text" class="input-box" readonly v-if="showText">
+    <el-input ref="reference" type="text" :class="{ 'input-box':true, 'input-box-not-readonly': !disabled }" readonly v-if="showText">
       <template v-slot:append>
         <!-- <div class="append-icon" v-if="!disabled"> -->
           <el-dropdown v-if="!disabled" ref="drop" trigger="click" placement="bottom-end" :hide-on-click="false" @visible-change="handleDDVisibleChange">
@@ -81,7 +81,7 @@ export default {
   props: {
     value: {
       type: [String, Array],
-      required: true
+      default: ""
     },
     multiple: {
       type: Boolean,
@@ -167,7 +167,7 @@ export default {
         this.resetInputHeight();
       });
     }
-      },  
+      },
   watch: {
     value: {
       handler(val) {
@@ -311,7 +311,7 @@ export default {
     },
     handleEnterKeyDown(e) {
       const key = e.keyCode
-      
+
       // keycode of enter key
       if (key === 13) {
         this.confirmAdd();
@@ -383,6 +383,15 @@ export default {
   .input-box {
     display: inline-table;
   }
+
+  .input-box-not-readonly {
+    ::v-deep .el-input__inner {
+      background: var(--date-editor-bg);
+      border: 1px solid var(--date-editor-border-color);
+    }
+  }
+
+
   .dropdown-icon {
     padding-left: 8px;
     padding-right: 8px;
@@ -468,7 +477,7 @@ export default {
     }
   }
 
-  
+
   .ips-wrapper {
     .native-input {
       height: 30px;
@@ -499,13 +508,13 @@ export default {
     .popper__arrow {
       border-bottom-color: var(--basic-border-color);
       border-top-color: var(--basic-border-color);
-  
+
       &::after {
         border-bottom-color: var(--el-dialog__body-bg);
         border-top-color: var(--el-dialog__body-bg);
       }
     }
   }
-  
+
 }
 </style>

@@ -259,6 +259,15 @@ export default {
     .mce-fullscreen {
       z-index: 10000;
     }
+    .tox-tinymce {
+      .tox-statusbar {
+        .tox-statusbar__text-container {
+          .tox-statusbar__branding {
+            display: none;
+          }
+        }
+      }
+    }
   }
 }
 

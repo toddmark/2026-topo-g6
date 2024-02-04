@@ -1,7 +1,7 @@
 <template>
   <div class="mibtree-container">
     <div class="search-wrapper">
-      <hite-input placeholder="关键词搜索" v-model="filterText" class="search-input">
+      <hite-input placeholder="关键字查询" v-model="filterText" class="search-input">
         <div class="search-suffix" slot="suffix">
           <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
         </div>
@@ -228,17 +228,17 @@ export default {
         mibService.deleteMib(data.id).then(res => {
           if(res.status === 200) {
             this.$deleteInfo(res.data);
-            this.$emit('node-del', data, node)          
+            this.$emit('node-del', data, node)
           } else {
             // this.$message.error(res.message);
             this.$errorTip(res.message)
-          } 
+          }
         })
       }).catch(() => {
         this.$message({
           type: 'info',
           message: '已取消操作'
-        })        
+        })
       })
     },
     reload() {
@@ -267,6 +267,12 @@ export default {
   .search-wrapper {
     display: flex;
     align-items: center;
+
+    .search-input {
+      flex-grow: 1;
+      width: 0;
+    }
+
     .btn-wrapper {
       width: 32px;
       height: 32px;

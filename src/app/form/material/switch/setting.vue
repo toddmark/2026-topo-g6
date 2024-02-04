@@ -20,14 +20,14 @@
       ]"></hite-select>
     </el-form-item>
     <el-form-item label="必填">
-      <el-switch v-model="element.parameters.required"></el-switch>
+      <hite-switch v-model="element.parameters.required"></hite-switch>
     </el-form-item>
     <el-form-item label="关联字段">
       <property-select v-model="element.property" :meta-class="metaClass" :meta-template="metaTemplate"
         :type="propertyType" @change="onPropertyChange"></property-select>
     </el-form-item>
     <el-form-item label="默认值">
-      <el-switch v-if="element.parameters.type == 'switch'" v-model="element.parameters.defaultValue"></el-switch>
+      <hite-switch v-if="element.parameters.type == 'switch'" v-model="element.parameters.defaultValue"></hite-switch>
       <el-checkbox v-else v-model="element.parameters.defaultValue"></el-checkbox>
     </el-form-item>
     <el-form-item label="校验">

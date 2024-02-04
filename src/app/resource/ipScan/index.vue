@@ -9,10 +9,10 @@
           @load="loadPage"
         >
           <template #headers>
-            <hite-button type="primary" @click="openScanParametersDialog"
+            <hite-button @click="openScanParametersDialog"
               >扫描设置</hite-button
             >
-            <hite-button type="primary" @click="scan">扫描</hite-button>
+            <hite-button @click="scan">扫描</hite-button>
           </template>
           <template v-slot:row="scope">
             <span
@@ -71,8 +71,6 @@
               >
                 <hite-switch
                   v-model="scanParametersDialog.form.scanStatus"
-                  active-color="#13ce66"
-                  inactive-color="#ff4949"
                   active-value="1"
                   inactive-value="0"
                 />
@@ -100,8 +98,6 @@
               >
                 <hite-switch
                   v-model="scanParametersDialog.form.alertStatus"
-                  active-color="#13ce66"
-                  inactive-color="#ff4949"
                   active-value="1"
                   inactive-value="0"
                 />
@@ -230,8 +226,8 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <el-button @click="closeResourceDialog">取消</el-button>
-        <hite-button type="primary" @click="confirmResource">确定</hite-button>
+        <el-button type="default" @click="closeResourceDialog">取消</el-button>
+        <hite-button @click="confirmResource">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-beeper

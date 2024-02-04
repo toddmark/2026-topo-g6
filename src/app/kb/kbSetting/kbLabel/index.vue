@@ -3,7 +3,7 @@
     <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
         <div class="search-wrapper">
-          <hite-input placeholder="关键词搜索" v-model="filterText" class="search-input">
+          <hite-input placeholder="关键字查询" v-model="filterText" class="search-input">
             <div class="search-suffix" slot="suffix">
               <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
             </div>
@@ -86,22 +86,27 @@
         </hite-form-item> -->
       </hite-form>
       <div slot="footer" class="dialog-footer">
-        <el-button @click="cancelDialogAdd">取消</el-button>
-        <hite-button type="primary" @click="saveDialogAdd" :loading="addLoading">保存</hite-button>
+        <el-button type="default" @click="cancelDialogAdd">取消</el-button>
+        <hite-button @click="saveDialogAdd" :loading="addLoading">保存</hite-button>
       </div>
     </hite-dialog>
     <hite-beeper type="websocket" topics="knowledge_tag_change" @beep="refresh"></hite-beeper>
   </div>
 </template>
-  
+
 <script src="./index.js">
 </script>
-  
+
 <style lang="scss" scoped>
 .org-container {
   .search-wrapper {
     display: flex;
     align-items: center;
+
+    .search-input {
+      flex-grow: 1;
+      width: 0;
+    }
 
     .btn-wrapper {
       width: 32px;

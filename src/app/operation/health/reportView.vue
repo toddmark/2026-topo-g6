@@ -2,21 +2,23 @@
   <div class="container health-view-report-container" v-loading="loading">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="goBack">返回</hite-button>
-        <hite-button type="primary" @click="exportPdf">导出为PDF</hite-button>
-        <hite-button type="primary" @click="exportPdf2">打印</hite-button>
-<!--        <hite-button type="primary" @click="exportWord">导出为Word</hite-button>-->
+        <hite-button @click="goBack">返回</hite-button>
+        <hite-button @click="exportPdf">导出PDF</hite-button>
       </div>
       <div class="main-content" style="display: flex;flex-direction: column;align-content: center;flex-wrap: wrap">
-        <div class="outer-line" style="display: flex;flex-direction: column;">
-        <div class="health-view-report-content" ref="healthViewReportContent" style="display: flex;flex-direction: column;position: relative;margin-left: 0;padding: 5px 50px 5px 50px;min-width: 1300px;max-width: 1300px;height: fit-content;border-radius: 5px;background: #FFFFFF;color: #2C3140;">
+        <div class="outer-line" ref="healthViewReportContent" style="display: flex;flex-direction: column;">
+        <watermark ref="watermark" :input-text="report.healthReportStyle[2].value" v-if="report.healthReportStyle && report.healthReportStyle.length && report.healthReportStyle[2].enable && report.healthReportStyle[2].value" />
+        <div class="health-view-report-content" style="display: flex;flex-direction: column;position: relative;margin-left: 0;padding: 5px 50px 5px 50px;min-width: 1300px;max-width: 1300px;height: fit-content;border-radius: 5px;background: #FFFFFF;color: #2C3140;">
           <div class="report-header" style="display: flex;flex-direction: row;">
             <div class="report-score-chart" ref="reportScoreChart" style="display: flex;width: 412px;height: 350px;">
             </div>
             <div class="report-title-container" style="display: flex;flex-direction: column;flex-grow: 1">
               <div class="report-title-up" style="display: flex;flex-direction: column;margin-top: 70px;padding-left: 30px;padding-top: 4px;">
-                <div class="report-title" style="display: flex;height: 40px;font-size: 24px;font-weight: 600;color: #262626;line-height: 40px;">
-                  {{ report.title }}
+                <div class="report-title" v-if="report.healthReportStyle && report.healthReportStyle.length && report.healthReportStyle[0].enable && report.healthReportStyle[0].value" style="display: flex;height: 40px;font-size: 24px;font-weight: 600;color: #262626;line-height: 40px;">
+                  {{ report.healthReportStyle[0].value }}
+                </div>
+                <div class="report-company" v-if="report.healthReportStyle && report.healthReportStyle.length && report.healthReportStyle[1].enable && report.healthReportStyle[1].value" style="display: flex;height: 24px;font-size: 16px;font-weight: 400;color: #262626;line-height: 24px;">
+                  单&emsp;&emsp;位: {{ report.healthReportStyle[1].value }}
                 </div>
                 <div class="report-time" style="display: flex;height: 24px;font-size: 16px;font-weight: 400;color: #262626;line-height: 24px;">
                   生成时间: {{ __formatTime(report.reportTime, "YYYY-MM-DD HH:mm:ss") }}
@@ -32,7 +34,7 @@
                   </div>
                 </div>
                 <div class="report-count" style="display: flex;height: 24px;font-size: 16px;font-weight: 400;color: #262626;line-height: 24px;">
-                  共扫描了 {{report.deviceCount}} 台设备，有&nbsp;<span class="low-score">{{reportComputed.issueCount}}</span>&nbsp;个问题需要处理，建议您关注。
+                  共扫描了 {{report.deviceCount}} 台设备，有&nbsp;<span class="low-score" style="color: #FC3C3C;">{{reportComputed.issueCount}}</span>&nbsp;个问题需要处理<span v-if="reportComputed.issueCount>0">，建议您关注。</span><span v-else>。</span>
                 </div>
               </div>
 
@@ -46,12 +48,14 @@
             <div v-for="category in report.categoryList" :key="category.name" v-if="category.itemList && category.itemList.length" class="report-detail" style="display: flex;flex-direction: column;background: #FBFBFB;border-radius: 4px 4px 4px 4px;margin-top: 5px;padding: 16px 45px 1px 45px;" >
               <div class="category" style="display: flex; align-items: center;padding-bottom: 11px;">
                 <img :src="'/static/images/health/health_'+category.name+'.svg'" style="width: 16px; height: 16px;" />
-                <span class="category-label" style="font-size: 14px;font-weight: 600;color: #262626;line-height: 22px;">{{category.description}}</span>
+                <span class="category-label" style="font-size: 14px;font-weight: 600;color: #262626;line-height: 22px;padding-left: 8px">{{category.description}}</span>
               </div>
-              <div v-for="item in category.itemList" :key="item.name" v-if="item.ipList && item.ipList.length" class="item" style="display: flex;flex-wrap: wrap;padding-bottom: 10px;">
-                <span class="item-icon" style="background-color: rgba(57, 173, 255, 0.6);border-radius: 50%;width: 4px;height: 4px;margin: 5px 4px 4px 5px;display: inline-block"></span>
-                <span class="item-label" style="display: flex;font-size: 14px;font-weight: 400;color: #262626;line-height: 22px;">{{item.label}}：</span>
-                <span v-for="ip in item.ipList" :key="ip" class="ip" style="display: flex;font-size: 14px;font-weight: 400;color: #262626;line-height: 22px;height: 24px;background: #F4F4F5;border-radius: 4px 4px 4px 4px;opacity: 1;border: 1px solid #E9E9EB;margin-left: 4px;padding: 1px 8px 1px 8px;">{{ip}}</span>
+              <div v-for="item in category.itemList" :key="item.name" v-if="item.ipList && item.ipList.length" class="item" style="display: flex;padding-bottom: 10px;">
+                <img :src="'/static/images/health/health_point.svg'" style="width: 16px; height: 16px;padding: 8px 5px 2px 5px" />
+                <span style="padding-left: 8px;display: flex;flex-wrap: wrap;">
+                  <span class="item-label" style="display: flex;font-size: 14px;font-weight: 400;color: #262626;line-height: 22px;">{{item.label}}：</span>
+                  <span v-for="ip in item.ipList" :key="ip" class="ip" style="display: flex;font-size: 14px;font-weight: 400;color: #262626;line-height: 22px;height: 24px;background: #F4F4F5;border-radius: 4px 4px 4px 4px;opacity: 1;border: 1px solid #E9E9EB;margin-right: 4px;margin-bottom: 10px; padding: 1px 8px 1px 8px;">{{ip}}</span>
+                </span>
               </div>
             </div>
           </div>
@@ -59,7 +63,16 @@
             <img src="/static/images/health_100.svg"  style="width: 800px; height: 320px; display: flex;" />
             <div class="score_100_font" style="display: flex;height: 24px;font-size: 16px;color: #262626;line-height: 24px;">当前网络环境健康</div>
           </div>
-          <div class="report-end" style="height: 200px;">
+          <div class="report-end" style="min-height: 200px;display: flex;flex-direction: column;align-items: center;">
+            <div class="avatar" style="display: flex;margin-top: 19px;margin-bottom: 5px" v-if="report.healthReportStyle && report.healthReportStyle.length && report.healthReportStyle[5].enable && report.healthReportStyle[5].value">
+              <img-setting ref="imgSetting" v-model="report.healthReportStyle[5].value" category="health.qrcode" auto-commit :imgSize="24" :disabled="true" />
+            </div>
+            <div class="hotline" style="display: flex;height: 22px;font-size: 14px;font-weight: 400;color: #262626;line-height: 22px;" v-if="report.healthReportStyle && report.healthReportStyle.length && report.healthReportStyle[3].enable && report.healthReportStyle[3].value">
+              技术支持: {{ report.healthReportStyle[3].value }}
+            </div>
+            <div class="distributor" style="display: flex;height: 22px;font-size: 14px;font-weight: 400;color: #262626;line-height: 22px;" v-if="report.healthReportStyle && report.healthReportStyle.length && report.healthReportStyle[4].enable && report.healthReportStyle[4].value">
+              报告出品: {{ report.healthReportStyle[4].value }}
+            </div>
           </div>
         </div>
         </div>
@@ -75,7 +88,6 @@
 .outer-line{
   position: relative;
   border-radius: 5px;
-  border: 1px solid var(--basic-border-color);
   min-width: 1302px;
   max-width: 1302px;
   height: fit-content;

@@ -145,6 +145,11 @@ export default {
         }, true)
       }
     },
+    goAdd() {
+      this.$toPage({
+        name: 'componentTypeAdd'
+      });
+    },
     save() {
       this.$refs.form.validate(async (valid) => {
         if (valid) {

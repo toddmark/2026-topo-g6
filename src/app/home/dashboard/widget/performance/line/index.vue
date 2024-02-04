@@ -96,7 +96,7 @@
         tableConfig: {
           selectMode: false,
           columns: [
-            { name: "time", label: "时间", type: Date, width:100}, 
+            { name: "time", label: "时间", type: Date, width:100},
             { name: "value", label: "值", width:100},
           ],
           tableHeight: undefined,
@@ -214,7 +214,7 @@
                   unitIndxObj[unit] = unitIndx
                 }
               }
-              
+
               for(let i = 1; i < this.form.length; i++) {
                 if(unit == null || unit == '') {
                   if(this.form[i].unit == null || this.form[i].unit == '') {
@@ -234,13 +234,13 @@
             xAxisArr.sort()
             yAxisOptions.push({
               type: 'value',
-              name: this.form[leftYAxisIndexs[0]].unit,
-              nameLocation: 'end',
-              nameTextStyle: {
-                align: 'center',
-                color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-              },
-              nameGap: 15,
+              // name: this.form[leftYAxisIndexs[0]].unit,
+              // nameLocation: 'end',
+              // nameTextStyle: {
+              //   align: 'center',
+              //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+              // },
+              // nameGap: 15,
               position: 'left',
               axisLine: {
                 show: true,
@@ -266,9 +266,14 @@
                   if(parseFloat(value).toString() === "NaN") {
                     return value
                   }
-                  let v = Math.floor(100 * parseFloat(value)) / 100
-                  v = this.numUnitTransf(v)
-                  return v
+                  // let v = Math.floor(100 * parseFloat(value)) / 100
+                  // v = this.numUnitTransf(v)
+                  // return v
+                  if(this.form[leftYAxisIndexs[0]].unit != '%') {
+                    return this.__tFormatUnit(value, this.form[leftYAxisIndexs[0]].unit)
+                  } else { // %的不转换
+                    return value + this.form[leftYAxisIndexs[0]].unit
+                  }
                 }
               }
             })
@@ -310,13 +315,13 @@
                       unitIndxObj['no-unit'] = unitIndx
                       yAxisOptions.push({
                         type: 'value',
-                        name: item.unit,
-                        nameLocation: 'end',
-                        nameTextStyle: {
-                          color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                        },
+                        // name: item.unit,
+                        // nameLocation: 'end',
+                        // nameTextStyle: {
+                        //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                        // },
                         position: 'right',
-                        offset : 50 * (unitIndx - 1),
+                        offset : 70 * (unitIndx - 1),
                         axisLine: {
                           show: true,
                           "lineStyle": {
@@ -341,9 +346,14 @@
                             if(parseFloat(value).toString() === "NaN") {
                               return value
                             }
-                            let v = Math.floor(100 * parseFloat(value)) / 100
-                            v = this.numUnitTransf(v)
-                            return v
+                            // let v = Math.floor(100 * parseFloat(value)) / 100
+                            // v = this.numUnitTransf(v)
+                            // return v
+                            if(item.unit != '%') {
+                              return this.__tFormatUnit(value, item.unit)
+                            } else { // %的不转换
+                              return value + item.unit
+                            }
                           }
                         }
                       })
@@ -354,13 +364,13 @@
                       unitIndxObj[item.unit] = unitIndx
                       yAxisOptions.push({
                         type: 'value',
-                        name: item.unit,
-                        nameLocation: 'end',
-                        nameTextStyle: {
-                          color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                        },
+                        // name: item.unit,
+                        // nameLocation: 'end',
+                        // nameTextStyle: {
+                        //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                        // },
                         position: 'right',
-                        offset : 50 * (unitIndx - 1),
+                        offset : 70 * (unitIndx - 1),
                         axisLine: {
                           show: true,
                           "lineStyle": {
@@ -385,9 +395,14 @@
                             if(parseFloat(value).toString() === "NaN") {
                               return value
                             }
-                            let v = Math.floor(100 * parseFloat(value)) / 100
-                            v = this.numUnitTransf(v)
-                            return v
+                            // let v = Math.floor(100 * parseFloat(value)) / 100
+                            // v = this.numUnitTransf(v)
+                            // return v
+                            if(item.unit != '%') {
+                              return this.__tFormatUnit(value, item.unit)
+                            } else { // %的不转换
+                              return value + item.unit
+                            }
                           }
                         }
                       })
@@ -531,8 +546,8 @@
                 }
               }],
               grid: {
-                left: 20,
-                right: 20,
+                left: 50,
+                right: 80,
                 top: 60,
                 bottom: 60,
               },
@@ -644,7 +659,7 @@
                   unitIndxObj[unit] = unitIndx
                 }
               }
-              
+
               for(let i = 1; i < this.form.length; i++) {
                 if(unit == null || unit == '') {
                   if(this.form[i].unit == null || this.form[i].unit == '') {
@@ -664,13 +679,13 @@
             xAxisArr.sort()
             yAxisOptions.push({
               type: 'value',
-              name: this.form[leftYAxisIndexs[0]].unit,
-              nameLocation: 'end',
-              nameTextStyle: {
-                align: 'center',
-                color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-              },
-              nameGap: 15,
+              // name: this.form[leftYAxisIndexs[0]].unit,
+              // nameLocation: 'end',
+              // nameTextStyle: {
+              //   align: 'center',
+              //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+              // },
+              // nameGap: 15,
               position: 'left',
               axisLine: {
                 show: true,
@@ -696,9 +711,14 @@
                   if(parseFloat(value).toString() === "NaN") {
                     return value
                   }
-                  let v = Math.floor(100 * parseFloat(value)) / 100
-                  v = this.numUnitTransf(v)
-                  return v
+                  // let v = Math.floor(100 * parseFloat(value)) / 100
+                  // v = this.numUnitTransf(v)
+                  // return v
+                  if(this.form[leftYAxisIndexs[0]].unit != '%') {
+                    return this.__tFormatUnit(value, this.form[leftYAxisIndexs[0]].unit)
+                  } else { // %的不转换
+                    return value + this.form[leftYAxisIndexs[0]].unit
+                  }
                 }
               }
             })
@@ -740,13 +760,13 @@
                       unitIndxObj['no-unit'] = unitIndx
                       yAxisOptions.push({
                         type: 'value',
-                        name: item.unit,
-                        nameLocation: 'end',
-                        nameTextStyle: {
-                          color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                        },
+                        // name: item.unit,
+                        // nameLocation: 'end',
+                        // nameTextStyle: {
+                        //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                        // },
                         position: 'right',
-                        offset : 50 * (unitIndx - 1),
+                        offset : 70 * (unitIndx - 1),
                         axisLine: {
                           show: true,
                           "lineStyle": {
@@ -771,9 +791,14 @@
                             if(parseFloat(value).toString() === "NaN") {
                               return value
                             }
-                            let v = Math.floor(100 * parseFloat(value)) / 100
-                            v = this.numUnitTransf(v)
-                            return v
+                            // let v = Math.floor(100 * parseFloat(value)) / 100
+                            // v = this.numUnitTransf(v)
+                            // return v
+                            if(item.unit != '%') {
+                              return this.__tFormatUnit(value, item.unit)
+                            } else { // %的不转换
+                              return value + item.unit
+                            }
                           }
                         }
                       })
@@ -784,13 +809,13 @@
                       unitIndxObj[item.unit] = unitIndx
                       yAxisOptions.push({
                         type: 'value',
-                        name: item.unit,
-                        nameLocation: 'end',
-                        nameTextStyle: {
-                          color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                        },
+                        // name: item.unit,
+                        // nameLocation: 'end',
+                        // nameTextStyle: {
+                        //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                        // },
                         position: 'right',
-                        offset : 50 * (unitIndx - 1),
+                        offset : 70 * (unitIndx - 1),
                         axisLine: {
                           show: true,
                           "lineStyle": {
@@ -815,9 +840,14 @@
                             if(parseFloat(value).toString() === "NaN") {
                               return value
                             }
-                            let v = Math.floor(100 * parseFloat(value)) / 100
-                            v = this.numUnitTransf(v)
-                            return v
+                            // let v = Math.floor(100 * parseFloat(value)) / 100
+                            // v = this.numUnitTransf(v)
+                            // return v
+                            if(item.unit != '%') {
+                              return this.__tFormatUnit(value, item.unit)
+                            } else { // %的不转换
+                              return value + item.unit
+                            }
                           }
                         }
                       })
@@ -1031,7 +1061,7 @@
               }
             }
           })
-        } 
+        }
       },
       multiHandleSizeChange(val) {
         this.tableConfig.pageSize = val;

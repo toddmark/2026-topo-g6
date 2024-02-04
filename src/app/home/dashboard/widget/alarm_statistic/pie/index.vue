@@ -59,13 +59,6 @@
             let sum = 0
             levelArr.forEach(l => sum += this.form[l])
             this.options = {
-              title: {
-                show: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1,
-                subtext: '个',
-                subtextStyle: {
-                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                },
-              },
               toolbox: {
                 show: false
               },

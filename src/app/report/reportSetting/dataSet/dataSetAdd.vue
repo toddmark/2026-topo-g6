@@ -2,9 +2,9 @@
   <div class="container dataSetAdd-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button type="primary" @click="goback">返回</hite-button>
-        <hite-button type="primary" @click="save">保存</hite-button>
-        <hite-button type="primary" permission="report:dataSet:test" @click="testDataSet">测试</hite-button>
+        <hite-button @click="goback">返回</hite-button>
+        <hite-button @click="save">保存</hite-button>
+        <hite-button permission="report:dataSet:test" @click="testDataSet">测试</hite-button>
       </div>
       <section class="main-content">
         <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form" class="content-form">
@@ -64,8 +64,8 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogReportDataSourceVisible = false">取消</hite-button>
-        <hite-button type="primary" @click="confirmAccount">确定</hite-button>
+        <hite-button type="default" @click="dialogReportDataSourceVisible = false">取消</hite-button>
+        <hite-button @click="confirmAccount">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="测试结果" :visible.sync="dialogTestVisible" width="80%" @close="closeTestDialog">

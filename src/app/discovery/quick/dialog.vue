@@ -42,7 +42,10 @@
                 </hite-form-item>
               </hite-col>
               <hite-col :span="24">
-                <hite-form-item v-if="params.method != 'recursion'" label="生效IP网段" prop="ipRanges" key="ipRanges">
+                <hite-form-item v-if="params.method == 'recursion'" label="生效IP网段" key="ipRanges">
+                  <hite-ip-range v-model="params.ipRanges" :multiple="true" :disabled="disabled"></hite-ip-range>
+                </hite-form-item>
+                <hite-form-item v-else label="生效IP网段" prop="ipRanges" key="ipRanges">
                   <hite-ip-range v-model="params.ipRanges" :multiple="true" :disabled="disabled"></hite-ip-range>
                 </hite-form-item>
                 <hite-form-item v-if="params.method != 'recursion'" label="排除IP网段" prop="excludeIpRanges" key="excludeIpRanges">
@@ -70,8 +73,8 @@
       </hite-collapse>
     </div>
     <div slot="footer" class="dialog-footer">
-      <el-button @click="close()">取消</el-button>
-      <hite-button type="primary" @click="start">开始发现</hite-button>
+      <hite-button type="default" @click="close()">取消</hite-button>
+      <hite-button @click="start">开始发现</hite-button>
     </div>
   </hite-dialog>
 </template>
