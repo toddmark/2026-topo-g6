@@ -141,61 +141,72 @@ export default {
     },
     initReportComputed() {
       //雷达图上顺序为从顶点逆时针一圈，但中国习惯按顺时针排列，所以换下顺序
-      let options = this.$store.getters.dictionaryInfo['health_category'].options.slice().reverse();
+      let categories = this.$store.getters.dictionaryInfo['health_category'].options.slice().reverse();
+      let last = categories.pop();
+      categories.unshift(last);
+
+      //计算雷达图上各个category的值，同时统计问题数、指标排序、添加label等
       let items = this.$store.getters.dictionaryInfo['health_category_item'].options;
-      let last = options.pop();
-      options.unshift(last);
-      let chartIndicator = options.map((option) => {
-        return {
-          name: option.label,
-          min: 0,
-          max: 100,
-          color: '#262626'
-        };
-      });
       this.reportComputed.issueCount = 0;
-      let chartValue = options.map((option) => {
+      let chartValues = categories.map((category) => {
+        //报告中无此category，则视为满分
         if (!this.report.categoryList) {
           return 100;
         }
-        let category = this.report.categoryList.find(category => category.name === option.value);
-        if (!category) {
+        let reportCategory = this.report.categoryList.find(reportCategory => reportCategory.name === category.value);
+        if (!reportCategory) {
           return 100;
         }
-        if (category.weight <= 0) {
-          category.itemList = [];
+
+        //从数据字典中取category的label和description
+        reportCategory.description = category.description;
+        reportCategory.label = category.label;
+
+        //权重为0的category，分数为null（图上不画点），同时忽略其下的所有指标问题
+        if (reportCategory.weight <= 0) {
+          reportCategory.itemList = [];
           return null;
         }
-        if (category.itemList && category.itemList.length > 0) {
-          category.itemList = category.itemList.filter(item => item.ipList && item.ipList.length > 0);
-          category.itemList.sort((a, b) => {
+
+        if (reportCategory.itemList && reportCategory.itemList.length > 0) {
+          //筛除无问题的指标（方便遍历显示）
+          reportCategory.itemList = reportCategory.itemList.filter(item => item.ipList && item.ipList.length > 0);
+          //对指标按照数据字典顺序排序
+          reportCategory.itemList.sort((a, b) => {
             let itemA = items.find(item => item.value === a.name);
             let itemB = items.find(item => item.value === b.name);
             return (itemA ? itemA.id : 0) - (itemB ? itemB.id : 0);
           });
-          this.reportComputed.issueCount += category.itemList.length;
-        }
-        category.description = option.description;
-        category.label = option.label;
-        if (category.itemList && category.itemList.length) {
-          category.itemList.forEach(item => {
+          //从数据字典中取指标的label
+          reportCategory.itemList.forEach(item => {
             let itemOption = this.$store.getters.dictionaryInfo['health_category_item'].options.find(i => i.value === item.name)
             if (itemOption) {
               item.label = itemOption.label;
             }
           });
+          //统计问题数
+          this.reportComputed.issueCount += reportCategory.itemList.length;
         }
-        return Math.ceil(category.score * 100 / category.weight);
+        //计算category的分值(按权重还原到百分制，如权重20%满分为20分，但显示时要还原为100分)
+        return Math.ceil(reportCategory.score * 100 / reportCategory.weight);
       });
 
-      //要求将null值放到一起
+      //要求雷达图上为null值的category放到一起
+      let chartIndicators = categories.map((category) => {
+        return {
+          name: category.label,
+          min: 0,
+          max: 100,
+          color: '#262626'
+        };
+      });
       let emptyIndicator = [];
       for (let i = 0; i < 6; i++) {
-        if (chartValue[i] !== null) {
-          this.reportComputed.chartIndicator.push(chartIndicator[i]);
-          this.reportComputed.chartValue.push(chartValue[i]);
+        if (chartValues[i] !== null) {
+          this.reportComputed.chartIndicator.push(chartIndicators[i]);
+          this.reportComputed.chartValue.push(chartValues[i]);
         } else {
-          emptyIndicator.push(chartIndicator[i]);
+          emptyIndicator.push(chartIndicators[i]);
         }
       }
       emptyIndicator.forEach(indicator => {
