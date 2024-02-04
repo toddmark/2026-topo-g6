@@ -264,11 +264,6 @@ export default {
             newModel.config.resourceInfo = { ...resourceInfo };
             if (resourceInfo.stpStatus) {
               newModel.stpStatus = resourceInfo.stpStatus;
-              if (resourceInfo.stpStatus.toString() === "0") {
-                newModel.style.lineDash = 1;
-              } else {
-                newModel.style.lineDash = [4];
-              }
             }
 
             this.graph.addItem("edge", newModel);

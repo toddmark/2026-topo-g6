@@ -259,9 +259,11 @@
                       <el-button type="text">删除</el-button>
                       <el-button type="text">启用</el-button>
                       <el-button type="text">停用</el-button>
-                      <span class="detect-info">设备: {{ this.device }}</span>
-                      <span class="detect-info">端口: {{ this.port }}</span>
-                      <span class="detect-info">VLAN: {{ this.vlan }}</span>
+                      <div class="header-show">
+                        <span class="detect-info">设备: {{ this.device }}</span>
+                        <span class="detect-info">端口: {{ this.port }}</span>
+                        <span class="detect-info">VLAN: {{ this.vlan }}</span>
+                      </div>
                     </hite-form-item>
                   </el-col>
                   <el-col :span="24">
