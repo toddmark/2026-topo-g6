@@ -225,6 +225,12 @@ export default {
         'snmpSetParam.value': [
           { required: true, message: '不能为空', trigger: 'blur' }
         ],
+        'snmpV3Param.authType': [
+          { required: true, message: '不能为空', trigger: 'blur' }
+        ],
+        'snmpV3Param.authPass': [
+          { required: true, message: '不能为空', trigger: 'blur' }
+        ],
       },
       started: false,
       messages: [],

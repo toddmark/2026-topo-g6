@@ -687,7 +687,7 @@
                       </div>
                     </div>
                   </template>
-                  <div class="more-symbol-wrapper" v-if="showMore">
+                  <div class="more-symbol-wrapper" v-if="showEllipsis">
                     <div class="more-symbol"></div>
                     <div class="more-symbol"></div>
                     <div class="more-symbol"></div>

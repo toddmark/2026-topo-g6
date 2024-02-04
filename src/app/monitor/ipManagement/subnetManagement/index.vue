@@ -81,7 +81,7 @@
                         </div>
                         <div class="tooltip-form-item">
                           <div class="tooltip-form-label">接入设备：</div>
-                          <div class="tooltip-form-value">{{ item.linkResource }}</div>
+                          <div class="tooltip-form-value">{{ item.linkIp }}</div>
                         </div>
                         <div class="tooltip-form-item">
                           <div class="tooltip-form-label">接入端口：</div>
@@ -106,10 +106,22 @@
                         </div>
                       </div>
                     </div>
-                    <div class="ip-address-status-item"
-                      :class="{ 'ip-address-status-item-online': item.ipStatus === ONLINE_STATUS, 'ip-address-status-item-offline': item.ipStatus === OFFLINE_STATUS }">
-                      <div class="ip-address-status-item-label">{{ index }}</div>
-                    </div>
+                    <template v-if="index === 0">
+                      <div class="ip-address-status-item ip-address-status-item-broadcasting">
+                        <div class="ip-address-status-item-label">{{ index }}</div>
+                      </div>
+                    </template>
+                    <template v-else-if="index === 255">
+                      <div class="ip-address-status-item ip-address-status-item-net">
+                        <div class="ip-address-status-item-label">{{ index }}</div>
+                      </div>
+                    </template>
+                    <template v-else>
+                      <div class="ip-address-status-item"
+                        :class="{ 'ip-address-status-item-online': item.ipStatus === ONLINE_STATUS, 'ip-address-status-item-offline': item.ipStatus === OFFLINE_STATUS }">
+                        <div class="ip-address-status-item-label">{{ index }}</div>
+                      </div>
+                    </template>
                   </hite-tooltip>
                 </div>
               </div>
@@ -246,7 +258,6 @@
 
         .ip-address-count-num {
           margin-left: 8px;
-          font-weight: 600;
         }
       }
 
@@ -327,17 +338,19 @@
     display: flex;
     margin-top: 13px;
     margin-bottom: 13px;
+    margin-left: 8px;
     width: fit-content;
 
     .ip-address-status-list-sidebar {
       display: grid;
-      grid-template-rows: repeat(12, 1fr);
+      grid-template-rows: repeat(13, 1fr);
 
       .ip-address-status-list-sidebar-label {
         display: flex;
         align-items: center;
-        justify-content: flex-end;
+        justify-content: flex-start;
         color: var(--basic-font-color);
+        white-space: nowrap;
       }
     }
 
@@ -347,9 +360,8 @@
       margin-left: 8px;
       margin-right: 11px;
       display: grid;
-      grid-template-columns: repeat(22, 1fr);
-      grid-template-rows: repeat(12, 1fr);
-      grid-gap: 4px;
+      grid-template-columns: repeat(20, 1fr);
+      grid-template-rows: repeat(13, 1fr);
       transform: translateZ(0);
 
       .ip-address-status-item-container {
@@ -377,6 +389,14 @@
           &.ip-address-status-item-offline {
             background: url(/static/images/ip/ip-offline.svg) no-repeat;
             color: #ffffff;
+          }
+
+          &.ip-address-status-item-broadcasting {
+            background: var(--ip-start-end-url) no-repeat;
+          }
+
+          &.ip-address-status-item-net {
+            background: var(--ip-start-end-url) no-repeat;
           }
 
           .ip-address-status-item-label {

@@ -194,10 +194,10 @@ export default {
       isCollectionType: false,
       fishboneData: [],
       showMore: false,
+      showEllipsis: false,
       alarmRuleDetailVisible: false,
       delayOptions: [{ value: 0, label: "0次" }, { value: 1, label: "1次" }, { value: 2, label: "2次" }, { value: 3, label: "3次" }],
-      templateOptions: [],
-      columns: [],
+      templateOptions: []
     }
   },
   watch: {
@@ -295,9 +295,13 @@ export default {
           this.getNodeTemplateList()
           this.fishboneData = []
           if (this.form.historyAlarmList && this.form.historyAlarmList.length > 0) {
+            //如果查询到的历史告警条数超过8条，显示更多按钮(无论当前告警在不在里面，因为如果不在则说明实际历史告警条数比查询到的更多)
+            if(this.form.historyAlarmList.length>8){
+              this.showMore = true;
+            }
             const index = this.form.historyAlarmList.findIndex(h => h.id == this.form.id)
-            if (index < 0) { // 当前告警不在historyAlarmList中，说明后面产生的告警多于8条
-              this.showMore = true
+            if (index < 0 || index > 7 ) { // 当前告警不在最新8条告警中时，需要显示为：当前告警(鱼尾) ... 最新7条告警(鱼头)
+              this.showEllipsis = true
               for (let i = 0; i < 7; i++) {
                 const item = this.form.historyAlarmList[i]
                 this.fishboneData.push({
@@ -315,27 +319,14 @@ export default {
                 alarmStatus: this.form.alarmStatus,
                 left: 0
               })
-            } else if (index == 0) { // 当前告警在historyAlarmList中就是第一条，说明后面没有告警了
-              this.showMore = false
+            } else { // 当前告警在最新8条告警中时，仅需要显示最新8条告警
+              this.showEllipsis = false
               let len = Math.min(this.form.historyAlarmList.length, 8)
               for (let i = 0; i < len; i++) {
                 const item = this.form.historyAlarmList[i]
                 this.fishboneData.push({
                   id: item.id,
-                  isCurrent: i === index ? true : false,
-                  alarmTime: item.alarmTime,
-                  alarmStatus: item.alarmStatus,
-                  left: 0
-                })
-              }
-            } else { // 当前告警在historyAlarmList中，非第一条，说明后面产生的告警少于8条
-              this.showMore = false
-              let len = Math.min(this.form.historyAlarmList.length, 8)
-              for (let i = 0; i < len; i++) {
-                const item = this.form.historyAlarmList[i]
-                this.fishboneData.push({
-                  id: item.id,
-                  isCurrent: i === index ? true : false,
+                  isCurrent: i === index,
                   alarmTime: item.alarmTime,
                   alarmStatus: item.alarmStatus,
                   left: 0
@@ -344,6 +335,7 @@ export default {
             }
           } else {
             this.showMore = false
+            this.showEllipsis = false
             this.fishboneData.push({
               id: this.form.id,
               isCurrent: true,
