@@ -256,9 +256,15 @@
                       <el-button type="text" @click="customPointDialog = true"
                         >增加</el-button
                       >
-                      <el-button type="text">删除</el-button>
-                      <el-button type="text">启用</el-button>
-                      <el-button type="text">停用</el-button>
+                      <el-button @click="headerOperate('delete')" type="text"
+                        >删除</el-button
+                      >
+                      <el-button @click="headerOperate('start')" type="text"
+                        >启用</el-button
+                      >
+                      <el-button @click="headerOperate('stop')" type="text"
+                        >停用</el-button
+                      >
                       <div class="header-show">
                         <span class="detect-info">设备: {{ this.device }}</span>
                         <span class="detect-info">端口: {{ this.port }}</span>
@@ -270,6 +276,7 @@
                     <hite-form-item label="">
                       <div class="static-table-container">
                         <el-table
+                          ref="linksTable"
                           class="static-table-wrapper"
                           :data="linksTable"
                           style="width: 100%"
@@ -278,6 +285,7 @@
                           row-class-name="rowClassName"
                           cell-class-name="cellClassName"
                           :span-method="objectSpanMethod"
+                          @selection-change="linksTableSelect"
                           border
                         >
                           <el-table-column type="selection"> </el-table-column>
@@ -309,31 +317,46 @@
                             width="200"
                           >
                           </el-table-column>
+                          <el-table-column
+                            prop="enable"
+                            label="状态"
+                            width="100"
+                          >
+                            <template slot-scope="scope">
+                              <span v-if="scope.row.enable">启用</span>
+                              <span v-else="scope.row.enable">停用</span>
+                            </template>
+                          </el-table-column>
                           <el-table-column label="操作" width="110">
                             <template slot-scope="scope">
                               <!-- <hite-switch
                                 v-model="scope.row.enable"
                                 active-text="启用"
                                 inactive-text="停用"
-                                @change="
-                                  (val) => changeSwitchSingle(val, scope.row)
-                                "
                               /> -->
                               <svg-icon
-                                title="123"
+                                v-if="scope.row.enable"
+                                class="operate-btn"
+                                title="启用"
                                 icon-class="start"
                                 style="width: 16px; height: 16px"
-                                :style="{
-                                  opacity: scope.row.disabled ? '0.6' : '1',
-                                }"
+                                @click="changeSwitchSingle(false, scope.row)"
                               />
                               <svg-icon
+                                v-else
+                                class="operate-btn"
+                                title="停用"
+                                icon-class="stop"
+                                style="width: 16px; height: 16px"
+                                @click="changeSwitchSingle(true, scope.row)"
+                              />
+                              <svg-icon
+                                :class="`operate-btn ${
+                                  scope.row.flag === '0' ? 'disabled' : ''
+                                }`"
                                 title="删除"
                                 icon-class="delete"
                                 style="width: 16px; height: 16px"
-                                :style="{
-                                  opacity: scope.row.disabled ? '0.6' : '1',
-                                }"
                               />
                             </template>
                           </el-table-column>
@@ -492,7 +515,7 @@
           <resource-picker
             class="switch-picker"
             :meta="`switch`"
-            v-model="resourceId"
+            v-model="resourceObj.resourceId"
             @change="resourceChange"
           ></resource-picker>
 
@@ -566,6 +589,7 @@ export default {
       },
       testResultForm: {},
       linksTable: [],
+      linkTableSelection: [],
       switchAll: false,
       testLoading: false,
       testResult: false,
@@ -593,8 +617,7 @@ export default {
         label: [{ required: true, message: "不能为空", trigger: "blur" }],
       },
       customPointDialog: false,
-      resourceId: null,
-      resourceName: "",
+      resourceObj: {},
       portsTable: [],
       portsTableConfig: {
         selectMode: "multi",
@@ -704,7 +727,6 @@ export default {
   mounted() {
     const { id, resourceId } = this.$route.params;
 
-    console.log("🚀 ~ mounted ~ id:", this.$route.params);
     if (resourceId) {
       this.form.label = "拓扑快捷创建";
       stormService
@@ -759,13 +781,14 @@ export default {
         return {
           ...item,
           enable: false,
+          flag: "0", // 0 非自定义
           id: `${item.resourceId}-${item.portIndex}`,
         };
       });
     },
 
     updateLinkTable(data) {
-      console.log("🚀 ~ data:", data);
+      this.linksTable = data;
     },
 
     goback() {
@@ -798,6 +821,7 @@ export default {
         );
       }
     },
+
     save() {
       const saveCallBack = (res) => {
         if (res.status === 200) {
@@ -830,12 +854,7 @@ export default {
       };
 
       this.form.collectorCount = this.device + this.port;
-      // this.form.stormNodeConfigList = this.form.stormNodeConfigList
-      //   .filter((item) => item.fromEnable || item.toEnable)
-      //   .map((item) => ({
-      //     ...item,
-      //     resourceId: item.linkId || item.resourceId,
-      //   }));
+      this.form.stormNodeConfigList = this.linksTable;
 
       // return;
 
@@ -999,21 +1018,7 @@ export default {
     },
 
     changeSwitchSingle(val, row) {
-      const { resourceId, type, index } = row;
-      let isExist = false;
-      let removeIndex = 0;
-      this.form.stormNodeConfigList.forEach((item, index) => {
-        isExist = `${row.id}` === `${item.resourceId}-${item.portId}`;
-        if (isExist) {
-          removeIndex = index;
-        }
-      });
-
-      if (!isExist && val) {
-        this.form.stormNodeConfigList.push(row);
-      } else {
-        this.form.stormNodeConfigList.splice(removeIndex, 1);
-      }
+      row.enable = val;
     },
 
     objectSpanMethod({ row, column, rowIndex, columnIndex }) {
@@ -1053,8 +1058,8 @@ export default {
 
     resourceChange(id, val) {
       // console.log("🚀 ~ resourceChange ~ val:", val);
-      this.resourceId = val.id;
-      this.resourceName = val.label;
+      this.resourceObj = val;
+      const { resourceId } = val;
       resourceService.getResourceById(id, "ports").then((res) => {
         const existPorts = this.linksTable.map(
           (item) => `${item.resourceId}-${item.index}`
@@ -1062,7 +1067,7 @@ export default {
         this.portsTable = [];
         const resPorts = res.data.ports;
         for (let i = 0; i < resPorts.length; i++) {
-          const checkID = `${this.resourceId}-${resPorts[i].index}`;
+          const checkID = `${resourceId}-${resPorts[i].index}`;
           if (!existPorts.includes(checkID)) {
             this.portsTable.push(resPorts[i]);
           } else {
@@ -1071,38 +1076,68 @@ export default {
         }
       });
 
-      stormService
-        .getNodeInfo({ linkIds: [], resourceIds: [val.id] })
-        .then((res) => {
-          console.log("res", res);
-        });
+      // stormService
+      //   .getNodeInfo({ linkIds: [], resourceIds: [val.id] })
+      //   .then((res) => {
+      //     console.log("res", res);
+      //   });
     },
 
     confirmCustomPoint() {
       this.customPointDialog = false;
       const needConcat = [];
       const selection = this.$refs.portsTable.getSelection();
+      const currentLinksId = this.linksTable.map((item) => item.id);
+
       selection.forEach((item) => {
-        needConcat.push({
-          enable: false,
-          index: item.index,
-          linkId: this.resourceId,
-          linkLabel: "",
-          port: item.name,
-          resource: this.resourceName,
-          resourceId: this.resourceId,
-          type: "from",
-          vlan: item.vlan,
-        });
+        const selectedId = `${this.resourceObj.id}-${item.index}`;
+        if (!currentLinksId.includes(selectedId)) {
+          needConcat.push({
+            id: selectedId,
+            resourceLabel: this.resourceObj.label,
+            resourceIp: this.resourceObj.ip,
+            portVlan: item.vlan,
+            portLabel: item.name,
+            enable: false,
+          });
+        }
       });
+
       this.linksTable = this.linksTable.concat(needConcat);
       this.switchAll = false;
+      this.portsTable = [];
     },
 
     addNewRule() {
       this.$toPage({
         name: "stormSettingAdd",
       });
+    },
+
+    headerOperate(type) {
+      const selection = this.linkTableSelection;
+      switch (type) {
+        case "delete":
+          if (selection.some((item) => item.flag === "0")) {
+            this.$message.warning("存在不能删除的类型！");
+            return;
+          }
+          break;
+        case "start":
+          selection.forEach((item) => {
+            item.enable = true;
+          });
+          break;
+        case "stop":
+          selection.forEach((item) => {
+            item.enable = false;
+          });
+          break;
+      }
+    },
+
+    linksTableSelect(val) {
+      this.linkTableSelection = val;
     },
   },
 };
@@ -1227,5 +1262,17 @@ export default {
 }
 .linktable-header-operate {
   color: var(--basic-font-color);
+}
+.header-show {
+  display: inline-block;
+  margin-left: 15px;
+}
+.operate-btn {
+  cursor: pointer;
+  margin-right: 5px;
+  &.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
 }
 </style>

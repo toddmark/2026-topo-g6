@@ -334,7 +334,7 @@
       .ip-address-status-list-sidebar-label {
         display: flex;
         align-items: center;
-        justify-content: end;
+        justify-content: flex-end;
         color: var(--basic-font-color);
       }
     }
@@ -362,7 +362,7 @@
           color: var(--basic-font-color);
           border-radius: 4px;
           display: flex;
-          align-items: start;
+          align-items: flex-start;
           justify-content: center;
 
           &.ip-address-status-item-online {
