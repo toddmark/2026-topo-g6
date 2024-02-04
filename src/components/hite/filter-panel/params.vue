@@ -2,24 +2,24 @@
   <div v-if="comparison != 'IS_N' && comparison != 'IS_NN'">
     <template v-if="column != null">
       <template v-if="column.type === 'ENUM'">
-        <hite-select v-model="value" :enum="column.enum" :options="column.options" v-if="!readonly" first></hite-select>
-        <hite-enum v-model="value" :enum="column.enum" v-else> </hite-enum>
+        <hite-select v-model="current" :enum="column.enum" :options="column.options" v-if="!readonly" first></hite-select>
+        <hite-enum v-model="current" :enum="column.enum" v-else> </hite-enum>
       </template>
       <template v-else-if="column.type === 'META'">
-        <resource-meta v-model="value" :disabled="readonly"></resource-meta>
+        <resource-meta v-model="current" :disabled="readonly"></resource-meta>
       </template>
       <template v-else-if="column.type === 'BOOLEAN'">
-        <hite-select v-model="value" :options="[{ value: true, label: '是' }, { value: false, label: '否' }]" first
+        <hite-select v-model="current" :options="[{ value: true, label: '是' }, { value: false, label: '否' }]" first
           v-if="!readonly">
         </hite-select>
-        <hite-enum v-model="value" :options="[{ value: true, label: '是' }, { value: false, label: '否' }]" v-else>
+        <hite-enum v-model="current" :options="[{ value: true, label: '是' }, { value: false, label: '否' }]" v-else>
         </hite-enum>
       </template>
       <template v-else-if="column.type === 'DATE'">
-        <el-date-picker v-if="comparison == 'BT'" v-model="value" range-separator="至" :disabled="readonly"
+        <el-date-picker v-if="comparison == 'BT'" v-model="current" range-separator="至" :disabled="readonly"
           type="datetimerange">
         </el-date-picker>
-        <el-date-picker v-else v-model="value" value-format="yyyy-MM-dd HH:mm:ss" :disabled="readonly" type="datetime">
+        <el-date-picker v-else v-model="current" value-format="yyyy-MM-dd HH:mm:ss" :disabled="readonly" type="datetime">
         </el-date-picker>
       </template>
       <template v-else>
@@ -41,6 +41,10 @@ export default {
   name: "HiteFilterParam",
   components: {
     resourceMeta
+  },
+  model: {
+    prop: ["value"],
+    event: ["input"],
   },
   props: {
     value: {
