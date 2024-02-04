@@ -46,6 +46,7 @@ export default {
       if (value === null || value.length == 0) {
         callback(new Error('请添加性能指标'));
       } else {
+        let existItems = [];
         for (let i = 0; i < value.length; i++) {
           const valueItem = value[i]
           if (valueItem.resourceClass == null || valueItem.resourceClass == '') {
@@ -63,6 +64,13 @@ export default {
           } else if (valueItem.config.indicatorType == 'collection' && (valueItem.key == null || valueItem.key == '')) {
             callback(new Error('有键值未填写！'));
             break;
+          }
+          let itemSignature = valueItem.resourceClass+"/"+valueItem.resourceId+"/"+valueItem.indicatorName+"/"+valueItem.key;
+          if(existItems.some(item=>item===itemSignature)){
+            callback(new Error('存在重复的项！'));
+            break;
+          }else{
+            existItems.push(itemSignature);
           }
         }
         callback();
