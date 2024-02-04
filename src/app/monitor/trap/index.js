@@ -1,20 +1,18 @@
 import trapSettingService from '@/api/monitor/trapSettingService.js';
 import filterUtils from "@/utils/filterUtils";
-import { getArray } from "@/utils/index";
+import {getArray} from "@/utils/index";
 
 export default {
   name: 'trap',
-  components: {
-  },
-  computed: {
-  },
-  data(){
+  components: {},
+  computed: {},
+  data() {
     return {
       filterText: '',
       treeData: [],
       defaultProps: {
         children: 'child',
-        label: function(data, node) {
+        label: function (data, node) {
           return data.label + "(" + data.count + ")"
         }
       },
@@ -25,19 +23,31 @@ export default {
       },
       tableConfig: {
         selectMode: "multi",
-        columns:[
-          { name: "ip", label: "IP", width:120, type:"router", router: {name: "trapDetail", params: "id"}}, 
-          { name: "version", label: "版本", width: 80}, 
-          { name: "type", label: "类型", type: "enum", enum: "generic_trap", width: 120 },
-          { name: "collectTime", label: "接收时间", type: Date, width:180, widthFixed: true},
+        columns: [
+          {name: "ip", label: "主题", type: "router", width: 220, router: {name: "trapDetail", params: "id"}},
+          {
+            name: "manageIp",
+            label: "管理IP",
+            type: "router",
+            width: 180,
+            router: {
+              name: "resourceShow",
+              params: [{paramKey: 'meta', key: "resourceClass"}, {template: "resource"}, {
+                paramKey: 'id',
+                key: "resourceId"
+              }]
+            }
+          },
+          {name: "resourceClass", label: "资源类型", type: "meta", width: 180},
+          {name: "collectTime", label: "接收时间", type: Date, width: 180},
         ],
-        operation:{
+        operation: {
           width: 60,
           actions: [
             {name: "del", label: "删除", icon: "delete", act: this.delTrap}
           ]
         },
-        sort: { column: 'id',order: 'desc'},
+        sort: {column: 'id', order: 'desc'},
       },
       page: [],
       multipleSelection: []
@@ -50,13 +60,13 @@ export default {
   },
   created() {
     this.refreshTree().then(res => {
-      if(this.treeData && this.treeData.length > 0) {
+      if (this.treeData && this.treeData.length > 0) {
         const firstName = this.treeData[0].name
-        if(firstName != null && firstName != '' && firstName != "-1") {
+        if (firstName != null && firstName != '' && firstName != "-1") {
           this.config.resourceClass = []
           this.config.filters = []
           this.addMetaClass(firstName, this.config.resourceClass)
-        } else if(firstName == "-1") {
+        } else if (firstName == "-1") {
           this.config.resourceClass = null
           this.config.filters = [filterUtils.newFilter("resourceClass", "IS_N")]
         }
@@ -72,20 +82,20 @@ export default {
   methods: {
     refreshTree() {
       return trapSettingService.getTrapTree().then(res => {
-        if(res.status === 200) {
+        if (res.status === 200) {
           const data = res.data.child
           this.treeData = []
-          if(data && data.length > 0) {
+          if (data && data.length > 0) {
             let otherItem = null
-            for(let i = 0; i < data.length; i++) {
+            for (let i = 0; i < data.length; i++) {
               const item = data[i]
-              if(item.name == 'Resource') {
+              if (item.name == 'Resource') {
                 this.treeData = this.sortTreeData(item.child);
-              } else if(item.name == '-1') {
+              } else if (item.name == '-1') {
                 otherItem = item
               }
             }
-            if(otherItem != null && otherItem.count > 0) {
+            if (otherItem != null && otherItem.count > 0) {
               this.treeData.push({
                 name: "-1",
                 label: "其它",
@@ -95,13 +105,13 @@ export default {
           }
         } else {
           this.$errorTip(res.message);
-        } 
+        }
       })
     },
     sortTreeData(data) {
       data = getArray(data);
-      
-      data.sort(function(a, b) {
+
+      data.sort(function (a, b) {
         return a.sortIndex - b.sortIndex
       });
 
@@ -115,13 +125,13 @@ export default {
       }, []);
     },
     queryTrapList(config) {
-      if(!config) {
+      if (!config) {
         config = {filters: []}
       }
       config.filters = filterUtils.andFilters(config.filters, this.config.filters);
       config = {resourceClass: this.config.resourceClass, ...config}
       trapSettingService.queryTrapList(config).then(res => {
-        if(res.status == 200) {
+        if (res.status == 200) {
           this.page = res.data.rows
           this.tableConfig.total = res.data.total
         } else {
@@ -135,9 +145,9 @@ export default {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
-      }).then(() => {    
+      }).then(() => {
         trapSettingService.deleteTrap([row.id]).then(res => {
-          if(res.status === 200) {
+          if (res.status === 200) {
             this.$deleteInfo(res.data);
             this.$refs.table.reloadData();
           } else {
@@ -152,12 +162,12 @@ export default {
         this.$message({
           type: 'info',
           message: '已取消操作'
-        })        
+        })
       })
     },
     batchDelTrap() {
       let selection = this.$refs.table.getSelection();
-      if(selection.length == 0) {
+      if (selection.length == 0) {
         this.$message({
           message: '请至少选择一条记录，再批量删除',
           type: 'warning'
@@ -171,7 +181,7 @@ export default {
       }).then(() => {
         this.multipleSelection = selection.map(item => item.id);
         trapSettingService.deleteTrap(this.multipleSelection).then(res => {
-          if(res.status === 200) {
+          if (res.status === 200) {
             this.$deleteInfo(res.data);
 
             const selectionLength = selection.length;
@@ -197,17 +207,17 @@ export default {
           this.$message({
             type: 'info',
             message: '已取消操作'
-          })        
+          })
         })
       })
     },
     nodeClick(data, node) {
-      if(data.name != null && data.name != '' && data.name != "-1") {
+      if (data.name != null && data.name != '' && data.name != "-1") {
         this.config.resourceClass = []
         this.config.filters = []
         this.addMetaClass(data.name, this.config.resourceClass)
         this.$refs.table.reloadData();
-      } else if(data.name == "-1") {
+      } else if (data.name == "-1") {
         this.config.resourceClass = null
         this.config.filters = [filterUtils.newFilter("resourceClass", "IS_N")]
         this.$refs.table.reloadData();
@@ -216,7 +226,7 @@ export default {
     addMetaClass(name, arr) {
       arr.push(name)
       let meta = this.__getMetaClass(name)
-      if(meta && meta.children && meta.children.length > 0) {
+      if (meta && meta.children && meta.children.length > 0) {
         for (let item of meta.children) {
           this.addMetaClass(item.name, arr)
         }
