@@ -28,6 +28,10 @@ export default {
       type: Boolean,
       default: false
     },
+    filterItems: {
+      type: Function,
+      default: ()=>true
+    },
   },
   data() {
     return {
@@ -65,7 +69,13 @@ export default {
           if (res.status == 200) {
             this.options.splice(0, this.options.length);
             for (let ind of res.data.rows) {
-              this.options.push({ value: ind.name, label: ind.label, indicator: ind });
+              if(!ind.items || !ind.items.length){
+                continue;
+              }
+              ind.items = ind.items.filter(this.filterItems);
+              if(ind.items.length) {
+                this.options.push({value: ind.name, label: ind.label, indicator: ind});
+              }
             }
             this.emitLoad(true);
           } else {

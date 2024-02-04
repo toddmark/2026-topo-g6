@@ -25,7 +25,7 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-              </main> 
+              </main>
             </hite-collapse-item>
             <hite-collapse-item title="配置信息" name="2">
               <main class="content">
@@ -48,7 +48,7 @@
                 <hite-row v-if="form.resourceClass != null && form.resourceClass != ''">
                   <hite-col :span="12">
                     <hite-form-item label="指标" prop="indicator">
-                      <indicator-select v-model="form.indicator" :meta="form.resourceClass" @load="loadIndicator" type="struct"></indicator-select>
+                      <indicator-select v-model="form.indicator" :meta="form.resourceClass" :filter-items="filterItems" @load="loadIndicator" type="struct"></indicator-select>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
@@ -94,7 +94,7 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-              </main> 
+              </main>
             </hite-collapse-item>
           </hite-collapse>
         </hite-form>
