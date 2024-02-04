@@ -11,7 +11,7 @@ export default {
       type2Label: {
         official: "正式版",
         trial: "试用版",
-        forever: "永久"
+        forever: "正式版"
       },
       usedTable: [],
       usedTableConfig: {
