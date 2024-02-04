@@ -89,6 +89,12 @@ export default {
           const tableRowSpan = []
           let currIndex = 0
           let usedCount = 0
+
+          // 过滤掉count为0的项
+          if (this.form?.metaCount?.children) {
+            this.form.metaCount.children = this.form.metaCount.children.filter((item) => item.count > 0);
+          }
+
           this.form?.metaCount?.children?.length > 0 && this.form.metaCount.children.forEach(firstItem => {
             usedCount += firstItem.count
             if(firstItem.children && firstItem.children.length > 0) {
