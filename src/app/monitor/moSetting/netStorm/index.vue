@@ -20,6 +20,12 @@
             >
               {{ data.row.enable ? "启用" : "停用" }}
             </span>
+            <hite-enum
+              v-if="data.column.name === 'alarmLevel'"
+              :class="__getAlarmLevelColor(data.row.alarmLevel)"
+              :value="data.row.alarmLevel"
+              enum="monitor_detector_level"
+            ></hite-enum>
           </template>
         </hite-main-table>
       </div>
@@ -53,20 +59,13 @@ export default {
             name: "alarmLevel",
             label: "告警等级",
             type: "template",
-            options: [
-              { value: 1, label: "启用" },
-              { value: 0, label: "停用" },
-            ],
+            enum: "monitor_detector_level",
             width: 100,
           },
           {
             name: "enable",
             label: "规则状态",
             type: "template",
-            options: [
-              { value: 1, label: "启用" },
-              { value: 0, label: "停用" },
-            ],
             width: 100,
           },
           {
