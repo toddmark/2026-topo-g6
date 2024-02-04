@@ -565,11 +565,11 @@
                         placement="top"
                       >
                         <span class="confirm-name"
-                          >确认人：{{ item.account }}</span
+                          >留言人：{{ item.account }}</span
                         >
                       </hite-tooltip>
                       <span class="confirm-time"
-                        >确认时间：{{ formatterTime(item.time) }}</span
+                        >留言时间：{{ formatterTime(item.time) }}</span
                       >
                       <hite-tooltip
                         effect="dark"
@@ -641,11 +641,11 @@
                         placement="top"
                       >
                         <span class="confirm-name"
-                          >确认人：{{ item.account }}</span
+                          >留言人：{{ item.account }}</span
                         >
                       </hite-tooltip>
                       <span class="confirm-time"
-                        >确认时间：{{ formatterTime(item.time) }}</span
+                        >留言时间：{{ formatterTime(item.time) }}</span
                       >
                     </div>
                     <div class="msg-body">
