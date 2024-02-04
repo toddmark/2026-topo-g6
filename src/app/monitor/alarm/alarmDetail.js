@@ -168,7 +168,7 @@ export default {
         columns: [
           { name: "ip", label: "IP地址", sortable: false },
           { name: "mac", label: "MAC地址", sortable: false },
-          { name: "linkResource", label: "接入设备", sortable: false },
+          { name: "linkIp", label: "接入设备", sortable: false },
           { name: "linkPort", label: "接入端口", sortable: false }
         ],
         sort: {},

@@ -94,7 +94,7 @@
                       <div class="tooltip-form-label">在线状态：</div>
                       <div class="tooltip-form-value"
                         :class="{ 'tooltip-form-value-green': item.ipStatus === ONLINE_STATUS, 'tooltip-form-value-red': item.ipStatus === OFFLINE_STATUS }">
-                        <hite-enum :value="item.ipStatus" enum="ip_monitor_status"></hite-enum>
+                        {{ item.ipStatus === ONLINE_STATUS ? "在线" : item.ipStatus === OFFLINE_STATUS ? "离线" : "" }}
                       </div>
                     </div>
                   </div>

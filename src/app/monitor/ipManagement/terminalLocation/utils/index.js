@@ -17,7 +17,7 @@ const defaultIpHistoryDialog = {
       { name: "linkPortName", label: "接入端口", width: 120 },
       { name: "linkVlan", label: "接入VLAN", width: 120 },
       {
-        name: "time",
+        name: "createdTime",
         label: "更新时间",
         type: Date,
         width: 180,
