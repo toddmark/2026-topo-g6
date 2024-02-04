@@ -62,7 +62,7 @@ export default {
     subNetPrefix() {
       if (!this.selectedSubNetName) return "";
 
-      const flag = '.0/';
+      const flag = ".0/";
       const flagIndex = this.selectedSubNetName.indexOf(flag);
 
       if (flagIndex > -1) {
@@ -76,10 +76,10 @@ export default {
         const { start, end } = item;
 
         return {
-          label: `${this.subNetPrefix}.${start}/${end}`,
-          id: `${start}/${end}`,
-        }
-      })
+          label: `${this.subNetPrefix}.${start}-${end}`,
+          id: `${start}-${end}`,
+        };
+      });
     },
   },
   watch: {
@@ -182,16 +182,25 @@ export default {
           if (res.status === 200) {
             const data = getArray(res.data);
             const counts = { online: 0, offline: 0, unused: 0 };
-            data.forEach((item) => {
-              if (item.ipStatus === this.ONLINE_STATUS) {
-                counts.online++;
-              } else if (item.ipStatus === this.OFFLINE_STATUS) {
-                counts.offline++;
-              } else {
-                counts.unused++;
-              }
+            data.forEach((item, index) => {
+              const ifStartOrEnd = [0, 255].includes(index);
 
-              item.disabled = ![this.ONLINE_STATUS, this.OFFLINE_STATUS].includes(item.ipStatus);
+              if (ifStartOrEnd) {
+                item.disabled = true;
+              } else {
+                item.disabled = ![
+                  this.ONLINE_STATUS,
+                  this.OFFLINE_STATUS,
+                ].includes(item.ipStatus);
+
+                if (item.ipStatus === this.ONLINE_STATUS) {
+                  counts.online++;
+                } else if (item.ipStatus === this.OFFLINE_STATUS) {
+                  counts.offline++;
+                } else {
+                  counts.unused++;
+                }
+              }
             });
             this.ipList = data;
             this.counts = counts;
@@ -201,20 +210,6 @@ export default {
           }
         })
         .finally(() => {});
-      console.log(selectedSubNetName);
-      // let demo = [];
-
-      // for (let i = 0; i < 255; i++) {
-      //   const statusList = ["online", "offline", ""];
-      //   demo.push({ id: i, status: statusList[Math.floor(Math.random() * 3)] });
-      // }
-      // console.log(demo);
-      // this.ipList = demo;
-      // this.counts = {
-      //   online: 72,
-      //   offline: 8,
-      //   unused: 175,
-      // };
     },
     refresh() {
       this.init({ selectedKey: this.selectedData.subnet });
