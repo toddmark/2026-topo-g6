@@ -56,6 +56,7 @@ export default {
         alarmLevel: 5,
         offAlarmConfig: {},
       },
+      showOffAlarmConfig: false,
       delayOptions: [{value:0, label:"0次"},{value:1, label:"1次"},{value:2, label:"2次"},{value:3, label:"3次"}],
       templateList: [],
       templateOptions: [],
@@ -338,11 +339,6 @@ export default {
       const ifSelectDefaultTemplate = Boolean(target?.isDefault);
       return ifSelectDefaultTemplate;
     },
-    showOffAlarmConfig() {
-      const { offAlarmConfig } = this.form;
-
-      return isObject(offAlarmConfig) && Object.keys(offAlarmConfig).length > 0;
-    }
   },
   watch: {
     filterText(val) {
@@ -534,11 +530,15 @@ export default {
     templateChange(id) {
       const p1 = this.getMetricsList()
       const p2 = moTemplateService.getTemplate(id)
+
+      this.showOffAlarmConfig = false;
+
       return Promise.all([p1, p2]).then(ps => {
         if (ps[1].status == 200) {
           this.form = ps[1].data
           this.formJson = JSON.stringify(this.form)
           this.alarmRulePage = {}
+          this.showOffAlarmConfig = true;
           this.form.detectors.forEach(detector => {
             if(!this.alarmRulePage[detector.indicator.name]) {
               this.$set(this.alarmRulePage, detector.indicator.name, [])
@@ -569,12 +569,16 @@ export default {
     getDefaultForm(flag) {
       const p1 = this.getMetricsList()
       const p2 = moTemplateService.getDefaultTemplate(this.form.resourceClass)
+
+      this.showOffAlarmConfig = false;
+
       return Promise.all([p1, p2]).then(ps => {
         if (ps[1].status == 200) {
           if(ps[1].data) {
             this.form = ps[1].data
             this.formJson = JSON.stringify(this.form)
             this.alarmRulePage = {}
+            this.showOffAlarmConfig = true;
             this.form.detectors.forEach(detector => {
               if(!this.alarmRulePage[detector.indicator.name]) {
                 this.$set(this.alarmRulePage, detector.indicator.name, [])
@@ -819,9 +823,11 @@ export default {
       }
       this.alarmRulePage = {}
       this.formJson = JSON.stringify(this.form)
+      this.showOffAlarmConfig = false;
       this.$nextTick(() => {
         this.$refs.indicatorTable.clearSelection()
         this.unsave = false
+        this.showOffAlarmConfig = true;
       })
     },
     toEdit() {
