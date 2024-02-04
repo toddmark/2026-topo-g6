@@ -50,7 +50,7 @@ export default {
         columns: [
           {
             name: "label",
-            label: "规则名称",
+            label: "告警名称",
             width: 200,
             type: "router",
             router: { name: "stormSettingPreview", params: "id" },
@@ -70,28 +70,36 @@ export default {
           },
           {
             name: "interval",
-            label: "监测频率",
+            label: "监测频率(S)",
             width: 100,
           },
           {
             name: "stormRate",
-            label: "触发门限",
+            label: "触发门限(%)",
             width: 100,
           },
           {
             name: "deviceCount",
-            label: "设备数量",
-            width: 180,
+            label: "资源数量",
+            width: 100,
           },
           {
             name: "portCount",
             label: "端口数量",
-            width: 180,
+            width: 100,
           },
           {
             name: "vlanCount",
             label: "VLAN数量",
+            width: 100,
+          },
+          {
+            name: "updatedTime",
+            label: "更新时间",
+            type: Date,
+            sortable: "auto",
             width: 180,
+            widthFixed: true,
           },
           // { name: "collectorCount", label: "对象总数", width: 250 },
         ],

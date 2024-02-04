@@ -334,8 +334,26 @@ export default {
         case "edgeLabel":
           this.graph.getEdges()?.forEach(item => {
             const model = item.getModel();
+            const { config } = model;
+            const { label, metaClass, ip, fromPortName, toPortName } = config.resourceInfo;
+            let resultLabel = '';
+            const switchLabel = this.config.linkLabelType || [];
+
+            if (switchLabel.length === 0) {
+              resultLabel = ""
+            }
+
+            if (switchLabel.includes("label")) {
+              resultLabel += label + '\n';
+            }
+
+            if (switchLabel.includes("port")) {
+              resultLabel += `[${fromPortName}]-[${toPortName}]\n`;
+            }
+
             item.update({
               showLabel: this.config.linkLabelType.length > 0,
+              label: resultLabel,
               config: {
                 ...model.config,
                 linkLabelType: this.config.linkLabelType

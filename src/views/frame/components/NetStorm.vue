@@ -58,9 +58,10 @@ export default {
 
     gotoDetail(item) {
       this.$toPage({
-        name: "stormSettingPreview",
+        name: "alarmDetail",
         params: { id: item.id },
       });
+      this.closeNotice(item);
     },
 
     closeNotice(item) {

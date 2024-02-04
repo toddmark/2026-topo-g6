@@ -309,7 +309,6 @@ export default {
             // !要复写原 currentObj.config,不要产生新的
             currentObj.config.resourceInfo = {
               ...item,
-              customLabel: currentObj.label,
             };
           }
 

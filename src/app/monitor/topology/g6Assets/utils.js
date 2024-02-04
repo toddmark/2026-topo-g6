@@ -176,6 +176,24 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
       tempId = `${id.toString().includes('edge') ? id : (id || resourceId) + '-edge'}`;
     }
 
+    const { label: cfgResLabel, metaClass, ip, fromPortName, toPortName } = config.resourceInfo;
+    let resultLabel = '';
+    const switchLabel = topoConfig.linkLabelType || [];
+
+    if (switchLabel.length === 0) {
+      resultLabel = ""
+    }
+
+    if (switchLabel.includes("label")) {
+      resultLabel += cfgResLabel + '\n';
+    }
+
+    if (switchLabel.includes("port")) {
+      resultLabel += `[${fromPortName}]-[${toPortName}]\n`;
+    }
+
+    label = resultLabel;
+
     const edgeType = {
       line: "topo-line",
       quadratic: "topo-quadratic",

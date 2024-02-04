@@ -55,7 +55,7 @@
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
-                    <hite-form-item label="监测频率（秒）">
+                    <hite-form-item label="监测频率(秒)">
                       <el-input-number
                         controls-position="right"
                         :disabled="ifDetailMode"
@@ -280,7 +280,6 @@
                           class="static-table-wrapper"
                           :data="linksTable"
                           style="width: 100%"
-                          max-height="500"
                           header-row-class-name="headerRowClassName"
                           row-class-name="rowClassName"
                           cell-class-name="cellClassName"
@@ -323,8 +322,16 @@
                             width="100"
                           >
                             <template slot-scope="scope">
-                              <span style="color: #52BC47;" v-if="scope.row.enable">启用</span>
-                              <span style="color: #F84040;" v-else="scope.row.enable">停用</span>
+                              <span
+                                style="color: #52bc47"
+                                v-if="scope.row.enable"
+                                >启用</span
+                              >
+                              <span
+                                style="color: #f84040"
+                                v-else="scope.row.enable"
+                                >停用</span
+                              >
                             </template>
                           </el-table-column>
                           <el-table-column label="操作" width="110">
@@ -673,7 +680,17 @@ export default {
       const enableDevice = this.linksTable.filter(
         (item) => item.enable && item.portVlan
       );
-      return enableDevice.length;
+
+      let allVlan = [];
+      enableDevice.forEach((item) => {
+        if (item.portVlan.includes(",")) {
+          allVlan = allVlan.concat(item.portVlan.split(","));
+        } else {
+          allVlan.push(item.portVlan);
+        }
+      });
+
+      return new Set(allVlan).size;
     },
     summerPoints() {
       const {
@@ -855,6 +872,9 @@ export default {
 
       this.form.collectorCount = this.device + this.port;
       this.form.stormNodeConfigList = this.linksTable;
+      this.form.deviceCount = this.device;
+      this.form.portCount = this.port;
+      this.form.vlanCount = this.vlan;
 
       // return;
 
@@ -1090,15 +1110,21 @@ export default {
       const currentLinksId = this.linksTable.map((item) => item.id);
 
       selection.forEach((item) => {
+        console.log("🚀 ~ selection.forEach ~ item:", item);
         const selectedId = `${this.resourceObj.id}-${item.index}`;
         if (!currentLinksId.includes(selectedId)) {
           needConcat.push({
             id: selectedId,
-            resourceLabel: this.resourceObj.label,
-            resourceIp: this.resourceObj.ip,
             portVlan: item.vlan,
             portLabel: item.name,
+            portIndex: item.index,
+            resourceLabel: this.resourceObj.label,
+            resourceId: this.resourceObj.id,
+            resourceName: this.resourceObj.name,
+            resourceClass: this.resourceObj.metaClass,
+            resourceIp: this.resourceObj.ip,
             enable: false,
+            flag: "1",
           });
         }
       });

@@ -183,7 +183,7 @@ export default {
           { name: "resourceLabel", label: "资源名称", width: 120, sortable: false },
           { name: "ip", label: "管理IP", width: 120, sortable: false },
           { name: "indicator", label: "指标名称", width: 120, sortable: false },
-          { name: "value", label: "监测值", width: 180, sortable: false }
+          { name: "value", label: "监测值", type: "template", width: 180, sortable: false }
         ],
         sort: {},
       },
@@ -229,35 +229,35 @@ export default {
                   result.push({
                     ...originData,
                     indicator: "CPU平均使用率",
-                    value: `${item.cpu}%`
+                    value: `${item.cpu ? item.cpu + '%' : ''}`
                   })
                 }
-                if(item.inPkt) {
+                if (item.inPkt) {
                   result.push({
                     ...originData,
                     indicator: "最大进广播包",
-                    value: `${item.inPkt}pps`
+                    value: `${item.inPkt ? item.inPkt : ''}pps`
                   })
                 }
-                if(item.outPkt) {
+                if (item.outPkt) {
                   result.push({
                     ...originData,
                     indicator: "最大出广播包",
-                    value: `${item.outPkt}pps`
+                    value: `${item.outPkt ? item.outPkt + 'pps' : ''}`
                   })
                 }
-                if(item.outDiscard) {
+                if (item.outDiscard) {
                   result.push({
                     ...originData,
                     indicator: "端口发送丢包数",
-                    value: `${item.inDiscard}pps`
+                    value: `${item.inDiscard ? item.inDiscard + 'pps' : ''}`
                   })
                 }
-                if(item.inDiscard) {
+                if (item.inDiscard) {
                   result.push({
                     ...originData,
                     indicator: "端口接受丢包数",
-                    value: `${item.inDiscard}pps`
+                    value: `${item.inDiscard ? item.inDiscard + 'pps' : ''}`
                   })
                 }
               } else {
