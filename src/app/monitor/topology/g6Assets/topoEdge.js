@@ -6,7 +6,7 @@ const TopoEdge = (options) => {
   function afterDraw(cfg, group) {
     const path = group.getChildren()[0];
     const text = group.getChildren()[1];
-    // console.log("🚀 ~ afterDraw ~ text:", text, group.getChildren())
+
     const { config, labelCfg, showLabel, stpStatus, workingState } = cfg;
 
     /* 链路颜色逻辑处理
@@ -23,53 +23,6 @@ const TopoEdge = (options) => {
       path.attrs.lineDash = [4];
     } else {
       path.attrs.stroke = "#5dbc50";
-    }
-
-    let resultText = '';
-    let switchLabel = config?.linkLabelType || [];
-    if (config?.resourceInfo) {
-      // 物理链路
-      let { customLabel, metaClass, ip, fromPortName, toPortName, label } = config.resourceInfo;
-
-      if (switchLabel.length === 0) {
-        resultText = "";
-      }
-      if (switchLabel.includes("label")) {
-        resultText += customLabel
-      }
-      if (switchLabel.includes("port")) {
-        if (!fromPortName) {
-          fromPortName = "";
-        }
-        if (!toPortName) {
-          toPortName = "";
-        }
-        const spaceHolder = '          ';
-        resultText = fromPortName + spaceHolder + resultText + spaceHolder + toPortName;
-      }
-      // switch (switchLabel) {
-      //   case "none":
-      //     resultText = "";
-      //     break;
-      //   case "label":
-      //     resultText += customLabel || label;
-      //     break;
-      //   // case "meta":
-      //   //   resultText = ref.__getMetaLabel(metaClass);
-      //   //   break;
-      //   case "port":
-      //     resultText += fromPortName + '                          ' + '' + toPortName;
-      //     break;
-      //   default:
-      //     break;
-      // }
-    } else {
-      // 示意链路
-      resultText = showLabel ? cfg.label : "";
-    }
-    if (text) {
-      text.attrs.fill = labelCfg?.style?.fill || labelColor;
-      text.attrs.text = resultText;
     }
 
     const shape = group.get('children')[0];

@@ -151,7 +151,7 @@ const TopoNode = (options) => {
 
           } else {
 
-            const { customLabel, metaClass, ip } = config?.resourceInfo || {};
+            const { customLabel, metaClass, ip, mac } = config?.resourceInfo || {};
             let indexHeight = 0;
             for (let i = 0; i < config.nodeLabelType.length; i++) {
               const whichLabel = config.nodeLabelType[i];
@@ -170,7 +170,7 @@ const TopoNode = (options) => {
                   break;
                 case nodeLabelOptions[3].value:
                   // mac
-                  label = cfg.mac || '';
+                  label = mac || cfg.mac || '';
                   break;
               }
 

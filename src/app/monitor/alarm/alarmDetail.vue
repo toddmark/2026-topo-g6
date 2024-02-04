@@ -235,6 +235,11 @@
                     :value="stormAlarmTable"
                     :config="stormAlarmTableConfig"
                   >
+                    <template v-slot:row="data">
+                      <span v-if="data.column.name == 'value'">
+                        {{ data.row.value ? data.row.value : ''  }}
+                      </span>
+                    </template>
                   </hite-static-table>
                   <hite-static-table
                     ref="ipTable"
