@@ -110,7 +110,7 @@
                   </hite-form-item>
                   
                   <hite-row>
-                    <hite-col :span="16">
+                    <hite-col :span="24">
                       <hite-form-item label="离线告警等级" prop="alarmLevel">
                         <el-radio-group v-model="form.alarmLevel" :disabled="mode === 'review'" class="common-level-radios" style="padding-right: 20px;">
                           <el-radio :label="5"><span class="urgency">紧急</span></el-radio>
@@ -122,8 +122,8 @@
                       </hite-form-item>
                     </hite-col>
                   </hite-row>
-                  <hite-form-item label="离线参数" prop="offlineExpressions">
-                    <hite-filter-panel v-model="form.offlineExpressions" :readonly="mode === 'review'" :level-limit="2" column-type="indicator" :meta="form.resourceClass" :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']"></hite-filter-panel>
+                  <hite-form-item v-if="showOffAlarmConfig" label="离线参数" prop="offAlarmConfig">
+                    <hite-filter-panel v-model="form.offAlarmConfig" :readonly="mode === 'review'" :columns="[]" :level-limit="2" column-type="indicator" :meta="form.resourceClass" :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']"></hite-filter-panel>
                   </hite-form-item>
                 </main>
               </hite-collapse-item>
@@ -412,6 +412,9 @@
   }
 
   .right-flexible-wrapper {
+    .common-level-radios {
+      justify-content: flex-start;
+    }
     .urgency {
       color: #F84040;
     }
