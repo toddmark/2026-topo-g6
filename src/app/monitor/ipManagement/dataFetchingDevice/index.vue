@@ -11,7 +11,7 @@
             <template v-if="data.column.name == 'devStatus'">
               <template v-if="data.row.devStatus">
                 <div
-                  :class="data.row.devStatus === 'online' ? 'green-column' : data.row.devStatus === 'offline' ? 'red-column' : ''">
+                  :class="data.row.devStatus === 'normal' ? 'green-column' : data.row.devStatus === 'error' ? 'red-column' : ''">
                   <hite-enum :value="data.row.devStatus" enum="dev_status"></hite-enum>
                 </div>
               </template>
