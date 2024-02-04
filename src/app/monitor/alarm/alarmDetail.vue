@@ -29,7 +29,7 @@
                 <!-- first row -->
                 <hite-row
                   v-if="
-                    ['perf', 'trap', 'syslog'].includes(this.form.alarmType)
+                    ['perf', 'trap', 'syslog', 'ip'].includes(this.form.alarmType)
                   "
                 >
                   <hite-col :span="12">
@@ -72,21 +72,12 @@
                 <!-- second row -->
                 <hite-row
                   v-if="
-                    ['perf', 'trap', 'syslog'].includes(this.form.alarmType)
+                    ['perf', 'trap', 'syslog', 'ip'].includes(this.form.alarmType)
                   "
                 >
                   <hite-col :span="12">
-                    <hite-form-item
-                      v-if="
-                        ['trap', 'syslog'].includes(this.form.alarmType) &&
-                        form.resourceId == null
-                      "
-                      label="IP地址"
-                    >
-                      <hite-input
-                        v-model="form.resourceIp"
-                        :readonly="true"
-                      ></hite-input>
+                    <hite-form-item v-if="['trap', 'syslog'].includes(this.form.alarmType) && form.resourceId == null || ['ip'].includes(this.form.alarmType)" label="IP地址">
+                      <hite-input v-model="form.resourceIp" :readonly="true"></hite-input>
                     </hite-form-item>
                     <hite-form-item v-else label="资源名称" prop="resourceId">
                       <resource-picker
@@ -246,6 +237,14 @@
                   >
                   </hite-static-table>
                   <hite-static-table
+                    ref="ipTable"
+                    :value="ipAlarmValueList"
+                    :config="ipTableConfig"
+                    key="2"
+                    v-else-if="form.alarmType === 'ip'"
+                  >
+                  </hite-static-table>
+                  <hite-static-table
                     ref="trapTable"
                     :value="variableList"
                     :config="trapTableConfig"
@@ -260,25 +259,34 @@
             <hite-collapse-item
               title="告警规则"
               name="3"
-              v-if="['perf', 'trap', 'syslog','storm'].includes(this.form.alarmType)"
+              v-if="['perf', 'trap', 'syslog','storm', 'ip'].includes(this.form.alarmType)"
             >
               <main class="content">
                 <hite-row v-if="form.alarmType == 'perf'">
-                  <hite-col :span="12">
-                    <hite-form-item label="告警规则" prop="detectorLabel">
-                      <!-- <hite-link :border="true" @click="toAlarmRuleDetail">{{ form.detectorLabel }}</hite-link> -->
-                      <hite-link :border="true" @click="popAlarmRuleDetail">{{
-                        form.detectorLabel
-                      }}</hite-link>
-                    </hite-form-item>
-                  </hite-col>
-                  <hite-col :span="12">
-                    <hite-form-item label="指标名称" prop="indicatorLabel">
-                      <hite-link :border="true" @click="toMetricsDetail">{{
-                        form.indicatorLabel
-                      }}</hite-link>
-                    </hite-form-item>
-                  </hite-col>
+                  <template v-if="form.detectorExpression.isOffAlarm">
+                    <hite-col :span="12">
+                      <hite-form-item label="告警规则" prop="detectorLabel">
+                        <hite-input :value="form.detectorLabel" readonly></hite-input>
+                      </hite-form-item>
+                    </hite-col>
+                  </template>
+                  <template v-else>
+                    <hite-col :span="12">
+                      <hite-form-item label="告警规则" prop="detectorLabel">
+                        <!-- <hite-link :border="true" @click="toAlarmRuleDetail">{{ form.detectorLabel }}</hite-link> -->
+                        <hite-link :border="true" @click="popAlarmRuleDetail">{{
+                          form.detectorLabel
+                        }}</hite-link>
+                      </hite-form-item>
+                    </hite-col>
+                    <hite-col :span="12">
+                      <hite-form-item label="指标名称" prop="indicatorLabel">
+                        <hite-link :border="true" @click="toMetricsDetail">{{
+                          form.indicatorLabel
+                        }}</hite-link>
+                      </hite-form-item>
+                    </hite-col>
+                  </template>
                 </hite-row>
                 <hite-row
                   v-if="
@@ -306,27 +314,49 @@
                   </hite-col>
                 </hite-row>
                 <hite-row v-if="form.alarmType == 'perf'">
-                  <hite-form-item label="参数设置">
-                    <hite-filter-panel
-                      v-model="form.detectorExpression.expressions"
-                      :columns="columns"
-                      v-if="showfilterPanel"
-                      :headerTitles="[
-                        '参数',
-                        '指标项名称',
-                        '比较符',
-                        '阈值',
-                        '关联条件',
-                      ]"
-                      readonly
-                    ></hite-filter-panel>
-                  </hite-form-item>
+                  <template v-if="form.detectorExpression.isOffAlarm">
+                    <hite-form-item label="参数设置">
+                      <hite-filter-panel
+                        v-if="showfilterPanel"
+                        v-model="form.detectorExpression"
+                        :level-limit="2"
+                        column-type="indicator"
+                        :meta="form.resourceClass"
+                        :headerTitles="[
+                          '参数',
+                          '指标项名称',
+                          '比较符',
+                          '阈值',
+                          '关联条件',
+                        ]"
+                        :columns="[]"
+                        readonly
+                      ></hite-filter-panel>
+                    </hite-form-item>
+                  </template>
+                  <template v-else>
+                    <hite-form-item label="参数设置">
+                      <hite-filter-panel
+                        v-model="form.detectorExpression.expressions"
+                        :columns="columns"
+                        v-if="showfilterPanel"
+                        :headerTitles="[
+                          '参数',
+                          '指标项名称',
+                          '比较符',
+                          '阈值',
+                          '关联条件',
+                        ]"
+                        readonly
+                      ></hite-filter-panel>
+                    </hite-form-item>
+                  </template>
                 </hite-row>
                 <hite-row v-if="form.alarmType == 'trap'">
                   <hite-form-item label="参数设置">
                     <hite-filter-panel
                       :value="form.detectorExpression.expressions"
-                      :columns="[]"
+                      :column-type="'input'"
                       v-if="showfilterPanel"
                       :headerTitles="[
                         '参数',
@@ -482,6 +512,25 @@
                   </div>
                 </el-row>
                 </hite-row>
+                <hite-row v-if="form.alarmType == 'ip'">
+                  <hite-col :span="12">
+                    <hite-form-item label="告警策略" prop="detectorLabel">
+                      <!-- <hite-link :border="true" @click="toAlarmRuleDetail">{{ form.detectorLabel }}</hite-link> -->
+                      <hite-input v-model="form.detectorLabel" readonly="readonly"></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="24">
+                    <hite-form-item label="准入名单" prop="detectorLabel">
+                      <hite-static-table
+                        :value="ipAlarmRuleList"
+                        :config="ipTableConfig"
+                        key="2"
+                      >
+                      </hite-static-table>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+
               </main>
             </hite-collapse-item>
             <hite-collapse-item
@@ -660,11 +709,11 @@
                         placement="top"
                       >
                         <span class="confirm-name"
-                          >确认人：{{ item.account }}</span
+                          >留言人：{{ item.account }}</span
                         >
                       </hite-tooltip>
                       <span class="confirm-time"
-                        >确认时间：{{ formatterTime(item.time) }}</span
+                        >留言时间：{{ formatterTime(item.time) }}</span
                       >
                       <hite-tooltip
                         effect="dark"
@@ -736,11 +785,11 @@
                         placement="top"
                       >
                         <span class="confirm-name"
-                          >确认人：{{ item.account }}</span
+                          >留言人：{{ item.account }}</span
                         >
                       </hite-tooltip>
                       <span class="confirm-time"
-                        >确认时间：{{ formatterTime(item.time) }}</span
+                        >留言时间：{{ formatterTime(item.time) }}</span
                       >
                     </div>
                     <div class="msg-body">

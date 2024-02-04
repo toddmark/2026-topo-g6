@@ -228,17 +228,17 @@ export default {
         mibService.deleteMib(data.id).then(res => {
           if(res.status === 200) {
             this.$deleteInfo(res.data);
-            this.$emit('node-del', data, node)          
+            this.$emit('node-del', data, node)
           } else {
             // this.$message.error(res.message);
             this.$errorTip(res.message)
-          } 
+          }
         })
       }).catch(() => {
         this.$message({
           type: 'info',
           message: '已取消操作'
-        })        
+        })
       })
     },
     reload() {
@@ -267,6 +267,12 @@ export default {
   .search-wrapper {
     display: flex;
     align-items: center;
+
+    .search-input {
+      flex-grow: 1;
+      width: 0;
+    }
+
     .btn-wrapper {
       width: 32px;
       height: 32px;

@@ -149,7 +149,7 @@ export function tryParse(jsonString, defaultValue = {}) {
   try {
     return JSON.parse(jsonString);
   } catch (err) {
-    console.err(err);
+    console.error(err);
     return defaultValue;
   }
 }

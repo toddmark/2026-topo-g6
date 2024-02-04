@@ -6,7 +6,7 @@ import RealTimeChart from "@/app/monitor/alarm/chart/realTimeChart.vue";
 import HistoryChart from "@/app/monitor/alarm/chart/historyIndex.vue";
 import StormAlarmPlay from "@/app/monitor/alarm/chart/stormAlarmPlay.vue";
 import utils from '@/utils/utils.js'
-import { getArray } from "@/utils/index.js";
+import { getArray, isObject } from "@/utils/index.js";
 import { levelOrderTraversal } from "@/utils/tree";
 import fileService from "@/api/file/fileService.js";
 import moTemplateService from "@/api/monitor/moTemplateService.js";
@@ -165,6 +165,16 @@ export default {
         ],
         sort: {},
       },
+      ipTableConfig: {
+        selectMode: false,
+        columns: [
+          { name: "ip", label: "IP地址", sortable: false },
+          { name: "mac", label: "MAC地址", sortable: false },
+          { name: "linkResource", label: "接入设备", sortable: false },
+          { name: "linkPort", label: "接入端口", sortable: false }
+        ],
+        sort: {},
+      },
       variableList: [],
       stormAlarmTableConfig: {
         selectMode: false,
@@ -177,6 +187,8 @@ export default {
         ],
         sort: {},
       },
+      ipAlarmValueList: [],
+      ipAlarmRuleList: [],
       syslogLevel,
       syslogType,
       isCollectionType: false,
@@ -348,7 +360,16 @@ export default {
           }
           if (res.data) {
             this.$set(this.form, 'duration', this.__formatDuration(this.form.alarmTime, this.form.recoverTime))
-            this.form.alarmType == 'perf' && this.form.indicatorId != null && this.form.indicatorId != '' && this.getMetrics()
+            if (this.form.alarmType == 'perf') {
+              if (this.form.detectorExpression?.isOffAlarm) {
+                this.showfilterPanel = true;
+                this.getMetricsIfOffline();
+              } else {
+                if (this.form.indicatorId != null && this.form.indicatorId != '') {
+                  this.getMetrics();
+                }
+              }
+            }
           }
           if (this.form.alarmStatus == 'ALARM') {
             this.isBeeper = true
@@ -372,6 +393,17 @@ export default {
           if (this.form.alarmType === 'syslog') {
             this.form.syslogExpression = JSON.parse(res.data.syslogExpression);
           }
+
+          if (this.form.alarmType === "ip") {
+            if (isObject(this.form.alarmValue) && Object.keys(this.form.alarmValue).length > 0) {
+              this.ipAlarmValueList = [this.form.alarmValue];
+            }
+
+            if (res.data.detectorExpression) {
+              this.ipAlarmRuleList = [res.data.detectorExpression]
+            }
+          }
+
           this.ensureLineLeftPosition()
         } else {
           // this.$message.error(res.message);
@@ -414,6 +446,46 @@ export default {
           }
         } else {
           // this.$message.error(res.message);
+          this.$errorTip(res.message)
+        }
+      })
+    },
+    getMetricsIfOffline() {
+      const config = { filters: [], pageNum: 1, pageSize: 10000, sort: { column: "updatedTime", order: "desc" }, selectClass: this.form.resourceClass };
+
+      return metricsService.queryMetricsList(config, true).then(res => {
+        if (res.status == 200) {
+          const rows = res.data.rows;
+
+          this.indicatorItemPage = []
+
+          if (this.form.alarmValue) {
+            this.form.alarmValue.forEach(alarmValueItem => {
+              let indicator = null;
+              let indicatorItem = null;
+
+              indicator = rows.find((row) => row.name === alarmValueItem.indicator);
+
+              if (indicator) {
+                indicatorItem = indicator.items.find((item) => item.name === alarmValueItem.indicatorItem);
+              }
+
+              this.indicatorItemPage.push({
+                indicatorLabel: indicator?.label,
+                itemName: indicatorItem?.name,
+                keyValue: this.form.indicatorKey,
+                value: alarmValueItem?.value,
+                unit: indicatorItem?.unit,
+                resourceClass: this.form.resourceClass,
+                resourceId: this.form.resourceId,
+                indicatorId: indicator?.id,
+                indicatorName: indicator?.name,
+                itemLabel: indicatorItem?.label,
+                dataType: indicatorItem?.dataType,
+              })
+            })
+          }
+        } else {
           this.$errorTip(res.message)
         }
       })

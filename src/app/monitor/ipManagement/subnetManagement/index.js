@@ -188,5 +188,8 @@ export default {
       //   unused: 175,
       // };
     },
+    refresh() {
+      this.init({ selectedKey: this.selectedData.subnet });
+    },
   },
 };

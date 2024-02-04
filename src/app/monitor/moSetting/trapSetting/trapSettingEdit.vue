@@ -63,8 +63,6 @@
                       <hite-switch
                         :disabled="true"
                         v-model="form.enable"
-                        active-color="#13ce66"
-                        inactive-color="#ff4949"
                         active-text="启用"
                         inactive-text="停用">
                       </hite-switch>
@@ -103,7 +101,7 @@
                 </hite-row>
                 <hite-row>
                   <hite-form-item label="参数设置">
-                    <hite-filter-panel v-model="form.alarmConfig" v-if="showfilterPanel" :columns="[]" :headerTitles="['参数', 'OID', '比较符', '阈值', '关联条件']" columnType="input"></hite-filter-panel>
+                    <hite-filter-panel v-model="form.alarmConfig" v-if="showfilterPanel" :headerTitles="['参数', 'OID', '比较符', '阈值', '关联条件']" columnType="input"></hite-filter-panel>
                   </hite-form-item>
                 </hite-row>
               </main>
@@ -137,7 +135,7 @@
                 </hite-row>
                 <hite-row>
                   <hite-form-item label="参数设置" prop="restoreConfig" v-if="form.restoreCustom">
-                    <hite-filter-panel v-model="form.restoreConfig" v-if="showfilterPanel" :columns="[]" :headerTitles="['参数', 'OID', '比较符', '阈值', '关联条件']" columnType="input"></hite-filter-panel>
+                    <hite-filter-panel v-model="form.restoreConfig" v-if="showfilterPanel" :headerTitles="['参数', 'OID', '比较符', '阈值', '关联条件']" columnType="input"></hite-filter-panel>
                   </hite-form-item>
                 </hite-row>
               </main>

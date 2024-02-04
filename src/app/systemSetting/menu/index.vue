@@ -60,7 +60,7 @@
                           <div class="avater">
                             <img-setting ref="imgSetting" v-model="form.icon" category="menu.system" :imgSize="24" :disabled="isReadonly">
                               <template #blank>
-                                <hite-img code="sys_menu_default" style="height: 100%; width: 100%; border-radius: 8px;" />
+                                <i class="iconfont iconfont-add">&#xe623;</i>
                               </template>
                             </img-setting>
                             <div class="avater-word" v-if="form.icon == '' && !isReadonly">
@@ -179,6 +179,11 @@
     display: flex;
     align-items: center;
 
+    .search-input {
+      flex-grow: 1;
+      width: 0;
+    }
+
     .btn-wrapper {
       width: 32px;
       height: 32px;
@@ -278,6 +283,11 @@
     .avater {
       display: flex;
       //align-items: center;
+    }
+
+    .iconfont-add {
+      color: #C7D0E5;
+      font-size: 16px;
     }
 
     .avater-img {
@@ -392,7 +402,6 @@
       overflow: hidden;
     }
     .img-noImg {
-      background: #ffffff;
       overflow: hidden;
     }
     img {

@@ -32,8 +32,6 @@
                     <hite-form-item label="管理状态">
                       <hite-switch
                         v-model="form.enable"
-                        active-color="#13ce66"
-                        inactive-color="#ff4949"
                         active-value="1"
                         inactive-value="2"
                         active-text="启用"

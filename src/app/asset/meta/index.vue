@@ -157,8 +157,7 @@
                                       </hite-col>
                                       <hite-col :span="12">
                                         <hite-form-item label="自动同步" :prop="'syncList.' + index + '.type'">
-                                          <hite-switch v-model="item.type" active-color="#13ce66" inactive-color="#ff4949"
-                                            active-value="1" inactive-value="2">
+                                          <hite-switch v-model="item.type" active-value="1" inactive-value="2">
                                           </hite-switch>
                                         </hite-form-item>
                                       </hite-col>
@@ -175,7 +174,7 @@
                                       v-if="item.resourceClass != null && item.resourceClass != ''"
                                       :prop="'syncList.' + index + '.conditions'"
                                       :key="'syncList.' + index + '.conditions'">
-                                      <hite-filter-panel v-model="item.conditions" :mode="'tree'"
+                                      <hite-filter-panel v-model="item.conditions" :level-limit="3"
                                         :columns="item.properties" :headerTitles="['参数', '属性名称', '比较符', '阈值', '关联条件']"
                                         v-if="item.resourceClass != null && item.resourceClass != ''"></hite-filter-panel>
                                     </hite-form-item>
@@ -390,6 +389,12 @@
   .search-wrapper {
     display: flex;
     align-items: center;
+
+    .search-input {
+      flex-grow: 1;
+      width: 0;
+    }
+
   }
 
   .left-flexible-wrapper {

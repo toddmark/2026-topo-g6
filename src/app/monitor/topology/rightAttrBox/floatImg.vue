@@ -41,15 +41,13 @@
             </div>
           </el-form-item>
           <el-form-item label="锁定位置">
-            <el-switch
+            <hite-switch
               v-model="form.isLock"
-              active-color="#13ce66"
-              inactive-color="#ff4949"
               :active-value="true"
               :inactive-value="false"
               @change="updateNodeInfo"
             >
-            </el-switch>
+            </hite-switch>
           </el-form-item>
         </hite-collapse-item>
       </hite-collapse>

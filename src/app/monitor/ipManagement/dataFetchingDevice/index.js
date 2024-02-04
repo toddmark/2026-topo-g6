@@ -49,6 +49,7 @@ export default {
           {
             name: "manufacturer",
             label: "厂商",
+            type: "meta",
             width: 131,
             widthFixed: true,
           },
@@ -90,10 +91,10 @@ export default {
             search: false,
           },
           {
-            name: "updatedTime",
+            name: "refreshTime",
             label: "最新采集时间",
             width: 170,
-            type: "Date",
+            type: "template",
           },
         ],
         operation: {
@@ -106,7 +107,7 @@ export default {
             },
           ],
         },
-        sort: { column: "updatedTime", order: "desc" },
+        sort: { column: "id", order: "desc" },
       },
       page: [],
       multipleSelection: [],
@@ -135,7 +136,23 @@ export default {
       config = { ...this.config, ...config };
       ipManagementService.querySwitchPage(config).then((res) => {
         if (res.status == 200) {
-          this.page = res.data.rows;
+          const rows = res.data.rows.map((row) => {
+            const keys = [
+              "arpCount",
+              "fdbCount",
+              "lldpCount",
+              "devStatus",
+              "ipStatus",
+            ];
+
+            keys.forEach((key) => {
+              row[key] = row[key] == null ? "-" : row[key];
+            });
+
+            return row;
+          });
+
+          this.page = rows;
           this.tableConfig.total = res.data.total;
         } else {
           this.$errorTip(res.message);
@@ -153,7 +170,7 @@ export default {
         model.filters = this.__andFilter(model.filters, "id", "N_I", ids);
       }
 
-      const meta = "switch";
+      const meta = "network";
       let formName = this.__getMetaForm(meta, "RESOURCE", "config");
       if (formName == null || formName == "") {
         return;
@@ -253,16 +270,17 @@ export default {
         .querySwitchPageAll()
         .then((res) => {
           if (res.status == 200) {
-            this.configDialog.pager.setList({ list: res.data.rows });
+            const rows = res.data.map((row) => {
+              row._id = row.id;
+              row.id = row.resourceId;
+              return row;
+            });
+            this.configDialog.pager.setList({ list: rows });
             this.$refs.selectedTable.reloadData();
             this.$refs.toBeSelectedTable.reloadData();
           } else {
             this.$errorTip(res.message);
-            this.cancelConfigDialog();
           }
-        })
-        .catch(() => {
-          this.cancelConfigDialog();
         })
         .finally(() => {
           this.configDialog.loading = false;
@@ -280,7 +298,7 @@ export default {
         .map((item) => item.id);
 
       ipManagementService
-        .updateConfigSwitch({ switchList })
+        .updateConfigSwitch(switchList)
         .then((res) => {
           if (res.status === 200) {
             this.$message({
@@ -288,7 +306,6 @@ export default {
               type: "success",
             });
             this.cancelConfigDialog();
-            this.$refs.table.reloadData();
           } else {
             this.$errorTip(res.message);
           }
@@ -341,12 +358,13 @@ export default {
             message: "移出成功",
             type: "success",
           });
-
-          this.$refs.table.reloadData();
         } else {
           this.$errorTip("移出失败:" + res.message);
         }
       });
+    },
+    refresh() {
+      this.$refs.table.reloadData();
     },
   },
 };

@@ -25,7 +25,7 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-              </main> 
+              </main>
             </hite-collapse-item>
             <hite-collapse-item title="配置信息" name="2">
               <main class="content">
@@ -70,7 +70,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="最近恢复(小时)" :prop="form.showRecentRecoverInterval? 'recentRecoverInterval': ''">
-                      <hite-input v-model="form.recentRecoverInterval" @keyup.native="focusValid($event)" :readonly="!form.showRecentRecoverInterval" @blur="blurValid($event)" placeholder="请输入">
+                      <hite-input v-model="form.recentRecoverInterval" :readonly="!form.showRecentRecoverInterval" @input="intervalChange" placeholder="请输入">
                         <div class="append-icon" slot="append">
                           <hite-checkbox v-model="form.showRecentRecoverInterval" @change="showRecentRecoverIntervalChange"></hite-checkbox>
                         </div>
@@ -78,7 +78,7 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-              </main> 
+              </main>
             </hite-collapse-item>
           </hite-collapse>
         </hite-form>

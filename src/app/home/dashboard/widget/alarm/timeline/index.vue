@@ -93,7 +93,7 @@
                       <hite-tooltip effect="dark" :hide-after="2000" placement="top" content="留言" :enterable="false">
                         <i class="icon-item iconfont" @click="popConfirmAlarm(item)">&#xe6a4;</i>
                       </hite-tooltip>
-                      <hite-tooltip effect="dark" :hide-after="2000" placement="top" content="恢复" :enterable="false">
+                      <hite-tooltip effect="dark" :hide-after="2000" placement="top" content="人工恢复" :enterable="false">
                         <i class="icon-item icon-item-disabled iconfont" v-if="item.alarmStatus === 'RECOVER'">&#xe630;</i>
                         <i class="icon-item iconfont" @click="recoverAlarm(item)" v-else>&#xe630;</i>
                       </hite-tooltip>
@@ -262,7 +262,7 @@
             <i class="file-remove iconfont" @click="removeFile">&#xe62f;</i>
           </div>
         </hite-form-item>
-        <hite-form-item label="确认信息" prop="confirmInfo">
+        <hite-form-item label="留言信息" prop="confirmInfo">
           <hite-input v-model="confirmForm.confirmInfo" placeholder="请输入" type="textarea" maxlength="1000" :rows="4"></hite-input>
         </hite-form-item>
       </hite-form>

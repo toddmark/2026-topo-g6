@@ -108,10 +108,7 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="规则状态">
-                      <hite-switch
-                        v-model="form.enable"
-                        active-color="#13ce66"
-                        inactive-color="#ff4949"
+                      <hite-switch v-model="form.enable"
                         active-text="启用"
                         inactive-text="停用"
                         :disabled="true"

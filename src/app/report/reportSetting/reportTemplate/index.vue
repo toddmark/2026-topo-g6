@@ -3,7 +3,7 @@
     <div class="main-wrapper">
       <div class="main-content">
         <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getReportTemplateList">
-          <template #headers>     
+          <template #headers>
             <hite-button permission="report:template:del" @click="batchDelReportTemplate">删除</hite-button>
             <hite-button @click="openImport">导入</hite-button>
           </template>
@@ -48,7 +48,7 @@
       </hite-form>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="dialogImportVisible = false">取消</hite-button>
-        <hite-button @click="confirmImport">确定</hite-button>
+        <hite-button @click="confirmImport" :loading="importLoading">确定</hite-button>
       </div>
     </hite-dialog>
   </div>
@@ -59,14 +59,14 @@
 
 <style lang="scss">
   .reportTemplate-container {
-    
+
     .node-btns {
       font-size: 16px;
       .btn-icon {
         padding: 3px 3px;
       }
     }
-    
+
   }
 </style>
 <style lang="scss" scoped>

@@ -79,17 +79,16 @@ export default {
         this.form.label = this.localData.label
       }
     },
-    focusValid(e) {
-      e.target.value = e.target.value.replace(/^0+/, '')
-      if(e.target.value != null && e.target.value != '') {
-        e.target.value = e.target.value.replace(/[^\d]/g,'')
-      }
-    },
-    blurValid(e) {
-      if(parseInt(e.target.value) <= 0 ) {
-        e.target.value = 1
-      } else if(parseInt(e.target.value) > 999) {
-        e.target.value = 999
+    intervalChange(value) {
+      let v = parseInt(value);
+      if(isNaN(v)){
+        this.form.recentRecoverInterval = null
+      }else if(v <= 0 ) {
+        this.form.recentRecoverInterval = 1
+      } else if(v > 999) {
+        this.form.recentRecoverInterval = 999
+      }else{
+        this.form.recentRecoverInterval = v
       }
     },
     resourceIdChange(res, val) {

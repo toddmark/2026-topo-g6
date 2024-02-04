@@ -113,8 +113,8 @@ export default {
         operation: {
           width: 80,
           actions: [
-            { label: "修改", icon: "edit", permission: "monitor:program:edit", act: this.editProp , hide:true, validate: (row) =>{ return row.source == this.meta.name}},
-            { label: "删除", icon: "delete", permission: "monitor:program:del", act: this.delProp , hide:true, validate: (row) =>{ return row.source == this.meta.name}}
+            { label: "修改", icon: "edit", permission: "monitor:program:edit", act: this.editProp , validate: (row) =>{ return row.source == this.meta.name}},
+            { label: "删除", icon: "delete", permission: "monitor:program:del", act: this.delProp , validate: (row) =>{ return row.source == this.meta.name}}
           ]
         },
       },

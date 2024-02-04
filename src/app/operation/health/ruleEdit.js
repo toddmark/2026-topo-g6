@@ -11,7 +11,8 @@ export default {
       rule: {
         categoryList: [],
         resourceIdList: [],
-        ipList: []
+        ipList: [],
+        healthReportStyle: [{}, {}, {}, {}, {}, {}]
       },
       readonlyList: []
     }
@@ -19,7 +20,7 @@ export default {
   mounted() {
     this.getData(this.$route.params.id).then(() => {
       this.$nextTick(() => {
-        this.$watchPropsChange(['rule'] )
+        this.$watchPropsChange(['rule'])
       })
     })
   },
@@ -29,13 +30,19 @@ export default {
       return healthRuleService.getRule(id).then(res => {
         if (res.status === 200) {
           this.rule = res.data;
+          if (this.rule.healthReportStyle && this.rule.healthReportStyle.length) {
+            this.rule.healthReportStyle.sort((a, b) => a.sort - b.sort);
+          } else {
+            this.rule.healthReportStyle = JSON.parse(JSON.stringify(HealthRuleBase.reportStyles));
+            this.rule.healthReportStyle.forEach(item => item.enable = false);
+          }
         } else {
           this.$errorTip(res.message)
         }
       })
     },
     goBack() {
-      if(this.unsave) {
+      if (this.unsave) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
@@ -53,7 +60,7 @@ export default {
       }
     },
     saveRule() {
-      this.$refs.base.validate((valid,unPassFields) => {
+      this.$refs.base.validate((valid, unPassFields) => {
         if (valid) {
           healthRuleService.editRule(this.rule).then(res => {
             if (res.status === 200) {
@@ -71,9 +78,9 @@ export default {
             }
           })
         } else {
-          if(unPassFields==='resource'){
+          if (unPassFields === 'resource') {
             this.$errorTip("资源名称与管理IP不能同时为空")
-          }else {
+          } else {
             return false;
           }
         }

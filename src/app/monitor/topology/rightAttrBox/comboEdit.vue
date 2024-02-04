@@ -11,23 +11,6 @@
         <hite-form-item label="组名称" iStyle=".">
           <el-input @blur="updateNodeInfo" v-model="form.label"></el-input>
         </hite-form-item>
-        <!-- <hite-form-item label="显示下标" iStyle=".">
-          <el-switch
-            v-model="form.showLabel"
-            active-color="#13ce66"
-            inactive-color="#ff4949"
-            :active-value="true"
-            :inactive-value="false"
-            @change="updateNodeInfo"
-          >
-          </el-switch>
-        </hite-form-item> -->
-        <!-- <hite-form-item label="形式">
-          <el-radio-group v-model="form.config.showType">
-            <el-radio label="collapse">展开/收缩</el-radio>
-            <el-radio label="drilldown">下钻</el-radio>
-          </el-radio-group>
-        </hite-form-item> -->
         <hite-form-item label="图元logo" iStyle=".">
           <img-setting
             :auto-commit="true"

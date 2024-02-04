@@ -458,6 +458,7 @@ Vue.mixin({
     },
     __getResourceIcon(resource) {
       let icon = resource.icon;
+      console.log("xxx")
       if (icon == null || icon == "") {
         return this.__getMetaIcon(resource.metaClass);
       } else {
@@ -479,7 +480,7 @@ Vue.mixin({
       if (type != null) {
         let icon = type.icon;
         if (icon == null || icon == "") {
-          return this.__getMetaIcon(parent);
+          return this.__getMetaIcon(type.parent);
         } else {
           return icon;
         }

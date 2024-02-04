@@ -93,15 +93,20 @@
     <hite-beeper type="websocket" topics="knowledge_tag_change" @beep="refresh"></hite-beeper>
   </div>
 </template>
-  
+
 <script src="./index.js">
 </script>
-  
+
 <style lang="scss" scoped>
 .org-container {
   .search-wrapper {
     display: flex;
     align-items: center;
+
+    .search-input {
+      flex-grow: 1;
+      width: 0;
+    }
 
     .btn-wrapper {
       width: 32px;

@@ -4,17 +4,7 @@
       <div class="header-main">
         <div class="header_logo">
           <div class="log-div">
-            <img
-              v-if="systemLogo"
-              style="width: 38px; height: 39px; vertical-align: middle"
-              :src="'ops/api/v1/icon/download/' + systemLogo"
-            />
-            <svg-icon
-              v-else
-              icon-class="hite-logo"
-              style="width: 38px; height: 39px; vertical-align: middle"
-              class-name="hite-logo"
-            />
+            <img v-if="systemLogo" style="width: 38px; height: 39px; vertical-align: middle;" :src="'ops/api/v1/icon/download/' + systemLogo" />
           </div>
           <div class="system-name">{{ systemName }}</div>
         </div>
@@ -96,19 +86,9 @@
         </el-container>
       </el-main>
     </el-container>
-    <hite-beeper
-      ref="meta-beeper"
-      :id="'meta-beeper'"
-      :topics="topics"
-      @beep="reloadCache"
-    ></hite-beeper>
-    <hite-dialog
-      title="提示"
-      :visible.sync="accountChangeVisible"
-      width="30%"
-      custom-class="account-change-dialog"
-      @close="accountChangeVisible = false"
-    >
+    <hite-beeper ref="meta-beeper" :id="'meta-beeper'" :topics="topics" @beep="reloadCache"></hite-beeper>
+    <hite-beeper type="websocket" topics="license_invalid" @beep="handleLicenseInvalid"></hite-beeper>
+    <hite-dialog title="提示" :visible.sync="accountChangeVisible" width="30%" custom-class="account-change-dialog" @close="accountChangeVisible = false">
       <p class="text">
         <svg-icon
           icon-class="blue-warn"

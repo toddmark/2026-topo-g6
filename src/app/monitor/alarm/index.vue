@@ -92,7 +92,7 @@
             <i class="file-remove iconfont" @click="removeFile">&#xe62f;</i>
           </div>
         </hite-form-item>
-        <hite-form-item label="确认信息" prop="confirmInfo">
+        <hite-form-item label="留言信息" prop="confirmInfo">
           <hite-input v-model="confirmForm.confirmInfo" placeholder="请输入" type="textarea" maxlength="1000" :rows="4"></hite-input>
         </hite-form-item>
       </hite-form>

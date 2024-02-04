@@ -155,6 +155,7 @@ export default {
       this.$emit('rowDBClick', val);
     },
     onPageNumChange(pageNum) {
+      console.log("asss")
       this.config.pageNum = pageNum;
       this.loadPage();
     },

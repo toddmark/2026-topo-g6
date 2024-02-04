@@ -159,7 +159,7 @@ export default {
           actions: [
             { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm },
             {
-              label: "恢复", icon: "&#xe630;", act: this.recoverAlarm, validate: (row, index) => {
+              label: "人工恢复", icon: "&#xe630;", act: this.recoverAlarm, validate: (row, index) => {
                 return row.alarmStatus == 'ALARM';
               }
             }
@@ -196,6 +196,40 @@ export default {
         },
         sort: { column: 'alarmTime', order: 'desc' },
       },
+      tableConfigIp: {
+        selectMode: "multi",
+        refresh: {
+          topics: "alarm_change"
+        },
+        cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
+          if(column.property == 'resourceLabel' || column.property == 'detectorLabel') {
+            return { color: "#18AFFF"}
+          }
+        },
+        columns:[
+          { name: "alarmLabel", label: "告警名称", width:100, type:"router", router: {name: "alarmDetail", params: "id"}},
+          { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:100, widthFixed: true},
+          { name: "indicatorLabel", label: "MAC地址", type: 'template', width:100 },
+          { name: "alarmTime", label: "告警时间", type: Date, width:180, widthFixed: true},
+          { name: "duration", label: "持续时长", width:150, widthFixed: true, search: false, sortable: false },
+          { name: "recoverTime", label: "恢复时间", type: Date, width:180, widthFixed: true, hidden: () => {
+            return this.config.alarmStatus == 'ALARM'
+          }},
+          { name: "recoverReason", label: "恢复原因", type: 'enum', enum: "alarm_recover_reason", width:100, widthFixed: true, hidden: () => {
+            return this.config.alarmStatus == 'ALARM'
+          }},
+        ],
+        operation:{
+          width: 70,
+          actions: [
+            {label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm},
+            {label: "人工恢复", icon: "&#xe630;", act: this.recoverAlarm, validate:(row, index)=>{
+              return row.alarmStatus == 'ALARM';
+            }}
+          ]
+        },
+        sort: { column: 'alarmTime', order: 'desc'},
+      },
       page: [],
       isBeeper: false,
       dialogConfirmVisible: false,
@@ -216,8 +250,9 @@ export default {
         'syslog': this.tableConfigTrapSyslog,
         'trap': this.tableConfigTrapSyslog,
         'storm': this.tableConfigNetstorm,
+        'ip': this.tableConfigIp,
       }
-    }
+    },
   },
   created() {
     this.config.alarmStatus = null
@@ -251,8 +286,10 @@ export default {
           this.page = res.data.rows
           if (this.currTreeType == 'perf') {
             this.tableConfig.total = res.data.total
-          } else {
+          } else if (["trap", "syslog"].includes(this.currTreeType)) {
             this.tableConfigTrapSyslog.total = res.data.total
+          } else if (this.currTreeType == 'ip') {
+            this.tableConfigIp.total = res.data.total
           }
           this.isBeeper = true
         } else {

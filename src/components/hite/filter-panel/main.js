@@ -1,10 +1,12 @@
 import resourceMeta from '@/app/components/meta/resource/index.vue'
+import indicatorItem from '@/app/components/indicator/cascader/index.vue'
 import params from './params.vue'
 
 export default {
   name: "HiteFilterPanel",
   components: {
     resourceMeta,
+    indicatorItem,
     params
   },
   model: {
@@ -19,9 +21,16 @@ export default {
       type: Array,
       required: true
     },
-    mode: {
+    columnType: {
       type: String,
-      default: "list"
+      default: "select"
+    },
+    indicatorLimit: {
+      type: Object
+    },
+    meta: {
+      type: String,
+      default: ""
     },
     headerTitles: {
       type: Array,
@@ -32,7 +41,7 @@ export default {
     },
     levelLimit: {
       type: Number,
-      default: 3
+      default: 1
     },
     readonly: {
       type: Boolean,
@@ -78,21 +87,30 @@ export default {
       console.log(val)
       data.params = null;
       let $$column = null;
-      for (let col of this.columns) {
-        let v = col.value;
-        if (col.name != null) {
-          v = col.name;
-        }
-        if (v === val) {
-          this.__translateColumn(col);
-          $$column = col.$$column;
-          break
+      if(this.columnType == "select"){
+        for (let col of this.columns) {
+          let v = col.value;
+          if (col.name != null) {
+            v = col.name;
+          }
+          if (v === val) {
+            this.__translateColumn(col);
+            $$column = col.$$column;
+            break
+          }
         }
       }
       if($$column == null){
         $$column = {type: "STRING"};
       }
       data.$$column = $$column;
+    },
+    indicatorChange(val, data, params){
+      if(params != null && params.item != null){
+        let col = JSON.parse(JSON.stringify(params.item));
+        this.__translateColumn(col);
+        data.$$column = col.$$column;
+      }
     },
     addFilter(data, level) {
       this.cIndex++;
@@ -160,12 +178,6 @@ export default {
       },
       deep: true
     },
-    // columns: {
-    //   handler(val) {
-    //     this.currentValue.filters.column = val
-    //   },
-    //   deep: true
-    // }
   },
   computed: {
     expressionShow() {

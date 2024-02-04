@@ -10,6 +10,7 @@ export const getAllCount = async () => {
       let trapSum = 0;
       let syslogSum = 0;
       let netStormSum = 0;
+      let ipSum = 0;
       let perfCurrCount = 0;
       let perfHisCount = 0;
       let trapCurrCount = 0;
@@ -18,6 +19,8 @@ export const getAllCount = async () => {
       let syslogHisCount = 0;
       let netStormCurrCount = 0;
       let netStormHisCount = 0;
+      let ipCurrCount = 0;
+      let ipHisCount = 0;
       if (data && data.length > 0) {
         // 性能告警 perf
         // Trap告警 trap
@@ -52,6 +55,13 @@ export const getAllCount = async () => {
             } else {
               netStormHisCount = d.count;
             }
+          } else if (d.alarmType == "ip") {
+            if (d.alarmStatus == "ALARM") {
+              ipCurrCount = d.count;
+            } else {
+              ipHisCount = d.count;
+            }
+            ipSum += d.count;
           }
         });
       }
@@ -61,6 +71,7 @@ export const getAllCount = async () => {
         trapSum,
         syslogSum,
         netStormSum,
+        ipSum,
         perfCurrCount,
         perfHisCount,
         trapCurrCount,
@@ -69,6 +80,8 @@ export const getAllCount = async () => {
         syslogHisCount,
         netStormCurrCount,
         netStormHisCount,
+        ipCurrCount,
+        ipHisCount,
       };
     } else {
       // this.$message.error(res.message);
@@ -95,6 +108,7 @@ export const getTreeData = ({
   trapSum = 0,
   syslogSum = 0,
   netStormSum = 0,
+  ipSum = 0,
   perfCurrCount = 0,
   perfHisCount = 0,
   trapCurrCount = 0,
@@ -103,6 +117,8 @@ export const getTreeData = ({
   syslogHisCount = 0,
   netStormCurrCount = 0,
   netStormHisCount = 0,
+  ipCurrCount = 0,
+  ipHisCount = 0,
   targetTypes = [],
 } = {}) => {
   let treeData = [
@@ -113,68 +129,86 @@ export const getTreeData = ({
       count: perfSum,
       children: [
         {
-          id: 1,
+          id: 11,
           label: "当前告警",
           count: perfCurrCount,
         },
         {
-          id: 2,
+          id: 12,
           label: "历史告警",
           count: perfHisCount,
         },
       ],
     },
     {
-      id: -4,
+      id: -2,
       label: "网络风暴告警",
       type: "storm",
       count: netStormSum,
       children: [
         {
-          id: 1,
+          id: 21,
           label: "当前告警",
           count: netStormCurrCount,
         },
         {
-          id: 2,
+          id: 22,
           label: "历史告警",
           count: netStormHisCount,
         },
       ],
     },
     {
-      id: -2,
+      id: -3,
       label: "Trap告警",
       type: "trap",
       count: trapSum,
       children: [
         {
-          id: 1,
+          id: 31,
           label: "当前告警",
           count: trapCurrCount,
         },
         {
-          id: 2,
+          id: 32,
           label: "历史告警",
           count: trapHisCount,
         },
       ],
     },
     {
-      id: -3,
+      id: -4,
       label: "Syslog告警",
       type: "syslog",
       count: syslogSum,
       children: [
         {
-          id: 1,
+          id: 41,
           label: "当前告警",
           count: syslogCurrCount,
         },
         {
-          id: 2,
+          id: 42,
           label: "历史告警",
           count: syslogHisCount,
+        },
+      ],
+    },
+    {
+      id: -5,
+      label: "IP告警",
+      type: "ip",
+      count: ipSum,
+      children: [
+        {
+          id: 51,
+          label: "当前告警",
+          count: ipCurrCount,
+        },
+        {
+          id: 52,
+          label: "历史告警",
+          count: ipHisCount,
         },
       ],
     },

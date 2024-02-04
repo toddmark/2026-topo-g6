@@ -24,21 +24,28 @@
             </div>
             <!-- 列名 -->
             <div style="flex: 1; overflow: hidden; text-overflow: ellipsis;" :class="{ 'left-border': showHeader }">
-              <template v-if="!readonly">
-                <hite-select v-model="data.column" :options="columns" @change="v => columnChange(v, data)"
-                  v-if="columns.length > 0" first></hite-select>
-                <hite-input v-model="data.column" v-else></hite-input>
+              <template v-if="columnType == 'indicator'">
+                <indicator-item v-model="data.column" :limit="{type: 'struct'}" :meta="meta" @change="(v,params) => indicatorChange(v, data, params)" :disabled="readonly"></indicator-item>
               </template>
-              <hite-enum v-model="data.column" :options="columns" v-else> </hite-enum>
+              <template v-else-if="columnType == 'input'">
+                <hite-input v-if="!readonly" v-model="data.column"></hite-input>
+                <span v-else>{{data.column}}</span>
+              </template>
+              <template v-else>
+                <template v-if="!readonly">
+                  <hite-select v-model="data.column" :options="columns" @change="v => columnChange(v, data)" first :readonly="readonly"></hite-select>
+                </template>
+                <hite-enum v-model="data.column" :options="columns" v-else> </hite-enum>
+              </template>
             </div>
             <!-- 比较符 -->
             <div style="width:140px;" :class="{ 'left-border': showHeader }">
               <template v-if="!readonly">
-                <hite-select v-if="data.type === 'NUMBER'" :enum="'number_comparison'" first>
+                <hite-select v-if="data.$$column && data.$$column.type === 'NUMBER'" :enum="'number_comparison'" first>
                 </hite-select>
-                <hite-select v-else-if="data.type === 'DATE'" v-model="data.comparison" :enum="'time_comparison'" first>
+                <hite-select v-else-if="data.$$column && data.$$column.type === 'DATE'" v-model="data.comparison" :enum="'time_comparison'" first>
                 </hite-select>
-                <hite-select v-else-if="data.type === 'META'" v-model="data.comparison" :enum="'meta_comparison'" first>
+                <hite-select v-else-if="data.$$column && data.$$column.type === 'META'" v-model="data.comparison" :enum="'meta_comparison'" first>
                 </hite-select>
                 <hite-select v-else v-model="data.comparison" :enum="'system_comparison'" first>
                 </hite-select>
@@ -47,7 +54,8 @@
             </div>
             <!-- 参数 -->
             <div style="flex: 2; overflow: hidden; text-overflow: ellipsis;" :class="{ 'left-border': showHeader }">
-              <params :column="data.$$column" :comparison="data.comparison" v-model="data.params" :readonly="readonly" style="width:100%"></params>
+              <params :column="data.$$column" :comparison="data.comparison" v-model="data.params" :readonly="readonly"
+                style="width:100%"></params>
             </div>
             <!-- 关联条件 -->
             <div style="width:100px;" v-if="levelData[node.level][levelData[node.level].length - 1] !== data.index"
@@ -62,7 +70,7 @@
             <!-- 添加/删除按钮 -->
             <div class="row-btn" style="width:80px;" v-if="!readonly" :class="{ 'left-border': showHeader }">
               <i class="row-icon el-icon-plus" @click="addFilter(data, node.level)"
-                v-if="mode == 'tree' && node.level < levelLimit"></i>
+                v-if="levelLimit > 1 && node.level < levelLimit"></i>
               <i class="row-icon el-icon-delete" @click="deleteFilter(node, data)"></i>
             </div>
           </div>
@@ -226,4 +234,5 @@
       color: var(--basic-font-color);
     }
   }
-}</style>
+}
+</style>

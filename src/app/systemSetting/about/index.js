@@ -8,13 +8,18 @@ export default {
       form: {
 
       },
+      type2Label: {
+        official: "正式版",
+        trial: "试用版",
+        forever: "永久"
+      },
       usedTable: [],
       usedTableConfig: {
         selectMode: "null",
         spanMethod: undefined,
         columns: [
-          { name: "resourceClass", label: "类型", type: 'meta', search: false, sortable: false },
-          { name: "subResourceClass", label: "子类型", type: 'meta', search: false, sortable: false },
+          { name: "resourceClass", label: "资源类型", type: 'meta', search: false, sortable: false },
+          { name: "subResourceClass", label: "", type: 'meta', search: false, sortable: false },
           { name: "used", label: "已用节点", search: false, sortable: false },
           { name: 'sumTotal', label: "合计", search: false, sortable: false }
         ],
@@ -35,7 +40,7 @@ export default {
       const usedAndRemain = [];
 
       if (typeof total === "number") {
-        nodeDesc += `购买节点${total}个`;
+        nodeDesc += `节点${total}个`;
 
         if (typeof used === "number") {
           usedAndRemain.push(`已用${used}个`);
@@ -55,12 +60,21 @@ export default {
       }
 
       if (typeof samplingCount === "number") {
-        licensedContentList.push(`购买采集器${samplingCount}个`);
+        licensedContentList.push(`采集器${samplingCount}个`);
       }
 
 
       return licensedContentList.join("；");
-    }
+    },
+    computedEndDate() {
+      const { type, endDate } = this.form;
+
+      if (type === "forever") {
+        return "永久";
+      } else {
+        return endDate ? `${endDate}到期` : "";
+      }
+    },
   },
   created() {
     this.getData();

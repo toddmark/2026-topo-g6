@@ -375,6 +375,9 @@ export default {
       }
     },
 
+    handleLicenseInvalid() {
+      this.toLogout();
+    },
   },
   beforeCreate() {
     let menu = { data: JSON.parse(localStorage.getItem("menu")), childrenMenus: {} }

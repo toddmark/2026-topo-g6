@@ -57,7 +57,11 @@
             return data
           }
           if(data.children && data.children.length > 0) {
-            return this.getNode(data.children)
+            const result = this.getNode(data.children)
+
+            if (result) {
+              return result;
+            }
           }
         }
         return null
