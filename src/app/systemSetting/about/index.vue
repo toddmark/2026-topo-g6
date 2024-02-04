@@ -66,15 +66,15 @@
                   </div>
                 </hite-col>
               </hite-row>
-              <hite-row class="content-row" :gutter="32">
-                <hite-col :span="24">
-                  <div class="content-text">
-                    <div class="label">服务单位：</div>
-                    <div class="value">上海海得控制系统股份有限公司</div>
-                  </div>
-                </hite-col>
-              </hite-row>
             </template>
+            <hite-row class="content-row" :gutter="32">
+              <hite-col :span="24">
+                <div class="content-text">
+                  <div class="label">服务单位：</div>
+                  <div class="value">上海海得控制系统股份有限公司</div>
+                </div>
+              </hite-col>
+            </hite-row>
             <hite-row class="content-row" :gutter="32">
               <hite-col :span="24">
                 <div class="content-text">
