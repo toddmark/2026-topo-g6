@@ -11,7 +11,7 @@
             <template v-if="data.column.name == 'devStatus'">
               <template v-if="data.row.devStatus">
                 <div
-                  :class="data.row.devStatus === 'online' ? 'green-column' : data.row.devStatus === 'offline' ? 'red-column' : ''">
+                  :class="data.row.devStatus === 'normal' ? 'green-column' : data.row.devStatus === 'error' ? 'red-column' : ''">
                   <hite-enum :value="data.row.devStatus" enum="dev_status"></hite-enum>
                 </div>
               </template>
@@ -20,8 +20,8 @@
             <template v-else-if="data.column.name == 'ipStatus'">
               <template v-if="data.row.ipStatus">
                 <div
-                  :class="data.row.ipStatus === 'online' ? 'green-column' : data.row.ipStatus === 'offline' ? 'red-column' : ''">
-                  <hite-enum :value="data.row.ipStatus" enum="monitor_working_state"></hite-enum>
+                  :class="data.row.ipStatus === '1' ? 'green-column' : data.row.ipStatus === '0' ? 'red-column' : ''">
+                  <hite-enum :value="data.row.ipStatus" enum="ip_monitor_status"></hite-enum>
                 </div>
               </template>
               <template v-else>-</template>

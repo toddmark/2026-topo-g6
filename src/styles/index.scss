@@ -315,7 +315,7 @@ aside {
     .el-table__body tr.current-row>td {
       background: var(--el-table__body-tr-current-row-bg);
     }
-    
+
     .el-table__fixed,
     .el-table__fixed-right {
       height: 100% !important;
@@ -449,6 +449,12 @@ aside {
         border-top: 1px solid var(--static-table-wrapper-border-color);
       }
     }
+
+
+  }
+
+  .el-table--border th.el-table__cell.gutter:last-of-type {
+    border-bottom: 1px solid var(--static-table-wrapper-border-color) !important;
   }
 
   .no-data {
@@ -470,8 +476,9 @@ aside {
     color: var(--basic-font-color);
     border-bottom: 1px solid var(--header-row-class-name-border-color);
   }
-
 }
+
+
 
 .main-table-container {
   height: 100%;

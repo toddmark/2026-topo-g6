@@ -58,7 +58,7 @@ export default {
             widthFixed: true,
           },
           {
-            name: "linkResource",
+            name: "linkIp",
             label: "接入设备",
             width: 280,
             sortable: false,
