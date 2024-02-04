@@ -57,22 +57,24 @@
         <div class="content-left">
           <div class="content-title"><h2>服务信息</h2></div>
           <div class="content-row-wrapper">
-            <hite-row class="content-row" :gutter="32">
-              <hite-col :span="24">
-                <div class="content-text">
-                  <div class="label">服务期限：</div>
-                  <div class="value">{{ form.serviceDate }}</div>
-                </div>
-              </hite-col>
-            </hite-row>
-            <hite-row class="content-row" :gutter="32">
-              <hite-col :span="24">
-                <div class="content-text">
-                  <div class="label">服务单位：</div>
-                  <div class="value">上海海得控制系统股份有限公司</div>
-                </div>
-              </hite-col>
-            </hite-row>
+            <template v-if="form.type === 'forever'">
+              <hite-row class="content-row" :gutter="32">
+                <hite-col :span="24">
+                  <div class="content-text">
+                    <div class="label">服务期限：</div>
+                    <div class="value">{{ form.serviceDate }}</div>
+                  </div>
+                </hite-col>
+              </hite-row>
+              <hite-row class="content-row" :gutter="32">
+                <hite-col :span="24">
+                  <div class="content-text">
+                    <div class="label">服务单位：</div>
+                    <div class="value">上海海得控制系统股份有限公司</div>
+                  </div>
+                </hite-col>
+              </hite-row>
+            </template>
             <hite-row class="content-row" :gutter="32">
               <hite-col :span="24">
                 <div class="content-text">
