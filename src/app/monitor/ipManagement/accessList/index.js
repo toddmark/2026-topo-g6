@@ -246,6 +246,10 @@ export default {
     },
     openScanParametersDialog() {
       this.scanParametersDialog.visible = true;
+      this.scanParametersDialog.loading = true;
+      this.queryConfigScan().finally(() => {
+        this.scanParametersDialog.loading = false;
+      });
     },
     closeScanParametersDialog() {
       this.scanParametersDialog = getDefaultScanParametersDialog();
