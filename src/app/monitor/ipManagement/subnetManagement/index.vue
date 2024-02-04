@@ -246,7 +246,6 @@
 
         .ip-address-count-num {
           margin-left: 8px;
-          font-weight: 600;
         }
       }
 
@@ -327,16 +326,17 @@
     display: flex;
     margin-top: 13px;
     margin-bottom: 13px;
+    margin-left: 8px;
     width: fit-content;
 
     .ip-address-status-list-sidebar {
       display: grid;
-      grid-template-rows: repeat(12, 1fr);
+      grid-template-rows: repeat(13, 1fr);
 
       .ip-address-status-list-sidebar-label {
         display: flex;
         align-items: center;
-        justify-content: flex-end;
+        justify-content: flex-start;
         color: var(--basic-font-color);
       }
     }
@@ -347,9 +347,8 @@
       margin-left: 8px;
       margin-right: 11px;
       display: grid;
-      grid-template-columns: repeat(22, 1fr);
-      grid-template-rows: repeat(12, 1fr);
-      grid-gap: 4px;
+      grid-template-columns: repeat(20, 1fr);
+      grid-template-rows: repeat(13, 1fr);
       transform: translateZ(0);
 
       .ip-address-status-item-container {
