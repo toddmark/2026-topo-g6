@@ -331,13 +331,21 @@ export default {
           "inPktException",
           "outDiscardException",
           "outPktException",
-          "exception",
+          "cpuException",
         ];
+
         keys.forEach((key) => {
-          if (item[key] === false) {
-            alarmCount++;
+          if (key === "connector") {
+            if (item[key] === false) {
+              alarmCount++;
+            }
+          } else {
+            if (item[key] === true) {
+              alarmCount++;
+            }
           }
         });
+
         result.push({
           id: item.resourceId.toString(),
           alarmCount,
