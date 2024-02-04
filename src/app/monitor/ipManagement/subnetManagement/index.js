@@ -1,11 +1,14 @@
 import ipManagementService from "@/api/monitor/ipManagementService.js";
 import { markNodeLevel, levelOrderTraversal } from "@/utils/tree";
 import { getArray } from "@/utils/index.js";
+import { getGroupName } from "./utils/index";
 
 export default {
-  name: "terminalLocation",
+  name: "subnetManagement",
   components: {},
   data() {
+    const groupName = getGroupName();
+
     return {
       // 关键字
       filterText: "",
@@ -30,6 +33,7 @@ export default {
       },
       ONLINE_STATUS: "1",
       OFFLINE_STATUS: "0",
+      groupName,
     };
   },
   computed: {
@@ -54,6 +58,28 @@ export default {
       }
 
       return rate;
+    },
+    subNetPrefix() {
+      if (!this.selectedSubNetName) return "";
+
+      const flag = '.0/';
+      const flagIndex = this.selectedSubNetName.indexOf(flag);
+
+      if (flagIndex > -1) {
+        return this.selectedSubNetName.slice(0, flagIndex);
+      } else {
+        return "";
+      }
+    },
+    subNetGroup() {
+      return this.groupName.map((item) => {
+        const { start, end } = item;
+
+        return {
+          label: `${this.subNetPrefix}.${start}/${end}`,
+          id: `${start}/${end}`,
+        }
+      })
     },
   },
   watch: {
