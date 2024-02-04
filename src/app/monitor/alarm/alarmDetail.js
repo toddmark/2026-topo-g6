@@ -300,7 +300,7 @@ export default {
               this.showMore = true;
             }
             const index = this.form.historyAlarmList.findIndex(h => h.id == this.form.id)
-            if (index < 0) { // 当前告警不在historyAlarmList中，说明需要显示为：当前告警(鱼尾) ... 最新7条告警(鱼头)
+            if (index < 0 || index > 7 ) { // 当前告警不在最新8条告警中时，需要显示为：当前告警(鱼尾) ... 最新7条告警(鱼头)
               this.showEllipsis = true
               for (let i = 0; i < 7; i++) {
                 const item = this.form.historyAlarmList[i]
@@ -319,7 +319,7 @@ export default {
                 alarmStatus: this.form.alarmStatus,
                 left: 0
               })
-            } else { // 当前告警在historyAlarmList中，说明仅需要显示最新8条告警
+            } else { // 当前告警在最新8条告警中时，仅需要显示最新8条告警
               this.showEllipsis = false
               let len = Math.min(this.form.historyAlarmList.length, 8)
               for (let i = 0; i < len; i++) {
