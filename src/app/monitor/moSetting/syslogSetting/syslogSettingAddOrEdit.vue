@@ -163,7 +163,7 @@
               </main>
             </hite-collapse-item>
             <hite-collapse-item
-              title="恢复条件"
+              title="恢复信息"
               name="3"
               v-if="form.alarmCondition.length > 0"
             >
