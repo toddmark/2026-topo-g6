@@ -281,10 +281,10 @@ export default {
           }
           if (res.data) {
             this.$set(this.form, 'duration', this.__formatDuration(this.form.alarmTime, this.form.recoverTime))
-            this.form.alarmType == 'perf' && this.form.indicatorId != null && this.form.indicatorId != '' && this.getMetrics()
             if (this.form.alarmType == 'perf') {
-              if (this.form.detectorExpression?.isOffOnline) {
+              if (this.form.detectorExpression?.isOffAlarm) {
                 this.showfilterPanel = true;
+                this.getMetricsIfOffline();
               } else {
                 if (this.form.indicatorId != null && this.form.indicatorId != '') {
                   this.getMetrics();
@@ -367,6 +367,46 @@ export default {
           }
         } else {
           // this.$message.error(res.message);
+          this.$errorTip(res.message)
+        }
+      })
+    },
+    getMetricsIfOffline() {
+      const config = { filters: [], pageNum: 1, pageSize: 10000, sort: { column: "updatedTime", order: "desc" }, selectClass: this.form.resourceClass };
+
+      return metricsService.queryMetricsList(config, true).then(res => {
+        if (res.status == 200) {
+          const rows = res.data.rows;
+
+          this.indicatorItemPage = []
+
+          if (this.form.alarmValue) {
+            this.form.alarmValue.forEach(alarmValueItem => {
+              let indicator = null;
+              let indicatorItem = null;
+
+              indicator = rows.find((row) => row.name === alarmValueItem.indicator);
+
+              if (indicator) {
+                indicatorItem = indicator.items.find((item) => item.name === alarmValueItem.indicatorItem);
+              }
+
+              this.indicatorItemPage.push({
+                indicatorLabel: indicator?.label,
+                itemName: indicatorItem?.name,
+                keyValue: this.form.indicatorKey,
+                value: alarmValueItem?.value,
+                unit: indicatorItem?.unit,
+                resourceClass: this.form.resourceClass,
+                resourceId: this.form.resourceId,
+                indicatorId: indicator?.id,
+                indicatorName: indicator?.name,
+                itemLabel: indicatorItem?.label,
+                dataType: indicatorItem?.dataType,
+              })
+            })
+          }
+        } else {
           this.$errorTip(res.message)
         }
       })

@@ -252,10 +252,10 @@
             >
               <main class="content">
                 <hite-row v-if="form.alarmType == 'perf'">
-                  <template v-if="form.detectorExpression.isOffOnline">
+                  <template v-if="form.detectorExpression.isOffAlarm">
                     <hite-col :span="12">
                       <hite-form-item label="告警规则" prop="detectorLabel">
-                        <hite-input value="离线规则" readonly></hite-input>
+                        <hite-input :value="form.detectorLabel" readonly></hite-input>
                       </hite-form-item>
                     </hite-col>
                   </template>
@@ -303,14 +303,14 @@
                   </hite-col>
                 </hite-row>
                 <hite-row v-if="form.alarmType == 'perf'">
-                  <template v-if="form.detectorExpression.isOffOnline">
+                  <template v-if="form.detectorExpression.isOffAlarm">
                     <hite-form-item label="参数设置">
                       <hite-filter-panel
                         v-if="showfilterPanel"
-                        v-model="form.detectorExpression.offlineExpressions"
+                        v-model="form.detectorExpression"
                         :level-limit="2"
                         column-type="indicator"
-                        :meta="form.detectorExpression.resourceClass"
+                        :meta="form.resourceClass"
                         :headerTitles="[
                           '参数',
                           '指标项名称',
@@ -318,6 +318,7 @@
                           '阈值',
                           '关联条件',
                         ]"
+                        :columns="[]"
                         readonly
                       ></hite-filter-panel>
                     </hite-form-item>
