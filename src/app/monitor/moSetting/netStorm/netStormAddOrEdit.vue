@@ -323,8 +323,8 @@
                             width="100"
                           >
                             <template slot-scope="scope">
-                              <span v-if="scope.row.enable">启用</span>
-                              <span v-else="scope.row.enable">停用</span>
+                              <span style="color: #52BC47;" v-if="scope.row.enable">启用</span>
+                              <span style="color: #F84040;" v-else="scope.row.enable">停用</span>
                             </template>
                           </el-table-column>
                           <el-table-column label="操作" width="110">
@@ -335,12 +335,12 @@
                                 inactive-text="停用"
                               /> -->
                               <svg-icon
-                                v-if="scope.row.enable"
+                                v-if="!scope.row.enable"
                                 class="operate-btn"
                                 title="启用"
                                 icon-class="start"
                                 style="width: 16px; height: 16px"
-                                @click="changeSwitchSingle(false, scope.row)"
+                                @click="changeSwitchSingle(true, scope.row)"
                               />
                               <svg-icon
                                 v-else
@@ -348,7 +348,7 @@
                                 title="停用"
                                 icon-class="stop"
                                 style="width: 16px; height: 16px"
-                                @click="changeSwitchSingle(true, scope.row)"
+                                @click="changeSwitchSingle(false, scope.row)"
                               />
                               <svg-icon
                                 :class="`operate-btn ${
@@ -567,7 +567,7 @@ export default {
       form: {
         id: null,
         label: "",
-        alarmLevel: 3,
+        alarmLevel: 5,
         interval: 5,
         collectorId: null,
         collectorInPkt: "1500",
