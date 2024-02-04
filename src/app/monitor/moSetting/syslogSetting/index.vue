@@ -25,7 +25,7 @@
             </span>
             <hite-enum
               v-if="data.column.name === 'level'"
-              :class="getLevelStatusColor(data.row.alarmLevel)"
+              :class="__getAlarmLevelColor(data.row.alarmLevel)"
               :value="data.row.alarmLevel"
               enum="monitor_detector_level"
             ></hite-enum>
@@ -145,19 +145,6 @@ export default {
         return "green-column";
       } else {
         return "red-column";
-      }
-    },
-    getLevelStatusColor(level) {
-      if (level == "1") {
-        return "hint";
-      } else if (level == "2") {
-        return "general";
-      } else if (level == "3") {
-        return "lurgency";
-      } else if (level == "4") {
-        return "senior";
-      } else if (level == "5") {
-        return "urgency";
       }
     },
     addTrapSetting() {
