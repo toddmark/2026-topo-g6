@@ -73,7 +73,6 @@ export default {
           this.indicatorOptions = []
           const indicatorList = res.data.rows
           if (indicatorList && indicatorList.length > 0) {
-            console.log("sss");
             for (let ind of indicatorList) {
               if (this.limit != null) {
                 if (this.limit.type != null) {
@@ -107,6 +106,8 @@ export default {
               }
             }
           }
+          let params = this.loadInfo(this.casValue);
+          this.$emit('loaded', params);
         } else {
           this.$errorTip(res.message)
         }
@@ -119,6 +120,11 @@ export default {
         res = val[0] + "." + val[1];
       }
       this.$emit('input', res);
+      let params = this.loadInfo(val);
+      this.$emit('change', res, params);
+      this.$emit('loaded', params);
+    },
+    loadInfo(val){
       let params = {};
       if (val && val.length > 0) {
         const indicator = this.indicatorOptions.find(i => i.value == val[0])
@@ -132,7 +138,7 @@ export default {
           }
         }
       }
-      this.$emit('change', res, params)
+      return params;
     }
   }
 }
