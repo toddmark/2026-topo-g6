@@ -48,7 +48,25 @@ export const getNodes = (mainTopo, item) => {
     })
   }
 
+
+  const nodes = mainTopo.graph.findAllByState("node", "selected").filter(item => !item.getModel()?.config.isVirtualNode);
+
+  if (nodes.length >= 2) {
+    result.push({
+      label: "创建网络风暴",
+      onClick: () => {
+        mainTopo.$toPage({
+          name: "stormSettingAdd",
+          params: {
+            resourceId: nodes.map(item => item.getModel().resourceId),
+          }
+        });
+      },
+    })
+  }
+
   return result;
+
 }
 
 export default getNodes;

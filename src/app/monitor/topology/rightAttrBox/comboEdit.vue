@@ -35,7 +35,7 @@
             ref="imgSetting"
             v-model="form.collapsedImgUrl"
             :wh="32"
-            :category="form.resourceClass"
+            :category="'icon.topology.group' || form.resourceClass"
             :popoverWidth="290"
           >
           </img-setting>
@@ -150,7 +150,7 @@ export default {
           height: "",
         },
         resourceId: null,
-        resourceClass: "",
+        resourceClass: "icon.topology.group",
       },
       labelDir: [
         {

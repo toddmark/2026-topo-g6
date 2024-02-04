@@ -281,12 +281,14 @@
                             prop="resourceLabel"
                             label="资源名称"
                             width="240"
+                            sortable
                           >
                           </el-table-column>
                           <el-table-column
                             prop="resourceIp"
                             label="管理IP"
                             width="140"
+                            sortable
                           >
                           </el-table-column>
                           <el-table-column prop="linkLabel" label="物理链路">
@@ -728,7 +730,13 @@ export default {
   },
 
   mounted() {
-    const id = this.$route.params.id;
+    const { id, resourceId } = this.$route.params;
+
+    console.log("🚀 ~ mounted ~ id:", this.$route.params);
+    if (resourceId) {
+      this.form.label = "拓扑快捷创建";
+    }
+
     this.getDetail().then(() => {
       this.$nextTick(() => {
         this.ifEditMode && this.$watchPropsChange(["form", "linksTable"]);
@@ -771,7 +779,7 @@ export default {
         return {
           ...item,
           enable: false,
-          id: `${item.resourceId}-${item.portId}`
+          id: `${item.resourceId}-${item.portIndex}`,
         };
       });
     },
@@ -1003,7 +1011,7 @@ export default {
     },
 
     changeSwitchAll(val) {
-      this.linksTable.map((item) => {
+      this.linksTable = this.linksTable.map((item) => {
         item.enable = val;
         return item;
       });
@@ -1082,6 +1090,12 @@ export default {
           }
         }
       });
+
+      stormService
+        .getNodeInfo({ linkIds: [], resourceIds: [val.id] })
+        .then((res) => {
+          console.log("res", res);
+        });
     },
 
     confirmCustomPoint() {
@@ -1104,6 +1118,7 @@ export default {
       this.linksTable = this.linksTable.concat(needConcat);
       this.switchAll = false;
     },
+
     addNewRule() {
       this.$toPage({
         name: "stormSettingAdd",
