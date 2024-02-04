@@ -34,7 +34,10 @@
                 >
                   <hite-col :span="12">
                     <hite-form-item label="告警名称" prop="alarmLabel">
-                      <hite-input v-model="form.alarmLabel" :readonly="true"></hite-input>
+                      <hite-input
+                        v-model="form.alarmLabel"
+                        :readonly="true"
+                      ></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
@@ -225,6 +228,14 @@
                       </span>
                     </template>
                   </hite-static-table>
+                  <!-- 风暴告警值 table -->
+                  <hite-static-table
+                    key="storm"
+                    v-else-if="form.alarmType == 'storm'"
+                    :value="stormAlarmTable"
+                    :config="stormAlarmTableConfig"
+                  >
+                  </hite-static-table>
                   <hite-static-table
                     ref="ipTable"
                     :value="ipAlarmValueList"
@@ -248,14 +259,14 @@
             <hite-collapse-item
               title="告警规则"
               name="3"
-              v-if="['perf', 'trap', 'syslog', 'ip'].includes(this.form.alarmType)"
+              v-if="['perf', 'trap', 'syslog','storm', 'ip'].includes(this.form.alarmType)"
             >
               <main class="content">
                 <hite-row v-if="form.alarmType == 'perf'">
-                  <template v-if="form.detectorExpression.isOffOnline">
+                  <template v-if="form.detectorExpression.isOffAlarm">
                     <hite-col :span="12">
                       <hite-form-item label="告警规则" prop="detectorLabel">
-                        <hite-input value="离线规则" readonly></hite-input>
+                        <hite-input :value="form.detectorLabel" readonly></hite-input>
                       </hite-form-item>
                     </hite-col>
                   </template>
@@ -303,14 +314,14 @@
                   </hite-col>
                 </hite-row>
                 <hite-row v-if="form.alarmType == 'perf'">
-                  <template v-if="form.detectorExpression.isOffOnline">
+                  <template v-if="form.detectorExpression.isOffAlarm">
                     <hite-form-item label="参数设置">
                       <hite-filter-panel
                         v-if="showfilterPanel"
-                        v-model="form.detectorExpression.offlineExpressions"
+                        v-model="form.detectorExpression"
                         :level-limit="2"
                         column-type="indicator"
-                        :meta="form.detectorExpression.resourceClass"
+                        :meta="form.resourceClass"
                         :headerTitles="[
                           '参数',
                           '指标项名称',
@@ -318,6 +329,7 @@
                           '阈值',
                           '关联条件',
                         ]"
+                        :columns="[]"
                         readonly
                       ></hite-filter-panel>
                     </hite-form-item>
@@ -367,6 +379,137 @@
                       />
                     </hite-form-item>
                   </hite-col>
+                </hite-row>
+                <hite-row v-if="form.alarmType == 'storm'">
+
+                  <div class="net-storm-card clearfix">
+                    <span class="title">设备指标</span>
+                    <el-col :span="12">
+                      <hite-form-item
+                        label="CPU平均使用率(%)"
+                        class="el-form-item-with-ckb"
+                      >
+                        <el-input-number
+                          class="w95"
+                          controls-position="right"
+                          :disabled="true"
+                          v-model="form.detectorExpression.cpu"
+                          :min="0"
+                          :max="100"
+                        ></el-input-number>
+                      </hite-form-item>
+                    </el-col>
+                    <el-col :span="12">
+                      <hite-form-item label="运行状态">
+                        <el-checkbox
+                          :disabled="true"
+                          v-model="form.detectorExpression.connectedEnable"
+                        ></el-checkbox>
+                      </hite-form-item>
+                    </el-col>
+                    <el-col :span="12">
+                      <hite-form-item
+                        label="端口接收广播包(pps)"
+                        class="el-form-item-with-ckb"
+                      >
+                        <el-input-number
+                          class="w95"
+                          controls-position="right"
+                          :disabled="true"
+                          v-model="form.detectorExpression.inPkt"
+                          :min="0"
+                          :max="99999999"
+                        ></el-input-number>
+                      </hite-form-item>
+                    </el-col>
+                    <el-col :span="12">
+                      <hite-form-item
+                        label="端口发送广播包(pps)"
+                        class="el-form-item-with-ckb"
+                      >
+                        <el-input-number
+                          class="w95"
+                          controls-position="right"
+                          :disabled="true"
+                          v-model="form.detectorExpression.outPkt"
+                          :min="0"
+                          :max="99999999"
+                        ></el-input-number>
+                      </hite-form-item>
+                    </el-col>
+                    <el-col :span="12">
+                      <hite-form-item
+                        label="端口接受丢包数(pps)"
+                        class="el-form-item-with-ckb"
+                      >
+                        <el-input-number
+                          class="w95"
+                          controls-position="right"
+                          :disabled="true"
+                          v-model="form.detectorExpression.inDiscard"
+                          :min="0"
+                          :max="99999999"
+                        ></el-input-number>
+                      </hite-form-item>
+                    </el-col>
+                    <el-col :span="12">
+                      <hite-form-item
+                        label="端口发送丢包数(pps)"
+                        class="el-form-item-with-ckb"
+                      >
+                        <el-input-number
+                          class="w95"
+                          controls-position="right"
+                          :disabled="true"
+                          v-model="form.detectorExpression.outDiscard"
+                          :min="0"
+                          :max="99999999"
+                        ></el-input-number>
+                      </hite-form-item>
+                    </el-col>
+                  </div>
+
+                  <div class="net-storm-card clearfix">
+                    <span class="title">采集器指标</span>
+                    <el-col :span="12">
+                      <hite-form-item label="接收广播包(pps)">
+                        <el-input-number
+                          :disabled="true"
+                          controls-position="right"
+                          v-model="form.detectorExpression.collectorInPkt"
+                          :readonly="true"
+                          :min="0"
+                          :max="99999999"
+                        ></el-input-number>
+                      </hite-form-item>
+                    </el-col>
+                    <el-col :span="12">
+                      <hite-form-item label="采集器">
+                        <samplingSelect
+                          :disabled="true"
+                          v-model="form.detectorExpression.collectorId"
+                        ></samplingSelect>
+                      </hite-form-item>
+                    </el-col>
+                  </div>
+
+                  <div class="net-storm-card clearfix">
+                    <span class="title">风暴触发设置</span>
+                    <el-col :span="12">
+                      <hite-form-item
+                        label="风暴触发门限(%)"
+                        class="storm-detect"
+                      >
+                        <el-input-number
+                          :disabled="true"
+                          controls-position="right"
+                          :min="0"
+                          :max="100"
+                          v-model="form.detectorExpression.stormRate"
+                        />
+                      </hite-form-item>
+                    </el-col>
+                  </div>
                 </hite-row>
                 <hite-row v-if="form.alarmType == 'ip'">
                   <hite-col :span="12">
@@ -539,7 +682,7 @@
                       </div>
                     </div>
                   </template>
-                  <div class="more-symbol-wrapper" v-if="showMore">
+                  <div class="more-symbol-wrapper" v-if="showEllipsis">
                     <div class="more-symbol"></div>
                     <div class="more-symbol"></div>
                     <div class="more-symbol"></div>
@@ -1439,6 +1582,26 @@
   }
   .el-collapse-item__content {
     padding: 16px 0;
+  }
+}
+.net-storm-card {
+  position: relative;
+  margin-bottom: 20px;
+  padding-top: 20px;
+  padding-bottom: 10px;
+  padding-left: 10px;
+  border: 1px solid var(--basic-border-color);
+  border-radius: 4px;
+  .title {
+    position: absolute;
+    top: -12px;
+    left: 12px;
+    background-color: var(--basic-bg-color);
+  }
+  //discusting
+  .w95.el-input-number {
+    width: 94%;
+    float: right;
   }
 }
 </style>

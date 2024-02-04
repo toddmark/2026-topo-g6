@@ -5,6 +5,7 @@ import resourceCount from './count.vue';
 import ResourceTree from '@/app/components/resource/tree';
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 import IndicatorItem from '@/app/components/indicator/item/index.vue'
+import { isObject } from "@/utils/index";
 
 export default {
   name: 'moTemplate',
@@ -33,8 +34,8 @@ export default {
       }
       callback();
     };
-    var validateOfflineExpressions = (rule, value, callback) => {
-      if(!this.form.offlineExpressions.filters || this.form.offlineExpressions.filters.length === 0) {
+    var validateOffAlarmConfig = (rule, value, callback) => {
+      if(!this.form.offAlarmConfig.filters || this.form.offAlarmConfig.filters.length === 0) {
         callback(new Error('请添加离线参数'));
       }
       callback();
@@ -53,8 +54,9 @@ export default {
         indicators: [],
         detectors: [],
         alarmLevel: 5,
-        offlineExpressions: {},
+        offAlarmConfig: {},
       },
+      showOffAlarmConfig: false,
       delayOptions: [{value:0, label:"0次"},{value:1, label:"1次"},{value:2, label:"2次"},{value:3, label:"3次"}],
       templateList: [],
       templateOptions: [],
@@ -101,8 +103,8 @@ export default {
         label: [
           { required: true, message: '不能为空', trigger: 'blur' }
         ],
-        offlineExpressions: [
-          { required: true, validator: validateOfflineExpressions, trigger: 'change'  }
+        offAlarmConfig: [
+          { required: true, validator: validateOffAlarmConfig, trigger: 'change'  }
         ],
         // indicators: [
         //   { required: true, validator: validateIndicators, trigger: 'none' }
@@ -528,11 +530,15 @@ export default {
     templateChange(id) {
       const p1 = this.getMetricsList()
       const p2 = moTemplateService.getTemplate(id)
+
+      this.showOffAlarmConfig = false;
+
       return Promise.all([p1, p2]).then(ps => {
         if (ps[1].status == 200) {
           this.form = ps[1].data
           this.formJson = JSON.stringify(this.form)
           this.alarmRulePage = {}
+          this.showOffAlarmConfig = true;
           this.form.detectors.forEach(detector => {
             if(!this.alarmRulePage[detector.indicator.name]) {
               this.$set(this.alarmRulePage, detector.indicator.name, [])
@@ -563,12 +569,16 @@ export default {
     getDefaultForm(flag) {
       const p1 = this.getMetricsList()
       const p2 = moTemplateService.getDefaultTemplate(this.form.resourceClass)
+
+      this.showOffAlarmConfig = false;
+
       return Promise.all([p1, p2]).then(ps => {
         if (ps[1].status == 200) {
           if(ps[1].data) {
             this.form = ps[1].data
             this.formJson = JSON.stringify(this.form)
             this.alarmRulePage = {}
+            this.showOffAlarmConfig = true;
             this.form.detectors.forEach(detector => {
               if(!this.alarmRulePage[detector.indicator.name]) {
                 this.$set(this.alarmRulePage, detector.indicator.name, [])
@@ -809,13 +819,15 @@ export default {
         indicators: [],
         detectors: [],
         alarmLevel: 5,
-        offlineExpressions: {},
+        offAlarmConfig: {},
       }
       this.alarmRulePage = {}
       this.formJson = JSON.stringify(this.form)
+      this.showOffAlarmConfig = false;
       this.$nextTick(() => {
         this.$refs.indicatorTable.clearSelection()
         this.unsave = false
+        this.showOffAlarmConfig = true;
       })
     },
     toEdit() {

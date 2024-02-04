@@ -22,7 +22,7 @@
             <template v-if="data.column.name == 'ipStatus'">
               <div :class="data.row.ipStatus === '1' ? 'green-column' : 'red-column'
                 ">
-                <hite-enum :value="data.row.ipStatus" enum="monitor_working_state"></hite-enum>
+                <hite-enum :value="data.row.ipStatus" enum="ip_monitor_status"></hite-enum>
               </div>
             </template>
           </template>

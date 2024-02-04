@@ -129,66 +129,66 @@ export const getTreeData = ({
       count: perfSum,
       children: [
         {
-          id: 1,
+          id: 11,
           label: "当前告警",
           count: perfCurrCount,
         },
         {
-          id: 2,
+          id: 12,
           label: "历史告警",
           count: perfHisCount,
         },
       ],
     },
     {
-      id: -4,
+      id: -2,
       label: "网络风暴告警",
       type: "storm",
       count: netStormSum,
       children: [
         {
-          id: 1,
+          id: 21,
           label: "当前告警",
           count: netStormCurrCount,
         },
         {
-          id: 2,
+          id: 22,
           label: "历史告警",
           count: netStormHisCount,
         },
       ],
     },
     {
-      id: -2,
+      id: -3,
       label: "Trap告警",
       type: "trap",
       count: trapSum,
       children: [
         {
-          id: 1,
+          id: 31,
           label: "当前告警",
           count: trapCurrCount,
         },
         {
-          id: 2,
+          id: 32,
           label: "历史告警",
           count: trapHisCount,
         },
       ],
     },
     {
-      id: -3,
+      id: -4,
       label: "Syslog告警",
       type: "syslog",
       count: syslogSum,
       children: [
         {
-          id: 1,
+          id: 41,
           label: "当前告警",
           count: syslogCurrCount,
         },
         {
-          id: 2,
+          id: 42,
           label: "历史告警",
           count: syslogHisCount,
         },
@@ -201,12 +201,12 @@ export const getTreeData = ({
       count: ipSum,
       children: [
         {
-          id: 1,
+          id: 51,
           label: "当前告警",
           count: ipCurrCount,
         },
         {
-          id: 2,
+          id: 52,
           label: "历史告警",
           count: ipHisCount,
         },

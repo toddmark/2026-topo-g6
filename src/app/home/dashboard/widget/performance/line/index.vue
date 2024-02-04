@@ -96,7 +96,7 @@
         tableConfig: {
           selectMode: false,
           columns: [
-            { name: "time", label: "时间", type: Date, width:100}, 
+            { name: "time", label: "时间", type: Date, width:100},
             { name: "value", label: "值", width:100},
           ],
           tableHeight: undefined,
@@ -214,7 +214,7 @@
                   unitIndxObj[unit] = unitIndx
                 }
               }
-              
+
               for(let i = 1; i < this.form.length; i++) {
                 if(unit == null || unit == '') {
                   if(this.form[i].unit == null || this.form[i].unit == '') {
@@ -659,7 +659,7 @@
                   unitIndxObj[unit] = unitIndx
                 }
               }
-              
+
               for(let i = 1; i < this.form.length; i++) {
                 if(unit == null || unit == '') {
                   if(this.form[i].unit == null || this.form[i].unit == '') {
@@ -1061,7 +1061,7 @@
               }
             }
           })
-        } 
+        }
       },
       multiHandleSizeChange(val) {
         this.tableConfig.pageSize = val;

@@ -209,7 +209,7 @@ export default {
         columns:[
           { name: "alarmLabel", label: "告警名称", width:100, type:"router", router: {name: "alarmDetail", params: "id"}},
           { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:100, widthFixed: true},
-          { name: "indicatorLabel", label: "MAC地址", type: 'template', width:100 },
+          { name: "resourceMac", label: "MAC地址", width:100 },
           { name: "alarmTime", label: "告警时间", type: Date, width:180, widthFixed: true},
           { name: "duration", label: "持续时长", width:150, widthFixed: true, search: false, sortable: false },
           { name: "recoverTime", label: "恢复时间", type: Date, width:180, widthFixed: true, hidden: () => {
@@ -332,7 +332,7 @@ export default {
         this.tableConfigTrapSyslog.pageNum = 1
       }
       this.config.alarmType = this.currTreeType
-      this.config.alarmStatus = this.currTreeId < 0 ? null : this.currTreeId === 1 ? 'ALARM' : 'RECOVER'
+      this.config.alarmStatus = this.currTreeId < 0 ? null : this.currTreeId%2 === 1 ? 'ALARM' : 'RECOVER'
       this.isBeeper = false
       this.showTable = false
       this.$nextTick(() => {

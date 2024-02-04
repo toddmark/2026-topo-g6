@@ -256,9 +256,10 @@ body.dark {
   --roleinfo-left-tab-active-color: #39ADFF;
 
   // IP管理 定位信息
-  --ip-address-status-bg-color: #22242F;
+  --ip-address-status-bg-color: #20242F;
   --ip-address-status-item-bg-color: #636775;
   --ip-address-status-progress-outer-bg: #5B606D;
+  --ip-unused-url: url(/static/images/ip/ip-unused-dark.svg);
 
   /*
     页面变量名

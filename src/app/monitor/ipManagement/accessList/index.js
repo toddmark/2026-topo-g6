@@ -89,7 +89,7 @@ export default {
             widthFixed: true,
           },
           {
-            name: "linkResource",
+            name: "linkIp",
             label: "接入设备",
             width: 260,
             sortable: false,
@@ -114,7 +114,7 @@ export default {
             widthFixed: true,
           },
           {
-            name: "time",
+            name: "createdTime",
             label: "授权时间",
             type: "Date",
             width: 180,
@@ -207,6 +207,7 @@ export default {
             message: "移出名单成功",
             type: "success",
           });
+          this.refreshTable();
         } else {
           this.$errorTip("移出名单失败:" + res.message);
         }

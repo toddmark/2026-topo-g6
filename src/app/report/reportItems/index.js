@@ -49,18 +49,18 @@ export default {
           }
         },
         columns:[
-          { name: "reportName", label: "报表名称", width:120, type:"template"}, 
+          { name: "reportName", label: "报表名称", width:120, type:"template"},
           { name: "category", label: "报表类型", type:"enum", enum: "report_category", width:100, hidden: () => {
             return this.currLevel == 2 || this.currLevel == 3
           }},
           { name: "reportRuleName", label: "报表规则", width:120, search: false, hidden: () => {
             return this.currLevel == 3
           }},
-          { name: "createdTime", label: "开始时间", type: Date, width:100}, 
-          { name: "endTime", label: "结束时间", type: Date, width:100}, 
-          { name: "duration", label: "总耗时(秒)", width:100}, 
-          { name: "status", label: "执行状态", type:"template", enum: "report_exec_status", width:100}, 
-          { name: "mode", label: "执行方式", type:"enum", enum: "report_exec_mode", width:100}, 
+          { name: "createdTime", label: "开始时间", type: Date, width:100},
+          { name: "endTime", label: "结束时间", type: Date, width:100},
+          { name: "duration", label: "总耗时(秒)", width:100},
+          { name: "status", label: "执行状态", type:"template", enum: "report_exec_status", width:100},
+          { name: "mode", label: "执行方式", type:"enum", enum: "report_exec_mode", width:100},
           { name: "operator", label: "执行人", width:100}],
         operation:{
           actions: [{name: "del", label: "删除", icon: "delete", permission: "report:record:del", act: this.delReportItems}]
@@ -148,7 +148,7 @@ export default {
     },
     nodeClick(data, node) {
       this.config.filters = []
-      if(node.level == 1) { 
+      if(node.level == 1) {
         this.config.category = null
       } else if(node.level == 2) {
         this.config.category = data.id
@@ -193,6 +193,7 @@ export default {
             //   type: 'success'
             // });
             this.$deleteInfo(res.data);
+            this.$refs.table.reloadData();
           } else {
             // this.$message({
             //   message: '删除失败:'+res.message,
@@ -200,12 +201,12 @@ export default {
             // });
             this.$errorTip("删除失败:" + res.message);
           }
-        }) 
+        })
       }).catch(() => {
         this.$message({
           type: 'info',
           message: '已取消操作'
-        })        
+        })
       })
     },
     reportItemsDetail(id) {
@@ -229,6 +230,7 @@ export default {
             //   type: 'success'
             // });
             this.$deleteInfo(res.data);
+            this.$refs.table.reloadData();
           } else {
             // this.$message({
             //   message: '删除失败:'+res.message,
@@ -241,7 +243,7 @@ export default {
         this.$message({
           type: 'info',
           message: '已取消操作'
-        })        
+        })
       })
     },
   },

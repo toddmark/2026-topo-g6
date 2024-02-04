@@ -1,12 +1,12 @@
 <template>
   <div>
     <hite-input
-      v-if="disabled == true && value == 'Resource'"
+      v-if="disabled === true && value === 'Resource'"
       :value="'资源'"
       :readonly="true"
     ></hite-input>
     <el-cascader-panel
-      v-if="panelMode"
+      v-if="panelMode && !(disabled === true && value === 'Resource')"
       ref="casc"
       v-model="casValue"
       :options="options"
@@ -29,7 +29,7 @@
       <slot></slot>
     </el-cascader-panel>
     <el-cascader
-      v-else
+      v-if="!panelMode && !(disabled === true && value === 'Resource')"
       ref="casc"
       v-model="casValue"
       :options="options"

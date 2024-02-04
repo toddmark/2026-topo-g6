@@ -562,9 +562,11 @@ export default {
             fill: "rgba(0,179,254,0.6)",
             lineWidth: 1,
             radius: 3,
-            stroke: "#00B5FF",
+            // stroke: "#00B5FF",
+            stroke: "#66bc57"
           },
         },
+
         nodeStateStyles: {
           selected: {
             fill: "rgba(0,179,254,0.6)",
@@ -573,10 +575,12 @@ export default {
             stroke: "#00B5FF",
           },
         },
+
         edgeStateStyles: {
           selected: {
             lineWidth: 4,
-            stroke: "#00B5FF",
+            // stroke: "#00B5FF",
+            stroke: "#66bc57"
           },
         },
 
