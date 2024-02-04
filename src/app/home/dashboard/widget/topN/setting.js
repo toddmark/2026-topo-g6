@@ -1,6 +1,4 @@
-import widgetService from '@/api/home/widget/widgetService.js';
 import resourceMeta from '@/app/components/meta/resource/index.vue'
-import metricsService from '@/api/monitor/metricsService.js';
 import resourcePicker from "@/app/components/resource/picker/index.vue";
 import indicatorSelect from "@/app/components/indicator/select/index.vue";
 
@@ -43,30 +41,30 @@ export default {
       },
       rules: {
         label: [
-          { required: true, message: '不能为空', trigger: 'blur' }
+          {required: true, message: '不能为空', trigger: 'blur'}
         ],
         resourceClass: [
-          { required: true, message: '不能为空', trigger: 'change' }
+          {required: true, message: '不能为空', trigger: 'change'}
         ],
         indicator: [
-          { required: true, message: '不能为空', trigger: 'change' }
+          {required: true, message: '不能为空', trigger: 'change'}
         ],
         indicatorItem: [
-          { required: true, message: '不能为空', trigger: 'change' }
+          {required: true, message: '不能为空', trigger: 'change'}
         ],
       },
       tableConfig: {
         selectMode: 'single',
-        columns:[
-          { name: "name", label: "指标标识", width:100},
-          { name: "label", label: "指标名称", width:120, type:"template" }, 
-          { name: "type", label: "指标分类", type:"enum", enum: "monitor_indicator_type", search: false, width:80}, 
-          { name: "resourceClass", label: "来源", type: 'meta', search: false, width:80}, 
-          { name: "description", label: "描述", width:150, sortable:false }, 
-          { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
-          { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true}
+        columns: [
+          {name: "name", label: "指标标识", width: 100},
+          {name: "label", label: "指标名称", width: 120, type: "template"},
+          {name: "type", label: "指标分类", type: "enum", enum: "monitor_indicator_type", search: false, width: 80},
+          {name: "resourceClass", label: "来源", type: 'meta', search: false, width: 80},
+          {name: "description", label: "描述", width: 150, sortable: false},
+          {name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true},
+          {name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true}
         ],
-        sort: { column: 'updatedTime',order: 'desc'},
+        sort: {column: 'updatedTime', order: 'desc'},
       },
       page: [],
       orderTypeOptions: [{label: '升序', value: 'asc'}, {label: '降序', value: 'desc'}],
@@ -74,12 +72,12 @@ export default {
         selectMode: 'multi',
         dragRow: true,
         rowKey: 'name',
-        columns:[
-          { name: "name", label: "指标项标识", width: 100, sortable: false },
-          { name: "label", label: "指标项名称", width: 100, sortable: false },
-          { name: "alias", label: "别名", width:150, type:"input", sortable:false},
+        columns: [
+          {name: "name", label: "指标项标识", width: 100, sortable: false},
+          {name: "label", label: "指标项名称", width: 100, sortable: false},
+          {name: "alias", label: "别名", width: 150, type: "input", sortable: false},
         ],
-        sort: { column: 'updatedTime',order: 'desc'},
+        sort: {column: 'updatedTime', order: 'desc'},
       },
       resourceIdArr: [],
     }
@@ -93,27 +91,27 @@ export default {
       this.form.metricsItemsPage.forEach(item => {
         metricsItemsColumnsOjb[item.name] = item.label
       })
-      if(this.form.orderItem == null && this.form.indicatorItem && this.form.indicatorItem.length > 0) {
+      if (this.form.orderItem == null && this.form.indicatorItem && this.form.indicatorItem.length > 0) {
         this.form.orderItem = this.form.indicatorItem[0]
-      } else if(this.form.orderItem != null && this.form.indicatorItem && this.form.indicatorItem.length > 0 && !this.form.indicatorItem.includes(this.form.orderItem)) {
+      } else if (this.form.orderItem != null && this.form.indicatorItem && this.form.indicatorItem.length > 0 && !this.form.indicatorItem.includes(this.form.orderItem)) {
         this.form.orderItem = this.form.indicatorItem[0]
-      } else if(this.form.indicatorItem == null || this.form.indicatorItem.length == 0) {
+      } else if (this.form.indicatorItem == null || this.form.indicatorItem.length == 0) {
         this.form.orderItem = null
       }
-      return this.form.indicatorItem && this.form.indicatorItem.length > 0? this.form.indicatorItem.map(v => {
+      return this.form.indicatorItem && this.form.indicatorItem.length > 0 ? this.form.indicatorItem.map(v => {
         const label = metricsItemsColumnsOjb[v]
         return {
           label: label,
           value: v
         }
-      }): []
+      }) : []
     },
     orderItemUnit() {
-      if(this.form.orderItem == null || this.form.orderItem == '') {
+      if (this.form.orderItem == null || this.form.orderItem == '') {
         return false
       } else {
         const metricsItem = this.form.metricsItemsPage.find(item => item.name == this.form.orderItem)
-        if(metricsItem != null) {
+        if (metricsItem != null) {
           return metricsItem.unit == '%'
         } else {
           return false
@@ -129,7 +127,7 @@ export default {
   },
   methods: {
     getData() {
-      if(this.localData.config.hasSetting) {
+      if (this.localData.config.hasSetting) {
         this.form.id = this.localData.config.id
         this.form.label = this.localData.label
         this.form.showLabel = this.localData.showLabel
@@ -144,10 +142,10 @@ export default {
         this.form.orderType = this.localData.config.orderType
         this.form.topN = this.localData.config.topN
         this.form.showType = this.localData.config.showType
-        this.resourceIdArr = this.form.resourceIds != null && this.form.resourceIds != ''? this.form.resourceIds.split(','): []
+        this.resourceIdArr = this.form.resourceIds != null && this.form.resourceIds != '' ? this.form.resourceIds.split(',') : []
         this.$nextTick(() => {
           this.form.metricsItemsPage.forEach(item => {
-            if(this.form.indicatorItem.includes(item.name)) {
+            if (this.form.indicatorItem.includes(item.name)) {
               this.$refs.indicatorItemTable.toggleRowSelection(item, true)
             } else {
               this.$refs.indicatorItemTable.toggleRowSelection(item, false)
@@ -169,8 +167,8 @@ export default {
       this.form.orderItem = null
     },
     resourceChange(id, val) {
-      this.form.resourceIds = val != null && val.length > 0? val.map(v => v.id).join(','): null
-      if(id == null) {
+      this.form.resourceIds = val != null && val.length > 0 ? val.map(v => v.id).join(',') : null
+      if (id == null) {
         this.form.indicator = ''
         this.form.indicatorId = null
         this.form.metricsItemsPage = []
@@ -184,19 +182,19 @@ export default {
         // this.form.orderItem = null
       }
     },
-    loadIndicator(indicator, first){
-      if(indicator != null) {
-        if(this.form.indicatorId == indicator.id && first) { // 初始加载，指标没变
+    loadIndicator(indicator, first) {
+      if (indicator != null) {
+        if (this.form.indicatorId == indicator.id && first) { // 初始加载，指标没变
           this.$nextTick(() => {
             this.form.metricsItemsPage.forEach(item => {
-              if(this.form.indicatorItem.includes(item.name)) {
+              if (this.form.indicatorItem.includes(item.name)) {
                 this.$refs.indicatorItemTable.toggleRowSelection(item, true)
               } else {
                 this.$refs.indicatorItemTable.toggleRowSelection(item, false)
               }
             })
           })
-        } else if(this.form.indicatorId != indicator.id) {
+        } else if (this.form.indicatorId != indicator.id) {
           this.form.indicatorId = indicator.id
           this.form.metricsItemsPage = indicator.items.filter(item => item.isPerformance == true)
           this.form.indicatorItem = this.form.metricsItemsPage.map(item => item.name)
@@ -208,11 +206,11 @@ export default {
           })
         }
       } else {
-          this.form.indicator = ''
-          this.form.indicatorId = null
-          this.form.metricsItemsPage = []
-          this.form.indicatorItem = []
-          this.form.orderItem = null
+        this.form.indicator = ''
+        this.form.indicatorId = null
+        this.form.metricsItemsPage = []
+        this.form.indicatorItem = []
+        this.form.orderItem = null
       }
     },
     indicatorItemSelectChange(selection) {
@@ -231,5 +229,8 @@ export default {
         }
       })
     },
+    filterItems(item) {
+      return item.isPerformance;
+    }
   },
 };
