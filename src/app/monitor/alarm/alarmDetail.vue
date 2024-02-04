@@ -231,7 +231,7 @@
                   <!-- 风暴告警值 table -->
                   <hite-static-table
                     key="storm"
-                    v-if="form.alarmType == 'storm'"
+                    v-else-if="form.alarmType == 'storm'"
                     :value="stormAlarmTable"
                     :config="stormAlarmTableConfig"
                   >
@@ -510,7 +510,6 @@
                       </hite-form-item>
                     </el-col>
                   </div>
-                </el-row>
                 </hite-row>
                 <hite-row v-if="form.alarmType == 'ip'">
                   <hite-col :span="12">
