@@ -58,7 +58,7 @@
                 </div>
               </div> -->
             </div>
-            <div class="ip-address-status-list-container">
+            <div class="ip-address-status-list-container" v-if="ipList.length > 0">
               <div class="ip-address-status-list-sidebar">
                 <div class="ip-address-status-list-sidebar-label" v-for="sidebarItem in subNetGroup"
                   :key="sidebarItem.id">
