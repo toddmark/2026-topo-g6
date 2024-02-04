@@ -103,13 +103,13 @@ export default {
       if($$column == null){
         $$column = {type: "STRING"};
       }
-      data.$$column = $$column;
+      this.$set(data, "$$column", $$column);
     },
     indicatorChange(data, params){
-      if(params != null && params.item != null){
+            if(params != null && params.item != null){
         let col = JSON.parse(JSON.stringify(params.item));
         this.__translateColumn(col);
-        data.$$column = col.$$column;
+        this.$set(data, "$$column", col.$$column);
       }
     },
     addFilter(data, level) {
