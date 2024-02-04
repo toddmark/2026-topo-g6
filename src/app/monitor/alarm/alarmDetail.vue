@@ -510,7 +510,6 @@
                       </hite-form-item>
                     </el-col>
                   </div>
-                </el-row>
                 </hite-row>
                 <hite-row v-if="form.alarmType == 'ip'">
                   <hite-col :span="12">
