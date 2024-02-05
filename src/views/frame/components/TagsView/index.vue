@@ -271,6 +271,16 @@ export default {
       this.observer?.disconnect();
       this.observer = null;
     },
+    scrollToLastTag() {
+      const containerWidth = document.querySelector(
+        ".tags-view-container"
+      ).offsetWidth;
+      const dragWrapper = document.querySelector(".drag-wrapper");
+      const dragWrapperWidth = dragWrapper.offsetWidth;
+      const transform = dragWrapperWidth - containerWidth;
+
+      dragWrapper.style.transform = "translateX(-" + transform + "px)";
+    },
     tabsRoll(e) {
       if (!this.showSwitch) {
         return;
@@ -504,6 +514,11 @@ export default {
               this.$emit("changeTopNav");
             }, 0);
           }
+
+          // move to last tag in next event loop
+          setTimeout(() => {
+            this.scrollToLastTag();
+          }, 0);
         } else {
           const pathName = "overview";
           this.$toPage({ name: pathName });
