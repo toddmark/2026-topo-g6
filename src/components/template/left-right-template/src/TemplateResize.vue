@@ -1,6 +1,9 @@
 <template>
   <div class="template_resize_container" :style="{ height: height }">
-    <div class="left-side" :style="isUnfold? 'width: '+ lwidth +'px;': 'width: 0px;'">
+    <div
+      class="left-side"
+      :style="isUnfold ? 'width: ' + lwidth + 'px;' : 'width: 0px;'"
+    >
       <slot name="leftside"></slot>
       <div
         v-if="$attrs.showSwitch"
@@ -44,12 +47,27 @@ export default {
       $pageDirty: false,
       lwidth: this.leftWidth,
       isUnfold: true, // 是否展开状态
-      switchIcon: 'to-left-dark'
+      switchIcon:
+        window.localStorage.getItem("theme") === "light"
+          ? "to-left-light"
+          : "to-left-dark",
     };
   },
   created() {},
   mounted() {
     this.updateWidth();
+    window.addEventListener("setItemEvent", (e) => {
+      if (e.key === "theme") {
+        console.log("e", e.newValue);
+        let temp = this.switchIcon;
+        if (e.newValue === "dark") {
+          temp = temp.replace("light", e.newValue);
+        } else {
+          temp = temp.replace("dark", e.newValue);
+        }
+        this.switchIcon = temp;
+      }
+    });
   },
   methods: {
     updateWidth() {
@@ -74,8 +92,14 @@ export default {
     },
 
     closeLeft() {
-      this.isUnfold = !this.isUnfold
-      this.switchIcon = this.isUnfold? (this.$$theme == 'dark'? 'to-left-dark': 'to-left-light'): (this.$$theme == 'dark'? 'to-right-dark': 'to-right-light')
+      this.isUnfold = !this.isUnfold;
+      this.switchIcon = this.isUnfold
+        ? this.$$theme == "dark"
+          ? "to-left-dark"
+          : "to-left-light"
+        : this.$$theme == "dark"
+        ? "to-right-dark"
+        : "to-right-light";
     },
 
     switchEnter() {
