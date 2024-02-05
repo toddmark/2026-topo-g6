@@ -364,6 +364,7 @@
                                 title="删除"
                                 icon-class="delete"
                                 style="width: 16px; height: 16px"
+                                @click="deleteLinkTableItem(scope.row)"
                               />
                             </template>
                           </el-table-column>
@@ -1148,6 +1149,12 @@ export default {
             this.$message.warning("存在不能删除的类型！");
             return;
           }
+          const deleteIds = selection
+            .filter((item) => item.flag === "1")
+            .map((item) => item.id);
+          this.linksTable = this.linksTable.filter((item) =>
+            !deleteIds.includes(item.id)
+          );
           break;
         case "start":
           selection.forEach((item) => {
@@ -1164,6 +1171,10 @@ export default {
 
     linksTableSelect(val) {
       this.linkTableSelection = val;
+    },
+    deleteLinkTableItem(item) {
+      const { id } = item;
+      this.linksTable = this.linksTable.filter((item) => item.id !== id);
     },
   },
 };

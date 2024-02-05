@@ -303,9 +303,9 @@ const TopoNode = (options) => {
           attrs: {
             x,
             y,
-            r: 0,
+            r: 20,
             fill: circleBg[maxLevel || 1],
-            opacity: 1,
+            opacity: 0.5,
           },
           // must be assigned in G6 3.3 and later versions. it can be any string you want
           // but should be unique in a custom item type
@@ -325,6 +325,7 @@ const TopoNode = (options) => {
           (ratio) => {
             // 每一帧的操作，入参 ratio：这一帧的比例值（Number）。返回值：这一帧需要变化的参数集（Object）。
             // 先变大、再变小
+
             const diff = ratio <= 0.5 ? ratio : (1 - ratio);
             let radius = r * 4;
             // 返回这一帧需要变化的参数集，这里只包含了半径
@@ -337,7 +338,7 @@ const TopoNode = (options) => {
           },
           {
             repeat: true, // 循环
-            duration: 2000,
+            duration: 3000,
             easing: 'easeCubic',
             delay: delayBase, // 无延迟
           },

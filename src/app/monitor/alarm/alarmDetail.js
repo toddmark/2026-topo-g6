@@ -228,35 +228,35 @@ export default {
                 portName: item.portName,
               }
               if (item[key]) {
-                if (item.cpu) {
+                if (item.cpu && item.cpuException) {
                   result.push({
                     ...originData,
                     indicator: "CPU平均使用率",
                     value: `${item.cpu ? item.cpu + '%' : ''}`
                   })
                 }
-                if (item.inPkt) {
+                if (item.inPkt && item.inPktException) {
                   result.push({
                     ...originData,
                     indicator: "最大进广播包",
                     value: `${item.inPkt ? item.inPkt : ''}pps`
                   })
                 }
-                if (item.outPkt) {
+                if (item.outPkt && item.outPktException) {
                   result.push({
                     ...originData,
                     indicator: "最大出广播包",
                     value: `${item.outPkt ? item.outPkt + 'pps' : ''}`
                   })
                 }
-                if (item.outDiscard) {
+                if (item.outDiscard && item.outDiscardException) {
                   result.push({
                     ...originData,
                     indicator: "端口发送丢包数",
                     value: `${item.inDiscard ? item.inDiscard + 'pps' : ''}`
                   })
                 }
-                if (item.inDiscard) {
+                if (item.inDiscard && item.inDiscardException) {
                   result.push({
                     ...originData,
                     indicator: "端口接受丢包数",
