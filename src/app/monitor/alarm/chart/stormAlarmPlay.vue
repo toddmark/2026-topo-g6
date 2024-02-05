@@ -170,64 +170,69 @@ export default {
 
       registryTopoNode({ ref: this });
       const allResourceId = [];
-      const data = {
-        nodes: serverData.deviceList.map((item) => {
-          allResourceId.push(item.id);
-          return {
-            id: item.id.toString(),
-            label: item.ip,
-            img: this.__getMetaIcon(item.metaClass),
-            showLabel: true,
-            width: 50,
-            config: {
-              isVirtualNode: true,
-            },
-            alarmCount: 0,
-          };
-        }),
-
-        edges: serverData.linkInstanceList
-          .filter(
-            (item) =>
-              allResourceId.includes(item.fromId) &&
-              allResourceId.includes(item.toId)
-          )
-          .map((item) => {
-            return {
-              id: item.id.toString(),
-              source: item.fromId.toString(),
-              target: item.toId.toString(),
-            };
-          }),
-      };
-
-      this.graph = new G6.Graph({
-        container: "storm-play-topo",
-        width: 1000,
-        height: 500,
-        linkCenter: true,
-        layout: {
-          type: "grid",
-        },
-        defaultNode: {
-          type: "topo-node",
-        },
-        defaultEdge: {
-          type: "line",
-          style: {
-            stroke: "#66bc57",
-          },
-        },
-        modes: {
-          default: [""],
-        },
-      });
-
-      this.graph.data(data);
-      this.graph.render();
 
       setTimeout(() => {
-        this.graph.fitView(20);
+        const data = {
+          nodes: serverData.deviceList.map((item) => {
+            allResourceId.push(item.id);
+            return {
+              id: item.id.toString(),
+              label: item.ip,
+              img: this.__getMetaIcon(item.metaClass),
+              showLabel: true,
+              width: 50,
+              config: {
+                isVirtualNode: true,
+              },
+              alarmCount: 0,
+              style: {
+                text: {
+                  color: this.$$theme === "dark" ? "#fff" : "#000",
+                },
+              },
+            };
+          }),
+
+          edges: serverData.linkInstanceList
+            .filter(
+              (item) =>
+                allResourceId.includes(item.fromId) &&
+                allResourceId.includes(item.toId)
+            )
+            .map((item) => {
+              return {
+                id: item.id.toString(),
+                source: item.fromId.toString(),
+                target: item.toId.toString(),
+              };
+            }),
+        };
+
+        this.graph = new G6.Graph({
+          container: "storm-play-topo",
+          width: 1000,
+          height: 500,
+          linkCenter: true,
+          layout: {
+            type: "grid",
+          },
+          defaultNode: {
+            type: "topo-node",
+          },
+          defaultEdge: {
+            type: "line",
+            style: {
+              stroke: "#66bc57",
+            },
+          },
+          modes: {
+            default: [""],
+          },
+        });
+
+        this.graph.data(data);
+        this.graph.render();
+        // this.graph.fitView(20);
       }, 100);
 
       // init chart

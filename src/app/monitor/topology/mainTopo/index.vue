@@ -562,7 +562,7 @@ export default {
             lineWidth: 1,
             radius: 3,
             // stroke: "#00B5FF",
-            stroke: "#66bc57"
+            stroke: "#66bc57",
           },
         },
 
@@ -579,7 +579,7 @@ export default {
           selected: {
             lineWidth: 4,
             // stroke: "#00B5FF",
-            stroke: "#66bc57"
+            stroke: "#66bc57",
           },
         },
 
@@ -764,6 +764,10 @@ export default {
       //   edges.length,
       //   combos.length
       // );
+      if (this.config.name === "whole_network_topology") {
+        this.$message.error("全网拓扑资源不可删除!");
+        return;
+      }
       if (nodes.length + edges.length + combos.length === 0) {
         this.$message.error("请先选择元素");
         return;
