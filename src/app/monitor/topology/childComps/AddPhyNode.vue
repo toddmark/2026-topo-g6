@@ -265,6 +265,8 @@ export default {
             if (resourceInfo.stpStatus) {
               newModel.stpStatus = resourceInfo.stpStatus;
             }
+            // 默认链路隐藏
+            newModel.label = "";
 
             this.graph.addItem("edge", newModel);
             this.graph.emit("aftercreateedge");
