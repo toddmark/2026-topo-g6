@@ -3,7 +3,7 @@
     <div
       :ref="item.id"
       v-for="item in alarmInfos"
-      :class="`container ${AlarmLevel[item.alarmLevel].name}`"
+      :class="`container ${AlarmLevel[item.alarmLevel || 5].name}`"
     >
       <div class="header-icon">
         <img src="/static/images/netStorm/icon.svg" alt="" />
@@ -13,7 +13,7 @@
       <div class="storm-icon">
         <img
           :src="`/static/images/netStorm/${
-            AlarmLevel[item.alarmLevel].name
+            AlarmLevel[item.alarmLevel || 5].name
           }.svg`"
           alt=""
         />

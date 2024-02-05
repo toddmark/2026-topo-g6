@@ -1108,14 +1108,13 @@ export default {
       this.customPointDialog = false;
       const needConcat = [];
       const selection = this.$refs.portsTable.getSelection();
-      const currentLinksId = this.linksTable.map((item) => item.id);
+      const currentLinksId = this.linksTable.map((item) => item.tableId);
 
       selection.forEach((item) => {
-        console.log("🚀 ~ selection.forEach ~ item:", item);
         const selectedId = `${this.resourceObj.id}-${item.index}`;
         if (!currentLinksId.includes(selectedId)) {
           needConcat.push({
-            id: selectedId,
+            tableId: selectedId,
             portVlan: item.vlan,
             portLabel: item.name,
             portIndex: item.index,
@@ -1151,9 +1150,9 @@ export default {
           }
           const deleteIds = selection
             .filter((item) => item.flag === "1")
-            .map((item) => item.id);
-          this.linksTable = this.linksTable.filter((item) =>
-            !deleteIds.includes(item.id)
+            .map((item) => item.tableId);
+          this.linksTable = this.linksTable.filter(
+            (item) => !deleteIds.includes(item.tableId)
           );
           break;
         case "start":
@@ -1172,9 +1171,14 @@ export default {
     linksTableSelect(val) {
       this.linkTableSelection = val;
     },
+
     deleteLinkTableItem(item) {
-      const { id } = item;
-      this.linksTable = this.linksTable.filter((item) => item.id !== id);
+      const { tableId, flag } = item;
+      if (flag === "0") {
+        this.$message.warning("预置节点不可删除");
+        return;
+      }
+      this.linksTable = this.linksTable.filter((item) => item.tableId !== tableId);
     },
   },
 };
