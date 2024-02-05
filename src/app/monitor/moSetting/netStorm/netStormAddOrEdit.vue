@@ -897,12 +897,7 @@ export default {
     testEvent() {
       this.testLoading = true;
       this.testResult = true;
-      this.form.stormNodeConfigList = this.form.stormNodeConfigList.map(
-        (item) => ({
-          ...item,
-          resourceId: item.resourceId || item.linkId,
-        })
-      );
+      this.form.stormNodeConfigList = this.linksTable;
 
       this.testBeeperResult = Date.now();
       this.form.topic = `storm_test_result`;
