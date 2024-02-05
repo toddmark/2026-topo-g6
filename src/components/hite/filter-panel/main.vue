@@ -41,7 +41,7 @@
             <!-- 比较符 -->
             <div style="width:140px;" :class="{ 'left-border': showHeader }">
               <template v-if="!readonly">
-                <hite-select v-if="data.$$column && data.$$column.type === 'NUMBER'" :enum="'number_comparison'" first>
+                <hite-select v-if="data.$$column && data.$$column.type === 'NUMBER'" v-model="data.comparison" :enum="'number_comparison'" first>
                 </hite-select>
                 <hite-select v-else-if="data.$$column && data.$$column.type === 'DATE'" v-model="data.comparison" :enum="'time_comparison'" first>
                 </hite-select>
