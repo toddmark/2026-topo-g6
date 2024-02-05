@@ -188,10 +188,7 @@ export default {
               if (ifStartOrEnd) {
                 item.disabled = true;
               } else {
-                item.disabled = ![
-                  this.ONLINE_STATUS,
-                  this.OFFLINE_STATUS,
-                ].includes(item.ipStatus);
+                item.disabled = item.resourceId == null;
 
                 if (item.ipStatus === this.ONLINE_STATUS) {
                   counts.online++;
