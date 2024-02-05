@@ -60,7 +60,8 @@ export default {
       sort: {},
       enumMap: {},
       optionMap: {},
-      resourceNameLabelMap: {}
+      resourceNameLabelMap: {},
+      ifShowPagination: false,
     }
   },
   created() {
@@ -376,6 +377,19 @@ export default {
 
         if (!ifIncludesConfigPageSize) {
           this.config.pageSize = this.$$pageSizes[0];
+        }
+      },
+      immediate: true,
+      deep: true,
+    },
+    page: {
+      handler() {
+        try {
+          const { total, pageSize } = this.config;
+          const totalPages = total / pageSize;
+          this.ifShowPagination = totalPages > 1;
+        } catch(err) {
+          this.ifShowPagination = false;
         }
       },
       immediate: true,
