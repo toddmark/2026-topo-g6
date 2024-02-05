@@ -338,7 +338,6 @@
     display: flex;
     margin-top: 13px;
     margin-bottom: 13px;
-    margin-left: 8px;
     width: fit-content;
 
     .ip-address-status-list-sidebar {
@@ -361,7 +360,7 @@
       background: var(--ip-address-status-bg-color);
       padding: 8px;
       margin-left: 8px;
-      margin-right: 11px;
+      margin-right: 8px;
       display: grid;
       grid-gap: 8px 4px;
       grid-template-columns: repeat(20, 1fr);
