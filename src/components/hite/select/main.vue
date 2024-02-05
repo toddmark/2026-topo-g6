@@ -3,7 +3,7 @@
     v-model="selValue"
     :placeholder="placeholder"
     :size="size"
-    @change="changeHandle"
+    @change="onChange"
     :multiple="multiple"
     :collapse-tags="collapseTags"
     :disabled="disabled"
@@ -128,7 +128,7 @@ export default {
     this.listDict();
   },
   methods: {
-    changeHandle(val) {
+    onChange(val) {
       this.$emit("input", val); //值回显父组件
       this.$emit("change", val); // change事件
       this.dispatch('ElFormItem', 'el.form.change', [val]);
@@ -151,7 +151,7 @@ export default {
         }
         if (
           this.first == true &&
-          (this.selValue == null || this.selValue == "")
+          (this.selValue == null || this.selValue === "")
         ) {
           this.selValue = this.finalOptions[0].value;
           this.$emit("input", this.selValue); //值回显父组件
@@ -184,7 +184,7 @@ export default {
         }
         if (
           this.first == true &&
-          (this.selValue == null || this.selValue == "")
+          (this.selValue == null || this.selValue === "")
         ) {
           let enumValue = this.changeType(
             dictionaryCache[this.enum],
