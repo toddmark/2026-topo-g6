@@ -44,8 +44,8 @@
         </hite-form>
       </div>
       <span slot="footer" class="dialog-footer">
-        <el-button type="default" @click="closeTool">取消</el-button>
-        <el-button type="primary" :loading="started" @click="executeTool">执行</el-button>
+        <hite-button type="default" @click="closeTool">取消</hite-button>
+        <hite-button type="primary" :loading="started" @click="executeTool">执行</hite-button>
       </span>
     </hite-dialog>
     <hite-dialog class="xterm-dialog" :title="`${config.params.ipAddress} SSH命令下发`" :visible.sync="xtermVisiable"

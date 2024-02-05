@@ -1,29 +1,10 @@
 <template>
-  <el-select
-    v-model="selValue"
-    :placeholder="placeholder"
-    :size="size"
-    @change="onChange"
-    :multiple="multiple"
-    :collapse-tags="collapseTags"
-    :disabled="disabled"
-    :clearable="clearable"
-    :allow-create="allowCreate"
-    :default-first-option="defaultFirstOption"
-    ref="selectEnum"
-    :filterable="filterable"
-    :remote="remote"
-    class="hite-select"
-    :popper-class="
-      popperClass ? popperClass + ' hite-select-popper' : 'hite-select-popper'
-    "
-  >
-    <el-option
-      v-for="item in finalOptions"
-      :key="item.value"
-      :label="item.label"
-      :value="item.value"
-    ></el-option>
+  <el-select v-model="selValue" :placeholder="placeholder" :size="size" @change="onChange" :multiple="multiple"
+    :collapse-tags="collapseTags" :disabled="disabled" :clearable="clearable" :allow-create="allowCreate"
+    :default-first-option="defaultFirstOption" ref="selectEnum" :filterable="filterable" :remote="remote"
+    class="hite-select" :popper-class="popperClass ? popperClass + ' hite-select-popper' : 'hite-select-popper'
+      ">
+    <el-option v-for="item in finalOptions" :key="item.value" :label="item.label" :value="item.value"></el-option>
     <slot></slot>
   </el-select>
 </template>
@@ -31,6 +12,10 @@
 <script>
 export default {
   name: "hite-select",
+  model: {
+    prop: 'code',
+    event: 'finish'
+  },
   props: {
     multiple: {
       type: Boolean,
@@ -111,6 +96,10 @@ export default {
       this.selValue = val;
       this.listDict();
     },
+    selValue(val) {
+      this.$emit("input", val); //值回显父组件
+      this.$emit("change", val); // change事件
+    },
     options(val) {
       this.listDict();
     },
@@ -129,8 +118,7 @@ export default {
   },
   methods: {
     onChange(val) {
-      this.$emit("input", val); //值回显父组件
-      this.$emit("change", val); // change事件
+      console.log(val);
       this.dispatch('ElFormItem', 'el.form.change', [val]);
     },
     listDict() {
@@ -154,8 +142,6 @@ export default {
           (this.selValue == null || this.selValue === "")
         ) {
           this.selValue = this.finalOptions[0].value;
-          this.$emit("input", this.selValue); //值回显父组件
-          this.$emit("change", this.selValue); // change事件
         }
         //读不到option属性
       } else if (
@@ -191,8 +177,6 @@ export default {
             temp[0].value
           );
           this.selValue = enumValue;
-          this.$emit("input", enumValue); //值回显父组件
-          this.$emit("change", enumValue); // change事件
         }
       } else if (
         (this.enum == "failed" || this.enum == "") &&
