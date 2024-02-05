@@ -40,7 +40,7 @@
                 </div>
                 <div class="ip-address-count-item ip-address-count-item-unused">
                   <div class="example-icon"></div>
-                  <div class="ip-address-count-desc">未使用</div>
+                  <div class="ip-address-count-desc">未知</div>
                   <div class="ip-address-count-num">{{ counts.unused }}</div>
                 </div>
               </div>
