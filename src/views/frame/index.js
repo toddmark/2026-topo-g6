@@ -52,8 +52,17 @@ export default {
       systemLogo: state => state.app.systemLogo,
     }),
     categories() {
-      const routeInfo = JSON.parse(localStorage.getItem('menu'))
-      return routeInfo;
+      const data = JSON.parse(localStorage.getItem("menu"));
+      let user = this.$store.getters.userInfo;
+      let res = [];
+      for (let i = 0; i < data.length; i++) {
+        if (data[i].name == "dev" && user.name != "dev") {
+          continue;
+        } else {
+          res.push(data[i]);
+        }
+      }
+      return res;
     },
     secMenu() {
       return this.$store.state.menus.childrenMenus || {};

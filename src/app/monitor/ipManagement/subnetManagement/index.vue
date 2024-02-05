@@ -59,12 +59,6 @@
               </div> -->
             </div>
             <div class="ip-address-status-list-container" v-if="ipList.length > 0">
-              <div class="ip-address-status-list-sidebar">
-                <div class="ip-address-status-list-sidebar-label" v-for="sidebarItem in subNetGroup"
-                  :key="sidebarItem.id">
-                  {{ sidebarItem.label }}
-                </div>
-              </div>
               <div class="ip-address-status-list">
                 <div class="ip-address-status-item-container" v-for="(item, index) in ipList" :key="index">
                   <hite-tooltip popper-class="common-tooltip ip-address-tooltip" :key="item.ip" :disabled="item.disabled"
@@ -123,6 +117,12 @@
                       </div>
                     </template>
                   </hite-tooltip>
+                </div>
+              </div>
+              <div class="ip-address-status-list-sidebar">
+                <div class="ip-address-status-list-sidebar-label" v-for="sidebarItem in subNetGroup"
+                  :key="sidebarItem.id">
+                  {{ sidebarItem.label }}
                 </div>
               </div>
             </div>
@@ -338,12 +338,14 @@
     display: flex;
     margin-top: 13px;
     margin-bottom: 13px;
-    margin-left: 8px;
     width: fit-content;
 
     .ip-address-status-list-sidebar {
       display: grid;
       grid-template-rows: repeat(13, 1fr);
+      grid-gap: 8px 4px;
+      padding: 8px 0;
+      font-size: 14px;
 
       .ip-address-status-list-sidebar-label {
         display: flex;
@@ -356,23 +358,25 @@
 
     .ip-address-status-list {
       background: var(--ip-address-status-bg-color);
-      padding: 0 3px;
+      padding: 8px;
       margin-left: 8px;
-      margin-right: 11px;
+      margin-right: 8px;
       display: grid;
+      grid-gap: 8px 4px;
       grid-template-columns: repeat(20, 1fr);
       grid-template-rows: repeat(13, 1fr);
       transform: translateZ(0);
+      font-size: var(--basic-font-size);
 
       .ip-address-status-item-container {
-        width: 60px;
-        height: 54px;
+        width: 50px;
+        height: 34px;
         display: flex;
         align-items: center;
         justify-content: center;
 
         .ip-address-status-item {
-          width: 50px;
+          width: 100%;
           height: 34px;
           background: var(--ip-unused-url) no-repeat;
           background-size: cover;
