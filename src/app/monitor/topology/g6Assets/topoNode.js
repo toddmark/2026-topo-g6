@@ -330,7 +330,10 @@ const TopoNode = (options) => {
             let radius = r * 4;
             // 返回这一帧需要变化的参数集，这里只包含了半径
 
-            const finalR = Math.round(radius * diff * 2 * zoom)
+            let finalR = Math.round(radius * diff * 2 * zoom);
+            if (finalR < 20) {
+              finalR = 20;
+            }
             return {
               r: finalR > 50 ? 50 : finalR,
               opacity: 0.5,
@@ -338,7 +341,7 @@ const TopoNode = (options) => {
           },
           {
             repeat: true, // 循环
-            duration: 3000,
+            duration: 4000,
             easing: 'easeCubic',
             delay: delayBase, // 无延迟
           },
