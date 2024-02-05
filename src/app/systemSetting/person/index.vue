@@ -16,11 +16,12 @@
               <hite-button permission="sso:user:del" @click="batchDelPerson">删除</hite-button>
             </template>
             <template v-slot:row="data">
-              <hite-org-nav
-                v-if="data.column.name =='departmentId'"
-                :orgId="data.row.departmentId"  
-                >
-              </hite-org-nav>
+              <template v-if="data.column.name =='departmentId'">
+                <hite-tooltip effect="dark" placement="top">
+                  <hite-org-nav slot="content" :orgId="data.row.departmentId"></hite-org-nav>
+                  <hite-org-nav :orgId="data.row.departmentId"></hite-org-nav>
+                </hite-tooltip>
+              </template>
             </template>
           </hite-main-table>
         </div>
