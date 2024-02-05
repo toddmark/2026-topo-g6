@@ -13,8 +13,8 @@
 export default {
   name: "hite-select",
   model: {
-    prop: 'code',
-    event: 'finish'
+    prop: 'value',
+    event: 'change'
   },
   props: {
     multiple: {
