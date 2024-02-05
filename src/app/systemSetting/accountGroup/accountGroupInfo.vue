@@ -87,7 +87,7 @@
                     </template>
                   </hite-static-table>
                 </hite-form-item>
-                <div class="pagination" v-show="tableAccountSelected.length / pageSizeAccount > 1">
+                <div class="pagination">
                   <el-pagination
                     @size-change="handleSizeChangeAccountSelected"
                     @current-change="handleCurrentChangeAccountSelected"
@@ -113,7 +113,7 @@
                   >
                   </hite-static-table>
                 </hite-form-item>
-                <div class="pagination" v-show="tableRoleSelected.length / pageSizeRole > 1">
+                <div class="pagination">
                   <el-pagination
                     @size-change="handleSizeChangeRoleSelected"
                     @current-change="handleCurrentChangeRoleSelected"

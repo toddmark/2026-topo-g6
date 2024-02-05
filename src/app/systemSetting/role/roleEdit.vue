@@ -109,7 +109,6 @@
                 </hite-form-item>
                 <div class="pagination">
                   <el-pagination
-                    v-show="tableAccountSelected.length / pageSizeSelected > 1"
                     @size-change="handleSizeChangeSelected"
                     @current-change="handleCurrentChangeSelected"
                     :current-page="currentPageSelected"
