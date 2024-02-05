@@ -386,7 +386,6 @@
                   </hite-col>
                 </hite-row>
                 <hite-row v-if="form.alarmType == 'storm'">
-
                   <div class="net-storm-card clearfix">
                     <span class="title">设备指标</span>
                     <el-col :span="12">

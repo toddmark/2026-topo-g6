@@ -182,6 +182,7 @@ export default {
         columns: [
           { name: "resourceLabel", label: "资源名称", width: 120, sortable: false },
           { name: "ip", label: "管理IP", width: 120, sortable: false },
+          { name: "portName", label: "端口名称", width: 120, sortable: false },
           { name: "indicator", label: "指标名称", width: 120, sortable: false },
           { name: "value", label: "监测值", type: "template", width: 180, sortable: false }
         ],
@@ -216,6 +217,7 @@ export default {
     stormAlarmTable() {
       const result = [];
       this.form.alarmValue.map(item => {
+
         if (item.resourceId) {
           // console.log("🚀 ~ stormAlarmTable ~ Object.keys(item):", Object.keys(item), item.ip)
           for (let key of Object.keys(item)) {
@@ -223,6 +225,7 @@ export default {
               const originData = {
                 resourceLabel: item.resourceLabel,
                 ip: item.ip,
+                portName: item.portName,
               }
               if (item[key]) {
                 if (item.cpu) {
