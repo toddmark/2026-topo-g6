@@ -133,8 +133,8 @@
           </template>
       </hite-static-table>
     </div>
-    <div class="pagination">
-      <el-pagination v-show="config.total > 0" :key="$$random" ref="pagination" :page-sizes="$$pageSizes" :layout="paginationBrief?'total, sizes, prev, pager, next':'total, sizes, prev, pager, next, jumper'"
+    <div class="pagination" v-show="config.total > 0">
+      <el-pagination :key="$$random" ref="pagination" :page-sizes="$$pageSizes" :layout="paginationBrief?'total, sizes, prev, pager, next':'total, sizes, prev, pager, next, jumper'"
             :current-page.sync="config.pageNum" :page-size="config.pageSize" :total="config.total"
             :small="paginationBrief"
           @size-change="onSizeChange" @current-change="onPageNumChange" style="position: absolute;" popper-class="select_bottom">
