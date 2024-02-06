@@ -97,7 +97,7 @@
                       <div style="display: flex">
                         <hite-checkbox style="margin-right: 5px" v-model="form.healthReportStyle[2].enable" :disabled="isReadonly('水印')"/>
                         <hite-input style="flex-grow: 1" v-if="form.healthReportStyle[2].enable" v-model="form.healthReportStyle[2].value"
-                                    maxlength="50" :readonly="isReadonly('水印')"/>
+                                    maxlength="20" :readonly="isReadonly('水印')"/>
                         <hite-input style="flex-grow: 1" v-else :readonly="true" value="不显示"/>
                       </div>
                     </hite-form-item>
@@ -174,13 +174,13 @@
       }
 
       .el-checkbox .el-checkbox__input.is-disabled.is-checked .el-checkbox__inner {
-        //background-color: var(--headerCellClassName-is-checked-checkbox__inner-bg) !important;
-        //border-color: var(--headerCellClassName-is-checked-checkbox__inner-border) !important;
+        //background: var(--headerCellClassName-checkbox__inner-bg) !important;
+        //border: 1px solid var(--basic-border-color) !important;
       }
 
       .el-checkbox .el-checkbox__input.is-disabled .el-checkbox__inner {
-        background: var(--headerCellClassName-checkbox__inner-bg) !important;
-        border: 1px solid var(--basic-border-color) !important;
+        //background: var(--headerCellClassName-checkbox__inner-bg) !important;
+        //border: 1px solid var(--basic-border-color) !important;
         cursor: default !important;
       }
 

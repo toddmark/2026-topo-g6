@@ -17,6 +17,10 @@
     // background-color: red
   }
 
+  textarea::-webkit-resizer {
+     background-color: transparent
+  }
+
   ::-webkit-scrollbar-track {
     /*外层轨道。可以用display:none让其不显示，也可以添加背景图片，颜色改变显示效果。*/
     // -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);

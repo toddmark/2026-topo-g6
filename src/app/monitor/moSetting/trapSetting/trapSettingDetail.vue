@@ -29,7 +29,7 @@
                     <hite-form-item label="标记">
                       <hite-select v-model="form.flag" enum="system_flag" disabled></hite-select>
                     </hite-form-item>
-                  </hite-col>    
+                  </hite-col>
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
@@ -51,7 +51,7 @@
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="SNMP版本" prop="protocol">
+                    <hite-form-item label="SNMP版本" prop="version">
                       <hite-select
                         v-model="form.version"
                         :options="snmpOptions"

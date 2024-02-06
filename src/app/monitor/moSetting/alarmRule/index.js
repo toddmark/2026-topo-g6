@@ -7,15 +7,14 @@ export default {
   components: {
     ResourceTree
   },
-  computed: {
-  },
+  computed: {},
   created() {
   },
   activated() {
-    if(this.$route.query.resourceClass){
+    if (this.$route.query.resourceClass) {
       this.config.resourceClass = this.$route.query.resourceClass
     }
-    if(this.firstCreated) {
+    if (this.firstCreated) {
       this.firstCreated = false
     } else {
       if (this.config.resourceClass) {
@@ -23,7 +22,7 @@ export default {
       }
     }
   },
-  watch : {
+  watch: {
     "config.resourceClass": {
       handler: debounce(function (val) {
         this.$router.push(`${this.$route.path}?resourceClass=${this.config.resourceClass}`)
@@ -31,7 +30,7 @@ export default {
       immediate: true,
     },
   },
-  data(){
+  data() {
     return {
       tableData: [],
       config: {
@@ -45,37 +44,50 @@ export default {
           topics: "monitor_detector"
         },
         cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
-          if(column.property == 'level') {
+          if (column.property == 'level') {
             if (row.level == "1") {
-              return { color: "#44B2FF"}
+              return {color: "#44B2FF"}
             } else if (row.level == "2") {
-              return { color: "#F2EB40"}
+              return {color: "#F2EB40"}
             } else if (row.level == "3") {
-              return { color: "#F88240"}
+              return {color: "#F88240"}
             } else if (row.level == "4") {
-              return { color: "#AC2DE9"}
+              return {color: "#AC2DE9"}
             } else if (row.level == "5") {
-              return { color: "#F84040"}
+              return {color: "#F84040"}
             }
-          } else if(column.property == 'indicator') {
-            return { color: "#18AFFF"}
+          } else if (column.property == 'indicator') {
+            return {color: "#18AFFF"}
           }
         },
-        columns:[
-          { name: "label", label: "告警规则", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
-          { name: "level", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:100 , widthFixed: true},
-          { name: "indicator", label: "指标名称", width:120, type:"template", search: false },
-          { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80},
-          { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
-          { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true}],
-        operation:{
+        columns: [
+          {
+            name: "label",
+            label: "告警规则",
+            width: 120,
+            type: "router",
+            router: {name: "alarmRuleDetail", params: "id"}
+          },
+          {
+            name: "level",
+            label: "告警等级",
+            type: 'template',
+            enum: "monitor_detector_level",
+            width: 100,
+            widthFixed: true
+          },
+          {name: "indicator", label: "指标名称", width: 120, type: "template", search: false},
+          {name: "type", label: "告警类型", type: "enum", enum: "monitor_detector_type", width: 80},
+          {name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true},
+          {name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true}],
+        operation: {
           width: 100,
           actions: [
             {name: "edit", label: "编辑", icon: "edit", act: this.alarmRuleEdit},
             {name: "del", label: "删除", icon: "delete", act: this.delAlarmRule}
           ]
         },
-        sort: { column: 'updatedTime',order: 'desc'},
+        sort: {column: 'updatedTime', order: 'desc'},
       },
       page: [],
       firstCreated: true
@@ -84,15 +96,12 @@ export default {
   },
   methods: {
     getFirstLeaf(data) {
-      if(this.config.resourceClass) {
-        this.$nextTick(() => {
-          this.$refs.table.reloadData()
-        })
-      } else {
+      if (!this.config.resourceClass) {
         this.config.resourceClass = data.name
       }
       this.$nextTick(() => {
         this.$refs.resourceTree.setCurrentKey(this.config.resourceClass)
+        this.$refs.table.reloadData()
       })
     },
     getResourceMetrics(data) {
@@ -100,12 +109,15 @@ export default {
       this.$refs.table.reloadData();
     },
     getAlarmRuleList(config) {
-      if(!config) {
+      if (!config) {
         config = {filters: []}
       }
       config = {...this.config, ...config}
+      if(!config.resourceClass){
+        return;
+      }
       alarmRuleService.queryAlarmRuleList(config).then(res => {
-        if(res.status == 200) {
+        if (res.status == 200) {
           this.page = res.data.rows
           this.tableConfig.total = res.data.total
         } else {
@@ -135,7 +147,7 @@ export default {
     },
     batchDelAlarmRule() {
       let selection = this.$refs.table.getSelection();
-      if(selection.length == 0) {
+      if (selection.length == 0) {
         this.$message({
           message: '请至少选择一条记录，再批量删除',
           type: 'warning'
@@ -149,7 +161,7 @@ export default {
       }).then(() => {
         this.multipleSelection = selection.map(item => item.id);
         alarmRuleService.deleteAlarmRule(this.multipleSelection.join(',')).then(res => {
-          if(res.status === 200) {
+          if (res.status === 200) {
             // this.$message({
             //   message: '删除成功',
             //   type: 'success'
@@ -161,7 +173,7 @@ export default {
             //   message: '删除失败:'+res.message,
             //   type: 'error'
             // });
-            this.$errorTip('删除失败:'+res.message);
+            this.$errorTip('删除失败:' + res.message);
           }
         }).catch(() => {
           this.$message({
@@ -189,7 +201,7 @@ export default {
         type: 'warning'
       }).then(() => {
         alarmRuleService.deleteAlarmRule(id).then(res => {
-          if(res.status === 200) {
+          if (res.status === 200) {
             this.$deleteInfo(res.data);
             this.$refs.table.reloadData();
           } else {
@@ -197,7 +209,7 @@ export default {
             //   message: '删除失败:'+res.message,
             //   type: 'error'
             // });
-            this.$errorTip('删除失败:'+res.message);
+            this.$errorTip('删除失败:' + res.message);
           }
         }).catch(() => {
           this.$message({

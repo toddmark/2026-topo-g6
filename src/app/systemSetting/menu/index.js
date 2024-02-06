@@ -110,6 +110,7 @@ export default {
       },
       dashboardPage: [],
       hasNewOrg: false,
+      hasDeleteOrg: false,
     }
 
   },
@@ -167,6 +168,7 @@ export default {
           this.$refs.tree.setCurrentKey(this.form.name);
           this.unsave = false
           this.hasNewOrg = false
+          this.hasDeleteOrg = false
         })
       })
     },
@@ -368,6 +370,7 @@ export default {
 
       this.$refs.tree.remove(data)
       this.getMenuInfo(this.treeData[0])
+      this.hasDeleteOrg = true;
       this.$nextTick(() => {
         this.$refs.tree.setCurrentKey(this.treeData[0].name)
       })
@@ -388,7 +391,7 @@ export default {
       );
     },
     saveMenu() {
-      if(!this.unsave && !this.hasNewOrg) return;
+      if(!this.unsave && !this.hasNewOrg && !this.hasDeleteOrg) return;
       this.$refs.form.validate(async (valid) => {
         if (valid) {
           this.$confirm('保存后，会刷新浏览器，未保存的页面数据将丢失，确认保存吗?', '提示', {
