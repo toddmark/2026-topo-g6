@@ -154,20 +154,35 @@ aside {
   color: #D5D5D5 !important;
 }
 
+.alarm-level-urgency-color, .alarm-level-senior-color, .alarm-level-lurgency-color, .alarm-level-general-color, .alarm-level-hint-color{
+  color: rgb(255, 255, 255);
+  height: 24px;
+  width: 60px;
+  border-radius: 4px;
+  padding: 0 16px 0 16px;
+  line-height: 24px;
+  font-size: 14px;
+  font-weight: 400;
+  display: inline-block;
+}
+
 .alarm-level-urgency-color {
-  color: #F84040;
+  background-color: #F84040;
 }
+
 .alarm-level-senior-color {
-  color: #AC2DE9;
+  background-color: #AC2DE9;
 }
+
 .alarm-level-lurgency-color {
-  color: #F88240;
+  background-color: #F88240;
 }
+
 .alarm-level-general-color {
-  color: #F2EB40;
+  background-color: #F2EB40;
 }
 .alarm-level-hint-color {
-  color: #44B2FF;
+  background-color: #44B2FF;
 }
 
 .hite-iconfont {
