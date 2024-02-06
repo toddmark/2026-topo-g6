@@ -19,10 +19,10 @@ export default {
     init() {
       let canvas = document.createElement('canvas')
       canvas.id = 'canvas'
-      canvas.width = 550 //单个水印的宽高
+      canvas.width = 580 //单个水印的宽高
       canvas.height = 550
       let ctx = canvas.getContext('2d')
-      ctx.font = 'normal 36px Microsoft YaHei' //设置样式
+      ctx.font = 'normal 34px Microsoft YaHei' //设置样式
       ctx.fillStyle = 'rgb(0, 0, 0, 0.1)' //水印字体颜色
       ctx.rotate(-40.51 / 180 * Math.PI) //水印偏转角度
       ctx.fillText(this.inputText, -300, 450)

@@ -97,7 +97,7 @@
                       <div style="display: flex">
                         <hite-checkbox style="margin-right: 5px" v-model="form.healthReportStyle[2].enable" :disabled="isReadonly('水印')"/>
                         <hite-input style="flex-grow: 1" v-if="form.healthReportStyle[2].enable" v-model="form.healthReportStyle[2].value"
-                                    maxlength="50" :readonly="isReadonly('水印')"/>
+                                    maxlength="20" :readonly="isReadonly('水印')"/>
                         <hite-input style="flex-grow: 1" v-else :readonly="true" value="不显示"/>
                       </div>
                     </hite-form-item>
