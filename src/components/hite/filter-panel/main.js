@@ -19,7 +19,9 @@ export default {
     },
     columns: {
       type: Array,
-      required: true
+      default() {
+        return []
+      },
     },
     columnType: {
       type: String,

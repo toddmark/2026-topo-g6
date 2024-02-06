@@ -35,14 +35,18 @@ export default {
     };
     return {
       form: {
-        alarmConfig: {},
+        alarmConfig: {
+          filters:[]
+        },
         enable: true,
         ip: "",
         label: "",
         flag: "1",
         level: 1,
         oid: "",
-        restoreConfig: {},
+        restoreConfig: {
+          filters:[]
+        },
         trapType: "",
         restoreTrapType: "",
         restoreOid: "",
@@ -76,16 +80,17 @@ export default {
         value: 'V2C'
       }],
       oidOptions: [],
-      restoreOidOptions: [],
-      initialData: null
+      restoreOidOptions: []
     }
   },
   mounted() {
-    this.initialData = JSON.stringify(this.form)
+    this.$nextTick(() => {
+      this.$watchPropsChange(['form', 'ips', 'oids', 'alarmEvent', 'restoreOids', 'restoreEvent'] )
+    })
   },
   methods: {
     goback() {
-      if(JSON.stringify(this.form) !== this.initialData) {
+      if(this.unsave) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',

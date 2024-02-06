@@ -50,7 +50,7 @@
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="SNMP版本" prop="protocol">
+                    <hite-form-item label="SNMP版本" prop="version">
                       <hite-select
                         v-model="form.version"
                         :options="snmpOptions"
@@ -75,7 +75,7 @@
                       <hite-ip-range v-model="ips" :multiple="true"></hite-ip-range>
                     </hite-form-item>
                   </hite-col>
-                </hite-row>               
+                </hite-row>
               </main>
             </hite-collapse-item>
             <hite-collapse-item title="告警信息" name="2">
@@ -100,7 +100,7 @@
                   </hite-col>
                 </hite-row>
                 <hite-row>
-                  <hite-form-item label="参数设置">
+                  <hite-form-item label="参数设置" prop="alarmConfig">
                     <hite-filter-panel v-model="form.alarmConfig" v-if="showfilterPanel" :headerTitles="['参数', 'OID', '比较符', '阈值', '关联条件']" columnType="input"></hite-filter-panel>
                   </hite-form-item>
                 </hite-row>

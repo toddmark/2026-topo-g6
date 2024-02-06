@@ -23,7 +23,7 @@
       <el-table-column label="比较符" width="140">
         <template slot-scope="scope">
           <el-select
-            class="hite-select" popper-class="hite-select-popper" 
+            class="hite-select" popper-class="hite-select-popper"
             :disabled="readonly"
             v-model="scope.row.comparison"
             @change="changeData"
@@ -43,13 +43,14 @@
           />
         </template>
       </el-table-column>
-      <el-table-column label="关联条件" width="90">
+      <el-table-column label="关联条件" width="90" v-if="tableData.length>1">
         <template slot-scope="scope">
           <el-select
             class="hite-select" popper-class="hite-select-popper"
             :disabled="readonly"
             v-model="scope.row.condition"
             @change="changeData"
+            v-if="scope.$index<tableData.length-1"
           >
             <el-option label="或" value="OR" />
             <el-option label="且" value="AND" />
@@ -69,7 +70,7 @@
         </template>
       </el-table-column>
     </el-table>
-    
+
     <footer class="condition-table-footer">
       <p>表达式：{{ expressionShow }}</p>
     </footer>
