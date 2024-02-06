@@ -489,9 +489,8 @@ export default {
             : 0;
         if (length > 0) {
           let nextTag = null;
-          
-          const ifDeleteCurrentTag = tag.fullPath === this.$route.fullPath;
 
+          const ifDeleteCurrentTag = tag.path === this.$route.path;
           if (ifDeleteCurrentTag) {
             const nextSiblingTag = this.$store.state.tagsView.visitedViews[index];
 
