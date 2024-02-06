@@ -11,11 +11,11 @@ export default {
       multipleSelection: [],
       config: {
         selectMode: "multi",
-        columns: [{ name: "sessionId", label: "会话ID", sortable: 'auto' },
-        { name: "name", label: "账户", sortable: 'auto' },
-        { name: "ip", label: "登录IP", sortable: 'auto' },
-        { name: "loginTime", label: "登录时间", type: Date, sortable: 'auto'},
-        { name: "loginDuration", label: "登录时长", type: "template", sortable: 'auto' }],
+        columns: [{ name: "sessionId", label: "会话ID", width:300, sortable: 'auto' },
+        { name: "name", label: "账户", sortable: 'auto' , width:200},
+        { name: "ip", label: "登录IP", sortable: 'auto' , width:200},
+        { name: "loginTime", label: "登录时间", type: Date, sortable: 'auto', width:200},
+        { name: "loginDuration", label: "登录时长", type: "template", sortable: 'auto' , width:200}],
         operation: {
           actions: [],
           width: 100
