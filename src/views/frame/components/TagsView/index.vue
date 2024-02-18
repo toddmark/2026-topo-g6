@@ -6,9 +6,9 @@
   >
     <div
       class="switch-btn pre-btn"
-      :class="{ inactive: leftDisabled }"
+      :class="{ inactive: rightDisabled }"
       v-show="showSwitch"
-      @click="moveLeft"
+      @click="moveRight"
     >
       <i class="switch-icon el-icon-arrow-left"></i>
     </div>
@@ -67,9 +67,9 @@
     </vuedraggable>
     <div
       class="switch-btn next-btn"
-      :class="{ inactive: rightDisabled }"
+      :class="{ inactive: leftDisabled }"
       v-show="showSwitch"
-      @click="moveRight"
+      @click="moveLeft"
     >
       <i class="switch-icon el-icon-arrow-right"></i>
     </div>
