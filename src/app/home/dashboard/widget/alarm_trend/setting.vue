@@ -30,17 +30,13 @@
             <hite-collapse-item title="配置信息" name="2">
               <main class="content">
                 <hite-row>
-                  <hite-col :span="12">
+                  <hite-col :span="16">
                     <hite-form-item label="告警等级" prop="alarmLevel">
-                      <hite-checkbox-group v-model="form.alarmLevel" class="alarmLevel-checkbox">
-                        <hite-checkbox label="5"><span class="urgency">紧急</span></hite-checkbox>
-                        <hite-checkbox label="4"><span class="senior">高级</span></hite-checkbox>
-                        <hite-checkbox label="3"><span class="lurgency">普通</span></hite-checkbox>
-                        <hite-checkbox label="2"><span class="general">警告</span></hite-checkbox>
-                        <hite-checkbox label="1"><span class="hint">提示</span></hite-checkbox>
-                      </hite-checkbox-group>
+                      <alarm-input v-model="form.alarmLevel" multiple />
                     </hite-form-item>
                   </hite-col>
+                </hite-row>
+                <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="图形属性">
                       <hite-checkbox-group v-model="form.graphProps">
@@ -107,30 +103,6 @@
       line-height: 32px;
       position: relative;
       font-size: 14px;
-    }
-
-    .alarmLevel-checkbox {
-      .el-checkbox {
-        margin-right: 20px;
-        &:last-of-type {
-          margin-right: 0;
-        }
-      }
-    }
-    .urgency {
-      color: #F84040;
-    }
-    .senior {
-      color: #AC2DE9;
-    }
-    .lurgency {
-      color: #F88240;
-    }
-    .general {
-      color: #F2EB40;
-    }
-    .hint {
-      color: #44B2FF;
     }
   }
 </style>

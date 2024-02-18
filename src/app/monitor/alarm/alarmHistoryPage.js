@@ -2,9 +2,13 @@ import alarmService from '@/api/monitor/alarmService.js'
 import fileService from "@/api/file/fileService.js";
 import { getString, tryParse } from "@/utils/index";
 import { getTreeDataWithCount, getTreeData } from "./utils/tree";
+import AlarmLabel from '@/app/components/alarm/label';
 
 export default {
   name: "alarmHistoryPage",
+  components: {
+    AlarmLabel
+  },
   data() {
     return {
       treeData: [],

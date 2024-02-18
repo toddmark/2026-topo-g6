@@ -100,8 +100,7 @@
                             :config="mode === 'review' ? alarmRuleTableConfig : alarmRuleTableConfigOp"
                             v-model="alarmRulePage[expand.row.indicator]" no-hover>
                             <template v-slot:row="data">
-                              <hite-enum v-if="data.column.name === 'level'" :class="getLevelStatusColor(data.row.level)"
-                                :value="data.row.level" enum="monitor_detector_level"></hite-enum>
+                              <alarm-label v-if="data.column.name === 'level'" :value="data.row.level" />
                             </template>
                           </hite-static-table>
                         </div>
@@ -110,15 +109,9 @@
                   </hite-form-item>
 
                   <hite-row>
-                    <hite-col :span="24">
+                    <hite-col :span="12">
                       <hite-form-item label="离线告警等级" prop="alarmLevel">
-                        <el-radio-group v-model="form.alarmLevel" :disabled="mode === 'review'" class="common-level-radios" style="padding-right: 20px;">
-                          <el-radio :label="5"><span class="urgency">紧急</span></el-radio>
-                          <el-radio :label="4"><span class="senior">高级</span></el-radio>
-                          <el-radio :label="3"><span class="lurgency">普通</span></el-radio>
-                          <el-radio :label="2"><span class="general">警告</span></el-radio>
-                          <el-radio :label="1"><span class="hint">提示</span></el-radio>
-                        </el-radio-group>
+                        <alarm-input  v-model="form.alarmLevel" :disabled="mode === 'review'" />
                       </hite-form-item>
                     </hite-col>
                   </hite-row>
@@ -180,8 +173,7 @@
           <hite-main-table ref="selectRulesTable" v-model="selectRulesTableConfig" :page="selectRulesPage"
             @load="getRulesPage">
             <template v-slot:row="data">
-              <hite-enum v-if="data.column.name === 'level'" :class="getLevelStatusColor(data.row.level)"
-                :value="data.row.level" enum="monitor_detector_level"></hite-enum>
+              <alarm-label v-if="data.column.name === 'level'" :value="data.row.level" />
               <hite-checkbox v-if="data.column.name == 'manualRecover'" v-model="data.row.manualRecover"
                 disabled></hite-checkbox>
               <template v-if="data.column.name == 'indicator'">
@@ -217,13 +209,7 @@
                         </hite-col>
                         <hite-col :span="12">
                           <hite-form-item label="告警等级" prop="level">
-                            <el-radio-group v-model="newAlarmRuleForm.level" class="level-radios">
-                              <el-radio :label="5"><span class="urgency">紧急</span></el-radio>
-                              <el-radio :label="4"><span class="senior">高级</span></el-radio>
-                              <el-radio :label="3"><span class="lurgency">普通</span></el-radio>
-                              <el-radio :label="2"><span class="general">警告</span></el-radio>
-                              <el-radio :label="1"><span class="hint">提示</span></el-radio>
-                            </el-radio-group>
+                            <alarm-input  v-model="newAlarmRuleForm.level" />
                           </hite-form-item>
                         </hite-col>
                       </hite-row>
@@ -447,58 +433,6 @@
     height: 100%;
     display: flex;
     flex-direction: column;
-  }
-
-  .level-radios {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-
-    ::v-deep {
-      .el-radio {
-        margin-right: 0;
-      }
-    }
-  }
-
-  .urgency,
-  .senior,
-  .lurgency,
-  .general,
-  .hint {
-    display: inline-block;
-    padding: 0 16px;
-    height: 24px;
-    line-height: 24px;
-    border-radius: 4px 4px 4px 4px;
-    font-size: 14px;
-    font-weight: 400;
-  }
-
-  .urgency {
-    background: #F84040;
-    color: #FFFFFF;
-  }
-
-  .senior {
-    background: #AC2DE9;
-    color: #FFFFFF;
-  }
-
-  .lurgency {
-    background: #F88240;
-    color: #FFFFFF;
-  }
-
-  .general {
-    background: #F2EB40;
-    color: #90793D;
-  }
-
-  .hint {
-    background: #44B2FF;
-    color: #FFFFFF;
   }
 }
 

@@ -19,12 +19,6 @@
             >
               {{ data.row.runningStatus === "1" ? "在线" : "离线" }}
             </span>
-            <hite-enum
-              v-if="data.column.name === 'level'"
-              :class="getLevelStatusColor(data.row.alarmLevel)"
-              :value="data.row.alarmLevel"
-              enum="monitor_detector_level"
-            ></hite-enum>
           </template>
           <template v-slot:expand="expand">
             <hite-static-table

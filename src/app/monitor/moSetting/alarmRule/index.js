@@ -1,11 +1,13 @@
 import alarmRuleService from '@/api/monitor/alarmRuleService.js';
 import ResourceTree from '@/app/components/resource/tree';
+import AlarmLabel from '@/app/components/alarm/label';
 import {debounce} from "lodash";
 
 export default {
   name: 'alarmRule',
   components: {
-    ResourceTree
+    ResourceTree,
+    AlarmLabel
   },
   computed: {},
   created() {

@@ -2,7 +2,7 @@
   <div class="container alarmRule-container">
     <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
-        <resource-tree 
+        <resource-tree
           :nodeClick="getResourceMetrics"
           ref="resourceTree"
           v-if="!firstCreated"
@@ -17,16 +17,11 @@
               <hite-button @click="batchDelAlarmRule">删除</hite-button>
             </template>
             <template v-slot:row="data">
-              <hite-enum
-                v-if="data.column.name === 'level'"
-                :class="__getAlarmLevelColor(data.row.level)"
-                :value="data.row.level"
-                enum="monitor_detector_level"
-              ></hite-enum>
+              <alarm-label v-if="data.column.name === 'level'" :value="data.row.level"></alarm-label>
               <hite-checkbox v-if="data.column.name =='manualRecover'" v-model="data.row.manualRecover" disabled></hite-checkbox>
               <template v-if="data.column.name =='indicator'">
-                <a 
-                  @click="$router.push({name: 'metricsDetail', params:{selectClass: config.resourceClass, id: data.row.indicator.id}})" 
+                <a
+                  @click="$router.push({name: 'metricsDetail', params:{selectClass: config.resourceClass, id: data.row.indicator.id}})"
                   style="color:#18AFFF" v-if="data.row.indicator">
                   {{ data.row.indicator.label}}
                 </a>

@@ -42,15 +42,7 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="告警等级" prop="alarmLevel">
-                      <div
-                        class="level-bg"
-                        :class="getLevelStatusColor(form.alarmLevel)"
-                      >
-                        <hite-enum
-                          :value="form.alarmLevel"
-                          enum="monitor_detector_level"
-                        ></hite-enum>
-                      </div>
+                      <alarm-label :value="form.alarmLevel"></alarm-label>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -112,15 +104,7 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="告警等级" prop="alarmLevel">
-                      <div
-                        class="level-bg"
-                        :class="getLevelStatusColor(form.alarmLevel)"
-                      >
-                        <hite-enum
-                          :value="form.alarmLevel"
-                          enum="monitor_detector_level"
-                        ></hite-enum>
-                      </div>
+                      <alarm-label :value="form.alarmLevel"></alarm-label>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -1527,29 +1511,6 @@
     flex-direction: column;
   }
 
-  .level-bg {
-    display: inline-block;
-    height: 26px;
-    line-height: 26px;
-    padding: 0 16px;
-    border-radius: 2px 2px 2px 2px;
-    text-align: center;
-    &.urgency {
-      background-color: #f84040;
-    }
-    &.senior {
-      background-color: #ac2de9;
-    }
-    &.lurgency {
-      background-color: #f88240;
-    }
-    &.general {
-      background-color: #f2eb40;
-    }
-    &.hint {
-      background-color: #44b2ff;
-    }
-  }
   .file-list {
     float: right;
     height: 32px;

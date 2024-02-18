@@ -20,6 +20,7 @@ import { syslogLevel, syslogType } from '../moSetting/sampling/constant';
 
 import conditionTableVue from "../moSetting/syslogSetting/conditionTable.vue";
 import { debounce } from "lodash";
+import AlarmLabel from '@/app/components/alarm/label';
 
 export default {
   name: 'alarmDetail',
@@ -31,6 +32,7 @@ export default {
     conditionTableVue,
     Tinymce,
     StormAlarmPlay,
+    AlarmLabel
   },
   data() {
     return {
@@ -621,19 +623,6 @@ export default {
         return ''
       }
       return utils.timestampToString(time, 'YYYY-MM-dd HH:mm:ss')
-    },
-    getLevelStatusColor(level) {
-      if (level == "1") {
-        return "hint"
-      } else if (level == "2") {
-        return "general"
-      } else if (level == "3") {
-        return "lurgency"
-      } else if (level == "4") {
-        return "senior"
-      } else if (level == "5") {
-        return "urgency"
-      }
     },
     downFile(fileCode) {
       fileService.download(fileCode)
