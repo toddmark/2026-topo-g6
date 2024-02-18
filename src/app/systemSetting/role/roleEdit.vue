@@ -148,7 +148,7 @@
                         default-expand-all
                         :render-content="renderMenuContent"
                         ref="menutree"
-                        @check-change="menuCheckChange"
+                        @check="handleCheck"
                       >
                       </hite-tree>
                       <hite-tree
@@ -166,7 +166,7 @@
                         default-expand-all
                         :render-content="renderResourceContent"
                         ref="resourcetree"
-                        @check-change="resourceCheckChange"
+                        @check="handleCheck"
                       >
                       </hite-tree>
                     </div>

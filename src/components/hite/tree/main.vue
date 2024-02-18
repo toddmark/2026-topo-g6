@@ -29,6 +29,7 @@
     ref="tree"
     @node-click="nodeClick"
     @check-change="checkChange"
+    @check="check"
     @current-change="currentChange"
   >
   </el-tree>
@@ -110,6 +111,9 @@
       },
       checkChange(...args) {
         this.$emit('check-change', ...args);
+      },
+      check(...args) {
+        this.$emit('check', ...args);
       },
       currentChange(...args) {
         this.$emit('current-change', ...args);
