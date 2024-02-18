@@ -5,12 +5,13 @@
         <org-tree 
           :nodeClick="getOrgPersons"
           :nodeId="nodeId"
+          trigger-click-on-load
           ref="orgTree"
         />
       </div>
       <div class="rightsideBody" slot="rightside">
         <div class="right-flexible-wrapper">
-          <hite-main-table ref="table" v-model="tableConfig" :config="config" :page="page" @load="getPersonList">
+          <hite-main-table :immediate="false" ref="table" v-model="tableConfig" :config="config" :page="page" @load="getPersonList">
             <template #headers>
               <hite-button permission="sso:user:add" @click="addPerson">新增</hite-button>
               <hite-button permission="sso:user:del" @click="batchDelPerson">删除</hite-button>
