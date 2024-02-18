@@ -185,6 +185,15 @@
         <hite-button @click="confirmSettingWidget">确定</hite-button>
       </div>
     </hite-dialog>
+    <hite-dialog title="面板" :visible.sync="dialogCopySettingWidgetVisible" width="1000px" @close="closeCopySettingWidgetDialog">
+      <div class="dialog-wrapper">
+        <component :is="copyItem.name + '-setting'" v-if="dialogCopySettingWidgetVisible" :ref="copyItem.name + 'Setting'" :data="copyItem" :dashboardType="dashboardType"/>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="default" @click="closeCopySettingWidgetDialog">取消</hite-button>
+        <hite-button @click="confirmCopySettingWidget">确定</hite-button>
+      </div>
+    </hite-dialog>
     <hite-beeper type="websocket" topics="dashboard_change" @beep="getDashboardList"></hite-beeper>
   </div>
 </template>

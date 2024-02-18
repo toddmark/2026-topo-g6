@@ -33,6 +33,7 @@ export default {
       type: Object,
       default: null
     },
+    type: {}
   },
   components: {
     GridLayout,
@@ -61,6 +62,7 @@ export default {
   },
   data() {
     return {
+      dashboardType: this.type,
       currItem: null,
       rowHeight: 50,
       widgets: [],
