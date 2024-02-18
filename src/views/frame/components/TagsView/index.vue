@@ -199,8 +199,9 @@ export default {
                 } else if (transform > posEle.offsetLeft - 28) {
                   // 激活的tab标签在可见区域左侧被遮挡
                   this.leftDisabled = false;
+                  const tranlateX = Math.max(0, posEle.offsetLeft - 28);
                   dragWrapper.style.transform =
-                    "translateX(-" + (posEle.offsetLeft - 28) + "px)";
+                    "translateX(-" + tranlateX + "px)";
                   if (i <= 0) {
                     this.rightDisabled = true;
                   }
