@@ -10,7 +10,7 @@
         >
         </hite-static-table>
       </div>
-      <div class="pagination">
+      <div class="pagination" v-show="linkTableConfig.total > 0">
         <el-pagination
           @size-change="linkHandleSizeChange"
           @current-change="linkHandleCurrentChange"
