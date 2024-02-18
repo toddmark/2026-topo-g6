@@ -668,6 +668,19 @@ Vue.mixin({
       }
       return res;
     },
+    __formatDurationTime(time1, time2) {
+      if (time2 == null) {
+        time2 = parseInt(new Date().getTime());
+      }
+
+      const durationTime = time2 - time1;
+      const durationCN = this.__formatDuration(time1, time2);
+
+      return {
+        durationCN,
+        durationTime,
+      };
+    },
     __getAvatar(account) {
       let info = this.$store.getters.accountsCache[account];
       if (info == null) {

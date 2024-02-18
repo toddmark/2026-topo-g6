@@ -107,7 +107,7 @@
                     </hite-static-table>
                   </div>
                 </hite-form-item>
-                <div class="pagination">
+                <div class="pagination" v-show="tableAccountSelected.length / pageSizeSelected > 1">
                   <el-pagination
                     @size-change="handleSizeChangeSelected"
                     @current-change="handleCurrentChangeSelected"
@@ -148,7 +148,7 @@
                         default-expand-all
                         :render-content="renderMenuContent"
                         ref="menutree"
-                        @check-change="menuCheckChange"
+                        @check="handleCheck"
                       >
                       </hite-tree>
                       <hite-tree
@@ -166,7 +166,7 @@
                         default-expand-all
                         :render-content="renderResourceContent"
                         ref="resourcetree"
-                        @check-change="resourceCheckChange"
+                        @check="handleCheck"
                       >
                       </hite-tree>
                     </div>
