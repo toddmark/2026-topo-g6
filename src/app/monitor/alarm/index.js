@@ -1,5 +1,6 @@
 import alarmService from '@/api/monitor/alarmService.js'
 import fileService from "@/api/file/fileService.js";
+import formDataService from "@/api/form/formDataService.js";
 import { getString, tryParse } from "@/utils/index";
 import { getTreeDataWithCount, getTreeData } from "./utils/tree";
 import AlarmLabel from '@/app/components/alarm/label';
@@ -114,7 +115,7 @@ export default {
             }
           },
           {
-            name: "resourceName", label: "资源名称", width: 120, type: "router", router: { name: "resourceShow", params: [{ paramKey: 'meta', key: "resourceClass" }, { template: "resource" }, { paramKey: 'id', key: "resourceId" }] }, hidden: () => {
+            name: "resourceName", label: "资源名称", width: 120, type: "template", hidden: () => {
               return this.currTreeType !== 'trap'
             }
           },
@@ -488,6 +489,20 @@ export default {
         type: 'warning'
       });
       return
-    }
+    },
+    handleResourceNameClick(data) {
+      const meta = "Resource";
+      const formName = this.__getMetaForm(meta, "RESOURCE", "config");
+      
+      formDataService.get(formName, data.row.resourceId).then(res => {
+        if (res.status == 200) {
+          this.$toPage({name: 'resourceShow', params:{meta: data.row.resourceClass, template: 'resource', id: data.row.resourceId}});
+        } else if (res.status == 404) {
+          this.$message.warning("该资源已删除");
+        } else {
+          this.$error("读取资源失败", res);
+        }
+      })
+    },
   },
 };

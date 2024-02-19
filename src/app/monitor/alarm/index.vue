@@ -67,6 +67,13 @@
                 :value="data.row.confirmStatus"
                 enum="alarm_confirm_status"
               ></hite-enum>
+              <template v-if="data.column.name == 'resourceName'">
+                <a
+                  @click="() => handleResourceNameClick(data)" style="color:#18AFFF"
+                >
+                  {{ data.row.resourceName }}
+                </a>
+              </template>
             </template>
           </hite-main-table>
         </div>
