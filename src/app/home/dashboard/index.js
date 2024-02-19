@@ -124,6 +124,7 @@ export default {
       },
       widgetPage: [],
       dialogSettingWidgetVisible: false,
+      dialogCopySettingWidgetVisible: false,
       isUnfold: true, // 是否展开状态
       switchIcon: 'to-left',
       renameLock: false,
@@ -149,7 +150,8 @@ export default {
         'topology',
         'link_topN',
         'host_resource_last_sampling',
-      ]
+      ],
+      copyItem: null,
     }
   },
   created() {
@@ -315,7 +317,7 @@ export default {
           maxY = w.y
         }
       })
-      const tempItem = {
+      this.copyItem = {
         x: 0,
         y: maxY,
         width: 12,
@@ -331,10 +333,10 @@ export default {
           ...item.config
         }
       }
-      this.widgets.push(tempItem)
-      this.beChanged = true
+      // this.widgets.push(tempItem)
+      // this.beChanged = true
       this.$nextTick(() => {
-        this.settingWidget(tempItem)
+        this.dialogCopySettingWidgetVisible = true
       })
     },
     confirmWidget() {
@@ -513,6 +515,28 @@ export default {
       })
 
       this.beChanged = true
+    },
+    confirmCopySettingWidget() {
+      this.$refs[this.copyItem.name + 'Setting'].getForm(data => {
+        if(!data) {
+          return
+        }
+        this.currWidget = this.copyItem
+        this.currWidget.showLabel = data.showLabel
+        this.currWidget.label = data.label
+        this.currWidget.frequency = data.frequency
+        this.currWidget.i = data.name + randomName(16),
+        this.currWidget.config = data
+        this.currWidget.config.hasSetting = true
+        this.widgets.push(this.currWidget)
+        this.dialogCopySettingWidgetVisible = false
+      })
+
+      this.beChanged = true
+    },
+    closeCopySettingWidgetDialog() {
+      this.copyItem = null
+      this.dialogCopySettingWidgetVisible = false
     },
     delWidget(item) {
       const index = this.widgets.findIndex(w => w.i === item.i)

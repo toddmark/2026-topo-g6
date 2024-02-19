@@ -2,6 +2,7 @@ import orgService from '@/api/systemSetting/org/orgService';
 import personService from '@/api/systemSetting/person/personService.js';
 import { markNodeLevel } from "@/utils/tree";
 import imgSetting from '@/app/components/imgSetting'
+import { cloneDeep } from "lodash";
 
 
 export default {
@@ -27,6 +28,7 @@ export default {
       return {
         filterText: '',
         treeData: [],
+        copyTreeData: null,
         defaultProps: {
           children: 'children',
           label: 'name'
@@ -45,6 +47,7 @@ export default {
           systemFavicon: '',
           systemAuthorization: '',
         },
+        copyForm: null,
         seq: 1,
         edite: false,
         visible: false,
@@ -131,6 +134,20 @@ export default {
       },
       canEditor() {
         this.edite = true
+        this.copyForm = cloneDeep(this.form);
+        this.copyTreeData = cloneDeep(this.treeData);
+      },
+      exitEditing() {
+        this.edite = false;
+        this.hasNewOrg = false;
+        this.hasDelOrg = false;
+        this.form = this.copyForm;
+        this.$nextTick(() => {
+          this.unsave = false;
+        });
+        this.copyForm = null;
+        this.treeData = this.copyTreeData;
+        this.copyTreeData = null;
       },
       refreshOrgTree() {
         this.getData().then(() => {

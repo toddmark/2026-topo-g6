@@ -2,10 +2,12 @@ import alarmService from '@/api/monitor/alarmService.js'
 import fileService from "@/api/file/fileService.js";
 import { getString, tryParse } from "@/utils/index";
 import { getTreeDataWithCount, getTreeData } from "./utils/tree";
+import AlarmLabel from '@/app/components/alarm/label';
 
 export default {
   name: 'alarm',
   components: {
+    AlarmLabel
   },
   data() {
     const { treeData } = getTreeData();
@@ -78,12 +80,12 @@ export default {
         operation: {
           width: 70,
           actions: [
-            { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm },
             {
               label: "人工恢复", icon: "&#xe630;", act: this.recoverAlarm, validate: (row, index) => {
                 return row.alarmStatus == 'ALARM';
               }
-            }
+            },
+            { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm },
           ]
         },
         sort: { column: 'alarmTime', order: 'desc' },
@@ -157,12 +159,12 @@ export default {
         operation: {
           width: 70,
           actions: [
-            { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm },
             {
               label: "人工恢复", icon: "&#xe630;", act: this.recoverAlarm, validate: (row, index) => {
                 return row.alarmStatus == 'ALARM';
               }
-            }
+            },
+            { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm },
           ]
         },
         sort: { column: 'alarmTime', order: 'desc' },
@@ -186,12 +188,12 @@ export default {
         operation: {
           width: 70,
           actions: [
-            { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm },
             {
               label: "人工恢复", icon: "&#xe630;", act: this.recoverAlarm, validate: (row, index) => {
                 return row.alarmStatus == 'ALARM';
               }
-            }
+            },
+            { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm },
           ]
         },
         sort: { column: 'alarmTime', order: 'desc' },
@@ -222,10 +224,10 @@ export default {
         operation:{
           width: 70,
           actions: [
-            {label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm},
             {label: "人工恢复", icon: "&#xe630;", act: this.recoverAlarm, validate:(row, index)=>{
               return row.alarmStatus == 'ALARM';
-            }}
+            }},
+            {label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm},
           ]
         },
         sort: { column: 'alarmTime', order: 'desc'},

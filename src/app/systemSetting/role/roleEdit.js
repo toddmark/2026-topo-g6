@@ -1,9 +1,10 @@
+import { debounce } from "lodash";
 import roleService from "@/api/systemSetting/role/roleService";
 import accountService from "@/api/systemSetting/account/accountService";
 import menuService from '@/api/systemSetting/menu/menuService.js';
 import permissionService from '@/api/permission/permissionService.js';
 import rowPermission from "@/api/data/rowPermission.json";
-import { debounce } from "lodash";
+import { levelOrderTraversal } from "@/utils/tree";
 
 export default {
   name: 'roleEdit',
@@ -215,10 +216,10 @@ export default {
         this.addPermissionId(this.resourceTreeData, 'resource', 1)
         this.$nextTick(() => {
           this.initCheckMenu(this.resourceTreeData, 'resource')
-          document.querySelectorAll('.resource-tree .el-tree-node__content').forEach(item => {
-            item.style.marginLeft = item.style.paddingLeft
-            item.style.paddingLeft = '0px'
-          })
+          // document.querySelectorAll('.resource-tree .el-tree-node__content').forEach(item => {
+          //   item.style.marginLeft = item.style.paddingLeft
+          //   item.style.paddingLeft = '0px'
+          // })
           resolve()
         })
       })
@@ -231,10 +232,10 @@ export default {
             this.addPermissionId(this.menuTreeData, 'menu', 1)
             this.$nextTick(() => {
               this.initCheckMenu(this.menuTreeData, 'menu')
-              document.querySelectorAll('.menu-tree .el-tree-node__content').forEach(item => {
-                item.style.marginLeft = item.style.paddingLeft
-                item.style.paddingLeft = '0px'
-              })
+              // document.querySelectorAll('.menu-tree .el-tree-node__content').forEach(item => {
+              //   item.style.marginLeft = item.style.paddingLeft
+              //   item.style.paddingLeft = '0px'
+              // })
               resolve()
             })
           } else {
@@ -443,22 +444,26 @@ export default {
       }
       this.vmodel = null
     },
-    menuCheckChange(data, checks) {
+    handleCheck(data, { checkedKeys }) {
+      const checks = checkedKeys.includes(data.id);
+      const selectedDataList = [];
+      levelOrderTraversal({
+        root: data,
+        cb({ node }) {
+          selectedDataList.push(node);
+        },
+      });
+
       if(checks) {
-        if(data.viewId && !this.tableDataBackToRole.permissionIdList.includes(data.viewId)) 
-          this.tableDataBackToRole.permissionIdList.push(data.viewId)
+        selectedDataList.forEach((nodeData) => {
+          if(nodeData.viewId && !this.tableDataBackToRole.permissionIdList.includes(nodeData.viewId)) 
+            this.tableDataBackToRole.permissionIdList.push(nodeData.viewId)
+        });
       } else {
-        if(data.viewId && this.tableDataBackToRole.permissionIdList.includes(data.viewId))
-          this.tableDataBackToRole.permissionIdList.splice(this.tableDataBackToRole.permissionIdList.indexOf(data.viewId), 1)
-      }
-    },
-    resourceCheckChange(data, checks) {
-      if(checks) {
-        if(data.viewId && !this.tableDataBackToRole.permissionIdList.includes(data.viewId)) 
-          this.tableDataBackToRole.permissionIdList.push(data.viewId)
-      } else {
-        if(data.viewId && this.tableDataBackToRole.permissionIdList.includes(data.viewId))
-          this.tableDataBackToRole.permissionIdList.splice(this.tableDataBackToRole.permissionIdList.indexOf(data.viewId), 1)
+        selectedDataList.forEach((nodeData) => {
+          if(nodeData.viewId && this.tableDataBackToRole.permissionIdList.includes(nodeData.viewId))
+            this.tableDataBackToRole.permissionIdList.splice(this.tableDataBackToRole.permissionIdList.indexOf(nodeData.viewId), 1)
+        });
       }
     },
     getData() {

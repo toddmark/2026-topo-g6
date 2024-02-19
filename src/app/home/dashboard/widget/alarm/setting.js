@@ -1,12 +1,14 @@
 import widgetService from '@/api/home/widget/widgetService.js';
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 import resourcePicker from "@/app/components/resource/picker/index.vue";
+import AlarmInput from "@/app/components/alarm/input";
 
 export default {
   name: 'widgetSetting',
   components: {
     resourceMeta,
-    resourcePicker
+    resourcePicker,
+    AlarmInput
   },
   props: {
     data: {

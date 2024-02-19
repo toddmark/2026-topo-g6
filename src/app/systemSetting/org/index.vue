@@ -8,15 +8,25 @@
               <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
             </div>
           </hite-input>
-          <div class="btn-wrapper" :class="{disabled: (!unsave && !hasNewOrg && !hasDelOrg) }" title="保存" v-if="edite && visible" @click="saveOrgTree">
-            <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe67f;</i>
-          </div>
-          <div class="btn-wrapper" title="刷新" v-if="edite && visible" @click="refreshOrgTree">
-            <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe680;</i>
-          </div>
-          <div class="btn-wrapper" title="编辑" v-else-if="visible" @click="canEditor">
-            <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe68a;</i>
-          </div>
+          <template v-if="visible">
+            <template v-if="edite">
+              <div class="btn-wrapper" :class="{disabled: (!unsave && !hasNewOrg && !hasDelOrg) }" title="保存" @click="saveOrgTree">
+                <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe67f;</i>
+              </div>
+              <div class="btn-wrapper" title="刷新" @click="refreshOrgTree">
+                <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe680;</i>
+              </div>
+              <div class="btn-wrapper" title="返回" @click="exitEditing">
+                <i class="iconfont" style="font-size: 16px;width: 16px; height: 16px;"
+                  :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'">&#xe68f;</i>
+              </div>
+            </template>
+            <template v-else>
+              <div class="btn-wrapper" title="编辑" @click="canEditor">
+                <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe68a;</i>
+              </div>
+            </template>
+          </template>
         </div>
         <div class="left-flexible-wrapper">
           <hite-tree

@@ -25,6 +25,7 @@
 </template>
 <script>
   import orgService from '@/api/systemSetting/org/orgService';
+  import { levelOrderTraversal } from "@/utils/tree";
 
   export default {
     data() {
@@ -43,6 +44,10 @@
       },
       nodeId: {
         default: null
+      },
+      triggerClickOnLoad: {
+        type: Boolean,
+        default: false,
       }
     },
     watch: {
@@ -72,6 +77,32 @@
           this.treeData = []
           res.data && res.data.length > 0 && this.initLabel(res.data)
           this.treeData = res.data
+
+          if (this.triggerClickOnLoad) {
+            let { nodeId } = this;
+
+            if (nodeId == null || nodeId == '') {
+              nodeId = this.treeData[0].id;
+            }
+
+            let targetData = null;
+
+            levelOrderTraversal({
+              root: this.treeData,
+              cb: ({ node }) => {
+                const finded = node.id === nodeId;
+
+                if (finded) {
+                  targetData = node;
+                }
+
+                return finded;
+              }
+            });
+
+            typeof this.nodeClick === "function" && this.nodeClick(targetData);
+          }
+
           localStorage.setItem('treeData', JSON.stringify(this.treeData))
           if (this.treeData && this.treeData.length > 0) {
             const firstLeafId = this.getFirstLeafId(this.treeData[0])

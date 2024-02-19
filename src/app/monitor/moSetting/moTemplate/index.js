@@ -6,6 +6,8 @@ import ResourceTree from '@/app/components/resource/tree';
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 import IndicatorItem from '@/app/components/indicator/item/index.vue'
 import { isObject } from "@/utils/index";
+import AlarmLabel from '@/app/components/alarm/label';
+import AlarmInput from '@/app/components/alarm/input';
 
 export default {
   name: 'moTemplate',
@@ -13,7 +15,9 @@ export default {
     ResourceTree,
     resourceMeta,
     resourceCount,
-    IndicatorItem
+    IndicatorItem,
+    AlarmLabel,
+    AlarmInput
   },
   data() {
     var validateIndicators = (rule, value, callback) => {
@@ -122,24 +126,9 @@ export default {
       },
       alarmRuleTableConfig: {
         selectMode: false,
-        cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
-          if(column.property == 'level') {
-            if (row.level == "1") {
-              return { color: "#44B2FF"}
-            } else if (row.level == "2") {
-              return { color: "#F2EB40"}
-            } else if (row.level == "3") {
-              return { color: "#F88240"}
-            } else if (row.level == "4") {
-              return { color: "#AC2DE9"}
-            } else if (row.level == "5") {
-              return { color: "#F84040"}
-            }
-          }
-        },
         columns:[
           { name: "label", label: "告警规则", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}, sortable:"auto"},
-          { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80, sortable:"auto"}, 
+          { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80, sortable:"auto"},
           { name: "level", label: "告警等级", type: 'template', width:100, widthFixed: true, sortable:"auto"},
           { name: "catInterval", label: "复检频率", type: 'enum', options: [{
               label: '--',
@@ -166,24 +155,9 @@ export default {
       },
       alarmRuleTableConfigOp: {
         selectMode: false,
-        cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
-          if(column.property == 'level') {
-            if (row.level == "1") {
-              return { color: "#44B2FF"}
-            } else if (row.level == "2") {
-              return { color: "#F2EB40"}
-            } else if (row.level == "3") {
-              return { color: "#F88240"}
-            } else if (row.level == "4") {
-              return { color: "#AC2DE9"}
-            } else if (row.level == "5") {
-              return { color: "#F84040"}
-            }
-          }
-        },
         columns:[
           { name: "label", label: "告警规则", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
-          { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80, sortable:"auto"}, 
+          { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80, sortable:"auto"},
           { name: "level", label: "告警等级", type: 'template', width:100, widthFixed: true, sortable:"auto"},
           { name: "catInterval", label: "复检频率", type: 'enum', options: [{
               label: '--',
@@ -225,11 +199,11 @@ export default {
         selectMode: "multi",
         columns:[
           { name: "label", label: "告警规则", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
-          { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
+          { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80},
           { name: "level", label: "告警等级", type: 'template', width:100, widthFixed: true},
           { name: "manualRecover", label: "人工恢复", type: 'template', width:80},
-          { name: "indicator", label: "指标", width:120, type: 'template', search: false}, 
-          { name: "description", label: "描述", width:150, sortable:false }, 
+          { name: "indicator", label: "指标", width:120, type: 'template', search: false},
+          { name: "description", label: "描述", width:150, sortable:false },
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
           { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true}],
         sort: { column: 'updatedTime',order: 'desc'},
@@ -237,7 +211,7 @@ export default {
       selectRulesPage: [],
       dialogNewRuleVisible: false,
       showIndicatorTable: true,
-      
+
 
       // 新建告警规则的弹框
       newAlarmRuleForm: {
@@ -379,19 +353,6 @@ export default {
         return "red-column"
       }
     },
-    getLevelStatusColor(level) {
-      if (level == "1") {
-        return "hint"
-      } else if (level == "2") {
-        return "general"
-      } else if (level == "3") {
-        return "lurgency"
-      } else if (level == "4") {
-        return "senior"
-      } else if (level == "5") {
-        return "urgency"
-      }
-    },
     confirmSetIndicator() {
       this.$refs.indicatorForm.validate(async (valid) => {
         if (valid) {
@@ -406,7 +367,7 @@ export default {
         } else {
           return false;
         }
-      })       
+      })
     },
     confirmSetAlarmRule() {
       this.$refs.alarmRuleForm.validate(async (valid) => {
@@ -432,7 +393,7 @@ export default {
         } else {
           return false;
         }
-      })       
+      })
     },
     indicatorSetting(row) {
       this.dialogSetIndicatorVisible = true
@@ -508,7 +469,7 @@ export default {
           })
           this.$nextTick(() => {
             this.$refs.resourceTree.setCurrentKey(this.nodeName);
-          })  
+          })
         })
       } else {
         this.$refs.form.clearValidate()
@@ -849,7 +810,7 @@ export default {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
           type: 'warning'
-        }).then(() => { 
+        }).then(() => {
           this.$refs.form.clearValidate()
           this.mode = 'review'
           this.oriId != null && this.templateChange(this.oriId)
@@ -857,7 +818,7 @@ export default {
           this.$message({
             type: 'info',
             message: '已取消操作'
-          })    
+          })
         })
       } else {
         this.$refs.form.clearValidate()
@@ -873,9 +834,9 @@ export default {
             if (res.status === 200) {
               this.$message({
                 message: "保存成功",
-                type: 'success'                                
+                type: 'success'
               });
-              
+
               this.dialogNewRuleVisible = false
               this.newAlarmRuleForm = {
                 label: "",

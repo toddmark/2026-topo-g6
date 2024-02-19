@@ -446,6 +446,7 @@
                 itemGap: 0,
                 itemSize: 32,
                 showTitle: false,
+                right: 14,
                 feature: {
                   my24h: {
                     show: true,
@@ -539,15 +540,15 @@
                 orient: 'horizontal',
                 bottom: 20,
                 xAxisIndex: 0,
-                showDetail: false,
+                // showDetail: false,
                 labelFormatter: params => {
-                  let str = utils.timestampToString(params, 'MM-dd HH:mm')
+                  let str = utils.timestampToString(params, 'MM-dd HH:mm').replace(' ', '\n')
                   return str
                 }
               }],
               grid: {
-                left: 50,
-                right: 80,
+                left: 20,
+                right: 50,
                 top: 60,
                 bottom: 60,
               },
@@ -1199,6 +1200,7 @@
           display: flex;
           align-items: center;
           width: 157px;
+          margin-right: 20px;
           .time-selected {
             display: flex;
             align-items: center;

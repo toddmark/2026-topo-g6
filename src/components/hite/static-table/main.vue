@@ -46,6 +46,7 @@
           <el-table-column :show-overflow-tooltip="column.type != 'input' && column.type != 'template'"
             v-if="!column.hidden || (column.hidden && typeof column.hidden == 'function' && !column.hidden())" :key="index"
             :sortable="column.sortable == 'auto' ? true : (column.sortable == false ? false : 'custom')"
+            :sort-method="typeof column.sortMethod === 'function' ? column.sortMethod : void 0"
             :prop="column.name" :fixed="column.fixed" :width="column.widthFixed ? column.width : null"
             :min-width="(column.widthFixed ? 100 : column.width)" :type="column.type == 'expand' ? 'expand' : null"
             :class-name="(column.type === 'router' && !$$dialogOpen) ? 'router-tool-tip-color' : ''">

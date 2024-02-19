@@ -84,7 +84,7 @@
                     </template>
                   </hite-static-table>
                 </hite-form-item>
-                <div class="pagination">
+                <div class="pagination" v-show="tableAccountSelected.length / pageSizeSelected > 1">
                   <el-pagination
                     @size-change="handleSizeChangeSelected"
                     @current-change="handleCurrentChangeSelected"

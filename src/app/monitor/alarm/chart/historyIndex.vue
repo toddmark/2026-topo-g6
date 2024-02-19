@@ -391,13 +391,13 @@
                 bottom: 20,
                 xAxisIndex: 0,
                 labelFormatter: params => {
-                  let str = utils.timestampToString(params, 'MM-dd HH:mm')
+                  let str = utils.timestampToString(params, 'MM-dd HH:mm').replace(' ', '\n')
                   return str
                 }
               }],
               grid: {
-                left: 50,
-                right: 80,
+                left: 20,
+                right: 50,
                 top: 60,
                 bottom: 60,
               },

@@ -24,12 +24,7 @@
               <hite-button @click="batchRecoverAlarm">人工恢复</hite-button>
             </template>
             <template v-slot:row="data">
-              <hite-enum
-                v-if="data.column.name === 'alarmLevel'"
-                :class="__getAlarmLevelColor(data.row.alarmLevel)"
-                :value="data.row.alarmLevel"
-                enum="monitor_detector_level"
-              ></hite-enum>
+              <alarm-label v-if="data.column.name === 'alarmLevel'" :value="data.row.alarmLevel"></alarm-label>
               <template v-if="data.column.name === 'theme'">
                 {{ data.row.alarmValue != null && data.row.alarmValue != '' && JSON.parse(data.row.alarmValue).label }}
               </template>
