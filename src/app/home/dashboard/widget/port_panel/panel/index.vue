@@ -853,7 +853,7 @@
               </li>
               <li>
                 <span class="label">带宽：</span>
-                <span class="text">${item.ifSpeed != null? this.changeUnit(item.ifSpeed, item.ifSpeedUnit): ''}</span>
+                <span class="text">${item.ifSpeed != null? this.changeUnit(item.ifSpeed, item.ifSpeedUnit, 0): ''}</span>
               </li>
               <li>
                 <span class="label">负载：</span>
