@@ -1,8 +1,8 @@
 <template>
   <section class="filter-panel-container">
     <header v-if="!readonly" class="filter-panel-header">
-      <el-button type="text" class="add-filter" @click="addFilter(currentValue, 0)"><span
-          class="add-text">新增</span></el-button>
+      <hite-button type="text" class="add-filter" @click="addFilter(currentValue, 0)"><span
+          class="add-text">新增</span></hite-button>
     </header>
     <main class="filter-panel-main">
       <div class="header-title" v-if="showHeader">

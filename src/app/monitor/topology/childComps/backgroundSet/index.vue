@@ -108,7 +108,7 @@
       </el-tab-pane>
     </el-tabs> -->
     <span slot="footer" class="dialog-footer">
-      <el-button @click="dialogVisible = false">关闭</el-button>
+      <hite-button @click="dialogVisible = false">关闭</hite-button>
     </span>
   </hite-dialog>
 </template>

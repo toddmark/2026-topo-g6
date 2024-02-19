@@ -57,7 +57,7 @@
       </div>
       <div slot="footer" class="dialog-footer" v-loading="scanParametersDialog.loading" element-loading-text=" "
         element-loading-spinner=" ">
-        <el-button @click="closeScanParametersDialog">关闭</el-button>
+        <hite-button @click="closeScanParametersDialog">关闭</hite-button>
         <hite-button :loading="scanParametersDialog.cfmBtnLoading" @click="updateScanParameters">保存</hite-button>
       </div>
     </hite-dialog>
