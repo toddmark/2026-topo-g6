@@ -1,6 +1,7 @@
 import formService from "@/api/form/formService";
 import formDataService from "@/api/form/formDataService.js";
 import formBody from "@/app/form/running/body.vue";
+import { isObject } from "@/utils/index";
 
 export default {
   components: { formBody },
@@ -38,7 +39,10 @@ export default {
     detailPage: {
       type: String,
       default: "resource"
-    }
+    },
+    composeData: {
+      type: Function,
+    },
   },
 
   data() {
@@ -218,7 +222,22 @@ export default {
             if (res.status == 200) {
               this.data = res.data;
             } else if (res.status == 404) {
-              this.data = { id: val, label: "已删除", __deleted: true};
+              const { composeData } = this;
+              let data = null;
+              
+              if (typeof composeData === "function") {
+                const resultData = composeData({ data: res.data });
+                
+                if (isObject(resultData)) {
+                  data = resultData;
+                }
+              }
+
+              if (data && data.label) {
+                this.data = { id: val, deletedTip: "该资源已删除", __deleted: true, ...data };
+              } else {
+                this.data = { id: val, label: "已删除", __deleted: true};
+              }
             } else {
               this.data = {};
               this.$error("读取资源失败", res);
@@ -256,6 +275,9 @@ export default {
     },
     toDetail(item){
       if(item.__deleted == true){
+        if (item.deletedTip) {
+          this.$message.warning(item.deletedTip);
+        }
       } else if(this.detailPage == 'performance') {
         this.$toPage({name: "performanceDetail", params: { meta:item.metaClass, template: 'resource', id:item.id}});
       } else{
@@ -353,7 +375,7 @@ export default {
       this.select.visible = false;
     },
     validate(item){
-      return item.__deleted != true;
+      return item.__deleted != true || (item.__deleted && item.deletedTip);
     }
   }
 }
