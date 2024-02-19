@@ -59,13 +59,13 @@
       </el-table-column>
       <el-table-column label="操作">
         <template slot-scope="scope">
-          <el-button
+          <hite-button
             type="text"
             @click="handleDelete(scope.$index, scope.row)"
             v-if="!readonly"
           >
             <svg-icon icon-class="delete" style="width: 16px; height: 16px" />
-          </el-button>
+          </hite-button>
           <!-- <span v-if="readonly">-</span> -->
         </template>
       </el-table-column>

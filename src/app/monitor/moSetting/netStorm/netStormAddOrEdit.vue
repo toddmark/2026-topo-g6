@@ -253,17 +253,17 @@
                 <el-row>
                   <el-col :span="24">
                     <hite-form-item label="监测点" class="storm-table-top">
-                      <el-button type="text" @click="customPointDialog = true"
-                        >增加</el-button
+                      <hite-button type="text" @click="customPointDialog = true"
+                        >增加</hite-button
                       >
-                      <el-button @click="headerOperate('delete')" type="text"
-                        >删除</el-button
+                      <hite-button @click="headerOperate('delete')" type="text"
+                        >删除</hite-button
                       >
-                      <el-button @click="headerOperate('start')" type="text"
-                        >启用</el-button
+                      <hite-button @click="headerOperate('start')" type="text"
+                        >启用</hite-button
                       >
-                      <el-button @click="headerOperate('stop')" type="text"
-                        >停用</el-button
+                      <hite-button @click="headerOperate('stop')" type="text"
+                        >停用</hite-button
                       >
                       <div class="header-show">
                         <span class="detect-info">设备: {{ this.device }}</span>

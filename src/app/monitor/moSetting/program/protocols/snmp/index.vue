@@ -145,7 +145,7 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <el-button type="default" @click="dialogVisitKeyVisible = false">取消</el-button>
+        <hite-button type="default" @click="dialogVisitKeyVisible = false">取消</hite-button>
         <hite-button @click="confirmVisitKey">确定</hite-button>
       </div>
     </hite-dialog>

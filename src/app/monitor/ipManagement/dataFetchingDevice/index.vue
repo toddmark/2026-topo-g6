@@ -65,7 +65,7 @@
       </div>
       <div slot="footer" class="dialog-footer" v-loading="configDialog.loading" element-loading-text=" "
         element-loading-spinner=" ">
-        <el-button @click="cancelConfigDialog">取消</el-button>
+        <hite-button @click="cancelConfigDialog">取消</hite-button>
         <hite-button :loading="configDialog.confirmBtnLoading" @click="confirmConfigDialog">保存</hite-button>
       </div>
     </hite-dialog>

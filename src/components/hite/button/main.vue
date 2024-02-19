@@ -12,7 +12,9 @@
     :plain="plain" :autofocus="autofocus" :round="round" :circle="circle" @click="handleClick"
     :style="type == 'text' ? {} : { 'min-width': '72px' }">
     <span v-if="label">{{ label }}</span>
-    <slot></slot>
+    <span ref="defaultSpan">
+      <slot></slot>
+    </span>
   </el-button>
 </template>
 
@@ -68,6 +70,9 @@ export default {
       }
     }
   },
+  mounted() {
+    this.handleTextOfDefaultSlot();
+  },
   methods: {
     handleClick(evt) {
       if (this.timer) clearTimeout(this.timer);
@@ -79,7 +84,19 @@ export default {
       if (callNow) {
         this.$emit('click', evt)
       }
-    }
+    },
+    handleTextOfDefaultSlot() {
+      const { type } = this;
+      const { defaultSpan } = this.$refs;
+
+      if (!defaultSpan || type === "text") return;
+
+      const text = defaultSpan.innerText.replace(/\s+/g, "");
+
+      if (text.length === 2) {
+        defaultSpan.innerText = text.split("").join(" ");
+      }
+    },
   }
 };
 </script>

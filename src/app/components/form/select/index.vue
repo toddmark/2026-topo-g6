@@ -16,14 +16,14 @@
         </div>
       </div>
       <span slot="footer" class="dialog-footer">
-        <el-button type="default" @click="closeSelect">取消</el-button>
-        <el-button :disabled="select.item == null" @click="confirmSelect">确定</el-button>
+        <hite-button type="default" @click="closeSelect">取消</hite-button>
+        <hite-button :disabled="select.item == null" @click="confirmSelect">确定</hite-button>
       </span>
     </hite-dialog>
     <hite-dialog :visible.sync="detail.show" title="表单详情" width="65%" top="9vh" @close="closeDetail">
       <span>表单预览组件，暂时放空</span>
       <span slot="footer" class="dialog-footer">
-        <el-button @click="closeDetail">确定</el-button>
+        <hite-button @click="closeDetail">确定</hite-button>
       </span>
     </hite-dialog>
   </el-col>

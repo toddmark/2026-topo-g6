@@ -565,6 +565,15 @@
   font-size: 14px;
 }
 
+.el-button--mini {
+  padding: 7px 4px;
+}
+
+.el-button--text {
+  padding-left: 0;
+  padding-right: 0;
+}
+
 .el-button--default {
   background: var(--el-button--default-bg);
   border: var(--el-button--default-border);
@@ -809,6 +818,11 @@
       height: 32px;
       line-height: 32px;
     }
+  }
+
+  .el-radio-button--mini .el-radio-button__inner {
+    padding: 0 4px;
+    min-width: 72px;
   }
 
   .el-radio {

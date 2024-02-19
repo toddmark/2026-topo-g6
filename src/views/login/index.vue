@@ -61,7 +61,7 @@
             </hite-col>
           </hite-row>
 
-          <el-button :loading="loading" type="primary" class="login-btn" @click.native.prevent="handleLogin">登录</el-button>
+          <hite-button :loading="loading" type="primary" class="login-btn" @click.native.prevent="handleLogin">登录</hite-button>
         </el-form>
       </template>
       <template v-else>

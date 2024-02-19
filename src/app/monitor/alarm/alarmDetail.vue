@@ -987,9 +987,9 @@
         element-loading-text=" "
         element-loading-spinner=" "
       >
-        <el-button type="default" @click="closeAddKbDialog">取消</el-button>
-        <el-button :loading="addKbData.btnLoading" @click="confirmAddKbDialog"
-          >确定</el-button
+        <hite-button type="default" @click="closeAddKbDialog">取消</hite-button>
+        <hite-button :loading="addKbData.btnLoading" @click="confirmAddKbDialog"
+          >确定</hite-button
         >
       </span>
     </hite-dialog>

@@ -1,15 +1,15 @@
 <template>
   <div v-if="errorLogs.length>0">
     <el-badge :is-dot="true" style="line-height: 25px;margin-top: -5px;" @click.native="dialogTableVisible=true">
-      <el-button style="padding: 8px 10px;" size="small" type="danger">
+      <hite-button style="padding: 8px 10px;" size="small" type="danger">
         <svg-icon icon-class="bug" />
-      </el-button>
+      </hite-button>
     </el-badge>
 
     <hite-dialog :visible.sync="dialogTableVisible" width="80%" @close="dialogTableVisible = false">
       <div slot="title">
         <span style="padding-right: 10px;">Error Log</span>
-        <el-button size="mini" type="primary" icon="el-icon-delete" @click="clearAll">Clear All</el-button>
+        <hite-button size="mini" type="primary" icon="el-icon-delete" @click="clearAll">Clear All</hite-button>
       </div>
       <el-table :data="errorLogs" border>
         <el-table-column label="Message">
