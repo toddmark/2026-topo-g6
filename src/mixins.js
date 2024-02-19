@@ -456,6 +456,25 @@ Vue.mixin({
         }
       }
     },
+    __getDefaultResourceLabel(data) {
+      const { resourceClass, ip } = data;
+      const resourceClassCN = this.__getMetaLabel(resourceClass);
+      const resource = { label: "" };
+
+      if (resourceClassCN) {
+        resource.label += resourceClassCN;
+      }
+
+      if (ip) {
+        if (resource.label) {
+          resource.label += `[${ip}]`;
+        } else {
+          resource.label += `${ip}`;
+        }
+      }
+
+      return resource;
+    },
     __getResourceIcon(resource) {
       let icon = resource.icon;
       console.log("xxx")

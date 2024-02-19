@@ -113,23 +113,7 @@ export default {
       return utils.timestampToString(time, 'YYYY-MM-dd HH:mm:ss')
     },
     getDefaultResource() {
-      const { resourceClass, ip } = this.form;
-      const resourceClassCN = this.__getMetaLabel(resourceClass);
-      const resource = { label: "" };
-
-      if (resourceClassCN) {
-        resource.label += resourceClassCN;
-      }
-
-      if (ip) {
-        if (resource.label) {
-          resource.label += `[${ip}]`;
-        } else {
-          resource.label += `${ip}`;
-        }
-      }
-
-      return resource;
+      return this.__getDefaultResourceLabel(this.form);
     },
   },
 };

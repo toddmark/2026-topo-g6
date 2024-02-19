@@ -23,6 +23,7 @@
                         v-model="form.resourceId"
                         :meta="'Resource'"
                         :readonly="true"
+                        :composeData="getDefaultResource"
                       ></resource-picker>
                     </hite-form-item>
                   </hite-col>
@@ -197,6 +198,9 @@ export default {
         return "";
       }
       return utils.timestampToString(time, "YYYY-MM-dd HH:mm:ss");
+    },
+    getDefaultResource() {
+      return this.__getDefaultResourceLabel(this.form);
     },
   },
 };
