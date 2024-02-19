@@ -83,8 +83,8 @@ export default {
         selectMode: false,
         columns: [
           {name: 'arrow', label: "", type: 'expand', sortable: false, width: 50},
-          {name: "name", label: "采集指标标识", width: 100, sortable: "auto"},
-          {name: "label", label: "采集指标名称", width: 100, type: "template", sortable: "auto"},
+          {name: "name", label: "采集指标标识", width: 123, widthFixed: true, sortable: "auto"},
+          {name: "label", label: "采集指标名称", width: 130, widthFixed: true, type: "template", sortable: "auto"},
           {
             name: "interval",
             label: "采集频率",
@@ -104,8 +104,8 @@ export default {
       indicatorItemsTableConfig: {
         selectMode: false,
         columns: [
-          {name: "itemName", label: "指标项标识", width: 100, sortable: "auto"},
-          {name: "label", label: "指标项名称", width: 100, sortable: "auto"},
+          {name: "itemName", label: "指标项标识", width: 123, widthFixed: true, sortable: "auto"},
+          {name: "label", label: "指标项名称", width: 130, widthFixed: true, sortable: "auto"},
           {name: "unit", label: "单位", width: 70, widthFixed: true, sortable: "auto"},
           {name: "preValue", label: "上一次取值", width: 100, sortable: "auto"},
           {name: "lastValue", label: "最近采集值", width: 100, sortable: "auto"},
