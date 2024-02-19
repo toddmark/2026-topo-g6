@@ -1,9 +1,10 @@
 import ipManagementService from "@/api/monitor/ipManagementService";
 import { getDefaultScanParametersDialog } from "./utils/index";
+import AlarmInput from "@/app/components/alarm/input";
 
 export default {
   name: "accessList",
-  components: {},
+  components: {AlarmInput},
   computed: {
     ifShowCurrentAlert() {
       return this.alertTypeDisplay && this.alertLevelDisplay;

@@ -30,12 +30,12 @@
       </div>
     </div>
     <hite-dialog class="common-dialog scan-parameters-dialog" title="告警策略" :visible="scanParametersDialog.visible"
-      width="1000px" height="80%" @close="closeScanParametersDialog">
+      width="800px" height="80%" @close="closeScanParametersDialog">
       <div class="dialog-wrapper" v-loading="scanParametersDialog.loading">
         <hite-form :model="scanParametersDialog.form" :rules="scanParametersDialog.rules" label-position="right"
           label-width="78px" ref="scanParametersDialogForm" class="content-form">
           <hite-row>
-            <hite-col :span="10.5">
+            <hite-col :span="24">
               <hite-form-item label="IP告警类型" prop="alertType" key="alertType">
                 <el-checkbox class="alertType-checkbox" v-for="(item) in scanParametersDialog.alertTypeOptions"
                   :key="item.value" v-model="scanParametersDialog.form[item.formKey]">
@@ -43,13 +43,11 @@
                 </el-checkbox>
               </hite-form-item>
             </hite-col>
-            <hite-col :span="13.5">
+          </hite-row>
+          <hite-row>
+            <hite-col :span="19">
               <hite-form-item label="告警等级" prop="alertLevel" key="alertLevel">
-                <el-radio-group v-model="scanParametersDialog.form.alertLevel" class="common-level-radios">
-                  <el-radio v-for="opt in scanParametersDialog.commonRadioOptions" :label="opt.value" :key="opt.value">
-                    <span :class="opt.class">{{ opt.label }}</span>
-                  </el-radio>
-                </el-radio-group>
+                <alarm-input v-model="scanParametersDialog.form.alertLevel" />
               </hite-form-item>
             </hite-col>
           </hite-row>
@@ -75,10 +73,6 @@
   .alertType-checkbox {
     line-height: 32px;
     margin-right: 8px;
-  }
-
-  .common-level-radios {
-    justify-content: start;
   }
 }
 
@@ -106,26 +100,6 @@
 
     .alert-display-word {
       font-size: 14px;
-
-      .urgency {
-        color: #f84040;
-      }
-
-      .senior {
-        color: #ac2de9;
-      }
-
-      .lurgency {
-        color: #f88240;
-      }
-
-      .general {
-        color: #90793d;
-      }
-
-      .hint {
-        color: #44b2ff;
-      }
     }
   }
 }
