@@ -246,8 +246,11 @@
                 </div>
               </el-tree>
               <span slot="footer" class="dialog-footer">
+                <hite-button type="plain" @click="cancelVirtualNode"
+                  >取消</hite-button
+                >
                 <hite-button @click="virtualNodeDialog = false"
-                  >关闭</hite-button
+                  >确定</hite-button
                 >
               </span>
             </hite-dialog>
@@ -555,6 +558,13 @@ export default {
       this.rightMenuTreeData = JSON.parse(JSON.stringify(RIGHT_MENU));
       this.$refs.rightMenuList?.setCheckedKeys([]);
       this.$emit("updateNodeInfo", this.form);
+    },
+
+    cancelVirtualNode() {
+      this.$refs.virtualNodeTree.setCheckedNodes([]);
+      this.virtualNodeDefaultCheckedKeys = [];
+      this.form.config.virtualNode = {};
+      this.virtualNodeDialog = false;
     },
   },
 };

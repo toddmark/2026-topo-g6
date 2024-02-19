@@ -60,7 +60,7 @@ const TopoNode = (options) => {
                 attrs: {
                   x: width / 2,
                   y: width / 2,
-                  r: width / 10 + width * 0.4,
+                  r: width / 10 + width * 0.5,
                   fill: color,
                 },
                 name: 'circle-shape',
@@ -117,10 +117,13 @@ const TopoNode = (options) => {
           config.nodeLabelType = [nodeLabelOptions[2].value];
         }
 
-        if (config.nodeLabelType?.length > 0) {
-          showLabel = true;
-        } else {
-          showLabel = false;
+
+        if (!config.isVirtualNode) {
+          if (config.nodeLabelType?.length > 0) {
+            showLabel = true;
+          } else {
+            showLabel = false;
+          }
         }
 
         if (showLabel) {
@@ -361,11 +364,16 @@ const TopoNode = (options) => {
         const mode = ref.graph.getCurrentMode();
 
         if (alarmCount > 0 && !config.hasDeleted && mode === 'default') {
+
           if (alarmLevel) {
             if (maxLevel && maxLevel >= alarmLevel) {
               this.renderBreathShape(cfg, group);
             }
           } else {
+
+            if (!width) {
+              width = 50;
+            }
 
             group.addShape('marker', {
               attrs: {

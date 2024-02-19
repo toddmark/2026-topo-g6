@@ -408,7 +408,12 @@ export default {
             return result;
           })
 
-          items = items.concat(tempEdges);
+          const tempComboxs = this.graph.getCombos().filter((item) => {
+            const model = item.getModel();
+            return model.label === topoToolVue.searchLabel || topoToolVue.searchLabel === '';
+          })
+
+          items = items.concat(tempEdges, tempComboxs);
 
           if (items.length === 0) {
             this.$message.error("没有找到");

@@ -261,10 +261,10 @@ const TopoNode = (options) => {
 
           group.addShape('image', {
             attrs: {
-              x: (width + width - 40) / 2,
+              x: (width + width - 40 * width / 50) / 2,
               y: height / 4,
-              width: 40,
-              height: 40,
+              width: 40 * width / 50,
+              height: 40 * height / 50,
               img: '/static/images/topo/hasDelete.svg',
             },
             name: 'delete-node-image-shape',

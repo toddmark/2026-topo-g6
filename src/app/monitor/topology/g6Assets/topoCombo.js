@@ -149,6 +149,9 @@ const TopoCombo = (options) => {
             case "center":
               x = 0;
               y = 0;
+              if (collapsed) {
+                y = style.height / 2 - fontSize;
+              }
               break;
           }
         }

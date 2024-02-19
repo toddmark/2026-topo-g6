@@ -669,7 +669,16 @@ export default {
           item,
         };
       });
-      suggestList.push(...suggestListEdges);
+      const suggestListCombos = this.graph.getCombos().map((item) => {
+        const model = item.getModel();
+        return {
+          label: model.label,
+          id: model.id,
+          type: item.getType(),
+          item,
+        };
+      });
+      suggestList.push(...suggestListEdges, ...suggestListCombos);
       const results = queryString
         ? suggestList.filter(this.createFilter(queryString))
         : suggestList;
@@ -715,6 +724,10 @@ export default {
         });
       }
 
+      if(!item) {
+        item = this.graph.findById(nodeId);
+      }
+
       if (!item) {
         this.$message.error("没有找到");
         return;
@@ -730,6 +743,13 @@ export default {
       const edges = this.graph.getEdges();
       if (edges.length > 0) {
         edges.forEach((item) => {
+          item.setState("selected", false);
+        });
+      }
+
+      const combos = this.graph.getCombos();
+      if (combos.length > 0) {
+        combos.forEach((item) => {
           item.setState("selected", false);
         });
       }

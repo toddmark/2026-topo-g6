@@ -10,7 +10,15 @@
           >保存</hite-button
         >
         <hite-button @click="testEvent">测试</hite-button>
-        <hite-button v-if="ifEditMode" @click="addNewRule">新增</hite-button>
+        <hite-button
+          v-if="!ifEditMode && !this.form.enable"
+          key="edit"
+          @click="goEdit"
+          >编辑</hite-button
+        >
+        <hite-button v-if="ifEditMode || ifDetailMode" @click="addNewRule"
+          >新增</hite-button
+        >
       </div>
       <section class="main-content storm-setting">
         <hite-form
@@ -226,6 +234,7 @@
                         class="storm-detect"
                       >
                         <el-input-number
+                          :disabled="ifDetailMode"
                           controls-position="right"
                           :min="0"
                           :max="100"
@@ -253,16 +262,28 @@
                 <el-row>
                   <el-col :span="24">
                     <hite-form-item label="监测点" class="storm-table-top">
-                      <el-button type="text" @click="customPointDialog = true"
+                      <el-button
+                        type="text"
+                        @click="customPointDialog = true"
+                        :disabled="ifDetailMode"
                         >增加</el-button
                       >
-                      <el-button @click="headerOperate('delete')" type="text"
+                      <el-button
+                        @click="headerOperate('delete')"
+                        type="text"
+                        :disabled="ifDetailMode"
                         >删除</el-button
                       >
-                      <el-button @click="headerOperate('start')" type="text"
+                      <el-button
+                        @click="headerOperate('start')"
+                        type="text"
+                        :disabled="ifDetailMode"
                         >启用</el-button
                       >
-                      <el-button @click="headerOperate('stop')" type="text"
+                      <el-button
+                        @click="headerOperate('stop')"
+                        type="text"
+                        :disabled="ifDetailMode"
                         >停用</el-button
                       >
                       <div class="header-show">
@@ -274,102 +295,22 @@
                   </el-col>
                   <el-col :span="24">
                     <hite-form-item label="">
-                      <div class="static-table-container">
-                        <el-table
-                          ref="linksTable"
-                          class="static-table-wrapper"
-                          :data="linksTable"
-                          style="width: 100%"
-                          header-row-class-name="headerRowClassName"
-                          row-class-name="rowClassName"
-                          cell-class-name="cellClassName"
-                          :span-method="objectSpanMethod"
-                          @selection-change="linksTableSelect"
-                          border
-                        >
-                          <el-table-column type="selection"> </el-table-column>
-                          <el-table-column
-                            prop="resourceLabel"
-                            label="资源名称"
-                            width="240"
-                            sortable
+                      <hite-static-table
+                        ref="linksTableRef"
+                        :config="linksTableConfig"
+                        :value="linksTable"
+                        :readonly="ifDetailMode"
+                        :showOperation="!ifDetailMode"
+                      >
+                        <template v-slot:row="scope">
+                          <span style="color: #52bc47" v-if="scope.row.enable"
+                            >启用</span
                           >
-                          </el-table-column>
-                          <el-table-column
-                            prop="resourceIp"
-                            label="管理IP"
-                            width="140"
-                            sortable
+                          <span style="color: #f84040" v-else="scope.row.enable"
+                            >停用</span
                           >
-                          </el-table-column>
-                          <el-table-column prop="linkLabel" label="物理链路">
-                          </el-table-column>
-                          <el-table-column
-                            prop="portVlan"
-                            label="Vlan"
-                            width="100"
-                          >
-                          </el-table-column>
-                          <el-table-column
-                            prop="portLabel"
-                            label="端口"
-                            width="200"
-                          >
-                          </el-table-column>
-                          <el-table-column
-                            prop="enable"
-                            label="状态"
-                            width="100"
-                          >
-                            <template slot-scope="scope">
-                              <span
-                                style="color: #52bc47"
-                                v-if="scope.row.enable"
-                                >启用</span
-                              >
-                              <span
-                                style="color: #f84040"
-                                v-else="scope.row.enable"
-                                >停用</span
-                              >
-                            </template>
-                          </el-table-column>
-                          <el-table-column label="操作" width="110">
-                            <template slot-scope="scope">
-                              <!-- <hite-switch
-                                v-model="scope.row.enable"
-                                active-text="启用"
-                                inactive-text="停用"
-                              /> -->
-                              <svg-icon
-                                v-if="!scope.row.enable"
-                                class="operate-btn"
-                                title="启用"
-                                icon-class="start"
-                                style="width: 16px; height: 16px"
-                                @click="changeSwitchSingle(true, scope.row)"
-                              />
-                              <svg-icon
-                                v-else
-                                class="operate-btn"
-                                title="停用"
-                                icon-class="stop"
-                                style="width: 16px; height: 16px"
-                                @click="changeSwitchSingle(false, scope.row)"
-                              />
-                              <svg-icon
-                                :class="`operate-btn ${
-                                  scope.row.flag === '0' ? 'disabled' : ''
-                                }`"
-                                title="删除"
-                                icon-class="delete"
-                                style="width: 16px; height: 16px"
-                                @click="deleteLinkTableItem(scope.row)"
-                              />
-                            </template>
-                          </el-table-column>
-                        </el-table>
-                      </div>
+                        </template>
+                      </hite-static-table>
                     </hite-form-item>
                   </el-col>
                 </el-row>
@@ -565,7 +506,20 @@ export default {
     samplingSelect,
     resourcePicker,
   },
-  created() {},
+  created() {
+    console.log("this.", this.form);
+    if (this.ifEditMode || this.ifDetailMode) {
+      this.form = {
+        ...this.form,
+        cpu: "",
+        collectorInPkt: "",
+        inPkt: "",
+        outPkt: "",
+        inDiscard: "",
+        outDiscard: "",
+      };
+    }
+  },
   data() {
     return {
       AlarmLevel,
@@ -597,7 +551,6 @@ export default {
       },
       testResultForm: {},
       linksTable: [],
-      linkTableSelection: [],
       switchAll: false,
       testLoading: false,
       testResult: false,
@@ -659,6 +612,66 @@ export default {
             sortable: false,
           },
         ],
+      },
+      linksTableConfig: {
+        selectMode: "multi",
+        columns: [
+          {
+            name: "resourceLabel",
+            label: "资源名称",
+            width: 240,
+            widthFixed: true,
+            sortable: "auto",
+          },
+          {
+            name: "resourceIp",
+            label: "管理IP",
+            width: 140,
+            widthFixed: true,
+            sortable: "auto",
+          },
+          {
+            name: "linkLabel",
+            label: "物理链路",
+            sortable: false,
+          },
+          {
+            name: "enable",
+            label: "状态",
+            width: 100,
+            widthFixed: true,
+            sortable: false,
+            type: "template",
+          },
+        ],
+        operation: {
+          width: 80,
+          actions: [
+            {
+              label: "启用",
+              icon: "start",
+              act: this.changeSwitchSingle,
+              hide: true,
+              validate: (row, index) => {
+                return row.enable == false;
+              },
+            },
+            {
+              label: "停用",
+              icon: "stop",
+              act: this.changeSwitchSingle,
+              hide: true,
+              validate: (row, index) => {
+                return row.enable == true;
+              },
+            },
+            {
+              label: "删除",
+              icon: "delete",
+              act: this.deleteLinkTableItem,
+            },
+          ],
+        },
       },
     };
   },
@@ -793,14 +806,26 @@ export default {
       });
     },
 
+    goEdit() {
+      this.$toPage(
+        {
+          name: "stormSettingEdit",
+          params: {
+            id: this.form.id,
+          },
+        },
+        true
+      );
+    },
+
     renderLinkTable(data) {
       // console.log("🚀 ~ renderLinkTable ~ data:", data)
       this.linksTable = data.map((item) => {
         return {
           ...item,
-          enable: false,
+          enable: true,
           flag: "0", // 0 非自定义
-          id: `${item.resourceId}-${item.portIndex}`,
+          tableId: `${item.resourceId}-${item.portIndex}`,
         };
       });
     },
@@ -1033,8 +1058,8 @@ export default {
       // this.recombineStormNodeConfigList(val);
     },
 
-    changeSwitchSingle(val, row) {
-      row.enable = val;
+    changeSwitchSingle(row) {
+      row.enable = !row.enable;
     },
 
     objectSpanMethod({ row, column, rowIndex, columnIndex }) {
@@ -1136,7 +1161,9 @@ export default {
     },
 
     headerOperate(type) {
-      const selection = this.linkTableSelection;
+      // const selection = this.linkTableSelection;
+      const selection = this.$refs.linksTableRef.getSelection();
+      console.log("🚀 ~ headerOperate ~ selection:", selection);
       switch (type) {
         case "delete":
           if (selection.some((item) => item.flag === "0")) {
@@ -1163,17 +1190,15 @@ export default {
       }
     },
 
-    linksTableSelect(val) {
-      this.linkTableSelection = val;
-    },
-
     deleteLinkTableItem(item) {
       const { tableId, flag } = item;
       if (flag === "0") {
         this.$message.warning("预置节点不可删除");
         return;
       }
-      this.linksTable = this.linksTable.filter((item) => item.tableId !== tableId);
+      this.linksTable = this.linksTable.filter(
+        (item) => item.tableId !== tableId
+      );
     },
   },
 };

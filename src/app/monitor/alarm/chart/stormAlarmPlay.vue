@@ -173,8 +173,9 @@ export default {
 
       setTimeout(() => {
         const data = {
-          nodes: serverData.deviceList.map((item) => {
+          nodes: serverData.deviceList.filter(item => item.existResource).map((item) => {
             allResourceId.push(item.id);
+
             return {
               id: item.id.toString(),
               label: item.ip,

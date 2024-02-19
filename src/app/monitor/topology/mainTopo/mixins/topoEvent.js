@@ -333,7 +333,7 @@ export default {
       graph.on("edge:mouseleave", (evt) => {
         const { item } = evt;
         const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
-        // 快速滑动时，动画的延迟会让前后数据重叠，所以，直接干掉数据节点,调试tooltip数据时，建议注释下行代码
+        // !快速滑动时，动画的延迟会让前后数据重叠，所以，直接干掉数据节点,调试tooltip数据时，建议注释下行代码
         if (tooltipDom) {
           tooltipDom.innerHTML = '';
         }

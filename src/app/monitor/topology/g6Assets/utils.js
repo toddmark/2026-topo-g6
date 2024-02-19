@@ -157,6 +157,7 @@ const edgesToServer = (g6EdgesData) => {
     if (type === "topo-quadratic") {
       tempLine.shape = "topo-quadratic";
     }
+
     result.push(tempLine);
   })
   return result;
@@ -176,20 +177,24 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
       tempId = `${id.toString().includes('edge') ? id : (id || resourceId) + '-edge'}`;
     }
 
-    const { label: cfgResLabel, metaClass, ip, fromPortName, toPortName } = config.resourceInfo;
     let resultLabel = '';
-    const switchLabel = topoConfig.linkLabelType || [];
+    if (config && config.resourceInfo) {
+      const { label: cfgResLabel, metaClass, ip, fromPortName, toPortName } = config.resourceInfo;
+      const switchLabel = topoConfig.linkLabelType || [];
 
-    if (switchLabel.length === 0) {
-      resultLabel = ""
-    }
+      if (switchLabel.length === 0) {
+        resultLabel = ""
+      }
 
-    if (switchLabel.includes("label")) {
-      resultLabel += cfgResLabel + '\n';
-    }
+      if (switchLabel.includes("label")) {
+        resultLabel += cfgResLabel + '\n';
+      }
 
-    if (switchLabel.includes("port")) {
-      resultLabel += `[${fromPortName}]-[${toPortName}]\n`;
+      if (switchLabel.includes("port")) {
+        resultLabel += `[${fromPortName}]-[${toPortName}]\n`;
+      }
+    } else {
+      resultLabel = label;
     }
 
     label = resultLabel;

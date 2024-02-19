@@ -739,9 +739,6 @@ export default {
 
     addEdge(value) {
       if (value) {
-        const findTempNode = this.graph
-          .save()
-          .nodes.some((item) => item.id.includes("temp"));
         this.graph.emit("canvas:click", {});
         this.graph.setMode("editEdge");
       } else {
