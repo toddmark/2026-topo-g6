@@ -208,7 +208,7 @@
         </hite-form-item>
       </hite-form>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogDel()">取消</hite-button>
+        <hite-button type="default" @click="dialogDel()">取消</hite-button>
         <hite-button @click="dialogAdd">保存</hite-button>
       </div>
     </hite-dialog>
