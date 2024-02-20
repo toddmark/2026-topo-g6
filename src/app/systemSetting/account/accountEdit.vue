@@ -114,7 +114,7 @@
             <hite-collapse-item title="角色信息" name="2">
               <main class="content">
                 <hite-form-item label="角色" prop="role">
-                  <div>
+                  <div class="main-table-container">
                     <div class="a-wrapper">
                       <a
                         @click="dialogRoleVisible = true"
@@ -139,21 +139,21 @@
                       :config="tableConfigSelected"
                     >
                     </hite-static-table>
+                    <div class="pagination" v-show="tableRoleSelected.length / pageSizeSelected > 1">
+                      <el-pagination
+                        @size-change="handleSizeChangeSelected"
+                        @current-change="handleCurrentChangeSelected"
+                        :current-page="currentPageSelected"
+                        :page-sizes="pageSizesSelected"
+                        :page-size="pageSizeSelected"
+                        layout="total, sizes, prev, pager, next, jumper"
+                        :total="totalCountSelected"
+                        popper-class="select_bottom"
+                      >
+                      </el-pagination>
+                    </div>
                   </div>
                 </hite-form-item>
-                <div class="pagination" v-show="tableRoleSelected.length / pageSizeSelected > 1">
-                  <el-pagination
-                    @size-change="handleSizeChangeSelected"
-                    @current-change="handleCurrentChangeSelected"
-                    :current-page="currentPageSelected"
-                    :page-sizes="pageSizesSelected"
-                    :page-size="pageSizeSelected"
-                    layout="total, sizes, prev, pager, next, jumper"
-                    :total="totalCountSelected"
-                    popper-class="select_bottom"
-                  >
-                  </el-pagination>
-                </div>
               </main>
             </hite-collapse-item>
           </hite-form>
@@ -204,7 +204,7 @@
             <template v-slot:row="data">
               <hite-org-nav
                 v-if="data.column.name =='departmentId'"
-                :orgId="data.row.departmentId"  
+                :orgId="data.row.departmentId"
                 >
               </hite-org-nav>
             </template>
@@ -245,12 +245,6 @@
 
 <style lang="scss">
 .accountEdit-container {
-  .pagination {
-    margin-left: 24px;
-    margin-right: 24px;
-    display: flex;
-    justify-content: flex-end;
-  }
   .QRCode {
     height: 200px;
     width: 200px;
