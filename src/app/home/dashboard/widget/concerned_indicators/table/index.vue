@@ -179,12 +179,13 @@
     .resouce-name {
       display: flex;
       align-items: center;
+      margin-bottom: 8px;
       .resouce-name-label {
         height: 32px;
         margin-right: 8px;
         margin-left: 1px;
         font-size: 14px;
-        font-weight: 600;
+        // font-weight: 600;
         color: var(--basic-font-color);
         line-height: 32px;
       }

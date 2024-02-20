@@ -735,7 +735,7 @@
         padding-left: 45px;
         padding-right: 45px;
         background: var(--alarm-chart-head-bg);
-        border-top: 1px solid var(--basic-border-color);
+        border-top: 1px solid var(--alarm-alarm-type-wrapper-top-border-color);
         display: flex;
         .alarm-type-title {
           display: inline-block;
@@ -844,7 +844,7 @@
               height: 16px;
               border-radius: 50%;
               font-size: 12px;
-              line-height: 16px;
+              line-height: 14px;
               text-align: center;
               color: #FFFFFF;
               &.urgency {

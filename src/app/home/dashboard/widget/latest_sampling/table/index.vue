@@ -435,10 +435,11 @@ export default {
 
       .collction-select {
         display: flex;
-        border: 1px solid var(--static-table-wrapper-border-color);;
+        border-right: 1px solid var(--static-table-wrapper-border-color);
         border-bottom: 0 none;
         padding-top: 4px;
         padding-bottom: 4px;
+        margin-right: -1px;
 
         .title {
           margin-left: 14px;
