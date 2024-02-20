@@ -19,7 +19,7 @@ export default {
       // 默认属性
       defaultProps: {
         children: "children",
-        label: "label",
+        label: "subnet",
       },
       // 子网tab
       subNetsTab: [],

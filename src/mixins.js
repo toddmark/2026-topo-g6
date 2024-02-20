@@ -394,7 +394,7 @@ Vue.mixin({
         labelProp = labelProp || 'label'
         nodeLabel = data[labelProp]
       }
-      return nodeLabel != null && nodeLabel != '' && nodeLabel.toUpperCase().indexOf(value.toUpperCase()) !== -1;
+      return nodeLabel != null && nodeLabel != '' && nodeLabel.toUpperCase().trim().indexOf(value.toUpperCase().trim()) !== -1;
     },
     $watchPropsChange(props, callback) {
       if(Array.isArray(props)) {
