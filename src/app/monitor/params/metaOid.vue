@@ -16,7 +16,7 @@
         </hite-form-item>
       </hite-form>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="closeAdd">取消</hite-button>
+        <hite-button type="default" @click="closeAdd">取消</hite-button>
         <hite-button @click="confirmAdd">确定</hite-button>
       </div>
     </hite-dialog>
