@@ -160,15 +160,7 @@ export default {
       return (
         <div class="custom-tree-node">
           <div class="label-icon">
-            <span class="node-icon" style="margin-right: 5px;">
-              <i
-                class="iconfont"
-                style="width: 14px; height: 14px; color: #3fb79f;"
-              >
-                &#xe6a6;
-              </i>
-            </span>
-            子网[{data.subnet}]
+            {data.subnet}
           </div>
         </div>
       );
