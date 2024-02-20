@@ -124,7 +124,6 @@ export default {
       },
       widgetPage: [],
       dialogSettingWidgetVisible: false,
-      dialogCopySettingWidgetVisible: false,
       isUnfold: true, // 是否展开状态
       switchIcon: 'to-left',
       renameLock: false,
@@ -333,10 +332,8 @@ export default {
           ...item.config
         }
       }
-      // this.widgets.push(tempItem)
-      // this.beChanged = true
       this.$nextTick(() => {
-        this.dialogCopySettingWidgetVisible = true
+        this.dialogSettingWidgetVisible = true
       })
     },
     confirmWidget() {
@@ -354,7 +351,7 @@ export default {
           maxY = w.y
         }
       })
-      const tempItem = {
+      this.copyItem = {
         x: 0,
         y: maxY,
         width: 12,
@@ -371,12 +368,10 @@ export default {
           hasSetting: false
         }
       }
-      this.widgets.push(tempItem)
       this.dialogAddWidgetVisible = false
       this.widgetTableConfig.pageNum = 1
-      this.beChanged = true
       this.$nextTick(() => {
-        this.settingWidget(tempItem)
+        this.dialogSettingWidgetVisible = true
       })
     },
     renameDashboard(item) {
@@ -501,22 +496,6 @@ export default {
       this.dialogSettingWidgetVisible = true
     },
     confirmSettingWidget() {
-      this.$refs[this.currWidget.name + 'Setting'].getForm(data => {
-        if(!data) {
-          return
-        }
-        this.currWidget.showLabel = data.showLabel
-        this.currWidget.label = data.label
-        this.currWidget.frequency = data.frequency
-        this.currWidget.i = data.name + randomName(16),
-        this.currWidget.config = data
-        this.currWidget.config.hasSetting = true
-        this.dialogSettingWidgetVisible = false
-      })
-
-      this.beChanged = true
-    },
-    confirmCopySettingWidget() {
       this.$refs[this.copyItem.name + 'Setting'].getForm(data => {
         if(!data) {
           return
@@ -529,14 +508,14 @@ export default {
         this.currWidget.config = data
         this.currWidget.config.hasSetting = true
         this.widgets.push(this.currWidget)
-        this.dialogCopySettingWidgetVisible = false
+        this.dialogSettingWidgetVisible = false
       })
 
       this.beChanged = true
     },
-    closeCopySettingWidgetDialog() {
+    closeSettingWidgetDialog() {
       this.copyItem = null
-      this.dialogCopySettingWidgetVisible = false
+      this.dialogSettingWidgetVisible = false
     },
     delWidget(item) {
       const index = this.widgets.findIndex(w => w.i === item.i)
