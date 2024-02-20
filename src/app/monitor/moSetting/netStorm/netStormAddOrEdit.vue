@@ -86,31 +86,7 @@
             </hite-collapse-item>
             <hite-collapse-item title="参数设置" name="2">
               <main class="content">
-                <el-row>
-                  <div class="net-storm-card clearfix">
-                    <span class="title">采集器指标</span>
-                    <el-col :span="12">
-                      <hite-form-item label="接收广播包(pps)">
-                        <el-input-number
-                          :disabled="ifDetailMode"
-                          controls-position="right"
-                          v-model="form.collectorInPkt"
-                          :readonly="ifDetailMode"
-                          :min="0"
-                          :max="99999999"
-                        ></el-input-number>
-                      </hite-form-item>
-                    </el-col>
-                    <el-col :span="12">
-                      <hite-form-item label="采集器">
-                        <samplingSelect
-                          :disabled="ifDetailMode"
-                          v-model="form.collectorId"
-                        ></samplingSelect>
-                      </hite-form-item>
-                    </el-col>
-                  </div>
-
+                <el-row>        
                   <div class="net-storm-card clearfix">
                     <span class="title">设备指标</span>
                     <el-col :span="12">
@@ -133,7 +109,7 @@
                       </hite-form-item>
                     </el-col>
                     <el-col :span="12">
-                      <hite-form-item label="运行状态">
+                      <hite-form-item label="Ping状态">
                         <el-checkbox
                           :disabled="ifDetailMode"
                           v-model="form.connectedEnable"
@@ -142,7 +118,7 @@
                     </el-col>
                     <el-col :span="12">
                       <hite-form-item
-                        label="端口接收广播包(pps)"
+                        label="端口入广播包(pps)"
                         class="el-form-item-with-ckb"
                       >
                         <!-- <el-checkbox
@@ -161,7 +137,7 @@
                     </el-col>
                     <el-col :span="12">
                       <hite-form-item
-                        label="端口发送广播包(pps)"
+                        label="端口出广播包(pps)"
                         class="el-form-item-with-ckb"
                       >
                         <!-- <el-checkbox
@@ -180,7 +156,7 @@
                     </el-col>
                     <el-col :span="12">
                       <hite-form-item
-                        label="端口接受丢包数(pps)"
+                        label="端口入丢包数(pps)"
                         class="el-form-item-with-ckb"
                       >
                         <!-- <el-checkbox
@@ -199,7 +175,7 @@
                     </el-col>
                     <el-col :span="12">
                       <hite-form-item
-                        label="端口发送丢包数(pps)"
+                        label="端口出丢包数(pps)"
                         class="el-form-item-with-ckb"
                       >
                         <!-- <el-checkbox
@@ -214,6 +190,29 @@
                           :min="0"
                           :max="99999999"
                         ></el-input-number>
+                      </hite-form-item>
+                    </el-col>
+                  </div>
+                  <div class="net-storm-card clearfix">
+                    <span class="title">采集器指标</span>
+                    <el-col :span="12">
+                      <hite-form-item label="接收广播包(pps)">
+                        <el-input-number
+                          :disabled="ifDetailMode"
+                          controls-position="right"
+                          v-model="form.collectorInPkt"
+                          :readonly="ifDetailMode"
+                          :min="0"
+                          :max="99999999"
+                        ></el-input-number>
+                      </hite-form-item>
+                    </el-col>
+                    <el-col :span="12">
+                      <hite-form-item label="采集器">
+                        <samplingSelect
+                          :disabled="ifDetailMode"
+                          v-model="form.collectorId"
+                        ></samplingSelect>
                       </hite-form-item>
                     </el-col>
                   </div>
@@ -1193,7 +1192,7 @@ export default {
   }
 }
 .storm-detect {
-  padding-right: 8px !important;
+  // padding-right: 8px !important;
   span {
     color: var(--basic-font-color);
   }
