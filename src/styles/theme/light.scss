@@ -48,12 +48,12 @@ body.light {
   //* dropdown
   --el-dropdown-menu__item-hover-bg: rgba(20, 123, 244, 0.1);
   --el-dropdown-menu__item-hover-color: #39ADFF;
-  
+
   //* tree
   --el-tree-node__content-active-color: #39ADFF;
   --el-tree-node__content-hover-color: #262626;
-  --el-tree-node__content-active-bg: rgba(20,123,244,0.2);
-  --el-tree-node__content-hover-bg: #D9D9D9;
+  --el-tree-node__content-active-bg: rgba(57,173,255,0.1);
+  --el-tree-node__content-hover-bg: rgba(57,173,255,0.1);
 
   //* radio
   --el-radio-button__inner-border: 1px solid #D9D9D9;
@@ -89,7 +89,7 @@ body.light {
   --headerCellClassName-is-checked-checkbox__inner-bg: #46A0FC;
   --headerCellClassName-is-checked-checkbox__inner-border: #46A0FC;
   --table-column-drag-row-color: #525252;
-  
+
   //* hite-main-table
   --hite-main-table-button-selected-bg-color: #46A0FC;
   --hite-main-table-button-color: #8C8C8C;
@@ -109,15 +109,15 @@ body.light {
   --top-nav-color: rgba(255, 255, 255, 0.8);
   --top-nav-active-color: #fff;
   --left-menu-bg: #FBFBFB;
-  --left-menu-item-active-bg: rgba(20, 123, 244, 0.1);
+  --left-menu-item-active-bg: rgba(57,173,255,0.1);
   --left-menu-item-active-color: #39ADFF;
   --left-menu-item-active-shadow: none;
-  --left-menu-item-hover-bg: rgba(20, 123, 244, 0.1);
+  --left-menu-item-hover-bg: rgba(57,173,255,0.1);
   --left-menu-item-hover-color: #262626;
   --left-menu-item-hover-shadow: none;
   --left-menu-popper-menu-bg: #FBFBFB;
   --left-menu-popper-menu-shadow:  0px 0px 10px 0px rgba(0,0,0,0.1);
-  --left-menu-popper-menu-item-active-bg: rgba(20, 123, 244, 0.1);
+  --left-menu-popper-menu-item-active-bg: rgba(57,173,255,0.1);
 
    //* collapse
    --el-collapse-item-border-color:#D9D9D9;
@@ -129,7 +129,7 @@ body.light {
   --filter-panel-el-tree-node-bg: #FAFAFA;
 
   //* reference
-  --reference-input-readonly-bg: #FFFFFF;  
+  --reference-input-readonly-bg: #FFFFFF;
 
   //* dialog
   --el-dialog__header-bg: #FFFFFF;
@@ -262,7 +262,7 @@ body.light {
   --ip-address-status-progress-outer-bg: #F6F6F6;
   --ip-unused-url: url(/static/images/ip/ip-unused.svg);
   --ip-start-end-url: url(/static/images/ip/ip-start-end-light.svg);
-  
+
   /*
     页面变量名
   */
