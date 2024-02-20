@@ -31,8 +31,8 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="资源名称" :prop="dashboardType == 'dashboard'? 'resourceId': ''">
-                      <resource-picker v-model="form.resourceId" :meta="root"></resource-picker>
+                    <hite-form-item label="资源名称" prop="resourceId">
+                      <resource-picker v-model="form.resourceId" :meta="root" :show-para="true"></resource-picker>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
