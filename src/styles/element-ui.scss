@@ -1083,7 +1083,7 @@
   }
 
   .el-dialog__header {
-    height: 49px;
+    height: 36px;
     background-color: var(--el-dialog__header-bg);
     padding: 0 24px;
     border-bottom: 1px solid var(--el-dialog__header-border-bottom);
@@ -1093,11 +1093,11 @@
       font-size: 16px;
       font-weight: 400;
       color: var(--basic-font-color);
-      line-height: 48px;
+      line-height: 35px;
     }
 
     .el-dialog__headerbtn {
-      top: 24px;
+      top: 19px;
       right: 24px;
       transform: translateY(-50%);
 
@@ -1120,8 +1120,8 @@
 
   .el-dialog__footer {
     background: var(--el-dialog__footer-bg);
-    height: 49px;
-    line-height: 48px;
+    height: 36px;
+    line-height: 36px;
     padding: 0 24px;
     border-top: 1px solid var(--el-dialog__footer-border-top);
     border-radius: 0 0 8px 8px;
@@ -1130,10 +1130,10 @@
       display: flex;
       justify-content: flex-end;
       align-items: center;
-      height: 48px;
+      height: 36px;
 
       .el-button {
-        height: 32px;
+        height: 28px;
       }
 
       .el-button+.el-button {
