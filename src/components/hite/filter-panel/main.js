@@ -108,7 +108,7 @@ export default {
       this.$set(data, "$$column", $$column);
     },
     indicatorChange(data, params){
-            if(params != null && params.item != null){
+      if(params != null && params.item != null){
         let col = JSON.parse(JSON.stringify(params.item));
         this.__translateColumn(col);
         this.$set(data, "$$column", col.$$column);
@@ -180,6 +180,31 @@ export default {
       },
       deep: true
     },
+    columns: {
+      handler(val) {
+        if(this.columnType == "select"){
+          this.currentValue.filters.forEach(data => {
+            let $$column = null;
+            for (let col of val) {
+              let v = col.value;
+              if (col.name != null) {
+                v = col.name;
+              }
+              if (v === data.column) {
+                this.__translateColumn(col);
+                $$column = col.$$column;
+                break
+              }
+            }
+            if($$column == null){
+              $$column = {type: "STRING"};
+            }
+            this.$set(data, "$$column", $$column);
+          })
+        }
+      },
+      deep: true
+    }
   },
   computed: {
     expressionShow() {
