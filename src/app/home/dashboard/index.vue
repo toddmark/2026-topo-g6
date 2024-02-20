@@ -173,7 +173,7 @@
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeDialogAddWidget">取消</hite-button>
-        <hite-button @click="confirmWidget">确定</hite-button>
+        <hite-button @click="confirmAddWidget">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="面板" :visible.sync="dialogSettingWidgetVisible" width="1000px" @close="closeSettingWidgetDialog">

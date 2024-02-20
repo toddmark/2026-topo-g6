@@ -336,7 +336,7 @@ export default {
         this.dialogSettingWidgetVisible = true
       })
     },
-    confirmWidget() {
+    confirmAddWidget() {
       const selectedWidget = this.$refs.table.getSelection()
       if (selectedWidget == null) {
         this.$message({
@@ -492,7 +492,8 @@ export default {
       }
     },
     settingWidget(item) {
-      this.currWidget = item
+      this.copyItem = item
+      this.copyItem.nopush = true
       this.dialogSettingWidgetVisible = true
     },
     confirmSettingWidget() {
@@ -500,6 +501,8 @@ export default {
         if(!data) {
           return
         }
+        const nopush = this.copyItem.nopush
+        Reflect.deleteProperty(this.copyItem, 'nopush')
         this.currWidget = this.copyItem
         this.currWidget.showLabel = data.showLabel
         this.currWidget.label = data.label
@@ -507,7 +510,10 @@ export default {
         this.currWidget.i = data.name + randomName(16),
         this.currWidget.config = data
         this.currWidget.config.hasSetting = true
-        this.widgets.push(this.currWidget)
+        if(!nopush) {
+          this.widgets.push(this.currWidget)
+        }
+        this.copyItem = null
         this.dialogSettingWidgetVisible = false
       })
 
