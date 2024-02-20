@@ -137,6 +137,10 @@
 <script src="./index.js"></script>
 
 <style lang="scss" scoped>
+.ipManagement-container {
+  font-size: 14px;
+}
+
 ::v-deep {
   .static-table-container .static-table-wrapper .el-table__expanded-cell[class*="cell"] {
     padding: 8px 8px 8px 46px;
@@ -366,7 +370,6 @@
       grid-template-columns: repeat(20, 1fr);
       grid-template-rows: repeat(13, 1fr);
       transform: translateZ(0);
-      font-size: var(--basic-font-size);
 
       .ip-address-status-item-container {
         width: 50px;
