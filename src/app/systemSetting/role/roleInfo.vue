@@ -57,46 +57,48 @@
             <hite-collapse-item title="账户信息" name="2">
               <main class="content">
                 <hite-form-item label="账户">
-                  <hite-static-table
-                    ref="tableSelected"
-                    :value="
-                      tableAccountSelected.slice(
-                        (currentPageSelected - 1) * pageSizeSelected,
-                        currentPageSelected * pageSizeSelected
-                      )
-                    "
-                    :config="tableConfigSelected"
-                  >
-                    <template slot-scope="scope" slot="row">
-                      <div
-                        :class="changeStatusColor(scope.row.status)"
-                        style="
-                          display: flex;
-                          justify-content: left;
-                          align-items: center;
-                        "
+                  <div class="main-table-container">
+                    <hite-static-table
+                      ref="tableSelected"
+                      :value="
+                        tableAccountSelected.slice(
+                          (currentPageSelected - 1) * pageSizeSelected,
+                          currentPageSelected * pageSizeSelected
+                        )
+                      "
+                      :config="tableConfigSelected"
+                    >
+                      <template slot-scope="scope" slot="row">
+                        <div
+                          :class="changeStatusColor(scope.row.status)"
+                          style="
+                            display: flex;
+                            justify-content: left;
+                            align-items: center;
+                          "
+                        >
+                          <hite-enum
+                            :value="scope.row.status"
+                            :enum="'sso_account_status'"
+                          ></hite-enum>
+                        </div>
+                      </template>
+                    </hite-static-table>
+                    <div class="pagination" v-show="tableAccountSelected.length / pageSizeSelected > 1">
+                      <el-pagination
+                        @size-change="handleSizeChangeSelected"
+                        @current-change="handleCurrentChangeSelected"
+                        :current-page="currentPageSelected"
+                        :page-sizes="pageSizesSelected"
+                        :page-size="pageSizeSelected"
+                        layout="total, sizes, prev, pager, next, jumper"
+                        :total="totalCountSelected"
+                        popper-class="select_bottom"
                       >
-                        <hite-enum
-                          :value="scope.row.status"
-                          :enum="'sso_account_status'"
-                        ></hite-enum>
-                      </div>
-                    </template>
-                  </hite-static-table>
+                      </el-pagination>
+                    </div>
+                  </div>
                 </hite-form-item>
-                <div class="pagination" v-show="tableAccountSelected.length / pageSizeSelected > 1">
-                  <el-pagination
-                    @size-change="handleSizeChangeSelected"
-                    @current-change="handleCurrentChangeSelected"
-                    :current-page="currentPageSelected"
-                    :page-sizes="pageSizesSelected"
-                    :page-size="pageSizeSelected"
-                    layout="total, sizes, prev, pager, next, jumper"
-                    :total="totalCountSelected"
-                    popper-class="select_bottom"
-                  >
-                  </el-pagination>
-                </div>
               </main>
             </hite-collapse-item>
             <hite-collapse-item title="权限信息" name="3">
@@ -170,12 +172,6 @@
 
 <style lang="scss">
 .roleInfo-container {
-  .pagination {
-    margin-left: 24px;
-    margin-right: 24px;
-    display: flex;
-    justify-content: flex-end;
-  }
   .tree-wrapper {
     display: flex;
     border: 1px solid var(--static-table-wrapper-border-color);
