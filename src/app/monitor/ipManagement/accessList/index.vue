@@ -33,31 +33,21 @@
       width="1000px" height="80%" @close="closeScanParametersDialog">
       <div class="dialog-wrapper" v-loading="scanParametersDialog.loading">
         <hite-form :model="scanParametersDialog.form" :rules="scanParametersDialog.rules" label-position="right"
-          label-width="78px" ref="scanParametersDialogForm" class="content-form">
-          <hite-row>
-            <hite-col :span="10.5">
-              <hite-form-item label="IP告警类型" prop="alertType" key="alertType">
-                <el-checkbox class="alertType-checkbox" v-for="(item) in scanParametersDialog.alertTypeOptions"
-                  :key="item.value" v-model="scanParametersDialog.form[item.formKey]">
-                  {{ item.label }}
-                </el-checkbox>
-              </hite-form-item>
-            </hite-col>
-            <hite-col :span="13.5">
-              <hite-form-item label="告警等级" prop="alertLevel" key="alertLevel">
-                <el-radio-group v-model="scanParametersDialog.form.alertLevel" class="common-level-radios">
-                  <el-radio v-for="opt in scanParametersDialog.commonRadioOptions" :label="opt.value" :key="opt.value">
-                    <span :class="opt.class">{{ opt.label }}</span>
-                  </el-radio>
-                </el-radio-group>
-              </hite-form-item>
-            </hite-col>
-          </hite-row>
+          label-width="78px" ref="scanParametersDialogForm" class="content-form" inline>
+          <hite-form-item label="IP告警类型" prop="alertType" key="alertType" iStyle="padding-right: 0">
+            <el-checkbox class="alertType-checkbox" v-for="(item) in scanParametersDialog.alertTypeOptions"
+              :key="item.value" v-model="scanParametersDialog.form[item.formKey]">
+              {{ item.label }}
+            </el-checkbox>
+          </hite-form-item>
+          <hite-form-item label="告警等级" prop="alertLevel" key="alertLevel" iStyle="padding-right: 0">
+            <alarm-input v-model="scanParametersDialog.form.alertLevel" />
+          </hite-form-item>
         </hite-form>
       </div>
       <div slot="footer" class="dialog-footer" v-loading="scanParametersDialog.loading" element-loading-text=" "
         element-loading-spinner=" ">
-        <el-button @click="closeScanParametersDialog">关闭</el-button>
+        <hite-button type="default" @click="closeScanParametersDialog">关闭</hite-button>
         <hite-button :loading="scanParametersDialog.cfmBtnLoading" @click="updateScanParameters">保存</hite-button>
       </div>
     </hite-dialog>
@@ -75,10 +65,6 @@
   .alertType-checkbox {
     line-height: 32px;
     margin-right: 8px;
-  }
-
-  .common-level-radios {
-    justify-content: start;
   }
 }
 
@@ -106,26 +92,6 @@
 
     .alert-display-word {
       font-size: 14px;
-
-      .urgency {
-        color: #f84040;
-      }
-
-      .senior {
-        color: #ac2de9;
-      }
-
-      .lurgency {
-        color: #f88240;
-      }
-
-      .general {
-        color: #90793d;
-      }
-
-      .hint {
-        color: #44b2ff;
-      }
     }
   }
 }
@@ -144,6 +110,19 @@
 
     &>div {
       margin-bottom: 10px;
+    }
+  }
+
+  .el-radio-group {
+    padding-right: 0;
+    .el-radio {
+      margin-right: 4px;
+      &:last-child {
+        margin-right: 0;
+      }
+      .el-radio__label {
+        padding-left: 8px;
+      }
     }
   }
 }

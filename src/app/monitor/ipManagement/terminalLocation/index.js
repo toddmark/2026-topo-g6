@@ -20,8 +20,7 @@ export default {
           {
             name: "ip",
             label: "IP地址",
-            width: 160,
-            widthFixed: true,
+            width: 118,
             // type: "IP",
             // router: {
             //   name: "terminalLocationDetail",
@@ -32,14 +31,12 @@ export default {
           {
             name: "mac",
             label: "MAC地址",
-            widthFixed: true,
-            width: 160,
+            width: 156,
           },
           {
             name: "resourceLabel",
             label: "资源名称",
-            width: 170,
-            widthFixed: true,
+            width: 169,
             type: "router",
             router: {
               name: "performanceDetail",
@@ -54,25 +51,24 @@ export default {
             name: "metaClass",
             label: "资源类型",
             type: "meta",
-            width: 120,
-            widthFixed: true,
+            width: 110,
           },
           {
             name: "linkIp",
             label: "接入设备",
-            width: 280,
+            width: 260,
             sortable: false,
           },
           {
             name: "linkPort",
             label: "接入端口",
-            width: 270,
+            width: 260,
             sortable: false,
           },
           {
             name: "linkVlan",
             label: "接入Vlan",
-            width: 150,
+            width: 140,
             sortable: false,
           },
           {
@@ -80,21 +76,18 @@ export default {
             label: "准入",
             type: "template",
             width: 70,
-            widthFixed: true,
           },
           {
             name: "ipStatus",
             label: "在线状态",
             type: "template",
-            width: 120,
-            widthFixed: true,
+            width: 95,
           },
           {
             name: "updatedTime",
             label: "更新时间",
             type: "Date",
-            width: 180,
-            widthFixed: true,
+            width: 170,
           },
         ],
         operation: {

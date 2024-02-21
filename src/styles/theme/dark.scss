@@ -27,7 +27,7 @@ body.dark {
   --input-bg-color: #21242C;
   --input__inner-hover-border: #8B9CC2;
   --input__inner-focus-border: #147BF4;
-  --input__inner-disabled-color: rgba(255, 255, 255, 0.6);
+  --input__inner-disabled-color: rgba(255, 255, 255);
   --input__inner-disabled-bg: #323640;
   --input__inner-disabled-border: #556487;
 
@@ -37,7 +37,7 @@ body.dark {
   --select-el-input__inner-readonly-border: #495778;
   --select-el-input__inner-hover-border: #8B9CC2;
   --select-el-input__inner-focus-border: #147BF4;
-  --select-el-input__inner-disabled-color: rgba(255, 255, 255, 0.6);
+  --select-el-input__inner-disabled-color: rgba(255, 255, 255);
   --select-el-input__inner-disabled-bg: #323640;
   --select-el-input__inner-disabled-border: #556487;
   --select-dropdown__item-hover-bg: rgba(20,123,244,0.4);
@@ -98,7 +98,7 @@ body.dark {
   --date-editor-bg: #21242C;
   --date-editor-border-color: #8B9CC2;
   --date-picker-range-bg: #2875CF;
-  --date-picker-range-disabled-color: rgba(255, 255, 255, 0.6);
+  --date-picker-range-disabled-color: rgba(255, 255, 255);
 
   // *menu
   --head-menu-bg: #22242F;
@@ -237,6 +237,7 @@ body.dark {
   --alarm-alarm-item-line-after-bg: #3C404B;
   --alarm-turn-page-border: #2C303B;
   --alarm-turn-page-digit-div-bg: linear-gradient(180deg, #3C404B 0%, #505560 100%);
+  --alarm-alarm-type-wrapper-top-border-color: #555B67;
   --host_resource_last_sampling-hardware-row-bg: #343844;
 
   //* 知识查询

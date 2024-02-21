@@ -445,11 +445,11 @@
         <template slot-scope="{ item }">
           <span :title="`${item.label}`" class="label">{{ item.label }}</span>
         </template>
-        <el-button
+        <hite-button
           @click="clickToolItem('search')"
           slot="append"
           icon="el-icon-search"
-        ></el-button>
+        ></hite-button>
       </el-autocomplete>
 
       <DiscoveryDialog

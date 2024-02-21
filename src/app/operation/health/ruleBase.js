@@ -49,7 +49,8 @@ export default {
     return {
       rules: {
         label: [
-          {required: true, message: '不能为空', trigger: 'blur'}
+          {required: true, message: '不能为空', trigger: 'blur'},
+          {maxlength: true, message: '名称过长', trigger: 'blur'}
         ]
       },
       categoryList: []

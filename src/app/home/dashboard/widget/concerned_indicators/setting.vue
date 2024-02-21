@@ -31,7 +31,7 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="资源名称" :prop="dashboardType == 'dashboard'? 'resourceId': ''">
+                    <hite-form-item label="资源名称" prop="resourceId">
                       <resource-picker v-model="form.resourceId" @change="resourceChange" :show-para="true"></resource-picker>
                     </hite-form-item>
                   </hite-col>
@@ -61,13 +61,14 @@
                           :value="form.metricsItemsPage"
                           :config="indicatorItemTableConfig"
                           @onManualSelectChange="indicatorItemSelectChange"
+                          @onManualSelectAllChange="indicatorItemSelectChange"
                           @rank-change="rankChange"
                         >
                       </hite-static-table>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-row>
+                <hite-row v-if="form.indicatorItem != null && form.indicatorItem.length > 0">
                   <hite-col :span="12">
                     <hite-form-item label="默认排序" prop="orderItem">
                       <hite-select v-model="form.orderItem" :options="orderItemOptions"></hite-select>
@@ -80,7 +81,7 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-row>
+                <hite-row v-if="form.indicatorItem != null && form.indicatorItem.length > 0">
                   <hite-col :span="12">
                     <hite-form-item label="分页" prop="isPage">
                       <hite-checkbox v-model="form.isPage"></hite-checkbox>

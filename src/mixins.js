@@ -394,7 +394,7 @@ Vue.mixin({
         labelProp = labelProp || 'label'
         nodeLabel = data[labelProp]
       }
-      return nodeLabel != null && nodeLabel != '' && nodeLabel.toUpperCase().indexOf(value.toUpperCase()) !== -1;
+      return nodeLabel != null && nodeLabel != '' && nodeLabel.toUpperCase().trim().indexOf(value.toUpperCase().trim()) !== -1;
     },
     $watchPropsChange(props, callback) {
       if(Array.isArray(props)) {
@@ -455,6 +455,25 @@ Vue.mixin({
           return name;
         }
       }
+    },
+    __getDefaultResourceLabel(data) {
+      const { resourceClass, ip } = data;
+      const resourceClassCN = this.__getMetaLabel(resourceClass);
+      const resource = { label: "" };
+
+      if (resourceClassCN) {
+        resource.label += resourceClassCN;
+      }
+
+      if (ip) {
+        if (resource.label) {
+          resource.label += `[${ip}]`;
+        } else {
+          resource.label += `${ip}`;
+        }
+      }
+
+      return resource;
     },
     __getResourceIcon(resource) {
       let icon = resource.icon;
@@ -711,7 +730,7 @@ Vue.mixin({
       return utils.endsWith(str, suffix);
     },
     //数据千进制
-    __tFormatUnit(value, unit, defalutValue) {
+    __tFormatUnit(value, unit, defalutValue, fixed) {
       if (unit == null || unit == "") {
         return value;
       } else {
@@ -723,13 +742,13 @@ Vue.mixin({
             str = defalutValue + unit;
           }
         } else {
-          str = this.__tFormat(value, unit);
+          str = this.__tFormat(value, unit, fixed);
 
         }
         return str;
       }
     },
-    __tFormat(value, unit) {
+    __tFormat(value, unit, fixed) {
       if (value > 1000) {
         let u = "";
         let v = value;
@@ -739,8 +758,12 @@ Vue.mixin({
         } else if (s == "K") {
           u = "M";
         } else if (s == "m") {
-          u = "t";
+          u = "g";
         } else if (s == "M") {
+          u = "G";
+        } else if (s == "g") {
+          u = "t";
+        } else if (s == "G") {
           u = "T";
         } else if (s == "t") {
           u = "p";
@@ -751,9 +774,13 @@ Vue.mixin({
           u = 'K'
         }
         if (u != "") {
+          if(fixed == null) {
+            fixed = 2
+          }
           u = u + unit.slice(1);
-          v = (v / 1000).toFixed(2);
-          return this.__tFormat(v, u);
+          v = (v / 1000).toFixed(fixed);
+          console.log('u, v:', u, v);
+          return this.__tFormat(v, u, fixed);
         }
       }
       let str = value + "";

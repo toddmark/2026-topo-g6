@@ -214,7 +214,7 @@
   .pagination {
     height: 41px;
     padding-top: 1px;
-    padding: 0px 24px;
+    padding: 0px 16px;
     // border-top: 1px solid #3D4355;
     display: flex;
     align-items: center;

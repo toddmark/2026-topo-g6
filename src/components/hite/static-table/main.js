@@ -65,7 +65,9 @@ export default {
       sort: { prop: '', order: '' },
       defaultSelection: null,
       showEmpty: false,
-      showNoColumnEmpty: false
+      showNoColumnEmpty: false,
+      // 全选是否可用
+      allSelectable: false,
     };
   },
   created() {
@@ -352,7 +354,10 @@ export default {
     },
     headerCellClassNameFun({ columnIndex }) {
       let selectIndex = -1
-      if (this.config.selectMode == 'multi' && !this.readonly && this.disabled) {
+      const ifMultiMode = this.config.selectMode == 'multi';
+      const { readonly, disabled, allSelectable } = this;
+
+      if (ifMultiMode && (!readonly && disabled || !allSelectable)) {
         selectIndex = 0
         if (this.config.showIndex) {
           selectIndex = 1
@@ -417,11 +422,23 @@ export default {
     selectable() {
       const ifFunction = typeof this.config.selectable === "function";
 
-      if (ifFunction) {
-        return this.config.selectable;
-      } else {
-        return () => !this.disabled;
-      }
+      return (...args) => {
+        let result = null;
+
+        if (this.disabled) {
+          result = false;
+        } else {
+          if (ifFunction) {
+            result = this.config.selectable(...args);
+          } else {
+            result = true;
+          }
+        }
+
+        this.allSelectable = this.allSelectable || result;
+
+        return result;
+      };
     },
   },
   mounted() {
@@ -432,6 +449,9 @@ export default {
   watch: {
     value: {
       handler(v) {
+        // reset allSelectable to default on value prop change
+        this.allSelectable = false;
+
         if (this.config.selectMode == "multi") {
           const ifFunction = typeof this.config.isSelect === "function";
 

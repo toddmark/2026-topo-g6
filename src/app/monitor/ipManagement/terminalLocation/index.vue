@@ -72,7 +72,7 @@
 }
 
 .container {
-  padding: 8px;
+  padding: 8px 8px 0;
 }
 
 .dialog-wrapper {

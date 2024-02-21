@@ -59,7 +59,7 @@ export default {
           },
           {
             name: "monitorState",
-            label: "监控状态",
+            label: "管理状态",
             width: 120,
             type: "enum",
             enum: "monitor_state",

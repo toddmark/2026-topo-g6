@@ -2,10 +2,10 @@
   <div class="main-table-container">
     <template v-if="searchBar">
       <div class="btn-group">
-        <el-radio-group v-model="search.mode" size="small">
-          <el-radio-button :label="'keywords'" :border="false">模糊搜索</el-radio-button>
-          <el-radio-button :label="'advanced'" :border="false">高级搜索</el-radio-button>
-        </el-radio-group>
+        <hite-radio-group v-model="search.mode" size="small">
+          <hite-radio-button :label="'keywords'" :border="false">模糊搜索</hite-radio-button>
+          <hite-radio-button :label="'advanced'" :border="false">高级搜索</hite-radio-button>
+        </hite-radio-group>
         <div style="display: inline-block;margin-left: 8px;" v-on:keyup.enter="onKeywordSearch" v-if="search.mode == 'keywords'">
           <el-input placeholder="关键字查询" v-model="search.keywords" class="input-with-select search-input" v-on:keyup.enter="onKeywordSearch">
             <div class="search-suffix" slot="suffix" @click="onKeywordSearch">

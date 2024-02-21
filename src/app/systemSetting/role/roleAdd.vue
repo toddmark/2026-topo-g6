@@ -59,7 +59,7 @@
             <hite-collapse-item title="账户信息" name="2">
               <main class="content">
                 <hite-form-item label="账户" prop="account">
-                  <div>
+                  <div class="main-table-container">
                     <div class="a-wrapper">
                       <a
                         @click="dialogTableVisible = true"
@@ -100,21 +100,21 @@
                         </div>
                       </template>
                     </hite-static-table>
+                    <div class="pagination" v-show="tableAccountSelected.length / pageSizeSelected > 1">
+                      <el-pagination
+                        @size-change="handleSizeChangeSelected"
+                        @current-change="handleCurrentChangeSelected"
+                        :current-page="currentPageSelected"
+                        :page-sizes="pageSizesSelected"
+                        :page-size="pageSizeSelected"
+                        layout="total, sizes, prev, pager, next, jumper"
+                        :total="totalCountSelected"
+                        popper-class="select_bottom"
+                      >
+                      </el-pagination>
+                    </div>
                   </div>
                 </hite-form-item>
-                <div class="pagination" v-show="tableAccountSelected.length / pageSizeSelected > 1">
-                  <el-pagination
-                    @size-change="handleSizeChangeSelected"
-                    @current-change="handleCurrentChangeSelected"
-                    :current-page="currentPageSelected"
-                    :page-sizes="pageSizesSelected"
-                    :page-size="pageSizeSelected"
-                    layout="total, sizes, prev, pager, next, jumper"
-                    :total="totalCountSelected"
-                    popper-class="select_bottom"
-                  >
-                  </el-pagination>
-                </div>
               </main>
             </hite-collapse-item>
             <hite-collapse-item title="权限信息" name="3">
@@ -225,12 +225,6 @@
 
 <style lang="scss">
 .roleAdd-container {
-  .pagination {
-    margin-left: 24px;
-    margin-right: 24px;
-    display: flex;
-    justify-content: flex-end;
-  }
   .tree-wrapper {
     display: flex;
     border: 1px solid var(--static-table-wrapper-border-color);

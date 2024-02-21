@@ -305,7 +305,7 @@ export default {
     changeHandle(index, val, filter) {
       //介于和在列表中的paramsFR等暂时不清空
       this.search.filters[index].params = ""
-      this.search.filters[index].comparison = ""
+      // this.search.filters[index].comparison = ""
       if (this.search.columns && this.search.columns.length > 0) {
         for (let col of this.search.columns) {
           if (col.value == val) {

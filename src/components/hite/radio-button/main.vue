@@ -3,6 +3,7 @@
     :label="label" 
     :disabled="disabled" 
     :name="name"
+    v-bind="$attrs"
   >
     <slot></slot>
   </el-radio-button>

@@ -6,43 +6,120 @@
  */
 
 export const levelOrderTraversal = ({ root, cb, rootLevel = 1 } = {}) => {
-    // 空树,直接返回
-    if (!root) return;
+  // 空树,直接返回
+  if (!root) return;
 
-    const rootIsArray = Array.isArray(root);
-    const arrayRoot = rootIsArray ? root : [root];
+  const rootIsArray = Array.isArray(root);
+  const arrayRoot = rootIsArray ? root : [root];
 
-    // 队列维护树的每层节点
-    const queue = [];
-    arrayRoot.forEach((node) => {
-        // 将根节点和他所对应的层数入队列
-        queue.push({ node, level: rootLevel });
-    });
+  // 队列维护树的每层节点
+  const queue = [];
+  arrayRoot.forEach((node) => {
+    // 将根节点和他所对应的层数入队列
+    queue.push({ node, level: rootLevel });
+  });
 
-    // 循环队列
-    while (queue.length) {
-        // 出队
-        const { node, level } = queue.shift();
-        // 调用回调
-        const breakLoop = typeof cb === "function" && cb({ node, level });
+  // 循环队列
+  while (queue.length) {
+    // 出队
+    const { node, level } = queue.shift();
+    // 调用回调
+    const breakLoop = typeof cb === "function" && cb({ node, level });
 
-        if (breakLoop) break;
+    if (breakLoop) break;
 
-        if (Array.isArray(node.children) && node.children.length) {
-            node.children.forEach((node) => {
-                queue.push({ node, level: level + 1 });
-            })
-        }
+    if (Array.isArray(node.children) && node.children.length) {
+      node.children.forEach((node) => {
+        queue.push({ node, level: level + 1 });
+      });
     }
+  }
 
-    return root;
+  return root;
+};
+
+// 后序遍历函数
+export const postOrderTraversal = ({ root, cb, rootLevel = 1 } = {}) => {
+  if (!root) return; // 如果根节点为空，直接返回
+
+  const rootIsArray = Array.isArray(root);
+  const arrayRoot = rootIsArray ? root : [root];
+
+  const stack = []; // 使用一个栈来辅助迭代
+  arrayRoot.forEach((node) => {
+    // 将根节点和他所对应的层数入队列
+    stack.push({ node, level: rootLevel });
+  });
+
+  const visited = new Set(); // 使用一个集合来记录已访问过的节点
+
+  while (stack.length > 0) {
+    const { node, level } = stack[stack.length - 1];
+
+    // 如果当前节点的所有子节点都已经访问过，则输出当前节点的值，并将当前节点出栈
+    if (
+      !node.children ||
+      node.children.length === 0 ||
+      node.children.every((child) => visited.has(child))
+    ) {
+      typeof cb === "function" && cb({ node, level });
+
+      stack.pop();
+      visited.add(node);
+    } else {
+      // 否则，将当前节点的未访问过的子节点入栈
+      for (const child of node.children) {
+        if (!visited.has(child)) {
+          stack.push({ node: child, level: level + 1 });
+        }
+      }
+    }
+  }
+
+  return root;
+};
+
+// 拷贝树
+export const handleFilterData = ({
+  root,
+  cb = () => true,
+  children = [],
+  level = 1,
+}) => {
+  // 空树,直接返回
+  if (!root) return;
+
+  const rootIsArray = Array.isArray(root);
+  const arrayRoot = rootIsArray ? root : [root];
+
+  arrayRoot.forEach((node) => {
+    const filterResult = typeof cb === "function" ? cb({ node, level }) : true;
+
+    if (filterResult) {
+      // 筛选条件
+      const newNode = {
+        ...node,
+        children: [],
+      };
+      children.push(newNode);
+      node.children?.length &&
+        handleFilterData({
+          root: node.children,
+          cb,
+          children: newNode.children,
+          level: level + 1,
+        });
+    }
+  });
+
+  return children;
 };
 
 // 标记节点的层级
 export const markNodeLevel = ({ root }) =>
-    levelOrderTraversal({
-        root,
-        cb: ({ node, level }) => {
-            node.level = level;
-        }
-    });
+  levelOrderTraversal({
+    root,
+    cb: ({ node, level }) => {
+      node.level = level;
+    },
+  });

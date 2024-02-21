@@ -17,7 +17,7 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <el-button  type="default" @click="closeResourceDialog">取消</el-button>
+        <hite-button  type="default" @click="closeResourceDialog">取消</hite-button>
         <hite-button @click="confirmResource">确定</hite-button>
       </div>
     </hite-dialog>

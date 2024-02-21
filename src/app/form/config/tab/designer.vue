@@ -106,7 +106,7 @@
     <el-card class="right-side" shadow="never">
       <div slot="header">
         <span>{{selectElement != null? elementLabel + ' - 设置': '页面设置'}}</span>
-        <el-button v-if="selectElement != null" style="float: right; padding: 3px 0" type="text" @click="toFormSetting">返回</el-button>
+        <hite-button v-if="selectElement != null" style="float: right; padding: 3px 0" type="text" @click="toFormSetting">返回</hite-button>
       </div>
       <el-scrollbar>
         <div>

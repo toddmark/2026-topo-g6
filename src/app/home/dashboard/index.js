@@ -124,7 +124,6 @@ export default {
       },
       widgetPage: [],
       dialogSettingWidgetVisible: false,
-      dialogCopySettingWidgetVisible: false,
       isUnfold: true, // 是否展开状态
       switchIcon: 'to-left',
       renameLock: false,
@@ -151,6 +150,7 @@ export default {
         'link_topN',
         'host_resource_last_sampling',
       ],
+      selectedWidget: null,
       copyItem: null,
     }
   },
@@ -196,6 +196,7 @@ export default {
         if(res.status == 200) {
           this.widgetPage = res.data.rows
           this.widgetTableConfig.total = res.data.total
+          this.selectedWidget = null
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
@@ -307,6 +308,7 @@ export default {
       this.dialogAddWidgetVisible = true
     },
     closeDialogAddWidget() {
+      this.selectedWidget = null
       this.dialogAddWidgetVisible = false
       this.widgetTableConfig.pageNum = 1
     },
@@ -333,15 +335,12 @@ export default {
           ...item.config
         }
       }
-      // this.widgets.push(tempItem)
-      // this.beChanged = true
       this.$nextTick(() => {
-        this.dialogCopySettingWidgetVisible = true
+        this.dialogSettingWidgetVisible = true
       })
     },
-    confirmWidget() {
-      const selectedWidget = this.$refs.table.getSelection()
-      if (selectedWidget == null) {
+    confirmAddWidget() {
+      if (this.selectedWidget == null) {
         this.$message({
           message: '请选择面板',
           type: 'warning'
@@ -354,29 +353,27 @@ export default {
           maxY = w.y
         }
       })
-      const tempItem = {
+      this.copyItem = {
         x: 0,
         y: maxY,
         width: 12,
         w: 12,
         height: 8,
         h: 8,
-        i: selectedWidget.name + randomName(16),
-        name: selectedWidget.name,
+        i: this.selectedWidget.name + randomName(16),
+        name: this.selectedWidget.name,
         showLabel: '1',
-        label: selectedWidget.label,
+        label: this.selectedWidget.label,
         frequency: -1,
         config: {
-          ...selectedWidget,
+          ...this.selectedWidget,
           hasSetting: false
         }
       }
-      this.widgets.push(tempItem)
       this.dialogAddWidgetVisible = false
       this.widgetTableConfig.pageNum = 1
-      this.beChanged = true
       this.$nextTick(() => {
-        this.settingWidget(tempItem)
+        this.dialogSettingWidgetVisible = true
       })
     },
     renameDashboard(item) {
@@ -497,30 +494,17 @@ export default {
       }
     },
     settingWidget(item) {
-      this.currWidget = item
+      this.copyItem = item
+      this.copyItem.nopush = true
       this.dialogSettingWidgetVisible = true
     },
     confirmSettingWidget() {
-      this.$refs[this.currWidget.name + 'Setting'].getForm(data => {
-        if(!data) {
-          return
-        }
-        this.currWidget.showLabel = data.showLabel
-        this.currWidget.label = data.label
-        this.currWidget.frequency = data.frequency
-        this.currWidget.i = data.name + randomName(16),
-        this.currWidget.config = data
-        this.currWidget.config.hasSetting = true
-        this.dialogSettingWidgetVisible = false
-      })
-
-      this.beChanged = true
-    },
-    confirmCopySettingWidget() {
       this.$refs[this.copyItem.name + 'Setting'].getForm(data => {
         if(!data) {
           return
         }
+        const nopush = this.copyItem.nopush
+        Reflect.deleteProperty(this.copyItem, 'nopush')
         this.currWidget = this.copyItem
         this.currWidget.showLabel = data.showLabel
         this.currWidget.label = data.label
@@ -528,15 +512,18 @@ export default {
         this.currWidget.i = data.name + randomName(16),
         this.currWidget.config = data
         this.currWidget.config.hasSetting = true
-        this.widgets.push(this.currWidget)
-        this.dialogCopySettingWidgetVisible = false
+        if(!nopush) {
+          this.widgets.push(this.currWidget)
+        }
+        this.copyItem = null
+        this.dialogSettingWidgetVisible = false
       })
 
       this.beChanged = true
     },
-    closeCopySettingWidgetDialog() {
+    closeSettingWidgetDialog() {
       this.copyItem = null
-      this.dialogCopySettingWidgetVisible = false
+      this.dialogSettingWidgetVisible = false
     },
     delWidget(item) {
       const index = this.widgets.findIndex(w => w.i === item.i)
@@ -568,6 +555,9 @@ export default {
     },
     isBusy(item, val) {
       this.$set(item, 'busy', val)
+    },
+    selectWidgetChange(row) {
+      this.selectedWidget = row
     }
   },
   beforeDestroy() {

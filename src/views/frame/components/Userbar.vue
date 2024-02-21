@@ -18,7 +18,7 @@
         </span>
         <el-dropdown-menu slot="dropdown" class="user-setting">
           <el-dropdown-item @click.native="openUserInfoDialog">{{ userInfo.name }}</el-dropdown-item>
-          <el-dropdown-item @click.native="dialogResetPasswordVisible=true">重置密码</el-dropdown-item>
+          <el-dropdown-item @click.native="dialogResetPasswordVisible=true">修改密码</el-dropdown-item>
           <el-dropdown-item @click.native="dialogUserPreferVisible=true">个人偏好</el-dropdown-item>
           <el-dropdown-item @click.native="dialogLicenseVisible=true">许可证</el-dropdown-item>
           <!-- <el-dropdown-item @click.native="showThemeChange = true">主题切换</el-dropdown-item> -->
@@ -122,7 +122,7 @@
         <hite-button @click="dialogUserInfoVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="重置密码" :visible.sync="dialogResetPasswordVisible" width="560px" height="336px"
+    <hite-dialog title="修改密码" :visible.sync="dialogResetPasswordVisible" width="560px" height="336px"
                  @close="resetPasswordDialog">
       <div class="dialog-wrapper dialog-form">
         <div class="tip">

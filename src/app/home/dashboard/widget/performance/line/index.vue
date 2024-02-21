@@ -25,7 +25,7 @@
                 :value="pageCopy.slice((tableConfig.pageNum - 1) * tableConfig.pageSize, tableConfig.pageNum * tableConfig.pageSize)"
                 :config="tableConfig"
                 @sortChange="sortChange"
-                v-if="showTable && tableType == '1'"
+                v-show="showTable && tableType == '1'"
               >
               </hite-static-table>
             </el-tab-pane>
@@ -34,7 +34,7 @@
                 :value="pageCopy.slice((tableConfig.pageNum - 1) * tableConfig.pageSize, tableConfig.pageNum * tableConfig.pageSize)"
                 :config="tableConfig"
                 @sortChange="sortChange"
-                v-if="showTable && tableType == '2'"
+                v-show="showTable && tableType == '2'"
               >
               </hite-static-table>
             </el-tab-pane>
@@ -96,7 +96,7 @@
         tableConfig: {
           selectMode: false,
           columns: [
-            { name: "time", label: "时间", type: Date, width:100},
+            { name: "time", label: "时间", type: Date, width:180, widthFixed: true },
             { name: "value", label: "值", width:100},
           ],
           tableHeight: undefined,
@@ -1191,7 +1191,7 @@
         .front-sec {
           flex: 1;
           margin-right: 20px;
-          padding-left: 8px;
+          // padding-left: 8px;
           display: flex;
           justify-content: flex-start;
           align-items: center;

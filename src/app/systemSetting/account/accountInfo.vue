@@ -109,31 +109,33 @@
             <hite-collapse-item title="角色信息" name="2">
               <main class="content">
                 <hite-form-item label="角色">
-                  <hite-static-table
-                    ref="tableSelected"
-                    :value="
-                      tableRoleSelected.slice(
-                        (currentPageSelected - 1) * pageSizeSelected,
-                        currentPageSelected * pageSizeSelected
-                      )
-                    "
-                    :config="tableConfigSelected"
-                  >
-                  </hite-static-table>
+                  <div class="main-table-container">
+                    <hite-static-table
+                      ref="tableSelected"
+                      :value="
+                        tableRoleSelected.slice(
+                          (currentPageSelected - 1) * pageSizeSelected,
+                          currentPageSelected * pageSizeSelected
+                        )
+                      "
+                      :config="tableConfigSelected"
+                    >
+                    </hite-static-table>
+                    <div class="pagination" v-show="tableRoleSelected.length / pageSizeSelected > 1">
+                      <el-pagination
+                        @size-change="handleSizeChangeSelected"
+                        @current-change="handleCurrentChangeSelected"
+                        :current-page="currentPageSelected"
+                        :page-sizes="pageSizesSelected"
+                        :page-size="pageSizeSelected"
+                        layout="total, sizes, prev, pager, next, jumper"
+                        :total="totalCountSelected"
+                        popper-class="select_bottom"
+                      >
+                      </el-pagination>
+                    </div>
+                  </div>
                 </hite-form-item>
-                <div class="pagination" v-show="tableRoleSelected.length / pageSizeSelected > 1">
-                  <el-pagination
-                    @size-change="handleSizeChangeSelected"
-                    @current-change="handleCurrentChangeSelected"
-                    :current-page="currentPageSelected"
-                    :page-sizes="pageSizesSelected"
-                    :page-size="pageSizeSelected"
-                    layout="total, sizes, prev, pager, next, jumper"
-                    :total="totalCountSelected"
-                    popper-class="select_bottom"
-                  >
-                  </el-pagination>
-                </div>
               </main>
             </hite-collapse-item>
           </hite-form>
@@ -148,11 +150,6 @@
 
 <style lang="scss">
 .accountInfo-container {
-  .pagination {
-    margin-left: 24px;
-    margin-right: 24px;
-    display: flex;
-    justify-content: flex-end;
-  }
+
 }
 </style>
