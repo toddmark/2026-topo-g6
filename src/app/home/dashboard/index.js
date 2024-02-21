@@ -150,6 +150,7 @@ export default {
         'link_topN',
         'host_resource_last_sampling',
       ],
+      selectedWidget: null,
       copyItem: null,
     }
   },
@@ -195,6 +196,7 @@ export default {
         if(res.status == 200) {
           this.widgetPage = res.data.rows
           this.widgetTableConfig.total = res.data.total
+          this.selectedWidget = null
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
@@ -306,6 +308,7 @@ export default {
       this.dialogAddWidgetVisible = true
     },
     closeDialogAddWidget() {
+      this.selectedWidget = null
       this.dialogAddWidgetVisible = false
       this.widgetTableConfig.pageNum = 1
     },
@@ -337,8 +340,7 @@ export default {
       })
     },
     confirmAddWidget() {
-      const selectedWidget = this.$refs.table.getSelection()
-      if (selectedWidget == null) {
+      if (this.selectedWidget == null) {
         this.$message({
           message: '请选择面板',
           type: 'warning'
@@ -358,13 +360,13 @@ export default {
         w: 12,
         height: 8,
         h: 8,
-        i: selectedWidget.name + randomName(16),
-        name: selectedWidget.name,
+        i: this.selectedWidget.name + randomName(16),
+        name: this.selectedWidget.name,
         showLabel: '1',
-        label: selectedWidget.label,
+        label: this.selectedWidget.label,
         frequency: -1,
         config: {
-          ...selectedWidget,
+          ...this.selectedWidget,
           hasSetting: false
         }
       }
@@ -553,6 +555,9 @@ export default {
     },
     isBusy(item, val) {
       this.$set(item, 'busy', val)
+    },
+    selectWidgetChange(row) {
+      this.selectedWidget = row
     }
   },
   beforeDestroy() {

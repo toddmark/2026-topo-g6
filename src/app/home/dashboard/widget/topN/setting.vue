@@ -65,13 +65,14 @@
                           :value="form.metricsItemsPage"
                           :config="indicatorItemTableConfig"
                           @onManualSelectChange="indicatorItemSelectChange"
+                          @onManualSelectAllChange="indicatorItemSelectChange"
                           @rank-change="rankChange"
                         >
                       </hite-static-table>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-row>
+                <hite-row v-if="form.indicatorItem != null && form.indicatorItem.length > 0">
                   <hite-col :span="12">
                     <hite-form-item label="默认排序" prop="orderItem">
                       <hite-select v-model="form.orderItem" :options="orderItemOptions"></hite-select>
