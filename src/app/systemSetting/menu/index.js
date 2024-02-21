@@ -3,6 +3,7 @@ import roleService from "@/api/systemSetting/role/roleService";
 import imgSetting from '@/app/components/imgSetting'
 import formSelect from '@/app/components/form/select'
 import dashboardService from '@/api/home/dashboard/dashboardService.js';
+import { handleFilterData } from "@/utils/tree";
 
 export default {
   name: 'menu',
@@ -193,7 +194,14 @@ export default {
     getData() {
       return menuService.queryMenu().then(res => {
         if (res.status == 200) {
-          this.treeData = res.data
+          this.treeData = handleFilterData({
+            root: res.data,
+            cb({ node }) {
+              const ifDevMenu = node.name === "dev";
+
+              return !ifDevMenu;
+            },
+          });
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)

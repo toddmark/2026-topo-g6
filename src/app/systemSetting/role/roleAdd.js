@@ -3,6 +3,8 @@ import accountService from "@/api/systemSetting/account/accountService";
 import menuService from '@/api/systemSetting/menu/menuService.js';
 import permissionService from '@/api/permission/permissionService.js';
 import rowPermission from "@/api/data/rowPermission.json";
+import { postOrderTraversal } from "@/utils/tree";
+import { getArray } from "@/utils/index";
 
 export default {
   name: 'roleAdd',
@@ -172,13 +174,45 @@ export default {
     getMenuTree() {
       menuService.queryMenu().then(res => {
         if (res.status == 200) {
-          this.menuTreeData = res.data
-          this.addPermissionId(this.menuTreeData, 'menu', 1)
+          const checkedKeys = [];
+          let devMenu = null;
+
+          this.addPermissionId(res.data, 'menu', 1)
+
+          this.menuTreeData = postOrderTraversal({
+            root: res.data,
+            cb({ node, level }) {
+              const children = getArray(node.children);
+
+              if (level === 1) { // 一级菜单
+                // 一级菜单的所有子节点即二级节点禁用，那么一级节点也禁用
+                node.disabled = children.length > 0 && children.every((child) => child.disabled);
+              } else if (level === 2) { // 二级菜单
+                // 二级菜单且是叶子节点
+                const ifLeafNodeInLevel2 = children.length === 0;
+
+                if (ifLeafNodeInLevel2) {
+                  node.disabled = ifLeafNodeInLevel2;
+                  checkedKeys.push(node.id);
+                }
+              }
+
+              if (node.name === "dev") {
+                devMenu = node;
+              }
+            },
+          });
+
           this.$nextTick(() => {
             document.querySelectorAll('.menu-tree .el-tree-node__content').forEach(item => {
               item.style.marginLeft = item.style.paddingLeft
               item.style.paddingLeft = '0px'
             })
+
+            this.$refs.menutree.setCheckedKeys(checkedKeys);
+            this.$nextTick(() => {
+              this.$refs.menutree.remove(devMenu);
+            });
           })
         } else {
           // this.$message.error(res.message);

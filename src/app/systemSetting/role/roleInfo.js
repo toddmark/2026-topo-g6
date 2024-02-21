@@ -3,6 +3,8 @@ import menuService from '@/api/systemSetting/menu/menuService.js';
 import permissionService from '@/api/permission/permissionService.js';
 import rowPermission from "@/api/data/rowPermission.json";
 import { debounce } from "lodash";
+import { postOrderTraversal } from "@/utils/tree";
+import { getArray } from "@/utils/index";
 
 export default {
   name: 'roleInfo',
@@ -160,14 +162,40 @@ export default {
     getMenuTree() {
       menuService.queryMenu().then(res => {
         if (res.status == 200) {
-          this.menuTreeData = res.data
-          this.addPermissionId(this.menuTreeData, 'menu', 1)
+          const checkedKeys = [];
+          let devMenu = null;
+
+          this.addPermissionId(res.data, 'menu', 1)
+
+          this.menuTreeData = postOrderTraversal({
+            root: res.data,
+            cb: ({ node, level }) => {
+              const children = getArray(node.children);
+              const ifLeafNode = children.length === 0;
+              const ifLeafNodeInLevel2 = level === 2 && ifLeafNode;
+
+              if (ifLeafNodeInLevel2) {
+                checkedKeys.push(node.id);
+              } else if(this.permissionIdList.includes(node.viewId)) {
+                checkedKeys.push(node.id);
+              }
+
+              if (node.name === "dev") {
+                devMenu = node;
+              }
+            },
+          });
+
           this.$nextTick(() => {
-            this.initCheckMenu(this.menuTreeData, 'menu')
             document.querySelectorAll('.menu-tree .el-tree-node__content').forEach(item => {
               item.style.marginLeft = item.style.paddingLeft
               item.style.paddingLeft = '0px'
             })
+
+            this.$refs.menutree.setCheckedKeys(checkedKeys);
+            this.$nextTick(() => {
+              this.$refs.menutree.remove(devMenu);
+            });
           })
         } else {
           // this.$message.error(res.message);
