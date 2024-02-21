@@ -19,7 +19,8 @@ export default {
           actions: [
             { name: "add", label: "新增", icon: "add", act: this.addRow },
             { name: "edit", label: "编辑", icon: "edit", act: this.openEdit },
-            { name: "delete", label: "删除", icon: "delete", act: this.deleteRow }]
+            { name: "delete", label: "删除", icon: "delete", act: this.deleteRow }],
+            width: 200
         },
       },
       cConfig: {
@@ -30,7 +31,8 @@ export default {
         ],
         operation: {
           actions: [{ name: "edit", label: "编辑", icon: "edit", act: this.openEdit },
-          { name: "delete", label: "删除", icon: "delete", act: this.deleteRow }]
+          { name: "delete", label: "删除", icon: "delete", act: this.deleteRow }],
+          width: 200
         },
       },
       data: [],

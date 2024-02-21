@@ -118,7 +118,6 @@ export default {
   },
   methods: {
     onChange(val) {
-      console.log(val);
       this.dispatch('ElFormItem', 'el.form.change', [val]);
     },
     listDict() {

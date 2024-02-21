@@ -67,6 +67,8 @@ export default {
         if (isEdit) {
           this.form.fileName = data.label;
         }
+      }else {
+        this.currentNodeData = null;
       }
     },
     confirm() {

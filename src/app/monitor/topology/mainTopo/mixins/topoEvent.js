@@ -71,11 +71,13 @@ export default {
       const edgesCollect = {};
       edges.forEach((edge, i) => {
         const model = edge;
-        const key = [Number(model.source), Number(model.target)].sort((a, b) => { return a - b }).join("-");
-        if (edgesCollect[key]) {
-          edgesCollect[key].push(edge)
+        const currentKey = `${model.source}-${model.target}`;
+        const reverseKey = `${model.target}-${model.source}`;
+
+        if (edgesCollect[currentKey] || edgesCollect[reverseKey]) {
+          edgesCollect[currentKey].push(edge)
         } else {
-          edgesCollect[key] = [edge];
+          edgesCollect[currentKey] = [edge];
         }
       });
 
@@ -90,6 +92,7 @@ export default {
           })
           G6.Util.processParallelEdges(edgesCollect[item], 15, "topo-quadratic");
         } else if (edgesCollect[item].length === 1 && edgesCollect[item][0].type === 'topo-quadratic') {
+
           // 当且仅当两点之间只有一条边，且边类型为二次曲线时
           // edgesCollect[item][0].type = "line";
           // edgesCollect[item][0].shape = "line";
@@ -142,6 +145,7 @@ export default {
         tempModel = {
           ...tempModel,
           ...model,
+          label: "",
         }
       }
 
@@ -312,7 +316,7 @@ export default {
 
       graph.on("edge:dblclick", (evt) => {
         const { item } = evt;
-        console.log("🚀 ~ graph.on ~ item:", item.getModel())
+        // console.log("🚀 ~ graph.on ~ item:", item.getModel())
         const model = item.getModel();
 
         if (this.$refs["topoTool"].isEdit) {
@@ -333,7 +337,7 @@ export default {
       graph.on("edge:mouseleave", (evt) => {
         const { item } = evt;
         const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
-        // 快速滑动时，动画的延迟会让前后数据重叠，所以，直接干掉数据节点,调试tooltip数据时，建议注释下行代码
+        // !快速滑动时，动画的延迟会让前后数据重叠，所以，直接干掉数据节点,调试tooltip数据时，建议注释下行代码
         if (tooltipDom) {
           tooltipDom.innerHTML = '';
         }
@@ -397,6 +401,7 @@ export default {
         }
         // 调用了该方法以后，会将所有的 edge.type 描述为 "quadratic" 属性
         this.aftercreateedge();
+
 
         // 数据已经更新，刷新视图
         this.graph.getEdges().map(item => {

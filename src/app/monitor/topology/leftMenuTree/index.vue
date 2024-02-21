@@ -33,7 +33,9 @@
       class="menu-tree"
       :data="treeData"
       default-expand-all
-      :filter-node-method="(value, data, node) => this.$filterNode(value, data, node)"
+      :filter-node-method="
+        (value, data, node) => this.$filterNode(value, data, node)
+      "
       ref="tree"
       draggable
       :allow-drop="allowDrop"
@@ -239,16 +241,14 @@ export default {
     },
 
     openNameDialog(type, data = null, isEdit = false, confirmFn) {
+      // if (!data && this.currentNode) {
+      //   data = this.currentNode;
+      // }
       this.$refs["AddTreeNode"].toggleVisible(type, data, isEdit, confirmFn);
     },
 
     createTreeNode(treeNode, type, isEdit) {
-      console.log(
-        "🚀 ~ createTreeNode ~ treeNode, type, isEdit:",
-        treeNode,
-        type,
-        isEdit
-      );
+
       let toRoot = false;
       if (treeNode.parentId === undefined) {
         treeNode.parentId = 0;
@@ -267,27 +267,28 @@ export default {
           });
         }
       } else {
-        if (this.currentNode.id && !toRoot) {
-          if (!this.currentNode.isLeaf) {
+        if (treeNode.id && !toRoot) {
+          if (!treeNode.isLeaf) {
             // 节点为文件夹时
             if (type === "文件夹") {
               // 添加文件夹，parentId  为当前选中的 id
-              paramsTreeNode.parentId = this.currentNode.id;
+              paramsTreeNode.parentId = treeNode.id;
             } else {
               // 添加拓扑图, categoryId 为文件夹 id
-              paramsTreeNode.categoryId = this.currentNode.id || 0;
+              paramsTreeNode.categoryId = treeNode.id || 0;
             }
           } else {
             // 节点为拓扑图时
+            console.log("!!!");
             if (type === "文件夹") {
               // 添加文件夹，parentId 为 当前选中的 parentId
-              paramsTreeNode.parentId = this.currentNode.parentId;
+              paramsTreeNode.parentId = treeNode.parentId;
             } else {
               // 添加拓扑图, categoryId 为节点的 parentId
-              paramsTreeNode.categoryId = this.currentNode.parentId || 0;
+              paramsTreeNode.categoryId = treeNode.parentId || 0;
             }
           }
-          paramsTreeNode.sort = ++this.currentNode.sort;
+          paramsTreeNode.sort = ++treeNode.sort;
         } else {
           paramsTreeNode.categoryId = 0;
           paramsTreeNode.sort = 0;
@@ -301,7 +302,7 @@ export default {
           }).then((res) => {
             if (res.data === null) {
               // this.$message.error(res.message);
-              this.$errorTip(res.message);
+              this.$errorTip("参数错误" || res.message);
               return;
             }
             this.getCategoryTree();
@@ -316,7 +317,7 @@ export default {
           }).then((res) => {
             if (res.data === null) {
               // this.$message.error(res.message);
-              this.$errorTip(res.message);
+              this.$errorTip("参数错误" || res.message);
               return;
             }
             this.getCategoryTree();
@@ -559,6 +560,8 @@ export default {
     }
     .node-operate {
       display: none;
+      position: relative;
+      top: 2px;
     }
   }
 }

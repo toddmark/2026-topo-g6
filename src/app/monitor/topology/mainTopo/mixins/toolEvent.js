@@ -1,5 +1,5 @@
 import G6 from "@antv/g6";
-import { getAlignType, executeAnimation, isFloatImgById, Grid } from "../../g6Assets/utils";
+import { getAlignType, executeAnimation, isFloatImgById, Grid, formatEdgeLabel } from "../../g6Assets/utils";
 import { mode } from "crypto-js";
 
 export default {
@@ -181,9 +181,7 @@ export default {
             // label: "树形",
             "dagre": {
               type: 'dagre',
-              nodesep: 100,
-              ranksep: 100,
-              controlPoints: true
+              rankdir: 'TB'
             },
             // label: "网格",
             "grid": {
@@ -238,31 +236,51 @@ export default {
             this.changeLoading(true, "拓扑布局中...")
           }
 
-          const subgraphLayout = new G6.Layout[topoToolVue.layoutType](layoutConfig[topoToolVue.layoutType]);
-          subgraphLayout.init({
-            nodes: renderData.nodes.filter(item => !item.config.isLock),
-            // edges: renderData.edges,
-          });
+          if (topoToolVue.layoutType === 'dagre') {
+            // !布局树形特殊处理 http://192.168.7.24:8585/browse/NMS2-2017
+            if (!layoutConfig[topoToolVue.layoutType]) {
+              layoutConfig = { type: topoToolVue.layoutType };
+              this.graph.updateLayout(layoutConfig);
+            } else {
+              this.graph.updateLayout(layoutConfig[topoToolVue.layoutType]);
+            }
+            this.graph.fitView(20);
+            setTimeout(() => {
+              this.graph.positionsAnimate();
+            }, 0)
+
+          } else {
+
+            const subgraphLayout = new G6.Layout[layoutConfig[topoToolVue.layoutType].type](layoutConfig[topoToolVue.layoutType]);
+            subgraphLayout.init({
+              nodes: renderData.nodes.filter(item => !item.config.isLock),
+              // edges: renderData.edges,
+            });
 
 
-          // 执行布局
-          subgraphLayout.execute();
+            // 执行布局
+            subgraphLayout.execute();
 
-          // 图实例根据数据更新节点位置
-          this.graph.positionsAnimate();
+            // 图实例根据数据更新节点位置
+            this.graph.positionsAnimate();
 
-          // this.$message.info("布局中...");
+            //! 离谱，但是有效 http://192.168.7.24:8585/browse/NMS2-1977?filter=10306
+            setTimeout(() => {
+              if (topoToolVue.layoutType === 'force') {
+                const subgraphLayout = new G6.Layout[topoToolVue.layoutType](layoutConfig[topoToolVue.layoutType]);
+                subgraphLayout.init({
+                  nodes: renderData.nodes.filter(item => !item.config.isLock),
+                  // edges: renderData.edges,
+                });
+                // 执行布局
+                subgraphLayout.execute();
+                // 图实例根据数据更新节点位置
+                this.graph.positionsAnimate();
+              }
+            }, 200)
+          }
 
-          // if (!layoutConfig[topoToolVue.layoutType]) {
-          //   layoutConfig = { type: topoToolVue.layoutType };
-          //   this.graph.updateLayout(layoutConfig);
-          // } else {
-          //   this.graph.updateLayout(layoutConfig[topoToolVue.layoutType]);
-          // }
-          // this.graph.fitView(20);
-          // setTimeout(() => {
-          //   this.$message.success("布局完成！");
-          // }, 1000);
+
           break;
 
         case "alignType":
@@ -280,6 +298,9 @@ export default {
             // http://192.168.7.24:8585/browse/NMS2-1390?filter=10306
             this.graph.changeData();
             this.sortLayerOrder();
+            nodes.forEach(item => {
+              this.graph.setItemState(item, "selected", true);
+            })
           });
           break;
 
@@ -335,30 +356,26 @@ export default {
           this.graph.getEdges()?.forEach(item => {
             const model = item.getModel();
             const { config } = model;
-            const { label, metaClass, ip, fromPortName, toPortName } = config.resourceInfo;
-            let resultLabel = '';
-            const switchLabel = this.config.linkLabelType || [];
-
-            if (switchLabel.length === 0) {
-              resultLabel = ""
+            if (!config) {
+              return;
             }
 
-            if (switchLabel.includes("label")) {
-              resultLabel += label + '\n';
+
+            const newConfig = {
+              ...model.config,
+              linkLabelType: this.config.linkLabelType
             }
 
-            if (switchLabel.includes("port")) {
-              resultLabel += `[${fromPortName}]-[${toPortName}]\n`;
-            }
+            let resultLabel = formatEdgeLabel({
+              ...model, config: newConfig
+            });
 
             item.update({
               showLabel: this.config.linkLabelType.length > 0,
               label: resultLabel,
-              config: {
-                ...model.config,
-                linkLabelType: this.config.linkLabelType
-              }
+              config: newConfig
             })
+
           });
           this.graph.changeData(renderData);
           break;
@@ -408,7 +425,12 @@ export default {
             return result;
           })
 
-          items = items.concat(tempEdges);
+          const tempComboxs = this.graph.getCombos().filter((item) => {
+            const model = item.getModel();
+            return model.label === topoToolVue.searchLabel || topoToolVue.searchLabel === '';
+          })
+
+          items = items.concat(tempEdges, tempComboxs);
 
           if (items.length === 0) {
             this.$message.error("没有找到");

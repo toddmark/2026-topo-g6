@@ -31,6 +31,13 @@ export default {
     nodeClick: {
       type: Function
     },
+    root:{
+      require: false,
+      default:"Resource"
+    },
+    ignore:{
+      require: false,
+    },
   },
   watch: {
     filterText(val) {
@@ -42,13 +49,31 @@ export default {
   },
   methods: {
     getData() {
-      this.treeData = this.__getMetaClass("Resource").children;
+      let data = JSON.parse(JSON.stringify(this.__getMetaClass(this.root).children));
+      if(this.ignore != null && this.ignore != "")
+      data = this.walk(data, "," + this.ignore + ",");
+      this.treeData = data;
+    },
+    walk(data, ignore){
+      let res = [];
+      if(data != null && data.length > 0){
+        for(let item of data){
+          if(ignore.indexOf("," + item.name + ",") >= 0){
+          }else{
+            if(item.children != null && item.children.length > 0){
+              item.children = this.walk(item.children, ignore);
+            }
+            res.push(item);
+          }
+        }
+      }
+      return res;
     },
     reload() {
       this.getData()
     },
     init() {
-      this.treeData = this.__getMetaClass("Resource").children;
+      this.getData();
       if (this.treeData && this.treeData.length > 0) {
         const firstLeaf = this.getFirstLeaf(this.treeData[0])
         this.$emit('getFirstLeaf', firstLeaf)

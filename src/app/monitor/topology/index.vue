@@ -1,6 +1,11 @@
 <template>
   <div class="topology-edit-container container">
-    <left-right-template :leftWidth="280" height="100%" :showSwitch="true">
+    <left-right-template
+      :leftWidth="280"
+      height="100%"
+      :showSwitch="true"
+      @closeLeft="closeLeft"
+    >
       <div class="leftsideBody" slot="leftside">
         <LeftMenuTree ref="leftTree" @changeCurrentTopo="changeCurrentTopo" />
       </div>
@@ -76,6 +81,9 @@ export default {
       } else {
         this.loading = boolean;
       }
+    },
+    closeLeft() {
+      this.$refs["mainTopo"].changeSize();
     },
   },
 };

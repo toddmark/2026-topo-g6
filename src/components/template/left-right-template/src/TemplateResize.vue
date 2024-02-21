@@ -58,7 +58,6 @@ export default {
     this.updateWidth();
     window.addEventListener("setItemEvent", (e) => {
       if (e.key === "theme") {
-        console.log("e", e.newValue);
         let temp = this.switchIcon;
         if (e.newValue === "dark") {
           temp = temp.replace("light", e.newValue);
@@ -100,6 +99,7 @@ export default {
         : this.$$theme == "dark"
         ? "to-right-dark"
         : "to-right-light";
+      this.$emit('closeLeft');
     },
 
     switchEnter() {

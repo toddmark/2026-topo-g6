@@ -144,6 +144,11 @@
               <hite-select v-model="tempData.retryInterval" :options="retryIntervalOptions"></hite-select>
             </hite-form-item>
           </hite-row>
+          <hite-row>
+            <hite-form-item label="持久化" prop="persistence">
+              <hite-checkbox v-model="tempData.persistence"></hite-checkbox>
+            </hite-form-item>
+          </hite-row>
         </hite-form>
       </div>
       <div slot="footer" class="dialog-footer">

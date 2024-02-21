@@ -29,10 +29,10 @@
     </left-right-template>
     <hite-dialog title="指标显示" :visible.sync="add.visible" width="900px" height="80%" @close="closeAdd">
       <div class="dialog-content">
-        <hite-form label-width="120px" style="padding-top:20px" v-if="add.visible">
+        <hite-form ref="add" :model="add.data" :rules="add.rules" label-width="120px" style="padding-top:20px" v-if="add.visible" >
           <hite-row :span="24" style="padding-right: 50px">
             <hite-col :span="12">
-              <hite-form-item label="标识">
+              <hite-form-item label="标识" prop="name">
                 <hite-input v-model="add.data.name"></hite-input>
               </hite-form-item>
             </hite-col>
@@ -42,29 +42,22 @@
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
-              <hite-form-item label="资源类型">
+              <hite-form-item label="资源类型" prop="metaClass">
                 <resource-meta v-model="add.data.metaClass"></resource-meta>
               </hite-form-item>
             </hite-col>
-            <!-- <hite-col :span="12">
-              <hite-form-item label="类型">
-                <hite-radio-group v-model="add.data.config.type" :options="configTypes"></hite-radio-group>
-              </hite-form-item>
-            </hite-col> -->
           </hite-row>
-          <hite-row v-if="add.data.type == 1">
-            <hite-row v-if="add.data.config.type == 'range'">
-              <hite-col :span="12">
+          <hite-row v-if="add.data.type == 1" style="padding-right: 50px">
+              <hite-col :span="12" v-if="add.data.config.type == 'range'">
                 <hite-form-item label="最小值">
                   <el-input-number v-model="add.data.config.rangeMin" controls-position="right"></el-input-number>
                 </hite-form-item>
               </hite-col>
-              <hite-col :span="12">
+              <hite-col :span="12" v-if="add.data.config.type == 'range'">
                 <hite-form-item label="最大值">
                   <el-input-number v-model="add.data.config.rangeMax" controls-position="right"></el-input-number>
                 </hite-form-item>
               </hite-col>
-            </hite-row>
             <hite-form-item label="选项" v-if="add.data.config.type == 'options'">
               <hite-row style="margin-right: 60px;">
                 <a @click="addOption('add')" style="margin-left: 12px; color: #39adff">
@@ -89,7 +82,7 @@
     </hite-dialog>
     <hite-dialog title="" :visible.sync="edit.visible" width="900px" height="80%" @close="closeEdit">
       <div class="dialog-content">
-        <hite-form label-width="120px" style="padding-top:20px" v-if="edit.visible">
+        <hite-form ref="edit" :model="edit.data" :rules="edit.rules" label-width="120px" style="padding-top:20px" v-if="edit.visible">
           <hite-row :span="24" style="padding-right: 50px">
             <hite-col :span="12">
               <hite-form-item label="标识">
@@ -106,25 +99,18 @@
                 <resource-meta v-model="edit.data.metaClass" :disabled="true"></resource-meta>
               </hite-form-item>
             </hite-col>
-            <!-- <hite-col :span="12">
-              <hite-form-item label="类型">
-                <hite-radio-group v-model="edit.data.config.type" :options="configTypes"></hite-radio-group>
-              </hite-form-item>
-            </hite-col> -->
           </hite-row>
-          <hite-row v-if="edit.data.type == 1">
-            <hite-row v-if="edit.data.config.type == 'range'">
-              <hite-col :span="12">
+          <hite-row v-if="edit.data.type == 1" style="padding-right: 50px">
+              <hite-col :span="12" v-if="edit.data.config.type == 'range'">
                 <hite-form-item label="最小值">
                   <el-input-number v-model="edit.data.config.rangeMin" controls-position="right"></el-input-number>
                 </hite-form-item>
               </hite-col>
-              <hite-col :span="12">
+              <hite-col :span="12" v-if="edit.data.config.type == 'range'">
                 <hite-form-item label="最大值">
                   <el-input-number v-model="edit.data.config.rangeMax" controls-position="right"></el-input-number>
                 </hite-form-item>
               </hite-col>
-            </hite-row>
             <hite-form-item label="选项" v-if="edit.data.config.type == 'options'">
               <hite-row style="margin-right: 60px;">
                 <a @click="addOption('edit')" style="margin-left: 12px; color: #39adff">
@@ -143,7 +129,8 @@
         </hite-form>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="closeEdit">关闭</hite-button>
+        <hite-button type="default" @click="closeEdit">关闭</hite-button>
+        <hite-button @click="confirmEdit">保存</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="" :visible.sync="view.visible" width="900px" height="80%" @close="closeView">
