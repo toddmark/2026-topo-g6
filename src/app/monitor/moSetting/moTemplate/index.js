@@ -361,6 +361,7 @@ export default {
             row.interval = this.tempData.interval
             row.retries = this.tempData.retries
             row.retryInterval = this.tempData.retryInterval
+            row.persistence = this.tempData.persistence
           }
           this.$refs.indicatorTable.toggleRowSelection(row, true)
           this.dialogSetIndicatorVisible = false
@@ -428,6 +429,7 @@ export default {
             interval: 300,
             retries: undefined,
             retryInterval: 0,
+            persistence: false,
             indicatorId: row.id,
             items: row.items
           }))
@@ -513,6 +515,7 @@ export default {
               row.interval = findObject.interval
               row.retries = findObject.retries
               row.retryInterval = findObject.retryInterval
+              row.persistence = findObject.persistence
               this.$refs.indicatorTable.toggleRowSelection(row, true)
             } else {
               this.$refs.indicatorTable.toggleRowSelection(row, false)
@@ -556,6 +559,7 @@ export default {
                 row.interval = findObject.interval
                 row.retries = findObject.retries
                 row.retryInterval = findObject.retryInterval
+                row.persistence = findObject.persistence
                 this.$nextTick(() => {
                   this.$refs.indicatorTable.toggleRowSelection(row, true)
                 })
@@ -623,7 +627,8 @@ export default {
           indicator: item.indicator,
           interval: item.interval,
           retries: item.retries,
-          retryInterval: item.retryInterval
+          retryInterval: item.retryInterval,
+          persistence: item.persistence
         }))
       } else {
         this.form.indicators = []
