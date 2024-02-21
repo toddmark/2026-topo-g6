@@ -42,7 +42,7 @@
                 </hite-form-item>
               </hite-col>
               <hite-col :span="24">
-                <hite-form-item v-if="params.method == 'recursion'" label="生效IP网段" key="ipRanges">
+                <hite-form-item v-if="params.method != 'recursion'" label="生效IP网段" key="ipRanges">
                   <hite-ip-range v-model="params.ipRanges" :multiple="true" :disabled="disabled"></hite-ip-range>
                 </hite-form-item>
                 <hite-form-item v-else label="生效IP网段" prop="ipRanges" key="ipRanges">

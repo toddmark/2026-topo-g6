@@ -83,7 +83,7 @@ export default {
           paramService.create(this.add.data).then(res => {
             if (res.status == 200) {
               this.$success("新增成功");
-              this.load();
+              this.$refs.table.reloadData();
               this.closeAdd();
             } else {
               this.$error("新增失败", res);
@@ -101,7 +101,7 @@ export default {
       paramService.deletes(row.id).then(res => {
         if (res.status == 200) {
           this.$success("删除成功");
-          this.load();
+          this.$refs.table.reloadData();
         } else {
           this.$error("删除失败", res);
         }

@@ -6,6 +6,7 @@
           :nodeClick="getResourceMetrics"
           ref="resourceTree"
           @getFirstLeaf="getFirstLeaf"
+          ignore="Subnet,Link,device"
         />
       </div>
       <div class="rightsideBody" slot="rightside">

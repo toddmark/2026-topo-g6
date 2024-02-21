@@ -34,7 +34,15 @@ const create = (data) => {
   })
 }
 
-const deleteConfig = (id) => {
+const update = (data) => {
+  return opsRequest({
+    url: '/api/v1/display/indicator/' + data.id,
+    method: 'put',
+    data: data
+  })
+}
+
+const del = (id) => {
   return opsRequest({
     url: '/api/v1/display/indicator/' + id,
     method: 'delete'
@@ -70,6 +78,7 @@ export default {
   page,
   get,
   create,
-  deleteConfig,
+  update,
+  del,
   getData,
 }
