@@ -145,6 +145,7 @@ export default {
         tempModel = {
           ...tempModel,
           ...model,
+          label: "",
         }
       }
 

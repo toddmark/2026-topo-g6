@@ -66,7 +66,7 @@
                         controls-position="right"
                         :disabled="ifDetailMode"
                         v-model="form.interval"
-                        :min="0"
+                        :min="1"
                       />
                     </hite-form-item>
                   </hite-col>
@@ -236,10 +236,9 @@
                         <el-input-number
                           :disabled="ifDetailMode"
                           controls-position="right"
-                          :min="0"
+                          :min="1"
                           :max="100"
                           v-model="form.stormRate"
-                          :disabled="ifDetailMode"
                         />
                       </hite-form-item>
                     </hite-col>
