@@ -4,11 +4,15 @@ import accountService from "@/api/systemSetting/account/accountService";
 import menuService from '@/api/systemSetting/menu/menuService.js';
 import permissionService from '@/api/permission/permissionService.js';
 import rowPermission from "@/api/data/rowPermission.json";
-import { levelOrderTraversal, postOrderTraversal } from "@/utils/tree";
+import { levelOrderTraversal, postOrderTraversal, flatTree } from "@/utils/tree";
 import { getArray } from "@/utils/index";
+import { getCategoryTree } from "@/api/topology";
+import TopoTable from "./components/topoTable";
+import { topo, _viewId, _updateId, _deleteId, type2Key } from "./utils/constant";
 
 export default {
   name: 'roleEdit',
+  components: { TopoTable },
   data() {
     return {
       form: {
@@ -94,9 +98,18 @@ export default {
       pageAll: [],
       menuTreeData: [],
       resourceTreeData: [],
+      topoPermission: {
+        tableData: [],
+        checkAll: {
+          view: false,
+          update: false,
+          delete: false,
+        },
+      },
       treeType: 'menu',
       allMenuPermissions: {},
       allResourcePermissions: {},
+      allTopoPermissions: {},
       rolePermissions: {},
       dialogRowPermissonVisible: false,
       vmodel: null,
@@ -193,6 +206,22 @@ export default {
                 }
               })
             })
+            const p3 = new Promise((resolve3, reject3) => {
+              // topo
+              permissionService.getPermissionByType({type: topo}).then(res => {
+                if (res.status == 200) {
+                  this.allTopoPermissions = {}
+                  res.data.forEach(item => {
+                    this.allTopoPermissions[item.name] = item
+                  })
+                  this.getTopoCategoryTree().then(resolve3, reject3)
+                } else {
+                  reject3()
+                  // this.$message.error(res.message);
+                  this.$errorTip(res.message)
+                }
+              })
+            })
             document.querySelectorAll('.tree-type li').forEach(item => {
               item.onclick = e => {
                 document.querySelectorAll('.tree-type li').forEach(li => {
@@ -202,7 +231,7 @@ export default {
                 item.classList.add('active')
               }
             })
-            Promise.allSettled([p1, p2]).then(resolve, reject)
+            Promise.allSettled([p1, p2, p3]).then(resolve, reject)
           } else {
             reject()
             // this.$message.error(res.message);
@@ -279,6 +308,43 @@ export default {
         })
       })
     },
+    getTopoCategoryTree() {
+      return getCategoryTree().then((res) => {
+        const data = getArray(res.data);
+        const leafNodes = flatTree({ tree: data }).filter((node) => {
+          if (node.isLeaf) {
+            const permissionList = [
+              {
+                label: '查看', permission: `${topo}:id:${node.id}:view`, key: _viewId,
+              },
+              {
+                label: '编辑', permission: `${topo}:id:${node.id}:edit`, key: _updateId,
+              },
+              {
+                label: '删除', permission: `${topo}:id:${node.id}:del`, key: _deleteId,
+              },
+            ];
+
+            permissionList.forEach((item) => {
+              const { permission, key } = item;
+              const target = this.allTopoPermissions[permission];
+
+              if (target)
+                node[key] = target.id;
+            });
+
+            node._check = {
+              view: this.tableDataBackToRole.permissionIdList.includes(node[_viewId]),
+              update: this.tableDataBackToRole.permissionIdList.includes(node[_updateId]),
+              delete: this.tableDataBackToRole.permissionIdList.includes(node[_deleteId])
+            };
+          }
+          return node.isLeaf;
+        });
+
+        this.topoPermission.tableData = leafNodes;
+      });
+    },
     initCheckMenu(datas, type) {
       for(let i = 0; i < datas.length; i++) {
         const data = datas[i]
@@ -314,9 +380,9 @@ export default {
         data.disabled = false
         if(type === 'resource') {
           data.actions = [
-            {label: '新增', permission: 'cmdb:resource:'+data.name+':create'},
-            {label: '编辑', permission: 'cmdb:resource:'+data.name+':update'},
-            {label: '删除', permission: 'cmdb:resource:'+data.name+':delete'}
+            {label: '新增', permission: 'cmdb:resource:'+data.name+':add'},
+            {label: '编辑', permission: 'cmdb:resource:'+data.name+':edit'},
+            {label: '删除', permission: 'cmdb:resource:'+data.name+':del'}
           ]
           if(this.allResourcePermissions['cmdb:resource:'+data.name+':view']) {
             data.viewId = this.allResourcePermissions['cmdb:resource:'+data.name+':view'].id
@@ -651,6 +717,41 @@ export default {
           this.tableAccountSelected.push(this.multipleSelectionAll[i])
       this.totalCountSelected = this.tableAccountSelected.length;
       this.dialogTableVisible = false
-    }
+    },
+    handleTopoCheckAllChange(data) {
+      const { scope, value } = data;
+      const { column: { property } } = scope;
+      
+      this.topoPermission.tableData.forEach((row) => {
+        const key = type2Key[property];
+        const permissionId = row[key];
+        if (permissionId != null) {
+          const index = this.tableDataBackToRole.permissionIdList.indexOf(permissionId);
+          
+          if (!value && index > -1) {
+            this.tableDataBackToRole.permissionIdList.splice(index, 1);
+          } else if (value && index === -1) {
+            this.tableDataBackToRole.permissionIdList.push(permissionId);
+          }
+        }
+      });
+    },
+    handleTopoCheckChange(data) {
+      const { scope, value } = data;
+      const { column: { property } } = scope;
+
+      const key = type2Key[property];
+      const permissionId = scope.row[key];
+
+      if (permissionId != null) {
+        const index = this.tableDataBackToRole.permissionIdList.indexOf(permissionId);
+        
+        if (!value && index > -1) {
+          this.tableDataBackToRole.permissionIdList.splice(index, 1);
+        } else if (value && index === -1) {
+          this.tableDataBackToRole.permissionIdList.push(permissionId);
+        }
+      }
+    },
   },
 };

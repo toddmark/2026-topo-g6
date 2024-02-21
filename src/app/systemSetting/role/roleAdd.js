@@ -2,12 +2,16 @@ import roleService from "@/api/systemSetting/role/roleService";
 import accountService from "@/api/systemSetting/account/accountService";
 import menuService from '@/api/systemSetting/menu/menuService.js';
 import permissionService from '@/api/permission/permissionService.js';
+import { getCategoryTree } from "@/api/topology";
 import rowPermission from "@/api/data/rowPermission.json";
-import { postOrderTraversal } from "@/utils/tree";
+import { postOrderTraversal, flatTree } from "@/utils/tree";
 import { getArray } from "@/utils/index";
+import TopoTable from "./components/topoTable";
+import { _deleteId, _updateId, _viewId, type2Key } from "./utils/constant";
 
 export default {
   name: 'roleAdd',
+  components: { TopoTable },
   data() {
     return {
       form: {
@@ -92,6 +96,14 @@ export default {
       pageAll: [],
       menuTreeData: [],
       resourceTreeData: [],
+      topoPermission: {
+        tableData: [],
+        checkAll: {
+          view: false,
+          update: false,
+          delete: false,
+        },
+      },
       treeType: 'menu',
       allMenuPermissions: {},
       allResourcePermissions: {},
@@ -151,6 +163,18 @@ export default {
           this.$errorTip(res.message)
         }
       })
+      
+      getCategoryTree().then((res) => {
+        const data = getArray(res.data);
+        const leafNodes = flatTree({ tree: data }).filter((node) => {
+          if (node.isLeaf) {
+            node._check = { view: false, update: false, delete: false };
+          }
+          return node.isLeaf;
+        });
+        this.topoPermission.tableData = leafNodes;
+      });
+
       document.querySelectorAll('.tree-type li').forEach(item => {
         item.onclick = e => {
           document.querySelectorAll('.tree-type li').forEach(li => {
@@ -554,6 +578,41 @@ export default {
           this.tableAccountSelected.push(this.multipleSelectionAll[i])
       this.totalCountSelected = this.tableAccountSelected.length;
       this.dialogTableVisible = false
-    }
+    },
+    handleTopoCheckAllChange(data) {
+      const { scope, value } = data;
+      const { column: { property } } = scope;
+      
+      this.topoPermission.tableData.forEach((row) => {
+        const key = type2Key[property];
+        const permissionId = row[key];
+        if (permissionId != null) {
+          const index = this.tableDataBackToRole.permissionIdList.indexOf(permissionId);
+          
+          if (!value && index > -1) {
+            this.tableDataBackToRole.permissionIdList.splice(index, 1);
+          } else if (value && index === -1) {
+            this.tableDataBackToRole.permissionIdList.push(permissionId);
+          }
+        }
+      });
+    },
+    handleTopoCheckChange(data) {
+      const { scope, value } = data;
+      const { column: { property } } = scope;
+
+      const key = type2Key[property];
+      const permissionId = scope.row[key];
+
+      if (permissionId != null) {
+        const index = this.tableDataBackToRole.permissionIdList.indexOf(permissionId);
+        
+        if (!value && index > -1) {
+          this.tableDataBackToRole.permissionIdList.splice(index, 1);
+        } else if (value && index === -1) {
+          this.tableDataBackToRole.permissionIdList.push(permissionId);
+        }
+      }
+    },
   },
 };

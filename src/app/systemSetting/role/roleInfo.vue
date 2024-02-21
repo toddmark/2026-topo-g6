@@ -109,6 +109,7 @@
                       <ul class="tree-type">
                         <li data-type="menu" class="active">菜单</li>
                         <li data-type="resource">资源</li>
+                        <li data-type="topo">拓扑图</li>
                       </ul>
                     </div>
                     <div class="tree-main">
@@ -146,6 +147,13 @@
                         ref="resourcetree"
                       >
                       </hite-tree>
+                      <topo-table
+                        v-show="treeType=='topo'"
+                        :data="topoPermission.tableData"
+                        :checkAll="topoPermission.checkAll"
+                        disabled
+                      >
+                      </topo-table>
                     </div>
                   </div>
                 </hite-form-item>

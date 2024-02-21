@@ -115,6 +115,15 @@ export const handleFilterData = ({
   return children;
 };
 
+export const flatTree = ({ tree }) => {
+  let res = [];
+  tree.forEach((el) => {
+    res.push(el);
+    el.children && res.push(...flatTree({ tree: el.children }));
+  });
+  return res;
+};
+
 // 标记节点的层级
 export const markNodeLevel = ({ root }) =>
   levelOrderTraversal({

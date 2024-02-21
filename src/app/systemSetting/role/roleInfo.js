@@ -3,11 +3,15 @@ import menuService from '@/api/systemSetting/menu/menuService.js';
 import permissionService from '@/api/permission/permissionService.js';
 import rowPermission from "@/api/data/rowPermission.json";
 import { debounce } from "lodash";
-import { postOrderTraversal } from "@/utils/tree";
+import { postOrderTraversal, flatTree } from "@/utils/tree";
 import { getArray } from "@/utils/index";
+import { getCategoryTree } from "@/api/topology";
+import TopoTable from "./components/topoTable";
+import { topo, _viewId, _updateId, _deleteId, type2Key } from "./utils/constant";
 
 export default {
   name: 'roleInfo',
+  components: { TopoTable },
   data() {
     return {
       form: {
@@ -51,9 +55,18 @@ export default {
       dataPermissionList: [],
       menuTreeData: [],
       resourceTreeData: [],
+      topoPermission: {
+        tableData: [],
+        checkAll: {
+          view: false,
+          update: false,
+          delete: false,
+        },
+      },
       treeType: 'menu',
       allMenuPermissions: {},
       allResourcePermissions: {},
+      allTopoPermissions: {},
       rolePermissions: {},
       dialogRowPermissonVisible: false,
       vmodel: null,
@@ -133,6 +146,19 @@ export default {
               this.$errorTip(res.message)
             }
           })
+          // topo
+          permissionService.getPermissionByType({type: topo}).then(res => {
+            if (res.status == 200) {
+              this.allTopoPermissions = {}
+              res.data.forEach(item => {
+                this.allTopoPermissions[item.name] = item
+              })
+              this.getTopoCategoryTree()
+            } else {
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
+            }
+          })
           document.querySelectorAll('.tree-type li').forEach(item => {
             item.onclick = e => {
               document.querySelectorAll('.tree-type li').forEach(li => {
@@ -202,6 +228,43 @@ export default {
           this.$errorTip(res.message)
         }
       })
+    },
+    getTopoCategoryTree() {
+      return getCategoryTree().then((res) => {
+        const data = getArray(res.data);
+        const leafNodes = flatTree({ tree: data }).filter((node) => {
+          if (node.isLeaf) {
+            const permissionList = [
+              {
+                label: '查看', permission: `${topo}:resource:${node.name}:view`, key: _viewId,
+              },
+              {
+                label: '编辑', permission: `${topo}:resource:${node.name}:update`, key: _updateId,
+              },
+              {
+                label: '删除', permission: `${topo}:resource:${node.name}:delete`, key: _deleteId,
+              },
+            ];
+
+            permissionList.forEach((item) => {
+              const { permission, key } = item;
+              const target = this.allTopoPermissions[permission];
+
+              if (target)
+                node[key] = target.id;
+            });
+
+            node._check = {
+              view: this.permissionIdList.includes(node[_viewId]),
+              update: this.permissionIdList.includes(node[_updateId]),
+              delete: this.permissionIdList.includes(node[_deleteId])
+            };
+          }
+          return node.isLeaf;
+        });
+
+        this.topoPermission.tableData = leafNodes;
+      });
     },
     initCheckMenu(datas, type) {
       for(let i = 0; i < datas.length; i++) {
