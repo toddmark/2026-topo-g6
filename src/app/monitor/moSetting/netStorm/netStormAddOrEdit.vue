@@ -75,7 +75,7 @@
                   <el-col :span="12">
                     <hite-form-item label="规则状态">
                       <hite-switch
-                        :disabled="ifDetailMode"
+                        :disabled="ifEditMode || ifDetailMode"
                         v-model="form.enable"
                       />
                     </hite-form-item>

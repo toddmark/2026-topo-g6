@@ -159,10 +159,16 @@ const TopoCombo = (options) => {
           switch (labelDir) {
             case "left":
               x = -style.width / 2 - textWidth / 2;
+              if (collapsed) {
+                x += 50;
+              }
               break;
             case "right":
               x = style.width / 2 + textWidth / 2 + 20;
               y = -textHeight / 2;
+              if (collapsed) {
+                x -= 50;
+              }
               break;
             case "top":
               y = -style.height / 2 - fontSize;
@@ -176,7 +182,7 @@ const TopoCombo = (options) => {
         labelText.attr({
           'opacity': showLabel ? 1 : 0,
           // visiable: showLabel,
-          fill: labelColor,
+          fill: cfg.labelCfg.style.fill || labelColor,
           x,
           y,
         });

@@ -18,7 +18,7 @@
             ref="imgSetting"
             v-model="form.collapsedImgUrl"
             :wh="32"
-            :category="'icon.topology.group' || form.resourceClass"
+            :category="'topology.group' || form.resourceClass"
             :popoverWidth="290"
           >
           </img-setting>

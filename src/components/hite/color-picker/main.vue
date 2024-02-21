@@ -62,8 +62,7 @@ export default {
       this.colors = tinycolor(newVal).toHexString();
     },
     colors(newVal) {
-      this.inputRGB = newVal.replace("#", "");
-      this.$emit("change", newVal);
+      this.inputRGB = newVal.replace("#", "").toUpperCase();
     },
     inputRGB(newVal) {
       if (newVal.length === 6) {
