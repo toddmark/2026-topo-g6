@@ -13,7 +13,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="健康规则" prop="label">
-                      <hite-input v-model="form.label" placeholder="请输入" maxlength="50"
+                      <hite-input v-model="form.label" placeholder="请输入" maxlength="30"
                                   :readonly="isReadonly('label')"/>
                     </hite-form-item>
                   </hite-col>
