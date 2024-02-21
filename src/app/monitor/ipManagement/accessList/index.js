@@ -46,7 +46,7 @@ export default {
       tableConfig: {
         selectMode: "multi",
         refresh: {
-          topics: "ip_data_change",
+          topics: "ip_manager_white_list",
         },
         columns: [
           {
@@ -208,7 +208,7 @@ export default {
             message: "移出名单成功",
             type: "success",
           });
-          this.refreshTable();
+          // this.refreshTable();
         } else {
           this.$errorTip("移出名单失败:" + res.message);
         }

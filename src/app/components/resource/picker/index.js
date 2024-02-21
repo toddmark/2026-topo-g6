@@ -347,6 +347,7 @@ export default {
         if (res.status == 200) {
           this.select.page = res.data.rows;
           this.select.config.total = res.data.total;
+          this.select.item = null;
         } else {
           this.$error("读取失败", res.message);
         }

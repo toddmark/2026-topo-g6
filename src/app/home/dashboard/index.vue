@@ -167,13 +167,14 @@
     <hite-dialog title="面板" :visible.sync="dialogAddWidgetVisible" width="1275px" height="80%" @close="closeDialogAddWidget">
       <div class="dialog-wrapper">
         <div class="dialog-table">
-          <hite-main-table ref="table" v-model="widgetTableConfig" v-if="dialogAddWidgetVisible" :page="widgetPage" @load="getWidgetList">
+          <hite-main-table ref="table" v-model="widgetTableConfig" v-if="dialogAddWidgetVisible" :page="widgetPage" @load="getWidgetList"
+            @selectionChange="selectWidgetChange">
           </hite-main-table>
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeDialogAddWidget">取消</hite-button>
-        <hite-button @click="confirmAddWidget">确定</hite-button>
+        <hite-button :disabled="selectedWidget == null" @click="confirmAddWidget">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="面板" :visible.sync="dialogSettingWidgetVisible" width="1000px" @close="closeSettingWidgetDialog">
