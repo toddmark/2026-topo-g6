@@ -60,6 +60,20 @@ const TopoNode = (options) => {
           }
         }
 
+        const keyShape = group.addShape('rect', {
+          attrs: {
+            width: width + width,
+            height: height + height / 2,
+            stroke: color,
+            lineWidth: 2,
+            radius: 4, // 左上、右上、右下、左下
+            fill: theme === "dark" ? "#fff" : "#fff",
+            fillOpacity: 1,
+          },
+          name: 'card-node-rect-key-shape',
+          draggable: true,
+        });
+
         group.addShape('image', {
           attrs: {
             x: 0.5 + width / 2,
@@ -69,20 +83,6 @@ const TopoNode = (options) => {
             img: 'ops/api/v1/icon/download/' + img,
           },
           name: 'card-node-image-shape',
-          draggable: true,
-        });
-
-        const keyShape = group.addShape('rect', {
-          attrs: {
-            width: width + width,
-            height: height + height / 2,
-            stroke: color,
-            lineWidth: 2,
-            radius: 4, // 左上、右上、右下、左下
-            fill: theme === "dark" ? "#000" : "#fff",
-            fillOpacity: 0.1,
-          },
-          name: 'card-node-rect-key-shape',
           draggable: true,
         });
 
@@ -188,14 +188,14 @@ const TopoNode = (options) => {
 
           } else {
 
-            const { customLabel, metaClass, ip } = config?.resourceInfo || {};
+            const {label: resourceInfoLabel, customLabel, metaClass, ip } = config?.resourceInfo || {};
             let indexHeight = 0;
             for (let i = 0; i < config.nodeLabelType.length; i++) {
               const whichLabel = config.nodeLabelType[i];
 
               switch (whichLabel) {
                 case nodeLabelOptions[0].value:
-                  label = label || customLabel || "";
+                  label = cfg.label || customLabel || "";
                   break;
                 case nodeLabelOptions[1].value:
                   // resourceName
@@ -224,7 +224,7 @@ const TopoNode = (options) => {
                 attrs: {
                   // ...style,
                   x: (width + width + 2) / 2,
-                  y: Math.round(height + 2 + indexHeight),
+                  y: Math.round(height + 1 + indexHeight),
                   // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
                   textAlign: 'center',
                   textBaseline: 'middle',
@@ -261,10 +261,10 @@ const TopoNode = (options) => {
 
           group.addShape('image', {
             attrs: {
-              x: (width + width - 40) / 2,
+              x: (width + width - 40 * width / 50) / 2,
               y: height / 4,
-              width: 40,
-              height: 40,
+              width: 40 * width / 50,
+              height: 40 * height / 50,
               img: '/static/images/topo/hasDelete.svg',
             },
             name: 'delete-node-image-shape',

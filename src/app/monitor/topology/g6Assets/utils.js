@@ -80,6 +80,8 @@ const nodesToG6 = (serverNodesData) => {
     }
 
     node.img = img || topoNodeData.img;
+    node.originImg = node.img;
+
     if (node.parentId) {
       node.comboId = node.parentId.toString();
     }
@@ -157,6 +159,7 @@ const edgesToServer = (g6EdgesData) => {
     if (type === "topo-quadratic") {
       tempLine.shape = "topo-quadratic";
     }
+
     result.push(tempLine);
   })
   return result;
@@ -176,20 +179,11 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
       tempId = `${id.toString().includes('edge') ? id : (id || resourceId) + '-edge'}`;
     }
 
-    const { label: cfgResLabel, metaClass, ip, fromPortName, toPortName } = config.resourceInfo;
     let resultLabel = '';
-    const switchLabel = topoConfig.linkLabelType || [];
-
-    if (switchLabel.length === 0) {
-      resultLabel = ""
-    }
-
-    if (switchLabel.includes("label")) {
-      resultLabel += cfgResLabel + '\n';
-    }
-
-    if (switchLabel.includes("port")) {
-      resultLabel += `[${fromPortName}]-[${toPortName}]\n`;
+    if (config && config.resourceInfo) {
+      resultLabel = formatEdgeLabel(item);
+    } else {
+      resultLabel = label;
     }
 
     label = resultLabel;
@@ -204,9 +198,10 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
     let edge = {
       ...item,
       id: tempId,
+      type: edgeType[shape] || shape,
+      label,
       source: fromId?.toString() || fromResourceId?.toString() || tempFromId?.toString(),
       target: toId?.toString() || toResourceId?.toString() || tempToId?.toString(),
-      type: edgeType[shape] || shape,
       style: {
         ...style,
         lineWidth: style?.lineWidth || 1,
@@ -221,9 +216,9 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
     }
 
     // label 为空就不会渲染，需要所有的label 必须渲染的处理
-    if (!label) {
-      edge.label = " ";
-    }
+    // if (!label) {
+    //   edge.label = " ";
+    // }
 
     result.push(edge);
   })
@@ -491,6 +486,29 @@ const AlarmLevel = {
   5: { color: "#F84040", name: "urgency", label: "紧急" },
 };
 
+const formatEdgeLabel = (edgeModel) => {
+  let resultLabel = '';
+  const { config } = edgeModel;
+  if (!config) {
+    return;
+  }
+  const { label, metaClass, ip, fromPortName, toPortName } = config.resourceInfo;
+  const switchLabel = config.linkLabelType || [];
+
+  if (switchLabel.length === 0) {
+    resultLabel = ""
+  }
+
+  if (switchLabel.includes("label")) {
+    resultLabel += label + '\n';
+  }
+
+  if (switchLabel.includes("port")) {
+    resultLabel += `[${fromPortName}]-[${toPortName}]\n`;
+  }
+  return resultLabel;
+}
+
 export {
   nodesToServer,
   nodesToG6,
@@ -504,4 +522,5 @@ export {
   isVirtualNode,
   Grid,
   AlarmLevel,
+  formatEdgeLabel,
 }

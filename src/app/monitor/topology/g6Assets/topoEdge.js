@@ -15,10 +15,12 @@ const TopoEdge = (options) => {
       3 用户自定义状态
       优先级 为 1 > 2 > 3
     */
+
     if (workingState === "offline") {
       path.attrs.stroke = "#f00";
       path.attrs.lineDash = 1;
-    } else if (stpStatus !== "0") {
+    } else if (stpStatus && stpStatus !== "0") {
+      // 链路阻塞
       path.attrs.stroke = "#5dbc50";
       path.attrs.lineDash = [4];
     } else {

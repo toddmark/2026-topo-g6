@@ -4,7 +4,8 @@ import accountService from "@/api/systemSetting/account/accountService";
 import menuService from '@/api/systemSetting/menu/menuService.js';
 import permissionService from '@/api/permission/permissionService.js';
 import rowPermission from "@/api/data/rowPermission.json";
-import { levelOrderTraversal } from "@/utils/tree";
+import { levelOrderTraversal, postOrderTraversal } from "@/utils/tree";
+import { getArray } from "@/utils/index";
 
 export default {
   name: 'roleEdit',
@@ -228,14 +229,46 @@ export default {
       return new Promise((resolve, reject) => {
         menuService.queryMenu().then(res => {
           if (res.status == 200) {
-            this.menuTreeData = res.data
-            this.addPermissionId(this.menuTreeData, 'menu', 1)
+            const checkedKeys = [];
+            let devMenu = null;
+
+            this.addPermissionId(res.data, 'menu', 1)
+
+            this.menuTreeData = postOrderTraversal({
+              root: res.data,
+              cb: ({ node, level }) => {
+                const children = getArray(node.children);
+                const ifLeafNode = children.length === 0;
+                const ifLeafNodeInLevel2 = level === 2 && ifLeafNode;
+
+                if (level === 1) { // 一级菜单
+                  // 一级菜单的所有子节点即二级节点禁用，那么一级节点也禁用
+                  node.disabled = !ifLeafNode && children.every((child) => child.disabled);
+                } else if (ifLeafNodeInLevel2) { // 二级菜单且是叶子节点
+                  node.disabled = true;
+                }
+
+                if (ifLeafNodeInLevel2) {
+                  checkedKeys.push(node.id);
+                } else if(this.tableDataBackToRole.permissionIdList.includes(node.viewId)) {
+                  checkedKeys.push(node.id);
+                }
+
+                if (node.name === "dev") {
+                  devMenu = node;
+                }
+              },
+            });
+
             this.$nextTick(() => {
-              this.initCheckMenu(this.menuTreeData, 'menu')
               // document.querySelectorAll('.menu-tree .el-tree-node__content').forEach(item => {
               //   item.style.marginLeft = item.style.paddingLeft
               //   item.style.paddingLeft = '0px'
               // })
+              this.$refs.menutree.setCheckedKeys(checkedKeys);
+              this.$nextTick(() => {
+                this.$refs.menutree.remove(devMenu);
+              });
               resolve()
             })
           } else {

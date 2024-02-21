@@ -8,7 +8,7 @@
   >
     <el-collapse class="collapse" @change="handleChange" v-model="name">
       <el-collapse-item title="基本信息" name="1">
-        <hite-form-item label="线路名称" iStyle=".">
+        <hite-form-item label="链路名称" iStyle=".">
           <hite-input
             :maxlength="50"
             @blur="updateNodeInfo"
@@ -20,7 +20,7 @@
           </span>
         </hite-form-item>
         <!-- 示意链路 -->
-        <hite-form-item v-if="!form.resourceId" label="线路下标" iStyle=".">
+        <hite-form-item v-if="!form.resourceId" label="链路下标" iStyle=".">
           <hite-switch
             v-model="form.showLabel"
             :active-value="true"
@@ -30,7 +30,7 @@
           </hite-switch>
         </hite-form-item>
         <!-- 物理链路 -->
-        <hite-form-item v-else label="线路下标" iStyle=".">
+        <hite-form-item v-else label="链路下标" iStyle=".">
           <hite-select
             v-model="form.config.linkLabelType"
             collapse-tags
@@ -93,7 +93,9 @@
           </hite-select>
           <div class="line-shape-selected">
             <img
-              :src="`/static/images/topo/arrow/${form.style.lineDash === 1 ? 'topo-line' : 'dash'}.svg`"
+              :src="`/static/images/topo/arrow/${
+                form.style.lineDash === 1 ? 'topo-line' : 'dash'
+              }.svg`"
             />
           </div>
         </hite-form-item>
@@ -172,7 +174,7 @@
 
 <script>
 import resourcePicker from "@/app/components/resource/picker/index.vue";
-import { edgesToG6 } from "../g6Assets/utils";
+import { edgesToG6, formatEdgeLabel } from "../g6Assets/utils";
 import service from "@/api/display/indicator.js";
 import DragCheckListVue from "../childComps/DragCheckList.vue";
 import IndicatorConfig from "@/app/monitor/topology/childComps/indicatorConfig.vue";
@@ -221,6 +223,7 @@ export default {
           tipInfo: [],
           contextMenuInfo: [],
           performance: {},
+          resourceInfo: {},
         },
         style: {
           lineWidth: 1,
@@ -353,7 +356,7 @@ export default {
     },
 
     labelReset() {
-      this.form.label = this.origin.label;
+      this.form.label = formatEdgeLabel(this.form);
       this.$emit("updateNodeInfo", this.form);
     },
 

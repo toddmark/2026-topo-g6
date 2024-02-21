@@ -739,9 +739,6 @@ export default {
 
     addEdge(value) {
       if (value) {
-        const findTempNode = this.graph
-          .save()
-          .nodes.some((item) => item.id.includes("temp"));
         this.graph.emit("canvas:click", {});
         this.graph.setMode("editEdge");
       } else {
@@ -868,8 +865,15 @@ export default {
       edges.forEach((item) => {
         item.update({ labelCfg: { style: { fill: val } } });
       });
+
       combos.forEach((item) => {
-        item.update({ labelCfg: { style: { fill: val } } });
+        const currentStyle = item.getModel().labelCfg;
+        item.update({
+          labelCfg: {
+            ...currentStyle,
+            style: { fill: val },
+          },
+        });
       });
     },
 
@@ -1215,6 +1219,14 @@ export default {
           }
         });
       });
+    },
+    changeSize() {
+      const graph = this.graph;
+      if (!graph || graph.get("destroyed")) return;
+      const container = document.getElementById("mountNode");
+      if (!container || !container.scrollWidth || !container.scrollHeight)
+        return;
+      graph.changeSize(container.scrollWidth, container.scrollHeight);
     },
   },
   watch: {

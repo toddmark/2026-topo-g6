@@ -1,6 +1,10 @@
 <template>
   <div class="left-right-template-container" :style="'height:' + height">
-    <template-switch :leftWidth="leftWidth" :height="height" v-if="mode === 'switch'">
+    <template-switch
+      :leftWidth="leftWidth"
+      :height="height"
+      v-if="mode === 'switch'"
+    >
       <template v-slot:leftside>
         <slot name="leftside"></slot>
       </template>
@@ -8,7 +12,13 @@
         <slot name="rightside"></slot>
       </template>
     </template-switch>
-    <template-resize :leftWidth="leftWidth" :height="height" v-else v-bind="$attrs">
+    <template-resize
+      :leftWidth="leftWidth"
+      :height="height"
+      v-else
+      v-bind="$attrs"
+      @closeLeft="closeLeft"
+    >
       <template v-slot:leftside>
         <slot name="leftside"></slot>
       </template>
@@ -20,41 +30,41 @@
 </template>
 
 <script>
-import TemplateResize from './src/TemplateResize.vue';
-import TemplateSwitch from './src/TemplateSwitch.vue';
+import TemplateResize from "./src/TemplateResize.vue";
+import TemplateSwitch from "./src/TemplateSwitch.vue";
 
 export default {
-  name: 'left-right-template',
+  name: "left-right-template",
   components: {
     TemplateResize,
-    TemplateSwitch
+    TemplateSwitch,
   },
   props: {
     leftWidth: {
       type: Number,
-      default: 260
+      default: 260,
     },
     height: {
       type: String,
-      default: '100%'
+      default: "100%",
     },
     mode: {
       type: String,
-      default: 'resize'
-    }
+      default: "resize",
+    },
   },
-  computed: {
-  },
-  data(){
+  computed: {},
+  data() {
     return {
       $pageDirty: false,
-    }
+    };
   },
-  created() { },
-  mounted() {
-
-  },
+  created() {},
+  mounted() {},
   methods: {
+    closeLeft() {
+      this.$emit("closeLeft");
+    },
   },
-}
+};
 </script>

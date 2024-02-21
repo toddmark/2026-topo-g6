@@ -268,13 +268,13 @@ export default {
 
     batchDel() {
       let selection = this.$refs.table.getSelection();
-      if (selection.some((item) => item.enable)) {
-        this.$message({
-          message: "请关闭已启用的规则",
-          type: "warning",
-        });
-        return;
-      }
+      // if (selection.some((item) => item.enable)) {
+      //   this.$message({
+      //     message: "请关闭已启用的规则",
+      //     type: "warning",
+      //   });
+      //   return;
+      // }
       if (selection.length == 0) {
         this.$message({
           message: "请至少选择一条记录，再批量删除",

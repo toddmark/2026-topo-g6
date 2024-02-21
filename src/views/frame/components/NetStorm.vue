@@ -1,7 +1,7 @@
 <template>
   <div class="net-storm-global-notify">
     <div
-      :ref="item.id"
+      :id="`storm-global-${item.id}-${item.alarmTime}`"
       v-for="item in alarmInfos"
       :class="`container ${AlarmLevel[item.alarmLevel || 5].name}`"
     >
@@ -65,7 +65,11 @@ export default {
     },
 
     closeNotice(item) {
-      this.$refs[Number(item.id)][0].remove();
+      const ele = document.getElementById(`storm-global-${item.id}-${item.alarmTime}`)
+      // this.$refs[Number(item.id)][0].remove();
+      if(ele) {
+        ele.remove();
+      }
     },
   },
 };

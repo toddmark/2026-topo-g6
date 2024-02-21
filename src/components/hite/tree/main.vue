@@ -121,6 +121,9 @@
       remove (val) {
         this.$refs.tree.remove(val)
       },
+      setCheckedKeys(keys, leafOnly) {
+        this.$refs.tree.setCheckedKeys(keys, leafOnly);
+      },
       setChecked(data, checked, deep) {
         this.$refs.tree.setChecked(data, checked, deep);
       },

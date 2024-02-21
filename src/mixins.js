@@ -203,7 +203,7 @@ Vue.mixin({
       for(let rt of arr){
         this.__deleteCache(rt);
       }
-      
+
     },
     $updateVisitedView(view) {
       this.$store.dispatch("tagsView/updateVisitedView", view);
@@ -477,7 +477,6 @@ Vue.mixin({
     },
     __getResourceIcon(resource) {
       let icon = resource.icon;
-      console.log("xxx")
       if (icon == null || icon == "") {
         return this.__getMetaIcon(resource.metaClass);
       } else {
@@ -845,7 +844,7 @@ Vue.mixin({
         $(a).remove()
       }
     },
-    
+
     dispatch(componentName, eventName, params) {
       var parent = this.$parent || this.$root;
       var name = parent.$options.componentName;

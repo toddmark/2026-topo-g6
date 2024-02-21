@@ -25,7 +25,7 @@ const TopoNode = (options) => {
       draw(cfg, group) {
         let { id, width, height, img, label,
           showLabel, showHalo, style, resourceId, x, y,
-          alarmCount, performanceValue, config, maxLevel } = cfg;
+          alarmCount, performanceValue, config, maxLevel, originImg } = cfg;
         width = width || 50;
         height = height || 50;
         img = img || 'topology_node_default';
@@ -60,7 +60,7 @@ const TopoNode = (options) => {
                 attrs: {
                   x: width / 2,
                   y: width / 2,
-                  r: width / 10 + width * 0.4,
+                  r: width / 10 + width * 0.5,
                   fill: color,
                 },
                 name: 'circle-shape',
@@ -86,6 +86,7 @@ const TopoNode = (options) => {
           }
 
         }
+
 
         group.addShape('image', {
           attrs: {
@@ -117,10 +118,13 @@ const TopoNode = (options) => {
           config.nodeLabelType = [nodeLabelOptions[2].value];
         }
 
-        if (config.nodeLabelType?.length > 0) {
-          showLabel = true;
-        } else {
-          showLabel = false;
+
+        if (!config.isVirtualNode) {
+          if (config.nodeLabelType?.length > 0) {
+            showLabel = true;
+          } else {
+            showLabel = false;
+          }
         }
 
         if (showLabel) {
@@ -150,15 +154,14 @@ const TopoNode = (options) => {
             });
 
           } else {
-
-            const { customLabel, metaClass, ip, mac } = config?.resourceInfo || {};
+            const { label: resourceInfoLabel, customLabel, metaClass, ip, mac } = config?.resourceInfo || {};
             let indexHeight = 0;
             for (let i = 0; i < config.nodeLabelType.length; i++) {
               const whichLabel = config.nodeLabelType[i];
 
               switch (whichLabel) {
                 case nodeLabelOptions[0].value:
-                  label = label || customLabel || "";
+                  label = cfg.label || customLabel || "";
                   break;
                 case nodeLabelOptions[1].value:
                   // resourceName
@@ -197,7 +200,7 @@ const TopoNode = (options) => {
                 },
                 draggable: true,
                 zIndex: 999,
-                name: `node-text-shape-${i}`,
+                name: `node-text-shape-${config.nodeLabelType[i]}`,
               });
 
             }
@@ -296,14 +299,13 @@ const TopoNode = (options) => {
         x = width / 2;
         y = height / 2;
         const circleBg = ['', '#44b2ff', '#f2eb40', '#f88240', '#ac2de9', '#f84040',];
-        const r = Math.round(width / 4);
 
         const back1 = group.addShape('circle', {
           zIndex: -3,
           attrs: {
             x,
             y,
-            r: 20,
+            r: 20 * width / 50,
             fill: circleBg[maxLevel || 1],
             opacity: 0.5,
           },
@@ -321,27 +323,28 @@ const TopoNode = (options) => {
         } else {
           zoom = 1;
         }
+
         back1.animate(
           (ratio) => {
             // 每一帧的操作，入参 ratio：这一帧的比例值（Number）。返回值：这一帧需要变化的参数集（Object）。
             // 先变大、再变小
 
             const diff = ratio <= 0.5 ? ratio : (1 - ratio);
-            let radius = r * 4;
+            let radius = width;
             // 返回这一帧需要变化的参数集，这里只包含了半径
 
             let finalR = Math.round(radius * diff * 2 * zoom);
-            if (finalR < 20) {
-              finalR = 20;
+            if (finalR < 20 * width / 50) {
+              finalR = 20 * width / 50;
             }
             return {
-              r: finalR > 50 ? 50 : finalR,
+              r: finalR > 50 * width / 50 ? 50 * width / 50 : finalR,
               opacity: 0.5,
             };
           },
           {
             repeat: true, // 循环
-            duration: 4000,
+            duration: 5000,
             easing: 'easeCubic',
             delay: delayBase, // 无延迟
           },
@@ -361,11 +364,16 @@ const TopoNode = (options) => {
         const mode = ref.graph.getCurrentMode();
 
         if (alarmCount > 0 && !config.hasDeleted && mode === 'default') {
+
           if (alarmLevel) {
             if (maxLevel && maxLevel >= alarmLevel) {
               this.renderBreathShape(cfg, group);
             }
           } else {
+
+            if (!width) {
+              width = 50;
+            }
 
             group.addShape('marker', {
               attrs: {
@@ -381,7 +389,7 @@ const TopoNode = (options) => {
             group.addShape('text', {
               attrs: {
                 x: width,
-                y: 0 + Math.round(width * 1 / 50),
+                y: Math.round(width * 1 / 50),
                 textAlign: 'center',
                 textBaseline: 'middle',
                 text: Number(alarmCount) > 99 ? 99 : alarmCount,
@@ -393,6 +401,8 @@ const TopoNode = (options) => {
             });
           }
         }
+
+        // this.afterUpdate(cfg, group);
       },
       /**
        * 更新节点，包含文本
@@ -408,7 +418,7 @@ const TopoNode = (options) => {
        * @param  {Object} cfg 节点的配置项
        * @param  {Node} node 节点
        */
-      // afterUpdate(cfg, node) { },
+      afterUpdate(cfg, group) { },
       /**
        * 响应节点的状态变化。
        * 在需要使用动画来响应状态变化时需要被复写，其他样式的响应参见下文提及的 [配置状态样式] 文档
