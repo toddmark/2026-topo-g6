@@ -2,7 +2,7 @@
   <div class="timelineChart-container">
     <div class="chart-wrapper">
       <div class="chart-head">
-        <div class="alarm-level" :class="{active: currLevel === 5}" v-if="settingData.alarmLevel.includes('5')" @click="filterAlarm(5)">
+        <div class="alarm-level" :class="{active: currLevel === 5}" v-if="settingData.alarmLevel.includes(5)" @click="filterAlarm(5)">
           <div class="alarm-level-count">
             <turn-page :left-num="urgencyCountTip < 10? 0: Math.floor(urgencyCountTip / 10)" :right-num="urgencyCountTip % 10" color="#F84040"/>
             <i class="iconfont more" style="color: #F84040;" v-if="urgencyCount > 99">&#xe623;</i>
@@ -12,7 +12,7 @@
             <i class="level-check iconfont">&#xe63a;</i>
           </div>
         </div>
-        <div class="alarm-level" :class="{active: currLevel === 4}" v-if="settingData.alarmLevel.includes('4')" @click="filterAlarm(4)">
+        <div class="alarm-level" :class="{active: currLevel === 4}" v-if="settingData.alarmLevel.includes(4)" @click="filterAlarm(4)">
           <div class="alarm-level-count">
             <turn-page :left-num="seniorCountTip < 10? 0: Math.floor(seniorCountTip / 10)" :right-num="seniorCountTip % 10" color="#AC2DE9"/>
             <i class="iconfont more" style="color: #AC2DE9;" v-if="seniorCount > 99">&#xe623;</i>
@@ -22,7 +22,7 @@
             <i class="level-check iconfont">&#xe63a;</i>
           </div>
         </div>
-        <div class="alarm-level" :class="{active: currLevel === 3}" v-if="settingData.alarmLevel.includes('3')" @click="filterAlarm(3)">
+        <div class="alarm-level" :class="{active: currLevel === 3}" v-if="settingData.alarmLevel.includes(3)" @click="filterAlarm(3)">
           <div class="alarm-level-count">
             <turn-page :left-num="lurgencyCountTip < 10? 0: Math.floor(lurgencyCountTip / 10)" :right-num="lurgencyCountTip % 10" color="#F88240"/>
             <i class="iconfont more" style="color: #F88240;" v-if="lurgencyCount > 99">&#xe623;</i>
@@ -32,7 +32,7 @@
             <i class="level-check iconfont">&#xe63a;</i>
           </div>
         </div>
-        <div class="alarm-level" :class="{active: currLevel === 2}" v-if="settingData.alarmLevel.includes('2')" @click="filterAlarm(2)">
+        <div class="alarm-level" :class="{active: currLevel === 2}" v-if="settingData.alarmLevel.includes(2)" @click="filterAlarm(2)">
           <div class="alarm-level-count">
             <turn-page :left-num="generalCountTip < 10? 0: Math.floor(generalCountTip / 10)" :right-num="generalCountTip % 10" color="#F2EB40"/>
             <i class="iconfont more" style="color: #F2EB40;" v-if="generalCount > 99">&#xe623;</i>
@@ -42,7 +42,7 @@
             <i class="level-check iconfont">&#xe63a;</i>
           </div>
         </div>
-        <div class="alarm-level" :class="{active: currLevel === 1}" v-if="settingData.alarmLevel.includes('1')" @click="filterAlarm(1)">
+        <div class="alarm-level" :class="{active: currLevel === 1}" v-if="settingData.alarmLevel.includes(1)" @click="filterAlarm(1)">
           <div class="alarm-level-count">
             <turn-page :left-num="hintCountTip < 10? 0: Math.floor(hintCountTip / 10)" :right-num="hintCountTip % 10" color="#44B2FF"/>
             <i class="iconfont more" style="color: #44B2FF;" v-if="hintCount > 99">&#xe623;</i>
@@ -319,7 +319,6 @@
           ],
         },
         fileCategory: 'alarm',
-        alarmLevel: this.settingData.alarmLevel.join(','),
         alarmType: this.settingData.alarmType.join(','),
         leftNum: 2,
         rightNum: 0,
