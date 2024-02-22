@@ -120,8 +120,20 @@
                         </hite-collapse>
                       </div>
                     </el-tab-pane>
-                    <!-- <el-tab-pane label="权限" name="permission" class="left-tab-pane"></el-tab-pane>
-                    <el-tab-pane label="自动发现" name="auto" class="left-tab-pane"></el-tab-pane> -->
+                    <el-tab-pane label="权限" name="permission" class="left-tab-pane">
+                      <div class="right-tab-content">
+                        <hite-collapse>
+                          <hite-collapse-item :title="'数据权限'" name="1">
+                            <main class="content">
+                              <hite-form-item label="权限" prop="permissions">
+                                <data-permission v-model="meta.permissions" :meta="meta" @add="changeUnsave2True" @delete="changeUnsave2True"></data-permission>
+                              </hite-form-item>
+                            </main>
+                          </hite-collapse-item>
+                        </hite-collapse>
+                      </div>
+                    </el-tab-pane>
+                    <!-- <el-tab-pane label="自动发现" name="auto" class="left-tab-pane"></el-tab-pane> -->
                   </el-tabs>
                 </div>
               </hite-form>
@@ -226,8 +238,6 @@
           </hite-col>
         </hite-row>
         <hite-row>
-        </hite-row>
-        <hite-row>
           <hite-form-item label="描述" prop="description">
             <hite-input v-model="propForm.description" placeholder="请输入" type="textarea" maxlength="255" :rows="3">
             </hite-input>
@@ -271,36 +281,51 @@
               <hite-select v-model="propDetailData.dataType" enum="meta_property_type" disabled></hite-select>
             </hite-form-item>
           </hite-col>
-          <hite-col :span="12" v-if="propDetailData.dataType !== 'COMPONENT'">
-            <hite-form-item label="字符长度">
-              <hite-input v-model="propDetailData.length" :readonly="true"></hite-input>
-            </hite-form-item>
-          </hite-col>
-          <hite-col :span="12" v-else>
-            <hite-form-item label="部件">
-              <!-- <hite-input v-model="propDetailData.meta.name" :readonly="true"></hite-input> -->
-              <meta-select v-model="propDetailData.meta.name" template="component" readonly></meta-select>
-            </hite-form-item>
-          </hite-col>
-        </hite-row>
-        <hite-row v-if="propDetailData.dataType !== 'COMPONENT'">
+
           <hite-col :span="12">
-            <hite-form-item label="小数位数"
-              v-if="propDetailData.dataType === 'FLOAT' || propDetailData.dataType === 'DOUBLE'">
-              <hite-input v-model="propDetailData.decimals" :readonly="true"></hite-input>
-            </hite-form-item>
-          </hite-col>
-          <hite-col :span="12">
-            <hite-form-item label="默认值">
+            <hite-form-item label="默认值" v-if="propDetailData.dataType == 'STRING'">
               <hite-input v-model="propDetailData.defaultValue" :readonly="true"></hite-input>
             </hite-form-item>
+            <hite-form-item label="默认值" v-if="propDetailData.dataType == 'BOOLEAN'">
+              <hite-radio-group v-model="propDetailData.defaultValue"
+                :options="[{ value: '0', label: 'FALSE(0)' }, { value: '1', label: 'TRUE(1)' }]" disabled></hite-radio-group>
+            </hite-form-item>
+            <hite-form-item label="默认值" v-if="propDetailData.dataType == 'IP'">
+              <hite-ip v-model="propDetailData.defaultValue" :readonlys="[true, true, true, true]"></hite-ip>
+            </hite-form-item>
+            <hite-form-item label="默认值" v-if="propDetailData.dataType == 'TIMESTAMP'">
+              <hite-row>
+                <hite-col :span="16">
+                  <hite-input v-if="propDetailData.defaultValue == '${CURRENT_TIMESTAMP}'" v-model="propDetailData.defaultValue"
+                    disabled></hite-input>
+                  <el-date-picker v-else v-model="propDetailData.defaultValue" type="datetime"
+                    value-format="yyyy-MM-dd HH:mm:ss" :readonly="true" disabled></el-date-picker>
+                </hite-col>
+                <hite-col :span="8">
+                  <hite-checkbox v-model="defaultDate" disabled>当前时间</hite-checkbox></hite-col>
+              </hite-row>
+            </hite-form-item>
           </hite-col>
-        </hite-row>
-        <hite-row v-else>
+
           <hite-col :span="12">
-            <hite-form-item label="关系类型">
-              <hite-select v-model="propDetailData.meta.relationType" :options="relationTypeOptions"
+            <hite-form-item label="字符长度" v-if="propDetailData.dataType == 'STRING'">
+              <hite-input v-model="propDetailData.length" :readonly="true"></hite-input>
+            </hite-form-item>
+            <hite-form-item label="小数位数"
+              v-if="propDetailData.dataType === 'FLOAT' || propDetailData.dataType === 'DOUBLE'">
+              <hite-input v-model="propDetailData.decimals"  :readonly="true"></hite-input>
+            </hite-form-item>
+            <hite-form-item label="关系类型" v-if="propDetailData.dataType == 'COMPONENT'">
+              <hite-select v-model="propDetailData.meta.relationType" :enum="'meta_relation_type'"
                 disabled></hite-select>
+            </hite-form-item>
+            <hite-form-item label="字典" v-if="propDetailData.dataType == 'ENUM'">
+              <enum-select v-model="propDetailData.settings.enum" disabled></enum-select>
+            </hite-form-item>
+          </hite-col>
+          <hite-col :span="12">
+            <hite-form-item label="部件" v-if="propDetailData.dataType == 'COMPONENT'">
+              <meta-select v-model="propDetailData.meta.name" template="component" readonly></meta-select>
             </hite-form-item>
           </hite-col>
         </hite-row>

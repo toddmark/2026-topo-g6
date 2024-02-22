@@ -1,6 +1,6 @@
 <template>
-  <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition" style="margin-right: 10px;">
-    <hite-form-item :label="label" prop="currentValue">
+  <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition" style="margin-left: 8px; margin-right: 8px;">
+    <hite-form-item :label="label" prop="currentValue" iStyle="padding-right: 0px">
       <hite-static-table v-if="tableConfig != null" ref="table" :config="tableConfig" :value="shell.currentValue" :readonly="localReadonly">
         <template #headers v-if="!localReadonly">
           <a @click="onSelectClick" style="margin-left: 12px; color: #39adff">

@@ -1,11 +1,11 @@
 <template>
-  <el-radio-group v-if="!multiple" :value="value" :disabled="disabled" class="level-radios" @input="input"
+  <el-radio-group v-if="!multiple" v-model="localValue" :disabled="disabled" class="level-radios" @input="input"
                   @change="change">
     <el-radio v-for="option in levelEnumOptions" :key="option.id" :label="option.value">
       <span :class="__getAlarmLevelColor(option.value)">{{ option.label }}</span>
     </el-radio>
   </el-radio-group>
-  <hite-checkbox-group v-else :value="value" :disabled="disabled" class="level-radios" @input="input"
+  <hite-checkbox-group v-else v-model="localValue" :disabled="disabled" class="level-radios" @input="input"
                        @change="change">
     <hite-checkbox v-for="option in levelEnumOptions" :key="option.id" :label="option.value"><span
       :class="__getAlarmLevelColor(option.value)">{{ option.label }}</span></hite-checkbox>
@@ -16,6 +16,10 @@
 
 export default {
   name: "alarm-input",
+  model: {
+    prop: 'value',
+    event: 'change'
+  },
   props: {
     value: {
       type: Number | Array,
@@ -39,7 +43,8 @@ export default {
             value: parseInt(option.value)
           }
         }
-      ).sort((a, b) => b.value - a.value)
+      ).sort((a, b) => b.value - a.value),
+      localValue: this.value
     }
   },
   methods: {

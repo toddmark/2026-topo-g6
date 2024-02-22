@@ -4,7 +4,9 @@ import componentTypeService from '@/api/cmdb/componentTypeService.js';
 import metaSelect from '@/app/components/meta/select';
 import formSelect from '@/app/components/form/select';
 import enumSelect from '@/app/components/enum/select';
+import dataPermission from '@/app/resource/meta/components/dataPermission';
 import { nameValidator } from "./utils/validate";
+import { getArray } from '@/utils';
 
 export default {
   name: 'moType',
@@ -13,6 +15,7 @@ export default {
     metaSelect,
     formSelect,
     enumSelect,
+    dataPermission,
   },
   data() {
     return {
@@ -36,6 +39,7 @@ export default {
         settings:{form:{}},
         properties: {},
         children: [],
+        permissions: [],
       },
       tempForm: {
         name: "",
@@ -239,6 +243,17 @@ export default {
       return metaService.get("resource", name).then(res => {
         if (res.status == 200) {
           this.meta = res.data
+          this.meta.permissions = getArray(this.meta.permissions);
+          // [{"dataExpression":{},"permissionList":["cmdb:resource:linux:add"],"resourceMetaId":1,"roleIdList":[1]}]
+          // mock
+          // this.meta.permissions = [
+          //   {
+          //     roleId: 2,
+          //     roleLabel: "cmdb管理员",
+          //     permissionList: ["cmdb:resource:network:view"],
+          //     dataExpression: {},
+          //   },
+          // ];
           const propertiesArray = Object.values(this.meta.properties)
           this.propertiesValues = {}
           let bloods = this.__getMetaBloods(this.meta.name);
@@ -568,7 +583,10 @@ export default {
       this.propForm.meta.name = selectedComponentType.name
       this.propForm.meta.label = selectedComponentType.label
       this.dialogComponentTypeVisible = false
-    }
+    },
+    changeUnsave2True() {
+      this.unsave = true;
+    },
   },
   computed: {
     resourceList() {
