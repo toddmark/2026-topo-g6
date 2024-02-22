@@ -1250,6 +1250,9 @@ export default {
     height: calc(100vh - 160px);
   }
   .mount-node {
+    &:fullscreen {
+      background-color: var(--basic-bg-color);
+    }
     height: 100%;
     background-size: cover;
     background-position: center;

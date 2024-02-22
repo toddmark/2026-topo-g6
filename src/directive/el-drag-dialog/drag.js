@@ -1,6 +1,7 @@
 function addMousedown(el, binding, vnode) {
+  console.log("🚀 ~ addMousedown ~ el:", el)
   const dialogHeaderEl = el.querySelector(".el-dialog__header");
-  const dragDom = el.querySelector(".el-dialog");
+  const dragDom = el.querySelector(".el-dialog") || el;
   //清除选择头部文字效果
   dialogHeaderEl.onselectstart = new Function("return false");
   dialogHeaderEl.style.cssText += ";cursor:move;";
