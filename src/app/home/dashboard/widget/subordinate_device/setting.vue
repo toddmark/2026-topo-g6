@@ -46,8 +46,7 @@
                   <hite-col :span="12">
                     <resource-picker
                       v-model="form.resourceId"
-                      :meta="root"
-                      multiple
+                      :meta="'switch'"
                       :show-para="true"
                       @change="resourceIdChange"
                     ></resource-picker>

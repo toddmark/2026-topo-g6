@@ -74,7 +74,7 @@
                   <div class="alarm-level lurgency">{{ lurgencyCount }}</div>
                   <div class="alarm-level general">{{ generalCount }}</div>
                   <div class="alarm-level hint">{{ hintCount }}</div>
-                </div> 
+                </div>
               </td>
               <td>
                 <div class="alarm">
@@ -83,7 +83,7 @@
                   <div class="alarm-level lurgency">{{ lurgencyCount }}</div>
                   <div class="alarm-level general">{{ generalCount }}</div>
                   <div class="alarm-level hint">{{ hintCount }}</div>
-                </div> 
+                </div>
               </td>
             </hite-tooltip>
           </tr>
@@ -273,7 +273,7 @@ export default {
         }
         td {
           text-align: left;
-          overflow: hidden; 
+          overflow: hidden;
           white-space: nowrap;
           text-overflow: ellipsis;
           background: var(--basic-bg-color);

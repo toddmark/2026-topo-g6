@@ -1,18 +1,20 @@
 <template >
   <div class="container widgetChart-container">
     <template v-if="showChart">
-      <MainTopo mode="widget" :topologyId="topologyId" @isBusy="isBusy"/>
+      <SubordinateTable :settingData="settingData" />
     </template>
   </div>
 </template>
 
 <script>
-import MainTopo from "@/app/monitor/topology/mainTopo/index.vue";
+import SubordinateTable from "./table/subordinate_table.vue";
+
 export default {
   name: "HportalChart",
   components: {
-    MainTopo,
+    SubordinateTable,
   },
+
   props: {
     settingData: { type: Object },
   },
@@ -22,15 +24,17 @@ export default {
       showChart: true,
       busy: false,
       topologyId: "",
+      resourceId: null,
     };
   },
 
   created() {
-    if(this.settingData.treeCheck.length > 0) {
+    if (this.settingData.treeCheck.length > 0) {
       const treeCheck = this.settingData.treeCheck.at(-1);
-      this.topologyId = treeCheck.split('-').at(0);
+      this.topologyId = treeCheck.split("-").at(0);
     }
   },
+  mounted() {},
 
   methods: {
     refreshChart() {
@@ -40,9 +44,9 @@ export default {
       });
     },
     isBusy(val) {
-      this.busy = val
-      this.$emit('isBusy', val)
-    }
+      this.busy = val;
+      this.$emit("isBusy", val);
+    },
   },
 };
 </script>
