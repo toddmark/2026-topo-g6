@@ -2,6 +2,8 @@ import roleService from "@/api/systemSetting/role/roleService";
 import menuService from '@/api/systemSetting/menu/menuService.js';
 import permissionService from '@/api/permission/permissionService.js';
 import rowPermission from "@/api/data/rowPermission.json";
+import formService from "@/api/form/formService";
+import formDataService from "@/api/form/formDataService.js";
 import { debounce } from "lodash";
 import { postOrderTraversal, flatTree } from "@/utils/tree";
 import { getArray } from "@/utils/index";
@@ -69,6 +71,9 @@ export default {
       allTopoPermissions: {},
       rolePermissions: {},
       dialogRowPermissonVisible: false,
+      dialogResourceVisible: false,
+      resourceConfig: {},
+      resourcePage: [],
       vmodel: null,
       columns: [],
       dataPermissionObj: {},
@@ -491,6 +496,51 @@ export default {
     changeStatusColor(status) {
       if (status == "1") return "green-column";
       else return "red-column";
+    },
+    loadResourceConfig() {
+      const meta = this.rowPermission.name || "Resource";
+      let formName = this.__getMetaForm(meta, "RESOURCE", "config");
+      if (formName == null || formName == "") {
+        return;
+      }
+      return formService.get(formName).then(res => {
+        if (res.status == 200) {
+          this.resourceConfig = this.__parseTableConfig(res.data.tableConfig, {});
+          this.resourceConfig.selectMode = false;
+        } else {
+          this.$error("加载表单失败", res);
+        }
+      }).catch(err => {
+        this.$error("加载表单失败", err);
+      });
+    },
+    openResourceDialog() {
+      this.loadResourceConfig()
+        .then(() => {
+          this.dialogResourceVisible = true;
+        });
+    },
+    closeResource() {
+      this.dialogResourceVisible = false;
+      this.resourcePage = [];
+    },
+    loadResourcePage(config) {
+      const meta = this.rowPermission.name || "Resource";
+      const formName = this.__getMetaForm(meta, "RESOURCE", "config");
+      let model = JSON.parse(JSON.stringify(config));
+      
+      if (this.vmodel?.filters.length > 0) {
+        model.filters = this.__andFilters(model.filters, this.vmodel?.filters);
+      }
+
+      formDataService.page(formName, model, meta).then(res => {
+        if (res.status == 200) {
+          this.resourcePage = res.data.rows;
+          this.resourceConfig.total = res.data.total;
+        } else {
+          this.$error("读取失败", res.message);
+        }
+      })
     },
   },
 };

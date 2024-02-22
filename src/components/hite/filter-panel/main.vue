@@ -3,6 +3,14 @@
     <header v-if="!readonly" class="filter-panel-header">
       <hite-button type="text" class="add-filter" @click="addFilter(currentValue, 0)"><span
           class="add-text">新增</span></hite-button>
+      <div class="header-wrapper clearfix">
+        <slot name="headers"></slot>
+      </div>
+    </header>
+    <header v-if="forceShowHeader" class="filter-panel-header">
+      <div class="header-wrapper clearfix">
+        <slot name="headers"></slot>
+      </div>
     </header>
     <main class="filter-panel-main">
       <div class="header-title" v-if="showHeader">
@@ -105,6 +113,10 @@
           margin-right: 8px;
         }
       }
+    }
+
+    .header-wrapper {
+      display: inline-block;
     }
   }
 

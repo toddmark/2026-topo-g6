@@ -2,7 +2,7 @@
   <div class="static-table-container">
     <el-table class="static-table-wrapper" :data="data" header-row-class-name="headerRowClassName" :header-cell-style="{
       height: '32px',
-    }" :row-style="{ height: '36px' }" row-class-name="rowClassName" cell-class-name="cellClassName" border
+    }" :row-style="{ height: '36px' }" row-class-name="rowClassName" cell-class-name="cellClassName"
       style="width: 100%">
       <el-table-column prop="label" label="拓扑图">
       </el-table-column>

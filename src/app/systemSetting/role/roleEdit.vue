@@ -133,9 +133,8 @@
                         <li data-type="topo">拓扑图</li>
                       </ul>
                     </div>
-                    <div class="tree-main">
+                    <div class="tree-main" v-show="treeType=='menu'">
                       <hite-tree
-                        v-show="treeType=='menu'"
                         key="menu"
                         class="filter-tree menu-tree"
                         :indent="24"
@@ -152,8 +151,9 @@
                         @check="handleCheck"
                       >
                       </hite-tree>
+                    </div>
+                    <div class="tree-main" v-show="treeType=='resource'">
                       <hite-tree
-                        v-show="treeType=='resource'"
                         key="resource"
                         class="filter-tree resource-tree"
                         :indent="24"
@@ -170,8 +170,9 @@
                         @check="handleCheck"
                       >
                       </hite-tree>
+                    </div>
+                    <div class="table-main" v-show="treeType=='topo'">
                       <topo-table
-                        v-show="treeType=='topo'"
                         :data="topoPermission.tableData"
                         :checkAll="topoPermission.checkAll"
                         @check-all-change="handleTopoCheckAllChange"
@@ -222,13 +223,31 @@
         <hite-button @click="chooseAccountAll">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="行权限" :visible.sync="dialogRowPermissonVisible" width="1100px" height="80%" @close="closeRowPermisson">
+    <hite-dialog class="common-dialog" title="行权限配置" :visible.sync="dialogRowPermissonVisible" width="1100px" height="80%" @close="closeRowPermisson">
       <div class="dialog-wrapper dialog-form">
-        <hite-filter-panel v-model="vmodel" v-if="dialogRowPermissonVisible" :columns="columns" :level-limit="3"></hite-filter-panel>
+        <hite-form>
+          <hite-form-item label="资源" label-width="50px">
+            <hite-filter-panel v-model="vmodel" v-if="dialogRowPermissonVisible" :columns="columns" :level-limit="3">
+              <div slot="headers">
+                <hite-button type="text" class="add-filter">
+                  <span class="add-text" @click="openResourceDialog">命中资源清单</span>
+                </hite-button>
+              </div>
+            </hite-filter-panel>
+          </hite-form-item>
+        </hite-form>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeRowPermisson">取消</hite-button>
         <hite-button @click="confirmRowPermission">确定</hite-button>
+      </div>
+    </hite-dialog>
+    <hite-dialog class="common-dialog target-resource-dialog" :visible.sync="dialogResourceVisible" title="命中资源清单" width="75%" top="9vh" @close="closeResource">
+      <div class="dialog-wrapper">
+        <div class="dialog-table">
+          <hite-main-table ref="table" v-if="dialogResourceVisible" v-model="resourceConfig" :page="resourcePage" border @load="loadResourcePage">
+          </hite-main-table>
+        </div>
       </div>
     </hite-dialog>
   </div>
@@ -239,12 +258,19 @@
 
 <style lang="scss">
 .roleEdit-container {
+  .hite-collapse .el-collapse-item__wrap .el-collapse-item__content {
+    padding-bottom: 11px;
+    .content {
+      padding-top: 16px;
+    }
+  }
   .tree-wrapper {
     display: flex;
-    border: 1px solid var(--static-table-wrapper-border-color);
     .left-tab {
       background: var(--roleinfo-left-tab-bg-color);
-      margin-right: 32px;
+      border: 1px solid var(--static-table-wrapper-border-color);
+      border-right: none;
+      // margin-right: 32px;
       ul {
         width: 88px;
         padding: 0;
@@ -263,9 +289,48 @@
         }
       }
     }
-    .tree-main {
-      padding-top: 15px;
+    .table-main {
       flex: 1;
+      overflow: hidden;
+      .el-table th.el-table__cell > .cell {
+        padding-left: 12px;
+      }
+      .el-checkbox__input.is-disabled + span.el-checkbox__label {
+        color: var(--basic-font-color);
+      }
+      .el-checkbox .el-checkbox__input.is-disabled .el-checkbox__inner {
+        background-color: var(--el-checkbox__input-is-disabled-checkbox__inner-bg);
+        border-color: var(--el-checkbox__input-is-disabled-checkbox__inner-border);
+      }
+    }
+    .tree-main {
+      border: 1px solid var(--static-table-wrapper-border-color);
+      border-left: none;
+      padding-top: 8px;
+      padding-left: 8px;
+      padding-right: 8px;
+      flex: 1;
+      .header-title {
+        height: 40px;
+        padding-left: 7px;
+        display: flex;
+        align-items: center;
+        background: var(--header-row-class-name-bg);
+        color: var(--basic-font-color);
+
+        .col {
+          height: 100%;
+          line-height: 38px;
+          // padding-left: 12px;
+          // padding-right: 12px;
+          color: var(--basic-font-color);
+          font-weight: bold;
+
+          &:nth-child(n+2) {
+            // border-left: 1px solid var(--header-row-class-name-border-color);
+          }
+        }
+      }
       .filter-tree {
         background: transparent;
       }
@@ -294,6 +359,12 @@
         }
       }
     }
+  }
+}
+.target-resource-dialog {
+  .el-dialog__body {
+    border-radius: 0 0 8px 8px;
+    padding-bottom: 10px;
   }
 }
 </style>

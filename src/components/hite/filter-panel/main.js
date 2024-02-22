@@ -51,6 +51,12 @@ export default {
         return false;
       }
     },
+    forceShowHeader: {
+      type: Boolean,
+      default() {
+        return false;
+      }
+    },
   },
   data() {
     return {
