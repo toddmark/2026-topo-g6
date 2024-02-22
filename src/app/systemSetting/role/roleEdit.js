@@ -103,6 +103,11 @@ export default {
       topoPermission: {
         tableData: [],
         checkAll: {
+          view: true,
+          update: true,
+          delete: true,
+        },
+        indeterminate: {
           view: false,
           update: false,
           delete: false,
@@ -219,7 +224,7 @@ export default {
                   res.data.forEach(item => {
                     this.allTopoPermissions[item.name] = item
                   })
-                  this.getTopoCategoryTree().then(resolve3, reject3)
+                  this.getTopoCategoryTree(res.data).then(resolve3, reject3)
                 } else {
                   reject3()
                   // this.$message.error(res.message);
@@ -313,42 +318,65 @@ export default {
         })
       })
     },
-    getTopoCategoryTree() {
-      return getCategoryTree().then((res) => {
-        const data = getArray(res.data);
-        const leafNodes = flatTree({ tree: data }).filter((node) => {
-          if (node.isLeaf) {
-            const permissionList = [
-              {
-                label: '查看', permission: `${topo}:id:${node.id}:view`, key: _viewId,
-              },
-              {
-                label: '编辑', permission: `${topo}:id:${node.id}:edit`, key: _updateId,
-              },
-              {
-                label: '删除', permission: `${topo}:id:${node.id}:del`, key: _deleteId,
-              },
-            ];
+    getTopoCategoryTree(data) {
+      const tableData = [];
+      let resourceIdMap = {};
+      
+      data.forEach((node) => {
+        const { resourceId } = node;
 
-            permissionList.forEach((item) => {
-              const { permission, key } = item;
-              const target = this.allTopoPermissions[permission];
+        if (!resourceIdMap[resourceId]) {
+          resourceIdMap[resourceId] = true;
+          
+          const permissionList = [
+            {
+              label: '查看', permission: `${topo}:id:${resourceId}:view`, key: _viewId,
+            },
+            {
+              label: '编辑', permission: `${topo}:id:${resourceId}:edit`, key: _updateId,
+            },
+            {
+              label: '删除', permission: `${topo}:id:${resourceId}:del`, key: _deleteId,
+            },
+          ];
 
-              if (target)
-                node[key] = target.id;
-            });
+          permissionList.forEach((item) => {
+            const { permission, key } = item;
+            const target = this.allTopoPermissions[permission];
 
-            node._check = {
-              view: this.tableDataBackToRole.permissionIdList.includes(node[_viewId]),
-              update: this.tableDataBackToRole.permissionIdList.includes(node[_updateId]),
-              delete: this.tableDataBackToRole.permissionIdList.includes(node[_deleteId])
-            };
-          }
-          return node.isLeaf;
-        });
+            if (target)
+              node[key] = target.id;
+          });
 
-        this.topoPermission.tableData = leafNodes;
+          node._check = {
+            view: this.tableDataBackToRole.permissionIdList.includes(node[_viewId]),
+            update: this.tableDataBackToRole.permissionIdList.includes(node[_updateId]),
+            delete: this.tableDataBackToRole.permissionIdList.includes(node[_deleteId])
+          };
+
+          tableData.push(node);
+        }
       });
+
+      tableData.forEach((node) => {
+        const { _check } = node;
+
+        ["view", "update", "delete"].forEach((key) => {
+          this.topoPermission.checkAll[key] = this.topoPermission.checkAll[key] && _check[key];
+
+          if (_check[key]) {
+            this.topoPermission.indeterminate[key] = true;
+          }
+        });
+      });
+
+      ["view", "update", "delete"].forEach((key) => {
+        if (this.topoPermission.checkAll[key]) {
+          this.topoPermission.indeterminate[key] = false;
+        }
+      });
+
+      this.topoPermission.tableData = tableData;
     },
     initCheckMenu(datas, type) {
       for(let i = 0; i < datas.length; i++) {
@@ -724,6 +752,7 @@ export default {
       this.dialogTableVisible = false
     },
     handleTopoCheckAllChange(data) {
+      this.unsave = true;
       const { scope, value } = data;
       const { column: { property } } = scope;
       
@@ -742,6 +771,7 @@ export default {
       });
     },
     handleTopoCheckChange(data) {
+      this.unsave = true;
       const { scope, value } = data;
       const { column: { property } } = scope;
 

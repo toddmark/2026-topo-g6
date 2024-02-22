@@ -1,3 +1,4 @@
+import { cloneDeep } from "lodash";
 import roleService from "@/api/systemSetting/role/roleService";
 import accountService from "@/api/systemSetting/account/accountService";
 import menuService from '@/api/systemSetting/menu/menuService.js';
@@ -9,7 +10,7 @@ import rowPermission from "@/api/data/rowPermission.json";
 import { postOrderTraversal, flatTree } from "@/utils/tree";
 import { getArray } from "@/utils/index";
 import TopoTable from "./components/topoTable";
-import { _deleteId, _updateId, _viewId, type2Key } from "./utils/constant";
+import { topo, _deleteId, _updateId, _viewId, type2Key } from "./utils/constant";
 
 export default {
   name: 'roleAdd',
@@ -105,10 +106,16 @@ export default {
           update: false,
           delete: false,
         },
+        indeterminate: {
+          view: false,
+          update: false,
+          delete: false,
+        },
       },
       treeType: 'menu',
       allMenuPermissions: {},
       allResourcePermissions: {},
+      allTopoPermissions: {},
       dialogRowPermissonVisible: false,
       dialogResourceVisible: false,
       resourceConfig: {},
@@ -168,17 +175,67 @@ export default {
           this.$errorTip(res.message)
         }
       })
+
+      permissionService.getPermissionByType({type: topo}).then(res => {
+        if (res.status == 200) {
+          this.allTopoPermissions = {}
+          cloneDeep(res.data).forEach(item => {
+            this.allTopoPermissions[item.name] = item
+          })
+
+          const data = res.data;
+          const tableData = [];
+          let resourceIdMap = {};
+          
+          data.forEach((node) => {
+            const { resourceId } = node;
+
+            if (!resourceIdMap[resourceId]) {
+              resourceIdMap[resourceId] = true;
+
+              const permissionList = [
+                {
+                  label: '查看', permission: `${topo}:id:${resourceId}:view`, key: _viewId,
+                },
+                {
+                  label: '编辑', permission: `${topo}:id:${resourceId}:edit`, key: _updateId,
+                },
+                {
+                  label: '删除', permission: `${topo}:id:${resourceId}:del`, key: _deleteId,
+                },
+              ];
+    
+              permissionList.forEach((item) => {
+                const { permission, key } = item;
+                const target = this.allTopoPermissions[permission];
+    
+                if (target)
+                  node[key] = target.id;
+              });
+
+              node._check = { view: false, update: false, delete: false };
+
+              tableData.push(node);
+            }
+          });
+
+          this.topoPermission.tableData = tableData;
+        } else {
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
+        }
+      })
       
-      getCategoryTree().then((res) => {
-        const data = getArray(res.data);
-        const leafNodes = flatTree({ tree: data }).filter((node) => {
-          if (node.isLeaf) {
-            node._check = { view: false, update: false, delete: false };
-          }
-          return node.isLeaf;
-        });
-        this.topoPermission.tableData = leafNodes;
-      });
+      // getCategoryTree().then((res) => {
+      //   const data = getArray(res.data);
+      //   const leafNodes = flatTree({ tree: data }).filter((node) => {
+      //     if (node.isLeaf) {
+      //       node._check = { view: false, update: false, delete: false };
+      //     }
+      //     return node.isLeaf;
+      //   });
+      //   this.topoPermission.tableData = leafNodes;
+      // });
 
       document.querySelectorAll('.tree-type li').forEach(item => {
         item.onclick = e => {

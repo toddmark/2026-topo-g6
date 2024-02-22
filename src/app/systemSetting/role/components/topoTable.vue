@@ -60,19 +60,21 @@ export default {
         delete: false,
       }),
     },
+    indeterminate: {
+      type: Object,
+      default: () => ({
+        view: false,
+        update: false,
+        delete: false,
+      }),
+    },
     disabled: {
       type: Boolean,
       default: false,
     },
   },
   data() {
-    return {
-      indeterminate: {
-        view: false,
-        update: false,
-        delete: false,
-      },
-    };
+    return {};
   },
   methods: {
     handleCheckAllChange(data) {
