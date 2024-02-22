@@ -52,6 +52,14 @@
                       <indicator-select v-model="form.indicator" :meta="form.resourceClass" @load="loadIndicator"></indicator-select>
                     </hite-form-item>
                   </hite-col>
+                  <hite-col :span="12" v-if="form.indicatorItem != null && form.indicatorItem.length > 0 && form.indicatorType == 'struct'">
+                    <hite-form-item label="布局" prop="layout">
+                      <el-radio-group v-model="form.layout">
+                        <el-radio :label="1">一行一列</el-radio>
+                        <el-radio :label="2">一行两列</el-radio>
+                      </el-radio-group>
+                    </hite-form-item>
+                  </hite-col>
                 </hite-row>
                 <hite-row v-if="form.resourceClass != null && form.resourceClass != ''">
                   <hite-col :span="24">
@@ -68,7 +76,7 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-row v-if="form.indicatorItem != null && form.indicatorItem.length > 0">
+                <hite-row v-if="form.indicatorItem != null && form.indicatorItem.length > 0 && form.indicatorType == 'collection'">
                   <hite-col :span="12">
                     <hite-form-item label="默认排序" prop="orderItem">
                       <hite-select v-model="form.orderItem" :options="orderItemOptions"></hite-select>
@@ -81,7 +89,7 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-row v-if="form.indicatorItem != null && form.indicatorItem.length > 0">
+                <hite-row v-if="form.indicatorItem != null && form.indicatorItem.length > 0 && form.indicatorType == 'collection'">
                   <hite-col :span="12">
                     <hite-form-item label="分页" prop="isPage">
                       <hite-checkbox v-model="form.isPage"></hite-checkbox>
