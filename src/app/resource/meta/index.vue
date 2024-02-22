@@ -120,8 +120,20 @@
                         </hite-collapse>
                       </div>
                     </el-tab-pane>
-                    <!-- <el-tab-pane label="权限" name="permission" class="left-tab-pane"></el-tab-pane>
-                    <el-tab-pane label="自动发现" name="auto" class="left-tab-pane"></el-tab-pane> -->
+                    <el-tab-pane label="权限" name="permission" class="left-tab-pane">
+                      <div class="right-tab-content">
+                        <hite-collapse>
+                          <hite-collapse-item :title="'数据权限'" name="1">
+                            <main class="content">
+                              <hite-form-item label="权限" prop="permissions">
+                                <data-permission v-model="meta.permissions" :meta="meta" @add="changeUnsave2True" @delete="changeUnsave2True"></data-permission>
+                              </hite-form-item>
+                            </main>
+                          </hite-collapse-item>
+                        </hite-collapse>
+                      </div>
+                    </el-tab-pane>
+                    <!-- <el-tab-pane label="自动发现" name="auto" class="left-tab-pane"></el-tab-pane> -->
                   </el-tabs>
                 </div>
               </hite-form>
