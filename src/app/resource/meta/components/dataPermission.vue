@@ -125,6 +125,8 @@ export default {
     },
     value: {
       handler(val) {
+        if (!val) return;
+        
         const currentValue = cloneDeep(val);
 
         currentValue.forEach((item) => {

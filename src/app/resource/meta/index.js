@@ -6,6 +6,7 @@ import formSelect from '@/app/components/form/select';
 import enumSelect from '@/app/components/enum/select';
 import dataPermission from '@/app/resource/meta/components/dataPermission';
 import { nameValidator } from "./utils/validate";
+import { getArray } from '@/utils';
 
 export default {
   name: 'moType',
@@ -242,6 +243,7 @@ export default {
       return metaService.get("resource", name).then(res => {
         if (res.status == 200) {
           this.meta = res.data
+          this.meta.permissions = getArray(this.meta.permissions);
           // [{"dataExpression":{},"permissionList":["cmdb:resource:linux:add"],"resourceMetaId":1,"roleIdList":[1]}]
           // mock
           // this.meta.permissions = [
