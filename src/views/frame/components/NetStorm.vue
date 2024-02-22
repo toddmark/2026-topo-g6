@@ -65,9 +65,11 @@ export default {
     },
 
     closeNotice(item) {
-      const ele = document.getElementById(`storm-global-${item.id}-${item.alarmTime}`)
+      const ele = document.getElementById(
+        `storm-global-${item.id}-${item.alarmTime}`
+      );
       // this.$refs[Number(item.id)][0].remove();
-      if(ele) {
+      if (ele) {
         ele.remove();
       }
     },

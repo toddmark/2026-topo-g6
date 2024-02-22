@@ -25,7 +25,7 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-              </main> 
+              </main>
             </hite-collapse-item>
             <hite-collapse-item title="配置信息" name="2">
               <main class="content">
@@ -69,7 +69,7 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-              </main> 
+              </main>
             </hite-collapse-item>
           </hite-collapse>
         </hite-form>
@@ -218,14 +218,14 @@
         .input-with-select {
           width: 360px;
         }
-        
+
         .table-content {
           border: 1px solid var(--static-table-wrapper-border-color);
           overflow-x: hidden;
         }
       }
     }
-    
+
     ::v-deep {
       .static-table-container {
         .table-wrapper {

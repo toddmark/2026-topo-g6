@@ -293,6 +293,8 @@ export default {
             this.tableConfigTrapSyslog.total = res.data.total
           } else if (this.currTreeType == 'ip') {
             this.tableConfigIp.total = res.data.total
+          } else if (this.currTreeType == 'storm') {
+            this.tableConfigNetstorm.total = res.data.total
           }
           this.isBeeper = true
         } else {
@@ -329,10 +331,15 @@ export default {
       } else {
         this.currTreeType = node?.parent?.data?.type
       }
+
       if (this.currTreeType == 'perf') {
         this.tableConfig.pageNum = 1
-      } else {
+      } else if (this.currTreeType == 'trap' || this.currTreeType == 'syslog') {
         this.tableConfigTrapSyslog.pageNum = 1
+      } else if (this.currTreeType == 'ip') {
+        this.tableConfigIp.pageNum = 1
+      } else if (this.currTreeType == 'storm') {
+        this.tableConfigNetstorm.pageNum = 1
       }
       this.config.alarmType = this.currTreeType
       this.config.alarmStatus = this.currTreeId < 0 ? null : this.currTreeId%2 === 1 ? 'ALARM' : 'RECOVER'

@@ -15,9 +15,9 @@
             v-model="form.label"
             :class="form.resourceId && 'short-width-for-reset'"
           ></hite-input>
-          <span v-if="form.resourceId" class="label-reset" @click="labelReset">
+          <!-- <span v-if="form.resourceId" class="label-reset" @click="labelReset">
             <hite-svg-theme class="icon" :icon="'#icon-zhongzhi'" />
-          </span>
+          </span> -->
         </hite-form-item>
         <!-- 示意链路 -->
         <hite-form-item v-if="!form.resourceId" label="链路下标" iStyle=".">

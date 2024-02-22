@@ -1166,7 +1166,7 @@ export default {
     headerOperate(type) {
       // const selection = this.linkTableSelection;
       const selection = this.$refs.linksTableRef.getSelection();
-      console.log("🚀 ~ headerOperate ~ selection:", selection);
+      // console.log("🚀 ~ headerOperate ~ selection:", selection);
       switch (type) {
         case "delete":
           if (selection.some((item) => item.flag === "0")) {
