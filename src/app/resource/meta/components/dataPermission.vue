@@ -204,7 +204,6 @@ export default {
 
       Object.keys(this.$refs).forEach((ref) => {
         if (ref.startsWith("form-")) {
-          console.log(this.$refs[ref])
           this.$refs[ref][0]?.validate((itemValid) => {
             valid = valid && itemValid;
           });

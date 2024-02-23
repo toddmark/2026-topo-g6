@@ -1,5 +1,6 @@
 import imgSetting from '@/app/components/imgSetting'
 import metaService from "@/api/cmdb/metaService";
+import permissionService from "@/api/permission/permissionService";
 import componentTypeService from '@/api/cmdb/componentTypeService.js';
 import metaSelect from '@/app/components/meta/select';
 import formSelect from '@/app/components/form/select';
@@ -243,26 +244,26 @@ export default {
         })
       })
     },
+    getPermissionByResourceId(params) {
+      return permissionService.getPermissionByResourceId(params)
+        .then((res) => {
+          if (res.status == 200) {
+            return res.data;
+          }
+        }).catch(() => void 0);
+    },
     getMeta(name) {
-      return metaService.get("resource", name).then(res => {
+      return metaService.get("resource", name).then(async res => {
         if (res.status == 200) {
-          const permission = getObject(res.data.permission);
-          permission.permissions = getArray(permission.permissions);
+          const permission = {};
+          const permissions = await this.getPermissionByResourceId({id: res.data.id});
+
+          permission.permissions = getArray(permissions);
           permission.resourceMetaClass = res.data.name;
           permission.resourceMetaId = res.data.id;
 
           this.meta = { ...res.data, permission };
 
-          // [{"dataExpression":{},"permissionList":["cmdb:resource:linux:add"],"resourceMetaId":1,"roleIdList":[1]}]
-          // mock
-          // this.meta.permissions = [
-          //   {
-          //     roleId: 2,
-          //     roleLabel: "cmdb管理员",
-          //     permissionList: ["cmdb:resource:network:view"],
-          //     dataExpression: {},
-          //   },
-          // ];
           const propertiesArray = Object.values(this.meta.properties)
           this.propertiesValues = {}
           let bloods = this.__getMetaBloods(this.meta.name);
