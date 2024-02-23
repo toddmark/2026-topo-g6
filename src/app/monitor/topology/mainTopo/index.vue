@@ -7,6 +7,7 @@
       v-bind="$attrs"
       :topoConfig="config"
       :graph="graph"
+      :currentTopoId="currentTopoId"
     />
     <div class="topo-graph">
       <div ref="mountNode" class="mount-node" :id="mountNodeId"></div>

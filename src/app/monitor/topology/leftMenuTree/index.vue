@@ -9,7 +9,7 @@
         @focus="changeSearch"
       >
       </el-input>
-      <el-popover placement="bottom-start" width="126" trigger="hover">
+      <el-popover v-permission="[`monitor:topology:add`]" placement="bottom-start" width="126" trigger="hover">
         <ul class="popover-menu">
           <li @click="openNameDialog('文件夹')" class="menu-item">
             <svg class="hite-iconfont">
@@ -80,14 +80,14 @@
               </svg>
             </span>
           </el-tooltip>
-          <el-tooltip content="编辑" placement="bottom">
+          <el-tooltip v-permission="[`topology:id:${data.id}:edit`]" content="编辑" placement="bottom">
             <span @click.stop="operateClick('rename', data)" class="item-ope">
               <svg class="hite-iconfont">
                 <use xlink:href="#icon-zhongmingming"></use>
               </svg>
             </span>
           </el-tooltip>
-          <el-tooltip content="复制" placement="bottom">
+          <el-tooltip v-permission="[`monitor:topology:add`]" content="复制" placement="bottom">
             <span
               v-if="data.isLeaf"
               @click.stop="operateClick('copy', data)"
@@ -99,6 +99,7 @@
             </span>
           </el-tooltip>
           <el-tooltip
+            v-permission="[`topology:id:${data.id}:del`]"
             content="删除"
             placement="bottom"
             v-if="data.label !== '全网拓扑'"

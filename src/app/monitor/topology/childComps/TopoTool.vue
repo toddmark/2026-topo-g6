@@ -6,23 +6,25 @@
       :class="showAddList && 'active'"
       :data-isedit="isEdit.toString()"
     >
-      <el-tooltip key="preview" v-if="isEdit" content="退出编辑" placement="bottom">
+      <el-tooltip key="preview" v-if="isEdit" content="退出编辑" v-permission="[`topology:id:${currentTopoId}:edit`]" placement="bottom">
         <span @click="clickToolItem('preview')" class="tools-item">
           <hite-svg-theme icon="#icon-tuichubianji" />
         </span>
       </el-tooltip>
-      <el-tooltip key="save" v-if="isEdit" content="保存" placement="bottom">
+      <el-tooltip key="save" v-if="isEdit" v-permission="[`topology:id:${currentTopoId}:edit`]" content="保存" placement="bottom">
         <span @click="clickToolItem('save')" class="tools-item">
           <hite-svg-theme icon="#icon-baocun" />
         </span>
       </el-tooltip>
-      <el-tooltip key="edit" v-if="!isEdit" content="编辑" placement="bottom">
+      <el-tooltip key="edit" v-if="!isEdit" v-permission="[`topology:id:${currentTopoId}:edit`]" content="编辑" placement="bottom">
         <span @click="clickToolItem('edit')" class="tools-item">
           <hite-svg-theme icon="#icon-bianji" />
         </span>
       </el-tooltip>
 
-      <el-divider class="tools-divider" direction="vertical"></el-divider>
+      <div v-permission="[`topology:id:${currentTopoId}:edit`]">
+        <el-divider class="tools-divider" direction="vertical"></el-divider>
+      </div>
 
       <!-- 整图放大 -->
       <el-tooltip key="zoomOut" content="放大" placement="bottom">
@@ -381,6 +383,7 @@
       <!-- 同步设置 -->
       <el-tooltip
         v-if="!isEdit && toolConfig.name !== 'whole_network_topology'"
+        v-permission="[`topology:id:${currentTopoId}:edit`]"
         key="syncSet"
         content="同步设置"
         placement="bottom"
@@ -534,6 +537,7 @@ export default {
   props: {
     topoConfig: {},
     graph: {},
+    currentTopoId: {},
   },
   data() {
     return {
