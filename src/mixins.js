@@ -528,6 +528,20 @@ Vue.mixin({
         return "alarm-level-urgency-color"
       }
     },
+    __getAlarmLevelColorValue(level) {
+      if (level == "1") {
+        return "#EC3F3F"
+      } else if (level == "2") {
+        return "#C23AB5"
+      } else if (level == "3") {
+        return "#E77913"
+      } else if (level == "4") {
+        return "#D9C300"
+      } else if (level == "5") {
+        return "#2D9EED"
+      }
+    },
+
     _findRouterComponentInstance(path, appMain) { // 获取路由对应的vue实例
       if (appMain == null) {
         console.log("no find appMain");

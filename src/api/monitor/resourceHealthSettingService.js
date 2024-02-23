@@ -16,7 +16,15 @@ const saveSettings = (metaClass, data) => {
   })
 }
 
+const getResourceFitness = (resourceId) => {
+  return monitorRequest({
+    url: baseUrl+"/"+resourceId,
+    method: 'get'
+  })
+}
+
 export default {
   getSettings,
-  saveSettings
+  saveSettings,
+  getResourceFitness
 }

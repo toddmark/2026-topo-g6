@@ -40,6 +40,8 @@ import Host_resource_last_samplingSetting from './widget/host_resource_last_samp
 import Host_resource_last_samplingChart from './widget/host_resource_last_sampling/chart.vue'
 import Subordinate_deviceSetting from './widget/subordinate_device/setting.vue';
 import Subordinate_deviceChart from './widget/subordinate_device/chart.vue';
+import HealthSetting from './widget/health/setting.vue';
+import HealthChart from './widget/health/chart.vue';
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
 
@@ -88,6 +90,8 @@ export default {
     Host_resource_last_samplingChart,
     Subordinate_deviceSetting,
     Subordinate_deviceChart,
+    HealthSetting,
+    HealthChart
   },
   props: {
     type: {}
@@ -153,6 +157,7 @@ export default {
         'topology',
         'link_topN',
         'host_resource_last_sampling',
+        'health'
       ],
       selectedWidget: null,
       copyItem: null,

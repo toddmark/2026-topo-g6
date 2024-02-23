@@ -1,0 +1,132 @@
+<template>
+  <div class="container widgetChart-container">
+    <div class="health-container">
+      <div class="health-left">
+        <div class="health-left-top">
+          <hite-lottie :options="imageJson" />
+        </div>
+        <div class="health-left-bottom">
+          <div class="health-alarm" v-for="op in alarmList" :key="op.value">
+            <div class="alarm-level-count">
+              <turn-page :left-num="form.alarmMap[op.value] < 10? 0: Math.floor(form.alarmMap[op.value] / 10)" :right-num="form.alarmMap[op.value] % 10" :color="op.color" />
+              <i class="iconfont more" :style="{color: __getAlarmLevelColorValue(op.value)}" v-if="form.alarmMap[op.value] > 99">&#xe623;</i>
+            </div>
+            <div class="alarm-level-label">
+              <span>{{op.label}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="health-right">
+        <div class="health-status-container" v-for="item in fitnessStatusList" :key="item.value">
+          <div class="health-status-icon" :style="{'background-color': getFitnessStatusColor(item.value)}"></div>
+          <span class="health-status-label">{{ item.label }}</span>
+          <span class="health-status-desc">{{ item.description }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script src="./chart.js"></script>
+
+<style lang="scss" scoped>
+  .health-container{
+    display: flex;
+    flex-direction: row;
+    height: 100%;
+
+    .health-left{
+      display: flex;
+      flex-direction: column ;
+      flex-grow: 1;
+
+      .health-left-top{
+        display: flex;
+        flex-grow: 1;
+      }
+      .health-left-bottom{
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+        height: 80px;
+
+        .health-alarm{
+
+          .alarm-level-label {
+            height: 22px;
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--basic-font-color);
+            line-height: 22px;
+            margin-top: 2px;
+            display: inline-block;
+            position: relative;
+            padding-left: 18px;
+            padding-right: 18px;
+            max-width: 100%;
+            span {
+              display: inline-block;
+              width: 100%;
+              overflow: hidden;
+              white-space: nowrap;
+              text-overflow: ellipsis;
+            }
+          }
+        }
+      }
+    }
+
+    .health-right{
+      display: flex;
+      flex-direction: column ;
+      width: 269px;
+      background: linear-gradient( 180deg, #A5D3FF 0%, rgba(225,241,255,0.88) 15%, #EDF6FF 100%);
+      border-radius: 4px 4px 4px 4px;
+
+      .health-status-container {
+        display: flex;
+        flex-direction: row;
+
+        box-shadow: 0px 2px 2px 0px rgba(140, 193, 255, 0.25);
+        background-image: linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 1) 0,
+            rgba(255, 255, 255, 0.81) 32.249272%,
+            rgba(255, 255, 255, 0.5) 100%
+        );
+        border-radius: 4px;
+        width: 253px;
+        border: 1px solid rgba(255, 255, 255, 1);
+        margin: 7px 0 0 8px;
+
+        .health-status-icon {
+          display: flex;
+          border-radius: 50%;
+          width: 8px;
+          height: 8px;
+          margin: 15px 0 0 9px;
+        }
+
+        .health-status-label {
+          display: flex;
+          width: 30px;
+          height: 22px;
+          font-size: 14px;
+          line-height: 22px;
+          text-align: left;
+          margin: 8px 0 8px 4px;
+        }
+
+        .health-status-desc {
+          display: flex;
+          width: 168px;
+          font-size: 14px;
+          line-height: 22px;
+          text-align: left;
+          margin: 8px 8px 8px 8px;
+        }
+      }
+    }
+  }
+</style>

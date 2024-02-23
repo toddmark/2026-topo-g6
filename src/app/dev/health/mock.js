@@ -596,6 +596,19 @@ let hostSettings = {
 
 const settingsUrl = "/monitor/api/v1/monitor/resource/fitness/config";
 
+Mock.mock(RegExp(settingsUrl + '/\\d+'), 'get', function (options) {
+  return success({
+    fitnessStatus:"normal",
+    alarmMap:{
+      "1":0,
+      "2":0,
+      "3":0,
+      "4":0,
+      "5":0
+    }
+  });
+});
+
 Mock.mock(RegExp(settingsUrl + '/\\w+'), 'get', function (options) {
   const metaClass = RegExp('/config/(\\w+)$').exec(options.url)[1];
   if (!settingsMap[metaClass]) {
