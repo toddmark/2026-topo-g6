@@ -75,7 +75,7 @@ const delMessage = (idList) => {
     method: 'delete',
     data: idList
   })
-}  
+}
 
 
 const queryAllUserInfo = (type) => {

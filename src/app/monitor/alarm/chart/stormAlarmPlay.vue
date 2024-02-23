@@ -161,6 +161,7 @@ export default {
         const id = this.$route.params.id;
         stormService.playStormAlarmById(id).then((res) => {
           this.initPlayStorm(res.data);
+          this.sliderValue = 0;
         });
       }
     },
