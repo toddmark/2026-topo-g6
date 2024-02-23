@@ -1,5 +1,12 @@
 <template>
-  <hite-select v-model="currentValue" filterable placeholder="请选择" :disabled="disabled" :options="items" class="sampling-select">
+  <hite-select
+    v-model="currentValue"
+    filterable
+    placeholder="请选择"
+    :disabled="stateDisabled"
+    :options="items"
+    class="sampling-select"
+  >
   </hite-select>
 </template>
 
@@ -11,55 +18,64 @@ export default {
     event: ["change"],
   },
   props: {
-    value: {
-    }
+    value: {},
+    disabled: {
+      type: Boolean,
+      value: undefined,
+    },
   },
   data() {
     return {
       currentValue: null,
       items: [],
-      disabled: false,
-    }
+      stateDisabled: false,
+    };
   },
   created() {
-    appAccoutService.page({pageSize: 100, type: "sampling"}).then(res => {
+    appAccoutService.page({ pageSize: 100, type: "sampling" }).then((res) => {
       if (res.status == 200) {
-        for(let row of res.data.rows){
-          if(row.ip !=null && row.ip != "" && row.lastTime != null){
-            this.items.push({value: row.appId, label: row.label, description: row.description});
+        for (let row of res.data.rows) {
+          if (row.ip != null && row.ip != "" && row.lastTime != null) {
+            this.items.push({
+              value: row.appId,
+              label: row.label,
+              description: row.description,
+            });
           }
         }
         this.currentValue = this.items[0].value;
-        if(this.items.length == 1){
-          this.disabled = true;
+        if (this.items.length == 1) {
+          // this.stateDisabled = true;
         }
       } else {
         this.$error("查询失败", res);
       }
-    })
+      if (this.disabled !== undefined) {
+        this.stateDisabled = this.disabled;
+      }
+    });
   },
-  methods: {
-  },
+  methods: {},
   watch: {
     value: {
       handler(v) {
         this.currentValue = v;
       },
-      immediate: true
+      immediate: true,
     },
     currentValue: {
       handler(v) {
         this.$emit("change", v);
-        if(this.items.length == 1){
+        if (this.items.length == 1) {
           // this.$emit("atom", true);
         }
       },
-    }
-  }
-}
+    },
+  },
+};
 </script>
 <style lang="scss" scoped>
-  .sampling-select {
-    width: 100%;
-  }
+.sampling-select {
+  width: 100%;
+}
 </style>

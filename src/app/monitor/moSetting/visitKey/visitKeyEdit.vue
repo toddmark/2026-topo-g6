@@ -6,7 +6,7 @@
         <hite-button key="save" :disabled="!unsave" @click="save">保存</hite-button>
         <hite-button key="add" permission="monitor:credential:add"
           @click="goAdd">新增</hite-button>
-        <hite-button @click="showResource = true">命中清单</hite-button>
+        <!-- <hite-button @click="showResource = true">命中清单</hite-button> -->
         <hite-button v-if="ifShowTestBtn" key="test" @click="openTest">测试</hite-button>
       </div>
       <section class="main-content">
@@ -156,6 +156,9 @@
                   v-if="form.resourceClass != null && form.resourceClass != ''">
                   <hite-filter-panel v-model="form.conditions" :level-limit="3" :columns="properties"
                     :headerTitles="['参数', '属性名称', '比较符', '阈值', '关联条件']"></hite-filter-panel>
+                </hite-form-item>
+                <hite-form-item label="命中清单" v-if="form != null && form.resourceClass && form.conditions != null">
+                  <resource-list :meta="form.resourceClass" :conditions="form.conditions"></resource-list>
                 </hite-form-item>
               </main>
             </hite-collapse-item>

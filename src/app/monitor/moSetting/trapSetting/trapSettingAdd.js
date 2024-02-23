@@ -65,9 +65,9 @@ export default {
         version: [
           { required: true, message: '不能为空', trigger: 'change'  }
         ],
-        alarmConfig: [
-          { required: true, validator: validateAlarmConfig, trigger: 'change'  }
-        ],
+        // alarmConfig: [
+        //   { required: true, validator: validateAlarmConfig, trigger: 'change'  }
+        // ],
         restoreConfig: [
           { required: true, validator: validateRestoreConfig, trigger: 'change'  }
         ],

@@ -425,6 +425,11 @@ const executeAnimation = (node, graph) => {
   let targetImg = node.get('group').findAll(() => true);
   targetImg.forEach(item => {
     const { width, height, r, x, y } = item.attrs;
+    const name = item.get('name');
+    if (['card-node-image-shape'].includes(name)) {
+      return;
+    }
+
     item.animate(
       (ratio) => {
         const diff = ratio <= 0.5 ? ratio * 100 : (1 - ratio) * 100;

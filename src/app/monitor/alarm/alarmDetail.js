@@ -107,7 +107,6 @@ export default {
         categoryOptions: [],
       },
       // 新增知识 dialog -- end
-      dialogConfirmVisible: false,
       showRecoverChartVisible: false,
       showAlarmChartVisible: false,
       confirmRules: {
@@ -200,7 +199,8 @@ export default {
       showEllipsis: false,
       alarmRuleDetailVisible: false,
       delayOptions: [{ value: 0, label: "0次" }, { value: 1, label: "1次" }, { value: 2, label: "2次" }, { value: 3, label: "3次" }],
-      templateOptions: []
+      templateOptions: [],
+      showLeaveMessageTooltip: false,
     }
   },
   watch: {
@@ -525,13 +525,6 @@ export default {
         return (d + "天" + h + "时" + m + "分" + s + "秒")
       }
     },
-    popConfirmAlarm() {
-      this.confirmForm.alarmId = this.form.id
-      this.confirmForm.confirmInfo = ""
-      this.confirmForm.fileCode = ""
-      this.confirmForm.fileName = ""
-      this.dialogConfirmVisible = true
-    },
     confirmAlarm() {
       this.$refs.confirmForm.validate(async (valid) => {
         if (valid) {
@@ -545,7 +538,7 @@ export default {
                 type: 'success',
               });
               this.getAlarm()
-              this.dialogConfirmVisible = false
+              this.closeLeaveMessageTooltip();
             } else {
               // this.$message.error(res.message);
               this.$errorTip(res.message)
@@ -907,6 +900,21 @@ export default {
     },
     showStormAlarmPlay() {
       this.$refs.stormAlarmPlay.showDialog();
-    }
+    },
+    openLeaveMessageTooltip() {
+      if (this.showLeaveMessageTooltip) {
+        this.closeLeaveMessageTooltip();
+      } else {
+        this.confirmForm.alarmId = this.form.id
+        this.confirmForm.confirmInfo = ""
+        this.confirmForm.fileCode = ""
+        this.confirmForm.fileName = ""
+        this.showLeaveMessageTooltip = true;
+        this.$refs.confirmForm.resetFields();
+      }
+    },
+    closeLeaveMessageTooltip() {
+      this.showLeaveMessageTooltip = false;
+    },
   },
 };

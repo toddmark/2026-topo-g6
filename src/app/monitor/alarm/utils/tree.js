@@ -55,6 +55,7 @@ export const getAllCount = async () => {
             } else {
               netStormHisCount = d.count;
             }
+            netStormSum += d.count;
           } else if (d.alarmType == "ip") {
             if (d.alarmStatus == "ALARM") {
               ipCurrCount = d.count;
