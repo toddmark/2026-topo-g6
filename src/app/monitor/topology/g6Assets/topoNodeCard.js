@@ -145,7 +145,6 @@ const TopoNode = (options) => {
         } else {
           showLabel = false;
         }
-
         if (showLabel) {
           const { text } = style;
 

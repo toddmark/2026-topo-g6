@@ -186,6 +186,8 @@ export default {
       mountNodeId: this.topologyId
         ? `mountNode-${this.topologyId}`
         : "mountNode",
+      deleteElementIds: [],
+      deleteLineIds: [],
     };
   },
 
@@ -723,6 +725,31 @@ export default {
           topologySaveData.config.syncResourceClass.join();
       }
 
+      let validate = true;
+      //!check halo
+      topologySaveData.elements.forEach((item) => {
+        if (item.config) {
+          if (
+            item.showHalo &&
+            Object.keys(item.config.performance).length === 0
+          ) {
+            console.log("item", item);
+            this.$error(
+              `节点[${item.config.resourceInfo.ip}]开启光圈且未设置性能指标,请检查`
+            );
+            validate = false;
+          }
+        }
+      });
+
+      if (!validate) {
+        return;
+      }
+
+      // todo deleteElementIds deleteLineIds
+      topologySaveData.deleteElementIds = this.deleteElementIds;
+      topologySaveData.deleteLineIds = this.deleteLineIds;
+
       topologySave(topologySaveData).then((res) => {
         if (this.changeLoading) {
           this.changeLoading(false);
@@ -756,28 +783,53 @@ export default {
         .filter((item) => item.hasState("selected"));
 
       let isDelete = false;
+      let isValidate = true;
+      let validateMsg = "";
       // console.log(
       //   "🚀 ~ delete ~ nodes.length + edges.length + combos.length:",
       //   nodes.length,
       //   edges.length,
       //   combos.length
       // );
-      if (this.config.name === "whole_network_topology") {
-        this.$message.error("全网拓扑资源不可删除!");
-        return;
-      }
+
       if (nodes.length + edges.length + combos.length === 0) {
         this.$message.error("请先选择元素");
         return;
       }
-      edges.forEach((item) => {
-        isDelete = true;
-        this.graph.removeItem(item);
-      });
 
       nodes.forEach((item) => {
+        console.log("🚀 ~ nodes.forEach ~ item:", item);
+        const model = item.getModel();
+        if (
+          !model.config.isVirtualNode &&
+          this.config.name === "whole_network_topology"
+        ) {
+          isValidate = false;
+          validateMsg = "全网拓扑资源不可删除!";
+        }
+      });
+
+      if (!isValidate) {
+        this.$message.error(validateMsg);
+        return;
+      }
+
+      nodes.forEach((item) => {
+        const model = item.getModel();
         isDelete = true;
         this.graph.removeItem(item);
+        if (!model.id.includes("temp")) {
+          this.deleteElementIds.push(model.id);
+        }
+      });
+
+      edges.forEach((item) => {
+        const model = item.getModel();
+        isDelete = true;
+        this.graph.removeItem(item);
+        if (!model.id.includes("temp")) {
+          this.deleteLineIds.push(model.id);
+        }
       });
 
       combos.forEach((item) => {
@@ -1315,6 +1367,7 @@ export default {
 .g6-grid-container {
   background-position: center;
   background-repeat: no-repeat;
+  background-size: cover;
 }
 .g6-grid {
   opacity: 0.5;

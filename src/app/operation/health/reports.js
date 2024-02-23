@@ -39,6 +39,7 @@ export default {
   methods: {
     queryReports(config) {
       healthReportService.queryReports(config).then(res => {
+        console.log("🚀 ~ healthReportService.queryReports ~ config:", config)
         if (res.status === 200) {
           res.data.rows.forEach(row => {
             if (row.duration <= 0) {
@@ -105,7 +106,6 @@ export default {
       }
     },
     refreshData() {
-      this.tableConfig.pageNum = 1
       this.$refs.table && this.$refs.table.reloadData()
     }
   }
