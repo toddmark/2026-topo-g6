@@ -8,7 +8,7 @@
         <hite-form ref="form" class="data-permission-form" :model="item" :rules="rules">
           <hite-row>
             <hite-col :span="12">
-              <hite-form-item label="角色" prop="roleIdList" label-width="50px">
+              <hite-form-item label="角色" prop="roleId" label-width="50px">
                 <hite-reference :items="item" paramKey="roleId" paramLabel="roleLabel" @closeItem="deleteRole(item)"
                   placeholder="请输入">
                   <div class="append-icon" @click="showRoleDialog(item, item.index)">
@@ -20,7 +20,7 @@
             <hite-col :span="12">
               <hite-form-item label="操作权限" prop="permissionList" labal-width="120px">
                 <hite-checkbox-group v-model="item.permissionList">
-                  <hite-checkbox class="alertType-checkbox" v-for="(opt) in permissionOpts" :label="opt.value"
+                  <hite-checkbox class="data-permission-checkbox" v-for="(opt) in permissionOpts" :label="opt.value"
                     :value="opt.value" :key="opt.value">
                     {{ opt.label }}
                   </hite-checkbox>
@@ -57,7 +57,6 @@
   </div>
 </template>
 <script>
-import { cloneDeep } from "lodash";
 import roleService from "@/api/systemSetting/role/roleService";
 import { getPermissionOpts } from "../utils/constant";
 import utils from "@/utils/utils";
@@ -86,7 +85,11 @@ export default {
   data() {
     return {
       currentValue: null,
-      rules: {},
+      rules: {
+        roleId: [
+          { required: true, message: "不能为空", trigger: "change" },
+        ],
+      },
       dialogRoleVisible: false,
       tableConfigAll: {
         selectMode: "single",
@@ -127,7 +130,7 @@ export default {
       handler(val) {
         if (!val) return;
         
-        const currentValue = cloneDeep(val);
+        const currentValue = val;
 
         currentValue.forEach((item) => {
           item._id = uuid();
@@ -231,6 +234,12 @@ export default {
 
       .data-permission-form {
         flex: 1;
+        padding-top: 16px;
+        padding-bottom: 11px;
+        .data-permission-checkbox {
+          line-height: 32px;
+          margin-right: 16px;
+        }
       }
 
       .permission-delete-form-btn {

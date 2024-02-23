@@ -126,7 +126,7 @@
                           <hite-collapse-item :title="'数据权限'" name="1">
                             <main class="content">
                               <hite-form-item label="权限" prop="permissions">
-                                <data-permission v-model="meta.permissions" :meta="meta" @add="changeUnsave2True" @delete="changeUnsave2True"></data-permission>
+                                <data-permission v-model="meta.permission.permissions" :meta="meta" @add="changeUnsave2True" @delete="changeUnsave2True"></data-permission>
                               </hite-form-item>
                             </main>
                           </hite-collapse-item>
@@ -506,6 +506,10 @@
         visibility: visible;
       }
     }
+  }
+
+  .el-collapse-item:last-child {
+    margin-bottom: 0;
   }
 }
 </style>

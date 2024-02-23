@@ -6,7 +6,7 @@ import formSelect from '@/app/components/form/select';
 import enumSelect from '@/app/components/enum/select';
 import dataPermission from '@/app/resource/meta/components/dataPermission';
 import { nameValidator } from "./utils/validate";
-import { getArray } from '@/utils';
+import { getArray, getObject } from '@/utils';
 
 export default {
   name: 'moType',
@@ -39,7 +39,11 @@ export default {
         settings:{form:{}},
         properties: {},
         children: [],
-        permissions: [],
+        permission: {
+          permissions: [],
+          resourceMetaClass: "",
+          resourceMetaId: null,
+        },
       },
       tempForm: {
         name: "",
@@ -242,8 +246,13 @@ export default {
     getMeta(name) {
       return metaService.get("resource", name).then(res => {
         if (res.status == 200) {
-          this.meta = res.data
-          this.meta.permissions = getArray(this.meta.permissions);
+          const permission = getObject(res.data.permission);
+          permission.permissions = getArray(permission.permissions);
+          permission.resourceMetaClass = res.data.name;
+          permission.resourceMetaId = res.data.id;
+
+          this.meta = { ...res.data, permission };
+
           // [{"dataExpression":{},"permissionList":["cmdb:resource:linux:add"],"resourceMetaId":1,"roleIdList":[1]}]
           // mock
           // this.meta.permissions = [
