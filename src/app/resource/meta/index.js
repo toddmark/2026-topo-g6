@@ -502,7 +502,14 @@ export default {
     },
     saveMoType() {
       this.$refs.meta.validate(async (valid) => {
-        if (valid) {
+        const dataPermissionValid = await this.$refs.dataPermission.validate();
+
+        // 只权限校验未通过，转到权限tab
+        if (valid && !dataPermissionValid) {
+          this.tabName = "permission";
+        }
+
+        if (valid && dataPermissionValid) {
           if (this.meta.label == '')
             this.meta.label = this.meta.name
           

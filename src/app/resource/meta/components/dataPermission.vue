@@ -5,7 +5,7 @@
     </header>
     <main class="data-permission-main" v-show="currentValue.length">
       <div v-for="(item, index) in currentValue" :key="`${item._id}`" class="data-permission-form-container">
-        <hite-form ref="form" class="data-permission-form" :model="item" :rules="rules">
+        <hite-form :ref="item._id" class="data-permission-form" :model="item" :rules="rules">
           <hite-row>
             <hite-col :span="12">
               <hite-form-item label="角色" prop="roleId" label-width="50px">
@@ -133,7 +133,7 @@ export default {
         const currentValue = val;
 
         currentValue.forEach((item) => {
-          item._id = uuid();
+          item._id = "form-" + uuid();
         });
 
         this.currentValue = currentValue;
@@ -152,7 +152,7 @@ export default {
   methods: {
     add() {
       this.currentValue.push({
-        _id: uuid(),
+        _id: "form-" + uuid(),
         roleId: "",
         permissionList: [],
         dataExpression: {},
@@ -192,11 +192,26 @@ export default {
       if (selectedRole == null) {
         this.deleteRole(this.currentValueItem);
       } else {
+        this.$refs[this.currentValueItem._id][0].clearValidate();
         this.currentValueItem.roleLabel = selectedRole.label;
         this.currentValueItem.roleId = selectedRole.id;
       }
 
       this.dialogRoleVisible = false;
+    },
+    async validate() {
+      let valid = true;
+
+      Object.keys(this.$refs).forEach((ref) => {
+        if (ref.startsWith("form-")) {
+          console.log(this.$refs[ref])
+          this.$refs[ref][0]?.validate((itemValid) => {
+            valid = valid && itemValid;
+          });
+        }
+      });
+
+      return valid;
     },
   },
 };
