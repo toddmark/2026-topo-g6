@@ -1,12 +1,13 @@
 import imgSetting from '@/app/components/imgSetting'
 import metaService from "@/api/cmdb/metaService";
+import permissionService from "@/api/permission/permissionService";
 import componentTypeService from '@/api/cmdb/componentTypeService.js';
 import metaSelect from '@/app/components/meta/select';
 import formSelect from '@/app/components/form/select';
 import enumSelect from '@/app/components/enum/select';
 import dataPermission from '@/app/resource/meta/components/dataPermission';
 import { nameValidator } from "./utils/validate";
-import { getArray } from '@/utils';
+import { getArray, getObject } from '@/utils';
 
 export default {
   name: 'moType',
@@ -39,7 +40,11 @@ export default {
         settings:{form:{}},
         properties: {},
         children: [],
-        permissions: [],
+        permission: {
+          permissions: [],
+          resourceMetaClass: "",
+          resourceMetaId: null,
+        },
       },
       tempForm: {
         name: "",
@@ -239,21 +244,26 @@ export default {
         })
       })
     },
+    getPermissionByResourceId(params) {
+      return permissionService.getPermissionByResourceId(params)
+        .then((res) => {
+          if (res.status == 200) {
+            return res.data;
+          }
+        }).catch(() => void 0);
+    },
     getMeta(name) {
-      return metaService.get("resource", name).then(res => {
+      return metaService.get("resource", name).then(async res => {
         if (res.status == 200) {
-          this.meta = res.data
-          this.meta.permissions = getArray(this.meta.permissions);
-          // [{"dataExpression":{},"permissionList":["cmdb:resource:linux:add"],"resourceMetaId":1,"roleIdList":[1]}]
-          // mock
-          // this.meta.permissions = [
-          //   {
-          //     roleId: 2,
-          //     roleLabel: "cmdb管理员",
-          //     permissionList: ["cmdb:resource:network:view"],
-          //     dataExpression: {},
-          //   },
-          // ];
+          const permission = {};
+          const permissions = await this.getPermissionByResourceId({id: res.data.id});
+
+          permission.permissions = getArray(permissions);
+          permission.resourceMetaClass = res.data.name;
+          permission.resourceMetaId = res.data.id;
+
+          this.meta = { ...res.data, permission };
+
           const propertiesArray = Object.values(this.meta.properties)
           this.propertiesValues = {}
           let bloods = this.__getMetaBloods(this.meta.name);
@@ -493,7 +503,14 @@ export default {
     },
     saveMoType() {
       this.$refs.meta.validate(async (valid) => {
-        if (valid) {
+        const dataPermissionValid = await this.$refs.dataPermission.validate();
+
+        // 只权限校验未通过，转到权限tab
+        if (valid && !dataPermissionValid) {
+          this.tabName = "permission";
+        }
+
+        if (valid && dataPermissionValid) {
           if (this.meta.label == '')
             this.meta.label = this.meta.name
           

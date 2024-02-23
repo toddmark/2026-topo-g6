@@ -159,9 +159,7 @@ export default {
     renderContent(h, { node, data, store }) {
       return (
         <div class="custom-tree-node">
-          <div class="label-icon">
-            {data.subnet}
-          </div>
+          <div class="label-icon">{data.subnet}</div>
         </div>
       );
     },
@@ -205,6 +203,26 @@ export default {
     },
     refresh() {
       this.init({ selectedKey: this.selectedData.subnet });
+    },
+    getItemClass(item) {
+      return {
+        "ip-address-status-item-online": item.ipStatus === this.ONLINE_STATUS,
+        "ip-address-status-item-offline": item.ipStatus === this.OFFLINE_STATUS,
+      };
+    },
+    getItemWhitelistedClass(item) {
+      const className = [];
+      const { whitelisted, ipStatus } = item;
+
+      if (whitelisted) {
+        if (ipStatus === this.ONLINE_STATUS) {
+          className.push("ip-address-status-item-online-whitelisted");
+        } else if (ipStatus === this.OFFLINE_STATUS) {
+          className.push("ip-address-status-item-offline-whitelisted");
+        }
+      }
+
+      return className;
     },
   },
 };

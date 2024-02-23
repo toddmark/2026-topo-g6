@@ -17,7 +17,15 @@ const getPermissionByType = (params) => {
   })
 }
 
+const getPermissionByResourceId = ({ id }) => {
+  return ssoRequest({
+    url: `/api/v1/sso/permission/getByResourceId/${id}`,
+    method: 'get',
+  })
+}
+
 export default {
   getPermissionByRoleId,
   getPermissionByType,
+  getPermissionByResourceId,
 }

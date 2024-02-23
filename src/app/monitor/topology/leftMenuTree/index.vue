@@ -80,7 +80,7 @@
               </svg>
             </span>
           </el-tooltip>
-          <el-tooltip content="重命名" placement="bottom">
+          <el-tooltip content="编辑" placement="bottom">
             <span @click.stop="operateClick('rename', data)" class="item-ope">
               <svg class="hite-iconfont">
                 <use xlink:href="#icon-zhongmingming"></use>
