@@ -4,7 +4,7 @@
       <div class="btns-wrapper">
         <hite-button @click="goback">返回</hite-button>
         <hite-button @click="save">保存</hite-button>
-        <hite-button @click="showResource = true">命中清单</hite-button>
+        <!-- <hite-button @click="showResource = true">命中清单</hite-button> -->
         <hite-button v-if="ifShowTestBtn" key="test" @click="openTest">测试</hite-button>
       </div>
       <section class="main-content">
@@ -151,6 +151,9 @@
                   <hite-filter-panel v-model="form.conditions" :level-limit="3" :columns="properties"
                     :headerTitles="['参数', '属性名称', '比较符', '阈值', '关联条件']"></hite-filter-panel>
                 </hite-form-item>
+                <hite-form-item label="命中清单" v-if="form != null && form.resourceClass && form.conditions != null">
+                  <resource-list :meta="form.resourceClass" :conditions="form.conditions"></resource-list>
+                </hite-form-item>
               </main>
             </hite-collapse-item>
           </hite-collapse>
@@ -159,7 +162,7 @@
     </section>
     <tools-dialog :config="act"></tools-dialog>
 
-    <hite-dialog title="命中清单" :visible.sync="showResource" width="75%" height="80%" @close="showResource = false">
+    <!-- <hite-dialog title="命中清单" :visible.sync="showResource" width="75%" height="80%" @close="showResource = false">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <resource-list v-if="showResource" :meta="form.resourceClass" :conditions="form.conditions"></resource-list>
@@ -168,7 +171,7 @@
       <div slot="footer" class="dialog-footer">
         <hite-button @click="showResource = false">关闭</hite-button>
       </div>
-    </hite-dialog>
+    </hite-dialog> -->
   </div>
 </template>
 
