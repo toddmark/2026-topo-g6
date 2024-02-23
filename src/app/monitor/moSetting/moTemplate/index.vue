@@ -68,6 +68,14 @@
                     </hite-col>
                   </hite-row>
                   <hite-row>
+                    <hite-col :span="12">
+                      <hite-form-item label="离线规则" prop="offlineRuleId">
+                        <hite-select v-model="form.offlineRuleId" :options="offlineRuleOptions" v-if="mode == 'add'" first key="1"></hite-select>
+                        <hite-select v-model="form.offlineRuleId" :options="offlineRuleOptions" v-else :disabled="mode == 'review'" key="2"></hite-select>
+                      </hite-form-item>
+                    </hite-col>
+                  </hite-row>
+                  <hite-row>
                     <hite-form-item label="描述">
                       <hite-input type="textarea" :rows="2" :placeholder="mode != 'review' ? '请输入' : ''"
                         v-model="form.description" :readonly="mode == 'review'">
@@ -106,17 +114,6 @@
                         </div>
                       </template>
                     </hite-static-table>
-                  </hite-form-item>
-
-                  <hite-row>
-                    <hite-col :span="12">
-                      <hite-form-item label="离线告警等级" prop="alarmLevel">
-                        <alarm-input  v-model="form.alarmLevel" :disabled="mode === 'review'" />
-                      </hite-form-item>
-                    </hite-col>
-                  </hite-row>
-                  <hite-form-item v-if="showOffAlarmConfig" label="离线参数" prop="offAlarmConfig">
-                    <hite-filter-panel v-model="form.offAlarmConfig" :readonly="mode === 'review'" :columns="[]" :level-limit="2" column-type="indicator" :meta="form.resourceClass" :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']"></hite-filter-panel>
                   </hite-form-item>
                 </main>
               </hite-collapse-item>

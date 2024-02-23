@@ -5,9 +5,9 @@ import resourceCount from './count.vue';
 import ResourceTree from '@/app/components/resource/tree';
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 import IndicatorItem from '@/app/components/indicator/item/index.vue'
-import { isObject } from "@/utils/index";
 import AlarmLabel from '@/app/components/alarm/label';
 import AlarmInput from '@/app/components/alarm/input';
+import offlineRuleService from '@/api/monitor/offlineRuleService.js'
 
 export default {
   name: 'moTemplate',
@@ -59,8 +59,10 @@ export default {
         detectors: [],
         alarmLevel: 5,
         offAlarmConfig: {},
+        offlineRuleId: null
       },
-      showOffAlarmConfig: false,
+      offlineRuleList: [],
+      offlineRuleOptions: [],
       delayOptions: [{value:0, label:"0次"},{value:1, label:"1次"},{value:2, label:"2次"},{value:3, label:"3次"}],
       templateList: [],
       templateOptions: [],
@@ -107,9 +109,12 @@ export default {
         label: [
           { required: true, message: '不能为空', trigger: 'blur' }
         ],
-        offAlarmConfig: [
-          { required: true, validator: validateOffAlarmConfig, trigger: 'change'  }
-        ],
+        offlineRuleId: [
+          { required: true, message: '请选择离线规则', trigger: 'change'  }
+        ]
+        // offAlarmConfig: [
+        //   { required: true, validator: validateOffAlarmConfig, trigger: 'change'  }
+        // ],
         // indicators: [
         //   { required: true, validator: validateIndicators, trigger: 'none' }
         // ],
@@ -257,7 +262,6 @@ export default {
       aliasMap: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',
       oriId: null,
       oriIsDefault: false,
-      formJson: '',
       nodeName: null,
       copyVisible: false,
       catIntervalOptions: [{
@@ -297,7 +301,8 @@ export default {
       }, {
         label: '15秒',
         value: 15
-      }]
+      }],
+      offlineRuleOptions: []
     }
 
   },
@@ -413,6 +418,7 @@ export default {
         })
       })
       this.getNodeTemplateList()
+      this.getOfflineRuleList()
       this.$nextTick(() => {
         this.$refs.resourceTree.setCurrentKey(data.name)
       })
@@ -461,6 +467,7 @@ export default {
             })
           })
           this.getNodeTemplateList()
+          this.getOfflineRuleList()
           this.$nextTick(() => {
             this.$refs.resourceTree.setCurrentKey(data.name);
           })
@@ -485,6 +492,7 @@ export default {
           })
         })
         this.getNodeTemplateList()
+        this.getOfflineRuleList()
         this.$nextTick(() => {
           this.$refs.resourceTree.setCurrentKey(data.name);
         })
@@ -494,14 +502,12 @@ export default {
       const p1 = this.getMetricsList()
       const p2 = moTemplateService.getTemplate(id)
 
-      this.showOffAlarmConfig = false;
 
       return Promise.all([p1, p2]).then(ps => {
         if (ps[1].status == 200) {
           this.form = ps[1].data
-          this.formJson = JSON.stringify(this.form)
+          this.form.offlineRuleId = this.form.offlineData? this.form.offlineData.id: null
           this.alarmRulePage = {}
-          this.showOffAlarmConfig = true;
           this.form.detectors.forEach(detector => {
             if(!this.alarmRulePage[detector.indicator.name]) {
               this.$set(this.alarmRulePage, detector.indicator.name, [])
@@ -534,15 +540,12 @@ export default {
       const p1 = this.getMetricsList()
       const p2 = moTemplateService.getDefaultTemplate(this.form.resourceClass)
 
-      this.showOffAlarmConfig = false;
-
       return Promise.all([p1, p2]).then(ps => {
         if (ps[1].status == 200) {
           if(ps[1].data) {
             this.form = ps[1].data
-            this.formJson = JSON.stringify(this.form)
+            this.$set(this.form, 'offlineRuleId', this.form.offlineData? this.form.offlineData.id: null)
             this.alarmRulePage = {}
-            this.showOffAlarmConfig = true;
             this.form.detectors.forEach(detector => {
               if(!this.alarmRulePage[detector.indicator.name]) {
                 this.$set(this.alarmRulePage, detector.indicator.name, [])
@@ -642,6 +645,9 @@ export default {
 
       this.$refs.form.validate(async (valid) => {
         if (valid) {
+          this.form.offlineData = {
+            id: this.form.offlineRuleId
+          }
           if(this.mode === 'add') {
             moTemplateService.saveTemplate(this.form).then(res => {
               if (res.status === 200) {
@@ -788,12 +794,9 @@ export default {
         offAlarmConfig: {},
       }
       this.alarmRulePage = {}
-      this.formJson = JSON.stringify(this.form)
-      this.showOffAlarmConfig = false;
       this.$nextTick(() => {
         this.$refs.indicatorTable.clearSelection()
         this.unsave = false
-        this.showOffAlarmConfig = true;
       })
     },
     toEdit() {
@@ -943,6 +946,28 @@ export default {
     },
     indicatorTableSelectionChange() {
       this.unsave = true
-    }
+    },
+    getOfflineRuleList() {
+      return offlineRuleService.queryOfflineRulePage({
+        filters: [],
+        pageNum: 1,
+        pageSize: 100,
+        resourceClass: this.form.resourceClass
+      }).then(res => {
+        if (res.status == 200) {
+          this.offlineRuleList = res.data.rows
+          this.offlineRuleOptions = []
+          this.offlineRuleList && this.offlineRuleList.length > 0 && this.offlineRuleList.forEach(item => {
+            this.offlineRuleOptions.push({
+              label: item.label,
+              value: item.id,
+            })
+          })
+        } else {
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
+        }
+      })
+    },
   },
 };
