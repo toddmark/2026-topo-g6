@@ -186,12 +186,12 @@
                     </div>
                   </div>
                   <div class="content-row" v-if="item.alarmType == 'ip'">
-                    <div class="content-item content-item-auto" v-if="JSON.parse(item.alarmValue).whitelisted">
+                    <div class="content-item content-item-auto" v-if="item.alarmValue != null && item.alarmValue != '' && JSON.parse(item.alarmValue).whitelisted">
                       <span class="content-item-title">
                         准入名单：
                       </span>
                       <span class="content-item-text-rows">
-                        {{ '[' + item.detectorExpression.ip + '][' + item.detectorExpression.mac + '][' + item.linkIp + '][' + item.linkPort + ']'}}
+                        {{ item.detectorExpression? ('[' + item.detectorExpression.ip + '][' + item.detectorExpression.mac + '][' + item.linkIp + '][' + item.linkPort + ']'): '--'}}
                       </span>
                     </div>
                   </div>
@@ -201,7 +201,7 @@
                         当前数据：
                       </span>
                       <span class="content-item-text-rows">
-                        {{ '[' + JSON.parse(item.alarmValue).ip + '][' + JSON.parse(item.alarmValue).mac + '][' + JSON.parse(item.alarmValue).linkIp + '][' + JSON.parse(item.alarmValue).linkPort + ']' }}
+                        {{ item.alarmValue != null && item.alarmValue != ''? ('[' + JSON.parse(item.alarmValue).ip + '][' + JSON.parse(item.alarmValue).mac + '][' + JSON.parse(item.alarmValue).linkIp + '][' + JSON.parse(item.alarmValue).linkPort + ']'): '--' }}
                       </span>
                     </div>
                   </div>            
