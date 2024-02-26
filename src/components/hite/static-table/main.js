@@ -70,7 +70,7 @@ export default {
       // 全选是否可用
       allSelectable: false,
       firstInitValue: true,
-      heightWatched: false
+      // heightWatched: false
     };
   },
   created() {
@@ -392,17 +392,17 @@ export default {
     resetHeight(val) {
       this.$set(this.config, 'height', val.contentRect.height + 1)
     },
-    watchHeight() {
-      const resizeObserver = new ResizeObserver(items=> {
-        items.forEach((item) => {
-          this.resetHeight(item)
-        })
-      });
-      this.$nextTick(() => {
-        if (!this.$refs.table) return;
-        resizeObserver.observe(this.$refs.tableWrapper);
-      })
-    }
+    // watchHeight() {
+    //   const resizeObserver = new ResizeObserver(items=> {
+    //     items.forEach((item) => {
+    //       this.resetHeight(item)
+    //     })
+    //   });
+    //   this.$nextTick(() => {
+    //     if (!this.$refs.table) return;
+    //     resizeObserver.observe(this.$refs.tableWrapper);
+    //   })
+    // }
   },
   computed: {
     // ipFormate(v) {
@@ -461,6 +461,15 @@ export default {
         return result;
       };
     },
+    maxHeight(){
+      if(this.config.maxHeight != null){
+        return this.config.maxHeight;
+      }else if(this.$$bigScreen){
+        return 1000;
+      }else{
+        return 800;
+      }
+    }
   },
   mounted() {
     if(this.config.dragRow) {
@@ -491,12 +500,13 @@ export default {
         }
         if(this.firstInitValue) {
           this.firstInitValue = false
-        } else if(!this.heightWatched) {
-          this.heightWatched = true
-          this.$nextTick(() => {
-            this.watchHeight()
-          })
         }
+        //  else if(!this.heightWatched) {
+        //   this.heightWatched = true
+        //   this.$nextTick(() => {
+        //     this.watchHeight()
+        //   })
+        // }
       },
       immediate: true,
     },

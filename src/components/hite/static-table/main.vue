@@ -8,7 +8,7 @@
     </el-row>
 
     <div class="table-wrapper" ref="tableWrapper">
-      <el-table ref="table" :max-height="config.height"
+      <el-table ref="table" :max-height="maxHeight"
         :highlight-current-row="config.selectMode == 'single'"
         :height="config.tableHeight && config.tableHeight > 0 ? config.tableHeight : undefined" fit
         :stripe="$$theme == 'light' ? true : false" border lazy :data="value" :default-sort="config.sort"

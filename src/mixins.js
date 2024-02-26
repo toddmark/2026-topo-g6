@@ -75,12 +75,16 @@ Vue.mixin({
     },
     $$pageSizes() {
       let height = window.innerHeight;
-      if (height < 850) {
-        return [10, 20, 50, 100];
-      } else {
+      if (this.$$bigScreen) {
         return [15, 30, 50, 100];
+      } else {
+        return [10, 20, 50, 100];
       }
     },
+    $$bigScreen(){
+      let height = window.innerHeight;
+      return height > 850;
+    }
   },
   methods: {
     $toPage(to, close) {
