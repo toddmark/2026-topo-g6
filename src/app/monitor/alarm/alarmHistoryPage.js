@@ -281,6 +281,7 @@ export default {
       },
       fileCategory: "alarm",
       showTable: true,
+      isExport: false
     };
   },
   computed: {},
@@ -311,38 +312,43 @@ export default {
   methods: {
     loadPage(config) {
       config = { ...this.config, ...config };
-      alarmService.queryAlarmList(config).then((res) => {
-        if (res.status == 200) {
-          if (res.data.rows && res.data.rows.length > 0) {
-            res.data.rows = res.data.rows.map((item) => {
-              this.$set(
-                item,
-                "duration",
-                this.__formatDuration(item.alarmTime, item.recoverTime)
-              );
-
-              if (this.config.alarmType === "syslog") {
-                const alarmValue = tryParse(item.alarmValue);
-                const _content = getString(alarmValue.content);
-
-                item._content = _content;
-              }
-
-              return item;
-            });
-          }
-          this.page = res.data.rows;
-          if (this.config.alarmType == "perf") {
-            this.tableConfig.total = res.data.total;
+      if(!this.isExport) {
+        alarmService.queryAlarmList(config).then((res) => {
+          if (res.status == 200) {
+            if (res.data.rows && res.data.rows.length > 0) {
+              res.data.rows = res.data.rows.map((item) => {
+                this.$set(
+                  item,
+                  "duration",
+                  this.__formatDuration(item.alarmTime, item.recoverTime)
+                );
+  
+                if (this.config.alarmType === "syslog") {
+                  const alarmValue = tryParse(item.alarmValue);
+                  const _content = getString(alarmValue.content);
+  
+                  item._content = _content;
+                }
+  
+                return item;
+              });
+            }
+            this.page = res.data.rows;
+            if (this.config.alarmType == "perf") {
+              this.tableConfig.total = res.data.total;
+            } else {
+              this.tableConfigTrapSyslog.total = res.data.total;
+            }
+            this.isBeeper = true;
           } else {
-            this.tableConfigTrapSyslog.total = res.data.total;
+            // this.$message.error(res.message);
+            this.$errorTip(res.message);
           }
-          this.isBeeper = true;
-        } else {
-          // this.$message.error(res.message);
-          this.$errorTip(res.message);
-        }
-      });
+        });
+      } else {
+        this.isExport = false
+        alarmService.downloadAlarm(config)
+      }
     },
     initAlarmCount() {
       return getTreeDataWithCount({ targetTypes: this.targetTypes, resourceId: this.config.resourceId, detectorId: this.config.detectorId, alarmType: this.config.alarmType }).then(
@@ -506,5 +512,9 @@ export default {
       });
       return;
     },
+    exportAlarm() {
+      this.isExport = true
+      this.$refs.table.reloadData()
+    }
   },
 };

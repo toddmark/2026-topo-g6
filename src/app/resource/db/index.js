@@ -13,6 +13,16 @@ export default {
   computed: {
     notAbstract() {
       return this.current.abstraction == "0";
+    },
+    showExport() {
+      if(['network', 'switch'].includes(this.current.name)) {
+        return true
+      } else if(this.currentNode.level == 2 && ['commserver', 'webcam', 'plc', 'PhysicalLink'].includes(this.current.name)) {
+        return true
+      } else if(this.currentNode.level == 3 && this.currentNode.parent && ['switch', 'commserver', 'webcam', 'plc', 'PhysicalLink'].includes(this.currentNode.parent.data.name)) {
+        return true
+      }
+      return false
     }
   },
   created() {
@@ -27,6 +37,7 @@ export default {
       metaTree: null,
       tableLoaded: false,
       current: null,
+      currentNode: null,
       formName: "",
       page: [],
       tableConfig: null,
@@ -39,6 +50,7 @@ export default {
         plan: {},
         disableItems: {},
       },
+      isExport: false
     }
   },
   methods: {
@@ -53,6 +65,9 @@ export default {
             }
             this.$nextTick(() => {
               this.$refs.tree.setCurrentKey(this.current.name);
+              this.$nextTick(() => {
+                this.currentNode = this.$refs.tree.getNode(this.current.name)
+              })
             });
           }
         } else {
@@ -137,22 +152,30 @@ export default {
         this.$toPage({ name: "discoveryRecordDetail", params: { id: id } });
       }
     },
-    metaChange(data) {
+    metaChange(data, node) {
       this.current = data;
+      this.currentNode = node
+      console.log('this.currentNode:', this.currentNode);
     },
     loadPage(model) {
-      formDataService.page(this.formName, model, this.current.name).then(res => {
-        if (res.status == 200) {
-          this.page = res.data.rows;
-          this.tableConfig.total = res.data.total;
-        } else {
-          // this.$message.error("数据读取失败:" + res.message);
-          this.$errorTip("数据读取失败:" + res.message);
-        }
-      }).catch(err => {
-        // this.$message.error("数据读取失败:" + err);
-        this.$errorTip("数据读取失败:" + err);
-      });
+      if(!this.isExport) {
+        formDataService.page(this.formName, model, this.current.name).then(res => {
+          if (res.status == 200) {
+            this.page = res.data.rows;
+            this.tableConfig.total = res.data.total;
+          } else {
+            // this.$message.error("数据读取失败:" + res.message);
+            this.$errorTip("数据读取失败:" + res.message);
+          }
+        }).catch(err => {
+          // this.$message.error("数据读取失败:" + err);
+          this.$errorTip("数据读取失败:" + err);
+        });
+      } else {
+        this.isExport = false
+        const config = { metaClass: this.current.name, ...model }
+        resourceService.downloadResource(config)
+      }
     },
     addClick() {
       this.$toPage({ name: "resourceAdd", params: { meta: this.current.name }, query: { form: this.formName } });
@@ -218,6 +241,10 @@ export default {
         this.$errorTip("删除失败:" + err);
       })
     },
+    exportResource() {
+      this.isExport = true
+      this.$refs.table.reloadData()
+    }
   },
   watch: {
     current(val) {

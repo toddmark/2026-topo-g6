@@ -117,6 +117,7 @@ export default {
       // IP历史相关属性
       ipHistoryDialog: getDefaultIpHistoryDialog(),
       downloading: false,
+      isExport: false
     };
   },
   computed: {
@@ -150,17 +151,22 @@ export default {
   methods: {
     queryIpList(config) {
       config = { ...this.config, ...config };
-      ipManagementService.queryPage(config).then((res) => {
-        if (res.status == 200) {
-          const data = getObject(res.data);
-          const rows = getArray(data.rows);
-
-          this.page = rows;
-          this.tableConfig.total = res.data.total;
-        } else {
-          this.$errorTip(res.message);
-        }
-      });
+      if(!this.isExport) {
+        ipManagementService.queryPage(config).then((res) => {
+          if (res.status == 200) {
+            const data = getObject(res.data);
+            const rows = getArray(data.rows);
+  
+            this.page = rows;
+            this.tableConfig.total = res.data.total;
+          } else {
+            this.$errorTip(res.message);
+          }
+        })
+      } else {
+        this.isExport = false
+        ipManagementService.downloadIpManager(config)
+      }
     },
     queryHistoryList(config) {
       console.log("queryHistoryList");
@@ -255,23 +261,25 @@ export default {
       });
     },
     download() {
-      this.$confirm("确认导出吗?", "提示", {
-        confirmButtonText: "确定",
-        cancelButtonText: "取消",
-        type: "warning",
-      })
-        .then(() => {
-          // console.log(document.getElementById("static-table"));
-          // exportExcel("static-table");
-          // this.downloading = true;
-          // this.$download(
-          //   this.$getServer().cmdb,
-          //   "/api/v1/form/export/" + row.name
-          // ).finally(() => {
-          //   this.downloading = false;
-          // });
-        })
-        .catch(() => {});
+      // this.$confirm("确认导出吗?", "提示", {
+      //   confirmButtonText: "确定",
+      //   cancelButtonText: "取消",
+      //   type: "warning",
+      // })
+      //   .then(() => {
+      //     // console.log(document.getElementById("static-table"));
+      //     // exportExcel("static-table");
+      //     // this.downloading = true;
+      //     // this.$download(
+      //     //   this.$getServer().cmdb,
+      //     //   "/api/v1/form/export/" + row.name
+      //     // ).finally(() => {
+      //     //   this.downloading = false;
+      //     // });
+      //   })
+      //   .catch(() => {});
+      this.isExport = true
+      this.$refs.table.reloadData()
     },
     refresh() {
       this.$refs.table.reloadData();

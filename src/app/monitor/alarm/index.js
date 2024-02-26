@@ -273,7 +273,8 @@ export default {
         ],
       },
       fileCategory: 'alarm',
-      showTable: true
+      showTable: true,
+      isExport: false
     }
 
   },
@@ -301,38 +302,43 @@ export default {
     loadPage(config) {
       config.filters = [...config.filters, ...this.config.filters]
       config = { ...this.config, ...config }
-      alarmService.queryAlarmList(config).then(res => {
-        if (res.status == 200) {
-          if (res.data.rows && res.data.rows.length > 0) {
-            res.data.rows = res.data.rows.map(item => {
-              this.$set(item, 'duration', this.__formatDuration(item.alarmTime, item.recoverTime))
-
-              if (this.currTreeType === "syslog") {
-                const alarmValue = tryParse(item.alarmValue);
-                const _content = getString(alarmValue.content);
-
-                item._content = _content;
-              }
-
-              return item;
-            })
+      if(!this.isExport) {
+        alarmService.queryAlarmList(config).then(res => {
+          if (res.status == 200) {
+            if (res.data.rows && res.data.rows.length > 0) {
+              res.data.rows = res.data.rows.map(item => {
+                this.$set(item, 'duration', this.__formatDuration(item.alarmTime, item.recoverTime))
+  
+                if (this.currTreeType === "syslog") {
+                  const alarmValue = tryParse(item.alarmValue);
+                  const _content = getString(alarmValue.content);
+  
+                  item._content = _content;
+                }
+  
+                return item;
+              })
+            }
+            this.page = res.data.rows
+            if (this.currTreeType == 'perf') {
+              this.tableConfig.total = res.data.total
+            } else if (["trap", "syslog"].includes(this.currTreeType)) {
+              this.tableConfigTrapSyslog.total = res.data.total
+            } else if (this.currTreeType == 'ip') {
+              this.tableConfigIp.total = res.data.total
+            } else if (this.currTreeType == 'storm') {
+              this.tableConfigNetstorm.total = res.data.total
+            }
+            this.isBeeper = true
+          } else {
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
-          this.page = res.data.rows
-          if (this.currTreeType == 'perf') {
-            this.tableConfig.total = res.data.total
-          } else if (["trap", "syslog"].includes(this.currTreeType)) {
-            this.tableConfigTrapSyslog.total = res.data.total
-          } else if (this.currTreeType == 'ip') {
-            this.tableConfigIp.total = res.data.total
-          } else if (this.currTreeType == 'storm') {
-            this.tableConfigNetstorm.total = res.data.total
-          }
-          this.isBeeper = true
-        } else {
-          // this.$message.error(res.message);
-          this.$errorTip(res.message)
-        }
-      })
+        })
+      } else {
+        this.isExport = false
+        alarmService.downloadAlarm(config)
+      }
     },
     initAlarmCount() {
       return getTreeDataWithCount().then(({ treeData }) => {
@@ -542,5 +548,9 @@ export default {
         }
       })
     },
+    exportAlarm() {
+      this.isExport = true
+      this.$refs.table.reloadData()
+    }
   },
 };

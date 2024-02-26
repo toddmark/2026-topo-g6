@@ -20,8 +20,9 @@
       <div slot="rightside" class="rightsideBody">
         <div class="right-flexible-wrapper">
           <hite-main-table ref="table" :config="whichTable[currTreeType]" v-if="showTable" :page="page" @load="loadPage">
-            <template #headers v-if="this.currTreeId < 0 || (this.currTreeId > 0 && this.currTreeId % 2 == 1)">
-              <hite-button @click="batchRecoverAlarm">人工恢复</hite-button>
+            <template #headers>
+              <hite-button @click="batchRecoverAlarm" v-if="currTreeId < 0 || (currTreeId > 0 && currTreeId % 2 == 1)">人工恢复</hite-button>
+              <hite-button @click="exportAlarm" v-if="currTreeType == 'perf' && currTreeId > 0">导出</hite-button>
             </template>
             <template v-slot:row="data">
               <alarm-label v-if="data.column.name === 'alarmLevel'" :value="data.row.alarmLevel"></alarm-label>
