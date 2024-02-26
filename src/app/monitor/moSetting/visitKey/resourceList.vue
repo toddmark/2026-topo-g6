@@ -31,10 +31,10 @@
       </hite-static-table>
     </el-tab-pane>
     <hite-dialog title="重新连接" :visible.sync="test.visible" width="300px" height="40%" @close="closeReconnect">
-      <div class="dialog-content" style="padding-left: 120px; padding-top: 30px; padding-bottom: 30px;">
-        <el-tag effect="dark" type="info" v-if="test.result === 0">重试中</el-tag>
-        <el-tag effect="dark" type="danger" v-if="test.result === -1">失败</el-tag>
-        <el-tag effect="dark" v-if="test.result === 1">成功</el-tag>
+      <div class="dialog-content">
+        <el-alert type="info" v-if="test.result === 0" :closable="false">重试中 {{ test.me }}</el-alert>
+        <el-alert type="danger" v-if="test.result === -1" :closable="false">失败 {{ test.message }}</el-alert>
+        <el-alert  type="success" v-if="test.result === 1" :closable="false">成功</el-alert>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button  type="default" @click="closeReconnect">取消</hite-button>
