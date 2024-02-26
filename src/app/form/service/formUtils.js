@@ -7,7 +7,8 @@ function parseTableConfig(val, operation){
     sort: { },
     operation: operation,
     pageNum: 1,
-    total: 0
+    total: 0,
+    sort: { column: "updatedTime", order: "desc" },
   };
   if(val != null){
     tableConfig.columns = buildColumns(val.columns);
