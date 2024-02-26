@@ -816,53 +816,55 @@
         :manual="true"
         :visible-arrow="false"
       >
-        <div slot="content" class="leave-message-container">
-          <div class="leave-message-title-container">
-            <div class="leave-message-title">留言</div>
-            <div class="leave-message-close-btn" @click="showLeaveMessageTooltip = false">
-              <i class="iconfont">&#xe62f;</i>
-            </div>
-          </div>
-          <hite-form
-            :model="confirmForm"
-            :rules="confirmRules"
-            label-position="right"
-            label-width="65px"
-            ref="confirmForm"
-            class="leave-message-entry-form"
-          >
-            <hite-form-item label="留言" prop="confirmInfo">
-              <hite-input
-                v-model="confirmForm.confirmInfo"
-                placeholder="请输入"
-                type="textarea"
-                maxlength="255"
-                :rows="3"
-              ></hite-input>
-            </hite-form-item>
-            <hite-form-item label="上传文件" prop="fileCode" style="margin-bottom: 3px">
-              <a style="color: #46a0fc; line-height: 32px" @click="uploadFile"
-                >点击上传</a
-              >
-              <form ref="fileform" style="display: none">
-                <input type="file" ref="fileInput" @change="fileChange" />
-              </form>
-              <div
-                class="file-list"
-                v-if="confirmForm.fileCode != null && confirmForm.fileCode != ''"
-              >
-                <i class="el-icon-document"></i>
-                <span>{{ confirmForm.fileName }}</span>
-                <i class="file-success iconfont">&#xe63a;</i>
-                <i class="file-remove iconfont" @click="removeFile">&#xe62f;</i>
+        <div slot="content" class="leave-message-content">
+          <div class="leave-message-container">
+            <div class="leave-message-title-container">
+              <div class="leave-message-title">留言</div>
+              <div class="leave-message-close-btn" @click="showLeaveMessageTooltip = false">
+                <i class="iconfont">&#xe62f;</i>
               </div>
-            </hite-form-item>
-          </hite-form>
-          <div class="leave-message-footer">
-            <hite-button type="default" @click="showLeaveMessageTooltip = false"
-              >取消</hite-button
+            </div>
+            <hite-form
+              :model="confirmForm"
+              :rules="confirmRules"
+              label-position="right"
+              label-width="65px"
+              ref="confirmForm"
+              class="leave-message-entry-form"
             >
-            <hite-button @click="confirmAlarm">确定</hite-button>
+              <hite-form-item label="留言" prop="confirmInfo">
+                <hite-input
+                  v-model="confirmForm.confirmInfo"
+                  placeholder="请输入"
+                  type="textarea"
+                  maxlength="255"
+                  :rows="3"
+                ></hite-input>
+              </hite-form-item>
+              <hite-form-item label="上传文件" prop="fileCode" style="margin-bottom: 3px">
+                <a style="color: #46a0fc; line-height: 32px" @click="uploadFile"
+                  >点击上传</a
+                >
+                <form ref="fileform" style="display: none">
+                  <input type="file" ref="fileInput" @change="fileChange" />
+                </form>
+                <div
+                  class="file-list"
+                  v-if="confirmForm.fileCode != null && confirmForm.fileCode != ''"
+                >
+                  <i class="el-icon-document"></i>
+                  <span>{{ confirmForm.fileName }}</span>
+                  <i class="file-success iconfont">&#xe63a;</i>
+                  <i class="file-remove iconfont" @click="removeFile">&#xe62f;</i>
+                </div>
+              </hite-form-item>
+            </hite-form>
+            <div class="leave-message-footer">
+              <hite-button type="default" @click="showLeaveMessageTooltip = false"
+                >取消</hite-button
+              >
+              <hite-button @click="confirmAlarm">确定</hite-button>
+            </div>
           </div>
         </div>
         <div class="leave-message-entry-wrapper">
@@ -1571,9 +1573,15 @@
     user-select: none;
     cursor: pointer;
     .leave-message-entry-wrapper {
-      margin-top: -8px;
-      padding-top: 8px;
       .leave-message-entry {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         .iconfont {
           color: #ffffff;
           font-size: 23px;
@@ -1613,42 +1621,49 @@
   }
 }
 .leave-message-tooltip {
-  background: var(--alarm-detail-message-tooltip-bg) !important;
   border: none !important;
-  box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.16);
-  color: var(--basic-font-color) !important;
-  padding: 4px 8px;
-  width: 584px;
-  margin-left: -21px;
-  margin-top: -16px;
-  .leave-message-container {
-    .leave-message-title-container {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      .leave-message-title {
-        font-size: 14px;
-        font-weight: 600;
-      }
-      .leave-message-close-btn {
-        cursor: pointer;
-        .iconfont {
-          font-size: 13px;
-          color: var(--el-dialog__headerbtn-el-icon-color);
+  padding: 0;
+  background: transparent !important;
+  .leave-message-content {
+    padding: 4px 8px;
+    background: var(--alarm-detail-message-tooltip-bg) !important;
+    color: var(--basic-font-color) !important;
+    width: 584px;
+    position: relative;
+    box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.16);
+    border-radius: 8px;
+    left: -10px;
+    top: -20px;
+
+    .leave-message-container {
+      .leave-message-title-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        .leave-message-title {
+          font-size: 14px;
+          font-weight: 600;
+        }
+        .leave-message-close-btn {
+          cursor: pointer;
+          .iconfont {
+            font-size: 13px;
+            color: var(--el-dialog__headerbtn-el-icon-color);
+          }
         }
       }
-    }
-    .leave-message-entry-form {
-      background: var(--basic-bg-color);
-      padding: 16px 8px 3px;
-      border-radius: 4px;
-    }
-    .leave-message-footer {
-      margin-top: 4px;
-      display: flex;
-      justify-content: flex-end;
-      .el-button {
-        min-width: 56px !important;
+      .leave-message-entry-form {
+        background: var(--basic-bg-color);
+        padding: 16px 8px 3px;
+        border-radius: 4px;
+      }
+      .leave-message-footer {
+        margin-top: 4px;
+        display: flex;
+        justify-content: flex-end;
+        .el-button {
+          min-width: 56px !important;
+        }
       }
     }
   }
