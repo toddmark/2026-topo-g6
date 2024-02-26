@@ -28,19 +28,23 @@ export default {
         sort: { column: 'updatedTime', order: 'desc' },
         operation: {
           actions: [
-          //   {
-          //   name: "setThis", label: "设为当前", icon: "&#xe68c;", validate: (row, index) => {
-          //     if (this.map[row.id] == null) {
-          //       return true;
-          //     } else {
-          //       return false;
-          //     }
-          //   }, act: (row, index) => {
-          //     this.setCredential(row.id);
-          //   }
-          // },
+            {
+            name: "setThis", label: "设为当前", icon: "&#xe68c;", hidden: true, validate: (row, index) => {
+              let cre = this.map[row.id];
+              if (cre == null) {
+                return true;
+              }else if(cre.credentialId !== this.credential.id) {
+                return true;
+              } else {
+                return false;
+              }
+            }, act: (row, index) => {
+              // this.setCredential(row.id);
+              this.openReconnect(row);
+            }
+          },
           {
-            name: "reconnect", label: "重连", icon: "el-icon-link", validate: (row, index) => {
+            name: "reconnect", label: "重连", icon: "el-icon-link", hidden: true, validate: (row, index) => {
               let cre = this.map[row.id];
               if (cre == null) {
                 return false;
@@ -61,13 +65,31 @@ export default {
         { name: "metaClass", label: "资源类型", width: 100, type: "meta" },
         { name: "ip", label: "IP地址", width: 100, type: "IP" },
         { name: "crdt", label: "访问凭据", type: "template", width: 280, widthFixed: false }],
-        sort: { column: 'updatedTime', order: 'desc' }
+        sort: { column: 'updatedTime', order: 'desc' },
+        operation: {
+          actions: [
+          {
+            name: "reconnect", label: "重连", icon: "el-icon-link", hidden: true, validate: (row, index) => {
+              let cre = this.map[row.id];
+              if (cre == null) {
+                return false;
+              } else if(cre.credentialId !== this.credential.id || cre.status == 1 ) {
+                return false;
+              }else{
+                return true;
+              }
+            }, act: (row, index) => {
+              this.openReconnect(row);
+            }
+          }]
+        },
       },
       map: {},
       test: {
         visible: false,
         result: 0,
-        resourceId: null
+        resourceId: null,
+        message: ""
       }
     }
   },
@@ -157,6 +179,7 @@ export default {
       })
     },
     openReconnect(row){
+      this.test.result = 0;
       this.test.resourceId = row.id;
       this.test.visible = true;
       this.reconnect(row.id)
@@ -166,25 +189,35 @@ export default {
         if(res.status == 200){
           if(res.data === true){
             this.test.result = 1;
+            this.test.message = "";
           }else{
             this.test.result = -1;
+            this.test.message = "测试失败";
           }
         }else{
-          this.$errorTip("测试失败:" + res.message);
+          this.test.message = "测试失败:" + res.message;
           this.test.result = -1;
         }
       }).catch(err => {
-        this.$errorTip("测试失败");
+        // this.$errorTip("测试失败");
         this.test.result = -1;
+        this.test.message = "测试失败";
       })
     },
     confirmReconnect(){      
-      this.setCredential(this.test.resourceId);
-      this.closeReconnect();
+      credentialService.setCredential(this.credential.id, this.credential.protocol, this.test.resourceId).then( res => {
+        if(res.status == 200){
+          this.closeReconnect();
+          this.refresh();
+        }else{
+          this.$errorTip("设置失败:" + res.message);
+        }
+      }).catch(err => {
+        this.$errorTip("设置失败");
+      });
     },
     closeReconnect(){
       this.test.visible = false;
-      this.test.result = 0;
       this.test.resourceId = null;
     },
     refresh() {

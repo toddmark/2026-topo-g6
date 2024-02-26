@@ -296,14 +296,13 @@ export default {
               }
             })
           }
+          row.config.indicatorType = indicatorType
         }
         if (params.item != null) {
           row.itemName = params.item.name
-          row.config.indicatorType = indicatorType
           row.config.indicatorItemArr = row.indicatorName + "." + row.itemName
         } else {
           row.itemName = ""
-          row.config.indicatorType = indicatorType
           // row.config.indicatorItemArr = row.indicatorName
         }
       } else {

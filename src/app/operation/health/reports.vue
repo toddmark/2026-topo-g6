@@ -10,8 +10,8 @@
             <span :class="changeStatusColor(scope.row.status)" v-if="scope.column.name==='status'">
               <hite-enum :value="scope.row.status" :options="scope.column.options"></hite-enum>
             </span>
-            <span v-if="scope.column.name==='label' && scope.row.status==='1'">
-              <span class="router-link" @click="viewReport(scope.row)">{{ scope.row.label }}</span>
+            <span class="router-link" v-if="scope.column.name==='label' && scope.row.status==='1'">
+              <span @click="viewReport(scope.row)">{{ scope.row.label }}</span>
             </span>
             <span v-if="scope.column.name==='label' && scope.row.status!=='1'">
               <span>{{ scope.row.label }}</span>
@@ -42,6 +42,10 @@
   }
 
   .router-link {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow:ellipsis;
     color: #18AFFF;
     cursor: pointer;
   }
