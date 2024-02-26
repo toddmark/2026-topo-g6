@@ -10,6 +10,10 @@ function checkPermission(el, binding) {
 
   if (value && value instanceof Array) {
     if (value.length > 0) {
+      const ifEmptyStringValue = !(typeof value === "string" && value.length > 0);
+      
+      if (ifEmptyStringValue) return;
+      
       const targetPermissions = value;
 
       const hasPermission = permissions.some((perm) => {
