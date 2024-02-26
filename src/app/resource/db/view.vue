@@ -5,12 +5,23 @@
       <div class="btns-wrapper">
         <hite-button @click="goback">返回</hite-button>
         <hite-button @click="toEdit">编辑</hite-button>
-        <hite-button v-if="form.monitorState === 1" @click="setCredential">访问凭据</hite-button>
+        <hite-button v-if="object.monitorState === '1'" @click="openCredential">访问凭据</hite-button>
       </div>
       <section class="main-content">
         <form-body v-model="object" :form="form" :mode="mode" ref="form" :readonly="true"></form-body>
       </section>
     </section>
+    <hite-dialog title="访问凭据" :visible.sync="credentialConfig.visible" width="40%" height="80%" @close="closeCredential">
+      <div class="dialog-wrapper">
+        <div class="dialog-table" v-if="credentialConfig.visible">
+          <credential :id="object.id"></credential>
+        </div>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="closeCredential">关闭</hite-button>
+        <!-- <hite-button @click="confirmCredential">保存</hite-button> -->
+      </div>
+    </hite-dialog>
   </div>
 </template>
 
