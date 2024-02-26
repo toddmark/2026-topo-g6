@@ -1,4 +1,6 @@
 import G6 from "@antv/g6";
+import { formatEdgeColor } from "./utils";
+
 
 const TopoEdge = (options) => {
   const { labelColor, ref } = options;
@@ -15,25 +17,39 @@ const TopoEdge = (options) => {
       3 用户自定义状态
       优先级 为 1 > 2 > 3
     */
-
-    if (workingState === "offline") {
-      path.attrs.stroke = "#f00";
-      path.attrs.lineDash = 1;
-    } else if (stpStatus && stpStatus !== "0") {
-      // 链路阻塞
-      path.attrs.stroke = "#5dbc50";
-      path.attrs.lineDash = [4];
-    } else {
-      path.attrs.stroke = "#5dbc50";
-    }
+    const result = formatEdgeColor(cfg);
+    path.attrs.stroke = result.stroke;
+    path.attrs.lineDash = result.lineDash;
 
     const shape = group.get('children')[0];
-    const midPoint = shape.getPoint(0.2);
+    let blockPoint = shape.getPoint(0.2);
+    let showBlock = false;
+
+    if(stpStatus ==="T") {
+      blockPoint = shape.getPoint(0.4);
+      showBlock = true;
+    } else if(stpStatus === "F") {
+      blockPoint = shape.getPoint(0.6);
+      showBlock = true;
+    }
+
+    if(showBlock) {
+      group.addShape('circle', {
+        attrs: {
+          x: blockPoint.x - 5,
+          y: blockPoint.y,
+          r: 10,
+          fill: '#a8a8a8',
+        },
+        name: "block-circle-shape"
+      })
+    }
+
     if (cfg.fromResourceId === 1567000000) {
       group.addShape('text', {
         attrs: {
-          x: midPoint.x - 5,
-          y: midPoint.y,
+          x: blockPoint.x - 5,
+          y: blockPoint.y,
           textAlign: 'center',
           textBaseline: 'middle',
           text: 'B',

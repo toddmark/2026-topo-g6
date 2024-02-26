@@ -1,7 +1,7 @@
 import G6 from "@antv/g6";
 import service from "@/api/display/indicator.js";
 import { topoNodeData } from "../../constant";
-import { edgesToServer, isFloatImgById, isVirtualNode } from "../../g6Assets/utils";
+import { edgesToServer, formatEdgeColor, isFloatImgById, isVirtualNode } from "../../g6Assets/utils";
 
 
 export default {
@@ -60,7 +60,19 @@ export default {
       }
     },
 
-    aftercreateedge() {
+    aftercreateedge(evt) {
+      if (evt) {
+        // 绘制的边一定是虚拟链路
+        const virtualEdge = evt.edge;
+        const model = virtualEdge.getModel();
+
+        virtualEdge.update({
+          config: {
+            isVirtualEdge: true
+          }
+        })
+
+      }
       // return;
       const graph = this.graph;
       let edges = this.graph.save().edges
@@ -311,7 +323,19 @@ export default {
 
       graph.on("edge:click", (evt) => {
         const { item, target } = evt;
+        const model = item.getModel();
+        const path = item.get('group').findAll(() => true)[0];
+        const result = formatEdgeColor(model);
+
         graph.setItemState(item, "selected", !item.hasState("selected")); // 切换选中
+        graph.updateItem(item, {
+          stateStyles: {
+            selected: {
+              lineWidth: 4,
+              stroke: result.stroke,
+            }
+          }
+        })
       });
 
       graph.on("edge:dblclick", (evt) => {
@@ -400,7 +424,7 @@ export default {
           evt.edge.toBack();
         }
         // 调用了该方法以后，会将所有的 edge.type 描述为 "quadratic" 属性
-        this.aftercreateedge();
+        this.aftercreateedge(evt);
 
 
         // 数据已经更新，刷新视图

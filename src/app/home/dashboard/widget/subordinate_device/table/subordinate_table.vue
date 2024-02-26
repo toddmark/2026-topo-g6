@@ -97,7 +97,7 @@ export default {
             sortable: false,
           },
           {
-            name: "createdTime",
+            name: "updatedTime",
             label: "更新时间",
             type: Date,
             width: 100,
@@ -115,7 +115,7 @@ export default {
     init() {
       widgetService.queryWidgetByName
         .call(this, "subordinate_device", {
-          resourserd: this.settingData.resourceId,
+          resourceId: this.settingData.resourceId,
         })
         .then((res) => {
           if (res.status == 200) {

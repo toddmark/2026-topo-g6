@@ -30,6 +30,9 @@ const TopoNode = (options) => {
         height = height || 50;
         img = img || 'topology_node_default';
 
+        // alarmCount = 88;
+        // maxLevel = 1;
+
         let color = '#66bc57';
         if (showHalo && resourceId) {
           const defaultColors = ['#66bc57', '#f1cc3d', '#ec343e'];
@@ -58,6 +61,10 @@ const TopoNode = (options) => {
             //   name: 'card-circle-shape',
             // });
           }
+        }
+
+        if (alarmCount > 0) {
+          color = AlarmLevel[maxLevel].color;
         }
 
         const keyShape = group.addShape('rect', {
@@ -187,7 +194,7 @@ const TopoNode = (options) => {
 
           } else {
 
-            const {label: resourceInfoLabel, customLabel, metaClass, ip } = config?.resourceInfo || {};
+            const { label: resourceInfoLabel, customLabel, metaClass, ip } = config?.resourceInfo || {};
             let indexHeight = 0;
             for (let i = 0; i < config.nodeLabelType.length; i++) {
               const whichLabel = config.nodeLabelType[i];
@@ -229,7 +236,7 @@ const TopoNode = (options) => {
                   textBaseline: 'middle',
                   text: label.length > 10 ? (label.substr(0, ruleStrLen)) : label,
                   fontSize: 12 || Math.round(width * 12 / 50),
-                  fill: text?.color || labelColor || '#eee',
+                  fill: text?.color || labelColor || '#fff',
                 },
                 draggable: true,
                 zIndex: 999,

@@ -33,60 +33,8 @@ const TopoNode = (options) => {
         const mode = ref.graph.getCurrentMode();
         // console.log("🚀 ~ draw ~ mode:", mode)
 
-        if (showHalo && resourceId && mode === 'default') {
-          const { type, option, name } = config.performance;
 
-          let color = "";
-          if (type === 'range') {
-            const defaultColors = ['#66bc57', '#f1cc3d', '#ec343e'];
-            let colorList = [defaultColors[0], defaultColors[1], defaultColors[2]];
-            if (config.performance.reverse) {
-              colorList = [defaultColors[2], defaultColors[1], defaultColors[0]]
-            }
-
-            const val = Number(performanceValue);
-            color = colorList[0];
-            if (config.performance.range) {
-              const [min, max] = config.performance.range;
-              if (val >= min && val < max) {
-                color = colorList[1];
-              } else if (val >= max) {
-                color = colorList[2];
-              }
-            }
-
-            if (performanceValue) {
-              group.addShape('circle', {
-                attrs: {
-                  x: width / 2,
-                  y: width / 2,
-                  r: width / 10 + width * 0.5,
-                  fill: color,
-                },
-                name: 'circle-shape',
-              });
-            }
-          }
-
-          // console.log('ref', ref);
-
-          if (type === 'options') {
-            color = option?.color || '#66bc57';
-            if (performanceValue === option.value.toString()) {
-              group.addShape('circle', {
-                attrs: {
-                  x: width / 2,
-                  y: width / 2,
-                  r: width / 10 + width * 0.4,
-                  fill: color,
-                },
-                name: 'circle-shape',
-              });
-            }
-          }
-
-        }
-
+        this.renderHaloCircie(cfg, group);
 
         group.addShape('image', {
           attrs: {
@@ -351,6 +299,73 @@ const TopoNode = (options) => {
         );
 
       },
+
+      renderHaloCircie(cfg, group) {
+        let { id, width, height, img, label,
+          showLabel, showHalo, style, resourceId, x, y,
+          alarmCount, performanceValue, config, maxLevel, originImg } = cfg;
+        const mode = ref.graph.getCurrentMode();
+
+
+        if (showHalo && resourceId && mode === 'default') {
+          if (alarmCount > 0) {
+            return;
+          }
+
+          const { type, option, name } = config.performance;
+
+          let color = "";
+          if (type === 'range') {
+            const defaultColors = ['#66bc57', '#f1cc3d', '#ec343e'];
+            let colorList = [defaultColors[0], defaultColors[1], defaultColors[2]];
+            if (config.performance.reverse) {
+              colorList = [defaultColors[2], defaultColors[1], defaultColors[0]]
+            }
+
+            const val = Number(performanceValue);
+            color = colorList[0];
+            if (config.performance.range) {
+              const [min, max] = config.performance.range;
+              if (val >= min && val < max) {
+                color = colorList[1];
+              } else if (val >= max) {
+                color = colorList[2];
+              }
+            }
+
+            if (performanceValue) {
+              group.addShape('circle', {
+                attrs: {
+                  x: width / 2,
+                  y: width / 2,
+                  r: width / 10 + width * 0.5,
+                  fill: color,
+                },
+                name: 'circle-shape',
+              });
+            }
+          }
+
+          // console.log('ref', ref);
+
+          if (type === 'options') {
+            color = option?.color || '#66bc57';
+            if (performanceValue === option.value.toString()) {
+              group.addShape('circle', {
+                attrs: {
+                  x: width / 2,
+                  y: width / 2,
+                  r: width / 10 + width * 0.4,
+                  fill: color,
+                },
+                name: 'circle-shape',
+              });
+            }
+          }
+
+        }
+
+      },
       /**
        * 绘制后的附加操作，默认没有任何操作
        * @param  {Object} cfg 节点的配置项
@@ -362,6 +377,7 @@ const TopoNode = (options) => {
           alarmCount, performanceValue, config, maxLevel } = cfg;
 
         const mode = ref.graph.getCurrentMode();
+
 
         if (alarmCount > 0 && !config.hasDeleted && mode === 'default') {
 

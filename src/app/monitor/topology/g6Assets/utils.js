@@ -497,21 +497,52 @@ const formatEdgeLabel = (edgeModel) => {
   if (!config) {
     return;
   }
-  const { label, metaClass, ip, fromPortName, toPortName } = config.resourceInfo;
+  const { label, metaClass, ip, fromPortName, toPortName, labelName } = config.resourceInfo;
   const switchLabel = config.linkLabelType || [];
 
   if (switchLabel.length === 0) {
     resultLabel = ""
   }
 
-  if (switchLabel.includes("label")) {
+  if (switchLabel.includes("labelName") && labelName) {
+    // 链路名称
+    resultLabel += labelName + '\n';
+  }
+
+  if (switchLabel.includes("label") && label) {
+    // 资源名称
     resultLabel += label + '\n';
   }
 
-  if (switchLabel.includes("port")) {
+  if (switchLabel.includes("port") && fromPortName && toPortName) {
     resultLabel += `[${fromPortName}]-[${toPortName}]\n`;
+  } else if (switchLabel.includes("port") && fromPortName) {
+    resultLabel += `[${fromPortName}]\n`;
+  } else if (switchLabel.includes("port") && toPortName) {
+    resultLabel += `[${toPortName}]\n`;
   }
   return resultLabel;
+}
+
+const formatEdgeColor = (edgeModel) => {
+  let result = {
+    stroke: "#5dbc50",
+    lineDash: 1,
+  }
+  const { workingState, stpStatus } = edgeModel;
+
+  if (workingState === "offline") {
+    result.stroke = "#f00";
+    result.lineDash = 1;
+  } else if (stpStatus && stpStatus !== "0") {
+    // 链路阻塞
+    result.stroke = "#a8a8a8";
+    result.lineDash = 1;
+  } else {
+    result.stroke = "#5dbc50";
+  }
+
+  return result;
 }
 
 export {
@@ -528,4 +559,5 @@ export {
   Grid,
   AlarmLevel,
   formatEdgeLabel,
+  formatEdgeColor,
 }
