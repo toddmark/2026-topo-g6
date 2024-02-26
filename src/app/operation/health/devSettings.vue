@@ -115,8 +115,8 @@
 .health-dev-settings-container {
 
   .content{
-    margin-left: 5%;
-    margin-right: 5%;
+    margin-left: 0;
+    margin-right: 0;
   }
 
   .static-table-container {
