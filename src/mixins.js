@@ -529,15 +529,15 @@ Vue.mixin({
       }
     },
     __getAlarmLevelColorValue(level) {
-      if (level == "1") {
+      if (level == "5") {
         return "#EC3F3F"
-      } else if (level == "2") {
+      } else if (level == "4") {
         return "#C23AB5"
       } else if (level == "3") {
         return "#E77913"
-      } else if (level == "4") {
+      } else if (level == "2") {
         return "#D9C300"
-      } else if (level == "5") {
+      } else if (level == "1") {
         return "#2D9EED"
       }
     },

@@ -39,6 +39,8 @@ import Host_resource_last_samplingSetting from '@/app/home/dashboard/widget/host
 import Host_resource_last_samplingChart from '@/app/home/dashboard/widget/host_resource_last_sampling/chart.vue'
 import Subordinate_deviceSetting from '@/app/home/dashboard/widget/subordinate_device/setting.vue';
 import Subordinate_deviceChart from '@/app/home/dashboard/widget/subordinate_device/chart.vue';
+import HealthSetting from '@/app/home/dashboard/widget/health/setting.vue';
+import HealthChart from '@/app/home/dashboard/widget/health/chart.vue';
 
 export default {
   name: 'widget',
@@ -83,6 +85,8 @@ export default {
     Host_resource_last_samplingChart,
     Subordinate_deviceSetting,
     Subordinate_deviceChart,
+    HealthSetting,
+    HealthChart
   },
   computed: {
   },
@@ -132,6 +136,7 @@ export default {
         'topology',
         'link_topN',
         'host_resource_last_sampling',
+        'health'
       ],
       chartData: null
     }

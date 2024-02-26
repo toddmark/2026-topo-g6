@@ -1,6 +1,6 @@
 import metaService from "@/api/cmdb/metaService";
 import resourceHealthSettingService from "@/api/monitor/resourceHealthSettingService";
-import './mock.js';
+// import './mock.js';
 import HiteRadioGroup from "@/components/hite/radio-group/main.vue";
 import HiteFormItem from "@/components/hite/form-item/main.vue";
 
@@ -109,11 +109,11 @@ export default {
       });
     },
     comparisonOptions(row){
-      if(row.type==="ENUM" && row.columnDesc!=='协议状态' && row.columnDesc!=='离线状态'){
-        return [{label:"包含",value:"EQ"},{label:"不包含",value:"NE"}];
-      }else{
+      // if( (row.type==="ENUM" || (row.options && row.options.length))  && row.columnDesc!=='协议状态' && row.columnDesc!=='离线状态'){
+      //   return [{label:"包含",value:"EQ"},{label:"不包含",value:"NE"}];
+      // }else{
         return this.$store.getters.dictionaryInfo['system_comparison'].options.filter(op=>row.comparisons.includes(op.value));
-      }
+      // }
     },
     customEffectChange(){
       if(!this.settings.customEffect){

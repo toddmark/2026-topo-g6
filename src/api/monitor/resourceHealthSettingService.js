@@ -1,16 +1,16 @@
 import {monitorRequest} from '@/api/restful-api'
 
-const baseUrl = "/monitor/api/v1/monitor/resource/fitness/config";
+const baseUrl = "/api/v1/monitor/resource/fitness";
 const getSettings = (metaClass) => {
   return monitorRequest({
-    url: baseUrl + "/" + metaClass,
+    url: baseUrl + "/config/" + metaClass,
     method: 'get'
   })
 }
 
 const saveSettings = (metaClass, data) => {
   return monitorRequest({
-    url: baseUrl,
+    url: baseUrl + "/config/",
     method: 'put',
     data: data
   })
@@ -18,7 +18,7 @@ const saveSettings = (metaClass, data) => {
 
 const getResourceFitness = (resourceId) => {
   return monitorRequest({
-    url: baseUrl+"/"+resourceId,
+    url: baseUrl + "/" + resourceId,
     method: 'get'
   })
 }

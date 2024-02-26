@@ -3,7 +3,7 @@
     <div class="health-container">
       <div class="health-left">
         <div class="health-left-top">
-          <hite-lottie :options="imageJson" />
+          <hite-lottie :options="imageJson" height="230px" width="540px" />
         </div>
         <div class="health-left-bottom">
           <div class="health-alarm" v-for="op in alarmList" :key="op.value">

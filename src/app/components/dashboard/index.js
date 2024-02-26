@@ -19,6 +19,8 @@ import TopologyChart from '@/app/home/dashboard/widget/topology/chart.vue'
 import Link_topNChart from '@/app/home/dashboard/widget/link_topN/chart.vue'
 import Host_resource_last_samplingChart from '@/app/home/dashboard/widget/host_resource_last_sampling/chart.vue'
 import Subordinate_deviceChart from '@/app/home/dashboard/widget/subordinate_device/chart.vue';
+import HealthSetting from '@/app/home/dashboard/widget/health/setting.vue';
+import HealthChart from '@/app/home/dashboard/widget/health/chart.vue';
 
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
@@ -59,7 +61,9 @@ export default {
     TopologyChart,
     Link_topNChart,
     Host_resource_last_samplingChart,
-    Subordinate_deviceChart
+    Subordinate_deviceChart,
+    HealthSetting,
+    HealthChart
   },
   computed: {
   },

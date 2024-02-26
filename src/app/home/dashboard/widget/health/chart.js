@@ -5,7 +5,7 @@ import warningImage from "./lottie/warning.json"
 import criticalImage from "./lottie/critical.json"
 import unknownImage from "./lottie/unknown.json"
 import offlineImage from "./lottie/offline.json"
-import '../../../../../app/dev/health/mock.js';
+// import '../../../../../app/dev/health/mock.js';
 
 export default {
   name: 'widgetChart',

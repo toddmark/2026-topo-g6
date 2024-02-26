@@ -67,8 +67,8 @@
                               </template>
                               <template slot-scope="scope">
                                 <hite-col :span="20">
-                                  <hite-select v-if="scope.row.type==='ENUM'" v-model="scope.row.params" :options="scope.row.options" :disabled="!settings.customEffect || !scope.row.selected"></hite-select>
-                                  <el-input-number v-if="scope.row.type!=='ENUM'" :precision="0" :min="0" v-model="scope.row.params" :disabled="!settings.customEffect || !scope.row.selected" controls-position="right"></el-input-number>
+                                  <hite-select v-if="scope.row.type==='ENUM' || (scope.row.options && scope.row.options.length)" v-model="scope.row.params" :options="scope.row.options" :disabled="!settings.customEffect || !scope.row.selected"></hite-select>
+                                  <el-input-number v-else :precision="0" :min="0" v-model="scope.row.params" :disabled="!settings.customEffect || !scope.row.selected" controls-position="right"></el-input-number>
                                 </hite-col>
                                 <hite-col :span="4" v-if="scope.row.unit" style="padding: 5px 0 0 5px">
                                   <span>{{ scope.row.unit }}</span>
