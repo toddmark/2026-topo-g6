@@ -13,7 +13,7 @@
             }}</span>
             <span
               class="close-tag"
-              v-if="!readonly"
+              v-if="!readonly && closable"
               @click="deleteTag($event, item)"
             >
               <i class="el-input__icon el-icon-circle-close"></i>
@@ -62,6 +62,10 @@ export default {
     },
     validate: {
       type: Function
+    },
+    closable: {
+      type: Boolean,
+      default: true,
     },
     readonly: {
       type: Boolean,

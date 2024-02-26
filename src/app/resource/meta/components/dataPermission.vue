@@ -114,7 +114,7 @@ export default {
       handler(name) {
         if (this.currentValue) {
           this.currentValue.forEach((item) => {
-            item.permissionOpts = getPermissionOpts(name);
+            item.permissionOpts = this.getPermissionOpts({ name, item });
           });
         }
       },
@@ -141,7 +141,7 @@ export default {
           item._id = "form-" + uuid();
 
           if (this.meta.name) {
-            item.permissionOpts = getPermissionOpts(this.meta.name);
+            item.permissionOpts = this.getPermissionOpts({ name: this.meta.name, item });
           }
         });
 
@@ -242,6 +242,29 @@ export default {
           item.permissionList = [];
         }
       }
+    },
+    getPermissionOpts({ name, item }) {
+      let permissionOpts = getPermissionOpts(name);
+      
+      const targetOption = permissionOpts.find((option) => {
+        return option.type === "view";
+      });
+
+      if (!targetOption) {
+        throw new Error("view option is null");
+      }
+
+      const ifCheckView = item.permissionList.includes(targetOption.value);
+
+      permissionOpts = permissionOpts.map((option) => {
+        if (option.type !== "view") {
+          option.disabled = !ifCheckView;
+        }
+
+        return option;
+      });
+
+      return permissionOpts;
     },
   },
 };
