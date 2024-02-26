@@ -252,8 +252,10 @@ export default {
           } else {
 
             const subgraphLayout = new G6.Layout[layoutConfig[topoToolVue.layoutType].type](layoutConfig[topoToolVue.layoutType]);
+
             subgraphLayout.init({
               nodes: renderData.nodes.filter(item => !item.config.isLock),
+              combos: renderData.combos.filter(item => !item.config.isLock),
               // edges: renderData.edges,
             });
 
@@ -270,6 +272,7 @@ export default {
                 const subgraphLayout = new G6.Layout[topoToolVue.layoutType](layoutConfig[topoToolVue.layoutType]);
                 subgraphLayout.init({
                   nodes: renderData.nodes.filter(item => !item.config.isLock),
+                  combos: renderData.combos.filter(item => !item.config.isLock),
                   // edges: renderData.edges,
                 });
                 // 执行布局

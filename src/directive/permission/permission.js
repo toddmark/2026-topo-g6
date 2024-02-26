@@ -1,7 +1,7 @@
 import store from "@/store";
 
 function checkPermission(el, binding) {
-  if (window.location.href.includes('nop=true')) {
+  if (window.location.href.includes('nop=true') && window.location.href.includes("localhost")) {
     return true;
   }
 
