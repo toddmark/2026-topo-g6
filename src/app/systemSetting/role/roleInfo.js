@@ -64,6 +64,11 @@ export default {
           update: true,
           delete: true,
         },
+        disableAll: {
+          view: false,
+          update: true,
+          delete: true,
+        },
         indeterminate: {
           view: false,
           update: false,

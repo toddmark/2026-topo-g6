@@ -175,6 +175,7 @@
                       <topo-table
                         :data="topoPermission.tableData"
                         :checkAll="topoPermission.checkAll"
+                        :disableAll="topoPermission.disableAll"
                         :indeterminate="topoPermission.indeterminate"
                         @check-all-change="handleTopoCheckAllChange"
                         @check-change="handleTopoCheckChange"
