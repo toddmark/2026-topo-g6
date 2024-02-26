@@ -195,9 +195,8 @@ export default {
       }
     },
     loadIndicator(indicator, first){
-      console.log('indicator:', indicator);
       if(indicator != null) {
-        if(this.form.indicatorId == indicator.id && first) { // 初始加载，指标没变
+        if(this.form.indicator == indicator.name && first) { // 初始加载，指标没变
           this.$nextTick(() => {
             this.form.metricsItemsPage.forEach(item => {
               if(this.form.indicatorItem.includes(item.name)) {
@@ -207,7 +206,7 @@ export default {
               }
             })
           })
-        } else if(this.form.indicatorId != indicator.id) {
+        } else if(this.form.indicator != indicator.name) {
           this.form.indicatorType = indicator.type
           this.form.indicatorId = indicator.id
           this.form.metricsItemsPage = indicator.items
