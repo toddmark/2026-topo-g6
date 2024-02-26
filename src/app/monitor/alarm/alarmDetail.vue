@@ -940,7 +940,7 @@
                   </hite-form-item>
                 </el-col>
                 <el-col :span="12">
-                  <hite-form-item label="分类" prop="categoryId">
+                  <hite-form-item label="知识分类" prop="categoryId">
                     <hite-select
                       v-model="addKbData.addkbForm.categoryId"
                       :options="addKbData.categoryOptions"
