@@ -363,9 +363,9 @@ export default {
           selectIndex = 1
         }
       }
-      if (selectIndex > -1 && columnIndex === selectIndex) {
-        return 'headerCellClassNameDis'
-      }
+      // if (selectIndex > -1 && columnIndex === selectIndex) {
+      //   return 'headerCellClassNameDis'
+      // }
       return 'headerCellClassName'
     },
     rowDrag() {

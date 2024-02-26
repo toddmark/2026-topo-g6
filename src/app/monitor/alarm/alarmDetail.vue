@@ -6,7 +6,6 @@
         <hite-button @click="recoverAlarm" v-if="form.alarmStatus === 'ALARM'"
           >人工恢复</hite-button
         >
-        <hite-button @click="popConfirmAlarm">留言</hite-button>
         <hite-button
           v-if="form.alarmType === 'storm'"
           type="primary"
@@ -808,54 +807,73 @@
         </hite-form>
       </section>
     </section>
-    <hite-dialog
-      title="留言"
-      :visible.sync="dialogConfirmVisible"
-      width="30%"
-      @close="dialogConfirmVisible = false"
-    >
-      <hite-form
-        :model="confirmForm"
-        :rules="confirmRules"
-        label-position="right"
-        label-width="80px"
-        ref="confirmForm"
-        class="dialog-form"
+    <div class="leave-message-entry-container">
+      <hite-tooltip
+        :value="showLeaveMessageTooltip"
+        popper-class="leave-message-tooltip"
+        placement="top"
+        trigger="click"
+        :manual="true"
+        :visible-arrow="false"
       >
-        <hite-form-item label="附件" prop="fileCode" style="margin-bottom: 3px">
-          <a style="color: #46a0fc; line-height: 32px" @click="uploadFile"
-            >点击</a
-          ><span style="line-height: 32px">上传附件</span>
-          <form ref="fileform" style="display: none">
-            <input type="file" ref="fileInput" @change="fileChange" />
-          </form>
-          <div
-            class="file-list"
-            v-if="confirmForm.fileCode != null && confirmForm.fileCode != ''"
-          >
-            <i class="el-icon-document"></i>
-            <span>{{ confirmForm.fileName }}</span>
-            <i class="file-success iconfont">&#xe63a;</i>
-            <i class="file-remove iconfont" @click="removeFile">&#xe62f;</i>
+        <div slot="content" class="leave-message-content">
+          <div class="leave-message-container">
+            <div class="leave-message-title-container">
+              <div class="leave-message-title">留言</div>
+              <div class="leave-message-close-btn" @click="showLeaveMessageTooltip = false">
+                <i class="iconfont">&#xe62f;</i>
+              </div>
+            </div>
+            <hite-form
+              :model="confirmForm"
+              :rules="confirmRules"
+              label-position="right"
+              label-width="65px"
+              ref="confirmForm"
+              class="leave-message-entry-form"
+            >
+              <hite-form-item label="留言" prop="confirmInfo">
+                <hite-input
+                  v-model="confirmForm.confirmInfo"
+                  placeholder="请输入"
+                  type="textarea"
+                  maxlength="255"
+                  :rows="3"
+                ></hite-input>
+              </hite-form-item>
+              <hite-form-item label="上传文件" prop="fileCode" style="margin-bottom: 3px">
+                <a style="color: #46a0fc; line-height: 32px" @click="uploadFile"
+                  >点击上传</a
+                >
+                <form ref="fileform" style="display: none">
+                  <input type="file" ref="fileInput" @change="fileChange" />
+                </form>
+                <div
+                  class="file-list"
+                  v-if="confirmForm.fileCode != null && confirmForm.fileCode != ''"
+                >
+                  <i class="el-icon-document"></i>
+                  <span>{{ confirmForm.fileName }}</span>
+                  <i class="file-success iconfont">&#xe63a;</i>
+                  <i class="file-remove iconfont" @click="removeFile">&#xe62f;</i>
+                </div>
+              </hite-form-item>
+            </hite-form>
+            <div class="leave-message-footer">
+              <hite-button type="default" @click="showLeaveMessageTooltip = false"
+                >取消</hite-button
+              >
+              <hite-button @click="confirmAlarm">确定</hite-button>
+            </div>
           </div>
-        </hite-form-item>
-        <hite-form-item label="留言信息" prop="confirmInfo">
-          <hite-input
-            v-model="confirmForm.confirmInfo"
-            placeholder="请输入"
-            type="textarea"
-            maxlength="255"
-            :rows="3"
-          ></hite-input>
-        </hite-form-item>
-      </hite-form>
-      <div slot="footer" class="dialog-footer">
-        <hite-button type="default" @click="dialogConfirmVisible = false"
-          >取消</hite-button
-        >
-        <hite-button @click="confirmAlarm">确定</hite-button>
-      </div>
-    </hite-dialog>
+        </div>
+        <div class="leave-message-entry-wrapper">
+          <div class="leave-message-entry" @click="openLeaveMessageTooltip">
+            <i class="iconfont">&#xe6a4;</i>
+          </div>
+        </div>
+      </hite-tooltip>
+    </div>
     <hite-dialog
       title="历史数据"
       :visible.sync="showRecoverChartVisible"
@@ -1538,6 +1556,39 @@
       }
     }
   }
+
+  .leave-message-entry-container {
+    position: fixed;
+    right: 21px;
+    bottom: 21px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    box-shadow: 0px 0px 16px 0px rgba(0,0,0,0.16);
+    margin-top: 8px;
+    background: #39ADFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    cursor: pointer;
+    .leave-message-entry-wrapper {
+      .leave-message-entry {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        .iconfont {
+          color: #ffffff;
+          font-size: 23px;
+        }
+      }
+    }
+  }
 }
 </style>
 <style lang="scss">
@@ -1567,6 +1618,54 @@
   .w95.el-input-number {
     width: 94%;
     float: right;
+  }
+}
+.leave-message-tooltip {
+  border: none !important;
+  padding: 0;
+  background: transparent !important;
+  .leave-message-content {
+    padding: 4px 8px;
+    background: var(--alarm-detail-message-tooltip-bg) !important;
+    color: var(--basic-font-color) !important;
+    width: 584px;
+    position: relative;
+    box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.16);
+    border-radius: 8px;
+    left: -10px;
+    top: -20px;
+
+    .leave-message-container {
+      .leave-message-title-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        .leave-message-title {
+          font-size: 14px;
+          font-weight: 600;
+        }
+        .leave-message-close-btn {
+          cursor: pointer;
+          .iconfont {
+            font-size: 13px;
+            color: var(--el-dialog__headerbtn-el-icon-color);
+          }
+        }
+      }
+      .leave-message-entry-form {
+        background: var(--basic-bg-color);
+        padding: 16px 8px 3px;
+        border-radius: 4px;
+      }
+      .leave-message-footer {
+        margin-top: 4px;
+        display: flex;
+        justify-content: flex-end;
+        .el-button {
+          min-width: 56px !important;
+        }
+      }
+    }
   }
 }
 </style>

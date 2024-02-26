@@ -1,0 +1,124 @@
+import metaService from "@/api/cmdb/metaService";
+import resourceHealthSettingService from "@/api/monitor/resourceHealthSettingService";
+import './mock.js';
+import HiteRadioGroup from "@/components/hite/radio-group/main.vue";
+import HiteFormItem from "@/components/hite/form-item/main.vue";
+
+export default {
+  name: 'resourceHealthSettings',
+  components: {HiteFormItem, HiteRadioGroup},
+  data() {
+    return {
+      filterText: '',
+      treeData: [],
+      settings: {
+        config:{
+          normal:[],
+          warning:[],
+          critical:[],
+          unknown:[],
+          offline:[]
+        }
+      },
+      currentTypeName:null,
+      // categoryList:[{label:"正常",value:"normal"},{label:"警告",value:"warning"},{label:"严重",value:"critical"},{label:"未知",value:"unknown"},{label:"离线",value:"offline"}]
+      categoryList:this.$store.getters.dictionaryInfo['resource_fitness_status'].options
+    }
+  },
+  mounted() {
+
+  },
+  computed: {
+    isTopType(){
+      return this.currentTypeName === "network" || this.currentTypeName === "host";
+    }
+  },
+  watch: {
+    filterText(val) {
+      this.$refs.tree.filter(val);
+    },
+  },
+  created() {
+    metaService.getResourceTree().then(res => {
+      if (res.status === 200) {
+        this.treeData = res.data.children.filter(node => node.name === "network" || node.name === "host");
+        this.loadSettings(this.treeData[0].name).then(()=>{
+          this.$nextTick(() => {
+            this.$watchPropsChange(['settings'] )
+          })
+        });
+      } else {
+        this.$errorTip(res.message)
+      }
+    })
+  },
+  methods: {
+    typeChange(data) {
+      if (this.unsave) {
+        this.$confirm('有数据未保存，要继续吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.loadSettings(data.name)
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+          this.$nextTick(() => {
+            this.$refs.tree.setCurrentKey(this.currentTypeName);
+          })
+        })
+      } else if (data.name !== this.currentTypeName) {
+        this.loadSettings(data.name)
+      }
+    },
+    loadSettings(name) {
+      this.currentTypeName = name;
+      this.$nextTick(() => {
+        this.$refs.tree.setCurrentKey(name);
+      });
+      return resourceHealthSettingService.getSettings(name).then(settingsRes => {
+        if (settingsRes.status === 200) {
+          this.settings = settingsRes.data;
+          if(!this.settings.customEffect){
+            this.settings.config = JSON.parse(JSON.stringify(this.settings.extendConfig));
+          }
+          this.$nextTick(() => {
+            this.unsave = false;
+          });
+        } else {
+          this.$errorTip(settingsRes.message);
+        }
+      });
+    },
+    saveSettings(){
+      resourceHealthSettingService.saveSettings(this.currentTypeName,this.settings).then(res => {
+        if (res.status === 200) {
+          this.$message({
+            message: '保存成功',
+            type: 'success'
+          });
+          this.$nextTick(() => {
+            this.unsave = false
+          })
+        } else {
+          this.$errorTip(res.message)
+        }
+      });
+    },
+    comparisonOptions(row){
+      if(row.type==="ENUM" && row.columnDesc!=='协议状态' && row.columnDesc!=='离线状态'){
+        return [{label:"包含",value:"EQ"},{label:"不包含",value:"NE"}];
+      }else{
+        return this.$store.getters.dictionaryInfo['system_comparison'].options.filter(op=>row.comparisons.includes(op.value));
+      }
+    },
+    customEffectChange(){
+      if(!this.settings.customEffect){
+        this.settings.config = JSON.parse(JSON.stringify(this.settings.extendConfig));
+      }
+    }
+  }
+};

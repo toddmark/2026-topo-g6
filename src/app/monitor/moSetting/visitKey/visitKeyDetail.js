@@ -29,7 +29,7 @@ export default {
         resourceClass: "",
       },
       act: getDefaultConfig(),
-        showResource: false,
+        // showResource: false,
     }
   },
   computed: {

@@ -224,7 +224,8 @@ export default {
                   res.data.forEach(item => {
                     this.allTopoPermissions[item.name] = item
                   })
-                  this.getTopoCategoryTree(res.data).then(resolve3, reject3)
+                  this.getTopoCategoryTree(res.data);
+                  resolve3();
                 } else {
                   reject3()
                   // this.$message.error(res.message);
