@@ -29,7 +29,7 @@ export default {
         operation: {
           actions: [
             {
-            name: "setThis", label: "设为当前", icon: "&#xe68c;", validate: (row, index) => {
+            name: "setThis", label: "设为当前", icon: "&#xe68c;", hidden: true, validate: (row, index) => {
               let cre = this.map[row.id];
               if (cre == null) {
                 return true;
@@ -44,7 +44,7 @@ export default {
             }
           },
           {
-            name: "reconnect", label: "重连", icon: "el-icon-link", validate: (row, index) => {
+            name: "reconnect", label: "重连", icon: "el-icon-link", hidden: true, validate: (row, index) => {
               let cre = this.map[row.id];
               if (cre == null) {
                 return false;
@@ -65,7 +65,24 @@ export default {
         { name: "metaClass", label: "资源类型", width: 100, type: "meta" },
         { name: "ip", label: "IP地址", width: 100, type: "IP" },
         { name: "crdt", label: "访问凭据", type: "template", width: 280, widthFixed: false }],
-        sort: { column: 'updatedTime', order: 'desc' }
+        sort: { column: 'updatedTime', order: 'desc' },
+        operation: {
+          actions: [
+          {
+            name: "reconnect", label: "重连", icon: "el-icon-link", hidden: true, validate: (row, index) => {
+              let cre = this.map[row.id];
+              if (cre == null) {
+                return false;
+              } else if(cre.credentialId !== this.credential.id || cre.status == 1 ) {
+                return false;
+              }else{
+                return true;
+              }
+            }, act: (row, index) => {
+              this.openReconnect(row);
+            }
+          }]
+        },
       },
       map: {},
       test: {
@@ -191,6 +208,7 @@ export default {
       credentialService.setCredential(this.credential.id, this.credential.protocol, this.test.resourceId).then( res => {
         if(res.status == 200){
           this.closeReconnect();
+          this.refresh();
         }else{
           this.$errorTip("设置失败:" + res.message);
         }
