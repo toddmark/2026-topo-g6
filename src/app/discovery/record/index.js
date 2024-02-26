@@ -21,7 +21,7 @@ export default {
         selectMode: "multi",
         columns: [
           { name: "name", label: "结果名称", width: 200, type: "router", router: { name: "discoveryRecordDetail", params: "id" } },
-          { name: "planName", label: "发现规则", width: 100, type:"template" },
+          { name: "planName", label: "发现规则", width: 100, type: "template" },
           { name: "status", label: "执行状态", width: 120, type: "template", enum: "discovery_status", widthFixed: true },
           { name: "startTime", label: "开始时间", type: Date, width: 180, widthFixed: true },
           { name: "endTime", label: "结束时间", type: Date, width: 180, widthFixed: true },
@@ -59,15 +59,15 @@ export default {
         }
       })
     },
-    showPlan(row){
+    showPlan(row) {
       // if(row.planId != null){
       //   this.$toPage({name: "discoveryPlanView", params:{id:row.planId}});
       // }else{
-        this.plan.visible = true;
-        this.plan.data = row.param;
+      this.plan.visible = true;
+      this.plan.data = row.param;
       // }
     },
-    closePlan(){
+    closePlan() {
       this.plan.visible = false;
       this.plan.data = null;
     },
@@ -84,31 +84,50 @@ export default {
       });
     },
     deleteRow(row, index) {
-      recordService.deletes(row.id).then(res => {
-        if (res.status == 200) {
-          this.$success("删除成功");
-        } else {
-          this.$error("删除失败", res);
-        }
-      })
-    },
-    deletes() {
-      let selection = this.$refs.table.getSelection();
-      if (selection != null && selection.length > 0) {
-        let ids = [];
-        for(let row of selection){
-          ids.push(row.id);
-        }
-        recordService.deletes(ids).then(res => {
+      this.$confirm('确认删除吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        recordService.deletes(row.id).then(res => {
           if (res.status == 200) {
-            this.$deleteInfo(res.data);
+            this.$success("删除成功");
           } else {
             this.$error("删除失败", res);
           }
         })
-      }else{
-        this.$warn("请选择需要删除的数据");
-      }
+      })
+    },
+    deletes() {
+      this.$confirm('确认删除吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        recordService.deletes(row.id).then(res => {
+          if (res.status == 200) {
+            this.$success("删除成功");
+          } else {
+            this.$error("删除失败", res);
+          }
+        })
+        let selection = this.$refs.table.getSelection();
+        if (selection != null && selection.length > 0) {
+          let ids = [];
+          for (let row of selection) {
+            ids.push(row.id);
+          }
+          recordService.deletes(ids).then(res => {
+            if (res.status == 200) {
+              this.$deleteInfo(res.data);
+            } else {
+              this.$error("删除失败", res);
+            }
+          })
+        } else {
+          this.$warn("请选择需要删除的数据");
+        }
+      })
     },
   },
 };
