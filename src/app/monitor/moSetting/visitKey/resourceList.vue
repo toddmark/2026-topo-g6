@@ -6,10 +6,10 @@
         <template v-slot:row="scope">
           <template v-if="scope.column.name === 'crdt'">
             <template v-if="map[scope.row.id]">
-              <el-tag effect="dark" :type="map[scope.row.id].status === 0 ? 'danger' : ''">
+              <el-tag effect="dark" :type="map[scope.row.id].status === 0 ? 'info' : ''">
                 <div :style="map[scope.row.id].status === -1 ? { 'text-decoration': 'line-through' } : { 'text-decoration': 'none' }">
                   <span v-if="map[scope.row.id].credentialId === credential.id">{{ credential.name }}</span>
-                  <span v-else>其他</span>
+                  <span v-else>{{map[scope.row.id].name}}</span>
                 </div>
               </el-tag>
             </template>
@@ -23,16 +23,16 @@
         <template v-slot:row="scope">
           <template v-if="scope.column.name === 'crdt'">
             <el-tag effect="dark" type="danger" v-if="map[scope.row.id].status === -1">{{ credential.name }}</el-tag>
-            <el-tag effect="dark" type="warning" v-else-if="map[scope.row.id].status === 0">{{ credential.name
+            <el-tag effect="info" type="warning" v-else-if="map[scope.row.id].status === 0">{{ credential.name
             }}</el-tag>
             <el-tag effect="dark" v-else>{{ credential.name }}</el-tag>
           </template>
         </template>
       </hite-static-table>
     </el-tab-pane>
-    <hite-dialog title="重新连接" :visible.sync="test.visible" width="300px" height="40%" @close="closeReconnect">
+    <hite-dialog title="测试连接" :visible.sync="test.visible" width="300px" height="40%" @close="closeReconnect">
       <div class="dialog-content">
-        <el-alert type="info" v-if="test.result === 0" :closable="false">重试中 {{ test.me }}</el-alert>
+        <el-alert type="info" v-if="test.result === 0" :closable="false">重试中</el-alert>
         <el-alert type="danger" v-if="test.result === -1" :closable="false">失败 {{ test.message }}</el-alert>
         <el-alert  type="success" v-if="test.result === 1" :closable="false">成功</el-alert>
       </div>
