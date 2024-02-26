@@ -10,6 +10,7 @@ export default {
       filterText: '',
       treeData: [],
       settings: {
+        customEffect: false,
         config:{
           normal:[],
           warning:[],
