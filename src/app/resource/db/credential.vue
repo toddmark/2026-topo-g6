@@ -11,8 +11,8 @@
             </el-col>
             <el-col :span="4" v-if="set[item.value]">
                 <span>
-                    <el-alert type="danger" v-if="data[item.value].status === -1" :closable="false">失败</el-alert>
-                    <el-alert type="success" v-if="data[item.value].status === 1" :closable="false">成功</el-alert>
+                    <el-alert type="danger" v-if="data[item.value].status === -1" :closable="false">断开</el-alert>
+                    <el-alert type="success" v-if="data[item.value].status === 1" :closable="false">连接</el-alert>
                     <el-alert type="info" v-if="data[item.value].status === 0" :closable="false">未知</el-alert>
                 </span>
             </el-col>
