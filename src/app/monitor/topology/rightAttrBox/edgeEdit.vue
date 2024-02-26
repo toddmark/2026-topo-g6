@@ -12,7 +12,7 @@
           <hite-input
             :maxlength="50"
             @blur="updateNodeInfo"
-            v-model="form.config.resourceInfo.labelName"
+            v-model="form.config.labelName"
             :class="form.resourceId && 'short-width-for-reset'"
           ></hite-input>
           <!-- <span v-if="form.resourceId" class="label-reset" @click="labelReset">
@@ -232,6 +232,7 @@ export default {
         showHalo: false,
         resourceId: null,
         resourceClass: "topology.default",
+        labelName: "",
       },
       origin: {
         label: "",

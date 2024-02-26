@@ -143,7 +143,7 @@ const TopoEdge = (options) => {
       if (showBlock) {
         group.addShape('image', {
           attrs: {
-            x: blockPoint.x - 20,
+            x: blockPoint.x - 10,
             y: blockPoint.y - 10,
             width: 20,
             height: 20,
@@ -152,10 +152,11 @@ const TopoEdge = (options) => {
           name: "block-port-shape"
         })
 
-        const middlePoint = shape.getPoint(0.5);
+        const middlePoint = shape.getPoint(0.55);
+
         group.addShape('image', {
           attrs: {
-            x: middlePoint.x + 20,
+            x: middlePoint.x - 10,
             y: middlePoint.y - 10,
             width: 20,
             height: 20,

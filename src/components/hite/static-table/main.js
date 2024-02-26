@@ -1,6 +1,7 @@
 
 import Vue from "vue";
 import Sortable from "sortablejs";
+import { debounce } from "lodash";
 
 export default {
   name: "HiteStaticTable",
@@ -68,6 +69,8 @@ export default {
       showNoColumnEmpty: false,
       // 全选是否可用
       allSelectable: false,
+      firstInitValue: true,
+      heightWatched: false
     };
   },
   created() {
@@ -381,6 +384,20 @@ export default {
           this.value.splice(newIndex, 0, currRow)
         }
       })
+    },
+    resetHeight: debounce(function (val) {
+      this.$set(this.config, 'height', val.contentRect.height + 1)
+    }, 200),
+    watchHeight() {
+      const resizeObserver = new ResizeObserver(items=> {
+        items.forEach((item) => {
+          this.resetHeight(item)
+        })
+      });
+      this.$nextTick(() => {
+        if (!this.$refs.table) return;
+        resizeObserver.observe(this.$refs.tableWrapper);
+      })
     }
   },
   computed: {
@@ -449,7 +466,6 @@ export default {
   watch: {
     value: {
       handler(v) {
-        // reset allSelectable to default on value prop change
         this.allSelectable = false;
 
         if (this.config.selectMode == "multi") {
@@ -468,6 +484,14 @@ export default {
           if (this.config.selection != null) {
             this.$refs.table.setCurrentRow(this.config.selection);
           }
+        }
+        if(this.firstInitValue) {
+          this.firstInitValue = false
+        } else if(!this.heightWatched) {
+          this.heightWatched = true
+          this.$nextTick(() => {
+            this.watchHeight()
+          })
         }
       },
       immediate: true,

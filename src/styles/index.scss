@@ -285,6 +285,7 @@ aside {
 
 .static-table-container {
   .static-table-wrapper {
+    height: 100%;
     background: transparent;
     &::before,
     &::after {

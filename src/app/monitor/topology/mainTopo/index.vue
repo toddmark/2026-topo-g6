@@ -401,11 +401,13 @@ export default {
           let allowDrop = true;
           const dragModel = this.nowDrag?.getModel();
 
-          const combo = this.graph.findById(dragModel.parentId);
-          if (combo) {
-            const comboModel = combo.getModel();
-            if (comboModel.config.isLock) {
-              return false;
+          if (dragModel) {
+            const combo = this.graph.findById(dragModel.parentId);
+            if (combo) {
+              const comboModel = combo.getModel();
+              if (comboModel.config.isLock) {
+                return false;
+              }
             }
           }
 
@@ -416,7 +418,7 @@ export default {
               allowDrop = false;
             }
 
-            if (targetItem.getModel().config?.isLock) {
+            if (targetItem && targetItem.getModel().config?.isLock) {
               allowDrop = false;
             }
           }
@@ -567,6 +569,7 @@ export default {
         },
         defaultEdge: {
           type: "topo-line",
+          labelCfg: { refY: -35 },
           style: {
             lineAppendWidth: 16,
             stroke: "#66bc57",
@@ -705,13 +708,7 @@ export default {
       });
 
       readyToSort.sort((a, b) => {
-        if (a.layer < b.layer) {
-          return 1;
-        }
-        if (a.layer > b.layer) {
-          return -1;
-        }
-        return 0;
+        return b.layer - a.layer;
       });
 
       //! this is a stupid code, but can't find a better solution.

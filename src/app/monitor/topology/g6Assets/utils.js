@@ -497,7 +497,8 @@ const formatEdgeLabel = (edgeModel) => {
   if (!config) {
     return;
   }
-  const { label, metaClass, ip, fromPortName, toPortName, labelName } = config.resourceInfo;
+  const {labelName} = config;
+  const { label, metaClass, ip, fromPortName, toPortName,  } = config.resourceInfo;
   const switchLabel = config.linkLabelType || [];
 
   if (switchLabel.length === 0) {
