@@ -1,4 +1,4 @@
-import visitKeyService from '@/api/monitor/visitKeyService'
+import credentialService from '@/api/monitor/credentialService'
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
 import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
@@ -29,7 +29,7 @@ export default {
         resourceClass: "",
       },
       act: getDefaultConfig(),
-        // showResource: false,
+        showResource: false,
     }
   },
   computed: {
@@ -69,7 +69,7 @@ export default {
   },
   methods: {
     getData() {
-      visitKeyService.getVisitKeyInfo(this.name).then(res => {
+      credentialService.get(this.name).then(res => {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
           let sto = this.__getMetaClass(this.form.resourceClass)

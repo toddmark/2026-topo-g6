@@ -1,4 +1,4 @@
-import visitKeyService from "@/api/monitor/visitKeyService";
+import credentialService from "@/api/monitor/credentialService";
 import MibTree from '@/app/monitor/mib/components/mibTree.vue'
 import SamplingSelect from "@/app/components/sampling-select/index.vue";
 import mibService from "@/api/monitor/mibService.js";
@@ -624,7 +624,7 @@ export default {
           config = {filters: []}
         }
         config.filters.push({ column: 'protocol', comparison: "IN", params: ["snmp", "snmpv3"], condition: "AND" })
-        visitKeyService.queryVisitKey(config).then(res => {
+        credentialService.page(config).then(res => {
           if (res.status == 200) {
             this.visitKeyPage = res.data.rows;
             this.visitKeyTableConfig.total = res.data.total;
