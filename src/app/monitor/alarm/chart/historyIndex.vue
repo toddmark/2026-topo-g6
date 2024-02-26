@@ -81,7 +81,7 @@
             itemName: this.data.itemName,
             alias: this.data.alias,
             unit: this.data.unit,
-            key: this.data.key
+            key: this.data.keyValue
           }]
         }).then(res => {
           if(res.status == 200) {
@@ -440,7 +440,7 @@
             itemName: this.data.itemName,
             alias: this.data.alias,
             unit: this.data.unit,
-            key: this.data.key
+            key: this.data.keyValue
           }]
         }).then(res => {
           if(res.status == 200) {
