@@ -339,9 +339,9 @@ export default {
         data.disabled = true
         if(type === 'resource') {
           data.actions = [
-            {label: '新增', permission: 'cmdb:resource:'+data.name+':create'},
-            {label: '编辑', permission: 'cmdb:resource:'+data.name+':update'},
-            {label: '删除', permission: 'cmdb:resource:'+data.name+':delete'}
+            {label: '新增', permission: 'cmdb:resource:'+data.name+':add'},
+            {label: '编辑', permission: 'cmdb:resource:'+data.name+':edit'},
+            {label: '删除', permission: 'cmdb:resource:'+data.name+':del'}
           ]
           if(this.allResourcePermissions['cmdb:resource:'+data.name+':view']) {
             data.viewId = this.allResourcePermissions['cmdb:resource:'+data.name+':view'].id
