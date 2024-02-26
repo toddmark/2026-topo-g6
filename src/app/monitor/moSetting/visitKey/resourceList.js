@@ -1,6 +1,6 @@
 import resourceService from '@/api/cmdb/resourceService.js';
 import credentialService from '@/api/monitor/credentialService.js';
-import { protocol2Name } from './utils/config';
+import toolService from '@/api/operation/toolService.js';
 
 export default {
   components: {
@@ -27,18 +27,33 @@ export default {
         { name: "crdt", label: "访问凭据", type: "template", width: 280, widthFixed: false }],
         sort: { column: 'updatedTime', order: 'desc' },
         operation: {
-          actions: [{
-            name: "setThis", label: "设为当前", icon: "&#xe68c;", validate: (row, index) => {
-              if (this.map[row.id] == null) {
-                return true;
-              } else {
+          actions: [
+          //   {
+          //   name: "setThis", label: "设为当前", icon: "&#xe68c;", validate: (row, index) => {
+          //     if (this.map[row.id] == null) {
+          //       return true;
+          //     } else {
+          //       return false;
+          //     }
+          //   }, act: (row, index) => {
+          //     this.setCredential(row.id);
+          //   }
+          // },
+          {
+            name: "reconnect", label: "重连", icon: "el-icon-link", validate: (row, index) => {
+              let cre = this.map[row.id];
+              if (cre == null) {
                 return false;
+              } else if(cre.credentialId !== this.credential.id || cre.status == 1 ) {
+                return false;
+              }else{
+                return true;
               }
             }, act: (row, index) => {
-              this.setCredential(row.id);
+              this.openReconnect(row);
             }
           }]
-        }
+        },
       },
       used: [],
       usedConfig: {
@@ -48,7 +63,12 @@ export default {
         { name: "crdt", label: "访问凭据", type: "template", width: 280, widthFixed: false }],
         sort: { column: 'updatedTime', order: 'desc' }
       },
-      map: {}
+      map: {},
+      test: {
+        visible: false,
+        result: 0,
+        resourceId: null
+      }
     }
   },
   created() {
@@ -84,9 +104,10 @@ export default {
     refreshStatus(ids) {
       credentialService.listResources(ids).then(res => {
         if (res.status == 200) {
+          let key = this.credential.protocol;
           for (let one of res.data) {
             if (one != null) {
-              let item = item[credential.protocol];
+              let item = one[key];
               if (item != null) {
                 this.$set(this.map, item.resourceId, item);
               }
@@ -135,8 +156,36 @@ export default {
       }).catch(err => {
       })
     },
-    test() {
-
+    openReconnect(row){
+      this.test.resourceId = row.id;
+      this.test.visible = true;
+      this.reconnect(row.id)
+    },
+    reconnect(id) {
+      toolService.testConnection(id, this.credential.id).then( res => {
+        if(res.status == 200){
+          if(res.data === true){
+            this.test.result = 1;
+          }else{
+            this.test.result = -1;
+          }
+        }else{
+          this.$errorTip("测试失败:" + res.message);
+          this.test.result = -1;
+        }
+      }).catch(err => {
+        this.$errorTip("测试失败");
+        this.test.result = -1;
+      })
+    },
+    confirmReconnect(){      
+      this.setCredential(this.test.resourceId);
+      this.closeReconnect();
+    },
+    closeReconnect(){
+      this.test.visible = false;
+      this.test.result = 0;
+      this.test.resourceId = null;
     },
     refresh() {
       this.$refs.table.reloadData();
