@@ -42,7 +42,7 @@ export default {
         children: "childModels",
         label: "label",
         isLeaf: (data) => {
-          return data.iconType === 2;
+          return data.iconType === 2 || data.isLeaf;
         },
         disabled: (data, node) => {
           return data.iconType === 'manufacturer'
@@ -116,12 +116,14 @@ export default {
                   iconType: "manufacturer",
                   id: entry[0],
                   label: this.manufacturerOptions[entry[0]] != null? this.manufacturerOptions[entry[0]]: entry[0],
+                  isLeaf: entry[1] && entry[1].length > 0? false: true,
                   childModels: entry[1] && entry[1].length > 0? entry[1].map(e => ({
                     manufacturerId: entry[0],
                     nodeId: e.id,
                     id: e.id,
                     label: e.mibName,
-                    iconType: 'document'
+                    iconType: 'document',
+                    isLeaf: e.containsChild? false: true
                   })): []
                 })
               } else {
@@ -134,19 +136,21 @@ export default {
                 iconType: "manufacturer",
                 id: commonManufacturer[0],
                 label: this.manufacturerOptions[commonManufacturer[0]] != null? this.manufacturerOptions[commonManufacturer[0]]: commonManufacturer[0],
+                isLeaf: commonManufacturer[1] && commonManufacturer[1].length > 0? false: true,
                 childModels: commonManufacturer[1] && commonManufacturer[1].length > 0? commonManufacturer[1].map(e => ({
                   manufacturerId: commonManufacturer[0],
                   nodeId: e.id,
                   id: e.id,
                   label: e.mibName,
-                  iconType: 'document'
+                  iconType: 'document',
+                  isLeaf: e.containsChild? false: true
                 })): []
               })
             }
           }
           resolve(this.treeData)
         })
-      } else  if (node.level === 1 || node.level > 2) {
+      } else if (node.level === 1 || node.level > 2) {
         if(node.data && node.data.childModels && node.data.childModels.length > 0) {
           resolve(node.data.childModels)
         } else {
@@ -178,6 +182,7 @@ export default {
         } else {
           item.iconType = 2
         }
+        item.isLeaf = item.childModels && item.childModels.length > 0? false: true,
         item.childModels && item.childModels.length > 0 && this.recursionNodes(item.childModels, baseId, manufacturerId)
       })
     },

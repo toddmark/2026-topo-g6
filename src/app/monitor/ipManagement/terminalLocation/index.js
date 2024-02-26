@@ -75,12 +75,14 @@ export default {
             name: "whitelisted",
             label: "准入",
             type: "template",
+            isBoolean: true,
             width: 70,
           },
           {
             name: "ipStatus",
             label: "在线状态",
             type: "template",
+            enum: "ip_monitor_status",
             width: 95,
           },
           {

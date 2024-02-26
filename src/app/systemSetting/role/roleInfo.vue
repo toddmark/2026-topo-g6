@@ -101,7 +101,7 @@
                 </hite-form-item>
               </main>
             </hite-collapse-item>
-            <hite-collapse-item title="权限信息" name="3">
+            <hite-collapse-item  v-show="form.flag === '1'" title="权限信息" name="3">
               <main class="content">
                 <hite-form-item label="权限" prop="account">
                   <div class="tree-wrapper">

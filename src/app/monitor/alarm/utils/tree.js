@@ -1,9 +1,8 @@
 import alarmService from "@/api/monitor/alarmService";
 
-export const getAllCount = async () => {
+export const getAllCount = async (resourceId, detectorId, alarmType) => {
   try {
-    const res = await alarmService.getAlarmCount();
-
+    const res = await alarmService.getAlarmCount({resourceId, detectorId, alarmType});
     if (res.status == 200) {
       const data = res.data;
       let perfSum = 0;
@@ -224,8 +223,8 @@ export const getTreeData = ({
   return { treeData };
 };
 
-export const getTreeDataWithCount = async ({ targetTypes = [] } = {}) => {
-  const counts = await getAllCount();
+export const getTreeDataWithCount = async ({ targetTypes = [], resourceId, detectorId, alarmType } = {}) => {
+  const counts = await getAllCount(resourceId, detectorId, alarmType);
   const { treeData } = getTreeData({ ...counts, targetTypes });
 
   return { treeData, counts };

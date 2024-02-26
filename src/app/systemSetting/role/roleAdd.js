@@ -429,7 +429,8 @@ export default {
       this.rowPermissionType = 'resource'
       this.rowPermission = {
         name: data.name,
-        label: data.label
+        label: data.label,
+        id: data.id,
       }
       this.columns = []
       for (var key in data.properties){
@@ -467,12 +468,14 @@ export default {
           dataExpression: JSON.parse(JSON.stringify(this.vmodel)),
           label: this.rowPermission.label,
           name: code,
+          resourceId: this.rowPermission.id,
         }
         this.dataPermissionObj[code] = dataObj
         if(!findPermisson) { // 新增的
           this.tableDataBackToRole.dataPermissionList.push(dataObj)
         } else { // 编辑的
           findPermisson.dataExpression = JSON.parse(JSON.stringify(this.vmodel))
+          findPermisson.resourceId = this.rowPermission.id;
         }
       }
       this.vmodel = null
