@@ -529,7 +529,7 @@ const formatEdgeColor = (edgeModel) => {
     stroke: "#5dbc50",
     lineDash: 1,
   }
-  const { workingState, stpStatus } = edgeModel;
+  const { workingState, stpStatus, maxLevel } = edgeModel;
 
   if (workingState === "offline") {
     result.stroke = "#f00";
@@ -540,6 +540,12 @@ const formatEdgeColor = (edgeModel) => {
     result.lineDash = 1;
   } else {
     result.stroke = "#5dbc50";
+  }
+
+  if (
+    AlarmLevel[maxLevel]?.color
+  ) {
+    result.stroke = AlarmLevel[maxLevel]?.color;
   }
 
   return result;

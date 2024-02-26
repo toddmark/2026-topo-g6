@@ -365,6 +365,7 @@ export default {
       });
       registryTopoEdge({
         labelColor: this.config.labelColor,
+        alarmLevel: this.config.alarmLevel,
         ref: this,
       });
 
@@ -382,24 +383,58 @@ export default {
         this.graph.destroy();
       }
 
+      const dragNodeUpdate = (e, targetItem, self) => {
+        const nodeModel = e.item.getModel();
+        const combo = this.graph.findById(nodeModel.parentId);
+        if (combo) {
+          const comboModel = combo.getModel();
+          if (comboModel.config.isLock) {
+            return false;
+          }
+        }
+
+        return true;
+      };
+
       const dragNodeShouldEnd = (e, targetItem, self) => {
         try {
           let allowDrop = true;
           const dragModel = this.nowDrag?.getModel();
+
+          const combo = this.graph.findById(dragModel.parentId);
+          if (combo) {
+            const comboModel = combo.getModel();
+            if (comboModel.config.isLock) {
+              return false;
+            }
+          }
+
           if (e.item && dragModel) {
             // 悬浮背景不能拖入分组
             if (isFloatImgById(dragModel.id) && e.item.getType() === "combo") {
               this.$message.error("悬浮背景不能拖入分组!");
               allowDrop = false;
             }
+
+            if (targetItem.getModel().config?.isLock) {
+              allowDrop = false;
+            }
           }
+
           return allowDrop;
         } catch (error) {
           console.error("what happened", error);
         }
       };
 
-      const dragComboShouldUpdate = () => {
+      const dragComboShouldUpdate = (e, targetItem, self) => {
+        const model = e.item.getModel();
+        const { config } = model;
+        if (config.isLock) {
+          return false;
+        } else {
+          return true;
+        }
         return true;
       };
 
@@ -436,6 +471,7 @@ export default {
             "brush-select",
             {
               type: "drag-node",
+              shouldUpdate: dragNodeUpdate,
               shouldEnd: dragNodeShouldEnd,
             },
             {
@@ -457,6 +493,7 @@ export default {
             "brush-select",
             {
               type: "drag-node",
+              shouldUpdate: dragNodeUpdate,
               shouldEnd: dragNodeShouldEnd,
             },
             {
@@ -851,9 +888,13 @@ export default {
       });
 
       combos.forEach((item) => {
+        const model = item.getModel();
         isDelete = true;
         this.graph.expandCombo(item);
         this.graph.uncombo(item);
+        if (!model.id.includes("temp")) {
+          this.deleteElementIds.push(model.id);
+        }
       });
 
       if (isDelete) {

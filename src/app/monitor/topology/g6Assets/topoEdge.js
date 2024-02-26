@@ -1,15 +1,121 @@
 import G6 from "@antv/g6";
 import { formatEdgeColor } from "./utils";
+import { AlarmLevel } from "./utils";
 
 
 const TopoEdge = (options) => {
-  const { labelColor, ref } = options;
+  const { labelColor, alarmLevel, ref } = options;
   // 公共方法
+
+  function renderBreathShape(cfg, group) {
+    let { id, width, height, img, label,
+      showLabel, showHalo, style, resourceId, x, y,
+      alarmCount, performanceValue, config, maxLevel } = cfg;
+    const shape = group.get('children')[0];
+    const alarmCircle = shape.getPoint(0.5);
+    width = 20;
+    height = 20;
+    x = alarmCircle.x;
+    y = alarmCircle.y;
+
+    const circleBg = ['', '#44b2ff', '#f2eb40', '#f88240', '#ac2de9', '#f84040',];
+
+    const back1 = group.addShape('circle', {
+      zIndex: -3,
+      attrs: {
+        x,
+        y,
+        r: 20 * width / 50,
+        fill: circleBg[maxLevel || 1],
+        opacity: 0.5,
+      },
+      // must be assigned in G6 3.3 and later versions. it can be any string you want
+      // but should be unique in a custom item type
+      name: 'back1-shape',
+    });
+
+    group.sort(); // 排序，根据zIndex 排序
+    const delayBase = Math.random() * 2000;
+    let zoom = ref?.graph.getZoom();
+
+    if (zoom < 0.5) {
+      zoom = 1 / zoom / 4;
+    } else {
+      zoom = 1;
+    }
+
+    back1.animate(
+      (ratio) => {
+        // 每一帧的操作，入参 ratio：这一帧的比例值（Number）。返回值：这一帧需要变化的参数集（Object）。
+        // 先变大、再变小
+
+        const diff = ratio <= 0.5 ? ratio : (1 - ratio);
+        let radius = width;
+        // 返回这一帧需要变化的参数集，这里只包含了半径
+
+        let finalR = Math.round(radius * diff * 2 * zoom);
+        if (finalR < 20 * width / 50) {
+          finalR = 20 * width / 50;
+        }
+        return {
+          r: finalR > 50 * width / 50 ? 50 * width / 50 : finalR,
+          opacity: 0.5,
+        };
+      },
+      {
+        repeat: true, // 循环
+        duration: 4000,
+        easing: 'easeCubic',
+        delay: delayBase, // 无延迟
+      },
+    );
+
+  }
+
   function afterDraw(cfg, group) {
     const path = group.getChildren()[0];
     const text = group.getChildren()[1];
+    const shape = group.get('children')[0];
+    const mode = ref.graph.getCurrentMode();
 
-    const { config, labelCfg, showLabel, stpStatus, workingState } = cfg;
+    const { config, labelCfg, showLabel, stpStatus, workingState,
+      alarmCount, maxLevel } = cfg;
+
+    // 告警动画处理
+    const alarmCircle = shape.getPoint(0.5);
+
+    if (alarmCount > 0 && mode === 'default') {
+
+      if (alarmLevel) {
+        if (maxLevel && maxLevel >= alarmLevel) {
+          renderBreathShape(cfg, group);
+        }
+      }
+      group.addShape('marker', {
+        attrs: {
+          x: alarmCircle.x,
+          y: alarmCircle.y,
+          r: 10,
+          fill: AlarmLevel[maxLevel]?.color || "#f00",
+          symbol: 'circle',
+        },
+        // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+        name: 'edge-alarm-marker-shape',
+      });
+      group.addShape('text', {
+        attrs: {
+          x: alarmCircle.x,
+          y: alarmCircle.y + 2,
+          textAlign: 'center',
+          textBaseline: 'middle',
+          text: Number(alarmCount) > 99 ? 99 : alarmCount,
+          fill: 'white',
+          fontSize: 12,
+        },
+        // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+        name: 'edge-alarm-text-shape',
+      });
+    }
 
     /* 链路颜色逻辑处理
       1 workingState 链路通断
@@ -21,45 +127,44 @@ const TopoEdge = (options) => {
     path.attrs.stroke = result.stroke;
     path.attrs.lineDash = result.lineDash;
 
-    const shape = group.get('children')[0];
     let blockPoint = shape.getPoint(0.2);
     let showBlock = false;
 
-    if(stpStatus ==="T") {
-      blockPoint = shape.getPoint(0.4);
-      showBlock = true;
-    } else if(stpStatus === "F") {
-      blockPoint = shape.getPoint(0.6);
-      showBlock = true;
-    }
+    if (mode === 'default') {
 
-    if(showBlock) {
-      group.addShape('circle', {
-        attrs: {
-          x: blockPoint.x - 5,
-          y: blockPoint.y,
-          r: 10,
-          fill: '#a8a8a8',
-        },
-        name: "block-circle-shape"
-      })
-    }
+      if (stpStatus === "T") {
+        blockPoint = shape.getPoint(0.4);
+        showBlock = true;
+      } else if (stpStatus === "F") {
+        blockPoint = shape.getPoint(0.6);
+        showBlock = true;
+      }
 
-    if (cfg.fromResourceId === 1567000000) {
-      group.addShape('text', {
-        attrs: {
-          x: blockPoint.x - 5,
-          y: blockPoint.y,
-          textAlign: 'center',
-          textBaseline: 'middle',
-          text: 'B',
-          fill: 'white',
-          fontSize: 12,
-        },
-        name: "rm-text-shape"
-      })
-    }
+      if (showBlock) {
+        group.addShape('image', {
+          attrs: {
+            x: blockPoint.x - 20,
+            y: blockPoint.y - 10,
+            width: 20,
+            height: 20,
+            img: '/static/images/topo/blockPort.svg',
+          },
+          name: "block-port-shape"
+        })
 
+        const middlePoint = shape.getPoint(0.5);
+        group.addShape('image', {
+          attrs: {
+            x: middlePoint.x + 20,
+            y: middlePoint.y - 10,
+            width: 20,
+            height: 20,
+            img: '/static/images/topo/blockLine.svg',
+          },
+          name: "block-line-shape"
+        })
+      }
+    }
 
     // toBack 非常重要 @antv/g6-pc/es/behavior/create-edge.js 130 行，因为groupByTypes = false,创建边的时候，需要将边放在最底部
     group.toBack();
