@@ -20,8 +20,8 @@
                         <hite-row class="special-cell">
                           <hite-col :span="6" style="margin: 5px">
                             <hite-form-item label="权重(%)" prop="weight" label-width="70px">
-                              <el-input-number :precision="0" :min="0" :max="100" v-model="category.weight"
-                                               controls-position="right" :disabled="!category.enable"></el-input-number>
+                              <hite-input-number :precision="0" :min="0" :max="100" v-model="category.weight"
+                                               controls-position="right" :disabled="!category.enable"></hite-input-number>
                             </hite-form-item>
                           </hite-col>
                         </hite-row>
@@ -61,8 +61,8 @@
                                            class="content-form">
                                 <hite-form-item prop="value">
                                 <hite-col :span="19">
-                                  <el-input-number :precision="0" :min="0" v-model="scope.row.value"
-                                                   controls-position="right"></el-input-number>
+                                  <hite-input-number :precision="0" :min="0" v-model="scope.row.value"
+                                                   controls-position="right"></hite-input-number>
                                 </hite-col>
                                 <hite-col :span="5" v-if="scope.row.unit" style="padding: 5px 0 0 5px">
                                   <span>
@@ -87,8 +87,8 @@
                                          label-position="right" :ref="category.name+'_'+scope.row.id+'_weight'"
                                          class="content-form" v-if="scope.row.enable">
                                 <hite-form-item prop="weight">
-                                  <el-input-number :precision="0" :min="0" :max="100" v-model="scope.row.weight"
-                                                    controls-position="right"></el-input-number>
+                                  <hite-input-number :precision="0" :min="0" :max="100" v-model="scope.row.weight"
+                                                    controls-position="right"></hite-input-number>
                                 </hite-form-item>
                               </hite-form>
                               <span v-if="!scope.row.enable">&nbsp; -</span>
@@ -115,8 +115,8 @@
 .health-dev-settings-container {
 
   .content{
-    margin-left: 5%;
-    margin-right: 5%;
+    margin-left: 0;
+    margin-right: 0;
   }
 
   .static-table-container {

@@ -345,7 +345,7 @@ export default {
       });
     },
     initAlarmCount() {
-      return getTreeDataWithCount({ targetTypes: this.targetTypes }).then(
+      return getTreeDataWithCount({ targetTypes: this.targetTypes, resourceId: this.config.resourceId, detectorId: this.config.detectorId, alarmType: this.config.alarmType }).then(
         ({ treeData }) => {
           this.treeData = treeData;
           this.$nextTick(() => {

@@ -362,7 +362,7 @@ export default {
         if (val) {
           // 如果没有强退按钮，那么添加强退按钮
           if (!hasDeleteBtn) {
-            this.config.operation.actions.push({ name: "delete", label: "强退", permission: "sso:session:del", icon: "session-exit", act: this.sessionExit });
+            this.config.operation.actions.push({ name: "delete", label: "强制退出", permission: "sso:session:del", icon: "session-exit", act: this.sessionExit });
           }
         } else {
           // 如果不是系统管理员，且存在强退按钮，那么删除强退按钮

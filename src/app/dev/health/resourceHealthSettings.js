@@ -1,12 +1,10 @@
 import metaService from "@/api/cmdb/metaService";
 import resourceHealthSettingService from "@/api/monitor/resourceHealthSettingService";
 // import './mock.js';
-import HiteRadioGroup from "@/components/hite/radio-group/main.vue";
-import HiteFormItem from "@/components/hite/form-item/main.vue";
 
 export default {
   name: 'resourceHealthSettings',
-  components: {HiteFormItem, HiteRadioGroup},
+  components: {},
   data() {
     return {
       filterText: '',
