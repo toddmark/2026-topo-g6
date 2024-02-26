@@ -381,36 +381,37 @@
       </el-tooltip>
 
       <!-- 同步设置 -->
-      <el-tooltip
-        v-if="!isEdit && toolConfig.name !== 'whole_network_topology' && currentTopoId != null"
-        v-permission="[`topology:id:${currentTopoId}:edit`]"
-        key="syncSet"
-        content="同步设置"
-        placement="bottom"
-      >
-        <span @click="clickToolItem('syncSet')" class="tools-item">
-          <el-popover
-            placement="bottom-start"
-            trigger="click"
-            :visible-arrow="false"
-          >
-            <div class="topo-tools-align-type-style">
-              <meta-resource
-                :panelMode="true"
-                v-model="toolConfig.syncResourceClass"
-                :multiple="true"
-              ></meta-resource>
-            </div>
-            <hite-svg-theme
-              slot="reference"
-              :icon="{
-                dark: '#icon-tongbushezhi',
-                light: '#icon-tongbushezhi',
-              }"
-            />
-          </el-popover>
-        </span>
-      </el-tooltip>
+      <div v-if="!isEdit && toolConfig.name !== 'whole_network_topology' && currentTopoId != null">
+        <el-tooltip
+          v-permission="[`topology:id:${currentTopoId}:edit`]"
+          key="syncSet"
+          content="同步设置"
+          placement="bottom"
+        >
+          <span @click="clickToolItem('syncSet')" class="tools-item">
+            <el-popover
+              placement="bottom-start"
+              trigger="click"
+              :visible-arrow="false"
+            >
+              <div class="topo-tools-align-type-style">
+                <meta-resource
+                  :panelMode="true"
+                  v-model="toolConfig.syncResourceClass"
+                  :multiple="true"
+                ></meta-resource>
+              </div>
+              <hite-svg-theme
+                slot="reference"
+                :icon="{
+                  dark: '#icon-tongbushezhi',
+                  light: '#icon-tongbushezhi',
+                }"
+              />
+            </el-popover>
+          </span>
+        </el-tooltip>
+      </div>
 
       <!-- 下标（文字）颜色 -->
       <el-tooltip key="label-color" content="下标颜色" placement="bottom">
