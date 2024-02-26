@@ -111,6 +111,7 @@ export default {
             name: "ipStatus",
             label: "Ping状态",
             type: "template",
+            enum: "ip_monitor_status",
             width: 120,
             widthFixed: true,
           },
