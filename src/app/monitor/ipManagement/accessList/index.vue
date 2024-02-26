@@ -92,6 +92,26 @@
 
     .alert-display-word {
       font-size: 14px;
+
+      .urgency {
+        color: #f84040;
+      }
+
+      .senior {
+        color: #ac2de9;
+      }
+
+      .lurgency {
+        color: #f88240;
+      }
+
+      .general {
+        color: #90793d;
+      }
+
+      .hint {
+        color: #44b2ff;
+      }
     }
   }
 }
