@@ -137,7 +137,7 @@
               <template v-for="nestColumn in column.nestColumns">
                 <el-table-column :show-overflow-tooltip="nestColumn.type != 'input' && nestColumn.type != 'template'" :key="nestColumn.name"
                   v-if="!nestColumn.hidden || (nestColumn.hidden && typeof nestColumn.hidden == 'function' && !nestColumn.hidden())"
-                  :sortable="nestColumn.sortable == 'auto' ? true : (nestColumn.sortable == false ? false : 'custom')" 
+                  :sortable="nestColumn.sortable == 'auto' ? true : (nestColumn.sortable == false ? false : 'custom')"
                   :prop="nestColumn.name" :fixed="nestColumn.fixed" :width="nestColumn.widthFixed ? nestColumn.width : null"
                   :min-width="(nestColumn.widthFixed ? 100 : nestColumn.width)" :type="nestColumn.type == 'expand' ? 'expand' : null"
                   :class-name="(nestColumn.type === 'router' && !$$dialogOpen) ? 'router-tool-tip-color' : ''"

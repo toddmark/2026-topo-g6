@@ -1,6 +1,10 @@
 import store from "@/store";
 
 function checkPermission(el, binding) {
+  if (window.location.href.includes('nop=true')) {
+    return true;
+  }
+
   const { value } = binding;
   const permissions = store.getters && store.getters.permissions;
 

@@ -1,10 +1,15 @@
 import resourceService from '@/api/cmdb/resourceService.js';
+import credentialService from '@/api/monitor/credentialService.js';
+import toolService from '@/api/operation/toolService.js';
 
 export default {
   components: {
   },
   props: {
-    meta:{
+    credential: {
+      require: true
+    },
+    meta: {
       type: String,
       require: true
     },
@@ -13,14 +18,78 @@ export default {
   },
   data() {
     return {
-      page:[],
-      tableConfig: {
-        columns: [{ name: "label", label: "资源名称", width: 200},
-        { name: "metaClass", label: "资源类型", width: 100, type:"meta"},
-        { name: "ip", label: "IP地址", width: 100, type: "IP"},
-        { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
+      current: "hit",
+      page: [],
+      hitConfig: {
+        columns: [{ name: "label", label: "资源名称", width: 200 },
+        { name: "metaClass", label: "资源类型", width: 100, type: "meta" },
+        { name: "ip", label: "IP地址", width: 100, type: "IP" },
+        { name: "crdt", label: "访问凭据", type: "template", width: 280, widthFixed: false }],
         sort: { column: 'updatedTime', order: 'desc' },
-        operation: {}
+        operation: {
+          actions: [
+            {
+            name: "setThis", label: "设为当前", icon: "&#xe68c;", hidden: true, validate: (row, index) => {
+              let cre = this.map[row.id];
+              if (cre == null) {
+                return true;
+              }else if(cre.credentialId !== this.credential.id) {
+                return true;
+              } else {
+                return false;
+              }
+            }, act: (row, index) => {
+              // this.setCredential(row.id);
+              this.openReconnect(row);
+            }
+          },
+          {
+            name: "reconnect", label: "重连", icon: "el-icon-link", hidden: true, validate: (row, index) => {
+              let cre = this.map[row.id];
+              if (cre == null) {
+                return false;
+              } else if(cre.credentialId !== this.credential.id || cre.status == 1 ) {
+                return false;
+              }else{
+                return true;
+              }
+            }, act: (row, index) => {
+              this.openReconnect(row);
+            }
+          }]
+        },
+      },
+      used: [],
+      usedConfig: {
+        columns: [{ name: "label", label: "资源名称", width: 200 },
+        { name: "metaClass", label: "资源类型", width: 100, type: "meta" },
+        { name: "ip", label: "IP地址", width: 100, type: "IP" },
+        { name: "crdt", label: "访问凭据", type: "template", width: 280, widthFixed: false }],
+        sort: { column: 'updatedTime', order: 'desc' },
+        operation: {
+          actions: [
+          {
+            name: "reconnect", label: "重连", icon: "el-icon-link", hidden: true, validate: (row, index) => {
+              let cre = this.map[row.id];
+              if (cre == null) {
+                return false;
+              } else if(cre.credentialId !== this.credential.id || cre.status == 1 ) {
+                return false;
+              }else{
+                return true;
+              }
+            }, act: (row, index) => {
+              this.openReconnect(row);
+            }
+          }]
+        },
+      },
+      map: {},
+      test: {
+        visible: false,
+        result: 0,
+        resourceId: null,
+        message: ""
       }
     }
   },
@@ -29,28 +98,135 @@ export default {
   watch: {
   },
   methods: {
-    loadPage(config){
+    loadPage(config) {
       let params = JSON.parse(JSON.stringify(config));
       params.metaClass = this.meta;
       let filters = [];
-      if(this.conditions != null){
+      if (this.conditions != null) {
         filters = this.conditions.filters;
       }
       params.filters = this.__andFilters(config.filters, filters);
       resourceService.page(params).then(res => {
         if (res.status == 200) {
+          let ids = [];
+          for (let row of res.data.rows) {
+            ids.push(row.id);
+          }
+          this.refreshStatus(ids);
           this.page = res.data.rows;
-          this.tableConfig.total = res.data.total
+          this.hitConfig.total = res.data.total
         } else {
-          // this.$message.error("读取资源失败：" + res.message);
+          this.$errorTip("读取资源失败：" + res.message);
+        }
+      }).catch(err => {
+        console.log(err);
+      });
+      this.loadUsed();
+    },
+    refreshStatus(ids) {
+      credentialService.listResources(ids).then(res => {
+        if (res.status == 200) {
+          let key = this.credential.protocol;
+          for (let one of res.data) {
+            if (one != null) {
+              let item = one[key];
+              if (item != null) {
+                this.$set(this.map, item.resourceId, item);
+              }
+            }
+            this.$set(this.map, item.resourceId, item);
+          }
+        } else {
           this.$errorTip("读取资源失败：" + res.message);
         }
       }).catch(err => {
         console.log(err);
       })
     },
+    loadUsed() {
+      credentialService.listResourcesById(this.credential.id).then(res => {
+        if (res.status == 200) {
+          if (res.data != null && res.data.length > 0) {
+            let ids = [];
+            for (let item of res.data) {
+              ids.push(item.resourceId);
+              this.$set(this.map, item.resourceId, item);
+            }
+            let model = { metaClass: this.meta, pageNum: 1, pageSize: ids.length, filters: [this.__newFilter("id", "IN", ids)] };
+            resourceService.page(model).then(re => {
+              if (re.status == 200) {
+                this.used = re.data.rows;
+              } else {
+                this.$errorTip("读取资源失败：" + res.message);
+              }
+            }).catch(err => {
+              console.log(err);
+            })
+          }
+        } else {
+          this.$errorTip("读取资源失败：" + res.message);
+        }
+      }).catch(err => {
+        console.log(err);
+      })
+    },
+    setCredential(id) {
+      credentialService.setCredential(this.credential.id, this.credential.protocol, id).then(res => {
+        if (res.status == 200) {
+          this.$refs.table.reloadData();
+        }
+      }).catch(err => {
+      })
+    },
+    openReconnect(row){
+      this.test.result = 0;
+      this.test.resourceId = row.id;
+      this.test.visible = true;
+      this.reconnect(row.id)
+    },
+    reconnect(id) {
+      toolService.testConnection(id, this.credential.id).then( res => {
+        if(res.status == 200){
+          if(res.data === true){
+            this.test.result = 1;
+            this.test.message = "";
+          }else{
+            this.test.result = -1;
+            this.test.message = "测试失败";
+          }
+        }else{
+          this.test.message = "测试失败:" + res.message;
+          this.test.result = -1;
+        }
+      }).catch(err => {
+        // this.$errorTip("测试失败");
+        this.test.result = -1;
+        this.test.message = "测试失败";
+      })
+    },
+    confirmReconnect(){      
+      credentialService.setCredential(this.credential.id, this.credential.protocol, this.test.resourceId).then( res => {
+        if(res.status == 200){
+          this.closeReconnect();
+          this.refresh();
+        }else{
+          this.$errorTip("设置失败:" + res.message);
+        }
+      }).catch(err => {
+        this.$errorTip("设置失败");
+      });
+    },
+    closeReconnect(){
+      this.test.visible = false;
+      this.test.resourceId = null;
+    },
     refresh() {
       this.$refs.table.reloadData();
     },
   },
+  computed: {
+    usedTitle() {
+      return "已关联 (" + this.used.length + ")";
+    }
+  }
 };
