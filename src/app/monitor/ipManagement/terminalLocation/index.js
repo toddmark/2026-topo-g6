@@ -102,7 +102,7 @@ export default {
             },
             {
               name: "moveOut",
-              label: "加入白名单",
+              label: "准入授权",
               icon: "&#xe6a1",
               act: this.handleMoveInClick,
               validate: (row, index) => {
