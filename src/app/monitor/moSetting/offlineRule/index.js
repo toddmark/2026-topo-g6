@@ -18,7 +18,7 @@ export default {
         for(let filter of this.form.expressions.filters) {
           if(filter.column == null || filter.column == '') {
             callback(new Error('有指标项漏选'));
-          } else if(filter.params == null || filter.params == '') {
+          } else if(filter.params == null || filter.params === '') {
             callback(new Error('有阈值漏填'));
           }
         }

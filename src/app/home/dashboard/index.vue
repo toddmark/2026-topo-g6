@@ -439,6 +439,25 @@
     .main-collapse-wrapper {
       .main-content {
         overflow: visible;
+        .hite-form {
+          .el-form-item {
+            .el-form-item__content {
+              line-height: 32px;
+              .el-checkbox {
+                height: 32px;
+                line-height: 32px;
+              }
+              .el-checkbox-group {
+                line-height: 32px;
+                .el-checkbox {
+                  .el-checkbox__input {
+                    line-height: 32px;
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     }
   }
