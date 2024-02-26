@@ -94,6 +94,7 @@
                         <a v-if="scope.column.name == 'label'"
                           @click="$router.push({ name: 'metricsDetail', params: { selectClass: form.resourceClass, id: scope.row.indicatorId } })"
                           style="color:#18AFFF">{{ scope.row.label }}</a>
+                        <hite-checkbox v-model="scope.row.persistence" disabled v-if="scope.column.name == 'persistence'"></hite-checkbox>
                       </template>
                       <template v-slot:expand="expand">
                         <div>
