@@ -284,6 +284,10 @@ export default {
     this.form.id = this.$route.params.id
     this.getAlarm()
   },
+  deactivated() {
+    // 页面失活，隐藏message弹窗
+    this.closeLeaveMessageTooltip();
+  },
   methods: {
     ...mapActions({
       openHelpCenterDialog: 'app/openHelpCenterDialog',
