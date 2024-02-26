@@ -91,6 +91,15 @@
             ></el-input-number>
           </div>
         </hite-form-item>
+        <hite-form-item label="锁定位置">
+          <hite-switch
+            v-model="form.config.isLock"
+            :active-value="true"
+            :inactive-value="false"
+            @change="updateNodeInfo"
+          >
+          </hite-switch>
+        </hite-form-item>
       </el-collapse-item>
       <!-- <el-collapse-item title="资源信息" name="2">
         <hite-form-item label="关联资源" iStyle=".">
