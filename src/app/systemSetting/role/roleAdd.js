@@ -106,6 +106,11 @@ export default {
           update: false,
           delete: false,
         },
+        disableAll: {
+          view: false,
+          update: true,
+          delete: true,
+        },
         indeterminate: {
           view: false,
           update: false,
@@ -214,6 +219,7 @@ export default {
               });
 
               node._check = { view: false, update: false, delete: false };
+              node._disabled = { view: false, update: true, delete: true };
 
               tableData.push(node);
             }
@@ -641,30 +647,9 @@ export default {
       this.totalCountSelected = this.tableAccountSelected.length;
       this.dialogTableVisible = false
     },
-    handleTopoCheckAllChange(data) {
-      const { scope, value } = data;
-      const { column: { property } } = scope;
-      
-      this.topoPermission.tableData.forEach((row) => {
-        const key = type2Key[property];
-        const permissionId = row[key];
-        if (permissionId != null) {
-          const index = this.tableDataBackToRole.permissionIdList.indexOf(permissionId);
-          
-          if (!value && index > -1) {
-            this.tableDataBackToRole.permissionIdList.splice(index, 1);
-          } else if (value && index === -1) {
-            this.tableDataBackToRole.permissionIdList.push(permissionId);
-          }
-        }
-      });
-    },
-    handleTopoCheckChange(data) {
-      const { scope, value } = data;
-      const { column: { property } } = scope;
-
+    handleTopoCheckChange({ row, property, value }) {
       const key = type2Key[property];
-      const permissionId = scope.row[key];
+      const permissionId = row[key];
 
       if (permissionId != null) {
         const index = this.tableDataBackToRole.permissionIdList.indexOf(permissionId);

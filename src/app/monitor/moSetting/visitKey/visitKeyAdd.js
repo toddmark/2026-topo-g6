@@ -1,4 +1,4 @@
-import visitKeyService from '@/api/monitor/visitKeyService';
+import credentialService from '@/api/monitor/credentialService';
 import resourceMeta from '@/app/components/meta/resource/index.vue';
 import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
 import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
@@ -139,7 +139,7 @@ export default {
       this.$refs.form.validate((valid) => {
         if (valid) {
           this.back = this.form
-          visitKeyService.addVisitKey(this.back).then(res => {
+          credentialService.create(this.back).then(res => {
             if (res.status === 200) {
               this.$message({
                 message: "保存成功",

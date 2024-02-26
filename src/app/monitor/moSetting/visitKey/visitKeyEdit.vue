@@ -4,9 +4,8 @@
       <div class="btns-wrapper">
         <hite-button key="back" @click="goback">返回</hite-button>
         <hite-button key="save" :disabled="!unsave" @click="save">保存</hite-button>
-        <hite-button key="add" permission="monitor:credential:add"
-          @click="goAdd">新增</hite-button>
-        <!-- <hite-button @click="showResource = true">命中清单</hite-button> -->
+        <hite-button key="add" permission="monitor:credential:add" @click="goAdd">新增</hite-button>
+        <hite-button @click="showResource = true">命中清单</hite-button>
         <hite-button v-if="ifShowTestBtn" key="test" @click="openTest">测试</hite-button>
       </div>
       <section class="main-content">
@@ -29,21 +28,25 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="资源类型" prop="resourceClass" key="resourceClass">
-                      <resource-meta v-model="form.resourceClass" :root="form.protocol == 'jdbc'?'database':'Resource'" placeholder="请选择" :disabled="form.protocol == 'wmi'"></resource-meta>
+                      <resource-meta v-model="form.resourceClass" :root="form.protocol == 'jdbc' ? 'database' : 'Resource'"
+                        placeholder="请选择" :disabled="form.protocol == 'wmi'"></resource-meta>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="协议类型" prop="protocol" key="protocol">
-                      <hite-select v-model="form.protocol" enum="monitor_credential_protocol" disabled placeholder="请选择"></hite-select>
+                      <hite-select v-model="form.protocol" enum="monitor_credential_protocol" disabled
+                        placeholder="请选择"></hite-select>
                     </hite-form-item>
                   </hite-col>
-                  <template v-if="form.protocol == 'ssh' || form.protocol == 'jdbc' || form.protocol == 'snmpv3' || form.protocol == 'wmi'">
+                  <template
+                    v-if="form.protocol == 'ssh' || form.protocol == 'jdbc' || form.protocol == 'snmpv3' || form.protocol == 'wmi'">
                     <hite-col :span="12">
                       <hite-form-item label="用户名" prop="parameters.username" key="parameters.username">
                         <hite-input v-model="form.parameters.username" placeholder="请输入" maxlength="50"></hite-input>
                       </hite-form-item>
                     </hite-col>
-                    <hite-col :span="12" v-if="form.protocol == 'ssh' || form.protocol == 'jdbc' || form.protocol == 'wmi'">
+                    <hite-col :span="12"
+                      v-if="form.protocol == 'ssh' || form.protocol == 'jdbc' || form.protocol == 'wmi'">
                       <hite-form-item label="密码" prop="parameters.password" key="parameters.password">
                         <hite-input v-model="form.parameters.password" placeholder="请输入" maxlength="255"></hite-input>
                       </hite-form-item>
@@ -108,16 +111,8 @@
                       </hite-form-item>
                     </hite-col>
                   </template>
-                  <template v-if="form.protocol === 'ssh' || form.protocol === 'snmp' || form.protocol === 'snmpv3' || form.protocol === 'jdbc'">
-                    <!-- <hite-col :span="12" v-if="form.protocol === 'snmp'">
-                    <hite-form-item label="共同体名" prop="parameters.community" key="parameters.community">
-                      <hite-input
-                        v-model="form.parameters.community"
-                        placeholder="请输入"
-                        maxlength="50"
-                      ></hite-input>
-                    </hite-form-item>
-                  </hite-col> -->
+                  <template
+                    v-if="form.protocol === 'ssh' || form.protocol === 'snmp' || form.protocol === 'snmpv3' || form.protocol === 'jdbc'">
                     <hite-col :span="12" v-if="form.protocol === 'snmp'">
                       <hite-form-item label="读共同体名" prop="parameters.communityRead" key="parameters.communityRead">
                         <hite-input v-model="form.parameters.communityRead" placeholder="请输入" maxlength="50"></hite-input>
@@ -157,9 +152,6 @@
                   <hite-filter-panel v-model="form.conditions" :level-limit="3" :columns="properties"
                     :headerTitles="['参数', '属性名称', '比较符', '阈值', '关联条件']"></hite-filter-panel>
                 </hite-form-item>
-                <hite-form-item label="命中清单" v-if="form != null && form.resourceClass && form.conditions != null">
-                  <resource-list :meta="form.resourceClass" :conditions="form.conditions"></resource-list>
-                </hite-form-item>
               </main>
             </hite-collapse-item>
           </hite-collapse>
@@ -170,7 +162,7 @@
     <hite-dialog title="命中清单" :visible.sync="showResource" width="75%" height="80%" @close="showResource = false">
       <div class="dialog-wrapper">
         <div class="dialog-table">
-          <resource-list v-if="showResource" :meta="form.resourceClass" :conditions="form.conditions"></resource-list>
+          <resource-list v-if="showResource" :credential="form" :meta="form.resourceClass" :conditions="form.conditions"></resource-list>
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
@@ -188,5 +180,4 @@
   .el-input-number .el-input__inner {
     text-align: left;
   }
-}
-</style>
+}</style>

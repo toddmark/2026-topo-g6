@@ -154,7 +154,7 @@
 
 <script>
 import programService from "@/api/monitor/programService";
-import visitKeyService from "@/api/monitor/visitKeyService";
+import credentialService from "@/api/monitor/credentialService";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import oidSelect from '@/app/components/oid/select/index.vue';
 import ipPicker from "@/app/components/ip-picker/index.vue";
@@ -288,7 +288,7 @@ export default {
         config = { filters: [] }
       }
       config.filters.push({ column: 'protocol', comparison: "IN", params: ["snmp", "snmpv3"], condition: "AND" })
-      visitKeyService.queryVisitKey(config).then(res => {
+      credentialService.page(config).then(res => {
         if (res.status == 200) {
           this.visitKeyPage = res.data.rows;
           this.visitKeyTableConfig.total = res.data.total;

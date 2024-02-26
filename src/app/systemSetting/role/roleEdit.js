@@ -107,6 +107,11 @@ export default {
           update: true,
           delete: true,
         },
+        disableAll: {
+          view: false,
+          update: true,
+          delete: true,
+        },
         indeterminate: {
           view: false,
           update: false,
@@ -355,6 +360,13 @@ export default {
             delete: this.tableDataBackToRole.permissionIdList.includes(node[_deleteId])
           };
 
+          node._disabled = { view: false, update: true, delete: true };
+
+          // 若check查看，则编辑和删除取消禁用；
+          // 若取消check查看则编辑和删除禁用；
+          node._disabled.update = !node._check.view;
+          node._disabled.delete = !node._check.view;
+
           tableData.push(node);
         }
       });
@@ -376,6 +388,11 @@ export default {
           this.topoPermission.indeterminate[key] = false;
         }
       });
+
+      // 若check查看，则编辑和删除取消禁用；
+      // 若取消check查看则编辑和删除取消选中且禁用；
+      this.topoPermission.disableAll.update = !this.topoPermission.checkAll.view;
+      this.topoPermission.disableAll.delete = !this.topoPermission.checkAll.view;
 
       this.topoPermission.tableData = tableData;
     },
@@ -754,30 +771,11 @@ export default {
     },
     handleTopoCheckAllChange(data) {
       this.unsave = true;
-      const { scope, value } = data;
-      const { column: { property } } = scope;
-      
-      this.topoPermission.tableData.forEach((row) => {
-        const key = type2Key[property];
-        const permissionId = row[key];
-        if (permissionId != null) {
-          const index = this.tableDataBackToRole.permissionIdList.indexOf(permissionId);
-          
-          if (!value && index > -1) {
-            this.tableDataBackToRole.permissionIdList.splice(index, 1);
-          } else if (value && index === -1) {
-            this.tableDataBackToRole.permissionIdList.push(permissionId);
-          }
-        }
-      });
     },
-    handleTopoCheckChange(data) {
+    handleTopoCheckChange({ row, property, value }) {
       this.unsave = true;
-      const { scope, value } = data;
-      const { column: { property } } = scope;
-
       const key = type2Key[property];
-      const permissionId = scope.row[key];
+      const permissionId = row[key];
 
       if (permissionId != null) {
         const index = this.tableDataBackToRole.permissionIdList.indexOf(permissionId);

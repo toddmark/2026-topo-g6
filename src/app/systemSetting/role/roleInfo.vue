@@ -152,6 +152,7 @@
                       <topo-table
                         :data="topoPermission.tableData"
                         :checkAll="topoPermission.checkAll"
+                        :disableAll="topoPermission.disableAll"
                         :indeterminate="topoPermission.indeterminate"
                         disabled
                       >
