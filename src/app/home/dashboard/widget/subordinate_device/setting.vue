@@ -44,12 +44,14 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <resource-picker
-                      v-model="form.resourceId"
-                      :meta="'switch'"
-                      :show-para="true"
-                      @change="resourceIdChange"
-                    ></resource-picker>
+                    <hite-form-item label="资源">
+                      <resource-picker
+                        v-model="form.resourceId"
+                        :meta="'switch'"
+                        :show-para="true"
+                        @change="resourceIdChange"
+                      ></resource-picker>
+                    </hite-form-item>
                     <!-- <el-cascader
                       v-model="form.treeCheck"
                       @change="treeCheck"

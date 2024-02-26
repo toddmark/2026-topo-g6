@@ -1,10 +1,12 @@
 import formService from "@/api/form/formService.js";
 import formDataService from "@/api/form/formDataService.js";
 import formBody from "@/app/form/running/body.vue";
+import credential from "./credential.vue";
 
 export default {
   components: {
-    formBody
+    formBody,
+    credential
   },
   props: {
   },
@@ -16,7 +18,10 @@ export default {
       formName: "",
       meta: "",
       form: {},
-      object: null
+      object: null,
+      credentialConfig: {
+        visible: false,
+      }
     };
   },
   computed: {
@@ -62,6 +67,15 @@ export default {
     toEdit(){
       this.$toPage({name: "resourceEdit", params: {meta: this.meta, id: this.id}}, true);
     },
+    openCredential(){
+      this.credentialConfig.visible = true;
+    },
+    confirmCredential(){
+      this.closeCredential();
+    },
+    closeCredential(){
+      this.credentialConfig.visible = false;
+    }
   },
   watch: {
   }

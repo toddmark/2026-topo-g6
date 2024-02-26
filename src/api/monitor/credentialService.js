@@ -70,6 +70,13 @@ const listResources = (resourceIds) => {
   })
 }
 
+const getResourceCredential = (resourceId) => {
+  return monitorRequest({
+    url: 'api/v1/monitor/credential/resource/' + resourceId,
+    method: 'get'
+  })
+}
+
 const setCredential = (id, protocol, resourceIds) => {
   let data = [];
   if(Array.isArray(resourceIds)){
@@ -94,5 +101,6 @@ export default {
   importData,
   listResourcesById,
   listResources,
+  getResourceCredential,
   setCredential,
 }

@@ -29,7 +29,7 @@ export default {
         operation: {
           actions: [
             {
-            name: "setThis", label: "设为当前", icon: "&#xe68c;", hidden: true, validate: (row, index) => {
+            name: "setThis", label: "设为当前", icon: "&#xe68c;", hide: true, validate: (row, index) => {
               let cre = this.map[row.id];
               if (cre == null) {
                 return true;
@@ -39,12 +39,11 @@ export default {
                 return false;
               }
             }, act: (row, index) => {
-              // this.setCredential(row.id);
               this.openReconnect(row);
             }
           },
           {
-            name: "reconnect", label: "重连", icon: "el-icon-link", hidden: true, validate: (row, index) => {
+            name: "reconnect", label: "重连", icon: "el-icon-link", hide: true, validate: (row, index) => {
               let cre = this.map[row.id];
               if (cre == null) {
                 return false;
@@ -69,7 +68,7 @@ export default {
         operation: {
           actions: [
           {
-            name: "reconnect", label: "重连", icon: "el-icon-link", hidden: true, validate: (row, index) => {
+            name: "reconnect", label: "重连", icon: "el-icon-link", hide: true, validate: (row, index) => {
               let cre = this.map[row.id];
               if (cre == null) {
                 return false;

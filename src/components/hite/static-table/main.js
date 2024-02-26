@@ -385,9 +385,13 @@ export default {
         }
       })
     },
-    resetHeight: debounce(function (val) {
+    // resetHeight: debounce(function (val) {
+    //   console.log('val.contentRect.height:', val.contentRect.height);
+    //   this.$set(this.config, 'height', val.contentRect.height + 1)
+    // }, 10),
+    resetHeight(val) {
       this.$set(this.config, 'height', val.contentRect.height + 1)
-    }, 200),
+    },
     watchHeight() {
       const resizeObserver = new ResizeObserver(items=> {
         items.forEach((item) => {

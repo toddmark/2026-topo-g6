@@ -98,9 +98,9 @@
                       <template v-slot:expand="expand">
                         <div>
                           <div class="a-wrapper" v-if="mode !== 'review'">
-                            <a @click="selectRules(expand.row.indicator)" style="margin-left: 12px; color: #39adff">
+                            <a class="a-btn" @click="selectRules(expand.row.indicator)" style="margin-left: 12px; color: #39adff">
                               <span style="margin-left: 4px">选择</span></a>
-                            <a @click="newRules(expand.row.indicatorId, expand.row)"
+                            <a class="a-btn" @click="newRules(expand.row.indicatorId, expand.row)"
                               style="margin-left: 12px; color: #39adff">
                               <span style="margin-left: 4px">新增</span></a>
                           </div>
@@ -421,6 +421,12 @@
 
     .hint {
       color: #44B2FF;
+    }
+
+    .a-wrapper {
+      .a-btn {
+        font-size: 14px;
+      }
     }
   }
 
