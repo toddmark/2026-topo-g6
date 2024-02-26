@@ -12,7 +12,7 @@
           <hite-input
             :maxlength="50"
             @blur="updateNodeInfo"
-            v-model="form.label"
+            v-model="form.config.resourceInfo.labelName"
             :class="form.resourceId && 'short-width-for-reset'"
           ></hite-input>
           <!-- <span v-if="form.resourceId" class="label-reset" @click="labelReset">

@@ -185,6 +185,37 @@ export default {
           { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width: 100, widthFixed: true },
           { name: "alarmTime", label: "告警时间", type: Date, width: 380, widthFixed: true },
           { name: "duration", label: "持续时长", width: 350, widthFixed: true, search: false, sortable: false },
+          {
+            name: "recoverTime", label: "恢复时间", type: Date, width: 180, widthFixed: true, hidden: () => {
+              return this.config.alarmStatus == 'ALARM'
+            }
+          },
+          {
+            name: "recoverReason", label: "恢复原因", type: 'enum', options: [{
+              label: '自动恢复',
+              value: 'AUTO_RECOVER'
+            }, {
+              label: '人工恢复',
+              value: 'ARTIFICIAL_RECOVER'
+            }, {
+              label: '规则更新',
+              value: 'DETECTOR_UPDATE'
+            }, {
+              label: '规则移除',
+              value: 'DETECTOR_REMOVE'
+            }, {
+              label: '规则停用',
+              value: 'DETECTOR_STOP'
+            }, {
+              label: '资源停用',
+              value: 'RESOURCE_STOP'
+            }, {
+              label: '资源删除',
+              value: 'RESOURCE_DELETED'
+            }], width: 100, widthFixed: true, hidden: () => {
+              return this.config.alarmStatus == 'ALARM'
+            }
+          },
         ],
         operation: {
           width: 70,
@@ -500,7 +531,7 @@ export default {
     handleResourceNameClick(data) {
       const meta = "Resource";
       const formName = this.__getMetaForm(meta, "RESOURCE", "config");
-      
+
       formDataService.get(formName, data.row.resourceId).then(res => {
         if (res.status == 200) {
           this.$toPage({name: 'resourceShow', params:{meta: data.row.resourceClass, template: 'resource', id: data.row.resourceId}});

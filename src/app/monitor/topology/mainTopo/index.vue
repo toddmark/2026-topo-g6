@@ -399,6 +399,10 @@ export default {
         }
       };
 
+      const dragComboShouldUpdate = () => {
+        return true;
+      };
+
       const dragComboShouldEnd = (e, targetItem, self) => {
         return false;
       };
@@ -442,6 +446,7 @@ export default {
             // "drag-combo",
             {
               type: "drag-combo",
+              shouldUpdate: dragComboShouldUpdate,
               shouldEnd: dragComboShouldEnd,
             },
             // "collapse-expand-combo",
@@ -462,6 +467,7 @@ export default {
             // "drag-combo",
             {
               type: "drag-combo",
+              shouldUpdate: dragComboShouldUpdate,
               shouldEnd: dragComboShouldEnd,
             },
             // "collapse-expand-combo",
@@ -748,7 +754,9 @@ export default {
 
       // todo deleteElementIds deleteLineIds
       topologySaveData.deleteElementIds = this.deleteElementIds;
-      topologySaveData.deleteLineIds = this.deleteLineIds;
+      topologySaveData.deleteLineIds = this.deleteLineIds.map((item) =>
+        parseInt(item)
+      );
 
       topologySave(topologySaveData).then((res) => {
         if (this.changeLoading) {
@@ -798,14 +806,24 @@ export default {
       }
 
       nodes.forEach((item) => {
-        console.log("🚀 ~ nodes.forEach ~ item:", item);
         const model = item.getModel();
         if (
           !model.config.isVirtualNode &&
           this.config.name === "whole_network_topology"
         ) {
           isValidate = false;
-          validateMsg = "全网拓扑资源不可删除!";
+          validateMsg = "全网拓扑图物理资源不可删除!";
+        }
+      });
+
+      edges.forEach((item) => {
+        const model = item.getModel();
+        if (
+          !model.config.isVirtualEdge &&
+          this.config.name === "whole_network_topology"
+        ) {
+          isValidate = false;
+          validateMsg = "全网拓扑图物理资源不可删除!";
         }
       });
 
@@ -1095,15 +1113,17 @@ export default {
           );
           if (condition) {
             const { performance } = config;
-            const { type, option } = performance;
-            const name = performance.name;
-            const val = allPerformance[resourceId][performance.name];
-            if (performance.name && val) {
-              if (type === "range") {
-                item.update({ performanceValue: val });
-              }
-              if (type === "options" && Number(option.val) === Number(val)) {
-                item.update({ performanceValue: val });
+            if (performance) {
+              const { type, option } = performance;
+              const name = performance.name;
+              const val = allPerformance[resourceId][performance.name];
+              if (performance.name && val) {
+                if (type === "range") {
+                  item.update({ performanceValue: val });
+                }
+                if (type === "options" && Number(option.val) === Number(val)) {
+                  item.update({ performanceValue: val });
+                }
               }
             }
           }
