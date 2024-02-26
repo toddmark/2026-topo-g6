@@ -20,9 +20,10 @@
             <hite-col :span="12">
               <hite-form-item label="操作权限" prop="permissionList" labal-width="120px">
                 <hite-checkbox-group v-model="item.permissionList">
-                  <hite-checkbox class="data-permission-checkbox" v-for="(opt) in permissionOpts" :label="opt.value"
-                    :value="opt.value" :key="opt.value">
-                    {{ opt.label }}
+                  <hite-checkbox class="data-permission-checkbox" v-for="(option) in item.permissionOpts"
+                    :label="option.value" :value="option.value" :key="option.value" :disabled="option.disabled"
+                    @change="(value) => handlePermissionCheck({ item, option, value })">
+                    {{ option.label }}
                   </hite-checkbox>
                 </hite-checkbox-group>
               </hite-form-item>
@@ -111,7 +112,11 @@ export default {
   watch: {
     "meta.name": {
       handler(name) {
-        this.permissionOpts = getPermissionOpts(name);
+        if (this.currentValue) {
+          this.currentValue.forEach((item) => {
+            item.permissionOpts = getPermissionOpts(name);
+          });
+        }
       },
       immediate: true,
       // deep: true,
@@ -129,11 +134,15 @@ export default {
     value: {
       handler(val) {
         if (!val) return;
-        
+
         const currentValue = val;
 
         currentValue.forEach((item) => {
           item._id = "form-" + uuid();
+
+          if (this.meta.name) {
+            item.permissionOpts = getPermissionOpts(this.meta.name);
+          }
         });
 
         this.currentValue = currentValue;
@@ -212,6 +221,28 @@ export default {
 
       return valid;
     },
+    handlePermissionCheck({ item, option, value }) {
+      const { type } = option;
+
+      // 点击查看
+      if (type === "view") {
+        const otherOptionValues = [];
+        // 若check查看，则编辑和删除取消禁用；
+        // 若取消check查看则编辑和删除禁用；且编辑和删除取消选中
+        item.permissionOpts.forEach((opt) => {
+          const { type } = opt;
+
+          if (type !== "view") {
+            opt.disabled = !value;
+            otherOptionValues.push(opt.value);
+          }
+        });
+
+        if (!value) {
+          item.permissionList = [];
+        }
+      }
+    },
   },
 };
 </script>
@@ -250,6 +281,7 @@ export default {
         flex: 1;
         padding-top: 16px;
         padding-bottom: 11px;
+
         .data-permission-checkbox {
           line-height: 32px;
           margin-right: 16px;
