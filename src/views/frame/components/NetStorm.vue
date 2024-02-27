@@ -1,10 +1,13 @@
 <template>
-  <div class="net-storm-global-notify">
+  <div ref="netStormGlobal" class="net-storm-global-notify">
+    <div ref="netStormGlobalModel" class="netStormGlobalModel"></div>
     <div
+      v-el-drag-dialog
       :id="`storm-global-${item.id}-${item.alarmTime}`"
-      v-for="item in alarmInfos"
+      v-for="(item, index) in alarmInfos"
       :class="`container ${AlarmLevel[item.alarmLevel || 5].name}`"
     >
+      <div class="el-dialog__header"></div>
       <div class="header-icon">
         <img src="/static/images/netStorm/icon.svg" alt="" />
       </div>
@@ -18,10 +21,10 @@
           alt=""
         />
       </div>
-      <div class="button" @click="gotoDetail(item)">
+      <div class="button" @click="gotoDetail(item, index)">
         <span class="text">告警详情</span>
       </div>
-      <div class="close" @click="closeNotice(item)">
+      <div class="close" @click="closeNotice(item, index)">
         <i class="el-icon-close"></i>
       </div>
     </div>
@@ -47,6 +50,7 @@ export default {
   watch: {
     alarmInfo(newVal) {
       this.alarmInfos.push(newVal);
+      this.$refs["netStormGlobal"].style.display = "block";
     },
   },
 
@@ -65,13 +69,11 @@ export default {
       this.closeNotice(item);
     },
 
-    closeNotice(item) {
-      const ele = document.getElementById(
-        `storm-global-${item.id}-${item.alarmTime}`
-      );
-      // this.$refs[Number(item.id)][0].remove();
-      if (ele) {
-        ele.remove();
+    closeNotice(item, index) {
+      this.alarmInfos.splice(index, 1);
+      const container = this.$refs["netStormGlobal"];
+      if (this.alarmInfos.length === 0) {
+        container.style.display = "none";
       }
     },
   },
@@ -81,20 +83,42 @@ export default {
 <style lang="scss" scoped>
 .net-storm-global-notify {
   position: fixed;
-  top: 30vh;
-  left: 50%;
-  margin-left: -350px;
+  padding-top: 30vh;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow: auto;
+  margin: 0;
   z-index: 9999;
-  width: 1000px;
+  display: none;
+  .netStormGlobalModel {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #000;
+    opacity: 0.5;
+  }
   .container {
     position: relative;
     padding: 24px 16px;
     padding-left: 70px;
+    margin: 0 auto;
     margin-bottom: 10px;
     width: 700px;
+    height: auto;
     box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.2);
     border-radius: 8px;
     color: #fff;
+    .el-dialog__header {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 20px;
+    }
 
     .header-icon {
       position: absolute;

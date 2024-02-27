@@ -81,7 +81,7 @@ Vue.mixin({
         return [10, 20, 50, 100];
       }
     },
-    $$bigScreen(){
+    $$bigScreen() {
       let height = window.innerHeight;
       return height > 850;
     }
@@ -176,7 +176,7 @@ Vue.mixin({
       let root = this.$root;
       let appMain = this.findAppMain(root.$children);
       const instance = this._findRouterComponentInstance(routeInfo.path, appMain)
-      if(!instance) {
+      if (!instance) {
         return
       }
       if (instance.unsave) {
@@ -201,10 +201,10 @@ Vue.mixin({
       let arr = [];
       for (let routeInfo of this.$store.state.tagsView.visitedViews) {
         if (this.$route.path !== routeInfo.path) {
-          arr.push({name: routeInfo.name, path: routeInfo.path});
+          arr.push({ name: routeInfo.name, path: routeInfo.path });
         }
       }
-      for(let rt of arr){
+      for (let rt of arr) {
         this.__deleteCache(rt);
       }
 
@@ -372,8 +372,8 @@ Vue.mixin({
       const h = this.$createElement;
       this.$msgbox({
         title: '警告',
-        message: h('p', { class: 'message-section'}, [
-          h('i', { class: 'iconfont', style: 'color: #147BF4; font-size: 24px;', domProps: {innerHTML: '&#xe696;'}}),
+        message: h('p', { class: 'message-section' }, [
+          h('i', { class: 'iconfont', style: 'color: #147BF4; font-size: 24px;', domProps: { innerHTML: '&#xe696;' } }),
           h('span', { style: 'color: var(--basic-font-color); font-size: 14px; font-weight: 400; margin-left: 10px;' }, msg)
         ]),
         dangerouslyUseHTMLString: true,
@@ -386,9 +386,9 @@ Vue.mixin({
     $filterNode(value, data, node, labelProp) { // 树组件过滤函数
       if (!value) return true;
       let nodeLabel = ''
-      if(labelProp != null) {
+      if (labelProp != null) {
         let type = typeof labelProp
-        if(type == 'function') {
+        if (type == 'function') {
           nodeLabel = labelProp(data)
         } else {
           labelProp = labelProp || 'label'
@@ -401,8 +401,8 @@ Vue.mixin({
       return nodeLabel != null && nodeLabel != '' && nodeLabel.toUpperCase().trim().indexOf(value.toUpperCase().trim()) !== -1;
     },
     $watchPropsChange(props, callback) {
-      if(Array.isArray(props)) {
-        if(props && props.length > 0) {
+      if (Array.isArray(props)) {
+        if (props && props.length > 0) {
           props.forEach(prop => {
             this.$watch(prop, (newVal, oldVal) => {
               callback && callback(newVal, oldVal)
@@ -413,7 +413,7 @@ Vue.mixin({
           })
         }
       } else {
-        if(props != null && props != '') {
+        if (props != null && props != '') {
           this.$watch([props], (newVal, oldVal) => {
             callback && callback(newVal, oldVal)
             this.unsave = true
@@ -451,9 +451,9 @@ Vue.mixin({
     },
     __getMetaClass(name, template) {
       let metaClass = meta.getMetaClass(name, template);
-      if(metaClass != null){
+      if (metaClass != null) {
         return JSON.parse(JSON.stringify(metaClass));
-      }else{
+      } else {
         return null;
       }
     },
@@ -497,9 +497,9 @@ Vue.mixin({
       }
     },
     __getMetaBloods(name, template) {
-      if(name != null && name != ""){
+      if (name != null && name != "") {
         return meta.getBloods(name, template);
-      }else{
+      } else {
         return [];
       }
     },
@@ -742,6 +742,17 @@ Vue.mixin({
       const dictionaryCache = this.$store.getters.dictionaryInfo;
       return dictionaryCache[name];
     },
+    __translateByEnum(name, value) {
+      let dict = this.__getEnum(name);
+      if (value != null && dict != null && dict.options != null) {
+        for (let op of dict.options) {
+          if ((value + "") === op.value) {
+            return op.label;
+          }
+        }
+      }
+      return value;
+    },
     __getOptions(name) {
       let em = this.__getEnum(name);
       if (em == null) {
@@ -801,7 +812,7 @@ Vue.mixin({
           u = 'K'
         }
         if (u != "") {
-          if(fixed == null) {
+          if (fixed == null) {
             fixed = 2
           }
           u = u + unit.slice(1);

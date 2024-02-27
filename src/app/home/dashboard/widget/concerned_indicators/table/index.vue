@@ -28,37 +28,34 @@
     <main class="content" v-else>
       <table border="0" class="table">
         <tbody class="table-body">
-          <template v-if="tableConfig.columns.length > 0">
-            <tr class="tr" v-for="rowIndex in (settingData.layout == 1? tableConfig.columns.length: (tableConfig.columns.length + 1) / 2)" :key="rowIndex">
+          <template v-if="formData.length > 0">
+            <tr class="tr" v-for="rowIndex in (settingData.layout == 1? formData.length: parseInt((formData.length + 1) / 2))" :key="rowIndex">
               <template v-if="settingData.layout == 1">
-                <hite-tooltip effect="dark" :content="tableConfig.columns[rowIndex - 1].label" :disabled="tableConfig.columns[rowIndex - 1].label == null || tableConfig.columns[rowIndex - 1].label == ''" placement="top-start">
-                  <th>{{ tableConfig.columns[rowIndex - 1].label }}</th>
+                <hite-tooltip effect="dark" :content="formData[rowIndex - 1].label" :disabled="formData[rowIndex - 1].label == null || formData[rowIndex - 1].label == ''" placement="top-start">
+                  <th>{{ formData[rowIndex - 1].label }}</th>
                 </hite-tooltip>
-                <hite-tooltip effect="dark" :content="tableConfig.columns[rowIndex - 1].type == 'enum'? getEnumLabel(pageCopy[0][tableConfig.columns[rowIndex - 1].name], tableConfig.columns[rowIndex - 1].enum): pageCopy[0][tableConfig.columns[rowIndex - 1].name]" :disabled="pageCopy[0][tableConfig.columns[rowIndex - 1].name] == null || pageCopy[0][tableConfig.columns[rowIndex - 1].name] == ''" placement="top-start">
+                <hite-tooltip effect="dark" :content="formData[rowIndex - 1].value" :disabled="formData[rowIndex - 1].value == null || formData[rowIndex - 1].value == ''" placement="top-start">
                   <td :colspan="3">
-                    <hite-enum v-model="pageCopy[0][tableConfig.columns[rowIndex - 1].name]" v-if="tableConfig.columns[rowIndex - 1].type == 'enum'" :enum="tableConfig.columns[rowIndex - 1].enum" style="color: var(--basic-font-color)"></hite-enum>
-                    <span v-else style="color: var(--basic-font-color)">{{ pageCopy[0][tableConfig.columns[rowIndex - 1].name] }}</span>
+                    <span style="color: var(--basic-font-color)">{{ formData[rowIndex - 1].value }}</span>
                   </td>
                 </hite-tooltip>
               </template>
               <template v-else>
-                <hite-tooltip effect="dark" :content="tableConfig.columns[(rowIndex - 1) * 2].label" :disabled="tableConfig.columns[(rowIndex - 1) * 2].label == null || tableConfig.columns[(rowIndex - 1) * 2].label == ''" placement="top-start">
-                  <th>{{ tableConfig.columns[(rowIndex - 1) * 2].label }}</th>
+                <hite-tooltip effect="dark" :content="formData[(rowIndex - 1) * 2].label" :disabled="formData[(rowIndex - 1) * 2].label == null || formData[(rowIndex - 1) * 2].label == ''" placement="top-start">
+                  <th>{{ formData[(rowIndex - 1) * 2].label }}</th>
                 </hite-tooltip>
-                <hite-tooltip effect="dark" :content="tableConfig.columns[(rowIndex - 1) * 2].type == 'enum'? getEnumLabel(pageCopy[0][tableConfig.columns[(rowIndex - 1) * 2].name], tableConfig.columns[(rowIndex - 1) * 2].enum): pageCopy[0][tableConfig.columns[(rowIndex - 1) * 2].name]" :disabled="pageCopy[0][tableConfig.columns[(rowIndex - 1) * 2].name] == null || pageCopy[0][tableConfig.columns[(rowIndex - 1) * 2].name] == ''" placement="top-start">
+                <hite-tooltip effect="dark" :content="formData[(rowIndex - 1) * 2].value" :disabled="formData[(rowIndex - 1) * 2].value == null || formData[(rowIndex - 1) * 2].value == ''" placement="top-start">
                   <td>
-                    <hite-enum v-model="pageCopy[0][tableConfig.columns[(rowIndex - 1) * 2].name]" v-if="tableConfig.columns[(rowIndex - 1) * 2].type == 'enum'" :enum="tableConfig.columns[(rowIndex - 1) * 2].enum" style="color: var(--basic-font-color)"></hite-enum>
-                    <span v-else style="color: var(--basic-font-color)">{{ pageCopy[0][tableConfig.columns[(rowIndex - 1) * 2].name] }}</span>
+                    <span style="color: var(--basic-font-color)">{{ formData[(rowIndex - 1) * 2].value }}</span>
                   </td>
                 </hite-tooltip>
-                <template v-if="(rowIndex - 1) * 2 + 1 < tableConfig.columns.length">
-                  <hite-tooltip effect="dark" :content="tableConfig.columns[(rowIndex - 1) * 2 + 1].label" :disabled="tableConfig.columns[(rowIndex - 1) * 2 + 1].label == null || tableConfig.columns[(rowIndex - 1) * 2 + 1].label == ''" placement="top-start">
-                    <th>{{ tableConfig.columns[(rowIndex - 1) * 2 + 1].label }}</th>
+                <template v-if="(rowIndex - 1) * 2 + 1 < formData.length">
+                  <hite-tooltip effect="dark" :content="formData[(rowIndex - 1) * 2 + 1].label" :disabled="formData[(rowIndex - 1) * 2 + 1].label == null || formData[(rowIndex - 1) * 2 + 1].label == ''" placement="top-start">
+                    <th>{{ formData[(rowIndex - 1) * 2 + 1].label }}</th>
                   </hite-tooltip>
-                  <hite-tooltip effect="dark" :content="tableConfig.columns[(rowIndex - 1) * 2 + 1].type == 'enum'? getEnumLabel(pageCopy[0][tableConfig.columns[(rowIndex - 1) * 2 + 1].name], tableConfig.columns[(rowIndex - 1) * 2 + 1].enum): pageCopy[0][tableConfig.columns[(rowIndex - 1) * 2 + 1].name]" :disabled="pageCopy[0][tableConfig.columns[(rowIndex - 1) * 2 + 1].name] == null || pageCopy[0][tableConfig.columns[(rowIndex - 1) * 2 + 1].name] == ''" placement="top-start">
+                  <hite-tooltip effect="dark" :content="formData[(rowIndex - 1) * 2 + 1].value" :disabled="formData[(rowIndex - 1) * 2 + 1].value == null || formData[(rowIndex - 1) * 2 + 1].value == ''" placement="top-start">
                     <td>
-                      <hite-enum v-model="pageCopy[0][tableConfig.columns[(rowIndex - 1) * 2 + 1].name]" v-if="tableConfig.columns[(rowIndex - 1) * 2 + 1].type == 'enum'" :enum="tableConfig.columns[(rowIndex - 1) * 2 + 1].enum" style="color: var(--basic-font-color)"></hite-enum>
-                      <span v-else style="color: var(--basic-font-color)">{{ pageCopy[0][tableConfig.columns[(rowIndex - 1) * 2 + 1].name] }}</span>
+                      <span style="color: var(--basic-font-color)">{{ formData[(rowIndex - 1) * 2 + 1].value }}</span>
                     </td>
                   </hite-tooltip>
                 </template>
@@ -113,6 +110,7 @@
         orderColName: null,
         orderRank: null,
         showLoading: false,
+        formData: []
       }
     },
     mounted() {
@@ -140,35 +138,70 @@
         }).then(res => {
           if(res.status == 200) {
             const columnInfos = res.data[0].propertyObject
-            this.tableConfig.columns = this.settingData.metricsItemsPage.filter(m => this.settingData.indicatorItem.includes(m.name)).map(metricsItem => {
-              const colInfo = columnInfos.find(ci => ci.name == metricsItem.name)
-              if(colInfo == null) {
-                colInfo = metricsItem
+            if (this.settingData.indicatorType == 'collection') {
+              this.tableConfig.columns = this.settingData.metricsItemsPage.filter(m => this.settingData.indicatorItem.includes(m.name)).map(metricsItem => {
+                let colInfo = columnInfos.find(ci => ci.name == metricsItem.name)
+                if(colInfo == null) {
+                  colInfo = metricsItem
+                }
+                return {
+                  name: metricsItem.name, 
+                  // label: metricsItem && metricsItem.unit? metricsItem.label + '('+ metricsItem.unit +')': metricsItem.label, 
+                  label: metricsItem.alias != null && metricsItem.alias != ''? metricsItem.alias: metricsItem && metricsItem.unit? metricsItem.label + '('+ metricsItem.unit +')': metricsItem.label, 
+                  width: 100,
+                  type: colInfo && colInfo.dataType === 'enum'? 'enum': 'String',
+                  enum: colInfo && colInfo.dict? colInfo.dict: '',
+                  sortable:"auto"
+                }
+  
+              })
+              if(res.data[0].objectList != null && res.data[0].objectList.length > 0) {
+                this.showLoading = false
+                this.page = res.data[0].objectList
+                this.pageCopy = JSON.parse(JSON.stringify(this.page))
+                this.tableConfig.total = this.page.length
+              } else {
+                if(res.data[0].needPrompt) {
+                  this.showLoading = true
+                }
+                this.page = []
+                this.pageCopy = []
+                this.tableConfig.total = 0
+                this.tableConfig.sort = {}
               }
-              return {
-                name: metricsItem.name, 
-                // label: metricsItem && metricsItem.unit? metricsItem.label + '('+ metricsItem.unit +')': metricsItem.label, 
-                label: metricsItem.alias != null && metricsItem.alias != ''? metricsItem.alias: metricsItem && metricsItem.unit? metricsItem.label + '('+ metricsItem.unit +')': metricsItem.label, 
-                width: 100,
-                type: colInfo && colInfo.dataType === 'enum'? 'enum': 'String',
-                enum: colInfo && colInfo.dict? colInfo.dict: '',
-                sortable:"auto"
-              }
-
-            })
-            if(res.data[0].objectList != null && res.data[0].objectList.length > 0) {
-              this.showLoading = false
-              this.page = res.data[0].objectList
-              this.pageCopy = JSON.parse(JSON.stringify(this.page))
-              this.tableConfig.total = this.page.length
             } else {
-              if(res.data[0].needPrompt) {
-                this.showLoading = true
-              }
-              this.page = []
-              this.pageCopy = []
-              this.tableConfig.total = 0
-              this.tableConfig.sort = {}
+              this.formData = this.settingData.metricsItemsPage.filter(m => this.settingData.indicatorItem.includes(m.name)).map(metricsItem => {
+                let colInfo = columnInfos.find(ci => ci.name == metricsItem.name)
+                if(colInfo == null) {
+                  colInfo = metricsItem
+                }
+                let val = ''
+                if(res.data[0].objectList != null && res.data[0].objectList.length > 0) {
+                  this.showLoading = false
+                  const vs = res.data[0].objectList[0]
+                  for(let key in vs) {
+                    if(colInfo && colInfo.name == key) {
+                      if(colInfo.dataType === 'enum') {
+                        val = colInfo.dict && this.$store.getters.dictionaryInfo[colInfo.dict].options.find(v => v.value == vs[key]) || vs[key]
+                      } else {
+                        val = vs[key]
+                      }
+                    }
+                  }
+                } else {
+                  if(res.data[0].needPrompt) {
+                    this.showLoading = true
+                  }
+                  val = '--'
+                }
+                return {
+                  name: metricsItem.name, 
+                  // label: metricsItem && metricsItem.unit? metricsItem.label + '('+ metricsItem.unit +')': metricsItem.label, 
+                  label: metricsItem.alias != null && metricsItem.alias != ''? metricsItem.alias: metricsItem && metricsItem.unit? metricsItem.label + '('+ metricsItem.unit +')': metricsItem.label, 
+                  value: val
+                }
+  
+              })
             }
           } else {
             this.$refs.errNotice.open(res.message)

@@ -123,6 +123,7 @@ export default {
 
     //   this.listenStormNotice(data);
     // }, 2000)
+
   },
   methods: {
     initLeftMenu() {

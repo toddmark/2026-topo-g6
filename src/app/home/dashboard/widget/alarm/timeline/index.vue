@@ -100,13 +100,11 @@
                   </div>
                   <div class="head-right">
                     <div class="head-right-item">
-                      <hite-tooltip effect="dark" :hide-after="2000" placement="top" content="人工恢复" :enterable="false" v-permission="['monitor:alarm:recover']">
-                        <i class="icon-item icon-item-disabled iconfont" v-if="item.alarmStatus === 'RECOVER'">&#xe630;</i>
-                        <i class="icon-item iconfont" @click="recoverAlarm(item)" v-else>&#xe630;</i>
-                      </hite-tooltip>
-                      <hite-tooltip effect="dark" :hide-after="2000" placement="top" content="留言" :enterable="false">
-                        <i class="icon-item iconfont" @click="popConfirmAlarm(item)">&#xe6a4;</i>
-                      </hite-tooltip>
+                      <template v-if="$hasPermission('monitor:alarm:recover')">
+                        <i class="icon-item icon-item-disabled iconfont" title="恢复" v-if="item.alarmStatus === 'RECOVER'">&#xe630;</i>
+                        <i class="icon-item iconfont" title="恢复" @click="recoverAlarm(item)" v-else>&#xe630;</i>
+                      </template>
+                      <i class="icon-item iconfont" title="留言" @click="popConfirmAlarm(item)">&#xe6a4;</i>
                     </div>
                   </div>
                 </div>

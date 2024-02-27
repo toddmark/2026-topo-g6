@@ -124,6 +124,9 @@ export default {
       }
     },
     reloadData() {
+      if (this.search.mode == 'advanced' && this.search.filters && this.search.filters.length > 0) {
+        return
+      }
       // this.config.pageNum = 1
       if (this.config.pageSize == null) {
         this.$set(this.config, "pageSize", this.$$pageSizes[0]);
@@ -351,6 +354,7 @@ export default {
       handler(val) {
         if (val == "keywords") {
           this.search.filters.splice(0, this.search.filters.length);
+          this.reloadData()
         } else {
           this.search.filters.push({column: "", comparison: "EQ", params: "", condition: "AND"});
           this.search.keywords = "";
