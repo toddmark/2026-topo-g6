@@ -12,7 +12,7 @@
             </hite-tooltip>
             <el-input class="label-input" v-model="renameLabel" v-if="renameId === item.id"></el-input>
             <svg-icon icon-class="rename" title="重命名" class="li-btn" class-name="rename" v-if="renameId !== item.id" @click="renameDashboard(item)" />
-            <svg-icon icon-class="delete" class="li-btn" class-name="delete" v-if="renameId !== item.id" @click="delDashboard(item)" />
+            <svg-icon icon-class="delete" class="li-btn" class-name="delete" v-permission="['index:dashboard:del']" v-if="renameId !== item.id" @click="delDashboard(item)" />
             <i class="li-btn el-icon-check" v-if="renameId === item.id" @click="rename(item)"></i>
             <i class="li-btn el-icon-close" v-if="renameId === item.id"  @click="unRename(item)"></i>
           </li>
@@ -22,7 +22,7 @@
         <div class="action-box-edit-wrapper" v-if="dashboardList && dashboardList.length > 0">
           <div class="action-box">
             <template v-if="state === 'view'">
-              <el-tooltip content="编辑" placement="bottom">
+              <el-tooltip content="编辑" placement="bottom" v-permission="['index:dashboard:edit']">
                 <span @click="editDashboard" class="tools-item">
                   <hite-svg-theme icon="#icon-bianji" />
                 </span>
@@ -34,12 +34,12 @@
                   <hite-svg-theme icon="#icon-tuichubianji" />
                 </span>
               </el-tooltip>
-              <el-tooltip content="保存" placement="bottom">
+              <el-tooltip content="保存" placement="bottom" v-permission="['index:dashboard:add', 'index:dashboard:edit']">
                 <span @click="save" class="tools-item">
                   <hite-svg-theme icon="#icon-baocun" />
                 </span>
               </el-tooltip>
-              <el-tooltip content="添加面板" placement="bottom">
+              <el-tooltip content="添加面板" placement="bottom" v-permission="['index:dashboard:add']">
                 <span @click="addWidget" class="tools-item">
                   <hite-svg-theme icon="#icon-add-widget" />
                 </span>
@@ -111,7 +111,7 @@
                     <span
                       class="btn-action-btn"
                       @click="delWidget(item)"
-                      v-if="state === 'edit'"
+                      v-if="state === 'edit' && $hasPermission('index:dashboard:del')"
                     >
                       <svg-icon
                         class="icon-item delete"

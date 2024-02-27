@@ -4,7 +4,7 @@
       <div class="main-content">
         <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="queryReports">
           <template #headers>
-            <hite-button @click="batchDelReports">删除</hite-button>
+            <hite-button permission="health:report:del" @click="batchDelReports">删除</hite-button>
           </template>
           <template slot-scope="scope" slot="row">
             <span :class="changeStatusColor(scope.row.status)" v-if="scope.column.name==='status'">

@@ -12,8 +12,8 @@
         <div class="right-flexible-wrapper">
           <hite-main-table ref="table" v-model="tableConfig" :config="config" :page="page" @load="getPersonList" v-if="showContent">
             <template #headers>
-              <hite-button key="add" @click="addPerson">新增</hite-button>
-              <hite-button key="delete" @click="batchDelPerson">删除</hite-button>
+              <hite-button key="add" permission="knowledge:content:add" @click="addPerson">新增</hite-button>
+              <hite-button key="delete" permission="knowledge:content:del" @click="batchDelPerson">删除</hite-button>
             </template>
           </hite-main-table>
         </div>

@@ -48,9 +48,9 @@ export default {
           { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
         operation: {
           actions: [
-            { name: "edit", label: "编辑", icon: "edit", permission: "sso:user:edit", act: this.knowledgeEdit },
+            { name: "edit", label: "编辑", icon: "edit", permission: "knowledge:content:edit", act: this.knowledgeEdit },
             {
-              name: "del", label: "删除", icon: "delete", permission: "sso:user:del", act: this.delPerson, validate: (row, index) => {
+              name: "del", label: "删除", icon: "delete", permission: "knowledge:content:del", act: this.delPerson, validate: (row, index) => {
                 return row.flag === "1";
               }
             }

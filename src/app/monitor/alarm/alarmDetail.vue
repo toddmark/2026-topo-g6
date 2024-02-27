@@ -3,7 +3,7 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button @click="goback">返回</hite-button>
-        <hite-button @click="recoverAlarm" v-if="form.alarmStatus === 'ALARM'"
+        <hite-button @click="recoverAlarm" permission="monitor:alarm:recover" v-if="form.alarmStatus === 'ALARM'"
           >人工恢复</hite-button
         >
         <hite-button

@@ -60,7 +60,7 @@
           <span>{{ data.label }}</span>
         </div>
         <div class="node-operate">
-          <el-tooltip content="新建拓扑图" placement="bottom">
+          <el-tooltip content="新建拓扑图" placement="bottom" v-permission="[`monitor:topology:add`]">
             <span
               @click.stop="openNameDialog('拓扑图', data, false)"
               class="item-ope"
@@ -70,7 +70,7 @@
               </svg>
             </span>
           </el-tooltip>
-          <el-tooltip content="新建文件夹" placement="bottom">
+          <el-tooltip content="新建文件夹" placement="bottom" v-permission="[`monitor:topology:add`]">
             <span
               @click.stop="openNameDialog('文件夹', data, false)"
               class="item-ope"

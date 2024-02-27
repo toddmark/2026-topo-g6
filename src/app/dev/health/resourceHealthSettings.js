@@ -7,6 +7,7 @@ export default {
   components: {},
   data() {
     return {
+      loading:false,
       filterText: '',
       treeData: [],
       settings: {
@@ -74,6 +75,7 @@ export default {
       }
     },
     loadSettings(name) {
+      this.loading = true;
       this.currentTypeName = name;
       this.$nextTick(() => {
         this.$refs.tree.setCurrentKey(name);
@@ -85,9 +87,11 @@ export default {
             this.settings.config = JSON.parse(JSON.stringify(this.settings.extendConfig));
           }
           this.$nextTick(() => {
+            this.loading = false;
             this.unsave = false;
           });
         } else {
+          this.loading = false;
           this.$errorTip(settingsRes.message);
         }
       });

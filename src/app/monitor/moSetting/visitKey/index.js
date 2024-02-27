@@ -34,9 +34,9 @@ export default {
               }
             },
             { name: "download", label: "导出", icon: "&#xe654", act: this.download },
-            { label: "编辑", icon: "&#xe692", permission: "monitor:credential:edit", act: this.goEdit },
+            { label: "编辑", icon: "&#xe692", permission: "resource:credential:edit", act: this.goEdit },
             {
-              label: "删除", icon: "&#xe691", permission: "monitor:credential:del", act: this.delVisitKey, validate: (row, index) => {
+              label: "删除", icon: "&#xe691", permission: "resource:credential:del", act: this.delVisitKey, validate: (row, index) => {
                 return row.flag == "1";
               }
             }

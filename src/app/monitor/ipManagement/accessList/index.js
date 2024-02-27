@@ -129,6 +129,7 @@ export default {
               name: "moveOut",
               label: "移出名单",
               icon: "&#xe6a2",
+              permission: "monitor:accessList:config",
               act: this.handleMoveOutClick,
             },
           ],

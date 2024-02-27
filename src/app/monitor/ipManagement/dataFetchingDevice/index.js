@@ -112,6 +112,7 @@ export default {
               name: "moveOut",
               label: "移出",
               icon: "&#xe6a2",
+              permission: "monitor:dataFetchingDevice:config",
               act: this.handleMoveOutClick,
             },
           ],

@@ -57,6 +57,7 @@ export default {
             }
           }]
         },
+        maxHeight: 500
       },
       used: [],
       usedConfig: {
@@ -82,6 +83,7 @@ export default {
             }
           }]
         },
+        maxHeight: 500
       },
       map: {},
       test: {
@@ -133,7 +135,7 @@ export default {
                 this.$set(this.map, item.resourceId, item);
               }
             }
-            this.$set(this.map, item.resourceId, item);
+            // this.$set(this.map, item.resourceId, item);
           }
         } else {
           this.$errorTip("读取资源失败：" + res.message);
@@ -214,6 +216,28 @@ export default {
       }).catch(err => {
         this.$errorTip("设置失败");
       });
+    },
+    getTitle(row){
+      let item = this.map[row.id];
+      console.log(this.map)
+      if(item != null){
+        return item.credential;
+      }
+      return ""
+    },
+    getStatus(row){
+      let item = this.map[row.id];
+      
+      if(item != null){
+        if(item.status === 1){
+          return "success";
+        }else if(item.status === -1){
+          return "error";
+        }else if(item.status === 0){
+          return "info";
+        }
+      }
+      return "info"
     },
     closeReconnect(){
       this.test.visible = false;

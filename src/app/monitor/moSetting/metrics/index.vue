@@ -13,8 +13,8 @@
         <div class="right-flexible-wrapper">
           <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getMetricsList">
             <template #headers>
-              <hite-button permission="monitor:indicator:add" @click="addMetrics">新增</hite-button>
-              <hite-button permission="monitor:indicator:del" @click="batchDelMetrics">删除</hite-button>
+              <hite-button permission="monitor:metrics:add" @click="addMetrics">新增</hite-button>
+              <hite-button permission="monitor:metricse:del" @click="batchDelMetrics">删除</hite-button>
             </template>
             <template v-slot:row="scope">
               <a @click="$router.push({name: 'metricsDetail', params:{selectClass: config.selectClass, id: scope.row.id}})" style="color:#18AFFF" v-if="scope.column.name == 'label'">{{ scope.row.label }}</a>

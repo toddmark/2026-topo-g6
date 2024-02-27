@@ -85,7 +85,7 @@ export default {
     },
     ignore: {
       type: String,
-      default: "Link,Subnet,device"
+      default: ""
     },
     childFilter: { // 配置了此属性，只显示节点下对应的节点列表
       type: String,

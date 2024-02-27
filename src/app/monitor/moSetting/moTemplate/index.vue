@@ -22,17 +22,17 @@
           <div class="btns-wrapper">
             <hite-button key="button1" v-show="mode == 'add' || mode == 'edit'" @click="goBack">返回</hite-button>
             <hite-button key="button2" v-show="mode == 'add' || mode == 'edit'"
-              @click="saveMoTemplate" :disabled="mode == 'edit' && !unsave">保存</hite-button>
+              @click="saveMoTemplate" :disabled="mode == 'edit' && !unsave" v-permission="['monitor:moTemplate:add', 'monitor:moTemplate:edit']">保存</hite-button>
             <hite-button key="button3" class="to-add-btn" v-show="mode == 'review' || mode == 'edit'"
-              @click="toAdd">新增</hite-button>
+              @click="toAdd" permission="monitor:moTemplate:add">新增</hite-button>
             <hite-button key="button4" v-show="mode == 'review' && form.id != null"
               @click="toCopy">复制</hite-button>
             <hite-button key="button5" v-show="mode == 'review' && form.id != null"
-              @click="toEdit">编辑</hite-button>
+              @click="toEdit" permission="monitor:moTemplate:edit">编辑</hite-button>
             <!-- <hite-button key="button6" v-show="mode == 'review' && form.id != null && !form.isDefault"
               @click="setToDefault">设为缺省</hite-button> -->
             <hite-button key="button7" v-show="mode !== 'edit' && form.id != null && !form.isDefault && form.flag === '1'"
-              @click="delMoTemplate">删除</hite-button>
+              @click="delMoTemplate" permission="monitor:moTemplate:del">删除</hite-button>
             <resource-count :key="form.id" v-if="form.id != null" :template="form" :templates="templateOptions" style="padding-left: 8px;"></resource-count>
           </div>
         </div>

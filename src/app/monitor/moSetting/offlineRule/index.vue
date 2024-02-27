@@ -18,15 +18,15 @@
           <div class="btns-wrapper">
             <hite-button key="button1" v-show="mode == 'add' || mode == 'edit'" @click="goBack">返回</hite-button>
             <hite-button key="button2" v-show="mode == 'add' || mode == 'edit'"
-              @click="saveOfflineRule" :disabled="mode == 'edit' && !unsave">保存</hite-button>
+              @click="saveOfflineRule" :disabled="mode == 'edit' && !unsave" v-permission="['monitor:offlineRule:add', 'monitor:offlineRule:edit']">保存</hite-button>
             <hite-button key="button3" class="to-add-btn" v-show="mode == 'review' || mode == 'edit'"
-              @click="toAdd">新增</hite-button>
+              @click="toAdd" permission="monitor:offlineRule:add">新增</hite-button>
             <hite-button key="button4" v-show="mode == 'review' && form.id != null"
               @click="toCopy">复制</hite-button>
             <hite-button key="button5" v-show="mode == 'review' && form.id != null"
-              @click="toEdit">编辑</hite-button>
+              @click="toEdit" permission="monitor:offlineRule:edit">编辑</hite-button>
             <hite-button key="button7" v-show="mode !== 'edit' && form.id != null && form.flag === '1'"
-              @click="delOfflineRule">删除</hite-button>
+              @click="delOfflineRule" permission="monitor:offlineRule:del">删除</hite-button>
           </div>
         </div>
         <section class="right-flexible-wrapper">

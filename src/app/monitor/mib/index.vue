@@ -9,7 +9,7 @@
           showAction
           ref="mibTree"
         >
-        <div class="btn-wrapper" title="导入" @click="popConfirmAlarm" slot="actions">
+        <div class="btn-wrapper" title="导入" v-permission="['operation:mib:add']" @click="popConfirmAlarm" slot="actions">
           <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe682;</i>
         </div>
         </mib-tree>
@@ -18,8 +18,8 @@
         <div class="btns-wrapper">
           <hite-button v-if="form.id != null && (currNodeType == 1 || currNodeType == 2)" @click="openTest">测试</hite-button>
           <hite-button v-if="mode == 'edit' && currNodeType == 'document'" @click="toReview">返回</hite-button>
-          <hite-button v-if="mode == 'review' && form.id != null && currNodeType == 'document'" @click="toEdit">编辑厂商</hite-button>
-          <hite-button v-if="mode == 'edit' && currNodeType == 'document'" :disabled="!unsave" @click="saveMib">保存</hite-button>
+          <hite-button v-if="mode == 'review' && form.id != null && currNodeType == 'document'" permission="operation:mib:edit" @click="toEdit">编辑厂商</hite-button>
+          <hite-button v-if="mode == 'edit' && currNodeType == 'document'" :disabled="!unsave" permission="operation:mib:edit" @click="saveMib">保存</hite-button>
         </div>
         <section class="right-flexible-wrapper">
           <hite-form :model="form" :rules="mode == 'edit'? rules: null" label-position="right" label-width="120px" ref="form" class="content-form">

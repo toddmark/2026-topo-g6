@@ -209,8 +209,8 @@ export default {
             </span>
             <span class="node-label">{node.label}</span>
             {
-              data.iconType == "document" && this.showAction && (
-                <span class="node-btns">
+              data.iconType == "document" && this.showAction && this.$hasPermission('operation:mib:del') && (
+                <span class="node-btns" >
                   <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.delMibNode(e, data, node)} />
                 </span>
               )

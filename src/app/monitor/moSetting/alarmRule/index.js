@@ -85,8 +85,8 @@ export default {
         operation: {
           width: 100,
           actions: [
-            {name: "edit", label: "编辑", icon: "edit", act: this.alarmRuleEdit},
-            {name: "del", label: "删除", icon: "delete", act: this.delAlarmRule}
+            {name: "edit", label: "编辑", icon: "edit", permission: "monitor:alarmRule:edit", act: this.alarmRuleEdit},
+            {name: "del", label: "删除", icon: "delete", permission: "monitor:alarmRule:del", act: this.delAlarmRule}
           ]
         },
         sort: {column: 'updatedTime', order: 'desc'},

@@ -259,8 +259,8 @@ export default {
               let operation = {
                 actions: [
                   { name: "dicovery", label: "发现", icon: "&#xe67b;", hide: true, act: this.rowAction, validate: this.validateDiscovery },
-                  { name: "edit", label: "编辑", icon: "edit", act: this.rowAction },
-                  { name: "delete", label: "删除", icon: "delete", act: this.rowAction }]
+                  { name: "edit", label: "编辑", icon: "edit", permission: "resource:resource:edit", act: this.rowAction },
+                  { name: "delete", label: "删除", icon: "delete", permission: "resource:resource:del", act: this.rowAction }]
               };
               let tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);
               tableConfig.refresh = { topics: "meta_object_resource_change" };
