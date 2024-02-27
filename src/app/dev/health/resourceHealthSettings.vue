@@ -1,5 +1,5 @@
 <template>
-  <div class="container resource-health-settings-container">
+  <div class="container resource-health-settings-container" v-loading="loading">
     <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
         <div class="search-wrapper">
@@ -29,7 +29,7 @@
                     <hite-form-item label="资源范围" prop="isDefault" v-if="!isTopType">
                       <hite-radio-group v-model="settings.customEffect" :options="[{value:false, label:'继承父级定义'},{value:true, label:'自定义'}]" @change="customEffectChange" />
                     </hite-form-item>
-                    <hite-form-item v-for="category in categoryList" :key="category.value" :label="category.label">
+                    <hite-form-item v-for="category in categoryList" :key="category.value+settings.customEffect" :label="category.label">
                       <div class="static-table-container">
                         <div class="table-wrapper">
                           <el-table :ref="category.value" :highlight-current-row="false" fit :stripe="false" border lazy :data="settings.config[category.value]"
