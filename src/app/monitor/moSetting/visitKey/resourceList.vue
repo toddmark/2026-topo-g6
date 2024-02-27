@@ -7,10 +7,6 @@
           <template v-if="scope.column.name === 'crdt'">
             <template v-if="map[scope.row.id]">
               <el-alert effect="dark" :type="getStatus(scope.row)" :closable="false" :title="getTitle(scope.row)">
-                <!-- <div :style="map[scope.row.id].status === -1 ? { 'text-decoration': 'line-through' } : { 'text-decoration': 'none' }"> -->
-                  <!-- <span v-if="map[scope.row.id].credentialId === credential.id">{{ credential.name }}</span> -->
-                  <!-- <span v-else>{{map[scope.row.id].name}}</span> -->
-                <!-- </div> -->
               </el-alert>
             </template>
             <span v-else>未设置</span>

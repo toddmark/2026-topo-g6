@@ -7,7 +7,7 @@ export default {
     credentialSelect
   },
   props: {
-    id:{
+    id: {
       require: true
     }
   },
@@ -16,13 +16,13 @@ export default {
     let options = dictionaryCache.monitor_credential_protocol.options;
     let set = {};
     let data = {};
-    for(let option of options){
+    for (let option of options) {
       set[option.value] = true;
       data[option.value] = {};
     }
     return {
       options: options,
-      set:set,
+      set: set,
       data: data,
       test: {
         visible: false,
@@ -37,32 +37,45 @@ export default {
   created() {
     this.refresh()
   },
-  mounted(){
+  mounted() {
   },
   methods: {
-    refresh(){
+    refresh() {
       credentialService.getResourceCredential(this.id).then(res => {
-        if(res.status == 200){
-          if(res.data != null){
-            for(let key in res.data){
+        if (res.status == 200) {
+          if (res.data != null) {
+            for (let key in res.data) {
               this.$set(this.set, key, true);
               this.$set(this.data, key, res.data[key]);
             }
           }
-        }else{
+        } else {
         }
-      }).catch( err => {
+      }).catch(err => {
       })
     },
-    onChange(key, val){
-      if(val == false){
+    getStatus(row) {
+      let item = this.data[row.value];
+      if (item != null) {
+        if (item.status === 1) {
+          return "success";
+        } else if (item.status === -1) {
+          return "error";
+        } else if (item.status === 0) {
+          return "info";
+        }
+      }
+      return "info";
+    },
+    onChange(key, val) {
+      if (val == false) {
         this.$set(this.data, key, {})
       }
     },
-    onSelect(item){
-      this.$set(this.data, item.protocol, {credential: item.name, protocol:item.protocol, credentialId: item.id, status: 0, resourceId: this.id});
+    onSelect(item) {
+      this.$set(this.data, item.protocol, { credential: item.name, protocol: item.protocol, credentialId: item.id, status: 0, resourceId: this.id });
     },
-    openTest(item){
+    openTest(item) {
       console.log(item);
       this.test.item = item;
       this.test.result = 0;
@@ -71,16 +84,16 @@ export default {
       this.reconnect();
     },
     reconnect() {
-      toolService.testConnection(this.id, this.test.item.credentialId).then( res => {
-        if(res.status == 200){
-          if(res.data === true){
+      toolService.testConnection(this.id, this.test.item.credentialId).then(res => {
+        if (res.status == 200) {
+          if (res.data === true) {
             this.test.result = 1;
             this.test.message = "";
-          }else{
+          } else {
             this.test.result = -1;
             this.test.message = "测试失败";
           }
-        }else{
+        } else {
           this.test.message = "测试失败:" + res.message;
           this.test.result = -1;
         }
@@ -90,19 +103,19 @@ export default {
         this.test.message = "测试失败";
       })
     },
-    confirmReconnect(){
-      credentialService.setCredential(this.test.item.credentialId, this.test.item.protocol, this.id).then( res => {
-        if(res.status == 200){
+    confirmReconnect() {
+      credentialService.setCredential(this.test.item.credentialId, this.test.item.protocol, this.id).then(res => {
+        if (res.status == 200) {
           this.closeReconnect();
           this.refresh();
-        }else{
+        } else {
           this.$errorTip("设置失败:" + res.message);
         }
       }).catch(err => {
         this.$errorTip("设置失败");
       });
     },
-    closeReconnect(){
+    closeReconnect() {
       this.test.visible = false;
       this.test.item = null;
     },
