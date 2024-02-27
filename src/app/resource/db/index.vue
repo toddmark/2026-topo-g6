@@ -23,6 +23,7 @@
               <template #headers>
                 <hite-button @click="addClick" v-if="notAbstract">新增</hite-button>
                 <hite-button @click="batchDelete">删除</hite-button>
+                <hite-button @click="exportResource" v-if="showExport">导出</hite-button>
               </template>
             </hite-main-table>
           </div>

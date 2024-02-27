@@ -279,7 +279,11 @@ export default {
                 subgraphLayout.execute();
                 // 图实例根据数据更新节点位置
                 this.graph.positionsAnimate();
+
               }
+
+              // for refresh node animation
+              this.graph.changeData();
             }, 200)
           }
 
@@ -297,6 +301,7 @@ export default {
           updateNodes.map(item => {
             this.graph.updateItem(item.node, item.model);
           });
+
           this.$nextTick(() => {
             // http://192.168.7.24:8585/browse/NMS2-1390?filter=10306
             this.graph.changeData();

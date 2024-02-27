@@ -274,6 +274,7 @@ const TopoNode = (options) => {
 
         back1.animate(
           (ratio) => {
+
             // 每一帧的操作，入参 ratio：这一帧的比例值（Number）。返回值：这一帧需要变化的参数集（Object）。
             // 先变大、再变小
 
@@ -378,7 +379,8 @@ const TopoNode = (options) => {
 
         const mode = ref.graph.getCurrentMode();
 
-
+        alarmCount = 33;
+        maxLevel = 5;
         if (alarmCount > 0 && !config.hasDeleted && mode === 'default') {
 
           if (alarmLevel) {
