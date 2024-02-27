@@ -133,10 +133,10 @@ const TopoEdge = (options) => {
     if (mode === 'default') {
 
       if (stpStatus === "T") {
-        blockPoint = shape.getPoint(0.4);
+        blockPoint = shape.getPoint(0.3);
         showBlock = true;
       } else if (stpStatus === "F") {
-        blockPoint = shape.getPoint(0.6);
+        blockPoint = shape.getPoint(0.7);
         showBlock = true;
       }
 

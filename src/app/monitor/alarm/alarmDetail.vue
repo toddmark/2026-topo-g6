@@ -389,6 +389,7 @@
                     <el-col :span="12">
                       <hite-form-item label="运行状态">
                         <el-checkbox
+                          style="margin-left: 6%;"
                           :disabled="true"
                           v-model="form.detectorExpression.connectedEnable"
                         ></el-checkbox>

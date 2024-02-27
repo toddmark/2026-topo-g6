@@ -379,8 +379,6 @@ const TopoNode = (options) => {
 
         const mode = ref.graph.getCurrentMode();
 
-        alarmCount = 33;
-        maxLevel = 5;
         if (alarmCount > 0 && !config.hasDeleted && mode === 'default') {
 
           if (alarmLevel) {
