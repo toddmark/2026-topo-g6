@@ -273,7 +273,7 @@ export default {
 
           this.menuTreeData = postOrderTraversal({
             root: res.data,
-            cb({ node, level }) {
+            cb({ node, level, parent }) {
               const children = getArray(node.children);
 
               if (level === 1) { // 一级菜单
@@ -282,8 +282,9 @@ export default {
               } else if (level === 2) { // 二级菜单
                 // 二级菜单且是叶子节点
                 const ifLeafNodeInLevel2 = children.length === 0;
+                const ifNotSystemSetting = parent.name !== "systemSetting";
 
-                if (ifLeafNodeInLevel2) {
+                if (ifLeafNodeInLevel2 && ifNotSystemSetting) {
                   node.disabled = ifLeafNodeInLevel2;
                   checkedKeys.push(node.id);
                 }
