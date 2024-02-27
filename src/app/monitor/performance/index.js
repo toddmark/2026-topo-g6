@@ -15,8 +15,7 @@ export default {
     resourceService.tree().then(res => {
       if (res.status == 200) {
         if (res.data != null && res.data.length > 0) {
-          let tree = res.data[0];
-          this.metaTree = tree.children;
+          this.paintTree(res.data);
           this.current = this.metaTree[0].name;
           this.$nextTick(() => {
             this.$refs.tree.setCurrentKey(this.current);
@@ -41,6 +40,31 @@ export default {
     }
   },
   methods: {
+    paintTree(data){
+      let arr = data[0].children;
+      let ps = this.$store.getters.permissions;
+      let temp = {};
+      for(let p of ps){
+        temp[p] = true;
+      }
+      this.metaTree = this.walk(arr, temp);
+    },
+    walk(arr, temp){
+      let res = [];
+      if(arr.length > 0){
+        for(let meta of arr){
+          if(temp["cmdb:resource:" + meta.name + ":view"] == true){
+            res.push(meta);
+          }else{
+            meta.children = this.walk(meta.children, temp);
+            if(meta.children.length > 0){
+              res.push(meta);
+            }
+          }
+        }
+      }
+      return res;
+    },
     metaChange(data) {
       this.current = data.name;
     },
