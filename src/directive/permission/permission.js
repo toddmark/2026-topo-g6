@@ -16,8 +16,14 @@ function checkPermission(el, binding) {
         return targetPermissions.includes(perm);
       });
 
-      if (!hasPermission) {
-        el.parentNode && el.parentNode.removeChild(el);
+      if (el._originalDisplay == null) {
+        el._originalDisplay = el.style.display;
+      }
+
+      if (hasPermission) {
+        el.style.display = el._originalDisplay;
+      } else {
+        el.style.display = "none";
       }
     }
   } else {
