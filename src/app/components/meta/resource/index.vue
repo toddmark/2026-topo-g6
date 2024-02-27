@@ -152,11 +152,11 @@ export default {
     getTreeData(data, ignore) {
       let res = [];
       for (var i = 0; i < data.length; i++) {
-          console.log(ignore);
-          console.log(data[i].name);
-          console.log(ignore.indexOf("," + data[i].name + ","))
+          // console.log(ignore);
+          // console.log(data[i].name);
+          // console.log(ignore.indexOf("," + data[i].name + ","))
         if(ignore.indexOf("," + data[i].name + ",") >= 0){
-          console.log(data[i].name);
+          // console.log(data[i].name);
         }else{
           if (!data[i].children || data[i].children.length < 1) {
             data[i].children = undefined;

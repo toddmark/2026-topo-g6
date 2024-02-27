@@ -153,7 +153,7 @@ export default {
               ids.push(item.resourceId);
               this.$set(this.map, item.resourceId, item);
             }
-            let model = { metaClass: this.meta, pageNum: 1, pageSize: ids.length, filters: [this.__newFilter("id", "IN", ids)] };
+            let model = { metaClass: "Resource", pageNum: 1, pageSize: ids.length, filters: [this.__newFilter("id", "IN", ids)] };
             resourceService.page(model).then(re => {
               if (re.status == 200) {
                 this.used = re.data.rows;
