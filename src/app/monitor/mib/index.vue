@@ -9,7 +9,7 @@
           showAction
           ref="mibTree"
         >
-        <div class="btn-wrapper" title="导入" v-permission="['operation:mib:add']" @click="popConfirmAlarm" slot="actions">
+        <div class="btn-wrapper" title="导入" v-if="$hasPermission('operation:mib:add')" @click="popConfirmAlarm" slot="actions">
           <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe682;</i>
         </div>
         </mib-tree>

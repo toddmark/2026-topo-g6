@@ -100,7 +100,7 @@
                   </div>
                   <div class="head-right">
                     <div class="head-right-item">
-                      <template v-permission="['monitor:alarm:recover']">
+                      <template v-if="$hasPermission('monitor:alarm:recover')">
                         <i class="icon-item icon-item-disabled iconfont" title="恢复" v-if="item.alarmStatus === 'RECOVER'">&#xe630;</i>
                         <i class="icon-item iconfont" title="恢复" @click="recoverAlarm(item)" v-else>&#xe630;</i>
                       </template>
