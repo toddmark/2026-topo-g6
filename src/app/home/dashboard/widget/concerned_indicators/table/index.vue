@@ -140,7 +140,7 @@
             const columnInfos = res.data[0].propertyObject
             if (this.settingData.indicatorType == 'collection') {
               this.tableConfig.columns = this.settingData.metricsItemsPage.filter(m => this.settingData.indicatorItem.includes(m.name)).map(metricsItem => {
-                const colInfo = columnInfos.find(ci => ci.name == metricsItem.name)
+                let colInfo = columnInfos.find(ci => ci.name == metricsItem.name)
                 if(colInfo == null) {
                   colInfo = metricsItem
                 }
@@ -171,7 +171,7 @@
               }
             } else {
               this.formData = this.settingData.metricsItemsPage.filter(m => this.settingData.indicatorItem.includes(m.name)).map(metricsItem => {
-                const colInfo = columnInfos.find(ci => ci.name == metricsItem.name)
+                let colInfo = columnInfos.find(ci => ci.name == metricsItem.name)
                 if(colInfo == null) {
                   colInfo = metricsItem
                 }
