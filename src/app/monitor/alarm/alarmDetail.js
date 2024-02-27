@@ -7,7 +7,7 @@ import HistoryChart from "@/app/monitor/alarm/chart/historyIndex.vue";
 import StormAlarmPlay from "@/app/monitor/alarm/chart/stormAlarmPlay.vue";
 import utils from '@/utils/utils.js'
 import { getArray, isObject } from "@/utils/index.js";
-import { levelOrderTraversal } from "@/utils/tree";
+import { flatTree } from "@/utils/tree";
 import fileService from "@/api/file/fileService.js";
 import moTemplateService from "@/api/monitor/moTemplateService.js";
 import kbLabelService from "@/api/kb/kbSetting/kbLabel/kbLabelService";
@@ -803,18 +803,15 @@ export default {
           const data = getArray(res.data);
           const categoryOptions = [];
 
-          levelOrderTraversal({
-            root: data, cb: ({ node }) => {
-              if (node.parentId !== 0) {
-                const { label, id: value } = node;
-                const option = {
-                  label,
-                  value,
-                };
-                categoryOptions.push(option);
-              }
-            }
-          });
+          flatTree({ tree: data })
+            .map((node) => {
+              const { label, id: value } = node;
+              const option = {
+                label,
+                value,
+              };
+              categoryOptions.push(option);
+            });
 
           this.addKbData.categoryOptions = categoryOptions;
         } else {
