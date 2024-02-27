@@ -17,6 +17,10 @@ export default {
 
   props: {
     settingData: { type: Object },
+    params: {
+      type: Object,
+      default: null
+    }
   },
 
   data() {
@@ -29,9 +33,10 @@ export default {
   },
 
   created() {
-    if (this.settingData.treeCheck.length > 0) {
-      const treeCheck = this.settingData.treeCheck.at(-1);
-      this.topologyId = treeCheck.split("-").at(0);
+    if(this.params != null && this.params != '') {
+      if(this.params.resourceId != null && this.params.resourceId != '') {
+        this.settingData.resourceId = this.params.resourceId
+      }
     }
   },
   mounted() {},
