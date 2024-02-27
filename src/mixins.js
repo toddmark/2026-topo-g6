@@ -200,7 +200,7 @@ Vue.mixin({
       // console.log(this.$store.state.tagsView.visitedViews);
       let arr = [];
       for (let routeInfo of this.$store.state.tagsView.visitedViews) {
-        if (this.$route.fullPath !== routeInfo.fullPath) {
+        if (this.$route.path !== routeInfo.path) {
           arr.push({name: routeInfo.name, path: routeInfo.path});
         }
       }
