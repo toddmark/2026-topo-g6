@@ -423,6 +423,15 @@ Vue.mixin({
         }
       }
     },
+    $hasPermission(code) {
+      const permissions = this.$store.getters.permissions
+      if (permissions) {
+        if (permissions.includes(code)) {
+          return true
+        }
+      }
+      return false
+    },
     __newFilter(column, comparison, params, condition) {
       return filterUtils.newFilter(column, comparison, params, condition)
     },

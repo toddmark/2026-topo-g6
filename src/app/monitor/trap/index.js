@@ -44,7 +44,7 @@ export default {
         operation: {
           width: 60,
           actions: [
-            {name: "del", label: "删除", icon: "delete", act: this.delTrap}
+            {name: "del", label: "删除", icon: "delete", permission: "monitor:trap:del", act: this.delTrap}
           ]
         },
         sort: {column: 'id', order: 'desc'},

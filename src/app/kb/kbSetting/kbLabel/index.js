@@ -49,8 +49,6 @@ export default {
       editable: false,
       // 新增弹窗显隐
       dialogAddVisible: false,
-      // 是否有权限
-      hasPermission: true,
       // add form 规则
       addRules: {
         label: [
@@ -377,7 +375,7 @@ export default {
           {
 
             <span class="node-btns">
-              {data.flag === '1' && <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.deleteNode(e, node, data)} />}
+              {data.flag === '1' && this.$hasPermission('knowledge:tag:del') && <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.deleteNode(e, node, data)} />}
             </span>
           }
         </div>

@@ -4,8 +4,8 @@
       <div class="main-content">
         <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="queryIpList">
           <template #headers>
-            <hite-button type="primary" @click="moveSelectionOutWhiteList">移出名单</hite-button>
-            <hite-button type="primary" @click="openScanParametersDialog">告警策略</hite-button>
+            <hite-button type="primary" @click="moveSelectionOutWhiteList" permission="monitor:accessList:config">移出名单</hite-button>
+            <hite-button type="primary" @click="openScanParametersDialog" permission="monitor:accessList:config">告警策略</hite-button>
             <div v-if="ifShowCurrentAlert" class="alert-display">
               <div class="alert-display-text">
                 <i class="el-icon-info"></i>

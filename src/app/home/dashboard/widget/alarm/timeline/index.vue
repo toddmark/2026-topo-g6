@@ -100,7 +100,7 @@
                   </div>
                   <div class="head-right">
                     <div class="head-right-item">
-                      <hite-tooltip effect="dark" :hide-after="2000" placement="top" content="人工恢复" :enterable="false">
+                      <hite-tooltip effect="dark" :hide-after="2000" placement="top" content="人工恢复" :enterable="false" v-permission="['monitor:alarm:recover']">
                         <i class="icon-item icon-item-disabled iconfont" v-if="item.alarmStatus === 'RECOVER'">&#xe630;</i>
                         <i class="icon-item iconfont" @click="recoverAlarm(item)" v-else>&#xe630;</i>
                       </hite-tooltip>

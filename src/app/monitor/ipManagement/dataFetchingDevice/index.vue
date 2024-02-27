@@ -4,8 +4,8 @@
       <div class="main-content">
         <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="queryIpList">
           <template #headers>
-            <hite-button type="primary" @click="openConfigDialog">配置</hite-button>
-            <hite-button type="primary" @click="moveSelectionOut">移出</hite-button>
+            <hite-button type="primary" @click="openConfigDialog" permission="monitor:dataFetchingDevice:config">配置</hite-button>
+            <hite-button type="primary" @click="moveSelectionOut" permission="monitor:dataFetchingDevice:config">移出</hite-button>
           </template>
           <template v-slot:row="data">
             <template v-if="data.column.name == 'devStatus'">

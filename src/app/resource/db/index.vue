@@ -21,8 +21,8 @@
           <div class="form-wrapper">
             <hite-main-table ref="table" v-if="tableLoaded" v-model="tableConfig" :page="page" @load="loadPage">
               <template #headers>
-                <hite-button @click="addClick" v-if="notAbstract">新增</hite-button>
-                <hite-button @click="batchDelete">删除</hite-button>
+                <hite-button permission="resource:resource:add" @click="addClick" v-if="notAbstract">新增</hite-button>
+                <hite-button permission="resource:resource:del" @click="batchDelete">删除</hite-button>
                 <hite-button @click="exportResource" v-if="showExport">导出</hite-button>
               </template>
             </hite-main-table>

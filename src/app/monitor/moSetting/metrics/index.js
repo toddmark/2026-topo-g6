@@ -39,8 +39,8 @@ export default {
         operation:{
           width: 80,
           actions: [
-            {name: "edit", label: "编辑", icon: "edit", permission: "monitor:indicator:edit", act: this.metricsEdit},
-            {name: "del", label: "删除", icon: "delete", permission: "monitor:indicator:del", act: this.delMetrics, hide: true, validate:(row, index)=>{
+            {name: "edit", label: "编辑", icon: "edit", permission: "monitor:metrics:edit", act: this.metricsEdit},
+            {name: "del", label: "删除", icon: "delete", permission: "monitor:metricse:del", act: this.delMetrics, hide: true, validate:(row, index)=>{
               return row.resourceClass ===this.config.selectClass && row.flag == "1";
             }}
           ]

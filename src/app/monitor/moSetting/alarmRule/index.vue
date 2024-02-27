@@ -13,8 +13,8 @@
         <div class="right-flexible-wrapper">
           <hite-main-table ref="table" v-model="tableConfig" :config="config" :page="page" @load="getAlarmRuleList">
             <template #headers>
-              <hite-button @click="addAlarmRule">新增</hite-button>
-              <hite-button @click="batchDelAlarmRule">删除</hite-button>
+              <hite-button @click="addAlarmRule" permission="monitor:alarmRule:add">新增</hite-button>
+              <hite-button @click="batchDelAlarmRule" permission="monitor:alarmRule:del">删除</hite-button>
             </template>
             <template v-slot:row="data">
               <alarm-label v-if="data.column.name === 'level'" :value="data.row.level"></alarm-label>

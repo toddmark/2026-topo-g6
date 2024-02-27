@@ -3,7 +3,7 @@
     <div class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button @click="goBack">返回</hite-button>
-        <hite-button @click="save">保存</hite-button>
+        <hite-button permission="resource:discoveryPlan:add" @click="save">保存</hite-button>
       </div>
       <div class="main-content">
         <hite-collapse>

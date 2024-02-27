@@ -125,10 +125,10 @@ export default {
               let operation = {
                 actions: [
                   { name: "config", label: "查看资源", icon: "setting", act: this.rowAction },
-                  { name: "start", label: "启用", icon: "start", act: this.rowAction, hide: true, validate:(row, index)=>{
+                  { name: "start", label: "启用", icon: "start", act: this.rowAction, permission: "monitor:performance:enable", hide: true, validate:(row, index)=>{
                     return row.monitorState == "0";
                   }},
-                  { name: "stop", label: "停用", icon: "stop", act: this.rowAction, hide: true, validate:(row, index)=>{
+                  { name: "stop", label: "停用", icon: "stop", act: this.rowAction, permission: "monitor:performance:enable", hide: true, validate:(row, index)=>{
                     return row.monitorState == "1";
                   }}
                 ]
