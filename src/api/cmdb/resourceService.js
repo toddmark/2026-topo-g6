@@ -155,6 +155,7 @@ const downloadResource = (params) => {
   xhr.open('POST', href, true)
   xhr.setRequestHeader("token", getToken())
   xhr.responseType ='blob'
+  xhr.timeout = 30000
   xhr.onload = function (e){
     if(this.status == 200){
       let fileName = null
