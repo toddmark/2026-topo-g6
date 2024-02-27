@@ -20,8 +20,7 @@ export default {
           {
             name: "ip",
             label: "IP地址",
-            width: 160,
-            widthFixed: true,
+            width: 118,
             // type: "IP",
             // router: {
             //   name: "terminalLocationDetail",
@@ -32,14 +31,12 @@ export default {
           {
             name: "mac",
             label: "MAC地址",
-            widthFixed: true,
-            width: 160,
+            width: 156,
           },
           {
             name: "resourceLabel",
             label: "资源名称",
-            width: 170,
-            widthFixed: true,
+            width: 169,
             type: "router",
             router: {
               name: "performanceDetail",
@@ -54,47 +51,45 @@ export default {
             name: "metaClass",
             label: "资源类型",
             type: "meta",
-            width: 120,
-            widthFixed: true,
+            width: 110,
           },
           {
             name: "linkIp",
             label: "接入设备",
-            width: 280,
+            width: 260,
             sortable: false,
           },
           {
             name: "linkPort",
             label: "接入端口",
-            width: 270,
+            width: 260,
             sortable: false,
           },
           {
             name: "linkVlan",
             label: "接入Vlan",
-            width: 150,
+            width: 140,
             sortable: false,
           },
           {
             name: "whitelisted",
             label: "准入",
             type: "template",
+            isBoolean: true,
             width: 70,
-            widthFixed: true,
           },
           {
             name: "ipStatus",
             label: "在线状态",
             type: "template",
-            width: 120,
-            widthFixed: true,
+            enum: "ip_monitor_status",
+            width: 95,
           },
           {
             name: "updatedTime",
             label: "更新时间",
             type: "Date",
-            width: 180,
-            widthFixed: true,
+            width: 170,
           },
         ],
         operation: {
@@ -107,7 +102,7 @@ export default {
             },
             {
               name: "moveOut",
-              label: "加入白名单",
+              label: "准入授权",
               icon: "&#xe6a1",
               act: this.handleMoveInClick,
               validate: (row, index) => {
@@ -122,6 +117,7 @@ export default {
       // IP历史相关属性
       ipHistoryDialog: getDefaultIpHistoryDialog(),
       downloading: false,
+      isExport: false
     };
   },
   computed: {
@@ -155,17 +151,22 @@ export default {
   methods: {
     queryIpList(config) {
       config = { ...this.config, ...config };
-      ipManagementService.queryPage(config).then((res) => {
-        if (res.status == 200) {
-          const data = getObject(res.data);
-          const rows = getArray(data.rows);
-
-          this.page = rows;
-          this.tableConfig.total = res.data.total;
-        } else {
-          this.$errorTip(res.message);
-        }
-      });
+      if(!this.isExport) {
+        ipManagementService.queryPage(config).then((res) => {
+          if (res.status == 200) {
+            const data = getObject(res.data);
+            const rows = getArray(data.rows);
+  
+            this.page = rows;
+            this.tableConfig.total = res.data.total;
+          } else {
+            this.$errorTip(res.message);
+          }
+        })
+      } else {
+        this.isExport = false
+        ipManagementService.downloadIpManager(config)
+      }
     },
     queryHistoryList(config) {
       console.log("queryHistoryList");
@@ -260,23 +261,25 @@ export default {
       });
     },
     download() {
-      this.$confirm("确认导出吗?", "提示", {
-        confirmButtonText: "确定",
-        cancelButtonText: "取消",
-        type: "warning",
-      })
-        .then(() => {
-          // console.log(document.getElementById("static-table"));
-          // exportExcel("static-table");
-          // this.downloading = true;
-          // this.$download(
-          //   this.$getServer().cmdb,
-          //   "/api/v1/form/export/" + row.name
-          // ).finally(() => {
-          //   this.downloading = false;
-          // });
-        })
-        .catch(() => {});
+      // this.$confirm("确认导出吗?", "提示", {
+      //   confirmButtonText: "确定",
+      //   cancelButtonText: "取消",
+      //   type: "warning",
+      // })
+      //   .then(() => {
+      //     // console.log(document.getElementById("static-table"));
+      //     // exportExcel("static-table");
+      //     // this.downloading = true;
+      //     // this.$download(
+      //     //   this.$getServer().cmdb,
+      //     //   "/api/v1/form/export/" + row.name
+      //     // ).finally(() => {
+      //     //   this.downloading = false;
+      //     // });
+      //   })
+      //   .catch(() => {});
+      this.isExport = true
+      this.$refs.table.reloadData()
     },
     refresh() {
       this.$refs.table.reloadData();

@@ -1,10 +1,6 @@
 <template>
   <div class="table-container">
-    <div class="resouce-name" v-if="dashboardType == 'dashboard'">
-      <label class="resouce-name-label">资源名称</label>
-      <resource-picker v-model="settingData.resourceId" :meta="'Resource'" :readonly="true" class="resouce-name-content"></resource-picker>
-    </div>
-    <div class="wd-table-wrapper">
+    <div class="wd-table-wrapper" v-if="settingData.indicatorType == 'collection'">
       <div class="wd-table-content" ref="wd-table-content">
         <hite-static-table
           ref="multiTable"
@@ -29,7 +25,52 @@
         </el-pagination>
       </div>
     </div>
-    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaitTable"></hite-beeper>
+    <main class="content" v-else>
+      <table border="0" class="table">
+        <tbody class="table-body">
+          <template v-if="tableConfig.columns.length > 0">
+            <tr class="tr" v-for="rowIndex in (settingData.layout == 1? tableConfig.columns.length: parseInt((tableConfig.columns.length + 1) / 2))" :key="rowIndex">
+              <template v-if="settingData.layout == 1">
+                <hite-tooltip effect="dark" :content="tableConfig.columns[rowIndex - 1].label" :disabled="tableConfig.columns[rowIndex - 1].label == null || tableConfig.columns[rowIndex - 1].label == ''" placement="top-start">
+                  <th>{{ tableConfig.columns[rowIndex - 1].label }}</th>
+                </hite-tooltip>
+                <hite-tooltip effect="dark" :content="tableConfig.columns[rowIndex - 1].type == 'enum'? getEnumLabel(pageCopy[0][tableConfig.columns[rowIndex - 1].name], tableConfig.columns[rowIndex - 1].enum): pageCopy[0][tableConfig.columns[rowIndex - 1].name]" :disabled="pageCopy[0][tableConfig.columns[rowIndex - 1].name] == null || pageCopy[0][tableConfig.columns[rowIndex - 1].name] == ''" placement="top-start">
+                  <td :colspan="3">
+                    <hite-enum v-model="pageCopy[0][tableConfig.columns[rowIndex - 1].name]" v-if="tableConfig.columns[rowIndex - 1].type == 'enum'" :enum="tableConfig.columns[rowIndex - 1].enum" style="color: var(--basic-font-color)"></hite-enum>
+                    <span v-else style="color: var(--basic-font-color)">{{ pageCopy[0][tableConfig.columns[rowIndex - 1].name] }}</span>
+                  </td>
+                </hite-tooltip>
+              </template>
+              <template v-else>
+                <hite-tooltip effect="dark" :content="tableConfig.columns[(rowIndex - 1) * 2].label" :disabled="tableConfig.columns[(rowIndex - 1) * 2].label == null || tableConfig.columns[(rowIndex - 1) * 2].label == ''" placement="top-start">
+                  <th>{{ tableConfig.columns[(rowIndex - 1) * 2].label }}</th>
+                </hite-tooltip>
+                <hite-tooltip effect="dark" :content="tableConfig.columns[(rowIndex - 1) * 2].type == 'enum'? getEnumLabel(pageCopy[0][tableConfig.columns[(rowIndex - 1) * 2].name], tableConfig.columns[(rowIndex - 1) * 2].enum): pageCopy[0][tableConfig.columns[(rowIndex - 1) * 2].name]" :disabled="pageCopy[0][tableConfig.columns[(rowIndex - 1) * 2].name] == null || pageCopy[0][tableConfig.columns[(rowIndex - 1) * 2].name] == ''" placement="top-start">
+                  <td>
+                    <hite-enum v-model="pageCopy[0][tableConfig.columns[(rowIndex - 1) * 2].name]" v-if="tableConfig.columns[(rowIndex - 1) * 2].type == 'enum'" :enum="tableConfig.columns[(rowIndex - 1) * 2].enum" style="color: var(--basic-font-color)"></hite-enum>
+                    <span v-else style="color: var(--basic-font-color)">{{ pageCopy[0][tableConfig.columns[(rowIndex - 1) * 2].name] }}</span>
+                  </td>
+                </hite-tooltip>
+                <template v-if="(rowIndex - 1) * 2 + 1 < tableConfig.columns.length">
+                  <hite-tooltip effect="dark" :content="tableConfig.columns[(rowIndex - 1) * 2 + 1].label" :disabled="tableConfig.columns[(rowIndex - 1) * 2 + 1].label == null || tableConfig.columns[(rowIndex - 1) * 2 + 1].label == ''" placement="top-start">
+                    <th>{{ tableConfig.columns[(rowIndex - 1) * 2 + 1].label }}</th>
+                  </hite-tooltip>
+                  <hite-tooltip effect="dark" :content="tableConfig.columns[(rowIndex - 1) * 2 + 1].type == 'enum'? getEnumLabel(pageCopy[0][tableConfig.columns[(rowIndex - 1) * 2 + 1].name], tableConfig.columns[(rowIndex - 1) * 2 + 1].enum): pageCopy[0][tableConfig.columns[(rowIndex - 1) * 2 + 1].name]" :disabled="pageCopy[0][tableConfig.columns[(rowIndex - 1) * 2 + 1].name] == null || pageCopy[0][tableConfig.columns[(rowIndex - 1) * 2 + 1].name] == ''" placement="top-start">
+                    <td>
+                      <hite-enum v-model="pageCopy[0][tableConfig.columns[(rowIndex - 1) * 2 + 1].name]" v-if="tableConfig.columns[(rowIndex - 1) * 2 + 1].type == 'enum'" :enum="tableConfig.columns[(rowIndex - 1) * 2 + 1].enum" style="color: var(--basic-font-color)"></hite-enum>
+                      <span v-else style="color: var(--basic-font-color)">{{ pageCopy[0][tableConfig.columns[(rowIndex - 1) * 2 + 1].name] }}</span>
+                    </td>
+                  </hite-tooltip>
+                </template>
+              </template>
+            </tr>
+          </template>
+        </tbody>
+      </table>
+    </main>
+    <no-data v-if="showLoading" text="加载中..." class="concerned_indicators_no_data"></no-data>
+    <hite-beeper v-if="isBeeper && settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaitTable"></hite-beeper>
+    <hite-beeper type="websocket" :topics="'indicator_cache_compensate_'+ settingData.uuid" @beep="repaitTable"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
@@ -37,6 +78,7 @@
    import widgetService from '@/api/home/widget/widgetService.js';
    import resourcePicker from "@/app/components/resource/picker/index.vue";
    import errNotice from "@/app/home/components/err-notice/index.vue"
+   import noData from "@/app/home/components/no-data"
    import { pageSizes } from '@/app/home/common/index.js'
 
    export default {
@@ -44,6 +86,7 @@
     components: {
       resourcePicker,
       errNotice,
+      noData
     },
     props: {
       settingData: {
@@ -68,7 +111,8 @@
         page: [],
         pageCopy: [],
         orderColName: null,
-        orderRank: null
+        orderRank: null,
+        showLoading: false,
       }
     },
     mounted() {
@@ -91,7 +135,7 @@
           config: this.settingData,
           indicator: this.settingData.indicator,
           indicatorItem: this.settingData.indicatorItem.join(','),
-          orderItem: this.settingData.orderItem,
+          orderItem: this.settingData.orderItem? this.settingData.orderItem: this.settingData.indicatorItem[0],
           orderType: this.settingData.orderType,
         }).then(res => {
           if(res.status == 200) {
@@ -112,11 +156,15 @@
               }
 
             })
-            if(res.data[0].objectList != null) {
+            if(res.data[0].objectList != null && res.data[0].objectList.length > 0) {
+              this.showLoading = false
               this.page = res.data[0].objectList
               this.pageCopy = JSON.parse(JSON.stringify(this.page))
               this.tableConfig.total = this.page.length
             } else {
+              if(res.data[0].needPrompt) {
+                this.showLoading = true
+              }
               this.page = []
               this.pageCopy = []
               this.tableConfig.total = 0
@@ -160,6 +208,14 @@
       },
       multiHandleCurrentChange(val) {
         this.tableConfig.pageNum = val
+      },
+      getEnumLabel(val, key) {
+        if(key == null || key == '') {
+          return val
+        } else if(this.$store.getters.dictionaryInfo[key].options.find(v => v.value == val) != null) {
+          return this.$store.getters.dictionaryInfo[key].options.find(v => v.value == val).label
+        }
+        return val
       }
     },
   }
@@ -169,9 +225,6 @@
     width: 100%;
     min-width: 480px;
     height: 100%;
-    padding-left: 8px;
-    padding-right: 8px;
-    padding-top: 8px;
     margin: 0 auto;
     background: var(--dashboard-chart-bg);
     display: flex;
@@ -179,12 +232,13 @@
     .resouce-name {
       display: flex;
       align-items: center;
+      margin-bottom: 8px;
       .resouce-name-label {
         height: 32px;
         margin-right: 8px;
         margin-left: 1px;
         font-size: 14px;
-        font-weight: 600;
+        // font-weight: 600;
         color: var(--basic-font-color);
         line-height: 32px;
       }
@@ -193,7 +247,10 @@
       }
     }
     .wd-table-wrapper {
-      height: calc(100% - 32px);
+      height: 100%;
+      padding-left: 8px;
+      padding-right: 8px;
+      padding-top: 8px;
       border: 1px solid transparent;
       display: flex;
       flex-direction: column;
@@ -212,6 +269,81 @@
           }
         }
       }
+    }
+    .content {
+      .table {
+        width: 100%;
+        border-bottom: solid 1px var(--el-collapse-item-border-color);
+        border-collapse:collapse;
+        table-layout: fixed;
+        .table-body {
+          width: 100%;
+          .tr {
+            >th, >td {
+              padding-top: 0;
+              padding-bottom: 0;
+              padding-left: 12px;
+              padding-right: 12px;
+              font-size: 14px;
+              font-weight: 400;
+              height: 36px;
+              line-height: 36px;
+              color: var(--basic-font-color);
+              vertical-align: middle;
+              border: solid 1px var(--el-collapse-item-border-color);
+            }
+            th {
+              width: 130px;
+              font-weight: 600;
+              text-align: left;
+              white-space: nowrap;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              background: var(--el-collapse-item__header-bg);
+              &:first-of-type {
+                border-left: 0 none;
+              }
+            }
+            td {
+              text-align: left;
+              overflow: hidden; 
+              white-space: nowrap;
+              text-overflow: ellipsis;
+              background: var(--basic-bg-color);
+              &:last-of-type {
+                border-right: 0 none;
+              }
+            }
+            &:first-of-type {
+              >th, >td {
+                border-top: 0 none;
+              }
+            }
+            .mul-line-textarea {
+              display: block;
+              margin: 0;
+              width: 100%;
+              height: 70px;
+              line-height: 26px;
+              font-size: 14px;
+              font-weight: 400;
+              color: var(--basic-font-color);
+              background: var(--basic-bg-color);
+              border: 0 none;
+              resize: none;
+              overflow-x: hidden;
+              overflow-y: auto;
+              &:focus-visible {
+                outline: none;
+              }
+            }
+          }
+        }
+      }
+    }
+    .concerned_indicators_no_data {
+      position: absolute;
+      background: var(--dashboard-chart-bg);
     }
   }
 </style>

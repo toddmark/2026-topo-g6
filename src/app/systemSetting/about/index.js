@@ -138,7 +138,7 @@ export default {
               this.usedTable.push({
                 resourceClass: firstItem.name,
                 subResourceClass: null,
-                used: null,
+                used: firstItem.count,
                 sumTotal: firstItem.count
               })
               currIndex++

@@ -38,6 +38,10 @@ import Link_topNSetting from './widget/link_topN/setting.vue'
 import Link_topNChart from './widget/link_topN/chart.vue'
 import Host_resource_last_samplingSetting from './widget/host_resource_last_sampling/setting.vue'
 import Host_resource_last_samplingChart from './widget/host_resource_last_sampling/chart.vue'
+import Subordinate_deviceSetting from './widget/subordinate_device/setting.vue';
+import Subordinate_deviceChart from './widget/subordinate_device/chart.vue';
+import HealthSetting from './widget/health/setting.vue';
+import HealthChart from './widget/health/chart.vue';
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
 
@@ -84,11 +88,15 @@ export default {
     Link_topNChart,
     Host_resource_last_samplingSetting,
     Host_resource_last_samplingChart,
+    Subordinate_deviceSetting,
+    Subordinate_deviceChart,
+    HealthSetting,
+    HealthChart
   },
-  props:{
+  props: {
     type: {}
   },
-  data(){
+  data() {
     return {
       dashboardType: this.type,
       dashboardList: [],
@@ -102,7 +110,7 @@ export default {
       },
       addRules: {
         label: [
-          { required: true, message: '不能为空', trigger: 'blur'  }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ]
       },
       rowHeight: 50,
@@ -113,14 +121,14 @@ export default {
       renameLabel: '',
       widgetTableConfig: {
         selectMode: "single",
-        columns:[
-          { name: "label", label: "面板名称", width:120},
-          { name: "description", label: "描述", width:150, sortable:false},
-          { name: "version", label: "版本", width:80},
+        columns: [
+          { name: "label", label: "面板名称", width: 120 },
+          { name: "description", label: "描述", width: 150, sortable: false },
+          { name: "version", label: "版本", width: 80 },
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
-          { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true},
+          { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true },
         ],
-        sort: { column: 'updatedTime',order: 'desc'},
+        sort: { column: 'updatedTime', order: 'desc' },
       },
       widgetPage: [],
       dialogSettingWidgetVisible: false,
@@ -149,12 +157,15 @@ export default {
         'topology',
         'link_topN',
         'host_resource_last_sampling',
-      ]
+        'health'
+      ],
+      selectedWidget: null,
+      copyItem: null,
     }
   },
   created() {
     this.getDashboardList().then(() => {
-      if(this.dashboardList && this.dashboardList.length > 0) {
+      if (this.dashboardList && this.dashboardList.length > 0) {
         this.handleItem(this.dashboardList[0].id)
       }
     })
@@ -181,7 +192,7 @@ export default {
   methods: {
     getDashboardList() {
       return dashboardService.queryAllDashboard(this.dashboardType).then(res => {
-        if(res.status == 200) {
+        if (res.status == 200) {
           this.dashboardList = res.data
         } else {
           // this.$message.error(res.message);
@@ -191,9 +202,10 @@ export default {
     },
     getWidgetList(config) {
       widgetService.queryWidgetList(config).then(res => {
-        if(res.status == 200) {
+        if (res.status == 200) {
           this.widgetPage = res.data.rows
           this.widgetTableConfig.total = res.data.total
+          this.selectedWidget = null
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
@@ -201,7 +213,7 @@ export default {
       })
     },
     getItem(id) {
-      if(this.beChanged) {
+      if (this.beChanged) {
         this.$confirm('有数据未保存，确认继续吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
@@ -221,19 +233,19 @@ export default {
     handleItem(id) {
       // 每次实例初始化时，都清除上一次的tooltip
       const tooltipDoms = document.getElementsByClassName('port-detail-tooltip')
-      if(tooltipDoms && tooltipDoms.length > 0) {
+      if (tooltipDoms && tooltipDoms.length > 0) {
         const tooltipDomsLen = tooltipDoms.length
-        for(let i = tooltipDomsLen-1; i >= 0; i--) {
+        for (let i = tooltipDomsLen - 1; i >= 0; i--) {
           tooltipDoms[i].parentNode.removeChild(tooltipDoms[i])
         }
       }
       this.activeId = id
       dashboardService.queryDashboardById(this.activeId).then(res => {
-        if(res.status == 200) {
+        if (res.status == 200) {
           this.currItem = res.data
-          if(this.currItem && this.currItem.widgets) {
+          if (this.currItem && this.currItem.widgets) {
             this.widgets = this.currItem.widgets
-            for(let w of this.widgets){
+            for (let w of this.widgets) {
               this.$set(w, 'i', w.name + randomName(16))
               this.$set(w, 'w', w.width)
               this.$set(w, 'h', w.height)
@@ -257,7 +269,7 @@ export default {
       this.state = 'edit'
     },
     goback() {
-      if(this.beChanged) {
+      if (this.beChanged) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
@@ -277,15 +289,15 @@ export default {
       }
     },
     save() {
-      if(this.currItem && this.currItem.widgets) {
+      if (this.currItem && this.currItem.widgets) {
         this.widgets = this.currItem.widgets
-        for(let w of this.widgets){
+        for (let w of this.widgets) {
           w.width = w.w
           w.height = w.h
         }
       }
       dashboardService.editDashboard(this.currItem).then(res => {
-        if(res.status === 200) {
+        if (res.status === 200) {
           this.$message({
             message: '保存成功',
             type: 'success'
@@ -297,7 +309,7 @@ export default {
           //   message: '保存失败:'+res.message,
           //   type: 'error'
           // });
-          this.$errorTip('保存失败:'+res.message);
+          this.$errorTip('保存失败:' + res.message);
         }
       })
     },
@@ -305,17 +317,18 @@ export default {
       this.dialogAddWidgetVisible = true
     },
     closeDialogAddWidget() {
+      this.selectedWidget = null
       this.dialogAddWidgetVisible = false
       this.widgetTableConfig.pageNum = 1
     },
     copyWidget(item) {
       let maxY = 0
       this.widgets.forEach(w => {
-        if(maxY < w.y) {
+        if (maxY < w.y) {
           maxY = w.y
         }
       })
-      const tempItem = {
+      this.copyItem = {
         x: 0,
         y: maxY,
         width: 12,
@@ -331,15 +344,12 @@ export default {
           ...item.config
         }
       }
-      this.widgets.push(tempItem)
-      this.beChanged = true
       this.$nextTick(() => {
-        this.settingWidget(tempItem)
+        this.dialogSettingWidgetVisible = true
       })
     },
-    confirmWidget() {
-      const selectedWidget = this.$refs.table.getSelection()
-      if (selectedWidget == null) {
+    confirmAddWidget() {
+      if (this.selectedWidget == null) {
         this.$message({
           message: '请选择面板',
           type: 'warning'
@@ -348,33 +358,31 @@ export default {
       }
       let maxY = 0
       this.widgets.forEach(w => {
-        if(maxY < w.y) {
+        if (maxY < w.y) {
           maxY = w.y
         }
       })
-      const tempItem = {
+      this.copyItem = {
         x: 0,
         y: maxY,
         width: 12,
         w: 12,
         height: 8,
         h: 8,
-        i: selectedWidget.name + randomName(16),
-        name: selectedWidget.name,
+        i: this.selectedWidget.name + randomName(16),
+        name: this.selectedWidget.name,
         showLabel: '1',
-        label: selectedWidget.label,
+        label: this.selectedWidget.label,
         frequency: -1,
         config: {
-          ...selectedWidget,
+          ...this.selectedWidget,
           hasSetting: false
         }
       }
-      this.widgets.push(tempItem)
       this.dialogAddWidgetVisible = false
       this.widgetTableConfig.pageNum = 1
-      this.beChanged = true
       this.$nextTick(() => {
-        this.settingWidget(tempItem)
+        this.dialogSettingWidgetVisible = true
       })
     },
     renameDashboard(item) {
@@ -389,11 +397,11 @@ export default {
         });
         return
       }
-      if(!this.renameLock) {
+      if (!this.renameLock) {
         this.renameLock = true
         item.label = this.renameLabel
         dashboardService.renameDashboard(item).then(res => {
-          if(res.status === 200) {
+          if (res.status === 200) {
             this.$message({
               message: '修改名称成功',
               type: 'success'
@@ -407,7 +415,7 @@ export default {
             //   message: '修改名称失败:'+res.message,
             //   type: 'error'
             // });
-            this.$errorTip('修改名称失败:'+res.message);
+            this.$errorTip('修改名称失败:' + res.message);
           }
           this.renameId = null
         })
@@ -431,13 +439,13 @@ export default {
         type: 'warning'
       }).then(() => {
         dashboardService.delDashboard([item.id]).then(res => {
-          if(res.status === 200) {
+          if (res.status === 200) {
             this.$message({
               message: '删除成功',
               type: 'success'
             });
             this.getDashboardList().then(() => {
-              if(this.dashboardList && this.dashboardList.length > 0) {
+              if (this.dashboardList && this.dashboardList.length > 0) {
                 this.handleItem(this.dashboardList[0].id)
               } else {
                 this.currItem = null
@@ -450,7 +458,7 @@ export default {
             //   message: '删除失败:'+res.message,
             //   type: 'error'
             // });
-            this.$errorTip('删除失败:'+res.message);
+            this.$errorTip('删除失败:' + res.message);
           }
         })
       }).catch(() => {
@@ -467,7 +475,7 @@ export default {
       this.$refs.addDashboardForm.validate(async valid => {
         if (valid) {
           dashboardService.addDashboard(this.addForm).then(res => {
-            if(res.status === 200) {
+            if (res.status === 200) {
               this.$message({
                 message: '新增成功',
                 type: 'success'
@@ -481,7 +489,7 @@ export default {
               //   message: '新增失败:'+res.message,
               //   type: 'error'
               // });
-              this.$errorTip('新增失败:'+res.message);
+              this.$errorTip('新增失败:' + res.message);
             }
           })
         } else {
@@ -490,39 +498,51 @@ export default {
       })
     },
     refreshWidget(item) {
-      if(item.config.hasSetting && !item.busy) {
+      if (item.config.hasSetting && !item.busy) {
         this.$refs[item.i][0].refreshChart()
       }
     },
     settingWidget(item) {
-      this.currWidget = item
+      this.copyItem = item
+      this.copyItem.nopush = true
       this.dialogSettingWidgetVisible = true
     },
     confirmSettingWidget() {
-      this.$refs[this.currWidget.name + 'Setting'].getForm(data => {
-        if(!data) {
+      this.$refs[this.copyItem.name + 'Setting'].getForm(data => {
+        if (!data) {
           return
         }
+        const nopush = this.copyItem.nopush
+        Reflect.deleteProperty(this.copyItem, 'nopush')
+        this.currWidget = this.copyItem
         this.currWidget.showLabel = data.showLabel
         this.currWidget.label = data.label
         this.currWidget.frequency = data.frequency
         this.currWidget.i = data.name + randomName(16),
-        this.currWidget.config = data
+          this.currWidget.config = data
         this.currWidget.config.hasSetting = true
+        if (!nopush) {
+          this.widgets.push(this.currWidget)
+        }
+        this.copyItem = null
         this.dialogSettingWidgetVisible = false
       })
 
       this.beChanged = true
     },
+    closeSettingWidgetDialog() {
+      this.copyItem = null
+      this.dialogSettingWidgetVisible = false
+    },
     delWidget(item) {
       const index = this.widgets.findIndex(w => w.i === item.i)
-      if(index >= 0) {
+      if (index >= 0) {
         this.widgets.splice(index, 1)
         this.beChanged = true
       }
     },
     resize() {
-      if(this.$route.name !== 'dashboard') {
+      if (this.$route.name !== 'dashboard') {
         return
       }
       this.$nextTick(() => {
@@ -540,10 +560,13 @@ export default {
     },
     closeLeft() {
       this.isUnfold = !this.isUnfold
-      this.switchIcon = this.isUnfold? 'to-left': 'to-right'
+      this.switchIcon = this.isUnfold ? 'to-left' : 'to-right'
     },
     isBusy(item, val) {
       this.$set(item, 'busy', val)
+    },
+    selectWidgetChange(row) {
+      this.selectedWidget = row
     }
   },
   beforeDestroy() {

@@ -12,7 +12,7 @@
         <section class="right-flexible-wrapper">
           <div class="form-wrapper">
             <hite-main-table ref="table" v-if="tableLoaded" v-model="tableConfig" :page="page" @load="loadPage">
-              <template #headers>
+              <template #headers v-if="$hasPermission('index:performance:enable')">
                 <hite-button @click="batch(true);">启用</hite-button>
                 <hite-button @click="batch(false);">停用</hite-button>
               </template>

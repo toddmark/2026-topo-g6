@@ -108,7 +108,8 @@ export default {
       multipleSelection: [],
     };
   },
-  created() {},
+  created() {
+  },
   methods: {
     queryList(config) {
       stormAlarmService.stormAlarmPage(config).then((res) => {

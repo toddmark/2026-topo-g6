@@ -1,6 +1,6 @@
 <template>
   <hite-form ref="control_view"  :label-width="labelWidth" :labelPosition="labelPosition">
-    <hite-form-item :label="label">
+    <hite-form-item :label="label" iStyle="padding-right: 0">
       <dashboard :dashboardName="element.parameters.dashboardName" :params="params"></dashboard>
     </hite-form-item>
   </hite-form>

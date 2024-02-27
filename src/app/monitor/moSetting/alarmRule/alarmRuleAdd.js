@@ -1,10 +1,12 @@
 import metricsService from '@/api/monitor/metricsService.js';
 import alarmRuleService from '@/api/monitor/alarmRuleService.js';
 import moTemplateService from "@/api/monitor/moTemplateService.js";
+import AlarmInput from '@/app/components/alarm/input';
 
 export default {
   name: 'alarmRuleAdd',
   components: {
+    AlarmInput
   },
   data() {
     var validateExpressions = (rule, value, callback) => {

@@ -7,7 +7,7 @@ import HistoryChart from "@/app/monitor/alarm/chart/historyIndex.vue";
 import StormAlarmPlay from "@/app/monitor/alarm/chart/stormAlarmPlay.vue";
 import utils from '@/utils/utils.js'
 import { getArray, isObject } from "@/utils/index.js";
-import { levelOrderTraversal } from "@/utils/tree";
+import { flatTree } from "@/utils/tree";
 import fileService from "@/api/file/fileService.js";
 import moTemplateService from "@/api/monitor/moTemplateService.js";
 import kbLabelService from "@/api/kb/kbSetting/kbLabel/kbLabelService";
@@ -20,6 +20,7 @@ import { syslogLevel, syslogType } from '../moSetting/sampling/constant';
 
 import conditionTableVue from "../moSetting/syslogSetting/conditionTable.vue";
 import { debounce } from "lodash";
+import AlarmLabel from '@/app/components/alarm/label';
 
 export default {
   name: 'alarmDetail',
@@ -31,6 +32,7 @@ export default {
     conditionTableVue,
     Tinymce,
     StormAlarmPlay,
+    AlarmLabel
   },
   data() {
     return {
@@ -105,7 +107,6 @@ export default {
         categoryOptions: [],
       },
       // 新增知识 dialog -- end
-      dialogConfirmVisible: false,
       showRecoverChartVisible: false,
       showAlarmChartVisible: false,
       confirmRules: {
@@ -198,7 +199,8 @@ export default {
       showEllipsis: false,
       alarmRuleDetailVisible: false,
       delayOptions: [{ value: 0, label: "0次" }, { value: 1, label: "1次" }, { value: 2, label: "2次" }, { value: 3, label: "3次" }],
-      templateOptions: []
+      templateOptions: [],
+      showLeaveMessageTooltip: false,
     }
   },
   watch: {
@@ -281,6 +283,10 @@ export default {
   created() {
     this.form.id = this.$route.params.id
     this.getAlarm()
+  },
+  deactivated() {
+    // 页面失活，隐藏message弹窗
+    this.closeLeaveMessageTooltip();
   },
   methods: {
     ...mapActions({
@@ -523,13 +529,6 @@ export default {
         return (d + "天" + h + "时" + m + "分" + s + "秒")
       }
     },
-    popConfirmAlarm() {
-      this.confirmForm.alarmId = this.form.id
-      this.confirmForm.confirmInfo = ""
-      this.confirmForm.fileCode = ""
-      this.confirmForm.fileName = ""
-      this.dialogConfirmVisible = true
-    },
     confirmAlarm() {
       this.$refs.confirmForm.validate(async (valid) => {
         if (valid) {
@@ -543,7 +542,7 @@ export default {
                 type: 'success',
               });
               this.getAlarm()
-              this.dialogConfirmVisible = false
+              this.closeLeaveMessageTooltip();
             } else {
               // this.$message.error(res.message);
               this.$errorTip(res.message)
@@ -621,19 +620,6 @@ export default {
         return ''
       }
       return utils.timestampToString(time, 'YYYY-MM-dd HH:mm:ss')
-    },
-    getLevelStatusColor(level) {
-      if (level == "1") {
-        return "hint"
-      } else if (level == "2") {
-        return "general"
-      } else if (level == "3") {
-        return "lurgency"
-      } else if (level == "4") {
-        return "senior"
-      } else if (level == "5") {
-        return "urgency"
-      }
     },
     downFile(fileCode) {
       fileService.download(fileCode)
@@ -817,18 +803,15 @@ export default {
           const data = getArray(res.data);
           const categoryOptions = [];
 
-          levelOrderTraversal({
-            root: data, cb: ({ node }) => {
-              if (node.parentId !== 0) {
-                const { label, id: value } = node;
-                const option = {
-                  label,
-                  value,
-                };
-                categoryOptions.push(option);
-              }
-            }
-          });
+          flatTree({ tree: data })
+            .map((node) => {
+              const { label, id: value } = node;
+              const option = {
+                label,
+                value,
+              };
+              categoryOptions.push(option);
+            });
 
           this.addKbData.categoryOptions = categoryOptions;
         } else {
@@ -918,6 +901,21 @@ export default {
     },
     showStormAlarmPlay() {
       this.$refs.stormAlarmPlay.showDialog();
-    }
+    },
+    openLeaveMessageTooltip() {
+      if (this.showLeaveMessageTooltip) {
+        this.closeLeaveMessageTooltip();
+      } else {
+        this.confirmForm.alarmId = this.form.id
+        this.confirmForm.confirmInfo = ""
+        this.confirmForm.fileCode = ""
+        this.confirmForm.fileName = ""
+        this.showLeaveMessageTooltip = true;
+        this.$refs.confirmForm.resetFields();
+      }
+    },
+    closeLeaveMessageTooltip() {
+      this.showLeaveMessageTooltip = false;
+    },
   },
 };

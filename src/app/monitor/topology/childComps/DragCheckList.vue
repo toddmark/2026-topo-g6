@@ -37,6 +37,12 @@ export default {
     };
   },
 
+  watch: {
+    listData(newVal) {
+      this.treeData = newVal;
+    }
+  },
+
   mounted() {},
 
   methods: {
@@ -48,14 +54,24 @@ export default {
     },
 
     check(data, { checkedNodes, checkedKeys }) {
-      const wantedMenus = this.listData.map((item) => ({
-        id: item.id,
-        label: item.label,
-        name: item.name,
-        checked: checkedKeys.includes(item.id),
-      }));
-      this.treeData = wantedMenus;
+      // const wantedMenus = this.listData.map((item) => ({
+      //   id: item.id,
+      //   label: item.label,
+      //   name: item.name,
+      //   checked: checkedKeys.includes(item.id),
+      // }));
+      // this.treeData = wantedMenus;
       this.defaultCheckedKeys = checkedKeys;
+      const choosenId = checkedNodes.map(item => item.id);
+      this.treeData.map(item => {
+        if (choosenId.includes(item.id)) {
+          item.checked = true;
+        } else {
+          item.checked = false;
+        }
+        return item;
+      })
+      console.log("🚀 ~ check ~ treeData:", this.treeData)
       this.$emit("check", this.treeData);
     },
 

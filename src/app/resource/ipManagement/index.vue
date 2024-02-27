@@ -103,7 +103,7 @@
         element-loading-text=" "
         element-loading-spinner=" "
       >
-        <el-button @click="handleHistoryDialogCancel">取消</el-button>
+        <hite-button @click="handleHistoryDialogCancel">取消</hite-button>
       </div>
     </hite-dialog>
   </div>

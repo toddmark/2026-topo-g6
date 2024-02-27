@@ -1,11 +1,14 @@
 import alarmService from '@/api/monitor/alarmService.js'
 import fileService from "@/api/file/fileService.js";
+import formDataService from "@/api/form/formDataService.js";
 import { getString, tryParse } from "@/utils/index";
 import { getTreeDataWithCount, getTreeData } from "./utils/tree";
+import AlarmLabel from '@/app/components/alarm/label';
 
 export default {
   name: 'alarm',
   components: {
+    AlarmLabel
   },
   data() {
     const { treeData } = getTreeData();
@@ -78,12 +81,12 @@ export default {
         operation: {
           width: 70,
           actions: [
-            { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm },
             {
-              label: "人工恢复", icon: "&#xe630;", act: this.recoverAlarm, validate: (row, index) => {
+              label: "人工恢复", icon: "&#xe630;", act: this.recoverAlarm, permission: "monitor:alarm:recover'", validate: (row, index) => {
                 return row.alarmStatus == 'ALARM';
               }
-            }
+            },
+            { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm },
           ]
         },
         sort: { column: 'alarmTime', order: 'desc' },
@@ -112,7 +115,7 @@ export default {
             }
           },
           {
-            name: "resourceName", label: "资源名称", width: 120, type: "router", router: { name: "resourceShow", params: [{ paramKey: 'meta', key: "resourceClass" }, { template: "resource" }, { paramKey: 'id', key: "resourceId" }] }, hidden: () => {
+            name: "resourceName", label: "资源名称", width: 120, type: "template", hidden: () => {
               return this.currTreeType !== 'trap'
             }
           },
@@ -157,12 +160,12 @@ export default {
         operation: {
           width: 70,
           actions: [
-            { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm },
             {
-              label: "人工恢复", icon: "&#xe630;", act: this.recoverAlarm, validate: (row, index) => {
+              label: "人工恢复", icon: "&#xe630;", act: this.recoverAlarm, permission: "monitor:alarm:recover'", validate: (row, index) => {
                 return row.alarmStatus == 'ALARM';
               }
-            }
+            },
+            { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm },
           ]
         },
         sort: { column: 'alarmTime', order: 'desc' },
@@ -182,16 +185,47 @@ export default {
           { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width: 100, widthFixed: true },
           { name: "alarmTime", label: "告警时间", type: Date, width: 380, widthFixed: true },
           { name: "duration", label: "持续时长", width: 350, widthFixed: true, search: false, sortable: false },
+          {
+            name: "recoverTime", label: "恢复时间", type: Date, width: 180, widthFixed: true, hidden: () => {
+              return this.config.alarmStatus == 'ALARM'
+            }
+          },
+          {
+            name: "recoverReason", label: "恢复原因", type: 'enum', options: [{
+              label: '自动恢复',
+              value: 'AUTO_RECOVER'
+            }, {
+              label: '人工恢复',
+              value: 'ARTIFICIAL_RECOVER'
+            }, {
+              label: '规则更新',
+              value: 'DETECTOR_UPDATE'
+            }, {
+              label: '规则移除',
+              value: 'DETECTOR_REMOVE'
+            }, {
+              label: '规则停用',
+              value: 'DETECTOR_STOP'
+            }, {
+              label: '资源停用',
+              value: 'RESOURCE_STOP'
+            }, {
+              label: '资源删除',
+              value: 'RESOURCE_DELETED'
+            }], width: 100, widthFixed: true, hidden: () => {
+              return this.config.alarmStatus == 'ALARM'
+            }
+          },
         ],
         operation: {
           width: 70,
           actions: [
-            { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm },
             {
-              label: "人工恢复", icon: "&#xe630;", act: this.recoverAlarm, validate: (row, index) => {
+              label: "人工恢复", icon: "&#xe630;", act: this.recoverAlarm, permission: "monitor:alarm:recover'", validate: (row, index) => {
                 return row.alarmStatus == 'ALARM';
               }
-            }
+            },
+            { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm },
           ]
         },
         sort: { column: 'alarmTime', order: 'desc' },
@@ -222,10 +256,10 @@ export default {
         operation:{
           width: 70,
           actions: [
-            {label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm},
-            {label: "人工恢复", icon: "&#xe630;", act: this.recoverAlarm, validate:(row, index)=>{
+            {label: "人工恢复", icon: "&#xe630;", act: this.recoverAlarm, permission: "monitor:alarm:recover'", validate:(row, index)=>{
               return row.alarmStatus == 'ALARM';
-            }}
+            }},
+            {label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm},
           ]
         },
         sort: { column: 'alarmTime', order: 'desc'},
@@ -239,7 +273,8 @@ export default {
         ],
       },
       fileCategory: 'alarm',
-      showTable: true
+      showTable: true,
+      isExport: false
     }
 
   },
@@ -267,36 +302,43 @@ export default {
     loadPage(config) {
       config.filters = [...config.filters, ...this.config.filters]
       config = { ...this.config, ...config }
-      alarmService.queryAlarmList(config).then(res => {
-        if (res.status == 200) {
-          if (res.data.rows && res.data.rows.length > 0) {
-            res.data.rows = res.data.rows.map(item => {
-              this.$set(item, 'duration', this.__formatDuration(item.alarmTime, item.recoverTime))
-
-              if (this.currTreeType === "syslog") {
-                const alarmValue = tryParse(item.alarmValue);
-                const _content = getString(alarmValue.content);
-
-                item._content = _content;
-              }
-
-              return item;
-            })
+      if(!this.isExport) {
+        alarmService.queryAlarmList(config).then(res => {
+          if (res.status == 200) {
+            if (res.data.rows && res.data.rows.length > 0) {
+              res.data.rows = res.data.rows.map(item => {
+                this.$set(item, 'duration', this.__formatDuration(item.alarmTime, item.recoverTime))
+  
+                if (this.currTreeType === "syslog") {
+                  const alarmValue = tryParse(item.alarmValue);
+                  const _content = getString(alarmValue.content);
+  
+                  item._content = _content;
+                }
+  
+                return item;
+              })
+            }
+            this.page = res.data.rows
+            if (this.currTreeType == 'perf') {
+              this.tableConfig.total = res.data.total
+            } else if (["trap", "syslog"].includes(this.currTreeType)) {
+              this.tableConfigTrapSyslog.total = res.data.total
+            } else if (this.currTreeType == 'ip') {
+              this.tableConfigIp.total = res.data.total
+            } else if (this.currTreeType == 'storm') {
+              this.tableConfigNetstorm.total = res.data.total
+            }
+            this.isBeeper = true
+          } else {
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
           }
-          this.page = res.data.rows
-          if (this.currTreeType == 'perf') {
-            this.tableConfig.total = res.data.total
-          } else if (["trap", "syslog"].includes(this.currTreeType)) {
-            this.tableConfigTrapSyslog.total = res.data.total
-          } else if (this.currTreeType == 'ip') {
-            this.tableConfigIp.total = res.data.total
-          }
-          this.isBeeper = true
-        } else {
-          // this.$message.error(res.message);
-          this.$errorTip(res.message)
-        }
-      })
+        })
+      } else {
+        this.isExport = false
+        alarmService.downloadAlarm(config)
+      }
     },
     initAlarmCount() {
       return getTreeDataWithCount().then(({ treeData }) => {
@@ -326,10 +368,15 @@ export default {
       } else {
         this.currTreeType = node?.parent?.data?.type
       }
+
       if (this.currTreeType == 'perf') {
         this.tableConfig.pageNum = 1
-      } else {
+      } else if (this.currTreeType == 'trap' || this.currTreeType == 'syslog') {
         this.tableConfigTrapSyslog.pageNum = 1
+      } else if (this.currTreeType == 'ip') {
+        this.tableConfigIp.pageNum = 1
+      } else if (this.currTreeType == 'storm') {
+        this.tableConfigNetstorm.pageNum = 1
       }
       this.config.alarmType = this.currTreeType
       this.config.alarmStatus = this.currTreeId < 0 ? null : this.currTreeId%2 === 1 ? 'ALARM' : 'RECOVER'
@@ -486,6 +533,24 @@ export default {
         type: 'warning'
       });
       return
+    },
+    handleResourceNameClick(data) {
+      const meta = "Resource";
+      const formName = this.__getMetaForm(meta, "RESOURCE", "config");
+
+      formDataService.get(formName, data.row.resourceId).then(res => {
+        if (res.status == 200) {
+          this.$toPage({name: 'resourceShow', params:{meta: data.row.resourceClass, template: 'resource', id: data.row.resourceId}});
+        } else if (res.status == 404) {
+          this.$message.warning("该资源已删除");
+        } else {
+          this.$error("读取资源失败", res);
+        }
+      })
+    },
+    exportAlarm() {
+      this.isExport = true
+      this.$refs.table.reloadData()
     }
   },
 };

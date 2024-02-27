@@ -75,12 +75,16 @@ Vue.mixin({
     },
     $$pageSizes() {
       let height = window.innerHeight;
-      if (height < 850) {
-        return [10, 20, 50, 100];
-      } else {
+      if (this.$$bigScreen) {
         return [15, 30, 50, 100];
+      } else {
+        return [10, 20, 50, 100];
       }
     },
+    $$bigScreen() {
+      let height = window.innerHeight;
+      return height > 850;
+    }
   },
   methods: {
     $toPage(to, close) {
@@ -172,7 +176,7 @@ Vue.mixin({
       let root = this.$root;
       let appMain = this.findAppMain(root.$children);
       const instance = this._findRouterComponentInstance(routeInfo.path, appMain)
-      if(!instance) {
+      if (!instance) {
         return
       }
       if (instance.unsave) {
@@ -196,14 +200,14 @@ Vue.mixin({
       // console.log(this.$store.state.tagsView.visitedViews);
       let arr = [];
       for (let routeInfo of this.$store.state.tagsView.visitedViews) {
-        if (this.$route.fullPath !== routeInfo.fullPath) {
-          arr.push({name: routeInfo.name, path: routeInfo.path});
+        if (this.$route.path !== routeInfo.path) {
+          arr.push({ name: routeInfo.name, path: routeInfo.path });
         }
       }
-      for(let rt of arr){
+      for (let rt of arr) {
         this.__deleteCache(rt);
       }
-      
+
     },
     $updateVisitedView(view) {
       this.$store.dispatch("tagsView/updateVisitedView", view);
@@ -368,8 +372,8 @@ Vue.mixin({
       const h = this.$createElement;
       this.$msgbox({
         title: '警告',
-        message: h('p', { class: 'message-section'}, [
-          h('i', { class: 'iconfont', style: 'color: #147BF4; font-size: 24px;', domProps: {innerHTML: '&#xe696;'}}),
+        message: h('p', { class: 'message-section' }, [
+          h('i', { class: 'iconfont', style: 'color: #147BF4; font-size: 24px;', domProps: { innerHTML: '&#xe696;' } }),
           h('span', { style: 'color: var(--basic-font-color); font-size: 14px; font-weight: 400; margin-left: 10px;' }, msg)
         ]),
         dangerouslyUseHTMLString: true,
@@ -382,9 +386,9 @@ Vue.mixin({
     $filterNode(value, data, node, labelProp) { // 树组件过滤函数
       if (!value) return true;
       let nodeLabel = ''
-      if(labelProp != null) {
+      if (labelProp != null) {
         let type = typeof labelProp
-        if(type == 'function') {
+        if (type == 'function') {
           nodeLabel = labelProp(data)
         } else {
           labelProp = labelProp || 'label'
@@ -394,11 +398,11 @@ Vue.mixin({
         labelProp = labelProp || 'label'
         nodeLabel = data[labelProp]
       }
-      return nodeLabel != null && nodeLabel != '' && nodeLabel.toUpperCase().indexOf(value.toUpperCase()) !== -1;
+      return nodeLabel != null && nodeLabel != '' && nodeLabel.toUpperCase().trim().indexOf(value.toUpperCase().trim()) !== -1;
     },
     $watchPropsChange(props, callback) {
-      if(Array.isArray(props)) {
-        if(props && props.length > 0) {
+      if (Array.isArray(props)) {
+        if (props && props.length > 0) {
           props.forEach(prop => {
             this.$watch(prop, (newVal, oldVal) => {
               callback && callback(newVal, oldVal)
@@ -409,7 +413,7 @@ Vue.mixin({
           })
         }
       } else {
-        if(props != null && props != '') {
+        if (props != null && props != '') {
           this.$watch([props], (newVal, oldVal) => {
             callback && callback(newVal, oldVal)
             this.unsave = true
@@ -418,6 +422,15 @@ Vue.mixin({
           })
         }
       }
+    },
+    $hasPermission(code) {
+      const permissions = this.$store.getters.permissions
+      if (permissions) {
+        if (permissions.includes(code)) {
+          return true
+        }
+      }
+      return false
     },
     __newFilter(column, comparison, params, condition) {
       return filterUtils.newFilter(column, comparison, params, condition)
@@ -438,9 +451,9 @@ Vue.mixin({
     },
     __getMetaClass(name, template) {
       let metaClass = meta.getMetaClass(name, template);
-      if(metaClass != null){
+      if (metaClass != null) {
         return JSON.parse(JSON.stringify(metaClass));
-      }else{
+      } else {
         return null;
       }
     },
@@ -456,9 +469,27 @@ Vue.mixin({
         }
       }
     },
+    __getDefaultResourceLabel(data) {
+      const { resourceClass, ip } = data;
+      const resourceClassCN = this.__getMetaLabel(resourceClass);
+      const resource = { label: "" };
+
+      if (resourceClassCN) {
+        resource.label += resourceClassCN;
+      }
+
+      if (ip) {
+        if (resource.label) {
+          resource.label += `[${ip}]`;
+        } else {
+          resource.label += `${ip}`;
+        }
+      }
+
+      return resource;
+    },
     __getResourceIcon(resource) {
       let icon = resource.icon;
-      console.log("xxx")
       if (icon == null || icon == "") {
         return this.__getMetaIcon(resource.metaClass);
       } else {
@@ -466,9 +497,9 @@ Vue.mixin({
       }
     },
     __getMetaBloods(name, template) {
-      if(name != null && name != ""){
+      if (name != null && name != "") {
         return meta.getBloods(name, template);
-      }else{
+      } else {
         return [];
       }
     },
@@ -510,6 +541,20 @@ Vue.mixin({
         return "alarm-level-urgency-color"
       }
     },
+    __getAlarmLevelColorValue(level) {
+      if (level == "5") {
+        return "#EC3F3F"
+      } else if (level == "4") {
+        return "#C23AB5"
+      } else if (level == "3") {
+        return "#E77913"
+      } else if (level == "2") {
+        return "#D9C300"
+      } else if (level == "1") {
+        return "#2D9EED"
+      }
+    },
+
     _findRouterComponentInstance(path, appMain) { // 获取路由对应的vue实例
       if (appMain == null) {
         console.log("no find appMain");
@@ -668,6 +713,19 @@ Vue.mixin({
       }
       return res;
     },
+    __formatDurationTime(time1, time2) {
+      if (time2 == null) {
+        time2 = parseInt(new Date().getTime());
+      }
+
+      const durationTime = time2 - time1;
+      const durationCN = this.__formatDuration(time1, time2);
+
+      return {
+        durationCN,
+        durationTime,
+      };
+    },
     __getAvatar(account) {
       let info = this.$store.getters.accountsCache[account];
       if (info == null) {
@@ -684,6 +742,17 @@ Vue.mixin({
       const dictionaryCache = this.$store.getters.dictionaryInfo;
       return dictionaryCache[name];
     },
+    __translateByEnum(name, value) {
+      let dict = this.__getEnum(name);
+      if (value != null && dict != null && dict.options != null) {
+        for (let op of dict.options) {
+          if ((value + "") === op.value) {
+            return op.label;
+          }
+        }
+      }
+      return value;
+    },
     __getOptions(name) {
       let em = this.__getEnum(name);
       if (em == null) {
@@ -699,7 +768,7 @@ Vue.mixin({
       return utils.endsWith(str, suffix);
     },
     //数据千进制
-    __tFormatUnit(value, unit, defalutValue) {
+    __tFormatUnit(value, unit, defalutValue, fixed) {
       if (unit == null || unit == "") {
         return value;
       } else {
@@ -711,13 +780,13 @@ Vue.mixin({
             str = defalutValue + unit;
           }
         } else {
-          str = this.__tFormat(value, unit);
+          str = this.__tFormat(value, unit, fixed);
 
         }
         return str;
       }
     },
-    __tFormat(value, unit) {
+    __tFormat(value, unit, fixed) {
       if (value > 1000) {
         let u = "";
         let v = value;
@@ -727,8 +796,12 @@ Vue.mixin({
         } else if (s == "K") {
           u = "M";
         } else if (s == "m") {
-          u = "t";
+          u = "g";
         } else if (s == "M") {
+          u = "G";
+        } else if (s == "g") {
+          u = "t";
+        } else if (s == "G") {
           u = "T";
         } else if (s == "t") {
           u = "p";
@@ -739,9 +812,13 @@ Vue.mixin({
           u = 'K'
         }
         if (u != "") {
+          if (fixed == null) {
+            fixed = 2
+          }
           u = u + unit.slice(1);
-          v = (v / 1000).toFixed(2);
-          return this.__tFormat(v, u);
+          v = (v / 1000).toFixed(fixed);
+          console.log('u, v:', u, v);
+          return this.__tFormat(v, u, fixed);
         }
       }
       let str = value + "";
@@ -805,7 +882,7 @@ Vue.mixin({
         $(a).remove()
       }
     },
-    
+
     dispatch(componentName, eventName, params) {
       var parent = this.$parent || this.$root;
       var name = parent.$options.componentName;

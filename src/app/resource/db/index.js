@@ -11,37 +11,33 @@ export default {
     discoveryDialog
   },
   computed: {
-    notAbstract(){
+    notAbstract() {
       return this.current.abstraction == "0";
+    },
+    showExport() {
+      if(['network', 'switch'].includes(this.current.name)) {
+        return true
+      } else if(this.currentNode.level == 2 && ['commserver', 'webcam', 'plc', 'PhysicalLink'].includes(this.current.name)) {
+        return true
+      } else if(this.currentNode.level == 3 && this.currentNode.parent && ['switch', 'commserver', 'webcam', 'plc', 'PhysicalLink'].includes(this.currentNode.parent.data.name)) {
+        return true
+      }
+      return false
     }
   },
   created() {
   },
   mounted() {
-    resourceService.tree().then(res => {
-      if (res.status == 200) {
-        if (res.data != null && res.data.length > 0) {
-          let tree = res.data[0];
-          this.metaTree = tree.children;
-          this.current = this.metaTree[0];
-          this.$nextTick(() => {
-            this.$refs.tree.setCurrentKey(this.current.name);
-          });
-        }
-      } else {
-        // this.$message.error(res.message);
-        this.$errorTip(res.message)
-      }
-    }).catch(err => {
-    })
+    this.refreshTree();
   },
   data() {
     return {
-      filterText:"",
+      filterText: "",
       treeProps: { children: 'children', label: (data) => { return data.label + " (" + data.count + ")" } },
       metaTree: null,
       tableLoaded: false,
       current: null,
+      currentNode: null,
       formName: "",
       page: [],
       tableConfig: null,
@@ -54,6 +50,7 @@ export default {
         plan: {},
         disableItems: {},
       },
+      isExport: false
     }
   },
   methods: {
@@ -63,11 +60,20 @@ export default {
           if (res.data != null && res.data.length > 0) {
             let tree = res.data[0];
             this.metaTree = tree.children;
+            if (this.current == null) {
+              this.current = this.metaTree[0];
+            }
+            this.$nextTick(() => {
+              this.$refs.tree.setCurrentKey(this.current.name);
+              this.$nextTick(() => {
+                this.currentNode = this.$refs.tree.getNode(this.current.name)
+              })
+            });
           }
         } else {
-          // this.$message.error(res.message);
           this.$errorTip(res.message)
         }
+      }).catch(err => {
       })
     },
     renderNode(h, { node, data, store }) {
@@ -93,8 +99,8 @@ export default {
     },
     openMetaDiscovery(e, data) {
       let label = "[";
-      if(data.parent != "Resource"){
-        label = label +  this.__getMetaLabel(data.parent) + "-";
+      if (data.parent != "Resource") {
+        label = label + this.__getMetaLabel(data.parent) + "-";
       }
       label = label + data.label + "]"
       this.discovery.plan.label = label;
@@ -102,9 +108,9 @@ export default {
       this.discovery.plan.ipRanges = [];
       this.discovery.plan.method = "direct";
       // this.discovery.mode = "meta";
-      if(data.name == "ipDevice"){
+      if (data.name == "ipDevice") {
         this.discovery.plan.meta = "all";
-      }else{
+      } else {
         this.discovery.plan.meta = "custom";
         this.discovery.plan.metaClasses = [data.name];
       }
@@ -130,9 +136,9 @@ export default {
       this.discovery.plan.ipRanges = [row.ip];
       this.discovery.plan.method = "refresh";
       // this.discovery.mode = "resource";
-      if(row.metaClass == "ipDevice"){
+      if (row.metaClass == "ipDevice") {
         this.discovery.plan.meta = "all";
-      }else{
+      } else {
         this.discovery.plan.meta = "custom";
         this.discovery.plan.metaClasses = [row.metaClass];
       }
@@ -142,33 +148,41 @@ export default {
     closeDiscovery(id) {
       this.discovery.visible = false;
       this.discovery.plan = {};
-      if(id != null){
-        this.$toPage({name: "discoveryRecordDetail", params :{id:id}});
+      if (id != null) {
+        this.$toPage({ name: "discoveryRecordDetail", params: { id: id } });
       }
     },
-    metaChange(data) {
+    metaChange(data, node) {
       this.current = data;
+      this.currentNode = node
+      console.log('this.currentNode:', this.currentNode);
     },
     loadPage(model) {
-      formDataService.page(this.formName, model, this.current.name).then(res => {
-        if (res.status == 200) {
-          this.page = res.data.rows;
-          this.tableConfig.total = res.data.total;
-        } else {
-          // this.$message.error("数据读取失败:" + res.message);
-          this.$errorTip("数据读取失败:" + res.message);
-        }
-      }).catch(err => {
-        // this.$message.error("数据读取失败:" + err);
-        this.$errorTip("数据读取失败:" + err);
-      });
+      if(!this.isExport) {
+        formDataService.page(this.formName, model, this.current.name).then(res => {
+          if (res.status == 200) {
+            this.page = res.data.rows;
+            this.tableConfig.total = res.data.total;
+          } else {
+            // this.$message.error("数据读取失败:" + res.message);
+            this.$errorTip("数据读取失败:" + res.message);
+          }
+        }).catch(err => {
+          // this.$message.error("数据读取失败:" + err);
+          this.$errorTip("数据读取失败:" + err);
+        });
+      } else {
+        this.isExport = false
+        const config = { metaClass: this.current.name, ...model }
+        resourceService.downloadResource(config)
+      }
     },
     addClick() {
       this.$toPage({ name: "resourceAdd", params: { meta: this.current.name }, query: { form: this.formName } });
     },
     batchDelete() {
       let selection = this.$refs.table.getSelection();
-      if(selection.length == 0) {
+      if (selection.length == 0) {
         this.$warn("请选择需要删除的资源!");
         return
       }
@@ -205,10 +219,10 @@ export default {
         })
       }
     },
-    validateDiscovery(data){
+    validateDiscovery(data) {
       return this.hasDiscovery(data.metaClass);
     },
-    hasDiscovery(meta){
+    hasDiscovery(meta) {
       return meta === "ipDevice" || meta === 'unknownSwitch' || (!this.__isMeta(meta, 'Link') && !this.__isMeta(meta, 'Subnet') && !this.__isMeta(meta, 'device'));
     },
     editAction(row) {
@@ -227,6 +241,10 @@ export default {
         this.$errorTip("删除失败:" + err);
       })
     },
+    exportResource() {
+      this.isExport = true
+      this.$refs.table.reloadData()
+    }
   },
   watch: {
     current(val) {
@@ -240,9 +258,9 @@ export default {
             if (res.status == 200) {
               let operation = {
                 actions: [
-                  { name: "dicovery", label: "发现", icon: "&#xe67b;", hide:true, act: this.rowAction, validate: this.validateDiscovery },
-                  { name: "edit", label: "编辑", icon: "edit", act: this.rowAction },
-                  { name: "delete", label: "删除", icon: "delete", act: this.rowAction }]
+                  { name: "dicovery", label: "发现", icon: "&#xe67b;", hide: true, act: this.rowAction, validate: this.validateDiscovery },
+                  { name: "edit", label: "编辑", icon: "edit", permission: "resource:resource:edit", act: this.rowAction },
+                  { name: "delete", label: "删除", icon: "delete", permission: "resource:resource:del", act: this.rowAction }]
               };
               let tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);
               tableConfig.refresh = { topics: "meta_object_resource_change" };

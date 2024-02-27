@@ -6,23 +6,25 @@
       :class="showAddList && 'active'"
       :data-isedit="isEdit.toString()"
     >
-      <el-tooltip key="preview" v-if="isEdit" content="退出编辑" placement="bottom">
+      <el-tooltip key="preview" v-if="isEdit && currentTopoId != null" content="退出编辑" v-permission="[`topology:id:${currentTopoId}:edit`]" placement="bottom">
         <span @click="clickToolItem('preview')" class="tools-item">
           <hite-svg-theme icon="#icon-tuichubianji" />
         </span>
       </el-tooltip>
-      <el-tooltip key="save" v-if="isEdit" content="保存" placement="bottom">
+      <el-tooltip key="save" v-if="isEdit && currentTopoId != null" v-permission="[`topology:id:${currentTopoId}:edit`]" content="保存" placement="bottom">
         <span @click="clickToolItem('save')" class="tools-item">
           <hite-svg-theme icon="#icon-baocun" />
         </span>
       </el-tooltip>
-      <el-tooltip key="edit" v-if="!isEdit" content="编辑" placement="bottom">
+      <el-tooltip key="edit" v-if="!isEdit && currentTopoId != null" v-permission="[`topology:id:${currentTopoId}:edit`]" content="编辑" placement="bottom">
         <span @click="clickToolItem('edit')" class="tools-item">
           <hite-svg-theme icon="#icon-bianji" />
         </span>
       </el-tooltip>
 
-      <el-divider class="tools-divider" direction="vertical"></el-divider>
+      <div v-if="currentTopoId != null" v-permission="[`topology:id:${currentTopoId}:edit`]">
+        <el-divider class="tools-divider" direction="vertical"></el-divider>
+      </div>
 
       <!-- 整图放大 -->
       <el-tooltip key="zoomOut" content="放大" placement="bottom">
@@ -379,35 +381,37 @@
       </el-tooltip>
 
       <!-- 同步设置 -->
-      <el-tooltip
-        v-if="!isEdit && toolConfig.name !== 'whole_network_topology'"
-        key="syncSet"
-        content="同步设置"
-        placement="bottom"
-      >
-        <span @click="clickToolItem('syncSet')" class="tools-item">
-          <el-popover
-            placement="bottom-start"
-            trigger="click"
-            :visible-arrow="false"
-          >
-            <div class="topo-tools-align-type-style">
-              <meta-resource
-                :panelMode="true"
-                v-model="toolConfig.syncResourceClass"
-                :multiple="true"
-              ></meta-resource>
-            </div>
-            <hite-svg-theme
-              slot="reference"
-              :icon="{
-                dark: '#icon-tongbushezhi',
-                light: '#icon-tongbushezhi',
-              }"
-            />
-          </el-popover>
-        </span>
-      </el-tooltip>
+      <div v-if="!isEdit && toolConfig.name !== 'whole_network_topology' && currentTopoId != null">
+        <el-tooltip
+          v-permission="[`topology:id:${currentTopoId}:edit`]"
+          key="syncSet"
+          content="同步设置"
+          placement="bottom"
+        >
+          <span @click="clickToolItem('syncSet')" class="tools-item">
+            <el-popover
+              placement="bottom-start"
+              trigger="click"
+              :visible-arrow="false"
+            >
+              <div class="topo-tools-align-type-style">
+                <meta-resource
+                  :panelMode="true"
+                  v-model="toolConfig.syncResourceClass"
+                  :multiple="true"
+                ></meta-resource>
+              </div>
+              <hite-svg-theme
+                slot="reference"
+                :icon="{
+                  dark: '#icon-tongbushezhi',
+                  light: '#icon-tongbushezhi',
+                }"
+              />
+            </el-popover>
+          </span>
+        </el-tooltip>
+      </div>
 
       <!-- 下标（文字）颜色 -->
       <el-tooltip key="label-color" content="下标颜色" placement="bottom">
@@ -445,11 +449,11 @@
         <template slot-scope="{ item }">
           <span :title="`${item.label}`" class="label">{{ item.label }}</span>
         </template>
-        <el-button
+        <hite-button
           @click="clickToolItem('search')"
           slot="append"
           icon="el-icon-search"
-        ></el-button>
+        ></hite-button>
       </el-autocomplete>
 
       <DiscoveryDialog
@@ -534,6 +538,7 @@ export default {
   props: {
     topoConfig: {},
     graph: {},
+    currentTopoId: {},
   },
   data() {
     return {
@@ -669,7 +674,16 @@ export default {
           item,
         };
       });
-      suggestList.push(...suggestListEdges);
+      const suggestListCombos = this.graph.getCombos().map((item) => {
+        const model = item.getModel();
+        return {
+          label: model.label,
+          id: model.id,
+          type: item.getType(),
+          item,
+        };
+      });
+      suggestList.push(...suggestListEdges, ...suggestListCombos);
       const results = queryString
         ? suggestList.filter(this.createFilter(queryString))
         : suggestList;
@@ -715,6 +729,10 @@ export default {
         });
       }
 
+      if(!item) {
+        item = this.graph.findById(nodeId);
+      }
+
       if (!item) {
         this.$message.error("没有找到");
         return;
@@ -730,6 +748,13 @@ export default {
       const edges = this.graph.getEdges();
       if (edges.length > 0) {
         edges.forEach((item) => {
+          item.setState("selected", false);
+        });
+      }
+
+      const combos = this.graph.getCombos();
+      if (combos.length > 0) {
+        combos.forEach((item) => {
           item.setState("selected", false);
         });
       }

@@ -1,11 +1,20 @@
+import { cloneDeep } from "lodash";
 import roleService from "@/api/systemSetting/role/roleService";
 import accountService from "@/api/systemSetting/account/accountService";
 import menuService from '@/api/systemSetting/menu/menuService.js';
 import permissionService from '@/api/permission/permissionService.js';
+import formService from "@/api/form/formService";
+import formDataService from "@/api/form/formDataService.js";
+import { getCategoryTree } from "@/api/topology";
 import rowPermission from "@/api/data/rowPermission.json";
+import { postOrderTraversal, flatTree } from "@/utils/tree";
+import { getArray } from "@/utils/index";
+import TopoTable from "./components/topoTable";
+import { topo, _deleteId, _updateId, _viewId, type2Key } from "./utils/constant";
 
 export default {
   name: 'roleAdd',
+  components: { TopoTable },
   data() {
     return {
       form: {
@@ -90,10 +99,32 @@ export default {
       pageAll: [],
       menuTreeData: [],
       resourceTreeData: [],
+      topoPermission: {
+        tableData: [],
+        checkAll: {
+          view: false,
+          update: false,
+          delete: false,
+        },
+        disableAll: {
+          view: false,
+          update: true,
+          delete: true,
+        },
+        indeterminate: {
+          view: false,
+          update: false,
+          delete: false,
+        },
+      },
       treeType: 'menu',
       allMenuPermissions: {},
       allResourcePermissions: {},
+      allTopoPermissions: {},
       dialogRowPermissonVisible: false,
+      dialogResourceVisible: false,
+      resourceConfig: {},
+      resourcePage: [],
       vmodel: null,
       columns: [],
       dataPermissionObj: {},
@@ -149,6 +180,69 @@ export default {
           this.$errorTip(res.message)
         }
       })
+
+      permissionService.getPermissionByType({type: topo}).then(res => {
+        if (res.status == 200) {
+          this.allTopoPermissions = {}
+          cloneDeep(res.data).forEach(item => {
+            this.allTopoPermissions[item.name] = item
+          })
+
+          const data = res.data;
+          const tableData = [];
+          let resourceIdMap = {};
+          
+          data.forEach((node) => {
+            const { resourceId } = node;
+
+            if (!resourceIdMap[resourceId]) {
+              resourceIdMap[resourceId] = true;
+
+              const permissionList = [
+                {
+                  label: '查看', permission: `${topo}:id:${resourceId}:view`, key: _viewId,
+                },
+                {
+                  label: '编辑', permission: `${topo}:id:${resourceId}:edit`, key: _updateId,
+                },
+                {
+                  label: '删除', permission: `${topo}:id:${resourceId}:del`, key: _deleteId,
+                },
+              ];
+    
+              permissionList.forEach((item) => {
+                const { permission, key } = item;
+                const target = this.allTopoPermissions[permission];
+    
+                if (target)
+                  node[key] = target.id;
+              });
+
+              node._check = { view: false, update: false, delete: false };
+              node._disabled = { view: false, update: true, delete: true };
+
+              tableData.push(node);
+            }
+          });
+
+          this.topoPermission.tableData = tableData;
+        } else {
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
+        }
+      })
+      
+      // getCategoryTree().then((res) => {
+      //   const data = getArray(res.data);
+      //   const leafNodes = flatTree({ tree: data }).filter((node) => {
+      //     if (node.isLeaf) {
+      //       node._check = { view: false, update: false, delete: false };
+      //     }
+      //     return node.isLeaf;
+      //   });
+      //   this.topoPermission.tableData = leafNodes;
+      // });
+
       document.querySelectorAll('.tree-type li').forEach(item => {
         item.onclick = e => {
           document.querySelectorAll('.tree-type li').forEach(li => {
@@ -172,13 +266,45 @@ export default {
     getMenuTree() {
       menuService.queryMenu().then(res => {
         if (res.status == 200) {
-          this.menuTreeData = res.data
-          this.addPermissionId(this.menuTreeData, 'menu', 1)
+          const checkedKeys = [];
+          let devMenu = null;
+
+          this.addPermissionId(res.data, 'menu', 1)
+
+          this.menuTreeData = postOrderTraversal({
+            root: res.data,
+            cb({ node, level }) {
+              const children = getArray(node.children);
+
+              if (level === 1) { // 一级菜单
+                // 一级菜单的所有子节点即二级节点禁用，那么一级节点也禁用
+                node.disabled = children.length > 0 && children.every((child) => child.disabled);
+              } else if (level === 2) { // 二级菜单
+                // 二级菜单且是叶子节点
+                const ifLeafNodeInLevel2 = children.length === 0;
+
+                if (ifLeafNodeInLevel2) {
+                  node.disabled = ifLeafNodeInLevel2;
+                  checkedKeys.push(node.id);
+                }
+              }
+
+              if (node.name === "dev") {
+                devMenu = node;
+              }
+            },
+          });
+
           this.$nextTick(() => {
             document.querySelectorAll('.menu-tree .el-tree-node__content').forEach(item => {
               item.style.marginLeft = item.style.paddingLeft
               item.style.paddingLeft = '0px'
             })
+
+            this.$refs.menutree.setCheckedKeys(checkedKeys);
+            this.$nextTick(() => {
+              this.$refs.menutree.remove(devMenu);
+            });
           })
         } else {
           // this.$message.error(res.message);
@@ -201,9 +327,9 @@ export default {
         data.disabled = false
         if(type === 'resource') {
           data.actions = [
-            {label: '新增', permission: 'cmdb:resource:'+data.name+':create'},
-            {label: '编辑', permission: 'cmdb:resource:'+data.name+':update'},
-            {label: '删除', permission: 'cmdb:resource:'+data.name+':delete'}
+            {label: '新增', permission: 'cmdb:resource:'+data.name+':add'},
+            {label: '编辑', permission: 'cmdb:resource:'+data.name+':edit'},
+            {label: '删除', permission: 'cmdb:resource:'+data.name+':del'}
           ]
           if(this.allResourcePermissions['cmdb:resource:'+data.name+':view']) {
             data.viewId = this.allResourcePermissions['cmdb:resource:'+data.name+':view'].id
@@ -303,7 +429,8 @@ export default {
       this.rowPermissionType = 'resource'
       this.rowPermission = {
         name: data.name,
-        label: data.label
+        label: data.label,
+        id: data.id,
       }
       this.columns = []
       for (var key in data.properties){
@@ -341,12 +468,14 @@ export default {
           dataExpression: JSON.parse(JSON.stringify(this.vmodel)),
           label: this.rowPermission.label,
           name: code,
+          resourceId: this.rowPermission.id,
         }
         this.dataPermissionObj[code] = dataObj
         if(!findPermisson) { // 新增的
           this.tableDataBackToRole.dataPermissionList.push(dataObj)
         } else { // 编辑的
           findPermisson.dataExpression = JSON.parse(JSON.stringify(this.vmodel))
+          findPermisson.resourceId = this.rowPermission.id;
         }
       }
       this.vmodel = null
@@ -520,6 +649,65 @@ export default {
           this.tableAccountSelected.push(this.multipleSelectionAll[i])
       this.totalCountSelected = this.tableAccountSelected.length;
       this.dialogTableVisible = false
-    }
+    },
+    handleTopoCheckChange({ row, property, value }) {
+      const key = type2Key[property];
+      const permissionId = row[key];
+
+      if (permissionId != null) {
+        const index = this.tableDataBackToRole.permissionIdList.indexOf(permissionId);
+        
+        if (!value && index > -1) {
+          this.tableDataBackToRole.permissionIdList.splice(index, 1);
+        } else if (value && index === -1) {
+          this.tableDataBackToRole.permissionIdList.push(permissionId);
+        }
+      }
+    },
+    loadResourceConfig() {
+      const meta = this.rowPermission.name || "Resource";
+      let formName = this.__getMetaForm(meta, "RESOURCE", "config");
+      if (formName == null || formName == "") {
+        return;
+      }
+      return formService.get(formName).then(res => {
+        if (res.status == 200) {
+          this.resourceConfig = this.__parseTableConfig(res.data.tableConfig, {});
+          this.resourceConfig.selectMode = false;
+        } else {
+          this.$error("加载表单失败", res);
+        }
+      }).catch(err => {
+        this.$error("加载表单失败", err);
+      });
+    },
+    openResourceDialog() {
+      this.loadResourceConfig()
+        .then(() => {
+          this.dialogResourceVisible = true;
+        });
+    },
+    closeResource() {
+      this.dialogResourceVisible = false;
+      this.resourcePage = [];
+    },
+    loadResourcePage(config) {
+      const meta = this.rowPermission.name || "Resource";
+      const formName = this.__getMetaForm(meta, "RESOURCE", "config");
+      let model = JSON.parse(JSON.stringify(config));
+      
+      if (this.vmodel?.filters.length > 0) {
+        model.filters = this.__andFilters(model.filters, this.vmodel?.filters);
+      }
+
+      formDataService.page(formName, model, meta).then(res => {
+        if (res.status == 200) {
+          this.resourcePage = res.data.rows;
+          this.resourceConfig.total = res.data.total;
+        } else {
+          this.$error("读取失败", res.message);
+        }
+      })
+    },
   },
 };

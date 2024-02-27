@@ -60,72 +60,76 @@
             <hite-collapse-item title="账户信息" name="2">
               <main class="content">
                 <hite-form-item label="账户">
-                  <hite-static-table
-                    ref="tableAccountSelected"
-                    :value="
-                      tableAccountSelected.slice(
-                        (currentPageAccount - 1) * pageSizeAccount,
-                        currentPageAccount * pageSizeAccount
-                      )
-                    "
-                    :config="tableConfigAccountSelected"
-                  >
-                    <template slot-scope="scope" slot="row">
-                      <div
-                        :class="changeStatusColor(scope.row.status)"
-                        style="
-                          display: flex;
-                          justify-content: left;
-                          align-items: center;
-                        "
+                  <div class="main-table-container">
+                    <hite-static-table
+                      ref="tableAccountSelected"
+                      :value="
+                        tableAccountSelected.slice(
+                          (currentPageAccount - 1) * pageSizeAccount,
+                          currentPageAccount * pageSizeAccount
+                        )
+                      "
+                      :config="tableConfigAccountSelected"
+                    >
+                      <template slot-scope="scope" slot="row">
+                        <div
+                          :class="changeStatusColor(scope.row.status)"
+                          style="
+                            display: flex;
+                            justify-content: left;
+                            align-items: center;
+                          "
+                        >
+                          <hite-enum
+                            :value="scope.row.status"
+                            :enum="'sso_account_status'"
+                          ></hite-enum>
+                        </div>
+                      </template>
+                    </hite-static-table>
+                    <div class="pagination" v-show="tableAccountSelected.length / pageSizeAccount > 1">
+                      <el-pagination
+                        @size-change="handleSizeChangeAccountSelected"
+                        @current-change="handleCurrentChangeAccountSelected"
+                        :current-page="currentPageAccount"
+                        :page-sizes="pageSizesAccount"
+                        :page-size="pageSizeAccount"
+                        layout="total, sizes, prev, pager, next, jumper"
+                        :total="totalCountAccount"
+                        popper-class="select_bottom"
                       >
-                        <hite-enum
-                          :value="scope.row.status"
-                          :enum="'sso_account_status'"
-                        ></hite-enum>
-                      </div>
-                    </template>
-                  </hite-static-table>
+                      </el-pagination>
+                    </div>
+                  </div>
                 </hite-form-item>
-                <div class="pagination">
-                  <el-pagination
-                    @size-change="handleSizeChangeAccountSelected"
-                    @current-change="handleCurrentChangeAccountSelected"
-                    :current-page="currentPageAccount"
-                    :page-sizes="pageSizesAccount"
-                    :page-size="pageSizeAccount"
-                    layout="total, sizes, prev, pager, next, jumper"
-                    :total="totalCountAccount"
-                    popper-class="select_bottom"
-                  >
-                  </el-pagination>
-                </div>
                 <hite-form-item label="角色" style="margin-top: 20px">
-                  <hite-static-table
-                    ref="tableRoleSelected"
-                    :value="
-                      tableRoleSelected.slice(
-                        (currentPageRole - 1) * pageSizeRole,
-                        currentPageRole * pageSizeRole
-                      )
-                    "
-                    :config="tableConfigRoleSelected"
-                  >
-                  </hite-static-table>
+                  <div class="main-table-container">
+                    <hite-static-table
+                      ref="tableRoleSelected"
+                      :value="
+                        tableRoleSelected.slice(
+                          (currentPageRole - 1) * pageSizeRole,
+                          currentPageRole * pageSizeRole
+                        )
+                      "
+                      :config="tableConfigRoleSelected"
+                    >
+                    </hite-static-table>
+                    <div class="pagination" v-show="tableRoleSelected.length / pageSizeRole > 1">
+                      <el-pagination
+                        @size-change="handleSizeChangeRoleSelected"
+                        @current-change="handleCurrentChangeRoleSelected"
+                        :current-page="currentPageRole"
+                        :page-sizes="pageSizesRole"
+                        :page-size="pageSizeRole"
+                        layout="total, sizes, prev, pager, next, jumper"
+                        :total="totalCountRole"
+                        popper-class="select_bottom"
+                      >
+                      </el-pagination>
+                    </div>
+                  </div>
                 </hite-form-item>
-                <div class="pagination">
-                  <el-pagination
-                    @size-change="handleSizeChangeRoleSelected"
-                    @current-change="handleCurrentChangeRoleSelected"
-                    :current-page="currentPageRole"
-                    :page-sizes="pageSizesRole"
-                    :page-size="pageSizeRole"
-                    layout="total, sizes, prev, pager, next, jumper"
-                    :total="totalCountRole"
-                    popper-class="select_bottom"
-                  >
-                  </el-pagination>
-                </div>
               </main>
             </hite-collapse-item>
           </hite-form>
@@ -140,11 +144,6 @@
 
 <style lang="scss">
 .accountGroupInfo-container {
-  .pagination {
-    margin-left: 24px;
-    margin-right: 24px;
-    display: flex;
-    justify-content: flex-end;
-  }
+
 }
 </style>

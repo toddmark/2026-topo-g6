@@ -375,7 +375,7 @@ export default {
           </li>
           <li>
             <span class="label">带宽：</span>
-            <span class="text">${data.ifSpeed != null? this.changeUnit(data.ifSpeed, data.ifSpeedUnit): ''}</span>
+            <span class="text">${data.ifSpeed != null? this.changeUnit(data.ifSpeed, data.ifSpeedUnit, 0): ''}</span>
           </li>
           <li>
             <span class="label">负载：</span>
@@ -442,13 +442,13 @@ export default {
       `
       }
     },
-    changeUnit(value, unit) {
+    changeUnit(value, unit, fixed) {
       if(unit == null || unit == '') {
         return value
       } else if(unit == '%') {
         return value + unit
       } else {
-        return this.__tFormatUnit(value, unit)
+        return this.__tFormatUnit(value, unit, null, fixed)
       }
     }
   },

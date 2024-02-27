@@ -408,7 +408,7 @@ export default {
         return
       }
       if(this.type == 'HTML') {
-        domtoimage.toPng(document.getElementById('echarts-container'), {bgcolor: '#fff'}).then(dataUrl => {
+        domtoimage.toPng(document.getElementById('echarts-container'), {bgcolor: this.$$theme == 'dark'? '#2C303B': '#FFFFFF'}).then(dataUrl => {
           this.dataUrl = dataUrl
           this.downloadFile('报表记录.html')
         }).catch(error => {

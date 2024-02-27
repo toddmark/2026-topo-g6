@@ -140,6 +140,7 @@
         <org-tree
           :nodeClick="getOrgS"
           :nodeId="form.departmentId"
+          trigger-click-on-load
         />
       </div>
       <div slot="footer" class="dialog-footer">

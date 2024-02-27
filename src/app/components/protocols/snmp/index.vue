@@ -171,7 +171,7 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <el-button type="default" @click="dialogVisitKeyVisible = false">取消</el-button>
+        <hite-button type="default" @click="dialogVisitKeyVisible = false">取消</hite-button>
         <hite-button @click="confirmVisitKey">确定</hite-button>
       </div>
     </hite-dialog>
@@ -181,7 +181,7 @@
 <script>
 import { getString } from "@/utils/index";
 import ToolExecutor from '@/api/operation/toolExecutor.js';
-import visitKeyService from "@/api/monitor/visitKeyService";
+import credentialService from "@/api/monitor/credentialService";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import oidSelect from '@/app/components/oid/select/index.vue';
 import ipPicker from "@/app/components/ip-picker/index.vue";
@@ -341,7 +341,7 @@ export default {
         config = { filters: [] }
       }
       config.filters.push({ column: 'protocol', comparison: "IN", params: ["snmp", "snmpv3"], condition: "AND" })
-      visitKeyService.queryVisitKey(config).then(res => {
+      credentialService.page(config).then(res => {
         if (res.status == 200) {
           this.visitKeyPage = res.data.rows;
           this.visitKeyTableConfig.total = res.data.total;

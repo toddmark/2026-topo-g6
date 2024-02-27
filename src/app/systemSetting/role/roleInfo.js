@@ -2,10 +2,18 @@ import roleService from "@/api/systemSetting/role/roleService";
 import menuService from '@/api/systemSetting/menu/menuService.js';
 import permissionService from '@/api/permission/permissionService.js';
 import rowPermission from "@/api/data/rowPermission.json";
+import formService from "@/api/form/formService";
+import formDataService from "@/api/form/formDataService.js";
 import { debounce } from "lodash";
+import { postOrderTraversal, flatTree } from "@/utils/tree";
+import { getArray } from "@/utils/index";
+import { getCategoryTree } from "@/api/topology";
+import TopoTable from "./components/topoTable";
+import { topo, _viewId, _updateId, _deleteId, type2Key } from "./utils/constant";
 
 export default {
   name: 'roleInfo',
+  components: { TopoTable },
   data() {
     return {
       form: {
@@ -49,11 +57,33 @@ export default {
       dataPermissionList: [],
       menuTreeData: [],
       resourceTreeData: [],
+      topoPermission: {
+        tableData: [],
+        checkAll: {
+          view: true,
+          update: true,
+          delete: true,
+        },
+        disableAll: {
+          view: false,
+          update: true,
+          delete: true,
+        },
+        indeterminate: {
+          view: false,
+          update: false,
+          delete: false,
+        },
+      },
       treeType: 'menu',
       allMenuPermissions: {},
       allResourcePermissions: {},
+      allTopoPermissions: {},
       rolePermissions: {},
       dialogRowPermissonVisible: false,
+      dialogResourceVisible: false,
+      resourceConfig: {},
+      resourcePage: [],
       vmodel: null,
       columns: [],
       dataPermissionObj: {},
@@ -131,6 +161,19 @@ export default {
               this.$errorTip(res.message)
             }
           })
+          // topo
+          permissionService.getPermissionByType({type: topo}).then(res => {
+            if (res.status == 200) {
+              this.allTopoPermissions = {}
+              res.data.forEach(item => {
+                this.allTopoPermissions[item.name] = item
+              })
+              this.getTopoCategoryTree(res.data)
+            } else {
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
+            }
+          })
           document.querySelectorAll('.tree-type li').forEach(item => {
             item.onclick = e => {
               document.querySelectorAll('.tree-type li').forEach(li => {
@@ -160,20 +203,106 @@ export default {
     getMenuTree() {
       menuService.queryMenu().then(res => {
         if (res.status == 200) {
-          this.menuTreeData = res.data
-          this.addPermissionId(this.menuTreeData, 'menu', 1)
+          const checkedKeys = [];
+          let devMenu = null;
+
+          this.addPermissionId(res.data, 'menu', 1)
+
+          this.menuTreeData = postOrderTraversal({
+            root: res.data,
+            cb: ({ node, level }) => {
+              const children = getArray(node.children);
+              const ifLeafNode = children.length === 0;
+              const ifLeafNodeInLevel2 = level === 2 && ifLeafNode;
+
+              if (ifLeafNodeInLevel2) {
+                checkedKeys.push(node.id);
+              } else if(this.permissionIdList.includes(node.viewId)) {
+                checkedKeys.push(node.id);
+              }
+
+              if (node.name === "dev") {
+                devMenu = node;
+              }
+            },
+          });
+
           this.$nextTick(() => {
-            this.initCheckMenu(this.menuTreeData, 'menu')
             document.querySelectorAll('.menu-tree .el-tree-node__content').forEach(item => {
               item.style.marginLeft = item.style.paddingLeft
               item.style.paddingLeft = '0px'
             })
+
+            this.$refs.menutree.setCheckedKeys(checkedKeys);
+            this.$nextTick(() => {
+              this.$refs.menutree.remove(devMenu);
+            });
           })
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
         }
       })
+    },
+    getTopoCategoryTree(data) {
+      const tableData = [];
+      let resourceIdMap = {};
+      
+      data.forEach((node) => {
+        const { resourceId } = node;
+
+        if (!resourceIdMap[resourceId]) {
+          resourceIdMap[resourceId] = true;
+          
+          const permissionList = [
+            {
+              label: '查看', permission: `${topo}:id:${resourceId}:view`, key: _viewId,
+            },
+            {
+              label: '编辑', permission: `${topo}:id:${resourceId}:edit`, key: _updateId,
+            },
+            {
+              label: '删除', permission: `${topo}:id:${resourceId}:del`, key: _deleteId,
+            },
+          ];
+
+          permissionList.forEach((item) => {
+            const { permission, key } = item;
+            const target = this.allTopoPermissions[permission];
+
+            if (target)
+              node[key] = target.id;
+          });
+
+          node._check = {
+            view: this.permissionIdList.includes(node[_viewId]),
+            update: this.permissionIdList.includes(node[_updateId]),
+            delete: this.permissionIdList.includes(node[_deleteId])
+          };
+
+          tableData.push(node);
+        }
+      });
+
+      tableData.forEach((node) => {
+        const { _check } = node;
+
+        ["view", "update", "delete"].forEach((key) => {
+          this.topoPermission.checkAll[key] = this.topoPermission.checkAll[key] && _check[key];
+
+          if (_check[key]) {
+            this.topoPermission.indeterminate[key] = true;
+          }
+        });
+      });
+
+      ["view", "update", "delete"].forEach((key) => {
+        if (this.topoPermission.checkAll[key]) {
+          this.topoPermission.indeterminate[key] = false;
+        }
+      });
+
+      this.topoPermission.tableData = tableData;
     },
     initCheckMenu(datas, type) {
       for(let i = 0; i < datas.length; i++) {
@@ -210,9 +339,9 @@ export default {
         data.disabled = true
         if(type === 'resource') {
           data.actions = [
-            {label: '新增', permission: 'cmdb:resource:'+data.name+':create'},
-            {label: '编辑', permission: 'cmdb:resource:'+data.name+':update'},
-            {label: '删除', permission: 'cmdb:resource:'+data.name+':delete'}
+            {label: '新增', permission: 'cmdb:resource:'+data.name+':add'},
+            {label: '编辑', permission: 'cmdb:resource:'+data.name+':edit'},
+            {label: '删除', permission: 'cmdb:resource:'+data.name+':del'}
           ]
           if(this.allResourcePermissions['cmdb:resource:'+data.name+':view']) {
             data.viewId = this.allResourcePermissions['cmdb:resource:'+data.name+':view'].id
@@ -400,6 +529,51 @@ export default {
     changeStatusColor(status) {
       if (status == "1") return "green-column";
       else return "red-column";
+    },
+    loadResourceConfig() {
+      const meta = this.rowPermission.name || "Resource";
+      let formName = this.__getMetaForm(meta, "RESOURCE", "config");
+      if (formName == null || formName == "") {
+        return;
+      }
+      return formService.get(formName).then(res => {
+        if (res.status == 200) {
+          this.resourceConfig = this.__parseTableConfig(res.data.tableConfig, {});
+          this.resourceConfig.selectMode = false;
+        } else {
+          this.$error("加载表单失败", res);
+        }
+      }).catch(err => {
+        this.$error("加载表单失败", err);
+      });
+    },
+    openResourceDialog() {
+      this.loadResourceConfig()
+        .then(() => {
+          this.dialogResourceVisible = true;
+        });
+    },
+    closeResource() {
+      this.dialogResourceVisible = false;
+      this.resourcePage = [];
+    },
+    loadResourcePage(config) {
+      const meta = this.rowPermission.name || "Resource";
+      const formName = this.__getMetaForm(meta, "RESOURCE", "config");
+      let model = JSON.parse(JSON.stringify(config));
+      
+      if (this.vmodel?.filters.length > 0) {
+        model.filters = this.__andFilters(model.filters, this.vmodel?.filters);
+      }
+
+      formDataService.page(formName, model, meta).then(res => {
+        if (res.status == 200) {
+          this.resourcePage = res.data.rows;
+          this.resourceConfig.total = res.data.total;
+        } else {
+          this.$error("读取失败", res.message);
+        }
+      })
     },
   },
 };

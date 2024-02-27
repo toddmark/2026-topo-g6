@@ -18,12 +18,14 @@
         :value="colors"
         @input="changeColor"
       />
-      <hite-input class="hite-color-picker-input" v-model="colors" />
+      <hite-input
+        class="hite-color-picker-input"
+        v-model="inputRGB"
+        maxLength="6"
+      >
+      </hite-input>
       <div class="font-color-outer-wrapper" slot="reference">
-        <div
-          :style="`background-color:${colors};`"
-          class="color-eye"
-        ></div>
+        <div :style="`background-color:${colors};`" class="color-eye"></div>
       </div>
     </el-popover>
   </div>
@@ -44,22 +46,29 @@ export default {
     },
     readonly: {
       type: Boolean,
-      default: false
-    }
+      default: false,
+    },
   },
 
   data() {
     return {
       colors: tinycolor(this.value).toHexString(),
+      inputRGB: "",
     };
   },
 
   watch: {
     value(newVal) {
-      this.colors = tinycolor(newVal).toHexString()
+      this.colors = tinycolor(newVal).toHexString();
     },
     colors(newVal) {
-      this.$emit("change", newVal);
+      this.inputRGB = newVal.replace("#", "").toUpperCase();
+    },
+    inputRGB(newVal) {
+      if (newVal.length === 6) {
+        const result = tinycolor(newVal).toHexString();
+        this.$emit("change", result);
+      }
     },
   },
 
@@ -98,7 +107,7 @@ export default {
     height: 14px;
     background: #fff;
     border-radius: 1px 1px 1px 1px;
-    border: 1px solid #8E8E8E;
+    border: 1px solid #8e8e8e;
     &.readonly {
       cursor: default;
     }

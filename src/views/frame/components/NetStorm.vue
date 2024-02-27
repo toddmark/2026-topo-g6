@@ -1,7 +1,7 @@
 <template>
   <div class="net-storm-global-notify">
     <div
-      :ref="item.id"
+      :id="`storm-global-${item.id}-${item.alarmTime}`"
       v-for="item in alarmInfos"
       :class="`container ${AlarmLevel[item.alarmLevel || 5].name}`"
     >
@@ -29,6 +29,7 @@
 </template>
 
 <script>
+// 请先关闭下方窗口
 import { AlarmLevel } from "@/app/monitor/topology/g6Assets/utils";
 import utils from "@/utils/utils.js";
 
@@ -65,7 +66,13 @@ export default {
     },
 
     closeNotice(item) {
-      this.$refs[Number(item.id)][0].remove();
+      const ele = document.getElementById(
+        `storm-global-${item.id}-${item.alarmTime}`
+      );
+      // this.$refs[Number(item.id)][0].remove();
+      if (ele) {
+        ele.remove();
+      }
     },
   },
 };

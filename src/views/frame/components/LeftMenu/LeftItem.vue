@@ -1,13 +1,13 @@
 <template>
   <div style="display: contents;" v-if="showLeft">
-    <menu-item :icon="item.icon" :item="item" :level="level" :activeName="activeName" v-if="item.children == null || item.children.length == 0"/>
-    <el-submenu :index="item.name" v-else>
+    <menu-item :icon="item.icon" :item="item" :level="level" :activeName="activeName" v-if="item.type !== 'group' && (item.children == null || item.children.length == 0)"/>
+    <el-submenu :index="item.name" v-else-if="item.type === 'group' && item.children && item.children.length > 0 && item.children.filter(child => (!child.permission || $store.getters.permissions.includes(child.permission))).length > 0">
       <div slot="title">
         <hite-img :code="item.icon" class="menu-text text-svg" 
           style="transform: translateX(-200px);"
           :style="item.name === activeName? 'filter: drop-shadow(#39ADFF 200px 0)': 'filter: drop-shadow(#262626 200px 0)'" 
           v-if="level === 2 && theme == 'light'" />
-          <hite-img :code="item.icon" class="menu-text text-svg"
+        <hite-img :code="item.icon" class="menu-text text-svg"
           style="transform: translateX(-200px);"
           :style="item.name === activeName? 'filter: drop-shadow(#FFFFFF 200px 0)': 'filter: drop-shadow(#B0B6C8 200px 0)'" 
           v-else-if="level === 2" />

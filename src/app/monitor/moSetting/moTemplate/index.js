@@ -5,7 +5,9 @@ import resourceCount from './count.vue';
 import ResourceTree from '@/app/components/resource/tree';
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 import IndicatorItem from '@/app/components/indicator/item/index.vue'
-import { isObject } from "@/utils/index";
+import AlarmLabel from '@/app/components/alarm/label';
+import AlarmInput from '@/app/components/alarm/input';
+import offlineRuleService from '@/api/monitor/offlineRuleService.js'
 
 export default {
   name: 'moTemplate',
@@ -13,7 +15,9 @@ export default {
     ResourceTree,
     resourceMeta,
     resourceCount,
-    IndicatorItem
+    IndicatorItem,
+    AlarmLabel,
+    AlarmInput
   },
   data() {
     var validateIndicators = (rule, value, callback) => {
@@ -55,8 +59,10 @@ export default {
         detectors: [],
         alarmLevel: 5,
         offAlarmConfig: {},
+        offlineRuleId: null
       },
-      showOffAlarmConfig: false,
+      offlineRuleList: [],
+      offlineRuleOptions: [],
       delayOptions: [{value:0, label:"0次"},{value:1, label:"1次"},{value:2, label:"2次"},{value:3, label:"3次"}],
       templateList: [],
       templateOptions: [],
@@ -72,7 +78,8 @@ export default {
           { name: 'arrow', label: "", type: 'expand', sortable: false, width:50 },
           { name: "indicator", label: "采集指标标识", width:100, sortable:"auto"},
           { name: "label", label: "采集指标名称", width:120, type:"template", sortable:"auto" },
-          { name: "interval", label: "采集频率", type: 'enum', enum: 'monitor_sampling_interval', width:100, sortable:"auto"}
+          { name: "interval", label: "采集频率", type: 'enum', enum: 'monitor_sampling_interval', width:100, sortable:"auto"},
+          { name: "persistence", label: "持久化", width:100, type:"template", sortable: false},
         ],
       },
       indicatorTableConfigOp: {
@@ -87,7 +94,8 @@ export default {
           { name: 'arrow', label: "", type: 'expand', sortable: false, width:50 },
           { name: "indicator", label: "采集指标标识", width:100, sortable:"auto"},
           { name: "label", label: "采集指标名称", width:120, type:"template", sortable:"auto" },
-          { name: "interval", label: "采集频率", type: 'enum', enum: 'monitor_sampling_interval', width:100, sortable:"auto"}
+          { name: "interval", label: "采集频率", type: 'enum', enum: 'monitor_sampling_interval', width:100, sortable:"auto"},
+          { name: "persistence", label: "持久化", width:100, type:"template", sortable: false},
         ],
         operation:{
           width: 60,
@@ -103,9 +111,12 @@ export default {
         label: [
           { required: true, message: '不能为空', trigger: 'blur' }
         ],
-        offAlarmConfig: [
-          { required: true, validator: validateOffAlarmConfig, trigger: 'change'  }
-        ],
+        offlineRuleId: [
+          { required: true, message: '请选择离线规则', trigger: 'change'  }
+        ]
+        // offAlarmConfig: [
+        //   { required: true, validator: validateOffAlarmConfig, trigger: 'change'  }
+        // ],
         // indicators: [
         //   { required: true, validator: validateIndicators, trigger: 'none' }
         // ],
@@ -122,24 +133,9 @@ export default {
       },
       alarmRuleTableConfig: {
         selectMode: false,
-        cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
-          if(column.property == 'level') {
-            if (row.level == "1") {
-              return { color: "#44B2FF"}
-            } else if (row.level == "2") {
-              return { color: "#F2EB40"}
-            } else if (row.level == "3") {
-              return { color: "#F88240"}
-            } else if (row.level == "4") {
-              return { color: "#AC2DE9"}
-            } else if (row.level == "5") {
-              return { color: "#F84040"}
-            }
-          }
-        },
         columns:[
           { name: "label", label: "告警规则", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}, sortable:"auto"},
-          { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80, sortable:"auto"}, 
+          { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80, sortable:"auto"},
           { name: "level", label: "告警等级", type: 'template', width:100, widthFixed: true, sortable:"auto"},
           { name: "catInterval", label: "复检频率", type: 'enum', options: [{
               label: '--',
@@ -166,24 +162,9 @@ export default {
       },
       alarmRuleTableConfigOp: {
         selectMode: false,
-        cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
-          if(column.property == 'level') {
-            if (row.level == "1") {
-              return { color: "#44B2FF"}
-            } else if (row.level == "2") {
-              return { color: "#F2EB40"}
-            } else if (row.level == "3") {
-              return { color: "#F88240"}
-            } else if (row.level == "4") {
-              return { color: "#AC2DE9"}
-            } else if (row.level == "5") {
-              return { color: "#F84040"}
-            }
-          }
-        },
         columns:[
           { name: "label", label: "告警规则", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
-          { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80, sortable:"auto"}, 
+          { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80, sortable:"auto"},
           { name: "level", label: "告警等级", type: 'template', width:100, widthFixed: true, sortable:"auto"},
           { name: "catInterval", label: "复检频率", type: 'enum', options: [{
               label: '--',
@@ -225,11 +206,11 @@ export default {
         selectMode: "multi",
         columns:[
           { name: "label", label: "告警规则", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
-          { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80}, 
+          { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80},
           { name: "level", label: "告警等级", type: 'template', width:100, widthFixed: true},
           { name: "manualRecover", label: "人工恢复", type: 'template', width:80},
-          { name: "indicator", label: "指标", width:120, type: 'template', search: false}, 
-          { name: "description", label: "描述", width:150, sortable:false }, 
+          { name: "indicator", label: "指标", width:120, type: 'template', search: false},
+          { name: "description", label: "描述", width:150, sortable:false },
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
           { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true}],
         sort: { column: 'updatedTime',order: 'desc'},
@@ -237,7 +218,7 @@ export default {
       selectRulesPage: [],
       dialogNewRuleVisible: false,
       showIndicatorTable: true,
-      
+
 
       // 新建告警规则的弹框
       newAlarmRuleForm: {
@@ -283,7 +264,6 @@ export default {
       aliasMap: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',
       oriId: null,
       oriIsDefault: false,
-      formJson: '',
       nodeName: null,
       copyVisible: false,
       catIntervalOptions: [{
@@ -323,7 +303,8 @@ export default {
       }, {
         label: '15秒',
         value: 15
-      }]
+      }],
+      offlineRuleOptions: []
     }
 
   },
@@ -379,19 +360,6 @@ export default {
         return "red-column"
       }
     },
-    getLevelStatusColor(level) {
-      if (level == "1") {
-        return "hint"
-      } else if (level == "2") {
-        return "general"
-      } else if (level == "3") {
-        return "lurgency"
-      } else if (level == "4") {
-        return "senior"
-      } else if (level == "5") {
-        return "urgency"
-      }
-    },
     confirmSetIndicator() {
       this.$refs.indicatorForm.validate(async (valid) => {
         if (valid) {
@@ -400,13 +368,14 @@ export default {
             row.interval = this.tempData.interval
             row.retries = this.tempData.retries
             row.retryInterval = this.tempData.retryInterval
+            row.persistence = this.tempData.persistence
           }
           this.$refs.indicatorTable.toggleRowSelection(row, true)
           this.dialogSetIndicatorVisible = false
         } else {
           return false;
         }
-      })       
+      })
     },
     confirmSetAlarmRule() {
       this.$refs.alarmRuleForm.validate(async (valid) => {
@@ -432,7 +401,7 @@ export default {
         } else {
           return false;
         }
-      })       
+      })
     },
     indicatorSetting(row) {
       this.dialogSetIndicatorVisible = true
@@ -451,6 +420,7 @@ export default {
         })
       })
       this.getNodeTemplateList()
+      this.getOfflineRuleList()
       this.$nextTick(() => {
         this.$refs.resourceTree.setCurrentKey(data.name)
       })
@@ -467,6 +437,7 @@ export default {
             interval: 300,
             retries: undefined,
             retryInterval: 0,
+            persistence: false,
             indicatorId: row.id,
             items: row.items
           }))
@@ -498,6 +469,7 @@ export default {
             })
           })
           this.getNodeTemplateList()
+          this.getOfflineRuleList()
           this.$nextTick(() => {
             this.$refs.resourceTree.setCurrentKey(data.name);
           })
@@ -508,7 +480,7 @@ export default {
           })
           this.$nextTick(() => {
             this.$refs.resourceTree.setCurrentKey(this.nodeName);
-          })  
+          })
         })
       } else {
         this.$refs.form.clearValidate()
@@ -522,6 +494,7 @@ export default {
           })
         })
         this.getNodeTemplateList()
+        this.getOfflineRuleList()
         this.$nextTick(() => {
           this.$refs.resourceTree.setCurrentKey(data.name);
         })
@@ -531,14 +504,12 @@ export default {
       const p1 = this.getMetricsList()
       const p2 = moTemplateService.getTemplate(id)
 
-      this.showOffAlarmConfig = false;
 
       return Promise.all([p1, p2]).then(ps => {
         if (ps[1].status == 200) {
           this.form = ps[1].data
-          this.formJson = JSON.stringify(this.form)
+          this.form.offlineRuleId = this.form.offlineData? this.form.offlineData.id: null
           this.alarmRulePage = {}
-          this.showOffAlarmConfig = true;
           this.form.detectors.forEach(detector => {
             if(!this.alarmRulePage[detector.indicator.name]) {
               this.$set(this.alarmRulePage, detector.indicator.name, [])
@@ -552,6 +523,7 @@ export default {
               row.interval = findObject.interval
               row.retries = findObject.retries
               row.retryInterval = findObject.retryInterval
+              row.persistence = findObject.persistence
               this.$refs.indicatorTable.toggleRowSelection(row, true)
             } else {
               this.$refs.indicatorTable.toggleRowSelection(row, false)
@@ -570,15 +542,12 @@ export default {
       const p1 = this.getMetricsList()
       const p2 = moTemplateService.getDefaultTemplate(this.form.resourceClass)
 
-      this.showOffAlarmConfig = false;
-
       return Promise.all([p1, p2]).then(ps => {
         if (ps[1].status == 200) {
           if(ps[1].data) {
             this.form = ps[1].data
-            this.formJson = JSON.stringify(this.form)
+            this.$set(this.form, 'offlineRuleId', this.form.offlineData? this.form.offlineData.id: null)
             this.alarmRulePage = {}
-            this.showOffAlarmConfig = true;
             this.form.detectors.forEach(detector => {
               if(!this.alarmRulePage[detector.indicator.name]) {
                 this.$set(this.alarmRulePage, detector.indicator.name, [])
@@ -595,6 +564,7 @@ export default {
                 row.interval = findObject.interval
                 row.retries = findObject.retries
                 row.retryInterval = findObject.retryInterval
+                row.persistence = findObject.persistence
                 this.$nextTick(() => {
                   this.$refs.indicatorTable.toggleRowSelection(row, true)
                 })
@@ -662,7 +632,8 @@ export default {
           indicator: item.indicator,
           interval: item.interval,
           retries: item.retries,
-          retryInterval: item.retryInterval
+          retryInterval: item.retryInterval,
+          persistence: item.persistence
         }))
       } else {
         this.form.indicators = []
@@ -676,6 +647,9 @@ export default {
 
       this.$refs.form.validate(async (valid) => {
         if (valid) {
+          this.form.offlineData = {
+            id: this.form.offlineRuleId
+          }
           if(this.mode === 'add') {
             moTemplateService.saveTemplate(this.form).then(res => {
               if (res.status === 200) {
@@ -822,12 +796,9 @@ export default {
         offAlarmConfig: {},
       }
       this.alarmRulePage = {}
-      this.formJson = JSON.stringify(this.form)
-      this.showOffAlarmConfig = false;
       this.$nextTick(() => {
         this.$refs.indicatorTable.clearSelection()
         this.unsave = false
-        this.showOffAlarmConfig = true;
       })
     },
     toEdit() {
@@ -849,7 +820,7 @@ export default {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
           type: 'warning'
-        }).then(() => { 
+        }).then(() => {
           this.$refs.form.clearValidate()
           this.mode = 'review'
           this.oriId != null && this.templateChange(this.oriId)
@@ -857,7 +828,7 @@ export default {
           this.$message({
             type: 'info',
             message: '已取消操作'
-          })    
+          })
         })
       } else {
         this.$refs.form.clearValidate()
@@ -873,9 +844,9 @@ export default {
             if (res.status === 200) {
               this.$message({
                 message: "保存成功",
-                type: 'success'                                
+                type: 'success'
               });
-              
+
               this.dialogNewRuleVisible = false
               this.newAlarmRuleForm = {
                 label: "",
@@ -977,6 +948,28 @@ export default {
     },
     indicatorTableSelectionChange() {
       this.unsave = true
-    }
+    },
+    getOfflineRuleList() {
+      return offlineRuleService.queryOfflineRulePage({
+        filters: [],
+        pageNum: 1,
+        pageSize: 100,
+        resourceClass: this.form.resourceClass
+      }).then(res => {
+        if (res.status == 200) {
+          this.offlineRuleList = res.data.rows
+          this.offlineRuleOptions = []
+          this.offlineRuleList && this.offlineRuleList.length > 0 && this.offlineRuleList.forEach(item => {
+            this.offlineRuleOptions.push({
+              label: item.label,
+              value: item.id,
+            })
+          })
+        } else {
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
+        }
+      })
+    },
   },
 };

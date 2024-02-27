@@ -8,20 +8,20 @@
               <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
             </div>
           </hite-input>
-          <div class="btn-wrapper" title="新增" v-if="hasPermission" @click="addRootNode">
+          <div class="btn-wrapper" title="新增" v-permission="['knowledge:tag:add']" @click="addRootNode">
             <i class="iconfont" style="width: 16px; height: 16px;"
               :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'">&#xe623;</i>
           </div>
-          <div class="btn-wrapper btn-wrapper--save" :class="{disabled: !unsave}" title="保存" v-if="editable && hasPermission" @click="save"
+          <div class="btn-wrapper btn-wrapper--save" :class="{disabled: !unsave}" title="保存" v-permission="['knowledge:tag:add', 'knowledge:tag:edit']" v-if="editable" @click="save"
             v-loading="editLoading">
             <i class="iconfont" style="width: 16px; height: 16px;"
               :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'">&#xe67f;</i>
           </div>
-          <div class="btn-wrapper" title="返回" v-if="editable && hasPermission" @click="exitEditing">
+          <div class="btn-wrapper" title="返回" v-if="editable" @click="exitEditing">
             <i class="iconfont" style="font-size: 16px;width: 16px; height: 16px;"
               :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'">&#xe68f;</i>
           </div>
-          <div class="btn-wrapper" title="编辑" v-else-if="hasPermission" @click="edit">
+          <div class="btn-wrapper" title="编辑" v-permission="['knowledge:tag:edit']" @click="edit">
             <i class="iconfont" style="width: 16px; height: 16px;"
               :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'">&#xe68a;</i>
           </div>
@@ -86,7 +86,7 @@
         </hite-form-item> -->
       </hite-form>
       <div slot="footer" class="dialog-footer">
-        <el-button type="default" @click="cancelDialogAdd">取消</el-button>
+        <hite-button type="default" @click="cancelDialogAdd">取消</hite-button>
         <hite-button @click="saveDialogAdd" :loading="addLoading">保存</hite-button>
       </div>
     </hite-dialog>

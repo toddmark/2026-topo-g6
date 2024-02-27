@@ -1,4 +1,6 @@
 import {monitorRequest} from '@/api/restful-api'
+import server from '@/api/server.js'
+import { getToken } from '@/utils/auth'
 
 const queryAlarmList = (params) => {
   return monitorRequest({
@@ -23,10 +25,28 @@ const getAlarm = (id) => {
 }
 
 const getAlarmCount = (params) => {
+  var urlParam = "";
+  if (params.resourceId != null) {
+    urlParam += 'resourceId=' + params.resourceId
+  }
+  if (params.detectorId != null) {
+    if(urlParam != '') {
+      urlParam = urlParam + '&'
+    }
+    urlParam += 'detectorId=' + params.detectorId
+  }
+  if (params.alarmType != null) {
+    if(urlParam != '') {
+      urlParam = urlParam + '&'
+    }
+    urlParam += 'detectorId=' + params.alarmType
+  }
+  if(urlParam != '') {
+    urlParam = '?' + urlParam
+  }
   return monitorRequest({
-    url: '/api/v1/alarm/count',
+    url: '/api/v1/alarm/count' + urlParam,
     method: 'get',
-    params,
   })
 }
 
@@ -53,6 +73,36 @@ const recoverAlarm = (ids) => {
   })
 }
 
+const downloadAlarm = (params) => {
+  const href = server.getServer().monitor + '/api/v1/alarm/export'
+  let xhr = new XMLHttpRequest()
+  xhr.open('POST', href, true)
+  xhr.setRequestHeader("token", getToken())
+  xhr.responseType ='blob'
+  xhr.timeout = 30000
+  xhr.onload = function (e){
+    if(this.status == 200){
+      let fileName = null
+      let contentDisposition = xhr.getResponseHeader('Content-disposition')
+      if(contentDisposition) {
+        fileName = window.decodeURI(contentDisposition.split('=')[1], 'UTF-8')
+        if(fileName.indexOf(';')>=0)
+          fileName = fileName.substring(0, fileName.indexOf(';'))
+      }
+      let blob = this.response
+      let a = document.createElement('a')
+      let url = URL.createObjectURL(blob)
+      a.href = url
+      a.target = "_blank"
+      fileName && (a.download = fileName)
+      a.click()
+      window.URL.revokeObjectURL(url)
+    }
+  }
+  //发送请求
+  xhr.send(JSON.stringify(params))
+}
+
 export default {
   queryAlarmList,
   deleteAlarm,
@@ -60,5 +110,6 @@ export default {
   getAlarmCount,
   saveAlarm,
   confirmAlarm,
-  recoverAlarm
+  recoverAlarm,
+  downloadAlarm
 }

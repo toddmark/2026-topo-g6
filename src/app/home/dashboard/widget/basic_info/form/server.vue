@@ -35,9 +35,9 @@
             </hite-tooltip>
           </tr>
           <tr class="tr">
-            <th>操作系统</th>
-            <hite-tooltip effect="dark" :content="form.os" :disabled="form.os == null || form.os == ''" placement="top-start">
-              <td>{{ form.os }}</td>
+            <th>MAC地址</th>
+            <hite-tooltip effect="dark" :content="form.mac" :disabled="form.mac == null || form.mac == ''" placement="top-start">
+              <td>{{ form.mac }}</td>
             </hite-tooltip>
             <th>型号</th>
             <hite-tooltip effect="dark" :content="form.model" :disabled="form.model == null || form.model == ''" placement="top-start">
@@ -45,13 +45,30 @@
             </hite-tooltip>
           </tr>
           <tr class="tr">
-            <th>运行时长</th>
-            <hite-tooltip effect="dark" :content="form.upTime" :disabled="form.upTime == null || form.upTime == ''" placement="top-start">
-              <td>{{ form.upTime }}</td>
+            <th>设备名称</th>
+            <hite-tooltip effect="dark" :content="form.hostname" :disabled="form.hostname == null || form.hostname == ''" placement="top-start">
+              <td>{{ form.hostname }}</td>
             </hite-tooltip>
             <th>序列号</th>
             <hite-tooltip effect="dark" :content="form.serialNumber" :disabled="form.serialNumber == null || form.serialNumber == ''" placement="top-start">
               <td>{{ form.serialNumber }}</td>
+            </hite-tooltip>
+          </tr>
+          <tr class="tr">     
+            <th>管理状态</th>
+            <hite-tooltip effect="dark" :content="form.monitorState == '0'? '停用': form.monitorState == '1'? '启用': '--'" :disabled="form.monitorState == null || form.monitorState == ''" placement="top-start">
+              <td>
+                <!-- <hite-enum v-model="form.monitorState" enum="monitor_state"></hite-enum> -->
+                <div class="alarm">
+                  <div class="alarm-level online" v-if="form.monitorState == '1'">启用</div>
+                  <div class="alarm-level offline" v-else-if="form.monitorState == '0'">停用</div>
+                  <div class="alarm-level" v-else>--</div>
+                </div>
+              </td>
+            </hite-tooltip>
+            <th>部署类型</th>
+            <hite-tooltip effect="dark" :content="form.deployType" :disabled="form.deployType == null || form.deployType == ''" placement="top-start">
+              <td>{{ form.deployType }}</td>
             </hite-tooltip>
           </tr>
           <tr class="tr">
@@ -65,6 +82,12 @@
                 </div>
               </td>
             </hite-tooltip>
+            <th>发行版本</th>
+            <hite-tooltip effect="dark" :content="form.version" :disabled="form.version == null || form.version == ''" placement="top-start">
+              <td>{{ form.version }}</td>
+            </hite-tooltip>
+          </tr>
+          <!-- <tr class="tr">
             <th>实时告警</th>
             <hite-tooltip effect="dark" placement="top-start">
               <td slot="content">
@@ -74,7 +97,7 @@
                   <div class="alarm-level lurgency">{{ lurgencyCount }}</div>
                   <div class="alarm-level general">{{ generalCount }}</div>
                   <div class="alarm-level hint">{{ hintCount }}</div>
-                </div> 
+                </div>
               </td>
               <td>
                 <div class="alarm">
@@ -83,18 +106,18 @@
                   <div class="alarm-level lurgency">{{ lurgencyCount }}</div>
                   <div class="alarm-level general">{{ generalCount }}</div>
                   <div class="alarm-level hint">{{ hintCount }}</div>
-                </div> 
+                </div>
               </td>
             </hite-tooltip>
-          </tr>
+          </tr> -->
           <tr class="tr">
-            <th>MAC地址</th>
-            <hite-tooltip effect="dark" :content="form.mac" :disabled="form.mac == null || form.mac == ''" placement="top-start">
-              <td colspan="3">{{ form.mac }}</td>
+            <th>运行时长</th>
+            <hite-tooltip effect="dark" :content="form.upTime" :disabled="form.upTime == null || form.upTime == ''" placement="top-start">
+              <td>{{ form.upTime }}</td>
             </hite-tooltip>
           </tr>
           <tr class="tr">
-            <th>系统描述</th>
+            <th>描述</th>
             <hite-tooltip effect="dark" :content="form.systemDesc" :disabled="form.systemDesc == null || form.systemDesc == ''" placement="top-start">
               <td colspan="3" style="padding-left: 0; padding-right: 0;">
                 <textarea v-model="form.systemDesc" readonly class="mul-line-textarea">
@@ -273,7 +296,7 @@ export default {
         }
         td {
           text-align: left;
-          overflow: hidden; 
+          overflow: hidden;
           white-space: nowrap;
           text-overflow: ellipsis;
           background: var(--basic-bg-color);
@@ -291,6 +314,8 @@ export default {
           margin: 0;
           width: 100%;
           height: 70px;
+          padding-left: 12px;
+          padding-right: 12px;
           line-height: 26px;
           font-size: 14px;
           font-weight: 400;

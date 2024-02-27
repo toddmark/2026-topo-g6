@@ -6,13 +6,19 @@
         style="width: 80px; height: 64px; vertical-align: middle;"
         class-name="wd-nodata"
       />
-      <p>N/A</p>
+      <p>{{ text }}</p>
     </div>
   </div>
 </template>
 <script>
   export default {
     name: 'no-data',
+    props: {
+      text: {
+        type: String,
+        default: 'N/A'
+      }
+    },
     data() {
       return {
       }

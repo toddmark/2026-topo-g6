@@ -25,7 +25,7 @@
                 :value="pageCopy.slice((tableConfig.pageNum - 1) * tableConfig.pageSize, tableConfig.pageNum * tableConfig.pageSize)"
                 :config="tableConfig"
                 @sortChange="sortChange"
-                v-if="showTable && tableType == '1'"
+                v-show="showTable && tableType == '1'"
               >
               </hite-static-table>
             </el-tab-pane>
@@ -34,7 +34,7 @@
                 :value="pageCopy.slice((tableConfig.pageNum - 1) * tableConfig.pageSize, tableConfig.pageNum * tableConfig.pageSize)"
                 :config="tableConfig"
                 @sortChange="sortChange"
-                v-if="showTable && tableType == '2'"
+                v-show="showTable && tableType == '2'"
               >
               </hite-static-table>
             </el-tab-pane>
@@ -96,7 +96,7 @@
         tableConfig: {
           selectMode: false,
           columns: [
-            { name: "time", label: "时间", type: Date, width:100},
+            { name: "time", label: "时间", type: Date, width:180, widthFixed: true },
             { name: "value", label: "值", width:100},
           ],
           tableHeight: undefined,
@@ -446,6 +446,7 @@
                 itemGap: 0,
                 itemSize: 32,
                 showTitle: false,
+                right: 14,
                 feature: {
                   my24h: {
                     show: true,
@@ -539,15 +540,15 @@
                 orient: 'horizontal',
                 bottom: 20,
                 xAxisIndex: 0,
-                showDetail: false,
+                // showDetail: false,
                 labelFormatter: params => {
-                  let str = utils.timestampToString(params, 'MM-dd HH:mm')
+                  let str = utils.timestampToString(params, 'MM-dd HH:mm').replace(' ', '\n')
                   return str
                 }
               }],
               grid: {
-                left: 50,
-                right: 80,
+                left: 20,
+                right: 50,
                 top: 60,
                 bottom: 60,
               },
@@ -1190,7 +1191,7 @@
         .front-sec {
           flex: 1;
           margin-right: 20px;
-          padding-left: 8px;
+          // padding-left: 8px;
           display: flex;
           justify-content: flex-start;
           align-items: center;
@@ -1199,6 +1200,7 @@
           display: flex;
           align-items: center;
           width: 157px;
+          margin-right: 20px;
           .time-selected {
             display: flex;
             align-items: center;

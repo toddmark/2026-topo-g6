@@ -13,6 +13,7 @@
         <el-slider
           ref="topo-edit-slider"
           v-model="currentValue.range"
+          @change="sliderChange"
           range
           :min="config.rangeMin"
           :max="config.rangeMax"
@@ -100,7 +101,7 @@ export default {
     },
     currentValue: {
       handler(val) {
-        this.$emit("change", val, this.config);
+        // this.$emit("change", val, this.config);
       },
       deep: true,
     },
@@ -194,14 +195,19 @@ export default {
       if (typeObj) {
         this.currentValue.color = typeObj.components;
       }
+      this.$emit("change", this.currentValue, this.config);
     },
 
     changeCurrentColor(val) {
-      console.log("🚀 ~ changeCurrentColor ~ val:", val);
       // const typeObj = this.data.filter((item) => item.name === val)[0];
       // if (typeObj) {
       //   this.currentValue.color = typeObj.components;
       // }
+      this.$emit("change", this.currentValue, this.config);
+    },
+    sliderChange(val) {
+      this.currentValue.range = val;
+      this.$emit("change", this.currentValue, this.config);
     },
   },
 };
@@ -214,7 +220,7 @@ export default {
 }
 .label {
   position: absolute;
-  left: -80px;
+  left: -77px;
   color: var(--basic-font-color);
   font-weight: normal;
   // color: #606266;

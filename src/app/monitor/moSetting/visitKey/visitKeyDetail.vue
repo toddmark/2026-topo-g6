@@ -3,8 +3,7 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button @click="goback">返回</hite-button>
-        <hite-button permission="monitor:credential:edit"
-          @click="goEdit">编辑</hite-button>
+        <hite-button permission="resource:credential:edit" @click="goEdit">编辑</hite-button>
         <hite-button @click="showResource = true">命中清单</hite-button>
         <hite-button v-if="ifShowTestBtn" key="test" @click="openTest">测试</hite-button>
       </div>
@@ -35,13 +34,15 @@
                         :disabled="true"></hite-select>
                     </hite-form-item>
                   </hite-col>
-                  <template v-if="form.protocol == 'ssh' || form.protocol == 'jdbc' || form.protocol == 'snmpv3' || form.protocol == 'wmi'">
+                  <template
+                    v-if="form.protocol == 'ssh' || form.protocol == 'jdbc' || form.protocol == 'snmpv3' || form.protocol == 'wmi'">
                     <hite-col :span="12">
                       <hite-form-item label="用户名" prop="parameters.username" key="parameters.username">
                         <hite-input v-model="form.parameters.username" readonly="readonly"></hite-input>
                       </hite-form-item>
                     </hite-col>
-                    <hite-col :span="12" v-if="form.protocol == 'ssh' || form.protocol == 'jdbc' || form.protocol == 'wmi'">
+                    <hite-col :span="12"
+                      v-if="form.protocol == 'ssh' || form.protocol == 'jdbc' || form.protocol == 'wmi'">
                       <hite-form-item label="密码" prop="parameters.password" key="parameters.password">
                         <hite-input v-model="form.parameters.password" readonly="readonly"></hite-input>
                       </hite-form-item>
@@ -158,7 +159,7 @@
     <hite-dialog title="命中清单" :visible.sync="showResource" width="75%" height="80%" @close="showResource = false">
       <div class="dialog-wrapper">
         <div class="dialog-table">
-          <resource-list v-if="showResource" :meta="form.resourceClass" :conditions="form.conditions"></resource-list>
+          <resource-list v-if="showResource" :credential="form" :meta="form.resourceClass" :conditions="form.conditions"></resource-list>
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
@@ -171,6 +172,4 @@
 <script src="./visitKeyDetail.js">
 </script>
 
-<style lang="scss" scoped>
-.visitKeyDetail-container {}
-</style>
+<style lang="scss" scoped>.visitKeyDetail-container {}</style>

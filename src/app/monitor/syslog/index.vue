@@ -20,7 +20,7 @@
         <div class="right-flexible-wrapper">
           <hite-main-table v-if="showTable" ref="table" v-model="tableConfig" :page="page" @load="queryList">
             <template #headers>
-              <hite-button @click="batchDelTrap">删除</hite-button>
+              <hite-button @click="batchDelTrap" permission="monitor:syslog:del">删除</hite-button>
             </template>
           </hite-main-table>
         </div>
@@ -114,7 +114,7 @@ export default {
         operation: {
           width: 60,
           actions: [
-            { name: "del", label: "删除", icon: "delete", act: this.delSyslog },
+            { name: "del", label: "删除", icon: "delete", permission: "monitor:syslog:del", act: this.delSyslog },
           ],
         },
         sort: { column: "id", order: "desc" },

@@ -91,7 +91,6 @@ export default {
       },
       page: [],
       ops: [],
-      otherOps: [],
       selectNum: 0
     }
   },
@@ -102,17 +101,24 @@ export default {
       handler(val) {
         this.hits = 0;
         this.other = 0;
-        this.ops.splice(0, this.ops.length);
-        this.otherOps.splice(0, this.otherOps.length);
         if (val != null && val.id != null) {
           this.count();
-          this.ops.push({ value: -1, label: "缺省" });
-          for (let tp of this.templates) {
-            this.ops.push(tp);
-          }
         }
       },
       immediate: true
+    },
+    templates: {
+      handler(val) {
+        if (!val) return;
+
+        this.ops.splice(0, this.ops.length);
+        this.ops.push({ value: -1, label: "缺省" });
+        
+        for (let tp of val) {
+          this.ops.push(tp);
+        }
+      },
+      immediate: true,
     },
   },
   created() {

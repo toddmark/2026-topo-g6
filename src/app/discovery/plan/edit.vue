@@ -3,9 +3,9 @@
     <div class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button @click="goBack">返回</hite-button>
-        <hite-button @click="save" :disabled="!unsave">保存</hite-button>
-        <hite-button @click="goAdd">新增</hite-button>
-        <hite-button @click="start">开始发现</hite-button>
+        <hite-button @click="save" permission="resource:discoveryPlan:edit" :disabled="!unsave">保存</hite-button>
+        <hite-button permission="resource:discoveryPlan:add" @click="goAdd">新增</hite-button>
+        <hite-button permission="resource:discoveryPlan:start" @click="start">开始发现</hite-button>
       </div>
       <div class="main-content">
         <hite-collapse>
@@ -46,7 +46,10 @@
                   </hite-form-item>
                 </hite-col>
                 <hite-col :span="24" :gutter="20">
-                  <hite-form-item label="生效IP网段" prop="ipRanges">
+                  <hite-form-item v-if="plan.method == 'recursion'" label="生效IP网段">
+                    <hite-ip-range v-model="plan.ipRanges" :multiple="true"></hite-ip-range>
+                  </hite-form-item>
+                  <hite-form-item v-else label="生效IP网段" prop="ipRanges">
                     <hite-ip-range v-model="plan.ipRanges" :multiple="true"></hite-ip-range>
                   </hite-form-item>
                   <hite-form-item label="排除IP网段">

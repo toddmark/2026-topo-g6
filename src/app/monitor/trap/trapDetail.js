@@ -112,5 +112,8 @@ export default {
       }
       return utils.timestampToString(time, 'YYYY-MM-dd HH:mm:ss')
     },
+    getDefaultResource() {
+      return this.__getDefaultResourceLabel(this.form);
+    },
   },
 };

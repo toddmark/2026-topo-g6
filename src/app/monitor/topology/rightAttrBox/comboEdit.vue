@@ -18,7 +18,7 @@
             ref="imgSetting"
             v-model="form.collapsedImgUrl"
             :wh="32"
-            :category="'icon.topology.group' || form.resourceClass"
+            :category="'topology.group' || form.resourceClass"
             :popoverWidth="290"
           >
           </img-setting>
@@ -90,6 +90,15 @@
               size="mini"
             ></el-input-number>
           </div>
+        </hite-form-item>
+        <hite-form-item label="锁定位置">
+          <hite-switch
+            v-model="form.config.isLock"
+            :active-value="true"
+            :inactive-value="false"
+            @change="updateNodeInfo"
+          >
+          </hite-switch>
         </hite-form-item>
       </el-collapse-item>
       <!-- <el-collapse-item title="资源信息" name="2">

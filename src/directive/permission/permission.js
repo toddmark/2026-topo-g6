@@ -1,31 +1,41 @@
-import store from '@/store'
+import store from "@/store";
 
 function checkPermission(el, binding) {
-  const { value } = binding
-  const roles = store.getters && store.getters.roles
+  if (window.location.href.includes('nop=true') && window.location.href.includes("localhost")) {
+    return true;
+  }
+
+  const { value } = binding;
+  const permissions = store.getters && store.getters.permissions;
 
   if (value && value instanceof Array) {
     if (value.length > 0) {
-      const permissionRoles = value
+      const targetPermissions = value;
 
-      const hasPermission = roles.some(role => {
-        return permissionRoles.includes(role)
-      })
+      const hasPermission = permissions.some((perm) => {
+        return targetPermissions.includes(perm);
+      });
 
-      if (!hasPermission) {
-        el.parentNode && el.parentNode.removeChild(el)
+      if (el._originalDisplay == null) {
+        el._originalDisplay = el.style.display;
+      }
+
+      if (hasPermission) {
+        el.style.display = el._originalDisplay;
+      } else {
+        el.style.display = "none";
       }
     }
   } else {
-    throw new Error(`need roles! Like v-permission="['admin','editor']"`)
+    throw new Error(`need permissions! Like v-permission="['admin','editor']"`);
   }
 }
 
 export default {
   inserted(el, binding) {
-    checkPermission(el, binding)
+    checkPermission(el, binding);
   },
   update(el, binding) {
-    checkPermission(el, binding)
-  }
-}
+    checkPermission(el, binding);
+  },
+};

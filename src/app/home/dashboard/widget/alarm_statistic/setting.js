@@ -1,10 +1,12 @@
 import widgetService from '@/api/home/widget/widgetService.js';
 import resourceMeta from '@/app/components/meta/resource/index.vue'
+import AlarmInput from "@/app/components/alarm/input";
 
 export default {
   name: 'widgetSetting',
   components: {
     resourceMeta,
+    AlarmInput
   },
   props: {
     data: {
@@ -25,7 +27,7 @@ export default {
         label: "",
         showLabel: '1',
         frequency: -1,
-        alarmLevel: ['1', '2', '3', '4', '5'],
+        alarmLevel: [1, 2, 3, 4, 5],
         chartType: "bar",
         graphProps: [],
       },

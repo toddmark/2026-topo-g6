@@ -1,0 +1,89 @@
+import resourceHealthSettingService from "@/api/monitor/resourceHealthSettingService";
+import turnPage from "@/app/home/components/turn-page/index.vue";
+import normalImage from "./lottie/normal.json"
+import warningImage from "./lottie/warning.json"
+import criticalImage from "./lottie/critical.json"
+import unknownImage from "./lottie/unknown.json"
+import offlineImage from "./lottie/offline.json"
+// import '../../../../../app/dev/health/mock.js';
+
+export default {
+  name: 'widgetChart',
+  components: {
+    turnPage
+  },
+  props: {
+    settingData: {
+      type: Object
+    },
+    params: {
+      type: Object,
+      default: null
+    }
+  },
+  data() {
+    return {
+      imageJsonMap: {
+        'normal': {jsonData: normalImage, color: '#52BC47'},
+        'warning': {jsonData: warningImage, color: '#F88240'},
+        'critical': {jsonData: criticalImage, color: '#F84040'},
+        'unknown': {jsonData: unknownImage, color: '#44B2FF'},
+        'offline': {jsonData: offlineImage, color: '#7E7E7E'}
+      },
+      showChart: true,
+      busy: false,
+      form: {
+        fitnessStatus: "normal",
+        alarmMap: {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        }
+      },
+      alarmList: this.$store.getters.dictionaryInfo['monitor_detector_level'].options.slice().sort(function (a, b) {
+        return parseInt(b.value) - parseInt(a.value);
+      }),
+      fitnessStatusList: this.$store.getters.dictionaryInfo['resource_fitness_status'].options
+    }
+  },
+  created() {
+    this.alarmList.forEach(op => op.color = this.__getAlarmLevelColorValue(op.value));
+    if (this.params != null && this.params != '') {
+      if (this.params.resourceId != null && this.params.resourceId != '') {
+        this.settingData.resourceId = [this.params.resourceId]
+      }
+    }
+    this.refreshChart()
+  },
+  computed: {
+    imageJson() {
+      return this.imageJsonMap[this.form.fitnessStatus];
+    }
+  },
+  methods: {
+    refreshChart() {
+      if (this.settingData.resourceId && this.settingData.resourceId > 0) {
+        this.isBusy(true)
+        resourceHealthSettingService.getResourceFitness(this.settingData.resourceId).then(res => {
+          if (res.status === 200) {
+            this.form = res.data;
+          } else {
+            this.$errorTip(res.message);
+          }
+          this.isBusy(false)
+        });
+      }
+    },
+    isBusy(val) {
+      this.busy = val
+      this.$nextTick(() => {
+        this.$emit('isBusy', val);
+      });
+    },
+    getFitnessStatusColor(status) {
+      return this.imageJsonMap[status].color;
+    }
+  },
+};

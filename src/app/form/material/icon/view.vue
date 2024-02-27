@@ -1,7 +1,13 @@
 <template>
   <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth">
     <hite-form-item prop="currentValue" :label="element.label">
-      <hite-icon v-model="shell.currentValue" :category="element.parameters.category" @finish="uploadFinish" :style="localStyle"></hite-icon>
+      <img-setting v-if="data.metaClass" v-model="shell.currentValue" :category="'meta.' + data.metaClass"
+        :auto-commit="true" :disabled="localReadonly">
+        <template #blank>
+          <svg-icon icon-class="close-white" style="transform: rotate(45deg); width: 40px; height: 40px;"></svg-icon>
+        </template>
+      </img-setting>
+      <!-- <hite-icon v-model="shell.currentValue" :category="element.parameters.category" @finish="uploadFinish" style="width: 72px; height: 72px;" :style="localStyle"></hite-icon> -->
     </hite-form-item>
   </hite-form>
 </template>
@@ -9,10 +15,11 @@
 <script>
 import viewMixins from "@/app/form/material/viewMixins.js";
 import mixins from "@/app/form/material/mixins.js";
+import imgSetting from '@/app/components/imgSetting';
 
 export default {
   mixins: [mixins, viewMixins],
-  components: {},
+  components: { imgSetting },
   model: {
     prop: "value",
     event: ["change"],
@@ -54,9 +61,9 @@ export default {
     };
   },
   created() {
-      this.setCurrentValue(this.value);
-      if(this.value == null || this.value == '')
-        this.shell.currentValue = this.element.parameters.defaultValue
+    this.setCurrentValue(this.value);
+    if (this.value == null || this.value == '')
+      this.shell.currentValue = this.element.parameters.defaultValue
   },
   watch: {
     value(val) {
@@ -81,8 +88,8 @@ export default {
         let v = this.$refs.control_view;
         if (v != null && v.validate != null) {
           v.validate((valid, info) => {
-              resolve(valid);
-            })
+            resolve(valid);
+          })
             .catch((res, info) => {
               reject(res);
             });

@@ -26,22 +26,22 @@ export default {
         operation: {
           actions: [
             {
-              name: "start", label: "启动", icon: "&#xe630;", act: this.start, hide: true, validate: (row, index) => {
+              name: "start", label: "启动", icon: "&#xe630;", act: this.start, permission: "resource:discoveryPlan:start", hide: true, validate: (row, index) => {
                 return row.status == "waiting";
               }
             },
             {
-              name: "stop", label: "停止", icon: "&#xe6a5;", act: this.stop, hide: true, validate: (row, index) => {
+              name: "stop", label: "停止", icon: "&#xe6a5;", act: this.stop, permission: "resource:discoveryPlan:start", hide: true, validate: (row, index) => {
                 return row.status == "running";
               }
             },
             {
-              name: "edit", label: "编辑", icon: "edit", act: this.goEdit, hide: true, validate: (row, index) => {
+              name: "edit", label: "编辑", icon: "edit", act: this.goEdit, permission: "resource:discoveryPlan:edit", hide: true, validate: (row, index) => {
                 return row.status == "waiting";
               }
             },
             {
-              name: "delete", label: "删除", icon: "delete", act: this.deleteRow, hide: true, validate: (row, index) => {
+              name: "delete", label: "删除", icon: "delete", act: this.deleteRow, permission: "resource:discoveryPlan:del", hide: true, validate: (row, index) => {
                 return row.status == "waiting";
               }
             }

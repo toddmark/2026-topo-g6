@@ -2,8 +2,8 @@
   <div class="container">
     <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="queryIpList">
       <template #headers>
-        <hite-button type="primary" @click="addSelectionToWhiteList">准入授权</hite-button>
-        <!-- <hite-button type="primary" :loading="downloading" @click="download">导出</hite-button> -->
+        <hite-button type="primary" @click="addSelectionToWhiteList" permission="monitor:terminalLocation:allow">准入授权</hite-button>
+        <hite-button type="primary" :loading="downloading" @click="download">导出</hite-button>
       </template>
       <template v-slot:row="data">
         <template v-if="data.column.name == 'ipStatus'">
@@ -72,7 +72,7 @@
 }
 
 .container {
-  padding: 8px;
+  padding: 8px 8px 0;
 }
 
 .dialog-wrapper {

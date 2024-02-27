@@ -37,6 +37,10 @@ import Link_topNSetting from '@/app/home/dashboard/widget/link_topN/setting.vue'
 import Link_topNChart from '@/app/home/dashboard/widget/link_topN/chart.vue'
 import Host_resource_last_samplingSetting from '@/app/home/dashboard/widget/host_resource_last_sampling/setting.vue'
 import Host_resource_last_samplingChart from '@/app/home/dashboard/widget/host_resource_last_sampling/chart.vue'
+import Subordinate_deviceSetting from '@/app/home/dashboard/widget/subordinate_device/setting.vue';
+import Subordinate_deviceChart from '@/app/home/dashboard/widget/subordinate_device/chart.vue';
+import HealthSetting from '@/app/home/dashboard/widget/health/setting.vue';
+import HealthChart from '@/app/home/dashboard/widget/health/chart.vue';
 
 export default {
   name: 'widget',
@@ -79,6 +83,10 @@ export default {
     Link_topNChart,
     Host_resource_last_samplingSetting,
     Host_resource_last_samplingChart,
+    Subordinate_deviceSetting,
+    Subordinate_deviceChart,
+    HealthSetting,
+    HealthChart
   },
   computed: {
   },
@@ -128,6 +136,7 @@ export default {
         'topology',
         'link_topN',
         'host_resource_last_sampling',
+        'health'
       ],
       chartData: null
     }
@@ -155,13 +164,13 @@ export default {
     },
     showChart() {
       if (this.currStep === 'showSetting') {
-          this.$refs[this.chartName + 'Setting'].getForm(data => {
-            if (!data) {
-              return
-            }
-            this.chartData = data
-            this.currStep = 'showChart'
-          })
+        this.$refs[this.chartName + 'Setting'].getForm(data => {
+          if (!data) {
+            return
+          }
+          this.chartData = data
+          this.currStep = 'showChart'
+        })
       } else {
         this.dialogPreviewVisible = false
       }

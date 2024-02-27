@@ -3,9 +3,9 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button key="back" @click="goback">返回</hite-button>
-        <hite-button v-if="ifDetailMode" key="edit" @click="goEdit">编辑</hite-button>
-        <hite-button v-if="ifAddMode || ifEditMode" key="save" @click="save" :disabled="ifEditMode && !unsave">保存</hite-button>
-        <hite-button v-if="ifEditMode" key="add" @click="goAdd">新增</hite-button>
+        <hite-button v-if="ifDetailMode" key="edit" permission="knowledge:content:edit" @click="goEdit">编辑</hite-button>
+        <hite-button v-if="ifAddMode || ifEditMode" key="save" v-permission="['knowledge:content:add', 'knowledge:content:edit']" @click="save" :disabled="ifEditMode && !unsave">保存</hite-button>
+        <hite-button v-if="ifEditMode" key="add" permission="knowledge:content:add" @click="goAdd">新增</hite-button>
       </div>
       <section class="main-content">
         <hite-form :model="form" :rules="rules" :disabled="ifDetailMode" label-position="right" label-width="120px"

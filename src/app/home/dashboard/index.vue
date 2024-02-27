@@ -12,7 +12,7 @@
             </hite-tooltip>
             <el-input class="label-input" v-model="renameLabel" v-if="renameId === item.id"></el-input>
             <svg-icon icon-class="rename" title="重命名" class="li-btn" class-name="rename" v-if="renameId !== item.id" @click="renameDashboard(item)" />
-            <svg-icon icon-class="delete" class="li-btn" class-name="delete" v-if="renameId !== item.id" @click="delDashboard(item)" />
+            <svg-icon icon-class="delete" class="li-btn" class-name="delete" v-permission="['index:dashboard:del']" v-if="renameId !== item.id" @click="delDashboard(item)" />
             <i class="li-btn el-icon-check" v-if="renameId === item.id" @click="rename(item)"></i>
             <i class="li-btn el-icon-close" v-if="renameId === item.id"  @click="unRename(item)"></i>
           </li>
@@ -22,7 +22,7 @@
         <div class="action-box-edit-wrapper" v-if="dashboardList && dashboardList.length > 0">
           <div class="action-box">
             <template v-if="state === 'view'">
-              <el-tooltip content="编辑" placement="bottom">
+              <el-tooltip content="编辑" placement="bottom" v-permission="['index:dashboard:edit']">
                 <span @click="editDashboard" class="tools-item">
                   <hite-svg-theme icon="#icon-bianji" />
                 </span>
@@ -34,12 +34,12 @@
                   <hite-svg-theme icon="#icon-tuichubianji" />
                 </span>
               </el-tooltip>
-              <el-tooltip content="保存" placement="bottom">
+              <el-tooltip content="保存" placement="bottom" v-permission="['index:dashboard:add', 'index:dashboard:edit']">
                 <span @click="save" class="tools-item">
                   <hite-svg-theme icon="#icon-baocun" />
                 </span>
               </el-tooltip>
-              <el-tooltip content="添加面板" placement="bottom">
+              <el-tooltip content="添加面板" placement="bottom" v-permission="['index:dashboard:add']">
                 <span @click="addWidget" class="tools-item">
                   <hite-svg-theme icon="#icon-add-widget" />
                 </span>
@@ -111,7 +111,7 @@
                     <span
                       class="btn-action-btn"
                       @click="delWidget(item)"
-                      v-if="state === 'edit'"
+                      v-if="state === 'edit' && $hasPermission('index:dashboard:del')"
                     >
                       <svg-icon
                         class="icon-item delete"
@@ -167,21 +167,22 @@
     <hite-dialog title="面板" :visible.sync="dialogAddWidgetVisible" width="1275px" height="80%" @close="closeDialogAddWidget">
       <div class="dialog-wrapper">
         <div class="dialog-table">
-          <hite-main-table ref="table" v-model="widgetTableConfig" v-if="dialogAddWidgetVisible" :page="widgetPage" @load="getWidgetList">
+          <hite-main-table ref="table" v-model="widgetTableConfig" v-if="dialogAddWidgetVisible" :page="widgetPage" @load="getWidgetList"
+            @selectionChange="selectWidgetChange">
           </hite-main-table>
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeDialogAddWidget">取消</hite-button>
-        <hite-button @click="confirmWidget">确定</hite-button>
+        <hite-button :disabled="selectedWidget == null" @click="confirmAddWidget">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="面板" :visible.sync="dialogSettingWidgetVisible" width="1000px" @close="dialogSettingWidgetVisible = false">
+    <hite-dialog title="面板" :visible.sync="dialogSettingWidgetVisible" width="1000px" @close="closeSettingWidgetDialog">
       <div class="dialog-wrapper">
-        <component :is="currWidget.name + '-setting'" v-if="dialogSettingWidgetVisible" :ref="currWidget.name + 'Setting'" :data="currWidget" :dashboardType="dashboardType"/>
+        <component :is="copyItem.name + '-setting'" v-if="dialogSettingWidgetVisible" :ref="copyItem.name + 'Setting'" :data="copyItem" :dashboardType="dashboardType"/>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button type="default" @click="dialogSettingWidgetVisible = false">取消</hite-button>
+        <hite-button type="default" @click="closeSettingWidgetDialog">取消</hite-button>
         <hite-button @click="confirmSettingWidget">确定</hite-button>
       </div>
     </hite-dialog>
@@ -438,6 +439,25 @@
     .main-collapse-wrapper {
       .main-content {
         overflow: visible;
+        .hite-form {
+          .el-form-item {
+            .el-form-item__content {
+              line-height: 32px;
+              .el-checkbox {
+                height: 32px;
+                line-height: 32px;
+              }
+              .el-checkbox-group {
+                line-height: 32px;
+                .el-checkbox {
+                  .el-checkbox__input {
+                    line-height: 32px;
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     }
   }

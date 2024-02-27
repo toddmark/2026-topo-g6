@@ -67,7 +67,7 @@
               </div>
               <main class="content">
                 <hite-form-item label="账户" prop="account">
-                  <div>
+                  <div class="main-table-container">
                     <div class="a-wrapper">
                       <a
                         @click="dialogAccountVisible = true"
@@ -108,27 +108,27 @@
                         </div>
                       </template>
                     </hite-static-table>
+                    <div class="pagination" v-show="tableAccountSelected.length / pageSizeAccount > 1">
+                      <el-pagination
+                        @size-change="handleSizeChangeAccountSelected"
+                        @current-change="handleCurrentChangeAccountSelected"
+                        :current-page="currentPageAccount"
+                        :page-sizes="pageSizesAccount"
+                        :page-size="pageSizeAccount"
+                        layout="total, sizes, prev, pager, next, jumper"
+                        :total="totalCountAccount"
+                        popper-class="select_bottom"
+                      >
+                      </el-pagination>
+                    </div>
                   </div>
                 </hite-form-item>
-                <div class="pagination">
-                  <el-pagination
-                    @size-change="handleSizeChangeAccountSelected"
-                    @current-change="handleCurrentChangeAccountSelected"
-                    :current-page="currentPageAccount"
-                    :page-sizes="pageSizesAccount"
-                    :page-size="pageSizeAccount"
-                    layout="total, sizes, prev, pager, next, jumper"
-                    :total="totalCountAccount"
-                    popper-class="select_bottom"
-                  >
-                  </el-pagination>
-                </div>
                 <hite-form-item
                   label="角色"
                   prop="role"
                   style="margin-top: 20px"
                 >
-                  <div>
+                  <div class="main-table-container">
                     <div class="a-wrapper">
                       <a
                         @click="dialogRoleVisible = true"
@@ -153,21 +153,21 @@
                       :config="tableConfigRoleSelected"
                     >
                     </hite-static-table>
+                    <div class="pagination" v-show="tableRoleSelected.length / pageSizeRole > 1">
+                      <el-pagination
+                        @size-change="handleSizeChangeRoleSelected"
+                        @current-change="handleCurrentChangeRoleSelected"
+                        :current-page="currentPageRole"
+                        :page-sizes="pageSizesRole"
+                        :page-size="pageSizeRole"
+                        layout="total, sizes, prev, pager, next, jumper"
+                        :total="totalCountRole"
+                        popper-class="select_bottom"
+                      >
+                      </el-pagination>
+                    </div>
                   </div>
                 </hite-form-item>
-                <div class="pagination">
-                  <el-pagination
-                    @size-change="handleSizeChangeRoleSelected"
-                    @current-change="handleCurrentChangeRoleSelected"
-                    :current-page="currentPageRole"
-                    :page-sizes="pageSizesRole"
-                    :page-size="pageSizeRole"
-                    layout="total, sizes, prev, pager, next, jumper"
-                    :total="totalCountRole"
-                    popper-class="select_bottom"
-                  >
-                  </el-pagination>
-                </div>
               </main>
             </hite-collapse-item>
           </hite-form>
@@ -243,12 +243,7 @@
 
 <style lang="scss">
 .accountGroupEdit-container {
-  .pagination {
-    margin-left: 24px;
-    margin-right: 24px;
-    display: flex;
-    justify-content: flex-end;
-  }
+
 }
 
 .validate-account-warning {

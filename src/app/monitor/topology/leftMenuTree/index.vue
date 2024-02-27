@@ -9,7 +9,7 @@
         @focus="changeSearch"
       >
       </el-input>
-      <el-popover placement="bottom-start" width="126" trigger="hover">
+      <el-popover v-permission="[`monitor:topology:add`]" placement="bottom-start" width="126" trigger="hover">
         <ul class="popover-menu">
           <li @click="openNameDialog('文件夹')" class="menu-item">
             <svg class="hite-iconfont">
@@ -33,7 +33,9 @@
       class="menu-tree"
       :data="treeData"
       default-expand-all
-      :filter-node-method="(value, data, node) => this.$filterNode(value, data, node)"
+      :filter-node-method="
+        (value, data, node) => this.$filterNode(value, data, node)
+      "
       ref="tree"
       draggable
       :allow-drop="allowDrop"
@@ -58,7 +60,7 @@
           <span>{{ data.label }}</span>
         </div>
         <div class="node-operate">
-          <el-tooltip content="新建拓扑图" placement="bottom">
+          <el-tooltip content="新建拓扑图" placement="bottom" v-permission="[`monitor:topology:add`]">
             <span
               @click.stop="openNameDialog('拓扑图', data, false)"
               class="item-ope"
@@ -68,7 +70,7 @@
               </svg>
             </span>
           </el-tooltip>
-          <el-tooltip content="新建文件夹" placement="bottom">
+          <el-tooltip content="新建文件夹" placement="bottom" v-permission="[`monitor:topology:add`]">
             <span
               @click.stop="openNameDialog('文件夹', data, false)"
               class="item-ope"
@@ -78,14 +80,14 @@
               </svg>
             </span>
           </el-tooltip>
-          <el-tooltip content="重命名" placement="bottom">
+          <el-tooltip v-permission="[`topology:id:${data.id}:edit`]" content="编辑" placement="bottom">
             <span @click.stop="operateClick('rename', data)" class="item-ope">
               <svg class="hite-iconfont">
                 <use xlink:href="#icon-zhongmingming"></use>
               </svg>
             </span>
           </el-tooltip>
-          <el-tooltip content="复制" placement="bottom">
+          <el-tooltip v-permission="[`monitor:topology:add`]" content="复制" placement="bottom">
             <span
               v-if="data.isLeaf"
               @click.stop="operateClick('copy', data)"
@@ -97,6 +99,7 @@
             </span>
           </el-tooltip>
           <el-tooltip
+            v-permission="[`topology:id:${data.id}:del`]"
             content="删除"
             placement="bottom"
             v-if="data.label !== '全网拓扑'"
@@ -239,16 +242,14 @@ export default {
     },
 
     openNameDialog(type, data = null, isEdit = false, confirmFn) {
+      // if (!data && this.currentNode) {
+      //   data = this.currentNode;
+      // }
       this.$refs["AddTreeNode"].toggleVisible(type, data, isEdit, confirmFn);
     },
 
     createTreeNode(treeNode, type, isEdit) {
-      console.log(
-        "🚀 ~ createTreeNode ~ treeNode, type, isEdit:",
-        treeNode,
-        type,
-        isEdit
-      );
+
       let toRoot = false;
       if (treeNode.parentId === undefined) {
         treeNode.parentId = 0;
@@ -267,27 +268,28 @@ export default {
           });
         }
       } else {
-        if (this.currentNode.id && !toRoot) {
-          if (!this.currentNode.isLeaf) {
+        if (treeNode.id && !toRoot) {
+          if (!treeNode.isLeaf) {
             // 节点为文件夹时
             if (type === "文件夹") {
               // 添加文件夹，parentId  为当前选中的 id
-              paramsTreeNode.parentId = this.currentNode.id;
+              paramsTreeNode.parentId = treeNode.id;
             } else {
               // 添加拓扑图, categoryId 为文件夹 id
-              paramsTreeNode.categoryId = this.currentNode.id || 0;
+              paramsTreeNode.categoryId = treeNode.id || 0;
             }
           } else {
             // 节点为拓扑图时
+            console.log("!!!");
             if (type === "文件夹") {
               // 添加文件夹，parentId 为 当前选中的 parentId
-              paramsTreeNode.parentId = this.currentNode.parentId;
+              paramsTreeNode.parentId = treeNode.parentId;
             } else {
               // 添加拓扑图, categoryId 为节点的 parentId
-              paramsTreeNode.categoryId = this.currentNode.parentId || 0;
+              paramsTreeNode.categoryId = treeNode.parentId || 0;
             }
           }
-          paramsTreeNode.sort = ++this.currentNode.sort;
+          paramsTreeNode.sort = ++treeNode.sort;
         } else {
           paramsTreeNode.categoryId = 0;
           paramsTreeNode.sort = 0;
@@ -301,7 +303,7 @@ export default {
           }).then((res) => {
             if (res.data === null) {
               // this.$message.error(res.message);
-              this.$errorTip(res.message);
+              this.$errorTip("参数错误" || res.message);
               return;
             }
             this.getCategoryTree();
@@ -316,7 +318,7 @@ export default {
           }).then((res) => {
             if (res.data === null) {
               // this.$message.error(res.message);
-              this.$errorTip(res.message);
+              this.$errorTip("参数错误" || res.message);
               return;
             }
             this.getCategoryTree();
@@ -559,6 +561,8 @@ export default {
     }
     .node-operate {
       display: none;
+      position: relative;
+      top: 2px;
     }
   }
 }

@@ -111,9 +111,9 @@
                       </div>
                     </template>
                     <template v-else>
-                      <div class="ip-address-status-item"
-                        :class="{ 'ip-address-status-item-online': item.ipStatus === ONLINE_STATUS, 'ip-address-status-item-offline': item.ipStatus === OFFLINE_STATUS }">
+                      <div class="ip-address-status-item" :class="getItemClass(item)">
                         <div class="ip-address-status-item-label">{{ index }}</div>
+                        <div class="ip-address-status-item-whitelisted" :class="getItemWhitelistedClass(item)"></div>
                       </div>
                     </template>
                   </hite-tooltip>
@@ -137,6 +137,10 @@
 <script src="./index.js"></script>
 
 <style lang="scss" scoped>
+.ipManagement-container {
+  font-size: 14px;
+}
+
 ::v-deep {
   .static-table-container .static-table-wrapper .el-table__expanded-cell[class*="cell"] {
     padding: 8px 8px 8px 46px;
@@ -366,7 +370,6 @@
       grid-template-columns: repeat(20, 1fr);
       grid-template-rows: repeat(13, 1fr);
       transform: translateZ(0);
-      font-size: var(--basic-font-size);
 
       .ip-address-status-item-container {
         width: 50px;
@@ -385,6 +388,7 @@
           display: flex;
           align-items: flex-start;
           justify-content: center;
+          position: relative;
 
           &.ip-address-status-item-online {
             background: url(/static/images/ip/ip-online.svg) no-repeat;
@@ -409,6 +413,26 @@
             display: flex;
             align-items: center;
             justify-content: center;
+          }
+
+          .ip-address-status-item-whitelisted {
+            display: none;
+            position: absolute;
+            z-index: 1;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            top: 0;
+
+            &.ip-address-status-item-online-whitelisted {
+              display: block;
+              background: url(/static/images/ip/ip-online-whitelisted.svg) no-repeat;
+            }
+
+            &.ip-address-status-item-offline-whitelisted {
+              display: block;
+              background: url(/static/images/ip/ip-offline-whitelisted.svg) no-repeat;
+            }
           }
 
         }

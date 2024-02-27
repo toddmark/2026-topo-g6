@@ -109,8 +109,8 @@ export const nodeLabelOptions = [{
 
 export const linkLabelOptions = [
   // { value: "none", label: "不显示" },
-  { value: "label", label: "链路名称" },
-  // { value: "meta", label: "资源名称" },
+  { value: "labelName", label: "链路名称" },
+  { value: "label", label: "资源名称" },
   { value: "port", label: "端口" },
 ];
 

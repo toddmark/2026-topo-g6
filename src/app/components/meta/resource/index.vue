@@ -83,6 +83,10 @@ export default {
       type: String,
       default: "",
     },
+    ignore: {
+      type: String,
+      default: ""
+    },
     childFilter: { // 配置了此属性，只显示节点下对应的节点列表
       type: String,
       default: null,
@@ -134,25 +138,35 @@ export default {
       // console.log(rt);
       let res = this.__getMetaClass(rt);
       this.options.splice(0, this.options.length);
+
       if (res && res.children && res.children.length > 0) {
         if(this.childFilter != null && this.childFilter != '') {
           const childFilterArr = this.childFilter.split(',').map(filter => filter.trim())
           res.children = res.children.filter(child => childFilterArr.includes(child.name))
         }
         // console.log('res.children:', res.children);
-        this.options.push(...this.getTreeData(res.children));
+        this.options.push(...this.getTreeData(res.children, "," + this.ignore + ","));
       }
     },
     //需要去循环封装好的数据，将没有值的children设置为undefined，这样就可以解决显示"没有数据"的问题
-    getTreeData(data) {
+    getTreeData(data, ignore) {
+      let res = [];
       for (var i = 0; i < data.length; i++) {
-        if (!data[i].children || data[i].children.length < 1) {
-          data[i].children = undefined;
-        } else {
-          this.getTreeData(data[i].children);
+          console.log(ignore);
+          console.log(data[i].name);
+          console.log(ignore.indexOf("," + data[i].name + ","))
+        if(ignore.indexOf("," + data[i].name + ",") >= 0){
+          console.log(data[i].name);
+        }else{
+          if (!data[i].children || data[i].children.length < 1) {
+            data[i].children = undefined;
+          } else {
+            data.children = this.getTreeData(data[i].children, ignore);
+          }
+          res.push(data[i]);
         }
       }
-      return data;
+      return res;
     },
   },
 };

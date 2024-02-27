@@ -7,6 +7,7 @@
       v-bind="$attrs"
       :topoConfig="config"
       :graph="graph"
+      :currentTopoId="currentTopoId"
     />
     <div class="topo-graph">
       <div ref="mountNode" class="mount-node" :id="mountNodeId"></div>
@@ -185,6 +186,8 @@ export default {
       mountNodeId: this.topologyId
         ? `mountNode-${this.topologyId}`
         : "mountNode",
+      deleteElementIds: [],
+      deleteLineIds: [],
     };
   },
 
@@ -362,6 +365,7 @@ export default {
       });
       registryTopoEdge({
         labelColor: this.config.labelColor,
+        alarmLevel: this.config.alarmLevel,
         ref: this,
       });
 
@@ -379,21 +383,61 @@ export default {
         this.graph.destroy();
       }
 
+      const dragNodeUpdate = (e, targetItem, self) => {
+        const nodeModel = e.item.getModel();
+        const combo = this.graph.findById(nodeModel.parentId);
+        if (combo) {
+          const comboModel = combo.getModel();
+          if (comboModel.config.isLock) {
+            return false;
+          }
+        }
+
+        return true;
+      };
+
       const dragNodeShouldEnd = (e, targetItem, self) => {
         try {
           let allowDrop = true;
           const dragModel = this.nowDrag?.getModel();
+
+          if (dragModel) {
+            const combo = this.graph.findById(dragModel.parentId);
+            if (combo) {
+              const comboModel = combo.getModel();
+              if (comboModel.config.isLock) {
+                return false;
+              }
+            }
+          }
+
           if (e.item && dragModel) {
             // 悬浮背景不能拖入分组
             if (isFloatImgById(dragModel.id) && e.item.getType() === "combo") {
               this.$message.error("悬浮背景不能拖入分组!");
               allowDrop = false;
             }
+
+            if (targetItem && targetItem.getModel().config?.isLock) {
+              allowDrop = false;
+            }
           }
+
           return allowDrop;
         } catch (error) {
           console.error("what happened", error);
         }
+      };
+
+      const dragComboShouldUpdate = (e, targetItem, self) => {
+        const model = e.item.getModel();
+        const { config } = model;
+        if (config.isLock) {
+          return false;
+        } else {
+          return true;
+        }
+        return true;
       };
 
       const dragComboShouldEnd = (e, targetItem, self) => {
@@ -429,6 +473,7 @@ export default {
             "brush-select",
             {
               type: "drag-node",
+              shouldUpdate: dragNodeUpdate,
               shouldEnd: dragNodeShouldEnd,
             },
             {
@@ -439,6 +484,7 @@ export default {
             // "drag-combo",
             {
               type: "drag-combo",
+              shouldUpdate: dragComboShouldUpdate,
               shouldEnd: dragComboShouldEnd,
             },
             // "collapse-expand-combo",
@@ -449,6 +495,7 @@ export default {
             "brush-select",
             {
               type: "drag-node",
+              shouldUpdate: dragNodeUpdate,
               shouldEnd: dragNodeShouldEnd,
             },
             {
@@ -459,6 +506,7 @@ export default {
             // "drag-combo",
             {
               type: "drag-combo",
+              shouldUpdate: dragComboShouldUpdate,
               shouldEnd: dragComboShouldEnd,
             },
             // "collapse-expand-combo",
@@ -521,6 +569,7 @@ export default {
         },
         defaultEdge: {
           type: "topo-line",
+          labelCfg: { refY: -35 },
           style: {
             lineAppendWidth: 16,
             stroke: "#66bc57",
@@ -659,13 +708,7 @@ export default {
       });
 
       readyToSort.sort((a, b) => {
-        if (a.layer < b.layer) {
-          return 1;
-        }
-        if (a.layer > b.layer) {
-          return -1;
-        }
-        return 0;
+        return b.layer - a.layer;
       });
 
       //! this is a stupid code, but can't find a better solution.
@@ -722,6 +765,33 @@ export default {
           topologySaveData.config.syncResourceClass.join();
       }
 
+      let validate = true;
+      //!check halo
+      topologySaveData.elements.forEach((item) => {
+        if (item.config) {
+          if (
+            item.showHalo &&
+            Object.keys(item.config.performance).length === 0
+          ) {
+            console.log("item", item);
+            this.$error(
+              `节点[${item.config.resourceInfo.ip}]开启光圈且未设置性能指标,请检查`
+            );
+            validate = false;
+          }
+        }
+      });
+
+      if (!validate) {
+        return;
+      }
+
+      // todo deleteElementIds deleteLineIds
+      topologySaveData.deleteElementIds = this.deleteElementIds;
+      topologySaveData.deleteLineIds = this.deleteLineIds.map((item) =>
+        parseInt(item)
+      );
+
       topologySave(topologySaveData).then((res) => {
         if (this.changeLoading) {
           this.changeLoading(false);
@@ -739,9 +809,6 @@ export default {
 
     addEdge(value) {
       if (value) {
-        const findTempNode = this.graph
-          .save()
-          .nodes.some((item) => item.id.includes("temp"));
         this.graph.emit("canvas:click", {});
         this.graph.setMode("editEdge");
       } else {
@@ -758,34 +825,73 @@ export default {
         .filter((item) => item.hasState("selected"));
 
       let isDelete = false;
+      let isValidate = true;
+      let validateMsg = "";
       // console.log(
       //   "🚀 ~ delete ~ nodes.length + edges.length + combos.length:",
       //   nodes.length,
       //   edges.length,
       //   combos.length
       // );
-      if (this.config.name === "whole_network_topology") {
-        this.$message.error("全网拓扑资源不可删除!");
-        return;
-      }
+
       if (nodes.length + edges.length + combos.length === 0) {
         this.$message.error("请先选择元素");
         return;
       }
-      edges.forEach((item) => {
-        isDelete = true;
-        this.graph.removeItem(item);
-      });
 
       nodes.forEach((item) => {
+        const model = item.getModel();
+        if (
+          !model.config.isVirtualNode &&
+          this.config.name === "whole_network_topology"
+        ) {
+          isValidate = false;
+          validateMsg = "全网拓扑图物理资源不可删除!";
+        }
+      });
+
+      edges.forEach((item) => {
+        const model = item.getModel();
+        if (
+          !model.config.isVirtualEdge &&
+          this.config.name === "whole_network_topology"
+        ) {
+          isValidate = false;
+          validateMsg = "全网拓扑图物理资源不可删除!";
+        }
+      });
+
+      if (!isValidate) {
+        this.$message.error(validateMsg);
+        return;
+      }
+
+      nodes.forEach((item) => {
+        const model = item.getModel();
         isDelete = true;
         this.graph.removeItem(item);
+        if (!model.id.includes("temp")) {
+          this.deleteElementIds.push(model.id);
+        }
+      });
+
+      edges.forEach((item) => {
+        const model = item.getModel();
+        isDelete = true;
+        this.graph.removeItem(item);
+        if (!model.id.includes("temp")) {
+          this.deleteLineIds.push(model.id);
+        }
       });
 
       combos.forEach((item) => {
+        const model = item.getModel();
         isDelete = true;
         this.graph.expandCombo(item);
         this.graph.uncombo(item);
+        if (!model.id.includes("temp")) {
+          this.deleteElementIds.push(model.id);
+        }
       });
 
       if (isDelete) {
@@ -868,8 +974,15 @@ export default {
       edges.forEach((item) => {
         item.update({ labelCfg: { style: { fill: val } } });
       });
+
       combos.forEach((item) => {
-        item.update({ labelCfg: { style: { fill: val } } });
+        const currentStyle = item.getModel().labelCfg;
+        item.update({
+          labelCfg: {
+            ...currentStyle,
+            style: { fill: val },
+          },
+        });
       });
     },
 
@@ -1038,15 +1151,17 @@ export default {
           );
           if (condition) {
             const { performance } = config;
-            const { type, option } = performance;
-            const name = performance.name;
-            const val = allPerformance[resourceId][performance.name];
-            if (performance.name && val) {
-              if (type === "range") {
-                item.update({ performanceValue: val });
-              }
-              if (type === "options" && Number(option.val) === Number(val)) {
-                item.update({ performanceValue: val });
+            if (performance) {
+              const { type, option } = performance;
+              const name = performance.name;
+              const val = allPerformance[resourceId][performance.name];
+              if (performance.name && val) {
+                if (type === "range") {
+                  item.update({ performanceValue: val });
+                }
+                if (type === "options" && Number(option.val) === Number(val)) {
+                  item.update({ performanceValue: val });
+                }
               }
             }
           }
@@ -1216,6 +1331,14 @@ export default {
         });
       });
     },
+    changeSize() {
+      const graph = this.graph;
+      if (!graph || graph.get("destroyed")) return;
+      const container = document.getElementById("mountNode");
+      if (!container || !container.scrollWidth || !container.scrollHeight)
+        return;
+      graph.changeSize(container.scrollWidth, container.scrollHeight);
+    },
   },
   watch: {
     syncSet: {
@@ -1238,6 +1361,9 @@ export default {
     height: calc(100vh - 160px);
   }
   .mount-node {
+    &:fullscreen {
+      background-color: var(--basic-bg-color);
+    }
     height: 100%;
     background-size: cover;
     background-position: center;
@@ -1299,6 +1425,7 @@ export default {
 .g6-grid-container {
   background-position: center;
   background-repeat: no-repeat;
+  background-size: cover;
 }
 .g6-grid {
   opacity: 0.5;

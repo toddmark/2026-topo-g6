@@ -1,6 +1,6 @@
 <template>
   <div class="dashboard-wrapper">
-    <dashboard :dashboardName="dashboardName"></dashboard>
+    <dashboard :dashboardName="dashboardName" :type="type"></dashboard>
   </div>
 </template>
 
@@ -16,6 +16,10 @@ export default {
       type: String,
       default: null
     },
+    type: {
+      type: String,
+      default: null
+    }
   }
 }
 </script>

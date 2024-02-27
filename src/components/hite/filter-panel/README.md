@@ -9,7 +9,7 @@
 * level-limit 层级，默认值1,当>1时，可配置复杂的嵌套条件
 * readonly 只读，默认值false
 * headerTitles 非必填，字符串数组。数组不为空，则显示表头
-* columnType 列的类型，下拉框或者输入框。select下拉框，input输入框。默认select
+* columnType 列的类型，下拉框，输入框，指标级联选择器。select下拉框，input输入框，indicator指标级联选择器。默认select
 
 
 ## events

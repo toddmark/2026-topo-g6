@@ -15,7 +15,21 @@ export default {
         { name: "name", label: "账户", sortable: 'auto' , width:200},
         { name: "ip", label: "登录IP", sortable: 'auto' , width:200},
         { name: "loginTime", label: "登录时间", type: Date, sortable: 'auto', width:200},
-        { name: "loginDuration", label: "登录时长", type: "template", sortable: 'auto' , width:200}],
+        {
+          name: "loginDuration",
+          label: "登录时长",
+          type: "template",
+          sortable: 'auto',
+          sortMethod: (a, b, type) => {
+            // 升序
+            if (type == 'asc') {
+              return b.loginDurationTime - a.loginDurationTime;
+            } else {
+              return a.loginDurationTime - b.loginDurationTime; 
+            }
+          },
+          width: 200,
+        }],
         operation: {
           actions: [],
           width: 100
@@ -85,8 +99,11 @@ export default {
       // ####### HITE-MAIN-TABLE ##########
     },
     addLogin() {
-      for (let v of this.page)
-        v.loginDuration = this.loginDuration(v.loginTime, v.name)
+      for (let v of this.page) {
+        const { durationCN, durationTime } = this.loginDuration(v.loginTime);
+        v.loginDuration = durationCN;
+        v.loginDurationTime = durationTime;
+      }
     },
     loadPageConfig() {
       this.page = []
@@ -170,8 +187,10 @@ export default {
             return item.type !== "app";
           });
           this.page = res.data
-          for (let i = 0; i < this.page.length; i++)
-            this.$set(this.page, i, { ...this.page[i], loginDuration: this.loginDuration(this.page[i].loginTime) })
+          for (let i = 0; i < this.page.length; i++) {
+            const { durationCN, durationTime } = this.loginDuration(this.page[i].loginTime);
+            this.$set(this.page, i, { ...this.page[i], loginDuration: durationCN, loginDurationTime: durationTime })
+          }
           this.pageCopy = this.page.slice();
           this.config.total = this.page.length;
         } else {
@@ -182,7 +201,7 @@ export default {
     },
     //参数是登录时间，返回的是登录时长
     loginDuration(temp) {
-      return this.__formatDuration(temp);
+      return this.__formatDurationTime(temp);
     },
 
     sessionExit(row) {
@@ -343,7 +362,7 @@ export default {
         if (val) {
           // 如果没有强退按钮，那么添加强退按钮
           if (!hasDeleteBtn) {
-            this.config.operation.actions.push({ name: "delete", label: "强退", permission: "sso:session:del", icon: "session-exit", act: this.sessionExit });
+            this.config.operation.actions.push({ name: "delete", label: "强制退出", permission: "sso:session:del", icon: "session-exit", act: this.sessionExit });
           }
         } else {
           // 如果不是系统管理员，且存在强退按钮，那么删除强退按钮

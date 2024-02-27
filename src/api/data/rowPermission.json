@@ -1,24 +1,5 @@
 {
-  "dataSource": [
-    { "name": "name", "label": "数据源名称", "type": "router" },
-    {
-      "name": "dsType",
-      "label": "数据源类型",
-      "type": "enum",
-      "enum": "report_ds_type"
-    },
-    { "name": "description", "label": "描述" },
-    { "name": "flag", "label": "标记", "type": "enum", "enum": "system_flag" },
-    { "name": "updatedTime", "label": "更新时间", "type": "Date" }
-  ],
-  "reportTemplate": [
-    { "name": "name", "label": "模板名称", "type": "router" },
-    { "name": "version", "label": "模板版本" },
-    { "name": "description", "label": "描述" },
-    { "name": "flag", "label": "标记", "type": "enum", "enum": "system_flag" },
-    { "name": "updatedTime", "label": "更新时间", "type": "Date" }
-  ],
-  "reportRule": [
+  "reportItems": [
     { "name": "name", "label": "规则名称", "type": "router" },
     {
       "name": "enable",
@@ -47,32 +28,5 @@
       "enum": "report_exec_status"
     },
     { "name": "updatedBy", "label": "执行人" }
-  ],
-  "reportItems": [
-    { "name": "reportName", "label": "报表名称", "type": "router" },
-    { "name": "createdTime", "label": "开始时间", "type": "Date" },
-    { "name": "endTime", "label": "结束时间", "type": "Date" },
-    { "name": "duration", "label": "总耗时(秒)", "type": "template" },
-    {
-      "name": "status",
-      "label": "执行状态",
-      "type": "enum",
-      "enum": "report_exec_status"
-    },
-    {
-      "name": "mode",
-      "label": "执行方式",
-      "type": "enum",
-      "enum": "report_exec_mode"
-    },
-    { "name": "operator", "label": "执行人" }
-  ],
-  "dataSet": [
-    { "name": "alias", "label": "数据集标识" },
-    { "name": "name", "label": "数据集名称", "type": "router" },
-    { "name": "reportDataSourceName", "label": "数据源" },
-    { "name": "description", "label": "描述" },
-    { "name": "flag", "label": "标记", "type": "enum", "enum": "system_flag" },
-    { "name": "updatedTime", "label": "更新时间", "type": "Date" }
   ]
 }

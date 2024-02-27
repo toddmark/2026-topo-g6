@@ -1,6 +1,7 @@
 
 import Vue from "vue";
 import Sortable from "sortablejs";
+import { debounce } from "lodash";
 
 export default {
   name: "HiteStaticTable",
@@ -65,7 +66,11 @@ export default {
       sort: { prop: '', order: '' },
       defaultSelection: null,
       showEmpty: false,
-      showNoColumnEmpty: false
+      showNoColumnEmpty: false,
+      // 全选是否可用
+      allSelectable: false,
+      firstInitValue: true,
+      // heightWatched: false
     };
   },
   created() {
@@ -352,15 +357,18 @@ export default {
     },
     headerCellClassNameFun({ columnIndex }) {
       let selectIndex = -1
-      if (this.config.selectMode == 'multi' && !this.readonly && this.disabled) {
+      const ifMultiMode = this.config.selectMode == 'multi';
+      const { readonly, disabled, allSelectable } = this;
+
+      if (ifMultiMode && (!readonly && disabled || !allSelectable)) {
         selectIndex = 0
         if (this.config.showIndex) {
           selectIndex = 1
         }
       }
-      if (selectIndex > -1 && columnIndex === selectIndex) {
-        return 'headerCellClassNameDis'
-      }
+      // if (selectIndex > -1 && columnIndex === selectIndex) {
+      //   return 'headerCellClassNameDis'
+      // }
       return 'headerCellClassName'
     },
     rowDrag() {
@@ -376,7 +384,25 @@ export default {
           this.value.splice(newIndex, 0, currRow)
         }
       })
-    }
+    },
+    // resetHeight: debounce(function (val) {
+    //   console.log('val.contentRect.height:', val.contentRect.height);
+    //   this.$set(this.config, 'height', val.contentRect.height + 1)
+    // }, 10),
+    resetHeight(val) {
+      this.$set(this.config, 'height', val.contentRect.height + 1)
+    },
+    // watchHeight() {
+    //   const resizeObserver = new ResizeObserver(items=> {
+    //     items.forEach((item) => {
+    //       this.resetHeight(item)
+    //     })
+    //   });
+    //   this.$nextTick(() => {
+    //     if (!this.$refs.table) return;
+    //     resizeObserver.observe(this.$refs.tableWrapper);
+    //   })
+    // }
   },
   computed: {
     // ipFormate(v) {
@@ -417,12 +443,33 @@ export default {
     selectable() {
       const ifFunction = typeof this.config.selectable === "function";
 
-      if (ifFunction) {
-        return this.config.selectable;
-      } else {
-        return () => !this.disabled;
-      }
+      return (...args) => {
+        let result = null;
+
+        if (this.disabled) {
+          result = false;
+        } else {
+          if (ifFunction) {
+            result = this.config.selectable(...args);
+          } else {
+            result = true;
+          }
+        }
+
+        this.allSelectable = this.allSelectable || result;
+
+        return result;
+      };
     },
+    maxHeight(){
+      if(this.config.maxHeight != null){
+        return this.config.maxHeight;
+      }else if(this.$$bigScreen){
+        return 1000;
+      }else{
+        return 800;
+      }
+    }
   },
   mounted() {
     if(this.config.dragRow) {
@@ -432,6 +479,8 @@ export default {
   watch: {
     value: {
       handler(v) {
+        this.allSelectable = false;
+
         if (this.config.selectMode == "multi") {
           const ifFunction = typeof this.config.isSelect === "function";
 
@@ -449,6 +498,15 @@ export default {
             this.$refs.table.setCurrentRow(this.config.selection);
           }
         }
+        if(this.firstInitValue) {
+          this.firstInitValue = false
+        }
+        //  else if(!this.heightWatched) {
+        //   this.heightWatched = true
+        //   this.$nextTick(() => {
+        //     this.watchHeight()
+        //   })
+        // }
       },
       immediate: true,
     },

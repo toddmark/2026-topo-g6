@@ -120,7 +120,7 @@
                 bottom: 20,
                 xAxisIndex: 0,
                 labelFormatter: params => {
-                  let str = utils.timestampToString(params, 'MM-dd HH:mm')
+                  let str = utils.timestampToString(params, 'MM-dd HH:mm').replace(' ', '\n')
                   return str
                 }
               }],

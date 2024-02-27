@@ -124,6 +124,9 @@ export default {
       }
     },
     reloadData() {
+      if (this.search.mode == 'advanced' && this.search.filters && this.search.filters.length > 0) {
+        return
+      }
       // this.config.pageNum = 1
       if (this.config.pageSize == null) {
         this.$set(this.config, "pageSize", this.$$pageSizes[0]);
@@ -305,7 +308,7 @@ export default {
     changeHandle(index, val, filter) {
       //介于和在列表中的paramsFR等暂时不清空
       this.search.filters[index].params = ""
-      this.search.filters[index].comparison = ""
+      // this.search.filters[index].comparison = ""
       if (this.search.columns && this.search.columns.length > 0) {
         for (let col of this.search.columns) {
           if (col.value == val) {
@@ -351,6 +354,7 @@ export default {
       handler(val) {
         if (val == "keywords") {
           this.search.filters.splice(0, this.search.filters.length);
+          this.reloadData()
         } else {
           this.search.filters.push({column: "", comparison: "EQ", params: "", condition: "AND"});
           this.search.keywords = "";

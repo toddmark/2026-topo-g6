@@ -1,18 +1,20 @@
 <template>
   <el-button v-if="icon && visible" :nativeType="nativeType" type="text" :loading="loading" :disabled="disabled"
     :autofocus="autofocus" @click="handleClick">
-    <i v-if="icon.startsWith('el-')" :title="label" :class="icon" class="el-icon"
+    <i v-if="icon.startsWith('el-')" :title="label" :class="{ [icon]: true, 'el-icon-disabled': disabled }" class="el-icon"
       style="width: 16px; height: 16px; font-size: 16px;" :style="{ opacity: disabled ? '0.6' : '1' }" />
-    <i v-else-if="icon.startsWith('&\#x')" :title="label" class="iconfont"
+    <i v-else-if="icon.startsWith('&\#x')" :title="label" :class="{ iconfont: true, 'iconfont-disabled': disabled }"
       style="width: 16px; height: 16px; font-size: 16px;" v-html="icon" :style="{ opacity: disabled ? '0.6' : '1' }" />
-    <svg-icon v-else :title="label" :icon-class="icon" style="width: 16px; height: 16px"
+    <svg-icon v-else :title="label" :icon-class="icon" :class="{ 'svg-icon-disabled': disabled }" style="width: 16px; height: 16px"
       :style="{ opacity: disabled ? '0.6' : '1' }" />
   </el-button>
   <el-button v-else-if="visible" :type="type" :size="size" :nativeType="nativeType" :loading="loading" :disabled="disabled"
     :plain="plain" :autofocus="autofocus" :round="round" :circle="circle" @click="handleClick"
     :style="type == 'text' ? {} : { 'min-width': '72px' }">
     <span v-if="label">{{ label }}</span>
-    <slot></slot>
+    <span ref="defaultSpan">
+      <slot></slot>
+    </span>
   </el-button>
 </template>
 
@@ -68,6 +70,9 @@ export default {
       }
     }
   },
+  mounted() {
+    this.handleTextOfDefaultSlot();
+  },
   methods: {
     handleClick(evt) {
       if (this.timer) clearTimeout(this.timer);
@@ -79,7 +84,31 @@ export default {
       if (callNow) {
         this.$emit('click', evt)
       }
-    }
+    },
+    handleTextOfDefaultSlot() {
+      const { type } = this;
+      const { defaultSpan } = this.$refs;
+
+      if (!defaultSpan || type === "text") return;
+
+      const text = defaultSpan.innerText.replace(/\s+/g, "");
+
+      if (text.length === 2) {
+        defaultSpan.innerText = text.split("").join(" ");
+      }
+    },
   }
 };
 </script>
+
+<style lang="scss" scoped>
+.el-icon-disabled, .iconfont-disabled {
+  color: #8E8E8E !important;
+}
+::v-deep {
+  .svg-icon.svg-icon-disabled {
+    filter: drop-shadow(#8E8E8E 1000000px 0);
+		transform: translateX(-1000000px);
+  }
+}
+</style>

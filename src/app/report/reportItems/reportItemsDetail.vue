@@ -40,7 +40,7 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button @click="closeDownloadDialog">取消</hite-button>
+        <hite-button type="default" @click="closeDownloadDialog">取消</hite-button>
         <hite-button @click="download">下载</hite-button>
       </div>
     </hite-dialog>

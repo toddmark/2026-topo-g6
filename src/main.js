@@ -9,7 +9,9 @@ import warehouseLoader from "@/app/form/material/loader.js";
 
 /** dirctive start **/
 import elDragDialog from "@/directive/el-drag-dialog";
+import permission from "@/directive/permission";
 Vue.use(elDragDialog);
+Vue.use(permission);
 /** dirctive end **/
 
 Vue.use(Element, { size: "mini", zIndex: 3000 });

@@ -161,6 +161,7 @@ export default {
         const id = this.$route.params.id;
         stormService.playStormAlarmById(id).then((res) => {
           this.initPlayStorm(res.data);
+          this.sliderValue = 0;
         });
       }
     },
@@ -173,8 +174,9 @@ export default {
 
       setTimeout(() => {
         const data = {
-          nodes: serverData.deviceList.map((item) => {
+          nodes: serverData.deviceList.filter(item => item.existResource).map((item) => {
             allResourceId.push(item.id);
+
             return {
               id: item.id.toString(),
               label: item.ip,

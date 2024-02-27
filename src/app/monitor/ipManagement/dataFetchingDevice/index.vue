@@ -4,8 +4,8 @@
       <div class="main-content">
         <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="queryIpList">
           <template #headers>
-            <hite-button type="primary" @click="openConfigDialog">配置</hite-button>
-            <hite-button type="primary" @click="moveSelectionOut">移出</hite-button>
+            <hite-button type="primary" @click="openConfigDialog" permission="monitor:dataFetchingDevice:config">配置</hite-button>
+            <hite-button type="primary" @click="moveSelectionOut" permission="monitor:dataFetchingDevice:config">移出</hite-button>
           </template>
           <template v-slot:row="data">
             <template v-if="data.column.name == 'devStatus'">
@@ -65,7 +65,7 @@
       </div>
       <div slot="footer" class="dialog-footer" v-loading="configDialog.loading" element-loading-text=" "
         element-loading-spinner=" ">
-        <el-button @click="cancelConfigDialog">取消</el-button>
+        <hite-button type="default" @click="cancelConfigDialog">取消</hite-button>
         <hite-button :loading="configDialog.confirmBtnLoading" @click="confirmConfigDialog">保存</hite-button>
       </div>
     </hite-dialog>
@@ -90,7 +90,7 @@
 <style lang="scss" scoped>
 .dialog-content {
   height: 557px;
-  padding: 24px 16px;
+  padding: 16px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -128,7 +128,6 @@
   }
 
   .sync-body {
-    padding-top: 8px;
     flex: 1;
     overflow: hidden;
     display: flex;

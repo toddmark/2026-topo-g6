@@ -15,9 +15,9 @@
             v-model="form.label"
             :class="form.resourceId && 'short-width-for-reset'"
           ></hite-input>
-          <span v-if="form.resourceId" class="label-reset" @click="labelReset">
+          <!-- <span v-if="form.resourceId" class="label-reset" @click="labelReset">
             <hite-svg-theme class="icon" :icon="'#icon-zhongzhi'" />
-          </span>
+          </span> -->
         </hite-form-item>
         <!-- 示意节点 -->
         <hite-form-item label="图元下标" iStyle="." v-if="!form.resourceId">
@@ -125,7 +125,13 @@
               class="collapse-title-reset"
               @click.stop="resourceReset"
             >
-              <hite-svg-theme class="icon" :icon="'#icon-zhongzhi'" />
+              <el-tooltip
+                key="reset-resource-info"
+                content="重置"
+                placement="bottom"
+              >
+                <hite-svg-theme class="icon" :icon="'#icon-zhongzhi'" />
+              </el-tooltip>
             </span>
           </template>
           <hite-form-item label="资源名称" iStyle=".">
@@ -168,7 +174,13 @@
               class="collapse-title-reset"
               @click.stop="tipInfoReset"
             >
-              <hite-svg-theme class="icon" :icon="'#icon-zhongzhi'" />
+              <el-tooltip
+                key="reset-tip-info"
+                content="重置"
+                placement="bottom"
+              >
+                <hite-svg-theme class="icon" :icon="'#icon-zhongzhi'" />
+              </el-tooltip>
             </span>
           </template>
           <DragCheckListVue
@@ -185,7 +197,13 @@
               class="collapse-title-reset"
               @click.stop="rightMenuReset"
             >
-              <hite-svg-theme class="icon" :icon="'#icon-zhongzhi'" />
+              <el-tooltip
+                key="reset-menu-info"
+                content="重置"
+                placement="bottom"
+              >
+                <hite-svg-theme class="icon" :icon="'#icon-zhongzhi'" />
+              </el-tooltip>
             </span>
           </template>
           <DragCheckListVue
@@ -246,8 +264,11 @@
                 </div>
               </el-tree>
               <span slot="footer" class="dialog-footer">
+                <hite-button type="plain" @click="cancelVirtualNode"
+                  >取消</hite-button
+                >
                 <hite-button @click="virtualNodeDialog = false"
-                  >关闭</hite-button
+                  >确定</hite-button
                 >
               </span>
             </hite-dialog>
@@ -555,6 +576,13 @@ export default {
       this.rightMenuTreeData = JSON.parse(JSON.stringify(RIGHT_MENU));
       this.$refs.rightMenuList?.setCheckedKeys([]);
       this.$emit("updateNodeInfo", this.form);
+    },
+
+    cancelVirtualNode() {
+      this.$refs.virtualNodeTree.setCheckedNodes([]);
+      this.virtualNodeDefaultCheckedKeys = [];
+      this.form.config.virtualNode = {};
+      this.virtualNodeDialog = false;
     },
   },
 };

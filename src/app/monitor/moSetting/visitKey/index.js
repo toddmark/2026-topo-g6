@@ -1,4 +1,4 @@
-import visitKeyService from "@/api/monitor/visitKeyService";
+import credentialService from "@/api/monitor/credentialService";
 import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
 import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
 import { protocol2Name, isShowTestBtn } from "./utils/config";
@@ -34,9 +34,9 @@ export default {
               }
             },
             { name: "download", label: "导出", icon: "&#xe654", act: this.download },
-            { label: "编辑", icon: "&#xe692", permission: "monitor:credential:edit", act: this.goEdit },
+            { label: "编辑", icon: "&#xe692", permission: "resource:credential:edit", act: this.goEdit },
             {
-              label: "删除", icon: "&#xe691", permission: "monitor:credential:del", act: this.delVisitKey, validate: (row, index) => {
+              label: "删除", icon: "&#xe691", permission: "resource:credential:del", act: this.delVisitKey, validate: (row, index) => {
                 return row.flag == "1";
               }
             }
@@ -55,7 +55,7 @@ export default {
   },
   methods: {
     loadPage(config) {
-      visitKeyService.queryVisitKey(config).then(res => {
+      credentialService.page(config).then(res => {
         if (res.status == 200) {
           this.page = res.data.rows;
           this.tableConfig.total = res.data.total;
@@ -98,7 +98,7 @@ export default {
           temp +=','
         }
         temp =temp.slice(0,temp.length-1)
-        visitKeyService.delVisitKey(temp).then(res => {
+        credentialService.del(temp).then(res => {
           if (res.status === 200) {
             // this.$message({
             //   message: '删除成功',
@@ -142,7 +142,7 @@ export default {
         cancelButtonText: '取消',
         type: 'warning'
       }).then(() => {
-        visitKeyService.delVisitKey(row.name).then(res => {
+        credentialService.del(row.name).then(res => {
           if (res.status === 200) {
             this.$deleteInfo(res.data);
             this.$refs.table.reloadData();
@@ -168,7 +168,7 @@ export default {
       this.importConfig.visible = true;
     },
     confirmImport(overwrite){
-      visitKeyService.importData(this.importConfig.name, this.importConfig.text, overwrite).then(res => {
+      credentialService.importData(this.importConfig.name, this.importConfig.text, overwrite).then(res => {
           if (res.status == 200) {
               this.$success("导入成功");
               this.closeImport();

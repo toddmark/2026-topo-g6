@@ -45,9 +45,9 @@
             </hite-tooltip>
           </tr>
           <tr class="tr">
-            <th>运行时长</th>
-            <hite-tooltip effect="dark" :content="form.upTime" :disabled="form.upTime == null || form.upTime == ''" placement="top-start">
-              <td>{{ form.upTime }}</td>
+            <th>设备名称</th>
+            <hite-tooltip effect="dark" :content="form.hostname" :disabled="form.hostname == null || form.hostname == ''" placement="top-start">
+              <td>{{ form.hostname }}</td>
             </hite-tooltip>
             <th>序列号</th>
             <hite-tooltip effect="dark" :content="form.serialNumber" :disabled="form.serialNumber == null || form.serialNumber == ''" placement="top-start">
@@ -55,6 +55,23 @@
             </hite-tooltip>
           </tr>
           <tr class="tr">
+            <th>管理状态</th>
+            <hite-tooltip effect="dark" :content="form.monitorState == '0'? '停用': form.monitorState == '1'? '启用': '--'" :disabled="form.monitorState == null || form.monitorState == ''" placement="top-start">
+              <td>
+                <!-- <hite-enum v-model="form.monitorState" enum="monitor_state"></hite-enum> -->
+                <div class="alarm">
+                  <div class="alarm-level online" v-if="form.monitorState == '1'">启用</div>
+                  <div class="alarm-level offline" v-else-if="form.monitorState == '0'">停用</div>
+                  <div class="alarm-level" v-else>--</div>
+                </div>
+              </td>
+            </hite-tooltip>
+            <th>硬件版本</th>
+            <hite-tooltip effect="dark" :content="form.hwVersion" :disabled="form.hwVersion == null || form.hwVersion == ''" placement="top-start">
+              <td>{{ form.hwVersion }}</td>
+            </hite-tooltip>
+          </tr>
+          <tr class="tr">    
             <th>运行状态</th>
             <hite-tooltip effect="dark" :content="form.workingState == 'online'? '在线': form.workingState == 'offline'? '离线': '未知'" placement="top-start">
               <td>
@@ -65,6 +82,22 @@
                 </div>
               </td>
             </hite-tooltip>
+            <th>软件版本</th>
+            <hite-tooltip effect="dark" :content="form.swVersion" :disabled="form.swVersion == null || form.swVersion == ''" placement="top-start">
+              <td>{{ form.swVersion }}</td>
+            </hite-tooltip>
+          </tr>
+          <tr class="tr">
+            <th>运行时长</th>
+            <hite-tooltip effect="dark" :content="form.upTime" :disabled="form.upTime == null || form.upTime == ''" placement="top-start">
+              <td>{{ form.upTime }}</td>
+            </hite-tooltip>
+            <!-- <th>端口数量</th>
+            <hite-tooltip effect="dark" :content="form.portNum" :disabled="form.portNum == null || form.portNum == ''" placement="top-start">
+              <td>{{ form.portNum }}</td>
+            </hite-tooltip> -->
+          </tr>
+          <!-- <tr class="tr">
             <th>实时告警</th>
             <hite-tooltip effect="dark" placement="top-start">
               <td slot="content">
@@ -86,9 +119,9 @@
                 </div> 
               </td>
             </hite-tooltip>
-          </tr>
+          </tr> -->
           <tr class="tr">
-            <th>系统描述</th>
+            <th>描述</th>
             <hite-tooltip effect="dark" :content="form.systemDesc" :disabled="form.systemDesc == null || form.systemDesc == ''" placement="top-start">
               <td colspan="3" style="padding-left: 0; padding-right: 0;">
                 <textarea v-model="form.systemDesc" readonly class="mul-line-textarea">
@@ -297,6 +330,8 @@ export default {
           margin: 0;
           width: 100%;
           height: 70px;
+          padding-left: 12px;
+          padding-right: 12px;
           line-height: 26px;
           font-size: 14px;
           font-weight: 400;

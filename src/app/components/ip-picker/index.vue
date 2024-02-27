@@ -17,7 +17,7 @@
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
-        <el-button  type="default" @click="closeResourceDialog">取消</el-button>
+        <hite-button  type="default" @click="closeResourceDialog">取消</hite-button>
         <hite-button @click="confirmResource">确定</hite-button>
       </div>
     </hite-dialog>
@@ -85,7 +85,12 @@ export default {
         return;
       }
 
-      formDataService.page(formName, config, meta).then(res => {
+      
+      let model = JSON.parse(JSON.stringify(config));
+      let filters = [this.__newFilter("metaClass", "N_I", "SubNet,Link")];
+      model.filters = this.__andFilters(model.filters, filters);
+
+      formDataService.page(formName, model, meta).then(res => {
         if (res.status == 200) {
           this.resource.page = res.data.rows;
           this.resource.config.total = res.data.total;

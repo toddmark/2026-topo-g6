@@ -1,5 +1,6 @@
 <template>
   <el-dialog
+    v-if="show"
     v-el-drag-dialog
     :title="title"
     :modal="modal"

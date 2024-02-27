@@ -1,6 +1,7 @@
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 import resourcePicker from "@/app/components/resource/picker/index.vue";
 import indicatorSelect from "@/app/components/indicator/select/index.vue";
+import { randomName } from '@/utils/index.js'
 
 export default {
   name: 'widgetSetting',
@@ -31,6 +32,7 @@ export default {
         resourceClass: '',
         resourceId: null,
         indicator: '',
+        indicatorType: null,
         indicatorId: null,
         metricsItemsPage: [],
         indicatorItem: [],
@@ -38,6 +40,8 @@ export default {
         orderType: 'asc',
         isPage: false,
         defaultPageSize: 10,
+        layout: 2,
+        uuid: null,
       },
       rules: {
         label: [
@@ -126,6 +130,7 @@ export default {
         this.form.resourceClass = this.localData.config.resourceClass
         this.form.resourceId = this.localData.config.resourceId
         this.form.indicator = this.localData.config.indicator
+        this.form.indicatorType = this.localData.config.indicatorType
         this.form.indicatorId = this.localData.config.indicatorId
         this.form.metricsItemsPage = this.localData.config.metricsItemsPage
         this.form.indicatorItem = this.localData.config.indicatorItem
@@ -133,6 +138,11 @@ export default {
         this.form.orderType = this.localData.config.orderType
         this.form.isPage = this.localData.config.isPage
         this.form.defaultPageSize = this.localData.config.defaultPageSize
+        this.form.layout = this.localData.config.layout
+        this.form.uuid = this.localData.config.uuid
+        if(this.form.uuid == null) {
+          this.form.uuid = randomName(12)
+        }
         this.$nextTick(() => {
           this.form.metricsItemsPage.forEach(item => {
             if(this.form.indicatorItem.includes(item.name)) {
@@ -145,10 +155,14 @@ export default {
       } else {
         this.form.id = this.localData.config.id
         this.form.label = this.localData.label
+        if(this.form.uuid == null) {
+          this.form.uuid = randomName(12)
+        }
       }
     },
     resourceClassChange() {
       this.form.indicator = ''
+      this.form.indicatorType = null
       this.form.indicatorId = null
       this.form.metricsItemsPage = []
       this.form.indicatorItem = []
@@ -158,6 +172,7 @@ export default {
       if(id == null) {
         this.form.resourceClass = null
         this.form.indicator = ''
+        this.form.indicatorType = null
         this.form.indicatorId = null
         this.form.metricsItemsPage = []
         this.form.indicatorItem = []
@@ -165,6 +180,7 @@ export default {
       } else if(id == -1) {
         this.form.resourceClass = null
         this.form.indicator = ''
+        this.form.indicatorType = null
         this.form.indicatorId = null
         this.form.metricsItemsPage = []
         this.form.indicatorItem = []
@@ -180,7 +196,7 @@ export default {
     },
     loadIndicator(indicator, first){
       if(indicator != null) {
-        if(this.form.indicatorId == indicator.id && first) { // 初始加载，指标没变
+        if(this.form.indicator == indicator.name && first) { // 初始加载，指标没变
           this.$nextTick(() => {
             this.form.metricsItemsPage.forEach(item => {
               if(this.form.indicatorItem.includes(item.name)) {
@@ -190,7 +206,9 @@ export default {
               }
             })
           })
-        } else if(this.form.indicatorId != indicator.id) {
+        } else if(this.form.indicator != indicator.name) {
+          this.form.indicator = indicator.name
+          this.form.indicatorType = indicator.type
           this.form.indicatorId = indicator.id
           this.form.metricsItemsPage = indicator.items
           this.form.indicatorItem = this.form.metricsItemsPage.map(item => item.name)
@@ -202,6 +220,7 @@ export default {
         }
       } else {
           this.form.indicator = ''
+          this.form.indicatorType = null
           this.form.indicatorId = null
           this.form.metricsItemsPage = []
           this.form.indicatorItem = []

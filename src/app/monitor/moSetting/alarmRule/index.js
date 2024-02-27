@@ -1,11 +1,13 @@
 import alarmRuleService from '@/api/monitor/alarmRuleService.js';
 import ResourceTree from '@/app/components/resource/tree';
+import AlarmLabel from '@/app/components/alarm/label';
 import {debounce} from "lodash";
 
 export default {
   name: 'alarmRule',
   components: {
-    ResourceTree
+    ResourceTree,
+    AlarmLabel
   },
   computed: {},
   created() {
@@ -83,8 +85,8 @@ export default {
         operation: {
           width: 100,
           actions: [
-            {name: "edit", label: "编辑", icon: "edit", act: this.alarmRuleEdit},
-            {name: "del", label: "删除", icon: "delete", act: this.delAlarmRule}
+            {name: "edit", label: "编辑", icon: "edit", permission: "monitor:alarmRule:edit", act: this.alarmRuleEdit},
+            {name: "del", label: "删除", icon: "delete", permission: "monitor:alarmRule:del", act: this.delAlarmRule}
           ]
         },
         sort: {column: 'updatedTime', order: 'desc'},

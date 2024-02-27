@@ -59,7 +59,7 @@ export default {
           },
           {
             name: "monitorState",
-            label: "监控状态",
+            label: "管理状态",
             width: 120,
             type: "enum",
             enum: "monitor_state",
@@ -117,8 +117,6 @@ export default {
     },
 
     confirm() {
-      // 这段逻辑太复杂了。。。
-
       const checks = this.$refs["table"].getSelection();
       this.visible = false;
       if (checks.length === 0) {
@@ -127,10 +125,22 @@ export default {
       const rectSize = Math.ceil(Math.sqrt(checks.length));
       const center = this.graph.getViewPortCenterPoint();
       const graphCenter = this.graph.getCanvasByPoint(center.x, center.y);
-      const point = {
+      const startPoint = {
         x: center.x - graphCenter.x,
         y: center.y - graphCenter.y,
       };
+
+      const rightTop = { x: [], y: [] };
+      this.graph.getNodes().map((item) => {
+        const model = item.getModel();
+        rightTop.x.push(model.x);
+        rightTop.y.push(model.y);
+      });
+
+      if (rightTop.x.length > 0) {
+        startPoint.x = Math.max(...rightTop.x);
+        startPoint.y = Math.min(...rightTop.y);
+      }
 
       const createNodes = [];
       const nodesResourceIds = [];
@@ -149,8 +159,8 @@ export default {
               ? "topo-node"
               : "topo-node-card",
           config: { ...topoNodeData.config, resourceInfo: null },
-          x: point.x + 125 * col,
-          y: point.y + 100 * row,
+          x: startPoint.x + 125 * col,
+          y: startPoint.y + 100 * row,
         };
 
         createNodes.push(addModel);

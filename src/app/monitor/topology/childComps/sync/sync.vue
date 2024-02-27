@@ -40,7 +40,7 @@
       </div>
     </div>
     <div slot="footer" class="dialog-footer">
-      <hite-button @click="closeSync">取消</hite-button>
+      <hite-button type="default" @click="closeSync">取消</hite-button>
       <hite-button
         :disabled="syncResources.length == 0"
         @click="confirmSync"

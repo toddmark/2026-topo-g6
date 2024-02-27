@@ -1,0 +1,164 @@
+<template>
+  <div class="static-table-container">
+    <el-table class="static-table-wrapper" :data="data" header-row-class-name="headerRowClassName" :header-cell-style="{
+      height: '32px',
+    }" :row-style="{ height: '36px' }" row-class-name="rowClassName" cell-class-name="cellClassName"
+      style="width: 100%">
+      <el-table-column prop="label" label="拓扑图">
+      </el-table-column>
+      <el-table-column label="操作权限">
+        <el-table-column prop="view" width="79">
+          <template slot="header" slot-scope="scope">
+            <el-checkbox :indeterminate="indeterminate[scope.column.property]" :value="checkAll[scope.column.property]"
+              :disabled="disabled || disableAll[scope.column.property]"
+              @change="(value, event) => handleCheckAllChange({ scope, value, event })">查看</el-checkbox>
+          </template>
+          <template slot-scope="scope">
+            <el-checkbox :value="scope.row._check[scope.column.property]" :disabled="disabled"
+              @change="(value, event) => handleCheckChange({ scope, value, event })">查看</el-checkbox>
+          </template>
+        </el-table-column>
+        <el-table-column prop="update" width="79">
+          <template slot="header" slot-scope="scope">
+            <el-checkbox :indeterminate="indeterminate[scope.column.property]" :value="checkAll[scope.column.property]"
+              :disabled="disabled || disableAll[scope.column.property]"
+              @change="(value, event) => handleCheckAllChange({ scope, value, event })">编辑</el-checkbox>
+          </template>
+          <template slot-scope="scope">
+            <el-checkbox :value="scope.row._check[scope.column.property]"
+              :disabled="disabled || scope.row._disabled[scope.column.property]"
+              @change="(value, event) => handleCheckChange({ scope, value, event })">编辑</el-checkbox>
+          </template>
+        </el-table-column>
+        <el-table-column prop="delete" label="删除">
+          <template slot="header" slot-scope="scope">
+            <el-checkbox :indeterminate="indeterminate[scope.column.property]" :value="checkAll[scope.column.property]"
+              :disabled="disabled || disableAll[scope.column.property]"
+              @change="(value, event) => handleCheckAllChange({ scope, value, event })">删除</el-checkbox>
+          </template>
+          <template slot-scope="scope">
+            <el-checkbox :value="scope.row._check[scope.column.property]"
+              :disabled="disabled || scope.row._disabled[scope.column.property]"
+              @change="(value, event) => handleCheckChange({ scope, value, event })">删除</el-checkbox>
+          </template>
+        </el-table-column>
+      </el-table-column>
+    </el-table>
+  </div>
+</template>
+<script>
+export default {
+  name: "TopoTable",
+  props: {
+    data: {
+      type: Array,
+      default: () => [],
+    },
+    checkAll: {
+      type: Object,
+      default: () => ({
+        view: false,
+        update: false,
+        delete: false,
+      }),
+    },
+    disableAll: {
+      type: Object,
+      default: () => ({
+        view: false,
+        update: true,
+        delete: true,
+      }),
+    },
+    indeterminate: {
+      type: Object,
+      default: () => ({
+        view: false,
+        update: false,
+        delete: false,
+      }),
+    },
+    disabled: {
+      type: Boolean,
+      default: false,
+    },
+  },
+  data() {
+    return {};
+  },
+  methods: {
+    handleCheckAllChange(data) {
+      const { scope: { column: { property } }, value } = data;
+
+      // 点击查看
+      // 若check查看，则编辑和删除取消禁用；
+      // 若取消check查看则编辑和删除取消选中且禁用；
+      if (property === "view") {
+        if (value) {
+          this.disableAll.update = false;
+          this.disableAll.delete = false;
+        } else {
+          this.disableAll.update = true;
+          this.disableAll.delete = true;
+        }
+      }
+
+      this.data.forEach((row) => {
+        this.setItemCheck({ row, property, value });
+      });
+
+      this.$emit("check-all-change", { property, value });
+    },
+    handleCheckChange(data) {
+      const { scope, value } = data;
+      const { column: { property }, row } = scope;
+
+      this.setItemCheck({ row, property, value });
+    },
+    // property: view update delete
+    setItemCheck({ row, property, value }) {
+      row._check[property] = value;
+
+      const checkedCount = this.data.filter((row) => {
+        return row._check[property];
+      }).length;
+
+      const ifCheckAll = checkedCount > 0 && checkedCount === this.data.length;
+      const ifIndeterminate = checkedCount > 0 && checkedCount < this.data.length;
+
+      this.checkAll[property] = ifCheckAll;
+      this.indeterminate[property] = ifIndeterminate;
+
+      // 点击查看
+      // 若check查看，则编辑和删除取消禁用；
+      // 若取消check查看则编辑和删除取消选中且禁用；
+      if (property === "view") {
+        if (value) {
+          this.setItemDisabled({ row, property: "update", value: false });
+          this.setItemDisabled({ row, property: "delete", value: false });
+        } else {
+          this.setItemCheck({ row, property: "update", value: false });
+          this.setItemCheck({ row, property: "delete", value: false });
+
+          this.setItemDisabled({ row, property: "update", value: true });
+          this.setItemDisabled({ row, property: "delete", value: true });
+        }
+
+        // 全选中的查看是选中，那么后面的编辑和删除需要解除禁用
+        if (ifCheckAll) {
+          this.disableAll.update = false;
+          this.disableAll.delete = false;
+        } else {
+          this.disableAll.update = true;
+          this.disableAll.delete = true;
+        }
+      }
+
+      this.$emit("check-change", { row, property, value });
+    },
+    setItemDisabled({ row, property, value }) {
+      row._disabled[property] = value;
+    },
+  },
+}
+</script>

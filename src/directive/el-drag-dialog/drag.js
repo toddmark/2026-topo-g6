@@ -1,10 +1,10 @@
 function addMousedown(el, binding, vnode) {
   const dialogHeaderEl = el.querySelector(".el-dialog__header");
-  const dragDom = el.querySelector(".el-dialog");
+  const dragDom = el.querySelector(".el-dialog") || el;
   //清除选择头部文字效果
   dialogHeaderEl.onselectstart = new Function("return false");
   dialogHeaderEl.style.cssText += ";cursor:move;";
-  dragDom.style.cssText += ";top:0px;";
+  // dragDom.style.cssText += ";top:0px;";
 
   // 获取原有属性 ie dom元素.currentStyle 火狐谷歌 window.getComputedStyle(dom元素, null);
   const getStyle = (function () {

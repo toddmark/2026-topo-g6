@@ -420,13 +420,13 @@
             bottom: 20,
             xAxisIndex: 0,
             labelFormatter: params => {
-              let str = utils.timestampToString(params, 'MM-dd HH:mm')
+              let str = utils.timestampToString(params, 'MM-dd HH:mm:ss').replace(' ', '\n')
               return str
             }
           }],
           grid: {
-            left: 50,
-            right: 80,
+            left: 20,
+            right: 50,
             top: 60,
             bottom: 60,
           },
@@ -436,16 +436,23 @@
             data: xAxisArr,
             min: xAxisArr[0],
             max: xAxisArr[xAxisArr.length -1],
+            splitNumber: xAxisArr.length <= 5? xAxisArr.length: 5,
+            axisTick: {
+              alignWithLabel: true
+            },
             axisLine: {
               "lineStyle": {
                 "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
               }
             },
             axisLabel: {
+              interval: 30,
               color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
               // showMinLabel: true,
               // showMaxLabel: true,
               // hideOverlap: false,
+              align: 'center',
+              hideOverlap: true,
               formatter: function (value, index) {
                   return utils.timestampToString(value, 'MM-dd HH:mm:ss')
               }

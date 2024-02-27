@@ -26,8 +26,19 @@ const checkConnection = ({ params, data }) => {
   })
 };
 
+const testConnection = (resourceId, credentialId) => {
+  return monitorRequest({
+    url: `/api/v1/tool/checkConnection/${resourceId}/${credentialId}`,
+    method: 'post',
+    data:{},
+  })
+};
+
+
+
 export default {
   getTools,
   executeTool,
   checkConnection,
+  testConnection,
 }

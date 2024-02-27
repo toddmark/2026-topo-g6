@@ -1,11 +1,13 @@
 import metricsService from '@/api/monitor/metricsService.js';
 import alarmRuleService from '@/api/monitor/alarmRuleService.js';
 import moTemplateService from "@/api/monitor/moTemplateService.js";
+import AlarmInput from '@/app/components/alarm/input';
 import { debounce } from "lodash";
 
 export default {
   name: 'alarmRuleDetail',
   components: {
+    AlarmInput
   },
   data() {
     var validateExpressions = (rule, value, callback) => {

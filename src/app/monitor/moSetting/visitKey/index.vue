@@ -9,9 +9,9 @@
           @load="loadPage"
         >
           <template #headers>
-            <hite-button permission="monitor:credential:add" @click="goAdd">新增</hite-button>
-            <hite-button permission="monitor:credential:del" @click="batchDelVisitKey">删除</hite-button>
-            <hite-button permission="monitor:credential:add" @click="openImport">导入</hite-button>
+            <hite-button permission="resource:credential:add" @click="goAdd">新增</hite-button>
+            <hite-button permission="resource:credential:del" @click="batchDelVisitKey">删除</hite-button>
+            <hite-button permission="resource:credential:add" @click="openImport">导入</hite-button>
           </template>
         </hite-main-table>
       </div>
@@ -23,7 +23,7 @@
             <el-form-item label="文件" label-width="100px">
               <el-upload ref="upload" :limit="1" :auto-upload="false" list-type="text" :accept="'.crdt'"
                 :on-change="importFileChanged">
-                <el-button slot="trigger" size="small" type="primary">选取文件</el-button>
+                <hite-button slot="trigger" size="small" type="primary">选取文件</hite-button>
               </el-upload>
             </el-form-item>
           </el-col>

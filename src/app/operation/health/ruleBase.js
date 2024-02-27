@@ -49,7 +49,14 @@ export default {
     return {
       rules: {
         label: [
-          {required: true, message: '不能为空', trigger: 'blur'}
+          {required: true, message: '不能为空', trigger: 'blur'},
+          {maxlength: true, message: '名称过长', trigger: 'blur'}
+        ],
+        resourceIdList:[
+          { required: true, validator: this.checkResource, trigger: 'blur' }
+        ],
+        ipList:[
+          { required: true, validator: this.checkResource, trigger: 'blur' }
         ]
       },
       categoryList: []
@@ -105,6 +112,13 @@ export default {
         };
       }
       callback();
+    },
+    checkResource(rule, value, callback){
+      if (!this.hasResource()) {
+        callback(new Error('资源名称与管理IP不能同时为空'));
+      } else {
+        callback();
+      }
     },
     hasResource() {
       return this.form.resourceType !== 'custom' || (this.form.resourceIdList && this.form.resourceIdList.length) || (this.form.ipList && this.form.ipList.length)

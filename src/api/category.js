@@ -112,7 +112,7 @@ const queryCategory = async (route, categories, pNavs, pRouteNames) => {
         if (category.parameters != null) {
           if (category.parameters.props != null) {
             subRoute.props = category.parameters.props;
-            Object.assign(subRoute.props, { name: subRoute.name })
+            Object.assign(subRoute.props, { name: subRoute.name, type: 'dashboard' })
           }
         }
       } else if (category.type === 'outer') {

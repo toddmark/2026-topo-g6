@@ -11,6 +11,7 @@
 <style lang="scss" scoped>
   .performance-detail {
     overflow: auto;
+    background: var(--dashboard-bg);
     ::v-deep .el-tabs.header-center {
       .el-tabs__header.is-top {
         margin-bottom: 0;

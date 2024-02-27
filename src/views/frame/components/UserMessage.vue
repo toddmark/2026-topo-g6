@@ -12,11 +12,11 @@
       <div slot="header" class="msg-header">
         <div class="msg-header-item">
           <i class="icon-item iconfont" title="全部已读">&#xe636;</i>
-          <el-button style="margin-left: 3px; margin-right: 16px;" type="text" @click="readAll">全部已读</el-button>
+          <hite-button style="margin-left: 3px; margin-right: 16px;" type="text" @click="readAll">全部已读</hite-button>
         </div>
         <div class="msg-header-item">
           <i class="icon-item iconfont" title="全部消息">&#xe635;</i>
-          <el-button style="margin-left: 3px;" type="text" @click="toAll">全部消息</el-button>
+          <hite-button style="margin-left: 3px;" type="text" @click="toAll">全部消息</hite-button>
         </div>
       </div>
       <div class="msg-body">

@@ -10,7 +10,15 @@
           >保存</hite-button
         >
         <hite-button @click="testEvent">测试</hite-button>
-        <hite-button v-if="ifEditMode" @click="addNewRule">新增</hite-button>
+        <hite-button
+          v-if="!ifEditMode && !this.form.enable"
+          key="edit"
+          @click="goEdit"
+          >编辑</hite-button
+        >
+        <hite-button v-if="ifEditMode || ifDetailMode" @click="addNewRule"
+          >新增</hite-button
+        >
       </div>
       <section class="main-content storm-setting">
         <hite-form
@@ -24,55 +32,53 @@
           <hite-collapse>
             <hite-collapse-item title="基本设置" name="1">
               <main class="content">
-                <el-row>
-                  <el-col :span="12">
-                    <hite-form-item label="规则名称" prop="label">
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="告警名称" prop="label">
                       <hite-input
                         v-model="form.label"
                         placeholder="请输入"
                         :readonly="ifDetailMode"
                       ></hite-input>
                     </hite-form-item>
-                  </el-col>
-                  <el-col :span="12">
-                    <hite-form-item label="告警等级">
-                      <hite-radio-group
-                        v-model="form.alarmLevel"
-                        :disabled="ifDetailMode"
-                      >
-                        <hite-radio
-                          v-for="item in Object.keys(AlarmLevel).reverse()"
-                          :key="AlarmLevel[item].name"
-                          :label="Number(item)"
-                        >
-                          <span
-                            class="alarmlevel-label"
-                            :style="`background-color: ${AlarmLevel[item].color};`"
-                            >{{ AlarmLevel[item].label }}
-                          </span>
-                        </hite-radio>
-                      </hite-radio-group>
-                    </hite-form-item>
-                  </el-col>
-                  <el-col :span="12">
-                    <hite-form-item label="监测频率(秒)">
-                      <el-input-number
-                        controls-position="right"
-                        :disabled="ifDetailMode"
-                        v-model="form.interval"
-                        :min="0"
-                      />
-                    </hite-form-item>
-                  </el-col>
-                  <el-col :span="12">
+                  </hite-col>
+                  <hite-col :span="12">
                     <hite-form-item label="规则状态">
                       <hite-switch
                         :disabled="ifDetailMode"
                         v-model="form.enable"
                       />
                     </hite-form-item>
-                  </el-col>
-                  <el-col :span="24">
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="告警等级">
+                      <alarm-input
+                        v-model="form.alarmLevel"
+                        :disabled="ifDetailMode"
+                      />
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="监测频率(S)" prop="interval">
+                      <el-input-number
+                        controls-position="right"
+                        :disabled="ifDetailMode"
+                        v-model="form.interval"
+                        :min="1"
+                      />
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="规则状态">
+                      <hite-switch
+                        :disabled="ifEditMode || ifDetailMode"
+                        v-model="form.enable"
+                      />
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="24">
                     <hite-form-item label="描述">
                       <hite-input
                         :disabled="ifDetailMode"
@@ -80,40 +86,16 @@
                         type="textarea"
                       />
                     </hite-form-item>
-                  </el-col>
-                </el-row>
+                  </hite-col>
+                </hite-row>
               </main>
             </hite-collapse-item>
             <hite-collapse-item title="参数设置" name="2">
               <main class="content">
-                <el-row>
-                  <div class="net-storm-card clearfix">
-                    <span class="title">采集器指标</span>
-                    <el-col :span="12">
-                      <hite-form-item label="接收广播包(pps)">
-                        <el-input-number
-                          :disabled="ifDetailMode"
-                          controls-position="right"
-                          v-model="form.collectorInPkt"
-                          :readonly="ifDetailMode"
-                          :min="0"
-                          :max="99999999"
-                        ></el-input-number>
-                      </hite-form-item>
-                    </el-col>
-                    <el-col :span="12">
-                      <hite-form-item label="采集器">
-                        <samplingSelect
-                          :disabled="ifDetailMode"
-                          v-model="form.collectorId"
-                        ></samplingSelect>
-                      </hite-form-item>
-                    </el-col>
-                  </div>
-
+                <hite-row>
                   <div class="net-storm-card clearfix">
                     <span class="title">设备指标</span>
-                    <el-col :span="12">
+                    <hite-col :span="12">
                       <hite-form-item
                         label="CPU平均使用率(%)"
                         class="el-form-item-with-ckb"
@@ -131,18 +113,18 @@
                           :max="100"
                         ></el-input-number>
                       </hite-form-item>
-                    </el-col>
-                    <el-col :span="12">
-                      <hite-form-item label="运行状态">
+                    </hite-col>
+                    <hite-col :span="12">
+                      <hite-form-item label="Ping状态">
                         <el-checkbox
                           :disabled="ifDetailMode"
                           v-model="form.connectedEnable"
                         ></el-checkbox>
                       </hite-form-item>
-                    </el-col>
-                    <el-col :span="12">
+                    </hite-col>
+                    <hite-col :span="12">
                       <hite-form-item
-                        label="端口接收广播包(pps)"
+                        label="端口入广播包(pps)"
                         class="el-form-item-with-ckb"
                       >
                         <!-- <el-checkbox
@@ -158,10 +140,10 @@
                           :max="99999999"
                         ></el-input-number>
                       </hite-form-item>
-                    </el-col>
-                    <el-col :span="12">
+                    </hite-col>
+                    <hite-col :span="12">
                       <hite-form-item
-                        label="端口发送广播包(pps)"
+                        label="端口出广播包(pps)"
                         class="el-form-item-with-ckb"
                       >
                         <!-- <el-checkbox
@@ -177,10 +159,10 @@
                           :max="99999999"
                         ></el-input-number>
                       </hite-form-item>
-                    </el-col>
-                    <el-col :span="12">
+                    </hite-col>
+                    <hite-col :span="12">
                       <hite-form-item
-                        label="端口接受丢包数(pps)"
+                        label="端口入丢包数(pps)"
                         class="el-form-item-with-ckb"
                       >
                         <!-- <el-checkbox
@@ -196,10 +178,10 @@
                           :max="99999999"
                         ></el-input-number>
                       </hite-form-item>
-                    </el-col>
-                    <el-col :span="12">
+                    </hite-col>
+                    <hite-col :span="12">
                       <hite-form-item
-                        label="端口发送丢包数(pps)"
+                        label="端口出丢包数(pps)"
                         class="el-form-item-with-ckb"
                       >
                         <!-- <el-checkbox
@@ -215,54 +197,93 @@
                           :max="99999999"
                         ></el-input-number>
                       </hite-form-item>
-                    </el-col>
+                    </hite-col>
                   </div>
-
+                </hite-row>
+                <hite-row>
+                  <div class="net-storm-card clearfix">
+                    <span class="title">采集器指标</span>
+                    <hite-col :span="12">
+                      <hite-form-item label="接收广播包(pps)">
+                        <el-input-number
+                          :disabled="ifDetailMode"
+                          controls-position="right"
+                          v-model="form.collectorInPkt"
+                          :readonly="ifDetailMode"
+                          :min="0"
+                          :max="99999999"
+                        ></el-input-number>
+                      </hite-form-item>
+                    </hite-col>
+                    <hite-col :span="12">
+                      <hite-form-item label="采集器">
+                        <samplingSelect
+                          :disabled="ifDetailMode"
+                          v-model="form.collectorId"
+                        ></samplingSelect>
+                      </hite-form-item>
+                    </hite-col>
+                  </div>
+                </hite-row>
+                <hite-row>
                   <div class="net-storm-card clearfix">
                     <span class="title">风暴触发设置</span>
-                    <el-col :span="12">
+                    <hite-col :span="12">
                       <hite-form-item
                         label="风暴触发门限(%)"
-                        class="storm-detect"
+                        class="el-form-item-with-ckb"
                       >
                         <el-input-number
+                          :disabled="ifDetailMode"
                           controls-position="right"
-                          :min="0"
+                          :min="1"
                           :max="100"
                           v-model="form.stormRate"
                         />
                       </hite-form-item>
-                    </el-col>
+                    </hite-col>
                   </div>
-                </el-row>
+                </hite-row>
               </main>
             </hite-collapse-item>
             <hite-collapse-item title="资源设置" name="3">
               <main class="content">
-                <!-- <el-row
+                <!-- <hite-row
                   :style="`visibility: ${
                     device + port >= 0 ? 'visible' : 'hidden'
                   }`"
                 >
-                  <el-col :span="12" class="total-text">
+                  <hite-col :span="12" class="total-text">
                     <span>{{ this.totalPoints }}</span>
                     <span>/</span>
                     <span>{{ this.summerPoints }}</span>
-                  </el-col>
-                </el-row> -->
-                <el-row>
-                  <el-col :span="24">
+                  </hite-col>
+                </hite-row> -->
+                <hite-row>
+                  <hite-col :span="24">
                     <hite-form-item label="监测点" class="storm-table-top">
-                      <el-button type="text" @click="customPointDialog = true"
+                      <el-button
+                        type="text"
+                        @click="customPointDialog = true"
+                        :disabled="ifDetailMode"
                         >增加</el-button
                       >
-                      <el-button @click="headerOperate('delete')" type="text"
+                      <el-button
+                        @click="headerOperate('delete')"
+                        type="text"
+                        :disabled="ifDetailMode"
                         >删除</el-button
                       >
-                      <el-button @click="headerOperate('start')" type="text"
+                      <el-button
+                        @click="headerOperate('start')"
+                        type="text"
+                        :disabled="ifDetailMode"
                         >启用</el-button
                       >
-                      <el-button @click="headerOperate('stop')" type="text"
+                      <el-button
+                        @click="headerOperate('stop')"
+                        type="text"
+                        :disabled="ifDetailMode"
                         >停用</el-button
                       >
                       <div class="header-show">
@@ -271,108 +292,28 @@
                         <span class="detect-info">VLAN: {{ this.vlan }}</span>
                       </div>
                     </hite-form-item>
-                  </el-col>
-                  <el-col :span="24">
+                  </hite-col>
+                  <hite-col :span="24">
                     <hite-form-item label="">
-                      <div class="static-table-container">
-                        <el-table
-                          ref="linksTable"
-                          class="static-table-wrapper"
-                          :data="linksTable"
-                          style="width: 100%"
-                          header-row-class-name="headerRowClassName"
-                          row-class-name="rowClassName"
-                          cell-class-name="cellClassName"
-                          :span-method="objectSpanMethod"
-                          @selection-change="linksTableSelect"
-                          border
-                        >
-                          <el-table-column type="selection"> </el-table-column>
-                          <el-table-column
-                            prop="resourceLabel"
-                            label="资源名称"
-                            width="240"
-                            sortable
+                      <hite-static-table
+                        ref="linksTableRef"
+                        :config="linksTableConfig"
+                        :value="linksTable"
+                        :readonly="ifDetailMode"
+                        :showOperation="!ifDetailMode"
+                      >
+                        <template v-slot:row="scope">
+                          <span style="color: #52bc47" v-if="scope.row.enable"
+                            >启用</span
                           >
-                          </el-table-column>
-                          <el-table-column
-                            prop="resourceIp"
-                            label="管理IP"
-                            width="140"
-                            sortable
+                          <span style="color: #f84040" v-else="scope.row.enable"
+                            >停用</span
                           >
-                          </el-table-column>
-                          <el-table-column prop="linkLabel" label="物理链路">
-                          </el-table-column>
-                          <el-table-column
-                            prop="portVlan"
-                            label="Vlan"
-                            width="100"
-                          >
-                          </el-table-column>
-                          <el-table-column
-                            prop="portLabel"
-                            label="端口"
-                            width="200"
-                          >
-                          </el-table-column>
-                          <el-table-column
-                            prop="enable"
-                            label="状态"
-                            width="100"
-                          >
-                            <template slot-scope="scope">
-                              <span
-                                style="color: #52bc47"
-                                v-if="scope.row.enable"
-                                >启用</span
-                              >
-                              <span
-                                style="color: #f84040"
-                                v-else="scope.row.enable"
-                                >停用</span
-                              >
-                            </template>
-                          </el-table-column>
-                          <el-table-column label="操作" width="110">
-                            <template slot-scope="scope">
-                              <!-- <hite-switch
-                                v-model="scope.row.enable"
-                                active-text="启用"
-                                inactive-text="停用"
-                              /> -->
-                              <svg-icon
-                                v-if="!scope.row.enable"
-                                class="operate-btn"
-                                title="启用"
-                                icon-class="start"
-                                style="width: 16px; height: 16px"
-                                @click="changeSwitchSingle(true, scope.row)"
-                              />
-                              <svg-icon
-                                v-else
-                                class="operate-btn"
-                                title="停用"
-                                icon-class="stop"
-                                style="width: 16px; height: 16px"
-                                @click="changeSwitchSingle(false, scope.row)"
-                              />
-                              <svg-icon
-                                :class="`operate-btn ${
-                                  scope.row.flag === '0' ? 'disabled' : ''
-                                }`"
-                                title="删除"
-                                icon-class="delete"
-                                style="width: 16px; height: 16px"
-                                @click="deleteLinkTableItem(scope.row)"
-                              />
-                            </template>
-                          </el-table-column>
-                        </el-table>
-                      </div>
+                        </template>
+                      </hite-static-table>
                     </hite-form-item>
-                  </el-col>
-                </el-row>
+                  </hite-col>
+                </hite-row>
               </main>
             </hite-collapse-item>
           </hite-collapse>
@@ -394,99 +335,99 @@
           </div>
         </div>
         <div class="test-result" v-else>
-          <el-row>
+          <hite-row>
             <hite-form label-position="right" label-width="120px">
-              <el-col :span="10">
+              <hite-col :span="10">
                 <hite-form-item label="总耗时(ms)">
                   <hite-input
                     :readonly="true"
                     v-model="testResultForm.interval"
                   />
                 </hite-form-item>
-              </el-col>
-              <el-col :span="14">
+              </hite-col>
+              <hite-col :span="14">
                 <hite-form-item label="最大CPU使用率(%)">
-                  <el-col :span="4">
+                  <hite-col :span="4">
                     <hite-input :readonly="true" v-model="testResultForm.cpu" />
-                  </el-col>
-                  <el-col :span="20">
+                  </hite-col>
+                  <hite-col :span="20">
                     <hite-input
                       :readonly="true"
                       v-model="testResultForm.cpuLabel"
                     />
-                  </el-col>
+                  </hite-col>
                 </hite-form-item>
-              </el-col>
+              </hite-col>
 
-              <el-col :span="10">
+              <hite-col :span="10">
                 <hite-form-item label="最大进广播包(pps)">
-                  <el-col :span="4">
+                  <hite-col :span="4">
                     <hite-input
                       :readonly="true"
                       v-model="testResultForm.inPkt"
                     />
-                  </el-col>
-                  <el-col :span="20">
+                  </hite-col>
+                  <hite-col :span="20">
                     <hite-input
                       :readonly="true"
                       v-model="testResultForm.inPktLabel"
                     />
-                  </el-col>
+                  </hite-col>
                 </hite-form-item>
-              </el-col>
+              </hite-col>
 
-              <el-col :span="14">
+              <hite-col :span="14">
                 <hite-form-item label="最大出广播包(pps)">
-                  <el-col :span="4">
+                  <hite-col :span="4">
                     <hite-input
                       :readonly="true"
                       v-model="testResultForm.outPkt"
                     />
-                  </el-col>
-                  <el-col :span="20">
+                  </hite-col>
+                  <hite-col :span="20">
                     <hite-input
                       :readonly="true"
                       v-model="testResultForm.outPktLabel"
                     />
-                  </el-col>
+                  </hite-col>
                 </hite-form-item>
-              </el-col>
+              </hite-col>
 
-              <el-col :span="10">
+              <hite-col :span="10">
                 <hite-form-item label="最大进丢包数(pps)">
-                  <el-col :span="4">
+                  <hite-col :span="4">
                     <hite-input
                       :readonly="true"
                       v-model="testResultForm.inDiscard"
                     />
-                  </el-col>
-                  <el-col :span="20">
+                  </hite-col>
+                  <hite-col :span="20">
                     <hite-input
                       :readonly="true"
                       v-model="testResultForm.inDiscardLabel"
                     />
-                  </el-col>
+                  </hite-col>
                 </hite-form-item>
-              </el-col>
+              </hite-col>
 
-              <el-col :span="14">
+              <hite-col :span="14">
                 <hite-form-item label="最大出丢包数(pps)">
-                  <el-col :span="4">
+                  <hite-col :span="4">
                     <hite-input
                       :readonly="true"
                       v-model="testResultForm.outDiscard"
                     />
-                  </el-col>
-                  <el-col :span="20">
+                  </hite-col>
+                  <hite-col :span="20">
                     <hite-input
                       :readonly="true"
                       v-model="testResultForm.outDiscardLabel"
                     />
-                  </el-col>
+                  </hite-col>
                 </hite-form-item>
-              </el-col>
+              </hite-col>
 
-              <el-col :span="24">
+              <hite-col :span="24">
                 <hite-form-item label="未连通设备">
                   <hite-static-table
                     :readonly="true"
@@ -495,17 +436,17 @@
                   >
                     <template slot-scope="scope" slot="row">
                       <div v-if="scope.column.name == 'color'">
-                        <el-color-picker
+                        <hite-color-picker
                           v-model="scope.row.color"
                           show-alpha
-                        ></el-color-picker>
+                        ></hite-color-picker>
                       </div>
                     </template>
                   </hite-static-table>
                 </hite-form-item>
-              </el-col>
+              </hite-col>
             </hite-form>
-          </el-row>
+          </hite-row>
         </div>
         <div slot="footer" class="dialog-footer">
           <hite-button @click="testLoading = false">取消</hite-button>
@@ -558,14 +499,29 @@ import jsonData from "@/app/monitor/topology/g6Assets/loading.json";
 import resourceService from "@/api/cmdb/resourceService";
 import server from "@/api/server";
 import { AlarmLevel } from "../../topology/g6Assets/utils";
+import AlarmInput from "@/app/components/alarm/input";
 
 export default {
   name: "HportalNetStomAddOrEdit",
   components: {
     samplingSelect,
     resourcePicker,
+    AlarmInput,
   },
-  created() {},
+  created() {
+    console.log("this.", this.form);
+    if (this.ifEditMode || this.ifDetailMode) {
+      this.form = {
+        ...this.form,
+        cpu: "",
+        collectorInPkt: "",
+        inPkt: "",
+        outPkt: "",
+        inDiscard: "",
+        outDiscard: "",
+      };
+    }
+  },
   data() {
     return {
       AlarmLevel,
@@ -597,7 +553,6 @@ export default {
       },
       testResultForm: {},
       linksTable: [],
-      linkTableSelection: [],
       switchAll: false,
       testLoading: false,
       testResult: false,
@@ -623,6 +578,7 @@ export default {
       testBeeperResult: "",
       rules: {
         label: [{ required: true, message: "不能为空", trigger: "blur" }],
+        interval: [{ required: true, message: "不能为空", trigger: "blur" }],
       },
       customPointDialog: false,
       resourceObj: {},
@@ -659,6 +615,66 @@ export default {
             sortable: false,
           },
         ],
+      },
+      linksTableConfig: {
+        selectMode: "multi",
+        columns: [
+          {
+            name: "resourceLabel",
+            label: "资源名称",
+            width: 240,
+            widthFixed: true,
+            sortable: "auto",
+          },
+          {
+            name: "resourceIp",
+            label: "管理IP",
+            width: 140,
+            widthFixed: true,
+            sortable: "auto",
+          },
+          {
+            name: "linkLabel",
+            label: "物理链路",
+            sortable: false,
+          },
+          {
+            name: "enable",
+            label: "状态",
+            width: 100,
+            widthFixed: true,
+            sortable: false,
+            type: "template",
+          },
+        ],
+        operation: {
+          width: 80,
+          actions: [
+            {
+              label: "启用",
+              icon: "start",
+              act: this.changeSwitchSingle,
+              hide: true,
+              validate: (row, index) => {
+                return row.enable == false;
+              },
+            },
+            {
+              label: "停用",
+              icon: "stop",
+              act: this.changeSwitchSingle,
+              hide: true,
+              validate: (row, index) => {
+                return row.enable == true;
+              },
+            },
+            {
+              label: "删除",
+              icon: "delete",
+              act: this.deleteLinkTableItem,
+            },
+          ],
+        },
       },
     };
   },
@@ -793,14 +809,26 @@ export default {
       });
     },
 
+    goEdit() {
+      this.$toPage(
+        {
+          name: "stormSettingEdit",
+          params: {
+            id: this.form.id,
+          },
+        },
+        true
+      );
+    },
+
     renderLinkTable(data) {
       // console.log("🚀 ~ renderLinkTable ~ data:", data)
       this.linksTable = data.map((item) => {
         return {
           ...item,
-          enable: false,
+          enable: true,
           flag: "0", // 0 非自定义
-          id: `${item.resourceId}-${item.portIndex}`,
+          tableId: `${item.resourceId}-${item.portIndex}`,
         };
       });
     },
@@ -1033,8 +1061,8 @@ export default {
       // this.recombineStormNodeConfigList(val);
     },
 
-    changeSwitchSingle(val, row) {
-      row.enable = val;
+    changeSwitchSingle(row) {
+      row.enable = !row.enable;
     },
 
     objectSpanMethod({ row, column, rowIndex, columnIndex }) {
@@ -1136,7 +1164,9 @@ export default {
     },
 
     headerOperate(type) {
-      const selection = this.linkTableSelection;
+      // const selection = this.linkTableSelection;
+      const selection = this.$refs.linksTableRef.getSelection();
+      // console.log("🚀 ~ headerOperate ~ selection:", selection);
       switch (type) {
         case "delete":
           if (selection.some((item) => item.flag === "0")) {
@@ -1163,17 +1193,15 @@ export default {
       }
     },
 
-    linksTableSelect(val) {
-      this.linkTableSelection = val;
-    },
-
     deleteLinkTableItem(item) {
       const { tableId, flag } = item;
       if (flag === "0") {
         this.$message.warning("预置节点不可删除");
         return;
       }
-      this.linksTable = this.linksTable.filter((item) => item.tableId !== tableId);
+      this.linksTable = this.linksTable.filter(
+        (item) => item.tableId !== tableId
+      );
     },
   },
 };
@@ -1192,12 +1220,7 @@ export default {
     line-height: 30px;
   }
 }
-.storm-detect {
-  padding-right: 8px !important;
-  span {
-    color: var(--basic-font-color);
-  }
-}
+
 .detect-info {
   color: var(--basic-font-color);
   margin-right: 15px;

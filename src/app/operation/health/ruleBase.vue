@@ -13,7 +13,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="健康规则" prop="label">
-                      <hite-input v-model="form.label" placeholder="请输入" maxlength="50"
+                      <hite-input v-model="form.label" placeholder="请输入" maxlength="30"
                                   :readonly="isReadonly('label')"/>
                     </hite-form-item>
                   </hite-col>
@@ -62,9 +62,6 @@
                     <hite-ip-range v-model="form.ipList" :multiple="true"
                                    :disabled="isReadonly('ipList')"></hite-ip-range>
                   </hite-form-item>
-                </hite-row>
-                <hite-row v-if="!hasResource()">
-                  <span style="color: #F56C6C;padding-left: 120px">备注：资源名称与管理IP不能同时为空</span>
                 </hite-row>
               </main>
             </hite-collapse-item>

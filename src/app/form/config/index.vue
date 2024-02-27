@@ -18,7 +18,7 @@
             <el-form-item label="文件" label-width="100px">
               <el-upload ref="upload" :limit="1" :auto-upload="false" list-type="text" :accept="'.form'"
                 :on-change="importFileChanged">
-                <el-button slot="trigger" size="small" type="primary">选取文件</el-button>
+                <hite-button slot="trigger" size="small" type="primary">选取文件</hite-button>
               </el-upload>
             </el-form-item>
           </el-col>

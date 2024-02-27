@@ -21,7 +21,7 @@
           :i="item.i"
           :key="item.i">
           <div :class="['widget-item', {'item-header-hide': item.showLabel === '0'}]">
-            <div class="widget-item-header">
+            <div class="widget-item-header" v-if="item.showLabel === '1'">
               <div class="title">{{ item.label }}</div>
               <div class="btn-action">
                 <span
@@ -36,9 +36,16 @@
                 </span>
               </div>
             </div>
+            <div :class="['btn-action-hide', { busy: item.busy }]" @click="refreshWidget(item)">
+              <svg-icon
+                :class="['icon-item refresh', { busy: item.busy }]"
+                icon-class="refresh"
+                title="刷新"
+              />
+            </div>
             <div class="widget-item-body">
-              <component :is="item.name + '-chart'" :key="item.i" :ref="item.i" 
-                :settingData="item.config" :params="params" @isBusy="val => isBusy(item, val)"
+              <component :is="item.name + '-chart'" :key="item.i" :ref="item.i"
+                :settingData="item.config" :dashboardType="dashboardType" :params="params" @isBusy="val => isBusy(item, val)"
                 v-if="item.config.hasSetting"/>
               <p class="no-setting" v-else>请配置面板</p>
             </div>
@@ -104,6 +111,28 @@
           }
         }
       }
+      .btn-action-hide {
+        display: none;
+        position: absolute;
+        top: 4px;
+        right: 4px;
+        z-index: 99;
+        width: 18px;
+        height: 18px;
+        background: var(--dashboard-widget-item-header-hide-bg);
+        text-align: center;
+        line-height: 18px;
+        border-radius: 4px 4px 4px 4px;
+        cursor: pointer;
+        &.busy {
+          cursor: not-allowed;
+        }
+        .icon-item {
+          &.busy {
+            animation: wheel-rotate 2s linear infinite;
+          }
+        }
+      }
       .widget-item-body {
         flex: 1;
         background: var(--basic-bg-color);
@@ -126,37 +155,15 @@
       }
       &.item-header-hide {
         border-radius: 8px 8px 0 0;
-        .widget-item-header {
-          display: none;
-          // position: absolute;
-          // left: 0;
-          // top: 0px;
-          // display: flex;
-          // justify-content: space-between;
-          // align-items: center;
-          // width: 100%;
-          // height: 40px;
-          // padding: 0 18px 0 20px;
-          // background: var(--dashboard-widget-item-header-hide-bg);
-          // backdrop-filter: blur(2px);
-          // border: 1px solid var(--dashboard-widget-item-border);
-          // border-radius: 8px 8px 0 0;
-          // z-index: -1;
-          // transition: opacity 0.5s ease-in-out;
-        }
         .widget-item-body {
           border-radius: 8px;
           border-top: 1px solid var(--dashboard-widget-item-border);
         }
-        // &:hover {
-        //   border-radius: 0;
-        //   .widget-item-header {
-        //     z-index: 999;
-        //   }
-        //   .widget-item-body {
-        //     border-top: 1px solid transparent;
-        //   }
-        // }
+        &:hover {
+          .btn-action-hide {
+            display: block;
+          }
+        }
       }
 
     }
@@ -187,7 +194,7 @@
     to {
       transform: rotate(360deg);
     }
-    
+
   }
 }
 </style>

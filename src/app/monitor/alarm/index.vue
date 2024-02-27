@@ -20,16 +20,12 @@
       <div slot="rightside" class="rightsideBody">
         <div class="right-flexible-wrapper">
           <hite-main-table ref="table" :config="whichTable[currTreeType]" v-if="showTable" :page="page" @load="loadPage">
-            <template #headers v-if="this.currTreeId != 2">
-              <hite-button @click="batchRecoverAlarm">人工恢复</hite-button>
+            <template #headers>
+              <hite-button @click="batchRecoverAlarm" v-if="currTreeId < 0 || (currTreeId > 0 && currTreeId % 2 == 1) && $hasPermission('monitor:alarm:recover')">人工恢复</hite-button>
+              <hite-button @click="exportAlarm" v-if="currTreeType == 'perf' && currTreeId > 0">导出</hite-button>
             </template>
             <template v-slot:row="data">
-              <hite-enum
-                v-if="data.column.name === 'alarmLevel'"
-                :class="__getAlarmLevelColor(data.row.alarmLevel)"
-                :value="data.row.alarmLevel"
-                enum="monitor_detector_level"
-              ></hite-enum>
+              <alarm-label v-if="data.column.name === 'alarmLevel'" :value="data.row.alarmLevel"></alarm-label>
               <template v-if="data.column.name === 'theme'">
                 {{ data.row.alarmValue != null && data.row.alarmValue != '' && JSON.parse(data.row.alarmValue).label }}
               </template>
@@ -72,6 +68,13 @@
                 :value="data.row.confirmStatus"
                 enum="alarm_confirm_status"
               ></hite-enum>
+              <template v-if="data.column.name == 'resourceName'">
+                <a
+                  @click="() => handleResourceNameClick(data)" style="color:#18AFFF"
+                >
+                  {{ data.row.resourceName }}
+                </a>
+              </template>
             </template>
           </hite-main-table>
         </div>

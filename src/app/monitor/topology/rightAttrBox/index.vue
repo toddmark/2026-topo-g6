@@ -242,7 +242,7 @@ export default {
     }
     .short-width-for-reset {
       .el-input__inner {
-        padding-right: 38px;
+        // padding-right: 38px;
       }
     }
     .collapse-title-reset {

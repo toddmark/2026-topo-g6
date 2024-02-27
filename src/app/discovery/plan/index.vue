@@ -4,7 +4,7 @@
       <div class="main-content">
         <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="loadPage">
           <template #headers>
-            <hite-button @click="goAdd">新增</hite-button>
+            <hite-button @click="goAdd" permission="resource:discoveryPlan:add">新增</hite-button>
           </template>
         </hite-main-table>
       </div>
