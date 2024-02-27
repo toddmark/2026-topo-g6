@@ -26,7 +26,7 @@
     <hite-dialog title="测试连接" :visible.sync="test.visible" width="500px" height="40%" @close="closeReconnect">
       <div class="dialog-content" style="padding: 10px;">
         <el-alert effect="dark" center type="info" v-if="test.result === 0" :closable="false">重试中...</el-alert>
-        <el-alert effect="dark" center type="danger" v-if="test.result === -1" :closable="false">失败: {{ test.message }}</el-alert>
+        <el-alert effect="dark" center type="error" v-if="test.result === -1" :closable="false">失败: {{ test.message }}</el-alert>
         <el-alert effect="dark" center type="success" v-if="test.result === 1" :closable="false">成功</el-alert>
       </div>
       <div slot="footer" class="dialog-footer">
