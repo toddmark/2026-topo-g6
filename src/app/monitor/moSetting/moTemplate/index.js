@@ -100,7 +100,7 @@ export default {
         operation:{
           width: 60,
           actions: [
-            {name: "setting", label: "高级设置", icon: "setting", permission: "monitor:indicator:edit", act: this.indicatorSetting}
+            {name: "setting", label: "高级设置", icon: "setting", permission: "monitor:moTemplate:edit", act: this.indicatorSetting}
           ]
         },
       },
@@ -190,7 +190,7 @@ export default {
         operation:{
           width: 80,
           actions: [
-            {name: "setting", label: "设置", icon: "setting", permission: "monitor:indicator:edit", act: this.alarmRuleSetting},
+            {name: "setting", label: "设置", icon: "setting", permission: "monitor:moTemplate:edit", act: this.alarmRuleSetting},
             {name: "del", label: "删除", icon: "delete", act: this.delAlarmRule}
           ]
         },

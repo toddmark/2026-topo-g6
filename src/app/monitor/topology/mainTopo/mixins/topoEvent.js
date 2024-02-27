@@ -264,7 +264,7 @@ export default {
 
       graph.on("node:dragend", (evt) => {
         const { item } = evt;
-        const { id, x, y } = item.getModel();
+        const { id, x, y, parentId } = item.getModel();
 
         // keycode 处理在分组中拖拽不灵敏的情况
         this.graph.updateCombos();
@@ -290,6 +290,7 @@ export default {
       });
 
       // graph.on("node:drop", (evt) => {
+      //   console.log("🚀 ~ graph.on ~ evt:", evt)
       // })
 
       graph.on("node:click", (evt) => {

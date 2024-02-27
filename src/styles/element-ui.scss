@@ -459,6 +459,11 @@
         background: var(--select-el-input__inner-disabled-bg);
         border-color: var(--select-el-input__inner-disabled-border);
         cursor: default;
+        &:hover {
+          color: var(--select-el-input__inner-disabled-color);
+          background: var(--select-el-input__inner-disabled-bg);
+          border-color: var(--select-el-input__inner-disabled-border);
+        }
       }
     }
 

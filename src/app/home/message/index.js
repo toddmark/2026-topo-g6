@@ -196,7 +196,7 @@ export default {
         <div class="custom-tree-node">
           <div class="label-icon">
             <span>
-              {data.label}{node.isLeaf && node.level > 1 && <span> ({data.count})</span> }
+              {data.label}<span> ({data.count})</span> 
             </span>
           </div>
         </div>

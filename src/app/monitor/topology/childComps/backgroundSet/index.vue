@@ -1,5 +1,10 @@
 <template>
-  <hite-dialog title="背景" :visible.sync="dialogVisible" width="50%" @close="dialogVisible = false">
+  <hite-dialog
+    title="背景"
+    :visible.sync="dialogVisible"
+    width="50%"
+    @close="dialogVisible = false"
+  >
     <div class="background-set-content">
       <hite-form :inline="true">
         <hite-form-item label="形式">
@@ -18,7 +23,12 @@
           </hite-select>
         </hite-form-item>
         <hite-form-item label="上传背景" v-if="bgType === '0'">
-          <el-link style="position: relative; top: 1px;" type="primary" @click="openUpload">点击上传</el-link>
+          <el-link
+            style="position: relative; top: 1px"
+            type="primary"
+            @click="openUpload"
+            >点击上传</el-link
+          >
           <input
             type="file"
             ref="fileInput"
@@ -108,8 +118,10 @@
       </el-tab-pane>
     </el-tabs> -->
     <span slot="footer" class="dialog-footer">
-      <hite-button @click="dialogVisible = false" type="plain">取消</hite-button>
-      <hite-button @click="dialogVisible = false">确认</hite-button>
+      <hite-button @click="dialogVisible = false" type="plain"
+        >取消</hite-button
+      >
+      <hite-button @click="confirm">确认</hite-button>
     </span>
   </hite-dialog>
 </template>
@@ -152,7 +164,7 @@ export default {
     },
     backgroundSet: {
       handler(newVal) {
-        this.$emit("renderBackgroundImg", newVal);
+        // this.$emit("renderBackgroundImg", newVal);
       },
       deep: true,
     },
@@ -250,6 +262,10 @@ export default {
         this.getTopologyBg("topology.floatBg");
       }
     },
+    confirm() {
+      this.dialogVisible = false;
+      this.$emit("renderBackgroundImg", this.backgroundSet);
+    },
   },
 };
 </script>
@@ -290,7 +306,7 @@ export default {
 .uploadBg-text-info {
   position: relative;
   top: 2px;
-  color: #8C8C8C;
+  color: #8c8c8c;
 }
 </style>
 <style lang="scss">
