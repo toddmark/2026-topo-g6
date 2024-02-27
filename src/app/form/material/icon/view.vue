@@ -1,7 +1,7 @@
 <template>
   <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth">
     <hite-form-item prop="currentValue" :label="element.label">
-      <hite-icon v-model="shell.currentValue" :category="element.parameters.category" @finish="uploadFinish" :style="localStyle"></hite-icon>
+      <hite-icon v-model="shell.currentValue" :category="element.parameters.category" @finish="uploadFinish" style="height: 72px;" :style="localStyle"></hite-icon>
     </hite-form-item>
   </hite-form>
 </template>

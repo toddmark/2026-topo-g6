@@ -19,7 +19,6 @@
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button @click="closeCredential">关闭</hite-button>
-        <!-- <hite-button @click="confirmCredential">保存</hite-button> -->
       </div>
     </hite-dialog>
   </div>
