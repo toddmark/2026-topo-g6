@@ -210,12 +210,13 @@ export default {
 
           this.menuTreeData = postOrderTraversal({
             root: res.data,
-            cb: ({ node, level }) => {
+            cb: ({ node, level, parent }) => {
               const children = getArray(node.children);
               const ifLeafNode = children.length === 0;
               const ifLeafNodeInLevel2 = level === 2 && ifLeafNode;
+              const ifNotSystemSetting = !(parent && parent.name === "systemSetting");
 
-              if (ifLeafNodeInLevel2) {
+              if (ifLeafNodeInLevel2 && ifNotSystemSetting) {
                 checkedKeys.push(node.id);
               } else if(this.permissionIdList.includes(node.viewId)) {
                 checkedKeys.push(node.id);
