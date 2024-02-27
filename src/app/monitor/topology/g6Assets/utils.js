@@ -497,30 +497,33 @@ const formatEdgeLabel = (edgeModel) => {
   if (!config) {
     return;
   }
-  const {labelName} = config;
-  const { label, metaClass, ip, fromPortName, toPortName,  } = config.resourceInfo;
-  const switchLabel = config.linkLabelType || [];
+  const { labelName } = config;
+  if (config.resourceInfo) {
 
-  if (switchLabel.length === 0) {
-    resultLabel = ""
-  }
+    const { label, metaClass, ip, fromPortName, toPortName, } = config.resourceInfo;
+    const switchLabel = config.linkLabelType || [];
 
-  if (switchLabel.includes("labelName") && labelName) {
-    // 链路名称
-    resultLabel += labelName + '\n';
-  }
+    if (switchLabel.length === 0) {
+      resultLabel = ""
+    }
 
-  if (switchLabel.includes("label") && label) {
-    // 资源名称
-    resultLabel += label + '\n';
-  }
+    if (switchLabel.includes("labelName") && labelName) {
+      // 链路名称
+      resultLabel += labelName + '\n';
+    }
 
-  if (switchLabel.includes("port") && fromPortName && toPortName) {
-    resultLabel += `[${fromPortName}]-[${toPortName}]\n`;
-  } else if (switchLabel.includes("port") && fromPortName) {
-    resultLabel += `[${fromPortName}]\n`;
-  } else if (switchLabel.includes("port") && toPortName) {
-    resultLabel += `[${toPortName}]\n`;
+    if (switchLabel.includes("label") && label) {
+      // 资源名称
+      resultLabel += label + '\n';
+    }
+
+    if (switchLabel.includes("port") && fromPortName && toPortName) {
+      resultLabel += `[${fromPortName}]-[${toPortName}]\n`;
+    } else if (switchLabel.includes("port") && fromPortName) {
+      resultLabel += `[${fromPortName}]\n`;
+    } else if (switchLabel.includes("port") && toPortName) {
+      resultLabel += `[${toPortName}]\n`;
+    }
   }
   return resultLabel;
 }

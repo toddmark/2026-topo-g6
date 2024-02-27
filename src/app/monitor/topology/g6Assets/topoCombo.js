@@ -47,20 +47,23 @@ const TopoCombo = (options) => {
         draggable: true,
         name: 'combo-keyShape', // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
       });
-      const marker = group.addShape('marker', {
-        attrs: {
-          ...style,
-          fill: '#fff',
-          opacity: 1,
-          x: style.width / 2 + 10,
-          y: 0,
-          r: 10,
-          symbol: cfg.collapsed ? expandIcon : collapseIcon,
-        },
-        draggable: true,
-        // must be assigned in G6 3.3 and later versions. it can be any string you want, but should be unique in a custom item type
-        name: 'combo-marker-shape',
-      });
+      console.log('cfg',);
+      if (!cfg.config.isLock) {
+        const marker = group.addShape('marker', {
+          attrs: {
+            ...style,
+            fill: '#fff',
+            opacity: 1,
+            x: style.width / 2 + 10,
+            y: 0,
+            r: 10,
+            symbol: cfg.collapsed ? expandIcon : collapseIcon,
+          },
+          draggable: true,
+          // must be assigned in G6 3.3 and later versions. it can be any string you want, but should be unique in a custom item type
+          name: 'combo-marker-shape',
+        });
+      }
       return rect;
     },
 
@@ -222,13 +225,15 @@ const TopoCombo = (options) => {
       const style = this.getShapeStyle(cfg);
       const marker = group.find((ele) => ele.get('name') === 'combo-marker-shape');
       // Update the marker shape
-      marker.attr({
-        x: cfg.collapsed ? (width / 2 + 10) : (style.width / 2 + 10),
-        y: 0,
-        // The property 'collapsed' in the combo data represents the collapsing state of the Combo
-        // Update the symbol according to 'collapsed'
-        symbol: cfg.collapsed ? expandIcon : collapseIcon,
-      });
+      if (marker) {
+        marker.attr({
+          x: cfg.collapsed ? (width / 2 + 10) : (style.width / 2 + 10),
+          y: 0,
+          // The property 'collapsed' in the combo data represents the collapsing state of the Combo
+          // Update the symbol according to 'collapsed'
+          symbol: cfg.collapsed ? expandIcon : collapseIcon,
+        });
+      }
     },
 
   }, "rect")

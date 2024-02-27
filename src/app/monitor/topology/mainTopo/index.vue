@@ -384,6 +384,7 @@ export default {
       }
 
       const dragNodeUpdate = (e, targetItem, self) => {
+
         const nodeModel = e.item.getModel();
         const combo = this.graph.findById(nodeModel.parentId);
         if (combo) {
