@@ -40,7 +40,7 @@ export default {
           width: 80,
           actions: [
             {name: "edit", label: "编辑", icon: "edit", permission: "monitor:metrics:edit", act: this.metricsEdit},
-            {name: "del", label: "删除", icon: "delete", permission: "monitor:metricse:del", act: this.delMetrics, hide: true, validate:(row, index)=>{
+            {name: "del", label: "删除", icon: "delete", permission: "monitor:metrics:del", act: this.delMetrics, hide: true, validate:(row, index)=>{
               return row.resourceClass ===this.config.selectClass && row.flag == "1";
             }}
           ]
