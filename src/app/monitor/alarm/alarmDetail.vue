@@ -506,7 +506,7 @@
                       <hite-input v-model="form.detectorLabel" readonly="readonly"></hite-input>
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="24">
+                  <hite-col :span="24" v-if="form.alarmValue && form.alarmValue.whitelisted">
                     <hite-form-item label="准入名单" prop="detectorLabel">
                       <hite-static-table
                         :value="ipAlarmRuleList"
@@ -988,7 +988,7 @@
                   <hite-form-item label="内容" prop="originalContent">
                     <tinymce
                       v-if="addKbData.addkbFormVisible"
-                      :height="533"
+                      :height="300"
                       v-model="addKbData.addkbForm.originalContent"
                       @load-finish="tinymceLoadFinish"
                     />
