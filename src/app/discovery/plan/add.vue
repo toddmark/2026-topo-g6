@@ -44,7 +44,10 @@
                   </hite-form-item>
                 </hite-col>
                 <hite-col :span="24" :gutter="20">
-                  <hite-form-item label="生效IP网段" prop="ipRanges">
+                  <hite-form-item v-if="plan.method == 'recursion'" label="生效IP网段">
+                    <hite-ip-range v-model="plan.ipRanges" :multiple="true"></hite-ip-range>
+                  </hite-form-item>
+                  <hite-form-item v-else label="生效IP网段" prop="ipRanges">
                     <hite-ip-range v-model="plan.ipRanges" :multiple="true"></hite-ip-range>
                   </hite-form-item>
                   <hite-form-item label="排除IP网段">
