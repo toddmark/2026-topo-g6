@@ -62,6 +62,16 @@ export default {
       // }));
       // this.treeData = wantedMenus;
       this.defaultCheckedKeys = checkedKeys;
+      const choosenId = checkedNodes.map(item => item.id);
+      this.treeData.map(item => {
+        if (choosenId.includes(item.id)) {
+          item.checked = true;
+        } else {
+          item.checked = false;
+        }
+        return item;
+      })
+      console.log("🚀 ~ check ~ treeData:", this.treeData)
       this.$emit("check", this.treeData);
     },
 
