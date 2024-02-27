@@ -15,8 +15,14 @@ function checkPermission(el, binding) {
       const hasPermission = permissions.some((perm) => {
         return targetPermissions.includes(perm);
       });
-      
-      if (!hasPermission) {
+
+      if (el._originalDisplay == null) {
+        el._originalDisplay = el.style.display;
+      }
+
+      if (hasPermission) {
+        el.style.display = el._originalDisplay;
+      } else {
         el.style.display = "none";
       }
     }
