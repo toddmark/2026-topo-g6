@@ -49,7 +49,7 @@
                 <hite-row v-if="form.resourceClass != null && form.resourceClass != ''">
                   <hite-col :span="12">
                     <hite-form-item label="指标" prop="indicator">
-                      <indicator-select v-model="form.indicator" :meta="form.resourceClass" @load="loadIndicator"></indicator-select>
+                      <indicator-select :value="form.indicator" :meta="form.resourceClass" @load="loadIndicator"></indicator-select>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12" v-if="form.indicatorItem != null && form.indicatorItem.length > 0 && form.indicatorType == 'struct'">

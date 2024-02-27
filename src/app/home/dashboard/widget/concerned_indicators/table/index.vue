@@ -29,7 +29,7 @@
       <table border="0" class="table">
         <tbody class="table-body">
           <template v-if="tableConfig.columns.length > 0">
-            <tr class="tr" v-for="rowIndex in (settingData.layout == 1? tableConfig.columns.length: (tableConfig.columns.length + 1) / 2)" :key="rowIndex">
+            <tr class="tr" v-for="rowIndex in (settingData.layout == 1? tableConfig.columns.length: parseInt((tableConfig.columns.length + 1) / 2))" :key="rowIndex">
               <template v-if="settingData.layout == 1">
                 <hite-tooltip effect="dark" :content="tableConfig.columns[rowIndex - 1].label" :disabled="tableConfig.columns[rowIndex - 1].label == null || tableConfig.columns[rowIndex - 1].label == ''" placement="top-start">
                   <th>{{ tableConfig.columns[rowIndex - 1].label }}</th>

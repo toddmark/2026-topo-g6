@@ -207,6 +207,7 @@ export default {
             })
           })
         } else if(this.form.indicator != indicator.name) {
+          this.form.indicator = indicator.name
           this.form.indicatorType = indicator.type
           this.form.indicatorId = indicator.id
           this.form.metricsItemsPage = indicator.items
