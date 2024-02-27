@@ -58,8 +58,7 @@ export default {
       resourceService.tree().then(res => {
         if (res.status == 200) {
           if (res.data != null && res.data.length > 0) {
-            let tree = res.data[0];
-            this.metaTree = tree.children;
+            this.paintTree(res.data);
             if (this.current == null) {
               this.current = this.metaTree[0];
             }
@@ -75,6 +74,31 @@ export default {
         }
       }).catch(err => {
       })
+    },
+    paintTree(data){
+      let arr = data[0].children;
+      let ps = this.$store.getters.permissions;
+      let temp = {};
+      for(let p of ps){
+        temp[p] = true;
+      }
+      this.metaTree = this.walk(arr, temp);
+    },
+    walk(arr, temp){
+      let res = [];
+      if(arr.length > 0){
+        for(let meta of arr){
+          if(temp["cmdb:resource:" + meta.name + ":view"] == true){
+            res.push(meta);
+          }else{
+            meta.children = this.walk(meta.children, temp);
+            if(meta.children.length > 0){
+              res.push(meta);
+            }
+          }
+        }
+      }
+      return res;
     },
     renderNode(h, { node, data, store }) {
       let res = (
