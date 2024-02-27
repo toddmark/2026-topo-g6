@@ -7,8 +7,8 @@
       </slot>
     </el-row>
 
-    <div class="table-wrapper" ref="tableWrapper">
-      <el-table ref="table" :max-height="maxHeight"
+    <div class="table-wrapper">
+      <el-table ref="table" :max-height="config.height"
         :highlight-current-row="config.selectMode == 'single'"
         :height="config.tableHeight && config.tableHeight > 0 ? config.tableHeight : undefined" fit
         :stripe="$$theme == 'light' ? true : false" border lazy :data="value" :default-sort="config.sort"
@@ -275,10 +275,6 @@
 
 <style lang="scss">
 .static-table-container {
-  height: 100%;
-  .table-wrapper {
-    height: 100%;
-  }
   .column-drag-row {
     font-size: 16px;
     color: var(--table-column-drag-row-color);
