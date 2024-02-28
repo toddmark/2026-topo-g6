@@ -189,7 +189,7 @@
                         准入名单：
                       </span>
                       <span class="content-item-text-rows">
-                        {{ item.detectorExpression? ('[' + item.detectorExpression.ip + '][' + item.detectorExpression.mac + '][' + item.linkIp + '][' + item.linkPort + ']'): '--'}}
+                        {{ item.detectorExpression? ('[' + item.detectorExpression.ip + '][' + item.detectorExpression.mac + '][' + item.detectorExpression.linkIp + '][' + item.detectorExpression.linkPort + ']'): '--'}}
                       </span>
                     </div>
                   </div>
