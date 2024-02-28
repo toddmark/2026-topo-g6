@@ -552,7 +552,7 @@ export default {
       })
     },
     chartResizedEvent(i) {
-      this.$refs[i][0] && this.$refs[i][0].refreshChart()
+      // this.$refs[i][0] && this.$refs[i][0].refreshChart()
       this.beChanged = true
     },
     chartMoveEvent() {

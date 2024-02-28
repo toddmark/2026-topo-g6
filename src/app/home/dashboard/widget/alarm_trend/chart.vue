@@ -1,5 +1,5 @@
 <template>
-  <div class="container widgetChart-container">
+  <div class="container widgetChart-container" ref="widgetChart">
     <template v-if="showChart">
       <line-chart :settingData="settingData" @isBusy="isBusy"/>
     </template>

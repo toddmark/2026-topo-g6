@@ -24,7 +24,7 @@
         </hite-form-item>
       </hite-col>
       <hite-col :span="12">
-        <hite-form-item label="密码" prop="password">
+        <hite-form-item label="密码" prop="password" style="user-select: none;">
           <hite-input v-model="form.password" :type="showPwd? 'text': 'password'" :placeholder="readonly? '': '请输入'" :readonly="readonly">
             <div class="append-icon" slot="append" @click="showPwd = !showPwd">
               <svg-icon
@@ -37,7 +37,7 @@
         </hite-form-item>
       </hite-col>
       <hite-col :span="24">
-        <hite-form-item label="描述" prop="description">
+        <hite-form-item label="描述" prop="description" style="user-select: none;">
           <hite-input v-model="form.description" type="textarea" :placeholder="readonly? '': '请输入'" :readonly="readonly"></hite-input>
         </hite-form-item>
       </hite-col>

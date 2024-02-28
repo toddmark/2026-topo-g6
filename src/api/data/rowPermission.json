@@ -1,32 +1,11 @@
 {
   "reportItems": [
-    { "name": "name", "label": "规则名称", "type": "router" },
-    {
-      "name": "enable",
-      "label": "管理状态",
-      "type": "enum",
-      "enum": "report_rule_status"
-    },
+    { "name": "reportName", "label": "规则名称", "type": "router" },
     {
       "name": "category",
       "label": "报表类型",
       "type": "enum",
       "enum": "report_category"
-    },
-    {
-      "name": "mode",
-      "label": "执行方式",
-      "type": "enum",
-      "enum": "report_exec_mode"
-    },
-    { "name": "nextTime", "label": "下次执行时间", "type": "Date" },
-    { "name": "lastTime", "label": "最近执行时间", "type": "Date" },
-    {
-      "name": "status",
-      "label": "最近执行状态",
-      "type": "enum",
-      "enum": "report_exec_status"
-    },
-    { "name": "updatedBy", "label": "执行人" }
+    }
   ]
 }

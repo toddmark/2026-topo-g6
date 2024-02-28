@@ -1,4 +1,3 @@
-import widgetService from '@/api/home/widget/widgetService.js';
 import TableChart from './table/index.vue'
 
 export default {
