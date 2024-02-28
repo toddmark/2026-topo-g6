@@ -3,7 +3,7 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button @click="goBack">返回</hite-button>
-        <hite-button @click="exportPdf3">导出PDF</hite-button>
+        <hite-button @click="exportPdfWithPagingGood">导出PDF</hite-button>
       </div>
       <div class="main-content" style="display: flex;flex-direction: column;align-content: center;flex-wrap: wrap">
         <div class="outer-line" ref="healthViewReportContent" style="display: flex;flex-direction: column;">
@@ -14,8 +14,8 @@
             </div>
             <div class="report-title-container" style="display: flex;flex-direction: column;flex-grow: 1">
               <div class="report-title-up" style="display: flex;flex-direction: column;margin-top: 70px;padding-left: 30px;padding-top: 4px;">
-                <div class="report-title" v-if="report.healthReportStyle && report.healthReportStyle.length && report.healthReportStyle[0].enable && report.healthReportStyle[0].value" style="display: flex;height: 40px;font-size: 24px;font-weight: 600;color: #262626;line-height: 40px;">
-                  {{ report.healthReportStyle[0].value }}
+                <div class="report-title" style="display: flex;height: 40px;font-size: 24px;font-weight: 600;color: #262626;line-height: 40px;">
+                  {{ report.title }}
                 </div>
                 <div class="report-company" v-if="report.healthReportStyle && report.healthReportStyle.length && report.healthReportStyle[1].enable && report.healthReportStyle[1].value" style="display: flex;height: 24px;font-size: 16px;font-weight: 400;color: #262626;line-height: 24px;">
                   单&emsp;&emsp;位: {{ report.healthReportStyle[1].value }}
