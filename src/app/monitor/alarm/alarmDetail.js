@@ -476,7 +476,7 @@ export default {
                 itemName: indicatorItem?.name,
                 keyValue: this.form.indicatorKey,
                 value: alarmValueItem?.value,
-                unit: indicatorItem?.unit,
+                unit: indicatorItem?.unit || "",
                 resourceClass: this.form.resourceClass,
                 resourceId: this.form.resourceId,
                 indicatorId: indicator?.id,
