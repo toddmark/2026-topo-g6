@@ -9,7 +9,6 @@ import portEvent from "@/app/dev/devicePanel/g6Assets/portEvent";
 import ResourceModel from "@/app/components/resource-model/index.vue";
 import {randomName} from "@/utils";
 import {debounce} from "lodash";
-import sync from "@/app/monitor/topology/childComps/sync/sync.vue";
 
 export default {
   name: "devicePanelEdit",
@@ -253,8 +252,8 @@ export default {
         });
         this.graph = new G6.Graph({
           container: this.mountNodeId, // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
-          width: this.panelWidth - 5,
-          height: this.panelHeight - 5,
+          width: this.panelWidth - 4,
+          height: this.panelHeight - 4,
           linkCenter: true,
           modes: {
             default: [
@@ -282,9 +281,6 @@ export default {
           },
           plugins: [grid, menu],
         });
-        // const data = {
-        //   nodes: [...this.graphData.nodes]
-        // }
         this.graph.data(this.graphData)
         this.graph.on('afterrender', () => {
           resolve()

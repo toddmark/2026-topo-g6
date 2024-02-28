@@ -132,8 +132,8 @@
               </div>
             </div>
           </template> 
-          <div class="canvas-segment panel-canvas" :style="'width: ' + panelWidth + 'px; height:' + panelHeight + 'px;'">
-            <div :id="mountNodeId" key="3" style="width: 100%; height: 100%; overflow: hidden;" :style="form.panel.background? 'background: url(ops/api/v1/icon/download/' + form.panel.background + ')  50% 50% no-repeat': ''"></div>
+          <div class="canvas-segment panel-canvas" :style="'width: ' + panelWidth + 'px; height:' + panelHeight + 'px; padding: 1px 2px;'">
+            <div :id="mountNodeId" key="3" style="width: 100%; height: 100%; overflow: hidden;" :style="form.panel.background? 'background: url(ops/api/v1/icon/download/' + form.panel.background + ')  50% 50% no-repeat; height: 100%;': 'height: 100%;'"></div>
           </div>
           <template v-if="form.panel.shardType == 1 || form.panel.shardType == 4">
             <div class="canvas-segment sum-canvas" key="4" v-if="form.panel.shardType == 1" :style="'width: 100%; height:' + (form.panel.height * (100 - form.panel.shardPercent) / 100) + 'px;'">
@@ -483,8 +483,8 @@
         }
         this.graph = new G6.Graph({
           container: this.mountNodeId, // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
-          width: this.panelWidth - 5,
-          height: this.panelHeight - 5,
+          width: this.panelWidth - 4,
+          height: this.panelHeight - 4,
           linkCenter: true,
           plugins: [this.tooltip()],
         });
