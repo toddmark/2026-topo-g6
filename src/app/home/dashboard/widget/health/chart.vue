@@ -3,7 +3,7 @@
     <div class="health-container">
       <div class="health-left">
         <div class="health-left-top">
-          <hite-lottie :options="imageJson" height="230px" width="540px" />
+          <hite-lottie :options="imageJson" />
         </div>
         <div class="health-left-bottom">
           <div class="health-alarm" v-for="op in alarmList" :key="op.value">
@@ -34,22 +34,28 @@
   .health-container{
     display: flex;
     flex-direction: row;
+    width: 100%;
     height: 100%;
+    overflow: auto;
 
     .health-left{
       display: flex;
+      height: 338px;
+      width: 100%;
       flex-direction: column ;
-      flex-grow: 1;
-
       .health-left-top{
         display: flex;
         flex-grow: 1;
+        min-width: 362px;
+        height: 230px;
+        margin: 10px 4px 10px 4px
       }
       .health-left-bottom{
         display: flex;
         flex-direction: row;
         justify-content: space-around;
         height: 80px;
+        margin: 4px;
 
         .health-alarm{
 
@@ -80,7 +86,9 @@
     .health-right{
       display: flex;
       flex-direction: column ;
-      width: 269px;
+      min-width: 269px;
+      height: 330px;
+      margin: 4px;
       background: linear-gradient( 180deg, #A5D3FF 0%, rgba(225,241,255,0.88) 15%, #EDF6FF 100%);
       border-radius: 4px 4px 4px 4px;
 

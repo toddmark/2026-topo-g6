@@ -449,6 +449,9 @@ Vue.mixin({
       }
       return true;
     },
+    __isNotEmpty(value) {
+      return value != null;
+    },
     __getMetaClass(name, template) {
       let metaClass = meta.getMetaClass(name, template);
       if (metaClass != null) {

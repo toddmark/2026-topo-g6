@@ -574,9 +574,11 @@
               series: seriesData
             };
             this.$nextTick(() => {
-              this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
-              this.myChart.setOption(this.options, true)
-              this.isBeeper = true
+              if(this.$refs.chart) {
+                this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
+                this.myChart.setOption(this.options, true)
+                this.isBeeper = true
+              }
             })
           } else {
             this.$refs.errNotice.open(res.message)
