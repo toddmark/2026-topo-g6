@@ -1,6 +1,6 @@
 {
   "reportItems": [
-    { "name": "reportName", "label": "规则名称", "type": "router" },
+    { "name": "name", "label": "规则名称", "type": "router" },
     {
       "name": "category",
       "label": "报表类型",
