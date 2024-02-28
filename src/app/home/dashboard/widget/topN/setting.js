@@ -196,7 +196,7 @@ export default {
           })
         } else if (this.form.indicatorId != indicator.id) {
           this.form.indicatorId = indicator.id
-          this.form.metricsItemsPage = indicator.items.filter(item => item.isPerformance == true)
+          this.form.metricsItemsPage = indicator.items
           this.form.indicatorItem = this.form.metricsItemsPage.map(item => item.name)
           this.$nextTick(() => {
             this.form.metricsItemsPage.forEach(item => {
@@ -230,7 +230,7 @@ export default {
       })
     },
     filterItems(item) {
-      return item.isPerformance;
+      return item.isPerformance && !['string', 'enum', 'timetick'].includes(item.dataType);
     }
   },
 };
