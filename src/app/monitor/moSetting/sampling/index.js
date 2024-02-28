@@ -65,7 +65,7 @@ export default {
         operation:{
           width: 71,
           actions: [
-            {name: "setting", label: "高级设置", icon: "setting", permission: "monitor:indicator:edit", act: this.advancedSettings, hide: true, validate: (row, index) => {
+            {name: "setting", label: "高级设置", icon: "setting", act: this.advancedSettings, hide: true, validate: (row, index) => {
               if (row.appId === "default-sampling") {
                 return row.type !== "sampling"
               }
