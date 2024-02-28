@@ -13,7 +13,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="健康规则" prop="label">
-                      <hite-input v-model="form.label" placeholder="请输入" maxlength="30"
+                      <hite-input v-model="form.label" placeholder="请输入" maxlength="50"
                                   :readonly="isReadonly('label')"/>
                     </hite-form-item>
                   </hite-col>
@@ -72,7 +72,7 @@
                     <div style="display: flex">
                       <hite-checkbox style="margin-right: 5px" v-model="form.healthReportStyle[0].enable" :disabled="isReadonly('健康标题')"/>
                       <hite-input style="flex-grow: 1" v-if="form.healthReportStyle[0].enable" v-model="form.healthReportStyle[0].value"
-                                maxlength="50" :readonly="isReadonly('健康标题')"/>
+                                maxlength="30" :readonly="isReadonly('健康标题')"/>
                       <hite-input style="flex-grow: 1" v-else :readonly="true" value="不显示"/>
                     </div>
                   </hite-form-item>

@@ -49,8 +49,7 @@ export default {
     return {
       rules: {
         label: [
-          {required: true, message: '不能为空', trigger: 'blur'},
-          {maxlength: true, message: '名称过长', trigger: 'blur'}
+          {required: true, message: '不能为空', trigger: 'blur'}
         ],
         resourceIdList:[
           { required: true, validator: this.checkResource, trigger: 'blur' }
