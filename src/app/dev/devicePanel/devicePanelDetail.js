@@ -182,8 +182,8 @@ export default {
       }
       this.graph = new G6.Graph({
         container: this.mountNodeId, // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
-        width: this.panelWidth - 5,
-        height: this.panelHeight - 5,
+        width: this.panelWidth - 4,
+        height: this.panelHeight - 4,
         linkCenter: true,
         nodeStateStyles: {
           hover: {
