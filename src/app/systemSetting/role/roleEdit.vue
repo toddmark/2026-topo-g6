@@ -230,7 +230,7 @@
         <hite-form>
           <hite-form-item label="资源" label-width="50px">
             <hite-filter-panel v-model="vmodel" v-if="dialogRowPermissonVisible" :columns="columns" :level-limit="3">
-              <div slot="headers">
+              <div v-if="treeType === 'resource'" slot="headers">
                 <hite-button type="text" class="add-filter">
                   <span class="add-text" @click="openResourceDialog">命中资源清单</span>
                 </hite-button>
