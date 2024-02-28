@@ -1,4 +1,3 @@
-import widgetService from '@/api/home/widget/widgetService.js';
 import ListChart from './list/index.vue'
 
 export default {

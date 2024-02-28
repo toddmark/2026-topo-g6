@@ -1,4 +1,3 @@
-import widgetService from '@/api/home/widget/widgetService.js';
 import FormChart from './form/index.vue'
 
 export default {

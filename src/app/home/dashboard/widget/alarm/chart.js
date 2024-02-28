@@ -1,4 +1,3 @@
-import widgetService from '@/api/home/widget/widgetService.js';
 import TimelineChart from './timeline/index.vue'
 
 export default {

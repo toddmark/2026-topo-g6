@@ -1,5 +1,5 @@
 <template >
-  <div class="container widgetChart-container">
+  <div class="container widgetChart-container" ref="widgetChart">
     <template v-if="showChart">
       <MainTopo mode="widget" :topologyId="topologyId" @isBusy="isBusy"/>
     </template>
@@ -8,6 +8,8 @@
 
 <script>
 import MainTopo from "@/app/monitor/topology/mainTopo/index.vue";
+import { debounce } from "lodash";
+
 export default {
   name: "HportalChart",
   components: {
@@ -31,7 +33,9 @@ export default {
       this.topologyId = treeCheck.split('-').at(0);
     }
   },
-
+  mounted() {
+    this.watchSize()
+  },
   methods: {
     refreshChart() {
       this.showChart = false;
@@ -42,7 +46,21 @@ export default {
     isBusy(val) {
       this.busy = val
       this.$emit('isBusy', val)
-    }
+    },
+    watchSize() {
+      const resizeObserver = new ResizeObserver(items=> {
+        items.forEach(() => {
+          this.resetSize()
+        })
+      });
+      this.$nextTick(() => {
+        if (!this.$refs.widgetChart) return;
+        resizeObserver.observe(this.$refs.widgetChart);
+      })
+    },
+    resetSize: debounce(function () {
+      this.refreshChart()
+    }, 200),
   },
 };
 </script>

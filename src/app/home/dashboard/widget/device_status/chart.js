@@ -1,4 +1,3 @@
-import widgetService from '@/api/home/widget/widgetService.js';
 import ScatterChart from './scatter/index.vue'
 
 export default {
