@@ -128,6 +128,7 @@ export default {
   }
   .leftsideBody {
     padding-top: 0;
+    background-color: var(--left-menu-bg);
   }
 }
 </style>

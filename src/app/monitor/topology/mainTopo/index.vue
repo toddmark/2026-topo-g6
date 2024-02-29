@@ -188,6 +188,7 @@ export default {
         : "mountNode",
       deleteElementIds: [],
       deleteLineIds: [],
+      isDraging: false,
     };
   },
 
@@ -570,7 +571,7 @@ export default {
         },
         defaultEdge: {
           type: "topo-line",
-          labelCfg: { refY: -35 },
+          labelCfg: { refY: 10 },
           style: {
             lineAppendWidth: 16,
             stroke: "#66bc57",
@@ -1338,7 +1339,9 @@ export default {
       const container = document.getElementById("mountNode");
       if (!container || !container.scrollWidth || !container.scrollHeight)
         return;
-      graph.changeSize(container.scrollWidth, container.scrollHeight);
+      this.$nextTick(() => {
+        graph.changeSize(container.scrollWidth, container.scrollHeight);
+      })
     },
   },
   watch: {

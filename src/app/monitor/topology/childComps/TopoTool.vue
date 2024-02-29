@@ -860,7 +860,7 @@ export default {
       padding-top: 4px;
       padding-bottom: 2px;
       width: 100%;
-      background: var(--basic-bg-color);
+      background: var(--left-menu-bg);
       // background: #fafafa;
       border-bottom: 1px solid var(--leftside-body-border-color);
       height: 40px;

@@ -259,7 +259,7 @@ const TopoNode = (options) => {
           },
           // must be assigned in G6 3.3 and later versions. it can be any string you want
           // but should be unique in a custom item type
-          name: 'back1-shape',
+          name: 'breath-circle-shape',
         });
 
         group.sort(); // 排序，根据zIndex 排序

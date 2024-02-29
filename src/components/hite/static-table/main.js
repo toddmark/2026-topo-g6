@@ -29,7 +29,7 @@ export default {
         return [];
       }
     },
-    sortable:{
+    sortable: {
       type: String,
       default: "auto"
     },
@@ -139,6 +139,9 @@ export default {
     },
     rowClick(index, row) {
       this.$emit('rowClick', index, row);
+    },
+    headerClick(column, event) {
+      this.$emit('headerClick', column, event);
     },
     rowDBClick(row, column, event) {
       this.$emit("rowDBClick", row, column, event);
@@ -392,8 +395,8 @@ export default {
     //   });
     //   return v ? ipAdress.join('.') : ''
     // },
-    rowKey(){
-      return this.config.rowKey != null && this.config.rowKey != ''? this.config.rowKey: "id";
+    rowKey() {
+      return this.config.rowKey != null && this.config.rowKey != '' ? this.config.rowKey : "id";
     },
     actionWidth() {
       let res = 80;
@@ -442,7 +445,7 @@ export default {
     },
   },
   mounted() {
-    if(this.config.dragRow) {
+    if (this.config.dragRow) {
       this.rowDrag()
     }
   },
