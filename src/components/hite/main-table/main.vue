@@ -119,7 +119,7 @@
       </div>
     </template>
     <div class="table-content">
-      <hite-static-table ref="table" v-model="page" :config="config" :readonly="readonly" @sortChange="onSortChange" :sortable="'custom'"
+      <hite-static-table ref="table" adaptive v-model="page" :config="config" :readonly="readonly" @sortChange="onSortChange" :sortable="'custom'"
           @current="onCurrent" @rowClick="onRowClick" @rowDBClick="onRowDBClick" @selectionChange="onSelectionChange" :showOperation="showOperation"
           @rank-change="rankChange" @expand-change="expandChange"
           >
