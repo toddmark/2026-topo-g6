@@ -63,6 +63,14 @@ export default {
       resourceNameLabelMap: {}
     }
   },
+  computed: {
+    adaptive() {
+      if(this.$$dialogOpen) {
+        return false
+      }
+      return true
+    }
+  },
   created() {
     this.init();
     if (this.immediate) {

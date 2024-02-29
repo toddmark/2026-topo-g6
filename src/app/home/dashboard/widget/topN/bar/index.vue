@@ -1,0 +1,208 @@
+<template>
+  <div class="barChart-container">
+    <div ref="chart" style="width: 100%; height: 100%;"></div>
+    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency" @beep="repaitChart"></hite-beeper>
+    <err-notice ref="errNotice"></err-notice>
+  </div>
+</template>
+<script>
+   import * as echarts from 'echarts';
+   import widgetService from '@/api/home/widget/widgetService.js';
+   import errNotice from "@/app/home/components/err-notice/index.vue"
+
+   export default {
+    name: 'barChart',
+    components: {
+      errNotice
+    },
+    props: {
+      settingData: {
+        type: Object
+      }
+    },
+    data() {
+      return {
+        myChart: null,
+        form: null,
+        options: null,
+        isBeeper: false,
+        theme: 'dark',
+        colInfo: null
+      }
+    },
+    mounted() {
+      this.init()
+      this.theme = window.localStorage.getItem('theme') || 'dark'
+      const _this = this
+      window.addEventListener("setItemEvent",function(e){
+        if(e.key === "theme"){
+          _this.theme = e.newValue
+          _this.init()
+        }
+      })
+    },
+    methods: {
+      init() {
+        widgetService.queryWidgetByName.call(this, 'topN', {
+          resourceClass: this.settingData.resourceClass,
+          resourceIds: this.settingData.resourceIds,
+          config: this.settingData,
+          indicator: this.settingData.indicator,
+          indicatorItem: this.settingData.indicatorItem,
+          topN: this.settingData.topN,
+          orderItem: this.settingData.indicatorItem,
+          orderType: this.settingData.orderType,
+        }).then(res => {
+          if(res.status == 200) {
+            this.colInfo = res.data[0].columns != null? res.data[0].columns[0]: null
+            if(!this.colInfo) {
+              return
+            }
+            this.form = res.data[0].list != null? res.data[0].list: []
+            this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
+            const series = [{
+              type: 'bar',
+              data: this.form.map((item, index) => {
+                const value = item[this.colInfo.name]
+                return {
+                  name: item.resourceLabel,
+                  value: [item.resourceLabel, value],
+                  itemStyle: {
+                    color: '#2F8FFF'
+                  },
+                  label: {
+                    color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                    show: item.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+                  }
+                }
+              })
+            }]
+            this.options = {
+              title: {
+                show: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1,
+                subtext: this.colInfo.unit,
+                subtextStyle: {
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                },
+              },
+              tooltip: {
+                formatter(params) {
+                  if(params == null) {
+                    return ''
+                  }
+                  if(params.value != null) {
+                    return params.marker + params.name + ':' + params.value[1]
+                  } else {
+                    return params.marker + params.name
+                  }
+                }
+              },
+              toolbox: {
+                show: false
+              },
+              grid: {
+                top: 40,
+                left: 20,
+                right: 20,
+                bottom: 20,
+              },
+              xAxis: {
+                type: 'category',
+                data: this.form.map(item => item.resourceLabel),
+                axisLine: {
+                  "lineStyle": {
+                    "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                  }
+                },
+                axisLabel: {
+                  rotate: 50,
+                  width: 70,
+                  overflow: 'truncate',
+                  ellipsis: '...',
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                },
+              },
+              yAxis: {
+                type: 'value',
+                splitLine: {
+                  lineStyle: {
+                    color: [
+                      this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                    ]
+                  }
+                },
+                axisTick: {
+                  lineStyle: {
+                    color: this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                  }
+                },
+                axisLabel: {
+                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626"
+                }
+              },
+              series: series
+            }
+            this.myChart.setOption(this.options, true)
+            this.isBeeper = true
+          } else {
+            this.$refs.errNotice.open(res.message)
+          }
+        })
+        
+      },
+      repaitChart() {
+        return widgetService.queryWidgetByName.call(this, 'topN', {
+          resourceClass: this.settingData.resourceClass,
+          resourceIds: this.settingData.resourceIds,
+          config: this.settingData,
+          indicator: this.settingData.indicator,
+          indicatorItem: this.settingData.indicatorItem,
+          topN: this.settingData.topN,
+          orderItem: this.settingData.indicatorItem,
+          orderType: this.settingData.orderType,
+        }).then(res => {
+          if(res.status == 200) {
+            this.colInfo = res.data[0].columns != null? res.data[0].columns[0]: null
+            if(!this.colInfo) {
+              return
+            }
+            this.form = res.data[0].list != null? res.data[0].list: []
+            const series = [{
+              type: 'bar',
+              data: this.form.map((item, index) => {
+                const value = item[this.colInfo.name]
+                return {
+                  name: item.resourceLabel,
+                  value: [item.resourceLabel, value],
+                  itemStyle: {
+                    color: '#2F8FFF'
+                  },
+                  label: {
+                    color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+  
+                    show: item.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+                  }
+                }
+              })
+            }]
+            this.options.title.subtext = this.colInfo.unit
+            this.options.xAxis.data = this.form.map(item => item.resourceLabel)
+            this.options.series = series
+            this.myChart.setOption(this.options, true)
+          } else {
+            this.$refs.errNotice.open(res.message)
+          }
+        })
+      },
+    },
+  }
+</script>
+
+<style lang="scss" scoped>
+  .barChart-container {
+    width: 100%;
+    height: 100%;
+    margin: 0 auto;
+    background: var(--dashboard-chart-bg);
+  }
+</style>

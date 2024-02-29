@@ -321,7 +321,9 @@ export default {
               this.$errorTip("参数错误" || res.message);
               return;
             }
-            this.getCategoryTree();
+
+            this.$store.dispatch('user/getUserInfo')
+              .finally(() => this.getCategoryTree());
           });
         }
       }

@@ -125,13 +125,29 @@ export default {
       graph.on("canvas:drop", (evt) => {
         const type = this.dragElementType;
         if ([1, 2, 3].includes(type)) {
+          const width = type == 1? this.form.portIcon['electric'].width: type == 2? this.form.portIcon['optical'].width: this.form.portIcon['hybrid'].width
+          const height = type == 1? this.form.portIcon['electric'].height: type == 2? this.form.portIcon['optical'].height: this.form.portIcon['hybrid'].height
+          const [minX, minY, maxX, maxY] = [0 + width / 2 + 1, 0 + height / 2 + 1, this.panelWidth - width / 2 - 4, this.panelHeight - height / 2 - 4]; 
+          let x = evt.x
+          let y = evt.y
+          if (x < minX) { 
+            x = minX
+          } else if (x > maxX) {
+            x = maxX
+          }
+          if (y < minY) { 
+            y = minY
+          } else if (y > maxY) {  
+            y = maxY
+          }
+
           const config = {
             id: `temp_${createUniqueString()}`,
             label: this.graphData.nodes.length + 1,
             type: "port-node-design",
             direction: 1,
-            x: evt.x,
-            y: evt.y,
+            x: x,
+            y: y,
             portType: type
           };
           this.graphData.nodes.push(config)
@@ -161,8 +177,64 @@ export default {
         // tooltipDom.innerHTML = '';
         graph.setItemState(item, "hover", false);
       });
+      graph.on('node:drag', evt => { 
+        const { item } = evt;
+        let x = item._cfg.model.x
+        let y = item._cfg.model.y
+        const model = item._cfg.model
 
+        const width = model.portType == 1? this.form.portIcon['electric'].width: model.portType == 2? this.form.portIcon['optical'].width: this.form.portIcon['hybrid'].width
+        const height = model.portType == 1? this.form.portIcon['electric'].height: model.portType == 2? this.form.portIcon['optical'].height: this.form.portIcon['hybrid'].height
+        const [minX, minY, maxX, maxY] = [0 + width / 2 + 1, 0 + height / 2 + 1, this.panelWidth - width / 2 - 4, this.panelHeight - height / 2 - 4]; 
+        let flag = false
+        if (x < minX) { 
+          flag = true
+        } else if (x > maxX) {
+          flag = true
+        }
+        if (y < minY) { 
+          flag = true
+        } else if (y > maxY) {  
+          flag = true
+        }
+        if(flag) {
+          evt.stopPropagation();  
+          evt.preventDefault();
+          evt.bubbles = false
+          evt.propagationStopped = true
+        }
+      });
+      
       graph.on("node:dragend", (evt) => {
+        const { item } = evt;  
+        let x = item._cfg.model.x
+        let y = item._cfg.model.y 
+        const model = item._cfg.model
+
+        const width = model.portType == 1? this.form.portIcon['electric'].width: model.portType == 2? this.form.portIcon['optical'].width: this.form.portIcon['hybrid'].width
+        const height = model.portType == 1? this.form.portIcon['electric'].height: model.portType == 2? this.form.portIcon['optical'].height: this.form.portIcon['hybrid'].height
+        const [minX, minY, maxX, maxY] = [0 + width / 2 + 1, 0 + height / 2 + 1, this.panelWidth - width / 2 - 4, this.panelHeight - height / 2 - 4]; 
+        let flag = false
+        if (x < minX) { 
+          x = minX
+          flag = true
+        } else if (x > maxX) {
+          x = maxX
+          flag = true
+        }
+        if (y < minY) { 
+          y = minY
+          flag = true
+        } else if (y > maxY) {  
+          y = maxY
+          flag = true
+        }
+        if(flag) {
+          item.updatePosition({
+            x: x,
+            y: y
+          })
+        }
       });
 
       graph.on("node:click", (evt) => {
