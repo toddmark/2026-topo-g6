@@ -33,6 +33,10 @@ export const constantRoutes = [
     component: () => import('@/views/login/auth-redirect'),
     hidden: true
   },
+  {
+    path: '/wide-screen',
+    component: () => import('@/app/home/wideScreen/index')
+  }
 ]
 
 /**
