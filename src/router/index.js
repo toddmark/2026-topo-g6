@@ -5,6 +5,7 @@ import { getToken } from '@/utils/auth'
 Vue.use(Router)
 
 import frame from '@/views/frame/index.vue'
+import wideScreen from '@/app/home/wideScreen/index.vue'
 
 /**
  * constantRoutes
@@ -35,7 +36,8 @@ export const constantRoutes = [
   },
   {
     path: '/wide-screen',
-    component: () => import('@/app/home/wideScreen/index')
+    component: wideScreen,
+    hidden: true
   }
 ]
 
