@@ -72,7 +72,6 @@
         this.computeTime(this.form.timeRange)
         this.init()
       }
-      window.addEventListener('resize', this.resize)
     },
     methods: {
       init() {
@@ -736,11 +735,6 @@
           }
         })
       },
-      resize() {
-        this.$nextTick(() => {
-          this.myChart && this.myChart.resize()
-        })
-      },
       timeRangeChange(val) {
         if(val != 'custom') {
           this.timeRangeForm.dateTimeRange = null
@@ -808,9 +802,6 @@
         return v
       },
     },
-    beforeDestroy() {
-      window.removeEventListener('resize', this.resize)
-    }
    }
 </script>
 

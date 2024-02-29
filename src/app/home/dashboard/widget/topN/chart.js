@@ -1,9 +1,14 @@
 import TableChart from './table/index.vue'
+import BarChart from './bar/index.vue'
+import Horizon_barChart from './horizon_bar/index.vue'
+import { debounce } from "lodash";
 
 export default {
   name: 'widgetChart',
   components: {
     TableChart,
+    BarChart,
+    Horizon_barChart,
   },
   props: {
     settingData: {
@@ -58,6 +63,9 @@ export default {
 
     }
   },
+  mounted() {
+    this.watchSize()
+  },
   computed: {
   },
   methods: {
@@ -70,6 +78,20 @@ export default {
     isBusy(val) {
       this.busy = val
       this.$emit('isBusy', val)
-    }
+    },
+    watchSize() {
+      const resizeObserver = new ResizeObserver(items=> {
+        items.forEach(() => {
+          this.resetSize()
+        })
+      });
+      this.$nextTick(() => {
+        if (!this.$refs.widgetChart) return;
+        resizeObserver.observe(this.$refs.widgetChart);
+      })
+    },
+    resetSize: debounce(function () {
+      this.refreshChart()
+    }, 200),
   },
 };

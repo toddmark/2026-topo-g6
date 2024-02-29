@@ -31,7 +31,6 @@
     },
     mounted() {
       this.init()
-      window.addEventListener('resize', this.resize)
       this.theme = window.localStorage.getItem('theme') || 'dark'
       const _this = this
       window.addEventListener("setItemEvent",function(e){
@@ -207,15 +206,7 @@
             this.$refs.errNotice.open(res.message)
           }
         })
-      },
-      resize() {
-        this.$nextTick(() => {
-          this.myChart && this.myChart.resize()
-        })
       }
-    },
-    beforeDestroy() {
-      window.removeEventListener('resize', this.resize)
     }
   }
 </script>
