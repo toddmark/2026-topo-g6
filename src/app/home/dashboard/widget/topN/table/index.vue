@@ -9,7 +9,7 @@
         >
           <template v-slot:row="data">
             <template v-if="data.column.type == 'template'">
-              <hite-progress v-if="showType == 'progress'" :stroke-width="14" :percentage="data.row[data.column.name]"></hite-progress>
+              <hite-progress v-if="showTableType == 'progress'" :stroke-width="14" :percentage="data.row[data.column.name]"></hite-progress>
               <span v-else>{{ data.row[data.column.name] }}</span>
             </template>
           </template>
@@ -48,8 +48,7 @@
         },
         page: [],
         showTable: true,
-        unit: '',
-        showType: 'progress'
+        showTableType: 'progress'
       }
     },
     mounted() {
@@ -71,28 +70,28 @@
           resourceIds: this.settingData.resourceIds,
           config: this.settingData,
           indicator: this.settingData.indicator,
-          indicatorItem: this.settingData.indicatorItem.join(','),
+          indicatorItem: this.settingData.indicatorItemArr.join(','),
           topN: this.settingData.topN,
           orderItem: this.settingData.orderItem,
           orderType: this.settingData.orderType,
         }).then(res => {
           if(res.status == 200) {
             const orderItem = this.settingData.metricsItemsPage.find(mi => mi.name === this.settingData.orderItem)
-            if(orderItem && orderItem.unit =='%' && this.settingData.showType == 'progress') {
-              this.showType = 'progress'
+            if(orderItem && orderItem.unit =='%' && this.settingData.showTableType == 'progress') {
+              this.showTableType = 'progress'
             } else {
-              this.showType = 'number'
+              this.showTableType = 'number'
             }
 
             const columnsData = res.data[0].columns
-            this.tableConfig.columns = this.settingData.metricsItemsPage.filter(m => this.settingData.indicatorItem.includes(m.name)).map(metricsItem => {
+            this.tableConfig.columns = this.settingData.metricsItemsPage.filter(m => this.settingData.indicatorItemArr.includes(m.name)).map(metricsItem => {
               let colInfo = columnsData.find(cd => cd.name == metricsItem.name)
               if(colInfo == null) {
                 colInfo = metricsItem
               }
               return {
                 name: metricsItem.name, 
-                label: metricsItem.alias + (colInfo && colInfo.unit != null && colInfo.unit != ''? '('+ metricsItem.unit +')': ''), 
+                label: metricsItem.alias + (colInfo && colInfo.unit != null && colInfo.unit != ''? '('+ colInfo.unit +')': ''), 
                 width: 100,
                 type: colInfo && colInfo.dataType === 'enum'? 'enum': colInfo && colInfo.unit && colInfo.unit == '%'? 'template': 'String',
                 enum: colInfo && colInfo.dict? colInfo.dict: '',

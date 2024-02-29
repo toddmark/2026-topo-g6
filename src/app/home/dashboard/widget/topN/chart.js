@@ -1,9 +1,13 @@
 import TableChart from './table/index.vue'
+import BarChart from './bar/index.vue'
+import Horizon_barChart from './horizon_bar/index.vue'
 
 export default {
   name: 'widgetChart',
   components: {
     TableChart,
+    BarChart,
+    Horizon_barChart,
   },
   props: {
     settingData: {
