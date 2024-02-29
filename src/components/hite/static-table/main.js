@@ -1,6 +1,7 @@
 
 import Vue from "vue";
 import Sortable from "sortablejs";
+import { debounce } from "lodash";
 
 export default {
   name: "HiteStaticTable",
@@ -57,6 +58,12 @@ export default {
         return false;
       }
     },
+    adaptive: { // 高度是自适应的还是内容撑开的
+      type: Boolean,
+      default() {
+        return false;
+      }
+    },
     headerCellStyle: {},
   },
   data() {
@@ -68,6 +75,8 @@ export default {
       showNoColumnEmpty: false,
       // 全选是否可用
       allSelectable: false,
+      firstInitValue: true,
+      heightWatched: false
     };
   },
   created() {
@@ -381,6 +390,24 @@ export default {
           this.value.splice(newIndex, 0, currRow)
         }
       })
+    },
+    // resetHeight: debounce(function (val) {
+    //   console.log('val.contentRect.height:', val.contentRect.height);
+    //   this.$set(this.config, 'height', val.contentRect.height + 1)
+    // }, 10),
+    resetHeight(val) {
+      this.$set(this.config, 'height', val.contentRect.height + 1)
+    },
+    watchHeight() {
+      const resizeObserver = new ResizeObserver(items=> {
+        items.forEach((item) => {
+          this.resetHeight(item)
+        })
+      });
+      this.$nextTick(() => {
+        if (!this.$refs.table) return;
+        resizeObserver.observe(this.$refs.tableWrapper);
+      })
     }
   },
   computed: {
@@ -467,6 +494,16 @@ export default {
           this.selection = null;
           if (this.config.selection != null) {
             this.$refs.table.setCurrentRow(this.config.selection);
+          }
+        }
+        if (this.adaptive) {
+          if(this.firstInitValue) {
+            this.firstInitValue = false
+          } else if(!this.heightWatched) {
+            this.heightWatched = true
+            this.$nextTick(() => {
+              this.watchHeight()
+            })
           }
         }
       },
