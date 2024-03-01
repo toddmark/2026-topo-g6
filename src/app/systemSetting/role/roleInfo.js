@@ -190,14 +190,33 @@ export default {
       })
     },
     getResourceTree() {
-      this.resourceTreeData = this.__getMetaClass("Resource").children;
-      this.addPermissionId(this.resourceTreeData, 'resource', 1)
+      const checkedKeys = [];
+      const resourceTreeData = this.__getMetaClass("Resource").children;
+
+      this.addPermissionId(resourceTreeData, 'resource', 1);
+
+      this.resourceTreeData = postOrderTraversal({
+        root: resourceTreeData,
+        cb({ node, level, parent }) {
+          const children = getArray(node.children);
+          const ifLeafNode = children.length === 0;
+
+          if (ifLeafNode) {
+            checkedKeys.push(node.id);
+          }
+          
+          node.disabled = true;
+        },
+      });
+
       this.$nextTick(() => {
-        this.initCheckMenu(this.resourceTreeData, 'resource')
+        // this.initCheckMenu(this.resourceTreeData, 'resource')
         document.querySelectorAll('.resource-tree .el-tree-node__content').forEach(item => {
           item.style.marginLeft = item.style.paddingLeft
           item.style.paddingLeft = '0px'
         })
+
+        this.$refs.resourcetree.setCheckedKeys(checkedKeys);
       })
     },
     getMenuTree() {
@@ -415,7 +434,7 @@ export default {
                   ))
                 }
               </hite-checkbox-group>
-              <a style="color:#18AFFF" class="row-permission" onClick={ () => this.openRowPermission(data) }>行权限配置</a>
+              {/* <a style="color:#18AFFF" class="row-permission" onClick={ () => this.openRowPermission(data) }>行权限配置</a> */}
             </span>
           }
         </span>
