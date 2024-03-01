@@ -71,7 +71,7 @@ export default {
     return {
       dashboardType: this.type,
       currItem: null,
-      rowHeight: 50,
+      rowHeight: 10,
       widgets: [],
       boardName: this.dashboardName,
       dashboardMetaId: randomName(12),
@@ -82,10 +82,6 @@ export default {
     this.init()
   },
   mounted() {
-    const contextWidth = document.querySelector('#dm' + this.dashboardMetaId).offsetWidth
-    const scaleRatio = contextWidth / 1400
-    this.rowHeight = Math.floor(scaleRatio * 50)
-    window.addEventListener('resize', this.resize)
   },
   watch: {
     dashboardName(v) {
@@ -95,16 +91,9 @@ export default {
   },
   activated() {
     this.showWdList = true
-    this.$nextTick(() => {
-      const contextWidth = document.querySelector('#dm' + this.dashboardMetaId).offsetWidth
-      const scaleRatio = contextWidth / 1400
-      this.rowHeight = Math.floor(scaleRatio * 50)
-      window.addEventListener('resize', this.resize)
-    })
   },
   deactivated() {
     this.showWdList = false
-    window.removeEventListener('resize', this.resize)
   },
   methods: {
     init() {
@@ -144,18 +133,8 @@ export default {
         this.$refs[item.i][0].refreshChart()
       }
     },
-    resize() {
-      this.$nextTick(() => {
-        const contextWidth = document.querySelector('#dm' + this.dashboardMetaId).offsetWidth
-        const scaleRatio = contextWidth / 1400
-        this.rowHeight = Math.floor(scaleRatio * 50)
-      })
-    },
     isBusy(item, val) {
       this.$set(item, 'busy', val)
     }
-  },
-  beforeDestroy() {
-    window.removeEventListener('resize', this.resize)
   }
 };

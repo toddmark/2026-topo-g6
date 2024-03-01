@@ -113,7 +113,7 @@ export default {
           { required: true, message: '不能为空', trigger: 'blur' }
         ]
       },
-      rowHeight: 50,
+      rowHeight: 10,
       widgets: [],
       currWidget: {},
       state: 'view',
@@ -171,23 +171,12 @@ export default {
     })
   },
   mounted() {
-    const contextWidth = this.$refs.mainContext.offsetWidth
-    const scaleRatio = contextWidth / 1400
-    this.rowHeight = Math.floor(scaleRatio * 50)
-    window.addEventListener('resize', this.resize)
   },
   activated() {
     this.showWdList = true
-    this.$nextTick(() => {
-      const contextWidth = this.$refs.mainContext.offsetWidth
-      const scaleRatio = contextWidth / 1400
-      this.rowHeight = Math.floor(scaleRatio * 50)
-      window.addEventListener('resize', this.resize)
-    })
   },
   deactivated() {
     this.showWdList = false
-    window.removeEventListener('resize', this.resize)
   },
   methods: {
     getDashboardList() {
@@ -541,16 +530,6 @@ export default {
         this.beChanged = true
       }
     },
-    resize() {
-      if (this.$route.name !== 'dashboard') {
-        return
-      }
-      this.$nextTick(() => {
-        const contextWidth = this.$refs.mainContext.offsetWidth
-        const scaleRatio = contextWidth / 1400
-        this.rowHeight = Math.floor(scaleRatio * 50)
-      })
-    },
     chartResizedEvent(i) {
       // this.$refs[i][0] && this.$refs[i][0].refreshChart()
       this.beChanged = true
@@ -569,7 +548,4 @@ export default {
       this.selectedWidget = row
     }
   },
-  beforeDestroy() {
-    window.removeEventListener('resize', this.resize)
-  }
 };
