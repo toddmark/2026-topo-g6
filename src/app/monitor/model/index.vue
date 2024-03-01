@@ -1,10 +1,5 @@
 <template>
   <div class="container model-manager">
-    <el-tabs v-model="selectedTabName" @tab-click="handleTabClick">
-      <el-tab-pane v-for="tab in tabs" :label="tab.label" :name="tab.name" :key="tab.name">
-        <span class="label__customize" slot="label">{{ tab.label }}</span>
-      </el-tab-pane>
-    </el-tabs>
     <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
         <div class="search-wrapper">
@@ -204,24 +199,6 @@
 }
 
 ::v-deep {
-  .el-tabs.el-tabs--top {
-    .el-tabs__header {
-      margin-bottom: 0;
-
-      .el-tabs__item {
-        height: 36px;
-        line-height: 36px;
-        padding: 0;
-
-        .label__customize {
-          display: inline-block;
-          padding: 0 16px;
-          font-weight: 400 !important;
-        }
-      }
-    }
-  }
-
   .custom-tree-node {
     flex: 1;
     display: flex;

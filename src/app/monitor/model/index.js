@@ -17,14 +17,11 @@ export default {
   components: { imgSetting },
   data() {
     return {
-      // 资源类型
-      tabs: [],
       // 默认属性
       defaultProps: {
         children: "children",
         label: "label",
       },
-      selectedTabName: null, // 当前选中资源
       treeData: [], // 左侧树
       filterText: "", // 关键字
       selectedData: null, // 当前选中的树节点
@@ -111,20 +108,6 @@ export default {
     showContent() {
       return this.ifHasSelectedId;
     },
-    ziyuanleixingData() {
-      const target = this.tabs.find(
-        (item) => item.name === this.selectedTabName
-      );
-      return target;
-    },
-    ziyuanleixingCN() {
-      const data = getObject(this.ziyuanleixingData);
-      return data.label;
-    },
-    changshangCN() {
-      const data = getObject(this.selectedData);
-      return data.label;
-    },
   },
   watch: {
     filterText(val) {
@@ -136,9 +119,7 @@ export default {
   },
   methods: {
     async init() {
-      await this.getTabs();
-      this.selectedTabName = this.tabs[0]?.name || null;
-      await this.getTreeData({ selectedTabName: this.selectedTabName });
+      await this.getTreeData();
       this.handleNodeClick(this.treeData[0]);
 
       if (this.selectedData) {
@@ -147,29 +128,12 @@ export default {
         });
       }
     },
-    getTabs() {
+    getTreeData() {
       return mockRequest({
         cb: () => {
-          this.tabs = [
-            {
-              label: "网络设备",
-              name: "network_manufacturer",
-            },
-          ];
+          this.treeData = this.__getOptions("network_manufacturer");
         },
       });
-    },
-    getTreeData({ selectedTabName } = {}) {
-      selectedTabName = selectedTabName || this.selectedTabName;
-
-      return mockRequest({
-        cb: () => {
-          this.treeData = this.__getOptions(selectedTabName);
-        },
-      });
-    },
-    handleTabClick() {
-      return this.getTreeData({ selectedTabName: this.selectedTabName });
     },
     handleNodeClick(data) {
       if (!data) return;
@@ -186,7 +150,7 @@ export default {
       }
     },
     async refreshTree({ selectedId }) {
-      await this.getTreeData({ selectedTabName: this.selectedTabName });
+      await this.getTreeData();
 
       const target = this.treeData.find((data) => data.id === selectedId);
       const selectedData = target ? target : this.treeData[0];
