@@ -1,6 +1,7 @@
 <template>
   <div class="barChart-container">
     <div ref="chart" style="width: 100%; height: 100%;"></div>
+    <no-data v-show="showNoData"></no-data>
     <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency" @beep="repaitChart"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
@@ -9,11 +10,13 @@
    import * as echarts from 'echarts';
    import widgetService from '@/api/home/widget/widgetService.js';
    import errNotice from "@/app/home/components/err-notice/index.vue"
+   import noData from "@/app/home/components/no-data"
 
    export default {
     name: 'barChart',
     components: {
-      errNotice
+      errNotice,
+      noData
     },
     props: {
       settingData: {
@@ -27,7 +30,8 @@
         options: null,
         isBeeper: false,
         theme: 'dark',
-        colInfo: null
+        colInfo: null,
+        showNoData: false
       }
     },
     mounted() {
@@ -56,10 +60,16 @@
           if(res.status == 200) {
             this.colInfo = res.data[0].columns != null? res.data[0].columns[0]: null
             if(!this.colInfo) {
+              this.showNoData = true
               return
             }
-            this.form = res.data[0].list != null? res.data[0].list: []
             this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
+            this.form = res.data[0].list != null? res.data[0].list: null
+            if(!this.form) {
+              this.showNoData = true
+              return
+            }
+            this.showNoData = false  
             const series = [{
               type: 'bar',
               data: this.form.map((item, index) => {
@@ -167,9 +177,15 @@
           if(res.status == 200) {
             this.colInfo = res.data[0].columns != null? res.data[0].columns[0]: null
             if(!this.colInfo) {
+              this.showNoData = true
               return
             }
-            this.form = res.data[0].list != null? res.data[0].list: []
+            this.form = res.data[0].list != null? res.data[0].list: null
+            if(!this.form) {
+              this.showNoData = true
+              return
+            }
+            this.showNoData = false
             const series = [{
               type: 'bar',
               data: this.form.map((item, index) => {

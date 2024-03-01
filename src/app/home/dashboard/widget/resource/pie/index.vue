@@ -1,6 +1,7 @@
 <template>
   <div class="pieChart-container">
     <div ref="chart" style="width: 100%; height: 100%;"></div>
+    <no-data v-show="showNoData"></no-data>
     <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency" @beep="repaitChart"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
@@ -9,11 +10,13 @@
    import * as echarts from 'echarts';
    import widgetService from '@/api/home/widget/widgetService.js';
    import errNotice from "@/app/home/components/err-notice/index.vue"
+   import noData from "@/app/home/components/no-data"
 
    export default {
     name: 'pieChart',
     components: {
-      errNotice
+      errNotice,
+      noData
     },
     props: {
       settingData: {
@@ -26,7 +29,8 @@
         form: null,
         options: null,
         isBeeper: false,
-        theme: 'dark'
+        theme: 'dark',
+        showNoData: false
       }
     },
     mounted() {
@@ -48,6 +52,15 @@
         }).then(res => {
           if(res.status == 200) {
             this.form = res.data
+            if(!this.form) {
+              this.showNoData = true
+              return
+            }
+            if(!this.settingData.propertiesArr || this.settingData.propertiesArr.length == 0) {
+              this.showNoData = true
+              return
+            }
+            this.showNoData = false
             this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
             const count = this.settingData.propertiesArr.length
             const series = []
@@ -142,6 +155,15 @@
         }).then(res => {
           if(res.status == 200) {
             this.form = res.data
+            if(!this.form) {
+              this.showNoData = true
+              return
+            }
+            if(!this.settingData.propertiesArr || this.settingData.propertiesArr.length == 0) {
+              this.showNoData = true
+              return
+            }
+            this.showNoData = false
             const count = this.settingData.propertiesArr.length
             const series = []
             this.settingData.propertiesArr.forEach((prop, index) => {

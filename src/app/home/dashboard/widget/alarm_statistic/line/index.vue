@@ -1,6 +1,7 @@
 <template>
   <div class="lineChart-container">
     <div ref="chart" style="width: 100%; height: 100%;"></div>
+    <no-data v-show="showNoData"></no-data>
     <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency" @beep="repaitChart"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
@@ -10,11 +11,13 @@
    import widgetService from '@/api/home/widget/widgetService.js';
    import utils from '@/utils/utils.js';
    import errNotice from "@/app/home/components/err-notice/index.vue"
+   import noData from "@/app/home/components/no-data"
 
    export default {
     name: 'lineChart',
     components: {
-      errNotice
+      errNotice,
+      noData
     },
     props: {
       settingData: {
@@ -28,7 +31,8 @@
         options: null,
         levelEnumOptions: {},
         isBeeper: false,
-        theme: 'dark'
+        theme: 'dark',
+        showNoData: false
       }
     },
     mounted() {
@@ -53,8 +57,17 @@
         }).then(res => {
           if(res.status == 200) {
             this.form = res.data[0]
-            this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
+            if(!this.form) {
+              this.showNoData = true
+              return
+            }
             const levelArr = JSON.parse(JSON.stringify(this.settingData.alarmLevel)).sort((a,b)=>{return b-a})
+            if(!levelArr || levelArr.length == 0) {
+              this.showNoData = true
+              return
+            }
+            this.showNoData = false  
+            this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
             this.options = {
               toolbox: {
                 show: false
@@ -165,7 +178,16 @@
         }).then(res => {
           if(res.status == 200) {
             this.form = res.data[0]
+            if(!this.form) {
+              this.showNoData = true
+              return
+            }
             const levelArr = JSON.parse(JSON.stringify(this.settingData.alarmLevel)).sort((a,b)=>{return b-a})
+            if(!levelArr || levelArr.length == 0) {
+              this.showNoData = true
+              return
+            }
+            this.showNoData = false
             this.options.xAxis.data = levelArr.map(l => this.levelEnumOptions[l])
             this.options.series.data = levelArr.map(l => [this.levelEnumOptions[l], this.form[l]])
             this.myChart.setOption(this.options, true)
