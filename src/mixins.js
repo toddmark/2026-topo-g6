@@ -677,6 +677,11 @@ Vue.mixin({
         return dt
       }
     },
+    __getImgSrc(code) {
+      if (code != null && code != '') {
+        return `ops/api/v1/icon/download/${code}`;
+      }
+    },
     __formatDuration(time1, time2) {
       if (time2 == null) {
         time2 = parseInt(new Date().getTime());
