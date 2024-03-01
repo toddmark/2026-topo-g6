@@ -48,6 +48,9 @@ export default {
 
     },
     computed: {
+      ifDesktop() {
+        return this.form?.code === "websocket";
+      },
     },
     created() {
       this.getList();
