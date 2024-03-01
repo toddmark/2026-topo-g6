@@ -321,7 +321,9 @@ export default {
               this.$errorTip("参数错误" || res.message);
               return;
             }
-            this.getCategoryTree();
+
+            this.$store.dispatch('user/getUserInfo')
+              .finally(() => this.getCategoryTree());
           });
         }
       }
@@ -505,7 +507,7 @@ export default {
   // border-right: 1px solid #d9d9d9;
   // border-right: 1px solid var(--leftside-body-border-color);
   height: 100vh;
-  background-color: var(--basic-bg-color);
+  background-color: var(--left-menu-bg);
   .search-panel {
     position: relative;
     width: 80%;

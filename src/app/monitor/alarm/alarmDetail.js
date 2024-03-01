@@ -218,6 +218,7 @@ export default {
   computed: {
     stormAlarmTable() {
       const result = [];
+      console.log('', this.form.alarmValue.length);
       this.form.alarmValue.map(item => {
 
         if (item.resourceId) {
@@ -230,12 +231,15 @@ export default {
                 portName: item.portName,
               }
               if (item[key]) {
+                //connector: true
                 if (item.cpu && item.cpuException) {
-                  result.push({
-                    ...originData,
-                    indicator: "CPU平均使用率",
-                    value: `${item.cpu ? item.cpu + '%' : ''}`
-                  })
+                  if (!result.map(item => item.ip).includes(item.ip)) {
+                    result.push({
+                      ...originData,
+                      indicator: "CPU平均使用率",
+                      value: `${item.cpu ? item.cpu + '%' : ''}`
+                    })
+                  }
                 }
                 if (item.inPkt && item.inPktException) {
                   result.push({
@@ -266,11 +270,14 @@ export default {
                   })
                 }
               } else {
-                result.push({
-                  ...originData,
-                  indicator: "通断状态",
-                  value: "断开"
-                })
+                //connector: false
+                if (!result.map(item => item.ip).includes(item.ip)) {
+                  result.push({
+                    ...originData,
+                    indicator: "通断状态",
+                    value: "断开"
+                  })
+                }
               }
             }
           }
@@ -305,11 +312,11 @@ export default {
           this.fishboneData = []
           if (this.form.historyAlarmList && this.form.historyAlarmList.length > 0) {
             //如果查询到的历史告警条数超过8条，显示更多按钮(无论当前告警在不在里面，因为如果不在则说明实际历史告警条数比查询到的更多)
-            if(this.form.historyAlarmList.length>8){
+            if (this.form.historyAlarmList.length > 8) {
               this.showMore = true;
             }
             const index = this.form.historyAlarmList.findIndex(h => h.id == this.form.id)
-            if (index < 0 || index > 7 ) { // 当前告警不在最新8条告警中时，需要显示为：当前告警(鱼尾) ... 最新7条告警(鱼头)
+            if (index < 0 || index > 7) { // 当前告警不在最新8条告警中时，需要显示为：当前告警(鱼尾) ... 最新7条告警(鱼头)
               this.showEllipsis = true
               for (let i = 0; i < 7; i++) {
                 const item = this.form.historyAlarmList[i]

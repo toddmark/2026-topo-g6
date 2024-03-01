@@ -44,7 +44,9 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <el-cascader v-model="form.treeCheck" @change="treeCheck" :options="treeData"></el-cascader>
+                    <hite-form-item label="拓扑图">
+                      <el-cascader v-model="form.treeCheck" @change="treeCheck" :options="treeData"></el-cascader>
+                    </hite-form-item>
                     <!-- <el-tree
                       ref="topoTree"
                       :check-strictly="true"

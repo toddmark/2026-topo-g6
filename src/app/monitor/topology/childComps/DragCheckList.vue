@@ -71,7 +71,7 @@ export default {
         }
         return item;
       })
-      console.log("🚀 ~ check ~ treeData:", this.treeData)
+      // console.log("🚀 ~ check ~ treeData:", this.treeData)
       this.$emit("check", this.treeData);
     },
 

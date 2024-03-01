@@ -130,8 +130,7 @@ const TopoEdge = (options) => {
     let blockPoint = shape.getPoint(0.2);
     let showBlock = false;
 
-    if (mode === 'default') {
-
+    if (mode === 'default' && !ref.isDraging) {
       if (stpStatus === "T") {
         blockPoint = shape.getPoint(0.3);
         showBlock = true;
@@ -188,12 +187,9 @@ const TopoEdge = (options) => {
        * @param  {Edge} edge 边
        */
       update: undefined,
-      /**
-       * 更新边后的操作，一般同 afterDraw 配合使用
-       * @override
-       * @param  {Object} cfg 边的配置项
-       * @param  {Edge} edge 边
-       */
+      // update: (e,item) => {
+      //   console.log("🚀 ~ TopoEdge ~ e,item:", e,item)
+      // },
     },
     'line',
   );

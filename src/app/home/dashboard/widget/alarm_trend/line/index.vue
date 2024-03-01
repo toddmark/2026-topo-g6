@@ -40,7 +40,6 @@
         this.levelEnumOptions['' + op.value] = op.label
       })
       this.init()
-      window.addEventListener('resize', this.resize)
       this.theme = window.localStorage.getItem('theme') || 'dark'
       const _this = this
       window.addEventListener("setItemEvent",function(e){
@@ -240,15 +239,7 @@
           this.beginTime = times.getTime() - 3600000 * settingData.fewHours
           this.endTime = times.getTime()
         }
-      },
-      resize() {
-        this.$nextTick(() => {
-          this.myChart && this.myChart.resize()
-        })
       }
-    },
-    beforeDestroy() {
-      window.removeEventListener('resize', this.resize)
     }
    }
 </script>

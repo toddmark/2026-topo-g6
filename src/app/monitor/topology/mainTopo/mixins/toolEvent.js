@@ -235,8 +235,9 @@ export default {
           if (renderData.nodes.length > 200) {
             this.changeLoading(true, "拓扑布局中...")
           }
+          // console.log("🚀 ~ emitToolsClick ~ renderData:", renderData)
 
-          if (topoToolVue.layoutType === 'dagre') {
+          if (['dagre', 'force'].includes(topoToolVue.layoutType)) {
             // !布局树形特殊处理 http://192.168.7.24:8585/browse/NMS2-2017
             if (!layoutConfig[topoToolVue.layoutType]) {
               layoutConfig = { type: topoToolVue.layoutType };
@@ -283,7 +284,7 @@ export default {
               }
 
               // for refresh node animation
-              this.graph.changeData();
+              this.graph.changeData(renderData);
             }, 200)
           }
 

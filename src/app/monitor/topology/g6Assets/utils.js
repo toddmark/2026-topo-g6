@@ -181,9 +181,11 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
 
     let resultLabel = '';
     if (config && config.resourceInfo) {
+      // 物理链路
       resultLabel = formatEdgeLabel(item);
     } else {
-      resultLabel = label;
+      // 示意链路
+      resultLabel = config?.labelName;
     }
 
     label = resultLabel;
@@ -525,15 +527,17 @@ const formatEdgeLabel = (edgeModel) => {
       resultLabel += `[${toPortName}]\n`;
     }
   }
+
   return resultLabel;
 }
 
 const formatEdgeColor = (edgeModel) => {
+  const {style, workingState, stpStatus, maxLevel } = edgeModel;
+
   let result = {
     stroke: "#5dbc50",
-    lineDash: 1,
+    lineDash: style.lineDash,
   }
-  const { workingState, stpStatus, maxLevel } = edgeModel;
 
   if (workingState === "offline") {
     result.stroke = "#f00";
@@ -555,6 +559,18 @@ const formatEdgeColor = (edgeModel) => {
   return result;
 }
 
+const isActiveTooltip = (name) => {
+  if (!name) {
+    return false;
+  }
+  const result = ['node-image-shape', 'edge-shape', 'node-text-shape',
+    'alarm-marker-shape', 'alarm-text-shape',
+    'card-node-rect-key-shape', 'card-node-image-shape',
+    'delete-node-image-shape', 'node-rect-shape', 'breath-circle-shape'].
+    some(item => name.includes(item))
+  return result;
+}
+
 export {
   nodesToServer,
   nodesToG6,
@@ -570,4 +586,5 @@ export {
   AlarmLevel,
   formatEdgeLabel,
   formatEdgeColor,
+  isActiveTooltip,
 }

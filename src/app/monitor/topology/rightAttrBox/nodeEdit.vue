@@ -523,6 +523,9 @@ export default {
             id: item.id,
             label: item.label,
             name: item.name,
+            checked: false,
+            element: item.element,
+            dict: item.dict,
           }));
           if (config.tipInfo && config.tipInfo.length > 0) {
             this.tipInfoTreeData = config.tipInfo;
@@ -534,7 +537,12 @@ export default {
                   label: item.label,
                   name: item.name,
                   checked: false,
+                  element: item.element,
+                  dict: item.dict,
                 });
+              } else {
+                //已存在的数据暂不处理
+                // console.log('item',item);
               }
             });
           } else {
