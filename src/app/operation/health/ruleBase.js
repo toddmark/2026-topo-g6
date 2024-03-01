@@ -52,10 +52,10 @@ export default {
           {required: true, message: '不能为空', trigger: 'blur'}
         ],
         resourceIdList:[
-          { required: true, validator: this.checkResource, trigger: 'blur' }
+          { validator: this.checkResource, trigger: 'blur' }
         ],
         ipList:[
-          { required: true, validator: this.checkResource, trigger: 'blur' }
+          { validator: this.checkResource, trigger: 'blur' }
         ]
       },
       categoryList: []
