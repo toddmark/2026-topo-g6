@@ -1,6 +1,7 @@
 <template>
-  <div class="widescreen-container">
-    工业大屏
+  <div class="widescreen-container" ref="container" :style="{width:containerWidth+'px',height:containerHeight+'px','margin-left':containerMarginLeft+'px'}">
+    <div class="real-widescreen-container" ref="realContainer" :style="{transform:'scale('+containerScale+')'}">
+    </div>
   </div>
 </template>
 
@@ -8,24 +9,19 @@
 </script>
 
 <style lang="scss" scoped>
-// 默认设计稿的宽度
-$designWidth: 1920;
-// 默认设计稿的高度
-$designHeight: 1080;
 
-// px 转为 vw 的函数
-@function vw($px) {
-  @return $px / $designWidth * 100vw;
+.widescreen-container {
+
 }
 
-// px 转为 vh 的函数
-@function vh($px) {
-  @return $px / $designHeight * 100vh;
+.real-widescreen-container {
+  width: 1920px;
+  height: 1080px;
+  position: absolute;
+  background: url('/static/images/wideScreen/bg@2.png') no-repeat;
+  background-size: 100% auto;
+  transform-origin: 0 0;
 }
 
-@function getFontSize($n) {
-  // 110px 字号，换算成vw 值为 1.5，故等比例求值
-  @return $n * 1.5/ 110 * 1vw;
-}
 
 </style>
