@@ -1,7 +1,8 @@
 <template>
   <div class="container widgetChart-container">
     <template v-if="showChart">
-      <table-chart :settingData="settingData" @isBusy="isBusy"/>
+      <table-chart v-if="settingData.showType === '1'" :settingData="settingData" @isBusy="isBusy"/>
+      <bar-chart v-else-if="settingData.showType === '2'" :settingData="settingData" @isBusy="isBusy"/>
     </template>
   </div>
 </template>
