@@ -29,9 +29,17 @@
                     </el-col>
                     <el-col :span="12">
                       <el-row>
-                        <hite-form-item label="状态" prop="status">
+                        <hite-form-item label="通道状态" prop="status">
                           <!-- <hite-enum :value="form.status" enum="system_channel_status"></hite-enum> -->
-                          <hite-select v-model="form.status" enum="system_channel_status"></hite-select>
+                          <hite-switch
+                            v-model="form.status"
+                            active-value="1"
+                            inactive-value="2"
+                            active-text="启用"
+                            inactive-text="停用"
+                            :disabled="ifDesktop"
+                          >
+                          </hite-switch>
                         </hite-form-item>
                       </el-row>
                     </el-col>

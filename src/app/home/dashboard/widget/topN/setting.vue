@@ -96,7 +96,7 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="展示类型" prop="showType">
-                      <el-radio-group v-model="form.showType">
+                      <el-radio-group v-model="form.showType" @input="showTypeChange">
                         <el-radio label="1">
                           <div class="show-type-icon">
                             <svg-icon icon-class="wd-table" style="width: 20px; height: 20px; vertical-align: text-top;" />

@@ -121,6 +121,7 @@ export default {
         res = val[0] + "." + val[1];
       }
       this.$emit('input', res);
+      this.$parent.$emit('el.form.change')
       let params = this.loadInfo(val);
       this.$emit('change', res, params);
       this.$emit('loaded', params);

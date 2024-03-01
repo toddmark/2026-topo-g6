@@ -40,11 +40,11 @@ export default {
         settings:{form:{}},
         properties: {},
         children: [],
-        permission: {
-          permissions: [],
-          resourceMetaClass: "",
-          resourceMetaId: null,
-        },
+        // permission: {
+        //   permissions: [],
+        //   resourceMetaClass: "",
+        //   resourceMetaId: null,
+        // },
       },
       tempForm: {
         name: "",
@@ -255,14 +255,16 @@ export default {
     getMeta(name) {
       return metaService.get("resource", name).then(async res => {
         if (res.status == 200) {
-          const permission = {};
-          const permissions = await this.getPermissionByResourceId({id: res.data.id});
+          // const permission = {};
+          // const permissions = await this.getPermissionByResourceId({id: res.data.id});
 
-          permission.permissions = getArray(permissions);
-          permission.resourceMetaClass = res.data.name;
-          permission.resourceMetaId = res.data.id;
+          // permission.permissions = getArray(permissions);
+          // permission.resourceMetaClass = res.data.name;
+          // permission.resourceMetaId = res.data.id;
 
-          this.meta = { ...res.data, permission };
+          // this.meta = { ...res.data, permission };
+
+          this.meta = res.data;
 
           const propertiesArray = Object.values(this.meta.properties)
           this.propertiesValues = {}
@@ -503,14 +505,15 @@ export default {
     },
     saveMoType() {
       this.$refs.meta.validate(async (valid) => {
-        const dataPermissionValid = await this.$refs.dataPermission.validate();
+        // const dataPermissionValid = await this.$refs.dataPermission.validate();
 
         // 只权限校验未通过，转到权限tab
-        if (valid && !dataPermissionValid) {
-          this.tabName = "permission";
-        }
+        // if (valid && !dataPermissionValid) {
+        //   this.tabName = "permission";
+        // }
 
-        if (valid && dataPermissionValid) {
+        // if (valid && dataPermissionValid) {
+        if (valid) {
           if (this.meta.label == '')
             this.meta.label = this.meta.name
           

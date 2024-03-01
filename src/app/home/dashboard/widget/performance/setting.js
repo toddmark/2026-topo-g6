@@ -265,7 +265,6 @@ export default {
       row.config.indicatorItemArr = ""
     },
     indicatorItemChange(row, params) {
-      console.log('indicatorItemChange');
       if (params) {
         if (params.indicator != null) {
           row.indicatorName = params.indicator.name

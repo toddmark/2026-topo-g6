@@ -39,7 +39,7 @@ export default {
         topN: 5,
         showType: '1',
         orderItem: null,
-        orderType: 'asc',
+        orderType: 'desc',
         showTableType: 'progress',
         graphProps: ['showUnit', 'showTag']
       },
@@ -179,6 +179,7 @@ export default {
       this.form.indicatorItem = ''
       this.form.alias = ''
       this.form.orderItem = null
+      this.orderItemOptions = []
     },
     resourceChange(id, val) {
       this.form.resourceIds = val != null && val.length > 0 ? val.map(v => v.id).join(',') : null
@@ -190,6 +191,7 @@ export default {
         this.form.indicatorItem = ''
         this.form.alias = ''
         this.form.orderItem = null
+        this.orderItemOptions = []
       } else {
         // this.form.indicator = ''
         // this.form.indicatorId = null
@@ -263,6 +265,14 @@ export default {
     },
     filterItems(item) {
       return item.isPerformance && !['string', 'enum', 'timetick'].includes(item.dataType);
+    },
+    showTypeChange() {
+      this.form.metricsItemsPage = []
+      this.form.indicatorItemArr = []
+      this.form.indicatorItem = ''
+      this.form.alias = ''
+      this.form.orderItem = null
+      this.orderItemOptions = []
     }
   },
 };

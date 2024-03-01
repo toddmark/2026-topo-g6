@@ -90,7 +90,6 @@
           topN: this.settingData.topN,
           orderItem: this.settingData.orderItem,
           orderType: this.settingData.orderType,
-          name: this.settingData.indicatorName
         }).then(res => {
           if(res.status == 200) {
             this.tableConfig.columns = JSON.parse(JSON.stringify(this.tableConfigColumns))
