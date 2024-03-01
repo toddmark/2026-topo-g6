@@ -31,7 +31,7 @@ export default {
         name: item.name,
         title: item.title,
         alwaysShow: true,
-        meta: { title: item.title, noCache: false, selectable: selectable, url: item.url, navs: [item.title], routeNames: [item.name], isLeaf: false },
+        meta: { title: item.title, noCache: false, selectable: selectable, url: item.url, navs: [item.title], routeNames: [item.name], isLeaf: false, parameters:item.parameters },
         children: []
       };
 
@@ -103,7 +103,8 @@ const queryCategory = async (route, categories, pNavs, pRouteNames) => {
           noCache: false,
           navs: [...pNavs, category.title],
           routeNames: [...pRouteNames, category.name],
-          isLeaf: selectable
+          isLeaf: selectable,
+          parameters:category.parameters
         },
         children: []
       };
