@@ -44,7 +44,7 @@
                       </el-row>
                     </el-col>
                   </el-row>
-                  <el-row>
+                  <el-row v-if="!ifDesktop">
                     <el-col :span="12">
                       <el-row>
                         <hite-form-item label="保留时长" prop="timeout">
@@ -63,6 +63,14 @@
                   <el-row>
                     <hite-form-item label="描述" prop="description">
                       <hite-input v-model="form.description"></hite-input>
+                    </hite-form-item>
+                  </el-row>
+                  <el-row v-if="ifDesktop">
+                    <hite-form-item label="声音" prop="description">
+                      <div class="audition">
+                        <span class="btn" @click="handleAuditionClick">试听</span>
+                        <audio ref="auditionAudio" :loop="false" src="/static/media/alarm-baritone.mp3" preload="auto" />
+                      </div>
                     </hite-form-item>
                   </el-row>
                 </main> 
@@ -119,6 +127,15 @@
   .communication-container {
     .btns-wrapper {
       margin-bottom: 12px;
+    }
+    .audition {
+      color: #39ADFF;
+      display: flex;
+      height: 32px;
+      align-items: center;
+      .btn {
+        cursor: pointer;
+      }
     }
   }
 </style>
