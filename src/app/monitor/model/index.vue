@@ -69,12 +69,12 @@
               <hite-row>
                 <hite-col :span="24">
                   <hite-form-item label="资源类型" key="ziyuanleixing">
-                    <hite-input :value="ziyuanleixingCN" :maxlength="50" placeholder="" disabled></hite-input>
+                    <hite-input :value="modelForm.ziyuanleixingCN" :maxlength="50" placeholder="" disabled></hite-input>
                   </hite-form-item>
                 </hite-col>
                 <hite-col :span="24">
                   <hite-form-item label="厂商" key="changshang">
-                    <hite-input :value="changshangCN" :maxlength="50" placeholder="" disabled></hite-input>
+                    <hite-input :value="modelForm.changshangCN" :maxlength="50" placeholder="" disabled></hite-input>
                   </hite-form-item>
                 </hite-col>
                 <hite-col :span="24">
