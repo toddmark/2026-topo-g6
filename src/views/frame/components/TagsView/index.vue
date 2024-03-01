@@ -40,13 +40,13 @@
             </span>
           </hite-tooltip>
           <div class="tab-item-btns">
-            <!-- <span
+            <span
               class="tab-item-btn"
-              v-if="isActive(tag.path)"
+              v-if="isActive(tag.path) && enableFullscreen(tag)"
               @click="fullScreen(tag)"
             >
               <i class="icon-item iconfont" title="全屏">&#xe61c;</i>
-            </span> -->
+            </span>
             <span
               class="tab-item-btn"
               v-if="isActive(tag.path)"
@@ -239,7 +239,6 @@ export default {
     } else {
       container.onmousewheel = this.tabsRoll;
     }
-
     this.addResizeObserver();
   },
   beforeDestroy() {
@@ -247,7 +246,6 @@ export default {
     const container = this.$refs.tagsViewContainer;
     container.removeEventListener("mousewheel", this.tabsRoll);
     container.onmousewheel = null;
-
     this.removeResizeObserver();
   },
   methods: {
@@ -443,6 +441,9 @@ export default {
     isActive(path) {
       return path === this.$route.path;
     },
+    enableFullscreen(tag){
+      return tag.meta && tag.meta.parameters && tag.meta.parameters.enableFullscreen
+    },
     addViewTags() {
       if (this.$route.query.isNext) {
         const arr = this.visitedViews.filter(
@@ -455,12 +456,11 @@ export default {
       let { name, path } = this.$route;
       let params = {
         ...this.$route,
-        title: this.$route.params.tabTitle || this.$route.meta.title,
-        meta: {
-          title: this.$route.params.tabTitle || this.$route.meta.title,
-          index: this.visitedViewsIndex,
-        },
+        title: this.$route.params.tabTitle || this.$route.meta.title
       };
+      params.meta.title = this.$route.params.tabTitle || this.$route.meta.title;
+      params.meta.index = this.visitedViewsIndex;
+
       let flag = false;
       this.$store.state.tagsView.visitedViews.forEach((x) => {
         if (x.path === path) {
