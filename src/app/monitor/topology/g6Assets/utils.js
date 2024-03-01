@@ -520,11 +520,7 @@ const formatEdgeLabel = (edgeModel) => {
     }
 
     if (switchLabel.includes("port") && fromPortName && toPortName) {
-      resultLabel += `[${fromPortName}]-[${toPortName}]\n`;
-    } else if (switchLabel.includes("port") && fromPortName) {
-      resultLabel += `[${fromPortName}]\n`;
-    } else if (switchLabel.includes("port") && toPortName) {
-      resultLabel += `[${toPortName}]\n`;
+      resultLabel += `[${fromPortName|| '空'}]-[${toPortName || '空'}]\n`;
     }
   }
 
