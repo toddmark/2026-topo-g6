@@ -246,11 +246,20 @@ export default {
       }
     }
     .collapse-title-reset {
-      width: 30px;
-      height: 30px;
       position: absolute;
       right: 16px;
       top: -8px;
+      width: 30px;
+      height: 30px;
+      padding: 5px;
+      cursor: pointer;
+    }
+    .collapse-title-edit {
+      position: absolute;
+      right: 12px;
+      top: -2px;
+      width: 40px;
+      height: 40px;
       padding: 5px;
       cursor: pointer;
     }

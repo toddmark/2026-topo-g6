@@ -170,7 +170,16 @@
           <template slot="title">
             TIP信息
             <span
-              v-if="form.resourceId"
+              v-if="tipInfoBtnEdit"
+              class="collapse-title-edit"
+              @click.stop="tipInfoEdit"
+            >
+              <el-tooltip key="edit-tipInfo" content="编辑" placement="bottom">
+                <hite-svg-theme class="icon" icon="#icon-bianji" />
+              </el-tooltip>
+            </span>
+            <span
+              v-else
               class="collapse-title-reset"
               @click.stop="tipInfoReset"
             >
@@ -187,13 +196,23 @@
             :listData="tipInfoTreeData"
             ref="tipInfoList"
             @check="tipInfoCheck"
+            :disabled="form.config.tipInfoDisabled"
           />
         </el-collapse-item>
         <el-collapse-item v-if="form.resourceId" name="4">
           <template slot="title">
             右键菜单信息
             <span
-              v-if="form.resourceId"
+              v-if="contextMenuBtnEdit"
+              class="collapse-title-edit"
+              @click.stop="rightMenuEdit"
+            >
+              <el-tooltip key="edit-tipInfo" content="编辑" placement="bottom">
+                <hite-svg-theme class="icon" icon="#icon-bianji" />
+              </el-tooltip>
+            </span>
+            <span
+              v-else
               class="collapse-title-reset"
               @click.stop="rightMenuReset"
             >
@@ -210,6 +229,7 @@
             :listData="rightMenuTreeData"
             ref="rightMenuList"
             @check="rightMenuCheck"
+            :disabled="form.config.contextMenuInfoDisabled"
           />
         </el-collapse-item>
       </fragment>
@@ -328,9 +348,13 @@ export default {
           virtualNode: {},
           performance: {},
           tipInfo: [],
+          tipInfoDisabled: true,
           contextMenuInfo: [],
+          contextMenuInfoDisabled: true,
         },
       },
+      tipInfoBtnEdit: false,
+      contextMenuBtnEdit: false,
       origin: {
         label: "",
         showHalo: false,
@@ -348,13 +372,13 @@ export default {
   },
 
   watch: {
-    "form.resourceClass": {
-      handler(val) {
-        if (val) {
-          this.updateTipInfo(val);
-        }
-      },
-    },
+    // "form.resourceClass": {
+    //   handler(val) {
+    //     if (val) {
+    //       this.updateTipInfo(val);
+    //     }
+    //   },
+    // },
   },
 
   computed: {
@@ -415,6 +439,18 @@ export default {
           }
         }
 
+        if (config.tipInfoDisabled === undefined) {
+          config.tipInfoDisabled = true;
+        } else {
+          this.tipInfoBtnEdit = config.tipInfoDisabled;
+        }
+
+        if (config.contextMenuInfoDisabled === undefined) {
+          config.contextMenuInfoDisabled = true;
+        } else {
+          this.contextMenuBtnEdit = config.contextMenuInfoDisabled;
+        }
+
         this.origin = {
           label: this.form.config?.resourceInfo?.ip || this.form.label,
           showHalo: false,
@@ -464,7 +500,9 @@ export default {
     performanceSet(val, config) {
       if (val) {
         this.form.config.performance.reverse = val.reverse;
-        this.form.config.performance.type = config.type;
+        if (config) {
+          this.form.config.performance.type = config.type;
+        }
         this.updateNodeInfo();
       }
     },
@@ -516,14 +554,14 @@ export default {
 
     updateTipInfo(resourceClass) {
       const val = resourceClass;
-      service.list(val).then((res) => {
+      service.getIndicatorConfig(val, "0").then((res) => {
         if (res.data) {
           const { config } = this.form;
           const serverData = res.data.map((item) => ({
             id: item.id,
             label: item.label,
             name: item.name,
-            checked: false,
+            checked: item.selected,
             element: item.element,
             dict: item.dict,
           }));
@@ -536,7 +574,7 @@ export default {
                   id: item.id,
                   label: item.label,
                   name: item.name,
-                  checked: false,
+                  checked: item.selected,
                   element: item.element,
                   dict: item.dict,
                 });
@@ -547,7 +585,11 @@ export default {
             });
           } else {
             this.tipInfoTreeData = serverData;
-            config.tipInfo = serverData;
+            console.log(
+              "🚀 ~ service.getIndicatorConfig ~ serverData:",
+              serverData
+            );
+            // config.tipInfo = serverData;
           }
           this.origin.tipInfo = JSON.parse(JSON.stringify(serverData));
           this.$refs.tipInfoList?.setCheckedKeys(this.tipInfoTreeData);
@@ -572,14 +614,28 @@ export default {
       this.$emit("updateNodeInfo", this.form);
     },
 
+    tipInfoEdit() {
+      this.tipInfoBtnEdit = false;
+      this.form.config.tipInfoDisabled = false;
+    },
+
     tipInfoReset() {
+      this.tipInfoBtnEdit = true;
+      this.form.config.tipInfoDisabled = true;
       this.form.config.tipInfo = [];
       this.tipInfoTreeData = JSON.parse(JSON.stringify(this.origin.tipInfo));
       this.$refs.tipInfoList?.setCheckedKeys([]);
       this.$emit("updateNodeInfo", this.form);
     },
 
+    rightMenuEdit() {
+      this.contextMenuBtnEdit = false;
+      this.form.config.contextMenuInfoDisabled = false;
+    },
+
     rightMenuReset() {
+      this.contextMenuBtnEdit = true;
+      this.form.config.contextMenuInfoDisabled = true;
       this.form.config.contextMenuInfo = [];
       this.rightMenuTreeData = JSON.parse(JSON.stringify(RIGHT_MENU));
       this.$refs.rightMenuList?.setCheckedKeys([]);

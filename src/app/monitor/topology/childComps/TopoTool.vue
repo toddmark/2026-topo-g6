@@ -897,36 +897,38 @@ export default {
         } else {
           let label = "";
           // 物理
-          for (let i = 0; i < config.nodeLabelType.length; i++) {
-            let index = 0;
-            const whichLabel = config.nodeLabelType[i];
-            const { ip, mac } = config.resourceInfo;
-            switch (whichLabel) {
-              case nodeLabelOptions[0].value:
-                index = 0;
-                label = item.label;
-                break;
-              case nodeLabelOptions[1].value:
-                index = 1;
-                label = config.resourceInfo.label;
-                break;
-              case nodeLabelOptions[2].value:
-                index = 2;
-                label = ip;
-                break;
-              case nodeLabelOptions[3].value:
-                index = 3;
-                label = mac;
-                break;
-            }
-            if (label) {
-              nodesOptions[index].options.push({
-                label,
-                value: this.specialId(
-                  nodeLabelOptions[i].value.substring(0, 4),
-                  item.id
-                ),
-              });
+          if (config.resourceInfo) {
+            for (let i = 0; i < config.nodeLabelType.length; i++) {
+              let index = 0;
+              const whichLabel = config.nodeLabelType[i];
+              const { ip, mac } = config.resourceInfo;
+              switch (whichLabel) {
+                case nodeLabelOptions[0].value:
+                  index = 0;
+                  label = item.label;
+                  break;
+                case nodeLabelOptions[1].value:
+                  index = 1;
+                  label = config.resourceInfo.label;
+                  break;
+                case nodeLabelOptions[2].value:
+                  index = 2;
+                  label = ip;
+                  break;
+                case nodeLabelOptions[3].value:
+                  index = 3;
+                  label = mac;
+                  break;
+              }
+              if (label) {
+                nodesOptions[index].options.push({
+                  label,
+                  value: this.specialId(
+                    nodeLabelOptions[i].value.substring(0, 4),
+                    item.id
+                  ),
+                });
+              }
             }
           }
         }
@@ -947,32 +949,34 @@ export default {
         } else {
           const { config } = item;
           const { fromPortName, toPortName } = config.resourceInfo;
-          for (let i = 0; i < config.linkLabelType.length; i++) {
-            let label = "";
-            let index = 0;
-            const whichLabel = config.linkLabelType[i];
-            switch (whichLabel) {
-              case linkLabelOptions[0].value:
-                index = 0;
-                label = config.labelName;
-                break;
-              case linkLabelOptions[1].value:
-                index = 1;
-                label = config.resourceInfo.label;
-                break;
-              case linkLabelOptions[2].value:
-                index = 2;
-                label = `[${fromPortName || "空"}]-[${toPortName || "空"}]`;
-                break;
-            }
-            if (label) {
-              edgesOptions[index].options.push({
-                label,
-                value: this.specialId(
-                  linkLabelOptions[i].value.substring(0, 4),
-                  item.id
-                ),
-              });
+          if (config.linkLabelType) {
+            for (let i = 0; i < config.linkLabelType.length; i++) {
+              let label = "";
+              let index = 0;
+              const whichLabel = config.linkLabelType[i];
+              switch (whichLabel) {
+                case linkLabelOptions[0].value:
+                  index = 0;
+                  label = config.labelName;
+                  break;
+                case linkLabelOptions[1].value:
+                  index = 1;
+                  label = config.resourceInfo.label;
+                  break;
+                case linkLabelOptions[2].value:
+                  index = 2;
+                  label = `[${fromPortName || "空"}]-[${toPortName || "空"}]`;
+                  break;
+              }
+              if (label) {
+                edgesOptions[index].options.push({
+                  label,
+                  value: this.specialId(
+                    linkLabelOptions[i].value.substring(0, 4),
+                    item.id
+                  ),
+                });
+              }
             }
           }
         }

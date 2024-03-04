@@ -78,10 +78,10 @@ export default {
         this.data.splice(0, this.data.length);
         if (v != "") {
           service
-            .list(v, "1")
+            .getIndicatorConfig(v, "1")
             .then((res) => {
               if (res.status == 200) {
-                this.data = res.data;
+                this.data = res.data.filter(item => item.selected);
               } else {
                 this.$error("读取失败", res);
               }
