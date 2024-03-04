@@ -1,10 +1,12 @@
+import industrialScreenResourceCount from "@/app/home/industrialScreen/resourceCount/index.vue";
+
 const $designWidth = 1920;
 const $designHeight = 1080;
 const $scaleMode = "16:9"; //目前支持参数 "16:9"、"stretch" (变形拉伸) ，未来再考虑支持"4:3"等更多模式
 
 export default {
   name: "industrialScreen",
-  components: {},
+  components: {industrialScreenResourceCount},
   computed: {},
   data() {
     return {
@@ -12,27 +14,47 @@ export default {
       containerHeight: 0,
       containerMarginLeft: 0,
       containerScaleX: 1,
-      containerScaleY: 1
+      containerScaleY: 1,
+      config: {
+        title: "海得工业智能网管软件",
+        subTitle: "核心环网拓扑图",
+        date: this.dateStr(),
+        tabChangeSeconds: 150,
+        dataRefreshSeconds: 15
+      },
+      dateHandler: null
     }
   },
   mounted() {
     this.handleResize();
     window.addEventListener('resize', this.handleResize);
+    this.dateHandler = setInterval(() => this.config.date = this.dateStr(), 1000);
   },
   methods: {
+    dateStr() {
+      let now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, '0'); // 月份是从0开始的，所以需要+1，并用'0'填充至两位数
+      const day = String(now.getDate()).padStart(2, '0'); // 用'0'填充至两位数
+      const weekDay = ['日', '一', '二', '三', '四', '五', '六'][now.getDay()]; // 获取星期几
+      const hours = String(now.getHours()).padStart(2, '0'); // 用'0'填充至两位数
+      const minutes = String(now.getMinutes()).padStart(2, '0'); // 用'0'填充至两位数
+      const seconds = String(now.getSeconds()).padStart(2, '0'); // 用'0'填充至两位数
+      return `${year}年${month}月${day}日 \xa0 星期${weekDay} \xa0 ${hours}:${minutes}:${seconds}`;
+    },
     handleResize() {
       let nowWidth = this.$refs.container.parentElement.offsetWidth;
       let calcHeightByNowWidth = nowWidth / $designWidth * $designHeight;
       let nowHeight = this.$refs.container.parentElement.offsetHeight;
       let calcWidthByNowHeight = nowHeight / $designHeight * $designWidth;
-      let fullWidth = calcWidthByNowHeight>=nowWidth;
+      let fullWidth = calcWidthByNowHeight >= nowWidth;
       this.$nextTick(() => {
-        if($scaleMode==="16:9") {
+        if ($scaleMode === "16:9") {
           //等比例缩放
           this.containerWidth = fullWidth ? nowWidth : calcWidthByNowHeight;
           this.containerHeight = fullWidth ? calcHeightByNowWidth : nowHeight;
           this.containerMarginLeft = fullWidth ? 0 : (nowWidth - calcWidthByNowHeight) / 2;
-        }else if($scaleMode==="stretch"){
+        } else if ($scaleMode === "stretch") {
           //拉伸缩放
           this.containerWidth = nowWidth;
           this.containerHeight = nowHeight;
@@ -45,5 +67,8 @@ export default {
   },
   destroyed() {
     window.removeEventListener('resize', this.handleResize);
+    if(this.dateHandler) {
+      clearInterval(this.dateHandler);
+    }
   },
 }
