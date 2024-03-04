@@ -3,15 +3,48 @@
        :style="{width:containerWidth+'px',height:containerHeight+'px','margin-left':containerMarginLeft+'px'}">
     <div class="real-industrial-screen-container" ref="realContainer"
          :style="{transform:'scaleX('+containerScaleX+') scaleY('+containerScaleY+')'}">
-      <span class="industrial-screen-title" :data-text="config.title">{{config.title}}</span>
-      <span class="industrial-screen-sub-title">{{config.subTitle}}</span>
-      <span class="industrial-screen-date">{{config.date}}</span>
+      <span class="industrial-screen-title" :data-text="config.title">{{ config.title }}</span>
+      <span class="industrial-screen-sub-title">{{ config.subTitle }}</span>
+      <span class="industrial-screen-date">{{ config.date }}</span>
 
       <div class="industrial-screen-resource-count">
-        <industrial-screen-resource-count :tab-change-seconds="config.tabChangeSeconds" :data-refresh-seconds="config.dataRefreshSeconds" />
+        <industrial-screen-resource-count :tab-change-seconds="config.tabChangeSeconds"
+                                          :data-refresh-seconds="config.dataRefreshSeconds"/>
       </div>
-      <div class="industrial-screen-network-top5">网络设备性能TOP5</div>
-      <div class="industrial-screen-host-top5">服务器设备性能TOP5</div>
+      <div class="industrial-screen-network-top5">
+        <industrial-screen-performance-top5 :tab-change-seconds="config.tabChangeSeconds"
+                                            :data-refresh-seconds="config.dataRefreshSeconds" :config="{
+          title:'网络设备性能TOP5',
+          resourceClass: 'network',
+          leftIndicator: {
+            name: 'cpu',
+            label: 'CPU',
+            item: 'usage'
+          },
+          rightIndicator: {
+            name: 'memory',
+            label: '内存',
+            item: 'usage'
+          }
+        }"/>
+      </div>
+      <div class="industrial-screen-host-top5">
+        <industrial-screen-performance-top5 :tab-change-seconds="config.tabChangeSeconds"
+                                            :data-refresh-seconds="config.dataRefreshSeconds" :config="{
+          title:'服务器设备性能TOP5',
+          resourceClass: 'host',
+          leftIndicator: {
+            name: 'cpu',
+            label: 'CPU',
+            item: 'usage'
+          },
+          rightIndicator: {
+            name: 'memory',
+            label: '内存',
+            item: 'usage'
+          }
+        }"/>
+      </div>
       <div class="industrial-screen-link-top10">链路质量TOP10</div>
       <div class="industrial-screen-alarm">当前告警</div>
       <div class="industrial-screen-health">健康评估统计</div>
@@ -39,8 +72,8 @@
 
   .industrial-screen-title {
     position: absolute;
-    left:744px;
-    top:25px;
+    left: 744px;
+    top: 25px;
     width: 432px;
     height: 44px;
     font-weight: 600;
@@ -51,21 +84,21 @@
     text-transform: none;
     background: linear-gradient(180deg, #FFFFFF 0%, #DBF9FF 65%, #48DEFF 100%);
     background-clip: text;
-    -webkit-background-clip:text;
-    color:transparent;
+    -webkit-background-clip: text;
+    color: transparent;
 
     &::before {
       content: attr(data-text);
       position: absolute;
       z-index: -1;
-      text-shadow: 0 4px 4px rgba(0,0,0,0.25), 0 0 4px rgba(255,255,255,0.48);
+      text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25), 0 0 4px rgba(255, 255, 255, 0.48);
     }
   }
 
-  .industrial-screen-sub-title{
+  .industrial-screen-sub-title {
     position: absolute;
-    left:904px;
-    top:156px;
+    left: 904px;
+    top: 156px;
     width: 112px;
     height: 24px;
     font-weight: 600;
@@ -77,10 +110,10 @@
     text-transform: none;
   }
 
-  .industrial-screen-date{
+  .industrial-screen-date {
     position: absolute;
-    left:1518px;
-    top:33px;
+    left: 1518px;
+    top: 33px;
     height: 22px;
     font-weight: 400;
     font-size: 14px;
@@ -91,63 +124,61 @@
     text-transform: none;
   }
 
-  .industrial-screen-resource-count{
+  .industrial-screen-resource-count {
     position: absolute;
-    left:22px;
-    top:114px;
+    left: 22px;
+    top: 114px;
     width: 480px;
     height: 300px;
   }
 
-  .industrial-screen-network-top5{
+  .industrial-screen-network-top5 {
     position: absolute;
-    left:22px;
-    top:422px;
+    left: 22px;
+    top: 422px;
     width: 480px;
     height: 300px;
-    background-color: green;
   }
 
-  .industrial-screen-host-top5{
+  .industrial-screen-host-top5 {
     position: absolute;
-    left:22px;
-    top:730px;
+    left: 22px;
+    top: 730px;
     width: 480px;
     height: 300px;
-    background-color: green;
   }
 
-  .industrial-screen-link-top10{
+  .industrial-screen-link-top10 {
     position: absolute;
-    left:512px;
-    top:730px;
+    left: 512px;
+    top: 730px;
     width: 897px;
     height: 300px;
     background-color: green;
   }
 
-  .industrial-screen-alarm{
+  .industrial-screen-alarm {
     position: absolute;
-    left:1419px;
-    top:114px;
+    left: 1419px;
+    top: 114px;
     width: 480px;
     height: 300px;
     background-color: green;
   }
 
-  .industrial-screen-health{
+  .industrial-screen-health {
     position: absolute;
-    left:1419px;
-    top:422px;
+    left: 1419px;
+    top: 422px;
     width: 480px;
     height: 300px;
     background-color: green;
   }
 
-  .industrial-screen-alarm-d7{
+  .industrial-screen-alarm-d7 {
     position: absolute;
-    left:1419px;
-    top:730px;
+    left: 1419px;
+    top: 730px;
     width: 480px;
     height: 300px;
     background-color: green;

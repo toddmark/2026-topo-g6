@@ -1,4 +1,4 @@
-import widgetService from '@/api/home/widget/widgetService.js';
+import industrialScreenService from '@/api/home/industrialScreenService.js';
 import * as echarts from "echarts";
 
 export default {
@@ -9,7 +9,7 @@ export default {
       type: Number,
       default: 15
     },
-    types: {
+    resourceClass: {
       type: Array
     }
   },
@@ -60,12 +60,12 @@ export default {
   },
   methods: {
     loadData() {
-      widgetService.queryWidgetByName("resource", {
-        resource: this.types,
+      industrialScreenService.queryResourceCount({
+        resource: this.resourceClass,
         properties: "resource,workingState"
       }).then(res => {
         if (res.status === 200) {
-          this.countData = res.data.sort((a, b) => this.types.indexOf(a.name) - this.types.indexOf(b.name));
+          this.countData = res.data.sort((a, b) => this.resourceClass.indexOf(a.name) - this.resourceClass.indexOf(b.name));
           this.countData.forEach((a, index) => {
             a.workingPercent = a.count > 0 ? Math.floor(a.workingState / a.count) : 0;
             a.color1 = this.chartColors1[index];

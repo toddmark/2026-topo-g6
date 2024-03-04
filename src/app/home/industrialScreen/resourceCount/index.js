@@ -17,7 +17,7 @@ export default {
   data() {
     return {
       tab0Config: {
-        types: ["network", "host", "webcam", "plc"]
+        resourceClass: ["network", "host", "webcam", "plc"]
       },
       currentTab: null
     }

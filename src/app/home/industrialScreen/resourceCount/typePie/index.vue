@@ -7,7 +7,7 @@
     </div>
     <div class="data-list">
       <div class="data-list-item" v-for="(item,index) in countData" :key="item.name" :style="{'background-color': index%2===0?'rgba(172, 223, 245, 0.1)':'rgba(172, 223, 245, 0)'}">
-        <div class="data-list-item-icon" :style="{'background-color': item.color}"></div>
+        <div class="data-list-item-icon" :style="{'background-color': item.color2}"></div>
         <span class="data-list-item-label">{{item.label}}</span>
         <span class="data-list-item-count">{{item.count}}</span>
         <span class="data-list-item-working">在线{{item.workingState}}&nbsp;({{item.workingPercent}}%)</span>
@@ -73,7 +73,7 @@
     }
 
     .data-list{
-      margin: 65px 0 0 25px;
+      margin: 65px 0 0 20px;
       width: 232px;
       height: 128px;
       display: flex;
