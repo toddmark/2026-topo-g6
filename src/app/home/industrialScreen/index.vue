@@ -7,6 +7,13 @@
       <span class="industrial-screen-sub-title">{{ config.subTitle }}</span>
       <span class="industrial-screen-date">{{ config.date }}</span>
 
+      <div class="industrial-screen-mid-left-image">
+        <hite-lottie :options="imageJson.midLeftImage" />
+      </div>
+      <div class="industrial-screen-mid-right-image">
+        <hite-lottie :options="imageJson.midRightImage" />
+      </div>
+
       <div class="industrial-screen-resource-count">
         <industrial-screen-resource-count :tab-change-seconds="config.tabChangeSeconds"
                                           :data-refresh-seconds="config.dataRefreshSeconds"/>
@@ -122,6 +129,22 @@
     text-align: left;
     font-style: normal;
     text-transform: none;
+  }
+
+  .industrial-screen-mid-left-image{
+    position: absolute;
+    left: 475px;
+    top: 224px;
+    width: 120px;
+    height: 400px;
+  }
+
+  .industrial-screen-mid-right-image{
+    position: absolute;
+    left: 1310px; //应为1330，但是底图不是绝对对称的，为了视觉效果左移了20px
+    top: 224px;
+    width: 120px;
+    height: 400px;
   }
 
   .industrial-screen-resource-count {

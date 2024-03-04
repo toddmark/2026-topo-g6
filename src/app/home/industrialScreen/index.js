@@ -1,5 +1,8 @@
 import industrialScreenResourceCount from "@/app/home/industrialScreen/resourceCount/index.vue";
 import industrialScreenPerformanceTop5 from "@/app/home/industrialScreen/performanceTop5/index.vue";
+import midLeftJson from "./midLeft.json"
+import midRightJson from "./midRight.json"
+import totalJson from "@/app/home/industrialScreen/resourceCount/typePie/image.json";
 
 const $designWidth = 1920;
 const $designHeight = 1080;
@@ -11,6 +14,10 @@ export default {
   computed: {},
   data() {
     return {
+      imageJson:{
+        midLeftImage:{jsonData:midLeftJson},
+        midRightImage:{jsonData:midRightJson}
+      },
       containerWidth: 0,
       containerHeight: 0,
       containerMarginLeft: 0,

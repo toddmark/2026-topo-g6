@@ -1,4 +1,5 @@
 import industrialScreenService from '@/api/home/industrialScreenService.js';
+import totalJson from "./image.json"
 import * as echarts from "echarts";
 
 export default {
@@ -15,6 +16,9 @@ export default {
   },
   data() {
     return {
+      imageJson:{
+        jsonData:totalJson
+      },
       countData: [],
       refreshHandler: null,
       chart: null,

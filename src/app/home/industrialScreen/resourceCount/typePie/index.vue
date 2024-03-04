@@ -2,6 +2,7 @@
   <div class="data-container">
     <div class="data-chart" ref="dataChart"></div>
     <div class="data-total-container">
+      <hite-lottie :options="imageJson" class="data-total-image" />
       <span class="data-total">{{total}}</span>
       <span class="data-total-label">总数</span>
     </div>
@@ -42,9 +43,12 @@
       flex-direction: column;
       width: 108px;
       height: 108px;
-      background: url('/static/images/industrialScreen/panel_resource_chart_bg.png')
-      100% no-repeat;
-      background-size: 100% 100%;
+
+      .data-total-image{
+        position: absolute;
+        width: 108px;
+        height: 108px;
+      }
 
       .data-total{
         width: 44px;
