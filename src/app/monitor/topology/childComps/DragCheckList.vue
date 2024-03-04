@@ -1,27 +1,30 @@
 <template>
-  <el-tree
-    ref="dragCheckList"
-    :data="treeData"
-    show-checkbox
-    default-expand-all
-    draggable
-    :allow-drop="allowDrop"
-    @check="check"
-    @node-drop="nodeDrop"
-    node-key="id"
-    :default-checked-keys="defaultCheckedKeys"
-    class="drag-check-list"
-  >
-    <span class="custom-tree-node" slot-scope="{ node, data }">
-      <span class="custom-tree-node-icon left">
-        <svg-icon icon-class="three-dot" style="width: 16px; height: 16px" />
+  <div class="drag-check-list">
+    <div v-if="disabled" class="disabled"></div>
+    <el-tree
+      ref="dragCheckList"
+      :data="treeData"
+      show-checkbox
+      default-expand-all
+      draggable
+      :allow-drop="allowDrop"
+      @check="check"
+      @node-drop="nodeDrop"
+      node-key="id"
+      :default-checked-keys="defaultCheckedKeys"
+      class="drag-check-list"
+    >
+      <span class="custom-tree-node" slot-scope="{ node, data }">
+        <span class="custom-tree-node-icon left">
+          <svg-icon icon-class="three-dot" style="width: 16px; height: 16px" />
+        </span>
+        <span>{{ node.label }}</span>
+        <span class="custom-tree-node-icon right">
+          <svg-icon icon-class="three-dot" style="width: 16px; height: 16px" />
+        </span>
       </span>
-      <span>{{ node.label }}</span>
-      <span class="custom-tree-node-icon right">
-        <svg-icon icon-class="three-dot" style="width: 16px; height: 16px" />
-      </span>
-    </span>
-  </el-tree>
+    </el-tree>
+  </div>
 </template>
 
 <script>
@@ -29,6 +32,10 @@ export default {
   name: "HportalDragCheckList",
   props: {
     listData: Array,
+    disabled: {
+      type: Boolean,
+      value: false,
+    }
   },
   data() {
     return {
@@ -40,7 +47,7 @@ export default {
   watch: {
     listData(newVal) {
       this.treeData = newVal;
-    }
+    },
   },
 
   mounted() {},
@@ -62,15 +69,15 @@ export default {
       // }));
       // this.treeData = wantedMenus;
       this.defaultCheckedKeys = checkedKeys;
-      const choosenId = checkedNodes.map(item => item.id);
-      this.treeData.map(item => {
+      const choosenId = checkedNodes.map((item) => item.id);
+      this.treeData.map((item) => {
         if (choosenId.includes(item.id)) {
           item.checked = true;
         } else {
           item.checked = false;
         }
         return item;
-      })
+      });
       // console.log("🚀 ~ check ~ treeData:", this.treeData)
       this.$emit("check", this.treeData);
     },
@@ -116,6 +123,20 @@ export default {
   ::v-deep .el-tree-node__content > .el-tree-node__expand-icon {
     padding-left: 0;
     padding-right: 3px;
+  }
+}
+.drag-check-list {
+  position: relative;
+  .disabled {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    cursor: not-allowed;
+    opacity: 0.7;
+    background: var(--basic-bg-color);
   }
 }
 </style>

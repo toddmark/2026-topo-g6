@@ -91,7 +91,7 @@ const updateConfig = (data, type) => {
 
 const getIndicatorConfig = (metaClass, type) => {
   return opsRequest({
-    url: `/api/v1/display/indicator/${metaClass}?type=${type}`,
+    url: `/api/v1/display/indicatorConfig/${metaClass}?type=${type}`,
     method: 'get'
   })
 }
