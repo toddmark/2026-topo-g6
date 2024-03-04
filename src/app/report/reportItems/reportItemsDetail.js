@@ -359,14 +359,14 @@ export default {
           })
           const containerWidth = document.querySelector('.echarts-container').offsetWidth
           this.scaleRatio = containerWidth / this.page.width
-          const containerHeight = this.page.height * this.scaleRatio
+          // const containerHeight = this.page.height * this.scaleRatio
 
-          document.querySelector('.echarts-container').style.height = containerHeight + 'px'
+          // document.querySelector('.echarts-container').style.height = containerHeight + 'px'
           this.elements.forEach((item, index) => {
             let x = item.x * this.scaleRatio
-            let y = item.y * this.scaleRatio 
+            let y = item.y
             let w = item.width * this.scaleRatio 
-            let h = item.height * this.scaleRatio 
+            let h = item.height
             this.layout.push({
               x,
               y,
@@ -440,14 +440,14 @@ export default {
       if(document.querySelector('.echarts-container')) {
         const containerWidth = document.querySelector('.echarts-container').offsetWidth
         this.scaleRatio = containerWidth / this.page.width
-        const containerHeight = this.page.height * this.scaleRatio
-        document.querySelector('.echarts-container').style.height = containerHeight + 'px'
+        // const containerHeight = this.page.height * this.scaleRatio
+        // document.querySelector('.echarts-container').style.height = containerHeight + 'px'
         this.layout = []
         this.elements.forEach((item, index) => {
           let x = item.x * this.scaleRatio
-          let y = item.y * this.scaleRatio 
+          let y = item.y
           let w = item.width * this.scaleRatio 
-          let h = item.height * this.scaleRatio 
+          let h = item.height
           this.layout.push({
             x,
             y,
