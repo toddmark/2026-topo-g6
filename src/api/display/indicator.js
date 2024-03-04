@@ -89,6 +89,13 @@ const updateConfig = (data, type) => {
   })
 }
 
+const getIndicatorConfig = (metaClass, type) => {
+  return opsRequest({
+    url: `/api/v1/display/indicator/${metaClass}?type=${type}`,
+    method: 'get'
+  })
+}
+
 
 
 
@@ -101,5 +108,6 @@ export default {
   del,
   getData,
   getConfig,
-  updateConfig
+  updateConfig,
+  getIndicatorConfig,
 }
