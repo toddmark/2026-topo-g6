@@ -34,6 +34,21 @@ const testConnection = (resourceId, credentialId) => {
   })
 };
 
+const updateConfig = (params) => {
+  return monitorRequest({
+    url: '/api/v1/tool/config',
+    method: 'put',
+    data: params
+  })
+}
+
+const getConfig = (metaClass) => {
+  return monitorRequest({
+    url: `/api/v1/tool/config/${metaClass}`,
+    method: 'get',
+  })
+}
+
 
 
 export default {
@@ -41,4 +56,6 @@ export default {
   executeTool,
   checkConnection,
   testConnection,
+  updateConfig,
+  getConfig,
 }

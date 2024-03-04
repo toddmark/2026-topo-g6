@@ -78,6 +78,7 @@
                   :value="configTable"
                   :readonly="!this.settings.customEffect || isTopType"
                   @onManualSelectChange="selectRow"
+                  @onManualSelectAllChange="selectAll"
                 >
                 </hite-static-table>
               </hite-collapse-item>
@@ -92,6 +93,8 @@
 <script>
 import metaService from "@/api/cmdb/metaService";
 import displayService from "@/api/display/indicator";
+import toolService from "@/api/operation/toolService";
+
 export default {
   name: "HportalIndicator",
 
@@ -134,6 +137,9 @@ export default {
       type: "0",
       columnConfig: {
         selectMode: "multi",
+        isSelect: (row) => {
+          return row.selected;
+        },
         columns: [
           {
             name: "columnLabel",
@@ -183,9 +189,9 @@ export default {
       this.$nextTick(() => {
         this.$refs.tree.setCurrentKey(name);
       });
-      return displayService.getConfig(name, this.type).then((settingsRes) => {
-        if (settingsRes.status === 200) {
-          this.settings = settingsRes.data;
+      const successFn = (res) => {
+        if (res.status === 200) {
+          this.settings = res.data;
           this.configTable = this.settings.customEffect
             ? this.settings.customConfig
             : this.settings.extendConfig;
@@ -195,9 +201,18 @@ export default {
           });
         } else {
           this.loading = false;
-          this.$errorTip(settingsRes.message);
+          this.$errorTip(res.message);
         }
-      });
+      };
+      if (this.type === "2") {
+        return toolService.getConfig(name).then((res) => {
+          successFn(res);
+        });
+      } else {
+        return displayService.getConfig(name, this.type).then((settingsRes) => {
+          successFn(settingsRes);
+        });
+      }
     },
 
     saveSettings() {
@@ -208,8 +223,10 @@ export default {
         } else {
           this.settings.customConfig = this.configTable;
         }
+      } else {
+        this.settings.customConfig = [];
       }
-      displayService.updateConfig(this.settings, this.type).then((res) => {
+      const successFn = (res) => {
         if (res.status === 200) {
           this.$message({
             message: "保存成功",
@@ -222,25 +239,41 @@ export default {
         } else {
           this.$errorTip(res.message);
         }
-      });
+      };
+      if (this.type === "2") {
+        toolService.updateConfig(this.settings).then((res) => {
+          successFn(res);
+        });
+      } else {
+        displayService.updateConfig(this.settings, this.type).then((res) => {
+          successFn(res);
+        });
+      }
     },
 
     customEffectChange(val) {
-      this.configTable = val
-        ? this.settings.customConfig
-        : this.settings.extendConfig;
+      // !只要切换，一律从父节点获取新的值
+      this.configTable = this.settings.extendConfig;
     },
+
     typeChange(val) {
       this.type = val;
       this.loadSettings(this.currentTypeName);
     },
+
     selectRow(selection, row) {
-      console.log("🚀 ~ selectRow ~ selection:", selection, row);
       this.unsave = true;
       this.configTable = this.configTable.map((item) => {
         if (item.columnValue === row.columnValue) {
           item.selected = !row.selected;
         }
+        return item;
+      });
+    },
+
+    selectAll(selection) {
+      this.configTable = this.configTable.map((item) => {
+        item.selected = selection.length > 0;
         return item;
       });
     },
