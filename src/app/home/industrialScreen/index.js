@@ -1,4 +1,5 @@
 import industrialScreenResourceCount from "@/app/home/industrialScreen/resourceCount/index.vue";
+import industrialScreenPerformanceTop5 from "@/app/home/industrialScreen/performanceTop5/index.vue";
 
 const $designWidth = 1920;
 const $designHeight = 1080;
@@ -6,7 +7,7 @@ const $scaleMode = "16:9"; //目前支持参数 "16:9"、"stretch" (变形拉伸
 
 export default {
   name: "industrialScreen",
-  components: {industrialScreenResourceCount},
+  components: {industrialScreenResourceCount,industrialScreenPerformanceTop5},
   computed: {},
   data() {
     return {
@@ -19,7 +20,7 @@ export default {
         title: "海得工业智能网管软件",
         subTitle: "核心环网拓扑图",
         date: this.dateStr(),
-        tabChangeSeconds: 150,
+        tabChangeSeconds: 15,
         dataRefreshSeconds: 15
       },
       dateHandler: null
