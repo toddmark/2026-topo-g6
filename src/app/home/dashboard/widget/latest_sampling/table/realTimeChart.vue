@@ -496,6 +496,9 @@
         }
         return v
       },
+    },
+    beforeDestroy() {
+      this.widgetExecutor.disconnect()
     }
    }
 </script>
