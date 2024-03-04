@@ -9,7 +9,7 @@ export default {
       type: Array,
       default: []
     },
-    tabInterval: {
+    tabChangeSeconds: {
       type: Number,
       default: 15
     }
@@ -27,8 +27,9 @@ export default {
       this.currentTab = this.tabs[0]
     } else if (this.tabs.length > 1) {
       this.currentTab = this.tabs[0]
-      this.tabChangeHandler = setInterval(() => this.changeTab(), this.tabInterval * 1000);
+      this.tabChangeHandler = setInterval(() => this.changeTab(), this.tabChangeSeconds * 1000);
     }
+    this.$emit('tabChanged', this.currentTab)
   },
   methods: {
     changeTab() {
@@ -37,6 +38,7 @@ export default {
         this.tabIndex = 0;
       }
       this.currentTab = this.tabs[this.tabIndex];
+      this.$emit('tabChanged', this.currentTab)
     }
   },
   destroyed() {

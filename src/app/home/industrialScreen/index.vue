@@ -8,7 +8,7 @@
       <span class="industrial-screen-date">{{config.date}}</span>
 
       <div class="industrial-screen-resource-count">
-        <industrial-screen-resource-count :tab-interval="config.tabInterval" />
+        <industrial-screen-resource-count :tab-change-seconds="config.tabChangeSeconds" :data-refresh-seconds="config.dataRefreshSeconds" />
       </div>
       <div class="industrial-screen-network-top5">网络设备性能TOP5</div>
       <div class="industrial-screen-host-top5">服务器设备性能TOP5</div>

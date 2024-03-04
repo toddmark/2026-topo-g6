@@ -19,7 +19,8 @@ export default {
         title: "海得工业智能网管软件",
         subTitle: "核心环网拓扑图",
         date: this.dateStr(),
-        tabInterval: 15,
+        tabChangeSeconds: 150,
+        dataRefreshSeconds: 15
       },
       dateHandler: null
     }

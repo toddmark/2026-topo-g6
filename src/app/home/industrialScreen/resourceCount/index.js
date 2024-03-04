@@ -1,24 +1,37 @@
 import IndustrialScreenBasePanel from "@/app/home/industrialScreen/basePanel/index.vue";
+import industrialScreenResourceTypePie from "./typePie/index.vue";
+
 export default {
   name: "industrialScreenResourceCount",
-  components: {IndustrialScreenBasePanel},
+  components: {IndustrialScreenBasePanel,industrialScreenResourceTypePie},
   props: {
-    tabInterval: {
+    tabChangeSeconds: {
+      type: Number,
+      default: 15
+    },
+    dataRefreshSeconds: {
       type: Number,
       default: 15
     }
   },
   data() {
     return {
-
+      tab0Config: {
+        types: ["network", "host", "webcam", "plc"]
+      },
+      currentTab: null
     }
   },
-  computed: {},
+  computed: {
+
+  },
   mounted() {
 
   },
   methods: {
-
+    onTabChanged(currentTab){
+      this.currentTab = currentTab
+    }
   },
   destroyed() {
 
