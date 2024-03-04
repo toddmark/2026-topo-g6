@@ -527,6 +527,26 @@
       "title": "Syslog告警规则详情"
     }
   ],
+  "noticeMethod": [
+    {
+      "name": "noticeMethodAdd",
+      "path": "add",
+      "url": "monitor/moSetting/noticeMethod/detail.vue",
+      "title": "新增通知方式"
+    },
+    {
+      "name": "noticeMethodEdit",
+      "path": "edit/:id",
+      "url": "monitor/moSetting/noticeMethod/detail.vue",
+      "title": "编辑通知方式"
+    },
+    {
+      "name": "noticeMethodDetail",
+      "path": "detail/:id",
+      "url": "monitor/moSetting/noticeMethod/detail.vue",
+      "title": "通知方式详情"
+    }
+  ],
   "trap": [
     {
       "name": "trapDetail",

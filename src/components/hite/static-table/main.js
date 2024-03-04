@@ -170,9 +170,9 @@ export default {
       this.selection = selection;
       this.$emit('onManualSelectAllChange', this.selection);
     },
-    onManualSelectChange(selection) {
+    onManualSelectChange(selection, row) {
       this.selection = selection;
-      this.$emit('onManualSelectChange', this.selection);
+      this.$emit('onManualSelectChange', this.selection, row);
     },
     getSelection() {
       return this.selection;

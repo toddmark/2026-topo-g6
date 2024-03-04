@@ -2,7 +2,7 @@
 import { opsRequest } from '@/api/restful-api'
 
 const list = (meta, type) => {
-  if(type == null){
+  if (type == null) {
     type = "0";
   }
   return opsRequest({
@@ -51,19 +51,19 @@ const del = (id) => {
 
 const getData = (id, params) => {
   let data = [];
-  if(typeof params == "string"){
-    data = [{name: params}]
-  }else{
-    if(Array.isArray(params)){
-      for(let param of params){
-        if(typeof param == "string"){
-          data.push({name: param});
-        }else{
-          data.push({name: param.name});
+  if (typeof params == "string") {
+    data = [{ name: params }]
+  } else {
+    if (Array.isArray(params)) {
+      for (let param of params) {
+        if (typeof param == "string") {
+          data.push({ name: param });
+        } else {
+          data.push({ name: param.name });
         }
       }
-    }else{
-      data = [{name: params.name}];
+    } else {
+      data = [{ name: params.name }];
     }
   }
   return opsRequest({
@@ -73,6 +73,25 @@ const getData = (id, params) => {
   })
 }
 
+
+const getConfig = (metaClass, type) => {
+  return opsRequest({
+    url: `/api/v1/display/config/${metaClass}?type=${type}`,
+    method: 'get'
+  })
+}
+
+const updateConfig = (data, type) => {
+  return opsRequest({
+    url: `/api/v1/display/config?type=${type}`,
+    method: 'put',
+    data: data
+  })
+}
+
+
+
+
 export default {
   list,
   page,
@@ -81,4 +100,6 @@ export default {
   update,
   del,
   getData,
+  getConfig,
+  updateConfig
 }
