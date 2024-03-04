@@ -6,23 +6,44 @@
       :class="showAddList && 'active'"
       :data-isedit="isEdit.toString()"
     >
-      <el-tooltip key="preview" v-if="isEdit && currentTopoId != null" content="退出编辑" v-permission="[`topology:id:${currentTopoId}:edit`]" placement="bottom">
+      <el-tooltip
+        key="preview"
+        v-if="isEdit && currentTopoId != null"
+        content="退出编辑"
+        v-permission="[`topology:id:${currentTopoId}:edit`]"
+        placement="bottom"
+      >
         <span @click="clickToolItem('preview')" class="tools-item">
           <hite-svg-theme icon="#icon-tuichubianji" />
         </span>
       </el-tooltip>
-      <el-tooltip key="save" v-if="isEdit && currentTopoId != null" v-permission="[`topology:id:${currentTopoId}:edit`]" content="保存" placement="bottom">
+      <el-tooltip
+        key="save"
+        v-if="isEdit && currentTopoId != null"
+        v-permission="[`topology:id:${currentTopoId}:edit`]"
+        content="保存"
+        placement="bottom"
+      >
         <span @click="clickToolItem('save')" class="tools-item">
           <hite-svg-theme icon="#icon-baocun" />
         </span>
       </el-tooltip>
-      <el-tooltip key="edit" v-if="!isEdit && currentTopoId != null" v-permission="[`topology:id:${currentTopoId}:edit`]" content="编辑" placement="bottom">
+      <el-tooltip
+        key="edit"
+        v-if="!isEdit && currentTopoId != null"
+        v-permission="[`topology:id:${currentTopoId}:edit`]"
+        content="编辑"
+        placement="bottom"
+      >
         <span @click="clickToolItem('edit')" class="tools-item">
           <hite-svg-theme icon="#icon-bianji" />
         </span>
       </el-tooltip>
 
-      <div v-if="currentTopoId != null" v-permission="[`topology:id:${currentTopoId}:edit`]">
+      <div
+        v-if="currentTopoId != null"
+        v-permission="[`topology:id:${currentTopoId}:edit`]"
+      >
         <el-divider class="tools-divider" direction="vertical"></el-divider>
       </div>
 
@@ -234,7 +255,11 @@
             <hite-svg-theme icon="#icon-tianjiajiedian" />
           </span>
         </el-tooltip>
-        <el-tooltip key="virtualNode" content="拖拽添加示意图元" placement="bottom">
+        <el-tooltip
+          key="virtualNode"
+          content="拖拽添加示意图元"
+          placement="bottom"
+        >
           <span
             class="tools-item"
             @dragstart="dragStartElement('virtualNode')"
@@ -319,19 +344,6 @@
               </hite-checkbox-group>
             </div>
 
-            <!-- <hite-select
-              v-model="toolConfig.nodeLabelType"
-              collapse-tags
-              multiple
-              @change="clickToolItem('nodeLabel')"
-            >
-              <el-option
-                v-for="item in nodeLabelOptions"
-                :key="item.value"
-                :value="item.value"
-                :label="item.label"
-              ></el-option>
-            </hite-select> -->
             <hite-svg-theme slot="reference" :icon="'#icon-tuyuanxiabiao'" />
           </el-popover>
         </span>
@@ -362,26 +374,19 @@
                 </p>
               </hite-checkbox-group>
             </div>
-            <!-- <hite-select
-              v-model="toolConfig.linkLabelType"
-              collapse-tags
-              multiple
-              @change="clickToolItem('edgeLabel')"
-            >
-              <el-option
-                v-for="item in linkLabelOptions"
-                :key="item.value"
-                :value="item.value"
-                :label="item.label"
-              ></el-option>
-            </hite-select> -->
             <hite-svg-theme slot="reference" :icon="'#icon-lianluxiabiao'" />
           </el-popover>
         </span>
       </el-tooltip>
 
       <!-- 同步设置 -->
-      <div v-if="!isEdit && toolConfig.name !== 'whole_network_topology' && currentTopoId != null">
+      <div
+        v-if="
+          !isEdit &&
+          toolConfig.name !== 'whole_network_topology' &&
+          currentTopoId != null
+        "
+      >
         <el-tooltip
           v-permission="[`topology:id:${currentTopoId}:edit`]"
           key="syncSet"
@@ -438,7 +443,32 @@
           <hite-svg-theme icon="#icon-faxian-tuoputu" />
         </span>
       </el-tooltip>
-      <el-autocomplete
+
+      <!-- search -->
+      <hite-select
+        class="tools-search"
+        v-model="searchLabel"
+        placeholder="请选择"
+        filterable
+        allow-create
+        default-first-option
+        @change="changeSearchLabel"
+      >
+        <el-option-group
+          v-for="group in searchResult"
+          :key="group.label"
+          :label="group.label"
+        >
+          <el-option
+            v-for="item in group.options"
+            :key="item.value"
+            :label="item.label"
+            :value="item.value"
+          >
+          </el-option>
+        </el-option-group>
+      </hite-select>
+      <!-- <el-autocomplete
         class="tools-search"
         popper-class="topo-search-suggestion"
         v-model="searchLabel"
@@ -454,7 +484,7 @@
           slot="append"
           icon="el-icon-search"
         ></hite-button>
-      </el-autocomplete>
+      </el-autocomplete> -->
 
       <DiscoveryDialog
         :plan="discovery.plan"
@@ -533,6 +563,7 @@ import {
   linkLabelOptions,
 } from "../constant";
 import { executeAnimation } from "../g6Assets/utils";
+import componentType from "../../moSetting/componentType";
 export default {
   name: "TopoTool",
   props: {
@@ -602,6 +633,7 @@ export default {
       },
       nodeLabelType: [],
       linkLabelType: [],
+      searchResult: [],
     };
   },
 
@@ -729,7 +761,7 @@ export default {
         });
       }
 
-      if(!item) {
+      if (!item) {
         item = this.graph.findById(nodeId);
       }
 
@@ -843,6 +875,134 @@ export default {
       this.toolConfig.linkLabelType = val;
       this.clickToolItem("edgeLabel");
     },
+
+    getTopoSearchResult() {
+      const { nodes, edges, combos } = this.graph.save();
+
+      let nodesOptions = [
+        { label: "图元名称", options: [] },
+        { label: "图元-资源名称", options: [] },
+        { label: "管理IP", options: [] },
+        { label: "MAC地址", options: [] },
+      ];
+
+      nodes.map((item) => {
+        const { config } = item;
+        if (item.config.isVirtualNode) {
+          // 示意
+          nodesOptions[0].options.push({
+            label: item.label,
+            value: this.specialId("vrno", item.id),
+          });
+        } else {
+          let label = "";
+          // 物理
+          for (let i = 0; i < config.nodeLabelType.length; i++) {
+            let index = 0;
+            const whichLabel = config.nodeLabelType[i];
+            const { ip, mac } = config.resourceInfo;
+            switch (whichLabel) {
+              case nodeLabelOptions[0].value:
+                index = 0;
+                label = item.label;
+                break;
+              case nodeLabelOptions[1].value:
+                index = 1;
+                label = config.resourceInfo.label;
+                break;
+              case nodeLabelOptions[2].value:
+                index = 2;
+                label = ip;
+                break;
+              case nodeLabelOptions[3].value:
+                index = 3;
+                label = mac;
+                break;
+            }
+            if (label) {
+              nodesOptions[index].options.push({
+                label,
+                value: this.specialId(
+                  nodeLabelOptions[i].value.substring(0, 4),
+                  item.id
+                ),
+              });
+            }
+          }
+        }
+      });
+
+      let edgesOptions = [
+        { label: "链路名称", options: [] },
+        { label: "链路-资源名称", options: [] },
+        { label: "端口", options: [] },
+      ];
+
+      edges.map((item) => {
+        if (item.config.isVirtualEdge) {
+          edgesOptions[0].options.push({
+            label: item.label,
+            value: this.specialId("vred", item.id),
+          });
+        } else {
+          const { config } = item;
+          const { fromPortName, toPortName } = config.resourceInfo;
+          for (let i = 0; i < config.linkLabelType.length; i++) {
+            let label = "";
+            let index = 0;
+            const whichLabel = config.linkLabelType[i];
+            switch (whichLabel) {
+              case linkLabelOptions[0].value:
+                index = 0;
+                label = config.labelName;
+                break;
+              case linkLabelOptions[1].value:
+                index = 1;
+                label = config.resourceInfo.label;
+                break;
+              case linkLabelOptions[2].value:
+                index = 2;
+                label = `[${fromPortName || "空"}]-[${toPortName || "空"}]`;
+                break;
+            }
+            if (label) {
+              edgesOptions[index].options.push({
+                label,
+                value: this.specialId(
+                  linkLabelOptions[i].value.substring(0, 4),
+                  item.id
+                ),
+              });
+            }
+          }
+        }
+      });
+
+      let combosOptions = [{ label: "分组名称", options: [] }];
+      combos.map((item) => {
+        combosOptions[0].options.push({
+          label: item.label,
+          value: this.specialId("comb", item.id),
+        });
+      });
+
+      this.searchResult = [...nodesOptions, ...edgesOptions, ...combosOptions];
+    },
+
+    changeSearchLabel(val) {
+      const trueId = val.substring(4);
+      const target = this.graph.findById(trueId);
+      if (target) {
+        target.setState("selected", true);
+        executeAnimation(target, this.graph);
+      } else {
+        this.clickToolItem("search");
+      }
+    },
+
+    specialId(prefix, id) {
+      return prefix + id;
+    },
   },
 };
 </script>
@@ -915,6 +1075,12 @@ export default {
     &-search {
       width: 300px;
       user-select: none;
+      ::v-deep .el-icon-arrow-up {
+        transform: rotate(0);
+        &:before {
+          content: "\e778";
+        }
+      }
     }
   }
 

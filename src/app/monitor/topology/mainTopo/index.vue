@@ -385,7 +385,6 @@ export default {
       }
 
       const dragNodeUpdate = (e, targetItem, self) => {
-
         const nodeModel = e.item.getModel();
         const combo = this.graph.findById(nodeModel.parentId);
         if (combo) {
@@ -670,6 +669,13 @@ export default {
       if (this.config.zoom || this.config.canvasX || this.config.canvasY) {
         graph.zoom(this.config.zoom);
         graph.translate(this.config.canvasX, this.config.canvasY);
+      }
+
+      if (this.$refs["topoTool"]) {
+        //? 异步获取graph对象
+        this.$nextTick(() => {
+          this.$refs["topoTool"].getTopoSearchResult();
+        })
       }
 
       this.renderBackgroundImg(this.config);
@@ -1341,7 +1347,7 @@ export default {
         return;
       this.$nextTick(() => {
         graph.changeSize(container.scrollWidth, container.scrollHeight);
-      })
+      });
     },
   },
   watch: {

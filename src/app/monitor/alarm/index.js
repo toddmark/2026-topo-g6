@@ -181,7 +181,7 @@ export default {
           }
         },
         columns: [
-          { name: "alarmLabel", label: "告警名称", width: 200, type: "router", router: { name: "alarmDetail", params: "id" } },
+          { name: "alarmLabel", label: "告警规则", width: 200, type: "router", router: { name: "alarmDetail", params: "id" } },
           { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width: 100, widthFixed: true },
           { name: "alarmTime", label: "告警时间", type: Date, width: 380, widthFixed: true },
           { name: "duration", label: "持续时长", width: 350, widthFixed: true, search: false, sortable: false },
@@ -308,14 +308,14 @@ export default {
             if (res.data.rows && res.data.rows.length > 0) {
               res.data.rows = res.data.rows.map(item => {
                 this.$set(item, 'duration', this.__formatDuration(item.alarmTime, item.recoverTime))
-  
+
                 if (this.currTreeType === "syslog") {
                   const alarmValue = tryParse(item.alarmValue);
                   const _content = getString(alarmValue.content);
-  
+
                   item._content = _content;
                 }
-  
+
                 return item;
               })
             }

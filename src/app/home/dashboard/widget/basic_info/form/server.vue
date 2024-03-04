@@ -7,8 +7,8 @@
     class="content-form"
   >
     <main class="content">
-      <table border="0" class="table">
-        <tbody class="table-body">
+      <table border="0" class="base_info-table">
+        <tbody class="table-body" ref="tableBody">
           <tr class="tr">
             <th>资源名称</th>
             <hite-tooltip effect="dark" :content="form.label" :disabled="form.label == null || form.label == ''" placement="top-start">
@@ -117,10 +117,10 @@
             </hite-tooltip>
           </tr>
           <tr class="tr">
-            <th>描述</th>
+            <th style="border-bottom: 0 none;">描述</th>
             <hite-tooltip effect="dark" :content="form.systemDesc" :disabled="form.systemDesc == null || form.systemDesc == ''" placement="top-start">
-              <td colspan="3" style="padding-left: 0; padding-right: 0;">
-                <textarea v-model="form.systemDesc" readonly class="mul-line-textarea">
+              <td colspan="3" style="padding-left: 0; padding-right: 0; border-bottom: 0 none;">
+                <textarea v-model="form.systemDesc" readonly class="mul-line-textarea" :style="'-webkit-line-clamp:' + lineClampNum + ';height:' + remarkTdHeight + 'px;'">
                 </textarea>
               </td>
             </hite-tooltip>
@@ -138,6 +138,7 @@ import widgetService from '@/api/home/widget/widgetService.js';
 import resourcePicker from "@/app/components/resource/picker/index.vue";
 import resourceMeta from "@/app/components/meta/resource/index.vue";
 import errNotice from "@/app/home/components/err-notice/index.vue"
+import { debounce } from "lodash";
 
 export default {
   name: "serverForm",
@@ -172,10 +173,13 @@ export default {
       lurgencyCount: 0,
       generalCount: 0,
       hintCount: 0,
+      lineClampNum: 3,
+      remarkTdHeight: 36
     };
   },
   mounted() {
     this.init();
+    this.watchRemarkTd()
   },
   methods: {
     init() {
@@ -258,143 +262,23 @@ export default {
       } else {
         item.upTime = ''
       }
-    }
+    },
+    watchRemarkTd() {
+      const resizeObserver = new ResizeObserver(items=> {
+        items.forEach(() => {
+          this.resetRemarkTd()
+        })
+      });
+      this.$nextTick(() => {
+        if (!this.$refs.tableBody) return;
+        resizeObserver.observe(this.$refs.tableBody);
+      })
+    },
+    resetRemarkTd: debounce(function () {
+      const height = this.$refs.tableBody.offsetHeight
+      this.remarkTdHeight = height - 7* 37 - 1
+      this.lineClampNum = parseInt(this.remarkTdHeight / 26)
+    }, 200),
   },
 };
 </script>
-<style lang="scss" scoped>
-  .table {
-    width: 100%;
-    border-bottom: solid 1px var(--el-collapse-item-border-color);
-    border-collapse:collapse;
-    table-layout: fixed;
-    .table-body {
-      width: 100%;
-      .tr {
-        >th, >td {
-          padding-top: 0;
-          padding-bottom: 0;
-          padding-left: 12px;
-          padding-right: 12px;
-          font-size: 14px;
-          font-weight: 400;
-          height: 36px;
-          line-height: 36px;
-          color: var(--basic-font-color);
-          vertical-align: middle;
-          border: solid 1px var(--el-collapse-item-border-color);
-        }
-        th {
-          width: 95px;
-          font-weight: 600;
-          text-align: left;
-          white-space: nowrap;
-          background: var(--el-collapse-item__header-bg);
-          &:first-of-type {
-            border-left: 0 none;
-          }
-        }
-        td {
-          text-align: left;
-          overflow: hidden;
-          white-space: nowrap;
-          text-overflow: ellipsis;
-          background: var(--basic-bg-color);
-          &:last-of-type {
-            border-right: 0 none;
-          }
-        }
-        &:first-of-type {
-          >th, >td {
-            border-top: 0 none;
-          }
-        }
-        .mul-line-textarea {
-          display: block;
-          margin: 0;
-          width: 100%;
-          height: 70px;
-          padding-left: 12px;
-          padding-right: 12px;
-          line-height: 26px;
-          font-size: 14px;
-          font-weight: 400;
-          color: var(--basic-font-color);
-          background: var(--basic-bg-color);
-          border: 0 none;
-          resize: none;
-          overflow-x: hidden;
-          overflow-y: auto;
-          &:focus-visible {
-            outline: none;
-          }
-        }
-      }
-    }
-  }
-  .alarm, .alarm-tooltip {
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    .alarm-level {
-      position: relative;
-      padding-left: 14px;
-      padding-right: 10px;
-      &::before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-      }
-      &.urgency {
-        &::before {
-          background: #F84040;
-        }
-      }
-      &.senior {
-        &::before {
-          background: #AC2DE9;
-        }
-      }
-      &.lurgency {
-        &::before {
-          background: #F88240;
-        }
-      }
-      &.general {
-        &::before {
-          background: #F2EB40;
-        }
-      }
-      &.hint {
-        &::before {
-          background: #44B2FF;
-        }
-      }
-      &.online {
-        &::before {
-          background: #339F28;
-        }
-      }
-      &.offline {
-        &::before {
-          background: #EC3F3F;
-        }
-      }
-      &.unknown {
-        &::before {
-          background: #D9D9D9;
-        }
-      }
-    }
-    &.alarm {
-      .alarm-level {
-        color: var(--basic-font-color);
-      }
-    }
-  }
-</style>
