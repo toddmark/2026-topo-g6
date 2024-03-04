@@ -239,7 +239,7 @@ export default {
           const request = ifAddMode
             ? noticeMethodService.addConfig
             : noticeMethodService.editConfig;
-          const form = { ...this.form };
+          const form = { ...this.form, noticeType: "alarm" };
 
           form.noticeMethod = form.noticeMethod.join(",");
 
