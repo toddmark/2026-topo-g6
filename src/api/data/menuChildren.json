@@ -464,7 +464,7 @@
   "knowledge": [
     {
       "name": "kbSearchDetail",
-      "path": "detail/:categoryId/:id",
+      "path": "detail/:id",
       "url": "kb/kbSearch/kbSearchDetail.vue",
       "title": "知识详情"
     }

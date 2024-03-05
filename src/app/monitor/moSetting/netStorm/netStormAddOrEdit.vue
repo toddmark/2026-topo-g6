@@ -636,7 +636,7 @@ export default {
         ],
       },
       linksTableConfig: {
-        selectMode: "multi",
+        selectMode: "single",
         columns: [
           {
             name: "resourceLabel",
@@ -805,7 +805,7 @@ export default {
 
   mounted() {
     const { resourceId } = this.$route.params;
-    
+
     if (resourceId) {
       this.form.label = "拓扑快捷创建";
       this.getNodeInfoByRoute();
