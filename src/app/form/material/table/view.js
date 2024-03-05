@@ -75,13 +75,20 @@ export default {
     formService.get(this.element.parameters.form).then(res => {
       if (res.status == 200) {
         this.formInstance = res.data;
+        let actions = [];
+        if(this.element.parameters.action.update === true){
+          actions.push({ name: "edit", label: "编辑", icon: "edit", act: this.rowAction, validate:this.actionValidate, hide: true});
+        }
+        if(this.element.parameters.action.delete === true){
+          actions.push({ name: "delete", label: "删除", icon: "delete", act: this.rowAction, validate:this.actionValidate, hide: true});
+        }
+        actions.push({ name: "view", label: "查看", icon: "eye-open", act: this.rowAction});
         let operation = {
-          actions: [
-            { name: "edit", label: "编辑", icon: "edit", act: this.rowAction, validate:this.actionValidate, hide: true},
-            { name: "delete", label: "删除", icon: "delete", act: this.rowAction, validate:this.actionValidate, hide: true},
-            { name: "view", label: "查看", icon: "eye-open", act: this.rowAction}]
+          actions: actions
         };
-        this.tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);
+
+        let columns = this.__parseFormColumns(res.data.tableConfig.columns, operation);
+        this.tableConfig = {selectMode:"none",columns :columns, operation: operation}
         this.tableHeight = "150px";
       } else {
         // this.$message.error("加载表单失败:" + res.message);
@@ -235,5 +242,10 @@ export default {
       }
       return rules;
     },
+    creatable(){
+      return this.element.parameters.action.create === true;
+    },
+    selectable(){
+    }
   },
 };
