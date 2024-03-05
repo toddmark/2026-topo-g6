@@ -334,6 +334,8 @@ export default {
               if (!existedResourceIds.includes(element.resourceId)) {
                 element.config.hasDeleted = true;
               }
+
+              //todo: isRM
             }
           });
         })
