@@ -57,7 +57,7 @@ export default {
             }
           },
           {
-            name: "resourceName", label: "资源名称", width: 120, type: "router", router: { name: "resourceShow", params: [{ paramKey: 'meta', key: "resourceClass" }, { template: "resource" }, { paramKey: 'id', key: "resourceId" }] }, hidden: () => {
+            name: "resourceLabel", label: "资源名称", width: 120, type: "router", router: { name: "resourceShow", params: [{ paramKey: 'meta', key: "resourceClass" }, { template: "resource" }, { paramKey: 'id', key: "resourceId" }] }, hidden: () => {
               return this.currTreeType !== 'trap'
             }
           },
@@ -115,7 +115,7 @@ export default {
             }
           },
           {
-            name: "resourceName", label: "资源名称", width: 120, type: "template", hidden: () => {
+            name: "resourceLabel", label: "资源名称", width: 120, type: "template", hidden: () => {
               return this.currTreeType !== 'trap'
             }
           },
@@ -443,7 +443,7 @@ export default {
           alarmService.confirmAlarm(this.confirmForm).then(res => {
             if (res.status === 200) {
               this.$message({
-                message: '确认成功',
+                message: '留言成功',
                 type: 'success',
               });
               this.dialogConfirmVisible = false

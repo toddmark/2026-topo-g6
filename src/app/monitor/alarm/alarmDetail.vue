@@ -71,12 +71,13 @@
                       <hite-input v-model="form.resourceIp" :readonly="true"></hite-input>
                     </hite-form-item>
                     <hite-form-item v-else label="资源名称" prop="resourceId">
-                      <resource-picker
+                      <!-- <resource-picker
                         v-model="form.resourceId"
                         :meta="'Resource'"
                         detailPage="performance"
                         :readonly="true"
-                      ></resource-picker>
+                      ></resource-picker> -->
+                      <hite-input v-model="form.resourceLabel" :readonly="true"></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">

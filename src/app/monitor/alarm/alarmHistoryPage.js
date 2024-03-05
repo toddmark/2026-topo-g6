@@ -78,7 +78,7 @@ export default {
             },
           },
           {
-            name: "resourceName",
+            name: "resourceLabel",
             label: "资源名称",
             width: 120,
             type: "router",
@@ -184,7 +184,7 @@ export default {
             },
           },
           {
-            name: "resourceName",
+            name: "resourceLabel",
             label: "资源名称",
             width: 120,
             type: "router",
