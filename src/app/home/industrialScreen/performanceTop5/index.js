@@ -194,6 +194,8 @@ export default {
     }
   },
   destroyed() {
-
+    if(this.chart){
+      this.chart.dispose();
+    }
   },
 }

@@ -40,7 +40,8 @@ export default {
             type: 'none'
           },
           triggerOn: 'none',
-          className: 'chart-tooltip',
+          className: 'echart-tooltip',
+          appendToBody:false,
           position: function (point, params, dom, rect, size) {
             let obj = {top: 26};
             if (point[0] < size.viewSize[0] * 0.7) { //在左侧
@@ -191,11 +192,9 @@ export default {
       }
     },
     chartHighlightNext(lastIndex, nextIndex) {
-      if (lastIndex !== null) {
-        this.chart.dispatchAction({
+      this.chart.dispatchAction({
           type: 'hideTip'
-        });
-      }
+      });
       this.chart.dispatchAction({
         type: 'showTip',
         seriesIndex: 0,
@@ -234,6 +233,11 @@ export default {
     }
   },
   destroyed() {
-
+    if (this.dataChangeHandler) {
+      clearInterval(this.dataChangeHandler);
+    }
+    if(this.chart){
+      this.chart.dispose();
+    }
   },
 }

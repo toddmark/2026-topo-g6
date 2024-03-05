@@ -15,15 +15,16 @@
   }
 
   ::v-deep {
-    .chart-tooltip {
+    .echart-tooltip {
       width: 256px;
       height: 100px;
       background-color: rgba(255, 255, 255, 0.1) !important;
-      border-radius: 8px 8px 8px 8px!important;
-      color: #FFFFFF!important;
-      border:0 !important;
-      white-space: break-spaces!important;
-      font-size:12px!important;
+      border-radius: 8px 8px 8px 8px !important;
+      color: #FFFFFF !important;
+      border: 0 !important;
+      white-space: break-spaces !important;
+      font-size: 12px !important;
     }
   }
+
 </style>
