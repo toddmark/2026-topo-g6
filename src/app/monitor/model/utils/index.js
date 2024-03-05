@@ -7,10 +7,11 @@ export const getDefaultBrandForm = () => {
 
 export const getDefaultModelForm = () => {
   return {
-    xinghao: "",
-    ouaidi: "",
-    xilie: "",
-    shebeitubiao: "",
-    shebeibeiban: "",
+    label: "",
+    name: "",
+    oid: "",
+    series: "",
+    icon: "",
+    backplaneIcon: "",
   };
 };

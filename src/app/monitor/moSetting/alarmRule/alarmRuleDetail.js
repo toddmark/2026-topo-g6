@@ -111,6 +111,7 @@ export default {
         filters: [],
         order: "",
         sort: { column: "updatedTime", order: "desc" },
+        noticeType: "alarm",
       };
 
       return noticeMethodService.queryConfigList(config).then((res) => {

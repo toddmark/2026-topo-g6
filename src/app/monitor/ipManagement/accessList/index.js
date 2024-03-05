@@ -256,6 +256,7 @@ export default {
         filters: [],
         order: "",
         sort: { column: "updatedTime", order: "desc" },
+        noticeType: "alarm",
       };
 
       return noticeMethodService.queryConfigList(config).then((res) => {
@@ -294,6 +295,10 @@ export default {
         const form = { ...this.scanParametersDialog.form };
 
         this.scanParametersDialog.cfmBtnLoading = true;
+
+        if (form.noticeMethodId === "") {
+          form.noticeMethodId = null;
+        }
 
         try {
           const updateConfigScanResponse =

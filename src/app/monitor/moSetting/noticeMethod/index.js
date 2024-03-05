@@ -190,7 +190,10 @@ export default {
       });
     },
     loadPage(config) {
-      return noticeMethodService.queryConfigList(config).then((res) => {
+      const model = JSON.parse(JSON.stringify(config));
+      model.noticeType = "alarm";
+
+      return noticeMethodService.queryConfigList(model).then((res) => {
         if (res.status == 200) {
           this.page = res.data.rows;
           this.tableConfig.total = res.data.total;

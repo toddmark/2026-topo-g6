@@ -11,75 +11,75 @@ function success(data) {
 let leftData = [
   {
     "ip": "192.168.200.18",
-    indicators:[
+    indicators: [
       {
-        name:'cpu',
-        item:'usage',
+        name: 'cpu',
+        item: 'usage',
         value: 70
       },
       {
-        name:'memory',
-        item:'usage',
+        name: 'memory',
+        item: 'usage',
         value: 30
       }
     ]
   },
   {
     "ip": "192.168.200.19",
-    indicators:[
+    indicators: [
       {
-        name:'cpu',
-        item:'usage',
+        name: 'cpu',
+        item: 'usage',
         value: 50
       },
       {
-        name:'memory',
-        item:'usage',
+        name: 'memory',
+        item: 'usage',
         value: 70
       }
     ]
   },
   {
     "ip": "192.168.200.20",
-    indicators:[
+    indicators: [
       {
-        name:'cpu',
-        item:'usage',
+        name: 'cpu',
+        item: 'usage',
         value: 45
       },
       {
-        name:'memory',
-        item:'usage',
+        name: 'memory',
+        item: 'usage',
         value: 50
       }
     ]
   },
   {
     "ip": "192.168.200.21",
-    indicators:[
+    indicators: [
       {
-        name:'cpu',
-        item:'usage',
+        name: 'cpu',
+        item: 'usage',
         value: 30
       },
       {
-        name:'memory',
-        item:'usage',
+        name: 'memory',
+        item: 'usage',
         value: 15
       }
     ]
   },
   {
     "ip": "192.168.200.22",
-    indicators:[
+    indicators: [
       {
-        name:'cpu',
-        item:'usage',
+        name: 'cpu',
+        item: 'usage',
         value: 5
       },
       {
-        name:'memory',
-        item:'usage',
+        name: 'memory',
+        item: 'usage',
         value: 21
       }
     ]
@@ -88,105 +88,134 @@ let leftData = [
 let rightData = [
   {
     "ip": "192.168.200.19",
-    indicators:[
+    indicators: [
       {
-        name:'cpu',
-        item:'usage',
+        name: 'cpu',
+        item: 'usage',
         value: 50
       },
       {
-        name:'memory',
-        item:'usage',
+        name: 'memory',
+        item: 'usage',
         value: 70
       }
     ]
   },
   {
     "ip": "192.168.200.20",
-    indicators:[
+    indicators: [
       {
-        name:'cpu',
-        item:'usage',
+        name: 'cpu',
+        item: 'usage',
         value: 45
       },
       {
-        name:'memory',
-        item:'usage',
+        name: 'memory',
+        item: 'usage',
         value: 50
       }
     ]
   },
   {
     "ip": "192.168.200.18",
-    indicators:[
+    indicators: [
       {
-        name:'cpu',
-        item:'usage',
+        name: 'cpu',
+        item: 'usage',
         value: 70
       },
       {
-        name:'memory',
-        item:'usage',
+        name: 'memory',
+        item: 'usage',
         value: 30
       }
     ]
   },
   {
     "ip": "192.168.200.22",
-    indicators:[
+    indicators: [
       {
-        name:'cpu',
-        item:'usage',
+        name: 'cpu',
+        item: 'usage',
         value: 5
       },
       {
-        name:'memory',
-        item:'usage',
+        name: 'memory',
+        item: 'usage',
         value: 21
       }
     ]
   },
   {
     "ip": "192.168.200.21",
-    indicators:[
+    indicators: [
       {
-        name:'cpu',
-        item:'usage',
+        name: 'cpu',
+        item: 'usage',
         value: 30
       },
       {
-        name:'memory',
-        item:'usage',
+        name: 'memory',
+        item: 'usage',
         value: 15
       }
     ]
   }
 ];
 
+let linkData = [];
+for(let i=0;i<10;i++) {
+  linkData.push({
+    label: "192.168.200.19_很长的链路名称_很长的链路名称_很长的链路名称_很长的链路名称_很长的链路名称",
+    indicators: [
+      {
+        name: 'link_status',
+        item: 'discards',
+        unit: 'pps',
+        value: Math.floor(Math.random() * 500)
+      },
+      {
+        name: 'link_status',
+        item: 'errors',
+        unit: 'pps',
+        value: Math.floor(Math.random() * 500)
+      },
+      {
+        name: 'link_status',
+        item: 'octets',
+        unit: 'bps',
+        value: Math.floor(Math.random() * 500)
+      },
+    ]
+  });
+}
+
 let params = {
-  resourceClass:'network',
-  orderByIndicator:{
-    name:'cpu',
-    item:'usage'
+  resourceClass: 'network',
+  orderByIndicator: {
+    name: 'cpu',
+    item: 'usage'
   },
-  indicators:[
+  indicators: [
     {
-    name:'cpu',
-    item:'usage'
+      name: 'cpu',
+      item: 'usage'
     },
     {
-      name:'memory',
-      item:'usage'
+      name: 'memory',
+      item: 'usage'
     }
   ]
 };
 
-Mock.mock('/ops/api/v1/index/widget/performance/topn', 'post', function (options) {
+Mock.mock('/ops/api/v1/index/widget/data/multiIndicatorTopN', 'post', function (options) {
   let s = JSON.parse(options.body);
-  if(s.orderByIndicator.name==='cpu'){
+  if (s.orderItem === 'cpu.usage') {
     return success(leftData);
-  }else{
+  } else if (s.orderItem === 'memory.usage') {
     return success(rightData);
+  } else {
+    return success(linkData);
   }
 });
 

@@ -547,6 +547,26 @@
       "title": "通知方式详情"
     }
   ],
+  "reportNotice": [
+    {
+      "name": "reportNoticeAdd",
+      "path": "add",
+      "url": "report/reportSetting/reportNotice/detail.vue",
+      "title": "新增报表通知"
+    },
+    {
+      "name": "reportNoticeEdit",
+      "path": "edit/:id",
+      "url": "report/reportSetting/reportNotice/detail.vue",
+      "title": "编辑报表通知"
+    },
+    {
+      "name": "reportNoticeDetail",
+      "path": "detail/:id",
+      "url": "report/reportSetting/reportNotice/detail.vue",
+      "title": "报表通知详情"
+    }
+  ],
   "trap": [
     {
       "name": "trapDetail",

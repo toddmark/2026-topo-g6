@@ -1,14 +1,15 @@
 import IndustrialScreenBasePanel from "@/app/home/industrialScreen/basePanel/index.vue";
 import industrialScreenService from '@/api/home/industrialScreenService.js';
 import * as echarts from "echarts";
+// import '../mock.js';
 
 export default {
   name: "industrialScreenPerformance2Top10",
   components: {IndustrialScreenBasePanel},
   props: {
-    tabChangeSeconds: {
+    dataChangeSeconds: {
       type: Number,
-      default: 15
+      default: 5
     },
     config: {
       type: Object,
@@ -23,68 +24,95 @@ export default {
   },
   data() {
     return {
-      tabs:this.config.indicators.map(i=>i.label),
-      currentIndex: null,
-      nextIndex: null,
+      dataChangeHandler: null,
+      tabs: this.config.indicators.map(i => i.label),
+      currentTabIndex: null,
+      nextTabIndex: 0,
+      currentDataIndex: null,
+      nextDataIndex: 0,
       dataList: [],
       chart: null,
       chartOption: {
         tooltip: {
-          show: false
+          show: true,
+          trigger: 'axis',
+          axisPointer: {
+            type: 'none'
+          },
+          triggerOn: 'none',
+          className: 'echart-tooltip',
+          appendToBody:false,
+          position: function (point, params, dom, rect, size) {
+            let obj = {top: 26};
+            if (point[0] < size.viewSize[0] * 0.7) { //在左侧
+              obj.left = point[0] + 10;
+            } else {
+              obj.right = size.viewSize[0] - point[0] + 10;
+            }
+            return obj;
+          },
+          formatter: () => {
+            let data = this.dataList[this.currentTabIndex];
+            let point = data.list[this.currentDataIndex];
+            return "链路名称：" + point.resourceLabel + "<br />当前值&emsp;：" + point[this.indicatorFullName(this.config.indicators[this.currentTabIndex])] + data.columns[0].unit;
+          }
         },
         legend: {
           show: false
         },
         grid: {
-          top: 0,
+          top: 15,
           left: 15,
           right: 15,
           bottom: 15,
           containLabel: true
         },
-        xAxis: [
+        yAxis: [
           {
             type: 'value',
-            min: -100,
-            max: 100,
+            min: 0,
             axisLabel: {
-              formatter: function (value) {
-                return value < 0 ? -value : value
-              },
               fontWeight: 400,
               fontSize: 14,
               color: '#BCD2E7',
               lineHeight: 22
             },
-            axisLine: {
+            splitLine: {
               lineStyle: {
                 opacity: 0.2,
-                type: 'dashed'
+                type: 'dotted'
               }
             }
           }
         ],
-        yAxis: [
+        xAxis: [
           {
             type: 'category',
             axisTick: {
               show: false
             },
             axisLabel: {
+              formatter: function (value) {
+                //截短加...
+                if (value.length > 8) {
+                  return value.substring(0, 5) + "...";
+                } else {
+                  return value;
+                }
+              },
               fontWeight: 400,
               fontSize: 14,
               color: '#BCD2E7',
               lineHeight: 22
             },
-            data: [] // ['192.168.200.100', '192.168.200.101', '192.168.200.102', '192.168.200.103', '192.168.200.104'] 从下向上
+            data: [] // ['192.168.200.100', '192.168.200.101', '192.168.200.102', '192.168.200.103', '192.168.200.104'] 从左到右
           }
         ],
         series: [
           {
-            name: 'right',
+            name: 'link',
             type: 'bar',
-            stack: 'Total',
-            barWidth: 8,
+            barWidth: 20,
             label: {
               show: false
             },
@@ -93,29 +121,7 @@ export default {
             },
             itemStyle: {
               color: new echarts.graphic.LinearGradient(
-                1, 0, 0, 0,
-                [
-                  {offset: 1, color: 'rgba(76,255,201,0)'},
-                  {offset: 0, color: '#4CFFB4'}
-                ]
-              )
-            },
-            data: [] // [25, 30, 34, 74, 39] 从下向上
-          },
-          {
-            name: 'left',
-            type: 'bar',
-            stack: 'Total',
-            barWidth: 8,
-            label: {
-              show: false
-            },
-            emphasis: {
-              disabled: true
-            },
-            itemStyle: {
-              color: new echarts.graphic.LinearGradient(
-                0, 0, 1, 0,
+                0, 0, 0, 1,
                 [
                   {offset: 0, color: '#4CFFFF'},
                   {offset: 0.08, color: 'rgba(17,204,215,0.96)'},
@@ -124,51 +130,98 @@ export default {
                 ]
               )
             },
-            data: [] // [-10, -25, -30, -70, -90] 从下向上
+            showBackground: true,
+            backgroundStyle: {
+              color: 'rgba(172,223,245,0.1)'
+            },
+            data: [] // [25, 30, 34, 74, 39] 从左到右
           }
         ]
       }
     }
   },
   mounted() {
-
+    this.changeData()
+    this.dataChangeHandler = setInterval(() => this.changeData(), this.dataChangeSeconds * 1000);
   },
   methods: {
-    onApplyTabChange(nextTabIndex) {
-      this.nextIndex = nextTabIndex;
-      this.loadData().then(() => this.$refs.basePanel.changeTab());
+    changeData() {
+      if (this.nextDataIndex === 0) { //需要加载数据
+        this.loadData().then(() => {
+          this.currentTabIndex = this.nextTabIndex;
+          this.nextTabIndex = this.nextTabIndex + 1;
+          if (this.nextTabIndex >= this.config.indicators.length) {
+            this.nextTabIndex = 0;
+          }
+          let lastDataIndex = this.currentDataIndex;
+          this.currentDataIndex = this.nextDataIndex;
+          this.nextDataIndex = this.nextDataIndex + 1;
+          if (this.nextDataIndex >= this.dataList[this.currentTabIndex].list.length) {
+            this.nextDataIndex = 0;
+          }
+          this.updateChart();
+          this.$nextTick(() => {
+            this.$refs.basePanel.changeTab();
+            this.chartHighlightNext(lastDataIndex, this.currentDataIndex);
+          })
+        });
+      } else { //不加载数据，轮播下个数据
+        let lastDataIndex = this.currentDataIndex;
+        this.currentDataIndex = this.nextDataIndex;
+        this.nextDataIndex = this.nextDataIndex + 1;
+        if (this.nextDataIndex >= this.dataList[this.currentTabIndex].list.length) {
+          this.nextDataIndex = 0;
+        }
+        this.chartHighlightNext(lastDataIndex, this.currentDataIndex);
+      }
+    },
+    chartHighlightNext(lastIndex, nextIndex) {
+      this.chart.dispatchAction({
+          type: 'hideTip'
+      });
+      this.chart.dispatchAction({
+        type: 'showTip',
+        seriesIndex: 0,
+        dataIndex: nextIndex
+      });
     },
     loadData() {
       return industrialScreenService.queryPerformanceTopN({
         resourceClass: this.config.resourceClass,
-        orderByIndicator: this.config.indicators[this.nextIndex],
-        indicators: [this.config.indicators[this.nextIndex]]
+        indicator: this.config.indicators[this.nextTabIndex].name,
+        indicatorItem: this.indicatorFullName(this.config.indicators[this.nextTabIndex]),
+        topN: 10,
+        orderItem: this.indicatorFullName(this.config.indicators[this.nextTabIndex]),
+        orderType: 'desc'
       }).then(res => {
         if (res.status === 200) {
-          this.dataList[this.nextIndex] = res.data;
-          this.updateChart()
+          this.dataList[this.nextTabIndex] = res.data[0];
         }
       });
+    },
+    indicatorFullName(indicator) {
+      return indicator.name + "." + indicator.item;
     },
     updateChart() {
       if (!this.chart) {
         this.chart = echarts.init(this.$refs.dataChart, 'hiteTheme')
       }
-      let data = this.dataList[this.nextIndex];
-      this.chartOption.yAxis[0].data = [];
-      this.chartOption.series[0].data = []; //right
-      this.chartOption.series[1].data = []; //left 需要取反
-      data.forEach(p => {  //反着放
-        this.chartOption.yAxis[0].data.unshift(p.ip);
-        let leftPoint = p.indicators.find(i => i.name === this.config.leftIndicator.name && i.item === this.config.leftIndicator.item);
-        let rightPoint = p.indicators.find(i => i.name === this.config.rightIndicator.name && i.item === this.config.rightIndicator.item);
-        this.chartOption.series[0].data.unshift(rightPoint ? rightPoint.value : 0);
-        this.chartOption.series[1].data.unshift(leftPoint ? -leftPoint.value : 0);
+      let data = this.dataList[this.currentTabIndex];
+      this.chartOption.xAxis[0].data = [];
+      this.chartOption.series[0].data = [];
+      data.list.forEach(p => {
+        this.chartOption.xAxis[0].data.push(p.resourceLabel);
+        this.chartOption.series[0].data.push(p[this.indicatorFullName(this.config.indicators[this.currentTabIndex])]);
       });
       this.chart.setOption(this.chartOption, true);
     }
   },
   destroyed() {
-
+    if (this.dataChangeHandler) {
+      clearInterval(this.dataChangeHandler);
+    }
+    if(this.chart){
+      this.chart.dispose();
+    }
   },
 }

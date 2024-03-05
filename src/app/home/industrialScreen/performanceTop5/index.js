@@ -1,7 +1,7 @@
 import IndustrialScreenBasePanel from "@/app/home/industrialScreen/basePanel/index.vue";
 import industrialScreenService from '@/api/home/industrialScreenService.js';
 import * as echarts from "echarts";
-import '../mock.js';
+// import '../mock.js';
 
 export default {
   name: "industrialScreenPerformanceTop5",
@@ -57,10 +57,10 @@ export default {
               color: '#BCD2E7',
               lineHeight: 22
             },
-            axisLine: {
+            splitLine: {
               lineStyle: {
                 opacity: 0.2,
-                type: 'dashed'
+                type: 'dotted'
               }
             }
           }
@@ -85,7 +85,7 @@ export default {
             name: 'right',
             type: 'bar',
             stack: 'Total',
-            barWidth: 8,
+            barWidth: 10,
             label: {
               show: false
             },
@@ -101,13 +101,17 @@ export default {
                 ]
               )
             },
+            showBackground: true,
+            backgroundStyle: {
+              color: 'rgba(172,223,245,0.1)'
+            },
             data: [] // [25, 30, 34, 74, 39] 从下向上
           },
           {
             name: 'left',
             type: 'bar',
             stack: 'Total',
-            barWidth: 8,
+            barWidth: 10,
             label: {
               show: false
             },
@@ -125,8 +129,54 @@ export default {
                 ]
               )
             },
+            showBackground: true,
+            backgroundStyle: {
+              color: 'rgba(172,223,245,0.1)'
+            },
             data: [] // [-10, -25, -30, -70, -90] 从下向上
-          }
+          },
+          {
+            name: 'lines-right',
+            type: 'lines',
+            coordinateSystem: 'cartesian2d',
+            effect: {
+              show: true,
+              period: 2.5,
+              trailLength: 0.5, //控制拖尾长度
+              symbolSize: 10,
+              symbol: 'rect',
+              loop: true,
+              color: '#fff' //流光颜色
+            },
+            lineStyle: {
+              width: 0,
+              opacity: 0.6,
+              curveness: 0
+            },
+            z: 99,
+            data: [],
+          },
+          {
+            name: 'lines-left',
+            type: 'lines',
+            coordinateSystem: 'cartesian2d',
+            effect: {
+              show: true,
+              period: 2.5,
+              trailLength: 0.5, //控制拖尾长度
+              symbolSize: 10,
+              symbol: 'rect',
+              loop: true,
+              color: '#fff' //流光颜色
+            },
+            lineStyle: {
+              width: 0,
+              opacity: 0.6,
+              curveness: 0
+            },
+            z: 99,
+            data: [],
+          },
         ]
       }
     }
@@ -137,23 +187,37 @@ export default {
   methods: {
     onApplyTabChange(nextTabIndex) {
       this.isLeft = nextTabIndex === 0;
-      this.loadData().then(() => this.$refs.basePanel.changeTab());
+      this.loadData().then(() => {
+        this.$refs.basePanel.changeTab();
+        this.updateChart();
+      });
     },
     loadData() {
       return industrialScreenService.queryPerformanceTopN({
         resourceClass: this.config.resourceClass,
-        orderByIndicator: this.isLeft ? this.config.leftIndicator : this.config.rightIndicator,
-        indicators: [this.config.leftIndicator, this.config.rightIndicator]
+        indicator: this.indicatorsName([this.config.leftIndicator, this.config.rightIndicator]),
+        indicatorItem: this.indicatorsFullName([this.config.leftIndicator, this.config.rightIndicator]),
+        topN: 5,
+        orderItem: this.isLeft ? this.indicatorFullName(this.config.leftIndicator) : this.indicatorFullName(this.config.rightIndicator),
+        orderType: 'desc'
       }).then(res => {
         if (res.status === 200) {
           if (this.isLeft) {
-            this.leftData = res.data;
+            this.leftData = res.data[0];
           } else {
-            this.rightData = res.data;
+            this.rightData = res.data[0];
           }
-          this.updateChart()
         }
       });
+    },
+    indicatorFullName(indicator) {
+      return indicator.name + "." + indicator.item;
+    },
+    indicatorsName(indicators) {
+      return indicators.map(item => item.name).join(",");
+    },
+    indicatorsFullName(indicators) {
+      return indicators.map(item => this.indicatorFullName(item)).join(",");
     },
     updateChart() {
       if (!this.chart) {
@@ -163,17 +227,31 @@ export default {
       this.chartOption.yAxis[0].data = [];
       this.chartOption.series[0].data = []; //right
       this.chartOption.series[1].data = []; //left 需要取反
-      data.forEach(p => {  //反着放
+      this.chartOption.series[2].data = []; //right特效
+      this.chartOption.series[3].data = []; //left特效 需要取反
+      data.list.forEach((p, index) => {  //反着放
         this.chartOption.yAxis[0].data.unshift(p.ip);
-        let leftPoint = p.indicators.find(i => i.name === this.config.leftIndicator.name && i.item === this.config.leftIndicator.item);
-        let rightPoint = p.indicators.find(i => i.name === this.config.rightIndicator.name && i.item === this.config.rightIndicator.item);
-        this.chartOption.series[0].data.unshift(rightPoint ? rightPoint.value : 0);
-        this.chartOption.series[1].data.unshift(leftPoint ? -leftPoint.value : 0);
+        this.chartOption.series[0].data.unshift(p[this.indicatorFullName(this.config.rightIndicator)]);
+        this.chartOption.series[1].data.unshift(-p[this.indicatorFullName(this.config.leftIndicator)]);
+        this.chartOption.series[2].data.unshift({
+          coords: [
+            [0, data.list.length-index-1],
+            [p[this.indicatorFullName(this.config.rightIndicator)], data.list.length-index-1]
+          ]
+        });
+        this.chartOption.series[3].data.unshift({
+          coords: [
+            [0, data.list.length-index-1],
+            [-p[this.indicatorFullName(this.config.leftIndicator)], data.list.length-index-1]
+          ]
+        });
       });
       this.chart.setOption(this.chartOption, true);
     }
   },
   destroyed() {
-
+    if (this.chart) {
+      this.chart.dispose();
+    }
   },
 }
