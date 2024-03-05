@@ -4,8 +4,6 @@ import { getTreeDataWithCount, getTreeData } from "./util";
 export default {
   components: {
   },
-  computed: {
-  },
   data() {
     const { treeData } = getTreeData();
 
@@ -43,6 +41,38 @@ export default {
           ]
         },
       },
+      reportConfig: {
+        // refresh: {
+        //   topics: "notice_message_" + this.$store.getters.userInfo.id,
+        // },
+        selectMode: "multi",
+        columns: [{ name: "content.content", label: "消息内容", width: 150 },
+        { name: "title", label: "报表名称", type: "template", width: 150 },
+        { name: "time", label: "时间", type: Date, width: 100 },
+        { name: "alarm_status", label: "类型", type: "template", search: false, width: 100 },
+        { name: "status", label: "状态", enum: "message_status", type: "template", width: 100 },
+        ],
+        operation: {
+          actions: [
+            {
+              name: "del",
+              label: "删除",
+              icon: "&#xe691",
+              act: this.del
+            },
+            {
+              name: "read",
+              label: "已读",
+              icon: "&#xe692",
+              act: this.read,
+              hide: true,
+              validate: (row, index) => {
+                return row.status == "2";
+              }
+            },
+          ]
+        },
+      },
       page: [],
       treeData,
       // 当前选中节点的数据
@@ -50,6 +80,20 @@ export default {
       // 请求锁
       requestId: "",
     };
+  },
+  computed: {
+    ifSelectReport() {
+      return this.selectedData.type == 2;
+    },
+    tableConfig() {
+      const tableConfigMap = {
+        "1": this.alarmConfig,
+        "2": this.reportConfig,
+      };
+      const tableConfig = tableConfigMap[this.selectedData.type];
+      
+      return tableConfig;
+    },
   },
   mounted() {
     this.refreshCount()
