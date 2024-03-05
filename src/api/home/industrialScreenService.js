@@ -17,8 +17,17 @@ const queryPerformanceTopN = function(params) {
   })
 }
 
+const queryAlarmDayN = function(params) {
+  return opsRequest({
+    url: '/api/v1/index/widget/data/alarm_trend',
+    method: 'post',
+    data: params
+  })
+}
+
 
 export default {
   queryResourceCount,
-  queryPerformanceTopN
+  queryPerformanceTopN,
+  queryAlarmDayN
 }

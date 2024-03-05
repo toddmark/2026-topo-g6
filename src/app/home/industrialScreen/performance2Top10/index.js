@@ -117,23 +117,7 @@ export default {
               show: false
             },
             emphasis: {
-              disabled: true,
-              label: {
-                show: true,
-                formatter: function (params) {
-                  return params.value + " 哈哈哈";
-                },
-                backgroundColor: 'rgba(7,11,19,0.8)',
-                width: 256,
-                height: 72,
-                borderRadius: 8,
-                overflow: 'break',
-                position: [-120, 10],
-                color: '#FFFFFF',
-                align: 'left',
-                verticalAlign: 'middle',
-                padding: 8
-              }
+              disabled: true
             },
             itemStyle: {
               color: new echarts.graphic.LinearGradient(
