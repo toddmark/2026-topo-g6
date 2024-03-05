@@ -91,6 +91,18 @@ const setCredential = (id, protocol, resourceIds) => {
   })
 }
 
+const setResourceCredential = (resourceId, credentials) => {
+  let data = {};
+  for(let credential of credentials){
+    data.push({ credentialId: credential.id, credential:credential.name, protocol: credential.protocol, resourceId: resourceId})
+  }
+  return monitorRequest({
+    url: 'api/v1/monitor/credential/resource/' + resourceId,
+    method: 'put',
+    data: data
+  })
+}
+
 
 export default {
   get,
@@ -103,4 +115,5 @@ export default {
   listResources,
   getResourceCredential,
   setCredential,
+  setResourceCredential,
 }
