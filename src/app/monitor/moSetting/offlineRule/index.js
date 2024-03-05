@@ -2,6 +2,7 @@ import ResourceTree from '@/app/components/resource/tree';
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 import AlarmInput from '@/app/components/alarm/input';
 import offlineRuleService from '@/api/monitor/offlineRuleService.js'
+import noticeMethodService from "@/api/monitor/noticeMethodService"
 
 export default {
   name: 'offlineRule',
@@ -37,7 +38,8 @@ export default {
         type: 'perf',
         resourceClass: "",
         description: "",
-        expressions: {}
+        expressions: {},
+        noticeMethodId: null
       },
       showOffAlarmConfig: false,
       offlineRuleList: [],
@@ -62,7 +64,8 @@ export default {
       aliasMap: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',
       oriId: null,
       copyVisible: false,
-      noRule: true
+      noRule: true,
+      noticeMethodOptions: []
     }
 
   },
@@ -72,6 +75,7 @@ export default {
     },
   },
   created() {
+    this.queryNoticeMethodOptions()
   },
   methods: {
     getFirstLeaf(data) {
@@ -93,6 +97,30 @@ export default {
           })
         }
       })
+    },
+    queryNoticeMethodOptions() {
+      const config = {
+        pageNum: 1,
+        pageSize: 10000,
+        filters: [],
+        order: "",
+        sort: { column: "updatedTime", order: "desc" },
+      };
+
+      return noticeMethodService.queryConfigList(config).then((res) => {
+        if (res.status == 200) {
+          this.noticeMethodOptions = res.data.rows.map(
+            (item) => {
+              return {
+                label: item.label,
+                value: item.id,
+              };
+            }
+          );
+        } else {
+          this.$errorTip(res.message);
+        }
+      });
     },
     getOfflineRuleDetail(id) {
       this.showOffAlarmConfig = false
@@ -177,7 +205,8 @@ export default {
         type: 'perf',
         resourceClass: resourceClass,
         description: "",
-        expressions: {}
+        expressions: {},
+        noticeMethodId: null
       }
     },
     offlineRuleChange(id) {
@@ -273,7 +302,8 @@ export default {
         type: 'perf',
         resourceClass: this.form.resourceClass,
         description: "",
-        expressions: {}
+        expressions: {},
+        noticeMethodId: null
       }
       this.noRule = false
       this.showOffAlarmConfig = false;

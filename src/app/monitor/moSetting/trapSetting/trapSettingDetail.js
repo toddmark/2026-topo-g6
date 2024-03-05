@@ -1,4 +1,5 @@
 import trapSettingService from '@/api/monitor/trapSettingService.js';
+import noticeMethodService from "@/api/monitor/noticeMethodService";
 import { debounce } from "lodash";
 
 export default {
@@ -48,7 +49,8 @@ export default {
         restoreTrapType: "",
         restoreOid: "",
         restoreCustom: false,
-        version: ""
+        version: "",
+        noticeMethodId: null
       },
       alarmEvent: [],
       restoreEvent: [],
@@ -80,7 +82,8 @@ export default {
       restoreOidOptions: [],
       showfilterPanel: true,
       status: 200,
-      initialData: null
+      initialData: null,
+      noticeMethodOptions: []
     }
   },
   watch: {
@@ -98,6 +101,7 @@ export default {
   created() {
     this.form.id = this.$route.params.id
     this.init()
+    this.queryNoticeMethodOptions()
   },
   methods: {
     init() {
@@ -134,6 +138,30 @@ export default {
           this.$errorTip(res.message)
         }
       })
+    },
+    queryNoticeMethodOptions() {
+      const config = {
+        pageNum: 1,
+        pageSize: 10000,
+        filters: [],
+        order: "",
+        sort: { column: "updatedTime", order: "desc" },
+      };
+
+      return noticeMethodService.queryConfigList(config).then((res) => {
+        if (res.status == 200) {
+          this.noticeMethodOptions = res.data.rows.map(
+            (item) => {
+              return {
+                label: item.label,
+                value: item.id,
+              };
+            }
+          );
+        } else {
+          this.$errorTip(res.message);
+        }
+      });
     },
     goback() {
       this.$toPage({

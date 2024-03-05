@@ -191,6 +191,25 @@
                 </hite-form-item>
               </main>
             </hite-collapse-item>
+            <hite-collapse-item title="通知方式" name="4">
+              <main class="content">
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="通知方式名称" prop="noticeMethodId" key="noticeMethodId">
+                      <hite-select
+                        v-model="form.noticeMethodId"
+                        :options="noticeMethodOptions"
+                        placeholder="请选择"
+                        :disabled="ifDetailMode"
+                        clearable
+                        filterable
+                        default-first-option
+                      ></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+              </main>
+            </hite-collapse-item>
           </hite-collapse>
         </hite-form>
       </section>
@@ -202,6 +221,7 @@
 import { syslogLevel, syslogType } from "../sampling/constant";
 import conditionTableVue from "./conditionTable.vue";
 import syslogSettingService from "@/api/monitor/syslogSettingService.js";
+import noticeMethodService from "@/api/monitor/noticeMethodService";
 import { debounce } from "lodash";
 
 export default {
@@ -224,6 +244,7 @@ export default {
         oid: "",
         restoreCondition: [],
         alarmLevel: 3,
+        noticeMethodId: null,
       },
       ips: [],
       rules: {
@@ -257,6 +278,7 @@ export default {
       syslogType,
       // 当前路由名称
       routeName: "",
+      noticeMethodOptions: [],
     };
   },
 
@@ -305,6 +327,8 @@ export default {
         })
       })
     }
+
+    this.queryNoticeMethodOptions()
   },
 
   methods: {
@@ -318,6 +342,30 @@ export default {
           }
         }
       })
+    },
+    queryNoticeMethodOptions() {
+      const config = {
+        pageNum: 1,
+        pageSize: 10000,
+        filters: [],
+        order: "",
+        sort: { column: "updatedTime", order: "desc" },
+      };
+
+      return noticeMethodService.queryConfigList(config).then((res) => {
+        if (res.status == 200) {
+          this.noticeMethodOptions = res.data.rows.map(
+            (item) => {
+              return {
+                label: item.label,
+                value: item.id,
+              };
+            }
+          );
+        } else {
+          this.$errorTip(res.message);
+        }
+      });
     },
     goback() {
       if(this.unsave) {

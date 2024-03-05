@@ -1,6 +1,7 @@
 import metricsService from '@/api/monitor/metricsService.js';
 import alarmRuleService from '@/api/monitor/alarmRuleService.js';
 import moTemplateService from "@/api/monitor/moTemplateService.js";
+import noticeMethodService from "@/api/monitor/noticeMethodService";
 import AlarmInput from '@/app/components/alarm/input';
 
 export default {
@@ -39,6 +40,7 @@ export default {
         recoverExpressions: {},
         flag: "1",
         description: "",
+        noticeMethodId: null,
       },
       delayOptions: [{value:0, label:"0次"},{value:1, label:"1次"},{value:2, label:"2次"},{value:3, label:"3次"}],
       columns: [],
@@ -74,11 +76,13 @@ export default {
       },
       indicatorPage: [],
       initialData: null,
-      templateOptions: []
+      templateOptions: [],
+      noticeMethodOptions: [],
     }
   },
   created() {
     this.form.resourceClass = this.$route.params.resourceClass
+    this.queryNoticeMethodOptions()
     this.getNodeTemplateList()
   },
   mounted() {
@@ -99,6 +103,30 @@ export default {
           this.$errorTip(res.message)
         }
       })
+    },
+    queryNoticeMethodOptions() {
+      const config = {
+        pageNum: 1,
+        pageSize: 10000,
+        filters: [],
+        order: "",
+        sort: { column: "updatedTime", order: "desc" },
+      };
+
+      return noticeMethodService.queryConfigList(config).then((res) => {
+        if (res.status == 200) {
+          this.noticeMethodOptions = res.data.rows.map(
+            (item) => {
+              return {
+                label: item.label,
+                value: item.id,
+              };
+            }
+          );
+        } else {
+          this.$errorTip(res.message);
+        }
+      });
     },
     getNodeTemplateList() {
       return moTemplateService.queryTemplateList({

@@ -9,6 +9,7 @@ const defaultScanParametersDialog = {
     macBinding: false,
     portBinding: false,
     alertLevel: 3,
+    noticeMethodId: null,
   },
   rules: {},
   alertTypeOptions: [
@@ -55,6 +56,7 @@ const defaultScanParametersDialog = {
       class: "hint",
     },
   ],
+  noticeMethodOptions: [],
 };
 
 export const getDefaultScanParametersDialog = () => {
