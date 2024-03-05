@@ -127,6 +127,23 @@
         <hite-button @click="lockAccountVisible = false">确认</hite-button>
       </div>
     </hite-dialog>
+    <hite-dialog
+      title="提醒"
+      class="common-dialog detect-audio-dialog"
+      width="30%"
+      :visible.sync="detectAudioDialogData.visible"
+      @close="closeDetectAudioDialog"
+    >
+      <div class="dialog-wrapper">
+        当前浏览器设置未启用多媒体声音自动播放，影响网管系统声音告警通知能力，若需要网管系统支持声音告警方式，请启用浏览器相关设置。<span
+          class="link-to-kb" @click="toKbPage"
+          >点击查看配置详情</span
+        >。
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button style="min-width: 72px !important;" @click="closeDetectAudioDialog">我知道了</hite-button>
+      </div>
+    </hite-dialog>
   </div>
 </template>
 
@@ -169,7 +186,12 @@ export default {
       confirmForm: {
         fileName: ""
       },
-      certificateSuccess: false
+      certificateSuccess: false,
+      detectAudioDialogData: {
+        visible: false,
+        resolve: null,
+        reject: null,
+      },
     }
   },
   computed: {
@@ -260,6 +282,12 @@ export default {
               this.$store.dispatch('tagsView/delAllViews', null, { root: true })
               // 清除dialog计数
               this.$store.dispatch('app/resetDialog');
+              
+              const { supportAutoplayAudio } = this.$store.state.app;
+              if (!supportAutoplayAudio) {
+                await this.openDetectAudioDialog();
+              }
+
               const path = this.redirect != null && this.redirect != '' && this.redirect != '/login'? this.redirect: '/'
               this.$router.push({ path: path, query: this.otherQuery })
               this.loading = false
@@ -349,8 +377,40 @@ export default {
           type: 'warning'
         });
       }
-    }
+    },
+    openDetectAudioDialog() {
+      return new Promise((resolve, reject) => {
+        this.detectAudioDialogData.visible = true;
+        this.detectAudioDialogData.resolve = resolve;
+        this.detectAudioDialogData.reject = reject;
+      });
+    },
+    closeDetectAudioDialog() {
+      const { resolve } = this.detectAudioDialogData;
+      this.detectAudioDialogData.visible = false;
+      this.detectAudioDialogData.resolve = null;
+      this.detectAudioDialogData.reject = null;
 
+      typeof resolve === "function" && resolve();
+    },
+    toKbPage() {
+      this.closeDetectAudioDialog();
+      
+      // to new tab
+      // const { href } = this.$router.resolve({
+      //   path: "/kb/kbManagement"
+      // });
+      // window.open(href, '_blank');
+
+      // this.$router.push({ path: "/kb/kbManagement" })
+
+      // start macro task to waiting for first layout
+      setTimeout(() => {
+        this.$toPage({
+          name: "kbManagement",
+        });
+      }, 0);
+    },
   }
 }
 </script>
@@ -657,6 +717,19 @@ export default {
   .el-dialog__footer {
     background: #FFFFFF;
     border: 0 none;
+  }
+}
+
+.detect-audio-dialog {
+  .dialog-wrapper {
+    font-size: 14px;
+    color: var(--basic-font-color);
+    padding: 12px 24px;
+    line-height: 22px;
+    .link-to-kb {
+      color: #39ADFF;
+      cursor: pointer;
+    }
   }
 }
 </style>

@@ -40,20 +40,17 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="性能指标项" prop="showItems" v-if="form.showType == '1'">
+                    <hite-form-item label="性能指标项" prop="showItems">
                       <hite-reference :items="form.showItemsArray" paramKey="id" paramLabel="label" multiple @closeItem="closeShowItems" placeholder="请选择">
                         <div class="append-icon" @click="openIndicatorItemDialog">
                           <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
                         </div>
                       </hite-reference>
                     </hite-form-item>
-                    <hite-form-item label="性能指标项" prop="showItemsStr" v-if="form.showType == '2'">
-                      <indicator-item-cascader v-model="form.showItemsStr" :meta="root" :limit="{isPerformance:true}"></indicator-item-cascader>
-                    </hite-form-item>
                   </hite-col>
                 </hite-row>
                 <hite-row>
-                  <hite-col :span="12" v-if="form.showType == '1'">
+                  <hite-col :span="12">
                     <hite-form-item label="TOPN指标项" prop="orderItem">
                       <hite-select v-model="form.orderItem" :options="orderItemOptions"></hite-select>
                     </hite-form-item>
