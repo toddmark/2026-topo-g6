@@ -157,14 +157,20 @@ export default {
     }
   },
   watch: {
-    'form.tableConfig.columns': {
+    'form.tableConfig': {
       handler(val) {        
-        this.tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);
+        this.tableConfig = this.__parseTableConfig(val, {});
         this.config.columns = val
         this.showTable = false
         this.$nextTick(() => {
           this.showTable = true
         })
+      },
+      deep: true
+    },
+    tableConfig: {
+      handler(val) {        
+        this.$emit("change", val);
       },
       deep: true
     }

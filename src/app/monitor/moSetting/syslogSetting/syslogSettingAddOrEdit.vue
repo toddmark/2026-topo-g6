@@ -350,6 +350,7 @@ export default {
         filters: [],
         order: "",
         sort: { column: "updatedTime", order: "desc" },
+        noticeType: "alarm",
       };
 
       return noticeMethodService.queryConfigList(config).then((res) => {
@@ -418,6 +419,11 @@ export default {
           if (!this.form.restoreCustom && this.form.restoreCondition) {
             this.form.restoreCondition = [];
           }
+
+          if (this.form.noticeMethodId === "") {
+            this.form.noticeMethodId = null;
+          }
+
           if (this.form.id) {
             syslogSettingService
               .editSyslogAlarmConfig(this.form, this.form.id)

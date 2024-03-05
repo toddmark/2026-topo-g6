@@ -13,9 +13,8 @@
           label-position="right"
           label-width="120px"
           ref="form"
-          class="content-form"
         >
-          <el-tabs type="border-card" v-model="currentTab">
+          <el-tabs v-model="currentTab">
             <el-tab-pane name="basic">
               <span slot="label"><i class="el-icon-date"></i> 概况</span>
               <main class="content">
@@ -123,56 +122,3 @@
 
 <script src="./edit.js">
 </script>
-
-<style lang="scss" scoped>
-.formEdit-container {
-  .main-content {
-    margin-left: -8px;
-    margin-right: -8px;
-  }
-  .el-form.content-form.el-form--label-right {
-    //   // margin-top: 20px;
-
-    .el-tabs.el-tabs--top.el-tabs--border-card {
-      //     background: transparent;
-      //     border: 0 none;
-      background: #2c303b;
-      ::v-deep .el-tabs__header {
-        background: var(--basic-bg-color);
-      }
-      //     border-radius: 0 0 4px 4px;
-
-      //     ::v-deep .el-tabs__header {
-      //       &.is-top {
-      //         background-color: transparent;
-      //         border-bottom: 1px solid #3d4355;
-      //       }
-      //       .el-tabs__nav-scroll {
-      //         padding-left: 8px;
-      //         padding-right: 8px;
-      //       }
-
-      //       .el-tabs__item {
-      //         background: #21242C;
-      //         padding: 0 16px;
-      //         border: 1px solid #3d4355;
-      //         margin-top: 0;
-      //         &:first-child {
-      //           border-top-left-radius: 4px;
-      //         }
-      //         &:last-child {
-      //           border-top-right-radius: 4px;
-      //         }
-      //         &.is-active {
-      //           background: #2C303B;
-      //           border-bottom: 1px solid #2C303B;
-      //         }
-      //       }
-      //     }
-      //     ::v-deep .el-tabs__content {
-      //       padding: 0;
-      //     }
-    }
-  }
-}
-</style>
