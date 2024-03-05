@@ -1,4 +1,4 @@
-import { opsRequest } from '@/api/restful-api'
+import {monitorRequest, opsRequest} from '@/api/restful-api'
 
 
 const queryResourceCount = function(params) {
@@ -25,9 +25,17 @@ const queryAlarmDayN = function(params) {
   })
 }
 
+const queryHealthCount = function(metaClass) {
+  return monitorRequest({
+    url: '/api/v1/monitor/resource/fitness/byMeta/'+metaClass,
+    method: 'get'
+  })
+}
+
 
 export default {
   queryResourceCount,
   queryPerformanceTopN,
-  queryAlarmDayN
+  queryAlarmDayN,
+  queryHealthCount
 }
