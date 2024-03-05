@@ -41,6 +41,7 @@
       </div>
     </hite-dialog>
     <tools-dialog :config="act"></tools-dialog>
+    <adapt-list ref="adaptListRef" :form="itemForm"/>
   </div>
 </template>
 

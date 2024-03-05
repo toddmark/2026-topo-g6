@@ -16,7 +16,8 @@ export default {
       type: Object,
       default() {
         return {
-          selectMode: 'multi',
+          // selectMode: 'multi',
+          selectMode: 'single',
           operation: { label: '操作', actions: [] },
           sort: {},
           columns: [],
