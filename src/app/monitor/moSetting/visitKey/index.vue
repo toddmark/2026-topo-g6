@@ -11,7 +11,7 @@
           <template #headers>
             <hite-button permission="resource:credential:add" @click="goAdd">新增</hite-button>
             <hite-button permission="resource:credential:del" @click="batchDelVisitKey">删除</hite-button>
-            <hite-button permission="resource:credential:add" @click="openImport">导入</hite-button>
+            <!-- <hite-button permission="resource:credential:add" @click="openImport">导入</hite-button> -->
           </template>
         </hite-main-table>
       </div>

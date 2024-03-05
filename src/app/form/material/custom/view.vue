@@ -1,7 +1,15 @@
 <template>
   <div>
-    <component ref="custom" v-if="element.parameters.mode ==='component'" :is="element.parameters.component" :element="element" :mode="mode" :form="form" :data="data"></component>
-    <span v-if="element.parameters.mode ==='html'" v-html="html"></span>
+    <component
+      ref="custom"
+      v-if="element.parameters.mode === 'component'"
+      :is="element.parameters.component"
+      :element="element"
+      :mode="mode"
+      :form="form"
+      :data="data"
+    ></component>
+    <span v-if="element.parameters.mode === 'html'" v-html="html"></span>
   </div>
 </template>
 <script>
@@ -20,11 +28,10 @@ export default {
     form: {
       required: false,
     },
-    data: {
-    },
-    inSight:{
+    data: {},
+    inSight: {
       type: Boolean,
-      default: true
+      default: true,
     },
     hidden: {
       type: Boolean,
@@ -37,19 +44,19 @@ export default {
   data() {
     let id = this.randomName(8);
     return {
-      customId: id
+      customId: id,
     };
   },
   watch: {
     value(val) {},
   },
   methods: {
-    bubbling(action, info){
+    bubbling(action, info) {
       this.$emit("action", action, info);
     },
-    $afterSave(id){
+    $afterSave(id) {
       if (this.element.parameters.mode == "inner") {
-        if(this.$refs.custom.$afterSave != null){
+        if (this.$refs.custom.$afterSave != null) {
           this.$refs.custom.$afterSave(id);
         }
       }
@@ -77,9 +84,9 @@ export default {
             };
             myRouter.push(rt);
           },
-          runScript(action, info){
+          runScript(action, info) {
             bubbling(action, info);
-          }
+          },
         },
       });
       var component = new MyComponent().$mount();
