@@ -871,6 +871,7 @@ export default {
         filters: [],
         order: "",
         sort: { column: "updatedTime", order: "desc" },
+        noticeType: "alarm",
       };
 
       return noticeMethodService.queryConfigList(config).then((res) => {
@@ -1017,12 +1018,18 @@ export default {
 
       this.$refs.form.validate((valid) => {
         if (valid) {
-          if (this.form.id) {
-            stormService.edit(this.form).then((res) => {
+          const form = { ...this.form };
+
+          if (form.noticeMethodId === "") {
+            form.noticeMethodId = null;
+          }
+          
+          if (form.id) {
+            stormService.edit(form).then((res) => {
               saveCallBack(res);
             });
           } else {
-            stormService.create(this.form).then((res) => {
+            stormService.create(form).then((res) => {
               saveCallBack(res);
             });
           }

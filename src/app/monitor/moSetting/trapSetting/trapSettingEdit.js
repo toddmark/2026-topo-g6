@@ -146,6 +146,7 @@ export default {
         filters: [],
         order: "",
         sort: { column: "updatedTime", order: "desc" },
+        noticeType: "alarm",
       };
 
       return noticeMethodService.queryConfigList(config).then((res) => {
@@ -195,6 +196,9 @@ export default {
         if (valid) {
           if(!this.form.restoreCustom && this.form.restoreConfig) {
             this.form.restoreConfig.filters = []
+          }
+          if (this.form.noticeMethodId === "") {
+            this.form.noticeMethodId = null;
           }
           trapSettingService.editTrapAlarm(this.form).then(res => {
             if (res.status === 200) {

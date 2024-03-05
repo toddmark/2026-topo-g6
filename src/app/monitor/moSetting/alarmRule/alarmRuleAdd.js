@@ -111,6 +111,7 @@ export default {
         filters: [],
         order: "",
         sort: { column: "updatedTime", order: "desc" },
+        noticeType: "alarm",
       };
 
       return noticeMethodService.queryConfigList(config).then((res) => {
@@ -184,7 +185,13 @@ export default {
     save() {
       this.$refs.form.validate((valid) => {
         if (valid) {
-          alarmRuleService.saveAlarmRule(this.form).then(res => {
+          const form = { ...this.form };
+
+          if (form.noticeMethodId === "") {
+            form.noticeMethodId = null;
+          }
+
+          alarmRuleService.saveAlarmRule(form).then(res => {
             if (res.status === 200) {
               this.$message({
                 message: "保存成功",
