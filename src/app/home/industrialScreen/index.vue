@@ -7,6 +7,9 @@
       <span class="industrial-screen-sub-title">{{ config.subTitle }}</span>
       <span class="industrial-screen-date">{{ config.date }}</span>
 
+      <div class="industrial-screen-mid-top-image">
+        <hite-lottie :options="imageJson.midTopImage" />
+      </div>
       <div class="industrial-screen-mid-left-image">
         <hite-lottie :options="imageJson.midLeftImage" />
       </div>
@@ -15,12 +18,10 @@
       </div>
 
       <div class="industrial-screen-resource-count">
-        <industrial-screen-resource-count :tab-change-seconds="config.tabChangeSeconds"
-                                          :data-refresh-seconds="config.dataRefreshSeconds"/>
+        <industrial-screen-resource-count :tab-change-seconds="config.tabChangeSeconds.resourceCount" />
       </div>
       <div class="industrial-screen-network-top5">
-        <industrial-screen-performance-top5 :tab-change-seconds="config.tabChangeSeconds"
-                                            :data-refresh-seconds="config.dataRefreshSeconds" :config="{
+        <industrial-screen-performance-top5 :tab-change-seconds="config.tabChangeSeconds.networkTop5" :config="{
           title:'网络设备性能TOP5',
           resourceClass: 'network',
           leftIndicator: {
@@ -36,8 +37,7 @@
         }"/>
       </div>
       <div class="industrial-screen-host-top5">
-        <industrial-screen-performance-top5 :tab-change-seconds="config.tabChangeSeconds"
-                                            :data-refresh-seconds="config.dataRefreshSeconds" :config="{
+        <industrial-screen-performance-top5 :tab-change-seconds="config.tabChangeSeconds.hostTop5" :config="{
           title:'服务器设备性能TOP5',
           resourceClass: 'host',
           leftIndicator: {
@@ -129,6 +129,14 @@
     text-align: left;
     font-style: normal;
     text-transform: none;
+  }
+
+  .industrial-screen-mid-top-image{
+    position: absolute;
+    left: 574px;
+    top: 107px;
+    width: 762px;
+    height: 80px;
   }
 
   .industrial-screen-mid-left-image{

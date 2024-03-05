@@ -7,7 +7,7 @@
       </div>
       <div class="base-header-right flex-row" v-if="tabs.length">
         <template v-for="tab in tabs">
-          <div class="base-header-tab-activated flex-col" v-show="tab===currentTab">
+          <div class="base-header-tab-activated flex-col" v-show="tab===tabs[currentTabIndex]">
             <div class="base-header-tab-top flex-col">
               <span class="base-header-tab-title">{{ tab }}</span>
               <img class="base-header-tab-bg" src="/static/images/industrialScreen/panel_header_tab_bg.png"
@@ -15,7 +15,7 @@
             </div>
             <div class="base-header-tab-bottom"></div>
           </div>
-          <span class="base-header-tab-inactivated" v-show="tab!==currentTab">{{ tab }}</span>
+          <span class="base-header-tab-inactivated" v-show="tab!==tabs[currentTabIndex]">{{ tab }}</span>
         </template>
       </div>
     </div>

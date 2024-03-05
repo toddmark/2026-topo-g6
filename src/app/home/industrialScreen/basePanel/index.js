@@ -16,29 +16,30 @@ export default {
   },
   data() {
     return {
-      currentTab: null,
+      currentTabIndex: null,
+      nextTabIndex: null,
       tabChangeHandler: null,
-      tabIndex: 0,
     }
   },
   computed: {},
   mounted() {
-    if (this.tabs.length === 1) {
-      this.currentTab = this.tabs[0]
-    } else if (this.tabs.length > 1) {
-      this.currentTab = this.tabs[0]
-      this.tabChangeHandler = setInterval(() => this.changeTab(), this.tabChangeSeconds * 1000);
+    if (this.tabs.length > 0) {
+      this.nextTabIndex = 0;
+      this.applyChangeTab();
+      this.tabChangeHandler = setInterval(() => this.applyChangeTab(), this.tabChangeSeconds * 1000);
     }
-    this.$emit('tabChanged', this.currentTab)
   },
   methods: {
+    applyChangeTab() {
+      this.$emit('applyTabChange', this.nextTabIndex)
+    },
     changeTab() {
-      this.tabIndex = this.tabIndex + 1;
-      if (this.tabIndex >= this.tabs.length) {
-        this.tabIndex = 0;
+      this.currentTabIndex = this.nextTabIndex;
+      this.nextTabIndex = this.nextTabIndex + 1;
+      if (this.nextTabIndex >= this.tabs.length) {
+        this.nextTabIndex = 0;
       }
-      this.currentTab = this.tabs[this.tabIndex];
-      this.$emit('tabChanged', this.currentTab)
+      this.$emit('tabChanged', this.currentTabIndex)
     }
   },
   destroyed() {

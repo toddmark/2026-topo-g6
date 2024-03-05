@@ -2,7 +2,7 @@ import industrialScreenResourceCount from "@/app/home/industrialScreen/resourceC
 import industrialScreenPerformanceTop5 from "@/app/home/industrialScreen/performanceTop5/index.vue";
 import midLeftJson from "./midLeft.json"
 import midRightJson from "./midRight.json"
-import totalJson from "@/app/home/industrialScreen/resourceCount/typePie/image.json";
+import midTopJson from "./midTop.json"
 
 const $designWidth = 1920;
 const $designHeight = 1080;
@@ -16,7 +16,8 @@ export default {
     return {
       imageJson:{
         midLeftImage:{jsonData:midLeftJson},
-        midRightImage:{jsonData:midRightJson}
+        midRightImage:{jsonData:midRightJson},
+        midTopImage:{jsonData:midTopJson},
       },
       containerWidth: 0,
       containerHeight: 0,
@@ -27,8 +28,12 @@ export default {
         title: "海得工业智能网管软件",
         subTitle: "核心环网拓扑图",
         date: this.dateStr(),
-        tabChangeSeconds: 15,
-        dataRefreshSeconds: 15
+        tabChangeSeconds: {
+          resourceCount:15,
+          networkTop5:15,
+          hostTop5:15,
+          linkTop10:60
+        }
       },
       dateHandler: null
     }

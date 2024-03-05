@@ -6,10 +6,6 @@ export default {
   name: "industrialScreenResourceTypePie",
   components: {},
   props: {
-    dataRefreshSeconds: {
-      type: Number,
-      default: 15
-    },
     resourceClass: {
       type: Array
     }
@@ -20,7 +16,6 @@ export default {
         jsonData:totalJson
       },
       countData: [],
-      refreshHandler: null,
       chart: null,
       chartColors1: ['#1B3560', '#215542', '#294F5B', '#62502D'],
       chartColors2: ['#2E78D7', '#44DA81', '#57C1C8', '#EFB841'],
@@ -59,12 +54,11 @@ export default {
     }
   },
   mounted() {
-    this.loadData();
-    this.refreshHandler = setInterval(() => this.loadData(), this.dataRefreshSeconds * 1000);
+
   },
   methods: {
     loadData() {
-      industrialScreenService.queryResourceCount({
+      return industrialScreenService.queryResourceCount({
         resource: this.resourceClass,
         properties: "resource,workingState"
       }).then(res => {
@@ -98,8 +92,6 @@ export default {
     }
   },
   destroyed() {
-    if (this.refreshHandler) {
-      clearInterval(this.refreshHandler);
-    }
+
   },
 }

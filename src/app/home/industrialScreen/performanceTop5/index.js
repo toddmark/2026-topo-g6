@@ -7,10 +7,6 @@ export default {
   name: "industrialScreenPerformanceTop5",
   components: {IndustrialScreenBasePanel},
   props: {
-    dataRefreshSeconds: {
-      type: Number,
-      default: 15
-    },
     tabChangeSeconds: {
       type: Number,
       default: 15
@@ -41,7 +37,7 @@ export default {
           show: false
         },
         grid: {
-          top:0,
+          top: 0,
           left: 15,
           right: 15,
           bottom: 15,
@@ -56,15 +52,15 @@ export default {
               formatter: function (value) {
                 return value < 0 ? -value : value
               },
-              fontWeight:400,
-              fontSize:14,
-              color:'#BCD2E7',
-              lineHeight:22
+              fontWeight: 400,
+              fontSize: 14,
+              color: '#BCD2E7',
+              lineHeight: 22
             },
-            axisLine:{
-              lineStyle:{
-                opacity:0.2,
-                type:'dashed'
+            axisLine: {
+              lineStyle: {
+                opacity: 0.2,
+                type: 'dashed'
               }
             }
           }
@@ -76,10 +72,10 @@ export default {
               show: false
             },
             axisLabel: {
-              fontWeight:400,
-              fontSize:14,
-              color:'#BCD2E7',
-              lineHeight:22
+              fontWeight: 400,
+              fontSize: 14,
+              color: '#BCD2E7',
+              lineHeight: 22
             },
             data: [] // ['192.168.200.100', '192.168.200.101', '192.168.200.102', '192.168.200.103', '192.168.200.104'] 从下向上
           }
@@ -136,36 +132,28 @@ export default {
     }
   },
   mounted() {
-    this.loadData();
-    this.refreshHandler = setInterval(() => this.loadData(), this.dataRefreshSeconds * 1000);
+
   },
   methods: {
-    onTabChanged(name) {
-      this.isLeft = name === this.config.leftIndicator.label;
-      this.updateChart();
+    onApplyTabChange(nextTabIndex) {
+      this.isLeft = nextTabIndex === 0;
+      this.loadData().then(() => this.$refs.basePanel.changeTab());
     },
     loadData() {
-      let leftP = industrialScreenService.queryPerformanceTopN({
+      return industrialScreenService.queryPerformanceTopN({
         resourceClass: this.config.resourceClass,
-        orderByIndicator: this.config.leftIndicator,
+        orderByIndicator: this.isLeft ? this.config.leftIndicator : this.config.rightIndicator,
         indicators: [this.config.leftIndicator, this.config.rightIndicator]
       }).then(res => {
         if (res.status === 200) {
-          this.leftData = res.data;
+          if (this.isLeft) {
+            this.leftData = res.data;
+          } else {
+            this.rightData = res.data;
+          }
+          this.updateChart()
         }
       });
-      let rightP = industrialScreenService.queryPerformanceTopN({
-        resourceClass: this.config.resourceClass,
-        orderByIndicator: this.config.rightIndicator,
-        indicators: [this.config.leftIndicator, this.config.rightIndicator]
-      }).then(res => {
-        if (res.status === 200) {
-          this.rightData = res.data
-        }
-      });
-      Promise.all([leftP, rightP]).then(() =>
-        this.updateChart()
-      )
     },
     updateChart() {
       if (!this.chart) {
@@ -175,19 +163,17 @@ export default {
       this.chartOption.yAxis[0].data = [];
       this.chartOption.series[0].data = []; //right
       this.chartOption.series[1].data = []; //left 需要取反
-      data.forEach(p=>{  //反着放
+      data.forEach(p => {  //反着放
         this.chartOption.yAxis[0].data.unshift(p.ip);
-        let leftPoint = p.indicators.find(i=>i.name===this.config.leftIndicator.name && i.item===this.config.leftIndicator.item);
-        let rightPoint = p.indicators.find(i=>i.name===this.config.rightIndicator.name && i.item===this.config.rightIndicator.item);
-        this.chartOption.series[0].data.unshift(rightPoint?rightPoint.value:0);
-        this.chartOption.series[1].data.unshift(leftPoint?-leftPoint.value:0);
+        let leftPoint = p.indicators.find(i => i.name === this.config.leftIndicator.name && i.item === this.config.leftIndicator.item);
+        let rightPoint = p.indicators.find(i => i.name === this.config.rightIndicator.name && i.item === this.config.rightIndicator.item);
+        this.chartOption.series[0].data.unshift(rightPoint ? rightPoint.value : 0);
+        this.chartOption.series[1].data.unshift(leftPoint ? -leftPoint.value : 0);
       });
       this.chart.setOption(this.chartOption, true);
     }
   },
   destroyed() {
-    if (this.refreshHandler) {
-      clearInterval(this.refreshHandler);
-    }
+
   },
 }

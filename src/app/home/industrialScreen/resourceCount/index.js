@@ -9,17 +9,20 @@ export default {
       type: Number,
       default: 15
     },
-    dataRefreshSeconds: {
-      type: Number,
-      default: 15
+    config: {
+      type: Object,
+      default: () => {
+        return {
+          title: "资源统计",
+          tabs: ['设备','IP'],
+          tab0ResourceClass: ["network", "host", "webcam", "plc"]
+        }
+      }
     }
   },
   data() {
     return {
-      tab0Config: {
-        resourceClass: ["network", "host", "webcam", "plc"]
-      },
-      currentTab: null
+      currentTabIndex: null
     }
   },
   computed: {
@@ -29,8 +32,13 @@ export default {
 
   },
   methods: {
-    onTabChanged(currentTab){
-      this.currentTab = currentTab
+    onApplyTabChange(nextTabIndex){
+      if(nextTabIndex===0){
+        this.$refs.devicePanel.loadData().then(()=>{
+          this.$refs.basePanel.changeTab();
+          this.currentTabIndex = nextTabIndex;
+        });
+      }
     }
   },
   destroyed() {
