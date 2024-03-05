@@ -118,10 +118,10 @@
                   </hite-row>
                 </main>
               </hite-collapse-item>
-              <hite-collapse-item title="权限信息" name="3">
+              <!-- <hite-collapse-item title="权限信息" name="3">
                 <main class="content">
                 </main>
-              </hite-collapse-item>
+              </hite-collapse-item> -->
             </hite-collapse>
           </hite-form>
         </section>

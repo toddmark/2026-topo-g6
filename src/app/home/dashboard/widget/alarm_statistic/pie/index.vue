@@ -2,7 +2,7 @@
   <div class="pieChart-container">
     <div ref="chart" style="width: 100%; height: 100%;"></div>
     <no-data v-show="showNoData"></no-data>
-    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency" @beep="repaitChart"></hite-beeper>
+    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency" @beep="init"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
@@ -58,16 +58,24 @@
           if(res.status == 200) {
             this.form = res.data[0]
             if(!this.form) {
+              if(this.myChart) {
+                this.myChart.dispose()
+              }
               this.showNoData = true
               return
             }
             const levelArr = JSON.parse(JSON.stringify(this.settingData.alarmLevel)).sort((a,b)=>{return b-a})
             if(!levelArr || levelArr.length == 0) {
+              if(this.myChart) {
+                this.myChart.dispose()
+              }
               this.showNoData = true
               return
             }
             this.showNoData = false  
-            this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
+            if(this.myChart == null || this.myChart.isDisposed()) {
+              this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
+            }
             let sum = 0
             levelArr.forEach(l => sum += this.form[l])
             this.options = {
@@ -159,43 +167,6 @@
           }
         })
       },
-      repaitChart() {
-        widgetService.queryWidgetByName.call(this, 'alarm_statistic', {
-          alarmLevel: this.settingData.alarmLevel.join(','),
-        }).then(res => {
-          if(res.status == 200) {
-            this.form = res.data[0]
-            if(!this.form) {
-              this.showNoData = true
-              return
-            }
-            const levelArr = JSON.parse(JSON.stringify(this.settingData.alarmLevel)).sort((a,b)=>{return b-a})
-            if(!levelArr || levelArr.length == 0) {
-              this.showNoData = true
-              return
-            }
-            this.showNoData = false
-            let sum = 0
-            levelArr.forEach(l => sum += this.form[l])
-            this.options.graphic.children[0].style.text = sum
-            this.options.tooltip = {
-              formatter(params) {
-                return params.name + '：' + params.value + '(' + (sum != 0? (100 * params.value / sum).toFixed(2): 0) + '%)'
-              }
-            }
-            this.options.series[0] && (this.options.series[0].data = levelArr.map(l => ({
-              value: this.form[l], 
-              name: this.levelEnumOptions[l],
-              itemStyle: {
-                color: this.leverColor[l]
-              }
-            })))
-            this.myChart.setOption(this.options, true)
-          } else {
-            this.$refs.errNotice.open(res.message)
-          }
-        })
-      }
     }
   }
 </script>

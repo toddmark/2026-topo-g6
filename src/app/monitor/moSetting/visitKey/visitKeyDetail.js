@@ -2,7 +2,7 @@ import credentialService from '@/api/monitor/credentialService'
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
 import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
-import resourceList from './resourceList.vue';
+import adaptList from './adaptList.vue';
 import { protocol2Name, isShowTestBtn } from "./utils/config";
 import { debounce } from "lodash";
 
@@ -10,8 +10,8 @@ export default {
   name: 'visitKeyDetail',
   components: {
     resourceMeta,
-    resourceList,
     toolsDialog,
+    adaptList
   },
   data() {
     return {
@@ -29,7 +29,7 @@ export default {
         resourceClass: "",
       },
       act: getDefaultConfig(),
-        showResource: false,
+      showResource: false,
     }
   },
   computed: {
@@ -121,5 +121,8 @@ export default {
         this.act = config;
       }
     },
+    showAdaptList() {
+      this.$refs.adaptListRef.toggleVisible()
+    }
   },
 };

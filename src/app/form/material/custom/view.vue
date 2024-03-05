@@ -1,10 +1,16 @@
 <template>
-<hite-tooltip :tabindex="-1" :disabled="field.description == null || field.description == ''" :content="field.description" :enterable="false" :hide-after="2200" placement="top-end" effect="dark">
-    <el-divider v-if="field.properties.displayType=='line'" :content-position="field.properties.textPosition">
-      {{field.properties.text}}</el-divider>
-    <span v-if="field.properties.displayType=='html'" v-html="html"></span>
-    <span v-if="field.properties.displayType=='vue'" :id="customId"></span>
-</hite-tooltip>
+  <div>
+    <component
+      ref="custom"
+      v-if="element.parameters.mode === 'component'"
+      :is="element.parameters.component"
+      :element="element"
+      :mode="mode"
+      :form="form"
+      :data="data"
+    ></component>
+    <span v-if="element.parameters.mode === 'html'" v-html="html"></span>
+  </div>
 </template>
 <script>
 import Vue from "vue";
@@ -13,27 +19,47 @@ import mixins from "../mixins.js";
 export default {
   mixins: [mixins],
   props: {
-    field: {
+    element: {
       required: false,
     },
-    formData: {
+    mode: {
+      required: false,
+    },
+    form: {
+      required: false,
+    },
+    data: {},
+    inSight: {
+      type: Boolean,
+      default: true,
+    },
+    hidden: {
+      type: Boolean,
+      required: false,
       default: function () {
-        return {};
+        return false;
       },
     },
   },
   data() {
     let id = this.randomName(8);
     return {
-      customId: id
+      customId: id,
     };
   },
   watch: {
     value(val) {},
   },
   methods: {
-    bubbling(action, info){
+    bubbling(action, info) {
       this.$emit("action", action, info);
+    },
+    $afterSave(id) {
+      if (this.element.parameters.mode == "inner") {
+        if (this.$refs.custom.$afterSave != null) {
+          this.$refs.custom.$afterSave(id);
+        }
+      }
     },
     $validate() {
       return new Promise((resolve, reject) => {
@@ -43,7 +69,7 @@ export default {
   },
   created() {},
   mounted() {
-    if (this.field.properties.displayType == "vue") {
+    if (this.element.parameters.mode == "vue") {
       let html = this.html;
       let myRouter = this.$router;
       let bubbling = this.bubbling;
@@ -58,9 +84,9 @@ export default {
             };
             myRouter.push(rt);
           },
-          runScript(action, info){
+          runScript(action, info) {
             bubbling(action, info);
-          }
+          },
         },
       });
       var component = new MyComponent().$mount();
@@ -69,9 +95,9 @@ export default {
   },
   computed: {
     html() {
-      if (this.formData != null) {
-        let data = this.formData;
-        let result = this.field.properties.text;
+      if (this.data != null) {
+        let data = this.data;
+        let result = this.element.parameters.html;
         let ks = Object.keys(data);
         for (let k of ks) {
           let place = "\\$\\{" + k + "\\}";
@@ -80,7 +106,7 @@ export default {
         result.replace("\\'null\\'", "\\'\\'");
         return result;
       } else {
-        return this.field.properties.text;
+        return this.element.parameters.text;
       }
     },
   },

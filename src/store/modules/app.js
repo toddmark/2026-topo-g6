@@ -25,6 +25,8 @@ const state = {
   systemFavicon: "",
   // 版权名称
   systemAuthorization: "",
+  // 是否支持音频自动播放
+  supportAutoplayAudio: false,
 }
 
 const mutations = {
@@ -63,6 +65,9 @@ const mutations = {
   },
   RESET_DIALOG: (state) => {
     state.dialog = 0;
+  },
+  SET_SUPPORT_AUTOPLAY_AUDIO: (state, supportAutoplayAudio) => {
+    state.supportAutoplayAudio = supportAutoplayAudio;
   },
   SET_SYSTEM_INFO: (state, systemInfo) => {
     const { systemName, systemLogo, systemTitle, systemFavicon, systemAuthorization } = systemInfo;
@@ -112,6 +117,9 @@ const actions = {
   },
   resetDialog({ commit }) {
     commit('RESET_DIALOG')
+  },
+  setSupportAutoplayAudio({ commit }, supportAutoplayAudio) {
+    commit('SET_SUPPORT_AUTOPLAY_AUDIO', supportAutoplayAudio);
   },
   // get system info, 获取系统名称、系统logo、浏览器title、浏览器logo
   getSystemInfo({ commit, state, dispatch }) {

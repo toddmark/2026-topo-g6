@@ -1,4 +1,5 @@
 import trapSettingService from '@/api/monitor/trapSettingService.js';
+import noticeMethodService from "@/api/monitor/noticeMethodService";
 
 export default {
   name: 'trapSettingAdd',
@@ -51,7 +52,8 @@ export default {
         restoreTrapType: "",
         restoreOid: "",
         restoreCustom: false,
-        version: ""
+        version: "",
+        noticeMethodId: null
       },
       alarmEvent: [],
       restoreEvent: [],
@@ -80,13 +82,15 @@ export default {
         value: 'V2C'
       }],
       oidOptions: [],
-      restoreOidOptions: []
+      restoreOidOptions: [],
+      noticeMethodOptions: []
     }
   },
   mounted() {
     this.$nextTick(() => {
       this.$watchPropsChange(['form', 'ips', 'oids', 'alarmEvent', 'restoreOids', 'restoreEvent'] )
     })
+    this.queryNoticeMethodOptions()
   },
   methods: {
     goback() {
@@ -110,6 +114,30 @@ export default {
           name: 'logRule'
         }, true)
       }
+    },
+    queryNoticeMethodOptions() {
+      const config = {
+        pageNum: 1,
+        pageSize: 10000,
+        filters: [],
+        order: "",
+        sort: { column: "updatedTime", order: "desc" },
+      };
+
+      return noticeMethodService.queryConfigList(config).then((res) => {
+        if (res.status == 200) {
+          this.noticeMethodOptions = res.data.rows.map(
+            (item) => {
+              return {
+                label: item.label,
+                value: item.id,
+              };
+            }
+          );
+        } else {
+          this.$errorTip(res.message);
+        }
+      });
     },
     save() {
       this.form.oid = this.oids?.join(',')

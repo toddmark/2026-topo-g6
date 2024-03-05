@@ -3,111 +3,234 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button @click="goback">返回</hite-button>
-        <hite-button permission="resource:credential:edit" @click="goEdit">编辑</hite-button>
-        <hite-button @click="showResource = true">命中清单</hite-button>
-        <hite-button v-if="ifShowTestBtn" key="test" @click="openTest">测试</hite-button>
+        <hite-button permission="resource:credential:edit" @click="goEdit"
+          >编辑</hite-button
+        >
+        <hite-button @click="showAdaptList"
+          >适配</hite-button
+        >
+        <hite-button v-if="ifShowTestBtn" key="test" @click="openTest"
+          >测试</hite-button
+        >
       </div>
       <section class="main-content">
-        <hite-form :model="form" label-position="right" label-width="120px" ref="form" class="content-form">
+        <hite-form
+          :model="form"
+          label-position="right"
+          label-width="120px"
+          ref="form"
+          class="content-form"
+        >
           <hite-collapse>
             <hite-collapse-item title="基本信息" name="1">
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="凭据标识" prop="name" key="name">
-                      <hite-input v-model="form.name" :disabled="true"></hite-input>
+                      <hite-input
+                        v-model="form.name"
+                        :disabled="true"
+                      ></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="标记" prop="flag" key="flag">
-                      <hite-select v-model="form.flag" enum="system_flag" :disabled="true"></hite-select>
+                      <hite-select
+                        v-model="form.flag"
+                        enum="system_flag"
+                        :disabled="true"
+                      ></hite-select>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="资源类型" prop="resourceClass" key="resourceClass">
-                      <resource-meta v-model="form.resourceClass" :root="root" :disabled="true"></resource-meta>
+                    <hite-form-item
+                      label="资源类型"
+                      prop="resourceClass"
+                      key="resourceClass"
+                    >
+                      <resource-meta
+                        v-model="form.resourceClass"
+                        :root="root"
+                        :disabled="true"
+                      ></resource-meta>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="协议类型" prop="protocol" key="protocol">
-                      <hite-select v-model="form.protocol" enum="monitor_credential_protocol"
-                        :disabled="true"></hite-select>
+                    <hite-form-item
+                      label="协议类型"
+                      prop="protocol"
+                      key="protocol"
+                    >
+                      <hite-select
+                        v-model="form.protocol"
+                        enum="monitor_credential_protocol"
+                        :disabled="true"
+                      ></hite-select>
                     </hite-form-item>
                   </hite-col>
                   <template
-                    v-if="form.protocol == 'ssh' || form.protocol == 'jdbc' || form.protocol == 'snmpv3' || form.protocol == 'wmi'">
+                    v-if="
+                      form.protocol == 'ssh' ||
+                      form.protocol == 'jdbc' ||
+                      form.protocol == 'snmpv3' ||
+                      form.protocol == 'wmi'
+                    "
+                  >
                     <hite-col :span="12">
-                      <hite-form-item label="用户名" prop="parameters.username" key="parameters.username">
-                        <hite-input v-model="form.parameters.username" readonly="readonly"></hite-input>
+                      <hite-form-item
+                        label="用户名"
+                        prop="parameters.username"
+                        key="parameters.username"
+                      >
+                        <hite-input
+                          v-model="form.parameters.username"
+                          readonly="readonly"
+                        ></hite-input>
                       </hite-form-item>
                     </hite-col>
-                    <hite-col :span="12"
-                      v-if="form.protocol == 'ssh' || form.protocol == 'jdbc' || form.protocol == 'wmi'">
-                      <hite-form-item label="密码" prop="parameters.password" key="parameters.password">
-                        <hite-input v-model="form.parameters.password" readonly="readonly"></hite-input>
+                    <hite-col
+                      :span="12"
+                      v-if="
+                        form.protocol == 'ssh' ||
+                        form.protocol == 'jdbc' ||
+                        form.protocol == 'wmi'
+                      "
+                    >
+                      <hite-form-item
+                        label="密码"
+                        prop="parameters.password"
+                        key="parameters.password"
+                      >
+                        <hite-input
+                          v-model="form.parameters.password"
+                          readonly="readonly"
+                        ></hite-input>
                       </hite-form-item>
                     </hite-col>
                     <hite-col :span="12" v-else>
-                      <hite-form-item label="安全级别" prop="parameters.security" key="parameters.security">
-                        <hite-select v-model="form.parameters.security" :options="[{
-                          label: 'auth_nopriv',
-                          value: 2
-                        }, {
-                          label: 'auth_priv',
-                          value: 3
-                        }]" :disabled="true"></hite-select>
+                      <hite-form-item
+                        label="安全级别"
+                        prop="parameters.security"
+                        key="parameters.security"
+                      >
+                        <hite-select
+                          v-model="form.parameters.security"
+                          :options="[
+                            {
+                              label: 'auth_nopriv',
+                              value: 2,
+                            },
+                            {
+                              label: 'auth_priv',
+                              value: 3,
+                            },
+                          ]"
+                          :disabled="true"
+                        ></hite-select>
                       </hite-form-item>
                     </hite-col>
                   </template>
                   <template v-if="form.protocol == 'snmpv3'">
                     <hite-col :span="12">
-                      <hite-form-item label="认证协议" prop="parameters.authType" key="parameters.authType">
-                        <hite-select v-model="form.parameters.authType" :options="[{
-                          label: 'SHA',
-                          value: 0
-                        }, {
-                          label: 'MD5',
-                          value: 1
-                        }, {
-                          label: 'SHA256',
-                          value: 2
-                        }]" :disabled="true"></hite-select>
+                      <hite-form-item
+                        label="认证协议"
+                        prop="parameters.authType"
+                        key="parameters.authType"
+                      >
+                        <hite-select
+                          v-model="form.parameters.authType"
+                          :options="[
+                            {
+                              label: 'SHA',
+                              value: 0,
+                            },
+                            {
+                              label: 'MD5',
+                              value: 1,
+                            },
+                            {
+                              label: 'SHA256',
+                              value: 2,
+                            },
+                          ]"
+                          :disabled="true"
+                        ></hite-select>
                       </hite-form-item>
                     </hite-col>
                     <hite-col :span="12">
-                      <hite-form-item label="认证密码" prop="parameters.authPass" key="parameters.authPass">
-                        <hite-input v-model="form.parameters.authPass" maxlength="255" readonly="readonly"></hite-input>
+                      <hite-form-item
+                        label="认证密码"
+                        prop="parameters.authPass"
+                        key="parameters.authPass"
+                      >
+                        <hite-input
+                          v-model="form.parameters.authPass"
+                          maxlength="255"
+                          readonly="readonly"
+                        ></hite-input>
                       </hite-form-item>
                     </hite-col>
                   </template>
-                  <template v-if="form.protocol == 'snmpv3' && form.parameters.security == 3">
+                  <template
+                    v-if="
+                      form.protocol == 'snmpv3' && form.parameters.security == 3
+                    "
+                  >
                     <hite-col :span="12">
-                      <hite-form-item label="加密协议" prop="parameters.privType" key="parameters.privType">
-                        <hite-select v-model="form.parameters.privType" :options="[{
-                          label: 'DES',
-                          value: 0
-                        }, {
-                          label: 'DESEDE',
-                          value: 1
-                        }, {
-                          label: 'AES128',
-                          value: 2
-                        }, {
-                          label: 'AES192',
-                          value: 3
-                        }, {
-                          label: 'AES256',
-                          value: 4
-                        }]" :disabled="true"></hite-select>
+                      <hite-form-item
+                        label="加密协议"
+                        prop="parameters.privType"
+                        key="parameters.privType"
+                      >
+                        <hite-select
+                          v-model="form.parameters.privType"
+                          :options="[
+                            {
+                              label: 'DES',
+                              value: 0,
+                            },
+                            {
+                              label: 'DESEDE',
+                              value: 1,
+                            },
+                            {
+                              label: 'AES128',
+                              value: 2,
+                            },
+                            {
+                              label: 'AES192',
+                              value: 3,
+                            },
+                            {
+                              label: 'AES256',
+                              value: 4,
+                            },
+                          ]"
+                          :disabled="true"
+                        ></hite-select>
                       </hite-form-item>
                     </hite-col>
                     <hite-col :span="12">
-                      <hite-form-item label="加密密码" prop="parameters.privPass" key="parameters.privPass">
-                        <hite-input v-model="form.parameters.privPass" maxlength="255" readonly="readonly"></hite-input>
+                      <hite-form-item
+                        label="加密密码"
+                        prop="parameters.privPass"
+                        key="parameters.privPass"
+                      >
+                        <hite-input
+                          v-model="form.parameters.privPass"
+                          maxlength="255"
+                          readonly="readonly"
+                        ></hite-input>
                       </hite-form-item>
                     </hite-col>
                   </template>
-                  <template v-if="form.protocol === 'ssh' || form.protocol === 'snmp' || form.protocol === 'snmpv3'">
+                  <template
+                    v-if="
+                      form.protocol === 'ssh' ||
+                      form.protocol === 'snmp' ||
+                      form.protocol === 'snmpv3'
+                    "
+                  >
                     <!-- <hite-col :span="12" v-if="form.protocol === 'snmp'">
                     <hite-form-item label="共同体名" prop="parameters.community" key="parameters.community">
                       <hite-input
@@ -117,26 +240,56 @@
                     </hite-form-item>
                   </hite-col> -->
                     <hite-col :span="12" v-if="form.protocol === 'snmp'">
-                      <hite-form-item label="读共同体名" prop="parameters.communityRead" key="parameters.communityRead">
-                        <hite-input v-model="form.parameters.communityRead" maxlength="50"
-                          readonly="readonly"></hite-input>
+                      <hite-form-item
+                        label="读共同体名"
+                        prop="parameters.communityRead"
+                        key="parameters.communityRead"
+                      >
+                        <hite-input
+                          v-model="form.parameters.communityRead"
+                          maxlength="50"
+                          readonly="readonly"
+                        ></hite-input>
                       </hite-form-item>
                     </hite-col>
                     <hite-col :span="12">
-                      <hite-form-item label="端口" prop="parameters.port" key="parameters.port">
-                        <hite-input v-model="form.parameters.port" readonly="readonly"></hite-input>
+                      <hite-form-item
+                        label="端口"
+                        prop="parameters.port"
+                        key="parameters.port"
+                      >
+                        <hite-input
+                          v-model="form.parameters.port"
+                          readonly="readonly"
+                        ></hite-input>
                       </hite-form-item>
                     </hite-col>
                     <hite-col :span="12" v-if="form.protocol === 'snmp'">
-                      <hite-form-item label="写共同体名" prop="parameters.communityWrite" key="parameters.communityWrite">
-                        <hite-input v-model="form.parameters.communityWrite" maxlength="50"
-                          readonly="readonly"></hite-input>
+                      <hite-form-item
+                        label="写共同体名"
+                        prop="parameters.communityWrite"
+                        key="parameters.communityWrite"
+                      >
+                        <hite-input
+                          v-model="form.parameters.communityWrite"
+                          maxlength="50"
+                          readonly="readonly"
+                        ></hite-input>
                       </hite-form-item>
                     </hite-col>
                   </template>
                   <hite-col :span="24">
-                    <hite-form-item label="描述" prop="description" key="description">
-                      <hite-input v-model="form.description" type="textarea" :rows="3" readonly="readonly"></hite-input>
+                    <hite-form-item
+                      label="描述"
+                      prop="description"
+                      key="description"
+                    >
+                      <hite-input
+                        v-model="form.description"
+                        type="textarea"
+                        :rows="3"
+                        readonly="readonly"
+                      ></hite-input>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -144,10 +297,25 @@
             </hite-collapse-item>
             <hite-collapse-item title="资源范围" name="2">
               <main class="content">
-                <hite-form-item label="资源条件" prop="conditions" key="conditions"
-                  v-if="form.resourceClass != null && form.resourceClass != ''">
-                  <hite-filter-panel v-model="form.conditions" :level-limit="3" :columns="properties"
-                    :headerTitles="['参数', '属性名称', '比较符', '阈值', '关联条件']" readonly></hite-filter-panel>
+                <hite-form-item
+                  label="资源条件"
+                  prop="conditions"
+                  key="conditions"
+                  v-if="form.resourceClass != null && form.resourceClass != ''"
+                >
+                  <hite-filter-panel
+                    v-model="form.conditions"
+                    :level-limit="3"
+                    :columns="properties"
+                    :headerTitles="[
+                      '参数',
+                      '属性名称',
+                      '比较符',
+                      '阈值',
+                      '关联条件',
+                    ]"
+                    readonly
+                  ></hite-filter-panel>
                 </hite-form-item>
               </main>
             </hite-collapse-item>
@@ -156,20 +324,14 @@
       </section>
     </section>
     <tools-dialog :config="act"></tools-dialog>
-    <hite-dialog title="命中清单" :visible.sync="showResource" width="75%" height="80%" @close="showResource = false">
-      <div class="dialog-wrapper">
-        <div class="dialog-table">
-          <resource-list v-if="showResource" :credential="form" :meta="form.resourceClass" :conditions="form.conditions"></resource-list>
-        </div>
-      </div>
-      <div slot="footer" class="dialog-footer">
-        <hite-button @click="showResource = false">关闭</hite-button>
-      </div>
-    </hite-dialog>
+    <adapt-list ref="adaptListRef" :form="form"/>
   </div>
 </template>
 
 <script src="./visitKeyDetail.js">
 </script>
 
-<style lang="scss" scoped>.visitKeyDetail-container {}</style>
+<style lang="scss" scoped>
+.visitKeyDetail-container {
+}
+</style>

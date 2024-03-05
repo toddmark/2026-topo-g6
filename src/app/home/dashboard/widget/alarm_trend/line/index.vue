@@ -2,7 +2,7 @@
   <div class="lineChart-container">
     <div ref="chart" style="width: 100%; height: 100%;"></div>
     <no-data v-show="showNoData"></no-data>
-    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency" @beep="repaitChart"></hite-beeper>
+    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency" @beep="init"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
@@ -65,6 +65,9 @@
           if(res.status == 200) {
             this.form = res.data[0]
             if(!this.form) {
+              if(this.myChart) {
+                this.myChart.dispose()
+              }
               this.showNoData = true
               return
             }
@@ -72,11 +75,16 @@
             const legendData = []
             const levelArr = JSON.parse(JSON.stringify(this.settingData.alarmLevel)).sort((a,b)=>{return b-a})
             if(!levelArr || levelArr.length == 0) {
+              if(this.myChart) {
+                this.myChart.dispose()
+              }
               this.showNoData = true
               return
             }
             this.showNoData = false
-            this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
+            if(this.myChart == null || this.myChart.isDisposed()) {
+              this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
+            }
             levelArr.forEach(l => {
               series.push({
                 type: 'line',
@@ -187,54 +195,6 @@
           }
         })
 
-      },
-      repaitChart() {
-        this.getTimeRangeTime(this.settingData)
-        widgetService.queryWidgetByName.call(this, 'alarm_trend', {
-          beginTime: this.beginTime,
-          endTime: this.endTime,
-          config: this.settingData,
-          alarmLevel: this.settingData.alarmLevel.join(','),
-        }).then(res => {
-          if(res.status == 200) {
-            this.form = res.data[0]
-            if(!this.form) {
-              this.showNoData = true
-              return
-            }
-            const levelArr = JSON.parse(JSON.stringify(this.settingData.alarmLevel)).sort((a,b)=>{return b-a})
-            if(!levelArr || levelArr.length == 0) {
-              this.showNoData = true
-              return
-            }
-            this.showNoData = false 
-            const series = []
-            levelArr.forEach(l => {
-              series.push({
-                type: 'line',
-                name: this.levelEnumOptions[l],
-                smooth: true,
-                data: this.form[l].map(d => ({
-                  value: [d.time, d.value],
-                  label: {
-                    color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                    show: d.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-                  },
-                })),
-                itemStyle: {
-                  color: this.leverColor[l]
-                }
-              })
-
-            })
-            this.options.xAxis.min = this.beginTime
-            this.options.xAxis.max = this.endTime
-            this.options.series = series
-            this.myChart.setOption(this.options, true)
-          } else {
-            this.$refs.errNotice.open(res.message)
-          }
-        })
       },
       getTimeRangeTime(settingData) {
         if(settingData.timeRange === '1') {

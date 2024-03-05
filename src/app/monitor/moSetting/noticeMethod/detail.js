@@ -69,6 +69,7 @@ export default {
           noticeMethodOptMap[opt.value] = opt;
 
           this.$set(this.form.body, opt.value, {
+            alarmNotice: true,
             recoverNotice: true,
             alarmTitle: "",
             alarmContent: "",
@@ -188,6 +189,12 @@ export default {
 
       this.unsave = true;
     },
+    handleReceiverTypeChange(value) {
+      if (value === 0) {
+        this.form.accountGroupIds = [];
+        this.form.accountIds = [];
+      }
+    },
     goback() {
       if (this.unsave) {
         this.$confirm("有数据未保存，要返回吗?", "提示", {
@@ -243,16 +250,18 @@ export default {
 
           form.noticeMethod = form.noticeMethod.join(",");
 
-          form.body = Object.keys(form.body).reduce((body, key) => {
-            const item = form.body[key];
+          form.body = Object.keys(form.body)
+            .filter((key) => this.form.noticeMethod.includes(key))
+            .reduce((body, key) => {
+              const item = form.body[key];
 
-            item.accountIds = form.accountIds.join(",");
-            item.accountGroupIds = form.accountGroupIds.join(",");
-            item.receiverType = form.receiverType;
+              item.accountIds = form.accountIds.join(",");
+              item.accountGroupIds = form.accountGroupIds.join(",");
+              item.receiverType = form.receiverType;
 
-            body.push(item);
-            return body;
-          }, []);
+              body.push(item);
+              return body;
+            }, []);
 
           request(form).then((res) => {
             if (res.status === 200) {

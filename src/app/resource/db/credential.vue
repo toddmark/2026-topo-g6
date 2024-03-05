@@ -2,7 +2,7 @@
     <div>
         <el-alert :type="getStatus(item)" :closable="false" v-for="(item) in options" :key="item.value"
             style="margin-top: 5px;">
-            <el-row :span="24" :gutter="30" style="height: 22px;">
+            <el-row :span="24" :gutter="30" style="height: 22px;">{{data}}
                 <el-col :span="6" style="min-width: 180px;"><el-checkbox v-model="set[item.value]" :disabled="true">{{
                     item.label }}</el-checkbox></el-col>
                 <el-col :span="10" style="min-width: 280px;">

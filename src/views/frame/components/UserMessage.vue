@@ -78,12 +78,14 @@
         </p>
       </div>
     </el-card>
+    <audio ref="alarmBaritone" :loop="false" src="/static/media/alarm-baritone.mp3" preload="auto"></audio>
     <hite-beeper type="websocket" :topics="topic" @beep="loadTotal"></hite-beeper>
   </div>
 </template>
 
 <script>
 import userService from "@/api/userService";
+import { getObject, getArray } from "@/utils/index";
 
 export default {
   components: {
@@ -101,6 +103,10 @@ export default {
   },
   created() {
     this.loadTotal();
+    
+    // window.loadTotal = (...args) => {
+    //   this.loadTotal(...args);
+    // };
   },
   mounted() {
     this.theme = window.localStorage.getItem('theme') || 'dark'
@@ -156,7 +162,19 @@ export default {
         console.log(err);
       })
     },
-    loadTotal() {
+    loadTotal(data) {
+      console.log("loadTotal notice message", data)
+      if (data) {
+        const obj = getObject(data);
+        const topicData = getArray(obj[this.topic]);
+        const voiceEnable = topicData[0];
+        
+        // 播放告警声音
+        if (this.$store.state.app.supportAutoplayAudio && voiceEnable) {
+          this.$refs.alarmBaritone.play();
+        }
+      }
+
       userService.getMessageCount().then(res => {
         if (res.status == 200) {
           this.count = res.data;

@@ -310,6 +310,25 @@
                 </hite-row>
               </main>
             </hite-collapse-item>
+            <hite-collapse-item title="通知方式" name="4">
+              <main class="content">
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="通知方式名称" prop="noticeMethodId" key="noticeMethodId">
+                      <hite-select
+                        v-model="form.noticeMethodId"
+                        :options="noticeMethodOptions"
+                        placeholder="请选择"
+                        :disabled="ifDetailMode"
+                        clearable
+                        filterable
+                        default-first-option
+                      ></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+              </main>
+            </hite-collapse-item>
           </hite-collapse>
         </hite-form>
       </section>
@@ -492,6 +511,7 @@ import stormService from "@/api/monitor/netStormSetting.js";
 import { debounce } from "lodash";
 import jsonData from "@/app/monitor/topology/g6Assets/loading.json";
 import resourceService from "@/api/cmdb/resourceService";
+import noticeMethodService from "@/api/monitor/noticeMethodService";
 import server from "@/api/server";
 import { AlarmLevel } from "../../topology/g6Assets/utils";
 import AlarmInput from "@/app/components/alarm/input";
@@ -528,6 +548,7 @@ export default {
       },
       form: {
         id: null,
+        noticeMethodId: null,
         label: "",
         alarmLevel: 5,
         interval: 5,
@@ -692,6 +713,7 @@ export default {
           }
         },
       },
+      noticeMethodOptions: [],
     };
   },
 
@@ -782,6 +804,8 @@ export default {
   },
 
   mounted() {
+    const { resourceId } = this.$route.params;
+    
     if (resourceId) {
       this.form.label = "拓扑快捷创建";
       this.getNodeInfoByRoute();
@@ -800,6 +824,8 @@ export default {
         });
       });
     }
+
+    this.queryNoticeMethodOptions()
   },
 
   methods: {
@@ -837,6 +863,30 @@ export default {
         }
       }
       // console.log("span", this.spanArr1, this.spanArr2, this.linksTable);
+    },
+    queryNoticeMethodOptions() {
+      const config = {
+        pageNum: 1,
+        pageSize: 10000,
+        filters: [],
+        order: "",
+        sort: { column: "updatedTime", order: "desc" },
+      };
+
+      return noticeMethodService.queryConfigList(config).then((res) => {
+        if (res.status == 200) {
+          this.noticeMethodOptions = res.data.rows.map(
+            (item) => {
+              return {
+                label: item.label,
+                value: item.id,
+              };
+            }
+          );
+        } else {
+          this.$errorTip(res.message);
+        }
+      });
     },
     getDetail() {
       return new Promise((resolve, reject) => {

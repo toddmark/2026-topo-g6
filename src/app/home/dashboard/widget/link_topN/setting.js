@@ -38,7 +38,6 @@ export default {
         linkLabels: null,
         showItems: null,
         showItemsArray: [],
-        showItemsStr: '',
         selIndicatorItemsPage: [],
         topN: 5,
         showType: '1',
@@ -52,9 +51,6 @@ export default {
         ],
         showItems: [
           { required: true, validator: checkShowItems, trigger: 'change' }
-        ],
-        showItemsStr: [
-          { required: true, message: '不能为空', trigger: 'change' }
         ],
         orderItem: [
           { required: true, message: '不能为空', trigger: 'change' }
@@ -118,7 +114,6 @@ export default {
         this.form.linkLabels = this.localData.config.linkLabels
         this.form.showItems = this.localData.config.showItems
         this.form.showItemsArray = this.localData.config.showItemsArray
-        this.form.showItemsStr = this.localData.config.showItemsStr
         this.form.showType = this.localData.config.showType
         this.form.selIndicatorItemsPage = this.localData.config.selIndicatorItemsPage
         this.form.orderItem = this.localData.config.orderItem
@@ -330,13 +325,13 @@ export default {
       }
     },
     showTypeChange() {
-      this.form.showItems = null
-      this.form.showItemsArray = []
-      this.form.showItemsStr = ''
-      this.form.selIndicatorItemsPage = []
-      this.indicatorItemsPage = []
-      this.form.orderItem = null
-      this.orderItemOptions = []
+      // this.form.showItems = null
+      // this.form.showItemsArray = []
+      // this.form.showItemsStr = ''
+      // this.form.selIndicatorItemsPage = []
+      // this.indicatorItemsPage = []
+      // this.form.orderItem = null
+      // this.orderItemOptions = []
     }
   },
 };

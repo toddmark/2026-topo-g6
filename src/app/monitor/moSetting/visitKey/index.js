@@ -33,7 +33,8 @@ export default {
                 return isShowTestBtn(row.protocol);
               }
             },
-            { name: "download", label: "导出", icon: "&#xe654", act: this.download },
+            // { name: "download", label: "导出", icon: "&#xe654", act: this.download },
+            { name: "adapt", label: "适配", icon: "&#xe68c", act: this.adapt },
             { label: "编辑", icon: "&#xe692", permission: "resource:credential:edit", act: this.goEdit },
             {
               label: "删除", icon: "&#xe691", permission: "resource:credential:del", act: this.delVisitKey, validate: (row, index) => {
@@ -163,6 +164,9 @@ export default {
     },
     download(row){
       this.$download(this.$getServer().monitor, "/api/v1/monitor/credential/export/" + row.name);
+    },
+    adapt() {
+
     },
     openImport(){
       this.importConfig.visible = true;

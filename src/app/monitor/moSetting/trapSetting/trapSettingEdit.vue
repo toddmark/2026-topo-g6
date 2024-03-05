@@ -140,6 +140,24 @@
                 </hite-row>
               </main>
             </hite-collapse-item>
+            <hite-collapse-item title="通知方式" name="4">
+              <main class="content">
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="通知方式名称" prop="noticeMethodId" key="noticeMethodId">
+                      <hite-select
+                        v-model="form.noticeMethodId"
+                        :options="noticeMethodOptions"
+                        placeholder="请选择"
+                        clearable
+                        filterable
+                        default-first-option
+                      ></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+              </main>
+            </hite-collapse-item>
           </hite-collapse>
         </hite-form>
       </section>
