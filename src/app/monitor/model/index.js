@@ -43,16 +43,16 @@ export default {
         // },
         columns: [
           {
-            name: "xinghao",
+            name: "name",
             label: "型号",
             width: 260,
             // type: "router",
             // router: { name: "knowledgeDetail", params: ["categoryId", "id"] },
           },
-          { name: "ouaidi", label: "OID", width: 260 },
-          { name: "xilie", label: "系列", width: 260 },
+          { name: "oid", label: "OID", width: 260 },
+          { name: "series", label: "系列", width: 260 },
           {
-            name: "shebeitubiao",
+            name: "icon",
             label: "设备图标",
             type: "template",
             enum: "system_flag",
@@ -61,7 +61,7 @@ export default {
             search: false,
           },
           {
-            name: "shebeibeiban",
+            name: "backplaneIcon",
             label: "设备背板",
             type: "template",
             width: 250,
@@ -91,22 +91,30 @@ export default {
       modelDialogTitle: "",
       modelForm: getDefaultModelForm(),
       modelRules: {
-        xinghao: [{ required: true, message: "不能为空", trigger: "change" }],
+        name: [{ required: true, message: "不能为空", trigger: "change" }],
       },
       modelDialogVisible: false,
       modelDialogCfmLoading: false,
       modelDialogLoading: false,
       // model dialog end
-      xilieOptions: [],
+      seriesOptions: [],
     };
   },
   computed: {
-    ifHasSelectedId() {
+    ifHasSelectedItem() {
       const selectedData = getObject(this.selectedData);
-      return selectedData.id != null && selectedData.id !== "";
+      return selectedData.name != null && selectedData.name !== "";
     },
     showContent() {
-      return this.ifHasSelectedId;
+      return this.ifHasSelectedItem;
+    },
+    resourceLabel() {
+      const selectedData = getObject(this.selectedData);
+      return selectedData.label;
+    },
+    manufacturer() {
+      const selectedData = getObject(this.selectedData);
+      return selectedData.manufacturer;
     },
   },
   watch: {
@@ -124,22 +132,22 @@ export default {
 
       if (this.selectedData) {
         this.$nextTick(() => {
-          this.$refs.tree.setCurrentKey(this.selectedData.id);
+          this.$refs.tree.setCurrentKey(this.selectedData.name);
         });
       }
     },
     getTreeData() {
-      return mockRequest({
-        cb: () => {
-          this.treeData = this.__getOptions("network_manufacturer");
-        },
+      return service.queryMetaClasses().then((res) => {
+        if (res.status == 200) {
+          this.treeData = res.data;
+        }
       });
     },
     handleNodeClick(data) {
       if (!data) return;
 
       const ifReloadSameTreeNode =
-        data && this.selectedData && data.id === this.selectedData.id;
+        data && this.selectedData && data.name === this.selectedData.name;
 
       if (!ifReloadSameTreeNode) {
         // 记录新节点
@@ -149,17 +157,17 @@ export default {
         this.$refs.table.reloadData();
       }
     },
-    async refreshTree({ selectedId }) {
+    async refreshTree({ selectedName }) {
       await this.getTreeData();
 
-      const target = this.treeData.find((data) => data.id === selectedId);
+      const target = this.treeData.find((data) => data.name === selectedName);
       const selectedData = target ? target : this.treeData[0];
 
       this.handleNodeClick(selectedData);
 
       if (selectedData) {
         this.$nextTick(() => {
-          this.$refs.tree.setCurrentKey(selectedData.id);
+          this.$refs.tree.setCurrentKey(selectedData.name);
         });
       }
     },
@@ -168,43 +176,27 @@ export default {
       return (
         <div class="custom-tree-node">
           <div class="label-icon">
-            {data.label}({data.value})
+            {data.label}({data.name})
           </div>
-          {
-            <span class="node-btns">
-              <svg-icon
-                icon-class="edit"
-                title="编辑"
-                style="width: 28px;height: 32px;padding: 8px 6px;"
-                class-name="add"
-                on-click={(e) => this.openBrandDialogToEdit(e, node, data)}
-              />
-              <svg-icon
-                title="删除"
-                icon-class="delete"
-                style="width: 28px;height: 32px;padding: 8px 6px;"
-                class-name="delete"
-                on-click={(e) => this.deleteNode(e, node, data)}
-              />
-            </span>
-          }
         </div>
       );
     },
-    getxilieOptions() {
-      return mockRequest().then(() => {
-        this.xilieOptions = [
-          {
-            label: "系列1",
-            value: "1",
-          },
-          {
-            label: "系列2",
-            value: "2",
-          },
-        ];
-      })
-      .catch(() => {});
+    getSeriesOptions() {
+      return service
+        .querySeries()
+        .then((res) => {
+          if (res.status === 200) {
+            this.seriesOptions = res.data.map((item) => {
+              return {
+                label: item,
+                value: item,
+              };
+            });
+          }
+        })
+        .catch((err) => {
+          console.error(err);
+        });
     },
     openBrandDialogToAdd() {
       this.brandDialogTitle = "新增厂商";
@@ -228,21 +220,21 @@ export default {
       this.$refs.brandForm.validate((valid) => {
         // 验证通过
         if (valid) {
-          const ifAdd = this.brandForm.id == null;
+          const ifAdd = this.brandForm.name == null;
           const requestMethod = ifAdd ? mockRequest : mockRequest;
           console.log(this.brandForm);
 
           this.brandDialogLoading = true;
           // 发起新增请求
           requestMethod(this.brandForm)
-            .then((addId) => {
-              const selectedId = ifAdd ? addId : this.brandForm.id;
+            .then(() => {
+              const selectedName = this.brandForm.name;
               this.brandDialogLoading = false;
               // 新增成功关闭弹窗
               this.closeBrandDialog();
               this.$success(ifAdd ? "新增成功" : "保存成功");
               // 刷新左侧树
-              return this.refreshTree({ selectedId });
+              return this.refreshTree({ selectedName });
             })
             .catch(() => {
               this.brandDialogLoading = false;
@@ -267,7 +259,7 @@ export default {
         })
         .then(() => {
           // 刷新左侧树
-          return this.refreshTree({ selectedId: this.selectedData.id });
+          return this.refresh();
         })
         .catch((err) => {
           if (err === "cancel") {
@@ -281,60 +273,39 @@ export default {
         });
     },
     getTableData(config) {
-      // const model = JSON.parse(JSON.stringify(config));
-      // model.filters = this.__andFilter(
-      //   model.filters,
-      //   "ip",
-      //   "EQ",
-      //   this.selectedData.id
-      // );
+      const model = JSON.parse(JSON.stringify(config));
 
-      // // console.log(model);
+      model.filters = this.__andFilter(
+        model.filters,
+        "type",
+        "EQ",
+        this.selectedData.name
+      );
 
-      // service
-      //   .list("network", this.selectedData.value)
-      //   .then((res) => {
-      //     if (res.status == 200) {
-      //       this.page = res.data.map((item) => {
-      //         delete item.children;
-      //         return item;
-      //       });
-      //       this.tableConfig.total = res.data.total;
-      //     } else {
-      //       this.$error("读取失败", res);
-      //     }
-      //   })
-      //   .catch((err) => {
-      //     this.$error("读取失败", err);
-      //   });
-
-      this.page = [
-        {
-          id: 123,
-          xinghao: "HSM-MSP-40-00200",
-          ouaidi: "1.3.6.1.4.1.9.2360",
-          xilie: "赫思曼P5",
-          shebeitubiao: "9ffb7dc57b454a148252a37aeddd6c0a",
-          shebeibeiban: "b6244a4aa26744e0b459f3cc37d31273",
-        },
-        {
-          id: 234,
-          xinghao: "HSM-MSP-40-00200",
-          ouaidi: "1.3.6.1.4.1.9.2360",
-          xilie: "赫思曼P4",
-          shebeitubiao: "9ffb7dc57b454a148252a37aeddd6c0a",
-          shebeibeiban: "b6244a4aa26744e0b459f3cc37d31273",
-        },
-      ];
+      service
+        .queryModelPage(model)
+        .then((res) => {
+          if (res.status == 200) {
+            this.page = res.data.rows;
+            this.tableConfig.total = res.data.total;
+          } else {
+            this.$error("读取失败", res);
+          }
+        })
+        .catch((err) => {
+          this.$error("读取失败", err);
+        });
     },
     async openModelDialogToAdd() {
       this.modelDialogTitle = "新增型号";
       this.modelForm = {
         ...getDefaultModelForm(),
+        type: this.selectedData.name,
+        manufacturer: this.selectedData.manufacturer,
       };
       this.modelDialogVisible = true;
       this.modelDialogLoading = true;
-      await this.getxilieOptions();
+      await this.getSeriesOptions();
       this.modelDialogLoading = false;
     },
     async openModelDialogToEdit(data) {
@@ -344,7 +315,7 @@ export default {
       };
       this.modelDialogVisible = true;
       this.modelDialogLoading = true;
-      await this.getxilieOptions();
+      await this.getSeriesOptions();
       this.modelDialogLoading = false;
     },
     closeModelDialog() {
@@ -356,18 +327,21 @@ export default {
         // 验证通过
         if (valid) {
           const ifAdd = this.modelForm.id == null;
-          const requestMethod = ifAdd ? mockRequest : mockRequest;
+          const requestMethod = ifAdd ? service.addModel : service.editModel;
 
           this.modelDialogCfmLoading = true;
           // 发起新增请求
           requestMethod(this.modelForm)
-            .then((addId) => {
-              const selectedId = ifAdd ? addId : this.modelForm.id;
+            .then((res) => {
               this.modelDialogCfmLoading = false;
-              // 新增成功关闭弹窗
-              this.closeModelDialog();
-              this.$success(ifAdd ? "新增成功" : "保存成功");
-              this.$refs.table.reloadData();
+              if (res.status == 200) {
+                // 新增成功关闭弹窗
+                this.closeModelDialog();
+                this.$success(ifAdd ? "新增成功" : "保存成功");
+                this.$refs.table.reloadData();
+              } else {
+                this.$errorTip(res.message)
+              }
             })
             .catch(() => {
               this.modelDialogCfmLoading = false;
@@ -393,11 +367,11 @@ export default {
       }).then(() => {
         const deletingIds = selection.map((item) => item.id);
         service
-          .deleteItem(deletingIds)
+          .deleteModel(deletingIds)
           .then((res) => {
             if (res.status === 200) {
               this.$deleteInfo(res.data);
-              this.refreshTree({ selectedId: this.selectedData.id });
+              this.refresh();
               this.$refs.table.reloadData();
             } else {
               this.$errorTip("删除失败:" + res.message);
@@ -418,7 +392,7 @@ export default {
         type: "warning",
       }).then(() => {
         service
-          .deleteItem([id])
+          .deleteModel([id])
           .then((res) => {
             if (res.status === 200) {
               this.$deleteInfo(res.data);
@@ -438,6 +412,9 @@ export default {
             });
           });
       });
+    },
+    refresh() {
+      return this.refreshTree({ selectedName: this.selectedData.name });
     },
   },
 };
