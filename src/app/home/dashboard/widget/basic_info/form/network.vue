@@ -121,7 +121,7 @@
             </hite-tooltip>
           </tr> -->
           <tr class="tr">
-            <th style="border-bottom: 0 none;">描述</th>
+            <th style="border-bottom: 0 none;">系统描述</th>
             <hite-tooltip effect="dark" :content="form.systemDesc" :disabled="form.systemDesc == null || form.systemDesc == ''" placement="top-start">
               <td colspan="3" style="padding-left: 0; padding-right: 0; border-bottom: 0 none;">
                 <textarea v-model="form.systemDesc" readonly class="mul-line-textarea" :style="'-webkit-line-clamp:' + lineClampNum + ';height:' + remarkTdHeight + 'px;'">
