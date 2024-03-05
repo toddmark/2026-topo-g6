@@ -51,7 +51,7 @@
         rgba(58, 156, 227, 0.252) 19.739176%,
         rgba(58, 156, 227, 0) 100%
     );
-    width: 480px;
+    width: 100%;
     height: 40px;
     margin-top: -2px;
     justify-content: space-between;
@@ -106,7 +106,7 @@
 
           .base-header-tab-title {
             text-shadow: 0 0 4px rgba(232, 251, 255, 0.6);
-            width: 24px;
+            width: 64px;
             height: 20px;
             overflow-wrap: break-word;
             color: rgba(232, 251, 255, 1);
@@ -115,7 +115,7 @@
             text-align: center;
             white-space: nowrap;
             line-height: 20px;
-            margin: 11px 0 0 20px;
+            margin: 11px 0 0 0;
           }
 
           .base-header-tab-bg {
@@ -136,7 +136,7 @@
       }
 
       .base-header-tab-inactivated {
-        width: 11px;
+        width: 64px;
         height: 20px;
         overflow-wrap: break-word;
         color: rgba(188, 210, 231, 0.6);
@@ -145,7 +145,7 @@
         text-align: center;
         white-space: nowrap;
         line-height: 20px;
-        margin: 10px 40px 0 26px;
+        margin: 10px 0 0 0;
       }
     }
   }

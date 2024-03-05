@@ -1,5 +1,6 @@
 import industrialScreenResourceCount from "@/app/home/industrialScreen/resourceCount/index.vue";
 import industrialScreenPerformanceTop5 from "@/app/home/industrialScreen/performanceTop5/index.vue";
+import industrialScreenPerformance2Top10 from "@/app/home/industrialScreen/performance2Top10/index.vue";
 import midLeftJson from "./midLeft.json"
 import midRightJson from "./midRight.json"
 import midTopJson from "./midTop.json"
@@ -10,7 +11,7 @@ const $scaleMode = "16:9"; //目前支持参数 "16:9"、"stretch" (变形拉伸
 
 export default {
   name: "industrialScreen",
-  components: {industrialScreenResourceCount,industrialScreenPerformanceTop5},
+  components: {industrialScreenResourceCount,industrialScreenPerformanceTop5,industrialScreenPerformance2Top10},
   computed: {},
   data() {
     return {
@@ -32,7 +33,7 @@ export default {
           resourceCount:15,
           networkTop5:15,
           hostTop5:15,
-          linkTop10:60
+          linkTop10:5
         }
       },
       dateHandler: null

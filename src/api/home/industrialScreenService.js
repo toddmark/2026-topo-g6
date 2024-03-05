@@ -11,7 +11,7 @@ const queryResourceCount = function(params) {
 
 const queryPerformanceTopN = function(params) {
   return opsRequest({
-    url: '/api/v1/index/widget/performance/topn',
+    url: '/api/v1/index/widget/data/multiIndicatorTopN',
     method: 'post',
     data: params
   })

@@ -41,18 +41,40 @@
           title:'服务器设备性能TOP5',
           resourceClass: 'host',
           leftIndicator: {
-            name: 'cpu',
+            name: 'host_cpus',
             label: 'CPU',
             item: 'usage'
           },
           rightIndicator: {
-            name: 'memory',
+            name: 'host_memory',
             label: '内存',
             item: 'usage'
           }
         }"/>
       </div>
-      <div class="industrial-screen-link-top10">链路质量TOP10</div>
+      <div class="industrial-screen-link-top10">
+        <industrial-screen-performance2-top10 :data-change-seconds="config.tabChangeSeconds.linkTop10" :config="{
+          title:'链路质量TOP10',
+          resourceClass: 'Link',
+          indicators:[
+            {
+              name: 'link_status',
+              label: '总流量',
+              item: 'octets'
+            },
+            {
+              name: 'link_status',
+              label: '总丢包数',
+              item: 'discards'
+            },
+            {
+              name: 'link_status',
+              label: '总错包数',
+              item: 'errors'
+            }
+          ]
+        }"/>
+      </div>
       <div class="industrial-screen-alarm">当前告警</div>
       <div class="industrial-screen-health">健康评估统计</div>
       <div class="industrial-screen-alarm-d7">近7天告警趋势</div>
@@ -185,7 +207,6 @@
     top: 730px;
     width: 897px;
     height: 300px;
-    background-color: green;
   }
 
   .industrial-screen-alarm {
