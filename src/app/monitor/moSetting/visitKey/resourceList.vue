@@ -1,6 +1,6 @@
 <template>
   <el-tabs type="card" v-model="current">
-    <el-tab-pane label="命中清单" name="hit">
+    <el-tab-pane label="适用资源" name="hit">
       <hite-main-table v-if="current === 'hit'" ref="table" v-model="hitConfig" :page="page" @load="loadPage"
         :readonly="true">
         <template v-slot:row="scope">

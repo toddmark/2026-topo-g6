@@ -196,7 +196,7 @@
             :listData="tipInfoTreeData"
             ref="tipInfoList"
             @check="tipInfoCheck"
-            :disabled="form.config.tipInfoDisabled"
+            :disabled="!tipInfoBtnEdit"
           />
         </el-collapse-item>
         <el-collapse-item v-if="form.resourceId" name="4">
@@ -205,7 +205,7 @@
             <span
               v-if="contextMenuBtnEdit"
               class="collapse-title-edit"
-              @click.stop="rightMenuEdit"
+              @click.stop="contextMenuEdit"
             >
               <el-tooltip key="edit-tipInfo" content="编辑" placement="bottom">
                 <hite-svg-theme class="icon" icon="#icon-bianji" />
@@ -214,7 +214,7 @@
             <span
               v-else
               class="collapse-title-reset"
-              @click.stop="rightMenuReset"
+              @click.stop="contextMenuReset"
             >
               <el-tooltip
                 key="reset-menu-info"
@@ -226,10 +226,10 @@
             </span>
           </template>
           <DragCheckListVue
-            :listData="rightMenuTreeData"
-            ref="rightMenuList"
-            @check="rightMenuCheck"
-            :disabled="form.config.contextMenuInfoDisabled"
+            :listData="contextMenuTreeData"
+            ref="contextMenuList"
+            @check="contextMenuCheck"
+            :disabled="!contextMenuBtnEdit"
           />
         </el-collapse-item>
       </fragment>
@@ -308,13 +308,7 @@ import IndicatorConfig from "@/app/monitor/topology/childComps/indicatorConfig.v
 import { getCategoryTree } from "@/api/topology";
 import DragCheckListVue from "../childComps/DragCheckList.vue";
 import { nodeLabelOptions } from "../constant";
-
-const RIGHT_MENU = [
-  { id: 1, label: "实时告警" },
-  { id: 2, label: "性能详情" },
-  { id: 3, label: "配置详情" },
-  { id: 4, label: "Ping" },
-];
+import toolService from "@/api/operation/toolService";
 
 export default {
   name: "TopoNodeEdit",
@@ -360,12 +354,12 @@ export default {
         showHalo: false,
         performance: {},
         tipInfo: [],
-        rightMenuTreeData: [],
+        contextMenuTreeData: [],
       },
       virtualNodeTreeData: [],
       virtualNodeDefaultCheckedKeys: [],
       virtualNodeDialog: false,
-      rightMenuTreeData: JSON.parse(JSON.stringify(RIGHT_MENU)),
+      contextMenuTreeData: [],
       tipInfoTreeData: [],
       nodeLabelOptions,
     };
@@ -423,12 +417,12 @@ export default {
         }
 
         if (config.contextMenuInfo?.length > 0) {
-          this.rightMenuTreeData = config.contextMenuInfo;
+          this.contextMenuTreeData = config.contextMenuInfo;
           const checked = config.contextMenuInfo
             .filter((item) => item.checked)
             .map((item) => item.id);
           this.$nextTick(() => {
-            this.$refs.rightMenuList?.setCheckedKeys(config.contextMenuInfo);
+            this.$refs.contextMenuList?.setCheckedKeys(config.contextMenuInfo);
           });
         }
 
@@ -475,6 +469,7 @@ export default {
       // console.log("🚀 ~ resourceChange ~ val:", val);
       const { metaClass, icon, label } = val;
       this.updateTipInfo(metaClass);
+      this.getContextMenuInfo(metaClass);
       if (id === undefined) {
         this.form.resourceId = null;
         this.form.resourceClass = "";
@@ -547,7 +542,7 @@ export default {
       this.$emit("updateNodeInfo", this.form);
     },
 
-    rightMenuCheck(data) {
+    contextMenuCheck(data) {
       this.form.config.contextMenuInfo = data;
       this.$emit("updateNodeInfo", this.form);
     },
@@ -585,10 +580,6 @@ export default {
             });
           } else {
             this.tipInfoTreeData = serverData;
-            console.log(
-              "🚀 ~ service.getIndicatorConfig ~ serverData:",
-              serverData
-            );
             // config.tipInfo = serverData;
           }
           this.origin.tipInfo = JSON.parse(JSON.stringify(serverData));
@@ -599,7 +590,6 @@ export default {
 
     tipInfoCheck(data) {
       this.form.config.tipInfo = data;
-      this.$emit("updateNodeInfo", this.form);
       this.$emit("updateNodeInfo", this.form);
     },
 
@@ -617,6 +607,7 @@ export default {
     tipInfoEdit() {
       this.tipInfoBtnEdit = false;
       this.form.config.tipInfoDisabled = false;
+      this.$emit("updateNodeInfo", this.form);
     },
 
     tipInfoReset() {
@@ -628,17 +619,18 @@ export default {
       this.$emit("updateNodeInfo", this.form);
     },
 
-    rightMenuEdit() {
+    contextMenuEdit() {
       this.contextMenuBtnEdit = false;
       this.form.config.contextMenuInfoDisabled = false;
+      this.$emit("updateNodeInfo", this.form);
     },
 
-    rightMenuReset() {
+    contextMenuReset() {
       this.contextMenuBtnEdit = true;
       this.form.config.contextMenuInfoDisabled = true;
       this.form.config.contextMenuInfo = [];
-      this.rightMenuTreeData = JSON.parse(JSON.stringify(RIGHT_MENU));
-      this.$refs.rightMenuList?.setCheckedKeys([]);
+      this.contextMenuTreeData = this.origin.contextMenuTreeData;
+      this.$refs.contextMenuList?.setCheckedKeys([]);
       this.$emit("updateNodeInfo", this.form);
     },
 
@@ -647,6 +639,24 @@ export default {
       this.virtualNodeDefaultCheckedKeys = [];
       this.form.config.virtualNode = {};
       this.virtualNodeDialog = false;
+    },
+
+    getContextMenuInfo(metaClass) {
+      toolService.getContextMenu(metaClass).then((res) => {
+        const originData = res.data.map((item) => {
+          return {
+            id: item.value,
+            label: item.label,
+            name: item.label,
+            checked: false,
+          };
+        });
+        const { config } = this.form;
+        this.origin.contextMenuTreeData = originData;
+        if (config.contextMenuInfo?.length === 0) {
+          this.contextMenuTreeData = originData;
+        }
+      });
     },
   },
 };

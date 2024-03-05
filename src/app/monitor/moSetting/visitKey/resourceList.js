@@ -205,7 +205,7 @@ export default {
         this.test.message = "测试失败";
       })
     },
-    confirmReconnect(){      
+    confirmReconnect(){
       credentialService.setCredential(this.credential.id, this.credential.protocol, this.test.resourceId).then( res => {
         if(res.status == 200){
           this.closeReconnect();
@@ -227,7 +227,7 @@ export default {
     },
     getStatus(row){
       let item = this.map[row.id];
-      
+
       if(item != null){
         if(item.status === 1){
           return "success";
@@ -249,7 +249,7 @@ export default {
   },
   computed: {
     usedTitle() {
-      return "已关联 (" + this.used.length + ")";
+      return "绑定资源(" + this.used.length + ")";
     }
   }
 };
