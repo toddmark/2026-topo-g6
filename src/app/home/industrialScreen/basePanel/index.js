@@ -7,7 +7,9 @@ export default {
     },
     tabs: {
       type: Array,
-      default: []
+      default: () => {
+        return [];
+      }
     },
     tabChangeSeconds: {
       type: Number,

@@ -3,9 +3,9 @@
     <hite-form-item :label="label" prop="currentValue" iStyle="padding-right: 0px">
       <hite-static-table v-if="tableConfig != null" ref="table" :config="tableConfig" :value="shell.currentValue" :readonly="localReadonly">
         <template #headers v-if="!localReadonly">
-          <a @click="onSelectClick" style="margin-left: 12px; color: #39adff">
+          <a @click="onSelectClick" style="margin-left: 12px; color: #39adff" v-if="selectable">
             <span style="margin-left: 4px">选择</span></a>
-          <a @click="onAddClick" style="margin-left: 12px; color: #39adff">
+          <a @click="onAddClick" style="margin-left: 12px; color: #39adff" v-if="creatable">
             <span style="margin-left: 4px">新增</span></a>
         </template>
       </hite-static-table>

@@ -134,7 +134,49 @@ export default {
               color: 'rgba(172,223,245,0.1)'
             },
             data: [] // [-10, -25, -30, -70, -90] 从下向上
-          }
+          },
+          {
+            name: 'lines-right',
+            type: 'lines',
+            coordinateSystem: 'cartesian2d',
+            effect: {
+              show: true,
+              period: 2.5,
+              trailLength: 0.5, //控制拖尾长度
+              symbolSize: 10,
+              symbol: 'rect',
+              loop: true,
+              color: '#fff' //流光颜色
+            },
+            lineStyle: {
+              width: 0,
+              opacity: 0.6,
+              curveness: 0
+            },
+            z: 99,
+            data: [],
+          },
+          {
+            name: 'lines-left',
+            type: 'lines',
+            coordinateSystem: 'cartesian2d',
+            effect: {
+              show: true,
+              period: 2.5,
+              trailLength: 0.5, //控制拖尾长度
+              symbolSize: 10,
+              symbol: 'rect',
+              loop: true,
+              color: '#fff' //流光颜色
+            },
+            lineStyle: {
+              width: 0,
+              opacity: 0.6,
+              curveness: 0
+            },
+            z: 99,
+            data: [],
+          },
         ]
       }
     }
@@ -153,10 +195,10 @@ export default {
     loadData() {
       return industrialScreenService.queryPerformanceTopN({
         resourceClass: this.config.resourceClass,
-        indicator: this.indicatorsName([this.config.leftIndicator,this.config.rightIndicator]),
-        indicatorItem: this.indicatorsFullName([this.config.leftIndicator,this.config.rightIndicator]),
+        indicator: this.indicatorsName([this.config.leftIndicator, this.config.rightIndicator]),
+        indicatorItem: this.indicatorsFullName([this.config.leftIndicator, this.config.rightIndicator]),
         topN: 5,
-        orderItem: this.isLeft ? this.indicatorFullName(this.config.leftIndicator): this.indicatorFullName(this.config.rightIndicator),
+        orderItem: this.isLeft ? this.indicatorFullName(this.config.leftIndicator) : this.indicatorFullName(this.config.rightIndicator),
         orderType: 'desc'
       }).then(res => {
         if (res.status === 200) {
@@ -171,11 +213,11 @@ export default {
     indicatorFullName(indicator) {
       return indicator.name + "." + indicator.item;
     },
-    indicatorsName(indicators){
-      return indicators.map(item=>item.name).join(",");
+    indicatorsName(indicators) {
+      return indicators.map(item => item.name).join(",");
     },
-    indicatorsFullName(indicators){
-      return indicators.map(item=>this.indicatorFullName(item)).join(",");
+    indicatorsFullName(indicators) {
+      return indicators.map(item => this.indicatorFullName(item)).join(",");
     },
     updateChart() {
       if (!this.chart) {
@@ -185,16 +227,30 @@ export default {
       this.chartOption.yAxis[0].data = [];
       this.chartOption.series[0].data = []; //right
       this.chartOption.series[1].data = []; //left 需要取反
-      data.list.forEach(p => {  //反着放
+      this.chartOption.series[2].data = []; //right特效
+      this.chartOption.series[3].data = []; //left特效 需要取反
+      data.list.forEach((p, index) => {  //反着放
         this.chartOption.yAxis[0].data.unshift(p.ip);
         this.chartOption.series[0].data.unshift(p[this.indicatorFullName(this.config.rightIndicator)]);
         this.chartOption.series[1].data.unshift(-p[this.indicatorFullName(this.config.leftIndicator)]);
+        this.chartOption.series[2].data.unshift({
+          coords: [
+            [0, data.list.length-index-1],
+            [p[this.indicatorFullName(this.config.rightIndicator)], data.list.length-index-1]
+          ]
+        });
+        this.chartOption.series[3].data.unshift({
+          coords: [
+            [0, data.list.length-index-1],
+            [-p[this.indicatorFullName(this.config.leftIndicator)], data.list.length-index-1]
+          ]
+        });
       });
       this.chart.setOption(this.chartOption, true);
     }
   },
   destroyed() {
-    if(this.chart){
+    if (this.chart) {
       this.chart.dispose();
     }
   },

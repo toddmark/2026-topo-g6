@@ -531,6 +531,9 @@ Vue.mixin({
     __parseTableConfig(config, operation) {
       return formUtils.parseTableConfig(config, operation);
     },
+    __parseFormColumns(raw) {
+      return formUtils.buildColumns(raw);
+    },
     __getAlarmLevelColor(level) {
       if (level == "1") {
         return "alarm-level-hint-color"
