@@ -85,7 +85,7 @@
 
 <script>
 import userService from "@/api/userService";
-import { getObject } from "@/utils/index";
+import { getObject, getArray } from "@/utils/index";
 
 export default {
   components: {
@@ -103,6 +103,7 @@ export default {
   },
   created() {
     this.loadTotal();
+    
     // window.loadTotal = (...args) => {
     //   this.loadTotal(...args);
     // };
@@ -162,11 +163,14 @@ export default {
       })
     },
     loadTotal(data) {
+      console.log("loadTotal notice message", data)
       if (data) {
         const obj = getObject(data);
+        const topicData = getArray(obj[this.topic]);
+        const voiceEnable = topicData[0];
         
         // 播放告警声音
-        if (this.$store.state.app.supportAutoplayAudio && obj.voiceEnable) {
+        if (this.$store.state.app.supportAutoplayAudio && voiceEnable) {
           this.$refs.alarmBaritone.play();
         }
       }
