@@ -171,6 +171,7 @@
                       v-model="modelForm.name"
                       :maxlength="50"
                       placeholder="请输入"
+                      :disabled="ifEditMode"
                     ></hite-input>
                   </hite-form-item>
                 </hite-col>

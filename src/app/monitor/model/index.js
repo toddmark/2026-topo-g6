@@ -116,6 +116,12 @@ export default {
       const selectedData = getObject(this.selectedData);
       return selectedData.manufacturer;
     },
+    ifAddMode() {
+      return this.modelForm.id == null;
+    },
+    ifEditMode() {
+      return this.modelForm.id != null;
+    },
   },
   watch: {
     filterText(val) {
@@ -326,8 +332,7 @@ export default {
       this.$refs.modelForm.validate((valid) => {
         // 验证通过
         if (valid) {
-          const ifAdd = this.modelForm.id == null;
-          const requestMethod = ifAdd ? service.addModel : service.editModel;
+          const requestMethod = this.ifAddMode ? service.addModel : service.editModel;
 
           this.modelDialogCfmLoading = true;
           // 发起新增请求
@@ -337,7 +342,7 @@ export default {
               if (res.status == 200) {
                 // 新增成功关闭弹窗
                 this.closeModelDialog();
-                this.$success(ifAdd ? "新增成功" : "保存成功");
+                this.$success(this.ifAddMode ? "新增成功" : "保存成功");
                 this.$refs.table.reloadData();
               } else {
                 this.$errorTip(res.message)
