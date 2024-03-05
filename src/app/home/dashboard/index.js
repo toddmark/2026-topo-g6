@@ -42,6 +42,8 @@ import Subordinate_deviceSetting from './widget/subordinate_device/setting.vue';
 import Subordinate_deviceChart from './widget/subordinate_device/chart.vue';
 import HealthSetting from './widget/health/setting.vue';
 import HealthChart from './widget/health/chart.vue';
+import Operational_overviewSetting from './widget/operational_overview/setting.vue'
+import Operational_overviewChart from './widget/operational_overview/chart.vue'
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
 
@@ -91,7 +93,9 @@ export default {
     Subordinate_deviceSetting,
     Subordinate_deviceChart,
     HealthSetting,
-    HealthChart
+    HealthChart,
+    Operational_overviewSetting,
+    Operational_overviewChart
   },
   props: {
     type: {}
