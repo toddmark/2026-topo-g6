@@ -16,13 +16,31 @@ export default {
         //   topics: "notice_message_" + this.$store.getters.userInfo.id,
         // },
         selectMode: "multi",
-        columns: [{ name: "title", label: "告警内容", type: "template", width: 300 },
+        columns: [{ name: "content.content", label: "消息内容", width: 150 },
+        { name: "title", label: "告警名称", type: "template", width: 150 },
         { name: "time", label: "时间", type: Date, width: 100 },
         { name: "alarm_status", label: "类型", type: "template", search: false, width: 100 },
         { name: "status", label: "状态", enum: "message_status", type: "template", width: 100 },
         ],
         operation: {
-          actions: [{ name: "del", label: "删除", icon: "delete", act: this.del }]
+          actions: [
+            {
+              name: "del",
+              label: "删除",
+              icon: "&#xe691",
+              act: this.del
+            },
+            {
+              name: "read",
+              label: "已读",
+              icon: "&#xe692",
+              act: this.read,
+              hide: true,
+              validate: (row, index) => {
+                return row.status == "2";
+              }
+            },
+          ]
         },
       },
       page: [],
@@ -82,6 +100,19 @@ export default {
         } else {
           // this.$message.error("全部已读失败：" + res.message);
           this.$errorTip("全部已读失败：" + res.message);
+          console.log(res);
+        }
+      }).catch(err => {
+        console.log(err);
+      })
+    },
+    read({id}) {
+      userService.readMessage(id).then(res => {
+        if (res.status == 200) {
+          this.$refs.table.reloadData();
+        } else {
+          // this.$message.error("已读失败：" + res.message);
+          this.$errorTip("已读失败：" + res.message);
           console.log(res);
         }
       }).catch(err => {
