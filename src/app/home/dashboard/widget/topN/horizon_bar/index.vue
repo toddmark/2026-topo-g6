@@ -2,7 +2,7 @@
   <div class="barChart-container">
     <div ref="chart" style="width: 100%; height: 100%;"></div>
     <no-data v-show="showNoData"></no-data>
-    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency" @beep="repaitChart"></hite-beeper>
+    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency" @beep="init"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
@@ -60,16 +60,24 @@
           if(res.status == 200) {
             this.colInfo = res.data[0].columns != null? res.data[0].columns[0]: null
             if(!this.colInfo) {
+              if(this.myChart) {
+                this.myChart.dispose()
+              }
               this.showNoData = true
               return
-            }
-            this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
+            }       
             this.form = res.data[0].list != null? res.data[0].list: null
             if(!this.form) {
+              if(this.myChart) {
+                this.myChart.dispose()
+              }
               this.showNoData = true
               return
             }
             this.showNoData = false  
+            if(this.myChart == null || this.myChart.isDisposed()) {
+              this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
+            }
             const series = [{
               type: 'bar',
               data: this.form.map((item, index) => {
@@ -162,61 +170,6 @@
           }
         })
         
-      },
-      repaitChart() {
-        return widgetService.queryWidgetByName.call(this, 'topN', {
-          resourceClass: this.settingData.resourceClass,
-          resourceIds: this.settingData.resourceIds,
-          config: this.settingData,
-          indicator: this.settingData.indicator,
-          indicatorItem: this.settingData.indicatorItem,
-          topN: this.settingData.topN,
-          orderItem: this.settingData.indicatorItem,
-          orderType: this.settingData.orderType,
-        }).then(res => {
-          if(res.status == 200) {
-            this.colInfo = res.data[0].columns != null? res.data[0].columns[0]: null
-            if(!this.colInfo) {
-              this.showNoData = true
-              return
-            }
-            this.form = res.data[0].list != null? res.data[0].list: null
-            if(!this.form) {
-              this.showNoData = true
-              return
-            }
-            this.showNoData = false
-            const series = [{
-              type: 'bar',
-              data: this.form.map((item, index) => {
-                const value = item[this.colInfo.name]
-                return {
-                  name: item.resourceLabel,
-                  value: [item.resourceLabel, value],
-                  itemStyle: {
-                    color: '#2F8FFF'
-                  },
-                  label: {
-                    color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                    offset: [25, 0],
-                    position: 'right',
-                    show: item.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-                  }
-                }
-              }),
-              encode: {
-                  x: 1,
-                  y: 0,
-              },
-            }]
-            this.options.title.subtext = this.colInfo.unit
-            this.options.yAxis.data = this.form.map(item => item.resourceLabel).reverse()
-            this.options.series = series
-            this.myChart.setOption(this.options, true)
-          } else {
-            this.$refs.errNotice.open(res.message)
-          }
-        })
       },
     },
   }
