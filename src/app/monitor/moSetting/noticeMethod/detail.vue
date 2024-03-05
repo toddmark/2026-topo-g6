@@ -219,6 +219,7 @@
                       <hite-radio-group
                         v-model="form.receiverType"
                         :options="receiverTypeOptions"
+                        @change="handleReceiverTypeChange"
                       />
                     </hite-form-item>
                   </el-col>
