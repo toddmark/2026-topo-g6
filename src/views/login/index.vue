@@ -35,7 +35,7 @@
                 ref="password"
                 v-model="loginForm.password"
                 type="text"
-                :class="[{ pshide: passwordType === 'password' }, 'password']"
+                :class="[{ pshide: passwordType === 'password' && loginForm.password != null && loginForm.password !== '' }, 'password']"
                 placeholder="密码"
                 name="password"
                 tabindex="2"

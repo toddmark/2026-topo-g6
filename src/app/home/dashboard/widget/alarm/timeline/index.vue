@@ -348,7 +348,7 @@
         return widgetService.queryWidgetByName.call(this, 'alarm', {
           resourceClass: this.settingData.resourceClass != null && this.settingData.resourceClass.length > 0? this.settingData.resourceClass.join(','): null,
           resourceId: this.settingData.resourceId != null && this.settingData.resourceId.length > 0? this.settingData.resourceId.join(','): null,
-          alarmLevel: this.currLevelArr && this.currLevelArr.length > 0? this.currLevelArr.join(','): null,
+          alarmLevel: this.currLevelArr && this.currLevelArr.length > 0? this.currLevelArr.join(','): (this.settingData.showRecentRecoverInterval? this.settingData.alarmLevel.join(',') + ',0': this.settingData.alarmLevel.join(',')),
           alarmType: this.currTypeArr && this.currTypeArr.length > 0? this.currTypeArr.join(','): this.alarmType,
           recentRecoverInterval: this.settingData.showRecentRecoverInterval? -this.settingData.recentRecoverInterval: null,
           config: this.settingData,
