@@ -25,6 +25,14 @@ const queryAlarmDayN = function(params) {
   })
 }
 
+const queryAlarms = function(params) {
+  return opsRequest({
+    url: '/api/v1/index/widget/data/alarm',
+    method: 'post',
+    data: params
+  })
+}
+
 const queryHealthCount = function(metaClass) {
   return monitorRequest({
     url: '/api/v1/monitor/resource/fitness/byMeta/'+metaClass,
@@ -35,6 +43,7 @@ const queryHealthCount = function(metaClass) {
 
 export default {
   queryResourceCount,
+  queryAlarms,
   queryPerformanceTopN,
   queryAlarmDayN,
   queryHealthCount

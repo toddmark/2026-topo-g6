@@ -30,7 +30,7 @@ export default {
   },
   computed: {
     isTopType(){
-      return this.currentTypeName === "network" || this.currentTypeName === "host";
+      return this.currentTypeName === "network" || this.currentTypeName === "host" || this.currentTypeName === "Link";
     }
   },
   watch: {
@@ -41,7 +41,7 @@ export default {
   created() {
     metaService.getResourceTree().then(res => {
       if (res.status === 200) {
-        this.treeData = res.data.children.filter(node => node.name === "network" || node.name === "host");
+        this.treeData = res.data.children.filter(node => node.name === "network" || node.name === "host" || node.name === "Link");
         this.loadSettings(this.treeData[0].name).then(()=>{
           this.$nextTick(() => {
             this.$watchPropsChange(['settings'] )

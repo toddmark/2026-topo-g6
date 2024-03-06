@@ -3,10 +3,10 @@ import industrialScreenPerformanceTop5 from "@/app/home/industrialScreen/perform
 import industrialScreenPerformance2Top10 from "@/app/home/industrialScreen/performance2Top10/index.vue";
 import IndustrialScreenAlarm7d from "@/app/home/industrialScreen/alarm7d/index.vue";
 import IndustrialScreenHealth from "@/app/home/industrialScreen/health/index.vue";
+import IndustrialScreenAlarm from "@/app/home/industrialScreen/alarm/index.vue";
 import midLeftJson from "./midLeft.json"
 import midRightJson from "./midRight.json"
 import midTopJson from "./midTop.json"
-
 
 const $designWidth = 1920;
 const $designHeight = 1080;
@@ -15,6 +15,7 @@ const $scaleMode = "16:9"; //目前支持参数 "16:9"、"stretch" (变形拉伸
 export default {
   name: "industrialScreen",
   components: {
+    IndustrialScreenAlarm,
     IndustrialScreenHealth,
     IndustrialScreenAlarm7d,
     industrialScreenResourceCount,
@@ -45,6 +46,8 @@ export default {
           linkTop10:5,
           alarm7d:60,
           health:15,
+          currentAlarmRefresh:1500,
+          currentAlarmChange:3,
         }
       },
       dateHandler: null
