@@ -76,7 +76,6 @@ export default {
       this.$set(this.data, item.protocol, { credential: item.name, protocol: item.protocol, credentialId: item.id, status: 0, resourceId: this.id });
     },
     openTest(item) {
-      console.log(item);
       this.test.item = item;
       this.test.result = 0;
       this.test.message = "";

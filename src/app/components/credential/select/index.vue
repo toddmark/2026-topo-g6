@@ -66,6 +66,7 @@ export default {
       this.get(this.value);
     }
   },
+
   watch: {
     value: {
       handler(val) {
@@ -77,6 +78,7 @@ export default {
       },
       deep: true
     },
+
     credential: {
       handler(val) {
         if (val == null || val.name == null) {

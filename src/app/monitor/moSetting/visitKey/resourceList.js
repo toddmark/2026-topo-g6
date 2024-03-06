@@ -40,7 +40,7 @@ export default {
                   return false;
                 }
               }, act: (row, index) => {
-                this.openReconnect(row);
+                this.confirmReconnect(row);
               }
             },
             {
@@ -187,16 +187,16 @@ export default {
       this.test.result = 0;
       this.test.resourceId = row.id;
       // this.test.visible = true;
-      this.reconnect(row.id, resolve, reject)
+      this.reconnect(row, resolve, reject)
     },
 
-    reconnect(id, resolve, reject) {
+    reconnect(row, resolve, reject) {
       toolService.testConnection(id, this.credential.id).then(res => {
         if (res.status == 200) {
           if (res.data === true) {
             this.test.result = 1;
             this.test.message = "";
-            this.confirmReconnect(resolve, reject);
+            this.confirmReconnect(row, resolve, reject);
           } else {
             this.test.result = -1;
             this.test.message = "测试失败";
@@ -212,7 +212,8 @@ export default {
       })
     },
 
-    confirmReconnect(resolve, reject) {
+    confirmReconnect(row, resolve, reject) {
+      this.test.resourceId = row.id;
       credentialService.setCredential(this.credential.id, this.credential.protocol, this.test.resourceId).then(res => {
         if (res.status == 200) {
           this.closeReconnect();
