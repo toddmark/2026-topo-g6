@@ -39,10 +39,10 @@ export default {
       containerMarginLeft: 0,
       containerScaleX: 1,
       containerScaleY: 1,
+      date: this.dateStr(),
       config: {
         title: "海得工业智能网管软件",
         subTitle: "核心环网拓扑图",
-        date: this.dateStr(),
         tabChangeSeconds: {
           resourceCount:60,
           networkTop5:60,
@@ -296,15 +296,16 @@ export default {
           ],
         }
       },
-      dateHandler: null
     }
   },
   mounted() {
     this.handleResize();
     window.addEventListener('resize', this.handleResize);
-    this.dateHandler = setInterval(() => this.config.date = this.dateStr(), 1000);
   },
   methods: {
+    updateDate(){
+      this.date = this.dateStr()
+    },
     dateStr() {
       let now = new Date();
       const year = now.getFullYear();
@@ -341,8 +342,5 @@ export default {
   },
   destroyed() {
     window.removeEventListener('resize', this.handleResize);
-    if(this.dateHandler) {
-      clearInterval(this.dateHandler);
-    }
   },
 }

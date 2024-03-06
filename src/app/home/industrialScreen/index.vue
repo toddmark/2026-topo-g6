@@ -5,7 +5,7 @@
          :style="{transform:'scaleX('+containerScaleX+') scaleY('+containerScaleY+')'}">
       <span class="industrial-screen-title" :data-text="config.title">{{ config.title }}</span>
       <span class="industrial-screen-sub-title">{{ config.subTitle }}</span>
-      <span class="industrial-screen-date">{{ config.date }}</span>
+      <span class="industrial-screen-date">{{ date }}</span>
 
       <div class="industrial-screen-bottom-image">
       </div>
@@ -95,6 +95,7 @@
       <div class="industrial-screen-topo-container">
         <industrial-screen-topo :config="config.topoConfig" :topo-change-seconds="config.tabChangeSeconds.topo" />
       </div>
+      <hite-beeper type="timer" timeout="1" @beep="updateDate"></hite-beeper>
     </div>
   </div>
 </template>

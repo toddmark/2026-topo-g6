@@ -1,6 +1,6 @@
 <template>
   <div class="topo-container">
-    <el-carousel ref="carousel" height="500px" direction="horizontal" :autoplay="false" :interval="topoChangeSeconds*1000" arrow="never" :loop="true">
+    <el-carousel ref="carousel" height="500px" direction="horizontal" :autoplay="true" :interval="topoChangeSeconds*1000" arrow="never" :loop="true">
       <el-carousel-item v-for="topo in topos" :key="topo.seq">
         <industrial-screen-topo-link :link="link" v-for="link in topo.links" :key="'link_'+link.seq" />
         <industrial-screen-topo-node :node="node" v-for="node in topo.nodes" :key="'node_'+node.seq" />

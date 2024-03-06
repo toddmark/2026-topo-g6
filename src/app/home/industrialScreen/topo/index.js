@@ -47,19 +47,36 @@ export default {
     this.loadData();
   },
   methods: {
+    isLinkRed(link, alarmList) {
+      return alarmList.some(alarm=> alarm.alarmLevel===5 && (
+        alarm.resourceName.endsWith('_'+link.fromIp+'_'+link.fromIndex+'_'+link.toIp+'_'+link.toIndex)
+        || alarm.resourceName.endsWith('_'+link.toIp+'_'+link.toIndex+'_'+link.fromIp+'_'+link.fromIndex)
+      ));
+    },
+    isNodeRed(node, alarmList) {
+      return alarmList.some(alarm=> alarm.alarmLevel===5 && alarm.resourceIp===node.ip);
+    },
     loadData() {
-      this.topos = this.config.topos;
-      this.topos[0].links.forEach((link, index) => {
-        link.jsonData = jsonData[0][0][index]
-      });
-      this.topos[0].nodes.forEach((node, index) => {
-        node.image = '/static/images/industrialScreen/red_node.png'
-      });
-      this.topos[1].links.forEach((link, index) => {
-        link.jsonData = jsonData[1][0][index]
-      });
-      this.topos[1].nodes.forEach((node, index) => {
-        node.image = '/static/images/industrialScreen/red_node.png'
+      return industrialScreenService.queryAlarms({
+        alarmType: "perf,trap,syslog,ip,storm",
+        alarmLevel: "5"
+      }).then(res => {
+        if (res.status === 200) {
+          let alarmList = res.data[0].alarmList;
+          this.topos = this.config.topos;
+          this.topos[0].links.forEach((link, index) => {
+            link.jsonData = this.isLinkRed(link, alarmList) ? jsonData[0][1][index] : jsonData[0][0][index];
+          });
+          this.topos[0].nodes.forEach(node => {
+            node.image = '/static/images/industrialScreen/' + (this.isNodeRed(node, alarmList) ? 'red' : 'green') + '_node.png';
+          });
+          this.topos[1].links.forEach((link, index) => {
+            link.jsonData = this.isLinkRed(link, alarmList) ? jsonData[1][1][index] : jsonData[1][0][index];
+          });
+          this.topos[1].nodes.forEach((node, index) => {
+            node.image = '/static/images/industrialScreen/' + (this.isNodeRed(node, alarmList) ? 'red' : 'green') + '_node.png';
+          });
+        }
       });
     }
   },
