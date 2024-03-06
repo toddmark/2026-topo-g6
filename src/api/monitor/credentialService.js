@@ -93,7 +93,7 @@ const setCredential = (id, protocol, resourceIds) => {
 
 const setResourceCredential = (resourceId, credentials) => {
   let data = {};
-  for (let credential of credentials) {
+  for (let credential in credentials) {
     data[credential.protocol] = {
       credentialId: credential.id,
       credential: credential.name,
