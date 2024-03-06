@@ -234,8 +234,9 @@ export default {
               const ifLeafNode = children.length === 0;
               const ifLeafNodeInLevel2 = level === 2 && ifLeafNode;
               const ifNotSystemSetting = !(parent && parent.name === "systemSetting");
+              const ifSystemFlagMenu = node.flag === "0";
 
-              if (ifLeafNodeInLevel2 && ifNotSystemSetting) {
+              if (ifLeafNodeInLevel2 && ifNotSystemSetting && ifSystemFlagMenu) {
                 checkedKeys.push(node.id);
               } else if(this.permissionIdList.includes(node.viewId)) {
                 checkedKeys.push(node.id);

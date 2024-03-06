@@ -301,15 +301,16 @@ export default {
                 const ifLeafNode = children.length === 0;
                 const ifLeafNodeInLevel2 = level === 2 && ifLeafNode;
                 const ifNotSystemSetting = !(parent && parent.name === "systemSetting");
+                const ifSystemFlagMenu = node.flag === "0";
 
                 if (level === 1) { // 一级菜单
                   // 一级菜单的所有子节点即二级节点禁用，那么一级节点也禁用
                   node.disabled = !ifLeafNode && children.every((child) => child.disabled);
-                } else if (ifLeafNodeInLevel2 && ifNotSystemSetting) { // 二级菜单且是叶子节点
+                } else if (ifLeafNodeInLevel2 && ifNotSystemSetting && ifSystemFlagMenu) { // 二级菜单&叶子节点&系统内置节点
                   node.disabled = true;
                 }
 
-                if (ifLeafNodeInLevel2 && ifNotSystemSetting) {
+                if (ifLeafNodeInLevel2 && ifNotSystemSetting && ifSystemFlagMenu) {
                   checkedKeys.push(node.id);
                 } else if(this.tableDataBackToRole.permissionIdList.includes(node.viewId)) {
                   checkedKeys.push(node.id);
@@ -634,6 +635,8 @@ export default {
             this.tableDataBackToRole.permissionIdList.splice(this.tableDataBackToRole.permissionIdList.indexOf(nodeData.viewId), 1)
         });
       }
+
+      this.unsave = true;
     },
     getData() {
       return new Promise((resolve, reject) => {

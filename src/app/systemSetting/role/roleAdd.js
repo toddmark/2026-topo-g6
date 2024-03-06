@@ -302,8 +302,9 @@ export default {
                 // 二级菜单且是叶子节点
                 const ifLeafNodeInLevel2 = children.length === 0;
                 const ifNotSystemSetting = parent.name !== "systemSetting";
+                const ifSystemFlagMenu = node.flag === "0";
 
-                if (ifLeafNodeInLevel2 && ifNotSystemSetting) {
+                if (ifLeafNodeInLevel2 && ifNotSystemSetting && ifSystemFlagMenu) {
                   node.disabled = ifLeafNodeInLevel2;
                   checkedKeys.push(node.id);
                 }
