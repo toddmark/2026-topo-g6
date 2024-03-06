@@ -17,8 +17,7 @@ export default {
       },
       countData: [],
       chart: null,
-      chartColors1: ['#1B3560', '#215542', '#294F5B', '#62502D'],
-      chartColors2: ['#2E78D7', '#44DA81', '#57C1C8', '#EFB841'],
+      chartColors: ['#2E78D7', '#44DA81', '#57C1C8', '#EFB841'],
       chartOption: {
         tooltip: {
           show: false
@@ -65,9 +64,7 @@ export default {
         if (res.status === 200) {
           this.countData = res.data.sort((a, b) => this.resourceClass.indexOf(a.name) - this.resourceClass.indexOf(b.name));
           this.countData.forEach((a, index) => {
-            a.workingPercent = a.count > 0 ? Math.floor(a.workingState / a.count * 100) : 0;
-            a.color1 = this.chartColors1[index];
-            a.color2 = this.chartColors2[index];
+            a.color = this.chartColors[index];
           });
           this.updateChart();
         }
@@ -82,7 +79,7 @@ export default {
           name: a.name,
           value: a.count,
           itemStyle: {
-            color: a.color2,
+            color: a.color,
             shadowBlur: 200,
             shadowColor: 'rgba(0, 0, 0, 0.5)'
           }

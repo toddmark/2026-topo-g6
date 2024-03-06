@@ -8,10 +8,10 @@
     </div>
     <div class="data-list">
       <div class="data-list-item" v-for="(item,index) in countData" :key="item.name" :style="{'background-color': index%2===0?'rgba(172, 223, 245, 0.1)':'rgba(172, 223, 245, 0)'}">
-        <div class="data-list-item-icon" :style="{'background-color': item.color2}"></div>
+        <div class="data-list-item-icon" :style="{'background-color': item.color}"></div>
         <span class="data-list-item-label">{{item.label}}</span>
         <span class="data-list-item-count">{{item.count}}</span>
-        <span class="data-list-item-working">在线{{item.workingState}}&nbsp;({{item.workingPercent}}%)</span>
+        <span class="data-list-item-working">在线{{item.workingState}}</span>
       </div>
     </div>
   </div>
@@ -109,7 +109,7 @@
           margin-left: 8px;
         }
         .data-list-item-count{
-          width: 23px;
+          width: 46px;
           height: 22px;
           overflow-wrap: break-word;
           color: rgba(255, 255, 255, 1);
@@ -118,10 +118,10 @@
           text-align: left;
           white-space: nowrap;
           line-height: 22px;
-          margin-left: 12px;
+          margin-left: 28px;
         }
         .data-list-item-working{
-          width: 90px;
+          width: 46px;
           height: 22px;
           overflow-wrap: break-word;
           color: rgba(255, 255, 255, 1);
@@ -130,7 +130,7 @@
           text-align: left;
           white-space: nowrap;
           line-height: 22px;
-          margin-left: 14px;
+          margin-left: 8px;
         }
       }
     }
