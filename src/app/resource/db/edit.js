@@ -12,7 +12,7 @@ export default {
   data() {
     return {
       id: null,
-      mode: { type: "edit" },
+      mode: { type: "edit" , id: this.$route.params.id},
       formName: "",
       meta: "",
       form: {},
