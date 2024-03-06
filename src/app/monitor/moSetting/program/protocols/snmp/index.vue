@@ -183,16 +183,22 @@ export default {
           { required: true, message: '请输入IP地址', trigger: 'change', validator: validateIp }
         ],
         'parameters.port': [
-          { required: true, message: '不能为空', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: ['blur', 'change'] }
         ],
         'parameters.communityRead': [
-          { required: true, message: '不能为空', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: ['blur', 'change'] }
         ],
         'parameters.username': [
-          { required: true, message: '不能为空', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: ['blur', 'change'] }
         ],
         'snmpSetParam.value': [
-          { required: true, message: '不能为空', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: ['blur', 'change'] }
+        ],
+        'parameters.privType': [
+          { required: true, message: '不能为空', trigger: ['blur', 'change'] }
+        ],
+        'parameters.privPass': [
+          { required: true, message: '不能为空', trigger: ['blur', 'change'] }
         ],
       },
       started: false,
