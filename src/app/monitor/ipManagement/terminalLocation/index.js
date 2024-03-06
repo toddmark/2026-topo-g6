@@ -85,6 +85,7 @@ export default {
             enum: "ip_monitor_status",
             width: 95,
             search: false,
+            sortable: false,
           },
           {
             name: "updatedTime",
