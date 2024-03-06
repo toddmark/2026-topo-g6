@@ -4,6 +4,7 @@ import industrialScreenPerformance2Top10 from "@/app/home/industrialScreen/perfo
 import IndustrialScreenAlarm7d from "@/app/home/industrialScreen/alarm7d/index.vue";
 import IndustrialScreenHealth from "@/app/home/industrialScreen/health/index.vue";
 import IndustrialScreenAlarm from "@/app/home/industrialScreen/alarm/index.vue";
+import IndustrialScreenTopo from "@/app/home/industrialScreen/topo/index.vue";
 import midLeftJson from "./midLeft.json"
 import midRightJson from "./midRight.json"
 import midTopJson from "./midTop.json"
@@ -15,6 +16,7 @@ const $scaleMode = "16:9"; //目前支持参数 "16:9"、"stretch" (变形拉伸
 export default {
   name: "industrialScreen",
   components: {
+    IndustrialScreenTopo,
     IndustrialScreenAlarm,
     IndustrialScreenHealth,
     IndustrialScreenAlarm7d,
@@ -48,6 +50,131 @@ export default {
           health:15,
           currentAlarmRefresh:15,
           currentAlarmChange:3,
+          topo:15,
+        },
+        topoConfig:{ //顺序见"拓扑图图元位置编号示意图"
+          nodes:[
+            {
+              seq:1,
+              ip:"192.168.200.1",
+              top:30,
+              left:345
+            },
+            {
+              seq:2,
+              ip:"192.168.200.2",
+              top:110,
+              left:165
+            },
+            {
+              seq:3,
+              ip:"192.168.200.3",
+              top:105,
+              left:540
+            },
+            {
+              seq:4,
+              ip:"192.168.200.4",
+              top:165,
+              left:345
+            },
+            {
+              seq:5,
+              ip:"192.168.200.5",
+              top:240,
+              left:225
+            },
+            {
+              seq:6,
+              ip:"192.168.200.6",
+              top:240,
+              left:460
+            },
+            {
+              seq:7,
+              ip:"192.168.200.7",
+              top:270,
+              left:120
+            },
+            {
+              seq:8,
+              ip:"192.168.200.8",
+              top:280,
+              left:550
+            }
+          ],
+          links:[
+            {
+              seq:1,
+              fromIp:"",
+              fromIndex:"",
+              toIp:"",
+              toIndex:"",
+            },
+            {
+              seq:2,
+              fromIp:"",
+              fromIndex:"",
+              toIp:"",
+              toIndex:"",
+            },
+            {
+              seq:3,
+              fromIp:"",
+              fromIndex:"",
+              toIp:"",
+              toIndex:"",
+            },
+            {
+              seq:4,
+              fromIp:"",
+              fromIndex:"",
+              toIp:"",
+              toIndex:"",
+            },
+            {
+              seq:5,
+              fromIp:"",
+              fromIndex:"",
+              toIp:"",
+              toIndex:"",
+            },
+            {
+              seq:6,
+              fromIp:"",
+              fromIndex:"",
+              toIp:"",
+              toIndex:"",
+            },
+            {
+              seq:7,
+              fromIp:"",
+              fromIndex:"",
+              toIp:"",
+              toIndex:"",
+            },
+            {
+              seq:8,
+              fromIp:"",
+              fromIndex:"",
+              toIp:"",
+              toIndex:"",
+            },
+            {
+              seq:9,
+              fromIp:"",
+              fromIndex:"",
+              toIp:"",
+              toIndex:"",
+            },
+            {
+              seq:10,
+              fromIp:"",
+              fromIndex:"",
+              toIp:"",
+              toIndex:"",
+            },
+          ]
         }
       },
       dateHandler: null

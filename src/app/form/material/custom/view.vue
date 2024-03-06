@@ -62,8 +62,10 @@ export default {
       this.$emit("action", action, info);
     },
     $afterSave(id) {
-      if (this.element.parameters.mode == "inner") {
+      console.log(0)
+      if (this.element.parameters.mode == "component") {
         if (this.$refs.custom.$afterSave != null) {
+          console.log(1)
           this.$refs.custom.$afterSave(id);
         }
       }

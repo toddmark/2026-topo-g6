@@ -101,6 +101,11 @@ export default {
         });
       }
     },
+    $afterSave(id) {
+      if (this.$refs.viewpad != null && this.$refs.viewpad.$afterSave != null && this.localHidden != true) {
+        this.$refs.viewpad.$afterSave(id);
+      }
+    },
     getMode(action) {
       let mode = JSON.parse(JSON.stringify(this.mode));
       if (mode.type == "edit") {

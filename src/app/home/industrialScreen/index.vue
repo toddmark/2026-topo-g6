@@ -84,6 +84,10 @@
       <div class="industrial-screen-alarm-d7">
         <industrial-screen-alarm7d :data-refresh-seconds="config.tabChangeSeconds.alarm7d"/>
       </div>
+
+      <div class="industrial-screen-topo-container">
+        <industrial-screen-topo :config="config.topoConfig" :data-refresh-seconds="config.tabChangeSeconds.topo" />
+      </div>
     </div>
   </div>
 </template>
@@ -237,6 +241,14 @@
     top: 730px;
     width: 480px;
     height: 300px;
+  }
+
+  .industrial-screen-topo-container {
+    position: absolute;
+    width: 800px;
+    height:500px;
+    top:200px;
+    left:560px;
   }
 
 }
