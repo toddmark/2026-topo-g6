@@ -726,6 +726,8 @@ export default {
     color: var(--basic-font-color);
     padding: 12px 24px;
     line-height: 22px;
+    word-break: break-all;
+    display: block;
     .link-to-kb {
       color: #39ADFF;
       cursor: pointer;
