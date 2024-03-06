@@ -44,7 +44,7 @@
           showIndex: true,
         },
         tableConfigColumns: [
-          { name: "linkName", label: "链路名称", width:180, sortable:'auto' },
+          { name: "linkLabel", label: "链路名称", width:180, sortable:'auto' },
           { name: "leftResourceLabel", label: "起始设备", width:150, sortable:'auto' },
           { name: "leftPortName", label: "起始端口", width:100, sortable:'auto' },
           { name: "rightResourceLabel", label: "终点设备", width:150, sortable:'auto' },
