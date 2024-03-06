@@ -115,6 +115,7 @@ export default {
             enum: "ip_monitor_status",
             width: 120,
             widthFixed: true,
+            search: false,
           },
           {
             name: "createdTime",
