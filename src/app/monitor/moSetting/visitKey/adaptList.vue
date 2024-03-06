@@ -1,7 +1,7 @@
 
 <template>
   <hite-dialog
-    title="适配清单"
+    :title="`${form.name}-适配清单`"
     :visible.sync="showResource"
     width="75%"
     height="80%"

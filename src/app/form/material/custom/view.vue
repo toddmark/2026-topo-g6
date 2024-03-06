@@ -8,6 +8,7 @@
       :mode="mode"
       :form="form"
       :data="data"
+      :readonly="readonly"
     ></component>
     <span v-if="element.parameters.mode === 'html'" v-html="html"></span>
   </div>
@@ -36,6 +37,12 @@ export default {
     hidden: {
       type: Boolean,
       required: false,
+      default: function () {
+        return false;
+      },
+    },
+    readonly: {
+      type: Boolean,
       default: function () {
         return false;
       },

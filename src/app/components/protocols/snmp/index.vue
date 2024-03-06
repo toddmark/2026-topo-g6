@@ -208,28 +208,34 @@ export default {
       versionOpts,
       rules: {
         port: [
-          { required: true, message: '不能为空', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: ['blur', 'change'] }
         ],
         ipAddress: [
           { required: true, message: '请输入IP地址', trigger: 'change', validator: validateIp }
         ],
         readCommunity: [
-          { required: true, message: '不能为空', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: ['blur', 'change'] }
         ],
         writeCommunity: [
-          { required: true, message: '不能为空', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: ['blur', 'change'] }
         ],
         'snmpV3Param.userName': [
-          { required: true, message: '不能为空', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: ['blur', 'change'] }
         ],
         'snmpSetParam.value': [
-          { required: true, message: '不能为空', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: ['blur', 'change'] }
         ],
         'snmpV3Param.authType': [
-          { required: true, message: '不能为空', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: ['blur', 'change'] }
         ],
         'snmpV3Param.authPass': [
-          { required: true, message: '不能为空', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: ['blur', 'change'] }
+        ],
+        'snmpV3Param.privType': [
+          { required: true, message: '不能为空', trigger: ['blur', 'change'] }
+        ],
+        'snmpV3Param.privPass': [
+          { required: true, message: '不能为空', trigger: ['blur', 'change'] }
         ],
       },
       started: false,

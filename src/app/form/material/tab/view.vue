@@ -1,6 +1,6 @@
 <template>
     <div style="display: contents;">
-      <view-pad v-model="value" :mode="mode" :element="child" :form="form" :temp="temp" :ref="child.name" :in-sight="inSight" v-for="(child, index) in element.children" :key="child.name">
+      <view-pad v-model="value" :mode="mode" :element="child" :form="form" :temp="temp" :ref="child.name" :readonly="readonly" :in-sight="inSight" v-for="(child, index) in element.children" :key="child.name">
       </view-pad>
     </div>
 </template>

@@ -79,7 +79,7 @@ export default {
             sortable: false,
           },
           {
-            name: "linkVLAN",
+            name: "linkVlan",
             label: "接入VLAN",
             width: 100,
             sortable: false,
