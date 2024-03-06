@@ -24,6 +24,7 @@ export default {
   },
   data() {
     return {
+      lock: false,
       dataChangeHandler: null,
       tabs: this.config.indicators.map(i => i.label),
       currentTabIndex: null,
@@ -146,7 +147,11 @@ export default {
   },
   methods: {
     changeData() {
+      if(this.lock){
+        return;
+      }
       if (this.nextDataIndex === 0) { //需要加载数据
+        this.lock=true;
         this.loadData().then(() => {
           this.currentTabIndex = this.nextTabIndex;
           this.nextTabIndex = this.nextTabIndex + 1;
@@ -164,6 +169,7 @@ export default {
             this.$refs.basePanel.changeTab();
             this.chartHighlightNext(lastDataIndex, this.currentDataIndex);
           })
+          this.lock=false;
         });
       } else { //不加载数据，轮播下个数据
         let lastDataIndex = this.currentDataIndex;
