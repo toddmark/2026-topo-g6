@@ -10,7 +10,7 @@
       </div>
       <div class="rightsideCollapseBody" slot="rightside">
         <div class="btns-wrapper">
-          <hite-button @click="saveCom">保存</hite-button>
+          <hite-button :disabled="!unsave" @click="saveCom">保存</hite-button>
           <hite-button @click="openTestCom">测试</hite-button>
         </div>
         <section class="right-flexible-wrapper">

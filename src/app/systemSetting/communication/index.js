@@ -62,6 +62,11 @@ export default {
             this.communicationList = res.data
             this.currId = this.communicationList[0].id
             this.getData(this.currId)
+              .then(() => {
+                this.$nextTick(() => {
+                  this.$watchPropsChange(['form'] )
+                })
+              });
           } else {
             // this.$message.error(res.message);
             this.$errorTip(res.message)
@@ -97,6 +102,11 @@ export default {
             communicationService.saveCommunication(subParam).then(res => {
               if(res.status === 200) {
                 this.getData(this.form.id)
+                  .then(() => {
+                    this.$nextTick(() => {
+                      this.unsave = false
+                    })
+                  })
                 this.$message({
                   message: '保存成功',
                   type: 'success'
@@ -152,9 +162,33 @@ export default {
         });
       },
       comClick(item, e) {
-        this.currId = item.id
-        this.$refs.form.clearValidate()
-        this.getData(this.currId)
+        const setCurrent = () => {
+          this.currId = item.id
+          this.$refs.form.clearValidate()
+          this.getData(this.currId)
+            .then(() => {
+              this.$nextTick(() => {
+                this.unsave = false
+              })
+            })
+        };
+
+        if(this.unsave) {
+          this.$confirm('有数据未保存，要继续吗?', '提示', {
+            confirmButtonText: '继续',
+            cancelButtonText: '取消',
+            type: 'warning'
+          }).then(() => {
+            setCurrent();
+          }).catch(() => {
+            this.$message({
+              type: 'info',
+              message: '已取消操作'
+            })
+          })
+        } else if (item.id !== this.currId) {
+          setCurrent();
+        }
       },
       openDashBoard() {
         this.dialogDashBoardVisible=true
