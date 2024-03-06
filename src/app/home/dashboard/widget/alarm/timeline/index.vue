@@ -622,7 +622,7 @@
 <style lang="scss" scoped>
   .timelineChart-container {
     width: 100%;
-    min-width: 600px;
+    min-width: 570px;
     height: 100%;
     margin: 0 auto;
     background: var(--dashboard-chart-bg);
@@ -718,8 +718,8 @@
       .alarm-type-wrapper {
         height: 41px;
         line-height: 40px;
-        padding-left: 45px;
-        padding-right: 45px;
+        padding-left: 14px;
+        padding-right: 14px;
         background: var(--alarm-chart-head-bg);
         border-top: 1px solid var(--alarm-alarm-type-wrapper-top-border-color);
         border-bottom: 1px solid var(--alarm-alarm-type-wrapper-top-border-color);
