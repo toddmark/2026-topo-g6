@@ -7,6 +7,8 @@
       <span class="industrial-screen-sub-title">{{ config.subTitle }}</span>
       <span class="industrial-screen-date">{{ config.date }}</span>
 
+      <div class="industrial-screen-top-image2">
+      </div>
       <div class="industrial-screen-top-image">
         <hite-lottie :options="imageJson.topImage"/>
       </div>
@@ -173,6 +175,12 @@
     background-image: url("/static/images/industrialScreen/title_bg.png");
   }
 
+  .industrial-screen-top-image2{
+    position: absolute;
+    width: 1920px;
+    height: 120px;
+    background-image: url("/static/images/industrialScreen/title_bg2.png");
+  }
 
   .industrial-screen-mid-top-image {
     position: absolute;
