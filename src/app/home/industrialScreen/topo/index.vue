@@ -6,6 +6,7 @@
         <industrial-screen-topo-node :node="node" v-for="node in topo.nodes" :key="'node_'+node.seq" />
       </el-carousel-item>
     </el-carousel>
+    <hite-beeper type="timer" :timeout="topoChangeSeconds" @beep="loadData"></hite-beeper>
   </div>
 </template>
 

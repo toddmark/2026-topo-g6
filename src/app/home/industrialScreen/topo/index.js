@@ -31,7 +31,6 @@ export default {
   },
   data() {
     return {
-      dataRefreshHandler: null,
       topos: [
         {
           nodes: [],
@@ -46,7 +45,6 @@ export default {
   },
   mounted() {
     this.loadData();
-    this.dataRefreshHandler = setInterval(() => this.loadData(), this.topoChangeSeconds * 1000);
   },
   methods: {
     loadData() {
@@ -66,8 +64,6 @@ export default {
     }
   },
   destroyed() {
-    if (this.dataRefreshHandler) {
-      clearInterval(this.dataRefreshHandler);
-    }
+
   },
 }

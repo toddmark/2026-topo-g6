@@ -44,7 +44,6 @@ export default {
       jsonImages: [
         {jsonData: level1Json}, {jsonData: level2Json}, {jsonData: level3Json}, {jsonData: level4Json}, {jsonData: level5Json}
       ],
-      dataRefreshHandler: null,
       isReady: false,
       playList: [],
       startIndex: 0
@@ -52,7 +51,6 @@ export default {
   },
   mounted() {
     this.loadData();
-    this.dataRefreshHandler = setInterval(() => this.loadData(), this.dataRefreshSeconds * 1000);
   },
   methods: {
     alarmType(value) {
@@ -90,8 +88,6 @@ export default {
     }
   },
   destroyed() {
-    if (this.dataRefreshHandler) {
-      clearInterval(this.dataRefreshHandler);
-    }
+
   },
 }

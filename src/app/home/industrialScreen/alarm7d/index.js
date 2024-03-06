@@ -21,7 +21,6 @@ export default {
   },
   data() {
     return {
-      dataRefreshHandler: null,
       alarmData: [],
       chart: null,
       chartOption: {
@@ -158,7 +157,6 @@ export default {
   },
   mounted() {
     this.loadData();
-    this.dataRefreshHandler = setInterval(() => this.loadData(), this.dataRefreshSeconds * 1000);
   },
   methods: {
     loadData() {
@@ -203,9 +201,6 @@ export default {
     }
   },
   destroyed() {
-    if (this.dataRefreshHandler) {
-      clearInterval(this.dataRefreshHandler);
-    }
     if (this.chart) {
       this.chart.dispose();
     }

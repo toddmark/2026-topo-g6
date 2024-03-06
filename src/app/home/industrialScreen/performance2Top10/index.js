@@ -25,7 +25,6 @@ export default {
   data() {
     return {
       lock: false,
-      dataChangeHandler: null,
       tabs: this.config.indicators.map(i => i.label),
       currentTabIndex: null,
       nextTabIndex: 0,
@@ -143,7 +142,6 @@ export default {
   },
   mounted() {
     this.changeData()
-    this.dataChangeHandler = setInterval(() => this.changeData(), this.dataChangeSeconds * 1000);
   },
   methods: {
     changeData() {
@@ -223,9 +221,6 @@ export default {
     }
   },
   destroyed() {
-    if (this.dataChangeHandler) {
-      clearInterval(this.dataChangeHandler);
-    }
     if(this.chart){
       this.chart.dispose();
     }
