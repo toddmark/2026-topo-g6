@@ -450,7 +450,11 @@ Vue.mixin({
       return true;
     },
     __isNotEmpty(value) {
-      return value != null;
+      if (typeof value === "string") {
+        value = value.trim();
+      }
+
+      return value != null && value != "";
     },
     __getMetaClass(name, template) {
       let metaClass = meta.getMetaClass(name, template);
