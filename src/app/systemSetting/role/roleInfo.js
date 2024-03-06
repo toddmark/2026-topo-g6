@@ -9,7 +9,7 @@ import { postOrderTraversal, flatTree } from "@/utils/tree";
 import { getArray } from "@/utils/index";
 import { getCategoryTree } from "@/api/topology";
 import TopoTable from "./components/topoTable";
-import { topo, _viewId, _updateId, _deleteId, type2Key } from "./utils/constant";
+import { topo, _viewId, _updateId, _deleteId, type2Key, checkedKeysSet } from "./utils/constant";
 
 export default {
   name: 'roleInfo',
@@ -231,15 +231,16 @@ export default {
             root: res.data,
             cb: ({ node, level, parent }) => {
               const children = getArray(node.children);
-              const ifLeafNode = children.length === 0;
-              const ifLeafNodeInLevel2 = level === 2 && ifLeafNode;
-              const ifNotSystemSetting = !(parent && parent.name === "systemSetting");
-              const ifSystemFlagMenu = node.flag === "0";
+              const ifDefaultChecked = checkedKeysSet.has(node.name);
+              const ifCustomFlagMenu = node.flag === "1";
 
-              if (ifLeafNodeInLevel2 && ifNotSystemSetting && ifSystemFlagMenu) {
+              if (ifDefaultChecked || ifCustomFlagMenu) {
+                node.disabled = true;
                 checkedKeys.push(node.id);
-              } else if(this.permissionIdList.includes(node.viewId)) {
-                checkedKeys.push(node.id);
+              }
+
+              if (children.length > 0) {
+                node.disabled = children.every((child) => child.disabled);
               }
 
               if (node.name === "dev") {
