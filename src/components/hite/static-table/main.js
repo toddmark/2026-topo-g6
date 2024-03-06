@@ -75,7 +75,7 @@ export default {
       showEmpty: false,
       showNoColumnEmpty: false,
       // 全选是否可用
-      allSelectable: false,
+      allSelectable: true,
       firstInitValue: true,
       heightWatched: false
     };
@@ -366,10 +366,12 @@ export default {
       this.$refs.table.setCurrentRow(row)
     },
     headerCellClassNameFun({ columnIndex }) {
+      // 当表格存在selection时（即可选），获取selection的索引
       let selectIndex = -1
       const ifMultiMode = this.config.selectMode == 'multi';
       const { readonly, disabled, allSelectable } = this;
 
+      // 多选模式 & 非只读且禁用||禁用全选
       if (ifMultiMode && (!readonly && disabled || !allSelectable)) {
         selectIndex = 0
         if (this.config.showIndex) {
@@ -466,8 +468,6 @@ export default {
           }
         }
 
-        this.allSelectable = this.allSelectable || result;
-
         return result;
       };
     },
@@ -480,11 +480,9 @@ export default {
   watch: {
     value: {
       handler(v) {
-        // reset allSelectable to default on value prop change
-        this.allSelectable = false;
-
         if (this.config.selectMode == "multi") {
           const ifFunction = typeof this.config.isSelect === "function";
+          const ifSelectableFunction = typeof this.config.selectable === "function";
 
           if (ifFunction) {
             v.forEach((row) => {
@@ -494,6 +492,23 @@ export default {
           } else {
             this.selection = [];
           }
+
+          if (ifSelectableFunction) {
+            if (v.length === 0) { // 没有数据展示全选checkbox
+              this.allSelectable = true;
+            } else {
+              // 初始值为false，方便计算
+              let allSelectable = false;
+              
+              v.forEach((row) => {
+                const ifItemSelectable = Boolean(this.config.selectable(row));
+                allSelectable = allSelectable || ifItemSelectable;
+              });
+
+              this.allSelectable = allSelectable;
+            }
+          }
+
         } else if (this.config.selectMode == "single") {
           this.selection = null;
           if (this.config.selection != null) {
