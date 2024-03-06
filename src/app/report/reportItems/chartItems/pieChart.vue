@@ -32,6 +32,9 @@
     methods: {
       init() {
         this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
+        if(!this.data.dataSource) {
+          return
+        }
         this.myChart.setOption({
           title: this.data.dataSource.title,
           toolbox: {

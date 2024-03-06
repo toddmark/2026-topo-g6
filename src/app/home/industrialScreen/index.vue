@@ -75,8 +75,12 @@
           ]
         }"/>
       </div>
-      <div class="industrial-screen-alarm">当前告警</div>
-      <div class="industrial-screen-health">健康评估统计</div>
+      <div class="industrial-screen-alarm">
+        <industrial-screen-alarm :data-refresh-seconds="config.tabChangeSeconds.currentAlarmRefresh" :data-change-seconds="config.tabChangeSeconds.currentAlarmChange" />
+      </div>
+      <div class="industrial-screen-health">
+        <industrial-screen-health :tab-change-seconds="config.tabChangeSeconds.health" />
+      </div>
       <div class="industrial-screen-alarm-d7">
         <industrial-screen-alarm7d :data-refresh-seconds="config.tabChangeSeconds.alarm7d"/>
       </div>
@@ -217,7 +221,6 @@
     top: 114px;
     width: 480px;
     height: 300px;
-    background-color: green;
   }
 
   .industrial-screen-health {
@@ -226,7 +229,6 @@
     top: 422px;
     width: 480px;
     height: 300px;
-    background-color: green;
   }
 
   .industrial-screen-alarm-d7 {

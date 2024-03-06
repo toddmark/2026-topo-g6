@@ -115,6 +115,7 @@ export default {
             enum: "ip_monitor_status",
             width: 120,
             widthFixed: true,
+            search: false,
           },
           {
             name: "createdTime",
@@ -211,7 +212,7 @@ export default {
             message: "移出名单成功",
             type: "success",
           });
-          // this.refreshTable();
+          this.refreshTable();
         } else {
           this.$errorTip("移出名单失败:" + res.message);
         }

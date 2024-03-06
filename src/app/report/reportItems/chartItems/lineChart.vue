@@ -37,6 +37,9 @@ export default {
   methods: {
     init() {
       this.myChart = echarts.init(this.$refs.chart, "hiteTheme");
+      if(!this.data.dataSource) {
+        return
+      }
       const legendData = [];
       this.data.dataSource.series &&
         this.data.dataSource.series.forEach((item) => {

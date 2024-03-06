@@ -86,8 +86,8 @@
             const seriesData = this.form.filter(item => item.extraList && item.extraList.length > 0 && item.extraList.findIndex(e => e.name == this.colInfo.name) >= 0).map(data => {
               const extra = data.extraList.find(e => e.name == this.colInfo.name)
               return {
-                name: data.linkName,
-                value: [data.linkName, extra.value],
+                name: data.linkLabel,
+                value: [data.linkLabel, extra.value],
                 itemStyle: {
                   color: '#2F8FFF'
                 },
@@ -137,15 +137,15 @@
               },
               grid: {
                 top: 40,
-                left: 20,
+                left: 40,
                 right: 20,
-                bottom: 20,
+                bottom: 40,
               },
               xAxis: {
                 type: 'category',
                 // data: this.form.map(item => item.resourceLabel),
                 data: this.form.filter(item => item.extraList && item.extraList.length > 0 && item.extraList.findIndex(e => e.name == this.colInfo.name) >= 0).map(data => {
-                  return data.linkName
+                  return data.linkLabel
                 }),
                 axisLine: {
                   "lineStyle": {
@@ -154,7 +154,9 @@
                 },
                 axisLabel: {
                   rotate: 50,
-                  width: 70,
+                  width: 75,
+                  align: 'right',
+                  padding: [20, 0, 0, 20],
                   overflow: 'truncate',
                   ellipsis: '...',
                   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",

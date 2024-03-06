@@ -37,10 +37,10 @@ npm install
 npm install --legacy-peer-deps
 
 # 如果慢，可以注册淘宝镜像
-npm install --registry=https://registry.npm.taobao.org
+npm install --registry=https://registry.npmmirror.com
 
 # 全量命令
-npm install --registry=https://registry.npm.taobao.org --legacy-peer-deps
+npm install --registry=https://registry.npmmirror.com --legacy-peer-deps
 
 # 启动开发服务
 npm run dev

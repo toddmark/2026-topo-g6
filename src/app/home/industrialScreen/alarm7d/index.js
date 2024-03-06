@@ -32,7 +32,7 @@ export default {
           show: false
         },
         grid: {
-          top: 25,
+          top: 35,
           left: 15,
           right: 15,
           bottom: 15,
@@ -67,7 +67,7 @@ export default {
               fontSize: 14,
               color: '#BCD2E7',
               lineHeight: 22,
-              margin:20
+              margin: 20
             },
             data: []
           }
@@ -76,39 +76,35 @@ export default {
           {
             name: 'alarm7d',
             type: 'line',
-            symbol:'circle',
-            symbolSize:32,
-            showSymbol:true,
-            showAllSymbol:true,
-            itemStyle:{
-              normal: {
-                color: "rgba(0, 0, 0, 0)",
-                borderColor: "#3CC4FF",
-                borderWidth: 2,
-                shadowColor: "rgba(0, 0, 0, .6)",
-                shadowBlur: 0,
-                shadowOffsetY: 2,
-                shadowOffsetX: 2,
-              },
+            symbol: 'circle',
+            symbolSize: 32,
+            showSymbol: true,
+            showAllSymbol: true,
+            itemStyle: {
+              color: "rgba(0, 0, 0, 0)",
+              borderColor: "#3CC4FF",
+              borderWidth: 2,
+              shadowColor: "rgba(0, 0, 0, .6)",
+              shadowBlur: 0,
+              shadowOffsetY: 2,
+              shadowOffsetX: 2,
             },
             label: {
               show: true,
               color: '#3CC4FF',
-              fontWeight:400,
+              fontWeight: 400,
               fontSize: 12,
               lineHeight: 20,
               distance: 0,
               position: 'top'
             },
             lineStyle: {
-              normal: {
-                color: "#5E96BE",
-                width: 1.5,
-                shadowColor: "rgba(0,0,0,.3)",
-                shadowBlur: 0,
-                shadowOffsetY: 5,
-                shadowOffsetX: 5,
-              },
+              color: "#5E96BE",
+              width: 1.5,
+              shadowColor: "rgba(0,0,0,.3)",
+              shadowBlur: 0,
+              shadowOffsetY: 5,
+              shadowOffsetX: 5,
             },
             emphasis: {
               disabled: true

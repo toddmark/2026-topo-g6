@@ -118,6 +118,9 @@ export default {
               let dataSourceExpression = item.dataSourceExpression
               const express = this.extractExpress(pReg, dataSourceExpression)
               let seriesData = this.dataList[express.express]
+              if(seriesData == null) {
+                return
+              }
               if(item.type == 'pieChart') {
                 const series = []
                 const keyExpression = this.extractExpress(fReg, item.keyExpression)

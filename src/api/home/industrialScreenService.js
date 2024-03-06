@@ -1,4 +1,4 @@
-import { opsRequest } from '@/api/restful-api'
+import {monitorRequest, opsRequest} from '@/api/restful-api'
 
 
 const queryResourceCount = function(params) {
@@ -6,6 +6,13 @@ const queryResourceCount = function(params) {
     url: '/api/v1/index/widget/data/resource',
     method: 'post',
     data: params
+  })
+}
+
+const queryIpCount = function() {
+  return monitorRequest({
+    url: '/api/v1/ip/manager/context',
+    method: 'get'
   })
 }
 
@@ -25,9 +32,27 @@ const queryAlarmDayN = function(params) {
   })
 }
 
+const queryAlarms = function(params) {
+  return opsRequest({
+    url: '/api/v1/index/widget/data/alarm',
+    method: 'post',
+    data: params
+  })
+}
+
+const queryHealthCount = function(metaClass) {
+  return monitorRequest({
+    url: '/api/v1/monitor/resource/fitness/byMeta/'+metaClass,
+    method: 'get'
+  })
+}
+
 
 export default {
   queryResourceCount,
+  queryAlarms,
   queryPerformanceTopN,
-  queryAlarmDayN
+  queryAlarmDayN,
+  queryHealthCount,
+  queryIpCount
 }
