@@ -18,6 +18,7 @@
             :default-time="['00:00:00', '00:00:00']"
             format="yyyy-MM-dd HH:mm:ss"
             @change="datePickerChange"
+            v-if="form.timeRange == 'custom'"
             class="date-picker">
           </el-date-picker>
         </el-radio>

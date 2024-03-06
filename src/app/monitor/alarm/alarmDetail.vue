@@ -870,7 +870,7 @@
           </div>
         </div>
         <div class="leave-message-entry-wrapper">
-          <div class="leave-message-entry" @click="openLeaveMessageTooltip">
+          <div class="leave-message-entry" title="留言" @click="openLeaveMessageTooltip">
             <i class="iconfont">&#xe6a4;</i>
           </div>
         </div>

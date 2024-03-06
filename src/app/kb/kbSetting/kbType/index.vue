@@ -21,7 +21,7 @@
             <i class="iconfont" style="font-size: 16px;width: 16px; height: 16px;"
               :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'">&#xe68f;</i>
           </div>
-          <div class="btn-wrapper" title="编辑" v-if="$hasPermission('knowledge:category:edit')" @click="edit">
+          <div class="btn-wrapper" title="编辑" v-if="!editable && $hasPermission('knowledge:category:edit')" @click="edit">
             <i class="iconfont" style="width: 16px; height: 16px;"
               :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'">&#xe68a;</i>
           </div>

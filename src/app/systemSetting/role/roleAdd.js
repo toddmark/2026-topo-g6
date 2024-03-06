@@ -10,7 +10,7 @@ import rowPermission from "@/api/data/rowPermission.json";
 import { postOrderTraversal, flatTree } from "@/utils/tree";
 import { getArray } from "@/utils/index";
 import TopoTable from "./components/topoTable";
-import { topo, _deleteId, _updateId, _viewId, type2Key } from "./utils/constant";
+import { topo, _deleteId, _updateId, _viewId, type2Key, checkedKeysSet } from "./utils/constant";
 
 export default {
   name: 'roleAdd',
@@ -294,19 +294,16 @@ export default {
             root: res.data,
             cb({ node, level, parent }) {
               const children = getArray(node.children);
+              const ifDefaultChecked = checkedKeysSet.has(node.name);
+              const ifCustomFlagMenu = node.flag === "1";
 
-              if (level === 1) { // 一级菜单
-                // 一级菜单的所有子节点即二级节点禁用，那么一级节点也禁用
-                node.disabled = children.length > 0 && children.every((child) => child.disabled);
-              } else if (level === 2) { // 二级菜单
-                // 二级菜单且是叶子节点
-                const ifLeafNodeInLevel2 = children.length === 0;
-                const ifNotSystemSetting = parent.name !== "systemSetting";
+              if (ifDefaultChecked || ifCustomFlagMenu) {
+                node.disabled = true;
+                checkedKeys.push(node.id);
+              }
 
-                if (ifLeafNodeInLevel2 && ifNotSystemSetting) {
-                  node.disabled = ifLeafNodeInLevel2;
-                  checkedKeys.push(node.id);
-                }
+              if (children.length > 0) {
+                node.disabled = children.every((child) => child.disabled);
               }
 
               if (node.name === "dev") {

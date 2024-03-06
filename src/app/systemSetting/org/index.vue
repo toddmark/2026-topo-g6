@@ -13,9 +13,6 @@
               <div class="btn-wrapper" :class="{disabled: (!unsave && !hasNewOrg && !hasDelOrg) }" title="保存" @click="saveOrgTree">
                 <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe67f;</i>
               </div>
-              <div class="btn-wrapper" title="刷新" @click="refreshOrgTree">
-                <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe680;</i>
-              </div>
               <div class="btn-wrapper" title="返回" @click="exitEditing">
                 <i class="iconfont" style="font-size: 16px;width: 16px; height: 16px;"
                   :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'">&#xe68f;</i>
