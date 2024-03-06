@@ -25,7 +25,7 @@
   .node-label {
     display: flex;
     flex-direction: column;
-    background-color: rgba(255, 235, 185, 0.2);
+    background-color: rgba(255, 235, 185, 0.4);
     height: 22px;
     width: 82px;
 

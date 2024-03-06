@@ -381,11 +381,11 @@ aside {
       }
     }
 
-    // .headerCellClassNameDis {
-    //   .cell {
-    //     visibility: hidden;
-    //   }
-    // }
+    .headerCellClassNameDis {
+      .cell {
+        visibility: hidden;
+      }
+    }
 
     .rowClassName {
       background: var(--basic-bg-color);
