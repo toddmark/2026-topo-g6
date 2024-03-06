@@ -20,7 +20,6 @@ export default {
     return {
       currentTabIndex: null,
       nextTabIndex: null,
-      tabChangeHandler: null,
     }
   },
   computed: {},
@@ -28,7 +27,6 @@ export default {
     if (this.tabs.length > 0) {
       this.nextTabIndex = 0;
       this.applyChangeTab();
-      this.tabChangeHandler = setInterval(() => this.applyChangeTab(), this.tabChangeSeconds * 1000);
     }
   },
   methods: {
@@ -45,8 +43,6 @@ export default {
     }
   },
   destroyed() {
-    if (this.tabChangeHandler) {
-      clearInterval(this.tabChangeHandler);
-    }
+
   },
 }

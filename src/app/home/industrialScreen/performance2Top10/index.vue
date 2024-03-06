@@ -2,6 +2,7 @@
   <industrial-screen-base-panel :title="config.title" :tabs="tabs" ref="basePanel">
     <div class="data-chart" ref="dataChart">
     </div>
+    <hite-beeper type="timer" :timeout="dataChangeSeconds" @beep="changeData"></hite-beeper>
   </industrial-screen-base-panel>
 </template>
 

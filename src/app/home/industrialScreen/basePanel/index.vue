@@ -22,6 +22,7 @@
     <div class="base-content flex-col">
       <slot/>
     </div>
+    <hite-beeper type="timer" :timeout="tabChangeSeconds" @beep="applyChangeTab"></hite-beeper>
   </div>
 </template>
 

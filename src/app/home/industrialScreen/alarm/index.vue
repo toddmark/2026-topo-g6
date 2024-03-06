@@ -30,6 +30,7 @@
         </el-carousel>
       </div>
     </div>
+    <hite-beeper type="timer" :timeout="dataRefreshSeconds" @beep="loadData"></hite-beeper>
   </industrial-screen-base-panel>
 </template>
 

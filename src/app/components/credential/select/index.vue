@@ -7,7 +7,7 @@
       </div>
     </hite-reference>
     <hite-input v-model="this.credential.name" readonly v-else/>
-    <hite-dialog :visible.sync="select.show" title="表单" width="65%" top="9vh" @close="closeSelect">
+    <hite-dialog :visible.sync="select.show" title="选择访问凭据" width="65%" top="9vh" @close="closeSelect">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="table" v-if="select.show" v-model="select.config" :page="select.page" @load="loadPage"
@@ -23,6 +23,7 @@
   </el-col>
 </template>
 <script>
+
 import credentialService from '@/api/monitor/credentialService.js';
 
 export default {
@@ -62,22 +63,22 @@ export default {
   },
 
   created() {
-    if (this.value != null && this.value != "") {
-      this.get(this.value);
-    }
+    // if (this.value != null && this.value != "") {
+    //   this.get(this.value);
+    // }
   },
 
   watch: {
-    value: {
-      handler(val) {
-        if(this.value != null && this.value != ""){
-          this.get(val);
-        }else{
-          this.credential = {};
-        }
-      },
-      deep: true
-    },
+    // value: {
+    //   handler(val) {
+    //     if(this.value != null && this.value != ""){
+    //       this.get(val);
+    //     }else{
+    //       this.credential = {};
+    //     }
+    //   },
+    //   deep: true
+    // },
 
     credential: {
       handler(val) {

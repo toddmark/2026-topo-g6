@@ -41,9 +41,20 @@
                 <hite-form-item label=" " prop="name" key="status">
                 </hite-form-item>
               </hite-col>
+              <!-- {{ form }} -->
               <hite-col :span="12">
                 <hite-form-item label="凭据标识" prop="name" key="name">
                   <hite-input v-model="form.name" :disabled="true"></hite-input>
+                  <div class="show-button">
+                    <hite-button-group>
+                      <hite-button @click="reconnect(mode.id, form.id)"
+                        >测试</hite-button
+                      >
+                      <hite-button @click="changeRule(form.protocol, form.id)"
+                        >更改</hite-button
+                      >
+                    </hite-button-group>
+                  </div>
                 </hite-form-item>
               </hite-col>
               <hite-col :span="12">
@@ -95,12 +106,22 @@
                       type="password"
                       v-model="form.parameters.username"
                       readonly="readonly"
-                      ref="sshUserName"
+                      :ref="`${form.protocol}-username`"
                     ></hite-input>
                     <div class="show-button">
                       <hite-button
-                        @mousedown.native="changeInputType($refs.sshUserName, 'text')"
-                        @mouseup.native="changeInputType($refs.sshUserName, 'password')"
+                        @mousedown.native="
+                          changeInputType(
+                            $refs[`${form.protocol}-username`],
+                            'text'
+                          )
+                        "
+                        @mouseup.native="
+                          changeInputType(
+                            $refs[`${form.protocol}-username`],
+                            'password'
+                          )
+                        "
                         >显示</hite-button
                       >
                     </div>
@@ -123,12 +144,19 @@
                       type="password"
                       v-model="form.parameters.password"
                       readonly="readonly"
-                      ref="sshPwd"
+                      :ref="`${form.protocol}-pwd`"
                     ></hite-input>
                     <div class="show-button">
                       <hite-button
-                        @mousedown.native="changeInputType($refs.sshPwd, 'text')"
-                        @mouseup.native="changeInputType($refs.sshPwd, 'password')"
+                        @mousedown.native="
+                          changeInputType($refs[`${form.protocol}-pwd`], 'text')
+                        "
+                        @mouseup.native="
+                          changeInputType(
+                            $refs[`${form.protocol}-pwd`],
+                            'password'
+                          )
+                        "
                         >显示</hite-button
                       >
                     </div>
@@ -281,8 +309,12 @@
                     ></hite-input>
                     <div class="show-button">
                       <hite-button
-                        @mousedown.native="changeInputType($refs.snmpRef, 'text')"
-                        @mouseup.native="changeInputType($refs.snmpRef, 'password')"
+                        @mousedown.native="
+                          changeInputType($refs.snmpRef, 'text')
+                        "
+                        @mouseup.native="
+                          changeInputType($refs.snmpRef, 'password')
+                        "
                         >显示</hite-button
                       >
                     </div>
@@ -314,8 +346,12 @@
                     ></hite-input>
                     <div class="show-button">
                       <hite-button
-                        @mousedown.native="changeInputType($refs.snmpWriteRef, 'text')"
-                        @mouseup.native="changeInputType($refs.snmpWriteRef, 'password')"
+                        @mousedown.native="
+                          changeInputType($refs.snmpWriteRef, 'text')
+                        "
+                        @mouseup.native="
+                          changeInputType($refs.snmpWriteRef, 'password')
+                        "
                         >显示</hite-button
                       >
                     </div>
@@ -341,18 +377,30 @@
         </hite-collapse-item>
       </hite-collapse>
     </hite-form>
+
+    <credential-select
+      hidden
+      ref="credentialSelect"
+      v-model="currentClick.id"
+      :protocol="currentClick.protocol"
+      style="height: 25px; margin-top: -8px"
+      @select="onSelect"
+    ></credential-select>
   </section>
 </template>
 
 <script>
 import credentialService from "@/api/monitor/credentialService.js";
+import credentialSelect from "@/app/components/credential/select/index.vue";
 import resourceMeta from "@/app/components/meta/resource/index.vue";
+import toolService from "@/api/operation/toolService.js";
 
 export default {
   name: "HiteCredential",
 
   components: {
     resourceMeta,
+    credentialSelect,
   },
 
   data() {
@@ -370,6 +418,7 @@ export default {
       collapseArr: [],
       set: set,
       data: data,
+      currentClick: {},
     };
   },
 
@@ -381,7 +430,6 @@ export default {
 
   methods: {
     getCredential() {
-      console.log("!", this.mode.id);
       credentialService
         .getResourceCredential(this.mode.id)
         .then((res) => {
@@ -407,6 +455,7 @@ export default {
         })
         .catch((err) => {});
     },
+
     getStatus(item) {
       if (item != null) {
         if (item.status === 1) {
@@ -419,9 +468,72 @@ export default {
       }
       return "info";
     },
+
     changeInputType(ref, type) {
-      console.log("🚀 ~ changeInputType ~ ref, type:", ref[0].$el, type);
       ref[0].$el.firstElementChild.type = type;
+    },
+
+    reconnect(id, credentialId) {
+      toolService
+        .testConnection(id, credentialId)
+        .then((res) => {
+          if (res.status == 200) {
+            if (res.data === true) {
+              // this.test.result = 1;
+              // this.test.message = "";
+            } else {
+              // this.test.result = -1;
+              // this.test.message = "测试失败";
+            }
+            this.$success(res.message);
+          } else {
+            // this.test.message = "测试失败:" + res.message;
+            // this.test.result = -1;
+            this.$errorTip(res.message);
+          }
+        })
+        .catch((err) => {
+          // this.$errorTip("测试失败");
+          this.test.result = -1;
+          this.test.message = "测试失败";
+        });
+    },
+
+    changeRule(protocol, id) {
+      this.currentClick = {
+        protocol,
+        id,
+      };
+      this.$refs["credentialSelect"].openSelect();
+    },
+
+    onSelect(item) {
+      this.$set(this.data, item.protocol, {
+        credential: item.name,
+        protocol: item.protocol,
+        credentialId: item.id,
+        status: 0,
+        resourceId: this.id,
+      });
+
+      this.collapseArr = this.collapseArr.map((row) => {
+        if (row.id === this.currentClick.id) {
+          return {
+            ...row,
+            name: item.name,
+          };
+        }
+        return row;
+      });
+
+      this.$emit("dirty");
+    },
+
+    $afterSave() {
+      console.log("!", this.data);
+      credentialService
+        .setResourceCredential(this.mode.id, this.data)
+        .then((res) => {});
     },
   },
 };
