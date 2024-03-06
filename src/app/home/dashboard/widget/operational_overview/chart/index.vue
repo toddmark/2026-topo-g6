@@ -205,6 +205,7 @@
           color: #262626;
           line-height: 22px;
           text-align: center;
+          white-space: nowrap;
           z-index: 99;
         }
         .chart-title {
