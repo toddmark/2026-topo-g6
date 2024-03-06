@@ -7,6 +7,9 @@
       <span class="industrial-screen-sub-title">{{ config.subTitle }}</span>
       <span class="industrial-screen-date">{{ config.date }}</span>
 
+      <div class="industrial-screen-top-image">
+        <hite-lottie :options="imageJson.topImage"/>
+      </div>
       <div class="industrial-screen-mid-top-image">
         <hite-lottie :options="imageJson.midTopImage"/>
       </div>
@@ -86,7 +89,7 @@
       </div>
 
       <div class="industrial-screen-topo-container">
-        <industrial-screen-topo :config="config.topoConfig" :data-refresh-seconds="config.tabChangeSeconds.topo" />
+        <industrial-screen-topo :config="config.topoConfig" :topo-change-seconds="config.tabChangeSeconds.topo" />
       </div>
     </div>
   </div>
@@ -162,6 +165,14 @@
     font-style: normal;
     text-transform: none;
   }
+
+  .industrial-screen-top-image{
+    position: absolute;
+    width: 1920px;
+    height: 120px;
+    background-image: url("/static/images/industrialScreen/title_bg.png");
+  }
+
 
   .industrial-screen-mid-top-image {
     position: absolute;

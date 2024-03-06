@@ -1,13 +1,13 @@
 import industrialScreenService from '@/api/home/industrialScreenService.js';
-import { jsonData } from './json/json.js';
+import {jsonData} from './json/json.js';
 import IndustrialScreenTopoLink from "@/app/home/industrialScreen/topo/link/index.vue";
 import IndustrialScreenTopoNode from "@/app/home/industrialScreen/topo/node/index.vue";
 
 export default {
   name: "industrialScreenTopo",
-  components: {IndustrialScreenTopoLink,IndustrialScreenTopoNode},
+  components: {IndustrialScreenTopoLink, IndustrialScreenTopoNode},
   props: {
-    dataRefreshSeconds: {
+    topoChangeSeconds: {
       type: Number,
       default: 15
     },
@@ -15,8 +15,16 @@ export default {
       type: Object,
       default: () => {
         return {
-          nodes: [],
-          links: []
+          topos: [
+            {
+              nodes: [],
+              links: []
+            },
+            {
+              nodes: [],
+              links: []
+            }
+          ]
         }
       }
     }
@@ -24,25 +32,37 @@ export default {
   data() {
     return {
       dataRefreshHandler: null,
-      nodes: this.config.nodes,
-      links: this.config.links,
-      isReady :false,
+      topos: [
+        {
+          nodes: [],
+          links: []
+        },
+        {
+          nodes: [],
+          links: []
+        }
+      ]
     }
   },
   mounted() {
     this.loadData();
-    this.dataRefreshHandler = setInterval(() => this.loadData(), this.dataRefreshSeconds * 1000);
+    this.dataRefreshHandler = setInterval(() => this.loadData(), this.topoChangeSeconds * 1000);
   },
   methods: {
     loadData() {
-      this.isReady = false;
-      this.links.forEach((link,index)=>{
-        link.jsonData = jsonData[0][index]
+      this.topos = this.config.topos;
+      this.topos[0].links.forEach((link, index) => {
+        link.jsonData = jsonData[0][0][index]
       });
-      this.nodes.forEach((node,index)=>{
+      this.topos[0].nodes.forEach((node, index) => {
         node.image = '/static/images/industrialScreen/red_node.png'
       });
-      this.isReady = true;
+      this.topos[1].links.forEach((link, index) => {
+        link.jsonData = jsonData[1][0][index]
+      });
+      this.topos[1].nodes.forEach((node, index) => {
+        node.image = '/static/images/industrialScreen/red_node.png'
+      });
     }
   },
   destroyed() {
