@@ -1,9 +1,11 @@
+import { cloneDeep } from "lodash";
+
 import menuService from '@/api/systemSetting/menu/menuService.js';
 import roleService from "@/api/systemSetting/role/roleService";
 import imgSetting from '@/app/components/imgSetting'
 import formSelect from '@/app/components/form/select'
 import dashboardService from '@/api/home/dashboard/dashboardService.js';
-import { handleFilterData } from "@/utils/tree";
+import { handleFilterData, levelOrderTraversal } from "@/utils/tree";
 
 export default {
   name: 'menu',
@@ -137,7 +139,7 @@ export default {
     this.iconList = {}
     this.init().then(() => {
       this.$nextTick(() => {
-        this.$watchPropsChange(['form'] )
+        this.$watchPropsChange(['treeData'] )
       })
     });
   },
@@ -179,6 +181,50 @@ export default {
     canEditor() {
       this.edite = true
     },
+    // 返回
+    async exitEditing() {
+      const { ifContinue } = await this.checkIfChange();
+      if (!ifContinue) return;
+      
+      this.edite = false;
+      this.treeData = cloneDeep(this.treeDataCopy);
+
+      levelOrderTraversal({
+        root: this.treeData,
+        cb: ({ node, level }) => {
+          if (node.name === this.form.name) {
+            this.form = node;
+            return true;
+          }
+        },
+      });
+
+      this.$nextTick(() => {
+        this.$refs.tree.setCurrentKey(this.form.name)
+        this.unsave = false
+      })
+    },
+    // 检查是否未保存
+    checkIfChange() {
+      return new Promise((resolve, reject) => {
+        // 判断是否有修改
+        if (this.unsave) {
+          this.$confirm('有数据未保存，要继续吗?', '提示', {
+            confirmButtonText: '继续',
+            cancelButtonText: '取消',
+            type: 'warning'
+          }).then(() => resolve({ ifContinue: true })).catch(() => {
+            this.$message({
+              type: 'info',
+              message: '已取消操作'
+            });
+            resolve({ ifContinue: false });
+          })
+        } else {
+          resolve({ ifContinue: true });
+        }
+      });
+    },
     allowDrop(draggingNode, dropNode, type) {
       if ((dropNode.data.type === "group" && (dropNode.parent == null || dropNode.parent.parent == null)) || (dropNode.data.flag == 0 && type != "prev")) {
         return false
@@ -202,6 +248,8 @@ export default {
               return !ifDevMenu;
             },
           });
+
+          this.treeDataCopy = cloneDeep(this.treeData);
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
@@ -245,9 +293,6 @@ export default {
       if (this.form.title == '') {
         this.form.title = this.form.name     
       }
-      this.$nextTick(() => {
-        this.unsave = false
-      })
     },
     menuTypeChange(val) {
       if(val === 'dashboard' && (!this.form.parameters || !this.form.parameters.props || !this.form.parameters.props.dashboardName)) {
