@@ -26,10 +26,10 @@
         </el-dropdown-menu>
       </el-dropdown>
     </div>
-    <hite-dialog title="个人信息" :visible.sync="dialogUserInfoVisible"
-                 :width="userInfo.userId != null && userInfo.userId != ''? '1000px': '500px'" height="336px"
+    <hite-dialog title="个人信息" class="common-dialog userbar-userInfo-dialog" :visible.sync="dialogUserInfoVisible"
+                 width="600px" height="336px"
                  @close="dialogUserInfoVisible = false">
-      <div class="dialog-wrapper">
+      <div class="dialog-wrapper" v-loading="dialogUserInfoLoading">
         <div class="tip-avatar">
           <div class="user-avatar">
             <hite-img :code="personForm.avatar" v-if="personForm.avatar" style="height: 100%; width: 100%;"/>
@@ -41,11 +41,19 @@
             <svg-icon icon-class="male-logo" style="width: 100%; height: 100%;" v-else/>
           </div>
         </div>
-        <hite-form :model="personForm" label-position="right" label-width="98px" ref="personForm"
+        <hite-form :model="accountForm" :rules="accountFormRules" label-position="right" label-width="65px" ref="accountForm"
                    class="user-content-form">
           <hite-row>
-            <hite-col :span="12" v-if="userInfo.userId != null && userInfo.userId != ''">
-              <hite-form-item label="姓名">
+            <hite-col :span="12">
+              <hite-form-item class="person-form-item" label="账户">
+                <hite-input
+                  v-model="accountForm.name"
+                  readonly="readonly"
+                />
+              </hite-form-item>
+            </hite-col>
+            <hite-col :span="12">
+              <hite-form-item class="person-form-item" label="姓名">
                 <hite-input
                   v-model="personForm.name"
                   readonly="readonly"
@@ -53,73 +61,44 @@
                 </hite-input>
               </hite-form-item>
             </hite-col>
-            <hite-col :span="userInfo.userId != null && userInfo.userId != ''? 12: 24">
-              <hite-form-item label="账户">
-                <hite-input
-                  v-model="accountForm.name"
-                  readonly="readonly"
-                />
+          </hite-row>
+          <hite-row>
+            <hite-col :span="12">
+              <hite-form-item class="person-form-item" label="角色">
+                <hite-org-input v-model="personForm.departmentId" readonly></hite-org-input>
+              </hite-form-item>
+            </hite-col>
+            <hite-col :span="12">
+              <hite-form-item class="person-form-item" label="部门">
+                <hite-org-input v-model="personForm.departmentId" readonly></hite-org-input>
               </hite-form-item>
             </hite-col>
           </hite-row>
           <hite-row>
-            <hite-col :span="12" v-if="userInfo.userId != null && userInfo.userId != ''">
-              <hite-form-item label="部门">
-                <hite-org-input v-model="personForm.departmentId" readonly></hite-org-input>
-              </hite-form-item>
-            </hite-col>
-            <hite-col :span="userInfo.userId != null && userInfo.userId != ''? 12: 24">
-              <hite-form-item label="手机号">
+            <hite-col :span="12">
+              <hite-form-item class="person-form-item" label="手机号" prop="mobile">
                 <hite-input
                   v-model="accountForm.mobile"
                   maxlength="11"
                   name="mobile"
                   type="text"
-                  readonly="readonly"
                 />
               </hite-form-item>
             </hite-col>
-          </hite-row>
-          <hite-row>
-            <hite-col :span="12" v-if="userInfo.userId != null && userInfo.userId != ''">
-              <hite-form-item label="通讯地址">
-                <hite-input
-                  v-model="personForm.address"
-                  readonly="readonly"
-                />
-              </hite-form-item>
-            </hite-col>
-            <hite-col :span="userInfo.userId != null && userInfo.userId != ''? 12: 24">
-              <hite-form-item label="邮箱">
+            <hite-col :span="12">
+              <hite-form-item class="person-form-item" label="邮箱" prop="email">
                 <hite-input
                   v-model="accountForm.email"
-                  readonly="readonly"
-                />
-              </hite-form-item>
-            </hite-col>
-          </hite-row>
-          <hite-row v-if="userInfo.userId != null && userInfo.userId != ''">
-            <hite-col :span="12">
-              <hite-form-item label="户籍地址">
-                <hite-input
-                  v-model="personForm.residence"
-                  readonly="readonly"
-                />
-              </hite-form-item>
-            </hite-col>
-            <hite-col :span="12">
-              <hite-form-item label="身份证号">
-                <hite-input
-                  v-model="personForm.idCard"
-                  readonly="readonly"
                 />
               </hite-form-item>
             </hite-col>
           </hite-row>
         </hite-form>
       </div>
-      <div slot="footer" class="dialog-footer">
-        <hite-button @click="dialogUserInfoVisible = false">确定</hite-button>
+      <div slot="footer" class="dialog-footer" v-loading="dialogUserInfoLoading" element-loading-text=" "
+        element-loading-spinner=" ">
+        <hite-button type="default" @click="closeUserInfoDialog">返回</hite-button>
+        <hite-button :loading="dialogUserInfoCfmLoading" @click="dialogUserInfoCfm">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="修改密码" :visible.sync="dialogResetPasswordVisible" width="560px" height="336px"
@@ -288,7 +267,23 @@ export default {
         address: '',
         residence: '',
       },
-      accountForm: {},
+      accountForm: {
+        email: null,
+        mobile: null,
+      },
+      accountFormRules: {
+        mobile: [
+          { required: true, message: "不能为空", trigger: "blur" },
+          { min: 11, message: "不能为空", trigger: "blur" },
+          {
+            pattern: /^1[3-9][0-9]{9}$/,
+            message: "手机号格式错误",
+          }
+        ],
+        email: [
+          { type: 'email', message: '请输入正确的邮箱地址', trigger: ['blur', 'change'] },
+        ],
+      },
       rules: {
         old: [
           {required: true, message: '不能为空', trigger: 'blur'},
@@ -307,6 +302,8 @@ export default {
       },
       dialogResetPasswordVisible: false,
       dialogUserInfoVisible: false,
+      dialogUserInfoLoading: false,
+      dialogUserInfoCfmLoading: false,
       dialogUserPreferVisible: false,
       dialogLicenseVisible: false,
       showPwd: false,
@@ -332,7 +329,6 @@ export default {
   },
   created() {
     this.userInfo = this.$store.getters.userInfo
-    this.getPersonInfo()
   },
   mounted() {
   },
@@ -342,12 +338,24 @@ export default {
       closeHelpCenterDialog: 'app/closeHelpCenterDialog',
       clearKeywordInUserbar: 'app/clearKeywordInUserbar',
     }),
-    openUserInfoDialog() {
-      this.dialogUserInfoVisible = true
+    async openUserInfoDialog() {
+      this.dialogUserInfoVisible = true;
+      this.dialogUserInfoLoading = true;
+      await this.getPersonInfo();
+      this.dialogUserInfoLoading = false;
+    },
+    closeUserInfoDialog() {
+      this.dialogUserInfoVisible = false;
+      this.accountForm = {
+        email: null,
+        mobile: null,
+      };
     },
     getPersonInfo() {
+      const promiseList = [];
+      
       if (this.userInfo.userId != null && this.userInfo.userId != '') {
-        personService.getPersonInfo().then(res => {
+        const getPersonInfoPromise = personService.getPersonInfo().then(res => {
           if (res.status === 200) {
             this.personForm = res.data ? res.data : {}
           } else {
@@ -355,8 +363,11 @@ export default {
             this.$errorTip(res.message)
           }
         })
+
+        promiseList.push(getPersonInfoPromise);
       }
-      accountService.getAccountInfo().then(res => {
+
+      const getAccountInfoPromise = accountService.getAccountInfo().then(res => {
         if (res.status === 200) {
           this.accountForm = res.data ? res.data : {}
         } else {
@@ -364,6 +375,10 @@ export default {
           this.$errorTip(res.message)
         }
       })
+
+      promiseList.push(getAccountInfoPromise);
+
+      return Promise.allSettled(promiseList);
     },
     toggleSideBar() {
       this.$store.dispatch('app/toggleSideBar')
@@ -486,6 +501,28 @@ export default {
         }
       });
     },
+    dialogUserInfoCfm() {
+      this.$refs.accountForm.validate((valid) => {
+        if (!valid) return;
+
+        this.dialogUserInfoCfmLoading = true;
+
+        accountService.editAccount(this.accountForm).then(res => {
+          if (res.status === 200) {
+            this.$message({
+              message: '保存成功',
+              type: 'success'
+            });
+
+            this.closeUserInfoDialog();
+          } else {
+            this.$errorTip(res.message)
+          }
+        }).finally(() => {
+          this.dialogUserInfoCfmLoading = false;
+        })
+      });
+    },
   }
 }
 </script>
@@ -590,8 +627,9 @@ export default {
 .tip-avatar {
 
   position: relative;
-  width: 120px;
-  height: 120px;
+  width: 80px;
+  height: 80px;
+  margin-top: 24px;
   margin-left: auto;
   margin-right: auto;
 
@@ -603,13 +641,13 @@ export default {
   }
 
   .user-sub-avatar {
-    width: 36px;
-    height: 36px;
-    border-radius: 18px;
+    width: 24px;
+    height: 24px;
+    border-radius: 12px;
     overflow: hidden;
     position: absolute;
-    right: 0;
-    bottom: 0;
+    right: -2px;
+    bottom: 5px;
   }
 }
 
@@ -620,8 +658,12 @@ export default {
 }
 
 .user-content-form {
-  margin-top: 24px;
-  padding-right: 34px;
+  margin-top: 16px;
+  padding-left: 24px;
+  padding-right: 24px;
+  .person-form-item {
+    padding-right: 0 !important;
+  }
 }
 
 .certificate-steps {
@@ -743,4 +785,11 @@ div.helper-center-dialog__userbar {
     border-radius: 0 0 8px 8px;
     background: var(--help-center-dialog-body-bg);
   }
-}</style>
+}
+.userbar-userInfo-dialog {
+  .dialog-wrapper {
+    overflow: hidden;
+    padding-bottom: 24px;
+  }
+}
+</style>
