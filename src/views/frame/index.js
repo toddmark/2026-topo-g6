@@ -5,6 +5,7 @@ import ResizeMixin from "./mixin/ResizeHandler";
 import Breadcrumb from "@/components/element-admin/Breadcrumb";
 import store from '@/store'
 import * as echarts from 'echarts';
+import { setAudioDetectFlag, getAudioDetectFlag } from "@/utils/checkAutoplaySupport";
 
 const homePageMenu = {
   name: 'pandect',
@@ -43,6 +44,11 @@ export default {
       accountChangeVisible: false,
       theme: 'dark',
       alarmInfo: {},
+      detectAudioDialogData: {
+        visible: false,
+        resolve: null,
+        reject: null,
+      },
     }
   },
   mixins: [ResizeMixin],
@@ -124,6 +130,12 @@ export default {
     //   this.listenStormNotice(data);
     // }, 2000)
 
+    const { supportAutoplayAudio } = this.$store.state.app;
+    const ifShownDetectAudioDialog = getAudioDetectFlag();
+    
+    if (!supportAutoplayAudio && ifShownDetectAudioDialog == null) {
+      this.openDetectAudioDialog();
+    }
   },
   methods: {
     initLeftMenu() {
@@ -388,6 +400,38 @@ export default {
 
     handleLicenseInvalid() {
       this.toLogout();
+    },
+    openDetectAudioDialog() {
+      return new Promise((resolve, reject) => {
+        setAudioDetectFlag();
+        this.detectAudioDialogData.visible = true;
+        this.detectAudioDialogData.resolve = resolve;
+        this.detectAudioDialogData.reject = reject;
+      });
+    },
+    closeDetectAudioDialog() {
+      const { resolve } = this.detectAudioDialogData;
+      this.detectAudioDialogData.visible = false;
+      this.detectAudioDialogData.resolve = null;
+      this.detectAudioDialogData.reject = null;
+
+      typeof resolve === "function" && resolve();
+    },
+    toKbPage() {
+      this.closeDetectAudioDialog();
+      
+      // to new tab
+      // const { href } = this.$router.resolve({
+      //   path: "/kb/kbManagement"
+      // });
+      // window.open(href, '_blank');
+
+      // this.$router.push({ path: "/kb/kbManagement" })
+
+      // start macro task to waiting for first layout
+      this.$toPage({
+        name: "kbManagement",
+      });
     },
   },
   beforeCreate() {
