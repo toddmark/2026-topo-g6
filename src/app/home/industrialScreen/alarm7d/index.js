@@ -32,7 +32,7 @@ export default {
           show: false
         },
         grid: {
-          top: 25,
+          top: 35,
           left: 15,
           right: 15,
           bottom: 15,

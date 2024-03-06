@@ -43,7 +43,7 @@ export default {
           resourceCount:15,
           networkTop5:15,
           hostTop5:15,
-          linkTop10:5,
+          linkTop10:3,
           alarm7d:60,
           health:15,
           currentAlarmRefresh:15,
