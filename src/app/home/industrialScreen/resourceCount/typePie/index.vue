@@ -7,11 +7,11 @@
       <span class="data-total-label">总数</span>
     </div>
     <div class="data-list">
-      <div class="data-list-item" v-for="(item,index) in countData" :key="item.name" :style="{'background-color': index%2===0?'rgba(172, 223, 245, 0.1)':'rgba(172, 223, 245, 0)'}">
+      <div class="data-list-item" v-for="(item,index) in data" :key="item.label1" :style="{'background-color': index%2===0?'rgba(172, 223, 245, 0.1)':'rgba(172, 223, 245, 0)'}">
         <div class="data-list-item-icon" :style="{'background-color': item.color}"></div>
-        <span class="data-list-item-label">{{item.label}}</span>
-        <span class="data-list-item-count">{{item.count}}</span>
-        <span class="data-list-item-working">在线{{item.workingState}}</span>
+        <span class="data-list-item-label1">{{item.label1}}</span>
+        <span class="data-list-item-label2">{{item.label2}}</span>
+        <span class="data-list-item-label3">{{item.label3}}</span>
       </div>
     </div>
   </div>
@@ -96,7 +96,7 @@
           height: 8px;
           margin-top: 7px;
         }
-        .data-list-item-label{
+        .data-list-item-label1{
           width: 56px;
           height: 22px;
           overflow-wrap: break-word;
@@ -108,7 +108,7 @@
           line-height: 22px;
           margin-left: 8px;
         }
-        .data-list-item-count{
+        .data-list-item-label2{
           width: 46px;
           height: 22px;
           overflow-wrap: break-word;
@@ -120,7 +120,7 @@
           line-height: 22px;
           margin-left: 28px;
         }
-        .data-list-item-working{
+        .data-list-item-label3{
           width: 46px;
           height: 22px;
           overflow-wrap: break-word;
