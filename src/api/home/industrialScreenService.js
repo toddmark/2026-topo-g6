@@ -9,6 +9,13 @@ const queryResourceCount = function(params) {
   })
 }
 
+const queryIpCount = function() {
+  return monitorRequest({
+    url: '/api/v1/ip/manager/context',
+    method: 'get'
+  })
+}
+
 const queryPerformanceTopN = function(params) {
   return opsRequest({
     url: '/api/v1/index/widget/data/multiIndicatorTopN',
@@ -46,5 +53,6 @@ export default {
   queryAlarms,
   queryPerformanceTopN,
   queryAlarmDayN,
-  queryHealthCount
+  queryHealthCount,
+  queryIpCount
 }

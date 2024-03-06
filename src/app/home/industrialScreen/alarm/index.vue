@@ -5,18 +5,26 @@
         <div class="alarm-count-level-container" v-for="level in alarmLevels" :key="level.value">
           <div class="alarm-count-level-count"
                :style="{'background-image': 'url(/static/images/industrialScreen/alarm'+level.value+'bg.svg)'}">
-            {{ alarmData["" + level.value].length }}
+            {{ alarmData["" + level.value] }}
           </div>
           <div class="alarm-count-level-label">{{ level.label }}</div>
         </div>
       </div>
       <div class="alarm-list-container">
-        <el-carousel v-if="isReady && playList.length" height="107px" direction="vertical" :initial-index="startIndex"
-                     :autoplay="false" :interval="dataChangeSeconds*1000" indicator-position="none" arrow="never"
+        <el-carousel ref="carousel" v-if="isReady && playList.length" height="116px" direction="vertical"
+                     :initial-index="startIndex"
+                     :autoplay="true" :interval="dataChangeSeconds*1000" indicator-position="none" arrow="never"
                      :loop="true">
           <el-carousel-item v-for="item in playList" :key="item.id">
             <div class="alarm-item">
-              <hite-lottie :options="jsonImages[item.alarmLevel-1]" class="alarm-item-bg" />
+              <hite-lottie :options="jsonImages[item.alarmLevel-1]" class="alarm-item-bg" height="116px" width="454px"/>
+              <span class="alarm-item-span1">{{ '告警名称：' + item.alarmLabel }}</span>
+              <span class="alarm-item-span2">{{ '产生时间：' + dateStr(item.alarmTime) }}</span>
+              <span class="alarm-item-span3">{{
+                  '持续时间：' + __formatDuration(item.alarmTime, new Date().getTime())
+                }}</span>
+              <span class="alarm-item-span4">{{ '告警类型：' + alarmType(item.alarmType) }}</span>
+              <span class="alarm-item-span5">{{ '指标名称：' + item.indicatorLabel }}</span>
             </div>
           </el-carousel-item>
         </el-carousel>
@@ -77,16 +85,48 @@
   .alarm-list-container {
     width: 100%;
     height: 126px;
-    padding: 7px 13px 7px 13px;
+    padding: 5px 13px 5px 13px;
 
     .alarm-item {
       width: 454px;
-      height: 112px;
+      height: 116px;
 
-      .alarm-item-bg{
-        //position: absolute;
-        width: 454px;
-        height: 112px;
+      .alarm-item-bg {
+        position: absolute;
+      }
+
+      .alarm-item-span1 {
+        position: absolute;
+        left: 20px;
+        top: 13px;
+        width: 410px;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+
+      .alarm-item-span2 {
+        position: absolute;
+        left: 20px;
+        top: 52px;
+      }
+
+      .alarm-item-span3 {
+        position: absolute;
+        left: 260px;
+        top: 52px;
+      }
+
+      .alarm-item-span4 {
+        position: absolute;
+        left: 20px;
+        top: 80px;
+      }
+
+      .alarm-item-span5 {
+        position: absolute;
+        left: 260px;
+        top: 80px;
       }
     }
   }

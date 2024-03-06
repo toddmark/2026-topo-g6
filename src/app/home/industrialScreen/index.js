@@ -46,7 +46,7 @@ export default {
           linkTop10:5,
           alarm7d:60,
           health:15,
-          currentAlarmRefresh:1500,
+          currentAlarmRefresh:15,
           currentAlarmChange:3,
         }
       },
