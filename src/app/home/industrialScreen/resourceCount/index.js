@@ -6,14 +6,11 @@ export default {
   name: "industrialScreenResourceCount",
   components: {IndustrialScreenBasePanel, industrialScreenResourceTypePie},
   props: {
-    tabChangeSeconds: {
-      type: Number,
-      default: 15
-    },
     config: {
       type: Object,
       default: () => {
         return {
+          tabChangeSeconds:60,
           title: "资源统计",
           tabs: ['设备', 'IP'],
           resourceCountResourceClass: ["network", "host", "webcam", "plc"],

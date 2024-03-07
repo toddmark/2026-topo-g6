@@ -1,5 +1,5 @@
 <template>
-  <industrial-screen-base-panel :title="config.title" :tabs="tabs" :tab-change-seconds="tabChangeSeconds"
+  <industrial-screen-base-panel :title="config.title" :tabs="tabs" :tab-change-seconds="config.tabChangeSeconds"
                                 @applyTabChange="onApplyTabChange" ref="basePanel">
     <div class="health-container">
       <hite-lottie :options="bgImage" class="health-bg-image"/>

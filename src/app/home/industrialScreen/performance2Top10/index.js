@@ -7,14 +7,11 @@ export default {
   name: "industrialScreenPerformance2Top10",
   components: {IndustrialScreenBasePanel},
   props: {
-    dataChangeSeconds: {
-      type: Number,
-      default: 5
-    },
     config: {
       type: Object,
       default: () => {
         return {
+          dataChangeSeconds:5,
           title: null,
           resourceClass: null,
           indicators: []
@@ -39,7 +36,7 @@ export default {
           axisPointer: {
             type: 'none'
           },
-          triggerOn: 'none',
+          triggerOn: 'mousemove',
           className: 'echart-tooltip',
           appendToBody:false,
           position: function (point, params, dom, rect, size) {

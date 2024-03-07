@@ -13,7 +13,7 @@
       <div class="alarm-list-container">
         <el-carousel ref="carousel" v-if="isReady && playList.length" height="116px" direction="vertical"
                      :initial-index="startIndex"
-                     :autoplay="true" :interval="dataChangeSeconds*1000" indicator-position="none" arrow="never"
+                     :autoplay="true" :interval="config.dataChangeSeconds*1000" indicator-position="none" arrow="never"
                      :loop="true">
           <el-carousel-item v-for="item in playList" :key="item.id">
             <div class="alarm-item">
@@ -24,13 +24,13 @@
                   '持续时间：' + __formatDuration(item.alarmTime, new Date().getTime())
                 }}</span>
               <span class="alarm-item-span4">{{ '告警类型：' + alarmType(item.alarmType) }}</span>
-              <span class="alarm-item-span5">{{ '指标名称：' + item.indicatorLabel }}</span>
+              <span class="alarm-item-span5" v-if="item.indicatorLabel">{{ '指标名称：' + item.indicatorLabel }}</span>
             </div>
           </el-carousel-item>
         </el-carousel>
       </div>
     </div>
-    <hite-beeper type="timer" :timeout="dataRefreshSeconds" @beep="loadData"></hite-beeper>
+    <hite-beeper type="timer" :timeout="config.dataRefreshSeconds" @beep="loadData"></hite-beeper>
   </industrial-screen-base-panel>
 </template>
 
