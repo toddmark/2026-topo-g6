@@ -49,7 +49,6 @@ export default {
         columns: [{ name: "content.content", label: "消息内容", width: 150 },
         { name: "title", label: "报表名称", type: "template", width: 150 },
         { name: "time", label: "时间", type: Date, width: 100 },
-        { name: "alarm_status", label: "类型", type: "template", search: false, width: 100 },
         { name: "status", label: "状态", enum: "message_status", type: "template", width: 100 },
         ],
         operation: {
