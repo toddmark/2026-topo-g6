@@ -334,8 +334,6 @@ export default {
               if (!existedResourceIds.includes(element.resourceId)) {
                 element.config.hasDeleted = true;
               }
-
-              //todo: isRM
             }
           });
         })
@@ -677,7 +675,7 @@ export default {
         //? 异步获取graph对象
         this.$nextTick(() => {
           this.$refs["topoTool"].getTopoSearchResult();
-        })
+        });
       }
 
       this.renderBackgroundImg(this.config);
