@@ -45,7 +45,6 @@
                   <hite-col :span="12">
                     <hite-form-item label="报表模板" prop="reportTemplateId">
                       <hite-input :value="reportTemplateName" readonly="readonly"></hite-input>
-                      <input v-model="form.reportTemplateId" type="hidden" />
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -56,36 +55,7 @@
                 </hite-row>
               </main> 
             </hite-collapse-item>
-            <hite-collapse-item title="执行信息" name="2">
-              <main class="content">
-                <hite-row>
-                  <hite-col :span="12">
-                    <hite-form-item label="执行方式">
-                      <hite-radio-group v-model="form.mode" enum="report_exec_mode" disabled>
-                      </hite-radio-group>
-                    </hite-form-item>
-                  </hite-col>
-                  <hite-col :span="12">
-                    <hite-form-item label="输出类型" prop="reportType">
-                      <hite-checkbox-group v-model="outerExportType" disabled>
-                        <hite-checkbox label="HTML">HTML</hite-checkbox>
-                        <hite-checkbox label="WORD">Word</hite-checkbox>
-                        <hite-checkbox label="EXCEL">Excel</hite-checkbox>
-                        <hite-checkbox label="PDF">PDF</hite-checkbox>
-                      </hite-checkbox-group>
-                    </hite-form-item>
-                  </hite-col>
-                </hite-row>
-                <hite-row v-if="form.mode == 2">
-                  <hite-col :span="12">
-                    <hite-form-item label="定时设置">
-                      <hite-input :value="form.cron" readonly="readonly"></hite-input>
-                    </hite-form-item>
-                  </hite-col>
-                </hite-row>
-              </main> 
-            </hite-collapse-item>
-            <hite-collapse-item title="统计周期" name="3">
+            <hite-collapse-item title="报表周期" name="2">
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
@@ -94,9 +64,9 @@
                       </hite-radio-group>
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="12">
+                  <hite-col :span="12" v-if="form.cycleType == 'custom'">
                     <hite-form-item label="范围" prop="startTime">
-                      <div class="time" v-if="form.cycleType != 'custom'">
+                      <!-- <div class="time" v-if="form.cycleType != 'custom'">
                         <hite-select v-model="form.startDay" :options="form.cycleType == 'week'? weekOptions: monthOptions" disabled v-if="form.cycleType == 'week' || form.cycleType == 'month'" style="width: 70px;"></hite-select>
                         <el-time-picker
                           v-model="form.startTime"
@@ -107,7 +77,7 @@
                           disabled
                           >
                         </el-time-picker>
-                        <div class="separator">--</div>
+                        <div class="separator">至</div>
                         <hite-select v-model="form.endDay" :options="form.cycleType == 'week'? weekOptions: monthOptions" disabled v-if="form.cycleType == 'week' || form.cycleType == 'month'" style="width: 70px;"></hite-select>
                         <el-time-picker
                           v-model="form.endTime"
@@ -118,8 +88,8 @@
                           disabled
                           >
                         </el-time-picker>
-                      </div>
-                      <div class="time" v-else>
+                      </div> -->
+                      <div class="time">
                         <el-date-picker
                           v-model="form.startTime"
                           type="datetime"
@@ -132,7 +102,7 @@
                           disabled
                           >
                         </el-date-picker>
-                        <div class="separator">--</div>
+                        <div class="separator">至</div>
                         <el-date-picker
                           v-model="form.endTime"
                           type="datetime"
@@ -146,6 +116,53 @@
                           >
                         </el-date-picker>
                       </div>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+              </main> 
+            </hite-collapse-item>
+            <hite-collapse-item title="资源参数" name="3">
+              <main class="content">
+                <hite-row v-if="form.reportTemplateId != null && selectedTemplate != null && selectedTemplate.paramsList != null && showParams">
+                  <hite-col :span="param.cols? param.cols: 12" v-for="(param, index) in selectedTemplate.paramsList" :key="index">
+                    <hite-form-item :label="param.label" :prop="'params.' + param.name">
+                      <resource-meta
+                        v-model="form.params[param.name]"
+                        :root="param.meta && param.meta.split(',').length > 0? '': param.meta"
+                        :multiple="param.multiple"
+                        :childFilter="childFilter[param.name]"
+                        disabled
+                        v-if="param.type == 'ResourceClass'"
+                      ></resource-meta>
+                      <resource-picker
+                        v-model="form.params[param.name]"
+                        :meta="param.meta && param.meta.split(',').length > 0? '': param.meta"
+                        :multiple="param.multiple"
+                        :filters="filters[param.name]"
+                        readonly
+                        v-else-if="param.type == 'Resource'"
+                      ></resource-picker>
+                      <hite-input v-model="form.params[param.name]" readonly v-else-if="param.type == 'String'"></hite-input>
+                      <hite-input-number v-model="form.params[param.name]" controls-position="right" v-else-if="param.type == 'Number'" readonly></hite-input-number>
+                      <el-date-picker
+                        v-model="form.params[param.name]"
+                        type="datetime"
+                        placeholder="请选择"
+                        disabled
+                        v-else-if="param.type == 'Date'"
+                        >
+                      </el-date-picker>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+              </main> 
+            </hite-collapse-item>
+            <hite-collapse-item title="报表通知" name="4">
+              <main class="content">
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="通知方式" prop="noticeMethodId">
+                      <hite-select v-model="form.noticeMethodId" :options="noticeMethodOption" disabled></hite-select>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

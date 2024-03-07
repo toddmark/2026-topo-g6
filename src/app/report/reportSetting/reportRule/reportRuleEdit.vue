@@ -49,7 +49,6 @@
                           <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
                         </div>
                       </hite-input>
-                      <input v-model="form.reportTemplateId" type="hidden" />
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -60,40 +59,7 @@
                 </hite-row>
               </main> 
             </hite-collapse-item>
-            <hite-collapse-item title="执行信息" name="2">
-              <main class="content">
-                <hite-row>
-                  <hite-col :span="12">
-                    <hite-form-item label="执行方式" prop="mode">
-                      <hite-radio-group v-model="form.mode" enum="report_exec_mode">
-                      </hite-radio-group>
-                    </hite-form-item>
-                  </hite-col>
-                  <hite-col :span="12">
-                    <hite-form-item label="输出类型" prop="reportType">
-                      <hite-checkbox-group v-model="outerExportType">
-                        <hite-checkbox label="HTML" disabled>HTML</hite-checkbox>
-                        <hite-checkbox label="WORD">Word</hite-checkbox>
-                        <hite-checkbox label="EXCEL">Excel</hite-checkbox>
-                        <hite-checkbox label="PDF">PDF</hite-checkbox>
-                      </hite-checkbox-group>
-                    </hite-form-item>
-                  </hite-col>
-                </hite-row>
-                <hite-row v-if="form.mode == 2">
-                  <hite-col :span="12">
-                    <hite-form-item label="定时设置" prop="cron">
-                      <hite-input v-model="form.cron" placeholder="请输入Cron表达式">
-                        <div class="append-icon" slot="append" @click="cronPopover=true">
-                          <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
-                        </div>
-                      </hite-input>
-                    </hite-form-item>
-                  </hite-col>
-                </hite-row>
-              </main> 
-            </hite-collapse-item>
-            <hite-collapse-item title="统计周期" name="3">
+            <hite-collapse-item title="报表周期" name="2">
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
@@ -102,11 +68,10 @@
                       </hite-radio-group>
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="12">
+                  <hite-col :span="12" v-if="form.cycleType == 'custom'">
                     <hite-form-item label="范围" prop="startTime">
-                      <!-- <hite-select v-model="form.num" :options="cycleOptions" placeholder="请选择"></hite-select> -->
-                      <div class="time" v-if="form.cycleType != 'custom'">
-                        <hite-select v-model="form.startDay" :options="form.cycleType == 'week'? weekOptions: monthOptions" v-if="form.cycleType == 'week' || form.cycleType == 'month'" style="width: 70px;"></hite-select>
+                      <!-- <div class="time" v-if="form.cycleType != 'custom'">
+                        <hite-select v-model="form.startDay" :options="form.cycleType == 'week'? weekOptions: monthOptions" v-if="form.cycleType == 'week' || form.cycleType == 'month'" style="width: 70px; margin-right: 4px;"></hite-select>
                         <el-time-picker
                           v-model="form.startTime"
                           default-value="2023-01-01 00:00:00"
@@ -115,8 +80,8 @@
                           class="time-picker"
                           >
                         </el-time-picker>
-                        <div class="separator">--</div>
-                        <hite-select v-model="form.endDay" :options="form.cycleType == 'week'? weekOptions: monthOptions" v-if="form.cycleType == 'week' || form.cycleType == 'month'" style="width: 70px;"></hite-select>
+                        <div class="separator">至</div>
+                        <hite-select v-model="form.endDay" :options="form.cycleType == 'week'? weekOptions: monthOptions" v-if="form.cycleType == 'week' || form.cycleType == 'month'" style="width: 70px; margin-right: 4px;"></hite-select>
                         <el-time-picker
                           v-model="form.endTime"
                           default-value="2023-01-01 23:59:59"
@@ -125,8 +90,8 @@
                           class="time-picker"
                           >
                         </el-time-picker>
-                      </div>
-                      <div class="time" v-else>
+                      </div> -->
+                      <div class="time">
                         <el-date-picker
                           v-model="form.startTime"
                           type="datetime"
@@ -138,7 +103,7 @@
                           class="time-picker"
                           >
                         </el-date-picker>
-                        <div class="separator">--</div>
+                        <div class="separator">至</div>
                         <el-date-picker
                           v-model="form.endTime"
                           type="datetime"
@@ -151,6 +116,50 @@
                           >
                         </el-date-picker>
                       </div>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+              </main> 
+            </hite-collapse-item>
+            <hite-collapse-item title="资源参数" name="3">
+              <main class="content">
+                <hite-row v-if="form.reportTemplateId != null && selectedTemplate != null && selectedTemplate.paramsList != null && showParams">
+                  <hite-col :span="param.cols? param.cols: 12" v-for="(param, index) in selectedTemplate.paramsList" :key="index">
+                    <hite-form-item :label="param.label" :prop="'params.' + param.name">
+                      <resource-meta
+                        v-model="form.params[param.name]"
+                        :root="param.meta && param.meta.split(',').length > 0? '': param.meta"
+                        :multiple="param.multiple"
+                        :childFilter="childFilter[param.name]"
+                        v-if="param.type == 'ResourceClass'"
+                      ></resource-meta>
+                      <resource-picker
+                        v-model="form.params[param.name]"
+                        :meta="param.meta && param.meta.split(',').length > 0? '': param.meta"
+                        :multiple="param.multiple"
+                        :filters="filters[param.name]"
+                        v-else-if="param.type == 'Resource'"
+                      ></resource-picker>
+                      <hite-input v-model="form.params[param.name]" placeholder="请输入" v-else-if="param.type == 'String'"></hite-input>
+                      <hite-input-number v-model="form.params[param.name]" controls-position="right" v-else-if="param.type == 'Number'"></hite-input-number>
+                      <el-date-picker
+                        v-model="form.params[param.name]"
+                        type="datetime"
+                        placeholder="请选择"
+                        v-else-if="param.type == 'Date'"
+                        >
+                      </el-date-picker>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+              </main> 
+            </hite-collapse-item>
+            <hite-collapse-item title="报表通知" name="4">
+              <main class="content">
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="通知方式" prop="noticeMethodId">
+                      <hite-select v-model="form.noticeMethodId" :options="noticeMethodOption"></hite-select>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -169,14 +178,7 @@
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="dialogReportTemplateVisible = false">取消</hite-button>
-        <hite-button @click="confirmAccount">确定</hite-button>
-      </div>
-    </hite-dialog>
-    <hite-dialog class="cronTab-dialog" title="定时设置" :visible.sync="cronPopover" width="815px" height="80%" @close="cronPopover = false">
-      <div class="dialog-wrapper">
-        <div class="dialog-table">
-          <vcrontab @hide="cronPopover=false" @fill="changeCron" :expression="form.cron" class="cron-tab" :hideComponent="['year', 'second']"></vcrontab>
-        </div>
+        <hite-button @click="confirmReportTemplate">确定</hite-button>
       </div>
     </hite-dialog>
 </div>

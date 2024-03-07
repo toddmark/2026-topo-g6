@@ -31,7 +31,7 @@ export default {
             {
               name: "read",
               label: "已读",
-              icon: "&#xe692",
+              icon: "&#xe636",
               act: this.read,
               hide: true,
               validate: (row, index) => {
@@ -63,7 +63,7 @@ export default {
             {
               name: "read",
               label: "已读",
-              icon: "&#xe692",
+              icon: "&#xe636",
               act: this.read,
               hide: true,
               validate: (row, index) => {
@@ -139,7 +139,8 @@ export default {
       })
     },
     readAll() {
-      userService.readAllMessage().then(res => {
+      const { type } = this.selectedData;
+      userService.readAllMessage({ type }).then(res => {
         if (res.status == 200) {
         } else {
           // this.$message.error("全部已读失败：" + res.message);
