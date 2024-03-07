@@ -75,7 +75,7 @@ export default {
 
           this.$set(this.form.body, opt.value, {
             alarmNotice: true,
-            recoverNotice: true,
+            recoverNotice: false,
             alarmTitle: "",
             alarmContent: "",
             recoverTitle: "",
