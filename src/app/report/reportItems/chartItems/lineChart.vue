@@ -49,6 +49,37 @@ export default {
             icon: "circle",
           });
         });
+
+      let gridTop = 15
+      let gridBottom = 10
+      if(this.data.chartLegend) { //显示图例
+        if(this.data.chartLegendPosition == "Top") {
+          if(this.data.dataSource.title.show) { // 显示标题
+            gridTop = 60
+            gridBottom = 10
+          } else { //不显示标题
+            gridTop = 30
+            gridBottom = 10
+          }
+        } else if(this.data.chartLegendPosition == "Bottom") {
+          if(this.data.dataSource.title.show) { // 显示标题
+            gridTop = 30
+            gridBottom = 30
+          } else { //不显示标题
+            gridTop = 15
+            gridBottom = 30
+          }
+        }
+      } else { //不显示图例
+        if(this.data.dataSource.title.show) { // 显示标题
+          gridTop = 30
+          gridBottom = 10
+        } else { //不显示标题
+          gridTop = 15
+          gridBottom = 10
+        }
+      }
+
       this.myChart.setOption({
         title: this.data.dataSource.title,
         toolbox: {
@@ -56,13 +87,8 @@ export default {
         },
         legend: {
           show: this.data.chartLegend,
-          top:
-            this.data.chartLegendPosition == "Top"
-              ? this.data.dataSource.title.show
-                ? 30
-                : 0
-              : "middle",
-          bottom: this.data.chartLegendPosition == "Bottom" ? 10 : "middle",
+          top: this.data.chartLegendPosition == "Top"? (this.data.dataSource.title.show? 30: 0) : "auto",
+          bottom: this.data.chartLegendPosition == "Bottom" ? 5 : "auto",
           left:
             this.data.chartLegendPosition == "Left" ||
             this.data.chartLegendPosition == "Right"
@@ -75,10 +101,10 @@ export default {
           },
         },
         grid: {
-          top: this.data.dataSource.title.show ? 70 : 40,
+          top: gridTop,
           left: 50,
           right: 60,
-          bottom: 20,
+          bottom: gridBottom,
         },
         tooltip: {},
         xAxis: {
