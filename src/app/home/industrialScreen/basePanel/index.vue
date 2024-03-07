@@ -137,6 +137,7 @@
       }
 
       .base-header-tab-inactivated {
+        cursor: pointer;
         width: 64px;
         height: 20px;
         overflow-wrap: break-word;

@@ -1,5 +1,5 @@
 <template>
-  <industrial-screen-base-panel :title="config.title" :tabs="tabs" ref="basePanel">
+  <industrial-screen-base-panel :title="config.title" :tabs="tabs" :tab-change-seconds="999999" @applyTabChange="onApplyTabChange" ref="basePanel">
     <div class="data-chart" ref="dataChart">
     </div>
     <hite-beeper type="timer" :timeout="config.dataChangeSeconds" @beep="changeData"></hite-beeper>

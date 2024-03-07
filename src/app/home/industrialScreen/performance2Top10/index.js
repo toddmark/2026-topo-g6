@@ -141,6 +141,11 @@ export default {
     this.changeData()
   },
   methods: {
+    onApplyTabChange(nextTabIndex){
+      this.nextDataIndex = 0;
+      this.nextTabIndex = nextTabIndex;
+      this.changeData();
+    },
     changeData() {
       if(this.lock){
         return;
