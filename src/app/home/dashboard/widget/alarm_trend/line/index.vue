@@ -134,10 +134,18 @@
                   color: this.$$theme == 'dark'? "#FFFFFF": "#262626"
                 },
               },
+              "grid": {
+                top: 45,
+                left: 20,
+                right: 20,
+                bottom: 40,
+                containLabel: true
+              },
               dataZoom: [{
                 type: 'slider',
                 orient: 'horizontal',
-                bottom: 20,
+                bottom: 15,
+                height: 20,
                 xAxisIndex: 0,
                 labelFormatter: params => {
                   let str = utils.timestampToString(params, 'MM-dd HH:mm').replace(' ', '\n')
@@ -164,6 +172,12 @@
               yAxis: {
                 type: 'value',
                 minInterval: 1,
+                axisLine: {
+                show: true,
+                "lineStyle": {
+                    "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                  }
+                },
                 splitLine: {
                   lineStyle: {
                     color: [
