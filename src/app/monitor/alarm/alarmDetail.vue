@@ -843,7 +843,7 @@
                   :rows="3"
                 ></hite-input>
               </hite-form-item>
-              <hite-form-item label="上传文件" prop="fileCode" style="margin-bottom: 3px">
+              <hite-form-item label="文件" prop="fileCode" style="margin-bottom: 3px">
                 <a style="color: #46a0fc; line-height: 32px" @click="uploadFile"
                   >点击上传</a
                 >
