@@ -134,6 +134,12 @@ export default {
         },
         yAxis: {
           type: "value",
+          axisLine: {
+            show: true,
+            "lineStyle": {
+              "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+            }
+          },
           splitLine: {
             lineStyle: {
               color: [this.$$theme == "dark" ? "#555B67" : "#DEDEDE"],
