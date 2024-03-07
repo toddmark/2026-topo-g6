@@ -17,14 +17,14 @@ export default {
         callback(new Error('请选择开始时间'));
       } else if(this.form.endTime == null || this.form.endTime === '') {
         callback(new Error('请选择结束时间'));
-      } else if(this.form.cycleType != 'day' && this.form.cycleType != 'custom') {
-        if(this.form.startDay == null || this.form.startDay == '') {
-          callback(new Error('请选择开始时间'));
-        }else if(this.form.endDay == null || this.form.endDay == '') {
-          callback(new Error('请选择结束时间'));
-        } else {
-          callback();
-        }
+      // } else if(this.form.cycleType != 'day' && this.form.cycleType != 'custom') {
+      //   if(this.form.startDay == null || this.form.startDay == '') {
+      //     callback(new Error('请选择开始时间'));
+      //   }else if(this.form.endDay == null || this.form.endDay == '') {
+      //     callback(new Error('请选择结束时间'));
+      //   } else {
+      //     callback();
+      //   }
       } else {
         callback();
       }
@@ -42,9 +42,9 @@ export default {
         id: 0,
         lastTime: "",
         mode: "",
-        startDay: null,
+        // startDay: null,
         startTime: '',
-        endDay: null,
+        // endDay: null,
         endTime: '',
         reportTemplateId: null,
         status: "",
@@ -482,17 +482,17 @@ export default {
     },
     cycleTypeChange(val) {
       if(val == 'week' || val == 'month') {
-        this.form.startDay = 1
-        if(val == 'week') {
-          this.form.endDay = 7
-        } else {
-          this.form.endDay = 31
-        }
+        // this.form.startDay = 1
+        // if(val == 'week') {
+        //   this.form.endDay = 7
+        // } else {
+        //   this.form.endDay = 31
+        // }
         this.form.startTime = ''
         this.form.endTime = ''
       } else {
-        this.form.startDay = null
-        this.form.endDay = null
+        // this.form.startDay = null
+        // this.form.endDay = null
         this.form.startTime = ''
         this.form.endTime = ''
       }

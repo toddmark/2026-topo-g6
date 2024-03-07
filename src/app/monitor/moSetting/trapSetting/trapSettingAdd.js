@@ -135,6 +135,10 @@ export default {
               };
             }
           );
+
+          if (this.noticeMethodOptions.length > 0) {
+            this.form.noticeMethodId = this.noticeMethodOptions[0].value;
+          }
         } else {
           this.$errorTip(res.message);
         }

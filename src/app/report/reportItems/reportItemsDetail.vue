@@ -16,8 +16,8 @@
                 + (elements[index].borderRight!=null?(elements[index].borderRight + 'px solid' + ($$theme == 'dark'? '#495778': '#D9D9D9')): '0 none')+'; border-bottom:'
                 + (elements[index].borderBottom!=null?(elements[index].borderBottom + 'px solid' + ($$theme == 'dark'? '#495778': '#D9D9D9')): '0 none')+'; border-left:'
                 + (elements[index].borderLeft!=null?(elements[index].borderLeft + 'px solid' + ($$theme == 'dark'? '#495778': '#D9D9D9')): '0 none')+'; background-color:'
-                + (elements[index].backgroundColor?elements[index].backgroundColor:'transparent')">
-                <div class="text-content" :style="'width:'+elements[index].width+'px; height:'+elements[index].height+'px; line-height:'+elements[index].height+'px; font-size:' + (elements[index].fontSize? elements[index].fontSize : 14) + 'px; font-weight: ' + (elements[index].isBold? 700 : 400) + '; text-align: ' + (elements[index].textAlignment === 'Left'? 'left': elements[index].textAlignment === 'Right'? 'right': 'center') ">
+                + (elements[index].backcolor?elements[index].backcolor:'transparent')">
+                <div class="text-content" :style="'width:'+elements[index].width+'px; height:'+elements[index].height+'px; line-height:'+elements[index].height+'px; color:'+(elements[index].backcolor?'#262626':($$theme=='dark'?'#FFFFFF':'#262626'))+';font-size:' + (elements[index].fontSize? elements[index].fontSize + 3 : 14) + 'px; font-weight: ' + (elements[index].isBold? 700 : 400) + '; text-align: ' + (elements[index].textAlignment === 'Left'? 'left': elements[index].textAlignment === 'Right'? 'right': 'center') ">
                   {{ elements[index].dataSource? elements[index].dataSource: " " }}
                 </div>
               </div>
@@ -45,7 +45,7 @@
     .text-content {
       display: inline-block;
       white-space: nowrap;
-      color: var(--basic-font-color);
+      // color: var(--basic-font-color);
     }
     .main-content {
       padding-bottom: 25px;

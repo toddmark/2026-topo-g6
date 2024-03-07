@@ -201,6 +201,8 @@ export default {
       delayOptions: [{ value: 0, label: "0次" }, { value: 1, label: "1次" }, { value: 2, label: "2次" }, { value: 3, label: "3次" }],
       templateOptions: [],
       showLeaveMessageTooltip: false,
+      confirmRecoverDialogVisible: false,
+      handleConfirmDialogCfmLoading: false,
     }
   },
   watch: {
@@ -560,32 +562,29 @@ export default {
         }
       })
     },
-    recoverAlarm() {
-      this.doRecoverAlarm()
+    openConfirmRecoverDialog() {
+      this.confirmRecoverDialogVisible = true;
     },
-    doRecoverAlarm() {
-      this.$confirm('确认恢复吗?', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'warning'
-      }).then(() => {
-        alarmService.recoverAlarm(this.form.id).then(res => {
-          if (res.status === 200) {
-            this.$message({
-              message: '恢复成功',
-              type: 'success',
-            });
-            this.getAlarm()
-          } else {
-            // this.$message.error(res.message);
-            this.$errorTip(res.message)
-          }
-        })
-      }).catch(() => {
-        this.$message({
-          type: 'info',
-          message: '已取消操作'
-        })
+    closeConfirmRecoverDialog() {
+      this.confirmRecoverDialogVisible = false;
+    },
+    handleConfirmDialogCfm() {
+      this.handleConfirmDialogCfmLoading = true;
+
+      alarmService.recoverAlarm(this.form.id).then(res => {
+        if (res.status === 200) {
+          this.$message({
+            message: '恢复成功',
+            type: 'success',
+          });
+          this.closeConfirmRecoverDialog();
+          this.getAlarm()
+        } else {
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
+        }
+      }).finally(() => {
+        this.handleConfirmDialogCfmLoading = false;
       })
     },
     refreshDuration() {

@@ -107,6 +107,7 @@ export default {
               label: "准入授权",
               icon: "&#xe6a1",
               act: this.handleMoveInClick,
+              permission: "monitor:terminalLocation:allow",
               validate: (row, index) => {
                 return !row.whitelisted;
               },

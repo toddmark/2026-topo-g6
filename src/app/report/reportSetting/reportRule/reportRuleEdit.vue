@@ -159,7 +159,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="通知方式" prop="noticeMethodId">
-                      <hite-select v-model="form.noticeMethodId" :options="noticeMethodOption"></hite-select>
+                      <hite-select v-model="form.noticeMethodId" :options="noticeMethodOption" first></hite-select>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

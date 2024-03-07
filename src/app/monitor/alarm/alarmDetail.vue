@@ -3,7 +3,7 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button @click="goback">返回</hite-button>
-        <hite-button @click="recoverAlarm" permission="monitor:alarm:recover" v-if="form.alarmStatus === 'ALARM'"
+        <hite-button @click="openConfirmRecoverDialog" permission="monitor:alarm:recover" v-if="form.alarmStatus === 'ALARM'"
           >人工恢复</hite-button
         >
         <hite-button
@@ -1231,6 +1231,23 @@
         <hite-button @click="alarmRuleDetailVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
+    <hite-dialog
+      title="提示"
+      class="confirm-recover-dialog common-dialog"
+      :visible.sync="confirmRecoverDialogVisible"
+      width="420px"
+      top="30vh"
+      @close="closeConfirmRecoverDialog"
+    >
+      <div class="dialog-wrapper">
+        <i class="el-icon-warning"></i>
+        <div class="tip-words">确认恢复吗?</div>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="default" @click="closeConfirmRecoverDialog">取消</hite-button>
+        <hite-button :loading="handleConfirmDialogCfmLoading" @click="handleConfirmDialogCfm">确定</hite-button>
+      </div>
+    </hite-dialog>
     <StormAlarmPlay ref="stormAlarmPlay" />
     <hite-beeper
       v-if="isBeeper && this.form.alarmStatus === 'ALARM'"
@@ -1600,6 +1617,21 @@
   }
   .el-collapse-item__content {
     padding: 16px 0;
+  }
+}
+.confirm-recover-dialog {
+  .dialog-wrapper {
+    color: var(--basic-font-color);
+    display: flex;
+    align-items: center;
+    padding: 10px 24px;
+    .el-icon-warning {
+      color: #E6A23C;
+      font-size: 24px;
+    }
+    .tip-words {
+      margin-left: 12px;
+    }
   }
 }
 .net-storm-card {
