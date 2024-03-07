@@ -304,6 +304,8 @@ export default {
                 if (ifDefaultChecked || ifCustomFlagMenu) {
                   node.disabled = true;
                   checkedKeys.push(node.id);
+                } else if (this.tableDataBackToRole.permissionIdList.includes(node.viewId)) {
+                  checkedKeys.push(node.id);
                 }
   
                 if (children.length > 0) {
