@@ -87,7 +87,7 @@
         <hite-form-item label="留言" prop="confirmInfo">
           <hite-input v-model="confirmForm.confirmInfo" placeholder="请输入" type="textarea" maxlength="1000" :rows="4"></hite-input>
         </hite-form-item>
-        <hite-form-item label="上传文件" prop="fileCode" style="margin-bottom: 3px;">
+        <hite-form-item label="文件" prop="fileCode" style="margin-bottom: 3px;">
           <a style="color:#46A0FC; line-height: 32px;" @click="uploadFile">点击上传</a>
           <form ref="fileform" style="display: none;">
             <input type="file" ref="fileInput" @change="fileChange" />

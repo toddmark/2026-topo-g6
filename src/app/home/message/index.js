@@ -48,7 +48,7 @@ export default {
         selectMode: "multi",
         columns: [{ name: "content.content", label: "消息内容", width: 150 },
         { name: "title", label: "报表名称", type: "template", width: 150 },
-        { name: "content.startTime", label: "执行时间", type: Date, width: 100 },
+        { name: "content.executeTime", label: "执行时间", type: Date, width: 100 },
         { name: "content.endTime", label: "结束时间", type: Date, width: 100 },
         { name: "status", label: "状态", enum: "message_status", type: "template", width: 100 },
         ],
