@@ -36,13 +36,14 @@ export default {
         },
         columns:[
           { name: "name", label: "规则名称", width:120, type:"router", router: {name: "reportRuleDetail", params: "id"}},
-          { name: "enable", label: "管理状态", type:"template", enum: "report_rule_status", width:80},
           { name: "category", label: "报表类型", type:"enum", enum: "report_category", width:80},
           { name: "mode", label: "执行方式", type:"enum", enum: "report_exec_mode", width:80},
           { name: "nextTime", label: "下次执行时间", width:100},
           { name: "lastTime", label: "最近执行时间", width:100},
           { name: "status", label: "最近执行状态", type:"template", enum: "report_exec_status", width:100},
-          { name: "updatedBy", label: "执行人", width:100}
+          { name: "updatedBy", label: "执行人", width:100},
+          { name: "updatedTime", label: "更新时间", type: Date, width:100},
+          { name: "enable", label: "管理状态", type:"template", enum: "report_rule_status", width:80},
         ],
         operation:{
           width: 150,

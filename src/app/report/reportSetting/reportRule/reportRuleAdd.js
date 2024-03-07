@@ -1,20 +1,16 @@
 import reportRuleService from '@/api/report/reportSetting/reportRuleService.js';
 import reportTemplateService from '@/api/report/reportSetting/reportTemplateService.js';
-import vcrontab from '@/components/element-admin/Crontab';
+import resourceMeta from '@/app/components/meta/resource/index.vue'
+import resourcePicker from "@/app/components/resource/picker/index.vue";
+import noticeMethodService from "@/api/monitor/noticeMethodService";
 
 export default {
   name: 'reportRuleAdd',
   components: {
-    vcrontab
+    resourceMeta,
+    resourcePicker
   },
   data() {
-    const checkReportType = (rule, value, callback) => {
-      if (value === '') {
-        callback(new Error('请至少选择一项输出类型'));
-      } else {
-        callback();
-      }
-    }
     const checkStartTime = (rule, value, callback) => {
       if (value == null || value === '') {
         callback(new Error('请选择开始时间'));
@@ -39,7 +35,6 @@ export default {
         category: "",
         createdBy: "",
         createdTime: "",
-        cron: "",
         cycleType: "day",
         flag: "1",
         enable: "1",
@@ -51,11 +46,13 @@ export default {
         endDay: null,
         endTime: '',
         reportTemplateId: null,
-        reportType: "HTML",
         status: "",
         description: "",
         updatedBy: "",
-        updatedTime: ""
+        updatedTime: "",
+        noticeMethodId: null,
+        params: {},
+        paramsList: []
       },
       rules: {
         name: [
@@ -70,11 +67,28 @@ export default {
         mode: [
           { required: true, message: '不能为空', trigger: 'change' }
         ],
-        cron: [
+        cycleType: [
           { required: true, message: '不能为空', trigger: 'change' }
         ],
-        reportType: [
-          { validator: checkReportType, required: true, trigger: 'change' }
+        startTime: [
+          { validator: checkStartTime, required: true, trigger: 'change' }
+        ],
+        noticeMethodId: [
+          { required: true, message: '不能为空', trigger: 'change' }
+        ],
+      },
+      rulesParam: {
+        name: [
+          { required: true, message: '不能为空', trigger: 'blur' }
+        ],
+        category: [
+          { required: true, message: '不能为空', trigger: 'change' }
+        ],
+        reportTemplateId: [
+          { required: true, message: '不能为空', trigger: 'change' }
+        ],
+        mode: [
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
         cycleType: [
           { required: true, message: '不能为空', trigger: 'change' }
@@ -82,8 +96,10 @@ export default {
         startTime: [
           { validator: checkStartTime, required: true, trigger: 'change' }
         ],
+        noticeMethodId: [
+          { required: true, message: '不能为空', trigger: 'change' }
+        ],
       },
-      cronPopover: false,
       dialogReportTemplateVisible: false,
       reportTemplateName: '',
       tableConfig: {
@@ -182,60 +198,25 @@ export default {
           return time.getTime() < new Date(this.form.startTime).getTime();
         },
       },
+      childFilter: {},
+      filters: {},
+      noticeMethodOption: [],
+      showParams: true
     }
+  },
+  computed: {
+  },
+  created() {
+    this.getNoticeMethods()
   },
   mounted() {
     this.initialData = JSON.stringify(this.form)
   },
-  computed: {
-    outerExportType: { // 解决el-checkout-group v-model值不能点引用的问题
-      get() {
-        return !this.form.reportType? []: this.form.reportType.split(',')
-      },
-      set(v) {
-        this.form.reportType = v.join(',')
-      }
-    },
-    cycleOptions() {
-      let mark = ''
-      switch(this.form.cycleType) {
-        case 'day':
-          mark = '日'
-          break
-        case 'week':
-          mark = '周'
-          break
-        case 'month':
-          mark = '月'
-          break
-        case 'quarter':
-          mark = '季'
-          break
-        default:
-          mark = '年'
-          break
-      }
-      return [{
-        label: '当' + mark + '(0)',
-        value: 0
-      }, {
-        label: '前一' + mark + '(1)',
-        value: 1
-      }, {
-        label: '前两' + mark + '(2)',
-        value: 2
-      }]
-    }
-  },
   methods: {
-    changeCron(val){
-      this.form.cron = val
-    },
     getReportTemplateList(config) {
       reportTemplateService.queryReportTemplateList(config).then(res => {
         if(res.status == 200) {
           this.page = res.data.rows
-          console.log('this.page:', this.page);
           this.tableConfig.total = res.data.total
         } else {
           // this.$message.error(res.message);
@@ -266,6 +247,19 @@ export default {
       }
     },
     save() {
+      this.form.paramsList = []
+      if(this.selectedTemplate.paramsList != null && this.selectedTemplate.paramsList.length > 0) {
+        this.selectedTemplate.paramsList.forEach(p => {
+          let value = this.form.params[p.name]
+          if((p.type == 'Resource' || p.type == 'ResourceClass') && p.multiple) {
+            value = this.form.params[p.name].join(',')
+          }
+          this.form.paramsList.push({
+            ...p,
+            value: value
+          })
+        })
+      }
       this.$refs.form.validate((valid) => {
         if (valid) {
           reportRuleService.addReportRule(this.form).then(res => {
@@ -297,18 +291,74 @@ export default {
       })
     },
     confirmReportTemplate() {
-      this.selectedTemplate = this.$refs.table.getSelection()
-      if (this.selectedTemplate == null) {
+      const selection = this.$refs.table.getSelection()
+      if (selection == null) {
         this.$message({
           message: '请选择模板',
           type: 'warning'
         });
         return
       }
+      this.selectedTemplate = selection
+      this.showParams = false
+      this.$set(this.form, 'params', {})
+      this.childFilter = {}
+      this.filters = {}
+      this.rules = JSON.parse(JSON.stringify(this.rulesParam))
+      this.selectedTemplate.paramsList.forEach(p => {
+        if(p.type == 'ResourceClass') {
+          this.$set(this.form.params, p.name, '')
+          if(p.meta && p.meta.split(',').length > 0) {
+            this.childFilter[p.name] = p.meta
+          }
+          if(p.required) {
+            this.rules['params.' + p.name] = [
+              { required: true, message: '不能为空', trigger: 'change' }
+            ]
+          }
+        } else if(p.type == 'Resource') {
+          this.$set(this.form.params, p.name, null)
+          if(p.meta && p.meta.split(',').length > 0) {
+            this.filters[p.name] = [{
+              column: 'metaClass',
+              comparison: 'IN',
+              params: [p.meta]
+            }]
+          }
+          if(p.required) {
+            this.rules['params.' + p.name] = [
+              { required: true, message: '不能为空', trigger: 'change' }
+            ]
+          }
+        } else if(p.type == 'String') {
+          this.$set(this.form.params, p.name, '')
+          if(p.required) {
+            this.rules['params.' + p.name] = [
+              { required: true, message: '不能为空', trigger: 'blur' }
+            ]
+          }
+        } else if(p.type == 'Number') {
+          this.$set(this.form.params, p.name, null)
+          if(p.required) {
+            this.rules['params.' + p.name] = [
+              { required: true, message: '不能为空', trigger: 'change' }
+            ]
+          }
+        } else if(p.type == 'Date') {
+          this.$set(this.form.params, p.name, null)
+          if(p.required) {
+            this.rules['params.' + p.name] = [
+              { required: true, message: '不能为空', trigger: 'change' }
+            ]
+          }
+        }
+      })
       this.form.reportTemplateId = this.selectedTemplate.id
       this.reportTemplateName = this.selectedTemplate.name
       this.dialogReportTemplateVisible = false
-      // this.$refs.table.setCurrentRow()
+      this.$nextTick(() => {
+        this.showParams = true
+      })
     },
     cycleTypeChange(val) {
       if(val == 'week' || val == 'month') {
@@ -327,5 +377,33 @@ export default {
         this.form.endTime = ''
       }
     },
+    getNoticeMethods() {
+      const config = {
+        pageNum: 1,
+        pageSize: 1000,
+        filters: [],
+        sort: {
+          column: "updatedTime",
+          order: "desc"
+        },
+        noticeType: "report"
+      }
+
+      return noticeMethodService.queryConfigList(config).then(res => {
+        if (res.status == 200) {
+          const rows = res.data.rows || []
+          this.noticeMethodOption = []
+          rows.forEach(item => {
+            this.noticeMethodOption.push({
+              label: item.label,
+              value: item.id,
+              noticeMethod: item.noticeMethod
+            })
+          })
+        } else {
+          this.$errorTip(res.message);
+        }
+      });
+    }
   },
 };

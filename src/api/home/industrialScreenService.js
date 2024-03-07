@@ -49,8 +49,13 @@ const queryHealthCount = function(metaClass) {
 
 const getSettings = function() {
   return monitorRequest({
-    url: '/api/v1/monitor/industrial_screen/config',
+    url: '/api/v1/system/param/industrial-screen-config',
     method: 'get'
+  }).then(res=>{
+    if (res.status === 200) {
+      res.data = JSON.parse(res.data);
+    }
+    return res;
   })
 }
 

@@ -64,5 +64,13 @@ export default {
     });
     this.$emit("animCreated", this.anim);
   },
+  beforeDestroy() {
+    try {
+      this.anim.destroy();
+      this.anim = null;
+    } catch (err) {
+      console.log(err);
+    }
+  },
 };
 </script>
