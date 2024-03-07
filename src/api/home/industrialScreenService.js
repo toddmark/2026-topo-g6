@@ -47,6 +47,13 @@ const queryHealthCount = function(metaClass) {
   })
 }
 
+const getSettings = function() {
+  return monitorRequest({
+    url: '/api/v1/monitor/industrial_screen/config',
+    method: 'get'
+  })
+}
+
 
 export default {
   queryResourceCount,
@@ -54,5 +61,6 @@ export default {
   queryPerformanceTopN,
   queryAlarmDayN,
   queryHealthCount,
-  queryIpCount
+  queryIpCount,
+  getSettings
 }

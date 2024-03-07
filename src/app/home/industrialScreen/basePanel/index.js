@@ -30,7 +30,10 @@ export default {
     }
   },
   methods: {
-    applyChangeTab() {
+    applyChangeTab(nextTabIndex) {
+      if(typeof nextTabIndex === 'number'){
+        this.nextTabIndex = nextTabIndex
+      }
       this.$emit('applyTabChange', this.nextTabIndex)
     },
     changeTab() {

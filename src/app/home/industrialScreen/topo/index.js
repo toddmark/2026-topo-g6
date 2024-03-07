@@ -7,14 +7,12 @@ export default {
   name: "industrialScreenTopo",
   components: {IndustrialScreenTopoLink, IndustrialScreenTopoNode},
   props: {
-    topoChangeSeconds: {
-      type: Number,
-      default: 15
-    },
     config: {
       type: Object,
       default: () => {
         return {
+          topoChangeSeconds:15,
+          dataRefreshSeconds:15,
           topos: [
             {
               nodes: [],

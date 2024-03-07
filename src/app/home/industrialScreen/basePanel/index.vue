@@ -6,7 +6,7 @@
         <span class="base-header-title">{{ title }}</span>
       </div>
       <div class="base-header-right flex-row" v-if="tabs.length">
-        <template v-for="tab in tabs">
+        <template v-for="(tab,index) in tabs">
           <div class="base-header-tab-activated flex-col" v-show="tab===tabs[currentTabIndex]">
             <div class="base-header-tab-top flex-col">
               <span class="base-header-tab-title">{{ tab }}</span>
@@ -15,7 +15,7 @@
             </div>
             <div class="base-header-tab-bottom"></div>
           </div>
-          <span class="base-header-tab-inactivated" v-show="tab!==tabs[currentTabIndex]">{{ tab }}</span>
+          <span class="base-header-tab-inactivated" v-show="tab!==tabs[currentTabIndex]" @click="applyChangeTab(index)">{{ tab }}</span>
         </template>
       </div>
     </div>
@@ -137,6 +137,7 @@
       }
 
       .base-header-tab-inactivated {
+        cursor: pointer;
         width: 64px;
         height: 20px;
         overflow-wrap: break-word;

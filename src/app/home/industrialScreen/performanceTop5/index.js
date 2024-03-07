@@ -1,20 +1,16 @@
 import IndustrialScreenBasePanel from "@/app/home/industrialScreen/basePanel/index.vue";
 import industrialScreenService from '@/api/home/industrialScreenService.js';
 import * as echarts from "echarts";
-// import '../mock.js';
 
 export default {
   name: "industrialScreenPerformanceTop5",
   components: {IndustrialScreenBasePanel},
   props: {
-    tabChangeSeconds: {
-      type: Number,
-      default: 15
-    },
     config: {
       type: Object,
       default: () => {
         return {
+          tabChangeSeconds:15,
           title: null,
           resourceClass: null,
           leftIndicator: {},
@@ -146,7 +142,7 @@ export default {
               symbolSize: 10,
               symbol: 'rect',
               loop: true,
-              color: '#fff' //流光颜色
+              color: 'rgba(255,255,255,1)' //流光颜色
             },
             lineStyle: {
               width: 0,

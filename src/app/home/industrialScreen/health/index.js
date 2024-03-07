@@ -6,15 +6,12 @@ export default {
   name: "industrialScreenHealth",
   components: {IndustrialScreenBasePanel},
   props: {
-    tabChangeSeconds: {
-      type: Number,
-      default: 15
-    },
     config: {
       type: Object,
       default: () => {
         return {
-          title: '监控评估统计',
+          tabChangeSeconds:60,
+          title: '健康评估统计',
           resourceClass: [
             {name:'network',label:'网络设备'},
             {name:'host',label:'服务器'},

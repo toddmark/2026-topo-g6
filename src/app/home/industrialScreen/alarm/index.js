@@ -11,18 +11,12 @@ export default {
   name: "industrialScreenAlarm",
   components: {IndustrialScreenBasePanel},
   props: {
-    dataRefreshSeconds: {
-      type: Number,
-      default: 15
-    },
-    dataChangeSeconds: {
-      type: Number,
-      default: 3
-    },
     config: {
       type: Object,
       default: () => {
         return {
+          dataRefreshSeconds:15,
+          dataChangeSeconds:3,
           title: '当前告警'
         }
       }
