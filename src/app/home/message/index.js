@@ -151,6 +151,32 @@ export default {
         console.log(err);
       })
     },
+    batchRead() {
+      const selection = this.$refs.table.getSelection();
+
+      if (selection.length == 0) {
+        this.$message({
+          message: "请至少选择一条数据，再进行已读操作",
+          type: "warning",
+        });
+
+        return;
+      }
+
+      const ids = selection.map((item) => item.id).join(",");
+      
+      userService.readMessage(ids).then(res => {
+        if (res.status == 200) {
+          this.$refs.table.reloadData();
+        } else {
+          // this.$message.error("已读失败：" + res.message);
+          this.$errorTip("已读失败：" + res.message);
+          console.log(res);
+        }
+      }).catch(err => {
+        console.log(err);
+      })
+    },
     read({id}) {
       userService.readMessage(id).then(res => {
         if (res.status == 200) {
