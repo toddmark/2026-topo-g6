@@ -61,11 +61,11 @@ const readMessage = (id) => {
   })
 }
 
-const readAllMessage = () => {
+const readAllMessage = (data) => {
   return opsRequest({
     url: 'api/v1/notice/message/updateAllStatus',
     method: 'put',
-    data: {}
+    data,
   })
 }
 
