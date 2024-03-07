@@ -47,6 +47,11 @@ export default {
       localValue: this.value
     }
   },
+  watch: {
+    value(val) {
+      this.localValue = val;
+    },
+  },
   methods: {
     input(val) {
       this.$emit('input', val);
