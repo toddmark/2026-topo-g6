@@ -61,9 +61,11 @@ const readMessage = (id) => {
   })
 }
 
-const readAllMessage = (data) => {
+const readAllMessage = (data = {}) => {
+  const { type = "" } = data;
+
   return opsRequest({
-    url: 'api/v1/notice/message/updateAllStatus',
+    url: `api/v1/notice/message/updateAllStatus?type=${type}`,
     method: 'put',
     data,
   })
