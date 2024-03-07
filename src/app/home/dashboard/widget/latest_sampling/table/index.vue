@@ -9,11 +9,6 @@
           @sortChange="sortChange"
           @expand-change="expandChange"
         >
-          <template v-slot:row="scope">
-            <a v-if="scope.column.name == 'label'"
-               @click="$router.push({name: 'metricsDetail', params:{selectClass: settingData.resourceClass, id: scope.row.id}})"
-               style="color:#18AFFF">{{ scope.row.label }}</a>
-          </template>
           <template v-slot:expand="expand">
             <div>
               <div class="collction-select"
@@ -84,7 +79,22 @@ export default {
         columns: [
           {name: 'arrow', label: "", type: 'expand', sortable: false, width: 50},
           {name: "name", label: "采集指标标识", width: 123, widthFixed: true, sortable: "auto"},
-          {name: "label", label: "采集指标名称", width: 130, widthFixed: true, type: "template", sortable: "auto"},
+          {
+            name: "label",
+            label: "采集指标名称",
+            width: 130,
+            widthFixed: true,
+            type: "router",
+            router: {
+              name: "metricsDetail",
+              params: "id",
+              params: [
+                { paramKey: 'id',  key: "id"},
+                { paramKey: 'selectClass', key: "selectClass"}
+              ],
+            },
+            sortable: "auto"
+          },
           {
             name: "interval",
             label: "采集频率",
@@ -165,7 +175,10 @@ export default {
         indicator: this.settingData.indicator.join(','),
       }).then(res => {
         if (res.status == 200) {
-          this.indicatorPage = res.data
+          this.indicatorPage = res.data.map((item) => {
+            item.selectClass = this.settingData.resourceClass;
+            return item;
+          });
           this.orderColName != null && this.orderPage(this.orderColName, this.orderRank)
 
           this.expandRows.forEach(row => {

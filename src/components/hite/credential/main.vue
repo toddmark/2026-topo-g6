@@ -9,31 +9,31 @@
       <hite-collapse>
         <hite-collapse-item
           :key="index"
-          v-for="(form, index) in collapseArr"
-          :title="`${form.protocol} 访问凭据`"
+          v-for="(item, index) in options"
+          :title="`${item.value} 访问凭据`"
           :name="index.toString()"
         >
-          <!-- {{ data[form.protocol] }} -->
+          <!-- {{ data[data[item.value].protocol] }} -->
           <main class="content">
             <hite-row>
               <hite-col :span="12">
                 <hite-form-item label="连接状态" prop="name" key="status">
                   <el-link
                     :underline="false"
-                    :type="getStatus(data[form.protocol])"
-                    v-if="data[form.protocol].status === -1"
+                    :type="getStatus(data[item.value])"
+                    v-if="data[item.value].status === -1"
                     >断开</el-link
                   >
                   <el-link
                     :underline="false"
-                    :type="getStatus(data[form.protocol])"
-                    v-if="data[form.protocol].status === 1"
+                    :type="getStatus(data[item.value])"
+                    v-if="data[item.value].status === 1"
                     >连接</el-link
                   >
                   <el-link
                     :underline="false"
-                    :type="getStatus(data[form.protocol])"
-                    v-if="data[form.protocol].status === 0"
+                    :type="getStatus(data[item.value])"
+                    v-if="data[item.value].status === 0"
                     >未知</el-link
                   >
                 </hite-form-item>
@@ -45,13 +45,23 @@
               <!-- {{ form }} -->
               <hite-col :span="12">
                 <hite-form-item label="凭据标识" prop="name" key="name">
-                  <hite-input v-model="form.name" :disabled="true"></hite-input>
-                  <div class="show-button">
+                  <hite-input
+                    v-model="data[item.value].name"
+                    :disabled="true"
+                  ></hite-input>
+                  <div class="show-button" v-if="data[item.value].id">
                     <hite-button-group>
-                      <hite-button @click="reconnect(mode.id, form.id)"
+                      <hite-button
+                        @click="reconnect(mode.id, data[item.value].id)"
                         >测试</hite-button
                       >
-                      <hite-button @click="changeRule(form.protocol, form.id)"
+                      <hite-button
+                        @click="
+                          changeRule(
+                            data[item.value].protocol,
+                            data[item.value].id
+                          )
+                        "
                         >更改</hite-button
                       >
                     </hite-button-group>
@@ -61,7 +71,7 @@
               <hite-col :span="12">
                 <hite-form-item label="标记" prop="flag" key="flag">
                   <hite-select
-                    v-model="form.flag"
+                    v-model="data[item.value].flag"
                     enum="system_flag"
                     :disabled="true"
                   ></hite-select>
@@ -74,7 +84,7 @@
                   key="resourceClass"
                 >
                   <resource-meta
-                    v-model="form.resourceClass"
+                    v-model="data[item.value].resourceClass"
                     :root="''"
                     :disabled="true"
                   ></resource-meta>
@@ -83,7 +93,7 @@
               <hite-col :span="12">
                 <hite-form-item label="协议类型" prop="protocol" key="protocol">
                   <hite-select
-                    v-model="form.protocol"
+                    v-model="data[item.value].protocol"
                     enum="monitor_credential_protocol"
                     :disabled="true"
                   ></hite-select>
@@ -91,10 +101,10 @@
               </hite-col>
               <template
                 v-if="
-                  form.protocol == 'ssh' ||
-                  form.protocol == 'jdbc' ||
-                  form.protocol == 'snmpv3' ||
-                  form.protocol == 'wmi'
+                  data[item.value].protocol == 'ssh' ||
+                  data[item.value].protocol == 'jdbc' ||
+                  data[item.value].protocol == 'snmpv3' ||
+                  data[item.value].protocol == 'wmi'
                 "
               >
                 <hite-col :span="12">
@@ -105,21 +115,21 @@
                   >
                     <hite-input
                       type="password"
-                      v-model="form.parameters.username"
+                      v-model="data[item.value].parameters.username"
                       readonly="readonly"
-                      :ref="`${form.protocol}-username`"
+                      :ref="`${data[item.value].protocol}-username`"
                     ></hite-input>
-                    <div class="show-button">
+                    <div class="show-button" v-if="data[item.value].parameters.username">
                       <hite-button
                         @mousedown.native="
                           changeInputType(
-                            $refs[`${form.protocol}-username`],
+                            $refs[`${data[item.value].protocol}-username`],
                             'text'
                           )
                         "
                         @mouseup.native="
                           changeInputType(
-                            $refs[`${form.protocol}-username`],
+                            $refs[`${data[item.value].protocol}-username`],
                             'password'
                           )
                         "
@@ -131,9 +141,9 @@
                 <hite-col
                   :span="12"
                   v-if="
-                    form.protocol == 'ssh' ||
-                    form.protocol == 'jdbc' ||
-                    form.protocol == 'wmi'
+                    data[item.value].protocol == 'ssh' ||
+                    data[item.value].protocol == 'jdbc' ||
+                    data[item.value].protocol == 'wmi'
                   "
                 >
                   <hite-form-item
@@ -143,18 +153,21 @@
                   >
                     <hite-input
                       type="password"
-                      v-model="form.parameters.password"
+                      v-model="data[item.value].parameters.password"
                       readonly="readonly"
-                      :ref="`${form.protocol}-pwd`"
+                      :ref="`${data[item.value].protocol}-pwd`"
                     ></hite-input>
                     <div class="show-button">
                       <hite-button
                         @mousedown.native="
-                          changeInputType($refs[`${form.protocol}-pwd`], 'text')
+                          changeInputType(
+                            $refs[`${data[item.value].protocol}-pwd`],
+                            'text'
+                          )
                         "
                         @mouseup.native="
                           changeInputType(
-                            $refs[`${form.protocol}-pwd`],
+                            $refs[`${data[item.value].protocol}-pwd`],
                             'password'
                           )
                         "
@@ -170,7 +183,7 @@
                     key="parameters.security"
                   >
                     <hite-select
-                      v-model="form.parameters.security"
+                      v-model="data[item.value].parameters.security"
                       :options="[
                         {
                           label: 'auth_nopriv',
@@ -186,7 +199,7 @@
                   </hite-form-item>
                 </hite-col>
               </template>
-              <template v-if="form.protocol == 'snmpv3'">
+              <template v-if="data[item.value].protocol == 'snmpv3'">
                 <hite-col :span="12">
                   <hite-form-item
                     label="认证协议"
@@ -194,7 +207,7 @@
                     key="parameters.authType"
                   >
                     <hite-select
-                      v-model="form.parameters.authType"
+                      v-model="data[item.value].parameters.authType"
                       :options="[
                         {
                           label: 'SHA',
@@ -220,7 +233,7 @@
                     key="parameters.authPass"
                   >
                     <hite-input
-                      v-model="form.parameters.authPass"
+                      v-model="data[item.value].parameters.authPass"
                       maxlength="255"
                       readonly="readonly"
                     ></hite-input>
@@ -229,7 +242,8 @@
               </template>
               <template
                 v-if="
-                  form.protocol == 'snmpv3' && form.parameters.security == 3
+                  data[item.value].protocol == 'snmpv3' &&
+                  data[item.value].parameters.security == 3
                 "
               >
                 <hite-col :span="12">
@@ -239,7 +253,7 @@
                     key="parameters.privType"
                   >
                     <hite-select
-                      v-model="form.parameters.privType"
+                      v-model="data[item.value].parameters.privType"
                       :options="[
                         {
                           label: 'DES',
@@ -273,7 +287,7 @@
                     key="parameters.privPass"
                   >
                     <hite-input
-                      v-model="form.parameters.privPass"
+                      v-model="data[item.value].parameters.privPass"
                       maxlength="255"
                       readonly="readonly"
                     ></hite-input>
@@ -282,20 +296,23 @@
               </template>
               <template
                 v-if="
-                  form.protocol === 'ssh' ||
-                  form.protocol === 'snmp' ||
-                  form.protocol === 'snmpv3'
+                  data[item.value].protocol === 'ssh' ||
+                  data[item.value].protocol === 'snmp' ||
+                  data[item.value].protocol === 'snmpv3'
                 "
               >
-                <!-- <hite-col :span="12" v-if="form.protocol === 'snmp'">
+                <!-- <hite-col :span="12" v-if="data[item.value].protocol === 'snmp'">
                     <hite-form-item label="共同体名" prop="parameters.community" key="parameters.community">
                       <hite-input
-                        v-model="form.parameters.community"
+                        v-model="data[item.value].parameters.community"
                         maxlength="50" readonly="readonly"
                       ></hite-input>
                     </hite-form-item>
                   </hite-col> -->
-                <hite-col :span="12" v-if="form.protocol === 'snmp'">
+                <hite-col
+                  :span="12"
+                  v-if="data[item.value].protocol === 'snmp'"
+                >
                   <hite-form-item
                     label="读共同体名"
                     prop="parameters.communityRead"
@@ -303,12 +320,12 @@
                   >
                     <hite-input
                       type="password"
-                      v-model="form.parameters.communityRead"
+                      v-model="data[item.value].parameters.communityRead"
                       maxlength="50"
                       readonly="readonly"
                       ref="snmpRef"
                     ></hite-input>
-                    <div class="show-button">
+                    <div class="show-button" v-if="data[item.value].parameters.communityRead">
                       <hite-button
                         @mousedown.native="
                           changeInputType($refs.snmpRef, 'text')
@@ -328,24 +345,27 @@
                     key="parameters.port"
                   >
                     <hite-input
-                      v-model="form.parameters.port"
+                      v-model="data[item.value].parameters.port"
                       readonly="readonly"
                     ></hite-input>
                   </hite-form-item>
                 </hite-col>
-                <hite-col :span="12" v-if="form.protocol === 'snmp'">
+                <hite-col
+                  :span="12"
+                  v-if="data[item.value].protocol === 'snmp'"
+                >
                   <hite-form-item
                     label="写共同体名"
                     prop="parameters.communityWrite"
                     key="parameters.communityWrite"
                   >
                     <hite-input
-                      v-model="form.parameters.communityWrite"
+                      v-model="data[item.value].parameters.communityWrite"
                       maxlength="50"
                       readonly="readonly"
                       ref="snmpWriteRef"
                     ></hite-input>
-                    <div class="show-button">
+                    <div class="show-button" v-if="data[item.value].parameters.communityWrite">
                       <hite-button
                         @mousedown.native="
                           changeInputType($refs.snmpWriteRef, 'text')
@@ -366,7 +386,7 @@
                   key="description"
                 >
                   <hite-input
-                    v-model="form.description"
+                    v-model="data[item.value].description"
                     type="textarea"
                     :rows="3"
                     readonly="readonly"
@@ -415,8 +435,8 @@ export default {
       data[option.value] = {};
     }
     return {
+      options,
       mode: this.$attrs.mode,
-      collapseArr: [],
       set: set,
       data: data,
       currentClick: {},
@@ -438,18 +458,19 @@ export default {
             if (res.data != null) {
               for (let key in res.data) {
                 this.$set(this.set, key, true);
-                this.$set(this.data, key, res.data[key]);
+                // this.$set(this.data, key, { ...res.data[key], parameters: {} });
                 const credentialObj = res.data[key];
                 credentialService.get(credentialObj.credential).then((res) => {
                   if (res.status === 200) {
-                    this.collapseArr.push(res.data);
                     this.form = res.data ? res.data : {};
+                    this.$set(this.data, key, res.data);
                   } else {
                     // this.$message.error(res.message);
                     this.$errorTip(res.message);
                   }
                 });
               }
+              console.log("data", this.data);
             }
           } else {
           }
@@ -509,28 +530,26 @@ export default {
     },
 
     onSelect(item) {
+      console.log("🚀 ~ onSelect ~ item:", item)
       this.$set(this.data, item.protocol, {
-        credential: item.name,
-        protocol: item.protocol,
-        credentialId: item.id,
+        ...item,
         status: 0,
         resourceId: this.id,
       });
 
-      this.collapseArr = this.collapseArr.map((row) => {
-        if (row.id === this.currentClick.id) {
-          return {
-            ...row,
-            name: item.name,
-          };
-        }
-        return row;
-      });
+      // this.options.map((item) => {
+      //   this.data[item.value].name = item.name;
+      // });
 
       this.$emit("dirty");
     },
 
     $afterSave() {
+      console.log(
+        "🚀 ~ $afterSave ~ this.mode.id, this.data:",
+        this.mode.id,
+        this.data
+      );
       credentialService
         .setResourceCredential(this.mode.id, this.data)
         .then((res) => {});
