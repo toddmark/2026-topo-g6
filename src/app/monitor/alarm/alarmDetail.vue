@@ -3,7 +3,7 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button @click="goback">返回</hite-button>
-        <hite-button @click="recoverAlarm" permission="monitor:alarm:recover" v-if="form.alarmStatus === 'ALARM'"
+        <hite-button @click="openConfirmRecoverDialog" permission="monitor:alarm:recover" v-if="form.alarmStatus === 'ALARM'"
           >人工恢复</hite-button
         >
         <hite-button
@@ -843,21 +843,23 @@
                   :rows="3"
                 ></hite-input>
               </hite-form-item>
-              <hite-form-item label="上传文件" prop="fileCode" style="margin-bottom: 3px">
-                <a style="color: #46a0fc; line-height: 32px" @click="uploadFile"
+              <hite-form-item label="文件" prop="fileCode" style="margin-bottom: 3px">
+                <a class="upload-file" style="color: #46a0fc; line-height: 32px" @click="uploadFile"
                   >点击上传</a
                 >
                 <form ref="fileform" style="display: none">
                   <input type="file" ref="fileInput" @change="fileChange" />
                 </form>
-                <div
-                  class="file-list"
-                  v-if="confirmForm.fileCode != null && confirmForm.fileCode != ''"
-                >
-                  <i class="el-icon-document"></i>
-                  <span>{{ confirmForm.fileName }}</span>
-                  <i class="file-success iconfont">&#xe63a;</i>
-                  <i class="file-remove iconfont" @click="removeFile">&#xe62f;</i>
+                <div class="file-list-container">
+                  <div
+                    class="file-list"
+                    v-if="confirmForm.fileCode != null && confirmForm.fileCode != ''"
+                  >
+                    <i class="el-icon-document"></i>
+                    <span class="file-name">{{ confirmForm.fileName }}</span>
+                    <i class="file-success iconfont">&#xe63a;</i>
+                    <i class="file-remove iconfont" @click="removeFile">&#xe62f;</i>
+                  </div>
                 </div>
               </hite-form-item>
             </hite-form>
@@ -1231,6 +1233,23 @@
         <hite-button @click="alarmRuleDetailVisible = false">确定</hite-button>
       </div>
     </hite-dialog>
+    <hite-dialog
+      title="提示"
+      class="confirm-recover-dialog common-dialog"
+      :visible.sync="confirmRecoverDialogVisible"
+      width="420px"
+      top="30vh"
+      @close="closeConfirmRecoverDialog"
+    >
+      <div class="dialog-wrapper">
+        <i class="el-icon-warning"></i>
+        <div class="tip-words">确认恢复吗?</div>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="default" @click="closeConfirmRecoverDialog">取消</hite-button>
+        <hite-button :loading="handleConfirmDialogCfmLoading" @click="handleConfirmDialogCfm">确定</hite-button>
+      </div>
+    </hite-dialog>
     <StormAlarmPlay ref="stormAlarmPlay" />
     <hite-beeper
       v-if="isBeeper && this.form.alarmStatus === 'ALARM'"
@@ -1531,34 +1550,6 @@
     flex-direction: column;
   }
 
-  .file-list {
-    float: right;
-    height: 32px;
-    line-height: 32px;
-    margin-right: 5px;
-    .file-success,
-    .file-remove {
-      font-size: 12px;
-    }
-    .file-success {
-      display: inline-block;
-      color: #52bc47;
-    }
-    .file-remove {
-      display: none;
-      color: #606266;
-      cursor: pointer;
-    }
-    &:hover {
-      .file-success {
-        display: none;
-      }
-      .file-remove {
-        display: inline-block;
-      }
-    }
-  }
-
   .leave-message-entry-container {
     position: fixed;
     right: 21px;
@@ -1600,6 +1591,21 @@
   }
   .el-collapse-item__content {
     padding: 16px 0;
+  }
+}
+.confirm-recover-dialog {
+  .dialog-wrapper {
+    color: var(--basic-font-color);
+    display: flex;
+    align-items: center;
+    padding: 10px 24px;
+    .el-icon-warning {
+      color: #E6A23C;
+      font-size: 24px;
+    }
+    .tip-words {
+      margin-left: 12px;
+    }
   }
 }
 .net-storm-card {
@@ -1658,6 +1664,55 @@
         background: var(--basic-bg-color);
         padding: 16px 8px 3px;
         border-radius: 4px;
+
+        .el-form-item__content {
+          display: flex;
+          .upload-file {
+            white-space: nowrap;
+          }
+        }
+        .file-list-container {
+          flex: 1;
+          overflow: hidden;
+          margin-left: 20px;
+          .file-list {
+            max-width: 100%;
+            display: inline-flex;
+            float: right;
+            height: 32px;
+            line-height: 32px;
+            .el-icon-document {
+              line-height: 32px;
+            }
+            .file-name {
+              flex: 1;
+              overflow: hidden;
+              white-space: nowrap;
+              text-overflow: ellipsis;
+            }
+            .file-success,
+            .file-remove {
+              font-size: 12px;
+            }
+            .file-success {
+              display: inline-block;
+              color: #52bc47;
+            }
+            .file-remove {
+              display: none;
+              color: #606266;
+              cursor: pointer;
+            }
+            &:hover {
+              .file-success {
+                display: none;
+              }
+              .file-remove {
+                display: inline-block;
+              }
+            }
+          }
+        }
       }
       .leave-message-footer {
         margin-top: 4px;

@@ -31,7 +31,7 @@ export default {
             {
               name: "read",
               label: "已读",
-              icon: "&#xe692",
+              icon: "&#xe636",
               act: this.read,
               hide: true,
               validate: (row, index) => {
@@ -48,8 +48,8 @@ export default {
         selectMode: "multi",
         columns: [{ name: "content.content", label: "消息内容", width: 150 },
         { name: "title", label: "报表名称", type: "template", width: 150 },
-        { name: "time", label: "时间", type: Date, width: 100 },
-        { name: "alarm_status", label: "类型", type: "template", search: false, width: 100 },
+        { name: "content.executeTime", label: "执行时间", type: Date, width: 100 },
+        { name: "content.endTime", label: "结束时间", type: Date, width: 100 },
         { name: "status", label: "状态", enum: "message_status", type: "template", width: 100 },
         ],
         operation: {
@@ -63,7 +63,7 @@ export default {
             {
               name: "read",
               label: "已读",
-              icon: "&#xe692",
+              icon: "&#xe636",
               act: this.read,
               hide: true,
               validate: (row, index) => {
@@ -139,11 +139,38 @@ export default {
       })
     },
     readAll() {
-      userService.readAllMessage().then(res => {
+      const { type } = this.selectedData;
+      userService.readAllMessage({ type }).then(res => {
         if (res.status == 200) {
         } else {
           // this.$message.error("全部已读失败：" + res.message);
           this.$errorTip("全部已读失败：" + res.message);
+          console.log(res);
+        }
+      }).catch(err => {
+        console.log(err);
+      })
+    },
+    batchRead() {
+      const selection = this.$refs.table.getSelection();
+
+      if (selection.length == 0) {
+        this.$message({
+          message: "请至少选择一条数据，再进行已读操作",
+          type: "warning",
+        });
+
+        return;
+      }
+
+      const ids = selection.map((item) => item.id).join(",");
+      
+      userService.readMessage(ids).then(res => {
+        if (res.status == 200) {
+          this.$refs.table.reloadData();
+        } else {
+          // this.$message.error("已读失败：" + res.message);
+          this.$errorTip("已读失败：" + res.message);
           console.log(res);
         }
       }).catch(err => {

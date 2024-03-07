@@ -28,6 +28,7 @@
             </div>
           </el-carousel-item>
         </el-carousel>
+        <div v-else class="alarm-list-empty">当前无告警</div>
       </div>
     </div>
     <hite-beeper type="timer" :timeout="config.dataRefreshSeconds" @beep="loadData"></hite-beeper>
@@ -129,6 +130,16 @@
         left: 260px;
         top: 80px;
       }
+    }
+
+    .alarm-list-empty{
+      text-align: center;
+      line-height: 116px;
+      font-weight: 400;
+      font-size: 14px;
+      color: #FFFFFF;
+      font-style: normal;
+      text-transform: none;
     }
   }
 

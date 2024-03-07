@@ -161,7 +161,6 @@ export default {
           .then((res) => {
             if (res.status === 200) {
               this.$deleteInfo(res.data);
-              this.$refs.table.reloadData();
             } else {
               this.$errorTip("删除失败:" + res.message);
             }
@@ -181,7 +180,6 @@ export default {
             message: row.enable == 1 ? "停用成功" : "启用成功",
             type: "success",
           });
-          this.$refs.table.reloadData();
         } else {
           this.$errorTip(
             (row.enable == 1 ? "停用失败：" : "启用失败：") + res.message
@@ -208,6 +206,9 @@ export default {
       } else {
         return "red-column";
       }
+    },
+    refresh() {
+      this.$refs.table.reloadData();
     },
   },
 };

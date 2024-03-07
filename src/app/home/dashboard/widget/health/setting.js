@@ -1,5 +1,6 @@
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 import resourcePicker from "@/app/components/resource/picker/index.vue";
+import metaService from "@/api/cmdb/metaService";
 
 export default {
   name: 'widgetSetting',
@@ -35,11 +36,13 @@ export default {
         resourceId: [
           { required: true, message: '不能为空', trigger: 'change' }
         ]
-      }
+      },
+      ignoreClass:null
     }
   },
   created() {
     this.getData()
+    this.loadIgnoreClass()
   },
   watch: {
     data() {
@@ -48,6 +51,24 @@ export default {
     },
   },
   methods: {
+    loadIgnoreClass(){
+      metaService.getResourceTree().then(res => {
+        if (res.status === 200) {
+          let ignoreClassList = [];
+          let ignoreNodes = res.data.children.filter(node => node.name !== "network" && node.name !== "host" && node.name !== "Link");
+          ignoreNodes.forEach(node=>this.addIgnoreClass(node,ignoreClassList));
+          this.ignoreClass = ignoreClassList.join(",");
+        } else {
+          this.$errorTip(res.message)
+        }
+      })
+    },
+    addIgnoreClass(node,ignoreClassList){
+      ignoreClassList.push(node.name);
+      if(node.children && node.children.length){
+        node.children.forEach(child=>this.addIgnoreClass(child,ignoreClassList));
+      }
+    },
     getData() {
       if(this.localData.config.hasSetting) {
         this.form.id = this.localData.config.id

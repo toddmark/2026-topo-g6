@@ -430,7 +430,10 @@ export default {
 
       // start macro task to waiting for first layout
       this.$toPage({
-        name: "kbManagement",
+        name: "kbSearchDetail",
+        params: {
+          id: 1,
+        },
       });
     },
   },

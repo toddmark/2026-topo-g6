@@ -13,13 +13,14 @@
         <section class="right-flexible-wrapper">
           <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="loadPage">
             <template #headers>
-              <hite-button @click="readAll">全部已读</hite-button>
+              <hite-button @click="batchRead">已读</hite-button>
               <hite-button @click="batchDel">删除</hite-button>
+              <hite-button @click="readAll">全部已读</hite-button>
             </template>
             <template v-slot:row="scope">
               <template v-if="scope.column.name == 'title'">
                 <template v-if="ifSelectReport">
-                  <a v-if="scope.row.content.executeOriginalStatus == '2'" @click="$router.push({name: 'reportItemsDetail', params:{id: scope.row.id}})" style="color:#18AFFF">{{ scope.row.title }}</a>
+                  <a v-if="scope.row.content.executeOriginalStatus == '2'" @click="$router.push({name: 'reportItemsDetail', params:{id: scope.row.messageId}})" style="color:#18AFFF">{{ scope.row.title }}</a>
                   <span v-else>{{ scope.row.title }}</span>
                 </template>
                 <template v-else>

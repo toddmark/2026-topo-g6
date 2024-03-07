@@ -10,7 +10,7 @@ export default {
       type: Object,
       default: () => {
         return {
-          tabChangeSeconds:60,
+          tabChangeSeconds: 60,
           title: "资源统计",
           tabs: ['设备', 'IP'],
           resourceCountResourceClass: ["network", "host", "webcam", "plc"],
@@ -74,34 +74,51 @@ export default {
     loadIpCount() {
       return industrialScreenService.queryIpCount().then(res => {
         if (res.status === 200) {
+          let p = this.percent(res.data.onlineCount, res.data.offlineCount, res.data.unknownCount);
           this.ipCountData = [
             {
               color: this.config.ipCountChartColors[0],
               value: res.data.onlineCount,
               label1: '在线',
               label2: res.data.onlineCount,
-              label3: this.percent(res.data.onlineCount, res.data.total)
+              label3: p[0]
             },
             {
               color: this.config.ipCountChartColors[1],
               value: res.data.offlineCount,
               label1: '离线',
               label2: res.data.offlineCount,
-              label3: this.percent(res.data.offlineCount, res.data.total)
+              label3: p[1]
             },
             {
               color: this.config.ipCountChartColors[2],
               value: res.data.unknownCount,
               label1: '未知',
               label2: res.data.unknownCount,
-              label3: this.percent(res.data.unknownCount, res.data.total)
+              label3: p[2]
             }
           ];
         }
       });
     },
-    percent(a, total) {
-      return (total === 0 ? 0 : Math.floor(a / total * 100)) + '%';
+    percent(a, b, c) {
+      let total = a + b + c;
+      if (total === 0) {
+        return ['0%', '0%', '0%'];
+      }
+      let ap = Math.floor(a / total * 100);
+      let bp = Math.floor(b / total * 100);
+      let cp = Math.floor(c / total * 100);
+      if (ap + bp + cp < 100) {  //保证和为100
+        if(ap>=bp && ap>=cp){
+          ap = 100 -bp -cp;
+        }else if(bp>=ap && bp>=cp){
+          bp = 100 -ap -cp;
+        }else{
+          cp = 100 -ap -bp;
+        }
+      }
+      return [ap + '%', bp + '%', cp + '%'];
     }
   },
   destroyed() {

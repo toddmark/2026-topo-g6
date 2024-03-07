@@ -299,6 +299,12 @@ export default {
       }
       this.$refs.form.clearValidate()
       this.mode = 'add'
+      let noticeMethodId = null;
+
+      if (this.noticeMethodOptions.length > 0) {
+        noticeMethodId = this.noticeMethodOptions[0].value;
+      }
+
       this.form = {
         id: null,
         label: "",
@@ -308,7 +314,7 @@ export default {
         resourceClass: this.form.resourceClass,
         description: "",
         expressions: {},
-        noticeMethodId: null
+        noticeMethodId,
       }
       this.noRule = false
       this.showOffAlarmConfig = false;

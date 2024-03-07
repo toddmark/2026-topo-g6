@@ -202,7 +202,7 @@ export default {
           .then(() => {
             this.$toPage(
               {
-                name: "noticeMethod",
+                name: "reportNotice",
               },
               true
             );
@@ -216,7 +216,7 @@ export default {
       } else {
         this.$toPage(
           {
-            name: "noticeMethod",
+            name: "reportNotice",
           },
           true
         );

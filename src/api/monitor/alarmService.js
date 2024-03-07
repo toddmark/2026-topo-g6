@@ -39,7 +39,7 @@ const getAlarmCount = (params) => {
     if(urlParam != '') {
       urlParam = urlParam + '&'
     }
-    urlParam += 'detectorId=' + params.alarmType
+    urlParam += 'alarmType=' + params.alarmType
   }
   if(urlParam != '') {
     urlParam = '?' + urlParam
