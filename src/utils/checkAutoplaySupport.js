@@ -1,5 +1,4 @@
 import store from "@/store/index.js";
-import { IF_SHOW_DETECT_AUDIO_DIALOG } from "@/utils/constant";
 
 // 在页面加载完成后调用检测函数
 export const checkAutoplaySupport = () => {
@@ -28,6 +27,8 @@ export const checkAutoplaySupport = () => {
 };
 
 window.addEventListener("load", checkAutoplaySupport);
+
+const IF_SHOW_DETECT_AUDIO_DIALOG = "ifShownDetectAudioDialog";
 
 export const setAudioDetectFlag = () => {
   return localStorage.setItem(IF_SHOW_DETECT_AUDIO_DIALOG, "1");
