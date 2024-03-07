@@ -94,12 +94,14 @@ const setCredential = (id, protocol, resourceIds) => {
 const setResourceCredential = (resourceId, credentials) => {
   let data = {};
   for (let credential in credentials) {
-    data[credential.protocol] = {
-      credentialId: credential.id,
-      credential: credential.name,
-      protocol: credential.protocol,
-      resourceId: resourceId
-    };
+    if (credentials[credential].id) {
+      data[credential] = {
+        credentialId: credentials[credential].id,
+        credential: credentials[credential].name,
+        protocol: credentials[credential].protocol,
+        resourceId: Number(resourceId)
+      };
+    }
   }
   return monitorRequest({
     url: 'api/v1/monitor/credential/resource/' + resourceId,
