@@ -1,6 +1,6 @@
 import imgSetting from "@/app/components/imgSetting";
 import service from "@/api/monitor/modelService.js";
-import { getObject } from "@/utils/index";
+import { getObject, getArray } from "@/utils/index";
 import { getDefaultBrandForm, getDefaultModelForm } from "./utils/index";
 
 const mockRequest = ({ cb, timeout = 500 } = {}) => {
@@ -134,18 +134,20 @@ export default {
   methods: {
     async init() {
       await this.getTreeData();
-      this.handleNodeClick(this.treeData[0]);
 
-      if (this.selectedData) {
-        this.$nextTick(() => {
-          this.$refs.tree.setCurrentKey(this.selectedData.name);
-        });
+      if (this.treeData[0]) {
+        this.handleNodeClick(this.treeData[0]);
+        if (this.selectedData) {
+          this.$nextTick(() => {
+            this.$refs.tree.setCurrentKey(this.selectedData.name);
+          });
+        }
       }
     },
     getTreeData() {
       return service.queryMetaClasses().then((res) => {
         if (res.status == 200) {
-          this.treeData = res.data;
+          this.treeData = getArray(res.data);
         }
       });
     },
@@ -154,14 +156,16 @@ export default {
 
       const ifReloadSameTreeNode =
         data && this.selectedData && data.name === this.selectedData.name;
+      
+        // 记录新节点
+      this.selectedData = data;
 
       if (!ifReloadSameTreeNode) {
-        // 记录新节点
-        this.selectedData = data;
         this.$refs.table.search.mode = "keywords";
         this.tableConfig.pageNum = 1;
-        this.$refs.table.reloadData();
       }
+      
+      this.$refs.table.reloadData();
     },
     async refreshTree({ selectedName }) {
       await this.getTreeData();
@@ -303,6 +307,8 @@ export default {
         });
     },
     async openModelDialogToAdd() {
+      if (!this.selectedData) return;
+      
       this.modelDialogTitle = "新增型号";
       this.modelForm = {
         ...getDefaultModelForm(),
@@ -343,7 +349,6 @@ export default {
                 // 新增成功关闭弹窗
                 this.closeModelDialog();
                 this.$success(this.ifAddMode ? "新增成功" : "保存成功");
-                this.$refs.table.reloadData();
               } else {
                 this.$errorTip(res.message)
               }
@@ -376,8 +381,6 @@ export default {
           .then((res) => {
             if (res.status === 200) {
               this.$deleteInfo(res.data);
-              this.refresh();
-              this.$refs.table.reloadData();
             } else {
               this.$errorTip("删除失败:" + res.message);
             }
@@ -401,7 +404,6 @@ export default {
           .then((res) => {
             if (res.status === 200) {
               this.$deleteInfo(res.data);
-              this.$refs.table.reloadData();
             } else {
               // this.$message({
               //   message: '删除失败:' + res.message,

@@ -6,14 +6,11 @@ export default {
   name: "industrialScreenAlarm7d",
   components: {IndustrialScreenBasePanel},
   props: {
-    dataRefreshSeconds: {
-      type: Number,
-      default: 60
-    },
     config: {
       type: Object,
       default: () => {
         return {
+          dataRefreshSeconds:60,
           title: "近7天告警趋势"
         }
       }

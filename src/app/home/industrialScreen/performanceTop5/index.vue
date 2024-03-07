@@ -1,5 +1,5 @@
 <template>
-  <industrial-screen-base-panel :title="config.title" :tabs="[config.leftIndicator.label,config.rightIndicator.label]" :tab-change-seconds="tabChangeSeconds" @applyTabChange="onApplyTabChange" ref="basePanel">
+  <industrial-screen-base-panel :title="config.title" :tabs="[config.leftIndicator.label,config.rightIndicator.label]" :tab-change-seconds="config.tabChangeSeconds" @applyTabChange="onApplyTabChange" ref="basePanel">
     <div class="data-title">
       <span class="data-left-title">{{config.leftIndicator.label}}</span>
       <span class="data-right-title">{{config.rightIndicator.label}}</span>

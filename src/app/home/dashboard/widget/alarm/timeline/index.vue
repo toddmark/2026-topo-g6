@@ -622,12 +622,14 @@
 <style lang="scss" scoped>
   .timelineChart-container {
     width: 100%;
-    min-width: 570px;
     height: 100%;
     margin: 0 auto;
+    overflow-x: auto;
+    overflow-y: hidden;
     background: var(--dashboard-chart-bg);
     .chart-wrapper {
       height: 100%;
+      min-width: 480px;
       display: flex;
       flex-direction: column;
       .chart-head {
@@ -739,7 +741,7 @@
           align-items: center;
           .alarm-type-label {
             position: relative;
-            padding-left: 16px;
+            // padding-left: 16px;
             height: 24px;
             line-height: 24px;
             padding-right: 18px;
@@ -785,7 +787,7 @@
         margin-top: 6px;
         margin-bottom: 3px;
         .alarm-item-wrapper {
-          min-width: 470px;
+          // min-width: 470px;
         }
         .alarm-item {
           display: flex;
