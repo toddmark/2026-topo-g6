@@ -1,11 +1,15 @@
 <template>
-  <el-tabs v-model="ac" :tab-position="tabPosition" :type="element.parameters.type == 'card'? 'card': element.parameters.type == 'border-card'? 'border-card': undefined" :class="['tabs-view', { 'header-center': !element.parameters.type || element.parameters.type == 'default' }]" >
-    <el-tab-pane :key="index" v-for="(child, index) in element.children" :label="child.label" :name="child.name">
-      <form-tab-view :ref="child.name" v-if="ac == child.name" v-model="value" :mode="mode" :element="child" :form="form" :temp="temp" :in-sight="true" :readonly="readonly">
-      </form-tab-view>
-      <form-tab-view :ref="child.name" v-else v-model="value" :mode="mode" :element="child" :form="form" :temp="temp" :in-sight="false" :readonly="readonly">
-      </form-tab-view>
-    </el-tab-pane>
+  <el-tabs v-model="ac" :tab-position="tabPosition" :type="element.parameters.type == 'card' ? 'card' : element.parameters.type == 'border-card' ? 'border-card' : undefined" :class="['tabs-view', { 'header-center': !element.parameters.type || element.parameters.type == 'default' }]">
+    <template v-for="(child, index) in element.children">
+      <el-tab-pane :key="index" :label="child.label" :name="child.name" v-if="child.hidden != true">
+        <form-tab-view :ref="child.name" v-if="ac == child.name" v-model="value" :mode="mode" :element="child"
+          :form="form" :temp="temp" :in-sight="true" :readonly="readonly">
+        </form-tab-view>
+        <form-tab-view :ref="child.name" v-else v-model="value" :mode="mode" :element="child" :form="form" :temp="temp"
+          :in-sight="false" :readonly="readonly">
+        </form-tab-view>
+      </el-tab-pane>
+    </template>
   </el-tabs>
 </template>
 
@@ -111,8 +115,8 @@ export default {
     },
   },
   computed: {
-    tabPosition(){
-      if(this.element.parameters.position == 'left'){
+    tabPosition() {
+      if (this.element.parameters.position == 'left') {
         return "left"
       }
       return "top";
