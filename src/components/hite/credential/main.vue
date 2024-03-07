@@ -8,6 +8,7 @@
     >
       <hite-collapse>
         <hite-collapse-item
+          :key="index"
           v-for="(form, index) in collapseArr"
           :title="`${form.protocol} 访问凭据`"
           :name="index.toString()"
@@ -530,7 +531,6 @@ export default {
     },
 
     $afterSave() {
-      console.log("!", this.data);
       credentialService
         .setResourceCredential(this.mode.id, this.data)
         .then((res) => {});

@@ -220,19 +220,18 @@ const TopoNode = (options) => {
           });
         }
 
-        if (cfg.resourceId === 1567000000) {
-          group.addShape('text', {
+        if (config?.resourceInfo?.isRM) {
+          group.addShape('image', {
             attrs: {
-              x: width / 2,
-              y: 0,
-              textAlign: 'center',
-              textBaseline: 'middle',
-              text: 'RM',
-              fill: 'white',
-              fontSize: Math.round(width * 12 / 50),
+              x: 0 - 10 - width / 5,
+              y: 0 - width / 5,
+              width: width / 50 * 20,
+              height: height / 50 * 20,
+              img: '/static/images/topo/RM.svg',
             },
-            name: "rm-text-shape"
-          })
+            name: 'rm-device-node-image-shape',
+            draggable: true,
+          });
         }
 
         return keyShape;
