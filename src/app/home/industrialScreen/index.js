@@ -6,7 +6,7 @@ import IndustrialScreenHealth from "@/app/home/industrialScreen/health/index.vue
 import IndustrialScreenAlarm from "@/app/home/industrialScreen/alarm/index.vue";
 import IndustrialScreenTopo from "@/app/home/industrialScreen/topo/index.vue";
 import industrialScreenService from '@/api/home/industrialScreenService.js';
-import './mock.js';
+// import './mock.js';
 import midLeftJson from "./midLeft.json"
 import midRightJson from "./midRight.json"
 import midTopJson from "./midTop.json"

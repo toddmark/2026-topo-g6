@@ -118,9 +118,9 @@
 
   .industrial-screen-top-image2{
     position: absolute;
-    width: 248px;
-    height: 35px;
-    left: 836px;
+    width: 600px;
+    height: 140px;
+    left: 660px;
     background-image: url("/static/images/industrialScreen/title_bg2.png");
   }
 
