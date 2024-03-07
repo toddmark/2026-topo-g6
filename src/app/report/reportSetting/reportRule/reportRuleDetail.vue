@@ -64,9 +64,9 @@
                       </hite-radio-group>
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="12">
+                  <hite-col :span="12" v-if="form.cycleType == 'custom'">
                     <hite-form-item label="范围" prop="startTime">
-                      <div class="time" v-if="form.cycleType != 'custom'">
+                      <!-- <div class="time" v-if="form.cycleType != 'custom'">
                         <hite-select v-model="form.startDay" :options="form.cycleType == 'week'? weekOptions: monthOptions" disabled v-if="form.cycleType == 'week' || form.cycleType == 'month'" style="width: 70px;"></hite-select>
                         <el-time-picker
                           v-model="form.startTime"
@@ -88,8 +88,8 @@
                           disabled
                           >
                         </el-time-picker>
-                      </div>
-                      <div class="time" v-else>
+                      </div> -->
+                      <div class="time">
                         <el-date-picker
                           v-model="form.startTime"
                           type="datetime"
@@ -128,7 +128,7 @@
                     <hite-form-item :label="param.label" :prop="'params.' + param.name">
                       <resource-meta
                         v-model="form.params[param.name]"
-                        :root="param.meta && param.meta.split(',').length > 0? null: param.meta"
+                        :root="param.meta && param.meta.split(',').length > 0? '': param.meta"
                         :multiple="param.multiple"
                         :childFilter="childFilter[param.name]"
                         disabled
@@ -136,7 +136,7 @@
                       ></resource-meta>
                       <resource-picker
                         v-model="form.params[param.name]"
-                        :meta="param.meta && param.meta.split(',').length > 0? null: param.meta"
+                        :meta="param.meta && param.meta.split(',').length > 0? '': param.meta"
                         :multiple="param.multiple"
                         :filters="filters[param.name]"
                         readonly
