@@ -534,7 +534,7 @@ export default {
       });
       return
     },
-    handleResourceNameClick(data) {
+    handleTrapResourceClick(data) {
       const meta = "Resource";
       const formName = this.__getMetaForm(meta, "RESOURCE", "config");
 

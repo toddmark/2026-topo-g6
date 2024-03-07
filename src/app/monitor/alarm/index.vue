@@ -34,6 +34,14 @@
               </template>
               <template v-if="data.column.name == 'resourceLabel'">
                 <a
+                  v-if="data.row.alarmType === 'trap'"
+                  style="color:#18AFFF"
+                  @click="() => handleTrapResourceClick(data)"
+                >
+                  {{ data.row.resourceLabel }}
+                </a>
+                <a
+                  v-else
                   @click="data.row.recoverReason != 'RESOURCE_DELETED'? $toPage({name: 'performanceDetail', params:{meta: data.row.resourceClass, template: 'resource', id: data.row.resourceId}}): clickTip('资源已删除')"
                   style="color:#18AFFF">
                   {{ data.row.resourceLabel}}
@@ -68,13 +76,6 @@
                 :value="data.row.confirmStatus"
                 enum="alarm_confirm_status"
               ></hite-enum>
-              <template v-if="data.column.name == 'resourceName'">
-                <a
-                  @click="() => handleResourceNameClick(data)" style="color:#18AFFF"
-                >
-                  {{ data.row.resourceName }}
-                </a>
-              </template>
             </template>
           </hite-main-table>
         </div>
