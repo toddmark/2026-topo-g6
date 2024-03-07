@@ -661,6 +661,7 @@ export default {
     removeFile() {
       this.confirmForm.fileCode = ""
       this.confirmForm.fileName = ""
+      this.$refs.fileInput.value = null;
     },
     toAlarmRuleDetail() {
       this.$toPage({

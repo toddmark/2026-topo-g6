@@ -844,20 +844,22 @@
                 ></hite-input>
               </hite-form-item>
               <hite-form-item label="文件" prop="fileCode" style="margin-bottom: 3px">
-                <a style="color: #46a0fc; line-height: 32px" @click="uploadFile"
+                <a class="upload-file" style="color: #46a0fc; line-height: 32px" @click="uploadFile"
                   >点击上传</a
                 >
                 <form ref="fileform" style="display: none">
                   <input type="file" ref="fileInput" @change="fileChange" />
                 </form>
-                <div
-                  class="file-list"
-                  v-if="confirmForm.fileCode != null && confirmForm.fileCode != ''"
-                >
-                  <i class="el-icon-document"></i>
-                  <span>{{ confirmForm.fileName }}</span>
-                  <i class="file-success iconfont">&#xe63a;</i>
-                  <i class="file-remove iconfont" @click="removeFile">&#xe62f;</i>
+                <div class="file-list-container">
+                  <div
+                    class="file-list"
+                    v-if="confirmForm.fileCode != null && confirmForm.fileCode != ''"
+                  >
+                    <i class="el-icon-document"></i>
+                    <span class="file-name">{{ confirmForm.fileName }}</span>
+                    <i class="file-success iconfont">&#xe63a;</i>
+                    <i class="file-remove iconfont" @click="removeFile">&#xe62f;</i>
+                  </div>
                 </div>
               </hite-form-item>
             </hite-form>
@@ -1548,34 +1550,6 @@
     flex-direction: column;
   }
 
-  .file-list {
-    float: right;
-    height: 32px;
-    line-height: 32px;
-    margin-right: 5px;
-    .file-success,
-    .file-remove {
-      font-size: 12px;
-    }
-    .file-success {
-      display: inline-block;
-      color: #52bc47;
-    }
-    .file-remove {
-      display: none;
-      color: #606266;
-      cursor: pointer;
-    }
-    &:hover {
-      .file-success {
-        display: none;
-      }
-      .file-remove {
-        display: inline-block;
-      }
-    }
-  }
-
   .leave-message-entry-container {
     position: fixed;
     right: 21px;
@@ -1690,6 +1664,55 @@
         background: var(--basic-bg-color);
         padding: 16px 8px 3px;
         border-radius: 4px;
+
+        .el-form-item__content {
+          display: flex;
+          .upload-file {
+            white-space: nowrap;
+          }
+        }
+        .file-list-container {
+          flex: 1;
+          overflow: hidden;
+          margin-left: 20px;
+          .file-list {
+            max-width: 100%;
+            display: inline-flex;
+            float: right;
+            height: 32px;
+            line-height: 32px;
+            .el-icon-document {
+              line-height: 32px;
+            }
+            .file-name {
+              flex: 1;
+              overflow: hidden;
+              white-space: nowrap;
+              text-overflow: ellipsis;
+            }
+            .file-success,
+            .file-remove {
+              font-size: 12px;
+            }
+            .file-success {
+              display: inline-block;
+              color: #52bc47;
+            }
+            .file-remove {
+              display: none;
+              color: #606266;
+              cursor: pointer;
+            }
+            &:hover {
+              .file-success {
+                display: none;
+              }
+              .file-remove {
+                display: inline-block;
+              }
+            }
+          }
+        }
       }
       .leave-message-footer {
         margin-top: 4px;
