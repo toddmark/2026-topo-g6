@@ -31,7 +31,7 @@ export default {
             {
               name: "read",
               label: "已读",
-              icon: "&#xe692",
+              icon: "&#xe636",
               act: this.read,
               hide: true,
               validate: (row, index) => {
@@ -63,7 +63,7 @@ export default {
             {
               name: "read",
               label: "已读",
-              icon: "&#xe692",
+              icon: "&#xe636",
               act: this.read,
               hide: true,
               validate: (row, index) => {
