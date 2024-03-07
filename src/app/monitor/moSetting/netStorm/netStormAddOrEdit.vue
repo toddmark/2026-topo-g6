@@ -291,7 +291,6 @@
                         ref="linksTableRef"
                         :config="linksTableConfig"
                         :value="linksTable"
-                        :readonly="ifDetailMode"
                         :showOperation="!ifDetailMode"
                         @headerClick="headerClick"
                         @sortChange="sortChange"
@@ -636,7 +635,7 @@ export default {
         ],
       },
       linksTableConfig: {
-        selectMode: "single",
+        selectMode: "multi",
         columns: [
           {
             name: "resourceLabel",
@@ -1023,7 +1022,7 @@ export default {
           if (form.noticeMethodId === "") {
             form.noticeMethodId = null;
           }
-          
+
           if (form.id) {
             stormService.edit(form).then((res) => {
               saveCallBack(res);

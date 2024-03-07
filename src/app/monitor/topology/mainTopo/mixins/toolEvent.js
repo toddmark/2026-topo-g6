@@ -1,6 +1,7 @@
 import G6 from "@antv/g6";
 import { getAlignType, executeAnimation, isFloatImgById, Grid, formatEdgeLabel } from "../../g6Assets/utils";
 import { mode } from "crypto-js";
+import { linkLabelOptions } from "../../constant";
 
 export default {
 
@@ -379,8 +380,20 @@ export default {
               ...model, config: newConfig
             });
 
+            let showLabel = false;
+            if (config.isVirtualEdge) {
+              if (this.config.linkLabelType.includes(linkLabelOptions[0].value)) {
+                showLabel = true;
+              } else {
+                showLabel = false;
+              }
+            } else {
+              showLabel = this.config.linkLabelType.length > 0;
+            }
+            console.log('sss',showLabel);
+
             item.update({
-              showLabel: this.config.linkLabelType.length > 0,
+              showLabel,
               label: resultLabel,
               config: newConfig
             })

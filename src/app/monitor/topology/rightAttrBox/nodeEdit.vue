@@ -337,7 +337,7 @@ export default {
         resourceId: null,
         resourceClass: "topology.default",
         config: {
-          isvirtualNode: false, // 是否示意图元
+          isVirtualNode: false, // 是否示意图元
           nodeLayer: 1,
           virtualNode: {},
           performance: {},
@@ -455,12 +455,22 @@ export default {
         console.error(new Error("检测到 updateForm 方法 item 类型错误"));
       }
     },
+
     updateNodeInfo() {
       if (this.form.width) {
         this.form.height = this.form.width;
       }
+
+      if (this.form.config.isVirtualNode) {
+        if (this.form.showLabel) {
+          this.form.config.nodeLabelType = [nodeLabelOptions[0].value];
+        } else {
+          this.form.config.nodeLabelType = [];
+        }
+      }
       this.$emit("updateNodeInfo", this.form);
     },
+
     handleChange(val) {},
     showHaloChange(val) {
       this.updateNodeInfo();

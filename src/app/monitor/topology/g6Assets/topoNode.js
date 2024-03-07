@@ -67,12 +67,19 @@ const TopoNode = (options) => {
         }
 
 
-        if (!config.isVirtualNode) {
+        if (config.isVirtualNode) {
+          if (config.nodeLabelType.includes(nodeLabelOptions[0].value)) {
+            showLabel = true;
+          } else {
+            showLabel = false;
+          }
+        } else {
           if (config.nodeLabelType?.length > 0) {
             showLabel = true;
           } else {
             showLabel = false;
           }
+
         }
 
         if (showLabel) {
@@ -223,7 +230,7 @@ const TopoNode = (options) => {
         if (config?.resourceInfo?.isRM) {
           group.addShape('image', {
             attrs: {
-              x: 0 - 10 - width / 5,
+              x: 0 - width / 5,
               y: 0 - width / 5,
               width: width / 50 * 20,
               height: height / 50 * 20,

@@ -67,7 +67,7 @@ const TopoNode = (options) => {
           color = AlarmLevel[maxLevel].color;
         }
 
-        const keyShape = group.addShape('rect', {
+        group.addShape('rect', {
           attrs: {
             width: width + width,
             height: height + height / 2,
@@ -75,6 +75,20 @@ const TopoNode = (options) => {
             lineWidth: 2,
             radius: 4, // 左上、右上、右下、左下
             fill: theme === "dark" ? "#fff" : "#fff",
+            fillOpacity: 1,
+          },
+          name: 'card-node-rect-bg-shape',
+          draggable: true,
+        });
+
+        const keyShape = group.addShape('rect', {
+          attrs: {
+            width: width + width,
+            height: height + height / 2,
+            stroke: color,
+            lineWidth: 2,
+            radius: 4, // 左上、右上、右下、左下
+            // fill: theme === "dark" ? "#fff" : "#fff",
             fillOpacity: 1,
           },
           name: 'card-node-rect-key-shape',
@@ -249,7 +263,7 @@ const TopoNode = (options) => {
 
         group.sort();
 
-        if (!config.isVirtualNode && config.hasDeleted) {
+        if (true || !config.isVirtualNode && config.hasDeleted) {
           // delete icon
           group.addShape('rect', {
             attrs: {
@@ -310,6 +324,7 @@ const TopoNode = (options) => {
        * @param  {Node} node 节点
        */
       // setState(name, value, node) {
+      // console.log("🚀 ~ setState ~ name, value, node:", name, value, node)
       // },
       /**
        * 获取锚点（相关边的连入点）

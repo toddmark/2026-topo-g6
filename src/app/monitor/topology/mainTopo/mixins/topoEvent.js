@@ -27,7 +27,7 @@ export default {
            * 生成html字符，等待mouseover触发后，根据字段返回处理html节点更新
           */
 
-          service.getData(resourceId, params).then(res => {
+          service.getData(resourceId, params).then((res) => {
             const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
             const liItems = tooltipDom.children[0]?.children;
             if (res.data) {
@@ -72,7 +72,7 @@ export default {
                 valueDom.innerHTML = '-';
               })
             }
-          })
+          });
         } catch (error) {
           console.error("node:mouseenter ~ error:", error)
         }
@@ -164,7 +164,8 @@ export default {
 
       // 示意图元
       if (type === 'virtualNode') {
-        tempModel.label = `未命名示意图元_${new Date().toLocaleTimeString().substring(3)}`;
+        // tempModel.label = `未命名示意图元_${new Date().toLocaleTimeString().substring(3)}`;
+        tempModel.label = '';
         tempModel.config = {
           ...tempModel.config,
           isVirtualNode: true,

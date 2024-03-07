@@ -2,6 +2,12 @@ import G6 from "@antv/g6";
 import { formatEdgeColor } from "./utils";
 import { AlarmLevel } from "./utils";
 
+/**
+ * ! 线路的 label 逻辑与 topoNode 不同:
+ * !    线路是通过修改 label 内容来间接达到控制显示的，
+ * !    而 topoNode 则是直接获取label 相关配置去渲染 text shape
+ *
+ */
 
 const TopoEdge = (options) => {
   const { labelColor, alarmLevel, ref } = options;
