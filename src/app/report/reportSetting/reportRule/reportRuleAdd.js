@@ -262,6 +262,11 @@ export default {
       }
       this.$refs.form.validate((valid) => {
         if (valid) {
+          if(this.form.cycleType == 'custom') {
+            this.form.mode = '1'
+          } else {
+            this.form.mode = '2'
+          }
           reportRuleService.addReportRule(this.form).then(res => {
             if(res.status === 200) {
               this.$message({
@@ -309,7 +314,7 @@ export default {
         if(p.type == 'ResourceClass') {
           this.$set(this.form.params, p.name, '')
           if(p.meta && p.meta.split(',').length > 0) {
-            this.childFilter[p.name] = p.meta
+            this.$set(this.childFilter, p.name, p.meta)
           }
           if(p.required) {
             this.rules['params.' + p.name] = [
@@ -319,11 +324,11 @@ export default {
         } else if(p.type == 'Resource') {
           this.$set(this.form.params, p.name, null)
           if(p.meta && p.meta.split(',').length > 0) {
-            this.filters[p.name] = [{
+            this.$set(this.filters, p.name, [{
               column: 'metaClass',
               comparison: 'IN',
-              params: [p.meta]
-            }]
+              params: p.meta
+            }])
           }
           if(p.required) {
             this.rules['params.' + p.name] = [

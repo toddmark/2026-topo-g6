@@ -223,9 +223,14 @@ export default {
               this.selectedTemplate.paramsList.forEach(p => {
                 const paramValues = this.form.paramsList.find(param => param.name === p.name)
                 if(p.type == 'ResourceClass') {
-                  this.$set(this.form.params, p.name, paramValues.value != null && typeof paramValues.value == 'string' && paramValues.value.split(',').length > 0? paramValues.value.split(','): paramValues.value)
+                  let value = ''
+                  if(paramValues != null) {
+                    value = paramValues.value != null && typeof paramValues.value == 'string' && paramValues.value.split(',').length > 0? paramValues.value.split(','): paramValues.value
+                  } 
+                  this.$set(this.form.params, p.name, value)
                   if(p.meta && p.meta.split(',').length > 0) {
-                    this.childFilter[p.name] = p.meta
+                    // this.childFilter[p.name] = p.meta
+                    this.$set(this.childFilter, p.name, p.meta)
                   }
                   if(p.required) {
                     this.rules['params.' + p.name] = [
@@ -233,13 +238,17 @@ export default {
                     ]
                   }
                 } else if(p.type == 'Resource') {
-                  this.$set(this.form.params, p.name, paramValues.value != null && typeof paramValues.value == 'string' && paramValues.value.split(',').length > 0? paramValues.value.split(','): paramValues.value)
+                  let value = null
+                  if(paramValues != null) {
+                    value = paramValues.value != null && typeof paramValues.value == 'string' && paramValues.value.split(',').length > 0? paramValues.value.split(','): paramValues.value
+                  } 
+                  this.$set(this.form.params, p.name, value)
                   if(p.meta && p.meta.split(',').length > 0) {
-                    this.filters[p.name] = [{
+                    this.$set(this.filters, p.name, [{
                       column: 'metaClass',
                       comparison: 'IN',
-                      params: [p.meta]
-                    }]
+                      params: p.meta
+                    }])
                   }
                   if(p.required) {
                     this.rules['params.' + p.name] = [
