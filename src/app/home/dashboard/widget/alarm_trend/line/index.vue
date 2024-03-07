@@ -85,7 +85,8 @@
             if(this.myChart == null || this.myChart.isDisposed()) {
               this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
             }
-            levelArr.forEach(l => {
+            let maxValue = 0
+            levelArr.forEach(l => {          
               series.push({
                 type: 'line',
                 name: this.levelEnumOptions[l],
@@ -97,6 +98,18 @@
                     show: d.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
                   },
                 })),
+                data: this.form[l].map(d => {
+                  if(maxValue < d.value) {
+                    maxValue = d.value
+                  }
+                  return {
+                    value: [d.time, d.value],
+                    label: {
+                      color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                      show: d.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+                    },
+                  }
+                }),
                 itemStyle: {
                   color: this.leverColor[l]
                 }
@@ -134,10 +147,18 @@
                   color: this.$$theme == 'dark'? "#FFFFFF": "#262626"
                 },
               },
+              "grid": {
+                top: 45,
+                left: 20,
+                right: 20,
+                bottom: 40,
+                containLabel: true
+              },
               dataZoom: [{
                 type: 'slider',
                 orient: 'horizontal',
-                bottom: 20,
+                bottom: 15,
+                height: 20,
                 xAxisIndex: 0,
                 labelFormatter: params => {
                   let str = utils.timestampToString(params, 'MM-dd HH:mm').replace(' ', '\n')
@@ -163,7 +184,16 @@
               },
               yAxis: {
                 type: 'value',
-                minInterval: 1,
+                interval: Math.ceil(maxValue / 5),
+                splitNumber: 5,
+                min: 0,
+                max: Math.ceil(maxValue / 5) * 5,
+                axisLine: {
+                  show: true,
+                  "lineStyle": {
+                    "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                  }
+                },
                 splitLine: {
                   lineStyle: {
                     color: [

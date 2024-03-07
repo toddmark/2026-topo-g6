@@ -50,6 +50,7 @@ export default {
     } else {
       this.formInstance = this.form;
     }
+    scriptUtils.onLoad(this.formInstance, this.value, this.getMode("onload"));
   },
   methods: {
     getMode(action) {
@@ -58,6 +59,7 @@ export default {
         mode.id = this.value.id;
       }
       mode.action = action;
+      return mode;
     },
     $validate(action) {
       return new Promise((resolve, reject) => {

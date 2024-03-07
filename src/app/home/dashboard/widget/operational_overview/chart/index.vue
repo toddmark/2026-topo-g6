@@ -170,7 +170,7 @@
     .chart_wrapper {
       height: 100%;
       min-width: 588px;
-      min-height: 579px;
+      min-height: 412px;
       margin: 0 auto;
       position: relative;
       .chart-item {

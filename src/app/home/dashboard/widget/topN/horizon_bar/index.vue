@@ -128,7 +128,7 @@
                 top: 40,
                 left: 20,
                 right: 20,
-                bottom: 20,
+                bottom: 5,
               },
               xAxis: {
                 type: 'value',

@@ -5,7 +5,7 @@
         :enum="element.parameters.enum" :style="localStyle">
       </hite-select>
       <hite-select v-else v-model="shell.currentValue" :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange"
-        :options="element.parameters.options"  :style="localStyle"></hite-select>
+        :options="element.parameters.options" :style="localStyle"></hite-select>
     </hite-form-item>
   </hite-form>
 </template>
