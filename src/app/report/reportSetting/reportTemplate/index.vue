@@ -5,7 +5,12 @@
         <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getReportTemplateList">
           <template #headers>
             <hite-button permission="report:template:del" @click="batchDelReportTemplate">删除</hite-button>
-            <hite-button @click="openImport">导入</hite-button>
+            <hite-button permission="report:template:add" @click="openImport">导入</hite-button>
+          </template>
+          <template v-slot:row="data">
+            <!-- <template v-if="data.column.name == 'flag'">
+              {{ data.row.flag == '0'? '系统': data.row.createdBy }}
+            </template> -->
           </template>
         </hite-main-table>
       </div>
