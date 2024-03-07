@@ -253,6 +253,7 @@ export default {
           keyValue: currValue?.componentId,
           preValue: preValue,
           lastValue: lastValue,
+          isKey: i.isKey
         }
       }))
     },
@@ -339,6 +340,7 @@ export default {
                     keyValue: currValue?.componentId,
                     preValue: preValue,
                     lastValue: lastValue,
+                    isKey: i.isKey
                   }
                 }))
               } else {
@@ -377,6 +379,7 @@ export default {
                     dataType: i.dataType,
                     preValue: preValue,
                     lastValue: lastValue,
+                    isKey: i.isKey
                   }
                 }))
               } else {
