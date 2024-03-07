@@ -86,7 +86,7 @@ export default {
   data() {
     return {
       default: 0,
-      propertyType: { "STRING": "true", "NUMBER": "true", "ENUM": "true" },
+      propertyType: { "STRING": "true", "NUMBER": "true", "ENUM": "true", "IP": "true" },
       //typeOptions: [string,number,enum三种],
       validatorOptions: [{ value: "none", label: "不校验" }, { value: "pattern", label: "正则表达式" }],
 

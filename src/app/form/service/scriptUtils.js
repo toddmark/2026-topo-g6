@@ -1,9 +1,10 @@
 function onLoad(form, data, mode) {
   let scriptText = getScriptText("onLoad", form.scripts, form.scripts);
+  console.log(scriptText);
   if (scriptText != null) {
     try {
-      (new Function("form", "data", "mode", "sysServices",
-        scriptText)(form, data, mode, buildSysServices(null)));
+      (new Function("form", "data", "mode", "sysServices", "utils",
+        scriptText)(form, data, mode, buildSysServices(null), getUtils()));
     } catch (err) {
       console.warn("form page onLoad script error", err);
     }
@@ -13,11 +14,42 @@ function onLoad(form, data, mode) {
 function beforeValidate(form, data, mode) {
   let scriptText = getScriptText("beforeValidate", form.scripts, form.scripts);
   try {
-    (new Function("form", "data", "mode", "sysServices",
-      scriptText)(form, data, mode, buildSysServices(null)));
+    (new Function("form", "data", "mode", "sysServices", "utils",
+      scriptText)(form, data, mode, buildSysServices(null), getUtils()));
   } catch (err) {
     console.warn("form page beforeValidate script error", err);
   }
+}
+
+function getUtils(){
+  return {findElementByName : findElementByName, findElementByProperty: findElementByProperty};
+}
+
+function findElementByName(form, name){
+  if(form != null){
+    return find(form.elements, name);
+  }
+  return null;
+}
+
+function find(arr, name){
+  if(arr != null && arr.length > 0){
+    for(let item of arr){
+      if(item.name == name){
+        return item;
+      }
+      let fd = find(item.children, name);
+      if(fd != null){
+        return fd;
+      }
+    }
+  }
+
+  return null;
+}
+
+function findElementByProperty(form, property){
+
 }
 
 function formValidate(form, data, mode) {
