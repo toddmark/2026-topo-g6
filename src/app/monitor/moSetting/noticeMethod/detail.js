@@ -60,6 +60,11 @@ export default {
       const enumName = "notice_method";
       const dictionaryCache = this.$store.getters.dictionaryInfo;
       const noticeMethodOptMap = {};
+
+      if (!dictionaryCache[enumName]?.options) {
+        return;
+      }
+
       this.noticeMethodOptions = dictionaryCache[enumName].options.map(
         (opt) => {
           if (opt.value === "desk") {
