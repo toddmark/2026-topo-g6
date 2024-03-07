@@ -39,7 +39,7 @@ export default {
             radius: ['75%', '100%'],
             avoidLabelOverlap: false,
             startAngle: 230,
-            minAngle:10,
+            // minAngle:10,
             padAngle: 2,
             label: {
               show: false
