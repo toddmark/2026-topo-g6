@@ -26,12 +26,6 @@ export default {
       subDatasets: [],
       dataUrl: '',
       reportType: [],
-      testTableConfig: {
-        selectMode: 'null',
-        columns:[
-        ],
-        tableHeight: undefined,
-      },
     }
   },
   watch: {
@@ -354,8 +348,12 @@ export default {
                     label: col.text
                   })
                 })
-                this.testTableConfig.columns = propLabel
-                item.tableConfig = this.testTableConfig
+                let tableConfig = {
+                  selectMode: 'null',
+                  columns:propLabel,
+                  tableHeight: undefined,
+                }
+                item.tableConfig = tableConfig
               }
             }
           })
