@@ -53,9 +53,9 @@ const pageMessage = (params) => {
   })
 }
 
-const readMessage = (id) => {
+const readMessage = (ids) => {
   return opsRequest({
-    url: 'api/v1/notice/message/' + id,
+    url: 'api/v1/notice/message/' + ids,
     method: 'put',
     data: {}
   })

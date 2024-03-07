@@ -46,8 +46,8 @@
               <div class="msg-content-row" @click="() => clickReport(item)">
                 <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-report"></svg-icon></div>
                 <div class="msg-content-text">
-                  <div class="msg-content-text-row"><span class="content-label">恢复时间：</span><span>{{ item.time }}</span></div>
-                  <div class="msg-content-text-row"><span class="content-label">告警消息：</span><span class="content-info">{{ item.title }}</span></div>
+                  <div class="msg-content-text-row"><span class="content-label">执行时间：</span><span>{{ item.time }}</span></div>
+                  <div class="msg-content-text-row"><span class="content-label">执行消息：</span><span class="content-info">{{ item.title }}</span></div>
                 </div>
               </div>
               <i class="iconfont msg-close" @click="closeMsg(item)">&#xe63e;</i>
