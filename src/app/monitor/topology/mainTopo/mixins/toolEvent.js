@@ -1,6 +1,7 @@
 import G6 from "@antv/g6";
 import { getAlignType, executeAnimation, isFloatImgById, Grid, formatEdgeLabel } from "../../g6Assets/utils";
 import { mode } from "crypto-js";
+import { linkLabelOptions } from "../../constant";
 
 export default {
 
@@ -235,8 +236,9 @@ export default {
           if (renderData.nodes.length > 200) {
             this.changeLoading(true, "拓扑布局中...")
           }
+          // console.log("🚀 ~ emitToolsClick ~ renderData:", renderData)
 
-          if (topoToolVue.layoutType === 'dagre') {
+          if (['dagre', 'force'].includes(topoToolVue.layoutType)) {
             // !布局树形特殊处理 http://192.168.7.24:8585/browse/NMS2-2017
             if (!layoutConfig[topoToolVue.layoutType]) {
               layoutConfig = { type: topoToolVue.layoutType };
@@ -283,7 +285,7 @@ export default {
               }
 
               // for refresh node animation
-              this.graph.changeData();
+              this.graph.changeData(renderData);
             }, 200)
           }
 
@@ -378,8 +380,20 @@ export default {
               ...model, config: newConfig
             });
 
+            let showLabel = false;
+            if (config.isVirtualEdge) {
+              if (this.config.linkLabelType.includes(linkLabelOptions[0].value)) {
+                showLabel = true;
+              } else {
+                showLabel = false;
+              }
+            } else {
+              showLabel = this.config.linkLabelType.length > 0;
+            }
+            console.log('sss',showLabel);
+
             item.update({
-              showLabel: this.config.linkLabelType.length > 0,
+              showLabel,
               label: resultLabel,
               config: newConfig
             })

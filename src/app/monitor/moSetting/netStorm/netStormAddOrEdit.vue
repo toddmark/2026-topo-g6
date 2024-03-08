@@ -70,14 +70,6 @@
                       />
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="12">
-                    <hite-form-item label="规则状态">
-                      <hite-switch
-                        :disabled="ifEditMode || ifDetailMode"
-                        v-model="form.enable"
-                      />
-                    </hite-form-item>
-                  </hite-col>
                   <hite-col :span="24">
                     <hite-form-item label="描述">
                       <hite-input
@@ -299,8 +291,9 @@
                         ref="linksTableRef"
                         :config="linksTableConfig"
                         :value="linksTable"
-                        :readonly="ifDetailMode"
                         :showOperation="!ifDetailMode"
+                        @headerClick="headerClick"
+                        @sortChange="sortChange"
                       >
                         <template v-slot:row="scope">
                           <span style="color: #52bc47" v-if="scope.row.enable"
@@ -311,6 +304,25 @@
                           >
                         </template>
                       </hite-static-table>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+              </main>
+            </hite-collapse-item>
+            <hite-collapse-item title="通知方式" name="4">
+              <main class="content">
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="通知方式名称" prop="noticeMethodId" key="noticeMethodId">
+                      <hite-select
+                        v-model="form.noticeMethodId"
+                        :options="noticeMethodOptions"
+                        placeholder="请选择"
+                        :disabled="ifDetailMode"
+                        clearable
+                        filterable
+                        default-first-option
+                      ></hite-select>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -335,17 +347,18 @@
           </div>
         </div>
         <div class="test-result" v-else>
-          <hite-row>
+          <hite-row :gutter="10">
             <hite-form label-position="right" label-width="120px">
-              <hite-col :span="10">
+              <hite-col :span="12">
                 <hite-form-item label="总耗时(ms)">
                   <hite-input
+                    style="padding: 0 5px"
                     :readonly="true"
                     v-model="testResultForm.interval"
                   />
                 </hite-form-item>
               </hite-col>
-              <hite-col :span="14">
+              <hite-col :span="12">
                 <hite-form-item label="最大CPU使用率(%)">
                   <hite-col :span="4">
                     <hite-input :readonly="true" v-model="testResultForm.cpu" />
@@ -359,7 +372,7 @@
                 </hite-form-item>
               </hite-col>
 
-              <hite-col :span="10">
+              <hite-col :span="12">
                 <hite-form-item label="最大进广播包(pps)">
                   <hite-col :span="4">
                     <hite-input
@@ -376,7 +389,7 @@
                 </hite-form-item>
               </hite-col>
 
-              <hite-col :span="14">
+              <hite-col :span="12">
                 <hite-form-item label="最大出广播包(pps)">
                   <hite-col :span="4">
                     <hite-input
@@ -393,7 +406,7 @@
                 </hite-form-item>
               </hite-col>
 
-              <hite-col :span="10">
+              <hite-col :span="12">
                 <hite-form-item label="最大进丢包数(pps)">
                   <hite-col :span="4">
                     <hite-input
@@ -410,7 +423,7 @@
                 </hite-form-item>
               </hite-col>
 
-              <hite-col :span="14">
+              <hite-col :span="12">
                 <hite-form-item label="最大出丢包数(pps)">
                   <hite-col :span="4">
                     <hite-input
@@ -497,6 +510,7 @@ import stormService from "@/api/monitor/netStormSetting.js";
 import { debounce } from "lodash";
 import jsonData from "@/app/monitor/topology/g6Assets/loading.json";
 import resourceService from "@/api/cmdb/resourceService";
+import noticeMethodService from "@/api/monitor/noticeMethodService";
 import server from "@/api/server";
 import { AlarmLevel } from "../../topology/g6Assets/utils";
 import AlarmInput from "@/app/components/alarm/input";
@@ -509,7 +523,6 @@ export default {
     AlarmInput,
   },
   created() {
-    console.log("this.", this.form);
     if (this.ifEditMode || this.ifDetailMode) {
       this.form = {
         ...this.form,
@@ -524,12 +537,17 @@ export default {
   },
   data() {
     return {
+      spanArr1: [],
+      spanArr2: [],
+      pos1: 0,
+      pos2: 0,
       AlarmLevel,
       lottieOptions: {
         jsonData,
       },
       form: {
         id: null,
+        noticeMethodId: null,
         label: "",
         alarmLevel: 5,
         interval: 5,
@@ -675,7 +693,26 @@ export default {
             },
           ],
         },
+        spanMethod: ({ row, column, rowIndex, columnIndex }) => {
+          if (columnIndex === 1) {
+            const _row = this.spanArr1[rowIndex];
+            const _col = _row > 0 ? 1 : 0;
+            return {
+              rowspan: _row,
+              colspan: _col,
+            };
+          }
+          if (columnIndex === 2) {
+            const _row = this.spanArr2[rowIndex];
+            const _col = _row > 0 ? 1 : 0;
+            return {
+              rowspan: _row,
+              colspan: _col,
+            };
+          }
+        },
       },
+      noticeMethodOptions: [],
     };
   },
 
@@ -756,13 +793,21 @@ export default {
       }, 300),
       immediate: true,
     },
+    "$route.params": {
+      handler: function (search) {
+        this.getNodeInfoByRoute();
+      },
+      deep: true,
+      immediate: true,
+    },
   },
 
   mounted() {
-    const { id, resourceId } = this.$route.params;
+    const { resourceId } = this.$route.params;
 
     if (resourceId) {
       this.form.label = "拓扑快捷创建";
+      this.getNodeInfoByRoute();
       stormService
         .getNodeInfo({ linkIds: [], resourceIds: resourceId })
         .then((res) => {
@@ -778,9 +823,75 @@ export default {
         });
       });
     }
+
+    this.queryNoticeMethodOptions()
   },
 
   methods: {
+    getSpanArr(data) {
+      for (let i = 0; i < data.length; i++) {
+        // 第一列
+        if (i === 0) {
+          this.spanArr1.push(1);
+          this.pos1 = 0;
+        } else {
+          // 判断当前元素与上一个元素是否相同
+          if (data[i].resourceIp === data[i - 1].resourceIp) {
+            this.spanArr1[this.pos1] += 1;
+            this.spanArr1.push(0);
+          } else {
+            this.spanArr1.push(1);
+            this.pos1 = i;
+          }
+        }
+      }
+      for (let i = 0; i < data.length; i++) {
+        // 第二列
+        if (i === 0) {
+          this.spanArr2.push(1);
+          this.pos2 = 0;
+        } else {
+          // 判断当前元素与上一个元素是否相同
+          if (data[i].resourceIp === data[i - 1].resourceIp) {
+            this.spanArr2[this.pos2] += 1;
+            this.spanArr2.push(0);
+          } else {
+            this.spanArr2.push(1);
+            this.pos2 = i;
+          }
+        }
+      }
+      // console.log("span", this.spanArr1, this.spanArr2, this.linksTable);
+    },
+    queryNoticeMethodOptions() {
+      const config = {
+        pageNum: 1,
+        pageSize: 10000,
+        filters: [],
+        order: "",
+        sort: { column: "updatedTime", order: "desc" },
+        noticeType: "alarm",
+      };
+
+      return noticeMethodService.queryConfigList(config).then((res) => {
+        if (res.status == 200) {
+          this.noticeMethodOptions = res.data.rows.map(
+            (item) => {
+              return {
+                label: item.label,
+                value: item.id,
+              };
+            }
+          );
+
+          if (this.ifAddMode && this.noticeMethodOptions.length > 0) {
+            this.form.noticeMethodId = this.noticeMethodOptions[0].value;
+          }
+        } else {
+          this.$errorTip(res.message);
+        }
+      });
+    },
     getDetail() {
       return new Promise((resolve, reject) => {
         stormService
@@ -831,6 +942,7 @@ export default {
           tableId: `${item.resourceId}-${item.portIndex}`,
         };
       });
+      this.getSpanArr(this.linksTable);
     },
 
     updateLinkTable(data) {
@@ -909,12 +1021,18 @@ export default {
 
       this.$refs.form.validate((valid) => {
         if (valid) {
-          if (this.form.id) {
-            stormService.edit(this.form).then((res) => {
+          const form = { ...this.form };
+
+          if (form.noticeMethodId === "") {
+            form.noticeMethodId = null;
+          }
+
+          if (form.id) {
+            stormService.edit(form).then((res) => {
               saveCallBack(res);
             });
           } else {
-            stormService.create(this.form).then((res) => {
+            stormService.create(form).then((res) => {
               saveCallBack(res);
             });
           }
@@ -934,7 +1052,7 @@ export default {
         if (res.status === 200) {
           // this.testBeeperResult = res.data;
           this.$message({
-            message: res.message,
+            message: "操作成功" || res.message,
             type: "success",
           });
         } else {
@@ -1202,6 +1320,32 @@ export default {
       this.linksTable = this.linksTable.filter(
         (item) => item.tableId !== tableId
       );
+    },
+    clearSpan() {
+      this.spanArr1 = [];
+      this.spanArr2 = [];
+      this.pos1 = 0;
+      this.pos2 = 0;
+    },
+    headerClick(column, index) {
+      // this.renderLinkTable(this.linksTable);
+      let order = column.order === "descending" ? "ascending" : "descending";
+      this.$refs["linksTableRef"].sort = { prop: column.property, order };
+      console.log(this.$refs["linksTableRef"].sort);
+    },
+    sortChange() {
+      console.log("sort", this.linksTable[0].resourceIp);
+    },
+    getNodeInfoByRoute() {
+      const { id, resourceId } = this.$route.params;
+      stormService
+        .getNodeInfo({ linkIds: [], resourceIds: resourceId })
+        .then((res) => {
+          const nodeData = res.data;
+          if (nodeData) {
+            this.renderLinkTable(nodeData);
+          }
+        });
     },
   },
 };

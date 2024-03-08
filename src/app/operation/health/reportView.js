@@ -5,14 +5,14 @@ import {saveAs} from "file-saver";
 import html2canvas from 'html2canvas';
 import JsPdf from 'jspdf';
 import {debounce} from "lodash";
-import HiteCol from "@/components/hite/col/main.vue";
 import HealthRuleBase from "@/app/operation/health/ruleBase";
 import imgSetting from '@/app/components/imgSetting'
 import watermark from '@/app/components/watermark'
+import { outputPDF } from './pdf-print';
 
 export default {
   name: 'healthReportView',
-  components: {HiteCol, imgSetting, watermark},
+  components: {imgSetting, watermark},
   computed: {},
   data() {
     return {
@@ -54,6 +54,7 @@ export default {
             this.report.healthReportStyle.forEach(item => item.enable = false);
           }
           this.report.score = Math.ceil(this.report.score);
+          this.report.title = (this.report.healthReportStyle && this.report.healthReportStyle.length && this.report.healthReportStyle[0].enable && this.report.healthReportStyle[0].value)?this.report.healthReportStyle[0].value:"海得工业智能网管软件网络健康检测报告"
           this.updateChart();
         } else {
           this.$errorTip(res.message)
@@ -219,7 +220,7 @@ export default {
         name: 'healthReports'
       }, true)
     },
-    exportPdf() {
+    exportPdfWithoutPaging() {
       this.loading = true;
       setTimeout(() => {
         const filename = this.report.title + ".pdf";
@@ -241,7 +242,7 @@ export default {
         });
       }, 100);
     },
-    exportPdf2() {
+    exportPdfByPrint() {
       this.loading = true;
       setTimeout(() => {
         let iframe = document.getElementById("print-iframe");
@@ -270,7 +271,7 @@ export default {
         }, 1000);
       }, 100);
     },
-    exportPdf3() {
+    exportPdfWithPagingBad() {
       this.loading = true;
       setTimeout(() => {
         const filename = this.report.title + ".pdf";
@@ -333,6 +334,18 @@ export default {
         }
         pdf.save(pdfFileName + ".pdf")
       })
+    },
+    exportPdfWithPagingGood() {
+      this.loading = true;
+      setTimeout(() => {
+        const filename = this.report.title + ".pdf";
+        try {
+          outputPDF({element: this.$refs.healthViewReportContent, filename:filename});
+        }catch (error){
+          this.$errorTip(typeof error === 'string'? error: JSON.stringify(error))
+        }
+        this.loading = false;
+      }, 100);
     },
     exportWord() {
       this.loading = true;

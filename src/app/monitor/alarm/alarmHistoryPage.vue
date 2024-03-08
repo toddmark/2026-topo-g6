@@ -75,8 +75,11 @@
     <hite-dialog title="留言" :visible.sync="dialogConfirmVisible" width="30%" @close="dialogConfirmVisible = false">
       <hite-form :model="confirmForm" :rules="confirmRules" label-position="right" label-width="80px" ref="confirmForm"
         class="dialog-form">
-        <hite-form-item label="附件" prop="fileCode" style="margin-bottom: 3px;">
-          <a style="color:#46A0FC; line-height: 32px;" @click="uploadFile">点击</a><span style="line-height: 32px;">上传附件</span>
+        <hite-form-item label="留言" prop="confirmInfo">
+          <hite-input v-model="confirmForm.confirmInfo" placeholder="请输入" type="textarea" maxlength="1000" :rows="4"></hite-input>
+        </hite-form-item>
+        <hite-form-item label="上传文件" prop="fileCode" style="margin-bottom: 3px;">
+          <a style="color:#46A0FC; line-height: 32px;" @click="uploadFile">点击上传</a>
           <form ref="fileform" style="display: none;">
             <input type="file" ref="fileInput" @change="fileChange" />
           </form>
@@ -86,10 +89,7 @@
             <i class="file-success iconfont">&#xe63a;</i>
             <i class="file-remove iconfont" @click="removeFile">&#xe62f;</i>
           </div>
-        </hite-form-item>
-        <hite-form-item label="留言信息" prop="confirmInfo">
-          <hite-input v-model="confirmForm.confirmInfo" placeholder="请输入" type="textarea" maxlength="1000" :rows="4"></hite-input>
-        </hite-form-item>
+        </hite-form-item>   
       </hite-form>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="dialogConfirmVisible = false">取消</hite-button>

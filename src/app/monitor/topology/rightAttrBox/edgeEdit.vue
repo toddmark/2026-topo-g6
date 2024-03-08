@@ -224,6 +224,7 @@ export default {
           contextMenuInfo: [],
           performance: {},
           resourceInfo: {},
+          labelName: "",
         },
         style: {
           lineWidth: 1,
@@ -232,7 +233,6 @@ export default {
         showHalo: false,
         resourceId: null,
         resourceClass: "topology.default",
-        labelName: "",
       },
       origin: {
         label: "",
@@ -295,6 +295,7 @@ export default {
     },
 
     handleChange(val) {},
+
     updateNodeInfo() {
       const result = edgesToG6([this.form], this.topoConfig)[0];
       this.$emit("updateNodeInfo", result);

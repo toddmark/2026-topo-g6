@@ -450,7 +450,11 @@ Vue.mixin({
       return true;
     },
     __isNotEmpty(value) {
-      return value != null;
+      if (typeof value === "string") {
+        value = value.trim();
+      }
+
+      return value != null && value != "";
     },
     __getMetaClass(name, template) {
       let metaClass = meta.getMetaClass(name, template);
@@ -530,6 +534,9 @@ Vue.mixin({
     },
     __parseTableConfig(config, operation) {
       return formUtils.parseTableConfig(config, operation);
+    },
+    __parseFormColumns(raw) {
+      return formUtils.buildColumns(raw);
     },
     __getAlarmLevelColor(level) {
       if (level == "1") {
@@ -675,6 +682,11 @@ Vue.mixin({
       } else {
         let dt = new Date(v);
         return dt
+      }
+    },
+    __getImgSrc(code) {
+      if (code != null && code != '') {
+        return `ops/api/v1/icon/download/${code}`;
       }
     },
     __formatDuration(time1, time2) {

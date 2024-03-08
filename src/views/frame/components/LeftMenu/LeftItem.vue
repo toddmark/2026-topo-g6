@@ -3,13 +3,13 @@
     <menu-item :icon="item.icon" :item="item" :level="level" :activeName="activeName" v-if="item.type !== 'group' && (item.children == null || item.children.length == 0)"/>
     <el-submenu :index="item.name" v-else-if="item.type === 'group' && item.children && item.children.length > 0 && item.children.filter(child => (!child.permission || $store.getters.permissions.includes(child.permission))).length > 0">
       <div slot="title">
-        <hite-img :code="item.icon" class="menu-text text-svg" 
+        <hite-img :code="item.icon" class="menu-text text-svg"
           style="transform: translateX(-200px);"
-          :style="item.name === activeName? 'filter: drop-shadow(#39ADFF 200px 0)': 'filter: drop-shadow(#262626 200px 0)'" 
+          :style="item.name === activeName? 'filter: drop-shadow(#39ADFF 200px 0)': 'filter: drop-shadow(#262626 200px 0)'"
           v-if="level === 2 && theme == 'light'" />
         <hite-img :code="item.icon" class="menu-text text-svg"
           style="transform: translateX(-200px);"
-          :style="item.name === activeName? 'filter: drop-shadow(#FFFFFF 200px 0)': 'filter: drop-shadow(#B0B6C8 200px 0)'" 
+          :style="item.name === activeName? 'filter: drop-shadow(#FFFFFF 200px 0)': 'filter: drop-shadow(#B0B6C8 200px 0)'"
           v-else-if="level === 2" />
         <span class="menu-text text-title">{{ item.title }}</span>
       </div>
@@ -33,13 +33,13 @@
           </el-menu-item>
         </el-submenu>
         <span class="complex-icon" slot="reference">
-          <hite-img :code="item.icon" class="menu-text text-svg" 
+          <hite-img :code="item.icon" class="menu-text text-svg"
             style="transform: translateX(-200px);"
-            :style="item.name === activeName? 'filter: drop-shadow(#39ADFF 200px 0)': 'filter: drop-shadow(#262626 200px 0)'" 
+            :style="item.name === activeName? 'filter: drop-shadow(#39ADFF 200px 0)': 'filter: drop-shadow(#262626 200px 0)'"
             v-if="theme == 'light'" />
             <hite-img :code="item.icon" class="menu-text text-svg"
             style="transform: translateX(-200px);"
-            :style="item.name === activeName? 'filter: drop-shadow(#FFFFFF 200px 0)': 'filter: drop-shadow(#B0B6C8 200px 0)'" 
+            :style="item.name === activeName? 'filter: drop-shadow(#FFFFFF 200px 0)': 'filter: drop-shadow(#B0B6C8 200px 0)'"
             v-else />
         </span>
       </el-popover>
@@ -48,14 +48,13 @@
 </template>
 
 <script>
-import AppLink from './Link';
 import MenuItem from './Item';
 import path from "path";
 import store from '@/store'
 
 export default {
   name: 'LeftItem',
-  components: { AppLink, MenuItem },
+  components: { MenuItem },
   props: {
     item: {
       type: Object,

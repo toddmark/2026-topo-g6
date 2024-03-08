@@ -56,7 +56,7 @@
                   </hite-col>
                 </hite-row>
                 <hite-row>
-                  <hite-col :span="24">
+                  <hite-col :span="17">
                     <hite-form-item label="告警类型" prop="alarmType">
                       <hite-checkbox-group-enum v-model="form.alarmType" enum="monitor_detector_type" class="alarmType-checkbox-group" />
                     </hite-form-item>

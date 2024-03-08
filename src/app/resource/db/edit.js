@@ -12,7 +12,7 @@ export default {
   data() {
     return {
       id: null,
-      mode: { type: "edit" },
+      mode: { type: "edit" , id: this.$route.params.id},
       formName: "",
       meta: "",
       form: {},
@@ -90,6 +90,7 @@ export default {
         formDataService.save(this.formName, this.object).then(res => {
           if (res.status == 200) {
             this.$success("保存成功");
+            this.$refs.form.$afterSave(this.id);
             this.getDetail().then(() => {
               this.$nextTick(() => {
                 this.unsave = false

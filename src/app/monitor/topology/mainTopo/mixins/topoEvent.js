@@ -1,7 +1,7 @@
 import G6 from "@antv/g6";
 import service from "@/api/display/indicator.js";
 import { topoNodeData } from "../../constant";
-import { edgesToServer, formatEdgeColor, isFloatImgById, isVirtualNode } from "../../g6Assets/utils";
+import { edgesToServer, formatEdgeColor, isActiveTooltip, isFloatImgById, isVirtualNode } from "../../g6Assets/utils";
 
 
 export default {
@@ -16,17 +16,26 @@ export default {
 
       if (resourceId && mode === 'default' && config?.tipInfo?.length > 0) {
         try {
+          const tipObj = {};
           const params = config.tipInfo.map(item => {
+            tipObj[item.name] = { ...item };
             return item.name
           });
-          service.getData(resourceId, params).then(res => {
+
+          /**
+           * g6 tooltip的生命周期：先有src\app\monitor\topology\g6Assets\tooltip.js
+           * 生成html字符，等待mouseover触发后，根据字段返回处理html节点更新
+          */
+
+          service.getData(resourceId, params).then((res) => {
             const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
             const liItems = tooltipDom.children[0]?.children;
             if (res.data) {
               liItems && liItems.forEach(item => {
                 const name = item.getAttribute('data-attr');
                 const valueDom = item.getElementsByClassName('value')[0];
-                if (name.includes('usage')) {
+                // if (name.includes('usage')) {
+                if (tipObj[name].element === 'ratio') {
                   // render progressbar
                   const numValue = parseInt(res.data[name]) || 0;
                   const progressHTML = `<div style="width: 170px;position: absolute; left:0; top: -42px;"
@@ -43,6 +52,16 @@ export default {
                     </div>
                   </div>`;
                   valueDom.innerHTML = progressHTML;
+                } else if (tipObj[name].element === 'meta') {
+                  const dict = tipObj[name].dict;
+                  const metaName = res.data[name];
+                  const value = this.__getMetaLabel(metaName);
+                  valueDom.innerHTML = value;
+                } else if (tipObj[name].element === 'enum') {
+                  const dict = tipObj[name].dict;
+                  const dictValue = res.data[name];
+                  const value = this.__translateByEnum(dict, dictValue);
+                  valueDom.innerHTML = value;
                 } else {
                   valueDom.innerHTML = res.data[name];
                 }
@@ -53,7 +72,7 @@ export default {
                 valueDom.innerHTML = '-';
               })
             }
-          })
+          });
         } catch (error) {
           console.error("node:mouseenter ~ error:", error)
         }
@@ -145,7 +164,8 @@ export default {
 
       // 示意图元
       if (type === 'virtualNode') {
-        tempModel.label = `未命名示意图元_${new Date().toLocaleTimeString().substring(3)}`;
+        // tempModel.label = `未命名示意图元_${new Date().toLocaleTimeString().substring(3)}`;
+        tempModel.label = '';
         tempModel.config = {
           ...tempModel.config,
           isVirtualNode: true,
@@ -231,7 +251,7 @@ export default {
         const name = evt.target.get('name');
 
         // 这里的值来源 toponode 和 toponodecard 的 keyShape
-        if (["node-image-shape", "card-node-rect-key-shape"].includes(name)) {
+        if (isActiveTooltip(name)) {
           this.getTipInfo(evt);
         }
 
@@ -242,9 +262,9 @@ export default {
         this.sortLayerOrder();
       });
 
+      const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
       graph.on("node:mouseleave", (evt) => {
         const { item } = evt;
-        const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
         if (tooltipDom) {
           // !快速滑动时，动画的延迟会让前后数据重叠，所以，直接干掉数据节点,调试tooltip数据时，建议注释下行代码
           tooltipDom.innerHTML = '';
@@ -253,16 +273,25 @@ export default {
 
 
       graph.on("node:dragstart", (evt) => {
+        this.isDraging = true;
         const { item } = evt;
         const { id } = item.getModel();
         this.nowDrag = item;
         // if (isFloatImgById(id)) {
         //   item.toBack();
         // }
+        item.toFront();
         this.sortLayerOrder();
       })
 
+
+      // graph.on("node:drag", (evt) => {
+      //   const { item } = evt;
+      //   console.log('item.', item.shouldUpdate, item);
+      // })
+
       graph.on("node:dragend", (evt) => {
+        this.isDraging = false;
         const { item } = evt;
         const { id, x, y, parentId } = item.getModel();
 
@@ -285,6 +314,10 @@ export default {
             this.editId = id;
           }
         }
+
+        item.getEdges().map(item => {
+          item.update({});
+        })
 
         this.sortLayerOrder();
       });
@@ -341,7 +374,7 @@ export default {
 
       graph.on("edge:dblclick", (evt) => {
         const { item } = evt;
-        // console.log("🚀 ~ graph.on ~ item:", item.getModel())
+        console.log("🚀 ~ graph.on ~ item:", item.getModel())
         const model = item.getModel();
 
         if (this.$refs["topoTool"].isEdit) {
@@ -361,7 +394,6 @@ export default {
 
       graph.on("edge:mouseleave", (evt) => {
         const { item } = evt;
-        const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
         // !快速滑动时，动画的延迟会让前后数据重叠，所以，直接干掉数据节点,调试tooltip数据时，建议注释下行代码
         if (tooltipDom) {
           tooltipDom.innerHTML = '';

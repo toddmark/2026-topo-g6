@@ -2,7 +2,7 @@
   <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
     <hite-form-item :label="label" prop="currentValue">
       <el-input-number v-model="shell.currentValue" :max="element.parameters.max" :min="element.parameters.min" :step="element.parameters.step" :precision="element.parameters.precision" :controls-position="element.parameters.controlsPosition" 
-        :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange" :style="localStyle" :placeholder="element.parameters.defaultValue+''"> </el-input-number>
+        :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange" :style="localStyle"> </el-input-number>
     </hite-form-item>
   </hite-form>
 </template>
@@ -55,7 +55,12 @@ export default {
     };
   },
   created() {
-      this.setCurrentValue(this.value);
+    let v = this.value;
+    if(v == null && this.element.parameters.defaultValue != null && this.element.parameters.defaultValue != ''){
+      v = this.element.parameters.defaultValue;
+      v = Number(v);
+    }
+    this.setCurrentValue(v);
   },
   activated() {
   },

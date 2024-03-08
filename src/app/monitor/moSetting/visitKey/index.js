@@ -2,11 +2,13 @@ import credentialService from "@/api/monitor/credentialService";
 import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
 import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
 import { protocol2Name, isShowTestBtn } from "./utils/config";
+import adaptList from './adaptList.vue';
 
 export default {
   name: 'visitKey',
   components: {
     toolsDialog,
+    adaptList,
   },
   computed: {
   },
@@ -19,9 +21,9 @@ export default {
         refresh: {
           topics: "monitor_credential"
         },
-        columns: [{ name: "name", label: "凭据标识", width: 100, type: "router", router: { name: "visitKeyDetail", params: "name" }  },
+        columns: [{ name: "name", label: "凭据标识", width: 100, type: "router", router: { name: "visitKeyDetail", params: "name" } },
         { name: "protocol", label: "协议类型", type: "enum", enum: "monitor_credential_protocol", width: 100 },
-        { name: "resourceClass", label: "资源类型", type: "meta", width: 120},
+        { name: "resourceClass", label: "资源类型", type: "meta", width: 120 },
         { name: "description", label: "描述", width: 150, sortable: false },
         { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
         { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true },],
@@ -33,7 +35,8 @@ export default {
                 return isShowTestBtn(row.protocol);
               }
             },
-            { name: "download", label: "导出", icon: "&#xe654", act: this.download },
+            // { name: "download", label: "导出", icon: "&#xe654", act: this.download },
+            { name: "adapt", label: "适配", icon: "&#xe68c", act: this.adapt },
             { label: "编辑", icon: "&#xe692", permission: "resource:credential:edit", act: this.goEdit },
             {
               label: "删除", icon: "&#xe691", permission: "resource:credential:del", act: this.delVisitKey, validate: (row, index) => {
@@ -45,12 +48,13 @@ export default {
         sort: { column: 'updatedTime', order: 'desc' },
       },
       page: [],
-      importConfig:{
+      importConfig: {
         visible: false,
         text: "",
         name: "",
       },
       act: getDefaultConfig(),
+      itemForm: {},
     }
   },
   methods: {
@@ -80,7 +84,7 @@ export default {
         return
       }
       selection = selection.filter(sel => sel.flag == "1")
-      if(selection.length === 0) {
+      if (selection.length === 0) {
         this.$message({
           message: '没有自定义访问凭据，不能进行删除',
           type: 'warning'
@@ -93,11 +97,11 @@ export default {
         type: 'warning'
       }).then(() => {
         let temp = ""
-        for(let o of selection){
+        for (let o of selection) {
           temp += o.name;
-          temp +=','
+          temp += ','
         }
-        temp =temp.slice(0,temp.length-1)
+        temp = temp.slice(0, temp.length - 1)
         credentialService.del(temp).then(res => {
           if (res.status === 200) {
             // this.$message({
@@ -161,50 +165,61 @@ export default {
         })
       })
     },
-    download(row){
+    download(row) {
       this.$download(this.$getServer().monitor, "/api/v1/monitor/credential/export/" + row.name);
     },
-    openImport(){
+    adapt(item) {
+      credentialService.get(item.name).then(res => {
+        if (res.status === 200) {
+          this.itemForm = res.data ? res.data : {}
+          this.$refs.adaptListRef.toggleVisible()
+        } else {
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
+        }
+      })
+    },
+    openImport() {
       this.importConfig.visible = true;
     },
-    confirmImport(overwrite){
+    confirmImport(overwrite) {
       credentialService.importData(this.importConfig.name, this.importConfig.text, overwrite).then(res => {
-          if (res.status == 200) {
-              this.$success("导入成功");
-              this.closeImport();
-              this.$refs.table.reloadData();
-          } else {
-              // this.$message({
-              //     message: "导入失败：" + res.message,
-              //     type: "error"
-              // });
-              this.$errorTip("导入失败：" + res.message);
-          }
+        if (res.status == 200) {
+          this.$success("导入成功");
+          this.closeImport();
+          this.$refs.table.reloadData();
+        } else {
+          // this.$message({
+          //     message: "导入失败：" + res.message,
+          //     type: "error"
+          // });
+          this.$errorTip("导入失败：" + res.message);
+        }
       }).catch(err => {
-          // this.$message.error("导入失败：" + err);
-          this.$errorTip("导入失败：" + err);
+        // this.$message.error("导入失败：" + err);
+        this.$errorTip("导入失败：" + err);
       });
     },
-    closeImport(){
+    closeImport() {
       this.importConfig.name = "";
       this.importConfig.text = "";
       this.importConfig.visible = false;
     },
     importFileChanged(file) {
-        var reader = new FileReader();
-        reader.onload = (file) => {
-            try {
-                let text = file.currentTarget.result;
-                let data = JSON.parse(text);
-                this.importConfig.name = data.name;
-                this.importConfig.text = text;
-            } catch (error) {
-                this.$message.error( "文件解析失败" + error);
-                this.$refs.upload.clearFiles();
-            }
+      var reader = new FileReader();
+      reader.onload = (file) => {
+        try {
+          let text = file.currentTarget.result;
+          let data = JSON.parse(text);
+          this.importConfig.name = data.name;
+          this.importConfig.text = text;
+        } catch (error) {
+          this.$message.error("文件解析失败" + error);
+          this.$refs.upload.clearFiles();
+        }
 
-        };
-        reader.readAsText(file.raw, 'UTF-8');
+      };
+      reader.readAsText(file.raw, 'UTF-8');
     },
     handleTest(row) {
       const name = protocol2Name[row.protocol];

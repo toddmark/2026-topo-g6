@@ -21,15 +21,15 @@
             </div>
             <div class="hardware-info-item">
               <span class="info-title">容量：</span>
-              <hite-tooltip effect="dark" :content="item.value != null && item.value != ''? this.__tFormatUnit(item.value, item.unit) : '--'" :disabled="item.value == null || item.value == ''" placement="top-start">
-                <span class="info-text">{{ item.value != null && item.value != ''? this.__tFormatUnit(item.value, item.unit) : '--' }}</span>
+              <hite-tooltip effect="dark" :content="item.value != null && item.value != ''? __tFormatUnit(item.value, item.unit) : '--'" :disabled="item.value == null || item.value == ''" placement="top-start">
+                <span class="info-text">{{ item.value != null && item.value != ''? __tFormatUnit(item.value, item.unit) : '--' }}</span>
               </hite-tooltip>
             </div>
           </div>
         </div>
       </div>
     </div>
-    <no-data v-else></no-data>
+    <no-data v-else-if="isBeeper"></no-data>
     <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaitTable"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>

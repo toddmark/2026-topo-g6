@@ -464,7 +464,7 @@
   "knowledge": [
     {
       "name": "kbSearchDetail",
-      "path": "detail/:categoryId/:id",
+      "path": "detail/:id",
       "url": "kb/kbSearch/kbSearchDetail.vue",
       "title": "知识详情"
     }
@@ -525,6 +525,46 @@
       "path": "syslogSettingDetail/:id",
       "url": "monitor/moSetting/syslogSetting/syslogSettingAddOrEdit.vue",
       "title": "Syslog告警规则详情"
+    }
+  ],
+  "noticeMethod": [
+    {
+      "name": "noticeMethodAdd",
+      "path": "add",
+      "url": "monitor/moSetting/noticeMethod/detail.vue",
+      "title": "新增通知方式"
+    },
+    {
+      "name": "noticeMethodEdit",
+      "path": "edit/:id",
+      "url": "monitor/moSetting/noticeMethod/detail.vue",
+      "title": "编辑通知方式"
+    },
+    {
+      "name": "noticeMethodDetail",
+      "path": "detail/:id",
+      "url": "monitor/moSetting/noticeMethod/detail.vue",
+      "title": "通知方式详情"
+    }
+  ],
+  "reportNotice": [
+    {
+      "name": "reportNoticeAdd",
+      "path": "add",
+      "url": "report/reportSetting/reportNotice/detail.vue",
+      "title": "新增报表通知"
+    },
+    {
+      "name": "reportNoticeEdit",
+      "path": "edit/:id",
+      "url": "report/reportSetting/reportNotice/detail.vue",
+      "title": "编辑报表通知"
+    },
+    {
+      "name": "reportNoticeDetail",
+      "path": "detail/:id",
+      "url": "report/reportSetting/reportNotice/detail.vue",
+      "title": "报表通知详情"
     }
   ],
   "trap": [

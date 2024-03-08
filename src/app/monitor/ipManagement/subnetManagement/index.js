@@ -29,17 +29,19 @@ export default {
       counts: {
         online: 0,
         offline: 0,
+        unknown: 0,
         unused: 0,
       },
       ONLINE_STATUS: "1",
       OFFLINE_STATUS: "0",
+      UNUSED_STATUS: "2",
       groupName,
     };
   },
   computed: {
     rate() {
-      const { online, offline, unused } = this.counts;
-      const total = online + offline + unused;
+      const { online, offline, unknown, unused } = this.counts;
+      const total = online + offline + unknown + unused;
       const rate = {};
 
       if (total > 0) {
@@ -171,7 +173,7 @@ export default {
         .then((res) => {
           if (res.status === 200) {
             const data = getArray(res.data);
-            const counts = { online: 0, offline: 0, unused: 0 };
+            const counts = { online: 0, offline: 0, unknown: 0, unused: 0 };
             data.forEach((item, index) => {
               const ifStartOrEnd = [0, 255].includes(index);
 
@@ -187,8 +189,10 @@ export default {
                   counts.online++;
                 } else if (item.ipStatus === this.OFFLINE_STATUS) {
                   counts.offline++;
-                } else {
+                } else if (item.ipStatus === this.UNUSED_STATUS) {
                   counts.unused++;
+                } else {
+                  counts.unknown++;
                 }
               }
             });

@@ -19,7 +19,7 @@ const page = (model) => {
 //删除
 const del = (names) => {
   return monitorRequest({
-    url: 'api/v1/monitor/credential/'+ names,
+    url: 'api/v1/monitor/credential/' + names,
     method: 'delete'
   })
 }
@@ -32,9 +32,9 @@ const create = (model) => {
   })
 }
 //编辑
-const update = (name,model) => {
+const update = (name, model) => {
   return monitorRequest({
-    url: 'api/v1/monitor/credential/'+name,
+    url: 'api/v1/monitor/credential/' + name,
     method: 'put',
     data: model
   })
@@ -58,9 +58,9 @@ const listResourcesById = (id) => {
 
 const listResources = (resourceIds) => {
   let data = [];
-  if(Array.isArray(resourceIds)){
+  if (Array.isArray(resourceIds)) {
     data = resourceIds;
-  }else{
+  } else {
     data = [resourceIds];
   }
   return monitorRequest({
@@ -79,14 +79,33 @@ const getResourceCredential = (resourceId) => {
 
 const setCredential = (id, protocol, resourceIds) => {
   let data = [];
-  if(Array.isArray(resourceIds)){
+  if (Array.isArray(resourceIds)) {
     data = resourceIds;
-  }else{
+  } else {
     data = [resourceIds];
   }
   return monitorRequest({
     url: 'api/v1/monitor/credential/resource/' + protocol + "/" + id + "?status=1",
     method: 'post',
+    data: data
+  })
+}
+
+const setResourceCredential = (resourceId, credentials) => {
+  let data = {};
+  for (let credential in credentials) {
+    if (credentials[credential].id) {
+      data[credential] = {
+        credentialId: credentials[credential].id,
+        credential: credentials[credential].name,
+        protocol: credentials[credential].protocol,
+        resourceId: Number(resourceId)
+      };
+    }
+  }
+  return monitorRequest({
+    url: 'api/v1/monitor/credential/resource/' + resourceId,
+    method: 'put',
     data: data
   })
 }
@@ -103,4 +122,5 @@ export default {
   listResources,
   getResourceCredential,
   setCredential,
+  setResourceCredential,
 }

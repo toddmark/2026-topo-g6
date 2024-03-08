@@ -235,8 +235,11 @@
     <hite-dialog title="留言" :visible.sync="dialogConfirmVisible" width="30%" @close="dialogConfirmVisible = false">
       <hite-form :model="confirmForm" :rules="confirmRules" label-position="right" label-width="80px" ref="confirmForm"
         class="dialog-form">
-        <hite-form-item label="附件" prop="fileCode" style="margin-bottom: 3px;">
-          <a style="color:#46A0FC; line-height: 32px;" @click="uploadFile">点击</a><span style="line-height: 32px;">上传附件</span>
+        <hite-form-item label="留言" prop="confirmInfo">
+          <hite-input v-model="confirmForm.confirmInfo" placeholder="请输入" type="textarea" maxlength="1000" :rows="4"></hite-input>
+        </hite-form-item>
+        <hite-form-item label="文件" prop="fileCode" style="margin-bottom: 3px;">
+          <a style="color:#46A0FC; line-height: 32px;" @click="uploadFile">点击上传</a>
           <form ref="fileform" style="display: none;">
             <input type="file" ref="fileInput" @change="fileChange" />
           </form>
@@ -246,9 +249,6 @@
             <i class="file-success iconfont">&#xe63a;</i>
             <i class="file-remove iconfont" @click="removeFile">&#xe62f;</i>
           </div>
-        </hite-form-item>
-        <hite-form-item label="留言信息" prop="confirmInfo">
-          <hite-input v-model="confirmForm.confirmInfo" placeholder="请输入" type="textarea" maxlength="1000" :rows="4"></hite-input>
         </hite-form-item>
       </hite-form>
       <div slot="footer" class="dialog-footer">
@@ -348,7 +348,7 @@
         return widgetService.queryWidgetByName.call(this, 'alarm', {
           resourceClass: this.settingData.resourceClass != null && this.settingData.resourceClass.length > 0? this.settingData.resourceClass.join(','): null,
           resourceId: this.settingData.resourceId != null && this.settingData.resourceId.length > 0? this.settingData.resourceId.join(','): null,
-          alarmLevel: this.currLevelArr && this.currLevelArr.length > 0? this.currLevelArr.join(','): null,
+          alarmLevel: this.currLevelArr && this.currLevelArr.length > 0? this.currLevelArr.join(','): (this.settingData.showRecentRecoverInterval? this.settingData.alarmLevel.join(',') + ',0': this.settingData.alarmLevel.join(',')),
           alarmType: this.currTypeArr && this.currTypeArr.length > 0? this.currTypeArr.join(','): this.alarmType,
           recentRecoverInterval: this.settingData.showRecentRecoverInterval? -this.settingData.recentRecoverInterval: null,
           config: this.settingData,
@@ -449,7 +449,7 @@
             alarmService.confirmAlarm(this.confirmForm).then(res => {
               if(res.status === 200) {
                 this.$message({
-                  message: '确认成功',
+                  message: '留言成功',
                   type: 'success',
                 });
                 this.dialogConfirmVisible = false
@@ -622,12 +622,14 @@
 <style lang="scss" scoped>
   .timelineChart-container {
     width: 100%;
-    min-width: 600px;
     height: 100%;
     margin: 0 auto;
+    overflow-x: auto;
+    overflow-y: hidden;
     background: var(--dashboard-chart-bg);
     .chart-wrapper {
       height: 100%;
+      min-width: 480px;
       display: flex;
       flex-direction: column;
       .chart-head {
@@ -718,8 +720,8 @@
       .alarm-type-wrapper {
         height: 41px;
         line-height: 40px;
-        padding-left: 45px;
-        padding-right: 45px;
+        padding-left: 14px;
+        padding-right: 14px;
         background: var(--alarm-chart-head-bg);
         border-top: 1px solid var(--alarm-alarm-type-wrapper-top-border-color);
         border-bottom: 1px solid var(--alarm-alarm-type-wrapper-top-border-color);
@@ -739,7 +741,7 @@
           align-items: center;
           .alarm-type-label {
             position: relative;
-            padding-left: 16px;
+            // padding-left: 16px;
             height: 24px;
             line-height: 24px;
             padding-right: 18px;
@@ -785,7 +787,7 @@
         margin-top: 6px;
         margin-bottom: 3px;
         .alarm-item-wrapper {
-          min-width: 470px;
+          // min-width: 470px;
         }
         .alarm-item {
           display: flex;

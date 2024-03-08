@@ -67,12 +67,19 @@ const TopoNode = (options) => {
         }
 
 
-        if (!config.isVirtualNode) {
+        if (config.isVirtualNode) {
+          if (config.nodeLabelType.includes(nodeLabelOptions[0].value)) {
+            showLabel = true;
+          } else {
+            showLabel = false;
+          }
+        } else {
           if (config.nodeLabelType?.length > 0) {
             showLabel = true;
           } else {
             showLabel = false;
           }
+
         }
 
         if (showLabel) {
@@ -220,19 +227,18 @@ const TopoNode = (options) => {
           });
         }
 
-        if (cfg.resourceId === 1567000000) {
-          group.addShape('text', {
+        if (config?.resourceInfo?.isRM) {
+          group.addShape('image', {
             attrs: {
-              x: width / 2,
-              y: 0,
-              textAlign: 'center',
-              textBaseline: 'middle',
-              text: 'RM',
-              fill: 'white',
-              fontSize: Math.round(width * 12 / 50),
+              x: 0 - width / 5,
+              y: 0 - width / 5,
+              width: width / 50 * 20,
+              height: height / 50 * 20,
+              img: '/static/images/topo/RM.svg',
             },
-            name: "rm-text-shape"
-          })
+            name: 'rm-device-node-image-shape',
+            draggable: true,
+          });
         }
 
         return keyShape;
@@ -259,7 +265,7 @@ const TopoNode = (options) => {
           },
           // must be assigned in G6 3.3 and later versions. it can be any string you want
           // but should be unique in a custom item type
-          name: 'back1-shape',
+          name: 'breath-circle-shape',
         });
 
         group.sort(); // 排序，根据zIndex 排序

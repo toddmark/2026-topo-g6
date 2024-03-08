@@ -7,3 +7,28 @@ export const type2Key = {
   update: _updateId,
   delete: _deleteId,
 };
+
+const defaultCheckedKeys = [
+  "overview",
+  "industrialScreen",
+  "message",
+  "topology",
+  "performance",
+  "alarm",
+  "terminalLocation",
+  "subnetManagement",
+  "dataFetchingDevice",
+  "accessList",
+  "trap",
+  "syslog",
+  "resourceDB",
+  "discoveryRecord",
+  "healthReports",
+  "tool",
+  "mib",
+  "knowledge",
+  "reportItems",
+  "about",
+];
+
+export const checkedKeysSet = new Set(defaultCheckedKeys);

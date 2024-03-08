@@ -1,4 +1,4 @@
-import { topoNodeData } from "../constant";
+import { linkLabelOptions, topoNodeData } from "../constant";
 
 // 节点对象到表结构
 const nodesToServer = (g6NodesData) => {
@@ -181,9 +181,11 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
 
     let resultLabel = '';
     if (config && config.resourceInfo) {
+      // 物理链路
       resultLabel = formatEdgeLabel(item);
     } else {
-      resultLabel = label;
+      // 示意链路
+      resultLabel = config?.labelName;
     }
 
     label = resultLabel;
@@ -219,6 +221,16 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
     // if (!label) {
     //   edge.label = " ";
     // }
+    if (edge.config.isVirtualEdge) {
+      if (edge.showLabel) {
+        edge.config.linkLabelType = [linkLabelOptions[0].value];
+      } else {
+        edge.config.linkLabelType = [];
+      }
+    }
+
+    edge.label = formatEdgeLabel(edge);
+    console.log('', edge);
 
     result.push(edge);
   })
@@ -498,42 +510,50 @@ const formatEdgeLabel = (edgeModel) => {
     return;
   }
   const { labelName } = config;
-  if (config.resourceInfo) {
-
-    const { label, metaClass, ip, fromPortName, toPortName, } = config.resourceInfo;
-    const switchLabel = config.linkLabelType || [];
-
-    if (switchLabel.length === 0) {
-      resultLabel = ""
+  if (config.isVirtualEdge) {
+    // 示意链路
+    if (config.linkLabelType.includes(linkLabelOptions[0].value)) {
+      resultLabel = labelName;
     }
 
-    if (switchLabel.includes("labelName") && labelName) {
-      // 链路名称
-      resultLabel += labelName + '\n';
+  } else {
+    // 物理链路
+    if (config.resourceInfo) {
+
+      const { label, metaClass, ip, fromPortName, toPortName, } = config.resourceInfo;
+      const switchLabel = config.linkLabelType || [];
+
+      if (switchLabel.length === 0) {
+        resultLabel = ""
+      }
+
+      if (switchLabel.includes("labelName") && labelName) {
+        // 链路名称
+        resultLabel += labelName + '\n';
+      }
+
+      if (switchLabel.includes("label") && label) {
+        // 资源名称
+        resultLabel += label + '\n';
+      }
+
+      if (switchLabel.includes("port")) {
+        resultLabel += `[${fromPortName || '空'}]-[${toPortName || '空'}]\n`;
+      }
     }
 
-    if (switchLabel.includes("label") && label) {
-      // 资源名称
-      resultLabel += label + '\n';
-    }
-
-    if (switchLabel.includes("port") && fromPortName && toPortName) {
-      resultLabel += `[${fromPortName}]-[${toPortName}]\n`;
-    } else if (switchLabel.includes("port") && fromPortName) {
-      resultLabel += `[${fromPortName}]\n`;
-    } else if (switchLabel.includes("port") && toPortName) {
-      resultLabel += `[${toPortName}]\n`;
-    }
   }
+
   return resultLabel;
 }
 
 const formatEdgeColor = (edgeModel) => {
+  const { style, workingState, stpStatus, maxLevel } = edgeModel;
+
   let result = {
     stroke: "#5dbc50",
-    lineDash: 1,
+    lineDash: style.lineDash,
   }
-  const { workingState, stpStatus, maxLevel } = edgeModel;
 
   if (workingState === "offline") {
     result.stroke = "#f00";
@@ -555,6 +575,18 @@ const formatEdgeColor = (edgeModel) => {
   return result;
 }
 
+const isActiveTooltip = (name) => {
+  if (!name) {
+    return false;
+  }
+  const result = ['node-image-shape', 'edge-shape', 'node-text-shape',
+    'alarm-marker-shape', 'alarm-text-shape',
+    'card-node-rect-key-shape', 'card-node-image-shape',
+    'delete-node-image-shape', 'node-rect-shape', 'breath-circle-shape'].
+    some(item => name.includes(item))
+  return result;
+}
+
 export {
   nodesToServer,
   nodesToG6,
@@ -570,4 +602,5 @@ export {
   AlarmLevel,
   formatEdgeLabel,
   formatEdgeColor,
+  isActiveTooltip,
 }

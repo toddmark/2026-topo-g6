@@ -8,7 +8,7 @@
               <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
             </div>
           </hite-input>
-          <div class="btn-wrapper" title="新增" v-if="$hasPermission('knowledge:tag:add')" @click="addRootNode">
+          <div class="btn-wrapper" title="新增" v-if="editable && $hasPermission('knowledge:tag:add')" @click="addRootNode">
             <i class="iconfont" style="width: 16px; height: 16px;"
               :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'">&#xe623;</i>
           </div>
@@ -21,7 +21,7 @@
             <i class="iconfont" style="font-size: 16px;width: 16px; height: 16px;"
               :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'">&#xe68f;</i>
           </div>
-          <div class="btn-wrapper" title="编辑" v-if="$hasPermission('knowledge:tag:edit')" @click="edit">
+          <div class="btn-wrapper" title="编辑" v-if="!editable && $hasPermission('knowledge:tag:edit')" @click="edit">
             <i class="iconfont" style="width: 16px; height: 16px;"
               :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'">&#xe68a;</i>
           </div>

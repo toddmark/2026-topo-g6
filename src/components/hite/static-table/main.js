@@ -1,6 +1,7 @@
 
 import Vue from "vue";
 import Sortable from "sortablejs";
+import { debounce } from "lodash";
 
 export default {
   name: "HiteStaticTable",
@@ -15,7 +16,8 @@ export default {
       type: Object,
       default() {
         return {
-          selectMode: 'multi',
+          // selectMode: 'multi',
+          selectMode: 'single',
           operation: { label: '操作', actions: [] },
           sort: {},
           columns: [],
@@ -29,7 +31,7 @@ export default {
         return [];
       }
     },
-    sortable:{
+    sortable: {
       type: String,
       default: "auto"
     },
@@ -57,6 +59,12 @@ export default {
         return false;
       }
     },
+    adaptive: { // 高度是自适应的还是内容撑开的
+      type: Boolean,
+      default() {
+        return false;
+      }
+    },
     headerCellStyle: {},
   },
   data() {
@@ -67,7 +75,9 @@ export default {
       showEmpty: false,
       showNoColumnEmpty: false,
       // 全选是否可用
-      allSelectable: false,
+      allSelectable: true,
+      firstInitValue: true,
+      heightWatched: false
     };
   },
   created() {
@@ -140,6 +150,9 @@ export default {
     rowClick(index, row) {
       this.$emit('rowClick', index, row);
     },
+    headerClick(column, event) {
+      this.$emit('headerClick', column, event);
+    },
     rowDBClick(row, column, event) {
       this.$emit("rowDBClick", row, column, event);
     },
@@ -158,9 +171,9 @@ export default {
       this.selection = selection;
       this.$emit('onManualSelectAllChange', this.selection);
     },
-    onManualSelectChange(selection) {
+    onManualSelectChange(selection, row) {
       this.selection = selection;
-      this.$emit('onManualSelectChange', this.selection);
+      this.$emit('onManualSelectChange', this.selection, row);
     },
     getSelection() {
       return this.selection;
@@ -353,10 +366,12 @@ export default {
       this.$refs.table.setCurrentRow(row)
     },
     headerCellClassNameFun({ columnIndex }) {
+      // 当表格存在selection时（即可选），获取selection的索引
       let selectIndex = -1
       const ifMultiMode = this.config.selectMode == 'multi';
       const { readonly, disabled, allSelectable } = this;
 
+      // 多选模式 & 非只读且禁用||禁用全选
       if (ifMultiMode && (!readonly && disabled || !allSelectable)) {
         selectIndex = 0
         if (this.config.showIndex) {
@@ -381,6 +396,24 @@ export default {
           this.value.splice(newIndex, 0, currRow)
         }
       })
+    },
+    // resetHeight: debounce(function (val) {
+    //   console.log('val.contentRect.height:', val.contentRect.height);
+    //   this.$set(this.config, 'height', val.contentRect.height + 1)
+    // }, 10),
+    resetHeight(val) {
+      this.$set(this.config, 'height', val.contentRect.height + 1)
+    },
+    watchHeight() {
+      const resizeObserver = new ResizeObserver(items=> {
+        items.forEach((item) => {
+          this.resetHeight(item)
+        })
+      });
+      this.$nextTick(() => {
+        if (!this.$refs.table) return;
+        resizeObserver.observe(this.$refs.tableWrapper);
+      })
     }
   },
   computed: {
@@ -392,8 +425,8 @@ export default {
     //   });
     //   return v ? ipAdress.join('.') : ''
     // },
-    rowKey(){
-      return this.config.rowKey != null && this.config.rowKey != ''? this.config.rowKey: "id";
+    rowKey() {
+      return this.config.rowKey != null && this.config.rowKey != '' ? this.config.rowKey : "id";
     },
     actionWidth() {
       let res = 80;
@@ -435,25 +468,21 @@ export default {
           }
         }
 
-        this.allSelectable = this.allSelectable || result;
-
         return result;
       };
     },
   },
   mounted() {
-    if(this.config.dragRow) {
+    if (this.config.dragRow) {
       this.rowDrag()
     }
   },
   watch: {
     value: {
       handler(v) {
-        // reset allSelectable to default on value prop change
-        this.allSelectable = false;
-
         if (this.config.selectMode == "multi") {
           const ifFunction = typeof this.config.isSelect === "function";
+          const ifSelectableFunction = typeof this.config.selectable === "function";
 
           if (ifFunction) {
             v.forEach((row) => {
@@ -463,10 +492,37 @@ export default {
           } else {
             this.selection = [];
           }
+
+          if (ifSelectableFunction) {
+            if (v.length === 0) { // 没有数据展示全选checkbox
+              this.allSelectable = true;
+            } else {
+              // 初始值为false，方便计算
+              let allSelectable = false;
+              
+              v.forEach((row) => {
+                const ifItemSelectable = Boolean(this.config.selectable(row));
+                allSelectable = allSelectable || ifItemSelectable;
+              });
+
+              this.allSelectable = allSelectable;
+            }
+          }
+
         } else if (this.config.selectMode == "single") {
           this.selection = null;
           if (this.config.selection != null) {
             this.$refs.table.setCurrentRow(this.config.selection);
+          }
+        }
+        if (this.adaptive) {
+          if(this.firstInitValue) {
+            this.firstInitValue = false
+          } else if(!this.heightWatched) {
+            this.heightWatched = true
+            this.$nextTick(() => {
+              this.watchHeight()
+            })
           }
         }
       },

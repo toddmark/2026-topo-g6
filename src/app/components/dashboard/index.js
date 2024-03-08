@@ -19,8 +19,8 @@ import TopologyChart from '@/app/home/dashboard/widget/topology/chart.vue'
 import Link_topNChart from '@/app/home/dashboard/widget/link_topN/chart.vue'
 import Host_resource_last_samplingChart from '@/app/home/dashboard/widget/host_resource_last_sampling/chart.vue'
 import Subordinate_deviceChart from '@/app/home/dashboard/widget/subordinate_device/chart.vue';
-import HealthSetting from '@/app/home/dashboard/widget/health/setting.vue';
 import HealthChart from '@/app/home/dashboard/widget/health/chart.vue';
+import Operational_overviewChart from '@/app/home/dashboard/widget/operational_overview/chart.vue'
 
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
@@ -62,8 +62,8 @@ export default {
     Link_topNChart,
     Host_resource_last_samplingChart,
     Subordinate_deviceChart,
-    HealthSetting,
-    HealthChart
+    HealthChart,
+    Operational_overviewChart
   },
   computed: {
   },
@@ -71,7 +71,7 @@ export default {
     return {
       dashboardType: this.type,
       currItem: null,
-      rowHeight: 50,
+      rowHeight: 10,
       widgets: [],
       boardName: this.dashboardName,
       dashboardMetaId: randomName(12),
@@ -82,10 +82,6 @@ export default {
     this.init()
   },
   mounted() {
-    const contextWidth = document.querySelector('#dm' + this.dashboardMetaId).offsetWidth
-    const scaleRatio = contextWidth / 1400
-    this.rowHeight = Math.floor(scaleRatio * 50)
-    window.addEventListener('resize', this.resize)
   },
   watch: {
     dashboardName(v) {
@@ -95,16 +91,9 @@ export default {
   },
   activated() {
     this.showWdList = true
-    this.$nextTick(() => {
-      const contextWidth = document.querySelector('#dm' + this.dashboardMetaId).offsetWidth
-      const scaleRatio = contextWidth / 1400
-      this.rowHeight = Math.floor(scaleRatio * 50)
-      window.addEventListener('resize', this.resize)
-    })
   },
   deactivated() {
     this.showWdList = false
-    window.removeEventListener('resize', this.resize)
   },
   methods: {
     init() {
@@ -144,18 +133,8 @@ export default {
         this.$refs[item.i][0].refreshChart()
       }
     },
-    resize() {
-      this.$nextTick(() => {
-        const contextWidth = document.querySelector('#dm' + this.dashboardMetaId).offsetWidth
-        const scaleRatio = contextWidth / 1400
-        this.rowHeight = Math.floor(scaleRatio * 50)
-      })
-    },
     isBusy(item, val) {
       this.$set(item, 'busy', val)
     }
-  },
-  beforeDestroy() {
-    window.removeEventListener('resize', this.resize)
   }
 };

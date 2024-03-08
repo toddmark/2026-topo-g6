@@ -35,7 +35,7 @@
                 ref="password"
                 v-model="loginForm.password"
                 type="text"
-                :class="[{ pshide: passwordType === 'password' }, 'password']"
+                :class="[{ pshide: passwordType === 'password' && loginForm.password != null && loginForm.password !== '' }, 'password']"
                 placeholder="密码"
                 name="password"
                 tabindex="2"
@@ -140,6 +140,7 @@ import accountService from "@/api/systemSetting/account/accountService";
 import crypt from '@/utils/crypt.js'
 import cacheService from "@/api/cacheService.js";
 import aboutService from "@/api/systemSetting/about/aboutService.js";
+import { removeAudioDetectFlag } from "@/utils/checkAutoplaySupport";
 import { getDefaultErrorMsg } from "./utils/config";
 
 export default {
@@ -169,7 +170,7 @@ export default {
       confirmForm: {
         fileName: ""
       },
-      certificateSuccess: false
+      certificateSuccess: false,
     }
   },
   computed: {
@@ -248,6 +249,7 @@ export default {
           this.errorMsg = getDefaultErrorMsg();
           this.$store.dispatch('user/userLogin', this.loginForm)
             .then(async () => {
+              removeAudioDetectFlag();
               this.loginMsg = null
               const initMenu = category.init()
               const initCache = cacheService.init();
@@ -349,8 +351,7 @@ export default {
           type: 'warning'
         });
       }
-    }
-
+    },
   }
 }
 </script>
@@ -657,6 +658,21 @@ export default {
   .el-dialog__footer {
     background: #FFFFFF;
     border: 0 none;
+  }
+}
+
+.detect-audio-dialog {
+  .dialog-wrapper {
+    font-size: 14px;
+    color: var(--basic-font-color);
+    padding: 12px 24px;
+    line-height: 22px;
+    word-break: break-all;
+    display: block;
+    .link-to-kb {
+      color: #39ADFF;
+      cursor: pointer;
+    }
   }
 }
 </style>

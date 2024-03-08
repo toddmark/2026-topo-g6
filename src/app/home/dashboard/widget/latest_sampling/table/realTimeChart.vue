@@ -44,7 +44,6 @@
     },
     mounted() {
       this.init()
-      window.addEventListener('resize', this.resize)
     },
     methods: {
       init() {
@@ -462,11 +461,6 @@
         }
         this.myChart.setOption(this.options, true)
       },
-      resize() {
-        this.$nextTick(() => {
-          this.myChart && this.myChart.resize()
-        })
-      },
       toColorRgba(color, opacity) {
         // 16进制颜色值的正则
         const reg = /^#([0-9a-fA-f]{3}|[0-9a-fA-f]{6})$/;
@@ -503,10 +497,8 @@
         return v
       },
     },
-    
     beforeDestroy() {
       this.widgetExecutor.disconnect()
-      window.removeEventListener('resize', this.resize)
     }
    }
 </script>

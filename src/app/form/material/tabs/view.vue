@@ -1,11 +1,15 @@
-<template>  
-  <el-tabs v-model="ac" :tab-position="tabPosition" :type="element.parameters.type == 'card'? 'card': element.parameters.type == 'border-card'? 'border-card': undefined" :class="['tabs-view', { 'header-center': !element.parameters.type || element.parameters.type == 'default' }]" >
-    <el-tab-pane :key="index" v-for="(child, index) in element.children" :label="child.label" :name="child.name">
-      <form-tab-view v-if="ac == child.name" v-model="value" :mode="mode" :element="child" :form="form" :temp="temp" :in-sight="true">
-      </form-tab-view>
-      <form-tab-view v-else v-model="value" :mode="mode" :element="child" :form="form" :temp="temp" :in-sight="false">
-      </form-tab-view>
-    </el-tab-pane>
+<template>
+  <el-tabs v-model="ac" :tab-position="tabPosition" :type="element.parameters.type == 'card' ? 'card' : element.parameters.type == 'border-card' ? 'border-card' : undefined" :class="['tabs-view', { 'header-center': !element.parameters.type || element.parameters.type == 'default' }]">
+    <template v-for="(child, index) in element.children">
+      <el-tab-pane :key="index" :label="child.label" :name="child.name" v-if="child.hidden != true">
+        <form-tab-view :ref="child.name" v-if="ac == child.name" v-model="value" :mode="mode" :element="child"
+          :form="form" :temp="temp" :in-sight="true" :readonly="readonly">
+        </form-tab-view>
+        <form-tab-view :ref="child.name" v-else v-model="value" :mode="mode" :element="child" :form="form" :temp="temp"
+          :in-sight="false" :readonly="readonly">
+        </form-tab-view>
+      </el-tab-pane>
+    </template>
   </el-tabs>
 </template>
 
@@ -84,23 +88,39 @@ export default {
     },
     $validate() {
       return new Promise((resolve, reject) => {
-        let v = this.$refs.control_view;
-        if (v != null && v.validate != null) {
-          v.validate((valid, info) => {
-              resolve(valid);
-            })
-            .catch((err) => {
+        let left = this.element.children.length;
+        let result = true;
+        for (let child of this.element.children) {
+          // WTF 官方解释： 当 v-for 用于元素或组件的时候，引用信息将是包含 DOM 节点或组件实例的数组
+          if(child.hidden == true){
+            left --;
+          }else {
+            let item = this.$refs[child.name][0];
+            item.$validate().then((valid) => {
+              result = result && valid;
+              left--;
+              if (left == 0) {
+                resolve(result);
+              }
+            }).catch((err) => {
+              console.log(err);
               reject(err);
             });
-        } else {
-          resolve(true);
+          }
         }
       });
     },
+    $afterSave(id) {
+      for (let child of this.element.children) {
+        // WTF 官方解释： 当 v-for 用于元素或组件的时候，引用信息将是包含 DOM 节点或组件实例的数组
+        let item = this.$refs[child.name][0];
+        item.$afterSave(id);
+      }
+    },
   },
   computed: {
-    tabPosition(){
-      if(this.element.parameters.position == 'left'){
+    tabPosition() {
+      if (this.element.parameters.position == 'left') {
         return "left"
       }
       return "top";

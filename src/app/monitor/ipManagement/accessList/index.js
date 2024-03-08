@@ -1,10 +1,11 @@
 import ipManagementService from "@/api/monitor/ipManagementService";
+import noticeMethodService from "@/api/monitor/noticeMethodService";
 import { getDefaultScanParametersDialog } from "./utils/index";
 import AlarmInput from "@/app/components/alarm/input";
 
 export default {
   name: "accessList",
-  components: {AlarmInput},
+  components: { AlarmInput },
   computed: {
     ifShowCurrentAlert() {
       return this.alertTypeDisplay && this.alertLevelDisplay;
@@ -114,6 +115,7 @@ export default {
             enum: "ip_monitor_status",
             width: 120,
             widthFixed: true,
+            search: false,
           },
           {
             name: "createdTime",
@@ -210,7 +212,7 @@ export default {
             message: "移出名单成功",
             type: "success",
           });
-          // this.refreshTable();
+          this.refreshTable();
         } else {
           this.$errorTip("移出名单失败:" + res.message);
         }
@@ -232,6 +234,7 @@ export default {
               this.scanParametersDialog.form.ipAccess = data.ipAccess;
               this.scanParametersDialog.form.macBinding = data.macBinding;
               this.scanParametersDialog.form.portBinding = data.portBinding;
+              this.scanParametersDialog.form.noticeMethodId = data.noticeMethodId;
 
               this.alertDisplayData.alertLevel = data.alertLevel;
               this.alertDisplayData.ipAccess = data.ipAccess;
@@ -247,10 +250,38 @@ export default {
           .catch(reject);
       });
     },
+    queryNoticeMethodOptions() {
+      const config = {
+        pageNum: 1,
+        pageSize: 10000,
+        filters: [],
+        order: "",
+        sort: { column: "updatedTime", order: "desc" },
+        noticeType: "alarm",
+      };
+
+      return noticeMethodService.queryConfigList(config).then((res) => {
+        if (res.status == 200) {
+          this.scanParametersDialog.noticeMethodOptions = res.data.rows.map(
+            (item) => {
+              return {
+                label: item.label,
+                value: item.id,
+              };
+            }
+          );
+        } else {
+          this.$errorTip(res.message);
+        }
+      });
+    },
     openScanParametersDialog() {
       this.scanParametersDialog.visible = true;
       this.scanParametersDialog.loading = true;
-      this.queryConfigScan().finally(() => {
+      const promiseList = [];
+      promiseList.push(this.queryConfigScan());
+      promiseList.push(this.queryNoticeMethodOptions());
+      Promise.all(promiseList).finally(() => {
         this.scanParametersDialog.loading = false;
       });
     },
@@ -265,6 +296,10 @@ export default {
         const form = { ...this.scanParametersDialog.form };
 
         this.scanParametersDialog.cfmBtnLoading = true;
+
+        if (form.noticeMethodId === "") {
+          form.noticeMethodId = null;
+        }
 
         try {
           const updateConfigScanResponse =

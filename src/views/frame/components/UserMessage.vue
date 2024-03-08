@@ -42,6 +42,16 @@
               </div>
               <i class="iconfont msg-close" @click="closeMsg(item)">&#xe63e;</i>
             </div>
+            <div class="msg-content" :style="theme === 'light'? 'background: rgba(82, 188, 71, 0.15)': 'background: rgba(82, 188, 71, 0.2)'" v-else-if="item.type == '2'">
+              <div class="msg-content-row" @click="() => clickReport(item)">
+                <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-report"></svg-icon></div>
+                <div class="msg-content-text">
+                  <div class="msg-content-text-row"><span class="content-label">执行时间：</span><span>{{ item.time }}</span></div>
+                  <div class="msg-content-text-row"><span class="content-label">执行消息：</span><span class="content-info">{{ item.title }}</span></div>
+                </div>
+              </div>
+              <i class="iconfont msg-close" @click="closeMsg(item)">&#xe63e;</i>
+            </div>
             <div class="msg-content" v-else :style="theme === 'light'? 'background: rgba(45, 158, 237, 0.15)': 'background: rgba(45, 158, 237, 0.2)'">
               <div class="msg-content-row" @click="() => clickAlarm(item)">
                 <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-notice"></svg-icon></div>
@@ -78,12 +88,14 @@
         </p>
       </div>
     </el-card>
+    <audio ref="alarmBaritone" :loop="false" src="/static/media/alarm-baritone.mp3" preload="auto"></audio>
     <hite-beeper type="websocket" :topics="topic" @beep="loadTotal"></hite-beeper>
   </div>
 </template>
 
 <script>
 import userService from "@/api/userService";
+import { getObject, getArray } from "@/utils/index";
 
 export default {
   components: {
@@ -101,6 +113,10 @@ export default {
   },
   created() {
     this.loadTotal();
+    
+    // window.loadTotal = (...args) => {
+    //   this.loadTotal(...args);
+    // };
   },
   mounted() {
     this.theme = window.localStorage.getItem('theme') || 'dark'
@@ -156,7 +172,19 @@ export default {
         console.log(err);
       })
     },
-    loadTotal() {
+    loadTotal(data) {
+      console.log("loadTotal notice message", data)
+      if (data) {
+        const obj = getObject(data);
+        const topicData = getArray(obj[this.topic]);
+        const voiceEnable = topicData[0];
+        
+        // 播放告警声音
+        if (this.$store.state.app.supportAutoplayAudio && voiceEnable) {
+          this.$refs.alarmBaritone.play();
+        }
+      }
+
       userService.getMessageCount().then(res => {
         if (res.status == 200) {
           this.count = res.data;
@@ -182,6 +210,11 @@ export default {
         console.log(err);
       })
       
+    },
+    clickReport(item) {
+      if (item.content.executeOriginalStatus == "2") {
+        this.$router.push({name: 'reportItemsDetail', params:{id: item.messageId}})
+      }
     },
     readAll(){
       userService.readAllMessage().then(res => {

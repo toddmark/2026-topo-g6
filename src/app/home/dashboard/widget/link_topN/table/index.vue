@@ -44,7 +44,7 @@
           showIndex: true,
         },
         tableConfigColumns: [
-          { name: "linkName", label: "链路名称", width:180, sortable:'auto' },
+          { name: "linkLabel", label: "链路名称", width:180, sortable:'auto' },
           { name: "leftResourceLabel", label: "起始设备", width:150, sortable:'auto' },
           { name: "leftPortName", label: "起始端口", width:100, sortable:'auto' },
           { name: "rightResourceLabel", label: "终点设备", width:150, sortable:'auto' },
@@ -90,7 +90,6 @@
           topN: this.settingData.topN,
           orderItem: this.settingData.orderItem,
           orderType: this.settingData.orderType,
-          name: this.settingData.indicatorName
         }).then(res => {
           if(res.status == 200) {
             this.tableConfig.columns = JSON.parse(JSON.stringify(this.tableConfigColumns))

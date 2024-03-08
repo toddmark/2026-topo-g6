@@ -188,6 +188,7 @@ export default {
         : "mountNode",
       deleteElementIds: [],
       deleteLineIds: [],
+      isDraging: false,
     };
   },
 
@@ -384,7 +385,6 @@ export default {
       }
 
       const dragNodeUpdate = (e, targetItem, self) => {
-
         const nodeModel = e.item.getModel();
         const combo = this.graph.findById(nodeModel.parentId);
         if (combo) {
@@ -570,7 +570,7 @@ export default {
         },
         defaultEdge: {
           type: "topo-line",
-          labelCfg: { refY: -35 },
+          labelCfg: { refY: 10 },
           style: {
             lineAppendWidth: 16,
             stroke: "#66bc57",
@@ -669,6 +669,13 @@ export default {
       if (this.config.zoom || this.config.canvasX || this.config.canvasY) {
         graph.zoom(this.config.zoom);
         graph.translate(this.config.canvasX, this.config.canvasY);
+      }
+
+      if (this.$refs["topoTool"]) {
+        //? 异步获取graph对象
+        this.$nextTick(() => {
+          this.$refs["topoTool"].getTopoSearchResult();
+        });
       }
 
       this.renderBackgroundImg(this.config);
@@ -1338,7 +1345,9 @@ export default {
       const container = document.getElementById("mountNode");
       if (!container || !container.scrollWidth || !container.scrollHeight)
         return;
-      graph.changeSize(container.scrollWidth, container.scrollHeight);
+      this.$nextTick(() => {
+        graph.changeSize(container.scrollWidth, container.scrollHeight);
+      });
     },
   },
   watch: {

@@ -1,11 +1,12 @@
-import widgetService from '@/api/home/widget/widgetService.js';
 import metricsService from '@/api/monitor/metricsService.js';
 import formService from '@/api/form/formService.js';
 import formDataService from "@/api/form/formDataService.js";
+import IndicatorItemCascader from '@/app/components/indicator/cascader/index.vue'
 
 export default {
   name: 'widgetSetting',
   components: {
+    IndicatorItemCascader
   },
   props: {
     data: {
@@ -39,8 +40,10 @@ export default {
         showItemsArray: [],
         selIndicatorItemsPage: [],
         topN: 5,
+        showType: '1',
         orderItem: null,
-        orderType: 'asc',
+        orderType: 'desc',
+        graphProps: ['showUnit', 'showTag']
       },
       rules: {
         label: [
@@ -111,10 +114,12 @@ export default {
         this.form.linkLabels = this.localData.config.linkLabels
         this.form.showItems = this.localData.config.showItems
         this.form.showItemsArray = this.localData.config.showItemsArray
+        this.form.showType = this.localData.config.showType
         this.form.selIndicatorItemsPage = this.localData.config.selIndicatorItemsPage
         this.form.orderItem = this.localData.config.orderItem
         this.form.topN = this.localData.config.topN
         this.form.orderType = this.localData.config.orderType
+        this.form.graphProps = this.localData.config.graphProps || []
       } else {
         this.form.id = this.localData.config.id
         this.form.label = this.localData.label
@@ -318,6 +323,15 @@ export default {
       if(index >= 0) {
         this.form.selIndicatorItemsPage.splice(index, 1)
       }
+    },
+    showTypeChange() {
+      // this.form.showItems = null
+      // this.form.showItemsArray = []
+      // this.form.showItemsStr = ''
+      // this.form.selIndicatorItemsPage = []
+      // this.indicatorItemsPage = []
+      // this.form.orderItem = null
+      // this.orderItemOptions = []
     }
   },
 };

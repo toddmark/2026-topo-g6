@@ -14,6 +14,8 @@ Vue.use(elDragDialog);
 Vue.use(permission);
 /** dirctive end **/
 
+import "@/utils/checkAutoplaySupport";
+
 Vue.use(Element, { size: "mini", zIndex: 3000 });
 Vue.use(Hite);
 Vue.use(Template);

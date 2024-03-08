@@ -18,6 +18,7 @@
             :default-time="['00:00:00', '00:00:00']"
             format="yyyy-MM-dd HH:mm:ss"
             @change="datePickerChange"
+            v-if="form.timeRange == 'custom'"
             class="date-picker">
           </el-date-picker>
         </el-radio>
@@ -72,7 +73,6 @@
         this.computeTime(this.form.timeRange)
         this.init()
       }
-      window.addEventListener('resize', this.resize)
     },
     methods: {
       init() {
@@ -736,11 +736,6 @@
           }
         })
       },
-      resize() {
-        this.$nextTick(() => {
-          this.myChart && this.myChart.resize()
-        })
-      },
       timeRangeChange(val) {
         if(val != 'custom') {
           this.timeRangeForm.dateTimeRange = null
@@ -808,9 +803,6 @@
         return v
       },
     },
-    beforeDestroy() {
-      window.removeEventListener('resize', this.resize)
-    }
    }
 </script>
 

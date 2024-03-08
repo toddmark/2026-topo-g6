@@ -15,7 +15,7 @@
       :model="form"
     >
       <hite-form-item :label="`${title}名称`" prop="fileName">
-        <el-input v-model="form.fileName" class="addnode-input" maxlength="8" />
+        <el-input v-model="form.fileName" class="addnode-input" maxlength="16" />
       </hite-form-item>
     </hite-form>
     <span slot="footer" class="dialog-footer">

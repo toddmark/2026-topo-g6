@@ -10,7 +10,7 @@ import { levelOrderTraversal, postOrderTraversal, flatTree } from "@/utils/tree"
 import { getArray } from "@/utils/index";
 import { getCategoryTree } from "@/api/topology";
 import TopoTable from "./components/topoTable";
-import { topo, _viewId, _updateId, _deleteId, type2Key } from "./utils/constant";
+import { topo, _viewId, _updateId, _deleteId, type2Key, checkedKeysSet } from "./utils/constant";
 
 export default {
   name: 'roleEdit',
@@ -258,14 +258,29 @@ export default {
     },
     getResourceTree() {
       return new Promise((resolve, reject) => {
-        this.resourceTreeData = this.__getMetaClass("Resource").children;
-        this.addPermissionId(this.resourceTreeData, 'resource', 1)
+        const checkedKeys = [];
+        const resourceTreeData = this.__getMetaClass("Resource").children;
+        
+        this.addPermissionId(resourceTreeData, 'resource', 1);
+
+        this.resourceTreeData = postOrderTraversal({
+          root: resourceTreeData,
+          cb({ node, level, parent }) {
+            const children = getArray(node.children);
+            const ifLeafNode = children.length === 0;
+  
+            if (ifLeafNode) {
+              checkedKeys.push(node.id);
+            }
+            
+            node.disabled = true;
+          },
+        });
+
         this.$nextTick(() => {
-          this.initCheckMenu(this.resourceTreeData, 'resource')
-          // document.querySelectorAll('.resource-tree .el-tree-node__content').forEach(item => {
-          //   item.style.marginLeft = item.style.paddingLeft
-          //   item.style.paddingLeft = '0px'
-          // })
+          // this.initCheckMenu(this.resourceTreeData, 'resource')
+
+          this.$refs.resourcetree.setCheckedKeys(checkedKeys);
           resolve()
         })
       })
@@ -283,21 +298,18 @@ export default {
               root: res.data,
               cb: ({ node, level, parent }) => {
                 const children = getArray(node.children);
-                const ifLeafNode = children.length === 0;
-                const ifLeafNodeInLevel2 = level === 2 && ifLeafNode;
-                const ifNotSystemSetting = !(parent && parent.name === "systemSetting");
-
-                if (level === 1) { // 一级菜单
-                  // 一级菜单的所有子节点即二级节点禁用，那么一级节点也禁用
-                  node.disabled = !ifLeafNode && children.every((child) => child.disabled);
-                } else if (ifLeafNodeInLevel2 && ifNotSystemSetting) { // 二级菜单且是叶子节点
+                const ifDefaultChecked = checkedKeysSet.has(node.name);
+                const ifCustomFlagMenu = node.flag === "1";
+  
+                if (ifDefaultChecked || ifCustomFlagMenu) {
                   node.disabled = true;
+                  checkedKeys.push(node.id);
+                } else if (this.tableDataBackToRole.permissionIdList.includes(node.viewId)) {
+                  checkedKeys.push(node.id);
                 }
-
-                if (ifLeafNodeInLevel2 && ifNotSystemSetting) {
-                  checkedKeys.push(node.id);
-                } else if(this.tableDataBackToRole.permissionIdList.includes(node.viewId)) {
-                  checkedKeys.push(node.id);
+  
+                if (children.length > 0) {
+                  node.disabled = children.every((child) => child.disabled);
                 }
 
                 if (node.name === "dev") {
@@ -518,7 +530,7 @@ export default {
                   ))
                 }
               </hite-checkbox-group>
-              <a style="color:#18AFFF" class="row-permission" onClick={ () => this.openRowPermission(data) }>行权限配置</a>
+              {/* <a style="color:#18AFFF" class="row-permission" onClick={ () => this.openRowPermission(data) }>行权限配置</a> */}
             </span>
           }
         </span>
@@ -619,6 +631,8 @@ export default {
             this.tableDataBackToRole.permissionIdList.splice(this.tableDataBackToRole.permissionIdList.indexOf(nodeData.viewId), 1)
         });
       }
+
+      this.unsave = true;
     },
     getData() {
       return new Promise((resolve, reject) => {

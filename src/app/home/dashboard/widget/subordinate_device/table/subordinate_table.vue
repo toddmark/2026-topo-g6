@@ -1,19 +1,24 @@
 <template>
-  <div>
-    <hite-static-table :config="tableConfig" :value="tableData">
-      <template v-slot:row="data">
-        <template v-if="data.column.name == 'ipStatus'">
-          <div
-            :class="data.row.ipStatus === '1' ? 'green-column' : 'red-column'"
-          >
-            <hite-enum
-              :value="data.row.ipStatus"
-              enum="ip_monitor_status"
-            ></hite-enum>
-          </div>
-        </template>
-      </template>
-    </hite-static-table>
+  <div class="table-container">
+    <div class="wd-table-wrapper">
+      <div class="wd-table-content" ref="wd-table-content">
+        <hite-static-table :config="tableConfig" :value="tableData">
+          <template v-slot:row="data">
+            <template v-if="data.column.name == 'ipStatus'">
+              <div
+                :class="data.row.ipStatus === '1' ? 'green-column' : 'red-column'"
+              >
+                <hite-enum
+                  :value="data.row.ipStatus"
+                  enum="ip_monitor_status"
+                ></hite-enum>
+              </div>
+            </template>
+          </template>
+        </hite-static-table>
+      </div>
+    </div>
+    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaitTable"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
@@ -37,32 +42,15 @@ export default {
 
   created() {
     this.resourceId = this.settingData.resourceId;
-    // const mock = [
-    //   {
-    //     createdTime: 1708332507000,
-    //     id: 27285,
-    //     ip: "192.168.200.2",
-    //     ipStatus: "1",
-    //     linkIp: "192.168.200.17",
-    //     linkPort: "Ethernet Port 4-2",
-    //     linkPortIndex: "26u",
-    //     linkVlan: "0",
-    //     mac: "00:22:6f:28:d7:eo",
-    //     metaClass: "",
-    //     resourceId: null,
-    //     resourceLabel: "",
-    //     updatedTime: 1708332507000,
-    //     whitelisted: true,
-    //   },
-    // ];
-    // this.tableData = mock;
   },
 
   data() {
     return {
+      isBeeper: false,
       tableData: [],
       tableConfig: {
         selectMode: false,
+        tableHeight: undefined,
         columns: [
           {
             name: "ip",
@@ -91,7 +79,7 @@ export default {
             sortable: false,
           },
           {
-            name: "linkVLAN",
+            name: "linkVlan",
             label: "接入VLAN",
             width: 100,
             sortable: false,
@@ -113,7 +101,16 @@ export default {
 
   methods: {
     init() {
-      widgetService.queryWidgetByName
+      this.repaitTable().then(() => {
+        this.isBeeper = true
+        this.$nextTick(() => {
+          const tableHeight = this.$refs['wd-table-content'].clientHeight
+          this.tableConfig.tableHeight = tableHeight
+        })
+      })
+    },
+    repaitTable() {
+      return widgetService.queryWidgetByName
         .call(this, "subordinate_device", {
           resourceId: this.settingData.resourceId,
         })
@@ -124,10 +121,43 @@ export default {
             this.$refs.errNotice.open(res.message);
           }
         });
-    },
+    }
   },
 };
 </script>
 
 <style lang="scss" scoped>
+  .table-container {
+    width: 100%;
+    height: 100%;
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    margin: 0 auto;
+    background: var(--dashboard-chart-bg);
+    display: flex;
+    flex-direction: column;
+    .wd-table-wrapper {
+      height: 100%;
+      border: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      .wd-table-content {
+        flex: 1;
+        overflow: hidden;
+        border: 1px solid var(--static-table-wrapper-border-color);
+        ::v-deep .static-table-container {
+          margin-right: -1px;
+          .static-table-wrapper{
+            border: 0 none;
+            &::before, &::after {
+              height: 0;
+            }
+          }
+        }
+      }
+    }
+  }
 </style>

@@ -1,4 +1,5 @@
 import trapSettingService from '@/api/monitor/trapSettingService.js';
+import noticeMethodService from "@/api/monitor/noticeMethodService";
 
 export default {
   name: 'trapSettingAdd',
@@ -51,7 +52,8 @@ export default {
         restoreTrapType: "",
         restoreOid: "",
         restoreCustom: false,
-        version: ""
+        version: "",
+        noticeMethodId: null
       },
       alarmEvent: [],
       restoreEvent: [],
@@ -80,13 +82,15 @@ export default {
         value: 'V2C'
       }],
       oidOptions: [],
-      restoreOidOptions: []
+      restoreOidOptions: [],
+      noticeMethodOptions: []
     }
   },
   mounted() {
     this.$nextTick(() => {
       this.$watchPropsChange(['form', 'ips', 'oids', 'alarmEvent', 'restoreOids', 'restoreEvent'] )
     })
+    this.queryNoticeMethodOptions()
   },
   methods: {
     goback() {
@@ -111,6 +115,35 @@ export default {
         }, true)
       }
     },
+    queryNoticeMethodOptions() {
+      const config = {
+        pageNum: 1,
+        pageSize: 10000,
+        filters: [],
+        order: "",
+        sort: { column: "updatedTime", order: "desc" },
+        noticeType: "alarm",
+      };
+
+      return noticeMethodService.queryConfigList(config).then((res) => {
+        if (res.status == 200) {
+          this.noticeMethodOptions = res.data.rows.map(
+            (item) => {
+              return {
+                label: item.label,
+                value: item.id,
+              };
+            }
+          );
+
+          if (this.noticeMethodOptions.length > 0) {
+            this.form.noticeMethodId = this.noticeMethodOptions[0].value;
+          }
+        } else {
+          this.$errorTip(res.message);
+        }
+      });
+    },
     save() {
       this.form.oid = this.oids?.join(',')
       this.form.restoreOid = this.restoreOids?.join(',')
@@ -121,6 +154,9 @@ export default {
         if (valid) {
           if(!this.form.restoreCustom && this.form.restoreConfig) {
             this.form.restoreConfig.filters = []
+          }
+          if (this.form.noticeMethodId === "") {
+            this.form.noticeMethodId = null;
           }
           trapSettingService.saveTrapAlarm(this.form).then(res => {
             if (res.status === 200) {

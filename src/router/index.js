@@ -5,6 +5,7 @@ import { getToken } from '@/utils/auth'
 Vue.use(Router)
 
 import frame from '@/views/frame/index.vue'
+import industrialScreen from '@/app/home/industrialScreen/index.vue'
 
 /**
  * constantRoutes
@@ -33,6 +34,11 @@ export const constantRoutes = [
     component: () => import('@/views/login/auth-redirect'),
     hidden: true
   },
+  {
+    path: '/industrial-screen',
+    component: industrialScreen,
+    hidden: true
+  }
 ]
 
 /**

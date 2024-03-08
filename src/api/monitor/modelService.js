@@ -49,6 +49,60 @@ const deletes = (names) => {
 }
 
 
+// 获取所有的资源类型
+const queryMetaClasses = () =>{
+  return monitorRequest({
+    url: '/api/v1/model/metaClasses',
+    method: 'get',
+  })
+};
+
+// 分页获取资源型号
+const queryModelPage = (data) =>{
+  return monitorRequest({
+    url: '/api/v1/model/page',
+    method: 'post',
+    data,
+  })
+};
+
+// 获取系列
+const querySeries = () => {
+  return monitorRequest({
+    url: '/api/v1/model/series',
+    method: 'get',
+  })
+}
+
+// 创建资源型号
+const addModel = (data) => {
+  return monitorRequest({
+    url: '/api/v1/model',
+    method: 'post',
+    data,
+  })
+}
+
+// 修改资源型号
+const editModel = (data) => {
+  const { id } = data;
+
+  return monitorRequest({
+    url: `/api/v1/model/${id}`,
+    method: 'put',
+    data,
+  })
+}
+
+// 删除资源型号
+const deleteModel = (data) => {
+  return monitorRequest({
+    url: `/api/v1/model`,
+    method: 'delete',
+    data,
+  })
+}
+
 export default {
   list,
   tree,
@@ -56,4 +110,10 @@ export default {
   create,
   update,
   deletes,
+  queryMetaClasses,
+  queryModelPage,
+  querySeries,
+  addModel,
+  editModel,
+  deleteModel,
 }

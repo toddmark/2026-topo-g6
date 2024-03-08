@@ -5,7 +5,7 @@
       <div class="btns-wrapper">
         <hite-button @click="goback">返回</hite-button>
         <hite-button :permission="`cmdb:resource:${meta}:edit`" @click="toEdit">编辑</hite-button>
-        <hite-button v-if="object.monitorState === '1'" @click="openCredential">访问凭据</hite-button>
+        <!-- <hite-button v-if="object.monitorState === '1'" @click="openCredential">访问凭据</hite-button> -->
       </div>
       <section class="main-content">
         <form-body v-model="object" :form="form" :mode="mode" ref="form" :readonly="true"></form-body>

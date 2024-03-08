@@ -60,12 +60,34 @@
                       <hite-select v-model="form.topN" :options="[5, 10, 15, 20, 30]"></hite-select>
                     </hite-form-item>
                   </hite-col>
-                </hite-row>
-                <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="排列顺序" prop="orderType">
                       <hite-radio-group v-model="form.orderType" :options="orderTypeOptions">
                       </hite-radio-group>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="展示类型" prop="showType">
+                      <el-radio-group v-model="form.showType" @input="showTypeChange">
+                        <el-radio label="1">
+                          <div class="show-type-icon">
+                            <svg-icon icon-class="wd-table" style="width: 20px; height: 20px; vertical-align: text-top;" />
+                          </div>
+                        </el-radio>
+                        <el-radio label="2">
+                          <div class="show-type-icon">
+                            <svg-icon icon-class="wd-bar" style="width: 20px; height: 20px; vertical-align: text-top;" />
+                          </div>
+                        </el-radio>
+                      </el-radio-group>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12" v-if="form.showType == '2'">
+                    <hite-form-item label="图形属性">
+                      <hite-checkbox-group v-model="form.graphProps">
+                        <hite-checkbox label="showUnit">单位</hite-checkbox>
+                        <hite-checkbox label="showTag">标签</hite-checkbox>
+                      </hite-checkbox-group>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

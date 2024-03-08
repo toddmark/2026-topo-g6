@@ -24,7 +24,7 @@ export default {
       tableConfig: {
         selectMode: "multi",
         refresh: {
-          topics: "ip_data_change",
+          topics: ["ip_data_change", "ip_scan_switch_config"],
         },
         columns: [
           {

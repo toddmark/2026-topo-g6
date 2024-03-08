@@ -14,6 +14,7 @@
     :size="size"
     @input="input"
     @change="change"
+    class="hite-checkbox"
   >
     <slot></slot>
   </el-checkbox>

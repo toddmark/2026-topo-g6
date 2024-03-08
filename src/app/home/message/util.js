@@ -93,7 +93,7 @@ export const getTreeData = ({
       ],
     },
     {
-      label: "通知",
+      label: "报表",
       type: 2,
       count: noticeUnreadCount + noticeReadCount,
       children: [

@@ -50,6 +50,7 @@ export default {
     } else {
       this.formInstance = this.form;
     }
+    scriptUtils.onLoad(this.formInstance, this.value, this.getMode("onload"));
   },
   methods: {
     getMode(action) {
@@ -58,6 +59,7 @@ export default {
         mode.id = this.value.id;
       }
       mode.action = action;
+      return mode;
     },
     $validate(action) {
       return new Promise((resolve, reject) => {
@@ -107,6 +109,17 @@ export default {
           reject(err);
         });
       });
+    },
+    $afterSave(id) {
+      if (this.formInstance.elements != null && this.formInstance.elements.length > 0) {
+        for (let element of this.formInstance.elements) {
+          // WTF
+          // 官方解释： 当 v-for 用于元素或组件的时候，引用信息将是包含 DOM 节点或组件实例的数组
+          let arr = this.$refs[element.name];
+          let item = arr[0];
+          item.$afterSave(id);
+        }
+      }
     },
     onDirty() {
       this.$pageDirty = true;

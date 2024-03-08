@@ -33,11 +33,15 @@ export default {
         indicator: '',
         indicatorId: null,
         metricsItemsPage: [],
+        indicatorItemArr: [],
         indicatorItem: '',
+        alias: '',
         topN: 5,
+        showType: '1',
         orderItem: null,
-        orderType: 'asc',
-        showType: 'progress',
+        orderType: 'desc',
+        showTableType: 'progress',
+        graphProps: ['showUnit', 'showTag']
       },
       rules: {
         label: [
@@ -47,6 +51,9 @@ export default {
           {required: true, message: '不能为空', trigger: 'change'}
         ],
         indicator: [
+          {required: true, message: '不能为空', trigger: 'change'}
+        ],
+        indicatorItemArr: [
           {required: true, message: '不能为空', trigger: 'change'}
         ],
         indicatorItem: [
@@ -80,6 +87,7 @@ export default {
         sort: {column: 'updatedTime', order: 'desc'},
       },
       resourceIdArr: [],
+      indicatorItemOptions: [],
     }
   },
   created() {
@@ -87,19 +95,19 @@ export default {
   },
   computed: {
     orderItemOptions() {
-      const metricsItemsColumnsOjb = {}
+      const metricsItemsColumnsObj = {}
       this.form.metricsItemsPage.forEach(item => {
-        metricsItemsColumnsOjb[item.name] = item.label
+        metricsItemsColumnsObj[item.name] = item.label
       })
-      if (this.form.orderItem == null && this.form.indicatorItem && this.form.indicatorItem.length > 0) {
-        this.form.orderItem = this.form.indicatorItem[0]
-      } else if (this.form.orderItem != null && this.form.indicatorItem && this.form.indicatorItem.length > 0 && !this.form.indicatorItem.includes(this.form.orderItem)) {
-        this.form.orderItem = this.form.indicatorItem[0]
-      } else if (this.form.indicatorItem == null || this.form.indicatorItem.length == 0) {
+      if (this.form.orderItem == null && this.form.indicatorItemArr && this.form.indicatorItemArr.length > 0) {
+        this.form.orderItem = this.form.indicatorItemArr[0]
+      } else if (this.form.orderItem != null && this.form.indicatorItemArr && this.form.indicatorItemArr.length > 0 && !this.form.indicatorItemArr.includes(this.form.orderItem)) {
+        this.form.orderItem = this.form.indicatorItemArr[0]
+      } else if (this.form.indicatorItemArr == null || this.form.indicatorItemArr.length == 0) {
         this.form.orderItem = null
       }
-      return this.form.indicatorItem && this.form.indicatorItem.length > 0 ? this.form.indicatorItem.map(v => {
-        const label = metricsItemsColumnsOjb[v]
+      return this.form.indicatorItemArr && this.form.indicatorItemArr.length > 0 ? this.form.indicatorItemArr.map(v => {
+        const label = metricsItemsColumnsObj[v]
         return {
           label: label,
           value: v
@@ -137,15 +145,19 @@ export default {
         this.form.indicator = this.localData.config.indicator
         this.form.indicatorId = this.localData.config.indicatorId
         this.form.metricsItemsPage = this.localData.config.metricsItemsPage
+        this.form.indicatorItemArr = this.localData.config.indicatorItemArr
         this.form.indicatorItem = this.localData.config.indicatorItem
+        this.form.alias = this.localData.config.alias
         this.form.orderItem = this.localData.config.orderItem
         this.form.orderType = this.localData.config.orderType
         this.form.topN = this.localData.config.topN
         this.form.showType = this.localData.config.showType
+        this.form.showTableType = this.localData.config.showTableType
+        this.form.graphProps = this.localData.config.graphProps || []
         this.resourceIdArr = this.form.resourceIds != null && this.form.resourceIds != '' ? this.form.resourceIds.split(',') : []
         this.$nextTick(() => {
-          this.form.metricsItemsPage.forEach(item => {
-            if (this.form.indicatorItem.includes(item.name)) {
+          this.form.showType == '1' && this.form.metricsItemsPage.forEach(item => {
+            if (this.form.indicatorItemArr.includes(item.name)) {
               this.$refs.indicatorItemTable.toggleRowSelection(item, true)
             } else {
               this.$refs.indicatorItemTable.toggleRowSelection(item, false)
@@ -163,8 +175,11 @@ export default {
       this.form.indicator = ''
       this.form.indicatorId = null
       this.form.metricsItemsPage = []
-      this.form.indicatorItem = []
+      this.form.indicatorItemArr = []
+      this.form.indicatorItem = ''
+      this.form.alias = ''
       this.form.orderItem = null
+      this.orderItemOptions = []
     },
     resourceChange(id, val) {
       this.form.resourceIds = val != null && val.length > 0 ? val.map(v => v.id).join(',') : null
@@ -172,8 +187,11 @@ export default {
         this.form.indicator = ''
         this.form.indicatorId = null
         this.form.metricsItemsPage = []
-        this.form.indicatorItem = []
+        this.form.indicatorItemArr = []
+        this.form.indicatorItem = ''
+        this.form.alias = ''
         this.form.orderItem = null
+        this.orderItemOptions = []
       } else {
         // this.form.indicator = ''
         // this.form.indicatorId = null
@@ -185,9 +203,13 @@ export default {
     loadIndicator(indicator, first) {
       if (indicator != null) {
         if (this.form.indicatorId == indicator.id && first) { // 初始加载，指标没变
+          this.indicatorItemOptions = indicator.items.map(i => ({
+            label: i.label,
+            value: i.name
+          }))
           this.$nextTick(() => {
-            this.form.metricsItemsPage.forEach(item => {
-              if (this.form.indicatorItem.includes(item.name)) {
+            this.form.showType == '1' && this.form.metricsItemsPage.forEach(item => {
+              if (this.form.indicatorItemArr.includes(item.name)) {
                 this.$refs.indicatorItemTable.toggleRowSelection(item, true)
               } else {
                 this.$refs.indicatorItemTable.toggleRowSelection(item, false)
@@ -197,9 +219,15 @@ export default {
         } else if (this.form.indicatorId != indicator.id) {
           this.form.indicatorId = indicator.id
           this.form.metricsItemsPage = indicator.items
-          this.form.indicatorItem = this.form.metricsItemsPage.map(item => item.name)
+          this.form.indicatorItemArr = this.form.metricsItemsPage.map(item => item.name)
+          this.form.indicatorItem = ''
+          this.form.alias = ''
+          this.indicatorItemOptions = indicator.items.map(i => ({
+            label: i.label,
+            value: i.name
+          }))
           this.$nextTick(() => {
-            this.form.metricsItemsPage.forEach(item => {
+            this.form.showType == '1' && this.form.metricsItemsPage.forEach(item => {
               this.$set(item, 'alias', item.label)
               this.$refs.indicatorItemTable.toggleRowSelection(item, true)
             })
@@ -209,16 +237,22 @@ export default {
         this.form.indicator = ''
         this.form.indicatorId = null
         this.form.metricsItemsPage = []
-        this.form.indicatorItem = []
+        this.form.indicatorItemArr = []
+        this.form.indicatorItem = ''
+        this.form.alias = ''
         this.form.orderItem = null
+        this.indicatorItemOptions = []
       }
     },
     indicatorItemSelectChange(selection) {
-      this.form.indicatorItem = selection.map(sel => sel.name)
+      this.form.indicatorItemArr = selection.map(sel => sel.name)
+    },
+    indicatorItemChange() {
+      this.form.alias = ''
     },
     rankChange() {
-      const originIndexs = JSON.parse(JSON.stringify(this.form.indicatorItem))
-      this.form.indicatorItem = this.form.metricsItemsPage.filter(m => originIndexs.includes(m.name)).map(item => item.name)
+      const originIndexs = JSON.parse(JSON.stringify(this.form.indicatorItemArr))
+      this.form.indicatorItemArr = this.form.metricsItemsPage.filter(m => originIndexs.includes(m.name)).map(item => item.name)
     },
     getForm(callback) {
       this.$refs.form.validate((valid) => {
@@ -231,6 +265,14 @@ export default {
     },
     filterItems(item) {
       return item.isPerformance && !['string', 'enum', 'timetick'].includes(item.dataType);
+    },
+    showTypeChange() {
+      this.form.metricsItemsPage = []
+      this.form.indicatorItemArr = []
+      this.form.indicatorItem = ''
+      this.form.alias = ''
+      this.form.orderItem = null
+      this.orderItemOptions = []
     }
   },
 };

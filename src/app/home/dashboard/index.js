@@ -42,6 +42,8 @@ import Subordinate_deviceSetting from './widget/subordinate_device/setting.vue';
 import Subordinate_deviceChart from './widget/subordinate_device/chart.vue';
 import HealthSetting from './widget/health/setting.vue';
 import HealthChart from './widget/health/chart.vue';
+import Operational_overviewSetting from './widget/operational_overview/setting.vue'
+import Operational_overviewChart from './widget/operational_overview/chart.vue'
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
 
@@ -91,7 +93,9 @@ export default {
     Subordinate_deviceSetting,
     Subordinate_deviceChart,
     HealthSetting,
-    HealthChart
+    HealthChart,
+    Operational_overviewSetting,
+    Operational_overviewChart
   },
   props: {
     type: {}
@@ -113,7 +117,7 @@ export default {
           { required: true, message: '不能为空', trigger: 'blur' }
         ]
       },
-      rowHeight: 50,
+      rowHeight: 10,
       widgets: [],
       currWidget: {},
       state: 'view',
@@ -171,23 +175,12 @@ export default {
     })
   },
   mounted() {
-    const contextWidth = this.$refs.mainContext.offsetWidth
-    const scaleRatio = contextWidth / 1400
-    this.rowHeight = Math.floor(scaleRatio * 50)
-    window.addEventListener('resize', this.resize)
   },
   activated() {
     this.showWdList = true
-    this.$nextTick(() => {
-      const contextWidth = this.$refs.mainContext.offsetWidth
-      const scaleRatio = contextWidth / 1400
-      this.rowHeight = Math.floor(scaleRatio * 50)
-      window.addEventListener('resize', this.resize)
-    })
   },
   deactivated() {
     this.showWdList = false
-    window.removeEventListener('resize', this.resize)
   },
   methods: {
     getDashboardList() {
@@ -333,8 +326,8 @@ export default {
         y: maxY,
         width: 12,
         w: 12,
-        height: 8,
-        h: 8,
+        height: 30,
+        h: 30,
         i: item.name + randomName(16),
         name: item.name,
         showLabel: item.showLabel,
@@ -367,8 +360,8 @@ export default {
         y: maxY,
         width: 12,
         w: 12,
-        height: 8,
-        h: 8,
+        height: 30,
+        h: 30,
         i: this.selectedWidget.name + randomName(16),
         name: this.selectedWidget.name,
         showLabel: '1',
@@ -541,16 +534,6 @@ export default {
         this.beChanged = true
       }
     },
-    resize() {
-      if (this.$route.name !== 'dashboard') {
-        return
-      }
-      this.$nextTick(() => {
-        const contextWidth = this.$refs.mainContext.offsetWidth
-        const scaleRatio = contextWidth / 1400
-        this.rowHeight = Math.floor(scaleRatio * 50)
-      })
-    },
     chartResizedEvent(i) {
       // this.$refs[i][0] && this.$refs[i][0].refreshChart()
       this.beChanged = true
@@ -569,7 +552,4 @@ export default {
       this.selectedWidget = row
     }
   },
-  beforeDestroy() {
-    window.removeEventListener('resize', this.resize)
-  }
 };

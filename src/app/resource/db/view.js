@@ -34,7 +34,7 @@ export default {
       formName = this.__getMetaForm(this.meta, "RESOURCE", "config");
     }
     this.formName = formName;
-    
+
     let res = await formService.get(this.formName);
     if (res.status == 200) {
       this.form = res.data;

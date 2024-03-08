@@ -57,7 +57,7 @@ export default {
             }
           },
           {
-            name: "resourceName", label: "资源名称", width: 120, type: "router", router: { name: "resourceShow", params: [{ paramKey: 'meta', key: "resourceClass" }, { template: "resource" }, { paramKey: 'id', key: "resourceId" }] }, hidden: () => {
+            name: "resourceLabel", label: "资源名称", width: 120, type: "router", router: { name: "resourceShow", params: [{ paramKey: 'meta', key: "resourceClass" }, { template: "resource" }, { paramKey: 'id', key: "resourceId" }] }, hidden: () => {
               return this.currTreeType !== 'trap'
             }
           },
@@ -115,7 +115,7 @@ export default {
             }
           },
           {
-            name: "resourceName", label: "资源名称", width: 120, type: "template", hidden: () => {
+            name: "resourceLabel", label: "资源名称", width: 120, type: "template", hidden: () => {
               return this.currTreeType !== 'trap'
             }
           },
@@ -181,7 +181,7 @@ export default {
           }
         },
         columns: [
-          { name: "alarmLabel", label: "告警名称", width: 200, type: "router", router: { name: "alarmDetail", params: "id" } },
+          { name: "alarmLabel", label: "告警规则", width: 200, type: "router", router: { name: "alarmDetail", params: "id" } },
           { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width: 100, widthFixed: true },
           { name: "alarmTime", label: "告警时间", type: Date, width: 380, widthFixed: true },
           { name: "duration", label: "持续时长", width: 350, widthFixed: true, search: false, sortable: false },
@@ -308,14 +308,14 @@ export default {
             if (res.data.rows && res.data.rows.length > 0) {
               res.data.rows = res.data.rows.map(item => {
                 this.$set(item, 'duration', this.__formatDuration(item.alarmTime, item.recoverTime))
-  
+
                 if (this.currTreeType === "syslog") {
                   const alarmValue = tryParse(item.alarmValue);
                   const _content = getString(alarmValue.content);
-  
+
                   item._content = _content;
                 }
-  
+
                 return item;
               })
             }
@@ -443,7 +443,7 @@ export default {
           alarmService.confirmAlarm(this.confirmForm).then(res => {
             if (res.status === 200) {
               this.$message({
-                message: '确认成功',
+                message: '留言成功',
                 type: 'success',
               });
               this.dialogConfirmVisible = false
@@ -534,7 +534,7 @@ export default {
       });
       return
     },
-    handleResourceNameClick(data) {
+    handleTrapResourceClick(data) {
       const meta = "Resource";
       const formName = this.__getMetaForm(meta, "RESOURCE", "config");
 

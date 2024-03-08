@@ -33,7 +33,7 @@
       width="1000px" height="80%" @close="closeScanParametersDialog">
       <div class="dialog-wrapper" v-loading="scanParametersDialog.loading">
         <hite-form :model="scanParametersDialog.form" :rules="scanParametersDialog.rules" label-position="right"
-          label-width="78px" ref="scanParametersDialogForm" class="content-form" inline>
+          label-width="100px" ref="scanParametersDialogForm" class="content-form" inline>
           <hite-form-item label="IP告警类型" prop="alertType" key="alertType" iStyle="padding-right: 0">
             <el-checkbox class="alertType-checkbox" v-for="(item) in scanParametersDialog.alertTypeOptions"
               :key="item.value" v-model="scanParametersDialog.form[item.formKey]">
@@ -42,6 +42,16 @@
           </hite-form-item>
           <hite-form-item label="告警等级" prop="alertLevel" key="alertLevel" iStyle="padding-right: 0">
             <alarm-input v-model="scanParametersDialog.form.alertLevel" />
+          </hite-form-item>
+          <hite-form-item label="通知方式名称" prop="noticeMethodId" key="noticeMethodId" iStyle="padding-right: 0">
+            <hite-select
+              v-model="scanParametersDialog.form.noticeMethodId"
+              :options="scanParametersDialog.noticeMethodOptions"
+              placeholder="请选择"
+              clearable
+              filterable
+              default-first-option
+            ></hite-select>
           </hite-form-item>
         </hite-form>
       </div>
@@ -52,7 +62,6 @@
       </div>
     </hite-dialog>
     <hite-beeper type="websocket" topics="ip_scan_alert_config" @beep="refreshAlertConfig"></hite-beeper>
-    <hite-beeper type="websocket" topics="ip_manager_white_list" @beep="refreshTable"></hite-beeper>
   </div>
 </template>
 
@@ -60,7 +69,7 @@
 
 <style lang="scss" scoped>
 .dialog-wrapper {
-  padding: 25px 25px 20px 53px;
+  padding: 25px 5px 20px 29px;
 
   .alertType-checkbox {
     line-height: 32px;

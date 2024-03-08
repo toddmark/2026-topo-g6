@@ -34,6 +34,14 @@
               </template>
               <template v-if="data.column.name == 'resourceLabel'">
                 <a
+                  v-if="data.row.alarmType === 'trap'"
+                  style="color:#18AFFF"
+                  @click="() => handleTrapResourceClick(data)"
+                >
+                  {{ data.row.resourceLabel }}
+                </a>
+                <a
+                  v-else
                   @click="data.row.recoverReason != 'RESOURCE_DELETED'? $toPage({name: 'performanceDetail', params:{meta: data.row.resourceClass, template: 'resource', id: data.row.resourceId}}): clickTip('资源已删除')"
                   style="color:#18AFFF">
                   {{ data.row.resourceLabel}}
@@ -68,13 +76,6 @@
                 :value="data.row.confirmStatus"
                 enum="alarm_confirm_status"
               ></hite-enum>
-              <template v-if="data.column.name == 'resourceName'">
-                <a
-                  @click="() => handleResourceNameClick(data)" style="color:#18AFFF"
-                >
-                  {{ data.row.resourceName }}
-                </a>
-              </template>
             </template>
           </hite-main-table>
         </div>
@@ -83,8 +84,11 @@
     <hite-dialog title="留言" :visible.sync="dialogConfirmVisible" width="30%" @close="dialogConfirmVisible = false">
       <hite-form :model="confirmForm" :rules="confirmRules" label-position="right" label-width="80px" ref="confirmForm"
         class="dialog-form">
-        <hite-form-item label="附件" prop="fileCode" style="margin-bottom: 3px;">
-          <a style="color:#46A0FC; line-height: 32px;" @click="uploadFile">点击</a><span style="line-height: 32px;">上传附件</span>
+        <hite-form-item label="留言" prop="confirmInfo">
+          <hite-input v-model="confirmForm.confirmInfo" placeholder="请输入" type="textarea" maxlength="1000" :rows="4"></hite-input>
+        </hite-form-item>
+        <hite-form-item label="文件" prop="fileCode" style="margin-bottom: 3px;">
+          <a style="color:#46A0FC; line-height: 32px;" @click="uploadFile">点击上传</a>
           <form ref="fileform" style="display: none;">
             <input type="file" ref="fileInput" @change="fileChange" />
           </form>
@@ -94,9 +98,6 @@
             <i class="file-success iconfont">&#xe63a;</i>
             <i class="file-remove iconfont" @click="removeFile">&#xe62f;</i>
           </div>
-        </hite-form-item>
-        <hite-form-item label="留言信息" prop="confirmInfo">
-          <hite-input v-model="confirmForm.confirmInfo" placeholder="请输入" type="textarea" maxlength="1000" :rows="4"></hite-input>
         </hite-form-item>
       </hite-form>
       <div slot="footer" class="dialog-footer">

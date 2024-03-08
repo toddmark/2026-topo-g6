@@ -14,9 +14,12 @@
           <div class="btn-wrapper" title="编辑" v-if="isReadonly && visible" @click="canEditor">
             <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe68a;</i>
           </div>
-          <div class="btn-wrapper" title="刷新" v-else-if="!isReadonly && visible" @click="refresh">
-            <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe680;</i>
+          <div class="btn-wrapper" title="返回" v-else-if="!isReadonly && visible" @click="exitEditing">
+            <i class="iconfont" style="font-size: 16px;width: 16px; height: 16px;" :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'">&#xe68f;</i>
           </div>
+          <!-- <div class="btn-wrapper" title="刷新" v-else-if="!isReadonly && visible" @click="refresh">
+            <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe680;</i>
+          </div> -->
         </div>
         <div class="left-flexible-wrapper">
           <hite-tree v-if="isReadonly" class="filter-tree" :data="treeData" :props="defaultProps"
@@ -118,10 +121,10 @@
                   </hite-row>
                 </main>
               </hite-collapse-item>
-              <hite-collapse-item title="权限信息" name="3">
+              <!-- <hite-collapse-item title="权限信息" name="3">
                 <main class="content">
                 </main>
-              </hite-collapse-item>
+              </hite-collapse-item> -->
             </hite-collapse>
           </hite-form>
         </section>

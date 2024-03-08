@@ -2,6 +2,12 @@ import G6 from "@antv/g6";
 import { formatEdgeColor } from "./utils";
 import { AlarmLevel } from "./utils";
 
+/**
+ * ! 线路的 label 逻辑与 topoNode 不同:
+ * !    线路是通过修改 label 内容来间接达到控制显示的，
+ * !    而 topoNode 则是直接获取label 相关配置去渲染 text shape
+ *
+ */
 
 const TopoEdge = (options) => {
   const { labelColor, alarmLevel, ref } = options;
@@ -130,8 +136,7 @@ const TopoEdge = (options) => {
     let blockPoint = shape.getPoint(0.2);
     let showBlock = false;
 
-    if (mode === 'default') {
-
+    if (mode === 'default' && !ref.isDraging) {
       if (stpStatus === "T") {
         blockPoint = shape.getPoint(0.3);
         showBlock = true;
@@ -188,12 +193,9 @@ const TopoEdge = (options) => {
        * @param  {Edge} edge 边
        */
       update: undefined,
-      /**
-       * 更新边后的操作，一般同 afterDraw 配合使用
-       * @override
-       * @param  {Object} cfg 边的配置项
-       * @param  {Edge} edge 边
-       */
+      // update: (e,item) => {
+      //   console.log("🚀 ~ TopoEdge ~ e,item:", e,item)
+      // },
     },
     'line',
   );

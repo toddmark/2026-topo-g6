@@ -12,7 +12,6 @@ export default {
       this.$toPage({
         name: "kbSearchDetail",
         params: {
-          categoryId,
           id,
         },
       });

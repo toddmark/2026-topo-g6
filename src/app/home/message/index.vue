@@ -11,13 +11,22 @@
       </div>
       <div slot="rightside" class="rightsideBody">
         <section class="right-flexible-wrapper">
-          <hite-main-table ref="table" v-model="alarmConfig" :page="page" @load="loadPage">
+          <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="loadPage">
             <template #headers>
-              <hite-button @click="readAll">全部已读</hite-button>
+              <hite-button @click="batchRead">已读</hite-button>
               <hite-button @click="batchDel">删除</hite-button>
+              <hite-button @click="readAll">全部已读</hite-button>
             </template>
             <template v-slot:row="scope">
-              <a @click="readAndGoDetail(scope.row)" style="color:#18AFFF" v-if="scope.column.name == 'title'">{{ scope.row.title }}</a>
+              <template v-if="scope.column.name == 'title'">
+                <template v-if="ifSelectReport">
+                  <a v-if="scope.row.content.executeOriginalStatus == '2'" @click="$router.push({name: 'reportItemsDetail', params:{id: scope.row.messageId}})" style="color:#18AFFF">{{ scope.row.title }}</a>
+                  <span v-else>{{ scope.row.title }}</span>
+                </template>
+                <template v-else>
+                  <a @click="readAndGoDetail(scope.row)" style="color:#18AFFF">{{ scope.row.title }}</a>
+                </template>
+              </template>
               <hite-enum v-if="scope.column.name =='alarm_status'" :value="scope.row.content.status" enum="alarm_event_type"></hite-enum>
               <hite-enum v-if="scope.column.name =='status'" :value="scope.row.status" enum="message_status" :style="'color: ' + getStatusColor(scope.row.status)"></hite-enum>
             </template>

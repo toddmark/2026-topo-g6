@@ -1,5 +1,5 @@
 'use strict';
-import {monitorRequest} from '@/api/restful-api'
+import { monitorRequest } from '@/api/restful-api'
 
 const getTools = (meta) => {
   return monitorRequest({
@@ -30,10 +30,31 @@ const testConnection = (resourceId, credentialId) => {
   return monitorRequest({
     url: `/api/v1/tool/checkConnection/${resourceId}/${credentialId}`,
     method: 'post',
-    data:{},
+    data: {},
   })
 };
 
+const updateConfig = (params) => {
+  return monitorRequest({
+    url: '/api/v1/tool/config',
+    method: 'put',
+    data: params
+  })
+}
+
+const getConfig = (metaClass) => {
+  return monitorRequest({
+    url: `/api/v1/tool/config/${metaClass}`,
+    method: 'get',
+  })
+}
+
+const getContextMenu = (metaClass) => {
+  return monitorRequest({
+    url: `/api/v1/tool/contextMenu/${metaClass}`,
+    method: 'get'
+  })
+}
 
 
 export default {
@@ -41,4 +62,7 @@ export default {
   executeTool,
   checkConnection,
   testConnection,
+  updateConfig,
+  getConfig,
+  getContextMenu
 }

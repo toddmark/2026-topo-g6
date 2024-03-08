@@ -1,188 +1,285 @@
 <template>
-  <div class="container">
-    <left-right-template :leftWidth="160" height="100%">
+  <div class="container resource-health-settings-container" v-loading="loading">
+    <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
+        <div class="search-wrapper">
+          <hite-input
+            placeholder="关键字查询"
+            v-model="filterText"
+            class="search-input"
+          >
+            <div class="search-suffix" slot="suffix">
+              <i
+                class="iconfont"
+                style="
+                  width: 14px;
+                  height: 14px;
+                  opacity: 0.6;
+                  filter: alpha(opacity=60);
+                "
+                :style="$$theme == 'dark' ? 'color: #FFFFFF' : 'color: #8C8C8C'"
+                >&#xe683;</i
+              >
+            </div>
+          </hite-input>
+        </div>
         <div class="left-flexible-wrapper">
-          <ul class="hite-ul">
-            <template v-for="(item, index) in types">
-              <li :key="index" :class="type == item.value ? 'usual-li active' : 'usual-li'"
-                @click="() => typeClick(item.value)">{{ item.label }}</li>
-            </template>
-          </ul>
+          <hite-tree
+            class="filter-tree"
+            :data="treeData"
+            :highlight-current="true"
+            :expand-on-click-node="false"
+            node-key="name"
+            default-expand-all
+            :filter-node-method="
+              (value, data, node) =>
+                this.$filterNode(value, data, node, 'label')
+            "
+            @node-click="nodeClick"
+            ref="tree"
+          >
+          </hite-tree>
         </div>
       </div>
-      <div class="rightsideBody" slot="rightside">
-        <div class="right-flexible-wrapper">
-          <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="loadPage">
-            <template #headers>
-              <hite-button @click="openAdd">新增</hite-button>
-            </template>
-            <template v-slot:row="scope">
-              <a @click="openView(scope.row.id)" style="color:#18AFFF" v-if="scope.column.name == 'name'">{{
-                scope.row.name }}</a>
-              <a @click="openView(scope.row.id)" style="color:#18AFFF" v-if="scope.column.name == 'label'">{{
-                scope.row.label }}</a>
-            </template>
-          </hite-main-table>
-        </div>
+      <div class="rightsideCollapseBody" slot="rightside">
+        <section class="main-collapse-wrapper">
+          <div class="btns-wrapper">
+            <hite-button @click="saveSettings" :disabled="!unsave"
+              >保存</hite-button
+            >
+          </div>
+          <section class="main-content main-table-container">
+            <hite-radio-group
+              v-if="!isTopType"
+              v-model="settings.customEffect"
+              :options="[
+                { value: false, label: '继承父级定义' },
+                { value: true, label: '自定义' },
+              ]"
+              @change="customEffectChange"
+            />
+            <div class="btn-group">
+              <hite-radio-group
+                v-model="type"
+                size="medium"
+                @change="typeChange"
+              >
+                <el-radio-button label="0">TIPS</el-radio-button>
+                <el-radio-button label="1">光圈设置</el-radio-button>
+                <el-radio-button label="2">工具管理</el-radio-button>
+              </hite-radio-group>
+            </div>
+
+            <hite-collapse>
+              <hite-collapse-item title="参数设置" name="1">
+                <hite-static-table
+                  ref="configTable"
+                  :config="columnConfig"
+                  :value="configTable"
+                  :readonly="!this.settings.customEffect || isTopType"
+                  @onManualSelectChange="selectRow"
+                  @onManualSelectAllChange="selectAll"
+                >
+                </hite-static-table>
+              </hite-collapse-item>
+            </hite-collapse>
+          </section>
+        </section>
       </div>
     </left-right-template>
-    <hite-dialog title="指标显示" :visible.sync="add.visible" width="900px" height="80%" @close="closeAdd">
-      <div class="dialog-content">
-        <hite-form ref="add" :model="add.data" :rules="add.rules" label-width="120px" style="padding-top:20px" v-if="add.visible" >
-          <hite-row :span="24" style="padding-right: 50px">
-            <hite-col :span="12">
-              <hite-form-item label="标识" prop="name">
-                <hite-input v-model="add.data.name"></hite-input>
-              </hite-form-item>
-            </hite-col>
-            <hite-col :span="12">
-              <hite-form-item label="名称">
-                <hite-input v-model="add.data.label"></hite-input>
-              </hite-form-item>
-            </hite-col>
-            <hite-col :span="12">
-              <hite-form-item label="资源类型" prop="metaClass">
-                <resource-meta v-model="add.data.metaClass"></resource-meta>
-              </hite-form-item>
-            </hite-col>
-          </hite-row>
-          <hite-row v-if="add.data.type == 1" style="padding-right: 50px">
-              <hite-col :span="12" v-if="add.data.config.type == 'range'">
-                <hite-form-item label="最小值">
-                  <el-input-number v-model="add.data.config.rangeMin" controls-position="right"></el-input-number>
-                </hite-form-item>
-              </hite-col>
-              <hite-col :span="12" v-if="add.data.config.type == 'range'">
-                <hite-form-item label="最大值">
-                  <el-input-number v-model="add.data.config.rangeMax" controls-position="right"></el-input-number>
-                </hite-form-item>
-              </hite-col>
-            <hite-form-item label="选项" v-if="add.data.config.type == 'options'">
-              <hite-row style="margin-right: 60px;">
-                <a @click="addOption('add')" style="margin-left: 12px; color: #39adff">
-                  <svg-icon icon-class="add" style="width: 16px; height: 16px" class-name="add" /><span
-                    style="margin-left: 4px">新增</span></a>
-                <hite-static-table :value="add.data.config.options" :config="addOptionConfig">
-                  <template slot-scope="scope" slot="row">
-                    <div v-if="scope.column.name == 'color'">
-                      <hite-color-picker v-model="scope.row.color"></hite-color-picker>
-                    </div>
-                  </template>
-                </hite-static-table>
-              </hite-row>
-            </hite-form-item>
-          </hite-row>
-        </hite-form>
-      </div>
-      <div slot="footer" class="dialog-footer">
-        <hite-button type="default" @click="closeAdd">取消</hite-button>
-        <hite-button @click="confirmAdd">确认</hite-button>
-      </div>
-    </hite-dialog>
-    <hite-dialog title="" :visible.sync="edit.visible" width="900px" height="80%" @close="closeEdit">
-      <div class="dialog-content">
-        <hite-form ref="edit" :model="edit.data" :rules="edit.rules" label-width="120px" style="padding-top:20px" v-if="edit.visible">
-          <hite-row :span="24" style="padding-right: 50px">
-            <hite-col :span="12">
-              <hite-form-item label="标识">
-                <hite-input v-model="edit.data.name" :disabled="true"></hite-input>
-              </hite-form-item>
-            </hite-col>
-            <hite-col :span="12">
-              <hite-form-item label="名称">
-                <hite-input v-model="edit.data.label"></hite-input>
-              </hite-form-item>
-            </hite-col>
-            <hite-col :span="12">
-              <hite-form-item label="资源类型">
-                <resource-meta v-model="edit.data.metaClass" :disabled="true"></resource-meta>
-              </hite-form-item>
-            </hite-col>
-          </hite-row>
-          <hite-row v-if="edit.data.type == 1" style="padding-right: 50px">
-              <hite-col :span="12" v-if="edit.data.config.type == 'range'">
-                <hite-form-item label="最小值">
-                  <el-input-number v-model="edit.data.config.rangeMin" controls-position="right"></el-input-number>
-                </hite-form-item>
-              </hite-col>
-              <hite-col :span="12" v-if="edit.data.config.type == 'range'">
-                <hite-form-item label="最大值">
-                  <el-input-number v-model="edit.data.config.rangeMax" controls-position="right"></el-input-number>
-                </hite-form-item>
-              </hite-col>
-            <hite-form-item label="选项" v-if="edit.data.config.type == 'options'">
-              <hite-row style="margin-right: 60px;">
-                <a @click="addOption('edit')" style="margin-left: 12px; color: #39adff">
-                  <svg-icon icon-class="add" style="width: 16px; height: 16px" class-name="add" /><span
-                    style="margin-left: 4px">新增</span></a>
-                <hite-static-table :value="edit.data.config.options" :config="editOptionConfig">
-                  <template slot-scope="scope" slot="row">
-                    <div v-if="scope.column.name == 'color'">
-                      <hite-color-picker v-model="scope.row.color" show-alpha></hite-color-picker>
-                    </div>
-                  </template>
-                </hite-static-table>
-              </hite-row>
-            </hite-form-item>
-          </hite-row>
-        </hite-form>
-      </div>
-      <div slot="footer" class="dialog-footer">
-        <hite-button type="default" @click="closeEdit">关闭</hite-button>
-        <hite-button @click="confirmEdit">保存</hite-button>
-      </div>
-    </hite-dialog>
-    <hite-dialog title="" :visible.sync="view.visible" width="900px" height="80%" @close="closeView">
-      <div class="dialog-content">
-        <hite-form label-width="120px" style="padding-top:20px" v-if="view.visible">
-          <hite-row :span="24" style="padding-right: 50px">
-            <hite-col :span="12">
-              <hite-form-item label="标识">
-                <hite-input v-model="view.data.name" :disabled="true"></hite-input>
-              </hite-form-item>
-            </hite-col>
-            <hite-col :span="12">
-              <hite-form-item label="名称">
-                <hite-input v-model="view.data.label" :disabled="true"></hite-input>
-              </hite-form-item>
-            </hite-col>
-            <hite-col :span="12">
-              <hite-form-item label="资源类型">
-                <resource-meta v-model="view.data.metaClass" :disabled="true"></resource-meta>
-              </hite-form-item>
-            </hite-col>
-            <!-- <hite-col :span="12">
-              <hite-form-item label="类型">
-                <hite-radio-group v-model="view.data.config.type" :options="configTypes"
-                  :disabled="true"></hite-radio-group>
-              </hite-form-item>
-            </hite-col> -->
-          </hite-row>
-          <hite-row v-if="view.data.type == 1">
-            <hite-row v-if="add.data.config.type == 'range'">
-              <hite-col :span="12">
-                <hite-form-item label="最小值">
-                  <el-input-number v-model="view.data.config.rangeMin" controls-position="right"
-                    :disabled="true"></el-input-number>
-                </hite-form-item>
-              </hite-col>
-              <hite-col :span="12">
-                <hite-form-item label="最大值">
-                  <el-input-number v-model="view.data.config.rangeMax" controls-position="right"
-                    :disabled="true"></el-input-number>
-                </hite-form-item>
-              </hite-col>
-            </hite-row>
-          </hite-row>
-        </hite-form>
-      </div>
-      <div slot="footer" class="dialog-footer">
-        <hite-button @click="closeView">关闭</hite-button>
-      </div>
-    </hite-dialog>
   </div>
 </template>
 
-<script src="./indicator.js">
+<script>
+import metaService from "@/api/cmdb/metaService";
+import displayService from "@/api/display/indicator";
+import toolService from "@/api/operation/toolService";
+
+export default {
+  name: "HportalIndicator",
+
+  created() {
+    metaService.getResourceTree().then((res) => {
+      if (res.status === 200) {
+        this.treeData = res.data.children.filter(
+          (node) => !["Link", "Subnet"].includes(node.name)
+        );
+        this.loadSettings(this.treeData[0].name).then(() => {
+          this.$nextTick(() => {
+            this.$watchPropsChange(["settings"]);
+          });
+        });
+      } else {
+        this.$errorTip(res.message);
+      }
+    });
+  },
+
+  computed: {
+    isTopType() {
+      return ["network", "host", "terminal", "database", "device"].includes(
+        this.currentTypeName
+      );
+    },
+  },
+
+  watch: {
+    filterText(val) {
+      this.$refs.tree.filter(val);
+    },
+  },
+
+  data() {
+    return {
+      loading: false,
+      treeData: [],
+      filterText: "",
+      type: "0",
+      columnConfig: {
+        selectMode: "multi",
+        isSelect: (row) => {
+          return row.selected;
+        },
+        columns: [
+          {
+            name: "columnLabel",
+            label: "指标",
+            sortable: false,
+          },
+        ],
+      },
+      configTable: [],
+      settings: {
+        customEffect: false,
+      },
+      currentTypeName: "",
+    };
+  },
+
+  mounted() {},
+
+  methods: {
+    nodeClick(data) {
+      if (this.unsave) {
+        this.$confirm("有数据未保存，要继续吗?", "提示", {
+          confirmButtonText: "继续",
+          cancelButtonText: "取消",
+          type: "warning",
+        })
+          .then(() => {
+            this.loadSettings(data.name);
+          })
+          .catch(() => {
+            this.$message({
+              type: "info",
+              message: "已取消操作",
+            });
+            this.$nextTick(() => {
+              this.$refs.tree.setCurrentKey(this.currentTypeName);
+            });
+          });
+      } else if (data.name !== this.currentTypeName) {
+        this.type = "0";
+        this.loadSettings(data.name);
+      }
+    },
+    loadSettings(name) {
+      this.loading = true;
+      this.currentTypeName = name;
+      this.$nextTick(() => {
+        this.$refs.tree.setCurrentKey(name);
+      });
+      const successFn = (res) => {
+        if (res.status === 200) {
+          this.settings = res.data;
+          this.configTable = this.settings.customEffect
+            ? this.settings.customConfig
+            : this.settings.extendConfig;
+          this.$nextTick(() => {
+            this.loading = false;
+            this.unsave = false;
+          });
+        } else {
+          this.loading = false;
+          this.$errorTip(res.message);
+        }
+      };
+      if (this.type === "2") {
+        return toolService.getConfig(name).then((res) => {
+          successFn(res);
+        });
+      } else {
+        return displayService.getConfig(name, this.type).then((settingsRes) => {
+          successFn(settingsRes);
+        });
+      }
+    },
+
+    saveSettings() {
+      this.settings.metaClass = this.currentTypeName;
+      if (this.settings.customEffect) {
+        if (this.settings.customConfig.length === 0) {
+          this.settings.customConfig = this.settings.extendConfig;
+        } else {
+          this.settings.customConfig = this.configTable;
+        }
+      } else {
+        this.settings.customConfig = [];
+      }
+      const successFn = (res) => {
+        if (res.status === 200) {
+          this.$message({
+            message: "保存成功",
+            type: "success",
+          });
+          this.loadSettings(this.currentTypeName);
+          this.$nextTick(() => {
+            this.unsave = false;
+          });
+        } else {
+          this.$errorTip(res.message);
+        }
+      };
+      if (this.type === "2") {
+        toolService.updateConfig(this.settings).then((res) => {
+          successFn(res);
+        });
+      } else {
+        displayService.updateConfig(this.settings, this.type).then((res) => {
+          successFn(res);
+        });
+      }
+    },
+
+    customEffectChange(val) {
+      // !只要切换，一律从父节点获取新的值
+      this.configTable = this.settings.extendConfig;
+    },
+
+    typeChange(val) {
+      this.type = val;
+      this.loadSettings(this.currentTypeName);
+    },
+
+    selectRow(selection, row) {
+      this.unsave = true;
+      this.configTable = this.configTable.map((item) => {
+        if (item.columnValue === row.columnValue) {
+          item.selected = !row.selected;
+        }
+        return item;
+      });
+    },
+
+    selectAll(selection) {
+      this.configTable = this.configTable.map((item) => {
+        item.selected = selection.length > 0;
+        return item;
+      });
+    },
+  },
+};
 </script>
+
+<style lang="scss" scoped>
+</style>

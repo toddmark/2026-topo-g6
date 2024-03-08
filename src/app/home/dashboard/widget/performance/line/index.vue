@@ -56,7 +56,7 @@
         </div>
       </div>
     </template>
-    <no-data v-if="!((lineTable == 'line' && form && form.length > 0) || (lineTable == 'table' && tableList && tableList.length > 0))"></no-data>
+    <no-data v-if="isBeeper && !((lineTable == 'line' && form && form.length > 0) || (lineTable == 'table' && tableList && tableList.length > 0))"></no-data>
     <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency" @beep="beeperRepait"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
@@ -126,7 +126,6 @@
         this.timeSelected = '30d'
       }
       this.init()
-      window.addEventListener('resize', this.resize)
       this.theme = window.localStorage.getItem('theme') || 'dark'
       const _this = this
       window.addEventListener("setItemEvent",function(e){
@@ -1149,15 +1148,7 @@
           v = Math.floor(v / 1000000000) + 'G'
         }
         return v
-      },
-      resize() {
-        this.$nextTick(() => {
-          this.lineTable == 'line' && this.form && this.form.length > 0 && this.myChart && this.myChart.resize()
-        })
       }
-    },
-    beforeDestroy() {
-      window.removeEventListener('resize', this.resize)
     }
    }
 </script>

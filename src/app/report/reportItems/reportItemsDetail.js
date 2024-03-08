@@ -16,7 +16,6 @@ export default {
   data() {
     return {
       id: null,
-      type: null,
       reportName: "",
       dialogDownloadVisible: false,
       scaleRatio: 1,
@@ -27,12 +26,6 @@ export default {
       subDatasets: [],
       dataUrl: '',
       reportType: [],
-      testTableConfig: {
-        selectMode: 'null',
-        columns:[
-        ],
-        tableHeight: undefined,
-      },
     }
   },
   watch: {
@@ -118,6 +111,9 @@ export default {
               let dataSourceExpression = item.dataSourceExpression
               const express = this.extractExpress(pReg, dataSourceExpression)
               let seriesData = this.dataList[express.express]
+              if(seriesData == null) {
+                return
+              }
               if(item.type == 'pieChart') {
                 const series = []
                 const keyExpression = this.extractExpress(fReg, item.keyExpression)
@@ -352,21 +348,25 @@ export default {
                     label: col.text
                   })
                 })
-                this.testTableConfig.columns = propLabel
-                item.tableConfig = this.testTableConfig
+                let tableConfig = {
+                  selectMode: 'null',
+                  columns:propLabel,
+                  tableHeight: undefined,
+                }
+                item.tableConfig = tableConfig
               }
             }
           })
           const containerWidth = document.querySelector('.echarts-container').offsetWidth
           this.scaleRatio = containerWidth / this.page.width
-          const containerHeight = this.page.height * this.scaleRatio
+          // const containerHeight = this.page.height * this.scaleRatio
 
-          document.querySelector('.echarts-container').style.height = containerHeight + 'px'
+          // document.querySelector('.echarts-container').style.height = containerHeight + 'px'
           this.elements.forEach((item, index) => {
             let x = item.x * this.scaleRatio
-            let y = item.y * this.scaleRatio 
+            let y = item.y
             let w = item.width * this.scaleRatio 
-            let h = item.height * this.scaleRatio 
+            let h = item.height
             this.layout.push({
               x,
               y,
@@ -392,31 +392,8 @@ export default {
     getImg(img, item) {
       item.imgUrl = img
     },
-    downloadDialog() {
-      this.dialogDownloadVisible = true
-    },
-    closeDownloadDialog() {
-      this.dialogDownloadVisible = false
-      this.type = null
-    },
-    download() {
-      if(!this.type) {
-        this.$message({
-          message: '请先选择文件类型',
-          type: 'warning'
-        });
-        return
-      }
-      if(this.type == 'HTML') {
-        domtoimage.toPng(document.getElementById('echarts-container'), {bgcolor: this.$$theme == 'dark'? '#2C303B': '#FFFFFF'}).then(dataUrl => {
-          this.dataUrl = dataUrl
-          this.downloadFile('报表记录.html')
-        }).catch(error => {
-          console.error('生成失败', error);
-        })
-      } else {
-        reportItemsService.downloadRecord(this.id, this.type)
-      }
+    download(type) {
+      reportItemsService.downloadRecord(this.id, type)
     },
     downloadFile(fileName, content) {
       const html = `<!DOCTYPE html>
@@ -440,14 +417,14 @@ export default {
       if(document.querySelector('.echarts-container')) {
         const containerWidth = document.querySelector('.echarts-container').offsetWidth
         this.scaleRatio = containerWidth / this.page.width
-        const containerHeight = this.page.height * this.scaleRatio
-        document.querySelector('.echarts-container').style.height = containerHeight + 'px'
+        // const containerHeight = this.page.height * this.scaleRatio
+        // document.querySelector('.echarts-container').style.height = containerHeight + 'px'
         this.layout = []
         this.elements.forEach((item, index) => {
           let x = item.x * this.scaleRatio
-          let y = item.y * this.scaleRatio 
+          let y = item.y
           let w = item.width * this.scaleRatio 
-          let h = item.height * this.scaleRatio 
+          let h = item.height
           this.layout.push({
             x,
             y,

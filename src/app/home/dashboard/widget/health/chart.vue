@@ -40,7 +40,7 @@
 
     .health-left{
       display: flex;
-      height: 338px;
+      height: 330px;
       width: 100%;
       flex-direction: column ;
       .health-left-top{
@@ -48,7 +48,7 @@
         flex-grow: 1;
         min-width: 362px;
         height: 230px;
-        margin: 10px 4px 10px 4px
+        margin: 6px 4px 6px 4px
       }
       .health-left-bottom{
         display: flex;
@@ -87,10 +87,10 @@
       display: flex;
       flex-direction: column ;
       min-width: 269px;
-      height: 330px;
+      height: 322px;
       margin: 4px;
       background: linear-gradient( 180deg, #A5D3FF 0%, rgba(225,241,255,0.88) 15%, #EDF6FF 100%);
-      border-radius: 4px 4px 4px 4px;
+      border-radius: 5px 4px 5px 4px;
 
       .health-status-container {
         display: flex;
@@ -106,7 +106,7 @@
         border-radius: 4px;
         width: 253px;
         border: 1px solid rgba(255, 255, 255, 1);
-        margin: 7px 0 0 8px;
+        margin: 5px 0 0 8px;
 
         .health-status-icon {
           display: flex;

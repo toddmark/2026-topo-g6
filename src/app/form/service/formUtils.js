@@ -67,4 +67,5 @@ export default {
   parseTableConfig,
   isGroupType,
   getMetaForm,
+  buildColumns,
 }

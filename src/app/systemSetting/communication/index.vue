@@ -10,7 +10,7 @@
       </div>
       <div class="rightsideCollapseBody" slot="rightside">
         <div class="btns-wrapper">
-          <hite-button @click="saveCom">保存</hite-button>
+          <hite-button :disabled="!unsave" @click="saveCom">保存</hite-button>
           <hite-button @click="openTestCom">测试</hite-button>
         </div>
         <section class="right-flexible-wrapper">
@@ -29,14 +29,22 @@
                     </el-col>
                     <el-col :span="12">
                       <el-row>
-                        <hite-form-item label="状态" prop="status">
+                        <hite-form-item label="通道状态" prop="status">
                           <!-- <hite-enum :value="form.status" enum="system_channel_status"></hite-enum> -->
-                          <hite-select v-model="form.status" enum="system_channel_status"></hite-select>
+                          <hite-switch
+                            v-model="form.status"
+                            active-value="1"
+                            inactive-value="2"
+                            active-text="启用"
+                            inactive-text="停用"
+                            :disabled="ifDesktop"
+                          >
+                          </hite-switch>
                         </hite-form-item>
                       </el-row>
                     </el-col>
                   </el-row>
-                  <el-row>
+                  <el-row v-if="!ifDesktop">
                     <el-col :span="12">
                       <el-row>
                         <hite-form-item label="保留时长" prop="timeout">
@@ -55,6 +63,14 @@
                   <el-row>
                     <hite-form-item label="描述" prop="description">
                       <hite-input v-model="form.description"></hite-input>
+                    </hite-form-item>
+                  </el-row>
+                  <el-row v-if="ifDesktop">
+                    <hite-form-item label="声音" prop="description">
+                      <div class="audition">
+                        <span class="btn" @click="handleAuditionClick">试听</span>
+                        <audio ref="auditionAudio" :loop="false" src="/static/media/alarm-baritone.mp3" preload="auto" />
+                      </div>
                     </hite-form-item>
                   </el-row>
                 </main> 
@@ -111,6 +127,15 @@
   .communication-container {
     .btns-wrapper {
       margin-bottom: 12px;
+    }
+    .audition {
+      color: #39ADFF;
+      display: flex;
+      height: 32px;
+      align-items: center;
+      .btn {
+        cursor: pointer;
+      }
     }
   }
 </style>

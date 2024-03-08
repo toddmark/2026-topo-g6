@@ -381,11 +381,11 @@ aside {
       }
     }
 
-    // .headerCellClassNameDis {
-    //   .cell {
-    //     visibility: hidden;
-    //   }
-    // }
+    .headerCellClassNameDis {
+      .cell {
+        visibility: hidden;
+      }
+    }
 
     .rowClassName {
       background: var(--basic-bg-color);
@@ -523,8 +523,12 @@ aside {
           box-shadow: none;
         }
 
-        &:nth-child(2) {
+        // !不应该只有第二个，应该是每一个 n @dzx
+        &:nth-child(n) {
           margin-left: 4px;
+        }
+        &:first-child {
+          margin-left: 0;
         }
         &.is-active {
           .el-radio-button__inner {

@@ -1,4 +1,5 @@
 import trapSettingService from '@/api/monitor/trapSettingService.js';
+import noticeMethodService from "@/api/monitor/noticeMethodService";
 import { debounce } from "lodash";
 
 export default {
@@ -48,7 +49,8 @@ export default {
         restoreTrapType: "",
         restoreOid: "",
         restoreCustom: false,
-        version: ""
+        version: "",
+        noticeMethodId: null
       },
       alarmEvent: [],
       restoreEvent: [],
@@ -79,6 +81,7 @@ export default {
       oidOptions: [],
       restoreOidOptions: [],
       showfilterPanel: true,
+      noticeMethodOptions: [],
     }
   },
   watch: {
@@ -100,6 +103,7 @@ export default {
         this.$watchPropsChange(['form', 'ips', 'oids', 'alarmEvent', 'restoreOids', 'restoreEvent'] )
       })
     })
+    this.queryNoticeMethodOptions()
   },
   methods: {
     init() {
@@ -135,6 +139,31 @@ export default {
         }
       })
     },
+    queryNoticeMethodOptions() {
+      const config = {
+        pageNum: 1,
+        pageSize: 10000,
+        filters: [],
+        order: "",
+        sort: { column: "updatedTime", order: "desc" },
+        noticeType: "alarm",
+      };
+
+      return noticeMethodService.queryConfigList(config).then((res) => {
+        if (res.status == 200) {
+          this.noticeMethodOptions = res.data.rows.map(
+            (item) => {
+              return {
+                label: item.label,
+                value: item.id,
+              };
+            }
+          );
+        } else {
+          this.$errorTip(res.message);
+        }
+      });
+    },
     goback() {
       if(this.unsave) {
         this.$confirm('有数据未保存，要返回吗?', '提示', {
@@ -167,6 +196,9 @@ export default {
         if (valid) {
           if(!this.form.restoreCustom && this.form.restoreConfig) {
             this.form.restoreConfig.filters = []
+          }
+          if (this.form.noticeMethodId === "") {
+            this.form.noticeMethodId = null;
           }
           trapSettingService.editTrapAlarm(this.form).then(res => {
             if (res.status === 200) {

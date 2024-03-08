@@ -84,6 +84,8 @@ export default {
             type: "template",
             enum: "ip_monitor_status",
             width: 95,
+            search: false,
+            sortable: false,
           },
           {
             name: "updatedTime",
@@ -105,6 +107,7 @@ export default {
               label: "准入授权",
               icon: "&#xe6a1",
               act: this.handleMoveInClick,
+              permission: "monitor:terminalLocation:allow",
               validate: (row, index) => {
                 return !row.whitelisted;
               },

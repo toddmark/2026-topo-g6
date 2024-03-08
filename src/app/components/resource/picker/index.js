@@ -1,7 +1,7 @@
 import formService from "@/api/form/formService";
 import formDataService from "@/api/form/formDataService.js";
 import formBody from "@/app/form/running/body.vue";
-import { isObject } from "@/utils/index";
+import { getObject, isObject } from "@/utils/index";
 
 export default {
   components: { formBody },
@@ -17,7 +17,7 @@ export default {
     },
     ignore:{
       require: false,
-      default: "Link,Subnet,device"
+      default: "Subnet,device"
     },
     filters: {
       required: false,
@@ -219,12 +219,14 @@ export default {
         if(val != -1){
           dataChange = true
           formDataService.get(this.formName, val).then(res => {
-            if (res.status == 200) {
+            const data = getObject(res.data);
+            const ifLabelEmpty = data.label == null;
+
+            if (res.status == 200 && !ifLabelEmpty) {
               this.data = res.data;
-            } else if (res.status == 404) {
+            } else if (res.status == 404 || ifLabelEmpty) {
               const { composeData } = this;
               let data = null;
-              
               if (typeof composeData === "function") {
                 const resultData = composeData({ data: res.data });
                 

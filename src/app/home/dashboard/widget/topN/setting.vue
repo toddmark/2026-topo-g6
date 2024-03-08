@@ -57,9 +57,9 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-row v-if="form.resourceClass != null && form.resourceClass != ''">
+                <hite-row v-if="form.resourceClass != null && form.resourceClass != '' && form.showType == '1'">
                   <hite-col :span="24">
-                    <hite-form-item label="性能指标项" prop="indicatorItem">
+                    <hite-form-item label="性能指标项" prop="indicatorItemArr">
                       <hite-static-table
                           ref="indicatorItemTable"
                           :value="form.metricsItemsPage"
@@ -72,23 +72,60 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-row v-if="form.indicatorItem != null && form.indicatorItem.length > 0">
-                  <hite-col :span="12">
+                <hite-row>
+                  <hite-col :span="12" v-if="form.indicatorItemArr != null && form.indicatorItemArr.length > 0 && form.showType == '1'">
                     <hite-form-item label="默认排序" prop="orderItem">
                       <hite-select v-model="form.orderItem" :options="orderItemOptions"></hite-select>
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="12">
+                  <hite-col :span="12" v-if="(form.showType == '2' || form.showType == '3') && form.indicator">
+                    <hite-form-item label="性能指标项" prop="indicatorItem">
+                      <hite-select v-model="form.indicatorItem" :options="indicatorItemOptions" @change="indicatorItemChange"></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                  <!-- <hite-col :span="12" v-if="(form.showType == '2' || form.showType == '3') && form.indicatorItem">
+                    <hite-form-item label="别名" prop="alias">
+                      <hite-input v-model="form.alias"></hite-input>
+                    </hite-form-item>
+                  </hite-col> -->
+                  <hite-col :span="12" v-if="(form.showType == '1' && form.indicatorItemArr != null && form.indicatorItemArr.length > 0) || ((form.showType == '2' || form.showType == '3') && form.indicatorItem)">
                     <hite-form-item label="排序方式" prop="orderType">
                       <hite-radio-group v-model="form.orderType" :options="orderTypeOptions">
                       </hite-radio-group>
                     </hite-form-item>
                   </hite-col>
-                </hite-row>
-                <hite-row v-if="orderItemUnit">
                   <hite-col :span="12">
+                    <hite-form-item label="展示类型" prop="showType">
+                      <el-radio-group v-model="form.showType" @input="showTypeChange">
+                        <el-radio label="1">
+                          <div class="show-type-icon">
+                            <svg-icon icon-class="wd-table" style="width: 20px; height: 20px; vertical-align: text-top;" />
+                          </div>
+                        </el-radio>
+                        <el-radio label="2">
+                          <div class="show-type-icon">
+                            <svg-icon icon-class="wd-bar" style="width: 20px; height: 20px; vertical-align: text-top;" />
+                          </div>
+                        </el-radio>
+                        <el-radio label="3">
+                          <div class="show-type-icon">
+                            <svg-icon icon-class="wd-horizon_bar" style="width: 20px; height: 20px; vertical-align: text-top;" />
+                          </div>
+                        </el-radio>
+                      </el-radio-group>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12" v-if="form.showType == '2' || form.showType == '3'">
+                    <hite-form-item label="图形属性">
+                      <hite-checkbox-group v-model="form.graphProps">
+                        <hite-checkbox label="showUnit">单位</hite-checkbox>
+                        <hite-checkbox label="showTag">标签</hite-checkbox>
+                      </hite-checkbox-group>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12" v-if="form.showType == '1' && orderItemUnit">
                     <hite-form-item label="展示效果">
-                      <el-radio-group v-model="form.showType">
+                      <el-radio-group v-model="form.showTableType">
                         <el-radio label="progress">进度条</el-radio>
                         <el-radio label="number">数值</el-radio>
                       </el-radio-group>
