@@ -245,6 +245,7 @@ export default {
         // padding-right: 38px;
       }
     }
+
     .collapse-title-reset {
       position: absolute;
       right: 16px;
@@ -254,6 +255,7 @@ export default {
       padding: 5px;
       cursor: pointer;
     }
+
     .collapse-title-edit {
       position: absolute;
       right: 12px;

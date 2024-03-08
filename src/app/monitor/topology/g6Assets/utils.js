@@ -230,7 +230,6 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
     }
 
     edge.label = formatEdgeLabel(edge);
-    console.log('', edge);
 
     result.push(edge);
   })
