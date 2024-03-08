@@ -79,7 +79,6 @@ export default {
                 const name = item.getAttribute('data-attr');
                 const valueDom = item.getElementsByClassName('value')[0];
                 // if (name.includes('usage')) {
-                  console.log('tipobj',tipObj);
                 if (tipObj[name].element === 'ratio') {
                   // render progressbar
                   const numValue = parseInt(res.data[name]) || 0;

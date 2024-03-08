@@ -30,22 +30,22 @@ export const getNodes = (mainTopo, item) => {
       const menuContainer = document.getElementsByClassName("custom-topo-class")[0];
       if (menuContainer) {
         const menuBody = menuContainer.firstElementChild;
-        console.log("🚀 ~ toolService.getContextMenu ~ menuBody:", menuBody)
         let key = Object.keys(menuBody.dataset)[0];
         key = `data-v-${key.substring(1)}`;
         let html = '';
         originData.forEach(item => {
-          html += `
+          if (item.checked) {
+            html += `
             <div ${key} data-event-type="${item.name}" class="contextmenu_menu_item contextmenu_menu_item_clickable menu_item menu_item__available">
               <span ${key} data-event-type="${item.name}" class="menu_item_label">${item.label}</span>
             <div ${key} class="menu_item_expand_icon"></div>
             </div>
           `;
+          }
         })
         menuBody.innerHTML = html;
         menuBody.addEventListener('click', (evt) => {
           const type = evt.target.getAttribute('data-event-type');
-          console.log("🚀 ~ menuBody.addEventListener ~ type:", type)
           mainTopo.$message.info('click ' + type);
         })
 
