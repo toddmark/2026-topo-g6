@@ -4,7 +4,7 @@
       <div class="btns-wrapper">
         <hite-button key="back" @click="goback">返回</hite-button>
         <hite-button v-if="ifDetailMode" key="edit" permission="knowledge:content:edit" @click="goEdit">编辑</hite-button>
-        <hite-button v-if="(ifAddMode || ifEditMode) && ($hasPermission('knowledge:content:add') || $hasPermission('knowledge:content:edit'))" key="save" @click="save" :disabled="ifEditMode && !unsave">保存</hite-button>
+        <hite-button v-if="(ifAddMode || ifEditMode)" key="save" @click="save" :disabled="ifEditMode && !unsave">保存</hite-button>
         <hite-button v-if="ifEditMode" key="add" permission="knowledge:content:add" @click="goAdd">新增</hite-button>
       </div>
       <section class="main-content">
