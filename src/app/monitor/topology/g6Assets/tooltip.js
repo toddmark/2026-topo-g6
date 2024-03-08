@@ -8,6 +8,7 @@ const tooltip = () => {
     // the types of items that allow the tooltip show up
     // 允许出现 tooltip 的 item 类型
     shouldBegin: (evt) => {
+      return true;
 
       const toolPanel = document.getElementById('topo-header-tools-panel');
       const isEdit = toolPanel.getAttribute('data-isedit');
@@ -17,13 +18,13 @@ const tooltip = () => {
 
       // console.log('evt.target', evt.target.cfg.name);
       const model = evt.item.getModel();
-      if (isActiveTooltip(evt.target.cfg.name)
-        && model.resourceId) {
+      if (isActiveTooltip(evt.target.cfg.name) && model.resourceId) {
         let isShowArr = model.config?.tipInfo?.filter(item => item.checked) || [];
         if (isShowArr.length > 0) {
           return true;
         }
       }
+
       return false;
     },
     itemTypes: ['node', 'edge'],
@@ -34,7 +35,7 @@ const tooltip = () => {
       const { config } = e.item.getModel();
 
       if (!config) {
-        return '';
+        return '<ul></ul>';
       }
 
       let liHtml = '';

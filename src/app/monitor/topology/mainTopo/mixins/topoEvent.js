@@ -9,24 +9,68 @@ export default {
 
     getTipInfo(evt) {
       const { item } = evt;
-      const { id } = item.getModel();
+      const model = item.getModel();
+      const { id } = model;
 
       const { config, resourceId } = item.getModel();
       const mode = this.graph.getCurrentMode();
 
-      if (resourceId && mode === 'default' && config?.tipInfo?.length > 0) {
-        try {
-          const tipObj = {};
-          const params = config.tipInfo.map(item => {
+      if (resourceId && mode === 'default') {
+        const tipObj = {};
+        let params = [];
+        if (config?.tipInfo?.length > 0) {
+          params = config.tipInfo.map(item => {
             tipObj[item.name] = { ...item };
             return item.name
           });
+          getTipValue(this);
+        } else {
+          service.getIndicatorConfig(model.resourceClass, "0").then((res) => {
+            if (res.data) {
+              const serverData = res.data.map((item) => ({
+                id: item.id,
+                label: item.label,
+                name: item.name,
+                checked: item.selected,
+                element: item.element,
+                dict: item.dict,
+              }));
 
+              params = serverData.map(item => {
+                tipObj[item.name] = { ...item };
+                return item.name
+              })
+
+              let liHtml = '';
+              const renderLiItem = (item) => {
+                return `<li class="tip-item" data-attr="${item.name}">
+                    <span class="label">${item.label}：</span><span class="value">
+                      <i class="el-icon-loading tooltip-loading"></i>
+                    </span>
+                  </li>`;
+              }
+
+              serverData.forEach(item => {
+                if (item.checked) {
+                  liHtml += renderLiItem(item);
+                }
+              })
+
+              const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
+              tooltipDom.innerHTML = `<ul>${liHtml}</ul>`;
+
+
+              getTipValue(this);
+            }
+          })
+        }
+
+        function getTipValue(outerSelf) {
           /**
            * g6 tooltip的生命周期：先有src\app\monitor\topology\g6Assets\tooltip.js
            * 生成html字符，等待mouseover触发后，根据字段返回处理html节点更新
           */
-
+          const self = outerSelf;
           service.getData(resourceId, params).then((res) => {
             const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
             const liItems = tooltipDom.children[0]?.children;
@@ -35,6 +79,7 @@ export default {
                 const name = item.getAttribute('data-attr');
                 const valueDom = item.getElementsByClassName('value')[0];
                 // if (name.includes('usage')) {
+                  console.log('tipobj',tipObj);
                 if (tipObj[name].element === 'ratio') {
                   // render progressbar
                   const numValue = parseInt(res.data[name]) || 0;
@@ -55,12 +100,12 @@ export default {
                 } else if (tipObj[name].element === 'meta') {
                   const dict = tipObj[name].dict;
                   const metaName = res.data[name];
-                  const value = this.__getMetaLabel(metaName);
+                  const value = self.__getMetaLabel(metaName);
                   valueDom.innerHTML = value;
                 } else if (tipObj[name].element === 'enum') {
                   const dict = tipObj[name].dict;
                   const dictValue = res.data[name];
-                  const value = this.__translateByEnum(dict, dictValue);
+                  const value = self.__translateByEnum(dict, dictValue);
                   valueDom.innerHTML = value;
                 } else {
                   valueDom.innerHTML = res.data[name];
@@ -73,9 +118,9 @@ export default {
               })
             }
           });
-        } catch (error) {
-          console.error("node:mouseenter ~ error:", error)
+
         }
+
       }
     },
 
