@@ -8,6 +8,7 @@
     :fill="fill"
     :textColor="textColor"
     @change="change"
+    class="hite-check-group"
   >
     <el-checkbox :label="item.value" v-for="item in checkOptions" :key="item.value">{{ item.label }}</el-checkbox>
   </el-checkbox-group>
