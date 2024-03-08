@@ -88,7 +88,8 @@
         </p>
       </div>
     </el-card>
-    <audio ref="alarmBaritone" :loop="false" src="/static/media/alarm-baritone.mp3" preload="auto"></audio>
+    <audio ref="alarmAudio" :loop="false" src="/static/media/alarm-baritone.mp3" preload="auto"></audio>
+    <audio ref="reportAudio" :loop="false" src="/static/media/ding.mp3" preload="auto"></audio>
     <hite-beeper type="websocket" :topics="topic" @beep="loadTotal"></hite-beeper>
   </div>
 </template>
@@ -114,9 +115,9 @@ export default {
   created() {
     this.loadTotal();
     
-    // window.loadTotal = (...args) => {
-    //   this.loadTotal(...args);
-    // };
+    window.loadTotal = (...args) => {
+      this.loadTotal(...args);
+    };
   },
   mounted() {
     this.theme = window.localStorage.getItem('theme') || 'dark'
@@ -173,15 +174,19 @@ export default {
       })
     },
     loadTotal(data) {
-      console.log("loadTotal notice message", data)
       if (data) {
         const obj = getObject(data);
-        const topicData = getArray(obj[this.topic]);
-        const voiceEnable = topicData[0];
+        const msgList = getArray(obj[this.topic]);
+        const voiceConfig = getObject(msgList[0]);
+        const { voiceEnable, noticeType } = voiceConfig;
         
         // 播放告警声音
         if (this.$store.state.app.supportAutoplayAudio && voiceEnable) {
-          this.$refs.alarmBaritone.play();
+          if (noticeType === "alarm") {
+            this.$refs.alarmAudio.play();
+          } else if (noticeType === "report") {
+            this.$refs.reportAudio.play();
+          }
         }
       }
 
