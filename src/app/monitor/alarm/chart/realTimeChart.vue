@@ -166,6 +166,14 @@
         unitIndx++
         xAxisArr = Array.from(new Set(xAxisArr))
         xAxisArr.sort()
+        let max = 0
+        for(let idx of leftYAxisIndexs) {
+          this.chartData[idx].data.forEach(d => {
+            if(max < d.value) {
+              max = d.value
+            }
+          }) 
+        }
         yAxisOptions.push({
           type: 'value',
           // name: this.chartData[leftYAxisIndexs[0]].unit,
@@ -175,6 +183,10 @@
           //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
           // },
           // nameGap: 15,
+          interval: max / 5,
+          splitNumber: 5,
+          min: 0,
+          max: max,
           position: 'left',
           axisLine: {
             show: true,
@@ -248,6 +260,32 @@
           })
         })
         if(this.chartData.length > leftYAxisIndexs.length) {
+          let unitMaxObj = {}
+          this.chartData.forEach((item, index) => {
+            if(!leftYAxisIndexs.includes(index)) {
+              if((item.unit == null || item.unit == '')) {
+                item.data.forEach(d => {
+                  if(unitMaxObj['no-unit'] == null) {
+                    unitMaxObj['no-unit'] = d.value
+                  } else {
+                    if(unitMaxObj['no-unit'] < d.value) {
+                      unitMaxObj['no-unit'] = d.value
+                    }
+                  }
+                })
+              } else {
+                item.data.forEach(d => {
+                  if(unitMaxObj[item.unit] == null) {
+                    unitMaxObj[item.unit] = d.value
+                  } else {
+                    if(unitMaxObj[item.unit] < d.value) {
+                      unitMaxObj[item.unit] = d.value
+                    }
+                  }
+                })
+              }
+            }
+          })
           this.chartData.forEach((item, index) => {
             if(!leftYAxisIndexs.includes(index)) {
               if((item.unit == null || item.unit == '')) {
@@ -260,6 +298,10 @@
                     // nameTextStyle: {
                     //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                     // },
+                    interval: unitMaxObj['no-unit'] / 5,
+                    splitNumber: 5,
+                    min: 0,
+                    max: unitMaxObj['no-unit'],
                     position: 'right',
                     offset : 70 * (unitIndx - 1),
                     axisLine: {
@@ -312,6 +354,10 @@
                     // nameTextStyle: {
                     //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                     // },
+                    interval: unitMaxObj[item.unit] / 5,
+                    splitNumber: 5,
+                    min: 0,
+                    max: unitMaxObj[item.unit],
                     position: 'right',
                     offset : 70 * (unitIndx - 1),
                     axisLine: {
