@@ -1,8 +1,8 @@
 import { monitorRequest } from '@/api/restful-api'
 
-const list = (type,manufacturer) => {
+const list = (manufacturer) => {
   return monitorRequest({
-    url: '/api/v1/model/list/' + type + "/" + manufacturer,
+    url: '/api/v1/model/list/' + manufacturer,
     method: 'get',
   })
 }
