@@ -1,7 +1,7 @@
 <template>
   <div class="lineChart-container">
     <div ref="chart" style="width: 100%; height: 100%;"></div>
-    <no-data v-show="showNoData"></no-data>
+    <no-data v-show="isBeeper && showNoData"></no-data>
     <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency" @beep="init"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>

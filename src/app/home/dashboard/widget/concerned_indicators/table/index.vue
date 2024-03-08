@@ -144,10 +144,22 @@
                 if(colInfo == null) {
                   colInfo = metricsItem
                 }
+                let label = ''
+                if(metricsItem.alias != null && metricsItem.alias != '') {
+                  label = metricsItem.alias
+                  if(metricsItem && metricsItem.unit) {
+                    label += '('+ metricsItem.unit +')'
+                  }
+                } else {
+                  label = metricsItem.label
+                  if(metricsItem && metricsItem.unit) {
+                    label += '('+ metricsItem.unit +')'
+                  }
+                }
                 return {
                   name: metricsItem.name, 
                   // label: metricsItem && metricsItem.unit? metricsItem.label + '('+ metricsItem.unit +')': metricsItem.label, 
-                  label: metricsItem.alias != null && metricsItem.alias != ''? metricsItem.alias: metricsItem && metricsItem.unit? metricsItem.label + '('+ metricsItem.unit +')': metricsItem.label, 
+                  label: label, 
                   width: 100,
                   type: colInfo && colInfo.dataType === 'enum'? 'enum': 'String',
                   enum: colInfo && colInfo.dict? colInfo.dict: '',
@@ -194,10 +206,22 @@
                   }
                   val = '--'
                 }
+                let label = ''
+                if(metricsItem.alias != null && metricsItem.alias != '') {
+                  label = metricsItem.alias
+                  if(metricsItem && metricsItem.unit) {
+                    label += '('+ metricsItem.unit +')'
+                  }
+                } else {
+                  label = metricsItem.label
+                  if(metricsItem && metricsItem.unit) {
+                    label += '('+ metricsItem.unit +')'
+                  }
+                }
                 return {
                   name: metricsItem.name, 
                   // label: metricsItem && metricsItem.unit? metricsItem.label + '('+ metricsItem.unit +')': metricsItem.label, 
-                  label: metricsItem.alias != null && metricsItem.alias != ''? metricsItem.alias: metricsItem && metricsItem.unit? metricsItem.label + '('+ metricsItem.unit +')': metricsItem.label, 
+                  label: label, 
                   value: val
                 }
   

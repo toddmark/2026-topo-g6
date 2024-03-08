@@ -17,8 +17,8 @@
           <div class="hardware-info-row">
             <div class="hardware-info-item">
               <span class="info-title">速率：</span>
-              <hite-tooltip effect="dark" :content="this.__tFormatUnit(((Number.isNaN(Number(item.inBytes.value))? 0: item.inBytes.value) + (Number.isNaN(Number(item.outBytes.value))? 0: item.outBytes.value)), item.inBytes.unit)" placement="top-start">
-                <span class="info-text">{{ this.__tFormatUnit(((Number.isNaN(Number(item.inBytes.value))? 0: item.inBytes.value) + (Number.isNaN(Number(item.outBytes.value))? 0: item.outBytes.value)), item.inBytes.unit) }}</span>
+              <hite-tooltip effect="dark" :content="__tFormatUnit(((Number.isNaN(Number(item.inBytes.value))? 0: item.inBytes.value) + (Number.isNaN(Number(item.outBytes.value))? 0: item.outBytes.value)), item.inBytes.unit)" placement="top-start">
+                <span class="info-text">{{ __tFormatUnit(((Number.isNaN(Number(item.inBytes.value))? 0: item.inBytes.value) + (Number.isNaN(Number(item.outBytes.value))? 0: item.outBytes.value)), item.inBytes.unit) }}</span>
               </hite-tooltip>
             </div>
           </div>
@@ -28,8 +28,8 @@
                 <svg-icon icon-class="wd-port-flow-in-out" style="width: 40px; height: 40px;"/>
               </div>
               <div class="info-text-area">
-                <hite-tooltip effect="dark" :content="Number.isNaN(Number(item.inBytes.value))? 0: this.__tFormatUnit(item.inBytes.value, item.inBytes.unit)" placement="top-start">
-                  <span class="info-text-area-text">{{ Number.isNaN(Number(item.inBytes.value))? 0: this.__tFormatUnit(item.inBytes.value, item.inBytes.unit) }}</span>
+                <hite-tooltip effect="dark" :content="Number.isNaN(Number(item.inBytes.value))? 0: __tFormatUnit(item.inBytes.value, item.inBytes.unit)" placement="top-start">
+                  <span class="info-text-area-text">{{ Number.isNaN(Number(item.inBytes.value))? 0: __tFormatUnit(item.inBytes.value, item.inBytes.unit) }}</span>
                 </hite-tooltip>
                 <span class="info-text-area-title">输入流量</span>
               </div>
@@ -39,8 +39,8 @@
                 <svg-icon icon-class="wd-port-flow-in-out" style="width: 40px; height: 40px;"/>
               </div>
               <div class="info-text-area">
-                <hite-tooltip effect="dark" :content="Number.isNaN(Number(item.outBytes.value))? 0: this.__tFormatUnit(item.outBytes.value, item.outBytes.unit)" placement="top-start">
-                  <span class="info-text-area-text">{{ Number.isNaN(Number(item.outBytes.value))? 0: this.__tFormatUnit(item.outBytes.value, item.outBytes.unit) }}</span>
+                <hite-tooltip effect="dark" :content="Number.isNaN(Number(item.outBytes.value))? 0: __tFormatUnit(item.outBytes.value, item.outBytes.unit)" placement="top-start">
+                  <span class="info-text-area-text">{{ Number.isNaN(Number(item.outBytes.value))? 0: __tFormatUnit(item.outBytes.value, item.outBytes.unit) }}</span>
                 </hite-tooltip>
                 <span class="info-text-area-title">输出流量</span>
               </div>
@@ -49,7 +49,7 @@
         </div>
       </div>
     </div>
-    <no-data v-else></no-data>
+    <no-data v-else-if="isBeeper"></no-data>
     <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaitTable" ></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>

@@ -56,7 +56,7 @@
         </div>
       </div>
     </template>
-    <no-data v-if="!((lineTable == 'line' && form && form.length > 0) || (lineTable == 'table' && tableList && tableList.length > 0))"></no-data>
+    <no-data v-if="isBeeper && !((lineTable == 'line' && form && form.length > 0) || (lineTable == 'table' && tableList && tableList.length > 0))"></no-data>
     <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency" @beep="beeperRepait"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>

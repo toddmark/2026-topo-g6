@@ -159,8 +159,8 @@ export default {
     loadData() {
       let now = new Date();
       now.setHours(0, 0, 0, 0);
-      let beginTime = now.getTime() - 6 * 24 * 60 * 60 * 1000;
-      let endTime = now.getTime() + 24 * 60 * 60 * 1000;
+      let beginTime = now.getTime() - 6 * 24 * 60 * 60 * 1000 - 1;
+      let endTime = now.getTime() + 24 * 60 * 60 * 1000 - 1;
       return industrialScreenService.queryAlarmDayN({
         alarmLevel: '1,2,3,4,5',
         beginTime: beginTime,
@@ -188,7 +188,7 @@ export default {
       this.chartOption.xAxis[0].data = [];
       this.chartOption.series[0].data = [];
       this.alarmData.forEach(p => {
-        let date = new Date(p.date);
+        let date = new Date(p.time);
         this.chartOption.xAxis[0].data.push((date.getMonth() + 1) + "-" + date.getDate());
         this.chartOption.series[0].data.push(p.value);
         this.chartOption.series[1].data.push(p.value);

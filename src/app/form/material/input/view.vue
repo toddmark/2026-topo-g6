@@ -82,7 +82,11 @@ export default {
         let v = this.$refs.control_view;
         if (v != null && v.validate != null) {
           v.validate((valid, info) => {
+            if(valid){
               resolve(valid);
+            }else{
+              reject(info);
+            }
             })
             .catch((res, info) => {
               reject(res);
@@ -102,6 +106,7 @@ export default {
     },
     rules() {
       let rules = JSON.parse(JSON.stringify(this.element.rules));
+      console.log(rules);
       if (rules.currentValue.length > 1) {
         if (rules.currentValue[1].pattern == "") {
           rules.currentValue.splice(1, 1);

@@ -245,6 +245,8 @@ export default {
       } else if (level == "5") {
         return this.theme === 'light'? "urgency-light": "urgency-dark"
       }
+
+      return "";
     },
     goHomeMessage() {
       this.show = false;
@@ -436,34 +438,34 @@ export default {
   }
 
   .urgency-light {
-    background: rgba(248, 64, 64, 0.15);
+    background: rgba(248, 64, 64, 0.15) !important;
   }
   .senior-light {
-    background: rgba(172, 45, 233, 0.15)
+    background: rgba(172, 45, 233, 0.15) !important;
   }
   .lurgency-light {
-    background: rgba(248, 130, 64, 0.15)
+    background: rgba(248, 130, 64, 0.15) !important;
   }
   .general-light {
-    background: rgba(242, 235, 64, 0.15)
+    background: rgba(242, 235, 64, 0.15) !important;
   }
   .hint-light {
-    background: rgba(68, 178, 255, 0.15)
+    background: rgba(68, 178, 255, 0.15) !important;
   }
   .urgency-dark {
-    background: rgba(248, 64, 64, 0.2);
+    background: rgba(248, 64, 64, 0.2) !important;
   }
   .senior-dark {
-    background: rgba(172, 45, 233, 0.2)
+    background: rgba(172, 45, 233, 0.2) !important;
   }
   .lurgency-dark {
-    background: rgba(248, 130, 64, 0.2)
+    background: rgba(248, 130, 64, 0.2) !important;
   }
   .general-dark {
-    background: rgba(242, 235, 64, 0.2)
+    background: rgba(242, 235, 64, 0.2) !important;
   }
   .hint-dark {
-    background: rgba(68, 178, 255, 0.2)
+    background: rgba(68, 178, 255, 0.2) !important;
   }
 }
 </style>

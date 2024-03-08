@@ -70,7 +70,7 @@ let config = {
     title: '服务器设备性能TOP5',
     resourceClass: 'host',
     leftIndicator: {
-      name: 'host_cpus',
+      name: 'host_cpu',
       label: 'CPU',
       item: 'usage'
     },

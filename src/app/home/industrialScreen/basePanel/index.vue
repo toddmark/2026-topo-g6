@@ -1,5 +1,5 @@
 <template>
-  <div class="base-container flex-col">
+  <div class="base-container flex-col" v-loading="isLoading" element-loading-spinner="el-icon-loading" element-loading-background="rgba(0, 0, 0, 0.5)">
     <div class="base-header flex-row">
       <div class="base-header-left flex-row">
         <img class="base-header-bg" src="/static/images/industrialScreen/panel_header_icon.png" alt="bg"/>

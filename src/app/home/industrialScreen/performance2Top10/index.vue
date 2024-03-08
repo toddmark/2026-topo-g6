@@ -19,7 +19,7 @@
     .echart-tooltip {
       width: 256px;
       height: 100px;
-      background-color: rgba(255, 255, 255, 0.1) !important;
+      background-color: rgba(7, 11, 19, 0.8) !important;
       border-radius: 8px 8px 8px 8px !important;
       color: #FFFFFF !important;
       border: 0 !important;

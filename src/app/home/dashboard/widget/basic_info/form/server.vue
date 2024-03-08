@@ -15,8 +15,8 @@
               <td>{{ form.label }}</td>
             </hite-tooltip>
             <th>资源类型</th>
-            <hite-tooltip effect="dark" :content="__getMetaLabel(settingData.resourceClass)"  :disabled="__getMetaLabel(settingData.resourceClass) == null || __getMetaLabel(settingData.resourceClass) == ''" placement="top-start">
-              <td>{{ __getMetaLabel(settingData.resourceClass) }}</td>
+            <hite-tooltip effect="dark" :content="__getMetaLabel(form.metaClass)"  :disabled="__getMetaLabel(form.metaClass) == null || __getMetaLabel(form.metaClass) == ''" placement="top-start">
+              <td>{{ __getMetaLabel(form.metaClass) }}</td>
             </hite-tooltip>
           </tr>
           <tr class="tr">
