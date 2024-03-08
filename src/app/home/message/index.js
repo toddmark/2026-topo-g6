@@ -127,7 +127,16 @@ export default {
             row.content = content;
           }
           this.page = res.data.rows;
-          this.alarmConfig.total = res.data.total;
+          const { type } = this.selectedData;
+          const ifAlarmType = type == "1";
+          const ifReportType = type == "2";
+
+          if (ifAlarmType) {
+            this.alarmConfig.total = res.data.total;
+          } else if (ifReportType) {
+            this.reportConfig.total = res.data.total;
+          }
+
           this.refreshCount();
         } else {
           // this.$message.error("读取消息失败：" + res.message);
