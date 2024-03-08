@@ -59,8 +59,15 @@ const getSettings = function() {
   })
 }
 
+const getTopoTree = function() {
+  return monitorRequest({
+    url: '/api/v1/monitor/topology/category/tree',
+    method: 'get'
+  })
+}
 
 export default {
+  getTopoTree,
   queryResourceCount,
   queryAlarms,
   queryPerformanceTopN,

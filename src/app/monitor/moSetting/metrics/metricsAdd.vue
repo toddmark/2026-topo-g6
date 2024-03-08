@@ -3,7 +3,7 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button @click="goback">返回</hite-button>
-        <hite-button permission="monitor:metrics:add" @click="save">保存</hite-button>
+        <hite-button @click="save">保存</hite-button>
       </div>
       <section class="main-content">
         <hite-form

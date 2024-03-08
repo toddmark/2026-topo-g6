@@ -21,7 +21,7 @@ export default {
             name: "ip",
             label: "IP地址",
             width: 118,
-            // type: "IP",
+            type: "IP",
             // router: {
             //   name: "terminalLocationDetail",
             //   params: "ip",

@@ -60,36 +60,52 @@
           <span>{{ data.label }}</span>
         </div>
         <div class="node-operate">
-          <el-tooltip content="新建拓扑图" placement="bottom" v-permission="[`monitor:topology:add`]">
+          <!-- 文件夹操作  -->
+          <el-tooltip content="新建拓扑图" placement="bottom" v-if="!data.isLeaf"  v-permission="[`monitor:topology:add`]">
             <span
               @click.stop="openNameDialog('拓扑图', data, false)"
               class="item-ope"
             >
-              <svg v-if="!data.isLeaf" class="hite-iconfont">
+              <svg class="hite-iconfont">
                 <use xlink:href="#icon-tu"></use>
               </svg>
             </span>
           </el-tooltip>
-          <el-tooltip content="新建文件夹" placement="bottom" v-permission="[`monitor:topology:add`]">
+          <el-tooltip content="新建文件夹" placement="bottom" v-if="!data.isLeaf" v-permission="[`monitor:topology:add`]">
             <span
               @click.stop="openNameDialog('文件夹', data, false)"
               class="item-ope"
             >
-              <svg v-if="!data.isLeaf" class="hite-iconfont">
+              <svg class="hite-iconfont">
                 <use xlink:href="#icon-xinjianwenjianjia"></use>
               </svg>
             </span>
           </el-tooltip>
-          <el-tooltip v-permission="[`topology:id:${data.id}:edit`]" content="编辑" placement="bottom">
+          <el-tooltip content="编辑" placement="bottom" v-if="!data.isLeaf">
             <span @click.stop="operateClick('rename', data)" class="item-ope">
               <svg class="hite-iconfont">
                 <use xlink:href="#icon-zhongmingming"></use>
               </svg>
             </span>
           </el-tooltip>
-          <el-tooltip v-permission="[`monitor:topology:add`]" content="复制" placement="bottom">
+          <el-tooltip content="删除" placement="bottom" v-if="!data.isLeaf && (!data.children || data.children.length===0)">
+            <span @click.stop="operateClick('delete', data)" class="pop-item">
+              <svg class="hite-iconfont">
+                <use xlink:href="#icon-shanchutuoputu"></use>
+              </svg>
+            </span>
+          </el-tooltip>
+
+          <!-- topo图操作  -->
+          <el-tooltip content="编辑" placement="bottom" v-if="data.isLeaf" v-permission="[`topology:id:${data.id}:edit`]">
+            <span @click.stop="operateClick('rename', data)" class="item-ope">
+              <svg class="hite-iconfont">
+                <use xlink:href="#icon-zhongmingming"></use>
+              </svg>
+            </span>
+          </el-tooltip>
+          <el-tooltip content="复制" placement="bottom" v-if="data.isLeaf" v-permission="[`monitor:topology:add`]">
             <span
-              v-if="data.isLeaf"
               @click.stop="operateClick('copy', data)"
               class="pop-item"
             >
@@ -98,40 +114,14 @@
               </svg>
             </span>
           </el-tooltip>
-          <el-tooltip
-            v-permission="[`topology:id:${data.id}:del`]"
-            content="删除"
-            placement="bottom"
-            v-if="data.label !== '全网拓扑'"
-          >
+          <el-tooltip content="删除" placement="bottom" v-if="data.isLeaf && data.label !== '全网拓扑'" v-permission="[`topology:id:${data.id}:del`]">
             <span @click.stop="operateClick('delete', data)" class="pop-item">
               <svg class="hite-iconfont">
                 <use xlink:href="#icon-shanchutuoputu"></use>
               </svg>
             </span>
           </el-tooltip>
-          <!-- <el-popover placement="bottom-start" trigger="hover">
-            <span slot="reference" class="item-ope">
-              <svg class="hite-iconfont" aria-hidden="true">
-                <use xlink:href="#icon-gengduo"></use>
-              </svg>
-            </span>
-            <ul class="popover-operate">
-              <li @click="operateClick('rename', data)" class="pop-item">
-                重命名
-              </li>
-              <li
-                v-if="data.isLeaf"
-                @click="operateClick('copy', data)"
-                class="pop-item"
-              >
-                复制拓扑图
-              </li>
-              <li @click="operateClick('delete', data)" class="pop-item">
-                删除{{ data.isLeaf ? "拓扑图" : "文件夹" }}
-              </li>
-            </ul>
-          </el-popover> -->
+
         </div>
       </div>
     </el-tree>

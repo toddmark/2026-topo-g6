@@ -156,7 +156,7 @@
                                     <audio
                                       ref="auditionAudio"
                                       :loop="false"
-                                      src="/static/media/alarm-baritone.mp3"
+                                      src="/static/media/ding.mp3"
                                       preload="auto"
                                     />
                                   </div>

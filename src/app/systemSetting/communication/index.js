@@ -195,8 +195,11 @@ export default {
         this.selectDashBoard = null
         this.$refs.dashBoardTable.setCurrentRow()
       },
-      handleAuditionClick() {
-        this.$refs.auditionAudio.play();
+      handleAlarmAuditionClick() {
+        this.$refs.alarmAuditionAudio.play();
+      },
+      handleReportAuditionClick() {
+        this.$refs.reportAuditionAudio.play();
       },
     },
   };

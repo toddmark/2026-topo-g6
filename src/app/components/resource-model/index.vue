@@ -89,7 +89,7 @@ export default {
       this.init = false;
       this.options.splice(0, this.options.length);
       if(this.manufacturer != null && this.manufacturer != ""){
-        service.list(this.type, this.manufacturer).then(res => {
+        service.list(this.manufacturer).then(res => {
           if (res.status == 200) {
             for (let item of res.data) {
               if (item.children != null && item.children.length > 0) {
