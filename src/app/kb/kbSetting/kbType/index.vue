@@ -12,7 +12,7 @@
             <i class="iconfont" style="width: 16px; height: 16px;"
               :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'">&#xe623;</i>
           </div>
-          <div class="btn-wrapper btn-wrapper--save" :class="{disabled: !unsave}" title="保存" v-if="editable && ($hasPermission('knowledge:category:add') || $hasPermission('knowledge:category:edit'))" @click="save"
+          <div class="btn-wrapper btn-wrapper--save" :class="{disabled: !unsave}" title="保存" @click="save"
             v-loading="editLoading">
             <i class="iconfont" style="width: 16px; height: 16px;"
               :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'">&#xe67f;</i>
