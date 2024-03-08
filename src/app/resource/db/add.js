@@ -44,7 +44,7 @@ export default {
             this.$success("保存成功");
             this.$toPage("resourceDB", true);
           }else{
-            // this.$message.error(res.message);
+            this.$errorTip("保存失败:" +res.message);
           }
         }).catch(err => {
           // this.$message.error("保存失败");
