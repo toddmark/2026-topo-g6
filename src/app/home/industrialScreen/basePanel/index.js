@@ -22,6 +22,7 @@ export default {
       nextTabIndex: null,
       ignoreBeepCount: 0,
       isLoading: false,
+      isTabChanging: false,
     }
   },
   computed: {},
@@ -33,15 +34,20 @@ export default {
   },
   methods: {
     applyChangeTab(nextTabIndex) {
+      if(this.isTabChanging){
+        return;
+      }
       if (typeof nextTabIndex === 'number') {
         this.nextTabIndex = nextTabIndex
         this.ignoreBeepCount = 1; //跳过一次自动切换,避免人工刚切换又自动切回去
         this.isLoading = true;
+        this.isTabChanging = true;
         this.$emit('applyTabChange', this.nextTabIndex)
       } else {
         if (this.ignoreBeepCount > 0) {
           this.ignoreBeepCount--;
         } else {
+          this.isTabChanging = true;
           this.$emit('applyTabChange', this.nextTabIndex)
         }
       }
@@ -53,6 +59,7 @@ export default {
         this.nextTabIndex = 0;
       }
       this.isLoading = false;
+      this.isTabChanging = false;
       this.$emit('tabChanged', this.currentTabIndex)
     }
   },
