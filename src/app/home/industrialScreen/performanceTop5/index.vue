@@ -49,6 +49,17 @@
   .data-chart{
     width: 100%;
     height: 100%;
+
+    ::v-deep {
+      .echart-tooltip {
+        background-color: rgba(7, 11, 19, 0.8) !important;
+        border-radius: 8px 8px 8px 8px !important;
+        color: #FFFFFF !important;
+        border: 0 !important;
+        white-space: break-spaces !important;
+        font-size: 12px !important;
+      }
+    }
   }
 
 </style>

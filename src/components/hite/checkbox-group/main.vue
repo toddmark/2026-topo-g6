@@ -9,6 +9,7 @@
     :textColor="textColor"
     @input="input"
     @change="change"
+    class="hite-check-group"
   >
     <slot></slot>
   </el-checkbox-group>

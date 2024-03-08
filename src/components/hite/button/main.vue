@@ -49,7 +49,7 @@ export default {
     permission: String,
     timeout: {
       type: Number,
-      default: 1000
+      default: 500
     },
   },
   data() {
@@ -80,6 +80,9 @@ export default {
       const callNow = !this.timer;
       this.timer = setTimeout(() => {
         this.timer = null;
+        if (!callNow) {
+          this.$emit('click', evt)
+        }
       }, this.timeout)
       if (callNow) {
         this.$emit('click', evt)
