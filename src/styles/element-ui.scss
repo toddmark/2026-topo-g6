@@ -689,6 +689,19 @@
   }
 }
 
+.hite-check-group {
+  white-space: nowrap;
+  .el-checkbox {
+    margin-right: 16px;
+  }
+  // display: flex;
+  // justify-content: space-between;
+  // align-items: center;
+  // .el-checkbox {
+  //   margin-right: 0;
+  // }
+}
+
 .el-input-number {
 
   &.is-controls-right[class*=mini] {
