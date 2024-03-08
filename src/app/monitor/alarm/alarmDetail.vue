@@ -32,7 +32,7 @@
                   "
                 >
                   <hite-col :span="12">
-                    <hite-form-item :label="getAlarmLabel()" prop="alarmLabel">
+                    <hite-form-item label="告警名称" prop="alarmLabel">
                       <hite-input
                         v-model="form.alarmLabel"
                         :readonly="true"
@@ -49,7 +49,7 @@
                 <!-- first row -->
                 <hite-row v-if="['storm'].includes(form.alarmType)">
                   <hite-col :span="24">
-                    <hite-form-item label="告警名称" prop="alarmLabel">
+                    <hite-form-item label="告警规则" prop="alarmLabel">
                       <hite-input
                         v-model="form.alarmLabel"
                         type="textarea"
