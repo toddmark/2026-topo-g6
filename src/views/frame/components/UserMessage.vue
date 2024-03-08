@@ -96,7 +96,7 @@
 
 <script>
 import userService from "@/api/userService";
-import { getObject, getArray } from "@/utils/index";
+import { getObject, getArray, tryParse } from "@/utils/index";
 
 export default {
   components: {
@@ -115,9 +115,9 @@ export default {
   created() {
     this.loadTotal();
     
-    window.loadTotal = (...args) => {
-      this.loadTotal(...args);
-    };
+    // window.loadTotal = (...args) => {
+    //   this.loadTotal(...args);
+    // };
   },
   mounted() {
     this.theme = window.localStorage.getItem('theme') || 'dark'
@@ -177,7 +177,7 @@ export default {
       if (data) {
         const obj = getObject(data);
         const msgList = getArray(obj[this.topic]);
-        const voiceConfig = getObject(msgList[0]);
+        const voiceConfig = tryParse(msgList[0]);
         const { voiceEnable, noticeType } = voiceConfig;
         
         // 播放告警声音
