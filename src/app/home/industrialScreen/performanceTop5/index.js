@@ -27,7 +27,20 @@ export default {
       chart: null,
       chartOption: {
         tooltip: {
-          show: false
+          show: true,
+          trigger: 'item',
+          axisPointer: {
+            type: 'none'
+          },
+          triggerOn: 'mousemove',
+          className: 'echart-tooltip',
+          appendToBody:false,
+          position:function (point){
+            return [point[0]+25,point[1]-10];
+          },
+          formatter: function(params){
+            return Math.floor(params.value<0?-params.value:params.value) + ' %'
+          }
         },
         legend: {
           show: false
