@@ -526,7 +526,9 @@ export default {
 
         this.dialogUserInfoCfmLoading = true;
 
-        accountService.editAccount(this.accountForm).then(res => {
+        const { id, email, mobile } = this.accountForm;
+
+        accountService.updateAccountInfo({ id, email, mobile }).then(res => {
           if (res.status === 200) {
             this.$message({
               message: '保存成功',
