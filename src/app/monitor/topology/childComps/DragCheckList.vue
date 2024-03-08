@@ -133,7 +133,7 @@ export default {
     top: 0;
     width: 100%;
     height: 100%;
-    z-index: 1;
+    z-index: 9;
     cursor: not-allowed;
     opacity: 0.7;
     background: var(--basic-bg-color);

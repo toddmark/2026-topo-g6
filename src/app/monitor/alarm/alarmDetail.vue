@@ -32,7 +32,7 @@
                   "
                 >
                   <hite-col :span="12">
-                    <hite-form-item label="告警名称" prop="alarmLabel">
+                    <hite-form-item :label="getAlarmLabel()" prop="alarmLabel">
                       <hite-input
                         v-model="form.alarmLabel"
                         :readonly="true"

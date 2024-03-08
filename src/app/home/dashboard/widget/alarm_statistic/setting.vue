@@ -2,7 +2,7 @@
   <div class="container widgetDialog-container">
     <section class="main-collapse-wrapper">
       <section class="main-content">
-        <hite-form :model="form" :rules="rules" label-position="right" label-width="88px" ref="form" class="content-form">
+        <hite-form :model="form" :rules="rules" label-position="right" label-width="78px" ref="form" class="content-form">
           <hite-collapse>
             <hite-collapse-item title="基本信息" name="1">
               <main class="content">
@@ -30,13 +30,11 @@
             <hite-collapse-item title="配置信息" name="2">
               <main class="content">
                 <hite-row>
-                  <hite-col :span="16">
+                  <hite-col :span="12">
                     <hite-form-item label="告警等级">
                       <alarm-input v-model="form.alarmLevel" multiple />
                     </hite-form-item>
                   </hite-col>
-                </hite-row>
-                <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="图表类型">
                       <el-radio-group v-model="form.chartType">

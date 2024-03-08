@@ -68,20 +68,34 @@ export default {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
+  // flex-wrap: wrap;
   padding-right: 20px;
 
   ::v-deep {
     .el-radio {
-      margin-right: 0;
-    }
-
-    .el-checkbox {
-      margin-right: 0;
-
+      flex: 1;
+      margin-right: 16px;
+      display: flex;
+      align-items: center;
       &:last-of-type {
         margin-right: 0;
       }
+      .el-radio__label {
+        flex: 1;
+      }
+    }
+
+    .el-checkbox {
+      // flex: 1;
+      margin-right: 4px;
+      // display: flex;
+      // align-items: center;
+      &:last-of-type {
+        margin-right: 0;
+      }
+      // .el-checkbox__label {
+      //   flex: 1;
+      // }
     }
   }
 }
