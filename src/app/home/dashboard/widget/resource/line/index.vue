@@ -72,32 +72,48 @@
             }
             const series = []
             const legendData = []
+            let maxValue = 0
             this.settingData.propertiesArr.forEach(prop => {
               let seriesData = null
               if(prop == 'resource') {
-                seriesData = this.form.map((item, index) => ({
-                  value: [item.label, item.count],
-                  label: {
-                    color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                    show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1 && item.count != null && item.count != 0,
+                seriesData = this.form.map((item, index) => {
+                  if(maxValue < item.count) {
+                    maxValue = item.count
                   }
-                }))
+                  return {
+                    value: [item.label, item.count],
+                    label: {
+                      color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                      show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1 && item.count != null && item.count != 0,
+                    }
+                  }
+                })
               } else if(prop == 'workingState') {
-                seriesData = this.form.map((item, index) => ({
-                  value: [item.label, item.workingState],
-                  label: {
-                    color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                    show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1 && item.workingState != null && item.workingState != 0,
+                seriesData = this.form.map((item, index) => {
+                  if(maxValue < item.workingState) {
+                    maxValue = item.workingState
                   }
-                }))
+                  return {
+                    value: [item.label, item.workingState],
+                    label: {
+                      color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                      show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1 && item.workingState != null && item.workingState != 0,
+                    }
+                  }
+                })
               } else {
-                seriesData = this.form.map((item, index) => ({
-                  value: [item.label, item.alarm],
-                  label: {
-                    color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                    show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1 && item.alarm != null && item.alarm != 0,
+                seriesData = this.form.map((item, index) => {
+                  if(maxValue < item.alarm) {
+                    maxValue = item.alarm
                   }
-                }))
+                  return {
+                    value: [item.label, item.alarm],
+                    label: {
+                      color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                      show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1 && item.alarm != null && item.alarm != 0,
+                    }
+                  }
+                })
               }
               legendData.push({
                 name: prop == 'resource'? '资源数量': prop == 'workingState'? '在线数量': '告警数量',
@@ -175,7 +191,10 @@
               },
               yAxis: {
                 type: 'value',
-                minInterval: 1,
+                interval: Math.ceil(maxValue / 5),
+                splitNumber: 5,
+                min: 0,
+                max: Math.ceil(maxValue / 5) * 5,
                 axisLine: {
                   show: true,
                   "lineStyle": {
