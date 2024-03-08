@@ -84,7 +84,7 @@ const TopoEdge = (options) => {
     const shape = group.get('children')[0];
     const mode = ref.graph.getCurrentMode();
 
-    const { config, labelCfg, showLabel, stpStatus, workingState,
+    let { config, labelCfg, showLabel, stpStatus, workingState,
       alarmCount, maxLevel } = cfg;
 
     // 告警动画处理
@@ -176,6 +176,15 @@ const TopoEdge = (options) => {
     group.toBack();
   }
 
+  function setState(name, value, edge) {
+    const group = edge.getContainer();
+    const path = group.find(ele => ele.get('name') === 'edge-shape');
+
+    if (name === 'selected') {
+      path.attr('lineWidth', value ? 4 : 1)
+    }
+  }
+
   G6.registerEdge(
     'topo-line',
     {
@@ -186,6 +195,7 @@ const TopoEdge = (options) => {
        * @param  {G.Group} group 图形分组，边中的图形对象的容器
        */
       afterDraw,
+      setState,
       /**
        * 更新边，包含文本
        * @override
@@ -203,18 +213,21 @@ const TopoEdge = (options) => {
   G6.registerEdge('topo-quadratic', {
     labelAutoRotate: true,
     afterDraw,
+    setState,
     update: undefined,
   }, 'quadratic',);
 
   G6.registerEdge('topo-polyline', {
     labelAutoRotate: true,
     afterDraw,
+    setState,
     update: undefined,
   }, 'polyline',);
 
   G6.registerEdge('topo-cubic', {
     labelAutoRotate: true,
     afterDraw,
+    setState,
     update: undefined,
   }, 'cubic',);
 

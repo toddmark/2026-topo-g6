@@ -138,34 +138,54 @@
         <template slot="title">
           TIP信息
           <span
-            v-if="form.resourceId"
-            class="collapse-title-reset"
-            @click.stop="tipInfoReset"
+            v-if="tipInfoBtnEdit"
+            class="collapse-title-edit"
+            @click.stop="tipInfoEdit"
           >
-            <hite-svg-theme class="icon" :icon="'#icon-zhongzhi'" />
+            <el-tooltip key="edit-tipInfo" content="编辑" placement="bottom">
+              <hite-svg-theme class="icon" icon="#icon-bianji" />
+            </el-tooltip>
+          </span>
+          <span v-else class="collapse-title-reset" @click.stop="tipInfoReset">
+            <el-tooltip key="reset-tip-info" content="重置" placement="bottom">
+              <hite-svg-theme class="icon" :icon="'#icon-zhongzhi'" />
+            </el-tooltip>
           </span>
         </template>
         <DragCheckListVue
           :listData="tipInfoTreeData"
           ref="tipInfoList"
           @check="tipInfoCheck"
+          :disabled="!tipInfoBtnEdit"
         />
       </el-collapse-item>
       <el-collapse-item v-if="form.resourceId" name="4">
         <template slot="title">
           右键菜单信息
           <span
-            v-if="form.resourceId"
-            class="collapse-title-reset"
-            @click.stop="rightMenuReset"
+            v-if="contextMenuBtnEdit"
+            class="collapse-title-edit"
+            @click.stop="contextMenuEdit"
           >
-            <hite-svg-theme class="icon" :icon="'#icon-zhongzhi'" />
+            <el-tooltip key="edit-tipInfo" content="编辑" placement="bottom">
+              <hite-svg-theme class="icon" icon="#icon-bianji" />
+            </el-tooltip>
+          </span>
+          <span
+            v-else
+            class="collapse-title-reset"
+            @click.stop="contextMenuReset"
+          >
+            <el-tooltip key="reset-menu-info" content="重置" placement="bottom">
+              <hite-svg-theme class="icon" :icon="'#icon-zhongzhi'" />
+            </el-tooltip>
           </span>
         </template>
         <DragCheckListVue
-          :listData="rightMenuTreeData"
-          ref="rightMenuList"
-          @check="rightMenuCheck"
+          :listData="contextMenuTreeData"
+          ref="contextMenuList"
+          @check="contextMenuCheck"
+          :disabled="!contextMenuBtnEdit"
         />
       </el-collapse-item>
     </el-collapse>
@@ -221,7 +241,9 @@ export default {
         config: {
           arrow: "",
           tipInfo: [],
+          tipInfoDisabled: true,
           contextMenuInfo: [],
+          contextMenuInfoDisabled: true,
           performance: {},
           resourceInfo: {},
           labelName: "",
@@ -234,15 +256,17 @@ export default {
         resourceId: null,
         resourceClass: "topology.default",
       },
+      tipInfoBtnEdit: false,
+      contextMenuBtnEdit: false,
       origin: {
         label: "",
         showHalo: false,
         performance: {},
         tipInfo: [],
-        rightMenuTreeData: [],
+        contextMenuTreeData: [],
       },
       topoConfig: {},
-      rightMenuTreeData: RIGHT_MENU,
+      contextMenuTreeData: RIGHT_MENU,
       tipInfoTreeData: [],
       linkLabelOptions,
     };
@@ -282,7 +306,7 @@ export default {
         }
         if (this.form.config.contextMenuInfo?.length > 0) {
           this.$nextTick(() => {
-            this.$refs.rightMenuList.setCheckedKeys(config.contextMenuInfo);
+            this.$refs.contextMenuList.setCheckedKeys(config.contextMenuInfo);
           });
         }
 
@@ -315,7 +339,7 @@ export default {
       }
     },
 
-    rightMenuCheck(data) {
+    contextMenuCheck(data) {
       this.form.config.contextMenuInfo = data;
       this.$emit("updateNodeInfo", this.form);
     },
@@ -362,19 +386,41 @@ export default {
       this.$emit("updateNodeInfo", this.form);
     },
 
+    tipInfoEdit() {
+      this.tipInfoBtnEdit = false;
+      this.form.config.tipInfoDisabled = false;
+      this.$emit("updateNodeInfo", this.form);
+    },
+
     tipInfoReset() {
+      this.tipInfoBtnEdit = true;
+      this.form.config.tipInfoDisabled = true;
+
       this.form.config.tipInfo = [];
       this.tipInfoTreeData = JSON.parse(JSON.stringify(this.origin.tipInfo));
       this.$refs.tipInfoList?.setCheckedKeys([]);
       this.$emit("updateNodeInfo", this.form);
     },
 
-    rightMenuReset() {
+    contextMenuEdit() {
+      this.contextMenuBtnEdit = false;
+      this.form.config.contextMenuInfoDisabled = false;
+
       this.form.config.contextMenuInfo = [];
-      this.rightMenuTreeData = JSON.parse(JSON.stringify(RIGHT_MENU));
-      this.$refs.rightMenuList?.setCheckedKeys([]);
+      this.contextMenuTreeData = JSON.parse(JSON.stringify(RIGHT_MENU));
+      this.$refs.contextMenuList?.setCheckedKeys([]);
       this.$emit("updateNodeInfo", this.form);
     },
+
+    contextMenuReset() {
+      this.contextMenuBtnEdit = true;
+      this.form.config.contextMenuInfoDisabled = true;
+      this.form.config.contextMenuInfo = [];
+      this.contextMenuTreeData = this.origin.contextMenuTreeData;
+      this.$refs.contextMenuList?.setCheckedKeys([]);
+      this.$emit("updateNodeInfo", this.form);
+    },
+
   },
 };
 </script>

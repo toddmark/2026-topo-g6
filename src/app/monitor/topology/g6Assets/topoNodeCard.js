@@ -263,7 +263,7 @@ const TopoNode = (options) => {
 
         group.sort();
 
-        if (true || !config.isVirtualNode && config.hasDeleted) {
+        if (!config.isVirtualNode && config.hasDeleted) {
           // delete icon
           group.addShape('rect', {
             attrs: {

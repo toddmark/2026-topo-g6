@@ -553,6 +553,7 @@ export default {
     },
 
     contextMenuCheck(data) {
+      console.log("🚀 ~ contextMenuCheck ~ data:", data);
       this.form.config.contextMenuInfo = data;
       this.$emit("updateNodeInfo", this.form);
     },
@@ -655,17 +656,21 @@ export default {
       toolService.getContextMenu(metaClass).then((res) => {
         const originData = res.data.map((item) => {
           return {
-            id: item.value,
-            label: item.label,
-            name: item.label,
-            checked: false,
+            id: item.columnValue,
+            label: item.columnLabel,
+            name: item.columnValue,
+            checked: item.selected,
           };
         });
         const { config } = this.form;
         this.origin.contextMenuTreeData = originData;
-        if (config.contextMenuInfo?.length === 0) {
+
+        if (config.contextMenuInfo && config.contextMenuInfo.length > 0) {
+          this.contextMenuTreeData = config.contextMenuInfo;
+        } else {
           this.contextMenuTreeData = originData;
         }
+        this.$refs.contextMenuList?.setCheckedKeys(this.contextMenuTreeData);
       });
     },
   },

@@ -390,7 +390,6 @@ export default {
             } else {
               showLabel = this.config.linkLabelType.length > 0;
             }
-            console.log('sss',showLabel);
 
             item.update({
               showLabel,
@@ -403,6 +402,7 @@ export default {
           break;
 
         case "search":
+          //! 这里大部分逻辑不会走，搜索的真正入口在 src\app\monitor\topology\childComps\TopoTool.vue changeSearchLabel
           if (this.lastSearchItem) {
             this.lastSearchItem.setState("selected", false);
           }
@@ -453,7 +453,6 @@ export default {
           })
 
           items = items.concat(tempEdges, tempComboxs);
-
           if (items.length === 0) {
             this.$message.error("没有找到");
             return;
@@ -468,8 +467,10 @@ export default {
             item.setState("selected", false);
           });
 
+
           if (items.length >= 1) {
             items.forEach(item => {
+
               item.setState("selected", true);
               // this.$nextTick(() => {
               //   item.update({})
