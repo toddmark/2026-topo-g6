@@ -191,6 +191,7 @@ export default {
     },
 
     reconnect(row, resolve, reject) {
+      const { id } = row;
       toolService.testConnection(id, this.credential.id).then(res => {
         if (res.status == 200) {
           if (res.data === true) {

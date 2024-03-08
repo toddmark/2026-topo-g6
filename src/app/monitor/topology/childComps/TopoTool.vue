@@ -562,7 +562,7 @@ import {
   nodeLabelOptions,
   linkLabelOptions,
 } from "../constant";
-import { executeAnimation } from "../g6Assets/utils";
+import { executeAnimation, formatEdgeColor } from "../g6Assets/utils";
 import componentType from "../../moSetting/componentType";
 export default {
   name: "TopoTool",
@@ -998,6 +998,7 @@ export default {
       const target = this.graph.findById(trueId);
       if (target) {
         target.setState("selected", true);
+
         executeAnimation(target, this.graph);
       } else {
         this.clickToolItem("search");

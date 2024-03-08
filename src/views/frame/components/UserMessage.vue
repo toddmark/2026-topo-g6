@@ -88,7 +88,8 @@
         </p>
       </div>
     </el-card>
-    <audio ref="alarmBaritone" :loop="false" src="/static/media/alarm-baritone.mp3" preload="auto"></audio>
+    <audio ref="alarmAudio" :loop="false" src="/static/media/alarm-baritone.mp3" preload="auto"></audio>
+    <audio ref="reportAudio" :loop="false" src="/static/media/ding.mp3" preload="auto"></audio>
     <hite-beeper type="websocket" :topics="topic" @beep="loadTotal"></hite-beeper>
   </div>
 </template>
@@ -114,9 +115,9 @@ export default {
   created() {
     this.loadTotal();
     
-    // window.loadTotal = (...args) => {
-    //   this.loadTotal(...args);
-    // };
+    window.loadTotal = (...args) => {
+      this.loadTotal(...args);
+    };
   },
   mounted() {
     this.theme = window.localStorage.getItem('theme') || 'dark'
@@ -173,15 +174,19 @@ export default {
       })
     },
     loadTotal(data) {
-      console.log("loadTotal notice message", data)
       if (data) {
         const obj = getObject(data);
-        const topicData = getArray(obj[this.topic]);
-        const voiceEnable = topicData[0];
+        const msgList = getArray(obj[this.topic]);
+        const voiceConfig = getObject(msgList[0]);
+        const { voiceEnable, noticeType } = voiceConfig;
         
         // 播放告警声音
         if (this.$store.state.app.supportAutoplayAudio && voiceEnable) {
-          this.$refs.alarmBaritone.play();
+          if (noticeType === "alarm") {
+            this.$refs.alarmAudio.play();
+          } else if (noticeType === "report") {
+            this.$refs.reportAudio.play();
+          }
         }
       }
 
@@ -245,6 +250,8 @@ export default {
       } else if (level == "5") {
         return this.theme === 'light'? "urgency-light": "urgency-dark"
       }
+
+      return "";
     },
     goHomeMessage() {
       this.show = false;
@@ -436,34 +443,34 @@ export default {
   }
 
   .urgency-light {
-    background: rgba(248, 64, 64, 0.15);
+    background: rgba(248, 64, 64, 0.15) !important;
   }
   .senior-light {
-    background: rgba(172, 45, 233, 0.15)
+    background: rgba(172, 45, 233, 0.15) !important;
   }
   .lurgency-light {
-    background: rgba(248, 130, 64, 0.15)
+    background: rgba(248, 130, 64, 0.15) !important;
   }
   .general-light {
-    background: rgba(242, 235, 64, 0.15)
+    background: rgba(242, 235, 64, 0.15) !important;
   }
   .hint-light {
-    background: rgba(68, 178, 255, 0.15)
+    background: rgba(68, 178, 255, 0.15) !important;
   }
   .urgency-dark {
-    background: rgba(248, 64, 64, 0.2);
+    background: rgba(248, 64, 64, 0.2) !important;
   }
   .senior-dark {
-    background: rgba(172, 45, 233, 0.2)
+    background: rgba(172, 45, 233, 0.2) !important;
   }
   .lurgency-dark {
-    background: rgba(248, 130, 64, 0.2)
+    background: rgba(248, 130, 64, 0.2) !important;
   }
   .general-dark {
-    background: rgba(242, 235, 64, 0.2)
+    background: rgba(242, 235, 64, 0.2) !important;
   }
   .hint-dark {
-    background: rgba(68, 178, 255, 0.2)
+    background: rgba(68, 178, 255, 0.2) !important;
   }
 }
 </style>

@@ -18,7 +18,7 @@
           <div class="btns-wrapper">
             <hite-button key="button1" v-show="mode == 'add' || mode == 'edit'" @click="goBack">返回</hite-button>
             <hite-button key="button2" v-show="mode == 'add' || mode == 'edit'"
-              @click="saveOfflineRule" :disabled="mode == 'edit' && !unsave" v-if="$hasPermission('monitor:offlineRule:add') || $hasPermission('monitor:offlineRule:edit')">保存</hite-button>
+              @click="saveOfflineRule" :disabled="mode == 'edit' && !unsave">保存</hite-button>
             <hite-button key="button3" class="to-add-btn" v-show="mode == 'review' || mode == 'edit'"
               @click="toAdd" permission="monitor:offlineRule:add">新增</hite-button>
             <hite-button key="button4" v-show="mode == 'review' && form.id != null"

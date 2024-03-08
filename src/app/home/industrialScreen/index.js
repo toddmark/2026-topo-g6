@@ -5,6 +5,7 @@ import IndustrialScreenAlarm7d from "@/app/home/industrialScreen/alarm7d/index.v
 import IndustrialScreenHealth from "@/app/home/industrialScreen/health/index.vue";
 import IndustrialScreenAlarm from "@/app/home/industrialScreen/alarm/index.vue";
 import IndustrialScreenTopo from "@/app/home/industrialScreen/topo/index.vue";
+import IndustrialScreenTopoRef from "@/app/home/industrialScreen/topoRef/index.vue";
 import industrialScreenService from '@/api/home/industrialScreenService.js';
 // import './mock.js';
 import midLeftJson from "./midLeft.json"
@@ -20,6 +21,7 @@ export default {
   name: "industrialScreen",
   components: {
     IndustrialScreenTopo,
+    IndustrialScreenTopoRef,
     IndustrialScreenAlarm,
     IndustrialScreenHealth,
     IndustrialScreenAlarm7d,

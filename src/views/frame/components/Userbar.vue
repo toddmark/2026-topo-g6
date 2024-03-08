@@ -65,7 +65,7 @@
           <hite-row>
             <hite-col :span="12">
               <hite-form-item class="person-form-item" label="角色">
-                <hite-org-input v-model="personForm.departmentId" readonly></hite-org-input>
+                <hite-input :value="rolesName" readonly></hite-input>
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
@@ -271,6 +271,7 @@ export default {
         email: null,
         mobile: null,
       },
+      roles: [],
       accountFormRules: {
         mobile: [
           { required: true, message: "不能为空", trigger: "blur" },
@@ -325,7 +326,10 @@ export default {
       'sidebar',
       'avatar',
       'device'
-    ])
+    ]),
+    rolesName() {
+      return this.roles.map((item) => item.label).join(",");
+    },
   },
   created() {
     this.userInfo = this.$store.getters.userInfo
@@ -377,6 +381,21 @@ export default {
       })
 
       promiseList.push(getAccountInfoPromise);
+
+      const getRolesByAccountIdPromise = accountService.getRolesByAccountId(this.userInfo.id).then(res => {
+        if (res.status === 200) {
+          if (res.data == null)
+            return false
+          this.roles = []
+          for (let i = 0; i < res.data.length; i++) {
+            this.roles.push(res.data[i])
+          }
+        } else {
+          this.$errorTip(res.message)
+        }
+      })
+
+      promiseList.push(getRolesByAccountIdPromise);
 
       return Promise.allSettled(promiseList);
     },
@@ -507,7 +526,9 @@ export default {
 
         this.dialogUserInfoCfmLoading = true;
 
-        accountService.editAccount(this.accountForm).then(res => {
+        const { id, email, mobile } = this.accountForm;
+
+        accountService.updateAccountInfo({ id, email, mobile }).then(res => {
           if (res.status === 200) {
             this.$message({
               message: '保存成功',

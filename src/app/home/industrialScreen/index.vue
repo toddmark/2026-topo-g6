@@ -46,7 +46,8 @@
       </div>
 
       <div class="industrial-screen-topo-container">
-        <industrial-screen-topo :config="config.topoConfig" />
+        <industrial-screen-topo-ref :config="config.topoRefConfig" v-if="config.topoRefConfig.active" />
+        <industrial-screen-topo :config="config.topoConfig" v-else />
       </div>
       <hite-beeper type="timer" :timeout="1" @beep="updateDate"></hite-beeper>
     </div>

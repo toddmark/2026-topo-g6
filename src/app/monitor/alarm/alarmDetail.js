@@ -924,5 +924,13 @@ export default {
     closeLeaveMessageTooltip() {
       this.showLeaveMessageTooltip = false;
     },
+
+    getAlarmLabel() {
+      if (['storm'].includes(this.form.alarmType)) {
+        return '告警规则';
+      } else {
+        return '告警名称';
+      }
+    }
   },
 };

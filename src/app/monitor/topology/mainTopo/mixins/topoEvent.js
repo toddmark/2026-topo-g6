@@ -357,19 +357,7 @@ export default {
 
       graph.on("edge:click", (evt) => {
         const { item, target } = evt;
-        const model = item.getModel();
-        const path = item.get('group').findAll(() => true)[0];
-        const result = formatEdgeColor(model);
-
         graph.setItemState(item, "selected", !item.hasState("selected")); // 切换选中
-        graph.updateItem(item, {
-          stateStyles: {
-            selected: {
-              lineWidth: 4,
-              stroke: result.stroke,
-            }
-          }
-        })
       });
 
       graph.on("edge:dblclick", (evt) => {

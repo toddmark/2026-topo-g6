@@ -43,6 +43,16 @@ const editAccount = (accountEditModel) => {
     data: accountEditModel
   })
 }
+// 
+// 编辑联系方式
+const updateAccountInfo = (data) => {
+  return ssoRequest({
+    url: 'api/v1/sso/account/updateAccountInfo',
+    method: 'put',
+    data,
+  })
+}
+
 //通过ID查询账户
 const queryAccountById = (id) => {
   return ssoRequest({
@@ -94,6 +104,7 @@ export default {
   deleteAccount,
   addAccount,
   editAccount,
+  updateAccountInfo,
   getRolesByAccountId,
   queryAccountById,
   getAccountInfo,
