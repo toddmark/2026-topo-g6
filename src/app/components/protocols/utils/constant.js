@@ -8,3 +8,18 @@ export const fangshiOptions = [
     value: "originPing",
   },
 ];
+
+export const banbenOptions = [
+  {
+    label: "SSH1",
+    value: "SSHyi",
+  },
+  {
+    label: "SSH2",
+    value: "SSHer",
+  },
+  {
+    label: "自动",
+    value: "zidong",
+  },
+];
