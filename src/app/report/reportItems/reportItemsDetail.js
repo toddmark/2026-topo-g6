@@ -304,10 +304,12 @@ export default {
                     xAxis.unshift(data[categoryExpression.express])
                   }
                 }
+                const dataLen = Object.keys(obj).length
                 for(let key in obj) {
                   series.push({
                     name: key,
                     type: 'line',
+                    symbolSize: dataLen == 1? 5: 0,
                     data: obj[key]
                   })
                 }

@@ -1,6 +1,7 @@
 import pingTool from "../ping/index.vue";
 import snmpTool from "../snmp/index.vue";
 import sshTool from "../ssh/index.vue";
+import telnetTool from "../telnet/index.vue";
 
 export default {
   name: "ToolsDialog",
@@ -8,11 +9,11 @@ export default {
     pingTool,
     snmpTool,
     sshTool,
+    telnetTool,
   },
   props: {
     config: {
       type: Object,
-      default: () => getDefaultConfig()
     },
   },
   computed: {

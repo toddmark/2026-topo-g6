@@ -17,7 +17,8 @@ export const getPingConfig = () => {
       packageTimeout: 1,
       packageSize: 50,
       packageCount: 5,
-      samplingId: null
+      samplingId: null,
+      fangshi: "originPing",
     },
     messages: [],
   };
@@ -72,6 +73,26 @@ export const getSSHConfig = () => {
       // userName: "root",
       // password: "Centos76",
       port: 22,
+      samplingId: null,
+      banben: "zidong",
+    },
+  };
+};
+
+export const getTelnetConfig = () => {
+  return {
+    tool: {
+      name: "telnet",
+      label: "Telnet",
+    },
+    params: {
+      ipAddress: "",
+      userName: "",
+      password: "",
+      // ipAddress: "192.168.7.26",
+      // userName: "root",
+      // password: "Centos76",
+      port: 22,
       samplingId: null
     },
   };
@@ -82,6 +103,7 @@ export const getConfigMap = () => {
     "ping": getPingConfig(),
     "snmp": getSnmpConfig(),
     "ssh": getSSHConfig(),
+    "telnet": getTelnetConfig(),
   }
 
   return configMap;
@@ -104,28 +126,3 @@ export const resetConfig = (config) => {
   config.params = {};
   config.messages.splice(0, config.messages.length);
 };
-
-export const handlerTypeOpts = [
-  {
-    value: 1,
-    label: 'Get'
-  },
-  {
-    value: 2,
-    label: 'Get Next'
-  },
-  {
-    value: 3,
-    label: 'Table View'
-  },
-  {
-    value: 4,
-    label: 'Set'
-  },
-];
-
-export const versionOpts = [
-  { value: 1, label: 'v1' },
-  { value: 2, label: 'v2c' },
-  { value: 3, label: 'v3' },
-];
