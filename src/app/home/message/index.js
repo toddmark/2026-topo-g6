@@ -79,6 +79,8 @@ export default {
       selectedData: treeData[0],
       // 请求锁
       requestId: "",
+      // 请求是否正在loading
+      ifPageLoading: false,
     };
   },
   computed: {
@@ -99,7 +101,11 @@ export default {
     typeClick(type) {
       this.type = type;
     },
-    async loadPage(config) {
+    loadPage(config) {
+      if (this.ifPageLoading) return;
+
+      this.ifPageLoading = true;
+
       // 闭包存储
       const requestId = Date.now();
       this.requestId = requestId;
@@ -134,7 +140,7 @@ export default {
             this.reportConfig.total = res.data.total;
           }
 
-          this.refreshCount();
+          return this.refreshCount();
         } else {
           // this.$message.error("读取消息失败：" + res.message);
           this.$errorTip("读取消息失败：" + res.message);
@@ -142,7 +148,9 @@ export default {
         }
       }).catch(err => {
         console.log(err);
-      })
+      }).finally(() => {
+        this.ifPageLoading = false;
+      });
     },
     readAll() {
       const { type } = this.selectedData;
