@@ -33,6 +33,11 @@
               <sampling-select v-model="config.params.samplingId"></sampling-select>
             </hite-form-item>
           </hite-col>
+          <hite-col :span="12">
+            <hite-form-item class="fangshi-form-item" label="" prop="fangshi" key="fangshi">
+              <hite-radio-group v-model="config.params.fangshi" :options="fangshiOptions" />
+            </hite-form-item>
+          </hite-col>
         </hite-row>
         <hite-row v-if="messages && messages.length" :span="24" :gutter="20" style="margin-right: 25px">
           <hite-col :span="24">
@@ -56,6 +61,7 @@ import samplingSelect from "@/app/components/sampling-select/index.vue";
 import ipPicker from "@/app/components/ip-picker/index.vue";
 import { validateIp } from "@/components/hite/ip/rule";
 import { getDefaultConfig } from "../utils/config";
+import { fangshiOptions } from "../utils/constant";
 import screen from "../screen/index.vue";
 
 export default {
@@ -79,6 +85,7 @@ export default {
       },
       started: false,
       messages: [],
+      fangshiOptions,
     }
   },
   watch: {
@@ -163,6 +170,12 @@ export default {
 ::v-deep {
   .el-input-number .el-input__inner {
     text-align: left;
+  }
+
+  .fangshi-form-item {
+    .el-radio-group .el-radio {
+      margin-right: 30px;
+    }
   }
 }
 </style>

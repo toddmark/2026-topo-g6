@@ -17,7 +17,8 @@ export const getPingConfig = () => {
       packageTimeout: 1,
       packageSize: 50,
       packageCount: 5,
-      samplingId: null
+      samplingId: null,
+      fangshi: "originPing",
     },
     messages: [],
   };
