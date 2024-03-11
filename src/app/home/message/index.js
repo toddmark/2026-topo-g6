@@ -95,9 +95,6 @@ export default {
       return tableConfig;
     },
   },
-  mounted() {
-    this.refreshCount()
-  },
   methods: {
     typeClick(type) {
       this.type = type;
@@ -299,7 +296,6 @@ export default {
       });
     },
     refreshData() {
-      this.refreshCount();
       this.$refs.table?.reloadData();
     },
     renderContent(h, { node, data }) {
