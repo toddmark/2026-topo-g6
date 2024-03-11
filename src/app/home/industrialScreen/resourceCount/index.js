@@ -40,7 +40,9 @@ export default {
           this.$nextTick(() => {
             this.$refs.devicePanel.updateChart();
           })
-        });
+        }).catch(()=>
+          this.$refs.basePanel.changeTabFailed()
+        )
       } else {
         this.loadIpCount().then(() => {
           this.$refs.basePanel.changeTab();
@@ -48,7 +50,9 @@ export default {
           this.$nextTick(() => {
             this.$refs.ipPanel.updateChart();
           })
-        });
+        }).catch(()=>
+          this.$refs.basePanel.changeTabFailed()
+        );
       }
     },
     loadResourceCount() {
@@ -68,6 +72,8 @@ export default {
               label3: '在线' + a.workingState
             }
           });
+        } else {
+          return Promise.reject(res.message);
         }
       });
     },
@@ -98,6 +104,8 @@ export default {
               label3: p[2]
             }
           ];
+        } else {
+          return Promise.reject(res.message);
         }
       });
     },

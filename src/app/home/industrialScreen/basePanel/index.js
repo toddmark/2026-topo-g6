@@ -61,6 +61,11 @@ export default {
       this.isLoading = false;
       this.isTabChanging = false;
       this.$emit('tabChanged', this.currentTabIndex)
+    },
+    changeTabFailed(){
+      this.isLoading = false;
+      this.isTabChanging = false;
+      this.$emit('tabChangedFailed', this.nextTabIndex)
     }
   },
   destroyed() {

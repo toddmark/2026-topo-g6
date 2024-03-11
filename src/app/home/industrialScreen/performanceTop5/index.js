@@ -10,7 +10,7 @@ export default {
       type: Object,
       default: () => {
         return {
-          tabChangeSeconds:15,
+          tabChangeSeconds: 15,
           title: null,
           resourceClass: null,
           leftIndicator: {},
@@ -21,7 +21,8 @@ export default {
   },
   data() {
     return {
-      isLeft: true,
+      currentIsLeft: true,
+      nextIsLeft: null,
       leftData: [],
       rightData: [],
       chart: null,
@@ -34,12 +35,12 @@ export default {
           },
           triggerOn: 'mousemove',
           className: 'echart-tooltip',
-          appendToBody:false,
-          position:function (point){
-            return [point[0]+25,point[1]-10];
+          appendToBody: false,
+          position: function (point) {
+            return [point[0] + 25, point[1] - 10];
           },
-          formatter: function(params){
-            return Math.floor(params.value<0?-params.value:params.value) + ' %'
+          formatter: function (params) {
+            return Math.floor(params.value < 0 ? -params.value : params.value) + ' %'
           }
         },
         legend: {
@@ -195,11 +196,14 @@ export default {
   },
   methods: {
     onApplyTabChange(nextTabIndex) {
-      this.isLeft = nextTabIndex === 0;
+      this.nextIsLeft = nextTabIndex === 0;
       this.loadData().then(() => {
         this.$refs.basePanel.changeTab();
+        this.currentIsLeft = this.nextIsLeft;
         this.updateChart();
-      });
+      }).catch(() =>
+        this.$refs.basePanel.changeTabFailed()
+      );
     },
     loadData() {
       return industrialScreenService.queryPerformanceTopN({
@@ -207,15 +211,17 @@ export default {
         indicator: this.indicatorsName([this.config.leftIndicator, this.config.rightIndicator]),
         indicatorItem: this.indicatorsFullName([this.config.leftIndicator, this.config.rightIndicator]),
         topN: 5,
-        orderItem: this.isLeft ? this.indicatorFullName(this.config.leftIndicator) : this.indicatorFullName(this.config.rightIndicator),
+        orderItem: this.nextIsLeft ? this.indicatorFullName(this.config.leftIndicator) : this.indicatorFullName(this.config.rightIndicator),
         orderType: 'desc'
       }).then(res => {
         if (res.status === 200) {
-          if (this.isLeft) {
+          if (this.nextIsLeft) {
             this.leftData = res.data[0];
           } else {
             this.rightData = res.data[0];
           }
+        } else {
+          return Promise.reject(res.message);
         }
       });
     },
@@ -232,7 +238,7 @@ export default {
       if (!this.chart) {
         this.chart = echarts.init(this.$refs.dataChart, 'hiteTheme')
       }
-      let data = this.isLeft ? this.leftData : this.rightData;
+      let data = this.currentIsLeft ? this.leftData : this.rightData;
       this.chartOption.yAxis[0].data = [];
       this.chartOption.series[0].data = []; //right
       this.chartOption.series[1].data = []; //left 需要取反
@@ -244,14 +250,14 @@ export default {
         this.chartOption.series[1].data.unshift(-p[this.indicatorFullName(this.config.leftIndicator)]);
         this.chartOption.series[2].data.unshift({
           coords: [
-            [0, data.list.length-index-1],
-            [p[this.indicatorFullName(this.config.rightIndicator)], data.list.length-index-1]
+            [0, data.list.length - index - 1],
+            [p[this.indicatorFullName(this.config.rightIndicator)], data.list.length - index - 1]
           ]
         });
         this.chartOption.series[3].data.unshift({
           coords: [
-            [0, data.list.length-index-1],
-            [-p[this.indicatorFullName(this.config.leftIndicator)], data.list.length-index-1]
+            [0, data.list.length - index - 1],
+            [-p[this.indicatorFullName(this.config.leftIndicator)], data.list.length - index - 1]
           ]
         });
       });
