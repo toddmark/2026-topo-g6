@@ -1,4 +1,5 @@
 import TableChart from './table/index.vue'
+import { debounce } from "lodash";
 
 export default {
   name: 'widgetChart',
@@ -33,6 +34,9 @@ export default {
       }
     }
   },
+  mounted() {
+    this.watchSize()
+  },
   computed: {
   },
   methods: {
@@ -45,6 +49,20 @@ export default {
     isBusy(val) {
       this.busy = val
       this.$emit('isBusy', val)
-    }
+    },
+    watchSize() {
+      const resizeObserver = new ResizeObserver(items=> {
+        items.forEach(() => {
+          this.resetSize()
+        })
+      });
+      this.$nextTick(() => {
+        if (!this.$refs.widgetChart) return;
+        resizeObserver.observe(this.$refs.widgetChart);
+      })
+    },
+    resetSize: debounce(function () {
+      this.refreshChart()
+    }, 200),
   },
 };

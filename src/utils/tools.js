@@ -1,4 +1,4 @@
-function dispatchEventStroage() {
+function dispatchEventStorage() {
   const signSetItem = localStorage.setItem
   localStorage.setItem = function(key, val) {
       let setEvent = new Event('setItemEvent')
@@ -9,4 +9,4 @@ function dispatchEventStroage() {
   }
 }
 
-export default dispatchEventStroage;
+export default dispatchEventStorage;
