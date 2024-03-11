@@ -79,11 +79,31 @@ export const getSSHConfig = () => {
   };
 };
 
+export const getTelnetConfig = () => {
+  return {
+    tool: {
+      name: "telnet",
+      label: "Telnet",
+    },
+    params: {
+      ipAddress: "",
+      userName: "",
+      password: "",
+      // ipAddress: "192.168.7.26",
+      // userName: "root",
+      // password: "Centos76",
+      port: 22,
+      samplingId: null
+    },
+  };
+};
+
 export const getConfigMap = () => {
   const configMap = {
     "ping": getPingConfig(),
     "snmp": getSnmpConfig(),
     "ssh": getSSHConfig(),
+    "telnet": getTelnetConfig(),
   }
 
   return configMap;
