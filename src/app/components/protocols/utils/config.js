@@ -31,9 +31,9 @@ export const getSnmpConfig = () => {
       label: "SNMP",
     },
     params: {
-      oid: '',
+      oid: "",
       port: 161,
-      ipAddress: '',
+      ipAddress: "",
       version: null,
       handlerType: 1,
       readCommunity: null,
@@ -44,17 +44,17 @@ export const getSnmpConfig = () => {
         privPass: null,
         privType: null,
         security: null,
-        userName: null
+        userName: null,
       },
       snmpSetParam: {
         dataType: "",
-        value: ""
+        value: "",
       },
       timeout: 5000,
-      samplingId: null
+      samplingId: null,
     },
     props: {
-      visitKeyItems: null
+      visitKeyItems: null,
     },
   };
 };
@@ -93,18 +93,88 @@ export const getTelnetConfig = () => {
       // userName: "root",
       // password: "Centos76",
       port: 22,
-      samplingId: null
+      samplingId: null,
+    },
+  };
+};
+
+export const getOnvifConfig = () => {
+  return {
+    tool: {
+      name: "onvif",
+      label: "Onvif",
+    },
+    params: {
+      ipAddress: "",
+      userName: "",
+      password: "",
+      // ipAddress: "192.168.7.26",
+      // userName: "root",
+      // password: "Centos76",
+      port: 22,
+      samplingId: null,
+      fangwenpingju: null,
+    },
+  };
+};
+
+export const getSnmpTestConfig = () => {
+  return {
+    tool: {
+      name: "snmpTest",
+      label: "SNMP测试",
+    },
+    params: {
+      oid: "",
+      port: 161,
+      ipAddress: "",
+      version: null,
+      handlerType: 1,
+      readCommunity: null,
+      writeCommunity: null,
+      snmpV3Param: {
+        authPass: null,
+        authType: null,
+        privPass: null,
+        privType: null,
+        security: null,
+        userName: null,
+      },
+      snmpSetParam: {
+        dataType: "",
+        value: "",
+      },
+      timeout: 5000,
+      samplingId: null,
+    },
+    props: {
+      visitKeyItems: null,
+    },
+  };
+};
+
+export const getWebConfig = () => {
+  return {
+    tool: {
+      name: "web",
+      label: "WEB访问",
+    },
+    params: {
+      resourceId: null,
     },
   };
 };
 
 export const getConfigMap = () => {
   const configMap = {
-    "ping": getPingConfig(),
-    "snmp": getSnmpConfig(),
-    "ssh": getSSHConfig(),
-    "telnet": getTelnetConfig(),
-  }
+    ping: getPingConfig(),
+    snmp: getSnmpConfig(),
+    ssh: getSSHConfig(),
+    telnet: getTelnetConfig(),
+    onvif: getOnvifConfig(),
+    snmpTest: getSnmpTestConfig(),
+    web: getWebConfig(),
+  };
 
   return configMap;
 };

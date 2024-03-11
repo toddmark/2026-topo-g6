@@ -178,6 +178,7 @@ export default {
 
 .excute-result {
   color: #52BC47;
+  line-height: 32px;
 
   .el-icon-success {
     margin-right: 3px;
