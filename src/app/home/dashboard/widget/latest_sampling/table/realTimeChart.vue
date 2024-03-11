@@ -226,9 +226,16 @@
           }
         })
         leftYAxisIndexs.forEach(i => {
+          const lineData = this.chartData[i].data.map(item => ({
+            value: [item.time, item.value, this.chartData[i].unit],
+            label: {
+              show: false
+            },
+          }))
           seriesData.push({
             type: 'line',
             name: JSON.parse(this.chartData[i].config).alias,
+            symbolSize: lineData && lineData.length == 1? 5: 0,
             smooth: true,
             yAxisIndex: 0,
             itemStyle: {
@@ -250,12 +257,7 @@
                 global: false // 缺省为 false
               }
             },
-            data: this.chartData[i].data.map(item => ({
-              value: [item.time, item.value, this.chartData[i].unit],
-              label: {
-                show: false
-              },
-            }))
+            data: lineData
           })
         })
         if(this.chartData.length > leftYAxisIndexs.length) {
@@ -400,9 +402,16 @@
                   unitIndx++
                 }
               }
+              const lineData = item.data.map(im => ({
+                value: [im.time, im.value, item.unit],
+                label: {
+                  show: false
+                },
+              }))
               seriesData.push({
                 type: 'line',
                 name: JSON.parse(item.config).alias,
+                symbolSize: lineData && lineData.length == 1? 5: 0,
                 smooth: true,
                 yAxisIndex: unitIndxObj[(item.unit == null || item.unit == '')? 'no-unit': item.unit],
                 itemStyle: {
@@ -424,12 +433,7 @@
                     global: false // 缺省为 false
                   }
                 },
-                data: item.data.map(im => ({
-                  value: [im.time, im.value, item.unit],
-                  label: {
-                    show: false
-                  },
-                })),
+                data: lineData,
               })
             }
           })

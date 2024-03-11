@@ -31,7 +31,7 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="告警等级">
+                    <hite-form-item label="告警等级" prop="alarmLevel">
                       <alarm-input v-model="form.alarmLevel" multiple />
                     </hite-form-item>
                   </hite-col>
