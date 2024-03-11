@@ -132,16 +132,26 @@
     margin-top: 6px;
   }
 
+  ::v-deep {
+    .el-card__body {
+      padding: 24px 24px 38px 24px;
+    }
+  }
+
   .flex-row-justify-between {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
+    margin-left: 0;
+    margin-bottom: 0;
   }
 
   .flex-col-justify-between {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    flex: 1;
+    margin-left: 16px;
   }
 
   .flex-col {
