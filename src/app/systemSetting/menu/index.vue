@@ -11,7 +11,7 @@
           <div class="btn-wrapper" :class="{disabled: (!unsave && !hasNewOrg && !hasDeleteOrg) }" title="保存" v-if="!isReadonly && visible" @click="saveMenu">
             <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe67f;</i>
           </div>
-          <div class="btn-wrapper" title="编辑" v-if="isReadonly && visible" @click="canEditor">
+          <div class="btn-wrapper" title="编辑" v-if="isReadonly && visible && $hasPermission('sso:menu:edit')" @click="canEditor">
             <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe68a;</i>
           </div>
           <div class="btn-wrapper" title="返回" v-else-if="!isReadonly && visible" @click="exitEditing">

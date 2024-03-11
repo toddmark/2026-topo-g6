@@ -1,5 +1,5 @@
 <template >
-  <div class="container widgetChart-container">
+  <div class="container widgetChart-container" ref="widgetChart">
     <template v-if="showChart">
       <SubordinateTable :settingData="settingData" />
     </template>
@@ -8,6 +8,7 @@
 
 <script>
 import SubordinateTable from "./table/subordinate_table.vue";
+import { debounce } from "lodash";
 
 export default {
   name: "HportalChart",
@@ -39,7 +40,9 @@ export default {
       }
     }
   },
-  mounted() {},
+  mounted() {
+    this.watchSize()
+  },
 
   methods: {
     refreshChart() {
@@ -52,6 +55,20 @@ export default {
       this.busy = val;
       this.$emit("isBusy", val);
     },
+    watchSize() {
+      const resizeObserver = new ResizeObserver(items=> {
+        items.forEach(() => {
+          this.resetSize()
+        })
+      });
+      this.$nextTick(() => {
+        if (!this.$refs.widgetChart) return;
+        resizeObserver.observe(this.$refs.widgetChart);
+      })
+    },
+    resetSize: debounce(function () {
+      this.refreshChart()
+    }, 200),
   },
 };
 </script>
