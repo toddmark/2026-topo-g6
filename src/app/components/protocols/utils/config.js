@@ -73,7 +73,8 @@ export const getSSHConfig = () => {
       // userName: "root",
       // password: "Centos76",
       port: 22,
-      samplingId: null
+      samplingId: null,
+      banben: "zidong",
     },
   };
 };
