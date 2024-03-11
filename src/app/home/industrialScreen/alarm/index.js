@@ -15,8 +15,8 @@ export default {
       type: Object,
       default: () => {
         return {
-          dataRefreshSeconds:15,
-          dataChangeSeconds:3,
+          dataRefreshSeconds: 15,
+          dataChangeSeconds: 3,
           title: '当前告警'
         }
       }
@@ -58,7 +58,7 @@ export default {
       if (this.$refs.carousel && this.$refs.carousel.activeIndex > 0) {
         currentPlayAlarmId = this.playList[this.$refs.carousel.activeIndex].id;
       }
-      return industrialScreenService.queryAlarms({
+      industrialScreenService.queryAlarms({
         alarmType: "perf,trap,syslog,ip,storm"
       }).then(res => {
         if (res.status === 200) {
@@ -77,6 +77,8 @@ export default {
             this.isReady = false;
             this.$nextTick(() => this.isReady = true);
           }
+        } else {
+          return Promise.reject(res.message);
         }
       });
     }

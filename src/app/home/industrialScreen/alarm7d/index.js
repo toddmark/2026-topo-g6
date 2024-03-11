@@ -10,7 +10,7 @@ export default {
       type: Object,
       default: () => {
         return {
-          dataRefreshSeconds:60,
+          dataRefreshSeconds: 60,
           title: "近7天告警趋势"
         }
       }
@@ -161,7 +161,7 @@ export default {
       now.setHours(0, 0, 0, 0);
       let beginTime = now.getTime() - 6 * 24 * 60 * 60 * 1000 - 1;
       let endTime = now.getTime() + 24 * 60 * 60 * 1000 - 1;
-      return industrialScreenService.queryAlarmDayN({
+      industrialScreenService.queryAlarmDayN({
         alarmLevel: '1,2,3,4,5',
         beginTime: beginTime,
         endTime: endTime,
@@ -178,6 +178,8 @@ export default {
           }
           this.alarmData = mergeData;
           this.updateChart();
+        } else {
+          return Promise.reject(res.message);
         }
       });
     },

@@ -43,12 +43,16 @@ export default {
         this.$refs.basePanel.changeTab();
         this.currentIndex = this.nextIndex;
         this.isReady = true;
-      });
+      }).catch(()=>
+        this.$refs.basePanel.changeTabFailed()
+      );
     },
     loadData() {
       return industrialScreenService.queryHealthCount(this.config.resourceClass[this.nextIndex].name).then(res => {
         if (res.status === 200) {
           this.healthDataList[this.nextIndex] = res.data;
+        } else {
+          return Promise.reject(res.message);
         }
       });
     },
