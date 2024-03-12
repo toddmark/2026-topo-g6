@@ -402,6 +402,9 @@ export default {
             this.renameLock = false
             this.renameLock = ''
             this.getDashboardList()
+            if(this.currItem.id === item.id) {
+              this.currItem.label = item.label
+            }
           } else {
             this.renameLock = false
             // this.$message({

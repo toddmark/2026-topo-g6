@@ -57,6 +57,9 @@
         }).then(res => {
           if(res.status == 200) {
             this.form = res.data[0]
+            if(!this.$refs.chart) {
+              return
+            }
             if(!this.form) {
               if(this.myChart) {
                 this.myChart.dispose()
@@ -104,7 +107,7 @@
                   let str = ''
                   str += utils.timestampToString(params[0].value[0], 'MM-dd HH:mm') + "<br />";
                   params.forEach(param => {
-                    str += param.marker + param.name + " : " + (param.value[1] != null? param.value[1]: '') + "<br />";
+                    str += '<span style="display:inline-block;margin-right:4px;border-radius:10px;width:10px;height:10px;background-color:#F84040;"></span>' + param.name + " : " + (param.value[1] != null? param.value[1]: '') + "<br />";
                   })
                   return str;
                 }

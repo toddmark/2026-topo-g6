@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="meta-oid-container">
     <hite-main-table ref="table" v-model="config" :page="data" @load="loadPage">
       <template #headers>
         <hite-button @click="openAdd()">新增</hite-button>
@@ -115,3 +115,8 @@ export default {
   }
 };
 </script>
+<style lang="scss">
+  .meta-oid-container {
+    height: 100%;
+  }
+</style>
