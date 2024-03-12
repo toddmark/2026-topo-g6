@@ -91,6 +91,9 @@
         }).then(res => {
           if(res.status == 200) {
             this.chartData = res.data[0].list
+            if(!this.$refs.chart) {
+              return
+            }
             if(!this.chartData || this.chartData.length === 0) {
               return
             }

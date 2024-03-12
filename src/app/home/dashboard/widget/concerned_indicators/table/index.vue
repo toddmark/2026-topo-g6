@@ -67,7 +67,7 @@
     </main>
     <no-data v-if="showLoading" text="加载中..." class="concerned_indicators_no_data"></no-data>
     <hite-beeper v-if="isBeeper && settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaitTable"></hite-beeper>
-    <hite-beeper type="websocket" :topics="'indicator_cache_compensate_'+ settingData.uuid" @beep="repaitTable"></hite-beeper>
+    <hite-beeper type="websocket" :topics="'indicator_cache_compensate_'+ settingData.uuid" @beep="updateTable"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
@@ -110,7 +110,8 @@
         orderColName: null,
         orderRank: null,
         showLoading: false,
-        formData: []
+        formData: [],
+        receiveNotify: false
       }
     },
     mounted() {
@@ -121,8 +122,10 @@
         this.repaitTable().then(() => {
           this.isBeeper = true
           this.$nextTick(() => {
-            const tableHeight = this.$refs['wd-table-content'].clientHeight
-            this.tableConfig.tableHeight = tableHeight
+            if(this.$refs['wd-table-content']) {
+              const tableHeight = this.$refs['wd-table-content'].clientHeight
+              this.tableConfig.tableHeight = tableHeight
+            }
           })
         })
       },
@@ -175,6 +178,7 @@
               } else {
                 if(res.data[0].needPrompt) {
                   this.showLoading = true
+                  this.waitNotify()
                 }
                 this.page = []
                 this.pageCopy = []
@@ -194,7 +198,7 @@
                   for(let key in vs) {
                     if(colInfo && colInfo.name == key) {
                       if(colInfo.dataType === 'enum') {
-                        val = colInfo.dict && this.$store.getters.dictionaryInfo[colInfo.dict].options.find(v => v.value == vs[key]) || vs[key]
+                        val = colInfo.dict && this.$store.getters.dictionaryInfo[colInfo.dict].options.find(v => v.value == vs[key]).label || vs[key]
                       } else {
                         val = vs[key]
                       }
@@ -203,6 +207,7 @@
                 } else {
                   if(res.data[0].needPrompt) {
                     this.showLoading = true
+                    this.waitNotify()
                   }
                   val = '--'
                 }
@@ -231,6 +236,19 @@
             this.$refs.errNotice.open(res.message)
           }
         })
+      },
+      updateTable() {
+        this.receiveNotify = true
+        this.repaitTable()
+      },
+      waitNotify() {
+        this.receiveNotify = false
+        let timer = setTimeout(() => {
+          timer = null
+          if(!this.receiveNotify) {
+            this.showLoading = false
+          }
+        }, 60000)
       },
       sortChange(sort) {
         if(!sort) {

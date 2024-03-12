@@ -52,6 +52,9 @@
         }).then(res => {
           if(res.status == 200) {
             this.form = res.data
+            if(!this.$refs.chart) {
+              return
+            }
             if(!this.form) {
               if(this.myChart) {
                 this.myChart.dispose()

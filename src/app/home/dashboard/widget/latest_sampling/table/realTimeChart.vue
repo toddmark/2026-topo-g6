@@ -55,6 +55,9 @@
           onClose: this.disconnected,
           onMessage: this.onMsg,
         });
+        if(!this.$refs.chart) {
+          return
+        }
         this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
         this.loading = true
         // const config = {

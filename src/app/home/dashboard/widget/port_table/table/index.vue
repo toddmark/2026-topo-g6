@@ -185,10 +185,12 @@
         this.repaitTable().then(() => {
           this.isBeeper = true
           this.$nextTick(() => {
-            const tableHeight = this.$refs['tabs-frame']? (this.$refs['tabs-frame'].clientHeight - 40): 0
-            this.physicalTableConfig.tableHeight = tableHeight
-            this.sfpTableConfig.tableHeight = tableHeight
-            this.logicTableConfig.tableHeight = tableHeight
+            if(this.$refs['tabs-frame']) {
+              const tableHeight = this.$refs['tabs-frame'].clientHeight - 40
+              this.physicalTableConfig.tableHeight = tableHeight
+              this.sfpTableConfig.tableHeight = tableHeight
+              this.logicTableConfig.tableHeight = tableHeight
+            }
           })
         })
       },
