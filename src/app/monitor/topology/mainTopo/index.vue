@@ -9,9 +9,16 @@
       :graph="graph"
       :currentTopoId="currentTopoId"
     />
-    <div class="topo-graph">
-      <div ref="mountNode" class="mount-node" :id="mountNodeId"></div>
-    </div>
+    <vue-ruler-tool
+      :content-layout="{ left: -18, top: -18 }"
+      :is-scale-revise="false"
+      :visible.sync="isEdit"
+      :step-length="50"
+    >
+      <div class="topo-graph">
+        <div ref="mountNode" class="mount-node" :id="mountNodeId"></div>
+      </div>
+    </vue-ruler-tool>
     <RightAttrBox
       ref="rightAttrBox"
       @updateNodeInfo="updateNodeInfo"
@@ -92,6 +99,8 @@ import G6 from "@antv/g6";
 import AddPhyNode from "../childComps/AddPhyNode.vue";
 import TopoTool from "../childComps/TopoTool.vue";
 import RightAttrBox from "../rightAttrBox/index.vue";
+import VueRulerTool from "vue-ruler-tool";
+
 // !abandon
 // import SyncSetVue from "../childComps/sync/config.vue";
 // import SyncVue from "../childComps/sync/sync.vue";
@@ -166,9 +175,20 @@ export default {
     // SyncVue,
     BackgroundSetVue,
     AddPhyNode,
+    VueRulerTool,
+  },
+  computed: {
+    isEdit() {
+      if (this.graph?.getCurrentMode().includes("edit")) {
+        return true;
+      } else {
+        return false;
+      }
+    },
   },
   data() {
     return {
+      rulerScale: 50,
       currentTopoId: null,
       graph: null,
       graphTitle: " 拓扑图",
@@ -674,7 +694,7 @@ export default {
         // this.graph.changeData();
         Grid.show();
       } else {
-        Grid.hide();
+        Grid.hide(this.$refs.topoContainer);
       }
 
       // 画布渲染

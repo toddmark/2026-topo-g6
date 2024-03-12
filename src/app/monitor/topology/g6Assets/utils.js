@@ -482,15 +482,21 @@ const Grid = {
     gridDiv.style.backgroundColor =
       "var(--basic-bg-color)";
   },
-  hide: () => {
+  hide: (parent) => {
     const appMain = document.getElementsByClassName("app-main")[0];
-    const gridDiv = document.getElementsByClassName("g6-grid-container")[0];
+    let gridDiv = null;
+    if (parent) {
+      gridDiv = parent.getElementsByClassName("g6-grid-container")[0];
+    } else {
+      gridDiv = document.getElementsByClassName("g6-grid-container")[0];
+    }
     const templateDiv = document.getElementsByClassName("template_resize_container")[0];
     appMain.style.background = "";
     if (templateDiv) {
       templateDiv.style.background = "";
     }
     gridDiv.style.display = "none";
+
   }
 }
 
