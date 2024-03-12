@@ -115,8 +115,10 @@
         this.repaitChart().then(res => {
           this.isBeeper = true
           this.$nextTick(() => {
-            const tableHeight = this.$refs['table-body'].clientHeight
-            this.tableConfig.tableHeight = tableHeight - 12
+            if(this.$refs['table-body']) {
+              const tableHeight = this.$refs['table-body'].clientHeight
+              this.tableConfig.tableHeight = tableHeight - 12
+            }
           })
         })
       },

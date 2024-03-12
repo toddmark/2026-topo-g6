@@ -59,8 +59,10 @@
         this.repaitTable().then(() => {
           this.isBeeper = true
           this.$nextTick(() => {
-            const tableHeight = this.$refs['wd-table-content'].clientHeight
-            this.tableConfig.tableHeight = tableHeight
+            if(this.$refs['wd-table-content']) {
+              const tableHeight = this.$refs['wd-table-content'].clientHeight
+              this.tableConfig.tableHeight = tableHeight
+            }
           })
         })
       },

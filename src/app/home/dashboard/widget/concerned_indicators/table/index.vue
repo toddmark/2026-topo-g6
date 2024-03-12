@@ -121,8 +121,10 @@
         this.repaitTable().then(() => {
           this.isBeeper = true
           this.$nextTick(() => {
-            const tableHeight = this.$refs['wd-table-content'].clientHeight
-            this.tableConfig.tableHeight = tableHeight
+            if(this.$refs['wd-table-content']) {
+              const tableHeight = this.$refs['wd-table-content'].clientHeight
+              this.tableConfig.tableHeight = tableHeight
+            }
           })
         })
       },
@@ -194,7 +196,7 @@
                   for(let key in vs) {
                     if(colInfo && colInfo.name == key) {
                       if(colInfo.dataType === 'enum') {
-                        val = colInfo.dict && this.$store.getters.dictionaryInfo[colInfo.dict].options.find(v => v.value == vs[key]) || vs[key]
+                        val = colInfo.dict && this.$store.getters.dictionaryInfo[colInfo.dict].options.find(v => v.value == vs[key]).label || vs[key]
                       } else {
                         val = vs[key]
                       }

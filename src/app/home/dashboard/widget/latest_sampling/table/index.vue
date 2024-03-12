@@ -162,8 +162,10 @@ export default {
       this.repaitTable().then(() => {
         this.isBeeper = true
         this.$nextTick(() => {
-          const tableHeight = this.$refs['wd-table-content'].clientHeight
-          this.indicatorTableConfig.tableHeight = tableHeight
+          if(this.$refs['wd-table-content']) {
+            const tableHeight = this.$refs['wd-table-content'].clientHeight
+            this.indicatorTableConfig.tableHeight = tableHeight
+          }
         })
       })
     },

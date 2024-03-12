@@ -113,8 +113,10 @@
       this.init()
     },
     mounted() {
-      const offsetHeight = this.$refs.chartWrapper.offsetHeight
-      this.ratio = offsetHeight / 579
+      if(this.$refs.chartWrapper) {
+        const offsetHeight = this.$refs.chartWrapper.offsetHeight
+        this.ratio = offsetHeight / 579
+      }
       this.watchSize()
     },
     methods: {
@@ -148,8 +150,10 @@
         })
       },
       resetSize: debounce(function () {
-        const offsetHeight = this.$refs.chartWrapper.offsetHeight
-        this.ratio = offsetHeight / 579
+        if(this.$refs.chartWrapper) {
+          const offsetHeight = this.$refs.chartWrapper.offsetHeight
+          this.ratio = offsetHeight / 579
+        }
       }, 200),
     },
   };

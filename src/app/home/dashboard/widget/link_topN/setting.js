@@ -134,8 +134,10 @@ export default {
       this.indicatorOptions = []
       this.getIndicatorList()
       this.$nextTick(() => {
-        const tableHeight = document.querySelector('.left-table').offsetHeight
-        this.indicatorItemsTableConfig.tableHeight = tableHeight
+        if(document.querySelector('.left-table')) {
+          const tableHeight = document.querySelector('.left-table').offsetHeight
+          this.indicatorItemsTableConfig.tableHeight = tableHeight
+        }
       })
     },
     getForm(callback) {

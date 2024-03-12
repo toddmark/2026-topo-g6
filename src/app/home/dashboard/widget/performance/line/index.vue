@@ -551,8 +551,10 @@
                         this.genTableData()
                         this.lineTable = 'table'
                         this.$nextTick(() => {
-                          const tableHeight = this.$refs['wd-table-content'].clientHeight
-                          this.tableConfig.tableHeight = tableHeight - 33
+                          if(this.$refs['wd-table-content']) {
+                            const tableHeight = this.$refs['wd-table-content'].clientHeight
+                            this.tableConfig.tableHeight = tableHeight - 33
+                          }
                           this.lineTableLock = false
                         })
                       }
@@ -1042,8 +1044,10 @@
                     this.genTableData()
                     this.lineTable = 'table'
                     this.$nextTick(() => {
-                      const tableHeight = this.$refs['wd-table-content'].clientHeight
-                      this.tableConfig.tableHeight = tableHeight - 33
+                      if(this.$refs['wd-table-content']) {
+                        const tableHeight = this.$refs['wd-table-content'].clientHeight
+                        this.tableConfig.tableHeight = tableHeight - 33
+                      }
                       this.lineTableLock = false
                     })
                   }
