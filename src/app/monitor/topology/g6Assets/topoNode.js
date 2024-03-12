@@ -216,10 +216,10 @@ const TopoNode = (options) => {
 
           group.addShape('image', {
             attrs: {
-              x: (width - 40) / 2,
-              y: (height - 40) / 2,
-              width: 40,
-              height: 40,
+              x: (width - width / 50 * 40) / 2,
+              y: (height - width / 50 * 40) / 2,
+              width: width / 50 * 40,
+              height: width / 50 * 40,
               img: '/static/images/topo/hasDelete.svg',
             },
             name: 'delete-node-image-shape',
@@ -345,10 +345,10 @@ const TopoNode = (options) => {
                 attrs: {
                   x: width / 2,
                   y: width / 2,
-                  r: width / 10 + width * 0.5,
+                  r: width / 10 + width * 0.6,
                   fill: color,
                 },
-                name: 'circle-shape',
+                name: 'performance-circle-shape',
               });
             }
           }
@@ -365,7 +365,7 @@ const TopoNode = (options) => {
                   r: width / 10 + width * 0.4,
                   fill: color,
                 },
-                name: 'circle-shape',
+                name: 'performance-circle-shape',
               });
             }
           }

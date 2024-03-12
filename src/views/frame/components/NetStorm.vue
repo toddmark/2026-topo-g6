@@ -1,31 +1,33 @@
 <template>
   <div ref="netStormGlobal" class="net-storm-global-notify">
     <div ref="netStormGlobalModel" class="netStormGlobalModel"></div>
-    <div
-      v-el-drag-dialog
-      :id="`storm-global-${item.id}-${item.alarmTime}`"
-      v-for="(item, index) in alarmInfos"
-      :class="`container ${AlarmLevel[item.alarmLevel || 5].name}`"
-    >
-      <div class="el-dialog__header"></div>
-      <div class="header-icon">
-        <img src="/static/images/netStorm/icon.svg" alt="" />
-      </div>
-      <p class="title">监测当前存在网络广播风暴风险</p>
-      <p class="date">告警时间：{{ formatTime(item.alarmTime) }}</p>
-      <div class="storm-icon">
-        <img
-          :src="`/static/images/netStorm/${
-            AlarmLevel[item.alarmLevel || 5].name
-          }.svg`"
-          alt=""
-        />
-      </div>
-      <div class="button" @click="gotoDetail(item, index)">
-        <span class="text">告警详情</span>
-      </div>
-      <div class="close" @click="closeNotice(item, index)">
-        <i class="el-icon-close"></i>
+    <div class="box-container">
+      <div
+        v-el-drag-dialog
+        :id="`storm-global-${item.id}-${item.alarmTime}`"
+        v-for="(item, index) in alarmInfos"
+        :class="`container ${AlarmLevel[item.alarmLevel || 5].name}`"
+      >
+        <div class="el-dialog__header"></div>
+        <div class="header-icon">
+          <img src="/static/images/netStorm/icon.svg" alt="" />
+        </div>
+        <p class="title">监测当前存在网络广播风暴风险</p>
+        <p class="date">告警时间：{{ formatTime(item.alarmTime) }}</p>
+        <div class="storm-icon">
+          <img
+            :src="`/static/images/netStorm/${
+              AlarmLevel[item.alarmLevel || 5].name
+            }.svg`"
+            alt=""
+          />
+        </div>
+        <div class="button" @click="gotoDetail(item, index)">
+          <span class="text">告警详情</span>
+        </div>
+        <div class="close" @click="closeNotice(item, index)">
+          <i class="el-icon-close"></i>
+        </div>
       </div>
     </div>
   </div>
@@ -88,7 +90,7 @@ export default {
   right: 0;
   bottom: 0;
   left: 0;
-  overflow: auto;
+  overflow: hidden;
   margin: 0;
   z-index: 9999;
   display: none;
@@ -100,6 +102,11 @@ export default {
     height: 100vh;
     background: #000;
     opacity: 0.5;
+  }
+  .box-container {
+    overflow: auto;
+    height: 560px;
+    position: relative;
   }
   .container {
     position: relative;

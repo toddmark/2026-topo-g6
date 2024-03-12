@@ -231,11 +231,11 @@ export default {
       });
     },
 
-    openNameDialog(type, data = null, isEdit = false, confirmFn) {
+    openNameDialog(type, data = null, isEdit = false, confirmFn, ope,) {
       // if (!data && this.currentNode) {
       //   data = this.currentNode;
       // }
-      this.$refs["AddTreeNode"].toggleVisible(type, data, isEdit, confirmFn);
+      this.$refs["AddTreeNode"].toggleVisible(type, data, isEdit, confirmFn, ope);
     },
 
     createTreeNode(treeNode, type, isEdit) {
@@ -364,7 +364,7 @@ export default {
           this.$message.success("复制成功");
           this.getCategoryTree();
         });
-      });
+      }, '复制');
     },
 
     clickDelete(data) {

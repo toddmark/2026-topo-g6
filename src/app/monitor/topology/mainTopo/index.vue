@@ -189,6 +189,8 @@ export default {
       deleteElementIds: [],
       deleteLineIds: [],
       isDraging: false,
+      isMoving: false,
+      createEdgeId: null,
     };
   },
 
@@ -525,34 +527,46 @@ export default {
               },
 
               shouldBegin: (e, self) => {
-                const item = e.item;
+                const { item, target } = e;
                 const model = item.getModel();
                 const type = item.getType();
                 let allowDrag = true;
+                // console.log("🚀 ~ initG6 ~ id:", model.id);
+                this.createEdgeId = model.id;
                 setTimeout(() => {
                   this.graph.getEdges().forEach((item) => {
                     item.toBack();
                   });
-                }, 500);
+                }, 1000);
+
+                // const excludeCondition = ["card-node-rect-bg-shape"].some(
+                //   (item) => target?.cfg?.name.includes(item)
+                // );
+                // if (excludeCondition) {
+                //   allowDrop = false;
+                // }
 
                 if (isFloatImgById(model.id) || type === "combo") {
                   allowDrag = false;
                 }
+
                 return allowDrag;
               },
 
               shouldEnd: (e, self) => {
                 const { target, item } = e;
                 const { id } = item.getModel();
-                // console.log("🚀 ~ initG6 ~ id:", target?.cfg?.name);
                 let allowDrop = true;
                 const condition = [
                   "combo-",
                   "circle-shape",
                   "node-text-shape",
-                  "card-node-image-shape",
                 ].some((item) => target?.cfg?.name?.includes(item));
+
                 // console.log('item',target?.cfg?.name);
+                if (id === this.createEdgeId) {
+                  return false;
+                }
 
                 if (condition || target?.cfg?.name === undefined) {
                   allowDrop = false;
@@ -781,7 +795,6 @@ export default {
             item.showHalo &&
             Object.keys(item.config.performance).length === 0
           ) {
-            console.log("item", item);
             this.$error(
               `节点[${item.config.resourceInfo.ip}]开启光圈且未设置性能指标,请检查`
             );
