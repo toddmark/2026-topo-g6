@@ -1,6 +1,7 @@
 <template>
   <div>
     <hite-dialog
+      class="common-dialog"
       :visible.sync="config.visible"
       :title="config.tool.label"
       width="600px"
@@ -31,7 +32,7 @@
       <span slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeTool">取消</hite-button>
         <hite-button type="primary" :loading="started" @click="executeTool"
-          >执行</hite-button
+          >打开</hite-button
         >
       </span>
     </hite-dialog>
@@ -51,11 +52,31 @@ export default {
   data() {
     return {
       started: false,
-      rules: {},
+      rules: {
+        resourceId: [
+          { required: true, message: "不能为空", trigger: ["blur", "change"] },
+        ],
+      },
       webUrl: null,
     };
   },
   methods: {
+    validate() {
+      return new Promise((resolve, reject) => {
+        let v = this.$refs.form;
+        if (v != null && v.validate != null) {
+          v.validate((valid, info) => {
+            if (valid) {
+              resolve(valid);
+            } else {
+              reject(info);
+            }
+          });
+        } else {
+          resolve(true);
+        }
+      });
+    },
     closeTool() {
       this.config.visible = false;
 
@@ -67,11 +88,17 @@ export default {
         this.$emit("close");
       });
     },
-    executeTool() {
-      if (this.webUrl) {
-        window.open(`https://${this.webUrl}`, '_blank');
-      } else {
-        this.$message.warning("该资源没有web地址");
+    async executeTool() {
+      try {
+        await this.validate();
+
+        if (this.webUrl) {
+          window.open(`${this.webUrl}`, "_blank");
+        } else {
+          this.$message.warning("该资源没有web地址");
+        }
+      } catch (err) {
+        console.log(err);
       }
     },
     handleResourceChange(val, content) {

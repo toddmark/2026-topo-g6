@@ -1,6 +1,7 @@
 <template>
   <div>
     <hite-dialog
+      class="common-dialog"
       :visible.sync="config.visible"
       key="snmp-dialog"
       :title="config.tool.label"
@@ -52,6 +53,22 @@
               </hite-form-item>
             </hite-col>
 
+            <template v-if="config.params.version == 3">
+              <hite-col :span="12">
+                <hite-form-item
+                  label="用户名"
+                  prop="snmpV3Param.userName"
+                  key="snmpV3Param.userName"
+                >
+                  <hite-input
+                    v-model="config.params.snmpV3Param.userName"
+                    placeholder="请输入"
+                    :maxlength="50"
+                  ></hite-input>
+                </hite-form-item>
+              </hite-col>
+            </template>
+
             <hite-col :span="12">
               <hite-form-item label="协议类型" prop="version">
                 <div class="version-wrapper">
@@ -84,19 +101,6 @@
             </hite-col>
 
             <template v-if="config.params.version == 3">
-              <hite-col :span="12">
-                <hite-form-item
-                  label="用户名"
-                  prop="snmpV3Param.userName"
-                  key="snmpV3Param.userName"
-                >
-                  <hite-input
-                    v-model="config.params.snmpV3Param.userName"
-                    placeholder="请输入"
-                    :maxlength="50"
-                  ></hite-input>
-                </hite-form-item>
-              </hite-col>
               <hite-col :span="12">
                 <hite-form-item
                   label="安全级别"
@@ -346,9 +350,9 @@ export default {
         readCommunity: [
           { required: true, message: "不能为空", trigger: ["blur", "change"] },
         ],
-        writeCommunity: [
-          { required: true, message: "不能为空", trigger: ["blur", "change"] },
-        ],
+        // writeCommunity: [
+        //   { required: true, message: "不能为空", trigger: ["blur", "change"] },
+        // ],
         "snmpV3Param.userName": [
           { required: true, message: "不能为空", trigger: ["blur", "change"] },
         ],

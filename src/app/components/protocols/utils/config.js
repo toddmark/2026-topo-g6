@@ -10,11 +10,11 @@ export const getPingConfig = () => {
   return {
     tool: {
       name: "ping",
-      label: "PING",
+      label: "Ping测试",
     },
     params: {
       ipAddress: "",
-      packageTimeout: 1,
+      packageTimeout: 1000,
       packageSize: 50,
       packageCount: 5,
       samplingId: null,
@@ -83,7 +83,7 @@ export const getTelnetConfig = () => {
   return {
     tool: {
       name: "telnet",
-      label: "Telnet",
+      label: "Telnet连接",
     },
     params: {
       ipAddress: "",
@@ -118,17 +118,17 @@ export const getOnvifConfig = () => {
   };
 };
 
-export const getSnmpTestConfig = () => {
+export const getSnmpConnConfig = () => {
   return {
     tool: {
-      name: "snmpTest",
+      name: "snmp-conn",
       label: "SNMP测试",
     },
     params: {
       oid: "",
       port: 161,
       ipAddress: "",
-      version: null,
+      version: 1,
       handlerType: 1,
       readCommunity: null,
       writeCommunity: null,
@@ -172,7 +172,7 @@ export const getConfigMap = () => {
     ssh: getSSHConfig(),
     telnet: getTelnetConfig(),
     onvif: getOnvifConfig(),
-    snmpTest: getSnmpTestConfig(),
+    "snmp-conn": getSnmpConnConfig(),
     web: getWebConfig(),
   };
 
