@@ -35,6 +35,7 @@
     "echarts": "^5.5.0",
     "element-ui": "^2.15.14",
     "file-saver": "2.0.1",
+    "flv.js": "^1.6.2",
     "fuse.js": "3.4.4",
     "generate-asset-webpack-plugin": "^0.3.0",
     "html-docx-js": "^0.3.1",

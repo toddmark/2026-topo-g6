@@ -289,9 +289,13 @@
               }
             })
             leftYAxisIndexs.forEach(i => {
+              const lineData = this.form[i].data.map(item => ({
+                value: [item.time, item.value, this.form[i].unit],
+              }))
               seriesData.push({
                 type: 'line',
                 name: this.form[i].alias,
+                symbolSize: lineData && lineData.length == 1? 5: 0,
                 smooth: true,
                 yAxisIndex: 0,
                 itemStyle: {
@@ -313,9 +317,7 @@
                     global: false // 缺省为 false
                   }
                 },
-                data: this.form[i].data.map(item => ({
-                  value: [item.time, item.value, this.form[i].unit],
-                }))
+                data: lineData
               })
             })
             if(this.form.length > leftYAxisIndexs.length) {
@@ -454,9 +456,13 @@
                       unitIndx++
                     }
                   }
+                  const lineData = item.data.map(im => ({
+                    value: [im.time, im.value, item.unit],
+                  }))
                   seriesData.push({
                     type: 'line',
                     name: item.alias,
+                    symbolSize: lineData && lineData.length == 1? 5: 0,
                     smooth: true,
                     yAxisIndex: unitIndxObj[(item.unit == null || item.unit == '')? 'no-unit': item.unit],
                     itemStyle: {
@@ -479,9 +485,7 @@
                       }
                     },
 
-                    data: item.data.map(im => ({
-                      value: [im.time, im.value, item.unit],
-                    })),
+                    data: lineData,
                   })
                 }
               })
@@ -783,9 +787,13 @@
               }
             })
             leftYAxisIndexs.forEach(i => {
+              const lineData = this.form[i].data.map(im => ({
+                value: [im.time, im.value, im.unit],
+              }))
               seriesData.push({
                 type: 'line',
                 name: this.form[i].alias,
+                symbolSize: lineData && lineData.length == 1? 5: 0,
                 smooth: true,
                 yAxisIndex: 0,
                 itemStyle: {
@@ -807,9 +815,7 @@
                     global: false // 缺省为 false
                   }
                 },
-                data: this.form[i].data.map(im => ({
-                  value: [im.time, im.value, im.unit],
-                })),
+                data: lineData,
               })
             })
             if(this.form.length > leftYAxisIndexs.length) {
@@ -948,9 +954,13 @@
                       unitIndx++
                     }
                   }
+                  const lineData = item.data.map(im => ({
+                    value: [im.time, im.value, item.unit],
+                  }))
                   seriesData.push({
                     type: 'line',
                     name: item.alias,
+                    symbolSize: lineData && lineData.length == 1? 5: 0,
                     smooth: true,
                     yAxisIndex: unitIndxObj[(item.unit == null || item.unit == '')? 'no-unit': item.unit],
                     itemStyle: {
@@ -972,9 +982,7 @@
                         global: false // 缺省为 false
                       }
                     },
-                    data: item.data.map(im => ({
-                      value: [im.time, im.value, item.unit],
-                    })),
+                    data: lineData,
                   })
                 }
               })

@@ -76,6 +76,13 @@
             if(this.myChart == null || this.myChart.isDisposed()) {
               this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
             }
+            let maxValue = 0
+            levelArr.forEach(l => {  
+              if(maxValue < this.form[l]) {
+                maxValue = this.form[l]
+              }              
+            })
+            const seriesData = levelArr.map(l => [this.levelEnumOptions[l], this.form[l]])
             this.options = {
               toolbox: {
                 show: false
@@ -122,7 +129,16 @@
               },
               yAxis: {
                 type: 'value',
-                minInterval: 1,
+                interval: Math.ceil(maxValue / 5),
+                splitNumber: 5,
+                min: 0,
+                max: Math.ceil(maxValue / 5) * 5,
+                axisLine: {
+                  show: true,
+                  "lineStyle": {
+                    "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                  }
+                },
                 splitLine: {
                   lineStyle: {
                     color: [
@@ -151,6 +167,7 @@
                   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                   show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
                 },
+                symbolSize: seriesData && seriesData.length == 1? 5: 0,
                 lineStyle: {
                   color: '#F84040'
                 },
@@ -169,7 +186,7 @@
                     global: false // 缺省为 false
                   }
                 },
-                data: levelArr.map(l => [this.levelEnumOptions[l], this.form[l]])
+                data: seriesData
               }
             }
             this.myChart.setOption(this.options, true)

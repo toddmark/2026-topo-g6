@@ -186,7 +186,8 @@ import samplingSelect from "@/app/components/sampling-select/index.vue";
 import oidSelect from '@/app/components/oid/select/index.vue';
 import ipPicker from "@/app/components/ip-picker/index.vue";
 import { validateIp } from "@/components/hite/ip/rule";
-import { getDefaultConfig, handlerTypeOpts, versionOpts } from "../utils/config";
+import { getDefaultConfig } from "../utils/config";
+import { handlerTypeOpts, versionOpts } from "../utils/constant";
 import screen from "../screen/index.vue";
 
 export default {

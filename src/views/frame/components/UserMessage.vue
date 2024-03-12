@@ -107,7 +107,8 @@ export default {
       list: [],
       count: 0,
       topic: "notice_message_" + this.$store.getters.userInfo.id,
-      theme: 'dark'
+      theme: 'dark',
+      ifLoadingCount: false,
     }
   },
   computed: {
@@ -190,6 +191,10 @@ export default {
         }
       }
 
+      if (this.ifLoadingCount) return;
+
+      this.ifLoadingCount = true;
+
       userService.getMessageCount().then(res => {
         if (res.status == 200) {
           this.count = res.data;
@@ -198,6 +203,8 @@ export default {
         }
       }).catch(err => {
         console.log(err);
+      }).finally(() => {
+        this.ifLoadingCount = false;
       })
     },
     clickAlarm(item){
