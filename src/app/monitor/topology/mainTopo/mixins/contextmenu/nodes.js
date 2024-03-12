@@ -118,7 +118,6 @@ export const getNodes = (mainTopo, item) => {
     })
   }
 
-  console.log("🚀 ~ getNodes ~ result:", result)
   return result;
 
 }

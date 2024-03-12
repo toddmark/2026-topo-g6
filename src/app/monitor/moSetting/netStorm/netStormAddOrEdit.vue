@@ -694,6 +694,10 @@ export default {
           ],
         },
         spanMethod: ({ row, column, rowIndex, columnIndex }) => {
+          return {
+            rowspan: 1,
+            colspan: 1,
+          }
           if (columnIndex === 1) {
             const _row = this.spanArr1[rowIndex];
             const _col = _row > 0 ? 1 : 0;
@@ -861,7 +865,7 @@ export default {
           }
         }
       }
-      // console.log("span", this.spanArr1, this.spanArr2, this.linksTable);
+      console.log("span", this.spanArr1, this.spanArr2, this.linksTable);
     },
     queryNoticeMethodOptions() {
       const config = {
@@ -1184,10 +1188,10 @@ export default {
     },
 
     objectSpanMethod({ row, column, rowIndex, columnIndex }) {
-      return {
-        rowspan: 1,
-        colspan: 1,
-      };
+      // return {
+      //   rowspan: 1,
+      //   colspan: 1,
+      // };
 
       if (columnIndex === 0) {
         if (!row.linkId) {
@@ -1264,7 +1268,7 @@ export default {
             resourceName: this.resourceObj.name,
             resourceClass: this.resourceObj.metaClass,
             resourceIp: this.resourceObj.ip,
-            enable: false,
+            enable: true,
             flag: "1",
           });
         }

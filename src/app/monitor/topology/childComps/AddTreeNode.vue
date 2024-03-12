@@ -1,6 +1,6 @@
 <template>
   <hite-dialog
-    :title="`${isEdit ? '编辑' : '新建'}${title}`"
+    :title="`${ope || (isEdit ? '编辑' : '新建')}${title}`"
     :visible.sync="dialogVisible"
     width="40%"
     :before-close="handleClose"
@@ -15,11 +15,17 @@
       :model="form"
     >
       <hite-form-item :label="`${title}名称`" prop="fileName">
-        <el-input v-model="form.fileName" class="addnode-input" maxlength="16" />
+        <el-input
+          v-model="form.fileName"
+          class="addnode-input"
+          maxlength="16"
+        />
       </hite-form-item>
     </hite-form>
     <span slot="footer" class="dialog-footer">
-      <hite-button type="default" @click="dialogVisible = false">取消</hite-button>
+      <hite-button type="default" @click="dialogVisible = false"
+        >取消</hite-button
+      >
       <hite-button @click="confirm">确定</hite-button>
     </span>
   </hite-dialog>
@@ -42,6 +48,7 @@ export default {
       isEdit: false,
       currentNodeData: null,
       confirmFn: [],
+      ope: null,
     };
   },
 
@@ -52,22 +59,23 @@ export default {
       this.toggleVisible();
     },
     // !这里把弹层的控制与数据处理混在一起，需要注意只处理 dialogVisible 的情况
-    toggleVisible(type, data, isEdit = false, confirmFn) {
+    toggleVisible(type, data, isEdit = false, confirmFn, ope = null) {
       this.dialogVisible = !this.dialogVisible;
       this.confirmFn = confirmFn;
       if (this.dialogVisible === false) {
-        this.$refs['form'].$refs.elForm.resetFields
+        this.$refs["form"].$refs.elForm.resetFields;
       } else {
         this.form.fileName = "";
         this.title = type;
         this.isEdit = isEdit;
+        this.ope = ope;
       }
       if (data) {
         this.currentNodeData = data;
         if (isEdit) {
           this.form.fileName = data.label;
         }
-      }else {
+      } else {
         this.currentNodeData = null;
       }
     },

@@ -432,7 +432,7 @@ const combosToG6 = (serverCombosData, topoConfig) => {
 }
 
 const executeAnimation = (node, graph) => {
-  graph.stopAnimate();
+  // graph.stopAnimate();
   let targetImg = node.get('group').findAll(() => true);
   targetImg.forEach(item => {
     const { width, height, r, x, y } = item.attrs;
@@ -581,7 +581,7 @@ const isActiveTooltip = (name) => {
   const result = ['node-image-shape', 'edge-shape', 'node-text-shape',
     'alarm-marker-shape', 'alarm-text-shape',
     'card-node-rect-key-shape', 'card-node-image-shape',
-    'delete-node-image-shape', 'node-rect-shape', 'breath-circle-shape'].
+    'delete-node-image-shape', 'node-rect-shape', 'breath-circle-shape', 'circle-shape'].
     some(item => name.includes(item))
   return result;
 }

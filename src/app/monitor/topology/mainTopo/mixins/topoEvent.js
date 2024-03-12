@@ -2,6 +2,7 @@ import G6 from "@antv/g6";
 import service from "@/api/display/indicator.js";
 import { topoNodeData } from "../../constant";
 import { edgesToServer, formatEdgeColor, isActiveTooltip, isFloatImgById, isVirtualNode } from "../../g6Assets/utils";
+import { debounce, throttle } from "lodash";
 
 
 export default {
@@ -79,10 +80,11 @@ export default {
                 const name = item.getAttribute('data-attr');
                 const valueDom = item.getElementsByClassName('value')[0];
                 // if (name.includes('usage')) {
-                if (tipObj[name].element === 'ratio') {
-                  // render progressbar
-                  const numValue = parseInt(res.data[name]) || 0;
-                  const progressHTML = `<div style="width: 170px;position: absolute; left:0; top: -42px;"
+                if (tipObj[name]) {
+                  if (tipObj[name].element === 'ratio') {
+                    // render progressbar
+                    const numValue = parseInt(res.data[name]) || 0;
+                    const progressHTML = `<div style="width: 170px;position: absolute; left:0; top: -42px;"
                     class="el-progress el-progress--line is-success el-progress--text-inside"
                   >
                     <div class="el-progress-bar">
@@ -95,19 +97,20 @@ export default {
                       </div>
                     </div>
                   </div>`;
-                  valueDom.innerHTML = progressHTML;
-                } else if (tipObj[name].element === 'meta') {
-                  const dict = tipObj[name].dict;
-                  const metaName = res.data[name];
-                  const value = self.__getMetaLabel(metaName);
-                  valueDom.innerHTML = value;
-                } else if (tipObj[name].element === 'enum') {
-                  const dict = tipObj[name].dict;
-                  const dictValue = res.data[name];
-                  const value = self.__translateByEnum(dict, dictValue);
-                  valueDom.innerHTML = value;
-                } else {
-                  valueDom.innerHTML = res.data[name];
+                    valueDom.innerHTML = progressHTML;
+                  } else if (tipObj[name].element === 'meta') {
+                    const dict = tipObj[name].dict;
+                    const metaName = res.data[name];
+                    const value = self.__getMetaLabel(metaName);
+                    valueDom.innerHTML = value;
+                  } else if (tipObj[name].element === 'enum') {
+                    const dict = tipObj[name].dict;
+                    const dictValue = res.data[name];
+                    const value = self.__translateByEnum(dict, dictValue);
+                    valueDom.innerHTML = value;
+                  } else {
+                    valueDom.innerHTML = res.data[name];
+                  }
                 }
               })
             } else {
@@ -132,7 +135,11 @@ export default {
         virtualEdge.update({
           config: {
             isVirtualEdge: true
-          }
+          },
+          style: {
+            lineWidth: 1,
+            lineDash: 1,
+          },
         })
 
       }
@@ -421,7 +428,14 @@ export default {
       });
 
       graph.on("edge:mouseenter", (evt) => {
+        if (this.isMoving) {
+          return;
+        }
+        this.isMoving = true;
         this.getTipInfo(evt);
+        setTimeout(() => {
+          this.isMoving = false;
+        }, 1000)
       })
 
       graph.on("edge:mouseleave", (evt) => {
