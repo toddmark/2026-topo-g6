@@ -60,6 +60,10 @@
       :graph="graph"
     />
 
+    <!-- ↓ 右键菜单组件 ↓ -->
+    <PingVue ref="contextPingVue" :config="pingConfig" />
+    <!-- ↑ 右键菜单组件 ↑ -->
+
     <hite-beeper
       type="websocket"
       topics="topology_alarm"
@@ -117,6 +121,7 @@ import VueRulerTool from "vue-ruler-tool";
 // import SyncVue from "../childComps/sync/sync.vue";
 import BackgroundSetVue from "../childComps/backgroundSet/index.vue";
 import SizeSetVue from "../childComps/setSize.vue";
+import PingVue from "@/app/components/protocols/ping/index.vue";
 
 // 工具
 import registryTopoNode from "../g6Assets/topoNode";
@@ -149,6 +154,7 @@ import {
 } from "@/api/topology";
 import resourceService from "@/api/cmdb/resourceService";
 import { nodeLabelOptions } from "../constant";
+import { getConfigMap, getPingConfig } from '@/app/components/protocols/utils/config';
 
 const originConfigInit = {
   canvasX: 0,
@@ -189,6 +195,7 @@ export default {
     AddPhyNode,
     VueRulerTool,
     SizeSetVue,
+    PingVue,
   },
   computed: {
     isEdit() {
@@ -223,6 +230,7 @@ export default {
       isDraging: false,
       isMoving: false,
       createEdgeId: null,
+      pingConfig: getPingConfig(),
     };
   },
 
