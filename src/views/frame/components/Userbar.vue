@@ -65,7 +65,11 @@
           <hite-row>
             <hite-col :span="12">
               <hite-form-item class="person-form-item" label="角色">
-                <hite-input :value="rolesName" readonly></hite-input>
+                <hite-tooltip effect="dark" :content="rolesName" placement="top">
+                  <div class="rolesName">
+                    <span>{{ rolesName }}</span>
+                  </div>
+                </hite-tooltip>
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
@@ -685,6 +689,20 @@ export default {
   padding-right: 24px;
   .person-form-item {
     padding-right: 0 !important;
+    .rolesName {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border: 1px solid var(--basic-border-color);
+      height: 32px;
+      line-height: 30px;
+      color: var(--input__inner-disabled-color);
+      background: var(--input__inner-disabled-bg);
+      border-color: var(--input__inner-disabled-border);
+      border-radius: 4px;
+      padding: 0 12px;
+      cursor: default;
+    }
   }
 }
 
