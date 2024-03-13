@@ -251,7 +251,7 @@ export default {
       if(this.selectedTemplate.paramsList != null && this.selectedTemplate.paramsList.length > 0) {
         this.selectedTemplate.paramsList.forEach(p => {
           let value = this.form.params[p.name]
-          if((p.type == 'Resource' || p.type == 'ResourceClass') && p.multiple && this.form.params[p.name] && this.form.params[p.name].length > 0) {
+          if((p.type == 'Resource' || p.type == 'ResourceClass') && p.multiple && this.form.params[p.name]) {
             value = this.form.params[p.name].join(',')
           }
           this.form.paramsList.push({

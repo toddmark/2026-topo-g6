@@ -191,7 +191,7 @@ export default {
 }
 
 ::v-deep {
-  .ips-wrapper {
+  div.ips-wrapper {
     border-radius: 4px 0 0 4px;
     &.ips-picker-readonly {
       border-radius: 4px;
