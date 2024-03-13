@@ -1,3 +1,4 @@
+import resourceService from "@/api/cmdb/resourceService";
 import toolService from "@/api/operation/toolService";
 
 // this: mainTopo
@@ -36,6 +37,36 @@ function contextEvent(mainTopo, type, model) {
         }
       });
       break;
+
+    case "ping":
+      // ping 测试
+      const pingvue = mainTopo.$refs.contextPingVue;
+      mainTopo.pingConfig = {
+        ...mainTopo.pingConfig,
+        params: {
+          ...mainTopo.pingConfig.params,
+          ipAddress: model.config.resourceInfo.ip,
+        },
+        props: {
+          ...mainTopo.pingConfig.props,
+          ipAddress: {
+            readonlys: [true, true, true, true]
+          }
+        },
+        visible: true,
+      }
+      break;
+
+    case "web":
+      // web 访问
+      resourceService.getResourceById(model.resourceId).then(res => {
+        const { webUrl } = res.data;
+        if (webUrl?.length > 0) {
+          window.open(webUrl, "_blank");
+        }
+      })
+      break;
+
     default:
       mainTopo.$message.info('click ' + type);
       break;
