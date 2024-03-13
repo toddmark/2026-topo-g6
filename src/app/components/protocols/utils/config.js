@@ -19,6 +19,11 @@ export const getPingConfig = () => {
       packageCount: 5,
       samplingId: null,
     },
+    props: {
+      ipAddress: {
+        readonlys: [false, false, false, false,],
+      },
+    },
     messages: [],
   };
 };

@@ -1,7 +1,7 @@
 <template>
   <div class="ip-picker-wrapper">
     <div class="ip-picker">
-      <hite-ip v-model="currentValue" :readonlys="readonlys"></hite-ip>
+      <hite-ip :class="hiteIpClass" v-model="currentValue" :readonlys="readonlys"></hite-ip>
       <div v-if="showOperation" class="append">
         <div class="append-icon">
           <i class="iconfont" @click="openResourceDialog">&#xe693;</i>
@@ -57,10 +57,15 @@ export default {
   },
   computed: {
     showOperation() {
-      return !this.readonly;
+      return !this.ifAllReadOnly;
     },
     ifAllReadOnly() {
       return this.readonlys.every(readonly => readonly);
+    },
+    hiteIpClass() {
+      return {
+        "ips-picker-readonly": this.ifAllReadOnly,
+      };
     },
   },
   watch: {
@@ -188,6 +193,9 @@ export default {
 ::v-deep {
   .ips-wrapper {
     border-radius: 4px 0 0 4px;
+    &.ips-picker-readonly {
+      border-radius: 4px;
+    }
 
     .native-input,
     .dot {
