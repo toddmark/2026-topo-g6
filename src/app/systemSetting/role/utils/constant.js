@@ -26,6 +26,7 @@ const defaultCheckedKeys = [
   "tool",
   "mib",
   "knowledge",
+  "kbManagement",
   "reportItems",
   "about",
 ];
