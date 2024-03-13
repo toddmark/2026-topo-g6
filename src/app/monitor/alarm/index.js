@@ -1,7 +1,7 @@
 import alarmService from '@/api/monitor/alarmService.js'
 import fileService from "@/api/file/fileService.js";
 import formDataService from "@/api/form/formDataService.js";
-import { getString, tryParse } from "@/utils/index";
+import { getString, tryParse, getObject } from "@/utils/index";
 import { getTreeDataWithCount, getTreeData } from "./utils/tree";
 import AlarmLabel from '@/app/components/alarm/label';
 
@@ -539,9 +539,13 @@ export default {
       const formName = this.__getMetaForm(meta, "RESOURCE", "config");
 
       formDataService.get(formName, data.row.resourceId).then(res => {
-        if (res.status == 200) {
+        const data = getObject(res.data);
+        const ifHasResource = res.status == 200 && data.label;
+        const ifResourceDeleted = res.status == 404 || !data.label;
+
+        if (ifHasResource) {
           this.$toPage({name: 'resourceShow', params:{meta: data.row.resourceClass, template: 'resource', id: data.row.resourceId}});
-        } else if (res.status == 404) {
+        } else if (ifResourceDeleted) {
           this.$message.warning("该资源已删除");
         } else {
           this.$error("读取资源失败", res);
