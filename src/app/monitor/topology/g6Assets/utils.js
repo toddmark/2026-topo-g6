@@ -474,7 +474,9 @@ const Grid = {
     const appMain = document.getElementsByClassName("app-main")[0];
     const gridDiv = document.getElementsByClassName("g6-grid-container")[0];
     const templateDiv = document.getElementsByClassName("template_resize_container")[0];
-    appMain.style.background = "none";
+    if(appMain) {
+      appMain.style.background = "none";
+    }
     if (templateDiv) {
       templateDiv.style.background = "none";
     }
@@ -486,7 +488,9 @@ const Grid = {
     const appMain = document.getElementsByClassName("app-main")[0];
     const gridDiv = document.getElementsByClassName("g6-grid-container")[0];
     const templateDiv = document.getElementsByClassName("template_resize_container")[0];
-    appMain.style.background = "";
+    if(appMain) {
+      appMain.style.background = "";
+    }
     if (templateDiv) {
       templateDiv.style.background = "";
     }

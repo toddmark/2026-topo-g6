@@ -322,6 +322,10 @@ export default {
           this.$refs["backgroundSetDialog"].dialogVisible = true;
           break;
 
+        case "sizeSet":
+          this.$refs["sizeSetDialog"].visible = true;
+          break;
+
         case "syncSet":
           // this.$refs["syncSetDialog"].visible = true;
           break;

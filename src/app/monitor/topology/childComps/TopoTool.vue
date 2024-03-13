@@ -157,6 +157,12 @@
             <hite-svg-theme :icon="'#icon-beijingshezhi'" />
           </span>
         </el-tooltip>
+        <!-- 设置大小 -->
+        <el-tooltip key="sizeSet" content="尺寸设置" placement="bottom" v-if="false">
+          <span @click="clickToolItem('sizeSet')" class="tools-item">
+            <hite-svg-theme :icon="'#icon-beijingshezhi'" />
+          </span>
+        </el-tooltip>
 
         <!-- 告警设置 -->
         <el-tooltip key="alarmLevel" content="告警设置" placement="bottom">
