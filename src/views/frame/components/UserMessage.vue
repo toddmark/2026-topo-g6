@@ -22,7 +22,7 @@
       <div class="msg-body">
         <template v-if="list && list.length > 0">
           <div class="notice-message" v-for="(item, index) in list" :key="index">
-            <div class="msg-content" :class="getLevelStatusColor(item.level)" v-if="item.type == '1' && item.content.status == 'ALARM'">
+            <div class="msg-content" :class="getLevelStatusColor(item.level)" v-if="item.type == '1' && item.content.alarmStatus == 'ALARM'">
               <div class="msg-content-row"  @click="() => clickAlarm(item)">
                 <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-alarm"></svg-icon></div>
                 <div class="msg-content-text">
@@ -32,7 +32,7 @@
               </div>
               <i class="iconfont msg-close" @click="closeMsg(item)">&#xe63e;</i>
             </div>
-            <div class="msg-content" :style="theme === 'light'? 'background: rgba(82, 188, 71, 0.15)': 'background: rgba(82, 188, 71, 0.2)'" v-else-if="item.type == '1' && item.content.status == 'RECOVER'">
+            <div class="msg-content" :style="theme === 'light'? 'background: rgba(82, 188, 71, 0.15)': 'background: rgba(82, 188, 71, 0.2)'" v-else-if="item.type == '1' && item.content.alarmStatus == 'RECOVER'">
               <div class="msg-content-row" @click="() => clickAlarm(item)">
                 <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-recover"></svg-icon></div>
                 <div class="msg-content-text">
