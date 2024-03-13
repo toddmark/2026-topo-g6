@@ -62,7 +62,9 @@
 
     <!-- ↓ 右键菜单组件 ↓ -->
     <PingVue :config="pingConfig" />
-    <SnmpConnVue :config="snmpConfig" />
+    <SnmpConnVue :config="snmpConnConfig" />
+    <SshVue :config="sshConfig" />
+    <SnmpVue :config="snmpConfig" />
     <!-- ↑ 右键菜单组件 ↑ -->
 
     <hite-beeper
@@ -124,6 +126,8 @@ import BackgroundSetVue from "../childComps/backgroundSet/index.vue";
 import SizeSetVue from "../childComps/setSize.vue";
 import PingVue from "@/app/components/protocols/ping/index.vue";
 import SnmpConnVue from "@/app/components/protocols/snmpConn/index.vue";
+import SshVue from "@/app/components/protocols/ssh/index.vue";
+import SnmpVue from "@/app/components/protocols/snmp/index.vue";
 
 // 工具
 import registryTopoNode from "../g6Assets/topoNode";
@@ -157,9 +161,10 @@ import {
 import resourceService from "@/api/cmdb/resourceService";
 import { nodeLabelOptions } from "../constant";
 import {
-  getConfigMap,
   getPingConfig,
+  getSnmpConfig,
   getSnmpConnConfig,
+  getSSHConfig,
 } from "@/app/components/protocols/utils/config";
 
 const originConfigInit = {
@@ -203,6 +208,8 @@ export default {
     SizeSetVue,
     PingVue,
     SnmpConnVue,
+    SshVue,
+    SnmpVue,
   },
   computed: {
     isEdit() {
@@ -238,7 +245,9 @@ export default {
       isMoving: false,
       createEdgeId: null,
       pingConfig: getPingConfig(),
-      snmpConfig: getSnmpConnConfig(),
+      snmpConnConfig: getSnmpConnConfig(),
+      sshConfig: getSSHConfig(),
+      snmpConfig: getSnmpConfig(),
     };
   },
 

@@ -40,7 +40,7 @@ function contextEvent(mainTopo, type, model) {
 
     case "ping":
       // ping 测试
-      const newConfig = {...mainTopo.pingConfig};
+      const newConfig = { ...mainTopo.pingConfig };
       mainTopo.pingConfig = {
         ...mainTopo.pingConfig,
         params: {
@@ -59,7 +59,22 @@ function contextEvent(mainTopo, type, model) {
 
     case "snmp-conn":
       // snmp 测试
-      const snmpNewConfig = {...mainTopo.snmpConfig};
+      const snmpConnNewConfig = { ...mainTopo.snmpConnConfig };
+      snmpConnNewConfig.params.ipAddress = model.config.resourceInfo.ip;
+      snmpConnNewConfig.visible = true;
+      mainTopo.snmpConnConfig = snmpConnNewConfig;
+      break;
+
+    case "ssh":
+      const sshNewConfig = { ...mainTopo.sshConfig };
+      sshNewConfig.params.ipAddress = model.config.resourceInfo.ip;
+      sshNewConfig.visible = true;
+      mainTopo.sshConfig = sshNewConfig;
+      break;
+
+    case "snmp":
+      // snmp 测试
+      const snmpNewConfig = { ...mainTopo.snmpConfig };
       snmpNewConfig.params.ipAddress = model.config.resourceInfo.ip;
       snmpNewConfig.visible = true;
       mainTopo.snmpConfig = snmpNewConfig;
@@ -89,97 +104,6 @@ export const getNodes = (mainTopo, item) => {
     label: "",
     onClick: void 0
   }];
-
-  let originData = [];
-  // 需要去查询预置数据
-  if (config.contextMenuInfo.length === 0) {
-    toolService.getContextMenu(model.resourceClass).then((res) => {
-      // <div  class="contextmenu_menu_item contextmenu_menu_item_clickable menu_item menu_item__available">
-      //   <span  class="menu_item_label"></span>
-      //  <div  class="menu_item_expand_icon"></div>
-      // </div>
-      originData = res.data.map((item) => {
-        return {
-          id: item.columnValue,
-          label: item.columnLabel,
-          name: item.columnValue,
-          checked: item.selected,
-        };
-      });
-
-      const menuContainer = document.getElementsByClassName("custom-topo-class")[0];
-      if (menuContainer) {
-        const menuBody = menuContainer.firstElementChild;
-        let key = Object.keys(menuBody.dataset)[0];
-        key = `data-v-${key.substring(1)}`;
-        let html = '';
-        originData.forEach(item => {
-          if (item.checked) {
-            html += `
-            <div ${key} data-event-type="${item.name}" class="contextmenu_menu_item contextmenu_menu_item_clickable menu_item menu_item__available">
-              <span ${key} data-event-type="${item.name}" class="menu_item_label">${item.label}</span>
-            <div ${key} class="menu_item_expand_icon"></div>
-            </div>
-          `;
-          }
-        })
-        menuBody.innerHTML = html;
-        menuBody.addEventListener('click', (evt) => {
-          const type = evt.target.getAttribute('data-event-type');
-          contextEvent(mainTopo, type, model);
-        })
-
-      }
-    })
-  }
-
-  if (config) {
-    config.contextMenuInfo.forEach(item => {
-      if (item.checked) {
-        result.push({
-          label: item.label,
-          onClick: () => {
-            if (config.hasDeleted) {
-              mainTopo.$message.error("资源已删除");
-              return;
-            }
-            console.log('item', item);
-            // id: 1, label: "实时告警", id: 2, label: "性能详情",
-            // id: 3, label: "配置详情", id: 4, label: "Ping",
-            contextEvent(mainTopo, item.name, model);
-            // switch (item.id) {
-            //   // case 1:
-            //   //   break;
-            //   case 2:
-            //     mainTopo.$toPage({
-            //       name: "performanceDetail",
-            //       params: {
-            //         meta: model.resourceClass,
-            //         id: model.resourceId
-            //       }
-            //     });
-            //     break;
-            //   case 3:
-            //     mainTopo.$toPage({
-            //       name: "resourceShow",
-            //       params: {
-            //         meta: model.resourceClass,
-            //         id: model.resourceId,
-            //         template: 'resource',
-            //       }
-            //     });
-            //     break;
-            //   default:
-            //     mainTopo.$message.info('click ' + item.label);
-            //     break;
-            // }
-          },
-        })
-      }
-    })
-  }
-
-
   const nodes = mainTopo.graph.findAllByState("node", "selected").filter(item => !item.getModel()?.config.isVirtualNode);
 
   if (nodes.length >= 2) {
@@ -194,6 +118,98 @@ export const getNodes = (mainTopo, item) => {
         });
       },
     })
+  } else {
+
+    let originData = [];
+    // 需要去查询预置数据
+    if (config.contextMenuInfo.length === 0) {
+      toolService.getContextMenu(model.resourceClass).then((res) => {
+        // <div  class="contextmenu_menu_item contextmenu_menu_item_clickable menu_item menu_item__available">
+        //   <span  class="menu_item_label"></span>
+        //  <div  class="menu_item_expand_icon"></div>
+        // </div>
+        originData = res.data.map((item) => {
+          return {
+            id: item.columnValue,
+            label: item.columnLabel,
+            name: item.columnValue,
+            checked: item.selected,
+          };
+        });
+
+        const menuContainer = document.getElementsByClassName("custom-topo-class")[0];
+        if (menuContainer) {
+          const menuBody = menuContainer.firstElementChild;
+          let key = Object.keys(menuBody.dataset)[0];
+          key = `data-v-${key.substring(1)}`;
+          let html = '';
+          originData.forEach(item => {
+            if (item.checked) {
+              html += `
+            <div ${key} data-event-type="${item.name}" class="contextmenu_menu_item contextmenu_menu_item_clickable menu_item menu_item__available">
+              <span ${key} data-event-type="${item.name}" class="menu_item_label">${item.label}</span>
+            <div ${key} class="menu_item_expand_icon"></div>
+            </div>
+          `;
+            }
+          })
+          menuBody.innerHTML = html;
+          menuBody.addEventListener('click', (evt) => {
+            const type = evt.target.getAttribute('data-event-type');
+            contextEvent(mainTopo, type, model);
+          })
+
+        }
+      })
+    }
+
+    if (config) {
+      config.contextMenuInfo.forEach(item => {
+        if (item.checked) {
+          result.push({
+            label: item.label,
+            onClick: () => {
+              if (config.hasDeleted) {
+                mainTopo.$message.error("资源已删除");
+                return;
+              }
+              console.log('item', item);
+              // id: 1, label: "实时告警", id: 2, label: "性能详情",
+              // id: 3, label: "配置详情", id: 4, label: "Ping",
+              contextEvent(mainTopo, item.name, model);
+              // switch (item.id) {
+              //   // case 1:
+              //   //   break;
+              //   case 2:
+              //     mainTopo.$toPage({
+              //       name: "performanceDetail",
+              //       params: {
+              //         meta: model.resourceClass,
+              //         id: model.resourceId
+              //       }
+              //     });
+              //     break;
+              //   case 3:
+              //     mainTopo.$toPage({
+              //       name: "resourceShow",
+              //       params: {
+              //         meta: model.resourceClass,
+              //         id: model.resourceId,
+              //         template: 'resource',
+              //       }
+              //     });
+              //     break;
+              //   default:
+              //     mainTopo.$message.info('click ' + item.label);
+              //     break;
+              // }
+            },
+          })
+        }
+      })
+    }
+
+
   }
 
   return result;

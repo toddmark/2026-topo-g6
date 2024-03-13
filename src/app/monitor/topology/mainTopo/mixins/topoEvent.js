@@ -520,7 +520,7 @@ export default {
       graph.on("viewportchange", (evt) => {
         let matrix = evt.matrix;
 
-        const rulerScale = 50 * matrix[0].toFixed(2);
+        const rulerScale = 50 * (matrix[0].toFixed(2));
         const vueHDom = document.getElementsByClassName('vue-ruler-h')[0];
         const hChildren = vueHDom.children;
         hChildren.forEach((span, index) => {
