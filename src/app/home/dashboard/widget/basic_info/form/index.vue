@@ -2,17 +2,23 @@
   <div class="basic_info-container">
     <server :settingData="settingData" v-if="settingData.resouceGenera === 'host'" @isBusy="isBusy"/>
     <network :settingData="settingData" v-else-if="settingData.resouceGenera === 'network'" @isBusy="isBusy"/>
+    <physical-link :settingData="settingData" v-else-if="settingData.resouceGenera === 'Link'" @isBusy="isBusy"/>
+    <terminal :settingData="settingData" v-else-if="settingData.resouceGenera === 'terminal'" @isBusy="isBusy"/>
   </div>
 </template>
 <script>
 import server from "./server.vue"
 import network from "./network.vue"
+import physicalLink from "./physicalLink.vue"
+import terminal from "./terminal.vue"
 
 export default {
   name: "formChart",
   components: {
     server,
-    network
+    network,
+    physicalLink,
+    terminal
   },
   props: {
     settingData: {
