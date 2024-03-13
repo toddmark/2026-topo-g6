@@ -105,14 +105,13 @@ export const getOnvifConfig = () => {
     },
     params: {
       ipAddress: "",
-      userName: "",
+      username: "",
       password: "",
-      // ipAddress: "192.168.7.26",
-      // userName: "root",
-      // password: "Centos76",
-      port: 22,
+      // ipAddress: "192.168.200.100",
+      // username: "operator",
+      // password: "Hitecam9",
       samplingId: null,
-      fangwenpingju: null,
+      fangwenxieyi: "onvif",
     },
   };
 };

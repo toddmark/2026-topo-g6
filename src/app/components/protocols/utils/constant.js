@@ -37,3 +37,7 @@ export const versionOpts = [
   { value: 2, label: "v2c" },
   { value: 3, label: "v3" },
 ];
+
+export const fangwenxieyiOpts = [
+  { value: "onvif", label: "onvif" }
+];

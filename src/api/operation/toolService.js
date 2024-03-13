@@ -56,6 +56,16 @@ const getContextMenu = (metaClass) => {
   })
 }
 
+const openCamera = ({ params, data }) => {
+  return monitorRequest({
+    url: `/api/v1/tool/onvif/openCamera`,
+    method: 'post',
+    params,
+    data,
+    timeout: 0,
+  })
+};
+
 
 export default {
   getTools,
@@ -64,5 +74,6 @@ export default {
   testConnection,
   updateConfig,
   getConfig,
-  getContextMenu
+  getContextMenu,
+  openCamera,
 }
