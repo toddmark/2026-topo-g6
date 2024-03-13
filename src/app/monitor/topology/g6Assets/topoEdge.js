@@ -172,6 +172,20 @@ const TopoEdge = (options) => {
       }
     }
 
+    // 折线锚点逻辑
+    const anchorPoint = shape.getPoint(0.3);
+    group.addShape('rect', {
+      attrs: {
+        width: 10,
+        height: 10,
+        fill: '#f00',
+        // x and y should be minus width / 2 and height / 2 respectively to translate the center of the rect to the midPoint
+        // x 和 y 分别减去 width / 2 与 height / 2，使矩形中心在 midPoint 上
+        x: anchorPoint.x - 5,
+        y: anchorPoint.y - 5,
+      },
+    });
+
     // toBack 非常重要 @antv/g6-pc/es/behavior/create-edge.js 130 行，因为groupByTypes = false,创建边的时候，需要将边放在最底部
     group.toBack();
   }
