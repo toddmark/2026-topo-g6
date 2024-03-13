@@ -34,7 +34,12 @@ export default {
           show: true,
           trigger: 'axis',
           axisPointer: {
-            type: 'none'
+            type: 'line',
+            lineStyle: {
+              color: 'rgba(172,223,245,0.1)',
+              type: "solid",
+              width: 52,
+            }
           },
           triggerOn: 'mousemove',
           className: 'echart-tooltip',
@@ -42,9 +47,9 @@ export default {
           position: function (point, params, dom, rect, size) {
             let obj = {top: 26};
             if (point[0] < size.viewSize[0] * 0.7) { //在左侧
-              obj.left = point[0] + 10;
+              obj.left = point[0] + 26;
             } else {
-              obj.right = size.viewSize[0] - point[0] + 10;
+              obj.right = size.viewSize[0] - point[0] + 26;
             }
             return obj;
           },
@@ -109,7 +114,7 @@ export default {
           {
             name: 'link',
             type: 'bar',
-            barWidth: 20,
+            barWidth: 30,
             label: {
               show: false
             },
@@ -127,10 +132,7 @@ export default {
                 ]
               )
             },
-            showBackground: true,
-            backgroundStyle: {
-              color: 'rgba(172,223,245,0.1)'
-            },
+            showBackground: false,
             data: [] // [25, 30, 34, 74, 39] 从左到右
           }
         ]
