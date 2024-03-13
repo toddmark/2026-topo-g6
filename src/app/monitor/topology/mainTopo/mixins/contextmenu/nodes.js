@@ -40,7 +40,7 @@ function contextEvent(mainTopo, type, model) {
 
     case "ping":
       // ping 测试
-      const pingvue = mainTopo.$refs.contextPingVue;
+      const newConfig = {...mainTopo.pingConfig};
       mainTopo.pingConfig = {
         ...mainTopo.pingConfig,
         params: {
@@ -55,6 +55,14 @@ function contextEvent(mainTopo, type, model) {
         },
         visible: true,
       }
+      break;
+
+    case "snmp-conn":
+      // snmp 测试
+      const snmpNewConfig = {...mainTopo.snmpConfig};
+      snmpNewConfig.params.ipAddress = model.config.resourceInfo.ip;
+      snmpNewConfig.visible = true;
+      mainTopo.snmpConfig = snmpNewConfig;
       break;
 
     case "web":

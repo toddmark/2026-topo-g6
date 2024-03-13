@@ -61,7 +61,8 @@
     />
 
     <!-- ↓ 右键菜单组件 ↓ -->
-    <PingVue ref="contextPingVue" :config="pingConfig" />
+    <PingVue :config="pingConfig" />
+    <SnmpConnVue :config="snmpConfig" />
     <!-- ↑ 右键菜单组件 ↑ -->
 
     <hite-beeper
@@ -122,6 +123,7 @@ import VueRulerTool from "vue-ruler-tool";
 import BackgroundSetVue from "../childComps/backgroundSet/index.vue";
 import SizeSetVue from "../childComps/setSize.vue";
 import PingVue from "@/app/components/protocols/ping/index.vue";
+import SnmpConnVue from "@/app/components/protocols/snmpConn/index.vue";
 
 // 工具
 import registryTopoNode from "../g6Assets/topoNode";
@@ -154,7 +156,11 @@ import {
 } from "@/api/topology";
 import resourceService from "@/api/cmdb/resourceService";
 import { nodeLabelOptions } from "../constant";
-import { getConfigMap, getPingConfig } from '@/app/components/protocols/utils/config';
+import {
+  getConfigMap,
+  getPingConfig,
+  getSnmpConnConfig,
+} from "@/app/components/protocols/utils/config";
 
 const originConfigInit = {
   canvasX: 0,
@@ -196,6 +202,7 @@ export default {
     VueRulerTool,
     SizeSetVue,
     PingVue,
+    SnmpConnVue,
   },
   computed: {
     isEdit() {
@@ -231,6 +238,7 @@ export default {
       isMoving: false,
       createEdgeId: null,
       pingConfig: getPingConfig(),
+      snmpConfig: getSnmpConnConfig(),
     };
   },
 
