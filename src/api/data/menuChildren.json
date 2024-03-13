@@ -658,5 +658,25 @@
       "url": "dev/trapRecognize/trapRecognizeDetail.vue",
       "title": "Trap识别详情"
     }
+  ],
+  "trapTranslate": [
+    {
+      "name": "trapTranslateAdd",
+      "path": "trapTranslateAdd",
+      "url": "dev/trapTranslate/add.vue",
+      "title": "新增Trap翻译"
+    },
+    {
+      "name": "trapTranslateEdit",
+      "path": "trapTranslateEdit/:id",
+      "url": "dev/trapTranslate/edit.vue",
+      "title": "编辑Trap翻译"
+    },
+    {
+      "name": "trapTranslateView",
+      "path": "trapTranslateView/:id",
+      "url": "dev/trapTranslate/view.vue",
+      "title": "Trap翻译详情"
+    }
   ]
 }

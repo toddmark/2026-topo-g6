@@ -30,7 +30,12 @@
                       <hite-radio-group v-model="settings.customEffect" :options="[{value:false, label:'继承父级定义'},{value:true, label:'自定义'}]" @change="customEffectChange" />
                     </hite-form-item>
                     <hite-form-item v-for="category in categoryList" :key="category.value+settings.customEffect" :label="category.label">
-                      <div class="static-table-container">
+                      <div class="static-table-container" v-if="category.value==='normal'">
+                        <div class="normal-setting-container">
+                          业务判定：离线未命中，未知未命中，告警和严重综合得分为0，即为正常
+                        </div>
+                      </div>
+                      <div class="static-table-container" v-if="category.value!=='normal'">
                         <div class="table-wrapper">
                           <el-table :ref="category.value" :highlight-current-row="false" fit :stripe="false" border lazy :data="settings.config[category.value]"
                                     header-row-class-name="headerRowClassName"
@@ -42,10 +47,10 @@
                                 <span class="table-header-title"></span>
                               </template>
                               <template slot-scope="scope">
-                                <hite-checkbox v-model="scope.row.selected" :disabled="!settings.customEffect || scope.row.forced" ></hite-checkbox>
+                                <hite-checkbox v-model="scope.row.selected" @change="scope.row.weight=0" :disabled="!settings.customEffect || scope.row.forced" ></hite-checkbox>
                               </template>
                             </el-table-column>
-                            <el-table-column :show-overflow-tooltip="false" :sortable="false" prop="'columnDesc'" min-width="200">
+                            <el-table-column :show-overflow-tooltip="false" :sortable="false" prop="'columnDesc'" min-width="250">
                               <template slot="header">
                                 <span class="table-header-title">参数</span>
                               </template>
@@ -53,7 +58,7 @@
                                 {{scope.row.columnDesc}}
                               </template>
                             </el-table-column>
-                            <el-table-column :show-overflow-tooltip="false" :sortable="false" prop="'comparison'" min-width="250">
+                            <el-table-column :show-overflow-tooltip="false" :sortable="false" prop="'comparison'" min-width="200">
                               <template slot="header">
                                 <span class="table-header-title">条件</span>
                               </template>
@@ -66,14 +71,36 @@
                                 <span class="table-header-title">阈值</span><i style="color: #F56C6C; margin-left: 4px;" v-if="settings.customEffect">*</i>
                               </template>
                               <template slot-scope="scope">
-                                <hite-col :span="20">
-                                  <hite-select v-if="scope.row.type==='ENUM' || (scope.row.options && scope.row.options.length)" v-model="scope.row.params" :options="scope.row.options" :disabled="!settings.customEffect || !scope.row.selected"></hite-select>
-                                  <hite-input-number v-else :precision="0" :min="0" :max="scope.row.unit==='%'?100:99999999" v-model="scope.row.params" :disabled="!settings.customEffect || !scope.row.selected" controls-position="right"></hite-input-number>
-                                </hite-col>
-                                <hite-col :span="4" v-if="scope.row.unit" style="padding: 5px 0 0 5px">
-                                  <span>{{ scope.row.unit }}</span>
-                                </hite-col>
+                                <hite-form :model="scope.row"
+                                           :rules="{params: [{required: true, message: '不能为空', trigger: 'blur'}]}"
+                                           label-position="right" :ref="category.value+'_'+scope.$index+'_params'"
+                                           class="content-form">
+                                  <hite-form-item prop="params">
+                                    <hite-col :span="20">
+                                      <hite-select v-if="scope.row.type==='ENUM' || (scope.row.options && scope.row.options.length)" v-model="scope.row.params" :options="scope.row.options" :disabled="!settings.customEffect || !scope.row.selected"></hite-select>
+                                      <hite-input-number v-else :precision="0" :min="0" :max="scope.row.unit==='%'?100:99999999" v-model="scope.row.params" :disabled="!settings.customEffect || !scope.row.selected" controls-position="right"></hite-input-number>
+                                    </hite-col>
+                                    <hite-col :span="4" v-if="scope.row.unit" style="padding: 5px 0 0 5px">
+                                      <span>{{ scope.row.unit }}</span>
+                                    </hite-col>
+                                  </hite-form-item>
+                                </hite-form>
                               </template>
+                            </el-table-column>
+                            <el-table-column :show-overflow-tooltip="false" :sortable="false" prop="'value'" min-width="200">
+                                <template slot="header">
+                                  <span class="table-header-title">权重(%)</span><i style="color: #F56C6C; margin-left: 4px;" v-if="settings.customEffect">*</i>
+                                </template>
+                                <template slot-scope="scope">
+                                  <hite-form :model="scope.row"
+                                             :rules="{weight: [{required: true, message: '不能为空', trigger: 'blur'}]}"
+                                             label-position="right" :ref="category.value+'_'+scope.$index+'_weight'"
+                                             class="content-form">
+                                    <hite-form-item prop="weight">
+                                      <hite-input-number :precision="0" :min="0" :max="100" v-model="scope.row.weight" :disabled="!settings.customEffect || !scope.row.selected" controls-position="right"></hite-input-number>
+                                    </hite-form-item>
+                                  </hite-form>
+                                </template>
                             </el-table-column>
                           </el-table>
                         </div>
@@ -97,6 +124,19 @@
 .resource-health-settings-container {
   .right-content{
     padding: 15px 0 10px 30px;
+  }
+
+  .normal-setting-container{
+    width: 100%;
+    height: 80px;
+    border: 1px solid var(--header-row-class-name-border-color);
+    padding-left: 15px;
+    line-height: 80px;
+  }
+
+  .hite-form .el-form-item {
+    margin-top: 2px;
+    margin-bottom: 2px;
   }
 
   ::v-deep {

@@ -49,7 +49,7 @@
             :sort-method="typeof column.sortMethod === 'function' ? column.sortMethod : void 0"
             :prop="column.name" :fixed="column.fixed" :width="column.widthFixed ? column.width : null"
             :min-width="(column.widthFixed ? 100 : column.width)" :type="column.type == 'expand' ? 'expand' : null"
-            :class-name="(column.type === 'router' && !$$dialogOpen) ? 'router-tool-tip-color' : ''">
+            :class-name="getColumnClassName({ column, index })">
             <template slot="header">
               <hite-tooltip effect="dark" type="table-header" :content="column.label" :disabled="column.label == null || column.label == ''" placement="top-start">
                 <span class="table-header-title">{{ column.label }}</span>

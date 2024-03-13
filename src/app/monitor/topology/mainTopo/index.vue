@@ -15,7 +15,13 @@
       :visible.sync="isEdit"
       :step-length="50"
     >
-      <div class="topo-graph">
+      <div
+        class="topo-graph"
+        :style="{
+          width: config.width ? config.width + 'px' : '100%',
+          height: config.height ? config.height + 'px' : null,
+        }"
+      >
         <div ref="mountNode" class="mount-node" :id="mountNodeId"></div>
       </div>
     </vue-ruler-tool>
@@ -41,6 +47,11 @@
       ref="backgroundSetDialog"
       :value="config.backgroundSet"
       @renderBackgroundImg="renderBackgroundImg"
+    />
+    <SizeSetVue
+      ref="sizeSetDialog"
+      :topoConfig="config"
+      @renderSizeSet="renderSizeSet"
     />
     <AddPhyNode
       ref="addPhyNode"
@@ -105,6 +116,7 @@ import VueRulerTool from "vue-ruler-tool";
 // import SyncSetVue from "../childComps/sync/config.vue";
 // import SyncVue from "../childComps/sync/sync.vue";
 import BackgroundSetVue from "../childComps/backgroundSet/index.vue";
+import SizeSetVue from "../childComps/setSize.vue";
 
 // 工具
 import registryTopoNode from "../g6Assets/topoNode";
@@ -176,6 +188,7 @@ export default {
     BackgroundSetVue,
     AddPhyNode,
     VueRulerTool,
+    SizeSetVue,
   },
   computed: {
     isEdit() {
@@ -467,11 +480,14 @@ export default {
       };
 
       const adjustSize = {
-        width: this.$refs.topoContainer?.clientWidth,
-        height:
-          this.mode === "widget"
-            ? this.$refs.topoContainer?.clientHeight
-            : this.$refs.topoContainer?.clientHeight - 40,
+        width: this.config.width
+          ? this.config.width
+          : this.$refs.topoContainer?.clientWidth,
+        height: this.config.height
+          ? this.config.height
+          : this.mode === "widget"
+          ? this.$refs.topoContainer?.clientHeight
+          : this.$refs.topoContainer?.clientHeight - 40,
       };
 
       let plugins = [tooltip(), grid];
@@ -730,7 +746,9 @@ export default {
           }
         }
       } else {
-        this.graph.fitView(20);
+        if (!this.config.width || !this.config.height) {
+          this.graph.fitView(20);
+        }
       }
 
       const readyToSort = [];
@@ -1145,6 +1163,12 @@ export default {
       }
     },
 
+    renderSizeSet(size) {
+      this.config.width = size.width;
+      this.config.height = size.height;
+      this.changeSize();
+    },
+
     listenWebsocket(val) {
       // topology_alarm  告警topic
       // {"elementId":3,"resourceId":3,"count":2}
@@ -1374,12 +1398,16 @@ export default {
     changeSize() {
       const graph = this.graph;
       if (!graph || graph.get("destroyed")) return;
-      const container = document.getElementById("mountNode");
-      if (!container || !container.scrollWidth || !container.scrollHeight)
-        return;
-      this.$nextTick(() => {
-        graph.changeSize(container.scrollWidth, container.scrollHeight);
-      });
+      if (this.config.width && this.config.height) {
+        graph.changeSize(this.config.width, this.config.height);
+      } else {
+        const container = document.getElementById("mountNode");
+        if (!container || !container.scrollWidth || !container.scrollHeight)
+          return;
+        this.$nextTick(() => {
+          graph.changeSize(container.scrollWidth, container.scrollHeight);
+        });
+      }
     },
   },
   watch: {
@@ -1465,6 +1493,7 @@ export default {
   }
 }
 .g6-grid-container {
+  display: none;
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;

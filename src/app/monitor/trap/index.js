@@ -24,7 +24,7 @@ export default {
       tableConfig: {
         selectMode: "multi",
         columns: [
-          {name: "ip", label: "主题", type: "router", width: 220, router: {name: "trapDetail", params: "id"}},
+          {name: "label", label: "主题", type: "router", width: 220, router: {name: "trapDetail", params: "id"}},
           {
             name: "manageIp",
             label: "管理IP",

@@ -1,6 +1,8 @@
+import { chunk } from "lodash";
 import toolService from '@/api/operation/toolService.js';
 import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
 import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
+import { getArray } from "@/utils";
 
 export default {
   components: {
@@ -30,7 +32,8 @@ export default {
           this.tools.splice(0, this.tools.length);
           toolService.getTools(this.current).then(res => {
             if (res.status == 200) {
-              this.tools = res.data;
+              const data = getArray(res.data);
+              this.tools = chunk(data, 4);
             } else {
               // this.$message.error("读取工具失败:" + res.message);
               this.$errorTip("读取工具失败:" + res.message);
