@@ -701,6 +701,7 @@ export default {
       border-color: var(--input__inner-disabled-border);
       border-radius: 4px;
       padding: 0 12px;
+      cursor: default;
     }
   }
 }
