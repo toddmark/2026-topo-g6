@@ -30,7 +30,10 @@ const batchConfirmUpload = (codeList) => {
 }
 
 const queryIconList = (category, system) => {
-  const config = { category: [category], filters: [], pageNum: 1, pageSize: 9999 }
+  if(!Array.isArray(category)){
+    category = [category];
+  }
+  const config = { category: category, filters: [], pageNum: 1, pageSize: 9999 }
   if(system == true){
     config.flag = "0";
   }
