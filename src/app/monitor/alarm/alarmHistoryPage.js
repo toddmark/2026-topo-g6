@@ -23,6 +23,7 @@ export default {
         fileCode: "",
         fileName: "",
       },
+      excludeAlarmType: null,
       config: {
         alarmType: null,
         alarmStatus: null,
@@ -287,12 +288,13 @@ export default {
   computed: {},
   created() {
     this.config.resourceId = this.$route.params.resourceId;
-    this.config.detectorId = this.$route.params.detectorId;
+    this.config.detectorId = this.$route.params.detectorId && this.$route.params.detectorId == -1? null: this.$route.params.detectorId;
     this.config.alarmType = this.$route.query.alarmType;
+    this.excludeAlarmType = this.$route.query.excludeAlarmType;
     if (this.config.alarmType) {
       this.targetTypes = [this.config.alarmType];
     }
-    const { treeData } = getTreeData({ targetTypes: this.targetTypes });
+    const { treeData } = getTreeData({ targetTypes: this.targetTypes }, this.excludeAlarmType);
     this.treeData = treeData;
     this.initAlarmCount();
   },
@@ -351,7 +353,7 @@ export default {
       }
     },
     initAlarmCount() {
-      return getTreeDataWithCount({ targetTypes: this.targetTypes, resourceId: this.config.resourceId, detectorId: this.config.detectorId, alarmType: this.config.alarmType }).then(
+      return getTreeDataWithCount({ targetTypes: this.targetTypes, resourceId: this.config.resourceId, detectorId: this.config.detectorId, alarmType: this.config.alarmType, excludeAlarmType: this.excludeAlarmType }).then(
         ({ treeData }) => {
           this.treeData = treeData;
           this.$nextTick(() => {
