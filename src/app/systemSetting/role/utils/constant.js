@@ -10,7 +10,6 @@ export const type2Key = {
 
 const defaultCheckedKeys = [
   "overview",
-  "industrialScreen",
   "message",
   "topology",
   "performance",
