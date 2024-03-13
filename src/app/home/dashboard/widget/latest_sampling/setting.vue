@@ -81,6 +81,9 @@
       line-height: 22px;
       background: var(--select-el-tag_bg);
       padding: 4px 8px;
+      .hite-check-group {
+        white-space: normal;
+      }
       .el-checkbox {
         display: inline-flex;
         justify-content: flex-start;

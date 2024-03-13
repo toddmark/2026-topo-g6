@@ -335,6 +335,7 @@ export default {
     this.userInfo = this.$store.getters.userInfo
   },
   mounted() {
+    this.getPersonInfo();
   },
   methods: {
     ...mapActions({
