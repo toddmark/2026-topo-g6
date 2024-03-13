@@ -799,7 +799,9 @@ export default {
     },
     "$route.params": {
       handler: function (search) {
-        this.getNodeInfoByRoute();
+        if(search.resourceId) {
+          this.getNodeInfoByRoute();
+        }
       },
       deep: true,
       immediate: true,
@@ -865,7 +867,7 @@ export default {
           }
         }
       }
-      console.log("span", this.spanArr1, this.spanArr2, this.linksTable);
+      // console.log("span", this.spanArr1, this.spanArr2, this.linksTable);
     },
     queryNoticeMethodOptions() {
       const config = {

@@ -90,6 +90,13 @@ function contextEvent(mainTopo, type, model) {
       })
       break;
 
+    case "telnet":
+      const telnetNewConfig = { ...mainTopo.telnetConfig };
+      telnetNewConfig.params.ipAddress = model.config.resourceInfo.ip;
+      telnetNewConfig.visible = true;
+      mainTopo.telnetConfig = telnetNewConfig;
+      break;
+
     default:
       mainTopo.$message.info('click ' + type);
       break;
@@ -104,8 +111,8 @@ export const getNodes = (mainTopo, item) => {
     label: "",
     onClick: void 0
   }];
-  const nodes = mainTopo.graph.findAllByState("node", "selected").filter(item => !item.getModel()?.config.isVirtualNode);
 
+  const nodes = mainTopo.graph.findAllByState("node", "selected").filter(item => !item.getModel()?.config.isVirtualNode);
   if (nodes.length >= 2) {
     result.push({
       label: "创建网络风暴规则",
