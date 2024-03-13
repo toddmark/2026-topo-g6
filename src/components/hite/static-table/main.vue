@@ -60,7 +60,7 @@
               <template v-if="column.type === 'expand'">
                 <slot name="expand" v-bind:row="scope.row" v-bind:column="column" v-bind:index="scope.rowIndex" />
               </template>
-              <span v-if="column.type === Date || column.type === 'Date'">
+              <span v-else-if="column.type === Date || column.type === 'Date'">
                 <template v-if="__isNotEmpty(showDate(getCellValue(scope.row,column.name),column))">
                   {{ showDate(getCellValue(scope.row,column.name),column) }}
                 </template>
