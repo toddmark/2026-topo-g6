@@ -1,6 +1,46 @@
 import toolService from "@/api/operation/toolService";
 
 // this: mainTopo
+
+function contextEvent(mainTopo, type, model) {
+  switch (type) {
+    case "real_time_alarm":
+      // 实时告警
+      mainTopo.$toPage({
+        name: 'alarmHistoryPage',
+        params: {
+          resourceId: model.resourceId,
+        },
+        query: { excludeAlarmType: 'storm' },
+      });
+      break;
+    case "indicator_detail":
+      //性能详情
+      mainTopo.$toPage({
+        name: "performanceDetail",
+        params: {
+          meta: model.resourceClass,
+          id: model.resourceId
+        }
+      });
+      break;
+    case "config_detail":
+      //配置详情
+      mainTopo.$toPage({
+        name: "resourceShow",
+        params: {
+          meta: model.resourceClass,
+          id: model.resourceId,
+          template: 'resource',
+        }
+      });
+      break;
+    default:
+      mainTopo.$message.info('click ' + type);
+      break;
+  }
+}
+
 export const getNodes = (mainTopo, item) => {
   const model = item.getModel();
 
@@ -46,15 +86,11 @@ export const getNodes = (mainTopo, item) => {
         menuBody.innerHTML = html;
         menuBody.addEventListener('click', (evt) => {
           const type = evt.target.getAttribute('data-event-type');
-          mainTopo.$message.info('click ' + type);
+          contextEvent(mainTopo, type, model);
         })
 
       }
     })
-  }
-
-  if (!config) {
-    // config = originData;
   }
 
   if (config) {
@@ -67,34 +103,36 @@ export const getNodes = (mainTopo, item) => {
               mainTopo.$message.error("资源已删除");
               return;
             }
+            console.log('item', item);
             // id: 1, label: "实时告警", id: 2, label: "性能详情",
             // id: 3, label: "配置详情", id: 4, label: "Ping",
-            switch (item.id) {
-              // case 1:
-              //   break;
-              case 2:
-                mainTopo.$toPage({
-                  name: "performanceDetail",
-                  params: {
-                    meta: model.resourceClass,
-                    id: model.resourceId
-                  }
-                });
-                break;
-              case 3:
-                mainTopo.$toPage({
-                  name: "resourceShow",
-                  params: {
-                    meta: model.resourceClass,
-                    id: model.resourceId,
-                    template: 'resource',
-                  }
-                });
-                break;
-              default:
-                mainTopo.$message.info('click ' + item.label);
-                break;
-            }
+            contextEvent(mainTopo, item.name, model);
+            // switch (item.id) {
+            //   // case 1:
+            //   //   break;
+            //   case 2:
+            //     mainTopo.$toPage({
+            //       name: "performanceDetail",
+            //       params: {
+            //         meta: model.resourceClass,
+            //         id: model.resourceId
+            //       }
+            //     });
+            //     break;
+            //   case 3:
+            //     mainTopo.$toPage({
+            //       name: "resourceShow",
+            //       params: {
+            //         meta: model.resourceClass,
+            //         id: model.resourceId,
+            //         template: 'resource',
+            //       }
+            //     });
+            //     break;
+            //   default:
+            //     mainTopo.$message.info('click ' + item.label);
+            //     break;
+            // }
           },
         })
       }

@@ -7,6 +7,10 @@ import { debounce, throttle } from "lodash";
 
 export default {
   methods: {
+    mouseLeaveForTip(dom) {
+      dom.innerHTML = '';
+      dom.style.opacity = 0;
+    },
 
     getTipInfo(evt) {
       const { item } = evt;
@@ -57,11 +61,12 @@ export default {
                 }
               })
 
-              const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
-              tooltipDom.innerHTML = `<ul>${liHtml}</ul>`;
-
-
-              getTipValue(this);
+              if (liHtml.length > 0) {
+                const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
+                tooltipDom.style.opacity = 1;
+                tooltipDom.innerHTML = `<ul>${liHtml}</ul>`;
+                getTipValue(this);
+              }
             }
           })
         }
@@ -318,7 +323,7 @@ export default {
         const { item } = evt;
         if (tooltipDom) {
           // !快速滑动时，动画的延迟会让前后数据重叠，所以，直接干掉数据节点,调试tooltip数据时，建议注释下行代码
-          tooltipDom.innerHTML = '';
+          this.mouseLeaveForTip(tooltipDom);
         }
       });
 
@@ -413,7 +418,7 @@ export default {
 
       graph.on("edge:dblclick", (evt) => {
         const { item } = evt;
-        console.log("🚀 ~ graph.on ~ item:", item.getModel())
+        // console.log("🚀 ~ graph.on ~ item:", item.getModel())
         const model = item.getModel();
 
         if (this.$refs["topoTool"].isEdit) {
@@ -442,7 +447,7 @@ export default {
         const { item } = evt;
         // !快速滑动时，动画的延迟会让前后数据重叠，所以，直接干掉数据节点,调试tooltip数据时，建议注释下行代码
         if (tooltipDom) {
-          tooltipDom.innerHTML = '';
+          this.mouseLeaveForTip(tooltipDom);
         }
       });
 
@@ -514,6 +519,20 @@ export default {
 
       graph.on("viewportchange", (evt) => {
         let matrix = evt.matrix;
+
+        const rulerScale = 50 * matrix[0].toFixed(2);
+        const vueHDom = document.getElementsByClassName('vue-ruler-h')[0];
+        const hChildren = vueHDom.children;
+        hChildren.forEach((span, index) => {
+          span.innerHTML = Math.round(index * rulerScale);
+        })
+
+        const vueVDom = document.getElementsByClassName("vue-ruler-v")[0];
+        const vChildren = vueVDom.children;
+        vChildren.forEach((span, index) => {
+          span.innerHTML = Math.round(index * rulerScale);
+        })
+
         if (this.config) {
           this.config.zoom = matrix[0];
           this.config.canvasX = matrix[6];

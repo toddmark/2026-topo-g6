@@ -437,9 +437,13 @@ const executeAnimation = (node, graph) => {
   targetImg.forEach(item => {
     const { width, height, r, x, y } = item.attrs;
     const name = item.get('name');
-    if (['card-node-image-shape'].includes(name)) {
+
+    // 不响应动画
+    if (['card-node-image-shape','rm-device-node-image-shape'].includes(name)) {
       return;
     }
+
+
 
     item.animate(
       (ratio) => {
@@ -474,7 +478,9 @@ const Grid = {
     const appMain = document.getElementsByClassName("app-main")[0];
     const gridDiv = document.getElementsByClassName("g6-grid-container")[0];
     const templateDiv = document.getElementsByClassName("template_resize_container")[0];
-    appMain.style.background = "none";
+    if(appMain) {
+      appMain.style.background = "none";
+    }
     if (templateDiv) {
       templateDiv.style.background = "none";
     }
@@ -482,15 +488,23 @@ const Grid = {
     gridDiv.style.backgroundColor =
       "var(--basic-bg-color)";
   },
-  hide: () => {
+  hide: (parent) => {
     const appMain = document.getElementsByClassName("app-main")[0];
-    const gridDiv = document.getElementsByClassName("g6-grid-container")[0];
+    let gridDiv = null;
+    if (parent) {
+      gridDiv = parent.getElementsByClassName("g6-grid-container")[0];
+    } else {
+      gridDiv = document.getElementsByClassName("g6-grid-container")[0];
+    }
     const templateDiv = document.getElementsByClassName("template_resize_container")[0];
-    appMain.style.background = "";
+    if(appMain) {
+      appMain.style.background = "";
+    }
     if (templateDiv) {
       templateDiv.style.background = "";
     }
     gridDiv.style.display = "none";
+
   }
 }
 

@@ -34,7 +34,7 @@
         </template>
         <template v-if="!readonly">
           <el-table-column type="selection" :fixed="config.dragRow? false: 'left'" label width="50" align="center"
-            v-if="config.selectMode == 'multi'" :selectable="selectable">
+            v-if="config.selectMode == 'multi'" :selectable="selectable" :disabled="true">
           </el-table-column>
           <!-- <el-table-column label="" fixed="left" width="55" v-else-if="config.selectMode == 'single'">
             <template slot-scope="scope">
