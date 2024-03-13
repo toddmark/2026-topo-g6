@@ -10,6 +10,7 @@ function contextEvent(mainTopo, type, model) {
         name: 'alarmHistoryPage',
         params: {
           resourceId: model.resourceId,
+          detectorId: -1,
         },
         query: { excludeAlarmType: 'storm' },
       });
