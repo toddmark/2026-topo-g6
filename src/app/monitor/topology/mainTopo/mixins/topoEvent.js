@@ -150,7 +150,11 @@ export default {
         const reverseKey = `${model.target}-${model.source}`;
 
         if (edgesCollect[currentKey] || edgesCollect[reverseKey]) {
-          edgesCollect[currentKey].push(edge)
+          if (edgesCollect[currentKey]) {
+            edgesCollect[currentKey].push(edge);
+          } else {
+            edgesCollect[reverseKey].push(edge);
+          }
         } else {
           edgesCollect[currentKey] = [edge];
         }
