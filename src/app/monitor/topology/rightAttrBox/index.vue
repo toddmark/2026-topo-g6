@@ -120,6 +120,7 @@ export default {
   border-left: 1px solid var(--leftside-body-border-color);
   overflow-y: auto;
   user-select: none;
+  z-index: 999;
   .el-drawer__header {
     display: none;
   }

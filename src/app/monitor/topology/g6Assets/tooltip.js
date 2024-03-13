@@ -8,6 +8,8 @@ const tooltip = () => {
     // the types of items that allow the tooltip show up
     // 允许出现 tooltip 的 item 类型
     shouldBegin: (evt) => {
+      // !决定tooltip 是否出现，这里是先决条件(同步)，后续逻辑在 \mainTopo\mixins\topoEvent.js @getTipInfo(异步)
+      const model = evt.item.getModel();
 
       const toolPanel = document.getElementById('topo-header-tools-panel');
       const isEdit = toolPanel.getAttribute('data-isedit');
@@ -15,18 +17,22 @@ const tooltip = () => {
         return false;
       }
 
-      const model = evt.item.getModel();
+      // 示意图元不响应
+      if(!model?.resourceId) {
+        return false;
+      }
+
       if (isActiveTooltip(evt.target.cfg.name) && model.resourceId) {
-        return true;
         // let isShowArr = model.config?.tipInfo?.filter(item => item.checked) || [];
+        // console.log("🚀 ~ tooltip ~ isShowArr:", model.config, isShowArr)
         // if (isShowArr.length > 0) {
         //   return true;
+        // } else {
+        //   return false;
         // }
       }
 
       return true;
-
-      return false;
     },
     itemTypes: ['node', 'edge'],
     // custom the tooltip's content

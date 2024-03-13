@@ -188,7 +188,6 @@ export default {
   },
   data() {
     return {
-      rulerScale: 50,
       currentTopoId: null,
       graph: null,
       graphTitle: " 拓扑图",
@@ -1430,7 +1429,7 @@ export default {
   background-color: var(--basic-bg-color);
   box-shadow: 2px 2px 10px 0px rgba(0, 0, 0, 0.25);
   border-radius: 4px 4px 4px 4px;
-  opacity: 1;
+  opacity: 0;
   border: 1px solid #cdcdcd;
   ul {
     margin: 0;

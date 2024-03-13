@@ -48,6 +48,7 @@
               >保存</hite-button
             >
           </div>
+
           <section class="main-content main-table-container">
             <hite-radio-group
               v-if="!isTopType"
@@ -71,15 +72,21 @@
             </div>
 
             <hite-collapse>
-              <hite-collapse-item title="参数设置" name="1">
+              <hite-collapse-item
+                title="参数设置"
+                name="1"
+                class="custom-collapse"
+              >
                 <hite-static-table
                   ref="configTable"
                   :config="columnConfig"
                   :value="configTable"
-                  :readonly="!this.settings.customEffect || isTopType"
                   @onManualSelectChange="selectRow"
                   @onManualSelectAllChange="selectAll"
                 >
+                  <!--
+                  :readonly="!this.settings.customEffect || isTopType"
+                -->
                 </hite-static-table>
               </hite-collapse-item>
             </hite-collapse>
@@ -102,7 +109,7 @@ export default {
     metaService.getResourceTree().then((res) => {
       if (res.status === 200) {
         this.treeData = res.data.children.filter(
-          (node) => !["Link", "Subnet"].includes(node.name)
+          (node) => !["Subnet"].includes(node.name)
         );
         this.loadSettings(this.treeData[0].name).then(() => {
           this.$nextTick(() => {
@@ -137,6 +144,9 @@ export default {
       type: "0",
       columnConfig: {
         selectMode: "multi",
+        selectable: () => {
+          return this.settings.customEffect && !this.isTopType
+        },
         isSelect: (row) => {
           return row.selected;
         },
@@ -282,4 +292,9 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.custom-collapse {
+  ::v-deep .el-collapse-item__wrap .el-collapse-item__content {
+    padding-bottom: 0;
+  }
+}
 </style>

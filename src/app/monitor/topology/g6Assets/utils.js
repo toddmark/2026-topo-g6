@@ -437,9 +437,13 @@ const executeAnimation = (node, graph) => {
   targetImg.forEach(item => {
     const { width, height, r, x, y } = item.attrs;
     const name = item.get('name');
-    if (['card-node-image-shape'].includes(name)) {
+
+    // 不响应动画
+    if (['card-node-image-shape','rm-device-node-image-shape'].includes(name)) {
       return;
     }
+
+
 
     item.animate(
       (ratio) => {

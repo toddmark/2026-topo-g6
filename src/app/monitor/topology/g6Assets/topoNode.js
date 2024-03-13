@@ -230,8 +230,8 @@ const TopoNode = (options) => {
         if (config?.resourceInfo?.isRM) {
           group.addShape('image', {
             attrs: {
-              x: 0 - width / 5,
-              y: 0 - width / 5,
+              x: 0, // if want to center use (- width / 5)
+              y: 0,
               width: width / 50 * 20,
               height: height / 50 * 20,
               img: '/static/images/topo/RM.svg',
