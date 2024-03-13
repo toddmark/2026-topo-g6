@@ -2,6 +2,7 @@ export const getDefaultConfig = () => {
   return {
     tool: {},
     visible: false,
+    props: {},
     params: {},
   };
 };
