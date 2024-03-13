@@ -14,11 +14,10 @@ export const getPingConfig = () => {
     },
     params: {
       ipAddress: "",
-      packageTimeout: 1000,
+      packageTimeout: 1,
       packageSize: 50,
       packageCount: 5,
       samplingId: null,
-      fangshi: "originPing",
     },
     messages: [],
   };
@@ -74,7 +73,6 @@ export const getSSHConfig = () => {
       // password: "Centos76",
       port: 22,
       samplingId: null,
-      banben: "zidong",
     },
   };
 };
@@ -106,14 +104,13 @@ export const getOnvifConfig = () => {
     },
     params: {
       ipAddress: "",
-      userName: "",
+      username: "",
       password: "",
-      // ipAddress: "192.168.7.26",
-      // userName: "root",
-      // password: "Centos76",
-      port: 22,
+      // ipAddress: "192.168.200.100",
+      // username: "operator",
+      // password: "Hitecam9",
       samplingId: null,
-      fangwenpingju: null,
+      fangwenxieyi: "onvif",
     },
   };
 };

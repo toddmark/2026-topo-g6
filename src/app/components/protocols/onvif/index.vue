@@ -22,36 +22,31 @@
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
-              <hite-form-item label="端口" prop="port" key="port">
-                <el-input-number
-                  v-model="config.params.port"
-                  :min="1"
-                  :max="8000"
-                  :controls="false"
-                  placeholder="请输入"
-                  style="width: 100%"
-                />
+              <hite-form-item
+                label="访问协议"
+                prop="fangwenxieyi"
+                key="fangwenxieyi"
+              >
+                <hite-select
+                  v-model="config.params.fangwenxieyi"
+                  :options="fangwenxieyiOpts"
+                ></hite-select>
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
-              <hite-form-item label="用户名" prop="userName" key="userName">
+              <hite-form-item label="用户名" prop="username" key="username">
                 <hite-input
-                  v-model="config.params.userName"
+                  v-model="config.params.username"
                   placeholder="请输入"
                   :maxlength="50"
                 ></hite-input>
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
-              <hite-form-item
-                label="访问凭据"
-                prop="fangwenpingju"
-                key="fangwenpingju"
-              >
-                <hite-select
-                  v-model="config.params.fangwenpingju"
-                  :options="banbenOptions"
-                ></hite-select>
+              <hite-form-item label="采集器" prop="samplingId" key="samplingId">
+                <sampling-select
+                  v-model="config.params.samplingId"
+                ></sampling-select>
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
@@ -63,13 +58,6 @@
                   placeholder="请输入"
                   :maxlength="255"
                 ></hite-input>
-              </hite-form-item>
-            </hite-col>
-            <hite-col :span="12">
-              <hite-form-item label="采集器" prop="samplingId" key="samplingId">
-                <sampling-select
-                  v-model="config.params.samplingId"
-                ></sampling-select>
               </hite-form-item>
             </hite-col>
           </hite-row>
@@ -108,11 +96,13 @@
 <script>
 import flvjs from "flv.js";
 import { cloneDeep } from "lodash";
+import toolService from '@/api/operation/toolService.js';
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import ipPicker from "@/app/components/ip-picker/index.vue";
 import { validateIp } from "@/components/hite/ip/rule";
+import { getObject } from "@/utils/index";
 import { getDefaultConfig } from "../utils/config";
-import { banbenOptions } from "../utils/constant";
+import { fangwenxieyiOpts } from "../utils/constant";
 import vXterm from "../xterm/index.vue";
 
 export default {
@@ -138,18 +128,10 @@ export default {
             validator: validateIp,
           },
         ],
-        port: [
-          {
-            required: true,
-            message: "请输入端口",
-            trigger: "change",
-          },
-        ],
       },
-      result: false,
       started: false,
       messages: [],
-      banbenOptions,
+      fangwenxieyiOpts,
       flvPlayer: null,
       currentParams: null,
     };
@@ -190,82 +172,109 @@ export default {
     },
     openFlv() {
       this.validate().then(() => {
-        // const { samplingId: appId } = this.config.params;
-        // const { name: type } = this.config.tool;
-        // const params = { appId, type };
-        // const data = this.config.params;
-        // this.started = true;
+        const { samplingId: appId } = this.config.params;
+        const params = { appId };
+        const { username, password, ipAddress } = this.config.params;
+        const data = { username, password, ipAddress };
+        this.started = true;
 
-        // toolService
-        //   .checkConnection({ params, data })
-        //   .then((res) => {
-        //     if (res.status === 200) {
-        //       this.result = true;
-        //     } else {
-        //       const msg = res.message || "失败";
-        //       this.$errorTip(msg);
-        //     }
-        //   })
-        //   .finally(() => {
-        //     this.started = false;
-        //   });
+        toolService
+          .openCamera({ params, data })
+          .then((res) => {
+            if (res.status === 200) {
+              // const resData = getObject(res.data);
+              // const flv_url = resData.httpUrl;
+              const flv_url = res.data;
 
-        const openCamera = () =>
-          Promise.resolve({
-            status: 200,
-            data: { httpUrl: "https://www.baidu.com/" },
+              if (flv_url == null) {
+                this.$errorTip("未获取到视频地址")
+                return false;
+              }
+
+              if (flvjs.isSupported()) {
+                this.currentParams = cloneDeep(data);
+                const videoElement = document.getElementById("videoElement");
+
+                this.flvPlayer = flvjs.createPlayer({
+                  type: "flv",
+                  isLive: true,
+                  // hasAudio: true,
+                  url: window.location.origin + flv_url,
+                  // url: "http://1011.hlsplay.aodianyun.com/demo/game.flv",
+                });
+
+                this.flvPlayer.attachMediaElement(videoElement);
+                this.flvPlayer.load();
+                this.flvPlayer.play();
+              }
+            } else {
+                const msg = res.message || "获取视频地址失败";
+                this.$errorTip(msg)
+            }
+          })
+          .finally(() => {
+            this.started = false;
           });
 
-        openCamera(this.config.params).then((res) => {
-          this.currentParams = cloneDeep(this.config.params);
+        // const openCamera = () =>
+        //   Promise.resolve({
+        //     status: 200,
+        //     data: { httpUrl: "https://www.baidu.com/" },
+        //   });
 
-          if (res.status === 200 && res.data) {
-            let flv_url = res.data.httpUrl;
+        // openCamera(this.config.params).then((res) => {
+        //   this.currentParams = cloneDeep(this.config.params);
 
-            if (flv_url == null) {
-              this.msgError("未获取到视频地址！");
-              return false;
-            }
+        //   if (res.status === 200 && res.data) {
+        //     let flv_url = res.data.httpUrl;
 
-            if (flvjs.isSupported()) {
-              const videoElement = document.getElementById("videoElement");
+        //     if (flv_url == null) {
+        //       this.msgError("未获取到视频地址！");
+        //       return false;
+        //     }
 
-              this.flvPlayer = flvjs.createPlayer({
-                type: "flv",
-                isLive: true,
-                // hasAudio: true,
-                // url: window.location.origin + flv_url,
-                url: "http://1011.hlsplay.aodianyun.com/demo/game.flv",
-              });
+        //     if (flvjs.isSupported()) {
+        //       const videoElement = document.getElementById("videoElement");
 
-              this.flvPlayer.attachMediaElement(videoElement);
-              this.flvPlayer.load();
-              this.flvPlayer.play();
-            }
-          } else {
-            this.msgError(res.msg);
-          }
-        });
+        //       this.flvPlayer = flvjs.createPlayer({
+        //         type: "flv",
+        //         isLive: true,
+        //         // hasAudio: true,
+        //         // url: window.location.origin + flv_url,
+        //         url: "http://1011.hlsplay.aodianyun.com/demo/game.flv",
+        //       });
 
-        // mock
-        this.result = true;
+        //       this.flvPlayer.attachMediaElement(videoElement);
+        //       this.flvPlayer.load();
+        //       this.flvPlayer.play();
+        //     }
+        //   } else {
+        //     this.msgError(res.msg);
+        //   }
+        // });
       });
     },
     closeFlv() {
-      if (this.currentParams?.ipAddress) {
-        const closeCamera = () => Promise.resolve({ status: 200 });
-
-        closeCamera(this.currentParams.ipAddress).then((res) => {
-          if (res.status === 200) {
-            this.flvPlayer.destroy();
-            this.flvPlayer = null;
-            const message = res.message || "关闭成功";
-            this.$message.success(message);
-          } else {
-            this.$errorTip(res.message);
-          }
-        });
+      if (this.flvPlayer) {
+        this.flvPlayer.destroy();
+        this.flvPlayer = null;
       }
+      // if (this.currentParams?.ipAddress) {
+      //   const closeCamera = () => Promise.resolve({ status: 200 });
+
+      //   closeCamera(this.currentParams.ipAddress).then((res) => {
+      //     if (res.status === 200) {
+      //       if (this.flvPlayer) {
+      //         this.flvPlayer.destroy();
+      //         this.flvPlayer = null;
+      //       }
+      //       const message = res.message || "关闭成功";
+      //       this.$message.success(message);
+      //     } else {
+      //       this.$errorTip(res.message);
+      //     }
+      //   });
+      // }
     },
   },
 };

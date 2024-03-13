@@ -9,8 +9,8 @@
             </hite-form-item>
           </hite-col>
           <hite-col :span="12">
-            <hite-form-item label="超时时间(毫秒)" prop="packageTimeout" key="packageTimeout">
-              <el-input-number v-model="config.params.packageTimeout" :min="1000" :max="5000" controls-position="right"
+            <hite-form-item label="超时时间(秒)" prop="packageTimeout" key="packageTimeout">
+              <el-input-number v-model="config.params.packageTimeout" :min="1" :max="5" controls-position="right"
                 placeholder="请输入" />
             </hite-form-item>
           </hite-col>
@@ -31,11 +31,6 @@
           <hite-col :span="12">
             <hite-form-item label="采集器" prop="samplingId" key="samplingId">
               <sampling-select v-model="config.params.samplingId"></sampling-select>
-            </hite-form-item>
-          </hite-col>
-          <hite-col :span="12">
-            <hite-form-item class="fangshi-form-item" label="方式" prop="fangshi" key="fangshi">
-              <hite-radio-group v-model="config.params.fangshi" :options="fangshiOptions" />
             </hite-form-item>
           </hite-col>
         </hite-row>
@@ -61,7 +56,6 @@ import samplingSelect from "@/app/components/sampling-select/index.vue";
 import ipPicker from "@/app/components/ip-picker/index.vue";
 import { validateIp } from "@/components/hite/ip/rule";
 import { getDefaultConfig } from "../utils/config";
-import { fangshiOptions } from "../utils/constant";
 import screen from "../screen/index.vue";
 
 export default {
@@ -85,7 +79,6 @@ export default {
       },
       started: false,
       messages: [],
-      fangshiOptions,
     }
   },
   watch: {
@@ -170,12 +163,6 @@ export default {
 ::v-deep {
   .el-input-number .el-input__inner {
     text-align: left;
-  }
-
-  .fangshi-form-item {
-    .el-radio-group .el-radio {
-      margin-right: 30px;
-    }
   }
 }
 </style>
