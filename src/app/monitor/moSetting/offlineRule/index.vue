@@ -97,6 +97,7 @@
                         <hite-select
                           v-model="form.noticeMethodId"
                           :options="noticeMethodOptions"
+                          :disabled="mode === 'review'"
                           placeholder="请选择"
                           clearable
                           filterable
