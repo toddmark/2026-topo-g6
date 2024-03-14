@@ -16,8 +16,7 @@
                      :autoplay="true" :interval="config.dataChangeSeconds*1000" indicator-position="none" arrow="never"
                      :loop="true">
           <el-carousel-item v-for="item in playList" :key="item.id">
-            <div class="alarm-item">
-              <hite-lottie :options="jsonImages[item.alarmLevel-1]" class="alarm-item-bg" height="116px" width="454px"/>
+            <div class="alarm-item" :style="{backgroundImage: `url(${alarmItemBgUrl(item)})`}">
               <span class="alarm-item-span1">{{ '告警名称：' + item.alarmLabel }}</span>
               <span class="alarm-item-span2">{{ '产生时间：' + dateStr(item.alarmTime) }}</span>
               <span class="alarm-item-span3">{{
