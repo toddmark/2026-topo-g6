@@ -71,21 +71,21 @@ export default {
           var numRe = new RegExp(numReg)
           if (this.form.name != '' && !numRe.test(this.form.name)) {
             this.$message({
-              message: '面板标识必须为英文、下划线或数字',
+              message: '背板标识必须为英文、下划线或数字',
               type: 'warning',
             })
             return false
           }
           if (this.form.name != '' && /^\d/.test(this.form.name)) {
             this.$message({
-              message: '面板标识不能以数字开头',
+              message: '背板标识不能以数字开头',
               type: 'warning',
             })
             return false
           }
           if (this.form.name != '' && (this.form.name.length < 3 || this.form.name.length > 20)) {
             this.$message({
-              message: '面板标识长度3-20个字符',
+              message: '背板标识长度3-20个字符',
               type: 'warning',
             })
             return false
