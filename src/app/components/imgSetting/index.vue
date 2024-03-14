@@ -68,8 +68,14 @@ export default {
       default: 69,
     },
     category: {
-      type: String,
+      type: [String, Array],
       default: "",
+    },
+    uploadCategory: {
+      type: String,
+      default: function() {
+        return typeof this.category == 'string'? this.category: ''
+      }
     },
     autoCommit: {
       type: Boolean,
@@ -181,7 +187,7 @@ export default {
         const formData = new FormData();
         formData.append("file", file);
         iconService
-          .upload(formData, this.category, this.autoCommit)
+          .upload(formData, this.uploadCategory, this.autoCommit)
           .then((res) => {
             if (res.status == 200) {
               this.deleteCache(this.icon);

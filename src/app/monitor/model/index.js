@@ -122,6 +122,12 @@ export default {
     ifEditMode() {
       return this.modelForm.id != null;
     },
+    metaCategory() {
+      return 'meta.' + (this.selectedData && this.selectedData.name) + '.' + (this.modelForm && this.modelForm.name)
+    },
+    boardCategory() {
+      return 'board.' + (this.selectedData && this.selectedData.name) + '.' + (this.modelForm && this.modelForm.name)
+    }
   },
   watch: {
     filterText(val) {

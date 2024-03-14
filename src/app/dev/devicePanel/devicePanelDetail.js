@@ -1,5 +1,6 @@
 import devicePanelService from "@/api/dev/devicePanelService.js";
 import iconService from "@/api/icon/iconService.js";
+import modelService from "@/api/monitor/modelService.js";
 import metaResource from "@/app/components/meta/resource/index.vue";
 import metaSelect from "@/app/components/meta/select/index.vue";
 import resourcePicker from "@/app/components/resource/picker/index.vue";
@@ -23,7 +24,7 @@ export default {
         flag: '1',
         label: '',
         panelType: 1,
-        manufacturer: '',
+        resourceClass: '',
         model: '',
         resourceIds: '',
         remark: '',
@@ -70,8 +71,8 @@ export default {
         }
       },
       resourceIdArr: [],
-      // resourceClass: 'Network',
-      resourceClass: 'network',
+      // root: 'Network',
+      root: 'network',
       rules: {
         name: [
           { required: true, message: '不能为空', trigger: 'blur' }
@@ -86,10 +87,9 @@ export default {
       // showTypeOptions: [{label: '序号', value: 1}, {label: '端口索引', value: 2}, {label: '不显示', value: 3}],
       showTypeOptions: [{label: '序号', value: 1}, {label: '不显示', value: 3}],
       fontColorOptions: [{label: '白色', value: '#FFFFFF'}, {label: '黑色', value: '#000000'}],
-      category: 'panel.background',
       theme: 'dark',
       mountNodeId: randomName(12),
-      initialData: null
+      resourceClassOptions: []
     }
   },
   created() {
@@ -149,10 +149,10 @@ export default {
     init() {
       this.getData().then(() => {
         this.$nextTick(() => {
-          this.initialData = JSON.stringify(this.form)
           this.initG6()
         })
       })
+      this.getManufacturerOptions()
     },
     getData() {
       return devicePanelService.getPanel(this.form.id).then(res => {
@@ -234,26 +234,9 @@ export default {
       this.graph.changeSize(this.panelWidth - 5, this.panelHeight - 5)
     },
     goback() {
-      if(JSON.stringify(this.form) !== this.initialData) {
-        this.$hiteConfirm('有数据未保存，要返回吗?', '提示', {
-          confirmButtonText: '继续',
-          cancelButtonText: '取消',
-          type: 'warning'
-        }).then(() => {
-          this.$toPage({
-            name: 'devicePanel'
-          }, true)
-        }).catch(() => {
-          this.$message({
-            type: 'info',
-            message: '已取消操作'
-          })
-        })
-      } else {
-        this.$toPage({
-          name: 'devicePanel'
-        }, true)
-      }
+      this.$toPage({
+        name: 'devicePanel'
+      }, true)
     },
     goAdd() {
       this.$toPage({
@@ -279,32 +262,6 @@ export default {
       this.repaitG6()
       this.portSettingVisible = false
     },
-    uploadFile() {
-      this.$refs.fileInput.click()
-    },
-    uploaded(e) {
-      const file = e.target.files[0]
-      if (file) {
-        const mb = file.size / (1024 * 1024)
-        if(mb > 10) {
-          this.$message({
-            message: '文件不能超过10M，请重新上传！',
-            type: 'warning'
-          });
-          return
-        }
-        const formData = new FormData()
-        formData.append('file', file)
-        iconService.upload(formData, this.category).then(res => {
-          if (res.status == 200) {
-            this.form.background = res.data;
-          } else {
-            // this.$message.error(res.message);
-            this.$errorTip(res.message)
-          }
-        })
-      }
-    },
     dragStartElement(type) {
       this.dragElementType = type;
     },
@@ -313,6 +270,19 @@ export default {
     },
     resourceIdArrChange(arr) {
       this.form.resourceIds = arr.join(',')
+    },
+    getManufacturerOptions() {
+      return modelService.queryMetaClasses().then((res) => {
+        if (res.status == 200) {
+          this.resourceClassOptions = res.data.map(item => ({
+            label: item.label,
+            value: item.name
+          }))
+        }
+      });
+    },
+    resourceChange(params, params2) {
+      this.form.resourceIds = params.join(',')
     }
   },
 };

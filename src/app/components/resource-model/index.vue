@@ -1,5 +1,5 @@
 <template>
-  <hite-select v-model="data" :options="options" :multiple="multiple" :readonly="readonly">
+  <hite-select v-model="data" :options="options" :multiple="multiple" :readonly="readonly" :disabled="disabled">
   </hite-select>
 </template>
 <script>
@@ -29,6 +29,10 @@ export default {
       default: false
     },
     readonly: {
+      type: Boolean,
+      default: false
+    },
+    disabled: {
       type: Boolean,
       default: false
     }
