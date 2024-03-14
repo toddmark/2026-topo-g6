@@ -87,6 +87,9 @@ export default {
     ifSelectReport() {
       return this.selectedData.type == 2;
     },
+    ifShowReadBtn() {
+      return this.selectedData.status != 2;
+    },
     tableConfig() {
       const tableConfigMap = {
         "1": this.alarmConfig,

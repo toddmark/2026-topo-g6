@@ -72,7 +72,6 @@ export default {
               label: "删除",
               icon: "delete",
               act: this.singleDelete,
-              hide: true,
               validate: (row, index) => {
                 return row.enable == false && row.flag != "0";
               },

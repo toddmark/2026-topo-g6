@@ -17,9 +17,9 @@ export default {
     showExport() {
       if(['network', 'switch'].includes(this.current.name)) {
         return true
-      } else if(this.currentNode.level == 2 && ['commserver', 'webcam', 'plc', 'PhysicalLink'].includes(this.current.name)) {
+      } else if(this.currentNode.level == 2 && ['server', 'webcam', 'plc', 'PhysicalLink'].includes(this.current.name)) {
         return true
-      } else if(this.currentNode.level == 3 && this.currentNode.parent && ['switch', 'commserver', 'webcam', 'plc', 'PhysicalLink'].includes(this.currentNode.parent.data.name)) {
+      } else if(this.currentNode.level == 3 && this.currentNode.parent && ['switch', 'server', 'webcam', 'plc', 'PhysicalLink'].includes(this.currentNode.parent.data.name)) {
         return true
       }
       return false
