@@ -164,6 +164,7 @@ export default {
         devicePanelService.deletePanel(multipleSelection.join(',')).then(res => {
           if (res.status === 200) {
             this.$deleteInfo(res.data);
+            this.$refs.table.reloadData()
           } else {
             // this.$message({
             //   message: res.message,
@@ -195,6 +196,7 @@ export default {
         devicePanelService.deletePanel(row.id).then(res => {
           if (res.status === 200) {
             this.$deleteInfo(res.data);
+            this.$refs.table.reloadData()
           } else {
             // this.$message({
             //   message: res.message,
