@@ -222,7 +222,7 @@ export default {
       this.edit.data = {};
     },
     deleteOne(row) {
-      this.$confirm("确认删除吗?", "提示", {
+      this.$hiteConfirm("确认删除吗?", "提示", {
         cancelButtonClass: "el-button--mini",
         confirmButtonClass: "el-button--mini",
         cancelButtonText: "取消",
@@ -284,7 +284,7 @@ export default {
         });
         return;
       }
-      this.$confirm("确认删除吗?", "提示", {
+      this.$hiteConfirm("确认删除吗?", "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",

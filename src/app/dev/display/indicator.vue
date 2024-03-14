@@ -171,7 +171,7 @@ export default {
   methods: {
     nodeClick(data) {
       if (this.unsave) {
-        this.$confirm("有数据未保存，要继续吗?", "提示", {
+        this.$hiteConfirm("有数据未保存，要继续吗?", "提示", {
           confirmButtonText: "继续",
           cancelButtonText: "取消",
           type: "warning",

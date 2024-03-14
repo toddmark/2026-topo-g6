@@ -110,7 +110,7 @@ Vue.mixin({
       }
       if (close) {
         if (this.$pageDirty == true) {
-          this.$confirm(this.unsaveCloseInfo, "提示", {
+          this.$hiteConfirm(this.unsaveCloseInfo, "提示", {
             cancelButtonClass: "el-button--mini",
             confirmButtonClass: "el-button--mini",
             cancelButtonText: "取消",
@@ -156,7 +156,7 @@ Vue.mixin({
     },
     $closeCurrent(callback) { // 关闭当前页，地址栏就是本页面
       if (this.$pageDirty) {
-        this.$confirm(this.unsaveCloseInfo, "提示", {
+        this.$hiteConfirm(this.unsaveCloseInfo, "提示", {
           cancelButtonClass: "el-button--mini",
           confirmButtonClass: "el-button--mini",
           cancelButtonText: "取消",
@@ -180,7 +180,7 @@ Vue.mixin({
         return
       }
       if (instance.unsave) {
-        this.$confirm(this.unsaveCloseInfo, "提示", {
+        this.$hiteConfirm(this.unsaveCloseInfo, "提示", {
           cancelButtonClass: "el-button--mini",
           confirmButtonClass: "el-button--mini",
           cancelButtonText: "取消",

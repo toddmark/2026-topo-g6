@@ -7,6 +7,8 @@ import Template from "@/components/template";
 import keepAlive from "@/components/element-admin/KeepAlive";
 import warehouseLoader from "@/app/form/material/loader.js";
 
+import MessageBox from '@/components/packages/message-box/index.js';
+
 /** dirctive start **/
 import elDragDialog from "@/directive/el-drag-dialog";
 import permission from "@/directive/permission";
@@ -54,6 +56,7 @@ Vue.use(Fragment.Plugin)
 Vue.use(Contextmenu);
 Vue.use(tools)
 Vue.prototype.$moment = moment;
+Vue.prototype.$hiteConfirm = MessageBox.confirm;
 
 Object.keys(filters).forEach((key) => {
   Vue.filter(key, filters[key]);

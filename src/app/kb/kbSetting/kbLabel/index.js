@@ -150,7 +150,7 @@ export default {
       e.stopPropagation();
       e.preventDefault();
 
-      this.$confirm('删除后，会刷新标签树，未保存的页面数据将丢失，确定删除吗?', '提示', {
+      this.$hiteConfirm('删除后，会刷新标签树，未保存的页面数据将丢失，确定删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
@@ -348,7 +348,7 @@ export default {
         if (JSON.stringify(this.formBeforeEdit) === JSON.stringify(this.editForm)) {
           resolve();
         } else {
-          this.$confirm('有数据未保存，要继续吗?', '提示', {
+          this.$hiteConfirm('有数据未保存，要继续吗?', '提示', {
             confirmButtonText: '继续',
             cancelButtonText: '取消',
             type: 'warning'

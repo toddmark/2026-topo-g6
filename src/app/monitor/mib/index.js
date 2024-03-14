@@ -193,7 +193,7 @@ export default {
         this.currNodeType = data.iconType
         // if(this.originCategory != null && this.originCategory != this.form.category) {
         if(this.unsave) {
-          this.$confirm('有数据未保存，确认继续吗?', '提示', {
+          this.$hiteConfirm('有数据未保存，确认继续吗?', '提示', {
             confirmButtonText: '继续',
             cancelButtonText: '取消',
             type: 'warning'
@@ -461,7 +461,7 @@ export default {
       },
       toReview() {
         if(this.unsave) {
-          this.$confirm('有数据未保存，确认返回吗?', '提示', {
+          this.$hiteConfirm('有数据未保存，确认返回吗?', '提示', {
             confirmButtonText: '继续',
             cancelButtonText: '取消',
             type: 'warning'
