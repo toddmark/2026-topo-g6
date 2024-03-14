@@ -50,6 +50,7 @@ export default {
               icon: "start",
               act: this.changeEnableStatus,
               hide: true,
+              permission: "report:reportNotice:enable",
               validate: (row, index) => {
                 return row.enable == false && row.flag != "0";
               },
@@ -59,6 +60,7 @@ export default {
               icon: "stop",
               act: this.changeEnableStatus,
               hide: true,
+              permission: "report:reportNotice:enable",
               validate: (row, index) => {
                 return row.enable == true && row.flag != "0";
               },
@@ -67,6 +69,7 @@ export default {
               label: "修改",
               icon: "edit",
               act: this.edit,
+              permission: "report:reportNotice:edit",
               validate: (row, index) => {
                 return row.enable == false && row.flag != "0";
               },
@@ -75,6 +78,7 @@ export default {
               label: "删除",
               icon: "delete",
               act: this.singleDelete,
+              permission: "report:reportNotice:del",
               validate: (row, index) => {
                 return row.enable == false && row.flag != "0";
               },

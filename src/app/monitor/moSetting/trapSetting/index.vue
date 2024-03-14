@@ -4,8 +4,8 @@
       <div class="main-content">
         <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getTrapAlarmList">
           <template #headers>
-            <hite-button @click="addTrapSetting">新增</hite-button>
-            <hite-button @click="batchDelTrapSetting">删除</hite-button>
+            <hite-button permission="monitor:logRule:add" @click="addTrapSetting">新增</hite-button>
+            <hite-button permission="monitor:logRule:del" @click="batchDelTrapSetting">删除</hite-button>
           </template>
           <template v-slot:row="data">
             <span

@@ -10,8 +10,8 @@
       </div>
       <div class="rightsideCollapseBody" slot="rightside">
         <div class="btns-wrapper">
-          <hite-button :disabled="!unsave" @click="saveCom">保存</hite-button>
-          <hite-button @click="openTestCom">测试</hite-button>
+          <hite-button :disabled="!unsave" permission="notice:channel:edit" @click="saveCom">保存</hite-button>
+          <hite-button permission="notice:channel:test" @click="openTestCom">测试</hite-button>
         </div>
         <section class="right-flexible-wrapper">
           <hite-form :model="form" :rules="rules" label-position="right" label-width="140px" ref="form" class="content-form">

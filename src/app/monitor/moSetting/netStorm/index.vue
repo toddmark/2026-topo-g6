@@ -10,8 +10,8 @@
           @load="loadPage"
         >
           <template #headers>
-            <hite-button @click="addClick">新增</hite-button>
-            <hite-button @click="batchDel">删除</hite-button>
+            <hite-button @click="addClick" permission="monitor:netStorm:add">新增</hite-button>
+            <hite-button @click="batchDel" permission="monitor:netStorm:del">删除</hite-button>
           </template>
           <template v-slot:row="data">
             <span
@@ -126,6 +126,7 @@ export default {
             {
               label: "修改",
               icon: "edit",
+              permission: "monitor:netStorm:edit",
               act: this.openEdit,
               validate: (row, index) => {
                 return row.enable == false;
@@ -134,6 +135,7 @@ export default {
             {
               label: "删除",
               icon: "delete",
+              permission: "monitor:netStorm:del",
               act: this.deleteOne,
               validate: (row, index) => {
                 return row.enable == false;

@@ -22,7 +22,7 @@
             <hite-button key="button3" class="to-add-btn" v-show="mode == 'review' || mode == 'edit'"
               @click="toAdd" permission="monitor:offlineRule:add">新增</hite-button>
             <hite-button key="button4" v-show="mode == 'review' && form.id != null"
-              @click="toCopy">复制</hite-button>
+              @click="toCopy" permission="monitor:offlineRule:add">复制</hite-button>
             <hite-button key="button5" v-show="mode == 'review' && form.id != null"
               @click="toEdit" permission="monitor:offlineRule:edit">编辑</hite-button>
             <hite-button key="button7" v-show="mode !== 'edit' && form.id != null && form.flag === '1'"

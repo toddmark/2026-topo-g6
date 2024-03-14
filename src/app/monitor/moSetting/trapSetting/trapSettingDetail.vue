@@ -4,8 +4,8 @@
     <section class="main-collapse-wrapper" v-else>
       <div class="btns-wrapper">
         <hite-button @click="goback">返回</hite-button>
-        <hite-button v-if="!this.form.enable" key="edit" @click="goEdit">编辑</hite-button>
-        <hite-button key="add" @click="goAdd">新增</hite-button>
+        <hite-button v-if="!this.form.enable" key="edit" permission="monitor:logRule:edit" @click="goEdit">编辑</hite-button>
+        <hite-button key="add" permission="monitor:logRule:add" @click="goAdd">新增</hite-button>
       </div>
       <section class="main-content">
         <hite-form

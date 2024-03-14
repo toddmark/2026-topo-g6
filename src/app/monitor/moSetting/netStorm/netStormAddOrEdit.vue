@@ -14,9 +14,10 @@
           v-if="!ifEditMode && !this.form.enable"
           key="edit"
           @click="goEdit"
+          permission="monitor:netStorm:edit"
           >编辑</hite-button
         >
-        <hite-button v-if="ifEditMode || ifDetailMode" @click="addNewRule"
+        <hite-button v-if="ifEditMode || ifDetailMode" @click="addNewRule" permission="monitor:netStorm:add"
           >新增</hite-button
         >
       </div>
