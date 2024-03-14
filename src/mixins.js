@@ -794,9 +794,23 @@ Vue.mixin({
           } else {
             str = defalutValue + unit;
           }
+        } else if(unit.toLowerCase() == 's') { //秒就不进行转换了
+          if (fixed == null) {
+            fixed = 2
+          }
+          str = value.toFixed(fixed) + unit;
+        } else if(unit.toLowerCase() == 'ms') { //ms最多转换为s
+          if (fixed == null) {
+            fixed = 2
+          }
+          if(value > 1000) {
+            value = value / 1000
+            str = value.toFixed(fixed) + 's';
+          } else {
+            str = value.toFixed(fixed) + unit;
+          }
         } else {
           str = this.__tFormat(value, unit, fixed);
-
         }
         return str;
       }
@@ -832,7 +846,6 @@ Vue.mixin({
           }
           u = u + unit.slice(1);
           v = (v / 1000).toFixed(fixed);
-          console.log('u, v:', u, v);
           return this.__tFormat(v, u, fixed);
         }
       }

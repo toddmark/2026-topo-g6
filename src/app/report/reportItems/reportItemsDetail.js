@@ -347,7 +347,8 @@ export default {
                   const prop = this.extractExpress(fReg, col.expression)
                   propLabel.push({
                     name: prop.express,
-                    label: col.text
+                    label: col.text,
+                    sortable: false
                   })
                 })
                 let tableConfig = {
