@@ -27,7 +27,7 @@
                 <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-alarm"></svg-icon></div>
                 <div class="msg-content-text">
                   <div class="msg-content-text-row"><span class="content-label">告警时间：</span><span>{{ item.time }}</span></div>
-                  <div class="msg-content-text-row"><span class="content-label">告警消息：</span><span class="content-info">{{ item.title }}</span></div>
+                  <div class="msg-content-text-row"><span class="content-label">告警消息：</span><span class="content-info">{{ item.content.content }}</span></div>
                 </div>
               </div>
               <i class="iconfont msg-close" @click="closeMsg(item)">&#xe63e;</i>
@@ -37,7 +37,7 @@
                 <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-recover"></svg-icon></div>
                 <div class="msg-content-text">
                   <div class="msg-content-text-row"><span class="content-label">恢复时间：</span><span>{{ item.time }}</span></div>
-                  <div class="msg-content-text-row"><span class="content-label">告警消息：</span><span class="content-info">{{ item.title }}</span></div>
+                  <div class="msg-content-text-row"><span class="content-label">告警消息：</span><span class="content-info">{{ item.content.content }}</span></div>
                 </div>
               </div>
               <i class="iconfont msg-close" @click="closeMsg(item)">&#xe63e;</i>
