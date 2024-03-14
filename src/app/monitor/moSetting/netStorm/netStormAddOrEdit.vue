@@ -35,7 +35,7 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="告警名称" prop="label">
+                    <hite-form-item label="告警规则" prop="label">
                       <hite-input
                         v-model="form.label"
                         placeholder="请输入"

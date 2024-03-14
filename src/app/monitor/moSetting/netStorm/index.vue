@@ -50,7 +50,7 @@ export default {
         columns: [
           {
             name: "label",
-            label: "告警名称",
+            label: "告警规则",
             width: 200,
             type: "router",
             router: { name: "stormSettingPreview", params: "id" },
