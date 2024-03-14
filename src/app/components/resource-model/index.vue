@@ -43,7 +43,7 @@ export default {
       if (this.value == null || this.value == "") {
         data = []
       } else {
-        data = this.val.split(",");
+        data = this.value.split(",");
       }
     }
     return {
