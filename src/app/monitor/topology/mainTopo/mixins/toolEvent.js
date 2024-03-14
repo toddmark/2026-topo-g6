@@ -364,6 +364,7 @@ export default {
             })
           });
           this.graph.changeData(renderData);
+          topoToolVue.getTopoSearchResult();
           break;
 
         case "edgeLabel":
