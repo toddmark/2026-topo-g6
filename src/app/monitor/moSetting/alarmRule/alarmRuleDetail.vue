@@ -86,10 +86,17 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-row>
-                  <hite-form-item label="参数设置" prop="expressions" v-if="form.indicator !=null && form.indicator != ''">
+                <hite-row v-if="form.indicator !=null && form.indicator != ''">
+                  <hite-form-item label="参数设置" prop="expressions">
                     <hite-filter-panel v-model="form.expressions" :columns="columns" :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']" readonly></hite-filter-panel>
                   </hite-form-item>
+                </hite-row>
+                <hite-row v-if="form.indicator !=null && form.indicator != ''">
+                  <hite-col :span="12">
+                    <hite-form-item label="快照指标" prop="snapshotIndicator">
+                      <hite-input :value="form.snapshotIndicator?form.snapshotIndicator.label: ''" readonly="readonly"></hite-input>
+                    </hite-form-item>
+                  </hite-col>
                 </hite-row>
               </main>
             </hite-collapse-item>
