@@ -44,20 +44,21 @@
                   </hite-row>
                   <hite-row v-if="resourceIdArr == null || resourceIdArr.length == 0">
                     <hite-col :span="12">
-                      <hite-form-item label="厂商" prop="manufacturer">
-                        <hite-select v-model="form.manufacturer" enum="network_manufacturer" placeholder="请选择" clearable @change="manufacturerChange"></hite-select>
-                      </hite-form-item>
+                      <hite-form-item label="资源类型" prop="resourceClass">
+                      <!-- <hite-select v-model="form.manufacturer" enum="network_manufacturer" placeholder="请选择" clearable @change="manufacturerChange"></hite-select> -->
+                      <hite-select v-model="form.resourceClass" :options="resourceClassOptions"></hite-select>
+                    </hite-form-item>
                     </hite-col>
                     <hite-col :span="12">
                       <hite-form-item label="型号" prop="model">
-                        <resource-model v-model="form.model" :multiple="true" :manufacturer="form.manufacturer"></resource-model>
+                        <resource-model v-model="form.model" :multiple="true" :manufacturer="form.resourceClass"></resource-model>
                       </hite-form-item>
                     </hite-col>
                   </hite-row>
-                  <hite-row v-if="form.manufacturer == null || form.manufacturer == ''">
+                  <hite-row v-if="form.resourceClass == null || form.resourceClass == ''">
                     <hite-col :span="12">
                       <hite-form-item label="资源名称" prop="resourceIds">
-                        <resource-picker v-model="resourceIdArr" :meta="resourceClass" :multiple="true" @change="resourceIdArrChange"></resource-picker>
+                        <resource-picker v-model="resourceIdArr" :meta="root" :multiple="true" @change="resourceChange"></resource-picker>
                       </hite-form-item>
                     </hite-col>
                   </hite-row>

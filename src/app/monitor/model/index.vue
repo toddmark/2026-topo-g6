@@ -204,6 +204,7 @@
                 <hite-form-item label="设备图标" prop="icon" key="icon">
                   <img-setting
                     v-model="modelForm.icon"
+                    :category="metaCategory"
                     auto-commit
                     :imgSize="24"
                   >
@@ -221,6 +222,7 @@
                 >
                   <img-setting
                     v-model="modelForm.backplaneIcon"
+                    :category="boardCategory"
                     auto-commit
                     :imgSize="24"
                   >
