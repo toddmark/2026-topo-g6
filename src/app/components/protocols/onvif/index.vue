@@ -182,11 +182,10 @@ export default {
           .openCamera({ params, data })
           .then((res) => {
             if (res.status === 200) {
-              // const resData = getObject(res.data);
-              // const flv_url = resData.httpUrl;
-              const flv_url = res.data;
+              const resData = getObject(res.data);
+              const flv_url = resData.httpUrl;
 
-              if (flv_url == null) {
+              if (flv_url == null || flv_url === "") {
                 this.$errorTip("未获取到视频地址")
                 return false;
               }
@@ -199,7 +198,8 @@ export default {
                   type: "flv",
                   isLive: true,
                   // hasAudio: true,
-                  url: window.location.origin + flv_url,
+                  url: `http://${flv_url}`,
+                  // url: "http://192.168.7.25:8082/flv?port=1935&app=live&stream=694debed-9ddc-4d49-8e82-3ff93ab5be49",
                   // url: "http://1011.hlsplay.aodianyun.com/demo/game.flv",
                 });
 
