@@ -1,4 +1,5 @@
 import noticeMethodService from "@/api/monitor/noticeMethodService";
+import { splitString, getArray } from "@/utils/index";
 
 export default {
   name: "noticeMethod",
@@ -23,6 +24,7 @@ export default {
           {
             name: "noticeMethod",
             label: "通讯方式",
+            type: "template",
             width: 270,
           },
           {
@@ -80,10 +82,22 @@ export default {
         sort: { column: "updatedTime", order: "desc" },
       },
       page: [],
+      noticeMethodMap: new Map(),
     };
   },
-  created() {},
+  created() {
+    this.initNoticeMethodOpts();
+  },
   methods: {
+    initNoticeMethodOpts() {
+      const enumName = "notice_method";
+      const dictionaryCache = this.$store.getters.dictionaryInfo;
+      const noticeMethodOptions = getArray(dictionaryCache[enumName].options);
+      noticeMethodOptions.forEach((opt) => {
+        const { value } = opt;
+        this.noticeMethodMap.set(value, opt);
+      });
+    },
     add() {
       this.$toPage({
         name: "noticeMethodAdd",
@@ -209,6 +223,20 @@ export default {
     },
     refresh() {
       this.$refs.table.reloadData();
+    },
+    noticeMethod2CN({ noticeMethod }) {
+      const noticeMethodArray = splitString({ data: noticeMethod });
+      const CN = noticeMethodArray
+        .map((value) => {
+          if (this.noticeMethodMap.has(value)) {
+            return this.noticeMethodMap.get(value).label;
+          } else {
+            return value;
+          }
+        })
+        .join(",");
+
+      return CN;
     },
   },
 };
