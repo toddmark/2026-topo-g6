@@ -236,14 +236,8 @@
           :label="config.operation.label || '操作'" :width="actionWidth">
           <template slot-scope="scope">
             <a v-for="(action, index) in activeActions(scope.row, scope.$index)" :key="index">
-              <hite-button :style="index !== 0 ? 'margin-left:8px' : ''" size="mini" type="text"
-                :icon="action.icon" :disabled="action.disabled" :label="action.label" :permission="action.permission"
-                v-if="action.permission != null" :timeout="action.immediate ? 0 : 1000"
-                class="table-action-button"
-                @click="onRowAction(scope.row, scope.$index, action.act, action)">
-              </hite-button>
               <hite-button :style="index !== 0 ? 'margin-left:8px' : ''" size="mini" type="text" :icon="action.icon"
-                v-else :disabled="action.disabled" :label="action.label" :timeout="action.immediate ? 0 : 1000"
+                :disabled="action.disabled" :label="action.label" :timeout="action.immediate ? 0 : 1000"
                 class="table-action-button"
                 @click="onRowAction(scope.row, scope.$index, action.act, action)">
               </hite-button>

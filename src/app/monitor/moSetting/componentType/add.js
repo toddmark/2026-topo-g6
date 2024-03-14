@@ -99,7 +99,7 @@ export default {
   methods: {
     goback() {
       if(JSON.stringify(this.form) !== this.initialData) {
-        this.$confirm('有数据未保存，要返回吗?', '提示', {
+        this.$hiteConfirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
           type: 'warning'
@@ -175,7 +175,7 @@ export default {
       this.addPropertiesVisible = true
     },
     delProp({name}) {
-      this.$confirm('确认删除吗?', '提示', {
+      this.$hiteConfirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'

@@ -155,7 +155,7 @@ export default {
         });
         return
       }
-      this.$confirm('确认删除吗?', '提示', {
+      this.$hiteConfirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
@@ -164,6 +164,7 @@ export default {
         devicePanelService.deletePanel(multipleSelection.join(',')).then(res => {
           if (res.status === 200) {
             this.$deleteInfo(res.data);
+            this.$refs.table.reloadData()
           } else {
             // this.$message({
             //   message: res.message,
@@ -187,7 +188,7 @@ export default {
         });
         return
       }
-      this.$confirm('确认删除吗?', '提示', {
+      this.$hiteConfirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
@@ -195,6 +196,7 @@ export default {
         devicePanelService.deletePanel(row.id).then(res => {
           if (res.status === 200) {
             this.$deleteInfo(res.data);
+            this.$refs.table.reloadData()
           } else {
             // this.$message({
             //   message: res.message,

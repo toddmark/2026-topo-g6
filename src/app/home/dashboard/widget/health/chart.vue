@@ -3,11 +3,18 @@
     <div class="health-container">
       <div class="health-left">
         <div class="health-left-top">
-          <el-tooltip placement="right" :visible-arrow="false" popper-class="dashboard-health-left-top-tooltip">
+          <el-tooltip placement="right" :offset="70" :visible-arrow="false" popper-class="dashboard-health-left-top-tooltip">
             <div class="health-left-top-tooltip-anchor"></div>
             <template slot="content">
               <div v-for="item in form.resultList" :key="item.column">
-                <span>{{item.columnDesc}} : {{item.result}}</span>
+                <hite-row>
+                  <hite-col :span="13" style="text-align: right">
+                    {{ item.columnDesc }}&nbsp;:&nbsp&nbsp;
+                  </hite-col>
+                  <hite-col :span="11">
+                    {{ item.result }}
+                  </hite-col>
+                </hite-row>
               </div>
             </template>
           </el-tooltip>
@@ -42,12 +49,17 @@
 
 <style lang="scss">
 .dashboard-health-left-top-tooltip {
-  background-color: rgba(7, 11, 19, 0.8) !important;
-  border-radius: 8px 8px 8px 8px !important;
-  color: #FFFFFF !important;
-  border: 0 !important;
-  white-space: break-spaces !important;
-  font-size: 12px !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+  color: #262626 !important;
+  line-height: 22px !important;
+  font-style: normal !important;
+  text-transform: none !important;
+  width: 240px !important;
+  background: rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0px 0px 16px 0px rgba(0, 0, 0, 0.16) !important;
+  border-radius: 4px 4px 4px 4px !important;
+  border: 1px solid #D9D9D9 !important;
 }
 </style>
 

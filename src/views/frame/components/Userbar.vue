@@ -413,7 +413,7 @@ export default {
       this.$router.push(`/login`)
     },
     popLogout() {
-      this.$confirm('确认注销吗?', '提示', {
+      this.$hiteConfirm('确认注销吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'

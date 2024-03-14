@@ -166,7 +166,7 @@ export default {
         return this.$error("当前文件夹下存在子级无法删除！");
       }
 
-      this.$confirm('删除后，会刷新知识树，未保存的页面数据将丢失，确定删除吗?', '提示', {
+      this.$hiteConfirm('删除后，会刷新知识树，未保存的页面数据将丢失，确定删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
@@ -364,7 +364,7 @@ export default {
         if (JSON.stringify(this.formBeforeEdit) === JSON.stringify(this.editForm)) {
           resolve();
         } else {
-          this.$confirm('有数据未保存，要继续吗?', '提示', {
+          this.$hiteConfirm('有数据未保存，要继续吗?', '提示', {
             confirmButtonText: '继续',
             cancelButtonText: '取消',
             type: 'warning'

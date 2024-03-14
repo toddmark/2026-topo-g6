@@ -376,7 +376,7 @@ export default {
     },
     goback() {
       if(this.unsave) {
-        this.$confirm('有数据未保存，要返回吗?', '提示', {
+        this.$hiteConfirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
           type: 'warning'

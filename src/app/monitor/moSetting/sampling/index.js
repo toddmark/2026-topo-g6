@@ -219,7 +219,7 @@ export default {
       this.$refs.edit.resetFields();
     },
     deleteOne(row) {
-      this.$confirm("确认删除吗?", "提示", {
+      this.$hiteConfirm("确认删除吗?", "提示", {
         cancelButtonClass: "el-button--mini",
         confirmButtonClass: "el-button--mini",
         cancelButtonText: "取消",

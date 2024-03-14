@@ -49,7 +49,7 @@ export default {
         });
         return
       }
-      this.$confirm('确认删除吗?', '提示', {
+      this.$hiteConfirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
@@ -94,7 +94,7 @@ export default {
         });
         return
       }
-      this.$confirm('确认删除吗?', '提示', {
+      this.$hiteConfirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'

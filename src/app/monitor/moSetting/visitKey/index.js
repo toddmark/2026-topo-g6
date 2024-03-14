@@ -31,12 +31,12 @@ export default {
           width: 146,
           actions: [
             {
-              name: "test", label: "测试", icon: "&#xe690", act: this.handleTest, validate: (row, index) => {
+              name: "test", label: "测试", icon: "&#xe690", permission: "resource:credential:test", act: this.handleTest, validate: (row, index) => {
                 return isShowTestBtn(row.protocol);
               }
             },
             // { name: "download", label: "导出", icon: "&#xe654", act: this.download },
-            { name: "adapt", label: "适配", icon: "&#xe68c", act: this.adapt },
+            { name: "adapt", label: "适配", icon: "&#xe68c", permission: "resource:credential:adapter", act: this.adapt },
             { label: "编辑", icon: "&#xe692", permission: "resource:credential:edit", act: this.goEdit },
             {
               label: "删除", icon: "&#xe691", permission: "resource:credential:del", act: this.delVisitKey, validate: (row, index) => {
@@ -91,7 +91,7 @@ export default {
         });
         return
       }
-      this.$confirm('确认删除吗?', '提示', {
+      this.$hiteConfirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
@@ -141,7 +141,7 @@ export default {
         });
         return
       }
-      this.$confirm('确认删除吗?', '提示', {
+      this.$hiteConfirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'

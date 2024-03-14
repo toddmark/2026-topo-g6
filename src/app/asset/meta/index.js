@@ -292,7 +292,7 @@ export default {
     },
     metaChange(data) {
       if(this.unsave) {
-        this.$confirm('有数据未保存，要继续吗?', '提示', {
+        this.$hiteConfirm('有数据未保存，要继续吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
           type: 'warning'
@@ -394,7 +394,7 @@ export default {
       }
       let parent = data == null? "Asset":data.name;
       if(this.unsave) {
-        this.$confirm('有数据未保存，要继续吗?', '提示', {
+        this.$hiteConfirm('有数据未保存，要继续吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
           type: 'warning'
@@ -434,7 +434,7 @@ export default {
       } else {
       e.cancelBubble = true
       }
-      this.$confirm('确认删除吗?', '提示', {
+      this.$hiteConfirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
@@ -460,7 +460,7 @@ export default {
       this.addPropertiesVisible = true
     },
     delProp({name}) {
-      this.$confirm('确认删除吗?', '提示', {
+      this.$hiteConfirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'

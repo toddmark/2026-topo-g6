@@ -209,7 +209,7 @@ export default {
       return new Promise((resolve, reject) => {
         // 判断是否有修改
         if (this.unsave) {
-          this.$confirm('有数据未保存，要继续吗?', '提示', {
+          this.$hiteConfirm('有数据未保存，要继续吗?', '提示', {
             confirmButtonText: '继续',
             cancelButtonText: '取消',
             type: 'warning'
@@ -447,7 +447,7 @@ export default {
       if(!this.unsave && !this.hasNewOrg && !this.hasDeleteOrg) return;
       this.$refs.form.validate(async (valid) => {
         if (valid) {
-          this.$confirm('保存后，会刷新浏览器，未保存的页面数据将丢失，确认保存吗?', '提示', {
+          this.$hiteConfirm('保存后，会刷新浏览器，未保存的页面数据将丢失，确认保存吗?', '提示', {
             confirmButtonText: '确认',
             cancelButtonText: '取消',
             type: 'warning'

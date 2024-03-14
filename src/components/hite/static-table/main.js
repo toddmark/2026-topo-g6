@@ -194,6 +194,13 @@ export default {
     activeActions(row, index) {
       let res = [];
       for (let raw of this.config.operation.actions) {
+        if (raw.permission) {
+          const ifHasPermission = this.$hasPermission(raw.permission);
+          if (!ifHasPermission) {
+            continue;
+          }
+        }
+
         let action = JSON.parse(JSON.stringify(raw));
         action.act = () => {
           raw.act(row, index, action.name);

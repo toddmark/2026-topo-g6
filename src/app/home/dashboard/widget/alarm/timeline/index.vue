@@ -469,7 +469,7 @@
         this.doRecoverAlarm(item.id)
       },
       doRecoverAlarm(ids) {
-        this.$confirm('确认恢复吗?', '提示', {
+        this.$hiteConfirm('确认恢复吗?', '提示', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
           type: 'warning'
