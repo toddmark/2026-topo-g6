@@ -82,11 +82,11 @@
       </div>
       <span slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeTool">取消</hite-button>
-        <hite-button v-if="flvPlayer" type="primary" @click="closeFlv"
+        <!-- <hite-button v-if="flvPlayer" type="primary" @click="closeFlv"
           >关闭监控</hite-button
-        >
-        <hite-button v-else type="primary" :loading="started" @click="openFlv"
-          >打开监控</hite-button
+        > -->
+        <hite-button type="primary" :loading="started" @click="openFlv"
+          >执行</hite-button
         >
       </span>
     </hite-dialog>
@@ -96,7 +96,7 @@
 <script>
 import flvjs from "flv.js";
 import { cloneDeep } from "lodash";
-import toolService from '@/api/operation/toolService.js';
+import toolService from "@/api/operation/toolService.js";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import ipPicker from "@/app/components/ip-picker/index.vue";
 import { validateIp } from "@/components/hite/ip/rule";
@@ -172,6 +172,8 @@ export default {
     },
     openFlv() {
       this.validate().then(() => {
+        this.closeFlv();
+
         const { samplingId: appId } = this.config.params;
         const params = { appId };
         const { username, password, ipAddress } = this.config.params;
@@ -186,7 +188,7 @@ export default {
               const flv_url = resData.httpUrl;
 
               if (flv_url == null || flv_url === "") {
-                this.$errorTip("未获取到视频地址")
+                this.$errorTip("未获取到视频地址");
                 return false;
               }
 
@@ -208,50 +210,13 @@ export default {
                 this.flvPlayer.play();
               }
             } else {
-                const msg = res.message || "获取视频地址失败";
-                this.$errorTip(msg)
+              const msg = res.message || "获取视频地址失败";
+              this.$errorTip(msg);
             }
           })
           .finally(() => {
             this.started = false;
           });
-
-        // const openCamera = () =>
-        //   Promise.resolve({
-        //     status: 200,
-        //     data: { httpUrl: "https://www.baidu.com/" },
-        //   });
-
-        // openCamera(this.config.params).then((res) => {
-        //   this.currentParams = cloneDeep(this.config.params);
-
-        //   if (res.status === 200 && res.data) {
-        //     let flv_url = res.data.httpUrl;
-
-        //     if (flv_url == null) {
-        //       this.msgError("未获取到视频地址！");
-        //       return false;
-        //     }
-
-        //     if (flvjs.isSupported()) {
-        //       const videoElement = document.getElementById("videoElement");
-
-        //       this.flvPlayer = flvjs.createPlayer({
-        //         type: "flv",
-        //         isLive: true,
-        //         // hasAudio: true,
-        //         // url: window.location.origin + flv_url,
-        //         url: "http://1011.hlsplay.aodianyun.com/demo/game.flv",
-        //       });
-
-        //       this.flvPlayer.attachMediaElement(videoElement);
-        //       this.flvPlayer.load();
-        //       this.flvPlayer.play();
-        //     }
-        //   } else {
-        //     this.msgError(res.msg);
-        //   }
-        // });
       });
     },
     closeFlv() {
@@ -293,6 +258,9 @@ export default {
 
 .excute-result {
   color: #52bc47;
+  & > video {
+    border-radius: 4px;
+  }
 
   .el-icon-success {
     margin-right: 3px;
