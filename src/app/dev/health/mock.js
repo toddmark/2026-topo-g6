@@ -10,7 +10,7 @@ function success(data) {
 
 let settingsMap = {};
 let networkList = ["network", "switch", "huawei", "h3c", "cisco", "hirschmann", "3onedata", "kyland", "moxa_switch", "hiscom", "firewall", "insec"];
-let hostList = ["host", "commserver", "windows", "linux"];
+let hostList = ["host", "server", "windows", "linux"];
 let networkSettings = {
   customEffect:false,
   extendConfig:{

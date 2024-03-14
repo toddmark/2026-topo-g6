@@ -38,6 +38,7 @@ export default {
         manualRecover: false,
         expressions: {},
         indicator: "",
+        snapshotIndicator: null,
         customRecover: false,
         recoverExpressions: {},
         flag: "1",

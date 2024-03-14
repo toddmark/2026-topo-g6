@@ -89,10 +89,21 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-row>
-                  <hite-form-item label="参数设置" prop="expressions" v-if="form.indicator !=null && form.indicator != ''">
+                <hite-row v-if="form.indicator !=null && form.indicator != ''">
+                  <hite-form-item label="参数设置" prop="expressions">
                     <hite-filter-panel v-model="form.expressions" :columns="columns" v-if="showfilterPanel" :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']"></hite-filter-panel>
                   </hite-form-item>
+                </hite-row>
+                <hite-row v-if="form.indicator !=null && form.indicator != ''">
+                  <hite-col :span="12">
+                    <hite-form-item label="快照指标" prop="snapshotIndicator">
+                      <hite-reference :items="form.snapshotIndicator" paramKey="id" paramLabel="label" @closeItem="closeSnapshotIndicator" placeholder="请选择">
+                        <div class="append-icon" @click="dialogSnapshotIndicatorVisible=true">
+                          <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
+                        </div>
+                      </hite-reference>
+                    </hite-form-item>
+                  </hite-col>
                 </hite-row>
               </main>
             </hite-collapse-item>
@@ -144,6 +155,21 @@
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="dialogIndicatorVisible = false">取消</hite-button>
         <hite-button @click="confirmIndicator">确定</hite-button>
+      </div>
+    </hite-dialog>
+    <hite-dialog title="快照指标" :visible.sync="dialogSnapshotIndicatorVisible" width="1275px" height="80%" @close="dialogSnapshotIndicatorVisible = false">
+      <div class="dialog-wrapper">
+        <div class="dialog-table">
+          <hite-main-table ref="snapshotIndicatorTable" v-model="indicatorTableConfig" :page="indicatorPage" @load="getIndicatorList">
+            <template v-slot:row="scope">
+              <a @click="$router.push({name: 'metricsDetail', params:{selectClass: config.selectClass, id: scope.row.id}})" v-if="scope.column.name == 'label'">{{ scope.row.label }}</a>
+            </template>
+          </hite-main-table>
+        </div>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="default" @click="dialogSnapshotIndicatorVisible = false">取消</hite-button>
+        <hite-button @click="confirmSnapshotIndicator">确定</hite-button>
       </div>
     </hite-dialog>
   </div>

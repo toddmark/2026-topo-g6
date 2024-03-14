@@ -60,6 +60,7 @@ export default {
         newExpression = {
           isExp: true,
           express: replacedExpression,
+          willReplaceStr: willReplaceStr,
           finalStr
         }
 
@@ -101,7 +102,11 @@ export default {
                 let textFieldExpression = item.textFieldExpression
                 const express = this.extractExpress(pReg, textFieldExpression)
                 if(express.isExp) {
-                  text = this.dataList[express.express]
+                  if(Object.hasOwn(this.dataList, express.express)) {
+                    text = textFieldExpression.replace(express.willReplaceStr, this.dataList[express.express]).replace('\+', "").replace('"', "").replace('"', "")
+                  } else {
+                    text = textFieldExpression.replace(express.willReplaceStr, '').replace('\+', "").replace('"', "").replace('"', "")
+                  }
                 } else {
                   text = express.finalStr
                 }

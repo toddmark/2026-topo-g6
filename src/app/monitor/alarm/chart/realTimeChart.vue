@@ -221,7 +221,7 @@
               if(this.chartData[leftYAxisIndexs[0]].unit != '%') {
                 return this.__tFormatUnit(value, this.chartData[leftYAxisIndexs[0]].unit)
               } else { // %的不转换
-                return value + this.chartData[leftYAxisIndexs[0]].unit
+                return parseInt(value * 100) / 100 + this.chartData[leftYAxisIndexs[0]].unit
               }
             }
           }
@@ -337,7 +337,7 @@
                         if(item.unit != '%') {
                           return this.__tFormatUnit(value, item.unit)
                         } else { // %的不转换
-                          return value + item.unit
+                          return parseInt(value * 100) / 100 + item.unit
                         }
                       }
                     }
@@ -393,7 +393,7 @@
                         if(item.unit != '%') {
                           return this.__tFormatUnit(value, item.unit)
                         } else { // %的不转换
-                          return value + item.unit
+                          return parseInt(value * 100) / 100 + item.unit
                         }
                       }
                     }
@@ -446,7 +446,7 @@
               let str = ''
               str += utils.timestampToString(params[0].value[0], 'MM-dd HH:mm:ss') + "<br />";
               params.forEach(param => {
-                str += param.marker + param.seriesName + " : " + (param.value[1] != null? param.value[1]: '') + (param.value[2] != null? param.value[2]: '') + "<br />";
+                str += param.marker + (param.value[1] != null? param.value[1]: '') + (param.value[2] != null? param.value[2]: '') + "<br />";
               })
               return str;
             }
