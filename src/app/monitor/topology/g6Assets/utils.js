@@ -1,3 +1,4 @@
+import { template } from "lodash";
 import { linkLabelOptions, topoNodeData } from "../constant";
 
 // 节点对象到表结构
@@ -159,6 +160,9 @@ const edgesToServer = (g6EdgesData) => {
     if (type === "topo-quadratic") {
       tempLine.shape = "topo-quadratic";
     }
+    if (tempLine.controlPoints) {
+      tempLine.config.controlPoints = tempLine.controlPoints;
+    }
 
     result.push(tempLine);
   })
@@ -227,6 +231,10 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
       } else {
         edge.config.linkLabelType = [];
       }
+    }
+
+    if (edge.config.controlPoints) {
+      edge.controlPoints = edge.config.controlPoints;
     }
 
     edge.label = formatEdgeLabel(edge);
@@ -439,7 +447,7 @@ const executeAnimation = (node, graph) => {
     const name = item.get('name');
 
     // 不响应动画
-    if (['card-node-image-shape','rm-device-node-image-shape'].includes(name)) {
+    if (['card-node-image-shape', 'rm-device-node-image-shape'].includes(name)) {
       return;
     }
 
@@ -478,7 +486,7 @@ const Grid = {
     const appMain = document.getElementsByClassName("app-main")[0];
     const gridDiv = document.getElementsByClassName("g6-grid-container")[0];
     const templateDiv = document.getElementsByClassName("template_resize_container")[0];
-    if(appMain) {
+    if (appMain) {
       appMain.style.background = "none";
     }
     if (templateDiv) {
@@ -497,7 +505,7 @@ const Grid = {
       gridDiv = document.getElementsByClassName("g6-grid-container")[0];
     }
     const templateDiv = document.getElementsByClassName("template_resize_container")[0];
-    if(appMain) {
+    if (appMain) {
       appMain.style.background = "";
     }
     if (templateDiv) {

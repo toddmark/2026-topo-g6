@@ -270,7 +270,21 @@ export default {
     },
 
     initTopoEvent() {
+      let edgeAnchor = null;
       const graph = this.graph;
+
+      graph.on("mousedown", (evt) => {
+        const controlPoints = evt.item.getModel().controlPoints;
+        controlPoints.forEach((item, index) => {
+          const distance = Math.sqrt(Math.pow(item.x - evt.x, 2) + Math.pow(item.y - evt.y, 2));
+          if (distance < 5) {
+            edgeAnchor = { item: evt.item, index };
+          }
+        })
+      });
+      graph.on("mouseup", (evt) => {
+        edgeAnchor = null;
+      });
 
       graph.on("canvas:drop", (evt) => {
         const type = this.$refs["topoTool"]?.dragElementType;
@@ -286,6 +300,19 @@ export default {
       });
 
       graph.on("canvas:dragend", (evt) => { });
+
+      graph.on("canvas:mousemove", (evt) => {
+        if (edgeAnchor) {
+          const { x, y } = evt;
+          const edge = edgeAnchor.item;
+          const { controlPoints } = edge.getModel();
+          controlPoints[edgeAnchor.index] = { x: evt.x, y: evt.y };
+          console.log("🚀 ~ graph.on ~ controlPoints:", controlPoints)
+          edge.update({
+            controlPoints
+          })
+        }
+      });
 
       graph.on("canvas:click", (evt) => {
         const nodes = graph.findAllByState("node", "selected");
@@ -428,6 +455,7 @@ export default {
         }
       });
 
+
       graph.on("edge:click", (evt) => {
         const { item, target } = evt;
         graph.setItemState(item, "selected", !item.hasState("selected")); // 切换选中
@@ -437,6 +465,7 @@ export default {
         const { item } = evt;
         // console.log("🚀 ~ graph.on ~ item:", item.getModel())
         const model = item.getModel();
+        const { controlPoints } = model;
 
         if (this.$refs["topoTool"].isEdit) {
           if (model.isComboEdge) {
@@ -446,6 +475,50 @@ export default {
           const result = edgesToServer([item])[0];
           this.$refs["rightAttrBox"].toggleVisible(result, this.config);
           this.editId = model.id;
+        }
+
+        // get anchor
+        if (model.type.includes("polyline")) {
+          if (!evt.target.get('name').includes('pointer-anchor')) {
+            //create anchor
+            const group = item.getContainer();
+            const anchorShape = group.find(ele => ele.get('name') === "mousemove-anchor")
+            const x = anchorShape.attr('x');
+            const y = anchorShape.attr('y');
+            const currentPoints = controlPoints || [];
+
+            const sourcePoint = item.getSource().getModel();
+            const targetPoint = item.getTarget().getModel();
+
+            currentPoints.push({ x, y });
+
+            const useAxis = Math.abs(sourcePoint.x - targetPoint.x) > Math.abs(sourcePoint.y - targetPoint.y) ? 'x' : 'y';
+
+            if (sourcePoint[useAxis] < targetPoint[useAxis]) {
+              currentPoints.sort((a, b) => {
+                return a[useAxis] - b[useAxis];
+              })
+            }
+
+            if (sourcePoint[useAxis] > targetPoint[useAxis]) {
+              currentPoints.sort((a, b) => {
+                return b[useAxis] - a[useAxis];
+              })
+            }
+
+            item.update({
+              controlPoints: currentPoints
+            })
+
+          } else {
+            //exist anchor and remove
+            const index = parseInt(evt.target.get('name'))
+            console.log("🚀 ~ graph.on ~ index:", evt.target.attr('x'), evt.item.getModel().controlPoints)
+            controlPoints.splice(index, 1);
+            item.update({
+              controlPoints: controlPoints
+            })
+          }
         }
       });
 
@@ -458,6 +531,7 @@ export default {
         setTimeout(() => {
           this.isMoving = false;
         }, 1000)
+
       })
 
       graph.on("edge:mouseleave", (evt) => {
@@ -466,11 +540,19 @@ export default {
         if (tooltipDom) {
           this.mouseLeaveForTip(tooltipDom);
         }
+        item.update({
+          anchorPos: null
+        })
       });
 
       graph.on("edge:mousemove", (evt) => {
-        console.log("🚀 ~ graph.on ~ evt:", evt)
 
+        const { item, x, y } = evt;
+        const model = item.getModel();
+        // console.log("🚀 ~ graph.on ~ evt:",item, x, y)
+        item.update({
+          anchorPos: { x, y },
+        })
       })
 
       graph.on("combo:click", (evt) => {
@@ -543,6 +625,7 @@ export default {
         let matrix = evt.matrix;
 
         const rulerScale = 50 * (matrix[0].toFixed(2));
+
         const vueHDom = document.getElementsByClassName('vue-ruler-h')[0];
         const hChildren = vueHDom.children;
         hChildren.forEach((span, index) => {
