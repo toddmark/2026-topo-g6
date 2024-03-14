@@ -31,6 +31,11 @@
                 ></hite-enum>
               </div>
             </template>
+            <template v-if="data.column.name == 'noticeMethod'">
+              <span>{{
+                noticeMethod2CN({ noticeMethod: data.row.noticeMethod })
+              }}</span>
+            </template>
           </template>
         </hite-main-table>
       </div>
