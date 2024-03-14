@@ -19,7 +19,7 @@
               </div>
             </template>
             <template v-else>
-              <div class="btn-wrapper" title="编辑" @click="canEditor">
+              <div class="btn-wrapper" title="编辑" v-if="$hasPermission('sso:department:save')" @click="canEditor">
                 <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe68a;</i>
               </div>
             </template>

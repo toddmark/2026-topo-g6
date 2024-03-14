@@ -53,10 +53,10 @@ export default {
             {label: "停用", icon: "stop", act: this.enDisableReportRule, hide: true, validate:(row, index)=>{
               return row.enable == true;
             }},
-            {name: 'edit', label: "编辑", icon: "edit", act: this.trapSettingEdit, validate:(row, index)=>{
+            {name: 'edit', label: "编辑", icon: "edit", permission: "monitor:logRule:edit", act: this.trapSettingEdit, validate:(row, index)=>{
               return row.enable == false;
             }},
-            {label: "删除", icon: "delete", act: this.delReportRule, validate:(row, index)=>{
+            {label: "删除", icon: "delete", permission: "monitor:logRule:del", act: this.delReportRule, validate:(row, index)=>{
               return row.enable == false;
             }}
           ]

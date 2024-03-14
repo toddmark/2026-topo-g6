@@ -29,7 +29,7 @@ export default {
           width: 150,
           actions: [
             {
-              name: "test", label: "测试", icon: "&#xe690", act: this.handleTest, validate: (row, index) => {
+              name: "test", label: "测试", icon: "&#xe690", permission: "monitor:program:test", act: this.handleTest, validate: (row, index) => {
                 return isShowTestBtn(row.type);
               }
             },

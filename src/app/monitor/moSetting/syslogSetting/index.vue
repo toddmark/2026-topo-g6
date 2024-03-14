@@ -9,10 +9,10 @@
           @load="getSyslogAlarmList"
         >
           <template #headers>
-            <hite-button @click="addTrapSetting"
+            <hite-button @click="addTrapSetting" permission="monitor:logRule:add"
               >新增</hite-button
             >
-            <hite-button @click="batchDelTrapSetting"
+            <hite-button @click="batchDelTrapSetting" permission="monitor:logRule:del"
               >删除</hite-button
             >
           </template>
@@ -107,6 +107,7 @@ export default {
               label: "编辑",
               icon: "edit",
               act: this.editRow,
+              permission: "monitor:logRule:edit",
               validate: (row, index) => {
                 return row.enable == false;
               },
@@ -114,6 +115,7 @@ export default {
             {
               label: "删除",
               icon: "delete",
+              permission: "monitor:logRule:del",
               act: this.deleteRow,
               validate: (row, index) => {
                 return row.enable == false;

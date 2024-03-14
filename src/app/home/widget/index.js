@@ -41,6 +41,9 @@ import Subordinate_deviceSetting from '@/app/home/dashboard/widget/subordinate_d
 import Subordinate_deviceChart from '@/app/home/dashboard/widget/subordinate_device/chart.vue';
 import HealthSetting from '@/app/home/dashboard/widget/health/setting.vue';
 import HealthChart from '@/app/home/dashboard/widget/health/chart.vue';
+import operational_overviewSetting from '@/app/home/dashboard/widget/operational_overview/setting.vue';
+import operational_overviewChart from '@/app/home/dashboard/widget/operational_overview/chart.vue';
+
 
 export default {
   name: 'widget',
@@ -86,7 +89,9 @@ export default {
     Subordinate_deviceSetting,
     Subordinate_deviceChart,
     HealthSetting,
-    HealthChart
+    HealthChart,
+    operational_overviewSetting,
+    operational_overviewChart,
   },
   computed: {
   },

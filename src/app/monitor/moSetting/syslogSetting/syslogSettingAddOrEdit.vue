@@ -6,6 +6,7 @@
         <hite-button
           v-if="ifShowEditBtn && !form.enable"
           key="edit"
+          permission="monitor:logRule:edit"
           @click="goEdit"
           >编辑</hite-button
         >
@@ -19,6 +20,7 @@
         <hite-button
           v-if="ifDetailMode || ifEditMode"
           key="add"
+          permission="monitor:logRule:add"
           @click="goAdd"
           >新增</hite-button
         >
