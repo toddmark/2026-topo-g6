@@ -69,12 +69,7 @@
                     </hite-form-item>
                   </hite-col>
                   <template
-                    v-if="
-                      form.protocol == 'ssh' ||
-                      form.protocol == 'jdbc' ||
-                      form.protocol == 'snmpv3' ||
-                      form.protocol == 'wmi'
-                    "
+                    v-if="hasUsernameProtocols.includes(form.protocol)"
                   >
                     <hite-col :span="12">
                       <hite-form-item
@@ -90,11 +85,7 @@
                     </hite-col>
                     <hite-col
                       :span="12"
-                      v-if="
-                        form.protocol == 'ssh' ||
-                        form.protocol == 'jdbc' ||
-                        form.protocol == 'wmi'
-                      "
+                      v-if="hasPasswordProtocols.includes(form.protocol)"
                     >
                       <hite-form-item
                         label="密码"
