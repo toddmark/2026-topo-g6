@@ -18,7 +18,7 @@ export default {
         label: 'label'
       },
       currLevel: 1,
-      currRuleId: null,
+      currNodeId: null,
       tableData: [],
       config: {
         category: null,
@@ -150,11 +150,16 @@ export default {
         }
         this.rulesData[0].label = `所有(${totalCount})`
         this.$nextTick(() => {
-          this.$refs.tree.setCurrentKey(-1)
+          if(this.currNodeId != null) {
+            this.$refs.tree.setCurrentKey(this.currNodeId)
+          } else {
+            this.$refs.tree.setCurrentKey(-1)
+          }
         })
       })
     },
     nodeClick(data, node) {
+      this.currNodeId = data.id
       this.config.filters = []
       if(node.level == 1) {
         this.config.category = null

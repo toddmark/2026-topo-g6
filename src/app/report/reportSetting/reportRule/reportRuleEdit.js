@@ -56,27 +56,6 @@ export default {
         paramsList: []
       },
       rules: {
-        name: [
-          { required: true, message: '不能为空', trigger: 'blur' }
-        ],
-        category: [
-          { required: true, message: '不能为空', trigger: 'change' }
-        ],
-        reportTemplateId: [
-          { required: true, message: '不能为空', trigger: 'change' }
-        ],
-        mode: [
-          { required: true, message: '不能为空', trigger: 'change' }
-        ],
-        cycleType: [
-          { required: true, message: '不能为空', trigger: 'change' }
-        ],
-        startTime: [
-          { validator: checkStartTime, required: true, trigger: 'change' }
-        ],
-        noticeMethodId: [
-          { required: true, message: '不能为空', trigger: 'change' }
-        ],
       },
       rulesParam: {
         name: [
@@ -133,61 +112,61 @@ export default {
           value: 'custom'
         },
       ],
-      weekOptions: [{
-        label: '周一',
-        value: 1
-      }, {
-        label: '周二',
-        value: 2
-      }, {
-        label: '周三',
-        value: 3
-      }, {
-        label: '周四',
-        value: 4
-      }, {
-        label: '周五',
-        value: 5
-      }, {
-        label: '周六',
-        value: 6
-      }, {
-        label: '周日',
-        value: 7
-      }],
-      monthOptions: [
-        { label: '1', value: 1 },
-        { label: '2', value: 2 },
-        { label: '3', value: 3 },
-        { label: '4', value: 4 },
-        { label: '5', value: 5 },
-        { label: '6', value: 6 },
-        { label: '7', value: 7 },
-        { label: '8', value: 8 },
-        { label: '9', value: 9 },
-        { label: '10', value: 10 },
-        { label: '11', value: 11 },
-        { label: '12', value: 12 },
-        { label: '13', value: 13 },
-        { label: '14', value: 14 },
-        { label: '15', value: 15 },
-        { label: '16', value: 16 },
-        { label: '17', value: 17 },
-        { label: '18', value: 18 },
-        { label: '19', value: 19 },
-        { label: '20', value: 20 },
-        { label: '21', value: 21 },
-        { label: '22', value: 22 },
-        { label: '23', value: 23 },
-        { label: '24', value: 24 },
-        { label: '25', value: 25 },
-        { label: '26', value: 26 },
-        { label: '27', value: 27 },
-        { label: '28', value: 28 },
-        { label: '29', value: 29 },
-        { label: '30', value: 30 },
-        { label: '31', value: 31 }
-      ],
+      // weekOptions: [{
+      //   label: '周一',
+      //   value: 1
+      // }, {
+      //   label: '周二',
+      //   value: 2
+      // }, {
+      //   label: '周三',
+      //   value: 3
+      // }, {
+      //   label: '周四',
+      //   value: 4
+      // }, {
+      //   label: '周五',
+      //   value: 5
+      // }, {
+      //   label: '周六',
+      //   value: 6
+      // }, {
+      //   label: '周日',
+      //   value: 7
+      // }],
+      // monthOptions: [
+      //   { label: '1', value: 1 },
+      //   { label: '2', value: 2 },
+      //   { label: '3', value: 3 },
+      //   { label: '4', value: 4 },
+      //   { label: '5', value: 5 },
+      //   { label: '6', value: 6 },
+      //   { label: '7', value: 7 },
+      //   { label: '8', value: 8 },
+      //   { label: '9', value: 9 },
+      //   { label: '10', value: 10 },
+      //   { label: '11', value: 11 },
+      //   { label: '12', value: 12 },
+      //   { label: '13', value: 13 },
+      //   { label: '14', value: 14 },
+      //   { label: '15', value: 15 },
+      //   { label: '16', value: 16 },
+      //   { label: '17', value: 17 },
+      //   { label: '18', value: 18 },
+      //   { label: '19', value: 19 },
+      //   { label: '20', value: 20 },
+      //   { label: '21', value: 21 },
+      //   { label: '22', value: 22 },
+      //   { label: '23', value: 23 },
+      //   { label: '24', value: 24 },
+      //   { label: '25', value: 25 },
+      //   { label: '26', value: 26 },
+      //   { label: '27', value: 27 },
+      //   { label: '28', value: 28 },
+      //   { label: '29', value: 29 },
+      //   { label: '30', value: 30 },
+      //   { label: '31', value: 31 }
+      // ],
       startPickerOptions: {
         disabledDate: (time) => {
           return time.getTime() > new Date(this.form.endTime).getTime();
@@ -240,7 +219,7 @@ export default {
                 this.$set(this.form, 'params', {})
                 this.childFilter = {}
                 this.filters = {}
-                this.rules = JSON.parse(JSON.stringify(this.rulesParam))
+                this.rules = {...this.rulesParam}
                 this.selectedTemplate.paramsList.forEach(p => {
                   const paramValues = this.form.paramsList.find(param => param.name === p.name)
                   if(p.type == 'ResourceClass') {
@@ -359,7 +338,7 @@ export default {
     },
     save() {
       this.form.paramsList = []
-      if(this.selectedTemplate.paramsList != null && this.selectedTemplate.paramsList.length > 0) {
+      if(this.selectedTemplate && this.selectedTemplate.paramsList != null && this.selectedTemplate.paramsList.length > 0) {
         this.selectedTemplate.paramsList.forEach(p => {
           let value = this.form.params[p.name]
           if((p.type == 'Resource' || p.type == 'ResourceClass') && p.multiple && this.form.params[p.name]) {
@@ -424,7 +403,7 @@ export default {
       this.$set(this.form, 'params', {})
       this.childFilter = {}
       this.filters = {}
-      this.rules = JSON.parse(JSON.stringify(this.rulesParam))
+      this.rules = {...this.rulesParam}
       this.selectedTemplate.paramsList.forEach(p => {
         if(p.type == 'ResourceClass') {        
           this.$set(this.form.params, p.name, '')

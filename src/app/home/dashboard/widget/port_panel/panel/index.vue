@@ -133,7 +133,7 @@
             </div>
           </template> 
           <div class="canvas-segment panel-canvas" :style="'width: ' + panelWidth + 'px; height:' + panelHeight + 'px; padding: 1px 2px;'">
-            <div :id="mountNodeId" key="3" style="width: 100%; height: 100%; overflow: hidden;" :style="form.panel.background? 'background: url(ops/api/v1/icon/download/' + form.panel.background + ')  50% 50% no-repeat; height: 100%;': 'height: 100%;'"></div>
+            <div :id="mountNodeId" key="3" style="width: 100%; height: 100%; overflow: hidden;" :style="backgroundImg? 'background: url(ops/api/v1/icon/download/' + backgroundImg + ')  50% 50% no-repeat; height: 100%;': 'height: 100%;'"></div>
           </div>
           <template v-if="form.panel.shardType == 1 || form.panel.shardType == 4">
             <div class="canvas-segment sum-canvas" key="4" v-if="form.panel.shardType == 1" :style="'width: 100%; height:' + (form.panel.height * (100 - form.panel.shardPercent) / 100) + 'px;'">
@@ -421,6 +421,7 @@
           portType: 1,
           data: {}
         },
+        backgroundImg: '',
         mountNodeId: randomName(12),
         customMenuId: randomName(12),
         isBeeper: false,
@@ -502,6 +503,7 @@
         }).then(res => {
           if(res.status == 200) {
             this.form = res.data[0]
+            this.backgroundImg = this.form.panel.background
           } else {
             this.$refs.errNotice.open(res.message)
           }

@@ -248,7 +248,7 @@ export default {
     },
     save() {
       this.form.paramsList = []
-      if(this.selectedTemplate.paramsList != null && this.selectedTemplate.paramsList.length > 0) {
+      if(this.selectedTemplate && this.selectedTemplate.paramsList != null && this.selectedTemplate.paramsList.length > 0) {
         this.selectedTemplate.paramsList.forEach(p => {
           let value = this.form.params[p.name]
           if((p.type == 'Resource' || p.type == 'ResourceClass') && p.multiple && this.form.params[p.name]) {
@@ -309,7 +309,7 @@ export default {
       this.$set(this.form, 'params', {})
       this.childFilter = {}
       this.filters = {}
-      this.rules = JSON.parse(JSON.stringify(this.rulesParam))
+      this.rules = {...this.rulesParam}
       this.selectedTemplate.paramsList.forEach(p => {
         if(p.type == 'ResourceClass') {
           this.$set(this.form.params, p.name, '')
