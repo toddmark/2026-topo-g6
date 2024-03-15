@@ -1,4 +1,5 @@
 import devicePanelService from "@/api/dev/devicePanelService.js";
+import modelService from "@/api/monitor/modelService.js";
 import resourcePicker from "@/app/components/resource/picker/index.vue";
 import ResourceModel from "@/app/components/resource-model/index.vue";
 
@@ -11,6 +12,7 @@ export default {
   computed: {
   },
   created() {
+    this.getManufacturerOptions()
   },
   data() {
     return {
@@ -20,10 +22,10 @@ export default {
         },
         selectMode: "multi",
         columns: [
-          { name: "name", label: "面板标识", width: 100 },
-          { name: "label", label: "面板名称", width: 100, type: "router", router: { name: "devicePanelDetail", params: "id" } },
-          { name: "panelType", label: "面板类型", type: "enum", options: [{label: '网络设备', value: 1}, {label: '服务器', value: 2}], width: 100 },
-          { name: "manufacturer", label: "厂商", type: "enum", enum: "network_manufacturer", width: 100 },
+          { name: "name", label: "背板标识", width: 100 },
+          { name: "label", label: "背板名称", width: 100, type: "router", router: { name: "devicePanelDetail", params: "id" } },
+          { name: "panelType", label: "背板类型", type: "enum", options: [{label: '网络设备', value: 1}, {label: '服务器', value: 2}], width: 100 },
+          { name: "resourceClass", label: "资源类型", type: "enum", options: this.resourceClassOptions, width: 100 },
           { name: "model", label: "型号", width: 100 },
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
           { name: "remark", label: "备注", width: 130 }
@@ -55,7 +57,8 @@ export default {
         name: [
           { required: true, message: '不能为空', trigger: 'blur' }
         ],
-      }
+      },
+      resourceClassOptions: [],
     }
   },
   methods: {
@@ -88,21 +91,31 @@ export default {
         id: row.id,
         name: '',
         label: '',
-        manufacturer: '',
+        resourceClass: '',
         model: '',
-        resourceIds: '',
+        resourceIds: [],
       }
+      // this.resourceIdArr = row.resourceIds? row.resourceIds.split(','): []
       this.dialogCopyVisible = true
     },
     confirmCopy() {
       this.$refs.tempForm.validate((valid) => {
         if (valid) {
-          if(this.tempForm.manufacturer == '' && this.tempForm.model == '' &&  this.tempForm.resourceIds == '') {
+          if (this.tempForm.resourceClass == '' && this.tempForm.model == '' && this.tempForm.resourceIds == '') {
             this.$message({
-              message: '厂商型号或者资源至少要选一项',
+              message: '资源类型，型号或者资源至少要选一项',
               type: 'warning'
             });
             return
+          }
+          if (this.tempForm.resourceIds != null && this.tempForm.resourceIds != '') {
+            this.tempForm.resourceClass = ''
+            this.tempForm.model = ''
+          } else if (this.tempForm.resourceClass != null && this.tempForm.resourceClass != '') {
+            this.tempForm.resourceIds = ''
+          }
+          if (this.tempForm.label == '') {
+            this.tempForm.label = this.tempForm.name
           }
           if (this.tempForm.label == ''){
             this.tempForm.label = this.tempForm.name
@@ -132,7 +145,7 @@ export default {
         id: null,
         name: '',
         label: '',
-        manufacturer: '',
+        resourceClass: '',
         model: '',
         resourceIds: '',
       }
@@ -150,7 +163,7 @@ export default {
       selection = selection.filter(sel => sel.flag == "1")
       if(selection.length === 0) {
         this.$message({
-          message: '没有自定义的设备面板，不能进行删除',
+          message: '没有自定义的设备背板，不能进行删除',
           type: 'warning'
         });
         return
@@ -214,10 +227,19 @@ export default {
     },
     resourceIdArrChange(arr) {
       this.tempForm.resourceIds = arr.join(',')
-      this.resourceIdArr = []
     },
     manufacturerChange() {
       this.tempForm.model = ''
-    }
+    },
+    getManufacturerOptions() {
+      return modelService.queryMetaClasses().then((res) => {
+        if (res.status == 200) {
+          this.resourceClassOptions = res.data.map(item => ({
+            label: item.label,
+            value: item.name
+          }))
+        }
+      });
+    },
   },
 };

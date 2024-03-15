@@ -88,6 +88,7 @@ export default {
               label: "启用",
               icon: "start",
               act: this.enDisableReportRule,
+              permission: "monitor:logRule:enable",
               hide: true,
               validate: (row, index) => {
                 return row.enable == false;
@@ -97,6 +98,7 @@ export default {
               label: "停用",
               icon: "stop",
               act: this.enDisableReportRule,
+              permission: "monitor:logRule:enable",
               hide: true,
               validate: (row, index) => {
                 return row.enable == true;

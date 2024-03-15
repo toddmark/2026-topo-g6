@@ -3,7 +3,7 @@ import resourceMeta from '@/app/components/meta/resource/index.vue'
 import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
 import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
 import resourceList from './resourceList.vue';
-import { protocol2Name, isShowTestBtn, snmp2SnmpVersion } from "./utils/config";
+import { protocol2Name, isShowTestBtn, snmp2SnmpVersion, hasUsernameProtocols, hasPasswordProtocols } from "./utils/config";
 import { debounce } from "lodash";
 
 export default {
@@ -26,7 +26,7 @@ export default {
       }
     }
     const checkParamsUsername = (rule, value, callback) => {
-      if(this.form.protocol === 'ssh' || this.form.protocol === 'snmpv3' || this.form.protocol === 'jdbc' || this.form.protocol === 'wmi') {
+      if(hasUsernameProtocols.includes(this.form.protocol)) {
         if (value == null || value == '') {
           callback(new Error('请输入用户名'));
         } else {
@@ -61,6 +61,8 @@ export default {
         protocol: "",
         resourceClass: ""
       },
+      hasUsernameProtocols,
+      hasPasswordProtocols,
       back: {},
       rules: {
         name: [

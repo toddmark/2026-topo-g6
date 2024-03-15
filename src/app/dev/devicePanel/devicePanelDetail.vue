@@ -13,7 +13,7 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="面板标识" prop="name">
+                    <hite-form-item label="背板标识" prop="name">
                       <hite-input v-model="form.name" maxlength="20" readonly></hite-input>
                     </hite-form-item>
                   </hite-col>
@@ -29,7 +29,7 @@
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="面板名称" prop="label">
+                    <hite-form-item label="背板名称" prop="label">
                       <hite-input
                         v-model="form.label"
                         maxlength="50"
@@ -38,7 +38,7 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="面板类型" prop="panelType">
+                    <hite-form-item label="背板类型" prop="panelType">
                       <hite-select v-model="form.panelType" :options="panelTypeOptions" disabled></hite-select>
                     </hite-form-item>
                   </hite-col>
@@ -78,7 +78,7 @@
                 </hite-row>
               </main>
             </el-tab-pane>
-            <el-tab-pane label="面板设计" name="designer" class="designer-tab">
+            <el-tab-pane label="背板设计" name="designer" class="designer-tab">
               <main class="tool-bar">
 
                 <div class="bar-item">

@@ -40,7 +40,7 @@ export default {
   },
   methods: {
     alarmItemBgUrl(item){
-      return "/static/images/industrialScreen/alarm"+item.alarmLevel+"_item_bg.svg";
+      return "/static/images/industrialScreen/alarm"+item.alarmLevel+"_item_bg.png";
     },
     alarmType(value) {
       return this.alarmTypes.find(t => t.value === value).label;

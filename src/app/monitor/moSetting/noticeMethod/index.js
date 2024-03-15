@@ -49,6 +49,7 @@ export default {
               label: "启用",
               icon: "start",
               act: this.changeEnableStatus,
+              permission: "monitor:noticeMethod:enable",
               hide: true,
               validate: (row, index) => {
                 return row.enable == false && row.flag != "0";
@@ -58,6 +59,7 @@ export default {
               label: "停用",
               icon: "stop",
               act: this.changeEnableStatus,
+              permission: "monitor:noticeMethod:enable",
               hide: true,
               validate: (row, index) => {
                 return row.enable == true && row.flag != "0";
@@ -66,11 +68,13 @@ export default {
             {
               label: "修改",
               icon: "edit",
+              permission: "monitor:noticeMethod:edit",
               act: this.edit,
             },
             {
               label: "删除",
               icon: "delete",
+              permission: "monitor:noticeMethod:del",
               act: this.singleDelete,
               validate: (row, index) => {
                 return row.enable == false && row.flag != "0";

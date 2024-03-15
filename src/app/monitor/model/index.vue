@@ -74,6 +74,7 @@
                   :src="__getImgSrc(scope.row.icon)"
                   :preview-src-list="[__getImgSrc(scope.row.icon)]"
                 >
+                  <div slot="placeholder"></div>
                 </el-image>
               </div>
               <div
@@ -88,6 +89,7 @@
                   :src="__getImgSrc(scope.row.backplaneIcon)"
                   :preview-src-list="[__getImgSrc(scope.row.backplaneIcon)]"
                 >
+                  <div slot="placeholder"></div>
                 </el-image>
               </div>
             </template>

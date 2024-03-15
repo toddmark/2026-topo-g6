@@ -97,7 +97,7 @@
                                              label-position="right" :ref="category.value+'_'+scope.$index+'_weight'"
                                              class="content-form">
                                     <hite-form-item prop="weight">
-                                      <span v-if="scope.row.forced">强制选中</span>
+                                      <span v-if="scope.row.forced">绝对判断</span>
                                       <hite-input-number v-else :precision="0" :min="0" :max="100" v-model="scope.row.weight" :disabled="!settings.customEffect || !scope.row.selected" controls-position="right"></hite-input-number>
                                     </hite-form-item>
                                   </hite-form>

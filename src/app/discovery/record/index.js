@@ -1,6 +1,7 @@
 import discoveryService from "@/api/discovery/discover.js";
 import recordService from "@/api/discovery/recordService.js";
 import planInfo from "./plan.vue";
+import trapTranslateService from "@/api/dev/trapTranslateService";
 
 export default {
   props: {
@@ -83,51 +84,39 @@ export default {
         this.$error("中止失败", err);
       });
     },
-    deleteRow(row, index) {
+    deleteRow(row) {
+      this.del(row.id);
+    },
+    del(ids) {
       this.$hiteConfirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
       }).then(() => {
-        recordService.deletes(row.id).then(res => {
+        recordService.deletes(ids).then(res => {
           if (res.status == 200) {
             this.$success("删除成功");
           } else {
             this.$error("删除失败", res);
           }
+        })
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消操作'
         })
       })
     },
     deletes() {
-      this.$hiteConfirm('确认删除吗?', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'warning'
-      }).then(() => {
-        recordService.deletes(row.id).then(res => {
-          if (res.status == 200) {
-            this.$success("删除成功");
-          } else {
-            this.$error("删除失败", res);
-          }
-        })
-        let selection = this.$refs.table.getSelection();
-        if (selection != null && selection.length > 0) {
-          let ids = [];
-          for (let row of selection) {
-            ids.push(row.id);
-          }
-          recordService.deletes(ids).then(res => {
-            if (res.status == 200) {
-              this.$deleteInfo(res.data);
-            } else {
-              this.$error("删除失败", res);
-            }
-          })
-        } else {
-          this.$warn("请选择需要删除的数据");
-        }
-      })
+      let selection = this.$refs.table.getSelection();
+      if (selection.length === 0) {
+        this.$message({
+          message: '请至少选择一条记录，再批量删除',
+          type: 'warning'
+        });
+        return;
+      }
+      this.del(selection.map(item => item.id));
     },
   },
 };
