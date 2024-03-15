@@ -15,7 +15,7 @@
                 + (elements[index].border? ('1px solid ' + ($$theme == 'dark'? '#495778': '#D9D9D9')): '0 none')+'; background-color:'
                 + (elements[index].backcolor?elements[index].backcolor:'transparent')+'; padding:'
                 + (elements[index].border? '0 6px': '0')" >
-                <div class="text-content" :style="'width:'+elements[index].width+'px; height:'+elements[index].height+'px; line-height:'+elements[index].height+'px; color:'+(elements[index].backcolor?'#262626':($$theme=='dark'?'#FFFFFF':'#262626'))+';font-size:' + (elements[index].fontSize? elements[index].fontSize + 3 : 14) + 'px; font-weight: ' + (elements[index].isBold? 700 : 400) + '; text-align: ' + (elements[index].textAlignment === 'Left'? 'left': elements[index].textAlignment === 'Right'? 'right': 'left') ">
+                <div class="text-content" :style="'width:'+elements[index].width+'px; height:'+elements[index].height+'px; line-height:'+elements[index].height+'px; color:'+(elements[index].backcolor?'#262626':($$theme=='dark'?'#FFFFFF':'#262626'))+';font-size:' + (elements[index].fontSize? elements[index].fontSize + 3 : 14) + 'px; font-weight: ' + (elements[index].isBold? 700 : 400) + '; text-align: ' + (elements[index].textAlignment? elements[index].textAlignment.toLowerCase(): 'left') ">
                   {{ elements[index].dataSource? elements[index].dataSource: " " }}
                 </div>
               </div>
