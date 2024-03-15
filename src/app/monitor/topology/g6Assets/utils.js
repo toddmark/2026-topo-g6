@@ -163,6 +163,9 @@ const edgesToServer = (g6EdgesData) => {
     if (tempLine.controlPoints) {
       tempLine.config.controlPoints = tempLine.controlPoints;
     }
+    if (tempLine.curveOffset) {
+      tempLine.config.curveOffset = tempLine.curveOffset;
+    }
 
     result.push(tempLine);
   })
@@ -241,6 +244,10 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
     if (edge.type !== 'topo-polyline') {
       edge.controlPoints = [];
       edge.config.controlPoints = [];
+    }
+
+    if (edge.config.curveOffset) {
+      edge.curveOffset = edge.config.curveOffset;
     }
 
     edge.label = formatEdgeLabel(edge);
