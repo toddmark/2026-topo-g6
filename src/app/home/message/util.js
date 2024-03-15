@@ -27,13 +27,13 @@ export const getAllCount = async () => {
 
       data.forEach((item) => {
         const { type, status, count } = item;
-        if (type === 1 && status === 1) {
+        if (type === "1" && status === "1") {
           alarmReadCount = count;
-        } else if (type === 1 && status === 2) {
+        } else if (type === "1" && status === "2") {
           alarmUnreadCount = count;
-        } else if (type === 2 && status === 1) {
+        } else if (type === "2" && status === "1") {
           noticeReadCount = count;
-        } else if (type === 2 && status === 2) {
+        } else if (type === "2" && status === "2") {
           noticeUnreadCount = count;
         }
       });
