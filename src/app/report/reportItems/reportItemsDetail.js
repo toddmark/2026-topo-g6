@@ -26,6 +26,7 @@ export default {
       subDatasets: [],
       dataUrl: '',
       reportType: [],
+      pageHeight: {}
     }
   },
   watch: {
@@ -86,13 +87,27 @@ export default {
       this.layout = []
       reportItemsService.previewRecord(this.id).then(res => {
         if(res.status == 200){
+          if(!res.data) {
+            return
+          }
           let retJson = JSON.parse(res.data)
           this.elements = retJson.elements
+          if(!this.elements || this.elements.length == 0) {
+            return
+          }
           this.dataList = retJson.dataList
           this.page = retJson.page
           this.subDatasets = retJson.subDatasets
           const pReg = /\$P{([a-zA-Z_0-9\.]+)}/
           const fReg = /\$F{([a-zA-Z_0-9\.]+)}/
+          this.pageHeight = {}
+          this.elements.forEach(item => {
+            if(!this.pageHeight['pageNo' + item.index]) {
+              this.pageHeight['pageNo' + item.index] = item.y + item.height
+            } else if(this.pageHeight['pageNo' + item.index] < item.y + item.height) {
+              this.pageHeight['pageNo' + item.index] = item.y + item.height
+            }
+          })
           this.elements.forEach((item, index) => {
             if(item.type == 'text') {
               let text = ''
@@ -367,12 +382,12 @@ export default {
           })
           const containerWidth = document.querySelector('.echarts-container').offsetWidth
           this.scaleRatio = containerWidth / this.page.width
-          // const containerHeight = this.page.height * this.scaleRatio
-
-          // document.querySelector('.echarts-container').style.height = containerHeight + 'px'
           this.elements.forEach((item, index) => {
-            let x = item.x * this.scaleRatio
             let y = item.y
+            if(item.index > 0) {
+              y = item.y + this.pageHeight['pageNo' + (item.index - 1)]
+            } 
+            let x = item.x * this.scaleRatio
             let w = item.width * this.scaleRatio 
             let h = item.height
             this.layout.push({
@@ -429,8 +444,11 @@ export default {
         // document.querySelector('.echarts-container').style.height = containerHeight + 'px'
         this.layout = []
         this.elements.forEach((item, index) => {
-          let x = item.x * this.scaleRatio
           let y = item.y
+          if(item.index > 0) {
+            y = item.y + this.pageHeight['pageNo' + (item.index - 1)]
+          } 
+          let x = item.x * this.scaleRatio
           let w = item.width * this.scaleRatio 
           let h = item.height
           this.layout.push({
