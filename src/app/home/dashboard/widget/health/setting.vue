@@ -51,16 +51,6 @@
 
 <style lang="scss" scoped>
 .widgetDialog-container {
-  .alarmLevel-checkbox {
-    .el-checkbox {
-      margin-right: 20px;
-
-      &:last-of-type {
-        margin-right: 0;
-      }
-    }
-  }
-
   .main-collapse-wrapper .main-content .content {
     padding: 16px 20px 0px 20px;
   }
