@@ -35,13 +35,13 @@
                       <hite-select v-model="form.protocol" enum="monitor_credential_protocol" @change="protocolChange"></hite-select>
                     </hite-form-item>
                   </hite-col>
-                  <template v-if="form.protocol == 'ssh' || form.protocol == 'jdbc' || form.protocol == 'snmpv3' || form.protocol == 'wmi'">
+                  <template v-if="hasUsernameProtocols.includes(form.protocol)">
                     <hite-col :span="12">
                       <hite-form-item label="用户名" prop="parameters.username" key="parameters.username">
                         <hite-input v-model="form.parameters.username" placeholder="请输入" maxlength="50"></hite-input>
                       </hite-form-item>
                     </hite-col>
-                    <hite-col :span="12" v-if="form.protocol == 'ssh' || form.protocol == 'jdbc' || form.protocol == 'wmi'">
+                    <hite-col :span="12" v-if="hasPasswordProtocols.includes(form.protocol)">
                       <hite-form-item label="密码" prop="parameters.password" key="parameters.password">
                         <hite-input v-model="form.parameters.password" placeholder="请输入" maxlength="255"></hite-input>
                       </hite-form-item>
