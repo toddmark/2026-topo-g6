@@ -32,7 +32,6 @@ export default {
         'unknown': {jsonData: unknownImage, color: '#44B2FF'},
         'offline': {jsonData: offlineImage, color: '#7E7E7E'}
       },
-      showChart: true,
       busy: false,
       form: {
         fitnessStatus: "normal",

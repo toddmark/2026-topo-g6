@@ -18,9 +18,7 @@ export default {
   },
   data() {
     return {
-      id: null,
       localData: JSON.parse(JSON.stringify(this.data)),
-      root: "",
       form: {
         id: 0,
         name: 'health',
