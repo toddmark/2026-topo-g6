@@ -14,6 +14,8 @@ import kbLabelService from "@/api/kb/kbSetting/kbLabel/kbLabelService";
 import kbTypeService from '@/api/kb/kbSetting/kbType/kbTypeService';
 import kbKnowledgeService from "@/api/kb/kbKnowledge/kbKnowledgeService";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
+import snapShotTable from "@/app/monitor/alarm/snapShot/table.vue";
+import snapShotForm from "@/app/monitor/alarm/snapShot/form.vue";
 
 import Tinymce from "@/components/element-admin/Tinymce";
 import { syslogLevel, syslogType } from '../moSetting/sampling/constant';
@@ -32,7 +34,9 @@ export default {
     conditionTableVue,
     Tinymce,
     StormAlarmPlay,
-    AlarmLabel
+    AlarmLabel,
+    snapShotTable,
+    snapShotForm
   },
   data() {
     return {
@@ -203,6 +207,8 @@ export default {
       showLeaveMessageTooltip: false,
       confirmRecoverDialogVisible: false,
       handleConfirmDialogCfmLoading: false,
+      snapshotDataDialogVisible: false,
+      snapshotData: null
     }
   },
   watch: {
@@ -220,7 +226,6 @@ export default {
   computed: {
     stormAlarmTable() {
       const result = [];
-      console.log('', this.form.alarmValue.length);
       this.form.alarmValue.map(item => {
 
         if (item.resourceId) {
@@ -309,6 +314,11 @@ export default {
           this.form = res.data ? res.data : {}
           if (!this.form.detectorExpression) {
             this.form.detectorExpression = {};
+          }
+          if(this.form.alarmType == 'perf' && this.form.snapshotIndicatorValue) {
+            this.snapshotData = JSON.parse(this.form.snapshotIndicatorValue)
+          } else {
+            this.snapshotData = null
           }
           this.getNodeTemplateList()
           this.fishboneData = []
@@ -924,6 +934,11 @@ export default {
     closeLeaveMessageTooltip() {
       this.showLeaveMessageTooltip = false;
     },
-
+    closeSnapshotDataDialog() {
+      this.snapshotDataDialogVisible = false
+    },
+    showSnapshotData() {
+      this.snapshotDataDialogVisible = true
+    }
   },
 };

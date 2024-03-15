@@ -92,6 +92,7 @@ export default {
       modelForm: getDefaultModelForm(),
       modelRules: {
         name: [{ required: true, message: "不能为空", trigger: "change" }],
+        oid: [{ required: true, message: "不能为空", trigger: "change" }],
       },
       modelDialogVisible: false,
       modelDialogCfmLoading: false,

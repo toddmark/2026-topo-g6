@@ -86,7 +86,7 @@ export default {
                 return row.alarmStatus == 'ALARM';
               }
             },
-            { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm },
+            { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm, permission: "monitor:alarm:message" },
           ]
         },
         sort: { column: 'alarmTime', order: 'desc' },
@@ -165,7 +165,7 @@ export default {
                 return row.alarmStatus == 'ALARM';
               }
             },
-            { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm },
+            { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm, permission: "monitor:alarm:message" },
           ]
         },
         sort: { column: 'alarmTime', order: 'desc' },
@@ -225,7 +225,7 @@ export default {
                 return row.alarmStatus == 'ALARM';
               }
             },
-            { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm },
+            { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm, permission: "monitor:alarm:message" },
           ]
         },
         sort: { column: 'alarmTime', order: 'desc' },
@@ -259,7 +259,7 @@ export default {
             {label: "人工恢复", icon: "&#xe630;", act: this.recoverAlarm, permission: "monitor:alarm:recover", validate:(row, index)=>{
               return row.alarmStatus == 'ALARM';
             }},
-            {label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm},
+            {label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm, permission: "monitor:alarm:message"},
           ]
         },
         sort: { column: 'alarmTime', order: 'desc'},
