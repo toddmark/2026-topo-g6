@@ -39,10 +39,15 @@ export default {
 
   },
   methods: {
+    refreshChart(){
+      this.load();
+    },
     handleResize() {
-      const containerWidth = this.$refs.container.offsetWidth;
-      const containerHeight = this.$refs.container.offsetHeight;
-      this.wh = Math.min(containerWidth,containerHeight)*0.8;
+      if(this.$refs.container) {
+        const containerWidth = this.$refs.container.offsetWidth;
+        const containerHeight = this.$refs.container.offsetHeight;
+        this.wh = Math.min(containerWidth, containerHeight) * 0.8;
+      }
     },
     load() {
       if (this.settingData.resourceId && this.settingData.resourceId > 0) {
