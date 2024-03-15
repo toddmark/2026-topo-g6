@@ -102,12 +102,18 @@ export default {
           const fReg = /\$F{([a-zA-Z_0-9\.]+)}/
           this.pageHeight = {}
           this.elements.forEach(item => {
-            if(!this.pageHeight['pageNo' + item.index]) {
-              this.pageHeight['pageNo' + item.index] = item.y + item.height
-            } else if(this.pageHeight['pageNo' + item.index] < item.y + item.height) {
-              this.pageHeight['pageNo' + item.index] = item.y + item.height
+            if(!this.pageHeight[item.index]) {
+              this.pageHeight[item.index] = item.y + item.height
+            } else if(this.pageHeight[item.index] < item.y + item.height) {
+              this.pageHeight[item.index] = item.y + item.height
             }
           })
+          let sum = 20
+          for(let i = 0; i < Object.keys(this.pageHeight).length; i++) {
+            this.pageHeight[i] += sum
+            sum += 20
+          }
+          console.log('fater this.pageHeight:', JSON.parse(JSON.stringify(this.pageHeight)));
           this.elements.forEach((item, index) => {
             if(item.type == 'text') {
               let text = ''
@@ -385,7 +391,7 @@ export default {
           this.elements.forEach((item, index) => {
             let y = item.y
             if(item.index > 0) {
-              y = item.y + this.pageHeight['pageNo' + (item.index - 1)]
+              y = item.y + this.pageHeight[item.index - 1]
             } 
             let x = item.x * this.scaleRatio
             let w = item.width * this.scaleRatio 
@@ -446,7 +452,7 @@ export default {
         this.elements.forEach((item, index) => {
           let y = item.y
           if(item.index > 0) {
-            y = item.y + this.pageHeight['pageNo' + (item.index - 1)]
+            y = item.y + this.pageHeight[item.index - 1]
           } 
           let x = item.x * this.scaleRatio
           let w = item.width * this.scaleRatio 
