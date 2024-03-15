@@ -404,7 +404,7 @@ export default {
               i: index
             })
             if(item.type == 'table') {
-              item.tableConfig.tableHeight = h
+              item.tableConfig.height = h
             }
           })
         }else{

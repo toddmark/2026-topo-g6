@@ -61,6 +61,9 @@
     .wd-table-wrapper {
       height: 100%;
       overflow: auto;
+      .static-table-container {
+        height: auto;
+      }
     }
   }
   .dialog-wrapper {
