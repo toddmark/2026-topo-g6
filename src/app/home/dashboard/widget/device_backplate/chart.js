@@ -18,16 +18,32 @@ export default {
   data() {
     return {
       src:null,
-      boardCategory:null
+      boardCategory:null,
+      wh:null,
     }
   },
   created() {
     this.load()
   },
+  mounted() {
+    const resizeObserver = new ResizeObserver(items=> {
+      items.forEach(() => {
+        this.handleResize()
+      })
+    });
+    this.$nextTick(() => {
+      resizeObserver.observe(this.$refs.container);
+    })
+  },
   computed: {
 
   },
   methods: {
+    handleResize() {
+      const containerWidth = this.$refs.container.offsetWidth;
+      const containerHeight = this.$refs.container.offsetHeight;
+      this.wh = Math.min(containerWidth,containerHeight)*0.8;
+    },
     load() {
       if (this.settingData.resourceId && this.settingData.resourceId > 0) {
         widgetService.queryWidgetByName("device_backplate",{resourceId:this.settingData.resourceId}).then(res => {
@@ -42,6 +58,9 @@ export default {
           }
         });
       }
-    }
+    },
+    destroyed() {
+
+    },
   },
 };
