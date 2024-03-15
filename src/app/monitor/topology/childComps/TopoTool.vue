@@ -470,6 +470,7 @@
             :key="item.value"
             :label="item.label"
             :value="item.value"
+            @click.native="changeSearchLabel(item.value)"
           >
           </el-option>
         </el-option-group>
@@ -754,52 +755,52 @@ export default {
       };
     },
 
-    handleSelect(e) {
-      const nodeId = e.id;
-      this.searchLabel = e.label;
-      let item = this.graph.find("node", (node) => {
-        return node.get("model").id === nodeId && node.getModel().showLabel;
-      });
+    // handleSelect(e) {
+    //   const nodeId = e.id;
+    //   this.searchLabel = e.label;
+    //   let item = this.graph.find("node", (node) => {
+    //     return node.get("model").id === nodeId && node.getModel().showLabel;
+    //   });
 
-      if (!item) {
-        item = this.graph.find("edge", (edge) => {
-          return edge.get("model").label === this.searchLabel;
-        });
-      }
+    //   if (!item) {
+    //     item = this.graph.find("edge", (edge) => {
+    //       return edge.get("model").label === this.searchLabel;
+    //     });
+    //   }
 
-      if (!item) {
-        item = this.graph.findById(nodeId);
-      }
+    //   if (!item) {
+    //     item = this.graph.findById(nodeId);
+    //   }
 
-      if (!item) {
-        this.$message.error("没有找到");
-        return;
-      }
+    //   if (!item) {
+    //     this.$message.error("没有找到");
+    //     return;
+    //   }
 
-      const nodes = this.graph.getNodes();
-      if (nodes.length > 0) {
-        nodes.forEach((item) => {
-          item.setState("selected", false);
-        });
-      }
+    //   const nodes = this.graph.getNodes();
+    //   if (nodes.length > 0) {
+    //     nodes.forEach((item) => {
+    //       item.setState("selected", false);
+    //     });
+    //   }
 
-      const edges = this.graph.getEdges();
-      if (edges.length > 0) {
-        edges.forEach((item) => {
-          item.setState("selected", false);
-        });
-      }
+    //   const edges = this.graph.getEdges();
+    //   if (edges.length > 0) {
+    //     edges.forEach((item) => {
+    //       item.setState("selected", false);
+    //     });
+    //   }
 
-      const combos = this.graph.getCombos();
-      if (combos.length > 0) {
-        combos.forEach((item) => {
-          item.setState("selected", false);
-        });
-      }
+    //   const combos = this.graph.getCombos();
+    //   if (combos.length > 0) {
+    //     combos.forEach((item) => {
+    //       item.setState("selected", false);
+    //     });
+    //   }
 
-      item.setState("selected", true);
-      executeAnimation(item, this.graph);
-    },
+    //   item.setState("selected", true);
+    //   executeAnimation(item, this.graph);
+    // },
 
     formatTooltip(val) {
       const filterVal = this.alarmTypes.find(

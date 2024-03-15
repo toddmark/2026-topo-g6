@@ -176,6 +176,7 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
     let { shape, label, config, style, id, fromId, toId,
       fromResourceId, toResourceId, tempFromId, tempToId, type } = item;
 
+
     let tempId = "";
     if (id === undefined) {
       tempId = `temp_${(Math.random() + 1).toString(36).substring(7)}_${new Date().getSeconds()}`;
@@ -204,7 +205,7 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
     let edge = {
       ...item,
       id: tempId,
-      type: edgeType[shape] || shape,
+      type: edgeType[shape] || shape, // *此写法是为了兼容老数据，一般情况下
       label,
       source: fromId?.toString() || fromResourceId?.toString() || tempFromId?.toString(),
       target: toId?.toString() || toResourceId?.toString() || tempToId?.toString(),
@@ -235,6 +236,11 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
 
     if (edge.config.controlPoints) {
       edge.controlPoints = edge.config.controlPoints;
+    }
+
+    if (edge.type !== 'topo-polyline') {
+      edge.controlPoints = [];
+      edge.config.controlPoints = [];
     }
 
     edge.label = formatEdgeLabel(edge);

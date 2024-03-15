@@ -420,7 +420,6 @@ export default {
       this.$refs.contextMenuList?.setCheckedKeys([]);
       this.$emit("updateNodeInfo", this.form);
     },
-
   },
 };
 </script>

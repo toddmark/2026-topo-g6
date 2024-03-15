@@ -44,12 +44,9 @@
       <div class="rightsideCollapseBody" slot="rightside">
         <section class="main-collapse-wrapper">
           <div class="btns-wrapper">
-            <hite-button @click="saveSettings" :disabled="!unsave"
+            <hite-button class="save-btn" @click="saveSettings" :disabled="!unsave"
               >保存</hite-button
             >
-          </div>
-
-          <section class="main-content main-table-container">
             <hite-radio-group
               v-if="!isTopType"
               v-model="settings.customEffect"
@@ -59,6 +56,9 @@
               ]"
               @change="customEffectChange"
             />
+          </div>
+
+          <section class="main-content main-table-container">
             <div class="btn-group">
               <hite-radio-group
                 v-model="type"
@@ -145,7 +145,7 @@ export default {
       columnConfig: {
         selectMode: "multi",
         selectable: () => {
-          return this.settings.customEffect && !this.isTopType
+          return this.settings.customEffect && !this.isTopType;
         },
         isSelect: (row) => {
           return row.selected;
@@ -297,4 +297,8 @@ export default {
     padding-bottom: 0;
   }
 }
+.save-btn {
+  margin-right: 10px;
+}
+
 </style>

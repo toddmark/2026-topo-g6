@@ -95,7 +95,7 @@ export default {
                     <div class="el-progress-bar">
                       <div class="el-progress-bar__outer" style="height: 16px; background-color: rgb(235, 238, 245);">
                         <div class="el-progress-bar__inner" style="width: ${numValue}%;">
-                          <div class="el-progress-bar__innerText" style="color: #fff;">
+                          <div class="el-progress-bar__innerText">
                             ${numValue}%
                           </div>
                         </div>
@@ -274,14 +274,19 @@ export default {
       const graph = this.graph;
 
       graph.on("mousedown", (evt) => {
-        const controlPoints = evt.item.getModel().controlPoints;
-        controlPoints.forEach((item, index) => {
-          const distance = Math.sqrt(Math.pow(item.x - evt.x, 2) + Math.pow(item.y - evt.y, 2));
-          if (distance < 5) {
-            edgeAnchor = { item: evt.item, index };
+        if (evt.item) {
+          const controlPoints = evt.item.getModel().controlPoints;
+          if (controlPoints) {
+            controlPoints.forEach((item, index) => {
+              const distance = Math.sqrt(Math.pow(item.x - evt.x, 2) + Math.pow(item.y - evt.y, 2));
+              if (distance < 5) {
+                edgeAnchor = { item: evt.item, index };
+              }
+            })
           }
-        })
+        }
       });
+
       graph.on("mouseup", (evt) => {
         edgeAnchor = null;
       });
@@ -307,7 +312,6 @@ export default {
           const edge = edgeAnchor.item;
           const { controlPoints } = edge.getModel();
           controlPoints[edgeAnchor.index] = { x: evt.x, y: evt.y };
-          console.log("🚀 ~ graph.on ~ controlPoints:", controlPoints)
           edge.update({
             controlPoints
           })
@@ -324,6 +328,7 @@ export default {
         //   item.clearStates("selected");
         // });
         this.$refs["rightAttrBox"].toggleVisible(false);
+        this.editId = null;
       });
 
       graph.on("node:mouseenter", (evt) => {
@@ -478,42 +483,46 @@ export default {
         }
 
         // get anchor
-        if (model.type.includes("polyline")) {
+        const mode = this.graph.getCurrentMode();
+
+        if (model.type.includes("polyline") && mode === 'editNode') {
           if (!evt.target.get('name').includes('pointer-anchor')) {
             //create anchor
             const group = item.getContainer();
             const anchorShape = group.find(ele => ele.get('name') === "mousemove-anchor")
-            const x = anchorShape.attr('x');
-            const y = anchorShape.attr('y');
-            const currentPoints = controlPoints || [];
 
-            const sourcePoint = item.getSource().getModel();
-            const targetPoint = item.getTarget().getModel();
+            if (anchorShape) {
+              const x = anchorShape.attr('x');
+              const y = anchorShape.attr('y');
+              const currentPoints = controlPoints || [];
 
-            currentPoints.push({ x, y });
+              const sourcePoint = item.getSource().getModel();
+              const targetPoint = item.getTarget().getModel();
 
-            const useAxis = Math.abs(sourcePoint.x - targetPoint.x) > Math.abs(sourcePoint.y - targetPoint.y) ? 'x' : 'y';
+              currentPoints.push({ x, y });
 
-            if (sourcePoint[useAxis] < targetPoint[useAxis]) {
-              currentPoints.sort((a, b) => {
-                return a[useAxis] - b[useAxis];
+              const useAxis = Math.abs(sourcePoint.x - targetPoint.x) > Math.abs(sourcePoint.y - targetPoint.y) ? 'x' : 'y';
+
+              if (sourcePoint[useAxis] < targetPoint[useAxis]) {
+                currentPoints.sort((a, b) => {
+                  return a[useAxis] - b[useAxis];
+                })
+              }
+
+              if (sourcePoint[useAxis] > targetPoint[useAxis]) {
+                currentPoints.sort((a, b) => {
+                  return b[useAxis] - a[useAxis];
+                })
+              }
+
+              item.update({
+                controlPoints: currentPoints
               })
             }
-
-            if (sourcePoint[useAxis] > targetPoint[useAxis]) {
-              currentPoints.sort((a, b) => {
-                return b[useAxis] - a[useAxis];
-              })
-            }
-
-            item.update({
-              controlPoints: currentPoints
-            })
 
           } else {
             //exist anchor and remove
             const index = parseInt(evt.target.get('name'))
-            console.log("🚀 ~ graph.on ~ index:", evt.target.attr('x'), evt.item.getModel().controlPoints)
             controlPoints.splice(index, 1);
             item.update({
               controlPoints: controlPoints
@@ -549,10 +558,14 @@ export default {
 
         const { item, x, y } = evt;
         const model = item.getModel();
-        // console.log("🚀 ~ graph.on ~ evt:",item, x, y)
-        item.update({
-          anchorPos: { x, y },
-        })
+        const mode = this.graph.getCurrentMode();
+
+        if (mode === 'editNode' && this.editId === model.id) {
+          // console.log("🚀 ~ graph.on ~ evt:",item, x, y)
+          item.update({
+            anchorPos: { x, y },
+          })
+        }
       })
 
       graph.on("combo:click", (evt) => {

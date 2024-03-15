@@ -1520,6 +1520,10 @@ export default {
         top: 0;
       }
     }
+    .el-progress-bar__innerText {
+      // color: var(--basic-font-color);
+      color: #000;
+    }
   }
 }
 .g6-grid-container {

@@ -798,15 +798,15 @@ export default {
       }, 300),
       immediate: true,
     },
-    "$route.params": {
-      handler: function (search) {
-        if(search.resourceId) {
-          this.getNodeInfoByRoute();
-        }
-      },
-      deep: true,
-      immediate: true,
-    },
+    // "$route.params": {
+    //   handler: function (search) {
+    //     if(search.resourceId) {
+    //       this.getNodeInfoByRoute();
+    //     }
+    //   },
+    //   deep: true,
+    //   immediate: true,
+    // },
   },
 
   mounted() {
@@ -814,7 +814,6 @@ export default {
 
     if (resourceId) {
       this.form.label = "拓扑快捷创建";
-      this.getNodeInfoByRoute();
       stormService
         .getNodeInfo({ linkIds: [], resourceIds: resourceId })
         .then((res) => {

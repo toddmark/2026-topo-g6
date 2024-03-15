@@ -191,8 +191,8 @@ const TopoEdge = (options) => {
           attrs: {
             width: 6,
             height: 6,
-            fill: '#66bc57',
-            x: target.x - 3 ,
+            fill: result.stroke || '#66bc57',
+            x: target.x - 3,
             y: target.y - 3,
             cursor: "pointer"
           },
@@ -204,11 +204,11 @@ const TopoEdge = (options) => {
         for (let i = 0; i < cfg.controlPoints.length; i++) {
           group.addShape('circle', {
             attrs: {
-              r: 4,
-              fill: '#66bc57',
+              r: 3,
+              fill: result.stroke || '#66bc57',
               x: cfg.controlPoints[i].x,
               y: cfg.controlPoints[i].y,
-              cursor: "pointer"
+              cursor: "pointer",
             },
             name: `${i}-pointer-anchor`
           });

@@ -236,7 +236,7 @@
 
       <!-- 示意图元编辑逻辑 -->
       <fragment v-else-if="form.config.isVirtualNode">
-        <el-collapse-item title="资源信息" name="2">
+        <el-collapse-item title="关联拓扑图" name="2">
           <hite-form-item label="拓扑图" iStyle=".">
             <el-input
               placeholder="请选择"

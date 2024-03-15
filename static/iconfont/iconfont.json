@@ -6,6 +6,13 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "39571257",
+      "name": "替换",
+      "font_class": "a-Group8085",
+      "unicode": "e6aa",
+      "unicode_decimal": 59050
+    },
+    {
       "icon_id": "39456432",
       "name": "pdf",
       "font_class": "pdf",

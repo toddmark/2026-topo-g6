@@ -30,7 +30,7 @@ export default {
         operation: {
           actions: [
             {
-              name: "setThis", label: "使用本凭据替换当前使用凭据", icon: "&#xe67a;", hide: true, validate: (row, index) => {
+              name: "setThis", label: "使用本凭据替换当前使用凭据", icon: "&#xe6aa;", hide: true, validate: (row, index) => {
                 let cre = this.map[row.id];
                 if (cre == null) {
                   return true;
@@ -262,14 +262,14 @@ export default {
     },
 
     batchSet() {
-
       (async () => {
         const selection = this.$refs.table.getSelection();
         let multi = item => {
           return new Promise((resolve, reject) => {
             //定时器模拟请求
 
-            this.openReconnect(item, resolve, reject);
+            // this.openReconnect(item, resolve, reject);
+            this.confirmReconnect(item, resolve, reject);
             // resolve("第" + item.id + "个请求成功")
             // setTimeout(() => {
             //   //处理逻辑
@@ -288,23 +288,6 @@ export default {
         console.log(selection, "最终结果");
       })();
 
-
-
-      // let arr = [1,2,3,4,5]
-      // let multi = (i) => {
-      //   return new Promise((resolve, reject) => {
-      //     setTimeout(() => {
-      //       arr[i] += 10;
-      //       resolve('adf')
-      //     }, 1000)
-      //   })
-      // };
-
-      // selection.forEach(async (item) => {
-      //   const res = await multi(item);
-      //   console.log("🚀 ~ selection.forEach ~ res:", res)
-      // })
-      // this.openReconnect(item);
     },
   },
   computed: {
