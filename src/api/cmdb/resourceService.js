@@ -77,7 +77,7 @@ const pageResource = (config, ignore) => {
   })
 }
 
-const listResourceLinks = (resources) => {
+const listResourceLinks = (resources, limit) => {
   let model = {
     metaClass: "Link",
     filters: [],
@@ -95,8 +95,12 @@ const listResourceLinks = (resources) => {
     }
   }
 
-  model.filters.push(filterUtils.newFilter("fromId", "IN", ids, "OR"));
-  model.filters.push(filterUtils.newFilter("toId", "IN", ids, "OR"));
+  if(limit != null){
+    model.filters.push(filterUtils.newFilter(limit, "IN", ids));
+  }else{
+    model.filters.push(filterUtils.newFilter("fromId", "IN", ids, "OR"));
+    model.filters.push(filterUtils.newFilter("toId", "IN", ids, "OR"));
+  }
 
   return cmdbRequest({
     url: '/api/v1/resource/object/page',
