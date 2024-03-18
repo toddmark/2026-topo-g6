@@ -464,6 +464,7 @@
                     <el-col :span="12">
                       <hite-form-item label="接收广播包(pps)">
                         <el-input-number
+                          class="w95"
                           :disabled="true"
                           controls-position="right"
                           v-model="form.detectorExpression.collectorInPkt"
@@ -476,6 +477,7 @@
                     <el-col :span="12">
                       <hite-form-item label="采集器">
                         <samplingSelect
+                          style="width: 94%;float: right;"
                           :disabled="true"
                           v-model="form.detectorExpression.collectorId"
                         ></samplingSelect>
@@ -491,6 +493,7 @@
                         class="storm-detect"
                       >
                         <el-input-number
+                          class="w95"
                           :disabled="true"
                           controls-position="right"
                           :min="0"

@@ -1311,10 +1311,10 @@ export default {
       // console.log("🚀 ~ headerOperate ~ selection:", selection);
       switch (type) {
         case "delete":
-          if (selection.some((item) => item.flag === "0")) {
-            this.$message.warning("存在不能删除的类型！");
-            return;
-          }
+          // if (selection.some((item) => item.flag === "0")) {
+          //   this.$message.warning("存在不能删除的类型！");
+          //   return;
+          // }
           const deleteIds = selection
             .filter((item) => item.flag === "1")
             .map((item) => item.tableId);
