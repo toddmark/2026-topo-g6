@@ -1439,6 +1439,7 @@ export default {
         const container = document.getElementById("mountNode");
         if (!container || !container.scrollWidth || !container.scrollHeight)
           return;
+        console.log("!", container);
         this.$nextTick(() => {
           graph.changeSize(container.scrollWidth, container.scrollHeight);
         });
@@ -1539,5 +1540,9 @@ export default {
 }
 .g6-grid {
   opacity: 0.5;
+}
+
+.vue-ruler-content {
+  width: 100%;
 }
 </style>
