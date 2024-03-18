@@ -29,7 +29,6 @@
         form: null,
         options: null,
         levelEnumOptions: {},
-        leverColor: {'1':'#44B2FF', '2':'#F2EB40', '3':'#F88240', '4':'#AC2DE9', '5':'#F84040'},
         isBeeper: false,
         theme: 'dark',
         showNoData: false
@@ -57,6 +56,9 @@
         }).then(res => {
           if(res.status == 200) {
             this.form = res.data[0]
+            if(!this.$refs.chart) {
+              return
+            }
             if(!this.form) {
               if(this.myChart) {
                 this.myChart.dispose()
@@ -82,7 +84,7 @@
                 name: this.levelEnumOptions[l],
                 value: [this.levelEnumOptions[l], this.form[l]],
                 itemStyle: {
-                  color: this.leverColor[l]
+                  color: this.__getAlarmLevelColorValue(l)
                 }
               })),
               label: {
