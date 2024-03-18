@@ -70,7 +70,7 @@ export default {
       transform: translateY(-50%);
       right: 2px;
       z-index: 999;
-      display: block;
+      display: none;
       width: 24px;
       height: 24px;
       background: var(--header-row-class-name-bg);
