@@ -179,7 +179,6 @@ export default {
       this.form.indicatorItem = ''
       this.form.alias = ''
       this.form.orderItem = null
-      this.orderItemOptions = []
     },
     resourceChange(id, val) {
       this.form.resourceIds = val != null && val.length > 0 ? val.map(v => v.id).join(',') : null
@@ -191,7 +190,6 @@ export default {
         this.form.indicatorItem = ''
         this.form.alias = ''
         this.form.orderItem = null
-        this.orderItemOptions = []
       } else {
         // this.form.indicator = ''
         // this.form.indicatorId = null
@@ -267,12 +265,19 @@ export default {
       return item.isPerformance && !['string', 'enum', 'timetick'].includes(item.dataType);
     },
     showTypeChange() {
-      this.form.metricsItemsPage = []
       this.form.indicatorItemArr = []
       this.form.indicatorItem = ''
       this.form.alias = ''
       this.form.orderItem = null
-      this.orderItemOptions = []
+      if(this.form.showType == '1') {
+        this.form.indicatorItemArr = this.form.metricsItemsPage.map(item => item.name)
+        this.form.indicatorItem = ''
+        this.$nextTick(() => {
+          this.form.metricsItemsPage.forEach(item => {
+            this.$refs.indicatorItemTable.toggleRowSelection(item, true)
+          })
+        })
+      }
     }
   },
 };
