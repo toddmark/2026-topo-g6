@@ -407,7 +407,9 @@ export default {
               this.$errorTip(res.message);
             } else {
               this.$message.success("复制成功");
-              this.getCategoryTree();
+              this.$store
+                .dispatch("user/getUserInfo")
+                .finally(() => this.getCategoryTree());
             }
           });
         },
