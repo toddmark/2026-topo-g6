@@ -1,7 +1,7 @@
 import alarmService from '@/api/monitor/alarmService.js'
 import fileService from "@/api/file/fileService.js";
 import formDataService from "@/api/form/formDataService.js";
-import { getString, tryParse } from "@/utils/index";
+import { getString, tryParse, getObject } from "@/utils/index";
 import { getTreeDataWithCount, getTreeData } from "./utils/tree";
 import AlarmLabel from '@/app/components/alarm/label';
 
@@ -86,7 +86,7 @@ export default {
                 return row.alarmStatus == 'ALARM';
               }
             },
-            { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm },
+            { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm, permission: "monitor:alarm:message" },
           ]
         },
         sort: { column: 'alarmTime', order: 'desc' },
@@ -165,7 +165,7 @@ export default {
                 return row.alarmStatus == 'ALARM';
               }
             },
-            { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm },
+            { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm, permission: "monitor:alarm:message" },
           ]
         },
         sort: { column: 'alarmTime', order: 'desc' },
@@ -225,7 +225,7 @@ export default {
                 return row.alarmStatus == 'ALARM';
               }
             },
-            { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm },
+            { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm, permission: "monitor:alarm:message" },
           ]
         },
         sort: { column: 'alarmTime', order: 'desc' },
@@ -259,7 +259,7 @@ export default {
             {label: "人工恢复", icon: "&#xe630;", act: this.recoverAlarm, permission: "monitor:alarm:recover", validate:(row, index)=>{
               return row.alarmStatus == 'ALARM';
             }},
-            {label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm},
+            {label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm, permission: "monitor:alarm:message"},
           ]
         },
         sort: { column: 'alarmTime', order: 'desc'},
@@ -472,7 +472,7 @@ export default {
       this.doRecoverAlarm(id)
     },
     doRecoverAlarm(ids) {
-      this.$confirm('确认恢复吗?', '提示', {
+      this.$hiteConfirm('确认恢复吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
@@ -539,9 +539,13 @@ export default {
       const formName = this.__getMetaForm(meta, "RESOURCE", "config");
 
       formDataService.get(formName, data.row.resourceId).then(res => {
-        if (res.status == 200) {
+        const data = getObject(res.data);
+        const ifHasResource = res.status == 200 && data.label;
+        const ifResourceDeleted = res.status == 404 || !data.label;
+
+        if (ifHasResource) {
           this.$toPage({name: 'resourceShow', params:{meta: data.row.resourceClass, template: 'resource', id: data.row.resourceId}});
-        } else if (res.status == 404) {
+        } else if (ifResourceDeleted) {
           this.$message.warning("该资源已删除");
         } else {
           this.$error("读取资源失败", res);

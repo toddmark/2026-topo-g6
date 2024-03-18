@@ -37,10 +37,16 @@ import Link_topNSetting from '@/app/home/dashboard/widget/link_topN/setting.vue'
 import Link_topNChart from '@/app/home/dashboard/widget/link_topN/chart.vue'
 import Host_resource_last_samplingSetting from '@/app/home/dashboard/widget/host_resource_last_sampling/setting.vue'
 import Host_resource_last_samplingChart from '@/app/home/dashboard/widget/host_resource_last_sampling/chart.vue'
-import Subordinate_deviceSetting from '@/app/home/dashboard/widget/subordinate_device/setting.vue';
-import Subordinate_deviceChart from '@/app/home/dashboard/widget/subordinate_device/chart.vue';
-import HealthSetting from '@/app/home/dashboard/widget/health/setting.vue';
-import HealthChart from '@/app/home/dashboard/widget/health/chart.vue';
+import Subordinate_deviceSetting from '@/app/home/dashboard/widget/subordinate_device/setting.vue'
+import Subordinate_deviceChart from '@/app/home/dashboard/widget/subordinate_device/chart.vue'
+import HealthSetting from '@/app/home/dashboard/widget/health/setting.vue'
+import HealthChart from '@/app/home/dashboard/widget/health/chart.vue'
+import operational_overviewSetting from '@/app/home/dashboard/widget/operational_overview/setting.vue'
+import operational_overviewChart from '@/app/home/dashboard/widget/operational_overview/chart.vue'
+import Webcam_screenSetting from '@/app/home/dashboard/widget/webcam_screen/setting.vue'
+import Webcam_screenChart from '@/app/home/dashboard/widget/webcam_screen/chart.vue'
+import Device_backplateSetting from '@/app/home/dashboard/widget/device_backplate/setting.vue'
+import Device_backplateChart from '@/app/home/dashboard/widget/device_backplate/chart.vue'
 
 export default {
   name: 'widget',
@@ -86,7 +92,13 @@ export default {
     Subordinate_deviceSetting,
     Subordinate_deviceChart,
     HealthSetting,
-    HealthChart
+    HealthChart,
+    operational_overviewSetting,
+    operational_overviewChart,
+    Webcam_screenSetting,
+    Webcam_screenChart,
+    Device_backplateSetting,
+    Device_backplateChart
   },
   computed: {
   },

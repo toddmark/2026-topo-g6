@@ -59,6 +59,9 @@
         }).then(res => {
           if(res.status == 200) {
             this.colInfo = res.data[0].columns != null? res.data[0].columns[0]: null
+            if(!this.$refs.chart) {
+              return
+            }
             if(!this.colInfo) {
               if(this.myChart) {
                 this.myChart.dispose()

@@ -2,7 +2,7 @@
   <div class="industrial-screen-container" ref="container"
        :style="{width:'100%',height:containerHeight+'px','padding-left':containerMarginLeft+'px','padding-right':containerMarginLeft+'px'}">
     <div class="real-industrial-screen-container" ref="realContainer"
-         :style="{transform:'scaleX('+containerScaleX+') scaleY('+containerScaleY+')'}" v-if="config">
+         :style="{transform:'scaleX('+containerScaleX+') scaleY('+containerScaleY+')'}" v-if="config" :key="refreshKey">
       <span class="industrial-screen-title" :data-text="config.title">{{ config.title }}</span>
       <span class="industrial-screen-date">{{ date }}</span>
 
@@ -46,10 +46,11 @@
       </div>
 
       <div class="industrial-screen-topo-container">
-        <industrial-screen-topo-ref :config="config.topoRefConfig" v-if="config.topoRefConfig.active" />
+        <industrial-screen-topo-ref :config="config.topoRefConfig" v-if="config.topoRefConfig && config.topoRefConfig.active" />
         <industrial-screen-topo :config="config.topoConfig" v-else />
       </div>
       <hite-beeper type="timer" :timeout="1" @beep="updateDate"></hite-beeper>
+      <hite-beeper v-if="config" type="timer" :timeout="config.pageRefreshSeconds" @beep="forceRefreshPage"></hite-beeper>
     </div>
   </div>
 </template>

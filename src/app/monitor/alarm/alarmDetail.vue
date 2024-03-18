@@ -12,6 +12,7 @@
           @click="showStormAlarmPlay"
           >风暴播放</hite-button
         >
+        <hite-button type="primary" @click="showSnapshotData" v-if="form.alarmType == 'perf' && snapshotData">快照数据</hite-button>
       </div>
       <section class="main-content">
         <hite-form
@@ -463,6 +464,7 @@
                     <el-col :span="12">
                       <hite-form-item label="接收广播包(pps)">
                         <el-input-number
+                          class="w95"
                           :disabled="true"
                           controls-position="right"
                           v-model="form.detectorExpression.collectorInPkt"
@@ -475,6 +477,7 @@
                     <el-col :span="12">
                       <hite-form-item label="采集器">
                         <samplingSelect
+                          style="width: 94%;float: right;"
                           :disabled="true"
                           v-model="form.detectorExpression.collectorId"
                         ></samplingSelect>
@@ -490,6 +493,7 @@
                         class="storm-detect"
                       >
                         <el-input-number
+                          class="w95"
                           :disabled="true"
                           controls-position="right"
                           :min="0"
@@ -1248,6 +1252,21 @@
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeConfirmRecoverDialog">取消</hite-button>
         <hite-button :loading="handleConfirmDialogCfmLoading" @click="handleConfirmDialogCfm">确定</hite-button>
+      </div>
+    </hite-dialog>
+    <hite-dialog
+      :title="(snapshotData && (snapshotData.label + '-')) + '快照数据'"
+      :visible.sync="snapshotDataDialogVisible"
+      width="800px"
+      @close="closeSnapshotDataDialog"
+    >
+      <div class="dialog-wrapper" v-if="snapshotData">
+        <snap-shot-form :data="snapshotData" v-if="snapshotData.type == 'struct'"></snap-shot-form>
+        <snap-shot-table :data="snapshotData" v-if="snapshotData.type == 'collection'"></snap-shot-table>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="default" @click="closeSnapshotDataDialog">取消</hite-button>
+        <hite-button @click="closeSnapshotDataDialog">确定</hite-button>
       </div>
     </hite-dialog>
     <StormAlarmPlay ref="stormAlarmPlay" />

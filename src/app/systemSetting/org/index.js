@@ -194,7 +194,7 @@ export default {
       },
       getOrgInfo(data) {
         if(this.unsave) {
-          this.$confirm('有数据未保存，要继续吗?', '提示', {
+          this.$hiteConfirm('有数据未保存，要继续吗?', '提示', {
             confirmButtonText: '继续',
             cancelButtonText: '取消',
             type: 'warning'
@@ -411,7 +411,7 @@ export default {
             });
             return
           }
-          this.$confirm('确认删除吗?', '提示', {
+          this.$hiteConfirm('确认删除吗?', '提示', {
             confirmButtonText: '确定',
             cancelButtonText: '取消',
             type: 'warning'
@@ -443,8 +443,8 @@ export default {
             {
               this.edite && (
                 <span class="node-btns">
-                  <svg-icon icon-class="add" title="新建" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newOrg(e, data)} />
-                  {data.level > 1 && <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.delOrg(e, node, data)} />}
+                  { this.$hasPermission('sso:department:save') && <svg-icon icon-class="add" title="新建" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newOrg(e, data)} />}
+                  {data.level > 1 && this.$hasPermission('sso:department:save') && <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.delOrg(e, node, data)} />}
                 </span>
               )
             }

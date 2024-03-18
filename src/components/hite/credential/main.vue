@@ -9,7 +9,7 @@
       <hite-collapse>
         <hite-collapse-item
           :key="index"
-          v-for="(item, index) in options"
+          v-for="(item, index) in showOptons"
           :title="`${item.value} 访问凭据`"
           :name="index.toString()"
         >
@@ -42,7 +42,7 @@
                 <hite-form-item label=" " prop="name" key="status">
                 </hite-form-item>
               </hite-col>
-              <!-- {{ form }} -->
+
               <hite-col :span="12">
                 <hite-form-item label="凭据标识" prop="name" key="name">
                   <hite-input
@@ -119,22 +119,19 @@
                       readonly="readonly"
                       :ref="`${data[item.value].protocol}-username`"
                     ></hite-input>
-                    <div class="show-button" v-if="data[item.value].parameters.username">
+                    <div
+                      class="show-button"
+                      v-if="data[item.value].parameters.username"
+                    >
                       <hite-button
-                        @mousedown.native="
+                        @click.native="
                           changeInputType(
-                            $refs[`${data[item.value].protocol}-username`],
-                            'text'
+                            $refs[`${data[item.value].protocol}-username`]
                           )
                         "
-                        @mouseup.native="
-                          changeInputType(
-                            $refs[`${data[item.value].protocol}-username`],
-                            'password'
-                          )
-                        "
-                        >显示</hite-button
-                      >
+                        circle
+                        icon="el-icon-view"
+                      ></hite-button>
                     </div>
                   </hite-form-item>
                 </hite-col>
@@ -159,20 +156,14 @@
                     ></hite-input>
                     <div class="show-button">
                       <hite-button
-                        @mousedown.native="
+                        @click.native="
                           changeInputType(
-                            $refs[`${data[item.value].protocol}-pwd`],
-                            'text'
+                            $refs[`${data[item.value].protocol}-pwd`]
                           )
                         "
-                        @mouseup.native="
-                          changeInputType(
-                            $refs[`${data[item.value].protocol}-pwd`],
-                            'password'
-                          )
-                        "
-                        >显示</hite-button
-                      >
+                        circle
+                        icon="el-icon-view"
+                      ></hite-button>
                     </div>
                   </hite-form-item>
                 </hite-col>
@@ -325,16 +316,15 @@
                       readonly="readonly"
                       ref="snmpRef"
                     ></hite-input>
-                    <div class="show-button" v-if="data[item.value].parameters.communityRead">
+                    <div
+                      class="show-button"
+                      v-if="data[item.value].parameters.communityRead"
+                    >
                       <hite-button
-                        @mousedown.native="
-                          changeInputType($refs.snmpRef, 'text')
-                        "
-                        @mouseup.native="
-                          changeInputType($refs.snmpRef, 'password')
-                        "
-                        >显示</hite-button
-                      >
+                        circle
+                        @click.native="changeInputType($refs.snmpRef)"
+                        icon="el-icon-view"
+                      ></hite-button>
                     </div>
                   </hite-form-item>
                 </hite-col>
@@ -364,17 +354,17 @@
                       maxlength="50"
                       readonly="readonly"
                       ref="snmpWriteRef"
+                      type="password"
                     ></hite-input>
-                    <div class="show-button" v-if="data[item.value].parameters.communityWrite">
+                    <div
+                      class="show-button"
+                      v-if="data[item.value].parameters.communityWrite"
+                    >
                       <hite-button
-                        @mousedown.native="
-                          changeInputType($refs.snmpWriteRef, 'text')
-                        "
-                        @mouseup.native="
-                          changeInputType($refs.snmpWriteRef, 'password')
-                        "
-                        >显示</hite-button
-                      >
+                        @click.native="changeInputType($refs.snmpWriteRef)"
+                        circle
+                        icon="el-icon-view"
+                      ></hite-button>
                     </div>
                   </hite-form-item>
                 </hite-col>
@@ -443,6 +433,16 @@ export default {
     };
   },
 
+  computed: {
+    showOptons() {
+      let result = [];
+      result = this.options.filter((item) => {
+        return this.data[item.value].id;
+      });
+      return result;
+    },
+  },
+
   created() {
     this.getCredential();
   },
@@ -458,12 +458,15 @@ export default {
             if (res.data != null) {
               for (let key in res.data) {
                 this.$set(this.set, key, true);
-                // this.$set(this.data, key, { ...res.data[key], parameters: {} });
+                this.$set(this.data, key, { ...res.data[key], parameters: {} });
                 const credentialObj = res.data[key];
                 credentialService.get(credentialObj.credential).then((res) => {
                   if (res.status === 200) {
-                    this.form = res.data ? res.data : {};
-                    this.$set(this.data, key, res.data);
+                    // this.form = res.data ? res.data : {};
+                    this.$set(this.data, key, {
+                      ...this.data[key],
+                      ...res.data,
+                    });
                   } else {
                     // this.$message.error(res.message);
                     this.$errorTip(res.message);
@@ -492,7 +495,12 @@ export default {
     },
 
     changeInputType(ref, type) {
-      ref[0].$el.firstElementChild.type = type;
+      // ref[0].$el.firstElementChild.type = type;
+      if (ref[0].$el.firstElementChild.type === "text") {
+        ref[0].$el.firstElementChild.type = "password";
+      } else {
+        ref[0].$el.firstElementChild.type = "text";
+      }
     },
 
     reconnect(id, credentialId) {
@@ -530,7 +538,7 @@ export default {
     },
 
     onSelect(item) {
-      console.log("🚀 ~ onSelect ~ item:", item)
+      console.log("🚀 ~ onSelect ~ item:", item);
       this.$set(this.data, item.protocol, {
         ...item,
         status: 0,

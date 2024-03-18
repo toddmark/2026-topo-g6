@@ -6,7 +6,7 @@ import permissionService from '@/api/permission/permissionService.js';
 import formService from "@/api/form/formService";
 import formDataService from "@/api/form/formDataService.js";
 import rowPermission from "@/api/data/rowPermission.json";
-import { levelOrderTraversal, postOrderTraversal, flatTree } from "@/utils/tree";
+import { levelOrderTraversal, postOrderTraversal, preorderTraversal, flatTree } from "@/utils/tree";
 import { getArray } from "@/utils/index";
 import { getCategoryTree } from "@/api/topology";
 import TopoTable from "./components/topoTable";
@@ -444,9 +444,9 @@ export default {
         data.disabled = false
         if(type === 'resource') {
           data.actions = [
-            {label: '新增', permission: 'cmdb:resource:'+data.name+':add'},
-            {label: '编辑', permission: 'cmdb:resource:'+data.name+':edit'},
-            {label: '删除', permission: 'cmdb:resource:'+data.name+':del'}
+            {label: '新增', type: "add", permission: 'cmdb:resource:'+data.name+':add'},
+            {label: '编辑', type: "edit", permission: 'cmdb:resource:'+data.name+':edit'},
+            {label: '删除', type: "del", permission: 'cmdb:resource:'+data.name+':del'}
           ]
           if(this.allResourcePermissions['cmdb:resource:'+data.name+':view']) {
             data.viewId = this.allResourcePermissions['cmdb:resource:'+data.name+':view'].id
@@ -523,10 +523,19 @@ export default {
           {
             isCheck && data.actions && data.actions.length > 0 && 
             <span class="node-btns">
-              <hite-checkbox-group class="check-group" value={this.tableDataBackToRole.permissionIdList} onInput={vs => {this.tableDataBackToRole.permissionIdList=vs.filter(v => v != null && v != '')}}>
+              <hite-checkbox-group class="check-group" value={this.tableDataBackToRole.permissionIdList} onInput={vs => this.handleResourceCheckboxGroupChange({ vs, node, data })}>
                 {
-                  data.actions.map(action => (
-                    <hite-checkbox label={action.id} key={action.id} disabled={action.id == null || action.id == ''}>{action.label}</hite-checkbox>
+                  data.actions.map((action) => (
+                    <hite-checkbox
+                      label={action.id}
+                      key={action.id}
+                      disabled={action.id == null || action.id == ""}
+                      onChange={(checked) =>
+                        this.handleResourceCheckboxChange({ checked, action, node, data })
+                      }
+                    >
+                      {action.label}
+                    </hite-checkbox>
                   ))
                 }
               </hite-checkbox-group>
@@ -535,6 +544,41 @@ export default {
           }
         </span>
       );
+    },
+    handleResourceCheckboxGroupChange({ vs }) {
+      this.tableDataBackToRole.permissionIdList = vs.filter(v => v != null && v != '');
+    },
+    handleResourceCheckboxChange({ checked, action, node, data }) {
+      const { type: changeActionType } = action;
+      const actionIds = [];
+      
+      preorderTraversal({
+        root: data.children,
+        cb: ({ node }) => {
+          const actions = getArray(node.actions);
+
+          actions.forEach((action) => {
+            const { type, id } = action;
+            if (changeActionType === type && id != null && id !== "") {
+              actionIds.push(id);
+            }
+          });
+        },
+      });
+
+      if (actionIds.length > 0) {
+        const permissionIdSet = new Set(this.tableDataBackToRole.permissionIdList);
+        
+        actionIds.forEach((actionId) => {
+          if (checked) {
+            permissionIdSet.add(actionId);
+          } else {
+            permissionIdSet.delete(actionId);
+          }
+        });
+
+        this.tableDataBackToRole.permissionIdList = Array.from(permissionIdSet);
+      }
     },
     openMenuRowPermission(data) {
       this.rowPermissionType = 'menu'
@@ -669,7 +713,7 @@ export default {
 
     roleBack() {
       if(this.unsave) {
-        this.$confirm('有数据未保存，要返回吗?', '提示', {
+        this.$hiteConfirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
           type: 'warning'

@@ -60,11 +60,17 @@ export default {
     saveSettings() {
       let vList = [];
       Object.values(this.$refs).forEach(list => {
-        list.forEach(form => {
-          if (form && form.validate) {
-            vList.push(form.validate())
+        if(Array.isArray(list)){
+          list.forEach(form => {
+            if (form && form.validate) {
+              vList.push(form.validate())
+            }
+          });
+        }else{
+          if (list && list.validate) {
+            vList.push(list.validate())
           }
-        });
+        }
       });
       Promise.all(vList).then(() => {
         let totalWeight = this.settings.reduce((accumulator, category) => {

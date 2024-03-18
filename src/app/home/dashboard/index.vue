@@ -34,7 +34,7 @@
                   <hite-svg-theme icon="#icon-tuichubianji" />
                 </span>
               </el-tooltip>
-              <el-tooltip content="保存" placement="bottom" v-if="$hasPermission('index:dashboard:add') || $hasPermission('index:dashboard:edit')">
+              <el-tooltip content="保存" placement="bottom">
                 <span @click="save" class="tools-item">
                   <hite-svg-theme icon="#icon-baocun" />
                 </span>

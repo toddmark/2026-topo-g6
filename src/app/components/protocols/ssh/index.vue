@@ -1,6 +1,6 @@
 <template>
   <div>
-    <hite-dialog :visible.sync="config.visible" :title="config.tool.label" width="1000px" top="20vh" @close="closeTool">
+    <hite-dialog class="common-dialog" :visible.sync="config.visible" :title="config.tool.label" width="1000px" top="20vh" @close="closeTool">
       <div class="protocols-tools-content">
         <hite-form ref="form" :model="config.params" label-width="120px" :disabled="started" :rules="rules">
           <hite-row :span="24" :gutter="20" style="margin-right: 25px">
@@ -21,16 +21,16 @@
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
-              <hite-form-item label="密码" prop="password" key="password">
-                <hite-input v-model="config.params.password" type="password" :show-password="false" placeholder="请输入"
-                  :maxlength="255"></hite-input>
+              <hite-form-item label="采集器" prop="samplingId" key="samplingId">
+                <sampling-select v-model="config.params.samplingId"></sampling-select>
               </hite-form-item>
             </hite-col>
           </hite-row>
           <hite-row :span="24" :gutter="20" style="margin-right: 25px">
             <hite-col :span="12">
-              <hite-form-item label="采集器" prop="samplingId" key="samplingId">
-                <sampling-select v-model="config.params.samplingId"></sampling-select>
+              <hite-form-item label="密码" prop="password" key="password">
+                <hite-input v-model="config.params.password" type="password" :show-password="false" placeholder="请输入"
+                  :maxlength="255"></hite-input>
               </hite-form-item>
             </hite-col>
           </hite-row>
@@ -171,6 +171,7 @@ export default {
 
 .excute-result {
   color: #52BC47;
+  line-height: 32px;
 
   .el-icon-success {
     margin-right: 3px;

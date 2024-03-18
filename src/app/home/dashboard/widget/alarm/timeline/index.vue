@@ -4,8 +4,8 @@
       <div class="chart-head">
         <div class="alarm-level" :class="{active: currLevelArr.includes(5)}" v-if="settingData.alarmLevel.includes(5)" @click="filterAlarm(5)">
           <div class="alarm-level-count">
-            <turn-page :left-num="urgencyCountTip < 10? 0: Math.floor(urgencyCountTip / 10)" :right-num="urgencyCountTip % 10" color="#F84040"/>
-            <i class="iconfont more" style="color: #F84040;" v-if="urgencyCount > 99">&#xe623;</i>
+            <turn-page :left-num="urgencyCountTip < 10? 0: Math.floor(urgencyCountTip / 10)" :right-num="urgencyCountTip % 10" color="#EC3F3F"/>
+            <i class="iconfont more" :style="'color:'+__getAlarmLevelColorValue(5)+';'" v-if="urgencyCount > 99">&#xe623;</i>
           </div>
           <div class="alarm-level-label">
             <span>紧急</span>
@@ -14,8 +14,8 @@
         </div>
         <div class="alarm-level" :class="{active: currLevelArr.includes(4)}" v-if="settingData.alarmLevel.includes(4)" @click="filterAlarm(4)">
           <div class="alarm-level-count">
-            <turn-page :left-num="seniorCountTip < 10? 0: Math.floor(seniorCountTip / 10)" :right-num="seniorCountTip % 10" color="#AC2DE9"/>
-            <i class="iconfont more" style="color: #AC2DE9;" v-if="seniorCount > 99">&#xe623;</i>
+            <turn-page :left-num="seniorCountTip < 10? 0: Math.floor(seniorCountTip / 10)" :right-num="seniorCountTip % 10" color="#C23AB5"/>
+            <i class="iconfont more" :style="'color:'+__getAlarmLevelColorValue(4)+';'" v-if="seniorCount > 99">&#xe623;</i>
           </div>
           <div class="alarm-level-label">
             <span>高级</span>
@@ -24,8 +24,8 @@
         </div>
         <div class="alarm-level" :class="{active: currLevelArr.includes(3)}" v-if="settingData.alarmLevel.includes(3)" @click="filterAlarm(3)">
           <div class="alarm-level-count">
-            <turn-page :left-num="lurgencyCountTip < 10? 0: Math.floor(lurgencyCountTip / 10)" :right-num="lurgencyCountTip % 10" color="#F88240"/>
-            <i class="iconfont more" style="color: #F88240;" v-if="lurgencyCount > 99">&#xe623;</i>
+            <turn-page :left-num="lurgencyCountTip < 10? 0: Math.floor(lurgencyCountTip / 10)" :right-num="lurgencyCountTip % 10" color="#E77913"/>
+            <i class="iconfont more" :style="'color:'+__getAlarmLevelColorValue(3)+';'" v-if="lurgencyCount > 99">&#xe623;</i>
           </div>
           <div class="alarm-level-label">
             <span>普通</span>
@@ -34,8 +34,8 @@
         </div>
         <div class="alarm-level" :class="{active: currLevelArr.includes(2)}" v-if="settingData.alarmLevel.includes(2)" @click="filterAlarm(2)">
           <div class="alarm-level-count">
-            <turn-page :left-num="generalCountTip < 10? 0: Math.floor(generalCountTip / 10)" :right-num="generalCountTip % 10" color="#F2EB40"/>
-            <i class="iconfont more" style="color: #F2EB40;" v-if="generalCount > 99">&#xe623;</i>
+            <turn-page :left-num="generalCountTip < 10? 0: Math.floor(generalCountTip / 10)" :right-num="generalCountTip % 10" color="#D9C300"/>
+            <i class="iconfont more" :style="'color:'+__getAlarmLevelColorValue(2)+';'" v-if="generalCount > 99">&#xe623;</i>
           </div>
           <div class="alarm-level-label">
             <span>警告</span>
@@ -44,8 +44,8 @@
         </div>
         <div class="alarm-level" :class="{active: currLevelArr.includes(1)}" v-if="settingData.alarmLevel.includes(1)" @click="filterAlarm(1)">
           <div class="alarm-level-count">
-            <turn-page :left-num="hintCountTip < 10? 0: Math.floor(hintCountTip / 10)" :right-num="hintCountTip % 10" color="#44B2FF"/>
-            <i class="iconfont more" style="color: #44B2FF;" v-if="hintCount > 99">&#xe623;</i>
+            <turn-page :left-num="hintCountTip < 10? 0: Math.floor(hintCountTip / 10)" :right-num="hintCountTip % 10" color="#2D9EED"/>
+            <i class="iconfont more" :style="'color:'+__getAlarmLevelColorValue(1)+';'" v-if="hintCount > 99">&#xe623;</i>
           </div>
           <div class="alarm-level-label">
             <span>提示</span>
@@ -78,7 +78,8 @@
             <div class="alarm-item" v-for="item in tempForm" :key="item.id">
               <div class="alarm-item-line">
                 <div class="alarm-item-line-ball-outer" :class="[getLevelStatusOuterBorder(item.alarmStatus === 'RECOVER'? -1: item.alarmLevel), { 'below-ball': (item.isFirstToday || item.isFirstYesterday) }]">
-                  <div :class="['alarm-item-line-ball', getLevelStatusColor(item.alarmStatus === 'RECOVER'? -1: item.alarmLevel) ]">!</div>
+                  <!-- <div :class="['alarm-item-line-ball', getLevelStatusColor(item.alarmStatus === 'RECOVER'? -1: item.alarmLevel) ]">!</div> -->
+                  <div :class="['alarm-item-line-ball', item.alarmStatus === 'RECOVER'? 'normal': __getAlarmLevelColor(item.alarmLevel)]">!</div>
                 </div>
               </div>
               <div class="alarm-item-body">
@@ -469,7 +470,7 @@
         this.doRecoverAlarm(item.id)
       },
       doRecoverAlarm(ids) {
-        this.$confirm('确认恢复吗?', '提示', {
+        this.$hiteConfirm('确认恢复吗?', '提示', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
           type: 'warning'
@@ -674,21 +675,6 @@
               top: 4px;
               right: 4px;
               z-index: 99;
-              &.urgency {
-                color: #F84040;
-              }
-              &.senior {
-                color: #AC2DE9;
-              }
-              &.lurgency {
-                color: #F88240;
-              }
-              &.general {
-                color: #F2EB40;
-              }
-              &.hint {
-                color: #44B2FF;
-              }
               &.normal {
                 color: #52BC47;
               }
@@ -834,26 +820,12 @@
               left: 1px;
               width: 16px;
               height: 16px;
+              padding: 0;
               border-radius: 50%;
               font-size: 12px;
               line-height: 14px;
               text-align: center;
               color: #FFFFFF;
-              &.urgency {
-                background: #F84040;
-              }
-              &.senior {
-                background: #AC2DE9;
-              }
-              &.lurgency {
-                background: #F88240;
-              }
-              &.general {
-                background: #F2EB40;
-              }
-              &.hint {
-                background: #44B2FF;
-              }
               &.normal {
                 background: #52BC47;
               }
@@ -904,6 +876,7 @@
                 line-height: 22px;
                 display: flex;
                 flex: 1;
+                overflow: hidden;
                 margin-left: 16px;
                 .head-center-title {
                   white-space: nowrap;

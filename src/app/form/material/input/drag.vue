@@ -1,7 +1,7 @@
 <template>
   <hite-form ref="control_view" :label-width="labelWidth" :labelPosition="labelPosition">
     <hite-form-item :label="label">
-      <el-input v-if="element.parameters.inputType == 'textarea'" v-model="value" type="textarea" :autosize="autosize" @click.native="onSelect(element)">
+      <el-input v-if="element.parameters.inputType == 'textarea'" v-model="value" type="textarea" @click.native="onSelect(element)">
       </el-input>
       <el-input v-else-if="element.parameters.inputType == 'password'" v-model="value" @click.native="onSelect(element)"
         :disabled="localReadonly" show-password></el-input>

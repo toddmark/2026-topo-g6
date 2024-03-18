@@ -44,7 +44,8 @@ export default {
       containerScaleX: 1,
       containerScaleY: 1,
       date: this.dateStr(),
-      config: null
+      config: null,
+      refreshKey:0
     }
   },
   mounted() {
@@ -59,6 +60,9 @@ export default {
     })
   },
   methods: {
+    forceRefreshPage(){
+      this.refreshKey++;
+    },
     updateDate(){
       this.date = this.dateStr()
     },

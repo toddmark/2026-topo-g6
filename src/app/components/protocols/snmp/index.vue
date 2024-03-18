@@ -1,6 +1,6 @@
 <template>
   <div>
-    <hite-dialog :visible.sync="config.visible" key="snmp-dialog" :title="config.tool.label" width="1000px" top="20vh" @close="closeTool">
+    <hite-dialog class="common-dialog" :visible.sync="config.visible" key="snmp-dialog" :title="config.tool.label" width="1000px" top="20vh" @close="closeTool">
       <div class="protocols-tools-content">
         <hite-form ref="form" :model="config.params" label-width="120px" :disabled="started" :rules="rules">
           <hite-row :span="24" :gutter="20" style="margin-right: 25px">
@@ -186,7 +186,8 @@ import samplingSelect from "@/app/components/sampling-select/index.vue";
 import oidSelect from '@/app/components/oid/select/index.vue';
 import ipPicker from "@/app/components/ip-picker/index.vue";
 import { validateIp } from "@/components/hite/ip/rule";
-import { getDefaultConfig, handlerTypeOpts, versionOpts } from "../utils/config";
+import { getDefaultConfig } from "../utils/config";
+import { handlerTypeOpts, versionOpts } from "../utils/constant";
 import screen from "../screen/index.vue";
 
 export default {

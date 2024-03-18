@@ -3,7 +3,7 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button key="back" @click="goback">返回</hite-button>
-        <hite-button v-if="ifDetailMode" key="edit" @click="goEdit"
+        <hite-button v-if="ifDetailMode" key="edit" @click="goEdit" permission="monitor:noticeMethod:edit"
           >编辑</hite-button
         >
         <hite-button
@@ -13,7 +13,7 @@
           :disabled="ifEditMode && !unsave"
           >保存</hite-button
         >
-        <hite-button v-if="ifEditMode" key="add" @click="goAdd"
+        <hite-button v-if="ifEditMode" key="add" @click="goAdd" permission="monitor:noticeMethod:add"
           >新增</hite-button
         >
       </div>
@@ -321,6 +321,10 @@
       border-bottom: none;
     }
   }
+  .el-tabs--card > .el-tabs__header .el-tabs__item.is-active {
+    border-bottom-color: var(--basic-bg-color)!important;
+  }
+
   .hite-form .el-form-item {
     padding-right: 16px !important;
     .el-textarea .el-textarea__inner {

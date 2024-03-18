@@ -91,6 +91,9 @@
         }).then(res => {
           if(res.status == 200) {
             this.chartData = res.data[0].list
+            if(!this.$refs.chart) {
+              return
+            }
             if(!this.chartData || this.chartData.length === 0) {
               return
             }
@@ -203,15 +206,22 @@
                   if(this.chartData[leftYAxisIndexs[0]].unit != '%') {
                     return this.__tFormatUnit(value, this.chartData[leftYAxisIndexs[0]].unit)
                   } else { // %的不转换
-                    return value + this.chartData[leftYAxisIndexs[0]].unit
+                    return parseInt(value * 100) / 100 + this.chartData[leftYAxisIndexs[0]].unit
                   }
                 }
               }
             })
             leftYAxisIndexs.forEach(i => {
+              const lineData = this.chartData[i].data.map(item => ({
+                value: [item.time, item.value, this.chartData[i].unit],
+                label: {
+                  show: false
+                },
+              }))
               seriesData.push({
                 type: 'line',
                 name: JSON.parse(this.chartData[i].config).alias,
+                symbolSize: lineData && lineData.length == 1? 5: 0,
                 smooth: true,
                 yAxisIndex: 0,
                 itemStyle: {
@@ -233,12 +243,7 @@
                     global: false // 缺省为 false
                   }
                 },
-                data: this.chartData[i].data.map(item => ({
-                  value: [item.time, item.value, this.chartData[i].unit],
-                  label: {
-                    show: false
-                  },
-                }))
+                data: lineData
               })
             })
             if(this.chartData.length > leftYAxisIndexs.length) {
@@ -316,7 +321,7 @@
                             if(item.unit != '%') {
                               return this.__tFormatUnit(value, item.unit)
                             } else { // %的不转换
-                              return value + item.unit
+                              return parseInt(value * 100) / 100 + item.unit
                             }
                           }
                         }
@@ -369,7 +374,7 @@
                             if(item.unit != '%') {
                               return this.__tFormatUnit(value, item.unit)
                             } else { // %的不转换
-                              return value + item.unit
+                              return parseInt(value * 100) / 100 + item.unit
                             }
                           }
                         }
@@ -377,9 +382,16 @@
                       unitIndx++
                     }
                   }
+                  const lineData = item.data.map(im => ({
+                    value: [im.time, im.value, item.unit],
+                    label: {
+                      show: false
+                    },
+                  }))
                   seriesData.push({
                     type: 'line',
                     name: JSON.parse(item.config).alias,
+                    symbolSize: lineData && lineData.length == 1? 5: 0,
                     smooth: true,
                     yAxisIndex: unitIndxObj[(item.unit == null || item.unit == '')? 'no-unit': item.unit],
                     itemStyle: {
@@ -401,12 +413,7 @@
                         global: false // 缺省为 false
                       }
                     },
-                    data: item.data.map(im => ({
-                      value: [im.time, im.value, item.unit],
-                      label: {
-                        show: false
-                      },
-                    })),
+                    data: lineData,
                   })
                 }
               })
@@ -422,7 +429,7 @@
                   let str = ''
                   str += utils.timestampToString(params[0].value[0], 'MM-dd HH:mm') + "<br />";
                   params.forEach(param => {
-                    str += param.marker + param.seriesName + " : " + (param.value[1] != null? param.value[1]: '') + (param.value[2] != null? param.value[2]: '') + "<br />";
+                    str += param.marker + (param.value[1] != null? param.value[1]: '') + (param.value[2] != null? param.value[2]: '') + "<br />";
                   })
                   return str;
                 }
@@ -607,15 +614,22 @@
                   if(this.chartData[leftYAxisIndexs[0]].unit != '%') {
                     return this.__tFormatUnit(value, this.chartData[leftYAxisIndexs[0]].unit)
                   } else { // %的不转换
-                    return value + this.chartData[leftYAxisIndexs[0]].unit
+                    return parseInt(value * 100) / 100 + this.chartData[leftYAxisIndexs[0]].unit
                   }
                 }
               }
             })
             leftYAxisIndexs.forEach(i => {
+              const lineData = this.chartData[i].data.map(im => ({
+                value: [im.time, im.value, im.unit],
+                label: {
+                  show: false,
+                },
+              }))
               seriesData.push({
                 type: 'line',
                 name: JSON.parse(this.chartData[i].config).alias,
+                symbolSize: lineData && lineData.length == 1? 5: 0,
                 smooth: true,
                 yAxisIndex: 0,
                 itemStyle: {
@@ -637,12 +651,7 @@
                     global: false // 缺省为 false
                   }
                 },
-                data: this.chartData[i].data.map(im => ({
-                  value: [im.time, im.value, im.unit],
-                  label: {
-                    show: false,
-                  },
-                })),
+                data: lineData,
               })
             })
             if(this.chartData.length > leftYAxisIndexs.length) {
@@ -720,7 +729,7 @@
                             if(item.unit != '%') {
                               return this.__tFormatUnit(value, item.unit)
                             } else { // %的不转换
-                              return value + item.unit
+                              return parseInt(value * 100) / 100 + item.unit
                             }
                           }
                         }
@@ -773,7 +782,7 @@
                             if(item.unit != '%') {
                               return this.__tFormatUnit(value, item.unit)
                             } else { // %的不转换
-                              return value + item.unit
+                              return parseInt(value * 100) / 100 + item.unit
                             }
                           }
                         }
@@ -781,9 +790,16 @@
                       unitIndx++
                     }
                   }
+                  const lineData = item.data.map(im => ({
+                    value: [im.time, im.value, item.unit],
+                    label: {
+                      show: false,
+                    },
+                  }))
                   seriesData.push({
                     type: 'line',
                     name: JSON.parse(item.config).alias,
+                    symbolSize: lineData && lineData.length == 1? 5: 0,
                     smooth: true,
                     yAxisIndex: unitIndxObj[(item.unit == null || item.unit == '')? 'no-unit': item.unit],
                     itemStyle: {
@@ -805,12 +821,7 @@
                         global: false // 缺省为 false
                       }
                     },
-                    data: item.data.map(im => ({
-                      value: [im.time, im.value, item.unit],
-                      label: {
-                        show: false,
-                      },
-                    })),
+                    data: lineData,
                   })
                 }
               })

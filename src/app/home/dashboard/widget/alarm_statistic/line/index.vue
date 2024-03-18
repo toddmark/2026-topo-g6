@@ -57,6 +57,9 @@
         }).then(res => {
           if(res.status == 200) {
             this.form = res.data[0]
+            if(!this.$refs.chart) {
+              return
+            }
             if(!this.form) {
               if(this.myChart) {
                 this.myChart.dispose()
@@ -76,6 +79,13 @@
             if(this.myChart == null || this.myChart.isDisposed()) {
               this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
             }
+            let maxValue = 0
+            levelArr.forEach(l => {  
+              if(maxValue < this.form[l]) {
+                maxValue = this.form[l]
+              }              
+            })
+            const seriesData = levelArr.map(l => [this.levelEnumOptions[l], this.form[l]])
             this.options = {
               toolbox: {
                 show: false
@@ -97,7 +107,7 @@
                   let str = ''
                   str += utils.timestampToString(params[0].value[0], 'MM-dd HH:mm') + "<br />";
                   params.forEach(param => {
-                    str += param.marker + param.name + " : " + (param.value[1] != null? param.value[1]: '') + "<br />";
+                    str += '<span style="display:inline-block;margin-right:4px;border-radius:10px;width:10px;height:10px;background-color:#F84040;"></span>' + param.name + " : " + (param.value[1] != null? param.value[1]: '') + "<br />";
                   })
                   return str;
                 }
@@ -122,7 +132,16 @@
               },
               yAxis: {
                 type: 'value',
-                minInterval: 1,
+                interval: Math.ceil(maxValue / 5),
+                splitNumber: 5,
+                min: 0,
+                max: Math.ceil(maxValue / 5) * 5,
+                axisLine: {
+                  show: true,
+                  "lineStyle": {
+                    "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                  }
+                },
                 splitLine: {
                   lineStyle: {
                     color: [
@@ -151,6 +170,7 @@
                   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
                   show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
                 },
+                symbolSize: seriesData && seriesData.length == 1? 5: 0,
                 lineStyle: {
                   color: '#F84040'
                 },
@@ -169,7 +189,7 @@
                     global: false // 缺省为 false
                   }
                 },
-                data: levelArr.map(l => [this.levelEnumOptions[l], this.form[l]])
+                data: seriesData
               }
             }
             this.myChart.setOption(this.options, true)

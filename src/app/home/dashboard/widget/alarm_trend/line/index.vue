@@ -32,7 +32,7 @@
         beginTime: null,
         endTime: null,
         levelEnumOptions: {},
-        leverColor: {'1':'#44B2FF', '2':'#F2EB40', '3':'#F88240', '4':'#AC2DE9', '5':'#F84040'},
+        // leverColor: {'1':'#44B2FF', '2':'#F2EB40', '3':'#F88240', '4':'#AC2DE9', '5':'#F84040'},
         isBeeper: false,
         theme: 'dark',
         showNoData: false
@@ -64,6 +64,9 @@
         }).then(res => {
           if(res.status == 200) {
             this.form = res.data[0]
+            if(!this.$refs.chart) {
+              return
+            }
             if(!this.form) {
               if(this.myChart) {
                 this.myChart.dispose()
@@ -86,10 +89,23 @@
               this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
             }
             let maxValue = 0
-            levelArr.forEach(l => {          
+            levelArr.forEach(l => {
+              const seriesData = this.form[l].map(d => {
+                if(maxValue < d.value) {
+                  maxValue = d.value
+                }
+                return {
+                  value: [d.time, d.value],
+                  label: {
+                    color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                    show: d.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+                  },
+                }
+              })    
               series.push({
                 type: 'line',
                 name: this.levelEnumOptions[l],
+                symbolSize: seriesData && seriesData.length == 1? 5: 0,
                 smooth: true,
                 data: this.form[l].map(d => ({
                   value: [d.time, d.value],
@@ -98,20 +114,9 @@
                     show: d.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
                   },
                 })),
-                data: this.form[l].map(d => {
-                  if(maxValue < d.value) {
-                    maxValue = d.value
-                  }
-                  return {
-                    value: [d.time, d.value],
-                    label: {
-                      color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                      show: d.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-                    },
-                  }
-                }),
+                data: seriesData,
                 itemStyle: {
-                  color: this.leverColor[l]
+                  color: this.__getAlarmLevelColorValue(l)
                 }
               })
               legendData.push({

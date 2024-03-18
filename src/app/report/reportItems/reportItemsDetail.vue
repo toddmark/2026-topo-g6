@@ -3,21 +3,21 @@
     <section class="main-wrapper">
       <div class="btns-wrapper">
         <hite-button @click="goback">返回</hite-button>
-        <hite-button permission="report:record:download"  @click="download('WORD')">WORD下载</hite-button>
-        <hite-button permission="report:record:download"  @click="download('PDF')">PDF下载</hite-button>
+        <template v-if="ifShowDownloadBtn">
+          <hite-button permission="report:record:download"  @click="download('WORD')">下载Word</hite-button>
+          <hite-button permission="report:record:download"  @click="download('PDF')">下载PDF</hite-button>
+        </template>
       </div>
       <section class="main-content">
         <div class="echarts-wrapper">
           <div class="echarts-container" id="echarts-container">
             <template v-for="(item, index) in layout">
-              <div v-if="elements[index].type=='text'" :key="item.i" :style="'text-align: '+ (elements[index].textAlignment? elements[index].textAlignment.toLowerCase(): 'center') 
-                +'; position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px; border-top:'
-                + (elements[index].borderTop!=null?(elements[index].borderTop + 'px solid' + ($$theme == 'dark'? '#495778': '#D9D9D9')): '0 none')+'; border-right:'
-                + (elements[index].borderRight!=null?(elements[index].borderRight + 'px solid' + ($$theme == 'dark'? '#495778': '#D9D9D9')): '0 none')+'; border-bottom:'
-                + (elements[index].borderBottom!=null?(elements[index].borderBottom + 'px solid' + ($$theme == 'dark'? '#495778': '#D9D9D9')): '0 none')+'; border-left:'
-                + (elements[index].borderLeft!=null?(elements[index].borderLeft + 'px solid' + ($$theme == 'dark'? '#495778': '#D9D9D9')): '0 none')+'; background-color:'
-                + (elements[index].backcolor?elements[index].backcolor:'transparent')">
-                <div class="text-content" :style="'width:'+elements[index].width+'px; height:'+elements[index].height+'px; line-height:'+elements[index].height+'px; color:'+(elements[index].backcolor?'#262626':($$theme=='dark'?'#FFFFFF':'#262626'))+';font-size:' + (elements[index].fontSize? elements[index].fontSize + 3 : 14) + 'px; font-weight: ' + (elements[index].isBold? 700 : 400) + '; text-align: ' + (elements[index].textAlignment === 'Left'? 'left': elements[index].textAlignment === 'Right'? 'right': 'center') ">
+              <div v-if="elements[index].type=='text'" :key="item.i" :style="'text-align: '+ (elements[index].textAlignment? elements[index].textAlignment.toLowerCase(): 'left') 
+                +'; position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px; border:'
+                + (elements[index].border? ('1px solid ' + ($$theme == 'dark'? '#495778': '#D9D9D9')): '0 none')+'; background-color:'
+                + (elements[index].backcolor?elements[index].backcolor:'transparent')+'; padding:'
+                + (elements[index].border? '0 6px': '0')" >
+                <div class="text-content" :style="'width:'+elements[index].width+'px; height:'+elements[index].height+'px; line-height:'+elements[index].height+'px; color:'+(elements[index].backcolor?'#262626':($$theme=='dark'?'#FFFFFF':'#262626'))+';font-size:' + (elements[index].fontSize? elements[index].fontSize + 3 : 14) + 'px; font-weight: ' + (elements[index].isBold? 700 : 400) + '; text-align: ' + (elements[index].textAlignment? elements[index].textAlignment.toLowerCase(): 'left') ">
                   {{ elements[index].dataSource? elements[index].dataSource: " " }}
                 </div>
               </div>
@@ -63,6 +63,9 @@
     .wd-table-wrapper {
       height: 100%;
       overflow: auto;
+      .static-table-container {
+        height: auto;
+      }
     }
   }
   .dialog-wrapper {

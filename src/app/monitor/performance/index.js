@@ -36,7 +36,8 @@ export default {
       current: "",
       formName: "",
       page: [],
-      tableConfig: {}
+      tableConfig: {},
+      btnLoading: false,
     }
   },
   methods: {
@@ -110,6 +111,9 @@ export default {
       }
     },
     start(row){
+      if (this.btnLoading) return;
+
+      this.btnLoading = true;
       // let data = {id: row.id, metaClass: row.metaClass, monitorState: "1"}
       resourceService.updateStatus("1", row).then(res => {
         if(res.status == 200){
@@ -120,9 +124,14 @@ export default {
         }
       }).catch(err => {
         this.$error("启用失败", err);
-      })
+      }).finally(() => {
+        this.btnLoading = false;
+      });
     },
     stop(row){
+      if (this.btnLoading) return;
+      
+      this.btnLoading = true;
       // let data = {id: row.id, metaClass: row.metaClass, monitorState: "0"}
       resourceService.updateStatus("0", row).then(res => {
         if(res.status == 200){
@@ -133,7 +142,9 @@ export default {
         }
       }).catch(err => {
         this.$error("停用失败", err);
-      })
+      }).finally(() => {
+        this.btnLoading = false;
+      });
     },
   },
   watch: {

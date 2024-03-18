@@ -210,7 +210,7 @@ export default {
       this.ipHistoryDialog = getDefaultIpHistoryDialog();
     },
     handleMoveInClick(row) {
-      this.$confirm("确认准入授权吗?", "提示", {
+      this.$hiteConfirm("确认准入授权吗?", "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
@@ -233,7 +233,7 @@ export default {
         return;
       }
 
-      this.$confirm("确认准入授权吗?", "提示", {
+      this.$hiteConfirm("确认准入授权吗?", "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
@@ -264,7 +264,7 @@ export default {
       });
     },
     download() {
-      // this.$confirm("确认导出吗?", "提示", {
+      // this.$hiteConfirm("确认导出吗?", "提示", {
       //   confirmButtonText: "确定",
       //   cancelButtonText: "取消",
       //   type: "warning",

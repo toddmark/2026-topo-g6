@@ -167,7 +167,7 @@ export default {
       });
     },
     handleMoveOutClick(row) {
-      this.$confirm("确认移出名单吗?", "提示", {
+      this.$hiteConfirm("确认移出名单吗?", "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
@@ -189,7 +189,7 @@ export default {
         return;
       }
 
-      this.$confirm("确认移出名单吗?", "提示", {
+      this.$hiteConfirm("确认移出名单吗?", "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",

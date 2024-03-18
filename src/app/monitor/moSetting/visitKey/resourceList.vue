@@ -1,12 +1,16 @@
 <template>
   <el-tabs type="card" v-model="current">
     <el-tab-pane label="适用资源" name="hit">
+      <hite-button @click="batchSet">
+        <hite-svg-theme icon="#icon-qiehuan" /> 替换
+      </hite-button>
       <hite-main-table
         v-if="current === 'hit'"
         ref="table"
         v-model="hitConfig"
         :page="page"
         @load="loadPage"
+        :searchBar="false"
       >
         <template #headers>
           <hite-button @click="batchSet">
@@ -16,13 +20,9 @@
         <template v-slot:row="scope">
           <template v-if="scope.column.name === 'crdt'">
             <template v-if="map[scope.row.id]">
-              <el-alert
-                effect="dark"
-                :type="getStatus(scope.row)"
-                :closable="false"
-                :title="getTitle(scope.row)"
-              >
-              </el-alert>
+              <span :class="getStatus(scope.row)">{{
+                getTitle(scope.row)
+              }}</span>
             </template>
             <span v-else>未设置</span>
           </template>
@@ -88,3 +88,15 @@
 
 <script src="./resourceList.js">
 </script>
+
+<style lang="scss" scoped>
+.success {
+  color: #67c23a;
+}
+.error {
+  color: #F56C6C;
+}
+.info {
+  color: #909399;
+}
+</style>

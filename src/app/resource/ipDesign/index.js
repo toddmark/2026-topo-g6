@@ -185,7 +185,7 @@ export default {
       this.$refs.table.reloadData()
     },
     delIpDesign(item) {
-      this.$confirm('确认删除吗?', '提示', {
+      this.$hiteConfirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'

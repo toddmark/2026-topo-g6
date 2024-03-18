@@ -36,6 +36,7 @@ export default {
         manualRecover: false,
         expressions: {},
         indicator: null,
+        snapshotIndicator: null,
         customRecover: false,
         recoverExpressions: {},
         flag: "1",
@@ -60,6 +61,7 @@ export default {
       },
       aliasMap: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',
       dialogIndicatorVisible: false,
+      dialogSnapshotIndicatorVisible: false,
       showfilterPanel: true,
       indicatorTableConfig: {
         selectMode: "single",
@@ -157,7 +159,7 @@ export default {
     },
     goback() {
       if(JSON.stringify(this.form) !== this.initialData) {
-        this.$confirm('有数据未保存，要返回吗?', '提示', {
+        this.$hiteConfirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
           type: 'warning'
@@ -185,6 +187,9 @@ export default {
     },
     closeIndicator() {
       this.form.indicator = null
+    },
+    closeSnapshotIndicator() {
+      this.form.snapshotIndicator = null
     },
     save() {
       this.$refs.form.validate((valid) => {
@@ -244,6 +249,17 @@ export default {
       })
       this.dialogIndicatorVisible = false
     },
-
+    confirmSnapshotIndicator () {
+      const selectedIndicator = this.$refs.snapshotIndicatorTable.getSelection()
+      if (selectedIndicator == null) {
+        this.$message({
+          message: '请选择指标',
+          type: 'warning'
+        });
+        return
+      }
+      this.form.snapshotIndicator = selectedIndicator
+      this.dialogSnapshotIndicatorVisible = false
+    },
   },
 };

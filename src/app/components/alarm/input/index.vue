@@ -67,7 +67,7 @@ export default {
 .level-radios {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   // flex-wrap: wrap;
   padding-right: 20px;
 

@@ -226,7 +226,7 @@ export default {
     },
     goback() {
       if(JSON.stringify(this.form) !== this.initialData) {
-        this.$confirm('有数据未保存，要返回吗?', '提示', {
+        this.$hiteConfirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
           type: 'warning'
@@ -248,10 +248,10 @@ export default {
     },
     save() {
       this.form.paramsList = []
-      if(this.selectedTemplate.paramsList != null && this.selectedTemplate.paramsList.length > 0) {
+      if(this.selectedTemplate && this.selectedTemplate.paramsList != null && this.selectedTemplate.paramsList.length > 0) {
         this.selectedTemplate.paramsList.forEach(p => {
           let value = this.form.params[p.name]
-          if((p.type == 'Resource' || p.type == 'ResourceClass') && p.multiple && this.form.params[p.name] && this.form.params[p.name].length > 0) {
+          if((p.type == 'Resource' || p.type == 'ResourceClass') && p.multiple && this.form.params[p.name]) {
             value = this.form.params[p.name].join(',')
           }
           this.form.paramsList.push({
@@ -309,7 +309,7 @@ export default {
       this.$set(this.form, 'params', {})
       this.childFilter = {}
       this.filters = {}
-      this.rules = JSON.parse(JSON.stringify(this.rulesParam))
+      this.rules = {...this.rulesParam}
       this.selectedTemplate.paramsList.forEach(p => {
         if(p.type == 'ResourceClass') {
           this.$set(this.form.params, p.name, '')

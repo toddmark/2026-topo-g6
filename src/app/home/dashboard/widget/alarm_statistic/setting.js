@@ -35,6 +35,9 @@ export default {
         label: [
           { required: true, message: '不能为空', trigger: 'blur' }
         ],
+        alarmLevel: [
+          { required: true, message: '不能为空', trigger: 'change' }
+        ],
       },
     }
   },

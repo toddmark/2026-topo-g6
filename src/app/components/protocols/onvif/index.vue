@@ -1,0 +1,320 @@
+<template>
+  <div>
+    <hite-dialog
+      class="common-dialog"
+      :visible.sync="config.visible"
+      :title="config.tool.label"
+      width="1000px"
+      top="20vh"
+      @close="closeTool"
+    >
+      <div class="protocols-tools-content">
+        <hite-form
+          ref="form"
+          :model="config.params"
+          label-width="120px"
+          :disabled="started"
+          :rules="rules"
+        >
+          <hite-row :span="24" :gutter="20" style="margin-right: 25px">
+            <hite-col :span="12">
+              <hite-form-item label="IP地址" prop="ipAddress" key="ipAddress">
+                <ip-picker v-model="config.params.ipAddress" meta="webcam" :readonlys="[started, started, started, started]" />
+              </hite-form-item>
+            </hite-col>
+            <hite-col :span="12">
+              <hite-form-item
+                label="访问协议"
+                prop="fangwenxieyi"
+                key="fangwenxieyi"
+              >
+                <hite-select
+                  v-model="config.params.fangwenxieyi"
+                  :options="fangwenxieyiOpts"
+                ></hite-select>
+              </hite-form-item>
+            </hite-col>
+            <hite-col :span="12">
+              <hite-form-item label="用户名" prop="username" key="username">
+                <hite-input
+                  v-model="config.params.username"
+                  placeholder="请输入"
+                  :maxlength="50"
+                ></hite-input>
+              </hite-form-item>
+            </hite-col>
+            <hite-col :span="12">
+              <hite-form-item label="采集器" prop="samplingId" key="samplingId">
+                <sampling-select
+                  v-model="config.params.samplingId"
+                ></sampling-select>
+              </hite-form-item>
+            </hite-col>
+            <hite-col :span="12">
+              <hite-form-item label="密码" prop="password" key="password">
+                <hite-input
+                  v-model="config.params.password"
+                  type="password"
+                  :show-password="false"
+                  placeholder="请输入"
+                  :maxlength="255"
+                ></hite-input>
+              </hite-form-item>
+            </hite-col>
+          </hite-row>
+          <hite-row :span="24" :gutter="20" style="margin-right: 25px">
+            <hite-col :span="24">
+              <hite-form-item label="执行结果" key="result">
+                <div class="excute-result">
+                  <video
+                    id="videoElement"
+                    ref="videoElement"
+                    muted
+                    controls
+                    autoplay
+                    width="100%"
+                    height="100%"
+                  ></video>
+                </div>
+              </hite-form-item>
+            </hite-col>
+          </hite-row>
+        </hite-form>
+      </div>
+      <span slot="footer" class="dialog-footer">
+        <hite-button type="default" @click="closeTool">取消</hite-button>
+        <!-- <hite-button v-if="flvPlayer" type="primary" @click="closeFlv"
+          >停止</hite-button
+        > -->
+        <hite-button type="primary" :loading="started" @click="openFlv"
+          >执行</hite-button
+        >
+      </span>
+    </hite-dialog>
+  </div>
+</template>
+
+<script>
+import flvjs from "flv.js";
+import { cloneDeep } from "lodash";
+import toolService from "@/api/operation/toolService.js";
+import samplingSelect from "@/app/components/sampling-select/index.vue";
+import ipPicker from "@/app/components/ip-picker/index.vue";
+import { validateIp } from "@/components/hite/ip/rule";
+import { getObject } from "@/utils/index";
+import { getDefaultConfig } from "../utils/config";
+import { fangwenxieyiOpts } from "../utils/constant";
+import vXterm from "../xterm/index.vue";
+
+export default {
+  components: {
+    samplingSelect,
+    vXterm,
+    ipPicker,
+  },
+  props: {
+    config: {
+      type: Object,
+      default: () => getDefaultConfig(),
+    },
+  },
+  data() {
+    return {
+      rules: {
+        ipAddress: [
+          {
+            required: true,
+            message: "请输入IP地址",
+            trigger: "change",
+            validator: validateIp,
+          },
+        ],
+      },
+      started: false,
+      messages: [],
+      fangwenxieyiOpts,
+      flvPlayer: null,
+      currentReqData: null,
+      currentResData: null,
+      keepAliveTimer: null,
+    };
+  },
+  methods: {
+    validate() {
+      return new Promise((resolve, reject) => {
+        let v = this.$refs.form;
+        if (v != null && v.validate != null) {
+          v.validate((valid, info) => {
+            if (valid) {
+              resolve(valid);
+            } else {
+              reject(info);
+            }
+          });
+        } else {
+          resolve(true);
+        }
+      });
+    },
+    closeTool() {
+      this.config.visible = false;
+      this.closeFlv();
+
+      this.$nextTick(() => {
+        this.config.tool = {};
+        this.config.params = {};
+        this.messages = [];
+        this.started = false;
+        this.flvPlayer = null;
+        this.currentReqData = null;
+
+        this.$emit("close");
+      });
+    },
+    openFlv() {
+      this.closeFlv();
+
+      this.validate().then(() => {
+        const { samplingId: appId } = this.config.params;
+        const params = { appId };
+        const { username, password, ipAddress } = this.config.params;
+        const data = { username, password, ipAddress };
+        const reqData = { params, data };
+        this.started = true;
+
+        toolService
+          .openCamera(reqData)
+          .then((res) => {
+            if (res.status === 200) {
+              const resData = getObject(res.data);
+              const flv_url = resData.httpUrl;
+
+              if (flv_url == null || flv_url === "") {
+                this.$errorTip("未获取到视频地址");
+                return false;
+              }
+
+              if (flvjs.isSupported()) {
+                this.currentReqData = cloneDeep(reqData);
+                this.currentResData = cloneDeep(resData);
+                const videoElement = document.getElementById("videoElement");
+
+                this.flvPlayer = flvjs.createPlayer({
+                  type: "flv",
+                  isLive: true,
+                  // hasAudio: true,
+                  url: `http://${flv_url}`,
+                  // url: "http://192.168.7.25:8082/flv?port=1935&app=live&stream=694debed-9ddc-4d49-8e82-3ff93ab5be49",
+                  // url: "http://1011.hlsplay.aodianyun.com/demo/game.flv",
+                });
+
+                this.flvPlayer.attachMediaElement(videoElement);
+                this.flvPlayer.load();
+                this.flvPlayer.play();
+
+                this.keepAlive();
+              }
+            } else {
+              const msg = res.message || "获取视频地址失败";
+              this.$errorTip(msg);
+            }
+          })
+          .finally(() => {
+            this.started = false;
+          });
+      });
+    },
+    closeFlv() {
+      if (this.currentReqData?.data?.ipAddress) {
+        const reqData = {
+          deviceIp: this.currentReqData?.data?.ipAddress,
+          appId: this.currentReqData?.params?.appId,
+        };
+        toolService.closeCamera({ params: reqData }).then((res) => {
+          if (res.status === 200) {
+            if (this.flvPlayer) {
+              this.flvPlayer.destroy();
+              this.flvPlayer = null;
+            }
+            // const message = res.message || "关闭成功";
+            // this.$message.success(message);
+            this.clearKeepAlive();
+          } else {
+            this.$errorTip(res.message);
+          }
+        });
+      }
+    },
+    keepAlive({ immediate = false, timeout = 60000 } = {}) {
+      const refresh = () => {
+        const { token } = getObject(this.currentResData);
+        const appId = this.currentReqData?.params?.appId;
+        const params = {
+          token,
+          appId,
+        };
+        return toolService.keepAlive({ params }).then((res) => {
+          if (res.status != 200) {
+            throw new Error("status is not 200");
+          }
+        });
+      };
+
+      const intervalRefresh = () => {
+        this.clearKeepAlive();
+
+        return refresh().finally(() => {
+          this.keepAlive({ timeout });
+        });
+      };
+
+      if (immediate) {
+        intervalRefresh();
+      } else {
+        this.keepAliveTimer = setTimeout(intervalRefresh, timeout);
+      }
+    },
+    clearKeepAlive() {
+      if (this.keepAliveTimer) {
+        clearTimeout(this.keepAliveTimer);
+        this.keepAliveTimer = null;
+      }
+    },
+  },
+};
+</script>
+
+<style lang="scss" scoped>
+.protocols-tools-content {
+  padding: 16px 0 11px;
+}
+
+::v-deep {
+  .el-input-number .el-input__inner {
+    text-align: left;
+  }
+}
+
+.excute-result {
+  color: #52bc47;
+  & > video {
+    border-radius: 4px;
+  }
+
+  .el-icon-success {
+    margin-right: 3px;
+  }
+}
+
+.dialog-wrapper {
+  padding: 15px;
+}
+</style>
+
+<style lang="scss">
+.xterm-dialog {
+  .el-dialog__body {
+    border-radius: 0 0 8px 8px;
+  }
+}
+</style>

@@ -120,7 +120,7 @@ export const getTreeData = ({
   ipCurrCount = 0,
   ipHisCount = 0,
   targetTypes = [],
-} = {}) => {
+} = {}, excludeAlarmType = null) => {
   let treeData = [
     {
       id: -1,
@@ -219,13 +219,19 @@ export const getTreeData = ({
       return targetTypes.includes(node.type);
     });
   }
+  if(excludeAlarmType) {
+    const excludeAlarmTypeArr = excludeAlarmType.split(',')
+    treeData = treeData.filter((node) => {
+      return !excludeAlarmTypeArr.includes(node.type);
+    });
+  }
 
   return { treeData };
 };
 
-export const getTreeDataWithCount = async ({ targetTypes = [], resourceId, detectorId, alarmType } = {}) => {
+export const getTreeDataWithCount = async ({ targetTypes = [], resourceId, detectorId, alarmType, excludeAlarmType } = {}) => {
   const counts = await getAllCount(resourceId, detectorId, alarmType);
-  const { treeData } = getTreeData({ ...counts, targetTypes });
+  const { treeData } = getTreeData({ ...counts, targetTypes }, excludeAlarmType);
 
   return { treeData, counts };
 };

@@ -1,5 +1,6 @@
 import userService from "@/api/userService";
 import { levelOrderTraversal } from "@/utils/tree";
+import { getArray } from "@/utils";
 
 export const getData = (promise) => {
   const { status, value: res } = promise;
@@ -13,42 +14,30 @@ export const getData = (promise) => {
 };
 
 export const getAllCount = async () => {
-  // 获取已读告警数
-  const alarmReadCountReq = userService.getMessageCount({ type: 1, status: 1 });
-  // 获取未读告警数
-  const alarmUnreadCountReq = userService.getMessageCount({
-    type: 1,
-    status: 2,
-  });
-  // 获取已读通知数
-  const noticeReadCountReq = userService.getMessageCount({
-    type: 2,
-    status: 1,
-  });
-  // 获取未读通知数
-  const noticeUnreadCountReq = userService.getMessageCount({
-    type: 2,
-    status: 2,
-  });
-  const requestList = [
-    alarmReadCountReq,
-    alarmUnreadCountReq,
-    noticeReadCountReq,
-    noticeUnreadCountReq,
-  ];
-
   try {
-    const promiseList = await Promise.allSettled(requestList);
-    const [
-      alarmReadCountProm,
-      alarmUnreadCountProm,
-      noticeReadCountProm,
-      noticeUnreadCountProm,
-    ] = promiseList;
-    const alarmReadCount = getData(alarmReadCountProm);
-    const alarmUnreadCount = getData(alarmUnreadCountProm);
-    const noticeReadCount = getData(noticeReadCountProm);
-    const noticeUnreadCount = getData(noticeUnreadCountProm);
+    const groupCountRes = await userService.getGroupCount();
+
+    let alarmReadCount = 0;
+    let alarmUnreadCount = 0;
+    let noticeReadCount = 0;
+    let noticeUnreadCount = 0;
+
+    if (groupCountRes.status === 200) {
+      const data = getArray(groupCountRes.data);
+
+      data.forEach((item) => {
+        const { type, status, count } = item;
+        if (type === "1" && status === "1") {
+          alarmReadCount = count;
+        } else if (type === "1" && status === "2") {
+          alarmUnreadCount = count;
+        } else if (type === "2" && status === "1") {
+          noticeReadCount = count;
+        } else if (type === "2" && status === "2") {
+          noticeUnreadCount = count;
+        }
+      });
+    }
 
     return {
       alarmReadCount,
@@ -125,20 +114,8 @@ export const getTreeData = ({
 };
 
 export const getTreeDataWithCount = async () => {
-  try {
-    const counts = await getAllCount();
-    const { treeData } = getTreeData(counts);
+  const counts = await getAllCount();
+  const { treeData } = getTreeData(counts);
 
-    return { treeData, counts };
-  } catch (err) {
-    console.err(err);
-    const counts = {
-      alarmReadCount: 0,
-      alarmUnreadCount: 0,
-      noticeUnreadCount: 0,
-      noticeReadCount: 0,
-    };
-    const treeData = getTreeData(counts);
-    return { treeData, counts };
-  }
+  return { treeData, counts };
 };

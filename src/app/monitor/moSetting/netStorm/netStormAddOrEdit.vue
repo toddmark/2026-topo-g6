@@ -14,9 +14,10 @@
           v-if="!ifEditMode && !this.form.enable"
           key="edit"
           @click="goEdit"
+          permission="monitor:netStorm:edit"
           >编辑</hite-button
         >
-        <hite-button v-if="ifEditMode || ifDetailMode" @click="addNewRule"
+        <hite-button v-if="ifEditMode || ifDetailMode" @click="addNewRule" permission="monitor:netStorm:add"
           >新增</hite-button
         >
       </div>
@@ -34,7 +35,7 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="告警名称" prop="label">
+                    <hite-form-item label="告警规则" prop="label">
                       <hite-input
                         v-model="form.label"
                         placeholder="请输入"
@@ -440,6 +441,24 @@
                 </hite-form-item>
               </hite-col>
 
+              <hite-col :span="12">
+                <hite-form-item label="采集点进广播包(pps)">
+                  {{testResultForm.collectorServerInPkt}}
+                </hite-form-item>
+              </hite-col>
+
+              <hite-col :span="12">
+                <hite-form-item label="采集点名称">
+                  {{testResultForm.collectorServerInPkt}}
+                </hite-form-item>
+              </hite-col>
+
+              <hite-col :span="12">
+                <hite-form-item label="采集点IP">
+                  {{testResultForm.collectorServerIp}}
+                </hite-form-item>
+              </hite-col>
+
               <hite-col :span="24">
                 <hite-form-item label="未连通设备">
                   <hite-static-table
@@ -694,6 +713,10 @@ export default {
           ],
         },
         spanMethod: ({ row, column, rowIndex, columnIndex }) => {
+          return {
+            rowspan: 1,
+            colspan: 1,
+          }
           if (columnIndex === 1) {
             const _row = this.spanArr1[rowIndex];
             const _col = _row > 0 ? 1 : 0;
@@ -793,13 +816,15 @@ export default {
       }, 300),
       immediate: true,
     },
-    "$route.params": {
-      handler: function (search) {
-        this.getNodeInfoByRoute();
-      },
-      deep: true,
-      immediate: true,
-    },
+    // "$route.params": {
+    //   handler: function (search) {
+    //     if(search.resourceId) {
+    //       this.getNodeInfoByRoute();
+    //     }
+    //   },
+    //   deep: true,
+    //   immediate: true,
+    // },
   },
 
   mounted() {
@@ -807,7 +832,6 @@ export default {
 
     if (resourceId) {
       this.form.label = "拓扑快捷创建";
-      this.getNodeInfoByRoute();
       stormService
         .getNodeInfo({ linkIds: [], resourceIds: resourceId })
         .then((res) => {
@@ -951,7 +975,7 @@ export default {
 
     goback() {
       if (this.unsave) {
-        this.$confirm("有数据未保存，要返回吗?", "提示", {
+        this.$hiteConfirm("有数据未保存，要返回吗?", "提示", {
           confirmButtonText: "继续",
           cancelButtonText: "取消",
           type: "warning",
@@ -1184,10 +1208,10 @@ export default {
     },
 
     objectSpanMethod({ row, column, rowIndex, columnIndex }) {
-      return {
-        rowspan: 1,
-        colspan: 1,
-      };
+      // return {
+      //   rowspan: 1,
+      //   colspan: 1,
+      // };
 
       if (columnIndex === 0) {
         if (!row.linkId) {
@@ -1264,7 +1288,7 @@ export default {
             resourceName: this.resourceObj.name,
             resourceClass: this.resourceObj.metaClass,
             resourceIp: this.resourceObj.ip,
-            enable: false,
+            enable: true,
             flag: "1",
           });
         }
@@ -1287,10 +1311,10 @@ export default {
       // console.log("🚀 ~ headerOperate ~ selection:", selection);
       switch (type) {
         case "delete":
-          if (selection.some((item) => item.flag === "0")) {
-            this.$message.warning("存在不能删除的类型！");
-            return;
-          }
+          // if (selection.some((item) => item.flag === "0")) {
+          //   this.$message.warning("存在不能删除的类型！");
+          //   return;
+          // }
           const deleteIds = selection
             .filter((item) => item.flag === "1")
             .map((item) => item.tableId);

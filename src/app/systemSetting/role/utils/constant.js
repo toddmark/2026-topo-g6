@@ -10,7 +10,6 @@ export const type2Key = {
 
 const defaultCheckedKeys = [
   "overview",
-  "industrialScreen",
   "message",
   "topology",
   "performance",
@@ -27,6 +26,7 @@ const defaultCheckedKeys = [
   "tool",
   "mib",
   "knowledge",
+  "kbManagement",
   "reportItems",
   "about",
 ];

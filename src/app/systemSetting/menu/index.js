@@ -209,7 +209,7 @@ export default {
       return new Promise((resolve, reject) => {
         // 判断是否有修改
         if (this.unsave) {
-          this.$confirm('有数据未保存，要继续吗?', '提示', {
+          this.$hiteConfirm('有数据未保存，要继续吗?', '提示', {
             confirmButtonText: '继续',
             cancelButtonText: '取消',
             type: 'warning'
@@ -436,9 +436,9 @@ export default {
         <span class="custom-tree-node">
           <span>{node.label}</span>
           <span class="node-btns">
-            {(!this.toAdd && !this.edite) || (data.flag == '0' && data.type == 'group') && <svg-icon icon-class="add" title="新建" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newMenu(e, data)} />}
-            {(!this.toAdd && !this.edite) || data.flag != '0' && <svg-icon icon-class="add" title="新建" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newMenu(e, data, node)} />}
-            {(!this.toAdd && !this.edite) || data.flag !== '0' && <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.delMenu(e, data.name, node, data)} />}
+            {(!this.toAdd && !this.edite) || (data.flag == '0' && data.type == 'group') && this.$hasPermission('sso:menu:edit') && <svg-icon icon-class="add" title="新建" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newMenu(e, data)} />}
+            {(!this.toAdd && !this.edite) || data.flag != '0' && this.$hasPermission('sso:menu:edit') && <svg-icon icon-class="add" title="新建" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newMenu(e, data, node)} />}
+            {(!this.toAdd && !this.edite) || data.flag !== '0'  && this.$hasPermission('sso:menu:edit') && <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.delMenu(e, data.name, node, data)} />}
           </span>
         </span>
       );
@@ -447,7 +447,7 @@ export default {
       if(!this.unsave && !this.hasNewOrg && !this.hasDeleteOrg) return;
       this.$refs.form.validate(async (valid) => {
         if (valid) {
-          this.$confirm('保存后，会刷新浏览器，未保存的页面数据将丢失，确认保存吗?', '提示', {
+          this.$hiteConfirm('保存后，会刷新浏览器，未保存的页面数据将丢失，确认保存吗?', '提示', {
             confirmButtonText: '确认',
             cancelButtonText: '取消',
             type: 'warning'

@@ -10,8 +10,8 @@
           @load="loadPage"
         >
           <template #headers>
-            <hite-button @click="addClick">新增</hite-button>
-            <hite-button @click="batchDel">删除</hite-button>
+            <hite-button @click="addClick" permission="monitor:netStorm:add">新增</hite-button>
+            <hite-button @click="batchDel" permission="monitor:netStorm:del">删除</hite-button>
           </template>
           <template v-slot:row="data">
             <span
@@ -50,7 +50,7 @@ export default {
         columns: [
           {
             name: "label",
-            label: "告警名称",
+            label: "告警规则",
             width: 200,
             type: "router",
             router: { name: "stormSettingPreview", params: "id" },
@@ -109,6 +109,7 @@ export default {
               label: "启用",
               icon: "start",
               act: this.enDisableReportRule,
+              permission: "monitor:netStorm:enable",
               hide: true,
               validate: (row, index) => {
                 return row.enable == false;
@@ -118,6 +119,7 @@ export default {
               label: "停用",
               icon: "stop",
               act: this.enDisableReportRule,
+              permission: "monitor:netStorm:enable",
               hide: true,
               validate: (row, index) => {
                 return row.enable == true;
@@ -126,6 +128,7 @@ export default {
             {
               label: "修改",
               icon: "edit",
+              permission: "monitor:netStorm:edit",
               act: this.openEdit,
               validate: (row, index) => {
                 return row.enable == false;
@@ -134,6 +137,7 @@ export default {
             {
               label: "删除",
               icon: "delete",
+              permission: "monitor:netStorm:del",
               act: this.deleteOne,
               validate: (row, index) => {
                 return row.enable == false;
@@ -220,7 +224,7 @@ export default {
       this.edit.data = {};
     },
     deleteOne(row) {
-      this.$confirm("确认删除吗?", "提示", {
+      this.$hiteConfirm("确认删除吗?", "提示", {
         cancelButtonClass: "el-button--mini",
         confirmButtonClass: "el-button--mini",
         cancelButtonText: "取消",
@@ -282,7 +286,7 @@ export default {
         });
         return;
       }
-      this.$confirm("确认删除吗?", "提示", {
+      this.$hiteConfirm("确认删除吗?", "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",

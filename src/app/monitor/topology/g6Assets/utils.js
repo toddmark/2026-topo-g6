@@ -1,3 +1,4 @@
+import { template } from "lodash";
 import { linkLabelOptions, topoNodeData } from "../constant";
 
 // 节点对象到表结构
@@ -159,6 +160,12 @@ const edgesToServer = (g6EdgesData) => {
     if (type === "topo-quadratic") {
       tempLine.shape = "topo-quadratic";
     }
+    if (tempLine.controlPoints) {
+      tempLine.config.controlPoints = tempLine.controlPoints;
+    }
+    if (tempLine.curveOffset) {
+      tempLine.config.curveOffset = tempLine.curveOffset;
+    }
 
     result.push(tempLine);
   })
@@ -171,6 +178,7 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
   serverEdgesData.forEach(item => {
     let { shape, label, config, style, id, fromId, toId,
       fromResourceId, toResourceId, tempFromId, tempToId, type } = item;
+
 
     let tempId = "";
     if (id === undefined) {
@@ -200,7 +208,7 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
     let edge = {
       ...item,
       id: tempId,
-      type: edgeType[shape] || shape,
+      type: edgeType[shape] || shape, // *此写法是为了兼容老数据，一般情况下
       label,
       source: fromId?.toString() || fromResourceId?.toString() || tempFromId?.toString(),
       target: toId?.toString() || toResourceId?.toString() || tempToId?.toString(),
@@ -221,12 +229,27 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
     // if (!label) {
     //   edge.label = " ";
     // }
-    if (edge.config.isVirtualEdge) {
+    if (edge.config?.isVirtualEdge) {
       if (edge.showLabel) {
         edge.config.linkLabelType = [linkLabelOptions[0].value];
       } else {
         edge.config.linkLabelType = [];
       }
+    }
+
+    if (edge.config?.controlPoints) {
+      edge.controlPoints = edge.config.controlPoints;
+    }
+
+    if (edge.type !== 'topo-polyline') {
+      edge.controlPoints = [];
+      if (edge.config) {
+        edge.config.controlPoints = [];
+      }
+    }
+
+    if (edge.config?.curveOffset) {
+      edge.curveOffset = edge.config?.curveOffset;
     }
 
     edge.label = formatEdgeLabel(edge);
@@ -432,14 +455,18 @@ const combosToG6 = (serverCombosData, topoConfig) => {
 }
 
 const executeAnimation = (node, graph) => {
-  graph.stopAnimate();
+  // graph.stopAnimate();
   let targetImg = node.get('group').findAll(() => true);
   targetImg.forEach(item => {
     const { width, height, r, x, y } = item.attrs;
     const name = item.get('name');
-    if (['card-node-image-shape'].includes(name)) {
+
+    // 不响应动画
+    if (['card-node-image-shape', 'rm-device-node-image-shape'].includes(name)) {
       return;
     }
+
+
 
     item.animate(
       (ratio) => {
@@ -474,7 +501,9 @@ const Grid = {
     const appMain = document.getElementsByClassName("app-main")[0];
     const gridDiv = document.getElementsByClassName("g6-grid-container")[0];
     const templateDiv = document.getElementsByClassName("template_resize_container")[0];
-    appMain.style.background = "none";
+    if (appMain) {
+      appMain.style.background = "none";
+    }
     if (templateDiv) {
       templateDiv.style.background = "none";
     }
@@ -482,15 +511,23 @@ const Grid = {
     gridDiv.style.backgroundColor =
       "var(--basic-bg-color)";
   },
-  hide: () => {
+  hide: (parent) => {
     const appMain = document.getElementsByClassName("app-main")[0];
-    const gridDiv = document.getElementsByClassName("g6-grid-container")[0];
+    let gridDiv = null;
+    if (parent) {
+      gridDiv = parent.getElementsByClassName("g6-grid-container")[0];
+    } else {
+      gridDiv = document.getElementsByClassName("g6-grid-container")[0];
+    }
     const templateDiv = document.getElementsByClassName("template_resize_container")[0];
-    appMain.style.background = "";
+    if (appMain) {
+      appMain.style.background = "";
+    }
     if (templateDiv) {
       templateDiv.style.background = "";
     }
     gridDiv.style.display = "none";
+
   }
 }
 
@@ -581,7 +618,7 @@ const isActiveTooltip = (name) => {
   const result = ['node-image-shape', 'edge-shape', 'node-text-shape',
     'alarm-marker-shape', 'alarm-text-shape',
     'card-node-rect-key-shape', 'card-node-image-shape',
-    'delete-node-image-shape', 'node-rect-shape', 'breath-circle-shape'].
+    'delete-node-image-shape', 'node-rect-shape', 'breath-circle-shape', 'circle-shape'].
     some(item => name.includes(item))
   return result;
 }

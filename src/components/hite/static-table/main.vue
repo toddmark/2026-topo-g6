@@ -34,7 +34,7 @@
         </template>
         <template v-if="!readonly">
           <el-table-column type="selection" :fixed="config.dragRow? false: 'left'" label width="50" align="center"
-            v-if="config.selectMode == 'multi'" :selectable="selectable">
+            v-if="config.selectMode == 'multi'" :selectable="selectable" :disabled="true">
           </el-table-column>
           <!-- <el-table-column label="" fixed="left" width="55" v-else-if="config.selectMode == 'single'">
             <template slot-scope="scope">
@@ -49,7 +49,7 @@
             :sort-method="typeof column.sortMethod === 'function' ? column.sortMethod : void 0"
             :prop="column.name" :fixed="column.fixed" :width="column.widthFixed ? column.width : null"
             :min-width="(column.widthFixed ? 100 : column.width)" :type="column.type == 'expand' ? 'expand' : null"
-            :class-name="(column.type === 'router' && !$$dialogOpen) ? 'router-tool-tip-color' : ''">
+            :class-name="getColumnClassName({ column, index })">
             <template slot="header">
               <hite-tooltip effect="dark" type="table-header" :content="column.label" :disabled="column.label == null || column.label == ''" placement="top-start">
                 <span class="table-header-title">{{ column.label }}</span>
@@ -60,7 +60,7 @@
               <template v-if="column.type === 'expand'">
                 <slot name="expand" v-bind:row="scope.row" v-bind:column="column" v-bind:index="scope.rowIndex" />
               </template>
-              <span v-if="column.type === Date || column.type === 'Date'">
+              <span v-else-if="column.type === Date || column.type === 'Date'">
                 <template v-if="__isNotEmpty(showDate(getCellValue(scope.row,column.name),column))">
                   {{ showDate(getCellValue(scope.row,column.name),column) }}
                 </template>
@@ -236,14 +236,8 @@
           :label="config.operation.label || '操作'" :width="actionWidth">
           <template slot-scope="scope">
             <a v-for="(action, index) in activeActions(scope.row, scope.$index)" :key="index">
-              <hite-button :style="index !== 0 ? 'margin-left:8px' : ''" size="mini" type="text"
-                :icon="action.icon" :disabled="action.disabled" :label="action.label" :permission="action.permission"
-                v-if="action.permission != null" :timeout="action.immediate ? 0 : 1000"
-                class="table-action-button"
-                @click="onRowAction(scope.row, scope.$index, action.act, action)">
-              </hite-button>
               <hite-button :style="index !== 0 ? 'margin-left:8px' : ''" size="mini" type="text" :icon="action.icon"
-                v-else :disabled="action.disabled" :label="action.label" :timeout="action.immediate ? 0 : 1000"
+                :disabled="action.disabled" :label="action.label" :timeout="action.immediate ? 0 : 1000"
                 class="table-action-button"
                 @click="onRowAction(scope.row, scope.$index, action.act, action)">
               </hite-button>

@@ -26,6 +26,8 @@ export default {
       subDatasets: [],
       dataUrl: '',
       reportType: [],
+      pageHeight: {},
+      ifShowDownloadBtn: false,
     }
   },
   watch: {
@@ -60,6 +62,7 @@ export default {
         newExpression = {
           isExp: true,
           express: replacedExpression,
+          willReplaceStr: willReplaceStr,
           finalStr
         }
 
@@ -77,6 +80,7 @@ export default {
         if(res.status == 200){
           this.reportType = !res.data.reportType? []: res.data.reportType.split(',')
           this.reportName = res.data.reportName
+          this.ifShowDownloadBtn = true;
         }else{
           // this.$message.error(res.message);
           this.$errorTip(res.message)
@@ -85,13 +89,33 @@ export default {
       this.layout = []
       reportItemsService.previewRecord(this.id).then(res => {
         if(res.status == 200){
+          if(!res.data) {
+            return
+          }
           let retJson = JSON.parse(res.data)
           this.elements = retJson.elements
+          if(!this.elements || this.elements.length == 0) {
+            return
+          }
           this.dataList = retJson.dataList
           this.page = retJson.page
           this.subDatasets = retJson.subDatasets
           const pReg = /\$P{([a-zA-Z_0-9\.]+)}/
           const fReg = /\$F{([a-zA-Z_0-9\.]+)}/
+          this.pageHeight = {}
+          this.elements.forEach(item => {
+            if(!this.pageHeight[item.index]) {
+              this.pageHeight[item.index] = item.y + item.height
+            } else if(this.pageHeight[item.index] < item.y + item.height) {
+              this.pageHeight[item.index] = item.y + item.height
+            }
+          })
+          let sum = 20
+          for(let i = 0; i < Object.keys(this.pageHeight).length; i++) {
+            this.pageHeight[i] += sum
+            sum += 20
+          }
+          console.log('fater this.pageHeight:', JSON.parse(JSON.stringify(this.pageHeight)));
           this.elements.forEach((item, index) => {
             if(item.type == 'text') {
               let text = ''
@@ -101,7 +125,11 @@ export default {
                 let textFieldExpression = item.textFieldExpression
                 const express = this.extractExpress(pReg, textFieldExpression)
                 if(express.isExp) {
-                  text = this.dataList[express.express]
+                  if(Object.hasOwn(this.dataList, express.express)) {
+                    text = textFieldExpression.replace(express.willReplaceStr, this.dataList[express.express]).replace('\+', "").replace('"', "").replace('"', "")
+                  } else {
+                    text = textFieldExpression.replace(express.willReplaceStr, '').replace('\+', "").replace('"', "").replace('"', "")
+                  }
                 } else {
                   text = express.finalStr
                 }
@@ -304,10 +332,12 @@ export default {
                     xAxis.unshift(data[categoryExpression.express])
                   }
                 }
+                const dataLen = Object.keys(obj).length
                 for(let key in obj) {
                   series.push({
                     name: key,
                     type: 'line',
+                    symbolSize: dataLen == 1? 5: 0,
                     data: obj[key]
                   })
                 }
@@ -345,7 +375,8 @@ export default {
                   const prop = this.extractExpress(fReg, col.expression)
                   propLabel.push({
                     name: prop.express,
-                    label: col.text
+                    label: col.text,
+                    sortable: false
                   })
                 })
                 let tableConfig = {
@@ -359,12 +390,12 @@ export default {
           })
           const containerWidth = document.querySelector('.echarts-container').offsetWidth
           this.scaleRatio = containerWidth / this.page.width
-          // const containerHeight = this.page.height * this.scaleRatio
-
-          // document.querySelector('.echarts-container').style.height = containerHeight + 'px'
           this.elements.forEach((item, index) => {
-            let x = item.x * this.scaleRatio
             let y = item.y
+            if(item.index > 0) {
+              y = item.y + this.pageHeight[item.index - 1]
+            } 
+            let x = item.x * this.scaleRatio
             let w = item.width * this.scaleRatio 
             let h = item.height
             this.layout.push({
@@ -375,7 +406,7 @@ export default {
               i: index
             })
             if(item.type == 'table') {
-              item.tableConfig.tableHeight = h
+              item.tableConfig.height = h
             }
           })
         }else{
@@ -421,8 +452,11 @@ export default {
         // document.querySelector('.echarts-container').style.height = containerHeight + 'px'
         this.layout = []
         this.elements.forEach((item, index) => {
-          let x = item.x * this.scaleRatio
           let y = item.y
+          if(item.index > 0) {
+            y = item.y + this.pageHeight[item.index - 1]
+          } 
+          let x = item.x * this.scaleRatio
           let w = item.width * this.scaleRatio 
           let h = item.height
           this.layout.push({

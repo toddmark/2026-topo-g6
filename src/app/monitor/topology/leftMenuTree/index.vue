@@ -9,7 +9,12 @@
         @focus="changeSearch"
       >
       </el-input>
-      <el-popover v-permission="[`monitor:topology:add`]" placement="bottom-start" width="126" trigger="hover">
+      <el-popover
+        v-permission="[`monitor:topology:add`]"
+        placement="bottom-start"
+        width="126"
+        trigger="hover"
+      >
         <ul class="popover-menu">
           <li @click="openNameDialog('文件夹')" class="menu-item">
             <svg class="hite-iconfont">
@@ -61,7 +66,12 @@
         </div>
         <div class="node-operate">
           <!-- 文件夹操作  -->
-          <el-tooltip content="新建拓扑图" placement="bottom" v-if="!data.isLeaf"  v-permission="[`monitor:topology:add`]">
+          <el-tooltip
+            content="新建拓扑图"
+            placement="bottom"
+            v-if="!data.isLeaf"
+            v-permission="[`monitor:topology:add`]"
+          >
             <span
               @click.stop="openNameDialog('拓扑图', data, false)"
               class="item-ope"
@@ -71,7 +81,12 @@
               </svg>
             </span>
           </el-tooltip>
-          <el-tooltip content="新建文件夹" placement="bottom" v-if="!data.isLeaf" v-permission="[`monitor:topology:add`]">
+          <el-tooltip
+            content="新建文件夹"
+            placement="bottom"
+            v-if="!data.isLeaf"
+            v-permission="[`monitor:topology:add`]"
+          >
             <span
               @click.stop="openNameDialog('文件夹', data, false)"
               class="item-ope"
@@ -88,7 +103,13 @@
               </svg>
             </span>
           </el-tooltip>
-          <el-tooltip content="删除" placement="bottom" v-if="!data.isLeaf && (!data.children || data.children.length===0)">
+          <el-tooltip
+            content="删除"
+            placement="bottom"
+            v-if="
+              !data.isLeaf && (!data.children || data.children.length === 0)
+            "
+          >
             <span @click.stop="operateClick('delete', data)" class="pop-item">
               <svg class="hite-iconfont">
                 <use xlink:href="#icon-shanchutuoputu"></use>
@@ -97,31 +118,42 @@
           </el-tooltip>
 
           <!-- topo图操作  -->
-          <el-tooltip content="编辑" placement="bottom" v-if="data.isLeaf" v-permission="[`topology:id:${data.id}:edit`]">
+          <el-tooltip
+            content="编辑"
+            placement="bottom"
+            v-if="data.isLeaf"
+            v-permission="[`topology:id:${data.id}:edit`]"
+          >
             <span @click.stop="operateClick('rename', data)" class="item-ope">
               <svg class="hite-iconfont">
                 <use xlink:href="#icon-zhongmingming"></use>
               </svg>
             </span>
           </el-tooltip>
-          <el-tooltip content="复制" placement="bottom" v-if="data.isLeaf" v-permission="[`monitor:topology:add`]">
-            <span
-              @click.stop="operateClick('copy', data)"
-              class="pop-item"
-            >
+          <el-tooltip
+            content="复制"
+            placement="bottom"
+            v-if="data.isLeaf"
+            v-permission="[`monitor:topology:add`]"
+          >
+            <span @click.stop="operateClick('copy', data)" class="pop-item">
               <svg class="hite-iconfont">
                 <use xlink:href="#icon-fuzhituoputu"></use>
               </svg>
             </span>
           </el-tooltip>
-          <el-tooltip content="删除" placement="bottom" v-if="data.isLeaf && data.label !== '全网拓扑'" v-permission="[`topology:id:${data.id}:del`]">
+          <el-tooltip
+            content="删除"
+            placement="bottom"
+            v-if="data.isLeaf && data.label !== '全网拓扑'"
+            v-permission="[`topology:id:${data.id}:del`]"
+          >
             <span @click.stop="operateClick('delete', data)" class="pop-item">
               <svg class="hite-iconfont">
                 <use xlink:href="#icon-shanchutuoputu"></use>
               </svg>
             </span>
           </el-tooltip>
-
         </div>
       </div>
     </el-tree>
@@ -231,15 +263,20 @@ export default {
       });
     },
 
-    openNameDialog(type, data = null, isEdit = false, confirmFn) {
+    openNameDialog(type, data = null, isEdit = false, confirmFn, ope) {
       // if (!data && this.currentNode) {
       //   data = this.currentNode;
       // }
-      this.$refs["AddTreeNode"].toggleVisible(type, data, isEdit, confirmFn);
+      this.$refs["AddTreeNode"].toggleVisible(
+        type,
+        data,
+        isEdit,
+        confirmFn,
+        ope
+      );
     },
 
     createTreeNode(treeNode, type, isEdit) {
-
       let toRoot = false;
       if (treeNode.parentId === undefined) {
         treeNode.parentId = 0;
@@ -293,7 +330,7 @@ export default {
           }).then((res) => {
             if (res.data === null) {
               // this.$message.error(res.message);
-              this.$errorTip("参数错误" || res.message);
+              this.$errorTip(res.message);
               return;
             }
             this.getCategoryTree();
@@ -308,11 +345,12 @@ export default {
           }).then((res) => {
             if (res.data === null) {
               // this.$message.error(res.message);
-              this.$errorTip("参数错误" || res.message);
+              this.$errorTip(res.message);
               return;
             }
 
-            this.$store.dispatch('user/getUserInfo')
+            this.$store
+              .dispatch("user/getUserInfo")
               .finally(() => this.getCategoryTree());
           });
         }
@@ -353,18 +391,30 @@ export default {
     },
 
     clickCopy(data) {
-      this.openNameDialog("拓扑图", data, true, (label) => {
-        const params = {
-          categoryId: data.parentId,
-          id: data.id,
-          label: label,
-          sort: data.sort,
-        };
-        copyTopology(params).then((res) => {
-          this.$message.success("复制成功");
-          this.getCategoryTree();
-        });
-      });
+      this.openNameDialog(
+        "拓扑图",
+        data,
+        true,
+        (label) => {
+          const params = {
+            categoryId: data.parentId,
+            id: data.id,
+            label: label,
+            sort: data.sort,
+          };
+          copyTopology(params).then((res) => {
+            if (res.status !== 200) {
+              this.$errorTip(res.message);
+            } else {
+              this.$message.success("复制成功");
+              this.$store
+                .dispatch("user/getUserInfo")
+                .finally(() => this.getCategoryTree());
+            }
+          });
+        },
+        "复制"
+      );
     },
 
     clickDelete(data) {
@@ -372,7 +422,7 @@ export default {
         this.$message.error("当前文件夹下存在子级无法删除！");
         return;
       }
-      this.$confirm("此操作将永久删除, 是否继续?", "提示", {
+      this.$hiteConfirm("此操作将永久删除, 是否继续?", "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
@@ -395,7 +445,7 @@ export default {
             if (res.status === 200) {
               successCall();
             } else {
-              this.$error("删除失败", res);
+              this.$errorTip(res.message);
             }
           });
         } else {

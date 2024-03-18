@@ -171,7 +171,7 @@ export default {
       this.ipHistoryDialog = getDefaultIpHistoryDialog();
     },
     handleMoveOutIconClick(row) {
-      this.$confirm("确认移出白名单吗?", "提示", {
+      this.$hiteConfirm("确认移出白名单吗?", "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",

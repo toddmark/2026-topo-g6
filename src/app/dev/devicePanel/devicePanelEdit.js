@@ -1,5 +1,6 @@
 import devicePanelService from "@/api/dev/devicePanelService.js";
 import iconService from "@/api/icon/iconService.js";
+import modelService from "@/api/monitor/modelService.js";
 import metaResource from "@/app/components/meta/resource/index.vue";
 import metaSelect from "@/app/components/meta/select/index.vue";
 import resourcePicker from "@/app/components/resource/picker/index.vue";
@@ -23,7 +24,7 @@ export default {
         flag: '1',
         label: '',
         panelType: 1,
-        manufacturer: '',
+        resourceClass: '',
         model: '',
         resourceIds: '',
         remark: '',
@@ -70,8 +71,9 @@ export default {
         }
       },
       resourceIdArr: [],
-      // resourceClass: 'Network',
-      resourceClass: 'network',
+      resourceMetaArr: [],
+      // root: 'Network',
+      root: 'network',
       rules: {
         name: [
           {required: true, message: '不能为空', trigger: 'blur'}
@@ -114,10 +116,13 @@ export default {
       hybridElectricLink: "", // 光电混合的电口连接
       hybridOpticalLink: "", // 光电混合的光口连接
       alignType: "",
-      category: 'panel.background',
+      category: '',
+      uploadCategory: '',
       theme: 'dark',
       hybridCode: '',
-      mountNodeId: randomName(12)
+      mountNodeId: randomName(12),
+      resourceClassOptions: [],
+      showBackground: false,
     }
   },
   created() {
@@ -171,11 +176,27 @@ export default {
       } else {
         return this.form.height
       }
-    }
+    },
   },
   methods: {
     init() {
       this.getData().then(() => {
+        this.showBackground = true
+        if (this.form.resourceClass != null && this.form.resourceClass != '') { // 有资源类型
+          if(this.form.model != null && this.form.model !== '') { // 有型号
+            const ms = this.form.model.split(',')
+            if(ms.length > 1) { // 多型号
+              this.category = [...ms.map(m => 'board.' + this.form.resourceClass + '.' + m), 'board.common.' + this.form.id]
+              this.uploadCategory = 'board.common.' + this.form.id
+            } else {
+              this.category = 'board.' + this.form.resourceClass + '.' + ms[0]
+              this.uploadCategory = 'board.' + this.form.resourceClass + '.' + ms[0]
+            }
+          } else { // 无型号
+            this.category = 'panel.background.' + this.form.id
+            this.uploadCategory = 'panel.background.' + this.form.id
+          }
+        }
         this.$nextTick(() => {
           this.initG6().then(() => {
             this.$watchPropsChange(['form'])
@@ -187,6 +208,7 @@ export default {
           })
         })
       })
+      this.getManufacturerOptions()
     },
     getData() {
       return devicePanelService.getPanel(this.form.id).then(res => {
@@ -203,6 +225,7 @@ export default {
             portType: dm.type,
 
           }))
+          
           this.syncGraphData();
         } else {
           // this.$message.error(res.message);
@@ -322,7 +345,7 @@ export default {
     },
     goback() {
       if (this.unsave) {
-        this.$confirm('有数据未保存，要返回吗?', '提示', {
+        this.$hiteConfirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
           type: 'warning'
@@ -359,17 +382,17 @@ export default {
     save() {
       this.$refs.form.validate(async (valid) => {
         if (valid) {
-          if (this.form.manufacturer == '' && this.form.model == '' && this.form.resourceIds == '') {
+          if (this.form.resourceClass == '' && this.form.model == '' && this.form.resourceIds == '') {
             this.$message({
-              message: '厂商型号或者资源至少要选一项',
+              message: '资源类型，型号或者资源至少要选一项',
               type: 'warning'
             });
             return
           }
           if (this.form.resourceIds != null && this.form.resourceIds != '') {
-            this.form.manufacturer = ''
+            this.form.resourceClass = ''
             this.form.model = ''
-          } else if (this.form.manufacturer != null && this.form.manufacturer != '') {
+          } else if (this.form.resourceClass != null && this.form.resourceClass != '') {
             this.form.resourceIds = ''
           }
           if (this.form.label == '') {
@@ -458,32 +481,6 @@ export default {
       this.repaitG6()
       this.portSettingVisible = false
     },
-    uploadFile() {
-      this.$refs.fileInput.click()
-    },
-    uploaded(e) {
-      const file = e.target.files[0]
-      if (file) {
-        const mb = file.size / (1024 * 1024)
-        if (mb > 10) {
-          this.$message({
-            message: '文件不能超过10M，请重新上传！',
-            type: 'warning'
-          });
-          return
-        }
-        const formData = new FormData()
-        formData.append('file', file)
-        iconService.upload(formData, this.category).then(res => {
-          if (res.status == 200) {
-            this.form.background = res.data;
-          } else {
-            // this.$message.error(res.message);
-            this.$errorTip(res.message)
-          }
-        })
-      }
-    },
     dragStartElement(type) {
       this.dragElementType = type;
     },
@@ -519,6 +516,29 @@ export default {
     },
     handleCommand(command) {
       this.hybridCode = command
+    },
+    getManufacturerOptions() {
+      return modelService.queryMetaClasses().then((res) => {
+        if (res.status == 200) {
+          this.resourceClassOptions = res.data.map(item => ({
+            label: item.label,
+            value: item.name
+          }))
+        }
+      });
+    },
+    resourceChange(params, params2) {
+      this.resourceMetaArr = params2 && params2.length > 0? params2.map(param => param.metaClass): []
+      this.form.resourceIds = params.join(',')
+      if (this.resourceIdArr != null && this.resourceIdArr != '') { // 有资源
+        if(this.resourceIdArr.length > 1) { // 多个资源
+          this.category = [...this.resourceMetaArr.map(meta => 'board.' + meta), 'board.common.' + this.form.id]
+          this.uploadCategory = 'board.common.' + this.form.id
+        } else {
+          this.category = 'board.' + this.resourceMetaArr[0]
+          this.uploadCategory = 'board.' + this.resourceMetaArr[0]
+        }
+      }
     }
   },
 };

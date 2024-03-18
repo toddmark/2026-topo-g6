@@ -142,6 +142,8 @@
           endTime: this.endTime,
           config: this.settingData,
           indicatorParams: this.settingData.indicatorPageSelected.map(item => ({
+            relateResourceId: this.settingData.relateResourceId,
+            relateResourceClass: this.settingData.relateResourceClass,
             resourceClass: item.resourceClass,
             resourceId: item.resourceId,
             name: item.indicatorName,
@@ -283,15 +285,19 @@
                   if(this.form[leftYAxisIndexs[0]].unit != '%') {
                     return this.__tFormatUnit(value, this.form[leftYAxisIndexs[0]].unit)
                   } else { // %的不转换
-                    return value + this.form[leftYAxisIndexs[0]].unit
+                    return parseInt(value * 100) / 100 + this.form[leftYAxisIndexs[0]].unit
                   }
                 }
               }
             })
             leftYAxisIndexs.forEach(i => {
+              const lineData = this.form[i].data.map(item => ({
+                value: [item.time, item.value, this.form[i].unit],
+              }))
               seriesData.push({
                 type: 'line',
                 name: this.form[i].alias,
+                symbolSize: lineData && lineData.length == 1? 5: 0,
                 smooth: true,
                 yAxisIndex: 0,
                 itemStyle: {
@@ -313,9 +319,7 @@
                     global: false // 缺省为 false
                   }
                 },
-                data: this.form[i].data.map(item => ({
-                  value: [item.time, item.value, this.form[i].unit],
-                }))
+                data: lineData
               })
             })
             if(this.form.length > leftYAxisIndexs.length) {
@@ -393,7 +397,7 @@
                             if(item.unit != '%') {
                               return this.__tFormatUnit(value, item.unit)
                             } else { // %的不转换
-                              return value + item.unit
+                              return parseInt(value * 100) / 100 + item.unit
                             }
                           }
                         }
@@ -446,7 +450,7 @@
                             if(item.unit != '%') {
                               return this.__tFormatUnit(value, item.unit)
                             } else { // %的不转换
-                              return value + item.unit
+                              return parseInt(value * 100) / 100 + item.unit
                             }
                           }
                         }
@@ -454,9 +458,13 @@
                       unitIndx++
                     }
                   }
+                  const lineData = item.data.map(im => ({
+                    value: [im.time, im.value, item.unit],
+                  }))
                   seriesData.push({
                     type: 'line',
                     name: item.alias,
+                    symbolSize: lineData && lineData.length == 1? 5: 0,
                     smooth: true,
                     yAxisIndex: unitIndxObj[(item.unit == null || item.unit == '')? 'no-unit': item.unit],
                     itemStyle: {
@@ -479,9 +487,7 @@
                       }
                     },
 
-                    data: item.data.map(im => ({
-                      value: [im.time, im.value, item.unit],
-                    })),
+                    data: lineData,
                   })
                 }
               })
@@ -547,8 +553,10 @@
                         this.genTableData()
                         this.lineTable = 'table'
                         this.$nextTick(() => {
-                          const tableHeight = this.$refs['wd-table-content'].clientHeight
-                          this.tableConfig.tableHeight = tableHeight - 33
+                          if(this.$refs['wd-table-content']) {
+                            const tableHeight = this.$refs['wd-table-content'].clientHeight
+                            this.tableConfig.tableHeight = tableHeight - 33
+                          }
                           this.lineTableLock = false
                         })
                       }
@@ -565,7 +573,7 @@
                   let str = ''
                   str += utils.timestampToString(params[0].value[0], 'MM-dd HH:mm') + "<br />";
                   params.forEach(param => {
-                    str += param.marker + param.seriesName + " : " + (param.value[1] != null? param.value[1]: '') + (param.value[2] != null? param.value[2]: '') + "<br />";
+                    str += param.marker + (param.value[1] != null? param.value[1]: '') + (param.value[2] != null? param.value[2]: '') + "<br />";
                   })
                   return str;
                 }
@@ -626,7 +634,7 @@
               }
             })
           } else {
-            this.$refs.errNotice.open(res.message)
+            this.$refs.errNotice && this.$refs.errNotice.open(res.message)
           }
         })
       },
@@ -636,6 +644,8 @@
           endTime: this.endTime,
           config: this.settingData,
           indicatorParams: this.settingData.indicatorPageSelected.map(item => ({
+            relateResourceId: this.settingData.relateResourceId,
+            relateResourceClass: this.settingData.relateResourceClass,
             resourceClass: item.resourceClass,
             resourceId: item.resourceId,
             name: item.indicatorName,
@@ -777,15 +787,19 @@
                   if(this.form[leftYAxisIndexs[0]].unit != '%') {
                     return this.__tFormatUnit(value, this.form[leftYAxisIndexs[0]].unit)
                   } else { // %的不转换
-                    return value + this.form[leftYAxisIndexs[0]].unit
+                    return parseInt(value * 100) / 100 + this.form[leftYAxisIndexs[0]].unit
                   }
                 }
               }
             })
             leftYAxisIndexs.forEach(i => {
+              const lineData = this.form[i].data.map(im => ({
+                value: [im.time, im.value, im.unit],
+              }))
               seriesData.push({
                 type: 'line',
                 name: this.form[i].alias,
+                symbolSize: lineData && lineData.length == 1? 5: 0,
                 smooth: true,
                 yAxisIndex: 0,
                 itemStyle: {
@@ -807,9 +821,7 @@
                     global: false // 缺省为 false
                   }
                 },
-                data: this.form[i].data.map(im => ({
-                  value: [im.time, im.value, im.unit],
-                })),
+                data: lineData,
               })
             })
             if(this.form.length > leftYAxisIndexs.length) {
@@ -887,7 +899,7 @@
                             if(item.unit != '%') {
                               return this.__tFormatUnit(value, item.unit)
                             } else { // %的不转换
-                              return value + item.unit
+                              return parseInt(value * 100) / 100 + item.unit
                             }
                           }
                         }
@@ -940,7 +952,7 @@
                             if(item.unit != '%') {
                               return this.__tFormatUnit(value, item.unit)
                             } else { // %的不转换
-                              return value + item.unit
+                              return parseInt(value * 100) / 100 + item.unit
                             }
                           }
                         }
@@ -948,9 +960,13 @@
                       unitIndx++
                     }
                   }
+                  const lineData = item.data.map(im => ({
+                    value: [im.time, im.value, item.unit],
+                  }))
                   seriesData.push({
                     type: 'line',
                     name: item.alias,
+                    symbolSize: lineData && lineData.length == 1? 5: 0,
                     smooth: true,
                     yAxisIndex: unitIndxObj[(item.unit == null || item.unit == '')? 'no-unit': item.unit],
                     itemStyle: {
@@ -972,9 +988,7 @@
                         global: false // 缺省为 false
                       }
                     },
-                    data: item.data.map(im => ({
-                      value: [im.time, im.value, item.unit],
-                    })),
+                    data: lineData,
                   })
                 }
               })
@@ -1034,8 +1048,10 @@
                     this.genTableData()
                     this.lineTable = 'table'
                     this.$nextTick(() => {
-                      const tableHeight = this.$refs['wd-table-content'].clientHeight
-                      this.tableConfig.tableHeight = tableHeight - 33
+                      if(this.$refs['wd-table-content']) {
+                        const tableHeight = this.$refs['wd-table-content'].clientHeight
+                        this.tableConfig.tableHeight = tableHeight - 33
+                      }
                       this.lineTableLock = false
                     })
                   }

@@ -10,8 +10,8 @@
       </div>
       <div class="rightsideCollapseBody" slot="rightside">
         <div class="btns-wrapper">
-          <hite-button :disabled="!unsave" @click="saveCom">保存</hite-button>
-          <hite-button @click="openTestCom">测试</hite-button>
+          <hite-button :disabled="!unsave" permission="notice:channel:edit" @click="saveCom">保存</hite-button>
+          <hite-button permission="notice:channel:test" @click="openTestCom">测试</hite-button>
         </div>
         <section class="right-flexible-wrapper">
           <hite-form :model="form" :rules="rules" label-position="right" label-width="140px" ref="form" class="content-form">
@@ -81,18 +81,28 @@
                       </div>
                     </hite-form-item>
                   </el-row>
-                </main> 
+                </main>
               </hite-collapse-item>
               <hite-collapse-item title="参数信息" name="2" v-if="form.property && form.property.length > 0">
                 <main class="content">
                     <el-row>
                       <el-col :span="12" v-for="(item, index) in form.property" :key="item.name">
                         <hite-form-item :label="item.label" :prop="'property.'+index+'.value'">
-                          <hite-input v-model="item.value" :type="item.hidden? 'password': 'text'"/>
+                          <hite-input v-model="item.value" :type="item.hidden && !showPwd ? 'password': 'text'">
+                            <svg-icon
+                              v-if="item.hidden"
+                              :icon-class="showPwd? 'eye-see': 'eye-hidden'"
+                              slot="suffix"
+                              style="width: 16px; height: 16px"
+                              :class-name="showPwd? 'eye-see': 'eye-hidden'"
+                              @click="showPwd = !showPwd"
+                            />
+                          </hite-input>
+
                         </hite-form-item>
-                      </el-col>             
+                      </el-col>
                     </el-row>
-                </main> 
+                </main>
               </hite-collapse-item>
             </hite-collapse>
           </hite-form>

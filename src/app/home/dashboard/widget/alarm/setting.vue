@@ -49,20 +49,11 @@
                   </hite-col>
                 </hite-row>
                 <hite-row>
-                  <hite-col :span="14">
+                  <hite-col :span="12">
                     <hite-form-item label="告警等级" prop="alarmLevel">
                       <alarm-input v-model="form.alarmLevel" multiple />
                     </hite-form-item>
                   </hite-col>
-                </hite-row>
-                <hite-row>
-                  <hite-col :span="16">
-                    <hite-form-item label="告警类型" prop="alarmType">
-                      <hite-checkbox-group-enum v-model="form.alarmType" enum="monitor_detector_type" class="alarmType-checkbox-group" />
-                    </hite-form-item>
-                  </hite-col>
-                </hite-row>
-                <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="最近恢复(小时)" :prop="form.showRecentRecoverInterval? 'recentRecoverInterval': ''">
                       <hite-input v-model="form.recentRecoverInterval" :readonly="!form.showRecentRecoverInterval" @input="intervalChange" placeholder="请输入">
@@ -70,6 +61,13 @@
                           <hite-checkbox v-model="form.showRecentRecoverInterval" @change="showRecentRecoverIntervalChange"></hite-checkbox>
                         </div>
                       </hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="16">
+                    <hite-form-item label="告警类型" prop="alarmType">
+                      <hite-checkbox-group-enum v-model="form.alarmType" enum="monitor_detector_type" class="alarmType-checkbox-group" />
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

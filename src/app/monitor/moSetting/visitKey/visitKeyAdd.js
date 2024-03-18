@@ -3,7 +3,7 @@ import resourceMeta from '@/app/components/meta/resource/index.vue';
 import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
 import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
 import resourceList from './resourceList.vue';
-import { protocol2Name, isShowTestBtn, snmp2SnmpVersion } from "./utils/config";
+import { protocol2Name, isShowTestBtn, snmp2SnmpVersion, hasUsernameProtocols, hasPasswordProtocols } from "./utils/config";
 
 export default {
   name: 'visitKeyAdd',
@@ -25,7 +25,7 @@ export default {
       }
     }
     const checkParamsUsername = (rule, value, callback) => {
-      if(this.form.protocol === 'ssh' || this.form.protocol === 'snmpv3' || this.form.protocol === 'jdbc' || this.form.protocol === 'wmi') {
+      if(hasUsernameProtocols.includes(this.form.protocol)) {
         if (value == null || value == '') {
           callback(new Error('请输入用户名'));
         } else {
@@ -58,6 +58,8 @@ export default {
         protocol: "",
         resourceClass: ""
       },
+      hasUsernameProtocols,
+      hasPasswordProtocols,
       back: {},
       rules: {
         name: [
@@ -115,7 +117,7 @@ export default {
   methods: {
     goback() {
       if(JSON.stringify(this.form) !== this.initialData) {
-        this.$confirm('有数据未保存，要返回吗?', '提示', {
+        this.$hiteConfirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
           type: 'warning'

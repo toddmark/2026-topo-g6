@@ -14,3 +14,6 @@ export const snmp2SnmpVersion = {
   snmp: "2c",
   snmpv3: "3",
 };
+
+export const hasUsernameProtocols = ['ssh', 'jdbc', 'snmpv3', 'wmi', 'onvif'];
+export const hasPasswordProtocols = ['ssh', 'jdbc', 'wmi', 'onvif'];

@@ -13,7 +13,7 @@
           </template>
           <div class="components-wrapper clearfix">
             <draggable :clone="clone" @end="end" v-model="boxes.layout" v-bind="warehouseOptions">
-              <transition-group type="transition" :name="'flip-list'" tag="div"> 
+              <transition-group type="transition" :name="'flip-list'" tag="div">
                 <div class="components-item" v-for="material in boxes.layout" :key="material.type" :name="material.type">
                   <div class="components-item-inner">
                     <div class="icon">
@@ -41,7 +41,7 @@
           </template>
           <div class="components-wrapper clearfix">
             <draggable :clone="clone" @end="end" v-model="boxes.basic" v-bind="warehouseOptions">
-              <transition-group type="transition" :name="'flip-list'" tag="div"> 
+              <transition-group type="transition" :name="'flip-list'" tag="div">
                 <div class="components-item" v-for="material in boxes.basic" :key="material.type" :name="material.type">
                   <div class="components-item-inner">
                     <div class="icon">
@@ -69,7 +69,7 @@
           </template>
           <div class="components-wrapper clearfix">
             <draggable :clone="clone" @end="end" v-model="boxes.advanced" v-bind="warehouseOptions">
-              <transition-group type="transition" :name="'flip-list'" tag="div"> 
+              <transition-group type="transition" :name="'flip-list'" tag="div">
                 <div class="components-item" v-for="material in boxes.advanced" :key="material.type" :name="material.type">
                   <div class="components-item-inner">
                     <div class="icon">
@@ -168,14 +168,13 @@
           display: inline-block;
           width: 100%;
           height: 56px;
-          background: #262A35;
+          background: var(--el-collapse-item__header-bg);
           border-radius: 4px 4px 4px 4px;
           padding-top: 8px;
           padding-bottom: 2px;
           font-size: 14px;
           line-height: 32px;
           font-weight: 400;
-          color: #FFFFFF;
           text-align: center;
           cursor: pointer;
           .icon {
@@ -189,7 +188,7 @@
             height: 26px;
             line-height: 22px;
             font-weight: 400;
-            color: #FFFFFF;
+            color: var(--basic-font-color);
             margin: 0;
             padding-top: 2px;
             padding-bottom: 2px;
@@ -207,24 +206,24 @@
         position: absolute;
         left: 0;
         top: 0;
-        background: #313641;
+        background: var(--dashboard-action-box-bg);
         box-shadow: 0px 4px 4px 0px rgba(0,0,0,0.08);
       }
     }
     .right-side {
       border: 0;
       border-radius: 0;
-      border-left: 1px solid #3D4355;
-      background: #313541;
+      border-left: 1px solid var(--dashboard-widget-item-border);
+      background: var(--dashboard-action-box-bg);
       .el-card__header {
         height: 40px;
         padding: 0;
         line-height: 40px;
         text-align: center;
-        background: #414654;
+        background: var(--header-row-class-name-bg);
         font-size: 14px;
         font-weight: 600;
-        color: #FFFFFF;
+        color: var(--basic-font-color);
         border: 0 none;
       }
       .el-card__body {

@@ -9,9 +9,22 @@
       :graph="graph"
       :currentTopoId="currentTopoId"
     />
-    <div class="topo-graph">
-      <div ref="mountNode" class="mount-node" :id="mountNodeId"></div>
-    </div>
+    <vue-ruler-tool
+      :content-layout="{ left: -18, top: -18 }"
+      :is-scale-revise="false"
+      :visible.sync="isEdit"
+      :step-length="50"
+    >
+      <div
+        class="topo-graph"
+        :style="{
+          width: config.width ? config.width + 'px' : '100%',
+          height: config.height ? config.height + 'px' : null,
+        }"
+      >
+        <div ref="mountNode" class="mount-node" :id="mountNodeId"></div>
+      </div>
+    </vue-ruler-tool>
     <RightAttrBox
       ref="rightAttrBox"
       @updateNodeInfo="updateNodeInfo"
@@ -35,12 +48,26 @@
       :value="config.backgroundSet"
       @renderBackgroundImg="renderBackgroundImg"
     />
+    <SizeSetVue
+      ref="sizeSetDialog"
+      :topoConfig="config"
+      @renderSizeSet="renderSizeSet"
+    />
     <AddPhyNode
       ref="addPhyNode"
       :topoConfig="config"
       :createNode="this.createNode"
       :graph="graph"
     />
+
+    <!-- ↓ 右键菜单组件 ↓ -->
+    <PingVue :config="pingConfig" />
+    <SnmpConnVue :config="snmpConnConfig" />
+    <SshVue :config="sshConfig" />
+    <SnmpVue :config="snmpConfig" />
+    <TelnetVue :config="telnetConfig" />
+    <OnvifVue :config="onvifConfig" />
+    <!-- ↑ 右键菜单组件 ↑ -->
 
     <hite-beeper
       type="websocket"
@@ -92,10 +119,19 @@ import G6 from "@antv/g6";
 import AddPhyNode from "../childComps/AddPhyNode.vue";
 import TopoTool from "../childComps/TopoTool.vue";
 import RightAttrBox from "../rightAttrBox/index.vue";
+import VueRulerTool from "vue-ruler-tool";
+
 // !abandon
 // import SyncSetVue from "../childComps/sync/config.vue";
 // import SyncVue from "../childComps/sync/sync.vue";
 import BackgroundSetVue from "../childComps/backgroundSet/index.vue";
+import SizeSetVue from "../childComps/setSize.vue";
+import PingVue from "@/app/components/protocols/ping/index.vue";
+import SnmpConnVue from "@/app/components/protocols/snmpConn/index.vue";
+import SshVue from "@/app/components/protocols/ssh/index.vue";
+import SnmpVue from "@/app/components/protocols/snmp/index.vue";
+import TelnetVue from "@/app/components/protocols/telnet/index.vue";
+import OnvifVue from "@/app/components/protocols/onvif/index.vue";
 
 // 工具
 import registryTopoNode from "../g6Assets/topoNode";
@@ -128,6 +164,14 @@ import {
 } from "@/api/topology";
 import resourceService from "@/api/cmdb/resourceService";
 import { nodeLabelOptions } from "../constant";
+import {
+  getOnvifConfig,
+  getPingConfig,
+  getSnmpConfig,
+  getSnmpConnConfig,
+  getSSHConfig,
+  getTelnetConfig,
+} from "@/app/components/protocols/utils/config";
 
 const originConfigInit = {
   canvasX: 0,
@@ -166,6 +210,23 @@ export default {
     // SyncVue,
     BackgroundSetVue,
     AddPhyNode,
+    VueRulerTool,
+    SizeSetVue,
+    PingVue,
+    SnmpConnVue,
+    SshVue,
+    SnmpVue,
+    TelnetVue,
+    OnvifVue,
+  },
+  computed: {
+    isEdit() {
+      if (this.graph?.getCurrentMode().includes("edit")) {
+        return true;
+      } else {
+        return false;
+      }
+    },
   },
   data() {
     return {
@@ -189,6 +250,14 @@ export default {
       deleteElementIds: [],
       deleteLineIds: [],
       isDraging: false,
+      isMoving: false,
+      createEdgeId: null,
+      pingConfig: getPingConfig(),
+      snmpConnConfig: getSnmpConnConfig(),
+      sshConfig: getSSHConfig(),
+      snmpConfig: getSnmpConfig(),
+      telnetConfig: getTelnetConfig(),
+      onvifConfig: getOnvifConfig(),
     };
   },
 
@@ -446,11 +515,14 @@ export default {
       };
 
       const adjustSize = {
-        width: this.$refs.topoContainer?.clientWidth,
-        height:
-          this.mode === "widget"
-            ? this.$refs.topoContainer?.clientHeight
-            : this.$refs.topoContainer?.clientHeight - 40,
+        width: this.config.width
+          ? this.config.width
+          : this.$refs.topoContainer?.clientWidth,
+        height: this.config.height
+          ? this.config.height
+          : this.mode === "widget"
+          ? this.$refs.topoContainer?.clientHeight
+          : this.$refs.topoContainer?.clientHeight - 40,
       };
 
       let plugins = [tooltip(), grid];
@@ -525,34 +597,46 @@ export default {
               },
 
               shouldBegin: (e, self) => {
-                const item = e.item;
+                const { item, target } = e;
                 const model = item.getModel();
                 const type = item.getType();
                 let allowDrag = true;
+                // console.log("🚀 ~ initG6 ~ id:", model.id);
+                this.createEdgeId = model.id;
                 setTimeout(() => {
                   this.graph.getEdges().forEach((item) => {
                     item.toBack();
                   });
-                }, 500);
+                }, 1000);
+
+                // const excludeCondition = ["card-node-rect-bg-shape"].some(
+                //   (item) => target?.cfg?.name.includes(item)
+                // );
+                // if (excludeCondition) {
+                //   allowDrop = false;
+                // }
 
                 if (isFloatImgById(model.id) || type === "combo") {
                   allowDrag = false;
                 }
+
                 return allowDrag;
               },
 
               shouldEnd: (e, self) => {
                 const { target, item } = e;
                 const { id } = item.getModel();
-                // console.log("🚀 ~ initG6 ~ id:", target?.cfg?.name);
                 let allowDrop = true;
                 const condition = [
                   "combo-",
                   "circle-shape",
                   "node-text-shape",
-                  "card-node-image-shape",
                 ].some((item) => target?.cfg?.name?.includes(item));
+
                 // console.log('item',target?.cfg?.name);
+                if (id === this.createEdgeId) {
+                  return false;
+                }
 
                 if (condition || target?.cfg?.name === undefined) {
                   allowDrop = false;
@@ -660,7 +744,7 @@ export default {
         // this.graph.changeData();
         Grid.show();
       } else {
-        Grid.hide();
+        Grid.hide(this.$refs.topoContainer);
       }
 
       // 画布渲染
@@ -697,7 +781,9 @@ export default {
           }
         }
       } else {
-        this.graph.fitView(20);
+        if (!this.config.width || !this.config.height) {
+          this.graph.fitView(20);
+        }
       }
 
       const readyToSort = [];
@@ -781,7 +867,6 @@ export default {
             item.showHalo &&
             Object.keys(item.config.performance).length === 0
           ) {
-            console.log("item", item);
             this.$error(
               `节点[${item.config.resourceInfo.ip}]开启光圈且未设置性能指标,请检查`
             );
@@ -1113,6 +1198,12 @@ export default {
       }
     },
 
+    renderSizeSet(size) {
+      this.config.width = size.width;
+      this.config.height = size.height;
+      this.changeSize();
+    },
+
     listenWebsocket(val) {
       // topology_alarm  告警topic
       // {"elementId":3,"resourceId":3,"count":2}
@@ -1342,12 +1433,16 @@ export default {
     changeSize() {
       const graph = this.graph;
       if (!graph || graph.get("destroyed")) return;
-      const container = document.getElementById("mountNode");
-      if (!container || !container.scrollWidth || !container.scrollHeight)
-        return;
-      this.$nextTick(() => {
-        graph.changeSize(container.scrollWidth, container.scrollHeight);
-      });
+      if (this.config.width && this.config.height) {
+        graph.changeSize(this.config.width, this.config.height);
+      } else {
+        const container = document.getElementById("mountNode");
+        if (!container || !container.scrollWidth || !container.scrollHeight)
+          return;
+        this.$nextTick(() => {
+          graph.changeSize(container.scrollWidth, container.scrollHeight);
+        });
+      }
     },
   },
   watch: {
@@ -1397,7 +1492,7 @@ export default {
   background-color: var(--basic-bg-color);
   box-shadow: 2px 2px 10px 0px rgba(0, 0, 0, 0.25);
   border-radius: 4px 4px 4px 4px;
-  opacity: 1;
+  opacity: 0;
   border: 1px solid #cdcdcd;
   ul {
     margin: 0;
@@ -1430,9 +1525,14 @@ export default {
         top: 0;
       }
     }
+    .el-progress-bar__innerText {
+      // color: var(--basic-font-color);
+      color: #000;
+    }
   }
 }
 .g6-grid-container {
+  display: none;
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;

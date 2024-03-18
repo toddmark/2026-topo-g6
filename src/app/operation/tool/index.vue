@@ -17,8 +17,8 @@
         </div>
       </div>
       <div class="rightsideCollapseBody" slot="rightside">
-        <el-row :span="24" :gutter="4">
-          <el-col :span="6" v-for="(tool, index) in tools" :key="index" v-on:click.native="() => onClick(tool.name)"
+        <el-row class="el-row-tool" :span="24" :gutter="4" v-for="(toolGroup, toolGroupIndex) in tools" :key="toolGroupIndex">
+          <el-col class="el-col-tool" :span="6" v-for="(tool, index) in toolGroup" :key="index" v-on:click.native="() => onClick(tool.name)"
             v-on:dblclick.native="() => openAct(tool, index)">
             <el-card :class="tool.name == currentTool ? 'card_select' : 'card'">
               <div class="box_13 flex-row-justify-between">
@@ -132,21 +132,47 @@
     margin-top: 6px;
   }
 
+  ::v-deep {
+    .el-card__body {
+      padding: 24px 24px 38px 24px;
+    }
+  }
+
   .flex-row-justify-between {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
+    margin-left: 0;
+    margin-bottom: 0;
   }
 
   .flex-col-justify-between {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    flex: 1;
+    margin-left: 16px;
   }
 
   .flex-col {
     display: flex;
     flex-direction: column;
+  }
+
+  .el-row-tool {
+    display: flex;
+    flex-wrap: nowrap;
+  }
+
+  .el-col-tool {
+    min-width: 320px;
+  }
+
+  ::v-deep {
+    .right-side {
+      overflow: auto;
+      margin-right: 4px;
+    }
   }
 }
 </style>

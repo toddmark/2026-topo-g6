@@ -13,7 +13,7 @@ export default {
   name: "NoticeMethodInfo",
   data() {
     return {
-      form: getDefaultForm(),
+      form: {},
       rules: {
         label: [{ required: true, message: "不能为空", trigger: "blur" }],
       },
@@ -40,7 +40,11 @@ export default {
     },
   },
   created() {
-    this.form.id = parseParam(this.$route.params.id);
+    const defaultForm = getDefaultForm();
+    defaultForm.enable = this.ifAddMode;
+    defaultForm.id = parseParam(this.$route.params.id);
+    
+    this.form = defaultForm;
 
     this.initNoticeMethodOpts();
     this.initAccountOpts();
@@ -202,7 +206,7 @@ export default {
     },
     goback() {
       if (this.unsave) {
-        this.$confirm("有数据未保存，要返回吗?", "提示", {
+        this.$hiteConfirm("有数据未保存，要返回吗?", "提示", {
           confirmButtonText: "继续",
           cancelButtonText: "取消",
           type: "warning",

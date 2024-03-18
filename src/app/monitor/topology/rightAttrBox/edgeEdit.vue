@@ -73,6 +73,19 @@
             <img :src="`/static/images/topo/arrow/${form.shape}.svg`" />
           </div>
         </hite-form-item>
+        <hite-form-item
+          v-if="form.shape === 'topo-quadratic'"
+          label="弧度"
+          iStyle="."
+          class="edge-edit-line-shape"
+        >
+          <el-slider
+            v-model="form.config.curveOffset"
+            @change="updateNodeInfo"
+            :min="-999"
+            :max="999"
+          />
+        </hite-form-item>
         <hite-form-item label="实\虚线" iStyle="." class="edge-edit-line-shape">
           <hite-select
             v-model="form.style.lineDash"
@@ -247,6 +260,7 @@ export default {
           performance: {},
           resourceInfo: {},
           labelName: "",
+          curveOffset: 0,
         },
         style: {
           lineWidth: 1,
@@ -420,7 +434,6 @@ export default {
       this.$refs.contextMenuList?.setCheckedKeys([]);
       this.$emit("updateNodeInfo", this.form);
     },
-
   },
 };
 </script>

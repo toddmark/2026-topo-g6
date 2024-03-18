@@ -52,6 +52,9 @@
         }).then(res => {
           if(res.status == 200) {
             this.form = res.data
+            if(!this.$refs.chart) {
+              return
+            }
             if(!this.form) {
               if(this.myChart) {
                 this.myChart.dispose()
@@ -124,6 +127,7 @@
               series.push({
                 type: 'line',
                 name: prop == 'resource'? '资源数量': prop == 'workingState'? '在线数量': '告警数量',
+                symbolSize: seriesData && seriesData.length == 1? 5: 0,
                 itemStyle: {
                   color: prop == 'resource'? '#2F8FFF': prop == 'workingState'? '#4BC53F': '#E52626'
                 },

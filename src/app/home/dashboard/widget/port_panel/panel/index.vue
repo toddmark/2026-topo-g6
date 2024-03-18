@@ -1,7 +1,7 @@
 <template>
   <div :class="['panelChart-container', {'html-container': form.panel == null}]">
     <div class="panel-wrapper">
-      <section class="designer-content" v-if="form.panel != null">
+      <section class="designer-content" ref="designerContent" v-if="form.panel != null">
         <div class="canvas" :style="{width: form.panel.width + 'px', height: form.panel.height + 'px', display: (form.panel.shardType == 2 || form.panel.shardType == 4)? 'flex': 'block'}">
           <template v-if="form.panel.shardType == 2 || form.panel.shardType == 3">
             <div class="canvas-segment sum-canvas" key="1" v-if="form.panel.shardType == 2" :style="'height: 100%; width:' + (form.panel.width * (100 - form.panel.shardPercent) / 100) + 'px;'">
@@ -133,7 +133,7 @@
             </div>
           </template> 
           <div class="canvas-segment panel-canvas" :style="'width: ' + panelWidth + 'px; height:' + panelHeight + 'px; padding: 1px 2px;'">
-            <div :id="mountNodeId" key="3" style="width: 100%; height: 100%; overflow: hidden;" :style="form.panel.background? 'background: url(ops/api/v1/icon/download/' + form.panel.background + ')  50% 50% no-repeat; height: 100%;': 'height: 100%;'"></div>
+            <div :id="mountNodeId" key="3" style="width: 100%; height: 100%; overflow: hidden;" :style="backgroundImg? 'background: url(ops/api/v1/icon/download/' + backgroundImg + ')  50% 50% no-repeat; height: 100%;': 'height: 100%;'"></div>
           </div>
           <template v-if="form.panel.shardType == 1 || form.panel.shardType == 4">
             <div class="canvas-segment sum-canvas" key="4" v-if="form.panel.shardType == 1" :style="'width: 100%; height:' + (form.panel.height * (100 - form.panel.shardPercent) / 100) + 'px;'">
@@ -266,7 +266,7 @@
           </template>
         </div>
       </section>
-      <div class="html-canvas" v-else>
+      <div class="html-canvas" ref="htmlCanvas" v-else>
         <div class="chart-section">
           <div class="chart-main">
             <template v-for="colIndex in Math.floor((htmlData.length + 1) / 2)">
@@ -368,6 +368,7 @@
    import { randomName } from "@/utils";
    import errNotice from "@/app/home/components/err-notice/index.vue"
    import devicePanelService from "@/api/dev/devicePanelService.js";
+   import { debounce } from "lodash";
 
    export default {
     name: 'panelChart',
@@ -420,6 +421,7 @@
           portType: 1,
           data: {}
         },
+        backgroundImg: '',
         mountNodeId: randomName(12),
         customMenuId: randomName(12),
         isBeeper: false,
@@ -457,24 +459,16 @@
     },
     methods: {
       init() {
-        this.$nextTick(() => {
-          widgetService.queryWidgetByName.call(this, 'port_panel', {
-            resourceId: this.settingData.resourceId,
-            config: this.settingData,
-          }).then(res => {
-            if(res.status == 200) {
-              this.form = res.data[0]
-              if(this.form.panel != null) {
-                this.processPanelData()
-                this.initG6()
-              } else {
-                this.processHtmlData()
-              }
-              this.isBeeper = true
-            } else {
-              this.$refs.errNotice.open(res.message)
-            }
-          })
+        this.getPortPanelData().then(() => {
+          if(this.form.panel != null) {
+            this.processPanelData()
+            this.initG6()
+            this.watchSize(this.$refs.designerContent)
+          } else {
+            this.processHtmlData()
+            this.watchSize(this.$refs.htmlCanvas)
+          }
+          this.isBeeper = true
         })
       },
       initG6() {
@@ -493,18 +487,23 @@
         this.initPortEvent();
       },
       repaitChart() {
-        widgetService.queryWidgetByName.call(this, 'port_panel', {
+        this.getPortPanelData().then(() => {
+          if(this.form.panel != null) {
+            this.processPanelData()
+            this.repaitG6WidthData()
+          } else {
+            this.processHtmlData()
+          }
+        })
+      },
+      getPortPanelData() {
+        return widgetService.queryWidgetByName.call(this, 'port_panel', {
           resourceId: this.settingData.resourceId,
           config: this.settingData,
         }).then(res => {
           if(res.status == 200) {
             this.form = res.data[0]
-            if(this.form.panel != null) {
-              this.processPanelData()
-              this.repaitG6WidthData()
-            } else {
-              this.processHtmlData()
-            }
+            this.backgroundImg = this.form.panel.background
           } else {
             this.$refs.errNotice.open(res.message)
           }
@@ -727,9 +726,20 @@
       repaitG6() {
         this.graph.render()
       },
-      resizeG6() {
-        this.graph.changeSize(this.panelWidth - 5, this.panelHeight - 5)
+      watchSize(element) {
+        const resizeObserver = new ResizeObserver(items=> {
+          items.forEach(() => {
+            this.resetSize()
+          })
+        });
+        this.$nextTick(() => {
+          if (!element) return;
+          resizeObserver.observe(element);
+        })
       },
+      resetSize: debounce(function () {
+        this.repaitChart()
+      }, 200),
       popTooltip(item, e) {
         let html = this.getHtmlTooltipText(item)
         const tooltipDom = document.createElement("div");
@@ -925,15 +935,6 @@
         if (this.timer) clearTimeout(this.timer);
         document.body.removeChild(document.querySelector('.html-port-detail-tooltip'));
       },
-      // changeUnit(value, unit) {
-      //   if(unit == null || unit == '') {
-      //     return value
-      //   } else if(unit == '%') {
-      //     return value + unit
-      //   } else {
-      //     return this.__tFormatUnit(value, unit)
-      //   }
-      // }
     },
     beforeDestroy() {
       window.removeEventListener("click", this.hideCustomMenu);

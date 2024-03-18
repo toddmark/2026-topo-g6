@@ -50,7 +50,7 @@ export default {
           if (child.isLeaf && this.topoMatch(child, label, id)) {
             return child;
           } else if (!child.isLeaf && child.children && child.children.length) {
-            let found = findTopoByLabel(child.children, label, id);
+            let found = this.findTopoByLabelOrId(child.children, label, id);
             if (found) {
               return found;
             }

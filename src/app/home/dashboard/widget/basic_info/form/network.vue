@@ -291,9 +291,11 @@ export default {
       })
     },
     resetRemarkTd: debounce(function () {
-      const height = this.$refs.tableBody.offsetHeight
-      this.remarkTdHeight = height - 7* 37 - 1
-      this.lineClampNum = parseInt(this.remarkTdHeight / 26)
+      if(this.$refs.tableBody) {
+        const height = this.$refs.tableBody.offsetHeight
+        this.remarkTdHeight = height - 7* 37 - 1
+        this.lineClampNum = parseInt(this.remarkTdHeight / 26)
+      }
     }, 200),
   }
 };

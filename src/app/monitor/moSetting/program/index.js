@@ -29,7 +29,7 @@ export default {
           width: 150,
           actions: [
             {
-              name: "test", label: "测试", icon: "&#xe690", act: this.handleTest, validate: (row, index) => {
+              name: "test", label: "测试", icon: "&#xe690", permission: "monitor:program:test", act: this.handleTest, validate: (row, index) => {
                 return isShowTestBtn(row.type);
               }
             },
@@ -81,7 +81,7 @@ export default {
         });
         return
       }
-      this.$confirm('确认删除吗?', '提示', {
+      this.$hiteConfirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
@@ -131,7 +131,7 @@ export default {
         });
         return
       }
-      this.$confirm('确认删除吗?', '提示', {
+      this.$hiteConfirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'

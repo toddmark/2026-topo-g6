@@ -9,8 +9,8 @@
           @load="loadPage"
         >
           <template #headers>
-            <hite-button @click="add">新增</hite-button>
-            <hite-button @click="batchDelete">删除</hite-button>
+            <hite-button permission="monitor:noticeMethod:add" @click="add">新增</hite-button>
+            <hite-button permission="monitor:noticeMethod:del" @click="batchDelete">删除</hite-button>
           </template>
           <template v-slot:row="data">
             <span
@@ -30,6 +30,11 @@
                   enum="ip_monitor_status"
                 ></hite-enum>
               </div>
+            </template>
+            <template v-if="data.column.name == 'noticeMethod'">
+              <span>{{
+                noticeMethod2CN({ noticeMethod: data.row.noticeMethod })
+              }}</span>
             </template>
           </template>
         </hite-main-table>

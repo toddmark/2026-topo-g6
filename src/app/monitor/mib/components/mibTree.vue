@@ -225,7 +225,7 @@ export default {
       } else {
         e.cancelBubble = true
       }
-      this.$confirm('删除后，会刷新MIB树，未保存的页面数据将丢失，确认删除吗?', '提示', {
+      this.$hiteConfirm('删除后，会刷新MIB树，未保存的页面数据将丢失，确认删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'

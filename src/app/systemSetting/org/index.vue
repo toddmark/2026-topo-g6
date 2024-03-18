@@ -19,7 +19,7 @@
               </div>
             </template>
             <template v-else>
-              <div class="btn-wrapper" title="编辑" @click="canEditor">
+              <div class="btn-wrapper" title="编辑" v-if="$hasPermission('sso:department:save')" @click="canEditor">
                 <i class="iconfont" style="width: 16px; height: 16px;" :style="$$theme == 'dark'? 'color: #C7D0E5': 'color: #39ADFF'">&#xe68a;</i>
               </div>
             </template>
@@ -151,7 +151,7 @@
         </section>
       </div>
     </left-right-template>
-    <hite-dialog title="负责人" :visible.sync="dialogPersonVisible" width="1275px" height="80%" @close="dialogPersonVisible = false">
+    <hite-dialog class="org-person-dialog" title="负责人" :visible.sync="dialogPersonVisible" width="1275px" height="80%" @close="dialogPersonVisible = false">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getPersonList">
@@ -241,12 +241,13 @@
     }
   }
 
-  .dialog-wrapper {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
+  .org-person-dialog {
+    .dialog-wrapper {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
   }
-
 
 </style>
 <style lang="scss" scoped>

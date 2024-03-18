@@ -21,7 +21,7 @@
         <div class="right-flexible-wrapper">
           <hite-main-table ref="table" :config="whichTable[currTreeType]" v-if="showTable" :page="page" @load="loadPage">
             <template #headers>
-              <hite-button @click="batchRecoverAlarm" v-if="currTreeId < 0 || (currTreeId > 0 && currTreeId % 2 == 1) && $hasPermission('monitor:alarm:recover')">人工恢复</hite-button>
+              <hite-button @click="batchRecoverAlarm" v-if="(currTreeId < 0 || (currTreeId > 0 && currTreeId % 2 == 1)) && $hasPermission('monitor:alarm:recover')">人工恢复</hite-button>
               <hite-button @click="exportAlarm" v-if="currTreeType == 'perf' && currTreeId > 0">导出</hite-button>
             </template>
             <template v-slot:row="data">

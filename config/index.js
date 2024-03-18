@@ -27,7 +27,7 @@ module.exports = {
       '/ops': {
         target: 'http://192.168.7.25:8082/',
         // target: 'http://10.1.20.111:8082/',
-        // target: 'http://192.168.7.28:8082/',
+        // target: 'http://192.168.7.25:8082/',
         changeOrigin: true,
         pathRewrite: {
           '^/ops': ''
@@ -36,7 +36,7 @@ module.exports = {
       '/sso': {
         target: 'http://192.168.7.25:8082/',
         // target: 'http://10.1.20.111:8082/',
-        // target: 'http://192.168.7.28:8082/',
+        // target: 'http://192.168.7.25:8082/',
         changeOrigin: true,
         pathRewrite: {
           '^/sso': ''
@@ -45,7 +45,7 @@ module.exports = {
       '/monitor': {
         target: 'http://192.168.7.25:8082/',
         // target: 'http://10.1.20.111:8082/',
-        // target: 'http://192.168.7.28:8082/',
+        // target: 'http://192.168.7.25:8082/',
         changeOrigin: true,
         pathRewrite: {
           '^/monitor': ''
@@ -54,7 +54,7 @@ module.exports = {
       '/cmdb': {
         target: 'http://192.168.7.25:8082/',
         // target: 'http://10.1.20.111:8082/',
-        // target: 'http://192.168.7.28:8082/',
+        // target: 'http://192.168.7.25:8082/',
         changeOrigin: true,
         pathRewrite: {
           '^/cmdb': ''

@@ -1,4 +1,5 @@
 import noticeMethodService from "@/api/monitor/noticeMethodService";
+import { splitString, getArray } from "@/utils/index";
 
 export default {
   name: "noticeMethod",
@@ -23,6 +24,7 @@ export default {
           {
             name: "noticeMethod",
             label: "通讯方式",
+            type: "template",
             width: 270,
           },
           {
@@ -48,6 +50,7 @@ export default {
               icon: "start",
               act: this.changeEnableStatus,
               hide: true,
+              permission: "report:reportNotice:enable",
               validate: (row, index) => {
                 return row.enable == false && row.flag != "0";
               },
@@ -57,6 +60,7 @@ export default {
               icon: "stop",
               act: this.changeEnableStatus,
               hide: true,
+              permission: "report:reportNotice:enable",
               validate: (row, index) => {
                 return row.enable == true && row.flag != "0";
               },
@@ -65,12 +69,16 @@ export default {
               label: "修改",
               icon: "edit",
               act: this.edit,
+              permission: "report:reportNotice:edit",
+              validate: (row, index) => {
+                return row.enable == false && row.flag != "0";
+              },
             },
             {
               label: "删除",
               icon: "delete",
               act: this.singleDelete,
-              hide: true,
+              permission: "report:reportNotice:del",
               validate: (row, index) => {
                 return row.enable == false && row.flag != "0";
               },
@@ -80,10 +88,22 @@ export default {
         sort: { column: "updatedTime", order: "desc" },
       },
       page: [],
+      noticeMethodMap: new Map(),
     };
   },
-  created() {},
+  created() {
+    this.initNoticeMethodOpts();
+  },
   methods: {
+    initNoticeMethodOpts() {
+      const enumName = "notice_method";
+      const dictionaryCache = this.$store.getters.dictionaryInfo;
+      const noticeMethodOptions = getArray(dictionaryCache[enumName].options);
+      noticeMethodOptions.forEach((opt) => {
+        const { value } = opt;
+        this.noticeMethodMap.set(value, opt);
+      });
+    },
     add() {
       this.$toPage({
         name: "reportNoticeAdd",
@@ -118,7 +138,7 @@ export default {
         return;
       }
 
-      this.$confirm("确认删除吗?", "提示", {
+      this.$hiteConfirm("确认删除吗?", "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
@@ -151,7 +171,7 @@ export default {
         return;
       }
 
-      this.$confirm("确认删除吗?", "提示", {
+      this.$hiteConfirm("确认删除吗?", "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
@@ -208,6 +228,23 @@ export default {
       } else {
         return "red-column";
       }
+    },
+    refresh() {
+      this.$refs.table.reloadData();
+    },
+    noticeMethod2CN({ noticeMethod }) {
+      const noticeMethodArray = splitString({ data: noticeMethod });
+      const CN = noticeMethodArray
+        .map((value) => {
+          if (this.noticeMethodMap.has(value)) {
+            return this.noticeMethodMap.get(value).label;
+          } else {
+            return value;
+          }
+        })
+        .join(",");
+
+      return CN;
     },
   },
 };

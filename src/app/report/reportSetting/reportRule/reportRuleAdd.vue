@@ -68,8 +68,8 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12" v-if="form.cycleType == 'custom'">
-                    <!-- <hite-form-item label="范围" prop="startTime">
-                      <div class="time" v-if="form.cycleType != 'custom'">
+                    <hite-form-item label="范围" prop="startTime">
+                      <!-- <div class="time" v-if="form.cycleType != 'custom'">
                         <hite-select v-model="form.startDay" :options="form.cycleType == 'week'? weekOptions: monthOptions" v-if="form.cycleType == 'week' || form.cycleType == 'month'" style="width: 70px; margin-right: 4px;"></hite-select>
                         <el-time-picker
                           v-model="form.startTime"

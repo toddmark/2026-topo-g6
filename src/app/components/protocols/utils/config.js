@@ -2,6 +2,7 @@ export const getDefaultConfig = () => {
   return {
     tool: {},
     visible: false,
+    props: {},
     params: {},
   };
 };
@@ -10,14 +11,19 @@ export const getPingConfig = () => {
   return {
     tool: {
       name: "ping",
-      label: "PING",
+      label: "Ping测试",
     },
     params: {
       ipAddress: "",
       packageTimeout: 1,
       packageSize: 50,
       packageCount: 5,
-      samplingId: null
+      samplingId: null,
+    },
+    props: {
+      ipAddress: {
+        readonlys: [false, false, false, false,],
+      },
     },
     messages: [],
   };
@@ -30,9 +36,9 @@ export const getSnmpConfig = () => {
       label: "SNMP",
     },
     params: {
-      oid: '',
+      oid: "",
       port: 161,
-      ipAddress: '',
+      ipAddress: "",
       version: null,
       handlerType: 1,
       readCommunity: null,
@@ -43,17 +49,17 @@ export const getSnmpConfig = () => {
         privPass: null,
         privType: null,
         security: null,
-        userName: null
+        userName: null,
       },
       snmpSetParam: {
         dataType: "",
-        value: ""
+        value: "",
       },
       timeout: 5000,
-      samplingId: null
+      samplingId: null,
     },
     props: {
-      visitKeyItems: null
+      visitKeyItems: null,
     },
   };
 };
@@ -72,17 +78,106 @@ export const getSSHConfig = () => {
       // userName: "root",
       // password: "Centos76",
       port: 22,
-      samplingId: null
+      samplingId: null,
+    },
+  };
+};
+
+export const getTelnetConfig = () => {
+  return {
+    tool: {
+      name: "telnet",
+      label: "Telnet连接",
+    },
+    params: {
+      ipAddress: "",
+      userName: "",
+      password: "",
+      // ipAddress: "192.168.7.26",
+      // userName: "root",
+      // password: "Centos76",
+      port: 23,
+      samplingId: null,
+    },
+  };
+};
+
+export const getOnvifConfig = () => {
+  return {
+    tool: {
+      name: "onvif",
+      label: "Onvif",
+    },
+    params: {
+      ipAddress: "",
+      username: "",
+      password: "",
+      // ipAddress: "192.168.200.100",
+      // username: "operator",
+      // password: "Hitecam9",
+      samplingId: null,
+      fangwenxieyi: "onvif",
+    },
+  };
+};
+
+export const getSnmpConnConfig = () => {
+  return {
+    tool: {
+      name: "snmp-conn",
+      label: "SNMP测试",
+    },
+    params: {
+      oid: "",
+      port: 161,
+      ipAddress: "",
+      version: 1,
+      handlerType: 1,
+      readCommunity: null,
+      writeCommunity: null,
+      snmpV3Param: {
+        authPass: null,
+        authType: null,
+        privPass: null,
+        privType: null,
+        security: null,
+        userName: null,
+      },
+      snmpSetParam: {
+        dataType: "",
+        value: "",
+      },
+      timeout: 5000,
+      samplingId: null,
+    },
+    props: {
+      visitKeyItems: null,
+    },
+  };
+};
+
+export const getWebConfig = () => {
+  return {
+    tool: {
+      name: "web",
+      label: "WEB访问",
+    },
+    params: {
+      resourceId: null,
     },
   };
 };
 
 export const getConfigMap = () => {
   const configMap = {
-    "ping": getPingConfig(),
-    "snmp": getSnmpConfig(),
-    "ssh": getSSHConfig(),
-  }
+    ping: getPingConfig(),
+    snmp: getSnmpConfig(),
+    ssh: getSSHConfig(),
+    telnet: getTelnetConfig(),
+    onvif: getOnvifConfig(),
+    "snmp-conn": getSnmpConnConfig(),
+    web: getWebConfig(),
+  };
 
   return configMap;
 };
@@ -104,28 +199,3 @@ export const resetConfig = (config) => {
   config.params = {};
   config.messages.splice(0, config.messages.length);
 };
-
-export const handlerTypeOpts = [
-  {
-    value: 1,
-    label: 'Get'
-  },
-  {
-    value: 2,
-    label: 'Get Next'
-  },
-  {
-    value: 3,
-    label: 'Table View'
-  },
-  {
-    value: 4,
-    label: 'Set'
-  },
-];
-
-export const versionOpts = [
-  { value: 1, label: 'v1' },
-  { value: 2, label: 'v2c' },
-  { value: 3, label: 'v3' },
-];

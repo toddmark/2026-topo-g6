@@ -91,7 +91,7 @@
     <hite-dialog title="提示" :visible.sync="accountChangeVisible" width="400px" custom-class="account-change-dialog" @close="accountChangeVisible = false">
       <p class="text">
         <svg-icon
-          icon-class="blue-warn"
+          icon-class="blue-warn2"
           style="width: 24; height: 24; vertical-align: middle"
           class-name="blue-warn"
         />

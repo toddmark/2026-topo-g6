@@ -1,11 +1,11 @@
 <template>
-  <hite-dialog :visible.sync="config.visible" :title="config.tool.label" width="1000px" top="20vh" @close="closeTool">
+  <hite-dialog class="common-dialog" :visible.sync="config.visible" :title="config.tool.label" width="1000px" top="20vh" @close="closeTool">
     <div class="protocols-tools-content">
       <hite-form ref="form" :model="config.params" label-width="120px" :disabled="started" :rules="rules">
         <hite-row :span="24" :gutter="20" style="margin-right: 25px">
           <hite-col :span="12">
-            <hite-form-item label="IP/域名" prop="ipAddress" key="ipAddress">
-              <ip-picker v-model="config.params.ipAddress" />
+            <hite-form-item label="IP地址" prop="ipAddress" key="ipAddress">
+              <ip-picker v-model="config.params.ipAddress" :readonlys="config.props.ipAddress.readonlys" />
             </hite-form-item>
           </hite-col>
           <hite-col :span="12">
@@ -15,13 +15,13 @@
             </hite-form-item>
           </hite-col>
           <hite-col :span="12">
-            <hite-form-item label="包数量" prop="packageCount" key="packageCount">
+            <hite-form-item label="发送包数量" prop="packageCount" key="packageCount">
               <el-input-number v-model="config.params.packageCount" :min="1" :max="100" controls-position="right"
                 placeholder="请输入" />
             </hite-form-item>
           </hite-col>
           <hite-col :span="12">
-            <hite-form-item label="包大小(字节)" prop="packageSize" key="packageSize">
+            <hite-form-item label="发送包大小(字节)" prop="packageSize" key="packageSize">
               <el-input-number v-model="config.params.packageSize" :min="10" :max="1000" controls-position="right"
                 placeholder="请输入" />
             </hite-form-item>

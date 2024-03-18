@@ -45,6 +45,14 @@ const getMessageCount = ({type = 0, status = 2} = {}) => {
   })
 }
 
+// 消息归类总数
+const getGroupCount = () => {
+  return opsRequest({
+    url: `/api/v1/notice/message/groupCount`,
+    method: 'get'
+  })
+};
+
 const pageMessage = (params) => {
   return opsRequest({
     url: '/api/v1/notice/message/list',
@@ -94,6 +102,7 @@ export default {
   ping,
   editPassword,
   getMessageCount,
+  getGroupCount,
   pageMessage,
   readMessage,
   readAllMessage,

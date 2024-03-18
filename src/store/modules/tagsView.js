@@ -80,6 +80,9 @@ const tagsView = {
     DEL_ALL_VISITED_VIEWS: state => {
       state.visitedViews = []
     },
+    DEL_ALL_CACHED_VIEWS: state => {
+      state.cachedViews = []
+    },
     UPDATE_VISITED_VIEW: (state, view) => {
       const updatingView = state.visitedViews.find((visitedView) => {
         return visitedView.path === view.path;

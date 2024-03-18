@@ -59,7 +59,7 @@ export default {
       renderer: "svg",
       loop: this.options.loop !== false,
       autoplay: this.options.autoplay !== false,
-      animationData: this.options.jsonData,
+      animationData: JSON.parse(JSON.stringify(this.options.jsonData)),
       rendererSettings: this.options.rendererSettings,
     });
     this.$emit("animCreated", this.anim);

@@ -74,6 +74,7 @@
                   :src="__getImgSrc(scope.row.icon)"
                   :preview-src-list="[__getImgSrc(scope.row.icon)]"
                 >
+                  <div slot="placeholder"></div>
                 </el-image>
               </div>
               <div
@@ -88,6 +89,7 @@
                   :src="__getImgSrc(scope.row.backplaneIcon)"
                   :preview-src-list="[__getImgSrc(scope.row.backplaneIcon)]"
                 >
+                  <div slot="placeholder"></div>
                 </el-image>
               </div>
             </template>
@@ -204,6 +206,7 @@
                 <hite-form-item label="设备图标" prop="icon" key="icon">
                   <img-setting
                     v-model="modelForm.icon"
+                    :category="metaCategory"
                     auto-commit
                     :imgSize="24"
                   >
@@ -221,6 +224,7 @@
                 >
                   <img-setting
                     v-model="modelForm.backplaneIcon"
+                    :category="boardCategory"
                     auto-commit
                     :imgSize="24"
                   >

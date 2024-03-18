@@ -9,10 +9,10 @@
           @load="getSyslogAlarmList"
         >
           <template #headers>
-            <hite-button @click="addTrapSetting"
+            <hite-button @click="addTrapSetting" permission="monitor:logRule:add"
               >新增</hite-button
             >
-            <hite-button @click="batchDelTrapSetting"
+            <hite-button @click="batchDelTrapSetting" permission="monitor:logRule:del"
               >删除</hite-button
             >
           </template>
@@ -77,7 +77,8 @@ export default {
             label: "告警等级",
             type: "template",
             enum: "monitor_detector_level",
-            width: 80,
+            width:100, 
+            widthFixed: true
           },
         ],
         operation: {
@@ -87,6 +88,7 @@ export default {
               label: "启用",
               icon: "start",
               act: this.enDisableReportRule,
+              permission: "monitor:logRule:enable",
               hide: true,
               validate: (row, index) => {
                 return row.enable == false;
@@ -96,6 +98,7 @@ export default {
               label: "停用",
               icon: "stop",
               act: this.enDisableReportRule,
+              permission: "monitor:logRule:enable",
               hide: true,
               validate: (row, index) => {
                 return row.enable == true;
@@ -106,6 +109,7 @@ export default {
               label: "编辑",
               icon: "edit",
               act: this.editRow,
+              permission: "monitor:logRule:edit",
               validate: (row, index) => {
                 return row.enable == false;
               },
@@ -113,6 +117,7 @@ export default {
             {
               label: "删除",
               icon: "delete",
+              permission: "monitor:logRule:del",
               act: this.deleteRow,
               validate: (row, index) => {
                 return row.enable == false;
@@ -177,7 +182,7 @@ export default {
       //   });
       //   return
       // }
-      this.$confirm("确认删除吗?", "提示", {
+      this.$hiteConfirm("确认删除吗?", "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
@@ -227,7 +232,7 @@ export default {
       });
     },
     deleteRow(row) {
-      this.$confirm("确认删除吗?", "提示", {
+      this.$hiteConfirm("确认删除吗?", "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",

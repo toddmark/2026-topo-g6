@@ -1,6 +1,6 @@
 export const receiverTypeOptions = [
   {
-    label: "全部(具备报表管理权限的所有用户)",
+    label: "全部",
     value: 0,
   },
   {

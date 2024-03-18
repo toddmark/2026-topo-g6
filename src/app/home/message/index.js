@@ -15,7 +15,7 @@ export default {
         // },
         selectMode: "multi",
         columns: [{ name: "content.content", label: "消息内容", width: 150 },
-        { name: "title", label: "告警名称", type: "template", width: 150 },
+        { name: "title", label: "告警名称", type: "template", className: "router-tool-tip-color", width: 150 },
         { name: "time", label: "时间", type: Date, width: 100 },
         { name: "alarm_status", label: "类型", type: "template", search: false, width: 100 },
         { name: "status", label: "状态", enum: "message_status", type: "template", width: 100 },
@@ -47,7 +47,7 @@ export default {
         // },
         selectMode: "multi",
         columns: [{ name: "content.content", label: "消息内容", width: 150 },
-        { name: "title", label: "报表名称", type: "template", width: 150 },
+        { name: "title", label: "报表名称", type: "template", className: "router-tool-tip-color", width: 150 },
         { name: "content.executeTime", label: "执行时间", type: Date, width: 100 },
         { name: "content.endTime", label: "结束时间", type: Date, width: 100 },
         { name: "status", label: "状态", enum: "message_status", type: "template", width: 100 },
@@ -79,11 +79,16 @@ export default {
       selectedData: treeData[0],
       // 请求锁
       requestId: "",
+      // 请求是否正在loading
+      ifPageLoading: false,
     };
   },
   computed: {
     ifSelectReport() {
       return this.selectedData.type == 2;
+    },
+    ifShowReadBtn() {
+      return this.selectedData.status != 2;
     },
     tableConfig() {
       const tableConfigMap = {
@@ -95,14 +100,15 @@ export default {
       return tableConfig;
     },
   },
-  mounted() {
-    this.refreshCount()
-  },
   methods: {
     typeClick(type) {
       this.type = type;
     },
-    async loadPage(config) {
+    loadPage(config) {
+      if (this.ifPageLoading) return;
+
+      this.ifPageLoading = true;
+
       // 闭包存储
       const requestId = Date.now();
       this.requestId = requestId;
@@ -137,7 +143,7 @@ export default {
             this.reportConfig.total = res.data.total;
           }
 
-          this.refreshCount();
+          return this.refreshCount();
         } else {
           // this.$message.error("读取消息失败：" + res.message);
           this.$errorTip("读取消息失败：" + res.message);
@@ -145,7 +151,9 @@ export default {
         }
       }).catch(err => {
         console.log(err);
-      })
+      }).finally(() => {
+        this.ifPageLoading = false;
+      });
     },
     readAll() {
       const { type } = this.selectedData;
@@ -200,7 +208,7 @@ export default {
       })
     },
     del({id}) { 
-      this.$confirm('确认删除吗?', '提示', {
+      this.$hiteConfirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
@@ -233,7 +241,7 @@ export default {
         });
         return
       }
-      this.$confirm('确认删除吗?', '提示', {
+      this.$hiteConfirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
@@ -299,7 +307,6 @@ export default {
       });
     },
     refreshData() {
-      this.refreshCount();
       this.$refs.table?.reloadData();
     },
     renderContent(h, { node, data }) {

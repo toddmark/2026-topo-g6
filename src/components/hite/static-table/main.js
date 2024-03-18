@@ -194,6 +194,13 @@ export default {
     activeActions(row, index) {
       let res = [];
       for (let raw of this.config.operation.actions) {
+        if (raw.permission) {
+          const ifHasPermission = this.$hasPermission(raw.permission);
+          if (!ifHasPermission) {
+            continue;
+          }
+        }
+
         let action = JSON.parse(JSON.stringify(raw));
         action.act = () => {
           raw.act(row, index, action.name);
@@ -414,6 +421,29 @@ export default {
         if (!this.$refs.table) return;
         resizeObserver.observe(this.$refs.tableWrapper);
       })
+    },
+    getColumnClassName({ column }) {
+      let columnClassNames = [];
+
+      if (column.type === "router" && !this.$$dialogOpen) {
+        columnClassNames.push("router-tool-tip-color");
+      }
+      
+      if (column.className) {
+        const classNameType = typeof column.className;
+        
+        if (classNameType === "string") {
+          columnClassNames.push(column.className);
+        } else if (classNameType === "function") {
+          const className = column.className();
+
+          if (typeof className === "string") {
+            columnClassNames.push(className);
+          }
+        }
+      }
+
+      return columnClassNames.join(" ");
     }
   },
   computed: {

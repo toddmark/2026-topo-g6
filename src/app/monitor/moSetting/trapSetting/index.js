@@ -47,16 +47,16 @@ export default {
         operation:{
           width: 150,
           actions: [
-            {label: "启用", icon: "start", act: this.enDisableReportRule, hide: true, validate:(row, index)=>{
+            {label: "启用", icon: "start", permission: "monitor:logRule:enable", act: this.enDisableReportRule, hide: true, validate:(row, index)=>{
               return row.enable == false;
             }},
-            {label: "停用", icon: "stop", act: this.enDisableReportRule, hide: true, validate:(row, index)=>{
+            {label: "停用", icon: "stop", permission: "monitor:logRule:enable", act: this.enDisableReportRule, hide: true, validate:(row, index)=>{
               return row.enable == true;
             }},
-            {name: 'edit', label: "编辑", icon: "edit", act: this.trapSettingEdit, validate:(row, index)=>{
+            {name: 'edit', label: "编辑", icon: "edit", permission: "monitor:logRule:edit", act: this.trapSettingEdit, validate:(row, index)=>{
               return row.enable == false;
             }},
-            {label: "删除", icon: "delete", act: this.delReportRule, validate:(row, index)=>{
+            {label: "删除", icon: "delete", permission: "monitor:logRule:del", act: this.delReportRule, validate:(row, index)=>{
               return row.enable == false;
             }}
           ]
@@ -118,7 +118,7 @@ export default {
       //   });
       //   return
       // }
-      this.$confirm('确认删除吗?', '提示', {
+      this.$hiteConfirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
@@ -168,7 +168,7 @@ export default {
         });
         return
       }
-      this.$confirm('确认删除吗?', '提示', {
+      this.$hiteConfirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'

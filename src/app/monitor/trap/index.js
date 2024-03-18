@@ -24,7 +24,7 @@ export default {
       tableConfig: {
         selectMode: "multi",
         columns: [
-          {name: "ip", label: "主题", type: "router", width: 220, router: {name: "trapDetail", params: "id"}},
+          {name: "label", label: "主题", type: "router", width: 220, router: {name: "trapDetail", params: "id"}},
           {
             name: "manageIp",
             label: "管理IP",
@@ -141,7 +141,7 @@ export default {
       })
     },
     delTrap(row) {
-      this.$confirm('确认删除吗?', '提示', {
+      this.$hiteConfirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
@@ -174,7 +174,7 @@ export default {
         });
         return
       }
-      this.$confirm('确认删除吗?', '提示', {
+      this.$hiteConfirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'

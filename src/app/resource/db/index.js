@@ -17,9 +17,9 @@ export default {
     showExport() {
       if(['network', 'switch'].includes(this.current.name)) {
         return true
-      } else if(this.currentNode.level == 2 && ['commserver', 'webcam', 'plc', 'PhysicalLink'].includes(this.current.name)) {
+      } else if(this.currentNode.level == 2 && ['server', 'webcam', 'plc', 'PhysicalLink'].includes(this.current.name)) {
         return true
-      } else if(this.currentNode.level == 3 && this.currentNode.parent && ['switch', 'commserver', 'webcam', 'plc', 'PhysicalLink'].includes(this.currentNode.parent.data.name)) {
+      } else if(this.currentNode.level == 3 && this.currentNode.parent && ['switch', 'server', 'webcam', 'plc', 'PhysicalLink'].includes(this.currentNode.parent.data.name)) {
         return true
       }
       return false
@@ -210,7 +210,7 @@ export default {
         this.$warn("请选择需要删除的资源!");
         return
       }
-      this.$confirm('确认删除选中的资源吗?', '提示', {
+      this.$hiteConfirm('确认删除选中的资源吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
@@ -233,7 +233,7 @@ export default {
       } else if (action == "edit") {
         this.editAction(row);
       } else if (action == "delete") {
-        this.$confirm('确认删除吗?', '提示', {
+        this.$hiteConfirm('确认删除吗?', '提示', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
           type: 'warning'

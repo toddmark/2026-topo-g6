@@ -10,7 +10,7 @@
         key="preview"
         v-if="isEdit && currentTopoId != null"
         content="退出编辑"
-        v-permission="[`topology:id:${currentTopoId}:edit`]"
+        v-permission="handlePermission()"
         placement="bottom"
       >
         <span @click="clickToolItem('preview')" class="tools-item">
@@ -20,7 +20,7 @@
       <el-tooltip
         key="save"
         v-if="isEdit && currentTopoId != null"
-        v-permission="[`topology:id:${currentTopoId}:edit`]"
+        v-permission="handlePermission()"
         content="保存"
         placement="bottom"
       >
@@ -31,7 +31,7 @@
       <el-tooltip
         key="edit"
         v-if="!isEdit && currentTopoId != null"
-        v-permission="[`topology:id:${currentTopoId}:edit`]"
+        v-permission="handlePermission()"
         content="编辑"
         placement="bottom"
       >
@@ -42,7 +42,7 @@
 
       <div
         v-if="currentTopoId != null"
-        v-permission="[`topology:id:${currentTopoId}:edit`]"
+        v-permission="handlePermission()"
       >
         <el-divider class="tools-divider" direction="vertical"></el-divider>
       </div>
@@ -154,6 +154,17 @@
         <!-- 背景设置 -->
         <el-tooltip key="bgSet" content="背景设置" placement="bottom">
           <span @click="clickToolItem('bgSet')" class="tools-item">
+            <hite-svg-theme :icon="'#icon-beijingshezhi'" />
+          </span>
+        </el-tooltip>
+        <!-- 设置大小 -->
+        <el-tooltip
+          key="sizeSet"
+          content="尺寸设置"
+          placement="bottom"
+          v-if="false"
+        >
+          <span @click="clickToolItem('sizeSet')" class="tools-item">
             <hite-svg-theme :icon="'#icon-beijingshezhi'" />
           </span>
         </el-tooltip>
@@ -464,6 +475,7 @@
             :key="item.value"
             :label="item.label"
             :value="item.value"
+            @click.native="changeSearchLabel(item.value)"
           >
           </el-option>
         </el-option-group>
@@ -748,52 +760,52 @@ export default {
       };
     },
 
-    handleSelect(e) {
-      const nodeId = e.id;
-      this.searchLabel = e.label;
-      let item = this.graph.find("node", (node) => {
-        return node.get("model").id === nodeId && node.getModel().showLabel;
-      });
+    // handleSelect(e) {
+    //   const nodeId = e.id;
+    //   this.searchLabel = e.label;
+    //   let item = this.graph.find("node", (node) => {
+    //     return node.get("model").id === nodeId && node.getModel().showLabel;
+    //   });
 
-      if (!item) {
-        item = this.graph.find("edge", (edge) => {
-          return edge.get("model").label === this.searchLabel;
-        });
-      }
+    //   if (!item) {
+    //     item = this.graph.find("edge", (edge) => {
+    //       return edge.get("model").label === this.searchLabel;
+    //     });
+    //   }
 
-      if (!item) {
-        item = this.graph.findById(nodeId);
-      }
+    //   if (!item) {
+    //     item = this.graph.findById(nodeId);
+    //   }
 
-      if (!item) {
-        this.$message.error("没有找到");
-        return;
-      }
+    //   if (!item) {
+    //     this.$message.error("没有找到");
+    //     return;
+    //   }
 
-      const nodes = this.graph.getNodes();
-      if (nodes.length > 0) {
-        nodes.forEach((item) => {
-          item.setState("selected", false);
-        });
-      }
+    //   const nodes = this.graph.getNodes();
+    //   if (nodes.length > 0) {
+    //     nodes.forEach((item) => {
+    //       item.setState("selected", false);
+    //     });
+    //   }
 
-      const edges = this.graph.getEdges();
-      if (edges.length > 0) {
-        edges.forEach((item) => {
-          item.setState("selected", false);
-        });
-      }
+    //   const edges = this.graph.getEdges();
+    //   if (edges.length > 0) {
+    //     edges.forEach((item) => {
+    //       item.setState("selected", false);
+    //     });
+    //   }
 
-      const combos = this.graph.getCombos();
-      if (combos.length > 0) {
-        combos.forEach((item) => {
-          item.setState("selected", false);
-        });
-      }
+    //   const combos = this.graph.getCombos();
+    //   if (combos.length > 0) {
+    //     combos.forEach((item) => {
+    //       item.setState("selected", false);
+    //     });
+    //   }
 
-      item.setState("selected", true);
-      executeAnimation(item, this.graph);
-    },
+    //   item.setState("selected", true);
+    //   executeAnimation(item, this.graph);
+    // },
 
     formatTooltip(val) {
       const filterVal = this.alarmTypes.find(
@@ -982,15 +994,19 @@ export default {
         }
       });
 
-      let combosOptions = [{ label: "分组名称", options: [] }];
-      combos.map((item) => {
-        combosOptions[0].options.push({
-          label: item.label,
-          value: this.specialId("comb", item.id),
-        });
-      });
+      // let combosOptions = [{ label: "分组名称", options: [] }];
+      // combos.map((item) => {
+      //   combosOptions[0].options.push({
+      //     label: item.label,
+      //     value: this.specialId("comb", item.id),
+      //   });
+      // });
 
-      this.searchResult = [...nodesOptions, ...edgesOptions, ...combosOptions];
+      this.searchResult = [
+        ...nodesOptions,
+        ...edgesOptions,
+        // ...combosOptions
+      ];
     },
 
     changeSearchLabel(val) {
@@ -1007,6 +1023,14 @@ export default {
 
     specialId(prefix, id) {
       return prefix + id;
+    },
+
+    handlePermission() {
+      if (this.toolConfig.name === "whole_network_topology") {
+        return true;
+      } else {
+        return [`topology:id:${this.currentTopoId}:edit`];
+      }
     },
   },
 };

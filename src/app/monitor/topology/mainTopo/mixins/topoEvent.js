@@ -2,10 +2,15 @@ import G6 from "@antv/g6";
 import service from "@/api/display/indicator.js";
 import { topoNodeData } from "../../constant";
 import { edgesToServer, formatEdgeColor, isActiveTooltip, isFloatImgById, isVirtualNode } from "../../g6Assets/utils";
+import { debounce, throttle } from "lodash";
 
 
 export default {
   methods: {
+    mouseLeaveForTip(dom) {
+      dom.innerHTML = '';
+      dom.style.opacity = 0;
+    },
 
     getTipInfo(evt) {
       const { item } = evt;
@@ -56,11 +61,12 @@ export default {
                 }
               })
 
-              const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
-              tooltipDom.innerHTML = `<ul>${liHtml}</ul>`;
-
-
-              getTipValue(this);
+              if (liHtml.length > 0) {
+                const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
+                tooltipDom.style.opacity = 1;
+                tooltipDom.innerHTML = `<ul>${liHtml}</ul>`;
+                getTipValue(this);
+              }
             }
           })
         }
@@ -79,35 +85,37 @@ export default {
                 const name = item.getAttribute('data-attr');
                 const valueDom = item.getElementsByClassName('value')[0];
                 // if (name.includes('usage')) {
-                if (tipObj[name].element === 'ratio') {
-                  // render progressbar
-                  const numValue = parseInt(res.data[name]) || 0;
-                  const progressHTML = `<div style="width: 170px;position: absolute; left:0; top: -42px;"
+                if (tipObj[name]) {
+                  if (tipObj[name].element === 'ratio') {
+                    // render progressbar
+                    const numValue = parseInt(res.data[name]) || 0;
+                    const progressHTML = `<div style="width: 170px;position: absolute; left:0; top: -42px;"
                     class="el-progress el-progress--line is-success el-progress--text-inside"
                   >
                     <div class="el-progress-bar">
                       <div class="el-progress-bar__outer" style="height: 16px; background-color: rgb(235, 238, 245);">
                         <div class="el-progress-bar__inner" style="width: ${numValue}%;">
-                          <div class="el-progress-bar__innerText" style="color: #fff;">
+                          <div class="el-progress-bar__innerText">
                             ${numValue}%
                           </div>
                         </div>
                       </div>
                     </div>
                   </div>`;
-                  valueDom.innerHTML = progressHTML;
-                } else if (tipObj[name].element === 'meta') {
-                  const dict = tipObj[name].dict;
-                  const metaName = res.data[name];
-                  const value = self.__getMetaLabel(metaName);
-                  valueDom.innerHTML = value;
-                } else if (tipObj[name].element === 'enum') {
-                  const dict = tipObj[name].dict;
-                  const dictValue = res.data[name];
-                  const value = self.__translateByEnum(dict, dictValue);
-                  valueDom.innerHTML = value;
-                } else {
-                  valueDom.innerHTML = res.data[name];
+                    valueDom.innerHTML = progressHTML;
+                  } else if (tipObj[name].element === 'meta') {
+                    const dict = tipObj[name].dict;
+                    const metaName = res.data[name];
+                    const value = self.__getMetaLabel(metaName);
+                    valueDom.innerHTML = value;
+                  } else if (tipObj[name].element === 'enum') {
+                    const dict = tipObj[name].dict;
+                    const dictValue = res.data[name];
+                    const value = self.__translateByEnum(dict, dictValue);
+                    valueDom.innerHTML = value;
+                  } else {
+                    valueDom.innerHTML = res.data[name];
+                  }
                 }
               })
             } else {
@@ -132,7 +140,11 @@ export default {
         virtualEdge.update({
           config: {
             isVirtualEdge: true
-          }
+          },
+          style: {
+            lineWidth: 1,
+            lineDash: 1,
+          },
         })
 
       }
@@ -258,7 +270,26 @@ export default {
     },
 
     initTopoEvent() {
+      let edgeAnchor = null;
       const graph = this.graph;
+
+      graph.on("mousedown", (evt) => {
+        if (evt.item) {
+          const controlPoints = evt.item.getModel().controlPoints;
+          if (controlPoints) {
+            controlPoints.forEach((item, index) => {
+              const distance = Math.sqrt(Math.pow(item.x - evt.x, 2) + Math.pow(item.y - evt.y, 2));
+              if (distance < 5) {
+                edgeAnchor = { item: evt.item, index };
+              }
+            })
+          }
+        }
+      });
+
+      graph.on("mouseup", (evt) => {
+        edgeAnchor = null;
+      });
 
       graph.on("canvas:drop", (evt) => {
         const type = this.$refs["topoTool"]?.dragElementType;
@@ -275,6 +306,18 @@ export default {
 
       graph.on("canvas:dragend", (evt) => { });
 
+      graph.on("canvas:mousemove", (evt) => {
+        if (edgeAnchor) {
+          const { x, y } = evt;
+          const edge = edgeAnchor.item;
+          const { controlPoints } = edge.getModel();
+          controlPoints[edgeAnchor.index] = { x: evt.x, y: evt.y };
+          edge.update({
+            controlPoints
+          })
+        }
+      });
+
       graph.on("canvas:click", (evt) => {
         const nodes = graph.findAllByState("node", "selected");
         // nodes.forEach((item) => {
@@ -285,6 +328,7 @@ export default {
         //   item.clearStates("selected");
         // });
         this.$refs["rightAttrBox"].toggleVisible(false);
+        this.editId = null;
       });
 
       graph.on("node:mouseenter", (evt) => {
@@ -315,19 +359,26 @@ export default {
         const { item } = evt;
         if (tooltipDom) {
           // !快速滑动时，动画的延迟会让前后数据重叠，所以，直接干掉数据节点,调试tooltip数据时，建议注释下行代码
-          tooltipDom.innerHTML = '';
+          this.mouseLeaveForTip(tooltipDom);
         }
       });
 
 
+      let tempStartEdge = null;
       graph.on("node:dragstart", (evt) => {
         this.isDraging = true;
         const { item } = evt;
-        const { id } = item.getModel();
+        const { id, parentId } = item.getModel();
         this.nowDrag = item;
         // if (isFloatImgById(id)) {
         //   item.toBack();
         // }
+        if (parentId) {
+          tempStartEdge = item.getEdges();
+          tempStartEdge.forEach(item => {
+            item.hide()
+          });
+        }
         item.toFront();
         this.sortLayerOrder();
       })
@@ -345,6 +396,12 @@ export default {
 
         // keycode 处理在分组中拖拽不灵敏的情况
         this.graph.updateCombos();
+        if (tempStartEdge) {
+          tempStartEdge.forEach(item => {
+            item.show();
+          })
+          tempStartEdge = null;
+        }
         // 这里设计不好，如果节点种类很多，需要考虑给节点注册 updateForm 事件，这样直接触发就可以，不用 if else 了
         if (isFloatImgById(id)) {
           this.config.backgroundSet.floatImg.x = x;
@@ -403,6 +460,7 @@ export default {
         }
       });
 
+
       graph.on("edge:click", (evt) => {
         const { item, target } = evt;
         graph.setItemState(item, "selected", !item.hasState("selected")); // 切换选中
@@ -410,8 +468,9 @@ export default {
 
       graph.on("edge:dblclick", (evt) => {
         const { item } = evt;
-        console.log("🚀 ~ graph.on ~ item:", item.getModel())
+        // console.log("🚀 ~ graph.on ~ item:", item.getModel())
         const model = item.getModel();
+        const { controlPoints } = model;
 
         if (this.$refs["topoTool"].isEdit) {
           if (model.isComboEdge) {
@@ -422,19 +481,92 @@ export default {
           this.$refs["rightAttrBox"].toggleVisible(result, this.config);
           this.editId = model.id;
         }
+
+        // get anchor
+        const mode = this.graph.getCurrentMode();
+
+        if (model.type.includes("polyline") && mode === 'editNode') {
+          if (!evt.target.get('name').includes('pointer-anchor')) {
+            //create anchor
+            const group = item.getContainer();
+            const anchorShape = group.find(ele => ele.get('name') === "mousemove-anchor")
+
+            if (anchorShape) {
+              const x = anchorShape.attr('x');
+              const y = anchorShape.attr('y');
+              const currentPoints = controlPoints || [];
+
+              const sourcePoint = item.getSource().getModel();
+              const targetPoint = item.getTarget().getModel();
+
+              currentPoints.push({ x, y });
+
+              const useAxis = Math.abs(sourcePoint.x - targetPoint.x) > Math.abs(sourcePoint.y - targetPoint.y) ? 'x' : 'y';
+
+              if (sourcePoint[useAxis] < targetPoint[useAxis]) {
+                currentPoints.sort((a, b) => {
+                  return a[useAxis] - b[useAxis];
+                })
+              }
+
+              if (sourcePoint[useAxis] > targetPoint[useAxis]) {
+                currentPoints.sort((a, b) => {
+                  return b[useAxis] - a[useAxis];
+                })
+              }
+
+              item.update({
+                controlPoints: currentPoints
+              })
+            }
+
+          } else {
+            //exist anchor and remove
+            const index = parseInt(evt.target.get('name'))
+            controlPoints.splice(index, 1);
+            item.update({
+              controlPoints: controlPoints
+            })
+          }
+        }
       });
 
       graph.on("edge:mouseenter", (evt) => {
+        if (this.isMoving) {
+          return;
+        }
+        this.isMoving = true;
         this.getTipInfo(evt);
+        setTimeout(() => {
+          this.isMoving = false;
+        }, 1000)
+
       })
 
       graph.on("edge:mouseleave", (evt) => {
         const { item } = evt;
         // !快速滑动时，动画的延迟会让前后数据重叠，所以，直接干掉数据节点,调试tooltip数据时，建议注释下行代码
         if (tooltipDom) {
-          tooltipDom.innerHTML = '';
+          this.mouseLeaveForTip(tooltipDom);
         }
+        item.update({
+          anchorPos: null
+        })
       });
+
+      graph.on("edge:mousemove", (evt) => {
+
+        const { item, x, y } = evt;
+        const model = item.getModel();
+        const mode = this.graph.getCurrentMode();
+
+        if (mode === 'editNode' && this.editId === model.id) {
+          // console.log("🚀 ~ graph.on ~ evt:",item, x, y)
+          item.update({
+            anchorPos: { x, y },
+          })
+        }
+      })
 
       graph.on("combo:click", (evt) => {
         const { item } = evt;
@@ -504,6 +636,24 @@ export default {
 
       graph.on("viewportchange", (evt) => {
         let matrix = evt.matrix;
+
+        let rulerScale = 5 * (matrix[0].toFixed(2));
+        if(rulerScale < 1) {
+          rulerScale = 1;
+        }
+
+        const vueHDom = document.getElementsByClassName('vue-ruler-h')[0];
+        const hChildren = vueHDom.children;
+        hChildren.forEach((span, index) => {
+          span.innerHTML = Math.round(index * rulerScale);
+        })
+
+        const vueVDom = document.getElementsByClassName("vue-ruler-v")[0];
+        const vChildren = vueVDom.children;
+        vChildren.forEach((span, index) => {
+          span.innerHTML = Math.round(index * rulerScale);
+        })
+
         if (this.config) {
           this.config.zoom = matrix[0];
           this.config.canvasX = matrix[6];

@@ -55,6 +55,7 @@ export default {
         if (val != null && val != "") {
           this.methods.splice(0, this.methods.length);
           if (val == "form") {
+            this.methods.push("beforeLoad");
             this.methods.push("onLoad");
           } else {
             let config = warehouse.getConfig(val);

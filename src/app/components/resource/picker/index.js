@@ -19,6 +19,10 @@ export default {
       require: false,
       default: "Subnet,device"
     },
+    limited :{
+      require: false,
+      default: ""
+    },
     filters: {
       required: false,
     },
@@ -229,7 +233,7 @@ export default {
               let data = null;
               if (typeof composeData === "function") {
                 const resultData = composeData({ data: res.data });
-                
+
                 if (isObject(resultData)) {
                   data = resultData;
                 }
@@ -329,6 +333,10 @@ export default {
 
       if(this.ignore != null && this.ignore.length > 0){
         filters.push(this.__newFilter("metaClass", "N_I", this.ignore));
+      }
+
+      if(this.limited != null && this.limited.length > 0){
+        filters.push(this.__newFilter("metaClass", "IN", this.limited));
       }
 
       if(this.filters != null){

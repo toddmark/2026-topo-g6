@@ -6,6 +6,27 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "39584894",
+      "name": "全屏",
+      "font_class": "quanping2",
+      "unicode": "e6ab",
+      "unicode_decimal": 59051
+    },
+    {
+      "icon_id": "39584893",
+      "name": "缩小",
+      "font_class": "suoxiao",
+      "unicode": "e6ac",
+      "unicode_decimal": 59052
+    },
+    {
+      "icon_id": "39571257",
+      "name": "替换",
+      "font_class": "a-Group8085",
+      "unicode": "e6aa",
+      "unicode_decimal": 59050
+    },
+    {
       "icon_id": "39456432",
       "name": "pdf",
       "font_class": "pdf",

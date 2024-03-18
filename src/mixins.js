@@ -95,7 +95,7 @@ Vue.mixin({
     },
     __toPage(to, close) {
       if (this.$$dialogOpen) {
-        // this.$warn("当前还有页面未关闭!");
+        // this.$warn("请先关闭当前弹窗!");
         console.log("当前还有页面未关闭!");
         return;
       }
@@ -110,7 +110,7 @@ Vue.mixin({
       }
       if (close) {
         if (this.$pageDirty == true) {
-          this.$confirm(this.unsaveCloseInfo, "提示", {
+          this.$hiteConfirm(this.unsaveCloseInfo, "提示", {
             cancelButtonClass: "el-button--mini",
             confirmButtonClass: "el-button--mini",
             cancelButtonText: "取消",
@@ -156,7 +156,7 @@ Vue.mixin({
     },
     $closeCurrent(callback) { // 关闭当前页，地址栏就是本页面
       if (this.$pageDirty) {
-        this.$confirm(this.unsaveCloseInfo, "提示", {
+        this.$hiteConfirm(this.unsaveCloseInfo, "提示", {
           cancelButtonClass: "el-button--mini",
           confirmButtonClass: "el-button--mini",
           cancelButtonText: "取消",
@@ -180,7 +180,7 @@ Vue.mixin({
         return
       }
       if (instance.unsave) {
-        this.$confirm(this.unsaveCloseInfo, "提示", {
+        this.$hiteConfirm(this.unsaveCloseInfo, "提示", {
           cancelButtonClass: "el-button--mini",
           confirmButtonClass: "el-button--mini",
           cancelButtonText: "取消",
@@ -454,7 +454,7 @@ Vue.mixin({
         value = value.trim();
       }
 
-      return value != null && value != "";
+      return value != null && value !== "";
     },
     __getMetaClass(name, template) {
       let metaClass = meta.getMetaClass(name, template);
@@ -794,9 +794,23 @@ Vue.mixin({
           } else {
             str = defalutValue + unit;
           }
+        } else if(unit.toLowerCase() == 's') { //秒就不进行转换了
+          if (fixed == null) {
+            fixed = 2
+          }
+          str = value.toFixed(fixed) + unit;
+        } else if(unit.toLowerCase() == 'ms') { //ms最多转换为s
+          if (fixed == null) {
+            fixed = 2
+          }
+          if(value > 1000) {
+            value = value / 1000
+            str = value.toFixed(fixed) + 's';
+          } else {
+            str = value.toFixed(fixed) + unit;
+          }
         } else {
           str = this.__tFormat(value, unit, fixed);
-
         }
         return str;
       }
@@ -832,7 +846,6 @@ Vue.mixin({
           }
           u = u + unit.slice(1);
           v = (v / 1000).toFixed(fixed);
-          console.log('u, v:', u, v);
           return this.__tFormat(v, u, fixed);
         }
       }

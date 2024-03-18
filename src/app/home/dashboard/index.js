@@ -38,12 +38,16 @@ import Link_topNSetting from './widget/link_topN/setting.vue'
 import Link_topNChart from './widget/link_topN/chart.vue'
 import Host_resource_last_samplingSetting from './widget/host_resource_last_sampling/setting.vue'
 import Host_resource_last_samplingChart from './widget/host_resource_last_sampling/chart.vue'
-import Subordinate_deviceSetting from './widget/subordinate_device/setting.vue';
-import Subordinate_deviceChart from './widget/subordinate_device/chart.vue';
-import HealthSetting from './widget/health/setting.vue';
-import HealthChart from './widget/health/chart.vue';
+import Subordinate_deviceSetting from './widget/subordinate_device/setting.vue'
+import Subordinate_deviceChart from './widget/subordinate_device/chart.vue'
+import HealthSetting from './widget/health/setting.vue'
+import HealthChart from './widget/health/chart.vue'
 import Operational_overviewSetting from './widget/operational_overview/setting.vue'
 import Operational_overviewChart from './widget/operational_overview/chart.vue'
+import Webcam_screenSetting from './widget/webcam_screen/setting.vue'
+import Webcam_screenChart from './widget/webcam_screen/chart.vue'
+import Device_backplateSetting from './widget/device_backplate/setting.vue'
+import Device_backplateChart from './widget/device_backplate/chart.vue'
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
 
@@ -95,7 +99,11 @@ export default {
     HealthSetting,
     HealthChart,
     Operational_overviewSetting,
-    Operational_overviewChart
+    Operational_overviewChart,
+    Webcam_screenSetting,
+    Webcam_screenChart,
+    Device_backplateSetting,
+    Device_backplateChart
   },
   props: {
     type: {}
@@ -161,7 +169,8 @@ export default {
         'topology',
         'link_topN',
         'host_resource_last_sampling',
-        'health'
+        'health',
+        'webcam_screen'
       ],
       selectedWidget: null,
       copyItem: null,
@@ -207,7 +216,7 @@ export default {
     },
     getItem(id) {
       if (this.beChanged) {
-        this.$confirm('有数据未保存，确认继续吗?', '提示', {
+        this.$hiteConfirm('有数据未保存，确认继续吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
           type: 'warning'
@@ -263,7 +272,7 @@ export default {
     },
     goback() {
       if (this.beChanged) {
-        this.$confirm('有数据未保存，要返回吗?', '提示', {
+        this.$hiteConfirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
           type: 'warning'
@@ -402,6 +411,9 @@ export default {
             this.renameLock = false
             this.renameLock = ''
             this.getDashboardList()
+            if(this.currItem.id === item.id) {
+              this.currItem.label = item.label
+            }
           } else {
             this.renameLock = false
             // this.$message({
@@ -426,7 +438,7 @@ export default {
         });
         return
       }
-      this.$confirm('确认删除吗?', '提示', {
+      this.$hiteConfirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'

@@ -118,7 +118,7 @@ export default {
       this.$toPage("ipScan", true);
     },
     stop() {
-      this.$confirm("确认终止扫描吗?", "提示", {
+      this.$hiteConfirm("确认终止扫描吗?", "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
@@ -141,7 +141,7 @@ export default {
         .catch(() => {});
     },
     cover() {
-      this.$confirm("确认覆盖吗?", "提示", {
+      this.$hiteConfirm("确认覆盖吗?", "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
@@ -164,7 +164,7 @@ export default {
         .catch(() => {});
     },
     moveAllToWhiteList() {
-      this.$confirm("确认全部加入白名单吗?", "提示", {
+      this.$hiteConfirm("确认全部加入白名单吗?", "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
@@ -192,7 +192,7 @@ export default {
     async addManagerWhiteList({ ifShowConfirm = true, data }) {
       try {
         if (ifShowConfirm) {
-          await this.$confirm("确认加入白名单吗?", "提示", {
+          await this.$hiteConfirm("确认加入白名单吗?", "提示", {
             confirmButtonText: "确定",
             cancelButtonText: "取消",
             type: "warning",

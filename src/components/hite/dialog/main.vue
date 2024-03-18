@@ -39,6 +39,8 @@
 <script>
   export default {
     name: 'HiteDialog',
+    // 不想继承所有父组件的内容,同时也不在组件根元素dom上显示属性
+    inheritAttrs: false,
     props: {
       title: {
         type: String,

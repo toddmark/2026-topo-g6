@@ -197,7 +197,7 @@ export default {
       this.$refs.table.reloadData();
     },
     stop(row, index) {
-      this.$confirm("确认终止扫描吗?", "提示", {
+      this.$hiteConfirm("确认终止扫描吗?", "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
@@ -220,7 +220,7 @@ export default {
         .catch(() => {});
     },
     deleteRow(row) {
-      this.$confirm("确认删除吗?", "提示", {
+      this.$hiteConfirm("确认删除吗?", "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
@@ -378,7 +378,7 @@ export default {
       });
     },
     scan() {
-      this.$confirm("确认开启扫描任务吗?", "提示", {
+      this.$hiteConfirm("确认开启扫描任务吗?", "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",

@@ -105,10 +105,12 @@ export default {
           left: 50,
           right: 60,
           bottom: gridBottom,
+          containLabel: true
         },
         tooltip: {},
         xAxis: {
           type: this.data.dataSource.xAxis.type,
+          boundaryGap: false,
           data: this.data.dataSource.xAxis.data,
           min: this.data.dataSource.xAxis.data[0],
           max: this.data.dataSource.xAxis.data[
@@ -121,15 +123,9 @@ export default {
           },
           axisLabel: {
             color: this.$$theme == "dark" ? "#FFFFFF" : "#262626",
-            // showMinLabel: true,
-            showMaxLabel: true,
-            hideOverlap: false,
-            formatter: function (value) {
-              return utils.timestampToString(value, "YYYY-MM-dd HH:mm:ss");
-            },
-          },
-          axisTick: {
-            // interval: 0
+            // formatter: function (value) {
+            //   return utils.timestampToString(value, "YYYY-MM-dd HH:mm:ss");
+            // },
           },
         },
         yAxis: {

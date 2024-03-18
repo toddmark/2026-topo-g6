@@ -6,6 +6,7 @@
         <hite-button
           v-if="ifShowEditBtn && !form.enable"
           key="edit"
+          permission="monitor:logRule:edit"
           @click="goEdit"
           >编辑</hite-button
         >
@@ -19,6 +20,7 @@
         <hite-button
           v-if="ifDetailMode || ifEditMode"
           key="add"
+          permission="monitor:logRule:add"
           @click="goAdd"
           >新增</hite-button
         >
@@ -374,7 +376,7 @@ export default {
     },
     goback() {
       if(this.unsave) {
-        this.$confirm('有数据未保存，要返回吗?', '提示', {
+        this.$hiteConfirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
           type: 'warning'

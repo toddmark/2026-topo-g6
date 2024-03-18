@@ -111,7 +111,7 @@ export default {
       samplingDialogLoading: false,
       samplingForm: getDefaultSamplingForm(),
       samplingFormRules: {
-        ipRange: { type: "array", required: true, message: "不能为空", trigger: "change" },
+        // ipRange: { type: "array", required: true, message: "不能为空", trigger: "change" },
       },
       // sampling指标采集dialog -- end
       // trap接收设置dialog -- start
@@ -219,7 +219,7 @@ export default {
       this.$refs.edit.resetFields();
     },
     deleteOne(row) {
-      this.$confirm("确认删除吗?", "提示", {
+      this.$hiteConfirm("确认删除吗?", "提示", {
         cancelButtonClass: "el-button--mini",
         confirmButtonClass: "el-button--mini",
         cancelButtonText: "取消",
@@ -345,9 +345,9 @@ export default {
     confirmSamplingReceive() {
       this.$refs.samplingForm.validate((valid) => {
         if (!valid) return;
-        
+
         const form = {...this.samplingForm};
-        
+
         appAccoutService.updateSamplingInfo(form).then(res => {
           if(res.status === 200) {
             this.$message({
@@ -376,7 +376,7 @@ export default {
       const { _parentRow: { appId } } = row;
       this.trapReceiveDialogVisible = true;
       this.trapReceiveDialogLoading = true;
-      
+
       appAccoutService.getTrapInfo(appId)
         .then((res) => {
           if (res.status == 200) {
@@ -390,7 +390,7 @@ export default {
             const enable = Boolean(data.enable);
             const port = splitString({ data: data.port });
             const ip = splitString({ data: data.ip });
-            
+
             this.trapReceiveForm = { ...res.data, enable, port, ip };
           } else {
             this.cancelTrapReceive();
@@ -412,7 +412,7 @@ export default {
         const form = {...this.trapReceiveForm};
         form.port = form.port.join(',');
         form.ip = form.ip.join(',');
-        
+
         appAccoutService.updateTrapInfo(form).then(res => {
           if(res.status === 200) {
             this.$message({
@@ -441,7 +441,7 @@ export default {
       const { _parentRow: { appId }, id, } = row;
       this.syslogReceiveDialogVisible = true;
       this.syslogReceiveDialogLoading = true;
-      
+
       appAccoutService.getSyslogInfo(appId)
         .then((res) => {
           if (res.status == 200) {
@@ -483,7 +483,7 @@ export default {
         form.level = form.level.join(',');
         form.ip = form.ip.join(',');
         form.port = form.port.join(',');
-        
+
         appAccoutService.updateSyslogInfo(form).then(res => {
           if(res.status === 200) {
             this.$message({

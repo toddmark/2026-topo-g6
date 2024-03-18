@@ -38,7 +38,7 @@ export default {
           this.$refs["rightAttrBox"].toggleVisible(false);
           this.graph.setMode("default");
           if (this.unSaveChange) {
-            this.$confirm('是否保存对当前拓扑图所做的更改？', '提示', {
+            this.$hiteConfirm('是否保存对当前拓扑图所做的更改？', '提示', {
               confirmButtonText: '保存',
               cancelButtonText: '不保存',
               type: 'info'
@@ -92,7 +92,7 @@ export default {
           break;
 
         case "delete":
-          this.$confirm("是否删除所选节点或链路？", "提示").then(res => {
+          this.$hiteConfirm("是否删除所选节点或链路？", "提示").then(res => {
             this.delete();
           }).catch(res => {
             console.log(res)
@@ -322,6 +322,10 @@ export default {
           this.$refs["backgroundSetDialog"].dialogVisible = true;
           break;
 
+        case "sizeSet":
+          this.$refs["sizeSetDialog"].visible = true;
+          break;
+
         case "syncSet":
           // this.$refs["syncSetDialog"].visible = true;
           break;
@@ -360,6 +364,7 @@ export default {
             })
           });
           this.graph.changeData(renderData);
+          topoToolVue.getTopoSearchResult();
           break;
 
         case "edgeLabel":

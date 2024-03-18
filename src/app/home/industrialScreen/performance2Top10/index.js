@@ -11,7 +11,7 @@ export default {
       type: Object,
       default: () => {
         return {
-          dataChangeSeconds:5,
+          dataChangeSeconds: 5,
           title: null,
           resourceClass: null,
           indicators: []
@@ -34,17 +34,22 @@ export default {
           show: true,
           trigger: 'axis',
           axisPointer: {
-            type: 'none'
+            type: 'line',
+            lineStyle: {
+              color: 'rgba(172,223,245,0.1)',
+              type: "solid",
+              width: 52,
+            }
           },
           triggerOn: 'mousemove',
           className: 'echart-tooltip',
-          appendToBody:false,
+          appendToBody: false,
           position: function (point, params, dom, rect, size) {
             let obj = {top: 26};
             if (point[0] < size.viewSize[0] * 0.7) { //在左侧
-              obj.left = point[0] + 10;
+              obj.left = point[0] + 26;
             } else {
-              obj.right = size.viewSize[0] - point[0] + 10;
+              obj.right = size.viewSize[0] - point[0] + 26;
             }
             return obj;
           },
@@ -109,7 +114,7 @@ export default {
           {
             name: 'link',
             type: 'bar',
-            barWidth: 20,
+            barWidth: 30,
             label: {
               show: false
             },
@@ -127,10 +132,7 @@ export default {
                 ]
               )
             },
-            showBackground: true,
-            backgroundStyle: {
-              color: 'rgba(172,223,245,0.1)'
-            },
+            showBackground: false,
             data: [] // [25, 30, 34, 74, 39] 从左到右
           }
         ]
@@ -141,17 +143,17 @@ export default {
     this.changeData()
   },
   methods: {
-    onApplyTabChange(nextTabIndex){
+    onApplyTabChange(nextTabIndex) {
       this.nextDataIndex = 0;
       this.nextTabIndex = nextTabIndex;
       this.changeData();
     },
     changeData() {
-      if(this.lock){
+      if (this.lock) {
         return;
       }
       if (this.nextDataIndex === 0) { //需要加载数据
-        this.lock=true;
+        this.lock = true;
         this.loadData().then(() => {
           this.currentTabIndex = this.nextTabIndex;
           this.nextTabIndex = this.nextTabIndex + 1;
@@ -169,7 +171,15 @@ export default {
             this.$refs.basePanel.changeTab();
             this.chartHighlightNext(lastDataIndex, this.currentDataIndex);
           })
-          this.lock=false;
+          this.lock = false;
+        }).catch(() => {
+          //数据加载失败，则跳过这个失败的tab加载下一个tab
+          this.nextTabIndex = this.nextTabIndex + 1;
+          if (this.nextTabIndex >= this.config.indicators.length) {
+            this.nextTabIndex = 0;
+          }
+          this.$refs.basePanel.changeTabFailed()
+          this.lock = false;
         });
       } else { //不加载数据，轮播下个数据
         let lastDataIndex = this.currentDataIndex;
@@ -183,7 +193,7 @@ export default {
     },
     chartHighlightNext(lastIndex, nextIndex) {
       this.chart.dispatchAction({
-          type: 'hideTip'
+        type: 'hideTip'
       });
       this.chart.dispatchAction({
         type: 'showTip',
@@ -202,6 +212,8 @@ export default {
       }).then(res => {
         if (res.status === 200) {
           this.dataList[this.nextTabIndex] = res.data[0];
+        } else {
+          return Promise.reject(res.message);
         }
       });
     },
@@ -223,7 +235,7 @@ export default {
     }
   },
   destroyed() {
-    if(this.chart){
+    if (this.chart) {
       this.chart.dispose();
     }
   },
