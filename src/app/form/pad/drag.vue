@@ -37,7 +37,7 @@ export default {
       value: ""
     }
   },
-  created() { 
+  created() {
   },
   mounted() {
   },
@@ -70,10 +70,10 @@ export default {
       transform: translateY(-50%);
       right: 2px;
       z-index: 999;
-      display: none;
+      display: block;
       width: 24px;
       height: 24px;
-      background: #414654;
+      background: var(--header-row-class-name-bg);
       border-radius: 2px 2px 2px 2px;
       text-align: center;
     }
