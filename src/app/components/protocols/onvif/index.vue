@@ -83,7 +83,7 @@
       <span slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeTool">取消</hite-button>
         <!-- <hite-button v-if="flvPlayer" type="primary" @click="closeFlv"
-          >关闭监控</hite-button
+          >停止</hite-button
         > -->
         <hite-button type="primary" :loading="started" @click="openFlv"
           >执行</hite-button
@@ -133,11 +133,10 @@ export default {
       messages: [],
       fangwenxieyiOpts,
       flvPlayer: null,
-      currentParams: null,
+      currentReqData: null,
+      currentResData: null,
+      keepAliveTimer: null,
     };
-  },
-  destroyed() {
-    this.closeFlv();
   },
   methods: {
     validate() {
@@ -158,6 +157,7 @@ export default {
     },
     closeTool() {
       this.config.visible = false;
+      this.closeFlv();
 
       this.$nextTick(() => {
         this.config.tool = {};
@@ -165,23 +165,24 @@ export default {
         this.messages = [];
         this.started = false;
         this.flvPlayer = null;
-        this.currentParams = null;
+        this.currentReqData = null;
 
         this.$emit("close");
       });
     },
     openFlv() {
-      this.validate().then(() => {
-        this.closeFlv();
+      this.closeFlv();
 
+      this.validate().then(() => {
         const { samplingId: appId } = this.config.params;
         const params = { appId };
         const { username, password, ipAddress } = this.config.params;
         const data = { username, password, ipAddress };
+        const reqData = { params, data };
         this.started = true;
 
         toolService
-          .openCamera({ params, data })
+          .openCamera(reqData)
           .then((res) => {
             if (res.status === 200) {
               const resData = getObject(res.data);
@@ -193,7 +194,8 @@ export default {
               }
 
               if (flvjs.isSupported()) {
-                this.currentParams = cloneDeep(data);
+                this.currentReqData = cloneDeep(reqData);
+                this.currentResData = cloneDeep(resData);
                 const videoElement = document.getElementById("videoElement");
 
                 this.flvPlayer = flvjs.createPlayer({
@@ -208,6 +210,8 @@ export default {
                 this.flvPlayer.attachMediaElement(videoElement);
                 this.flvPlayer.load();
                 this.flvPlayer.play();
+
+                this.keepAlive();
               }
             } else {
               const msg = res.message || "获取视频地址失败";
@@ -220,26 +224,60 @@ export default {
       });
     },
     closeFlv() {
-      if (this.flvPlayer) {
-        this.flvPlayer.destroy();
-        this.flvPlayer = null;
+      if (this.currentReqData?.data?.ipAddress) {
+        const reqData = {
+          deviceIp: this.currentReqData?.data?.ipAddress,
+          appId: this.currentReqData?.params?.appId,
+        };
+        toolService.closeCamera({ params: reqData }).then((res) => {
+          if (res.status === 200) {
+            if (this.flvPlayer) {
+              this.flvPlayer.destroy();
+              this.flvPlayer = null;
+            }
+            // const message = res.message || "关闭成功";
+            // this.$message.success(message);
+            this.clearKeepAlive();
+          } else {
+            this.$errorTip(res.message);
+          }
+        });
       }
-      // if (this.currentParams?.ipAddress) {
-      //   const closeCamera = () => Promise.resolve({ status: 200 });
+    },
+    keepAlive({ immediate = false, timeout = 60000 } = {}) {
+      const refresh = () => {
+        const { token } = getObject(this.currentResData);
+        const appId = this.currentReqData?.params?.appId;
+        const params = {
+          token,
+          appId,
+        };
+        return toolService.keepAlive({ params }).then((res) => {
+          if (res.status != 200) {
+            throw new Error("status is not 200");
+          }
+        });
+      };
 
-      //   closeCamera(this.currentParams.ipAddress).then((res) => {
-      //     if (res.status === 200) {
-      //       if (this.flvPlayer) {
-      //         this.flvPlayer.destroy();
-      //         this.flvPlayer = null;
-      //       }
-      //       const message = res.message || "关闭成功";
-      //       this.$message.success(message);
-      //     } else {
-      //       this.$errorTip(res.message);
-      //     }
-      //   });
-      // }
+      const intervalRefresh = () => {
+        this.clearKeepAlive();
+
+        return refresh().finally(() => {
+          this.keepAlive({ timeout });
+        });
+      };
+
+      if (immediate) {
+        intervalRefresh();
+      } else {
+        this.keepAliveTimer = setTimeout(intervalRefresh, timeout);
+      }
+    },
+    clearKeepAlive() {
+      if (this.keepAliveTimer) {
+        clearTimeout(this.keepAliveTimer);
+        this.keepAliveTimer = null;
+      }
     },
   },
 };

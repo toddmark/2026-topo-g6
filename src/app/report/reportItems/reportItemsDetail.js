@@ -26,7 +26,8 @@ export default {
       subDatasets: [],
       dataUrl: '',
       reportType: [],
-      pageHeight: {}
+      pageHeight: {},
+      ifShowDownloadBtn: false,
     }
   },
   watch: {
@@ -79,6 +80,7 @@ export default {
         if(res.status == 200){
           this.reportType = !res.data.reportType? []: res.data.reportType.split(',')
           this.reportName = res.data.reportName
+          this.ifShowDownloadBtn = true;
         }else{
           // this.$message.error(res.message);
           this.$errorTip(res.message)

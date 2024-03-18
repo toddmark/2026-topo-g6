@@ -3,7 +3,7 @@
     <slot slot="title">
       <span class="el-dialog__title title">个人偏好</span>
     </slot>
-    <el-form class="form">
+    <el-form class="form hite-form">
       <!-- <el-form-item label="语言"> </el-form-item>
       <el-form-item label="字体"> </el-form-item> -->
       <el-form-item label="外观">
