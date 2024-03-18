@@ -1,10 +1,12 @@
 import widgetService from "@/api/home/widget/widgetService";
 import ImgSetting from "@/app/components/imgSetting";
+import noData from "@/app/home/components/no-data"
 
 export default {
   name: 'widgetChart',
   components: {
-    ImgSetting
+    ImgSetting,
+    noData
   },
   props: {
     settingData: {
