@@ -66,6 +66,7 @@
     <SshVue :config="sshConfig" />
     <SnmpVue :config="snmpConfig" />
     <TelnetVue :config="telnetConfig" />
+    <OnvifVue :config="onvifConfig" />
     <!-- ↑ 右键菜单组件 ↑ -->
 
     <hite-beeper
@@ -130,6 +131,7 @@ import SnmpConnVue from "@/app/components/protocols/snmpConn/index.vue";
 import SshVue from "@/app/components/protocols/ssh/index.vue";
 import SnmpVue from "@/app/components/protocols/snmp/index.vue";
 import TelnetVue from "@/app/components/protocols/telnet/index.vue";
+import OnvifVue from "@/app/components/protocols/onvif/index.vue";
 
 // 工具
 import registryTopoNode from "../g6Assets/topoNode";
@@ -163,6 +165,7 @@ import {
 import resourceService from "@/api/cmdb/resourceService";
 import { nodeLabelOptions } from "../constant";
 import {
+  getOnvifConfig,
   getPingConfig,
   getSnmpConfig,
   getSnmpConnConfig,
@@ -214,6 +217,7 @@ export default {
     SshVue,
     SnmpVue,
     TelnetVue,
+    OnvifVue,
   },
   computed: {
     isEdit() {
@@ -253,6 +257,7 @@ export default {
       sshConfig: getSSHConfig(),
       snmpConfig: getSnmpConfig(),
       telnetConfig: getTelnetConfig(),
+      onvifConfig: getOnvifConfig(),
     };
   },
 
