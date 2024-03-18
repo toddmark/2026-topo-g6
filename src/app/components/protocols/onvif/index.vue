@@ -19,7 +19,7 @@
           <hite-row :span="24" :gutter="20" style="margin-right: 25px">
             <hite-col :span="12">
               <hite-form-item label="IP地址" prop="ipAddress" key="ipAddress">
-                <ip-picker v-model="config.params.ipAddress" meta="webcam" />
+                <ip-picker v-model="config.params.ipAddress" meta="webcam" :readonlys="[started, started, started, started]" />
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
