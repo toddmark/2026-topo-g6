@@ -141,6 +141,12 @@ import { reject } from "lodash";
           this.showLoading = false
           this.$refs.errNotice.open(msg)
         })
+      },
+      closeFlv() {
+        if (this.flvPlayer) {
+          this.flvPlayer.destroy();
+          this.flvPlayer = null;
+        }
       }
     },
     destroyed() {
