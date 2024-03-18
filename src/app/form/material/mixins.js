@@ -27,9 +27,9 @@ export default {
   computed: {
     localStyle() {
       if(this.element != null && this.element.style != null){
-        return this.element.style;
+        return Object.assign({ 'margin-top': '2px'}, this.element.style);
       }
-      return {};
+      return { 'margin-top': '2px'};
     },
     localReadonly() {
       if(this.readonly == true){

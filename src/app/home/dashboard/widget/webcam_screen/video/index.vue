@@ -1,6 +1,6 @@
 <template>
   <div class="webcam_video-container">
-    <div class="video-wrapper">
+    <div class="video-wrapper" v-loading="showLoading" element-loading-spinner="el-icon-loading" element-loading-background="#191919">
       <video
         id="videoElement"
         ref="videoElement"
@@ -14,10 +14,11 @@
     <sampling-select
       v-model="samplingId"
       v-show="false"
-      @change="samplingSelectChange"
     ></sampling-select>
     <err-notice ref="errNotice"></err-notice>
-    <no-data v-if="showLoading" text="加载中..." class="concerned_indicators_no_data"></no-data>
+    <div class="open-video" v-show="playShow">
+      <svg-icon icon-class="wd-webcam_screen-play" style="width: 24px; height: 24px; cursor: pointer;" @click="openVideo"/>
+    </div>
   </div>
 </template>
 <script>
@@ -26,16 +27,13 @@
    import resourceService from "@/api/cmdb/resourceService";
    import toolService from "@/api/operation/toolService.js";
    import samplingSelect from "@/app/components/sampling-select/index.vue";
-   import noData from "@/app/home/components/no-data"
    import flvjs from "flv.js";
-import { reject } from "lodash";
 
    export default {
     name: 'scatterChart',
     components: {
       errNotice,
       samplingSelect,
-      noData
     },
     props: {
       settingData: {
@@ -50,11 +48,14 @@ import { reject } from "lodash";
         username: '',
         password: '',
         flvPlayer: null,
-        showLoading: true,
+        showLoading: false,
+        playShow: true
       }
     },
     methods: {
-      samplingSelectChange() {
+      openVideo() {
+        this.showLoading = true
+        this.playShow = false
         this.repaitChart()
       },
       repaitChart() {
@@ -166,11 +167,29 @@ import { reject } from "lodash";
     background: var(--dashboard-chart-bg);
     .video-wrapper {
       height: 100%;
-
+      ::v-deep .el-loading-spinner {
+        margin-top: 0;
+        transform: translateY(-50%);
+        height: 30px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        i {
+          color: #fff;
+          font-size: 24px;
+        }
+      } 
     }
-    .concerned_indicators_no_data {
+    .open-video {
       position: absolute;
-      background: var(--dashboard-chart-bg);
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: #191919;
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
   }
 </style>

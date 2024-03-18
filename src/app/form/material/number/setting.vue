@@ -1,5 +1,5 @@
 <template>
-  <el-form :model="element" ref="element" label-width="100px">
+  <el-form :model="element" ref="element" label-width="60px">
     <el-form-item label="标识">
       <el-input v-model="element.name"></el-input>
     </el-form-item>
@@ -20,13 +20,13 @@
     <el-form-item label="最小值">
       <el-input-number v-model="element.parameters.min" :controls="false" :min="0" :max="Infinity"></el-input-number>
     </el-form-item>
-    <el-form-item label="计数器步长">
+    <el-form-item label="步长">
       <el-input-number v-model="element.parameters.step" :controls="false" :min="0" :max="Infinity"></el-input-number>
     </el-form-item>
     <el-form-item label="数值精度">
       <el-input-number v-model="element.parameters.precision" :controls="false" :min="0"></el-input-number>
     </el-form-item>
-    <el-form-item label="控制按钮位置">
+    <el-form-item label="按钮位置">
       <hite-select v-model="element.parameters.controlsPosition" :options="[
         { value: 'right', label: '靠右' },
         { value: 'null', label: '正常' },

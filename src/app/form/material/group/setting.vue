@@ -1,5 +1,5 @@
 <template>
-      <el-form label-width="70px">
+      <el-form label-width="60px">
         <el-form-item label="标识">
           <el-input v-model="element.name"></el-input>
         </el-form-item>

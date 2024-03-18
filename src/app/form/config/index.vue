@@ -29,7 +29,7 @@
                 </el-col> -->
           <el-col :span="21" v-show="importConfig.text != ''">
             <el-form-item label="内容" label-width="100px">
-              <span>{{ importConfig.text }}</span>
+              <el-input v-model="importConfig.text" type="textarea" :rows="24"></el-input>
             </el-form-item>
           </el-col>
         </el-row>

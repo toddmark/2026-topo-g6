@@ -7,7 +7,7 @@
     <hite-collapse-item title="设置" name="setting">
       <div class="setting-wrapper">
         <div class="column-main">
-          <el-form label-width="70px" :model="form" :rules="rules" style="display: flex; justify-content: left;">
+          <el-form label-width="60px" :model="form" :rules="rules" style="display: flex; justify-content: left;">
             <draggable v-model="form.tableConfig.columns" filter=".column-btn" class="col-draggable">
               <template v-if="form.tableConfig.columns && form.tableConfig.columns.length > 0">
                 <div class="table-col" v-for="(column, index) in form.tableConfig.columns" :class="{active: clickIndex===index}" :key="index" @click="clickIndex=index">
