@@ -141,6 +141,12 @@ import { reject } from "lodash";
           this.showLoading = false
           this.$refs.errNotice.open(msg)
         })
+      },
+      closeFlv() {
+        if (this.flvPlayer) {
+          this.flvPlayer.destroy();
+          this.flvPlayer = null;
+        }
       }
     },
     destroyed() {
@@ -150,7 +156,7 @@ import { reject } from "lodash";
 </script>
 
 <style lang="scss" scoped>
-  .scatterChart-container {
+  .webcam_video-container {
     width: 100%;
     min-width: 400px;
     height: 100%;
