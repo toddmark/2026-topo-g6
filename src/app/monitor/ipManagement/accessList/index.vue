@@ -68,15 +68,6 @@
 <script src="./index.js"></script>
 
 <style lang="scss" scoped>
-.dialog-wrapper {
-  padding: 25px 5px 20px 29px;
-
-  .alertType-checkbox {
-    line-height: 32px;
-    margin-right: 8px;
-  }
-}
-
 .alert-display {
   padding: 5px 16px;
   background: rgba(20, 137, 244, 0.1);
@@ -164,6 +155,16 @@
 
     .hite-form .el-form-item {
       margin-bottom: 8px;
+    }
+  }
+}
+.scan-parameters-dialog {
+  .dialog-wrapper {
+    padding: 25px 5px 20px 29px !important;
+
+    .alertType-checkbox {
+      line-height: 32px;
+      margin-right: 8px;
     }
   }
 }
