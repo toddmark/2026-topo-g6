@@ -102,12 +102,12 @@
             },
             axisLabel: {
               color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-              // showMinLabel: true,
-              showMaxLabel: true,
-              hideOverlap: false,
-              formatter: function (value) {
-                return utils.timestampToString(value, "YYYY-MM-dd HH:mm:ss");;
-              }
+              // // showMinLabel: true,
+              // showMaxLabel: true,
+              // hideOverlap: false,
+              // formatter: function (value) {
+              //   return utils.timestampToString(value, "YYYY-MM-dd HH:mm:ss");;
+              // }
             },
             axisTick: {
               // interval: 0
