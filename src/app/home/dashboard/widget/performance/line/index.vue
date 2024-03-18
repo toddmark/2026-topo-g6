@@ -141,6 +141,8 @@
           beginTime: this.beginTime,
           endTime: this.endTime,
           config: this.settingData,
+          relateResourceId: this.settingData.relateResourceId,
+          relateResourceClass: this.settingData.relateResourceClass,
           indicatorParams: this.settingData.indicatorPageSelected.map(item => ({
             resourceClass: item.resourceClass,
             resourceId: item.resourceId,
