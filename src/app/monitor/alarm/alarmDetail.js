@@ -281,6 +281,7 @@ export default {
                 if (!result.map(item => item.ip).includes(item.ip)) {
                   result.push({
                     ...originData,
+                    portName: "--",
                     indicator: "通断状态",
                     value: "断开"
                   })
@@ -315,7 +316,7 @@ export default {
           if (!this.form.detectorExpression) {
             this.form.detectorExpression = {};
           }
-          if(this.form.alarmType == 'perf' && this.form.snapshotIndicatorValue) {
+          if (this.form.alarmType == 'perf' && this.form.snapshotIndicatorValue) {
             this.snapshotData = JSON.parse(this.form.snapshotIndicatorValue)
           } else {
             this.snapshotData = null

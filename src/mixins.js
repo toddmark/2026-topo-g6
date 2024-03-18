@@ -95,8 +95,8 @@ Vue.mixin({
     },
     __toPage(to, close) {
       if (this.$$dialogOpen) {
-        this.$warn("请先关闭当前弹窗!");
-        // console.log("当前还有页面未关闭!");
+        // this.$warn("请先关闭当前弹窗!");
+        console.log("当前还有页面未关闭!");
         return;
       }
       if (typeof to === "string") {

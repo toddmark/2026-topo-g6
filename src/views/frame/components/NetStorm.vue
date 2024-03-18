@@ -77,6 +77,9 @@ export default {
       if (this.alarmInfos.length === 0) {
         container.style.display = "none";
       }
+      if (this.$$dialogOpen) {
+        this.$warn("请先关闭当前弹窗!");
+      }
     },
   },
 };
