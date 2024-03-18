@@ -96,7 +96,7 @@ export const getTelnetConfig = () => {
       // ipAddress: "192.168.7.26",
       // userName: "root",
       // password: "Centos76",
-      port: 22,
+      port: 23,
       samplingId: null,
     },
   };

@@ -22,44 +22,60 @@ export default {
       },
       rules: {
         name: [
-          { required: true, message: '指标标识不能为空', trigger: 'blur' }
+          {required: true, message: '指标标识不能为空', trigger: 'blur'}
         ],
         items: [
-          { required: true, message: '指标项至少填写一项', trigger: 'blur'  }
+          {required: true, message: '指标项至少填写一项', trigger: 'blur'}
         ]
       },
       tableConfig: {
         selectMode: false,
         columns: [
-          { name: "name", label: "指标项标识", width: 100, type: 'input', isRequired: true, sortable: false },
-          { name: "label", label: "指标项名称", width: 100, type: 'input', sortable: false },
-          { name: "dataType", label: "数据类型", width: 110, widthFixed:true, type: 'template', isRequired: true, sortable: false },
-          { name: "dict", label: "枚举", width: 180, widthFixed:true, type: 'template', sortable: false },
+          {name: "name", label: "指标项标识", width: 100, type: 'input', isRequired: true, sortable: false},
+          {name: "label", label: "指标项名称", width: 100, type: 'input', sortable: false},
+          {
+            name: "dataType",
+            label: "数据类型",
+            width: 110,
+            widthFixed: true,
+            type: 'template',
+            isRequired: true,
+            sortable: false
+          },
+          {name: "dict", label: "枚举", width: 180, widthFixed: true, type: 'template', sortable: false},
           // { name: "isCounter", label: "计算类型", width: 100, type: 'template', isRequired: true, sortable: false },
-          { name: "unit", label: "单位", width: 120, widthFixed:true, type: 'template', sortable: false },
-          { name: "isConfig", label: "配置项", width: 70, widthFixed:true, type: 'template', sortable: false },
-          { name: "isPerformance", label: "性能项", width: 70, widthFixed:true, type: 'template', sortable: false },
+          {name: "unit", label: "单位", width: 120, widthFixed: true, type: 'template', sortable: false},
+          {name: "isConfig", label: "配置项", width: 70, widthFixed: true, type: 'template', sortable: false},
+          {name: "isPerformance", label: "性能项", width: 70, widthFixed: true, type: 'template', sortable: false},
         ],
         operation: {
-          actions: [{ name: "delete", label: "删除", icon: "delete", act: this.delOption }]
+          actions: [{name: "delete", label: "删除", icon: "delete", act: this.delOption}]
         },
         sort: {},
       },
       tableConfigCollection: {
         selectMode: false,
         columns: [
-          { name: "name", label: "指标项标识", width: 100, type: 'input', isRequired: true, sortable: false },
-          { name: "label", label: "指标项名称", width: 100, type: 'input', sortable: false },
-          { name: "isKey", label: "唯一", width: 60, widthFixed:true, type: 'template', sortable: false },
-          { name: "dataType", label: "数据类型", width: 110, widthFixed:true, type: 'template', isRequired: true, sortable: false },
-          { name: "dict", label: "枚举", width: 180, widthFixed:true, type: 'template', sortable: false },
+          {name: "name", label: "指标项标识", width: 100, type: 'input', isRequired: true, sortable: false},
+          {name: "label", label: "指标项名称", width: 100, type: 'input', sortable: false},
+          {name: "isKey", label: "唯一", width: 60, widthFixed: true, type: 'template', sortable: false},
+          {
+            name: "dataType",
+            label: "数据类型",
+            width: 110,
+            widthFixed: true,
+            type: 'template',
+            isRequired: true,
+            sortable: false
+          },
+          {name: "dict", label: "枚举", width: 180, widthFixed: true, type: 'template', sortable: false},
           // { name: "isCounter", label: "计算类型", width: 100, type: 'template', isRequired: true, sortable: false },
-          { name: "unit", label: "单位", width: 120, widthFixed:true, type: 'input', sortable: false },
-          { name: "isConfig", label: "配置项", width: 70, widthFixed:true, type: 'template', sortable: false },
-          { name: "isPerformance", label: "性能项", width: 70, widthFixed:true, type: 'template', sortable: false },
+          {name: "unit", label: "单位", width: 120, widthFixed: true, type: 'input', sortable: false},
+          {name: "isConfig", label: "配置项", width: 70, widthFixed: true, type: 'template', sortable: false},
+          {name: "isPerformance", label: "性能项", width: 70, widthFixed: true, type: 'template', sortable: false},
         ],
         operation: {
-          actions: [{ name: "delete", label: "删除", icon: "delete", act: this.delOption}]
+          actions: [{name: "delete", label: "删除", icon: "delete", act: this.delOption}]
         },
         sort: {},
       },
@@ -83,7 +99,7 @@ export default {
 
   methods: {
     goback() {
-      if(JSON.stringify(this.form) !== this.initialData) {
+      if (JSON.stringify(this.form) !== this.initialData) {
         this.$hiteConfirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
@@ -156,29 +172,29 @@ export default {
               })
               return false
             }
-            if(val.dataType == null || val.dataType == '') {
+            if (val.dataType == null || val.dataType == '') {
               this.$message({
                 message: '有数据类型漏选',
                 type: 'warning',
               })
               return false
             }
-            if(val.isCounter == null) {
+            if (val.isCounter == null) {
               this.$message({
                 message: '有计算类型漏选',
                 type: 'warning',
               })
               return false
             }
-            if(val.isConfig == null && val.isPerformance == null) {
+            if (val.isConfig == null && val.isPerformance == null) {
               this.$message({
                 message: '配置项和性能项至少要配置一项',
                 type: 'warning',
               })
               return false
             }
-            if(val.dataType == 'enum') {
-              if(val.dict == null || val.dict == '') {
+            if (val.dataType == 'enum') {
+              if (val.dict == null || val.dict == '') {
                 this.$message({
                   message: '有枚举值漏选',
                   type: 'warning',
@@ -208,7 +224,7 @@ export default {
               })
               return false
             }
-            if(val.label == null || val.label == '') {
+            if (val.label == null || val.label == '') {
               val.label = val.name
             }
           }
@@ -223,6 +239,15 @@ export default {
             return false;
           }
 
+          //校验多实例指标，至少存在一个指标项是唯一的可以做为索引
+          if (this.form.type === "collection" && !this.form.items.some(item=>item.isKey)) {
+            this.$message({
+              message: '多实例指标要求至少存在一个"唯一"的索引指标项',
+              type: 'warning',
+            });
+            return false;
+          }
+
 
           if (this.form.label == '') {
             this.form.label = this.form.name
@@ -232,9 +257,9 @@ export default {
             if (res.status === 200) {
               this.$message({
                 message: "保存成功",
-                type: 'success'                                
+                type: 'success'
               });
-        
+
               this.$toPage({
                 name: 'metricsEdit',
                 query: {
@@ -258,7 +283,7 @@ export default {
       this.form.items.push({
         name: '',
         label: '',
-        isKey: this.form.type == 'struct'? false: undefined,
+        isKey: this.form.type == 'struct' ? false : undefined,
         dataType: 'string',
         isCounter: false,
         unit: '',

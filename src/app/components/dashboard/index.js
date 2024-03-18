@@ -21,6 +21,8 @@ import Host_resource_last_samplingChart from '@/app/home/dashboard/widget/host_r
 import Subordinate_deviceChart from '@/app/home/dashboard/widget/subordinate_device/chart.vue';
 import HealthChart from '@/app/home/dashboard/widget/health/chart.vue';
 import Operational_overviewChart from '@/app/home/dashboard/widget/operational_overview/chart.vue'
+import Webcam_screenChart from '@/app/home/dashboard/widget/webcam_screen/chart.vue'
+import Device_backplateChart from '@/app/home/dashboard/widget/device_backplate/chart.vue'
 
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
@@ -63,7 +65,9 @@ export default {
     Host_resource_last_samplingChart,
     Subordinate_deviceChart,
     HealthChart,
-    Operational_overviewChart
+    Operational_overviewChart,
+    Webcam_screenChart,
+    Device_backplateChart
   },
   computed: {
   },

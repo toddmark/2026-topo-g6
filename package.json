@@ -29,6 +29,7 @@
     "core-js": "3.6.5",
     "crypto-js": "^4.1.1",
     "css-unicode-loader": "^1.0.3",
+    "default-passive-events": "^2.0.0",
     "dom-to-image": "^2.6.0",
     "driver.js": "0.9.5",
     "dropzone": "5.5.1",

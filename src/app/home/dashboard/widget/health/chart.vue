@@ -8,10 +8,10 @@
             <template slot="content">
               <div v-for="item in form.resultList" :key="item.column">
                 <hite-row>
-                  <hite-col :span="13" style="text-align: right">
+                  <hite-col :span="13" style="text-align: right!important;font-weight: 600!important;">
                     {{ item.columnDesc }}&nbsp;:&nbsp&nbsp;
                   </hite-col>
-                  <hite-col :span="11">
+                  <hite-col :span="11" style="text-align: left!important;font-weight: 400!important;">
                     {{ item.result }}
                   </hite-col>
                 </hite-row>
@@ -49,7 +49,6 @@
 
 <style lang="scss">
 .dashboard-health-left-top-tooltip {
-  font-weight: 500 !important;
   font-size: 14px !important;
   color: #262626 !important;
   line-height: 22px !important;

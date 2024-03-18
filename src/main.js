@@ -51,6 +51,7 @@ import moment from "moment";
 import tools from '@/utils/tools'
 import Fragment from 'vue-fragment'
 import Contextmenu from "vue-contextmenujs"
+import 'default-passive-events'  //避免chrome因为没有使用passive-events特性而告警
 
 Vue.use(Fragment.Plugin)
 Vue.use(Contextmenu);
