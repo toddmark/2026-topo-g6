@@ -12,9 +12,6 @@ export default {
         ],
         oid: [
           {required: true, message: '不能为空', trigger: 'blur'}
-        ],
-        value: [
-          {required: true, message: '不能为空', trigger: 'blur'}
         ]
       }
     }

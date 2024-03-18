@@ -8,7 +8,6 @@ export default {
     data(){
       return {
         form: {
-          id: '',
           code: "",
           description: "",
           id: 0,
@@ -34,7 +33,7 @@ export default {
           ],
         },
         rules: {
-            
+
         },
         testRules: {
           receiver: [
@@ -43,7 +42,8 @@ export default {
           content: [
             { required: true, message: '不能为空', trigger: 'blur' }
           ],
-        }
+        },
+        showPwd:false
       }
 
     },
@@ -73,7 +73,7 @@ export default {
           }
         })
       },
-      getData(id) {   
+      getData(id) {
         return communicationService.queryCommunication(id).then(res => {
           this.form = res.data
           this.rules = {...this.baseRules}
