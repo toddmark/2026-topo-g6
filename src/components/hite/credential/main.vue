@@ -42,7 +42,7 @@
                 <hite-form-item label=" " prop="name" key="status">
                 </hite-form-item>
               </hite-col>
-              <!-- {{ form }} -->
+
               <hite-col :span="12">
                 <hite-form-item label="凭据标识" prop="name" key="name">
                   <hite-input
@@ -458,12 +458,15 @@ export default {
             if (res.data != null) {
               for (let key in res.data) {
                 this.$set(this.set, key, true);
-                // this.$set(this.data, key, { ...res.data[key], parameters: {} });
+                this.$set(this.data, key, { ...res.data[key], parameters: {} });
                 const credentialObj = res.data[key];
                 credentialService.get(credentialObj.credential).then((res) => {
                   if (res.status === 200) {
-                    this.form = res.data ? res.data : {};
-                    this.$set(this.data, key, res.data);
+                    // this.form = res.data ? res.data : {};
+                    this.$set(this.data, key, {
+                      ...this.data[key],
+                      ...res.data,
+                    });
                   } else {
                     // this.$message.error(res.message);
                     this.$errorTip(res.message);

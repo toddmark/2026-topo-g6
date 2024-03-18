@@ -160,12 +160,19 @@ aside {
   // width: 60px;
   // width: 100%;
   border-radius: 4px;
-  padding: 0 4px 0 4px;
+  padding: 0 16px 0 16px;
   line-height: 24px;
   font-size: 14px;
   font-weight: 400;
   text-align: center;
   display: inline-block;
+}
+
+.level-radios {
+  .alarm-level-urgency-color, .alarm-level-senior-color, .alarm-level-lurgency-color, .alarm-level-general-color, .alarm-level-hint-color{
+    padding: 0 4px 0 4px;
+    width: 100%;
+  }
 }
 
 .alarm-level-urgency-color {
