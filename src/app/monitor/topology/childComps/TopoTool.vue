@@ -10,7 +10,7 @@
         key="preview"
         v-if="isEdit && currentTopoId != null"
         content="退出编辑"
-        v-permission="[`topology:id:${currentTopoId}:edit`]"
+        v-permission=""
         placement="bottom"
       >
         <span @click="clickToolItem('preview')" class="tools-item">
@@ -31,7 +31,7 @@
       <el-tooltip
         key="edit"
         v-if="!isEdit && currentTopoId != null"
-        v-permission="[`topology:id:${currentTopoId}:edit`]"
+        v-permission="handlePermission()"
         content="编辑"
         placement="bottom"
       >
@@ -1023,6 +1023,14 @@ export default {
 
     specialId(prefix, id) {
       return prefix + id;
+    },
+
+    handlePermission() {
+      if (this.toolConfig.name === "whole_network_topology") {
+        return true;
+      } else {
+        return [`topology:id:${this.currentTopoId}:edit`];
+      }
     },
   },
 };
