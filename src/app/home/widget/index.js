@@ -43,8 +43,8 @@ import HealthSetting from '@/app/home/dashboard/widget/health/setting.vue'
 import HealthChart from '@/app/home/dashboard/widget/health/chart.vue'
 import operational_overviewSetting from '@/app/home/dashboard/widget/operational_overview/setting.vue'
 import operational_overviewChart from '@/app/home/dashboard/widget/operational_overview/chart.vue'
-// import Webcam_screenSetting from '@/app/home/dashboard/widget/webcam_screen/setting.vue'
-// import Webcam_screenChart from '@/app/home/dashboard/widget/webcam_screen/chart.vue'
+import Webcam_screenSetting from '@/app/home/dashboard/widget/webcam_screen/setting.vue'
+import Webcam_screenChart from '@/app/home/dashboard/widget/webcam_screen/chart.vue'
 import Device_backplateSetting from '@/app/home/dashboard/widget/device_backplate/setting.vue'
 import Device_backplateChart from '@/app/home/dashboard/widget/device_backplate/chart.vue'
 
@@ -95,8 +95,8 @@ export default {
     HealthChart,
     operational_overviewSetting,
     operational_overviewChart,
-    // Webcam_screenSetting,
-    // Webcam_screenChart,
+    Webcam_screenSetting,
+    Webcam_screenChart,
     Device_backplateSetting,
     Device_backplateChart
   },
