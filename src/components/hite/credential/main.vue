@@ -9,7 +9,7 @@
       <hite-collapse>
         <hite-collapse-item
           :key="index"
-          v-for="(item, index) in options"
+          v-for="(item, index) in showOptons"
           :title="`${item.value} 访问凭据`"
           :name="index.toString()"
         >
@@ -431,6 +431,16 @@ export default {
       data: data,
       currentClick: {},
     };
+  },
+
+  computed: {
+    showOptons() {
+      let result = [];
+      result = this.options.filter((item) => {
+        return this.data[item.value].id;
+      });
+      return result;
+    },
   },
 
   created() {

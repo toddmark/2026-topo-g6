@@ -5,7 +5,7 @@
         id="videoElement"
         ref="videoElement"
         muted
-        controls
+        :controls="false"
         autoplay
         width="100%"
         height="100%"

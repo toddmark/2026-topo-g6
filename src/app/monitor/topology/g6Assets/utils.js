@@ -229,7 +229,7 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
     // if (!label) {
     //   edge.label = " ";
     // }
-    if (edge.config.isVirtualEdge) {
+    if (edge.config?.isVirtualEdge) {
       if (edge.showLabel) {
         edge.config.linkLabelType = [linkLabelOptions[0].value];
       } else {
@@ -237,17 +237,19 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
       }
     }
 
-    if (edge.config.controlPoints) {
+    if (edge.config?.controlPoints) {
       edge.controlPoints = edge.config.controlPoints;
     }
 
     if (edge.type !== 'topo-polyline') {
       edge.controlPoints = [];
-      edge.config.controlPoints = [];
+      if (edge.config) {
+        edge.config.controlPoints = [];
+      }
     }
 
-    if (edge.config.curveOffset) {
-      edge.curveOffset = edge.config.curveOffset;
+    if (edge.config?.curveOffset) {
+      edge.curveOffset = edge.config?.curveOffset;
     }
 
     edge.label = formatEdgeLabel(edge);
