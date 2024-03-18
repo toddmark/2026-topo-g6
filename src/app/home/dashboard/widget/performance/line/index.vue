@@ -634,7 +634,7 @@
               }
             })
           } else {
-            this.$refs.errNotice.open(res.message)
+            this.$refs.errNotice && this.$refs.errNotice.open(res.message)
           }
         })
       },
