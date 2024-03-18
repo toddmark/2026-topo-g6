@@ -44,8 +44,8 @@ import HealthSetting from './widget/health/setting.vue'
 import HealthChart from './widget/health/chart.vue'
 import Operational_overviewSetting from './widget/operational_overview/setting.vue'
 import Operational_overviewChart from './widget/operational_overview/chart.vue'
-// import Webcam_screenSetting from './widget/webcam_screen/setting.vue'
-// import Webcam_screenChart from './widget/webcam_screen/chart.vue'
+import Webcam_screenSetting from './widget/webcam_screen/setting.vue'
+import Webcam_screenChart from './widget/webcam_screen/chart.vue'
 import Device_backplateSetting from './widget/device_backplate/setting.vue'
 import Device_backplateChart from './widget/device_backplate/chart.vue'
 import { randomName } from '@/utils/index.js'
@@ -100,8 +100,8 @@ export default {
     HealthChart,
     Operational_overviewSetting,
     Operational_overviewChart,
-    // Webcam_screenSetting,
-    // Webcam_screenChart,
+    Webcam_screenSetting,
+    Webcam_screenChart,
     Device_backplateSetting,
     Device_backplateChart
   },
