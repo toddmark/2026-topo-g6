@@ -97,6 +97,13 @@ function contextEvent(mainTopo, type, model) {
       mainTopo.telnetConfig = telnetNewConfig;
       break;
 
+    case "onvif":
+      const onvifNewConfig = { ...mainTopo.onvifConfig };
+      onvifNewConfig.params.ipAddress = model.config.resourceInfo.ip;
+      onvifNewConfig.visible = true;
+      mainTopo.onvifConfig = onvifNewConfig;
+      break;
+
     default:
       mainTopo.$message.info('click ' + type);
       break;
