@@ -89,7 +89,7 @@
     </hite-dialog>
     <hite-dialog
       class="xterm-dialog"
-      :title="`${config.params.ipAddress} SSH命令下发`"
+      :title="`${config.params.ipAddress} Telnet命令下发`"
       :visible.sync="xtermVisiable"
       key="visitKey-dialog"
       width="800px"
