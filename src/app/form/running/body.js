@@ -40,17 +40,21 @@ export default {
       dirty: false,
       formInstance: null,
       currentValue: {},
-      temp: {}
+      temp: {},
+      bodyMode: this.mode
     };
   },
-  created() {
+  async created() {
     this.currentValue = this.value;
     if (typeof this.form === "string") {
       // todo 要去读取一下
     } else {
       this.formInstance = this.form;
     }
-    scriptUtils.onLoad(this.formInstance, this.value, this.getMode("onload"));
+    let params = await scriptUtils.beforeLoad(this.formInstance, this.value, this.bodyMode);
+    console.log(params)
+    this.$set(this.bodyMode, "params", params);
+    scriptUtils.onLoad(this.formInstance, this.value, this.bodyMode);
   },
   methods: {
     getMode(action) {
