@@ -26,6 +26,7 @@
    import resourceService from "@/api/cmdb/resourceService";
    import toolService from "@/api/operation/toolService.js";
    import samplingSelect from "@/app/components/sampling-select/index.vue";
+   import noData from "@/app/home/components/no-data"
    import flvjs from "flv.js";
 import { reject } from "lodash";
 
@@ -33,7 +34,8 @@ import { reject } from "lodash";
     name: 'scatterChart',
     components: {
       errNotice,
-      samplingSelect
+      samplingSelect,
+      noData
     },
     props: {
       settingData: {
@@ -164,7 +166,7 @@ import { reject } from "lodash";
     background: var(--dashboard-chart-bg);
     .video-wrapper {
       height: 100%;
-      
+
     }
     .concerned_indicators_no_data {
       position: absolute;
