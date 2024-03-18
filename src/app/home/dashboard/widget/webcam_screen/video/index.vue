@@ -150,7 +150,7 @@ import { reject } from "lodash";
 </script>
 
 <style lang="scss" scoped>
-  .scatterChart-container {
+  .webcam_video-container {
     width: 100%;
     min-width: 400px;
     height: 100%;
