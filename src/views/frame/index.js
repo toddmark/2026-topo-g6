@@ -133,7 +133,7 @@ export default {
     //   }
 
     //   this.listenStormNotice(data);
-    // }, 1000)
+    // }, 5000)
 
     const { supportAutoplayAudio } = this.$store.state.app;
     const ifShownDetectAudioDialog = getAudioDetectFlag();

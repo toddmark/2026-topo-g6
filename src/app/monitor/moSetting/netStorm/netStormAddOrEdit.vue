@@ -441,6 +441,24 @@
                 </hite-form-item>
               </hite-col>
 
+              <hite-col :span="12">
+                <hite-form-item label="采集点进广播包(pps)">
+                  {{testResultForm.collectorServerInPkt}}
+                </hite-form-item>
+              </hite-col>
+
+              <hite-col :span="12">
+                <hite-form-item label="采集点名称">
+                  {{testResultForm.collectorServerInPkt}}
+                </hite-form-item>
+              </hite-col>
+
+              <hite-col :span="12">
+                <hite-form-item label="采集点IP">
+                  {{testResultForm.collectorServerIp}}
+                </hite-form-item>
+              </hite-col>
+
               <hite-col :span="24">
                 <hite-form-item label="未连通设备">
                   <hite-static-table
