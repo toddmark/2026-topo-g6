@@ -86,7 +86,7 @@ export default {
           { name: "name", label: "程序标识", width: 100 , sortable:"auto"},
           { name: "label", label: "程序名称", width: 120, type: "router", router: { name: "programDetail", params: "id" } , sortable:"auto"},
           { name: "type", label: "语言", type: "enum", enum: "monitor_program_type", width: 100 , sortable:"auto"},
-          { name: "description", label: "描述", width: 150, sortable: false , sortable:"auto"},
+          { name: "description", label: "描述", width: 150, sortable: false},
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true , sortable:"auto"},
           { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true , sortable:"auto"},
         ],
@@ -137,7 +137,7 @@ export default {
                 this.form.items.forEach(item => {
                   item.flag = '1'
                 })
-              }     
+              }
             }
             programService.getProgramByResourceClassAndName(this.queryResourceClass, this.form.name).then(res => {
               if (res.status === 200) {
@@ -300,6 +300,15 @@ export default {
           if (new_optionName.length != this.form.items.length) {
             this.$message({
               message: '有指标项标识重复',
+              type: 'warning',
+            });
+            return false;
+          }
+
+          //校验多实例指标，至少存在一个指标项是唯一的可以做为索引
+          if (this.form.type === "collection" && !this.form.items.some(item=>item.isKey)) {
+            this.$message({
+              message: '多实例指标要求至少存在一个"唯一"的索引指标项',
               type: 'warning',
             });
             return false;
