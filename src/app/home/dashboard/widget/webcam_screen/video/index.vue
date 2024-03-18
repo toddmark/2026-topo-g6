@@ -28,7 +28,6 @@
    import samplingSelect from "@/app/components/sampling-select/index.vue";
    import noData from "@/app/home/components/no-data"
    import flvjs from "flv.js";
-import { reject } from "lodash";
 
    export default {
     name: 'scatterChart',
@@ -170,6 +169,8 @@ import { reject } from "lodash";
     }
     .concerned_indicators_no_data {
       position: absolute;
+      left: 0;
+      top: 0;
       background: var(--dashboard-chart-bg);
     }
   }
