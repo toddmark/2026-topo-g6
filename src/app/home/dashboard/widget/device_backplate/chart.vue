@@ -9,7 +9,7 @@
         :disabled="true"
         :wh="wh"
       />
-      <div v-else class="device-backplate-empty">暂无该设备对应型号的背板数据</div>
+      <no-data v-else text="暂无该设备对应型号的背板数据" class="device-backplate-empty"></no-data>
     </div>
   </div>
 </template>
