@@ -1,5 +1,5 @@
 <template>
-  <el-form label-width="70px" class="list_form">
+  <el-form label-width="60px" class="list_form">
     <el-form-item label="标识">
       <hite-input v-model="element.name" />
     </el-form-item>

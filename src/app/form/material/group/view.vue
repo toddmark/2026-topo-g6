@@ -1,7 +1,7 @@
 <template>
   <hite-collapse :style="localStyle">
     <hite-collapse-item :title="element.label" :name="'1'">
-      <div>
+      <div style="margin-top: 8px">
         <view-pad v-model="value" v-for="(child, index) in element.children" :key="'group_ele' + index" :mode="mode"
           :element="child" :form="form" :temp="temp" :ref="child.name" :readonly="readonly">
         </view-pad>
