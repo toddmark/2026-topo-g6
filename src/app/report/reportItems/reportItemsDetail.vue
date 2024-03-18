@@ -3,8 +3,10 @@
     <section class="main-wrapper">
       <div class="btns-wrapper">
         <hite-button @click="goback">返回</hite-button>
-        <hite-button permission="report:record:download"  @click="download('WORD')">WORD下载</hite-button>
-        <hite-button permission="report:record:download"  @click="download('PDF')">PDF下载</hite-button>
+        <template v-if="ifShowDownloadBtn">
+          <hite-button permission="report:record:download"  @click="download('WORD')">WORD下载</hite-button>
+          <hite-button permission="report:record:download"  @click="download('PDF')">PDF下载</hite-button>
+        </template>
       </div>
       <section class="main-content">
         <div class="echarts-wrapper">
