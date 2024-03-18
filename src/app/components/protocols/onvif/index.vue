@@ -1,6 +1,7 @@
 <template>
   <div>
     <hite-dialog
+      class="common-dialog"
       :visible.sync="config.visible"
       :title="config.tool.label"
       width="1000px"
