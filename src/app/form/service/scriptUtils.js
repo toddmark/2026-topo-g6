@@ -1,10 +1,33 @@
-function onLoad(form, data, mode) {
+import resourceService from "@/api/cmdb/resourceService";
+
+function beforeLoad(form, data, mode) {
+  return new Promise((resolve, reject) => {
+    try {
+      let scriptText = getScriptText("beforeLoad", form.scripts, form.scripts);
+      if (scriptText != null) {
+        try {
+          (new Function("form", "data", "mode", "sysServices",  "utils", "resolve", "reject",
+            scriptText)(form, data, mode, buildSysServices(null),  getUtils(), resolve, reject));
+        } catch (err) {
+          console.warn("form page validate script error", err);
+        }
+      } else {
+        resolve({});
+      }
+    } catch (err) {
+      console.warn("form page validate script error", err);
+      reject(err);
+    }
+  });
+}
+
+function onLoad(form, data, mode, cb) {
   let scriptText = getScriptText("onLoad", form.scripts, form.scripts);
   console.log(scriptText);
   if (scriptText != null) {
     try {
       (new Function("form", "data", "mode", "sysServices", "utils",
-        scriptText)(form, data, mode, buildSysServices(null), getUtils()));
+        scriptText)(form, data, mode, buildSysServices(cb), getUtils()));
     } catch (err) {
       console.warn("form page onLoad script error", err);
     }
@@ -21,25 +44,25 @@ function beforeValidate(form, data, mode) {
   }
 }
 
-function getUtils(){
-  return {findElementByName : findElementByName, findElementByProperty: findElementByProperty};
+function getUtils() {
+  return { findElementByName: findElementByName, findElementByProperty: findElementByProperty };
 }
 
-function findElementByName(form, name){
-  if(form != null){
+function findElementByName(form, name) {
+  if (form != null) {
     return find(form.elements, name);
   }
   return null;
 }
 
-function find(arr, name){
-  if(arr != null && arr.length > 0){
-    for(let item of arr){
-      if(item.name == name){
+function find(arr, name) {
+  if (arr != null && arr.length > 0) {
+    for (let item of arr) {
+      if (item.name == name) {
         return item;
       }
       let fd = find(item.children, name);
-      if(fd != null){
+      if (fd != null) {
         return fd;
       }
     }
@@ -48,7 +71,7 @@ function find(arr, name){
   return null;
 }
 
-function findElementByProperty(form, property){
+function findElementByProperty(form, property) {
 
 }
 
@@ -99,18 +122,18 @@ function elementScript(element, method, value, params, formScripts, data, mode) 
 }
 
 function validate(element, data, formScripts, mode, resolve, reject) {
-    try {
-      let scriptText = getScriptText("validate", element.scripts, formScripts);
-      if(scriptText != null){
-        new Function("data", "mode", "sysServices", "resolve", "reject",
-          scriptText)(data, mode, buildSysServices(null), resolve, reject);
-      }else{
-        resolve(true);
-      }
-    } catch (err) {
-      console.warn("validate script error", err);
-      reject(false);
+  try {
+    let scriptText = getScriptText("validate", element.scripts, formScripts);
+    if (scriptText != null) {
+      new Function("data", "mode", "sysServices", "resolve", "reject",
+        scriptText)(data, mode, buildSysServices(null), resolve, reject);
+    } else {
+      resolve(true);
     }
+  } catch (err) {
+    console.warn("validate script error", err);
+    reject(false);
+  }
 }
 
 function getScriptText(key, scripts, formScripts) {
@@ -121,7 +144,7 @@ function getScriptText(key, scripts, formScripts) {
   if (scripts != null) {
     let methods = Object.keys(formScripts);
     for (let method of methods) {
-      if (method == "onLoad" || method == "beforeValidate" || method == "validate" || method == "beforeSubmit") {
+      if (method == "beforeLoad" || method == "onLoad" || method == "beforeValidate" || method == "validate" || method == "beforeSubmit") {
         continue;
       }
       let script = formScripts[method];
@@ -139,11 +162,12 @@ function getScriptText(key, scripts, formScripts) {
 
 function buildSysServices(callback) {
   // let sys = {callback: callback, message: this.$message, fresh: this.$forceUpdate };
-  let sys = {callback: callback};
+  let sys = { callback: callback, resourceService: resourceService };
   return sys;
 }
 
 export default {
+  beforeLoad,
   onLoad,
   beforeValidate,
   formValidate,

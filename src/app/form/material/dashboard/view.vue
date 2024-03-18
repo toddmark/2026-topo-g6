@@ -1,7 +1,7 @@
 <template>
   <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
     <hite-form-item :label="label" prop="element.parameters.dashboardName" iStyle="padding-right: 0">
-      <dashboard :dashboardName="element.parameters.dashboardName" :params="params" :style="localStyle" ref="dashboard" v-if="inSight"></dashboard>
+      <dashboard :dashboardName="element.parameters.dashboardName" :params="params" :style="localStyle" ref="dashboard" v-if="inSight && mode.params != null"></dashboard>
     </hite-form-item>
   </hite-form>
 </template>
@@ -23,6 +23,8 @@ export default {
     form: {
       required: false,
     },
+    mode:{
+    },
     data: {
     },
     inSight:{
@@ -31,6 +33,7 @@ export default {
     },
     hidden: {
       type: Boolean,
+      
       required: false,
       default: function () {
         return false;
@@ -48,6 +51,12 @@ export default {
     this.params.monitorTemplate = this.data.monitorTemplate;
   },
   watch: {
+    "mode.params":{
+      handler (val){
+        console.log(val);
+        this.params = Object.assign(this.params, val);
+      }
+    },
     // inSight(val) {
     //   if(val) {
     //     this.$refs.dashboard.resize()
