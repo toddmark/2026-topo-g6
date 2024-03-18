@@ -158,7 +158,12 @@
           </span>
         </el-tooltip>
         <!-- 设置大小 -->
-        <el-tooltip key="sizeSet" content="尺寸设置" placement="bottom" v-if="false">
+        <el-tooltip
+          key="sizeSet"
+          content="尺寸设置"
+          placement="bottom"
+          v-if="false"
+        >
           <span @click="clickToolItem('sizeSet')" class="tools-item">
             <hite-svg-theme :icon="'#icon-beijingshezhi'" />
           </span>
@@ -989,15 +994,19 @@ export default {
         }
       });
 
-      let combosOptions = [{ label: "分组名称", options: [] }];
-      combos.map((item) => {
-        combosOptions[0].options.push({
-          label: item.label,
-          value: this.specialId("comb", item.id),
-        });
-      });
+      // let combosOptions = [{ label: "分组名称", options: [] }];
+      // combos.map((item) => {
+      //   combosOptions[0].options.push({
+      //     label: item.label,
+      //     value: this.specialId("comb", item.id),
+      //   });
+      // });
 
-      this.searchResult = [...nodesOptions, ...edgesOptions, ...combosOptions];
+      this.searchResult = [
+        ...nodesOptions,
+        ...edgesOptions,
+        // ...combosOptions
+      ];
     },
 
     changeSearchLabel(val) {
