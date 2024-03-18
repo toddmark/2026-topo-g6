@@ -321,6 +321,10 @@
       border-bottom: none;
     }
   }
+  .el-tabs--card > .el-tabs__header .el-tabs__item.is-active {
+    border-bottom-color: var(--basic-bg-color)!important;
+  }
+
   .hite-form .el-form-item {
     padding-right: 16px !important;
     .el-textarea .el-textarea__inner {
