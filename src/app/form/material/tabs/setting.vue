@@ -1,5 +1,5 @@
 <template>
-      <el-form label-width="70px" class="tabs-setting">
+      <el-form label-width="60px" class="tabs-setting">
         <el-form-item label="标识">
           <el-input v-model="element.name"></el-input>
         </el-form-item>

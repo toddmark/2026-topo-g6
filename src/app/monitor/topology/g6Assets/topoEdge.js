@@ -222,11 +222,13 @@ const TopoEdge = (options) => {
   }
 
   function setState(name, value, edge) {
+    const { style } = edge.getModel();
     const group = edge.getContainer();
     const path = group.find(ele => ele.get('name') === 'edge-shape');
 
     if (name === 'selected') {
-      path.attr('lineWidth', value ? 4 : 1)
+      const currentWidth = path.attr('lineWidth');
+      path.attr('lineWidth', value ? currentWidth + 3 : style.lineWidth)
     }
   }
 

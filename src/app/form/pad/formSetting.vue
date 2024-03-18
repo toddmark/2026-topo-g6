@@ -1,7 +1,7 @@
 <template>
   <el-tabs v-model="activeName" class="form-setting">
     <el-tab-pane label="基本信息" name="basic">
-      <el-form label-width="70px">
+      <el-form label-width="60px">
         <el-form-item label="标签宽度">
           <el-slider v-model="value.parameters.labelWidth" :step="10" :min="120" :max="200"></el-slider>
         </el-form-item>
