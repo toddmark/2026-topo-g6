@@ -10,7 +10,7 @@
         key="preview"
         v-if="isEdit && currentTopoId != null"
         content="退出编辑"
-        v-permission=""
+        v-permission="handlePermission()"
         placement="bottom"
       >
         <span @click="clickToolItem('preview')" class="tools-item">
@@ -20,7 +20,7 @@
       <el-tooltip
         key="save"
         v-if="isEdit && currentTopoId != null"
-        v-permission="[`topology:id:${currentTopoId}:edit`]"
+        v-permission="handlePermission()"
         content="保存"
         placement="bottom"
       >
@@ -42,7 +42,7 @@
 
       <div
         v-if="currentTopoId != null"
-        v-permission="[`topology:id:${currentTopoId}:edit`]"
+        v-permission="handlePermission()"
       >
         <el-divider class="tools-divider" direction="vertical"></el-divider>
       </div>

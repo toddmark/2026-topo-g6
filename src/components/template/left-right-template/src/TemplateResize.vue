@@ -1,6 +1,7 @@
 <template>
   <div class="template_resize_container" :style="{ height: height }">
     <div
+      :class="isUnfold ? '' : 'fold'"
       class="left-side"
       :style="isUnfold ? 'width: ' + lwidth + 'px;' : 'width: 0px;'"
     >
@@ -99,7 +100,7 @@ export default {
         : this.$$theme == "dark"
         ? "to-right-dark"
         : "to-right-light";
-      this.$emit('closeLeft');
+      this.$emit("closeLeft");
     },
 
     switchEnter() {
@@ -138,7 +139,13 @@ export default {
       top: 50%;
       transform: translateY(-50%);
       cursor: pointer;
-      z-index: 999;
+      z-index: 9999;
+    }
+  }
+  .fold {
+    .leftsideBody {
+      padding: 0;
+      overflow: hidden;
     }
   }
   .right-side {
