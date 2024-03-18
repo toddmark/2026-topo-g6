@@ -138,7 +138,7 @@
         padding: 16px 16px 0 10px;
         margin: 5px 5px;
         vertical-align: middle;
-        background: #313541;
+        background: var(--dashboard-action-box-bg);
         border-radius: 4px 4px 4px 4px;
         opacity: 1;
         border: 1px solid #495778;
@@ -155,7 +155,7 @@
           display: none;
           width: 24px;
           height: 24px;
-          background: #414654;
+          background: var(--header-row-class-name-bg);
           border-radius: 2px 2px 2px 2px;
           text-align: center;
 
