@@ -32,6 +32,10 @@ export default {
       if(this.params.dateTimeRange != null && this.params.dateTimeRange != '') {
         this.settingData.dateTimeRange = this.params.dateTimeRange
       }
+      if(this.params.relate != null && this.params.relate != '') {
+        this.settingData.relateResourceId = this.params.relate.id
+        this.settingData.relateResourceClass = this.params.relate.metaClass
+      }
       if(this.params.indicatorPageSelected != null) {
         this.settingData.indicatorPageSelected = this.params.indicatorPageSelected
       }
