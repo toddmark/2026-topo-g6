@@ -42,7 +42,7 @@
                                     row-class-name="rowClassName"
                                     cell-class-name="cellClassName"
                                     :class="['static-table-wrapper', { 'no-hover': false }]">
-                            <el-table-column :show-overflow-tooltip="false" :sortable="false" prop="'selected'" width="39">
+                            <el-table-column :show-overflow-tooltip="false" :sortable="false" prop="'selected'" width="40">
                               <template slot="header">
                                 <span class="table-header-title"></span>
                               </template>
