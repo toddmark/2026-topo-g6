@@ -130,7 +130,7 @@ export const getSnmpConnConfig = () => {
   return {
     tool: {
       name: "snmp-conn",
-      type: "snmp",
+      type: "snmp_conn",
       label: "SNMP测试",
     },
     params: {
@@ -181,7 +181,7 @@ export const getConfigMap = () => {
     ssh: getSSHConfig(),
     telnet: getTelnetConfig(),
     onvif: getOnvifConfig(),
-    "snmp-conn": getSnmpConnConfig(),
+    "snmp_conn": getSnmpConnConfig(),
     web: getWebConfig(),
   };
 
