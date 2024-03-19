@@ -25,6 +25,11 @@ export default {
     }
   },
   created() {
+    if(this.params != null && this.params != '') {
+      if(this.params.resourceId != null && this.params.resourceId != '') {
+        this.settingData.resourceId = this.params.resourceId
+      }
+    }
     this.load()
   },
   mounted() {
