@@ -41,7 +41,7 @@ export default {
             this.$refs.devicePanel.updateChart();
           })
         }).catch(()=>
-          this.$refs.basePanel.changeTabFailed()
+          this.$refs.basePanel && this.$refs.basePanel.changeTabFailed()
         )
       } else {
         this.loadIpCount().then(() => {
@@ -51,7 +51,7 @@ export default {
             this.$refs.ipPanel.updateChart();
           })
         }).catch(()=>
-          this.$refs.basePanel.changeTabFailed()
+          this.$refs.basePanel && this.$refs.basePanel.changeTabFailed()
         );
       }
     },
