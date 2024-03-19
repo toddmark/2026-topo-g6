@@ -160,7 +160,9 @@ export const getNodes = (mainTopo, item) => {
           originData.forEach(item => {
             if (item.checked) {
               html += `
-            <div ${key} data-event-type="${item.name}" class="contextmenu_menu_item contextmenu_menu_item_clickable menu_item menu_item__available">
+            <div ${key} data-event-type="${item.name}"
+              class="contextmenu_menu_item contextmenu_menu_item_clickable menu_item menu_item__available"
+            >
               <span ${key} data-event-type="${item.name}" class="menu_item_label">${item.label}</span>
             <div ${key} class="menu_item_expand_icon"></div>
             </div>
