@@ -142,7 +142,9 @@
                 right: 20,
                 bottom: 20,
               },
-              tooltip: {},
+              tooltip: {
+                className: 'port-detail-tooltip',
+              },
               xAxis: {
                 type: 'category',
                 data: this.form.map(item => item.label),
