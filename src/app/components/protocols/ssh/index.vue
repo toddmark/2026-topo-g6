@@ -126,7 +126,7 @@ export default {
       this.validate()
         .then(() => {
           const { samplingId: appId } = this.config.params;
-          const { name: type } = this.config.tool;
+          const { type } = this.config.tool;
           const params = { appId, type };
           const data = this.config.params;
           this.started = true;
