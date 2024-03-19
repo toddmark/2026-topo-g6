@@ -26,7 +26,7 @@
       <el-input v-model="element.property"></el-input>
     </el-form-item>
     <el-form-item v-if="element.parameters.inputType == 'textarea'" label="行数">
-      <el-input-number size="mini" controls-position="right" v-model="properties.parameters.rows" :min="1" :max="20">
+      <el-input-number size="mini" controls-position="right" v-model="element.parameters.rows" :min="1" :max="20">
       </el-input-number>
     </el-form-item>
     <el-form-item label="默认值">

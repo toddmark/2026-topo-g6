@@ -13,7 +13,7 @@ const tooltip = () => {
 
       const toolPanel = document.getElementById('topo-header-tools-panel');
       const isEdit = toolPanel.getAttribute('data-isedit');
-      if (isEdit === 'true') {
+      if (isEdit === 'true' || model.config?.hasDeleted) {
         return false;
       }
 

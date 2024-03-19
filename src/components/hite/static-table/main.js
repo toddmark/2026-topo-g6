@@ -425,13 +425,13 @@ export default {
     getColumnClassName({ column }) {
       let columnClassNames = [];
 
-      if (column.type === "router" && !this.$$dialogOpen) {
+      if (column.type === "router") {
         columnClassNames.push("router-tool-tip-color");
       }
-      
+
       if (column.className) {
         const classNameType = typeof column.className;
-        
+
         if (classNameType === "string") {
           columnClassNames.push(column.className);
         } else if (classNameType === "function") {
@@ -529,7 +529,7 @@ export default {
             } else {
               // 初始值为false，方便计算
               let allSelectable = false;
-              
+
               v.forEach((row) => {
                 const ifItemSelectable = Boolean(this.config.selectable(row));
                 allSelectable = allSelectable || ifItemSelectable;
