@@ -25,7 +25,7 @@ export default {
       root: 'network',
       rules: {
         name: [
-          { required: true, message: '不能为空', trigger: 'blur' }
+          { required: true, message: '标识不能为空，要求以字母开头，仅可以包含字母、数字、下划线，长度限制3-20个字符', trigger: 'blur', pattern:'^[a-zA-Z][a-zA-Z0-9_]{2,19}$' },
         ],
       },
       panelTypeOptions: [{label: '网络设备', value: 1}],
@@ -67,29 +67,6 @@ export default {
     save() {
       this.$refs.form.validate((valid) => {
         if (valid) {
-          var numReg = /^[a-zA-Z0-9_]+$/
-          var numRe = new RegExp(numReg)
-          if (this.form.name != '' && !numRe.test(this.form.name)) {
-            this.$message({
-              message: '背板标识必须为英文、下划线或数字',
-              type: 'warning',
-            })
-            return false
-          }
-          if (this.form.name != '' && /^\d/.test(this.form.name)) {
-            this.$message({
-              message: '背板标识不能以数字开头',
-              type: 'warning',
-            })
-            return false
-          }
-          if (this.form.name != '' && (this.form.name.length < 3 || this.form.name.length > 20)) {
-            this.$message({
-              message: '背板标识长度3-20个字符',
-              type: 'warning',
-            })
-            return false
-          }
           if(this.form.resourceClass == '' && this.form.model == '' &&  this.form.resourceIds == '') {
             this.$message({
               message: '资源类型，型号或者资源至少要选一项',
