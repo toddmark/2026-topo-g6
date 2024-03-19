@@ -17,7 +17,10 @@
           permission="monitor:netStorm:edit"
           >编辑</hite-button
         >
-        <hite-button v-if="ifEditMode || ifDetailMode" @click="addNewRule" permission="monitor:netStorm:add"
+        <hite-button
+          v-if="ifEditMode || ifDetailMode"
+          @click="addNewRule"
+          permission="monitor:netStorm:add"
           >新增</hite-button
         >
       </div>
@@ -314,7 +317,11 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="通知方式名称" prop="noticeMethodId" key="noticeMethodId">
+                    <hite-form-item
+                      label="通知方式名称"
+                      prop="noticeMethodId"
+                      key="noticeMethodId"
+                    >
                       <hite-select
                         v-model="form.noticeMethodId"
                         :options="noticeMethodOptions"
@@ -443,19 +450,31 @@
 
               <hite-col :span="12">
                 <hite-form-item label="采集点进广播包(pps)">
-                  <hite-input class="float-collect" v-model="testResultForm.collectorServerInPkt" readonly/>
+                  <hite-input
+                    class="float-collect"
+                    v-model="testResultForm.collectorServerInPkt"
+                    readonly
+                  />
                 </hite-form-item>
               </hite-col>
 
               <hite-col :span="12">
                 <hite-form-item label="采集点名称">
-                  <hite-input class="float-collect" v-model="testResultForm.collectorServerLabel" readonly/>
+                  <hite-input
+                    class="float-collect"
+                    v-model="testResultForm.collectorServerLabel"
+                    readonly
+                  />
                 </hite-form-item>
               </hite-col>
 
               <hite-col :span="12">
                 <hite-form-item label="采集点IP">
-                  <hite-input class="float-collect" v-model="testResultForm.collectorServerIp" readonly/>
+                  <hite-input
+                    class="float-collect"
+                    v-model="testResultForm.collectorServerIp"
+                    readonly
+                  />
                 </hite-form-item>
               </hite-col>
 
@@ -713,10 +732,10 @@ export default {
           ],
         },
         spanMethod: ({ row, column, rowIndex, columnIndex }) => {
-          return {
-            rowspan: 1,
-            colspan: 1,
-          }
+          // return {
+          //   rowspan: 1,
+          //   colspan: 1,
+          // };
           if (columnIndex === 1) {
             const _row = this.spanArr1[rowIndex];
             const _col = _row > 0 ? 1 : 0;
@@ -848,7 +867,7 @@ export default {
       });
     }
 
-    this.queryNoticeMethodOptions()
+    this.queryNoticeMethodOptions();
   },
 
   methods: {
@@ -899,14 +918,12 @@ export default {
 
       return noticeMethodService.queryConfigList(config).then((res) => {
         if (res.status == 200) {
-          this.noticeMethodOptions = res.data.rows.map(
-            (item) => {
-              return {
-                label: item.label,
-                value: item.id,
-              };
-            }
-          );
+          this.noticeMethodOptions = res.data.rows.map((item) => {
+            return {
+              label: item.label,
+              value: item.id,
+            };
+          });
 
           if (this.ifAddMode && this.noticeMethodOptions.length > 0) {
             this.form.noticeMethodId = this.noticeMethodOptions[0].value;
@@ -958,6 +975,7 @@ export default {
 
     renderLinkTable(data) {
       // console.log("🚀 ~ renderLinkTable ~ data:", data)
+      this.clearSpan();
       this.linksTable = data.map((item) => {
         return {
           ...item,
@@ -1357,10 +1375,28 @@ export default {
       this.$refs["linksTableRef"].sort = { prop: column.property, order };
       console.log(this.$refs["linksTableRef"].sort);
     },
-    sortChange() {
-      console.log("sort", this.linksTable[0].resourceIp);
-      // this.linksTable = [this.linksTable.splice(0,3)];
+
+    sortChange(a) {
+      console.log("🚀 ~ sortChange ~ a:", a)
+      this.linksTable.sort((a, b) => {
+        const num1 = Number(
+          a.resourceIp
+            .split(".")
+            .map((num) => `000${num}`.slice(-3))
+            .join("")
+        );
+        const num2 = Number(
+          b.resourceIp
+            .split(".")
+            .map((num) => `000${num}`.slice(-3))
+            .join("")
+        );
+        return num1 - num2;
+      });
+
+      this.renderLinkTable(this.linksTable);
     },
+
     getNodeInfoByRoute() {
       const { id, resourceId } = this.$route.params;
       stormService
