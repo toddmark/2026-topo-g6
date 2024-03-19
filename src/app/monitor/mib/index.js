@@ -437,7 +437,11 @@ export default {
         // this.listenTest = false
       },
       manufacturerChange() {
-        this.unsave = true
+        if(this.originCategory != this.form.category) {
+          this.unsave = true     
+        } else {
+          this.unsave = false
+        }
       },
       versionChange(version) {
         // if(version == 1 || version == 2) {
@@ -483,17 +487,17 @@ export default {
         }
       },
       saveMib() {
-        this.$refs.form.validate(async (valid) => {
-          if (valid) {
-            mibService.editMib(
-              this.form.id, this.form.category
-            ).then(res => {
-              if (res.status === 200) {
-                this.$message({
-                  message: "保存成功",
-                  type: 'success'
-                });
-                if(this.originCategory != this.form.category) {
+        if(this.originCategory != this.form.category) {
+          this.$refs.form.validate(async (valid) => {
+            if (valid) {
+              mibService.editMib(
+                this.form.id, this.form.category
+              ).then(res => {
+                if (res.status === 200) {
+                  this.$message({
+                    message: "保存成功",
+                    type: 'success'
+                  });
                   this.$refs.mibTree.reload()
                   this.form = {
                     id: null,
@@ -521,16 +525,25 @@ export default {
                   this.$nextTick(() => {
                     this.unsave = false
                   })
+                } else {
+                  // this.$message.error(res.message);
+                  this.$errorTip(res.message)
                 }
-              } else {
-                // this.$message.error(res.message);
-                this.$errorTip(res.message)
-              }
-            })
-          } else {
-            return false;
-          }
-        });
+              })
+            } else {
+              return false;
+            }
+          });
+        } else {
+          this.$nextTick(() => {
+            this.unsave = false
+          })
+          this.$message({
+            message: '厂商没有更改',
+            type: 'warning'
+          });
+          return
+        }
       },
       popConfirmAlarm() {
         this.importForm.manufacturer = ""

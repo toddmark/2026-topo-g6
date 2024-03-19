@@ -258,6 +258,7 @@ export default {
       snmpConfig: getSnmpConfig(),
       telnetConfig: getTelnetConfig(),
       onvifConfig: getOnvifConfig(),
+      isSaving: false,
     };
   },
 
@@ -885,11 +886,13 @@ export default {
         parseInt(item)
       );
 
+      this.isSaving = true;
       topologySave(topologySaveData).then((res) => {
         if (this.changeLoading) {
           this.changeLoading(false);
         }
         if (res.status === 200) {
+          this.isSaving = false;
           this.unSaveChange = false;
           this.$message.success("保存成功");
           this.getTopologyData(this.currentTopoId);
