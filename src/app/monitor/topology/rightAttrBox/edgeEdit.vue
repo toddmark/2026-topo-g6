@@ -217,7 +217,6 @@ const RIGHT_MENU = [
   { id: 1, label: "实时告警" },
   { id: 2, label: "性能详情" },
   { id: 3, label: "配置详情" },
-  { id: 4, label: "Ping" },
 ];
 
 export default {
@@ -360,7 +359,7 @@ export default {
 
     updateTipInfo(resourceClass) {
       const val = resourceClass;
-      service.list(val).then((res) => {
+      service.getIndicatorConfig(val, "0").then((res) => {
         if (res.data) {
           const { config } = this.form;
           const serverData = res.data.map((item) => ({
@@ -430,7 +429,7 @@ export default {
       this.contextMenuBtnEdit = true;
       this.form.config.contextMenuInfoDisabled = true;
       this.form.config.contextMenuInfo = [];
-      this.contextMenuTreeData = this.origin.contextMenuTreeData;
+      this.contextMenuTreeData = JSON.parse(JSON.stringify(RIGHT_MENU));
       this.$refs.contextMenuList?.setCheckedKeys([]);
       this.$emit("updateNodeInfo", this.form);
     },

@@ -44,7 +44,10 @@
       <div class="rightsideCollapseBody" slot="rightside">
         <section class="main-collapse-wrapper">
           <div class="btns-wrapper">
-            <hite-button class="save-btn" @click="saveSettings" :disabled="!unsave"
+            <hite-button
+              class="save-btn"
+              @click="saveSettings"
+              :disabled="!unsave"
               >保存</hite-button
             >
             <hite-radio-group
@@ -66,8 +69,16 @@
                 @change="typeChange"
               >
                 <el-radio-button label="0">TIPS</el-radio-button>
-                <el-radio-button label="1">光圈设置</el-radio-button>
-                <el-radio-button label="2">工具管理</el-radio-button>
+                <el-radio-button
+                  v-if="['PhysicalLink'].indexOf(this.currentTypeName) === -1"
+                  label="1"
+                  >光圈设置</el-radio-button
+                >
+                <el-radio-button
+                  v-if="['PhysicalLink'].indexOf(this.currentTypeName) === -1"
+                  label="2"
+                  >工具管理</el-radio-button
+                >
               </hite-radio-group>
             </div>
 
@@ -300,5 +311,4 @@ export default {
 .save-btn {
   margin-right: 10px;
 }
-
 </style>
