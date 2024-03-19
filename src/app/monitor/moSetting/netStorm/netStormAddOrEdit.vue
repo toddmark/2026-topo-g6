@@ -1504,8 +1504,8 @@ export default {
   }
 }
 .float-collect {
-  width: 99%;
+  width: 81%;
   float: right;
-  margin-right: 5%;
+  margin-right: 5px;
 }
 </style>

@@ -551,7 +551,7 @@ export default {
     executeTool() {
       this.validate().then(() => {
         const { samplingId } = this.config.params;
-        const { name: type } = this.config.tool;
+        const { type } = this.config.tool;
         this.toolExecutor.connect({
           samplingId,
           type,

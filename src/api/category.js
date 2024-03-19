@@ -57,7 +57,8 @@ export default {
     },
     {
       path: '/*',
-      component: () => import('@/views/frame/components/404'),
+      component: () => import('@/views/frame/index.vue'),
+      redirect: homePage,
       hidden: true
     }]
     router.addRoutes(routes);

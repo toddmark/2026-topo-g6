@@ -368,6 +368,7 @@ export default {
             message: "移出成功",
             type: "success",
           });
+          this.refresh();
         } else {
           this.$errorTip("移出失败:" + res.message);
         }

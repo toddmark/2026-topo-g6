@@ -11,6 +11,7 @@ export const getPingConfig = () => {
   return {
     tool: {
       name: "ping",
+      type: "ping",
       label: "Ping测试",
     },
     params: {
@@ -33,6 +34,7 @@ export const getSnmpConfig = () => {
   return {
     tool: {
       name: "snmp",
+      type: "snmp",
       label: "SNMP",
     },
     params: {
@@ -68,6 +70,7 @@ export const getSSHConfig = () => {
   return {
     tool: {
       name: "ssh",
+      type: "ssh",
       label: "SSH",
     },
     params: {
@@ -87,6 +90,7 @@ export const getTelnetConfig = () => {
   return {
     tool: {
       name: "telnet",
+      type: "telnet",
       label: "Telnet连接",
     },
     params: {
@@ -106,6 +110,7 @@ export const getOnvifConfig = () => {
   return {
     tool: {
       name: "onvif",
+      type: "onvif",
       label: "Onvif",
     },
     params: {
@@ -125,10 +130,10 @@ export const getSnmpConnConfig = () => {
   return {
     tool: {
       name: "snmp-conn",
+      type: "snmp",
       label: "SNMP测试",
     },
     params: {
-      oid: "",
       port: 161,
       ipAddress: "",
       version: 1,
@@ -160,6 +165,7 @@ export const getWebConfig = () => {
   return {
     tool: {
       name: "web",
+      type: "web",
       label: "WEB访问",
     },
     params: {

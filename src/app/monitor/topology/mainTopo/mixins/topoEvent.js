@@ -28,6 +28,7 @@ export default {
             tipObj[item.name] = { ...item };
             return item.name
           });
+
           getTipValue(this);
         } else {
           service.getIndicatorConfig(model.resourceClass, "0").then((res) => {
@@ -63,7 +64,6 @@ export default {
 
               if (liHtml.length > 0) {
                 const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
-                tooltipDom.style.opacity = 1;
                 tooltipDom.innerHTML = `<ul>${liHtml}</ul>`;
                 getTipValue(this);
               }
@@ -77,8 +77,9 @@ export default {
            * 生成html字符，等待mouseover触发后，根据字段返回处理html节点更新
           */
           const self = outerSelf;
+          const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
+          tooltipDom.style.opacity = 1;
           service.getData(resourceId, params).then((res) => {
-            const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
             const liItems = tooltipDom.children[0]?.children;
             if (res.data) {
               liItems && liItems.forEach(item => {
@@ -123,6 +124,11 @@ export default {
                 const valueDom = item.getElementsByClassName('value')[0];
                 valueDom.innerHTML = '-';
               })
+            }
+
+            if (tooltipDom.style.display === 'none') {
+              //! 当快速划过tip时，接口还在返回数据，而dom已经隐藏，这时候需要清空返回的数据内容，以便下次渲染
+              self.mouseLeaveForTip(tooltipDom);
             }
           });
 
@@ -444,7 +450,7 @@ export default {
         const { id, config } = item.getModel();
 
         // console.log("🚀 ~ graph.on ~ config:", config, item)
-        if(config?.hasDeleted) {
+        if (config?.hasDeleted) {
           this.$message.warning("资源已删除");
           return false;
         }
@@ -644,7 +650,7 @@ export default {
         let matrix = evt.matrix;
 
         let rulerScale = 5 * (matrix[0].toFixed(2));
-        if(rulerScale < 1) {
+        if (rulerScale < 1) {
           rulerScale = 1;
         }
 

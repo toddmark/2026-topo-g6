@@ -106,7 +106,9 @@
                 right: 20,
                 bottom: 20,
               },
-              tooltip: {},
+              tooltip: {
+                className: 'port-detail-tooltip',
+              },
               xAxis: {
                 type: 'category',
                 data: levelArr.map(l => this.levelEnumOptions[l]),

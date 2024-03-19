@@ -566,6 +566,7 @@
               tooltip: {
                 show: true,
                 trigger: 'axis',
+                className: 'port-detail-tooltip',
                 formatter: function(params) {
                   if(params == null || params.length == 0) {
                     return ''
