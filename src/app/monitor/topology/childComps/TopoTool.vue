@@ -871,6 +871,7 @@ export default {
         sliderBar.appendChild(customRange);
       }
     },
+
     closeDiscovery(id) {
       this.discovery.visible = false;
       if (id != null) {

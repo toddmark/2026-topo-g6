@@ -2,11 +2,10 @@ import resourceService from '@/api/cmdb/resourceService.js';
 import formService from '@/api/form/formService.js';
 import formDataService from "@/api/form/formDataService.js";
 import discoveryDialog from "@/app/discovery/quick/dialog.vue";
-import { getArray } from "@/utils/index";
+import {getArray} from "@/utils/index";
 
 export default {
-  props: {
-  },
+  props: {},
   components: {
     discoveryDialog
   },
@@ -15,11 +14,11 @@ export default {
       return this.current.abstraction == "0";
     },
     showExport() {
-      if(['network', 'switch'].includes(this.current.name)) {
+      if (['network', 'switch'].includes(this.current.name)) {
         return true
-      } else if(this.currentNode.level == 2 && ['server', 'webcam', 'plc', 'PhysicalLink'].includes(this.current.name)) {
+      } else if (this.currentNode.level == 2 && ['server', 'webcam', 'plc', 'PhysicalLink'].includes(this.current.name)) {
         return true
-      } else if(this.currentNode.level == 3 && this.currentNode.parent && ['switch', 'server', 'webcam', 'plc', 'PhysicalLink'].includes(this.currentNode.parent.data.name)) {
+      } else if (this.currentNode.level == 3 && this.currentNode.parent && ['switch', 'server', 'webcam', 'plc', 'PhysicalLink'].includes(this.currentNode.parent.data.name)) {
         return true
       }
       return false
@@ -33,7 +32,11 @@ export default {
   data() {
     return {
       filterText: "",
-      treeProps: { children: 'children', label: (data) => { return data.label + " (" + data.count + ")" } },
+      treeProps: {
+        children: 'children', label: (data) => {
+          return data.label + " (" + data.count + ")"
+        }
+      },
       metaTree: null,
       tableLoaded: false,
       current: null,
@@ -75,24 +78,24 @@ export default {
       }).catch(err => {
       })
     },
-    paintTree(data){
+    paintTree(data) {
       let arr = data[0].children;
       let ps = this.$store.getters.permissions;
       let temp = {};
-      for(let p of ps){
+      for (let p of ps) {
         temp[p] = true;
       }
       this.metaTree = this.walk(arr, temp);
     },
-    walk(arr, temp){
+    walk(arr, temp) {
       let res = [];
-      if(arr.length > 0){
-        for(let meta of arr){
-          if(temp["cmdb:resource:" + meta.name + ":view"] == true){
+      if (arr.length > 0) {
+        for (let meta of arr) {
+          if (temp["cmdb:resource:" + meta.name + ":view"] == true) {
             res.push(meta);
-          }else{
+          } else {
             meta.children = this.walk(meta.children, temp);
-            if(meta.children.length > 0){
+            if (meta.children.length > 0) {
               res.push(meta);
             }
           }
@@ -100,7 +103,7 @@ export default {
       }
       return res;
     },
-    renderNode(h, { node, data, store }) {
+    renderNode(h, {node, data, store}) {
       let res = (
         <span class="custom-tree-node">
           <span>{data.label} ({data.count})</span>
@@ -113,7 +116,8 @@ export default {
           <span class="custom-tree-node">
             <span>{data.label} ({data.count})</span>
             <span class="node-btns">
-              <i style="width: 28px;height: 32px;padding: 4px 2px;" class="iconfont" title="发现" on-click={(e) => this.openMetaDiscovery(e, data)}>&#xe67b;</i>
+              <i style="width: 28px;height: 32px;padding: 4px 2px;" class="iconfont" title="发现"
+                 on-click={(e) => this.openMetaDiscovery(e, data)}>&#xe67b;</i>
             </span>
           </span>
         );
@@ -160,7 +164,7 @@ export default {
       this.discovery.plan.ipRanges = [row.ip];
       this.discovery.plan.method = "refresh";
       // this.discovery.mode = "resource";
-      if (row.metaClass == "ipDevice") {
+      if (row.metaClass === "ipDevice" || row.metaClass === "unknownSwitch") {
         this.discovery.plan.meta = "all";
       } else {
         this.discovery.plan.meta = "custom";
@@ -173,7 +177,7 @@ export default {
       this.discovery.visible = false;
       this.discovery.plan = {};
       if (id != null) {
-        this.$toPage({ name: "discoveryRecordDetail", params: { id: id } });
+        this.$toPage({name: "discoveryRecordDetail", params: {id: id}});
       }
     },
     metaChange(data, node) {
@@ -182,7 +186,7 @@ export default {
       console.log('this.currentNode:', this.currentNode);
     },
     loadPage(model) {
-      if(!this.isExport) {
+      if (!this.isExport) {
         formDataService.page(this.formName, model, this.current.name).then(res => {
           if (res.status == 200) {
             this.page = res.data.rows;
@@ -197,12 +201,12 @@ export default {
         });
       } else {
         this.isExport = false
-        const config = { metaClass: this.current.name, ...model }
+        const config = {metaClass: this.current.name, ...model}
         resourceService.downloadResource(config)
       }
     },
     addClick() {
-      this.$toPage({ name: "resourceAdd", params: { meta: this.current.name }, query: { form: this.formName } });
+      this.$toPage({name: "resourceAdd", params: {meta: this.current.name}, query: {form: this.formName}});
     },
     batchDelete() {
       let selection = this.$refs.table.getSelection();
@@ -250,7 +254,7 @@ export default {
       return meta === "ipDevice" || meta === 'unknownSwitch' || (!this.__isMeta(meta, 'Link') && !this.__isMeta(meta, 'Subnet') && !this.__isMeta(meta, 'device'));
     },
     editAction(row) {
-      this.$toPage({ name: "resourceEdit", params: { id: row.id, meta: row.metaClass } });
+      this.$toPage({name: "resourceEdit", params: {id: row.id, meta: row.metaClass}});
     },
     deleteAction(row) {
       formDataService.deletes(this.formName, row.id).then(res => {
@@ -282,12 +286,31 @@ export default {
             if (res.status == 200) {
               let operation = {
                 actions: [
-                  { name: "dicovery", label: "发现", icon: "&#xe67b;", hide: true, act: this.rowAction, validate: this.validateDiscovery },
-                  { name: "edit", label: "编辑", icon: "edit", permission: `cmdb:resource:${val.name}:edit`, act: this.rowAction },
-                  { name: "delete", label: "删除", icon: "delete", permission: `cmdb:resource:${val.name}:del`, act: this.rowAction }]
+                  {
+                    name: "dicovery",
+                    label: "发现",
+                    icon: "&#xe67b;",
+                    hide: true,
+                    act: this.rowAction,
+                    validate: this.validateDiscovery
+                  },
+                  {
+                    name: "edit",
+                    label: "编辑",
+                    icon: "edit",
+                    permission: `cmdb:resource:${val.name}:edit`,
+                    act: this.rowAction
+                  },
+                  {
+                    name: "delete",
+                    label: "删除",
+                    icon: "delete",
+                    permission: `cmdb:resource:${val.name}:del`,
+                    act: this.rowAction
+                  }]
               };
               let tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);
-              tableConfig.refresh = { topics: "meta_object_resource_change" };
+              tableConfig.refresh = {topics: "meta_object_resource_change"};
               this.tableConfig = tableConfig;
               this.tableLoaded = true;
             }

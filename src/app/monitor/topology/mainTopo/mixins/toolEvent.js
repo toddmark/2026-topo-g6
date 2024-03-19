@@ -33,6 +33,10 @@ export default {
 
       switch (type) {
         case "preview":
+          if(this.isSaving) {
+            this.$message.warning("正在保存，请稍后")
+            return;
+          }
           topoToolVue.isEdit = false;
           topoToolVue.showAddList = false;
           this.$refs["rightAttrBox"].toggleVisible(false);
