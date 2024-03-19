@@ -302,7 +302,7 @@
                             </span>
                           </div> 
                         </div>
-                        <div class="sum-wrapper-flex">
+                        <div class="sum-wrapper-status">
                           <div class="sum-rows-item">
                             <label>
                               状态：
@@ -376,7 +376,7 @@
                             </span>
                           </div> 
                         </div>
-                        <div class="sum-wrapper-flex">
+                        <div class="sum-wrapper-status">
                           <div class="sum-rows-item">
                             <label>
                               状态：
@@ -822,7 +822,7 @@
           }
         }
         .sum-wrapper-flex-wrapper {
-          padding: 8px;
+          padding: 8px 34px;
           display: flex;
           .sum-wrapper-flex {
             flex: 1;
@@ -862,7 +862,40 @@
 
             }
           }
+          .sum-wrapper-status {
+            width: 190px;
+            .sum-item {
+              // flex: 1;
+              overflow: hidden;
+              display: flex;
+              white-space: nowrap;
+              height: 26px;
+              line-height: 26px;
+              >label {
+                height: 26px;
+                line-height: 26px;
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--basic-font-color);
+              }
+              .text-ellipsis {
+                flex: 1;
+                overflow: hidden;
+                height: 26px;
+                line-height: 26px;
+                font-size: 14px;
+                font-weight: 400;
+                color: var(--basic-font-color);
+                white-space: nowrap;
+                text-overflow: ellipsis;
+                .text-state-info {
+                  display: inline-block;
+                  min-width: 65px;
+                }
+              }
 
+            }
+          }
         }
         .sum-rows-item {
           display: flex;
