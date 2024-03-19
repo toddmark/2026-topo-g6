@@ -54,7 +54,7 @@
   line-height: 22px !important;
   font-style: normal !important;
   text-transform: none !important;
-  width: 240px !important;
+  width: 280px !important;
   background: rgba(255, 255, 255, 0.9) !important;
   box-shadow: 0px 0px 16px 0px rgba(0, 0, 0, 0.16) !important;
   border-radius: 4px 4px 4px 4px !important;

@@ -146,11 +146,12 @@ export default {
         }).then(() => {
           this.$refs.form.clearValidate()
           this.mode = 'review'
+          this.showOffAlarmConfig = false;
           this.form.resourceClass = data.name
           this.getOfflineRuleList().then(() => {
             if(this.offlineRuleOptions && this.offlineRuleOptions.length > 0) {
               this.noRule = false
-              this.getOfflineRuleDetail(this.offlineRuleOptions[0].value).then(res => {              
+              this.getOfflineRuleDetail(this.offlineRuleOptions[0].value).then(res => {
                 this.$nextTick(() => {
                   this.unsave = false
                   this.$refs.resourceTree.setCurrentKey(this.form.resourceClass)
@@ -180,7 +181,7 @@ export default {
         this.getOfflineRuleList().then(() => {
           if(this.offlineRuleOptions && this.offlineRuleOptions.length > 0) {
             this.noRule = false
-            this.getOfflineRuleDetail(this.offlineRuleOptions[0].value).then(res => {              
+            this.getOfflineRuleDetail(this.offlineRuleOptions[0].value).then(res => {
               this.$nextTick(() => {
                 this.unsave = false
                 this.$refs.resourceTree.setCurrentKey(this.form.resourceClass)
@@ -275,7 +276,7 @@ export default {
                   type: 'success'
                 })
                 this.offlineRuleChange(this.form.id).then(() => {
-                  this.$nextTick(() => {                   
+                  this.$nextTick(() => {
                     this.unsave = false
                   })
                 })
@@ -373,7 +374,7 @@ export default {
             this.mode = 'review'
             this.getOfflineRuleList().then(() => {
               if(this.offlineRuleOptions && this.offlineRuleOptions.length > 0) {
-                this.getOfflineRuleDetail(this.offlineRuleOptions[0].value).then(res => {              
+                this.getOfflineRuleDetail(this.offlineRuleOptions[0].value).then(res => {
                   this.$nextTick(() => {
                     this.unsave = false
                     this.$refs.resourceTree.setCurrentKey(data.name)
