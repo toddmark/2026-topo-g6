@@ -140,7 +140,7 @@
                   :sortable="nestColumn.sortable == 'auto' ? true : (nestColumn.sortable == false ? false : 'custom')"
                   :prop="nestColumn.name" :fixed="nestColumn.fixed" :width="nestColumn.widthFixed ? nestColumn.width : null"
                   :min-width="(nestColumn.widthFixed ? 100 : nestColumn.width)" :type="nestColumn.type == 'expand' ? 'expand' : null"
-                  :class-name="(nestColumn.type === 'router' && !$$dialogOpen) ? 'router-tool-tip-color' : ''"
+                  :class-name="(nestColumn.type === 'router') ? 'router-tool-tip-color' : ''"
                 >
                   <template slot="header">
                     <hite-tooltip effect="dark" :content="nestColumn.label" :disabled="nestColumn.label == null || nestColumn.label == ''" placement="top-start">

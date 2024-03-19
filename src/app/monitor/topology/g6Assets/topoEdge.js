@@ -227,8 +227,8 @@ const TopoEdge = (options) => {
     const path = group.find(ele => ele.get('name') === 'edge-shape');
 
     if (name === 'selected') {
-      const currentWidth = path.attr('lineWidth');
-      path.attr('lineWidth', value ? currentWidth + 3 : style.lineWidth)
+      let lineWidth = style.lineWidth ? style.lineWidth : 1
+      path.attr('lineWidth', value ? lineWidth + 3 : lineWidth)
     }
   }
 

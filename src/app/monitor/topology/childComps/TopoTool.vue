@@ -946,53 +946,53 @@ export default {
         }
       });
 
-      let edgesOptions = [
-        { label: "链路名称", options: [] },
-        { label: "链路-资源名称", options: [] },
-        { label: "端口", options: [] },
-      ];
+      // let edgesOptions = [
+      //   { label: "链路名称", options: [] },
+      //   { label: "链路-资源名称", options: [] },
+      //   { label: "端口", options: [] },
+      // ];
 
-      edges.map((item) => {
-        if (item.config.isVirtualEdge) {
-          edgesOptions[0].options.push({
-            label: item.label,
-            value: this.specialId("vred", item.id),
-          });
-        } else {
-          const { config } = item;
-          const { fromPortName, toPortName } = config.resourceInfo;
-          if (config.linkLabelType) {
-            for (let i = 0; i < config.linkLabelType.length; i++) {
-              let label = "";
-              let index = 0;
-              const whichLabel = config.linkLabelType[i];
-              switch (whichLabel) {
-                case linkLabelOptions[0].value:
-                  index = 0;
-                  label = config.labelName;
-                  break;
-                case linkLabelOptions[1].value:
-                  index = 1;
-                  label = config.resourceInfo.label;
-                  break;
-                case linkLabelOptions[2].value:
-                  index = 2;
-                  label = `[${fromPortName || "空"}]-[${toPortName || "空"}]`;
-                  break;
-              }
-              if (label) {
-                edgesOptions[index].options.push({
-                  label,
-                  value: this.specialId(
-                    linkLabelOptions[i].value.substring(0, 4),
-                    item.id
-                  ),
-                });
-              }
-            }
-          }
-        }
-      });
+      // edges.map((item) => {
+      //   if (item.config.isVirtualEdge) {
+      //     edgesOptions[0].options.push({
+      //       label: item.label,
+      //       value: this.specialId("vred", item.id),
+      //     });
+      //   } else {
+      //     const { config } = item;
+      //     const { fromPortName, toPortName } = config.resourceInfo;
+      //     if (config.linkLabelType) {
+      //       for (let i = 0; i < config.linkLabelType.length; i++) {
+      //         let label = "";
+      //         let index = 0;
+      //         const whichLabel = config.linkLabelType[i];
+      //         switch (whichLabel) {
+      //           case linkLabelOptions[0].value:
+      //             index = 0;
+      //             label = config.labelName;
+      //             break;
+      //           case linkLabelOptions[1].value:
+      //             index = 1;
+      //             label = config.resourceInfo.label;
+      //             break;
+      //           case linkLabelOptions[2].value:
+      //             index = 2;
+      //             label = `[${fromPortName || "空"}]-[${toPortName || "空"}]`;
+      //             break;
+      //         }
+      //         if (label) {
+      //           edgesOptions[index].options.push({
+      //             label,
+      //             value: this.specialId(
+      //               linkLabelOptions[i].value.substring(0, 4),
+      //               item.id
+      //             ),
+      //           });
+      //         }
+      //       }
+      //     }
+      //   }
+      // });
 
       // let combosOptions = [{ label: "分组名称", options: [] }];
       // combos.map((item) => {
@@ -1004,7 +1004,7 @@ export default {
 
       this.searchResult = [
         ...nodesOptions,
-        ...edgesOptions,
+        // ...edgesOptions,
         // ...combosOptions
       ];
     },

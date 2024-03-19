@@ -178,7 +178,7 @@ export default {
           if (this.nextTabIndex >= this.config.indicators.length) {
             this.nextTabIndex = 0;
           }
-          this.$refs.basePanel.changeTabFailed()
+          this.$refs.basePanel && this.$refs.basePanel.changeTabFailed();
           this.lock = false;
         });
       } else { //不加载数据，轮播下个数据

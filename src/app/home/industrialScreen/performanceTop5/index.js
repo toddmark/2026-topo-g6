@@ -202,7 +202,7 @@ export default {
         this.currentIsLeft = this.nextIsLeft;
         this.updateChart();
       }).catch(() =>
-        this.$refs.basePanel.changeTabFailed()
+        this.$refs.basePanel && this.$refs.basePanel.changeTabFailed()
       );
     },
     loadData() {
