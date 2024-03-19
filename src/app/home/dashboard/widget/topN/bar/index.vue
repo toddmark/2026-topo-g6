@@ -107,6 +107,7 @@
                 },
               },
               tooltip: {
+                className: 'port-detail-tooltip',
                 formatter(params) {
                   if(params == null) {
                     return ''

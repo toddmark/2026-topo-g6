@@ -55,12 +55,11 @@ const createRouter = () => new Router({
   routes: constantRoutes
 })
 
-const router = createRouter()
+let router = createRouter()
 
 // Detail see: https://github.com/vuejs/vue-router/issues/1234#issuecomment-357941465
 export function resetRouter() {
-  const newRouter = createRouter()
-  router.matcher = newRouter.matcher // reset router
+  router = createRouter();// reset router
 }
 
 router.beforeEach((to, from, next) => {

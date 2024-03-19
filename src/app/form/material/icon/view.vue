@@ -2,9 +2,9 @@
   <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth">
     <hite-form-item prop="currentValue" :label="element.label">
       <img-setting v-if="data.metaClass" v-model="shell.currentValue" :category="'meta.' + data.metaClass"
-        :auto-commit="true" :disabled="localReadonly">
+                   :auto-commit="true" :disabled="localReadonly">
         <template #blank>
-          <svg-icon icon-class="close-white" style="transform: rotate(45deg); width: 40px; height: 40px;"></svg-icon>
+          <svg-icon :icon-class="noImageIconClass" style="transform: rotate(45deg); width: 40px; height: 40px;"></svg-icon>
         </template>
       </img-setting>
       <!-- <hite-icon v-model="shell.currentValue" :category="element.parameters.category" @finish="uploadFinish" style="width: 72px; height: 72px;" :style="localStyle"></hite-icon> -->
@@ -19,7 +19,7 @@ import imgSetting from '@/app/components/imgSetting';
 
 export default {
   mixins: [mixins, viewMixins],
-  components: { imgSetting },
+  components: {imgSetting},
   model: {
     prop: "value",
     event: ["change"],
@@ -109,6 +109,9 @@ export default {
       }
       return rules;
     },
+    noImageIconClass() {
+      return this.$store.getters.theme === 'dark' ? "close-white" : "close";
+    }
   },
 };
 </script>
