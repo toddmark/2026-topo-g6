@@ -20,7 +20,7 @@ export default {
       const { config, resourceId } = item.getModel();
       const mode = this.graph.getCurrentMode();
 
-      if (resourceId && mode === 'default') {
+      if (resourceId && mode === 'default' && !config?.hasDeleted) {
         const tipObj = {};
         let params = [];
         if (config?.tipInfo?.length > 0) {
@@ -442,7 +442,13 @@ export default {
       graph.on("node:dblclick", (evt) => {
         const { item } = evt;
         const { id, config } = item.getModel();
+
         // console.log("🚀 ~ graph.on ~ config:", config, item)
+        if(config?.hasDeleted) {
+          this.$message.warning("资源已删除");
+          return false;
+        }
+
         if (this.$refs["topoTool"].isEdit) {
           this.$refs["rightAttrBox"].toggleVisible(item.getModel());
           this.editId = id;

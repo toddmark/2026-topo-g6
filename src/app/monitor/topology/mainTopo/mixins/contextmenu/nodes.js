@@ -136,7 +136,7 @@ export const getNodes = (mainTopo, item) => {
 
     let originData = [];
     // 需要去查询预置数据
-    if (config.contextMenuInfo.length === 0) {
+    if (config.contextMenuInfo.length === 0 && !config?.hasDeleted) {
       toolService.getContextMenu(model.resourceClass).then((res) => {
         // <div  class="contextmenu_menu_item contextmenu_menu_item_clickable menu_item menu_item__available">
         //   <span  class="menu_item_label"></span>
@@ -187,7 +187,6 @@ export const getNodes = (mainTopo, item) => {
                 mainTopo.$message.error("资源已删除");
                 return;
               }
-              console.log('item', item);
               // id: 1, label: "实时告警", id: 2, label: "性能详情",
               // id: 3, label: "配置详情", id: 4, label: "Ping",
               contextEvent(mainTopo, item.name, model);
