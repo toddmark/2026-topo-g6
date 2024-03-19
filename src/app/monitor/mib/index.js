@@ -521,6 +521,10 @@ export default {
                   this.$nextTick(() => {
                     this.unsave = false
                   })
+                } else {
+                  this.$nextTick(() => {
+                    this.unsave = false
+                  })
                 }
               } else {
                 // this.$message.error(res.message);
