@@ -44,7 +44,7 @@ export default {
         this.currentIndex = this.nextIndex;
         this.isReady = true;
       }).catch(()=>
-        this.$refs.basePanel.changeTabFailed()
+        this.$refs.basePanel && this.$refs.basePanel.changeTabFailed()
       );
     },
     loadData() {
