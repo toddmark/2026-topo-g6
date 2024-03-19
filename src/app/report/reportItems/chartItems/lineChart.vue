@@ -107,7 +107,22 @@ export default {
           bottom: gridBottom,
           containLabel: true
         },
-        tooltip: {},
+        tooltip: {
+          show: true,
+          trigger: 'axis',
+          formatter: function(params) {
+            if(params == null || params.length == 0) {
+              return ''
+            }
+            let str = !params[0].seriesName && params[0].seriesName != 'undefined'?  (params[0].seriesName+ '<br />'): ''
+            params.forEach(param => {
+              if(param.value[1] != null && param.value[1] !== '' && param.value[1] != 'undefined') {
+                str += param.marker + param.value[0] + '&nbsp;&nbsp;' + param.value[1] + "<br />";
+              }
+            })
+            return str;
+          }
+        },
         xAxis: {
           type: this.data.dataSource.xAxis.type,
           boundaryGap: false,
