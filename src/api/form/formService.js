@@ -35,11 +35,26 @@ const update = (model) => {
   })
 }
 
+const loopChildren = (children,handler)=>{
+  if(children && children.length){
+    children.forEach((child,index)=>{
+      handler(child,index);
+      loopChildren(child.children,handler);
+    })
+  }
+}
+
 //通过标识查询
 const get = (name) => {
   return opsRequest({
     url: 'api/v1/form/' + name,
     method: 'get'
+  }).then(res=>{
+    //同级加个顺序索引
+    loopChildren(res.data.elements, (child,index)=>{
+      child["sibIndex"] = index
+    });
+    return res;
   })
 }
 
