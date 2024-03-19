@@ -4,7 +4,7 @@
       <div class="btns-wrapper">
         <hite-button @click="goback">返回</hite-button>
         <hite-button @click="openConfirmRecoverDialog" permission="monitor:alarm:recover" v-if="form.alarmStatus === 'ALARM'"
-          >人工恢复</hite-button
+          >恢复</hite-button
         >
         <hite-button
           v-if="form.alarmType === 'storm'"
