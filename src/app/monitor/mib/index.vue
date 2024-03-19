@@ -16,10 +16,10 @@
       </div>
       <div class="rightsideCollapseBody" slot="rightside">
         <div class="btns-wrapper">
-          <hite-button v-if="form.id != null && (currNodeType == 1 || currNodeType == 2)" @click="openTest">测试</hite-button>
-          <hite-button v-if="mode == 'edit' && currNodeType == 'document'" @click="toReview">返回</hite-button>
-          <hite-button v-if="mode == 'review' && form.id != null && currNodeType == 'document'" permission="operation:mib:edit" @click="toEdit">编辑厂商</hite-button>
-          <hite-button v-if="mode == 'edit' && currNodeType == 'document'" :disabled="!unsave" @click="saveMib">保存</hite-button>
+          <hite-button v-if="form.id != null && (currNodeType == 1 || currNodeType == 2)" @click="openTest" key="openTest">测试</hite-button>
+          <hite-button v-if="mode == 'edit' && currNodeType == 'document'" @click="toReview" key="toReview">返回</hite-button>
+          <hite-button v-if="mode == 'review' && form.id != null && currNodeType == 'document'" permission="operation:mib:edit" @click="toEdit" key="toEdit">编辑厂商</hite-button>
+          <hite-button v-if="mode == 'edit' && currNodeType == 'document'" :disabled="!unsave" @click="saveMib" key="saveMib">保存</hite-button>
         </div>
         <section class="right-flexible-wrapper">
           <hite-form :model="form" :rules="mode == 'edit'? rules: null" label-position="right" label-width="120px" ref="form" class="content-form">
