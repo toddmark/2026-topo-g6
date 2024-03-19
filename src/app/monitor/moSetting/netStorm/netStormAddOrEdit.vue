@@ -1359,6 +1359,7 @@ export default {
     },
     sortChange() {
       console.log("sort", this.linksTable[0].resourceIp);
+      // this.linksTable = [this.linksTable.splice(0,3)];
     },
     getNodeInfoByRoute() {
       const { id, resourceId } = this.$route.params;
