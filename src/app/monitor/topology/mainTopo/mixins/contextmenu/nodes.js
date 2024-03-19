@@ -57,7 +57,7 @@ function contextEvent(mainTopo, type, model) {
       }
       break;
 
-    case "snmp-conn":
+    case "snmp_conn":
       // snmp 测试
       const snmpConnNewConfig = { ...mainTopo.snmpConnConfig };
       snmpConnNewConfig.params.ipAddress = model.config.resourceInfo.ip;

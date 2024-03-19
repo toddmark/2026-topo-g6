@@ -29,7 +29,6 @@ export default {
         }
         if (type === 'edge') {
           // 链路右键
-          return false;
           const edges = getEdges(this, event.item);
           items = items.concat(edges)
         }

@@ -9,14 +9,14 @@
       <hite-collapse>
         <hite-collapse-item
           :key="index"
-          v-for="(item, index) in showOptons"
+          v-for="(item, index) in options"
           :title="`${item.value} 访问凭据`"
           :name="index.toString()"
         >
           <!-- {{ data[data[item.value].protocol] }} -->
           <main class="content">
             <hite-row>
-              <hite-col :span="12">
+              <hite-col :span="12" v-if="data[item.value].id">
                 <hite-form-item label="连接状态" prop="name" key="status">
                   <el-link
                     :underline="false"
@@ -38,20 +38,21 @@
                   >
                 </hite-form-item>
               </hite-col>
-              <hite-col :span="12">
+              <hite-col :span="12" v-if="data[item.value].id">
                 <hite-form-item label=" " prop="name" key="status">
                 </hite-form-item>
               </hite-col>
 
-              <hite-col :span="12">
+              <hite-col :span="12" >
                 <hite-form-item label="凭据标识" prop="name" key="name">
                   <hite-input
                     v-model="data[item.value].name"
                     :disabled="true"
                   ></hite-input>
-                  <div class="show-button" v-if="data[item.value].id">
+                  <div class="show-button">
                     <hite-button-group>
                       <hite-button
+                        v-if="data[item.value].id"
                         @click="reconnect(mode.id, data[item.value].id)"
                         >测试</hite-button
                       >
@@ -68,7 +69,7 @@
                   </div>
                 </hite-form-item>
               </hite-col>
-              <hite-col :span="12">
+              <hite-col :span="12" v-if="data[item.value].id">
                 <hite-form-item label="标记" prop="flag" key="flag">
                   <hite-select
                     v-model="data[item.value].flag"
@@ -77,7 +78,7 @@
                   ></hite-select>
                 </hite-form-item>
               </hite-col>
-              <hite-col :span="12">
+              <hite-col :span="12" v-if="data[item.value].id">
                 <hite-form-item
                   label="资源类型"
                   prop="resourceClass"
@@ -90,7 +91,7 @@
                   ></resource-meta>
                 </hite-form-item>
               </hite-col>
-              <hite-col :span="12">
+              <hite-col :span="12" v-if="data[item.value].id">
                 <hite-form-item label="协议类型" prop="protocol" key="protocol">
                   <hite-select
                     v-model="data[item.value].protocol"
@@ -369,7 +370,7 @@
                   </hite-form-item>
                 </hite-col>
               </template>
-              <hite-col :span="24">
+              <hite-col :span="24" v-if="data[item.value].id">
                 <hite-form-item
                   label="描述"
                   prop="description"

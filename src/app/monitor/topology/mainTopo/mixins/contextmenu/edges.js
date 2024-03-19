@@ -1,8 +1,18 @@
 export const getNodes = (mainTopo, item) => {
   const model = item.getModel();
-  const { config } = model;
+  let { config } = model;
 
   let result = [];
+  const RIGHT_MENU = [
+    { id: 1, label: "实时告警", checked: true },
+    { id: 2, label: "性能详情", checked: true },
+    { id: 3, label: "配置详情", checked: true },
+  ];
+
+  if (!config.contextMenuInfo) {
+    config.contextMenuInfo = RIGHT_MENU;
+  }
+
   if (config) {
     config.contextMenuInfo.forEach(item => {
       if (item.checked) {
@@ -12,8 +22,17 @@ export const getNodes = (mainTopo, item) => {
             // id: 1, label: "实时告警", id: 2, label: "性能详情",
             // id: 3, label: "配置详情", id: 4, label: "Ping",
             switch (item.id) {
-              // case 1:
-              //   break;
+              case 1:
+                // 实时告警
+                mainTopo.$toPage({
+                  name: 'alarmHistoryPage',
+                  params: {
+                    resourceId: model.resourceId,
+                    detectorId: -1,
+                  },
+                  query: { excludeAlarmType: 'storm' },
+                });
+                break;
               case 2:
                 mainTopo.$toPage({
                   name: "performanceDetail",

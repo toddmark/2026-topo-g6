@@ -1077,6 +1077,16 @@
           font-weight: 600;
         }
       }
+
+      .el-tabs__item.is-top:nth-child(2),
+      .el-tabs__item.is-bottom:nth-child(2) {
+        padding-left: 0;
+      }
+      .el-tabs__item.is-top:last-child,
+      .el-tabs__item.is-bottom:last-child {
+        padding-right: 0;
+      }
+
     }
 
     &.header-center {
