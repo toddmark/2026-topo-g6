@@ -1315,6 +1315,8 @@ export default {
       this.linksTable = this.linksTable.concat(needConcat);
       this.switchAll = false;
       this.portsTable = [];
+      this.spanArr1.push(needConcat.length);
+      this.spanArr2.push(needConcat.length);
     },
 
     addNewRule() {
