@@ -37,8 +37,13 @@
             </hite-form-item>
           </hite-col>
           <hite-col :span="24">
-            <hite-form-item v-if="params.method == 'direct'" label="生效IP网段" prop="ipRanges">
+            <hite-form-item label="生效IP网段" prop="ipRanges">
               <hite-ip-range v-model="params.ipRanges" :multiple="true" disabled></hite-ip-range>
+            </hite-form-item>
+          </hite-col>
+          <hite-col :span="24">
+            <hite-form-item label="排除IP网段" prop="excludeIpRanges">
+              <hite-ip-range v-model="params.excludeIpRanges" :multiple="true" disabled></hite-ip-range>
             </hite-form-item>
           </hite-col>
           <hite-col :span="24" style="display: flex;">
