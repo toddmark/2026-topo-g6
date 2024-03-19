@@ -18,7 +18,7 @@ const tooltip = () => {
       }
 
       // 示意图元不响应
-      if(!model?.resourceId) {
+      if (!model?.resourceId) {
         return false;
       }
 
@@ -56,15 +56,12 @@ const tooltip = () => {
         </li>`;
         }
 
-        try {
-          config.tipInfo.forEach(item => {
-            if (item.checked) {
-              liHtml += renderLiItem(item);
-            }
-          })
-        } catch (error) {
+        config.tipInfo.forEach(item => {
+          if (item.checked) {
+            liHtml += renderLiItem(item);
+          }
+        })
 
-        }
       }
 
       const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];

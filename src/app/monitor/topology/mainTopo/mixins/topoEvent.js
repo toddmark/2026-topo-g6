@@ -125,6 +125,11 @@ export default {
                 valueDom.innerHTML = '-';
               })
             }
+
+            if (tooltipDom.style.display === 'none') {
+              //! 当快速划过tip时，接口还在返回数据，而dom已经隐藏，这时候需要清空返回的数据内容，以便下次渲染
+              self.mouseLeaveForTip(tooltipDom);
+            }
           });
 
         }
