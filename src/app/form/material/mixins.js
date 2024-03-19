@@ -1,7 +1,7 @@
 
 export default {
   data() {
-    return { 
+    return {
       propertyValue: null,
       dirty: false
     };
@@ -26,10 +26,11 @@ export default {
   },
   computed: {
     localStyle() {
+      const style = (this.element?.type === 'group' && this.element?.sibIndex > 0) ? { 'margin-top': '7px'} : { 'margin-top': '2px'};
       if(this.element != null && this.element.style != null){
-        return Object.assign({ 'margin-top': '2px'}, this.element.style);
+        return Object.assign(style, this.element.style);
       }
-      return { 'margin-top': '2px'};
+      return style;
     },
     localReadonly() {
       if(this.readonly == true){
