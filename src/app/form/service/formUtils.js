@@ -4,7 +4,6 @@ function parseTableConfig(val, operation){
   let tableConfig = {
     selectMode: "multi",
     columns: [],
-    sort: { },
     operation: operation,
     pageNum: 1,
     total: 0,
