@@ -70,12 +70,12 @@
               >
                 <el-radio-button label="0">TIPS</el-radio-button>
                 <el-radio-button
-                  v-if="'PhysicalLink' !== this.currentTypeName"
+                  v-if="['PhysicalLink'].indexOf(this.currentTypeName) === -1"
                   label="1"
                   >光圈设置</el-radio-button
                 >
                 <el-radio-button
-                  v-if="'PhysicalLink' !== this.currentTypeName"
+                  v-if="['PhysicalLink'].indexOf(this.currentTypeName) === -1"
                   label="2"
                   >工具管理</el-radio-button
                 >
