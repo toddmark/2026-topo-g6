@@ -443,19 +443,19 @@
 
               <hite-col :span="12">
                 <hite-form-item label="采集点进广播包(pps)">
-                  {{testResultForm.collectorServerInPkt}}
+                  <hite-input class="float-collect" v-model="testResultForm.collectorServerInPkt" readonly/>
                 </hite-form-item>
               </hite-col>
 
               <hite-col :span="12">
                 <hite-form-item label="采集点名称">
-                  {{testResultForm.collectorServerInPkt}}
+                  <hite-input class="float-collect" v-model="testResultForm.collectorServerLabel" readonly/>
                 </hite-form-item>
               </hite-col>
 
               <hite-col :span="12">
                 <hite-form-item label="采集点IP">
-                  {{testResultForm.collectorServerIp}}
+                  <hite-input class="float-collect" v-model="testResultForm.collectorServerIp" readonly/>
                 </hite-form-item>
               </hite-col>
 
@@ -1502,5 +1502,10 @@ export default {
     opacity: 0.6;
     cursor: not-allowed;
   }
+}
+.float-collect {
+  width: 99%;
+  float: right;
+  margin-right: 5%;
 }
 </style>
