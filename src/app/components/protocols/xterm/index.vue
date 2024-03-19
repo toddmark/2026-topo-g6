@@ -73,7 +73,7 @@ export default {
       this.term.write("Connecting...");
       //执行连接操作
       const { samplingId } = this.config.params;
-      const { name: type } = this.config.tool;
+      const { type } = this.config.tool;
       this.client.connect({
         samplingId,
         type,
