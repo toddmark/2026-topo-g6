@@ -503,7 +503,7 @@
         }).then(res => {
           if(res.status == 200) {
             this.form = res.data[0]
-            this.backgroundImg = this.form.panel.background
+            this.backgroundImg = this.form.panel? this.form.panel.background: ''
           } else {
             this.$refs.errNotice.open(res.message)
           }
