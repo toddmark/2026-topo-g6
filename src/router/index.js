@@ -8,52 +8,54 @@ import frame from '@/views/frame/index.vue'
 import industrialScreen from '@/app/home/industrialScreen/index.vue'
 
 /**
- * constantRoutes
- * a base page that does not have permission requirements
- * all roles can be accessed
- */
-export const constantRoutes = [
-  {
-    path: '/redirect',
-    component: frame,
-    hidden: true,
-    children: [
-      {
-        path: '/redirect/:path*',
-        component: () => import('@/views/redirect/index')
-      }
-    ]
-  },
-  {
-    path: '/login',
-    component: () => import('@/views/login/index'),
-    hidden: true
-  },
-  {
-    path: '/auth-redirect',
-    component: () => import('@/views/login/auth-redirect'),
-    hidden: true
-  },
-  {
-    path: '/industrial-screen',
-    component: industrialScreen,
-    hidden: true
-  }
-]
-
-/**
  * asyncRoutes
  * the routes that need to be dynamically loaded based on user roles
  */
 export const asyncRoutes = [
 ]
 
-const createRouter = () => new Router({
-  // mode: 'history', // require service support
-  base: "/",
-  scrollBehavior: () => ({ y: 0 }),
-  routes: constantRoutes
-})
+const createRouter = () => {
+  /**
+   * constantRoutes
+   * a base page that does not have permission requirements
+   * all roles can be accessed
+   */
+  const constantRoutes = [
+    {
+      path: '/redirect',
+      component: frame,
+      hidden: true,
+      children: [
+        {
+          path: '/redirect/:path*',
+          component: () => import('@/views/redirect/index')
+        }
+      ]
+    },
+    {
+      path: '/login',
+      component: () => import('@/views/login/index'),
+      hidden: true
+    },
+    {
+      path: '/auth-redirect',
+      component: () => import('@/views/login/auth-redirect'),
+      hidden: true
+    },
+    {
+      path: '/industrial-screen',
+      component: industrialScreen,
+      hidden: true
+    }
+  ]
+
+  return new Router({
+    // mode: 'history', // require service support
+    base: "/",
+    scrollBehavior: () => ({ y: 0 }),
+    routes: constantRoutes
+  })
+}
 
 let router = createRouter()
 
