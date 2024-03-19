@@ -177,7 +177,8 @@ export const getNodes = (mainTopo, item) => {
       })
     }
 
-    if (config) {
+    // 配置了右键菜单
+    if (config.contextMenuInfo.length > 0 && !config?.hasDeleted) {
       config.contextMenuInfo.forEach(item => {
         if (item.checked) {
           result.push({
