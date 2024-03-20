@@ -93,10 +93,11 @@
                           <hite-input v-model="item.value" :type="item.hidden && !showPwd ? 'password': 'text'" :readonly="mode == 'review'">
                             <svg-icon
                               v-if="item.hidden"
-                              :icon-class="showPwd? 'eye-see': 'eye-hidden'"
+                              :icon-class="!showPwd? 'eye-see': 'eye-hidden'"
+                              :title="!showPwd ? '显示密码' : '隐藏密码'"
                               slot="suffix"
                               style="width: 16px; height: 16px"
-                              :class-name="showPwd? 'eye-see': 'eye-hidden'"
+                              :class-name="!showPwd? 'eye-see': 'eye-hidden'"
                               @click="showPwd = !showPwd"
                             />
                           </hite-input>
