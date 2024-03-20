@@ -43,7 +43,8 @@ export default {
             { required: true, message: '不能为空', trigger: 'blur' }
           ],
         },
-        showPwd:false
+        showPwd:false,
+        mode: 'review'
       }
 
     },
@@ -73,24 +74,26 @@ export default {
           }
         })
       },
-      getData(id) {
+      getData(id, addRule=true) {
         return communicationService.queryCommunication(id).then(res => {
           this.form = res.data
-          this.rules = {...this.baseRules}
           this.form.property = this.form.property? JSON.parse(this.form.property): []
-          this.form.property && this.form.property.length > 0 && this.form.property.forEach((item, index) => {
-            if(item.required) {
-              this.rules['property.'+index+'.value'] = [
-                { required: true, message: '不能为空', trigger: 'blur' }
-              ]
-            }
-
-            if (item.type === "email") {
-              const rules = getArray(this.rules['property.'+index+'.value']);
-              rules.push({ type: 'email', message: `${item.label}为邮箱地址`, trigger: ['blur'] });
-              this.rules['property.'+index+'.value'] = rules;
-            }
-          })
+          if(addRule) {
+            this.rules = {...this.baseRules}
+            this.form.property && this.form.property.length > 0 && this.form.property.forEach((item, index) => {
+              if(item.required) {
+                this.rules['property.'+index+'.value'] = [
+                  { required: true, message: '不能为空', trigger: 'blur' }
+                ]
+              }
+  
+              if (item.type === "email") {
+                const rules = getArray(this.rules['property.'+index+'.value']);
+                rules.push({ type: 'email', message: `${item.label}为邮箱地址`, trigger: ['blur'] });
+                this.rules['property.'+index+'.value'] = rules;
+              }
+            })
+          }
           this.testForm.code = this.form.code
         })
       },
@@ -101,7 +104,7 @@ export default {
             subParam.property = subParam.property && subParam.property.length > 0? JSON.stringify(subParam.property): ""
             communicationService.saveCommunication(subParam).then(res => {
               if(res.status === 200) {
-                this.getData(this.form.id)
+                this.getData(this.form.id, false)
                   .then(() => {
                     this.$nextTick(() => {
                       this.unsave = false
@@ -188,6 +191,39 @@ export default {
           })
         } else if (item.id !== this.currId) {
           setCurrent();
+        }
+      },
+      editCom() {
+        this.mode = 'edit'
+      },
+      exitEditing() {
+        if (this.unsave) {
+          this.$hiteConfirm('有数据未保存，要继续吗?', '提示', {
+            confirmButtonText: '继续',
+            cancelButtonText: '取消',
+            type: 'warning'
+          }).then(() => {
+            this.getData(this.currId, false).then(() => {
+              this.$refs.form.clearValidate()
+              this.$nextTick(() => {
+                this.mode = 'review'
+                this.unsave = false
+              })
+            })
+          }).catch(() => {
+            this.$message({
+              type: 'info',
+              message: '已取消操作'
+            })   
+          })
+        } else {
+          this.getData(this.currId, false).then(() => {
+            this.$refs.form.clearValidate()
+            this.$nextTick(() => {
+              this.mode = 'review'
+              this.unsave = false
+            })
+          })
         }
       },
       openDashBoard() {

@@ -53,13 +53,6 @@
 
 <style lang="scss" scoped>
 ::v-deep {
-  .static-table-container .static-table-wrapper .el-table__expanded-cell[class*="cell"] {
-    padding: 8px 8px 8px 46px;
-
-    &>div {
-      border: none;
-    }
-  }
 
   .el-dialog {
     border-radius: 8px;

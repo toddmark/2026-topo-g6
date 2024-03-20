@@ -465,14 +465,10 @@ aside {
     }
 
     .el-table__expanded-cell[class*=cell] {
-      padding: 8px 8px 8px 97px;
+      padding: 8px 8px 8px 47px;
       background: var(--basic-bg-color);
       &:hover {
         background-color: var(--basic-bg-color) !important;
-      }
-      >div {
-        border-left: 1px solid var(--static-table-wrapper-border-color);
-        border-top: 1px solid var(--static-table-wrapper-border-color);
       }
     }
 
