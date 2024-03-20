@@ -380,6 +380,14 @@
       width: 100%;
       display: flex;
     }
+    .static-table-container {
+      .static-table-wrapper {
+        .el-table__expanded-cell[class*=cell] {
+          padding: 8px 8px 8px 97px;
+        }
+      }
+    }
+
   }
 
   .main-mask {

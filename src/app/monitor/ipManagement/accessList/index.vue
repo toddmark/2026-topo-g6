@@ -117,13 +117,6 @@
 }
 
 ::v-deep {
-  .static-table-container .static-table-wrapper .el-table__expanded-cell[class*="cell"] {
-    padding: 8px 8px 8px 46px;
-
-    &>div {
-      border: none;
-    }
-  }
 
   .main-table-container .btn-group {
     margin-bottom: 0;
