@@ -182,6 +182,10 @@
     &:not(:first-child) {
       margin-top: 5px;
     }
+
+    &:last-child {
+      margin-bottom: 0;
+    }
   }
 
   .el-collapse-item__header {
