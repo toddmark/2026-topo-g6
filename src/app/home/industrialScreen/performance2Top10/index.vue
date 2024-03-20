@@ -17,6 +17,7 @@
 
   ::v-deep {
     .echart-tooltip {
+      display: none;
       width: 256px;
       height: 100px;
       background-color: rgba(7, 11, 19, 0.8) !important;
