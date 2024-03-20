@@ -107,7 +107,6 @@ export default {
             }
           }
           let params = this.loadInfo(this.casValue);
-          console.log('loaded', params);
           this.$emit('loaded', params);
         } else {
           this.$errorTip(res.message)
