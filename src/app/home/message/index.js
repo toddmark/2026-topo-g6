@@ -88,7 +88,7 @@ export default {
       return this.selectedData.type == 2;
     },
     ifShowReadBtn() {
-      return this.selectedData.status != 2;
+      return this.selectedData.status != 1;
     },
     tableConfig() {
       const tableConfigMap = {

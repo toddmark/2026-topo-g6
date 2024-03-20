@@ -1,4 +1,7 @@
 import resourceMeta from '@/app/components/meta/resource/index.vue'
+import { getArray } from "@/utils/index";
+import { IfTypeIsDate } from "./utils/index";
+import { getDatePickerOptions } from "./utils/config";
 
 export default {
   name: "HiteMainTable",
@@ -60,7 +63,8 @@ export default {
       sort: {},
       enumMap: {},
       optionMap: {},
-      resourceNameLabelMap: {}
+      resourceNameLabelMap: {},
+      dateRangePickerOptions: getDatePickerOptions(),
     }
   },
   computed: {
@@ -82,6 +86,7 @@ export default {
     resourceData && resourceData.length > 0 && this.resourceInfo(resourceData)
   },
   methods: {
+    IfTypeIsDate,
     init() {
       this.initSearch(this.config.columns);
       if (this.config.pageNum == null) {
@@ -333,8 +338,13 @@ export default {
         }
       }
     },
-    changeCom(index) {
+    changeCom({ index, filter }) {
       this.search.filters[index].params = ""
+
+      if (this.IfTypeIsDate(filter.type) && filter.comparison.toUpperCase() === "BT") {
+        filter.paramsFR = "";
+        filter.paramsBC = "";
+      }
     },
     resourceInfo(res) {
       res.forEach(item => {
@@ -355,7 +365,18 @@ export default {
         this.config.pageNum = maxPage;
         this.loadPage();
       }
-    }
+    },
+    handleDatePickerRangeChange({ index, value }) {
+      value = getArray(value);
+      const [ paramsFR = "", paramsBC = "" ] = value;
+      const newValue = {
+        ...this.search.filters[index],
+        paramsFR,
+        paramsBC,
+        params: "", // clear params to prevent caching
+      };
+      this.$set(this.search.filters, index, newValue);
+    },
   },
   watch: {
     "search.mode": {
