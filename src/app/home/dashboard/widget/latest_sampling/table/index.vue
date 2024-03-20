@@ -12,7 +12,7 @@
           <template v-slot:expand="expand">
             <div>
               <div class="collction-select"
-                   v-if="expand.row.type === 'collection' && expand.row.items && expand.row.items.length > 0 && expand.row.value && expand.row.value.length > 0">
+                   v-if="expand.row.type === 'collection'">
                 <span class="title">键值</span>
                 <div class="select-btn">
                   <hite-select v-model="expand.row.componentId" :options="expand.row.keyOptions" placeholder="请选择"
@@ -114,9 +114,9 @@ export default {
       indicatorItemsTableConfig: {
         selectMode: false,
         columns: [
-          {name: "itemName", label: "指标项标识", width: 123, widthFixed: true, sortable: "auto"},
-          {name: "label", label: "指标项名称", width: 130, widthFixed: true, sortable: "auto"},
-          {name: "unit", label: "单位", width: 70, widthFixed: true, sortable: "auto"},
+          {name: "itemName", label: "指标项标识", width: 123, sortable: "auto"},
+          {name: "label", label: "指标项名称", width: 130, sortable: "auto"},
+          {name: "unit", label: "单位", width: 80, widthFixed: true, sortable: "auto"},
           {name: "preValue", label: "上一次取值", width: 100, sortable: "auto"},
           {name: "lastValue", label: "最近采集值", width: 100, sortable: "auto"},
         ],
@@ -389,8 +389,26 @@ export default {
               }
             }
           } else {
-            this.$set(row, 'itemPage', [])
-          }
+            this.$set(row, 'itemPage', row.items.map(i => {
+              row.keyOptions = []
+              return {
+                resourceClass: this.settingData.resourceClass,
+                resourceId: this.settingData.resourceId,
+                indicatorId: row.id,
+                indicatorName: row.name,
+                indicatorLabel: row.label,
+                itemName: i.name,
+                lastTime: row.collectorTime,
+                label: i.label,
+                unit: i.unit,
+                dataType: i.dataType,
+                keyValue: '',
+                preValue: '',
+                lastValue: '',
+                isKey: i.isKey
+              }
+            }))
+      }
         } else {
           this.$refs.errNotice.open(res.message)
         }
@@ -436,9 +454,12 @@ export default {
 
       .collction-select {
         display: flex;
-        border-right: 1px solid var(--static-table-wrapper-border-color);
         padding-top: 4px;
         padding-bottom: 4px;
+        line-height: 36px;
+        background: var(--basic-bg-color);
+        border: 1px solid var(--header-row-class-name-border-color);
+        border-bottom: 0 none;
 
         .title {
           margin-left: 14px;
