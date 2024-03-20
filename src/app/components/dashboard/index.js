@@ -114,6 +114,7 @@ export default {
               this.widgets = this.currItem.widgets
               for (let w of this.widgets) {
                 Object.assign(w.config, this.config)
+                this.$set(w, 'zoom', false)
                 w.i = w.name + randomName(16);
                 this.$set(w, 'w', w.width)
                 this.$set(w, 'h', w.height)
@@ -139,6 +140,20 @@ export default {
     },
     isBusy(item, val) {
       this.$set(item, 'busy', val)
+    },
+    zoomWidget(item) {
+      item.zoom = !item.zoom
+      const ele = document.querySelector('#widget-item' + item.i)
+      if(item.zoom) {
+        let dashboardContainer = document.querySelector('.performance-detail')
+        if(!dashboardContainer) {
+          dashboardContainer = document.querySelector('#dm'+ this.dashboardMetaId)
+        }
+        dashboardContainer.appendChild(ele)
+      } else {
+        const gridItem = document.querySelector('#grid-item' + item.i)
+        gridItem.appendChild(ele)
+      }
     }
   }
 };
