@@ -76,7 +76,16 @@ export default {
       rules: {
         ip: [
           { required: true, message: '请输入IP地址', trigger: 'change', validator: validateIp }
-        ]
+        ],
+        "parameters.port": [
+          { required: true, message: '不能为空', trigger: 'change' }
+        ],
+        "parameters.username": [
+          { required: true, message: '不能为空', trigger: 'change' }
+        ],
+        "parameters.password": [
+          { required: true, message: '不能为空', trigger: 'change' }
+        ],
       },
       started: false,
       messages: [],

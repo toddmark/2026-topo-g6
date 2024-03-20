@@ -81,8 +81,17 @@ export default {
     return {
       rules: {
         ipAddress: [
-          { required: true, message: '请输入IP地址', trigger: 'change', validator: validateIp }
-        ]
+          { required: true, message: '不能为空', trigger: 'change', validator: validateIp }
+        ],
+        port: [
+          { required: true, message: '不能为空', trigger: 'change' }
+        ],
+        userName: [
+          { required: true, message: '不能为空', trigger: 'change' }
+        ],
+        password: [
+          { required: true, message: '不能为空', trigger: 'change' }
+        ],
       },
       result: false,
       started: false,
