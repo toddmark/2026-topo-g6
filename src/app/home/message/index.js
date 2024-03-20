@@ -17,7 +17,7 @@ export default {
         columns: [{ name: "content.content", label: "消息内容", width: 150 },
         { name: "title", label: "告警名称", type: "template", className: "router-tool-tip-color", width: 150 },
         { name: "time", label: "时间", type: Date, width: 100 },
-        { name: "alarm_status", label: "类型", type: "template", search: false, width: 100 },
+        { name: "content.alarmType", label: "类型", enum: "monitor_detector_type", type: "enum", search: false, width: 100 },
         { name: "status", label: "状态", enum: "message_status", type: "template", width: 100 },
         ],
         operation: {
