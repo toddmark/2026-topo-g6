@@ -398,13 +398,23 @@ export default {
         if (res.status == 200) {
           const rows = res.data.rows || []
           this.noticeMethodOption = []
+          let systemNoticeMethod = null;
+
           rows.forEach(item => {
+            if (item.flag === "0") {
+              systemNoticeMethod = item;
+            }
+
             this.noticeMethodOption.push({
               label: item.label,
               value: item.id,
               noticeMethod: item.noticeMethod
             })
           })
+
+          if (systemNoticeMethod) {
+            this.form.noticeMethodId = systemNoticeMethod.id;
+          }
         } else {
           this.$errorTip(res.message);
         }

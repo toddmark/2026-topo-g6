@@ -113,7 +113,7 @@ export default {
           this.noticeMethodOptions = res.data.rows.map(
             (item) => {
               return {
-                label: item.label,
+                ...item,
                 value: item.id,
               };
             }
@@ -303,7 +303,11 @@ export default {
       let noticeMethodId = null;
 
       if (this.noticeMethodOptions.length > 0) {
-        noticeMethodId = this.noticeMethodOptions[0].value;
+        const systemNoticeMethod = this.noticeMethodOptions.find((item) => item.flag === "0");
+
+        if (systemNoticeMethod) {
+          noticeMethodId = systemNoticeMethod.id;
+        }
       }
 
       this.form = {
