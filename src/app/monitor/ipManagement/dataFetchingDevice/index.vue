@@ -254,6 +254,10 @@
         padding: 10px;
       }
 
+      .static-table-container {
+        height: auto;
+      }
+
       .pagination {
         border: 1px solid var(--static-table-wrapper-border-color);
         border-top: none;
