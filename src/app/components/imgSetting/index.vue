@@ -73,9 +73,6 @@ export default {
     },
     uploadCategory: {
       type: String,
-      default: function() {
-        return typeof this.category == 'string'? this.category: ''
-      }
     },
     autoCommit: {
       type: Boolean,
@@ -105,10 +102,9 @@ export default {
   computed: {
     imgCoverBoxCls() {
       const { disabled, icon } = this;
-      const normal = !disabled;
       const hasIcon = Boolean(icon);
       
-      return { normal, ["img-cover-box--has-icon"]: hasIcon };
+      return { 'img-cover-disabled': disabled, "img-cover-box--has-icon": hasIcon };
     },
     accept() {
       return this.acceptList.join(", ");
@@ -116,6 +112,13 @@ export default {
     ifSvgIcon() {
       return this.category === "menu.system";
     },
+    uploadCategoryFix() {
+      if(this.uploadCategory) {
+        return this.uploadCategory
+      } else {
+        return this.category? this.category: ''
+      }
+    }
   },
   data() {
     return {
@@ -187,7 +190,7 @@ export default {
         const formData = new FormData();
         formData.append("file", file);
         iconService
-          .upload(formData, this.uploadCategory, this.autoCommit)
+          .upload(formData, this.uploadCategoryFix, this.autoCommit)
           .then((res) => {
             if (res.status == 200) {
               this.deleteCache(this.icon);
@@ -251,6 +254,12 @@ export default {
     height: 100%; 
     width: 100%; 
     border-radius: 8px;
+  }
+  &.img-cover-disabled {
+    background: var(--input__inner-disabled-bg);
+    .img-cover, .img-noImg {
+      cursor: not-allowed;
+    }
   }
 }
 .img-cover-box--has-icon {
