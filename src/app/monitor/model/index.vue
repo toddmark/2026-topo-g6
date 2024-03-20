@@ -209,6 +209,7 @@
                     :category="metaCategory"
                     auto-commit
                     :imgSize="24"
+                    :disabled="!modelForm.name"
                   >
                     <template #blank>
                       <i class="iconfont iconfont-add">&#xe623;</i>
@@ -227,6 +228,7 @@
                     :category="boardCategory"
                     auto-commit
                     :imgSize="24"
+                    :disabled="!modelForm.name"
                   >
                     <template #blank>
                       <i class="iconfont iconfont-add">&#xe623;</i>
