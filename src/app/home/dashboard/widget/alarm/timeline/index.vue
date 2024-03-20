@@ -94,9 +94,10 @@
                       告警名称：
                     </span>
                     <hite-tooltip effect="dark" :content="item.alarmLabel" :disabled="item.alarmLabel == null || item.alarmLabel == ''" placement="top-start">
-                      <span class="head-center-text" @click="goAlarmDetail(item)">
+                      <span class="head-center-text-router" @click="goAlarmDetail(item)" v-if="adaptive">
                         {{ item.alarmLabel }}
                       </span>
+                      <span class="head-center-text">{{ item.alarmLabel }}</span>
                     </hite-tooltip>
                   </div>
                   <div class="head-right">
@@ -338,6 +339,12 @@
       normalCountTip() {
         return this.normalCount < 99? this.normalCount: 99
       },
+      adaptive() {
+        if(this.$$dialogOpen) {
+          return false
+        }
+        return true
+      }
     },
     methods: {
       init() {
@@ -882,7 +889,7 @@
                   white-space: nowrap;
                   font-weight: 600;
                 }
-                .head-center-text {
+                .head-center-text-router {
                   flex: 1;
                   padding-right: 5px;
                   overflow: hidden;
@@ -890,6 +897,13 @@
                   text-overflow: ellipsis;
                   color: #39ADFF;
                   cursor: pointer;
+                }
+                .head-center-text {
+                  flex: 1;
+                  padding-right: 5px;
+                  overflow: hidden;
+                  white-space: nowrap;
+                  text-overflow: ellipsis;
                 }
               }
               .head-right {

@@ -3,7 +3,7 @@
     <div class="item-selected">
       <span :class="{active: item.id == showIndicatorItem.id}" @click="itemChange(item)" v-for="item in settingData.showItemsArray" :key="item.id">{{ item.label }}</span>
     </div>
-    <div ref="chart" style="width: 100%; height: 100%;"></div>
+    <div ref="chart" style="width: 100%; height: calc(100% - 36px);"></div>
     <no-data v-show="isBeeper && showNoData"></no-data>
     <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency" @beep="init"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
@@ -117,6 +117,7 @@
             }]
             this.options = {
               title: {
+                left: 5,
                 show: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1,
                 subtext: this.colInfo.unit,
                 subtextStyle: {
@@ -141,9 +142,9 @@
               },
               grid: {
                 top: 40,
-                left: 40,
+                left: 20,
                 right: 20,
-                bottom: 40,
+                bottom: 20,
               },
               xAxis: {
                 type: 'category',
