@@ -10,7 +10,6 @@
         v-model="hitConfig"
         :page="page"
         @load="loadPage"
-        :searchBar="false"
       >
         <template #headers>
           <hite-button @click="batchSet">

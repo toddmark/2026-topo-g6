@@ -81,7 +81,7 @@
         >
           <el-slider
             v-model="form.config.curveOffset"
-            @change="updateNodeInfo"
+            @change="updateNodeInfo('radian')"
             :min="-999"
             :max="999"
           />
@@ -333,8 +333,12 @@ export default {
 
     handleChange(val) {},
 
-    updateNodeInfo() {
+    updateNodeInfo(type) {
       const result = edgesToG6([this.form], this.topoConfig)[0];
+      if (type === "radian") {
+        // 弧度被调整过了！
+        console.log("🚀 ~ updateNodeInfo ~ result:", result);
+      }
       this.$emit("updateNodeInfo", result);
     },
 

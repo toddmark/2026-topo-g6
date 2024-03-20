@@ -187,9 +187,10 @@ export default {
             }
             return edge;
           })
+
           G6.Util.processParallelEdges(edgesCollect[item], 15, "topo-quadratic");
         } else if (edgesCollect[item].length === 1 && edgesCollect[item][0].type === 'topo-quadratic') {
-
+          //* item: 资源id ${model.source}-${model.target}
           // 当且仅当两点之间只有一条边，且边类型为二次曲线时
           // edgesCollect[item][0].type = "line";
           // edgesCollect[item][0].shape = "line";
@@ -451,7 +452,7 @@ export default {
 
         // console.log("🚀 ~ graph.on ~ config:", config, item)
         if (config?.hasDeleted) {
-          this.$message.warning("资源已删除");
+          // this.$message.warning("资源已删除");
           return false;
         }
 

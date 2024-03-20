@@ -523,10 +523,12 @@ export default {
               const { id, isLeaf } = item;
               item.treeId = `${item.id}-${item.isLeaf}`;
               // 相等或者不是拓扑图，均不可选择
+              console.log('curr',this.$attrs.currentTopoId, item.id);
+              // !qjl 找不到规律的bug
               item.disabled =
                 !isLeaf ||
-                `${this.currentNode.id}-${this.currentNode.isLeaf}` ===
-                  item.treeId;
+                (`${this.currentNode.id}-${this.currentNode.isLeaf}` ===
+                  item.treeId) || (item.treeId === `${this.$attrs.currentTopoId}-false`);
             });
           };
           resortTree(res.data, 0);

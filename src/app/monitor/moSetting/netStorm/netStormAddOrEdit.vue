@@ -11,7 +11,7 @@
         >
         <hite-button @click="testEvent">测试</hite-button>
         <hite-button
-          v-if="!ifEditMode && !this.form.enable"
+          v-if="ifDetailMode"
           key="edit"
           @click="goEdit"
           permission="monitor:netStorm:edit"
@@ -692,6 +692,16 @@ export default {
           {
             name: "linkLabel",
             label: "物理链路",
+            sortable: false,
+          },
+          {
+            name: "portVlan",
+            label: "Vlan",
+            sortable: false,
+          },
+          {
+            name: "portLabel",
+            label: "端口",
             sortable: false,
           },
           {

@@ -29,6 +29,7 @@
       ref="rightAttrBox"
       @updateNodeInfo="updateNodeInfo"
       :autoConnectEdge="autoConnectEdge"
+      :currentTopoId="currentTopoId"
     />
 
     <!-- 弹窗组件 -->
@@ -1483,7 +1484,7 @@ export default {
 <style lang="scss">
 .topo-tools-minimap {
   // display: none;
-  position: absolute;
+  position: fixed;
   right: 2px;
   bottom: 8px;
   border: 1px solid #e2e2e2;
