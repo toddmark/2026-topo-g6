@@ -20,30 +20,34 @@
       </div>
       <div class="filter-group" v-if="search.mode == 'advanced'">
         <el-row v-for="(filter, index) in search.filters" :key="index"  :gutter="20">
+          <!-- select column start -->
           <el-col :span="6">
             <hite-select v-model="filter.column" :options="search.columns" first @change="(val) => changeHandle(index, val, filter)">
             </hite-select>
           </el-col>
+          <!-- select column end -->
 
+          <!-- comparison start -->
           <div v-if="(enumMap[filter.column] != undefined && enumMap[filter.column] != '') || filter.meta" >
             <el-col :span="4">
-              <hite-select v-model="filter.comparison" :enum="'meta_comparison'" @change="changeCom(index)" first>
+              <hite-select v-model="filter.comparison" :enum="'meta_comparison'" @change="changeCom({ index, filter })" first>
               </hite-select>
             </el-col>
           </div>
 
           <div v-else-if="filter.column && filter.isBoolean" >
             <el-col :span="4">
-              <hite-select v-model="filter.comparison" :options="[{value: 'EQ', label: '等于'}]"  @change="changeCom(index)" first>
+              <hite-select v-model="filter.comparison" :options="[{value: 'EQ', label: '等于'}]"  @change="changeCom({ index, filter })" first>
               </hite-select>
             </el-col>
           </div>
           <div v-else>
             <el-col :span="4">
-              <hite-select v-model="filter.comparison" :enum="'system_comparison'" @change="changeCom(index)" first>
+              <hite-select v-model="filter.comparison" :enum="'system_comparison'" @change="changeCom({ index, filter })" first>
               </hite-select>
             </el-col>
           </div>
+          <!-- comparison end -->
 
           <div v-if="enumMap[filter.column] != undefined && enumMap[filter.column] != ''" >
             <el-col :span="10">
@@ -84,12 +88,30 @@
             </el-col>
           </div>
           <div v-else-if="filter.comparison.toUpperCase() == 'BT'" >
-            <el-col :span="5">
-              <el-input v-model="filter.paramsFR"></el-input>
-            </el-col>
-            <el-col :span="5">
-              <el-input v-model="filter.paramsBC"></el-input>
-            </el-col>
+            <template v-if="IfTypeIsDate(filter.type)">
+              <el-col :span="10">
+                <el-date-picker
+                  :value="[filter.paramsFR, filter.paramsBC]"
+                  type="datetimerange"
+                  :picker-options="dateRangePickerOptions"
+                  range-separator="至"
+                  start-placeholder="开始日期"
+                  end-placeholder="结束日期"
+                  value-format="yyyy-MM-dd HH:mm:ss"
+                  align="right"
+                  @input="(value) => handleDatePickerRangeChange({ value, filter, index })"
+                >
+                </el-date-picker>
+              </el-col>
+            </template>
+            <template v-else>
+              <el-col :span="5">
+                <el-input v-model="filter.paramsFR"></el-input>
+              </el-col>
+              <el-col :span="5">
+                <el-input v-model="filter.paramsBC"></el-input>
+              </el-col>
+            </template>
           </div>
           <div v-else-if="filter.comparison.toUpperCase() == 'IN' || filter.comparison.toUpperCase() == 'N_I' " >
             <el-col :span="5">

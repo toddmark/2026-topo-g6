@@ -147,14 +147,6 @@
   .main-table-container {
     margin: 8px 8px 0;
   }
-  .static-table-container
-    .static-table-wrapper
-    .el-table__expanded-cell[class*="cell"] {
-    padding: 8px 8px 8px 49px;
-    & > div {
-      border: none;
-    }
-  }
   .main-table-container .table-content {
     border-bottom: none;
   }

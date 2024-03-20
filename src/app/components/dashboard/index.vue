@@ -19,11 +19,19 @@
           :w="item.w"
           :h="item.h"
           :i="item.i"
-          :key="item.i">
-          <div :class="['widget-item', {'item-header-hide': item.showLabel === '0'}]">
+          :key="item.i"
+          :id="'grid-item' + item.i"
+          >
+          <div :class="['widget-item', {'item-header-hide': item.showLabel === '0', 'full-screen': item.zoom}]" :id="'widget-item' + item.i">
             <div class="widget-item-header" v-if="item.showLabel === '1'">
               <div class="title">{{ item.label }}</div>
               <div class="btn-action">
+                <span
+                  class="btn-action-btn"
+                  @click="zoomWidget(item)"
+                >
+                  <i class="iconfont zoom" :title="item.zoom? '缩小': '放大'">{{ item.zoom? '&#xe6ac;': '&#xe6ab;' }}</i>
+                </span>
                 <span
                   :class="['btn-action-btn', { busy: item.busy }]"
                   @click="refreshWidget(item)"
@@ -36,12 +44,17 @@
                 </span>
               </div>
             </div>
-            <div :class="['btn-action-hide', { busy: item.busy }]" @click="refreshWidget(item)">
-              <svg-icon
-                :class="['icon-item refresh', { busy: item.busy }]"
-                icon-class="refresh"
-                title="刷新"
-              />
+            <div class="widget-item-header-hide" v-else>
+              <div class="header-hide-btn" @click="zoomWidget(item)">
+                <i class="iconfont zoom" :title="item.zoom? '缩小': '放大'">{{ item.zoom? '&#xe6ac;': '&#xe6ab;' }}</i>
+              </div>
+              <div class="header-hide-btn" @click="refreshWidget(item)">
+                <svg-icon
+                  :class="['icon-item refresh', { busy: item.busy }]"
+                  icon-class="refresh"
+                  title="刷新"
+                />
+              </div>
             </div>
             <div class="widget-item-body">
               <component :is="item.name + '-chart'" :key="item.i" :ref="item.i"
@@ -69,6 +82,14 @@
   .dashboardMeta-main {
     height: 100%;
     overflow: auto;
+    >.full-screen.widget-item {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      left: 0;
+      top: 0;
+      z-index: 9999;
+    }
     .widget-item {
       height: 100%;
       display: flex;
@@ -111,27 +132,41 @@
           }
         }
       }
-      .btn-action-hide {
+      .widget-item-header-hide {
         display: none;
         position: absolute;
         top: 4px;
         right: 4px;
         z-index: 99;
-        width: 18px;
-        height: 18px;
+        height: 20px;
+        padding: 0 2px;
         background: var(--dashboard-widget-item-header-hide-bg);
-        text-align: center;
-        line-height: 18px;
+        line-height: 20px;
         border-radius: 4px 4px 4px 4px;
-        cursor: pointer;
-        &.busy {
-          cursor: not-allowed;
-        }
-        .icon-item {
+        // display: flex;
+        justify-content: center;
+        align-items: center;
+        .header-hide-btn {
+          width: 20px;
+          height: 100%;
+          line-height: 20px;
+          text-align: center;
+          cursor: pointer;
+          &:nth-child(n + 2) {
+            margin-left: 4px;
+          }
           &.busy {
-            animation: wheel-rotate 2s linear infinite;
+            cursor: not-allowed;
+          }
+          .icon-item {
+            &.busy {
+              animation: wheel-rotate 2s linear infinite;
+            }
           }
         }
+      }
+      .zoom {
+        color: #147BF4;
       }
       .widget-item-body {
         flex: 1;
@@ -160,8 +195,8 @@
           border-top: 1px solid var(--dashboard-widget-item-border);
         }
         &:hover {
-          .btn-action-hide {
-            display: block;
+          .widget-item-header-hide {
+            display: flex;
           }
         }
       }

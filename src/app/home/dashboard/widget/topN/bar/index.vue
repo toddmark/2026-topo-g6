@@ -100,6 +100,7 @@
             }]
             this.options = {
               title: {
+                left: 5,
                 show: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1,
                 subtext: this.colInfo.unit,
                 subtextStyle: {
@@ -137,8 +138,10 @@
                   }
                 },
                 axisLabel: {
-                  rotate: 50,
-                  width: 70,
+                  width: 100,
+                  showMinLabel: true,
+                  showMaxLabel: true,
+                  interval: 0,
                   overflow: 'truncate',
                   ellipsis: '...',
                   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
@@ -146,6 +149,12 @@
               },
               yAxis: {
                 type: 'value',
+                axisLine: {
+                  show: true,
+                  "lineStyle": {
+                    "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
+                  }
+                },
                 splitLine: {
                   lineStyle: {
                     color: [

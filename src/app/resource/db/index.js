@@ -136,7 +136,7 @@ export default {
       this.discovery.plan.ipRanges = [];
       this.discovery.plan.method = "direct";
       // this.discovery.mode = "meta";
-      if (data.name == "ipDevice") {
+      if (data.name === "ipDevice" || data.name === "unknownSwitch") {
         this.discovery.plan.meta = "all";
       } else {
         this.discovery.plan.meta = "custom";

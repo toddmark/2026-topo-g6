@@ -3,7 +3,7 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button @click="goBack">返回</hite-button>
-        <hite-button @click="exportPdfWithPagingGood">导出PDF</hite-button>
+        <hite-button @click="exportPdfWithPagingGood">下载PDF</hite-button>
       </div>
       <div class="main-content" style="display: flex;flex-direction: column;align-content: center;flex-wrap: wrap">
         <div class="outer-line" ref="healthViewReportContent" style="display: flex;flex-direction: column;">

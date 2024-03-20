@@ -28,9 +28,10 @@
           <hite-input v-model="form.password" :type="showPwd? 'text': 'password'" :placeholder="readonly? '': '请输入'" :readonly="readonly">
             <div class="append-icon" slot="append" @click="showPwd = !showPwd">
               <svg-icon
-                :icon-class="showPwd? 'eye-see': 'eye-hidden'"
+                :icon-class="!showPwd? 'eye-see': 'eye-hidden'"
+                :title="!showPwd ? '显示密码' : '隐藏密码'"
                 style="width: 16px; height: 16px"
-                :class-name="showPwd? 'eye-see': 'eye-hidden'"
+                :class-name="!showPwd? 'eye-see': 'eye-hidden'"
               />
             </div>
           </hite-input>
@@ -64,7 +65,7 @@ export default {
     return {
       form: {
         dbType: "mysql",
-        description: "", 
+        description: "",
         url: "",
         username: "",
         password: "",

@@ -73,7 +73,7 @@ export default {
     if (this.value == null || !this.value.filters) {
       this.currentValue = { filters: [] };
     } else {
-      this.currentValue = this.walk(this.value, 1);
+      this.currentValue = this.walk(JSON.parse(JSON.stringify(this.value)), 1);
       this.computeLevelObj(this.currentValue.filters)
     }
   },
@@ -88,6 +88,15 @@ export default {
           f.level = level
           this.walk(f, level + 1);
         }
+      }
+      return data;
+    },
+    unwalk(data){
+      ["index","$$column","level"].forEach(p=>{
+        delete data[p];
+      });
+      if(data.filters && data.filters.length){
+        data.filters.forEach(filter=>this.unwalk(filter));
       }
       return data;
     },
@@ -182,7 +191,10 @@ export default {
       handler(val) {
         this.levelData = {}
         this.computeLevelObj(val.filters)
-        this.$emit("change", val);
+        let changed = this.unwalk(JSON.parse(JSON.stringify(val)));
+        if(JSON.stringify(this.value)!==JSON.stringify(changed)) {
+          this.$emit("change", this.unwalk(changed));
+        }
       },
       deep: true
     },

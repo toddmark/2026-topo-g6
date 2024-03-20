@@ -10,8 +10,10 @@
       </div>
       <div class="rightsideCollapseBody" slot="rightside">
         <div class="btns-wrapper">
-          <hite-button :disabled="!unsave" permission="notice:channel:edit" @click="saveCom">保存</hite-button>
-          <hite-button permission="notice:channel:test" @click="openTestCom">测试</hite-button>
+          <hite-button v-if="mode == 'edit'" @click="exitEditing" key="exitEditing">返回</hite-button>
+          <hite-button v-if="mode == 'review' && $hasPermission('notice:channel:edit')" @click="editCom" key="editCom">编辑</hite-button>
+          <hite-button v-if="mode == 'edit'" :disabled="!unsave" @click="saveCom" key="saveCom">保存</hite-button>
+          <hite-button v-if="!ifDesktop" permission="notice:channel:test" @click="openTestCom" key="openTestCom">测试</hite-button>
         </div>
         <section class="right-flexible-wrapper">
           <hite-form :model="form" :rules="rules" label-position="right" label-width="140px" ref="form" class="content-form">
@@ -37,7 +39,7 @@
                             inactive-value="2"
                             active-text="启用"
                             inactive-text="停用"
-                            :disabled="ifDesktop"
+                            :disabled="ifDesktop || mode == 'review'"
                           >
                           </hite-switch>
                         </hite-form-item>
@@ -48,21 +50,21 @@
                     <el-col :span="12">
                       <el-row>
                         <hite-form-item label="保留时长" prop="timeout">
-                          <hite-select  v-model="form.timeout" enum="notice_timeout"></hite-select>
+                          <hite-select  v-model="form.timeout" enum="notice_timeout" :disabled="mode == 'review'"></hite-select>
                         </hite-form-item>
                       </el-row>
                     </el-col>
                     <el-col :span="12">
                       <el-row>
                         <hite-form-item label="重试次数" prop="retries">
-                          <el-input-number v-model="form.retries" :min="0" :max="10" controls-position="right"></el-input-number>
+                          <el-input-number v-model="form.retries" :min="0" :max="10" controls-position="right" :disabled="mode == 'review'"></el-input-number>
                         </hite-form-item>
                       </el-row>
                     </el-col>
                   </el-row>
                   <el-row>
                     <hite-form-item label="描述" prop="description">
-                      <hite-input v-model="form.description"></hite-input>
+                      <hite-input v-model="form.description" :readonly="mode == 'review'"></hite-input>
                     </hite-form-item>
                   </el-row>
                   <el-row v-if="ifDesktop">
@@ -88,13 +90,14 @@
                     <el-row>
                       <el-col :span="12" v-for="(item, index) in form.property" :key="item.name">
                         <hite-form-item :label="item.label" :prop="'property.'+index+'.value'">
-                          <hite-input v-model="item.value" :type="item.hidden && !showPwd ? 'password': 'text'">
+                          <hite-input v-model="item.value" :type="item.hidden && !showPwd ? 'password': 'text'" :readonly="mode == 'review'">
                             <svg-icon
                               v-if="item.hidden"
-                              :icon-class="showPwd? 'eye-see': 'eye-hidden'"
+                              :icon-class="!showPwd? 'eye-see': 'eye-hidden'"
+                              :title="!showPwd ? '显示密码' : '隐藏密码'"
                               slot="suffix"
                               style="width: 16px; height: 16px"
-                              :class-name="showPwd? 'eye-see': 'eye-hidden'"
+                              :class-name="!showPwd? 'eye-see': 'eye-hidden'"
                               @click="showPwd = !showPwd"
                             />
                           </hite-input>

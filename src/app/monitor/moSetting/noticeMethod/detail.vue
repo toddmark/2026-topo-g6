@@ -78,6 +78,7 @@
                     >
                       <hite-switch
                         v-model="form.enable"
+                        :disabled="ifSystemFlag"
                         :active-value="true"
                         :inactive-value="false"
                         active-text="启用"
