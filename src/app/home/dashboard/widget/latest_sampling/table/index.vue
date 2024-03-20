@@ -78,12 +78,11 @@ export default {
         selectMode: false,
         columns: [
           {name: 'arrow', label: "", type: 'expand', sortable: false, width: 50},
-          {name: "name", label: "采集指标标识", width: 123, widthFixed: true, sortable: "auto"},
+          {name: "name", label: "采集指标标识", width: 123, sortable: "auto"},
           {
             name: "label",
             label: "采集指标名称",
             width: 130,
-            widthFixed: true,
             type: "router",
             router: {
               name: "metricsDetail",
@@ -103,7 +102,7 @@ export default {
             width: 80,
             sortable: "auto"
           },
-          {name: "type", label: "指标分类", type: 'enum', enum: 'monitor_indicator_type', width: 80, sortable: "auto"},
+          {name: "type", label: "指标分类", type: 'enum', enum: 'monitor_indicator_type', width: 110, widthFixed: true,sortable: "auto"},
           {name: "collectorTime", label: "最近采集时间", type: Date, width: 180, widthFixed: true, sortable: "auto"}
         ],
         tableHeight: undefined,
@@ -116,7 +115,7 @@ export default {
         columns: [
           {name: "itemName", label: "指标项标识", width: 123, sortable: "auto"},
           {name: "label", label: "指标项名称", width: 130, sortable: "auto"},
-          {name: "unit", label: "单位", width: 80, widthFixed: true, sortable: "auto"},
+          {name: "unit", label: "单位", width: 100, widthFixed: true, sortable: "auto"},
           {name: "preValue", label: "上一次取值", width: 100, sortable: "auto"},
           {name: "lastValue", label: "最近采集值", width: 100, sortable: "auto"},
         ],
@@ -473,6 +472,7 @@ export default {
           width: 360px;
         }
       }
+
     }
   }
 }
