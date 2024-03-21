@@ -60,6 +60,7 @@
                   :show-password="false"
                   placeholder="请输入"
                   :maxlength="255"
+                  show-password
                 ></hite-input>
               </hite-form-item>
             </hite-col>
