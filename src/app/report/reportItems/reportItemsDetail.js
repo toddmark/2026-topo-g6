@@ -61,7 +61,11 @@ export default {
         while(ret = reg.exec(regExpression)) {
           const willReplaceStr = ret[0]
           const replacedExpression = ret[1]
-          regExpression = regExpression.replaceAll(willReplaceStr, dataSource[replacedExpression])
+          if(Reflect.has(dataSource, replacedExpression)) {
+            regExpression = regExpression.replaceAll(willReplaceStr, dataSource[replacedExpression])
+          } else {
+            regExpression = regExpression.replaceAll(willReplaceStr, '')
+          }
           reg.lastIndex = 0
         }
         return regExpression
@@ -69,6 +73,11 @@ export default {
         regExpression = regExpression.replace('"', "").replace('"', "")
       }
       return regExpression
+    },
+    findTargetString(reg, regExpression) {
+      const dataName = reg.exec(regExpression)[1]
+      reg.lastIndex = 0
+      return dataName
     },
     getData() {
       reportItemsService.queryReportItemsById(this.id).then(res => {
@@ -121,9 +130,7 @@ export default {
               }
               item.dataSource = text
             } else {
-              let dataSourceExpression = item.dataSourceExpression
-              const dataName = pReg.exec(dataSourceExpression)[1]
-              pReg.lastIndex = 0
+              const dataName = this.findTargetString(pReg, item.dataSourceExpression)
               let seriesData = this.dataList[dataName]
               if(seriesData == null) {
                 return
@@ -201,7 +208,8 @@ export default {
                 if(this.subDatasets != null && this.subDatasets.length > 0) {
                   const subDataset = this.subDatasets.find(sd => sd.name == item.subDataset)
                   if(subDataset && subDataset.fields && subDataset.fields.length > 0) {
-                    const field = subDataset.fields.find(f => f.name == xAxisValue)
+                    const fieldName = this.findTargetString(fReg, item.categoryExpression)
+                    const field = subDataset.fields.find(f => f.name == fieldName)
                     if(field) {
                       xAxisType = field.type == 'java.util.Date'? 'time': 'category'
                     }
@@ -262,7 +270,8 @@ export default {
                 if(this.subDatasets != null && this.subDatasets.length > 0) {
                   const subDataset = this.subDatasets.find(sd => sd.name == item.subDataset)
                   if(subDataset && subDataset.fields && subDataset.fields.length > 0) {
-                    const field = subDataset.fields.find(f => f.name == xAxisValue)
+                    const fieldName = this.findTargetString(fReg, item.categoryExpression)
+                    const field = subDataset.fields.find(f => f.name == fieldName)
                     if(field) {
                       xAxisType = field.type == 'java.util.Date'? 'time': 'category'
                     }
@@ -289,9 +298,7 @@ export default {
                 item.dataSource = seriesData
                 const propLabel = []
                 item.columnList.forEach(col => {
-                  const ret = fReg.exec(col.expression)
-                  fReg.lastIndex = 0
-                  const colName = ret[1]
+                  const colName = this.findTargetString(fReg, col.expression)
                   propLabel.push({
                     name: colName,
                     label: col.text,
