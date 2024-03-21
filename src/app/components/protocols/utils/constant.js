@@ -1,15 +1,15 @@
-export const banbenOptions = [
+export const protocolOptions = [
   {
-    label: "SSH1",
-    value: "SSHyi",
+    label: "SSH-1",
+    value: "1",
   },
   {
-    label: "SSH2",
-    value: "SSHer",
+    label: "SSH-2",
+    value: "2",
   },
   {
     label: "自动",
-    value: "zidong",
+    value: "-1",
   },
 ];
 

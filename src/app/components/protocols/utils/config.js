@@ -82,7 +82,7 @@ export const getSSHConfig = () => {
       // password: "Centos76",
       port: 22,
       samplingId: null,
-      banben: "zidong",
+      protocol: "-1",
     },
   };
 };
