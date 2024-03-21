@@ -133,7 +133,7 @@
         immediate: true,
       },
     },
-    destroyed() {
+    beforeDestroy() {
       if(this.show == true){
         this.$store.dispatch('app/setDialog', false);
       }

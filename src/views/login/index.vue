@@ -209,7 +209,7 @@ export default {
       this.$refs.password.focus()
     }
   },
-  destroyed() {
+  beforeDestroy() {
     // window.removeEventListener('storage', this.afterQRScan)
   },
   methods: {
