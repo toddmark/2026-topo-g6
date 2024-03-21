@@ -883,10 +883,12 @@ export default {
       }
 
       // todo deleteElementIds deleteLineIds
-      topologySaveData.deleteElementIds = this.deleteElementIds;
-      topologySaveData.deleteLineIds = this.deleteLineIds.map((item) =>
+      topologySaveData.deleteElementIds = this.deleteElementIds.map((item) =>
         parseInt(item)
       );
+      topologySaveData.deleteLineIds = new Set(
+        this.deleteLineIds.map((item) => parseInt(item))
+      ).toJSON();
 
       this.isSaving = true;
       topologySave(topologySaveData).then((res) => {
@@ -973,11 +975,11 @@ export default {
         const allNodeEdge = item.getEdges();
         allNodeEdge.map((item) => {
           const model = item.getModel();
-          this.deleteLineIds.push(Number(model.id));
+          this.deleteLineIds.push(model.id);
         });
 
         if (!model.id.includes("temp")) {
-          this.deleteElementIds.push(Number(model.id));
+          this.deleteElementIds.push(model.id);
         }
 
         this.graph.removeItem(item);
@@ -987,7 +989,7 @@ export default {
         const model = item.getModel();
         isDelete = true;
         if (!model.id.includes("temp")) {
-          this.deleteLineIds.push(Number(model.id));
+          this.deleteLineIds.push(model.id);
         }
         this.graph.removeItem(item);
       });
@@ -998,7 +1000,7 @@ export default {
         this.graph.expandCombo(item);
         this.graph.uncombo(item);
         if (!model.id.includes("temp")) {
-          this.deleteElementIds.push(Number(model.id));
+          this.deleteElementIds.push(model.id);
         }
       });
 
