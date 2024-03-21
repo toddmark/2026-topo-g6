@@ -728,15 +728,20 @@ export default {
   position: fixed;
   z-index: 999;
   width: 150px;
-  padding-top: 4px;
-  padding-bottom: 4px;
+  // padding-top: 4px;
+  // padding-bottom: 4px;
   box-shadow: var(--tags-view-custom-menu-box-shadow);
   border-radius: 4px 4px 4px 4px;
   background-color: var(--tags-view-custom-menu-bg);
+  &:hover ul{
+    background: var(--tags-view-custom-menu-ul-bg);
+  }
 }
 .custom-menu ul {
   padding-left: 0;
   margin: 0;
+  padding-top: 4px;
+  padding-bottom: 4px;
 }
 .custom-menu li {
   height: 40px;
@@ -748,7 +753,7 @@ export default {
   cursor: pointer;
   list-style-type: none;
 }
-.custom-menu li:hover {
-  background: var(--tags-view-custom-menu-ul-bg);
-}
+// .custom-menu li:hover {
+//   background: var(--tags-view-custom-menu-ul-bg);
+// }
 </style>

@@ -40,10 +40,7 @@
         </span>
       </el-tooltip>
 
-      <div
-        v-if="currentTopoId != null"
-        v-permission="handlePermission()"
-      >
+      <div v-if="currentTopoId != null" v-permission="handlePermission()">
         <el-divider class="tools-divider" direction="vertical"></el-divider>
       </div>
 
@@ -475,7 +472,7 @@
             :key="item.value"
             :label="item.label"
             :value="item.value"
-            @click.native="changeSearchLabel(item.value)"
+            @click.native="changeSearchLabel(item.value, false)"
           >
           </el-option>
         </el-option-group>
@@ -1010,13 +1007,12 @@ export default {
       ];
     },
 
-    changeSearchLabel(val) {
+    changeSearchLabel(val, focus = true) {
       const trueId = val.substring(4);
       const target = this.graph.findById(trueId);
       if (target) {
         target.setState("selected", true);
-
-        executeAnimation(target, this.graph);
+        executeAnimation(target, this.graph, focus);
       } else {
         this.clickToolItem("search");
       }

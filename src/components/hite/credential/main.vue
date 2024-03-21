@@ -43,7 +43,7 @@
                 </hite-form-item>
               </hite-col>
 
-              <hite-col :span="12" >
+              <hite-col :span="12">
                 <hite-form-item label="凭据标识" prop="name" key="name">
                   <hite-input
                     v-model="data[item.value].name"
@@ -51,20 +51,26 @@
                   ></hite-input>
                   <div class="show-button">
                     <hite-button-group>
-                      <hite-button
-                        v-if="data[item.value].id"
-                        @click="reconnect(mode.id, data[item.value].id)"
-                        >测试</hite-button
-                      >
-                      <hite-button
-                        @click="
-                          changeRule(
-                            data[item.value].protocol,
-                            data[item.value].id
-                          )
-                        "
-                        >更改</hite-button
-                      >
+                      <el-tooltip content="测试" placement="bottom">
+                        <hite-button
+                          class="test-btn"
+                          v-if="data[item.value].id"
+                          @click="reconnect(mode.id, data[item.value].id)"
+                          icon="&#xe690;"
+                        >
+                        </hite-button>
+                      </el-tooltip>
+                      <el-tooltip content="替换" placement="bottom">
+                        <hite-button
+                          @click="
+                            changeRule(
+                              data[item.value].protocol,
+                              data[item.value].id
+                            )
+                          "
+                          icon="&#xe6aa;"
+                        ></hite-button>
+                      </el-tooltip>
                     </hite-button-group>
                   </div>
                 </hite-form-item>
@@ -572,5 +578,8 @@ export default {
   position: absolute;
   right: 2px;
   top: 2px;
+}
+.test-btn {
+  margin-right: 4px;
 }
 </style>

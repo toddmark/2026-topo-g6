@@ -1,4 +1,4 @@
-import {monitorRequest} from '@/api/restful-api'
+import { monitorRequest } from '@/api/restful-api'
 import server from '@/api/server.js'
 import { getToken } from '@/utils/auth'
 
@@ -12,14 +12,14 @@ const queryAlarmList = (params) => {
 
 const deleteAlarm = (ids) => {
   return monitorRequest({
-    url: '/api/v1/alarm/'+ids,
+    url: '/api/v1/alarm/' + ids,
     method: 'delete',
   })
 }
 
 const getAlarm = (id) => {
   return monitorRequest({
-    url: '/api/v1/alarm/'+id,
+    url: '/api/v1/alarm/' + id,
     method: 'get',
   })
 }
@@ -30,18 +30,18 @@ const getAlarmCount = (params) => {
     urlParam += 'resourceId=' + params.resourceId
   }
   if (params.detectorId != null) {
-    if(urlParam != '') {
+    if (urlParam != '') {
       urlParam = urlParam + '&'
     }
     urlParam += 'detectorId=' + params.detectorId
   }
   if (params.alarmType != null) {
-    if(urlParam != '') {
+    if (urlParam != '') {
       urlParam = urlParam + '&'
     }
     urlParam += 'alarmType=' + params.alarmType
   }
-  if(urlParam != '') {
+  if (urlParam != '') {
     urlParam = '?' + urlParam
   }
   return monitorRequest({
@@ -68,7 +68,7 @@ const confirmAlarm = (params) => {
 
 const recoverAlarm = (ids) => {
   return monitorRequest({
-    url: '/api/v1/alarm/recover/'+ids,
+    url: '/api/v1/alarm/recover/' + ids,
     method: 'post',
   })
 }
@@ -78,15 +78,15 @@ const downloadAlarm = (params) => {
   let xhr = new XMLHttpRequest()
   xhr.open('POST', href, true)
   xhr.setRequestHeader("token", getToken())
-  xhr.responseType ='blob'
+  xhr.responseType = 'blob'
   xhr.timeout = 30000
-  xhr.onload = function (e){
-    if(this.status == 200){
+  xhr.onload = function (e) {
+    if (this.status == 200) {
       let fileName = null
       let contentDisposition = xhr.getResponseHeader('Content-disposition')
-      if(contentDisposition) {
+      if (contentDisposition) {
         fileName = window.decodeURI(contentDisposition.split('=')[1], 'UTF-8')
-        if(fileName.indexOf(';')>=0)
+        if (fileName.indexOf(';') >= 0)
           fileName = fileName.substring(0, fileName.indexOf(';'))
       }
       let blob = this.response
@@ -103,6 +103,14 @@ const downloadAlarm = (params) => {
   xhr.send(JSON.stringify(params))
 }
 
+const getMaxLevel = (params) => {
+  return monitorRequest({
+    url: '/api/v1/alarm/maxLevel',
+    method: 'post',
+    data: params
+  })
+}
+
 export default {
   queryAlarmList,
   deleteAlarm,
@@ -111,5 +119,6 @@ export default {
   saveAlarm,
   confirmAlarm,
   recoverAlarm,
-  downloadAlarm
+  downloadAlarm,
+  getMaxLevel
 }

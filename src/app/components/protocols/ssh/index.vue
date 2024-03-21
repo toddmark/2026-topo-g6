@@ -21,8 +21,8 @@
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
-              <hite-form-item label="采集器" prop="samplingId" key="samplingId">
-                <sampling-select v-model="config.params.samplingId"></sampling-select>
+              <hite-form-item label="版本" prop="protocol" key="protocol">
+                <hite-select v-model="config.params.protocol" :options="protocolOptions"></hite-select>
               </hite-form-item>
             </hite-col>
           </hite-row>
@@ -31,6 +31,11 @@
               <hite-form-item label="密码" prop="password" key="password">
                 <hite-input v-model="config.params.password" type="password" :show-password="false" placeholder="请输入"
                   :maxlength="255"></hite-input>
+              </hite-form-item>
+            </hite-col>
+            <hite-col :span="12">
+              <hite-form-item label="采集器" prop="samplingId" key="samplingId">
+                <sampling-select v-model="config.params.samplingId"></sampling-select>
               </hite-form-item>
             </hite-col>
           </hite-row>
@@ -58,11 +63,13 @@
 </template>
 
 <script>
+import { cloneDeep } from "lodash";
 import toolService from '@/api/operation/toolService.js';
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import ipPicker from "@/app/components/ip-picker/index.vue";
 import { validateIp } from "@/components/hite/ip/rule";
 import { getDefaultConfig } from "../utils/config";
+import { protocolOptions } from "../utils/constant";
 import vXterm from "../xterm/index.vue";
 
 export default {
@@ -97,6 +104,7 @@ export default {
       started: false,
       messages: [],
       xtermVisiable: false,
+      protocolOptions,
     };
   },
   methods: {
@@ -137,7 +145,12 @@ export default {
           const { samplingId: appId } = this.config.params;
           const { type } = this.config.tool;
           const params = { appId, type };
-          const data = this.config.params;
+          const data = cloneDeep(this.config.params);
+
+          if (data.protocol === "-1") {
+            delete data.protocol;
+          }
+
           this.started = true;
 
           toolService.checkConnection({ params, data })

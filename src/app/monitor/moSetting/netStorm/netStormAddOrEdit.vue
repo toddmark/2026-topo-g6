@@ -11,7 +11,7 @@
         >
         <hite-button @click="testEvent">测试</hite-button>
         <hite-button
-          v-if="!ifEditMode && !this.form.enable"
+          v-if="ifDetailMode"
           key="edit"
           @click="goEdit"
           permission="monitor:netStorm:edit"
@@ -695,6 +695,16 @@ export default {
             sortable: false,
           },
           {
+            name: "portVlan",
+            label: "Vlan",
+            sortable: false,
+          },
+          {
+            name: "portLabel",
+            label: "端口",
+            sortable: false,
+          },
+          {
             name: "enable",
             label: "状态",
             width: 100,
@@ -941,29 +951,31 @@ export default {
     },
     getDetail() {
       return new Promise((resolve, reject) => {
+        const id = this.$route.params.id;
+        if (id) {
+          stormService.getInfo(id).then((res) => {
+            if (res.status === 200) {
+              this.form = res.data;
+              this.updateLinkTable(res.data.stormNodeConfigList);
+              resolve();
+            } else {
+              reject();
+              this.$errorTip(res.message);
+            }
+          });
+        } else {
+          reject();
+        }
+
         stormService
           .getNodeInfo({ linkIds: [], resourceIds: [] })
           .then((res) => {
             const nodeData = res.data;
             if (nodeData) {
               this.renderLinkTable(nodeData);
-              const id = this.$route.params.id;
-              if (id) {
-                stormService.getInfo(id).then((res) => {
-                  if (res.status === 200) {
-                    this.form = res.data;
-                    this.updateLinkTable(res.data.stormNodeConfigList);
-                    resolve();
-                  } else {
-                    reject();
-                    this.$errorTip(res.message);
-                  }
-                });
-              } else {
-                reject();
-              }
             }
           });
+
       });
     },
 
@@ -1385,7 +1397,7 @@ export default {
     },
 
     sortChange(a) {
-      console.log("🚀 ~ sortChange ~ a:", a)
+      console.log("🚀 ~ sortChange ~ a:", a);
       this.linksTable.sort((a, b) => {
         const num1 = Number(
           a.resourceIp
