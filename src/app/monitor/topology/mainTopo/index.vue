@@ -973,22 +973,23 @@ export default {
         const allNodeEdge = item.getEdges();
         allNodeEdge.map((item) => {
           const model = item.getModel();
-          this.deleteLineIds.push(model.id);
+          this.deleteLineIds.push(Number(model.id));
         });
 
-        this.graph.removeItem(item);
         if (!model.id.includes("temp")) {
-          this.deleteElementIds.push(model.id);
+          this.deleteElementIds.push(Number(model.id));
         }
+
+        this.graph.removeItem(item);
       });
 
       edges.forEach((item) => {
         const model = item.getModel();
         isDelete = true;
-        this.graph.removeItem(item);
         if (!model.id.includes("temp")) {
-          this.deleteLineIds.push(model.id);
+          this.deleteLineIds.push(Number(model.id));
         }
+        this.graph.removeItem(item);
       });
 
       combos.forEach((item) => {
@@ -997,7 +998,7 @@ export default {
         this.graph.expandCombo(item);
         this.graph.uncombo(item);
         if (!model.id.includes("temp")) {
-          this.deleteElementIds.push(model.id);
+          this.deleteElementIds.push(Number(model.id));
         }
       });
 
