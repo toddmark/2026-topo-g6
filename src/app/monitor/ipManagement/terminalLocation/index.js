@@ -206,7 +206,7 @@ export default {
     handleHistoryDialogCancel() {
       this.ipHistoryDialog.visible = false;
     },
-    historyDialogClosed() {
+    historyDialogClose() {
       this.ipHistoryDialog = getDefaultIpHistoryDialog();
     },
     handleMoveInClick(row) {

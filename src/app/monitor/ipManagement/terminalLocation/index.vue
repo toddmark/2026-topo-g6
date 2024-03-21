@@ -21,7 +21,7 @@
       </template>
     </hite-main-table>
     <hite-dialog class="common-dialog ip-management-history-dialog" :visible.sync="ipHistoryDialog.visible" title="变更记录"
-      width="1000px" height="80%" :show-close="true" @closed="historyDialogClosed">
+      width="1000px" height="80%" top="7vh" :show-close="true" @close="historyDialogClose">
       <div class="dialog-wrapper" v-loading="ipHistoryDialog.loading">
         <hite-form :model="ipHistoryDialog.form" label-position="right" label-width="21px">
           <hite-row>
