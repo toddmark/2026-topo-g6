@@ -523,7 +523,6 @@ export default {
               const { id, isLeaf } = item;
               item.treeId = `${item.id}-${item.isLeaf}`;
               // 相等或者不是拓扑图，均不可选择
-              console.log('curr',this.$attrs.currentTopoId, item.id);
               // !qjl 找不到规律的bug
               item.disabled =
                 !isLeaf ||

@@ -337,7 +337,7 @@ export default {
       const result = edgesToG6([this.form], this.topoConfig)[0];
       if (type === "radian") {
         // 弧度被调整过了！
-        console.log("🚀 ~ updateNodeInfo ~ result:", result);
+        result.config.hasParallelEdges = true;
       }
       this.$emit("updateNodeInfo", result);
     },
@@ -370,6 +370,8 @@ export default {
             id: item.id,
             label: item.label,
             name: item.name,
+            element: item.element,
+            dict: item.dict,
           }));
           if (config.tipInfo?.length > 0) {
             this.tipInfoTreeData = config.tipInfo;
@@ -381,6 +383,8 @@ export default {
                   label: item.label,
                   name: item.name,
                   checked: false,
+                  element: item.element,
+                  dict: item.dict,
                 });
               }
             });

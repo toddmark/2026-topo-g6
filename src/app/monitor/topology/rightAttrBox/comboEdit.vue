@@ -30,29 +30,40 @@
           >
             <el-radio label="inner">框内</el-radio>
             <el-radio
+              label="outer"
               :disabled="
                 form.config.labelPos === 'inner' &&
-                form.config.labelDir === 'center'
+                form.config.labelDir === 'mid'
               "
-              label="outer"
               >框外</el-radio
             >
           </el-radio-group>
         </hite-form-item>
-        <hite-form-item label="具体位置" iStyle=".">
+        <hite-form-item label="文本位置" iStyle=".">
           <hite-select v-model="form.config.labelDir" @change="updateNodeInfo">
             <el-option
               v-for="item in labelDir"
               :key="item.value"
               :value="item.value"
               :label="item.label"
-              :hidden="
-                item.value === 'center' && form.config.labelPos === 'outer'
-              "
+              :hidden="item.value === 'mid' && form.config.labelPos === 'outer'"
             >
             </el-option>
           </hite-select>
         </hite-form-item>
+
+        <hite-form-item label="文本颜色" iStyle=".">
+          <hite-color-picker
+            v-model="form.style.labelColor"
+            @change="updateNodeInfo"
+            class="combo-edit-picker"
+          ></hite-color-picker>
+        </hite-form-item>
+
+        <hite-form-item label="文本大小" iStyle=".">
+          <hite-input :maxlength="50" />
+        </hite-form-item>
+
         <hite-form-item label="组背景色" iStyle=".">
           <hite-color-picker
             v-model="form.style.fill"
@@ -134,6 +145,7 @@ export default {
         config: { showType: "collapse", labelPos: "inner" },
         style: {
           fill: "",
+          labelColor: "",
         },
         collapsedImgUrl: "",
         collapsedSubstituteIcon: {
@@ -146,24 +158,40 @@ export default {
       },
       labelDir: [
         {
-          label: "顶部",
-          value: "top",
+          label: "左上",
+          value: "left-top",
         },
         {
-          label: "底部",
-          value: "bottom",
+          label: "左中",
+          value: "left-mid",
         },
         {
-          label: "居中",
-          value: "center",
+          label: "左下",
+          value: "left-bottom",
         },
         {
-          label: "左侧",
-          value: "left",
+          label: "中上",
+          value: "mid-top",
         },
         {
-          label: "右侧",
-          value: "right",
+          label: "正中",
+          value: "mid",
+        },
+        {
+          label: "中下",
+          value: "mid-bottom",
+        },
+        {
+          label: "右上",
+          value: "right-top",
+        },
+        {
+          label: "右中",
+          value: "right-mid",
+        },
+        {
+          label: "右下",
+          value: "right-bottom",
         },
       ],
     };
@@ -191,15 +219,24 @@ export default {
         this.form.collapsedImgUrl = this.getFileName(
           this.form.collapsedSubstituteIcon.img
         );
+
+        if (this.form.labelCfg.style.fill) {
+          this.form.style.labelColor = this.form.labelCfg.style.fill;
+        }
       } else {
         console.error(new Error("检测到 updateForm 方法 item 类型错误"));
       }
     },
 
     updateNodeInfo() {
+      console.log("thi", this.form);
       if (this.form.style.fill) {
         // 统一边线和底色样式： 该值在 form 表单中并不存在，但在 g6 画布中是分组的 border
         this.form.style.stroke = this.form.style.fill;
+      }
+
+      if (this.form.style.labelColor) {
+        this.form.labelCfg.style.fill = this.form.style.labelColor;
       }
 
       this.form.collapsedSubstituteIcon.img =

@@ -118,7 +118,7 @@ const TopoCombo = (options) => {
 
     updateLabelText(cfg, group) {
       const style = this.getShapeStyle(cfg);
-      const { showLabel, config, collapsed, } = cfg;
+      let { showLabel, config, collapsed, } = cfg;
       // console.log("🚀 ~ updateLabelText ~ collapsed:", collapsed)
       const { labelDir, labelPos } = config;
       const labelText = group.find((ele) => ele.get('name') === 'text-shape');
@@ -130,64 +130,108 @@ const TopoCombo = (options) => {
       if (labelText) {
         if (labelPos === 'inner') {
           switch (labelDir) {
-            case "left":
+            case "left-top":
+              x = -style.width / 2 + textWidth / 2;
+              y = -style.height / 2;
+              break;
+            case "left-mid":
               x = -style.width / 2 + textWidth / 2;
               if (collapsed) {
                 x = style.width / 2 - textWidth / 2 - 200;
               }
+              y = 0;
               break;
-            case "right":
-              x = style.width / 2 - textWidth / 2;
-              if (collapsed) {
-                x = style.width / 2 - textWidth / 2 + 100;
-              }
-              y = -textHeight / 2;
-              break;
-            case "top":
-              y = -style.height / 2;
-              break;
-            case "bottom":
+            case "left-bottom":
+              x = -style.width / 2 + textWidth / 2;
               y = style.height / 2 - fontSize;
               break;
-            case "center":
+            case "mid-top":
+              x = 0;
+              y = -style.height / 2;
+              break;
+            case "mid":
               x = 0;
               y = 0;
               if (collapsed) {
                 y = style.height / 2 - fontSize;
               }
               break;
+            case "mid-bottom":
+              x = 0;
+              y = style.height / 2 - fontSize;
+              break;
+            case "right-top":
+              x = style.width / 2 - textWidth / 2;
+              y = -style.height / 2;
+              break;
+            case "right-mid":
+              x = style.width / 2 - textWidth / 2;
+              y = 0;
+              if (collapsed) {
+                x = style.width / 2 - textWidth / 2 + 100;
+              }
+              break;
+            case "right-bottom":
+              x = style.width / 2 - textWidth / 2;
+              y = style.height / 2 - fontSize;
+              break;
           }
         }
         if (labelPos === 'outer') {
           switch (labelDir) {
-            case "left":
+            case "left-top":
               x = -style.width / 2 - textWidth / 2;
+              y = -style.height / 2 - fontSize;
+              break;
+            case "left-mid":
+              x = -style.width / 2 - textWidth / 2;
+              y = 0;
               if (collapsed) {
                 x += 50;
               }
               break;
-            case "right":
-              x = style.width / 2 + textWidth / 2 + 20;
-              y = -textHeight / 2;
-              if (collapsed) {
-                x -= 50;
-              }
+            case "left-bottom":
+              x = -style.width / 2 - textWidth / 2;
+              y = style.height / 2;
               break;
-            case "top":
+            case "mid-top":
+              x = 0;
               y = -style.height / 2 - fontSize;
               break;
-            case "bottom":
+            case "mid-bottom":
+              x = 0;
+              y = style.height / 2;
+              break;
+            case "right-top":
+              x = style.width / 2 + textWidth / 2;
+              y = -style.height / 2 - fontSize;
+              break;
+            case "right-mid":
+              x = style.width / 2 + textWidth / 2 + 20; // 20 小圆半径
+              y = 0;
+              if (collapsed) {
+                x = style.width / 2 - textWidth / 2 + 100;
+              }
+              break;
+            case "right-bottom":
+              x = style.width / 2 + textWidth / 2;
               y = style.height / 2;
               break;
           }
         }
 
+        if (labelPos === 'inner' && collapsed) {
+          showLabel = false;
+        }
+
+        console.log('xxxyyy',x,y);
         labelText.attr({
           'opacity': showLabel ? 1 : 0,
           // visiable: showLabel,
-          fill: cfg.labelCfg.style.fill || labelColor,
-          x,
-          y,
+          fill: cfg.labelCfg.style.fill,
+          x: Math.round(x),
+          y: Math.round(y),
+          fontSize: 32,
         });
       }
     },
@@ -195,7 +239,7 @@ const TopoCombo = (options) => {
     customUpdateCollapsedIcon(cfg, group) {
       const collapsedIcon = group.find((ele) => ele.get('name') === 'combo-collapsed-substitute-icon');
       const { collapsed } = cfg;
-      const { img, width, height } = cfg.collapsedSubstituteIcon;
+      let { img, width, height } = cfg.collapsedSubstituteIcon;
 
       if (collapsedIcon) {
         if (collapsed) {

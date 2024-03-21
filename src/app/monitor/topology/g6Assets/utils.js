@@ -454,7 +454,7 @@ const combosToG6 = (serverCombosData, topoConfig) => {
   return result;
 }
 
-const executeAnimation = (node, graph) => {
+const executeAnimation = (node, graph, focus = true) => {
   // graph.stopAnimate();
   let targetImg = node.get('group').findAll(() => true);
   targetImg.forEach(item => {
@@ -482,10 +482,13 @@ const executeAnimation = (node, graph) => {
       },
     );
   })
-  graph.focusItem(node, true, {
-    easing: 'easeCubic',
-    duration: 400,
-  });
+
+  if (focus) {
+    graph.focusItem(node, true, {
+      easing: 'easeCubic',
+      duration: 400,
+    });
+  }
 };
 
 const isFloatImgById = (id) => {

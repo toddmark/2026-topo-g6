@@ -14,6 +14,7 @@
       :is-scale-revise="false"
       :visible.sync="isEdit"
       :step-length="50"
+      :isHotKey="false"
     >
       <div
         class="topo-graph"
@@ -892,6 +893,9 @@ export default {
         if (this.changeLoading) {
           this.changeLoading(false);
         }
+        this.deleteElementIds = [];
+        this.deleteLineIds = [];
+
         if (res.status === 200) {
           this.isSaving = false;
           this.unSaveChange = false;
@@ -966,6 +970,12 @@ export default {
       nodes.forEach((item) => {
         const model = item.getModel();
         isDelete = true;
+        const allNodeEdge = item.getEdges();
+        allNodeEdge.map((item) => {
+          const model = item.getModel();
+          this.deleteLineIds.push(model.id);
+        });
+
         this.graph.removeItem(item);
         if (!model.id.includes("temp")) {
           this.deleteElementIds.push(model.id);
@@ -1047,7 +1057,7 @@ export default {
           // console.log("!!!", newModel.resourceId);
         }
 
-        if (nodeData?.type.includes("node")) {
+        if (nodeData?.type?.includes("node")) {
           if (config.isLock) {
             item.lock();
           } else {
@@ -1548,5 +1558,9 @@ export default {
 
 .vue-ruler-content {
   width: 100%;
+}
+
+.custom-topo-class {
+  opacity: 0;
 }
 </style>

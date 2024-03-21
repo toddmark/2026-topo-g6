@@ -951,29 +951,31 @@ export default {
     },
     getDetail() {
       return new Promise((resolve, reject) => {
+        const id = this.$route.params.id;
+        if (id) {
+          stormService.getInfo(id).then((res) => {
+            if (res.status === 200) {
+              this.form = res.data;
+              this.updateLinkTable(res.data.stormNodeConfigList);
+              resolve();
+            } else {
+              reject();
+              this.$errorTip(res.message);
+            }
+          });
+        } else {
+          reject();
+        }
+
         stormService
           .getNodeInfo({ linkIds: [], resourceIds: [] })
           .then((res) => {
             const nodeData = res.data;
             if (nodeData) {
               this.renderLinkTable(nodeData);
-              const id = this.$route.params.id;
-              if (id) {
-                stormService.getInfo(id).then((res) => {
-                  if (res.status === 200) {
-                    this.form = res.data;
-                    this.updateLinkTable(res.data.stormNodeConfigList);
-                    resolve();
-                  } else {
-                    reject();
-                    this.$errorTip(res.message);
-                  }
-                });
-              } else {
-                reject();
-              }
             }
           });
+
       });
     },
 
@@ -1395,7 +1397,7 @@ export default {
     },
 
     sortChange(a) {
-      console.log("🚀 ~ sortChange ~ a:", a)
+      console.log("🚀 ~ sortChange ~ a:", a);
       this.linksTable.sort((a, b) => {
         const num1 = Number(
           a.resourceIp
