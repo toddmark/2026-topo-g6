@@ -39,7 +39,16 @@ export default {
             name: "enable",
             label: "管理状态",
             type: "template",
-            enum: "ip_monitor_status",
+            options: [
+              {
+                label: "启用",
+                value: true,
+              },
+              {
+                label: "停用",
+                value: false,
+              },
+            ],
             width: 120,
           },
         ],
