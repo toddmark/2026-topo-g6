@@ -68,7 +68,7 @@ export default {
       this.$emit('tabChangedFailed', this.nextTabIndex)
     }
   },
-  destroyed() {
+  beforeDestroy() {
 
   },
 }

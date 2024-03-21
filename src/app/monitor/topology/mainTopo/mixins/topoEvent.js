@@ -181,15 +181,19 @@ export default {
       Object.keys(edgesCollect).forEach(item => {
         if (edgesCollect[item].length > 1) {
           edgesCollect[item] = edgesCollect[item].map(edge => {
+            edge.type = 'topo-quadratic';
+            edge.shape = 'topo-quadratic';
             edge.config = {
               ...edge.config,
               disableLineShape: true,
             }
             return edge;
           })
-          G6.Util.processParallelEdges(edgesCollect[item], 15, "topo-quadratic");
+          if (!edgesCollect[item].some(item => item.config.hasParallelEdges)) {
+            G6.Util.processParallelEdges(edgesCollect[item], 15, "topo-quadratic");
+          }
         } else if (edgesCollect[item].length === 1 && edgesCollect[item][0].type === 'topo-quadratic') {
-
+          //* item: 资源id ${model.source}-${model.target}
           // 当且仅当两点之间只有一条边，且边类型为二次曲线时
           // edgesCollect[item][0].type = "line";
           // edgesCollect[item][0].shape = "line";
@@ -451,7 +455,7 @@ export default {
 
         // console.log("🚀 ~ graph.on ~ config:", config, item)
         if (config?.hasDeleted) {
-          this.$message.warning("资源已删除");
+          // this.$message.warning("资源已删除");
           return false;
         }
 

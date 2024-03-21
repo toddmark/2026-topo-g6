@@ -199,7 +199,7 @@ export default {
       this.chart.setOption(this.chartOption, true);
     }
   },
-  destroyed() {
+  beforeDestroy() {
     if (this.chart) {
       this.chart.dispose();
     }

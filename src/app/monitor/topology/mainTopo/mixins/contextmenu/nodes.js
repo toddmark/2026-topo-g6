@@ -133,6 +133,11 @@ export const getNodes = (mainTopo, item) => {
         });
       },
     })
+
+    setTimeout(() => {
+      const menuContainer = document.getElementsByClassName("custom-topo-class")[0];
+      menuContainer.style.opacity = 1;
+    }, 100)
   } else {
 
     let originData = [];
@@ -153,6 +158,7 @@ export const getNodes = (mainTopo, item) => {
         });
 
         const menuContainer = document.getElementsByClassName("custom-topo-class")[0];
+        menuContainer.style.opacity = 1;
         if (menuContainer) {
           const menuBody = menuContainer.firstElementChild;
           let key = Object.keys(menuBody.dataset)[0];
@@ -182,6 +188,10 @@ export const getNodes = (mainTopo, item) => {
 
     // 配置了右键菜单
     if (config.contextMenuInfo.length > 0 && !config?.hasDeleted) {
+      setTimeout(() => {
+        const menuContainer = document.getElementsByClassName("custom-topo-class")[0];
+        menuContainer.style.opacity = 1;
+      }, 100)
       config.contextMenuInfo.forEach(item => {
         if (item.checked) {
           result.push({

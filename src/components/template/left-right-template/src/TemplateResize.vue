@@ -139,7 +139,7 @@ export default {
       top: 50%;
       transform: translateY(-50%);
       cursor: pointer;
-      z-index: 9999;
+      z-index: 3000;
     }
   }
   .fold {

@@ -108,6 +108,7 @@ const TopoEdge = (options) => {
         // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
         name: 'edge-alarm-marker-shape',
       });
+
       group.addShape('text', {
         attrs: {
           x: alarmCircle.x,
@@ -131,7 +132,7 @@ const TopoEdge = (options) => {
     */
     const result = formatEdgeColor(cfg);
     path.attrs.stroke = result.stroke;
-    path.attrs.lineDash = result.lineDash;
+    // path.attrs.lineDash = result.lineDash;
 
     let blockPoint = shape.getPoint(0.2);
     let showBlock = false;

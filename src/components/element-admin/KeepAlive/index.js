@@ -29,7 +29,7 @@ export default {
     console.log('keep-live-development')
   },
 
-  destroyed() {
+  beforeDestroy() {
     for (const key in this.cache) {
       pruneCacheEntry(this.cache, key, this.keys)
     }
@@ -62,11 +62,17 @@ export default {
       }
 
       const { cache, keys } = this
-      const key = vnode.key == null
+      let key = vnode.key == null
         // same constructor may get registered as different local components
         // so cid alone is not enough (#3269)
         ? componentOptions.Ctor.cid + (componentOptions.tag ? `::${componentOptions.tag}` : '')
         : vnode.key
+
+      const prefix = "/redirect";
+      if(key.startsWith(prefix)){
+        key = key.substring(prefix.length);
+      }
+
       if (cache[key]) {
         // same tag, use cache
         if (vnode.tag === cache[key].tag) {
@@ -77,9 +83,6 @@ export default {
           cache[key] = vnode;
         }
 
-        // make current key freshest
-        remove(keys, key);
-        keys.push(key);
         // make current key freshest
         remove(keys, key)
         keys.push(key)

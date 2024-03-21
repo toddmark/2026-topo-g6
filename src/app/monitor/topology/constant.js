@@ -66,11 +66,11 @@ export const layoutOptions = [
     label: "同心圆",
     icon: '#icon-bujufangshi-tongxinyuan1',
   },
-  {
-    value: "force",
-    label: "弹力",
-    icon: '#icon-bujufangshi-huanxing1',
-  },
+  // {
+  //   value: "force",
+  //   label: "弹力",
+  //   icon: '#icon-bujufangshi-huanxing1',
+  // },
   // {
   //   value: "force2",
   //   label: "force2",

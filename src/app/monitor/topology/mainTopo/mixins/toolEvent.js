@@ -33,7 +33,7 @@ export default {
 
       switch (type) {
         case "preview":
-          if(this.isSaving) {
+          if (this.isSaving) {
             this.$message.warning("正在保存，请稍后")
             return;
           }
@@ -241,6 +241,24 @@ export default {
             this.changeLoading(true, "拓扑布局中...")
           }
           // console.log("🚀 ~ emitToolsClick ~ renderData:", renderData)
+
+          const selectedNodes = this.graph.findAllByState('node', 'selected');
+          if (selectedNodes.length > 1) {
+            const subgraphLayout = new G6.Layout[layoutConfig[topoToolVue.layoutType].type](layoutConfig[topoToolVue.layoutType]);
+
+            subgraphLayout.init({
+              nodes: selectedNodes.filter(item => !item.getModel().config.isLock).map(item => item.getModel()),
+              // edges: renderData.edges,
+            });
+
+
+            // 执行布局
+            subgraphLayout.execute();
+
+            // 图实例根据数据更新节点位置
+            this.graph.positionsAnimate();
+            return;
+          }
 
           if (['dagre', 'force'].includes(topoToolVue.layoutType)) {
             // !布局树形特殊处理 http://192.168.7.24:8585/browse/NMS2-2017
