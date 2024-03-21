@@ -1,3 +1,18 @@
+export const banbenOptions = [
+  {
+    label: "SSH1",
+    value: "SSHyi",
+  },
+  {
+    label: "SSH2",
+    value: "SSHer",
+  },
+  {
+    label: "自动",
+    value: "zidong",
+  },
+];
+
 export const handlerTypeOpts = [
   {
     value: 1,
