@@ -53,10 +53,8 @@ export default {
             }
             return obj;
           },
-          formatter: () => {
-            let data = this.dataList[this.currentTabIndex];
-            let point = data.list[this.currentDataIndex];
-            return "链路名称：" + point.resourceLabel + "<br />当前值&emsp;：" + point[this.indicatorFullName(this.config.indicators[this.currentTabIndex])] + data.columns[0].unit;
+          formatter: (params) => {
+            return "链路名称：" + params[0].name + "<br />当前值&emsp;：" + params[0].value + this.dataList[this.currentTabIndex].columns[0].unit;
           }
         },
         legend: {
