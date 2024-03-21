@@ -61,12 +61,12 @@
     />
 
     <!-- ↓ 右键菜单组件 ↓ -->
-    <PingVue :config="pingConfig" />
-    <SnmpConnVue :config="snmpConnConfig" />
-    <SshVue :config="sshConfig" />
-    <SnmpVue :config="snmpConfig" />
-    <TelnetVue :config="telnetConfig" />
-    <OnvifVue :config="onvifConfig" />
+    <PingVue v-if="pingConfig && pingConfig.visible" :config="pingConfig" />
+    <SnmpConnVue v-if="snmpConnConfig && snmpConnConfig.visible" :config="snmpConnConfig" />
+    <SshVue v-if="sshConfig && sshConfig.visible" :config="sshConfig" />
+    <SnmpVue v-if="snmpConfig && snmpConfig.visible" :config="snmpConfig" />
+    <TelnetVue v-if="telnetConfig && telnetConfig.visible" :config="telnetConfig" />
+    <OnvifVue v-if="onvifConfig && onvifConfig.visible" :config="onvifConfig" />
     <!-- ↑ 右键菜单组件 ↑ -->
 
     <hite-beeper
