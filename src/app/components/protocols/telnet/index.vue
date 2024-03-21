@@ -134,6 +134,20 @@ export default {
             validator: validateIp,
           },
         ],
+        userName: [
+          {
+            required: true,
+            message: "不能为空",
+            trigger: "change",
+          },
+        ],
+        password: [
+          {
+            required: true,
+            message: "不能为空",
+            trigger: "change",
+          },
+        ],
       },
       result: false,
       started: false,

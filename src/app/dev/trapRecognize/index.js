@@ -95,7 +95,7 @@ export default {
         if(res.status == 200) {
           this.page = res.data.rows
           this.page.forEach(item => {
-            if(item.status != null && item.status != '') {
+            if(item.status != null && item.status !== '') {
               let statusObj = JSON.parse(item.status)
               item.value = Object.keys(statusObj)[0]
               item.portStatus = Object.values(statusObj)[0]

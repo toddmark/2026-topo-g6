@@ -239,16 +239,23 @@ export default {
                     }
                   } else if(p.type == 'Resource') {
                     let value = null
-                    if(paramValues != null) {
-                      value = paramValues.value != null && typeof paramValues.value == 'string' && paramValues.value.split(',').length > 0? paramValues.value.split(','): paramValues.value
+                    if(paramValues != null && paramValues.value != null && paramValues.value !== '' && typeof paramValues.value == 'string') {
+                      value = paramValues.value.split(',')
                     } 
                     this.$set(this.form.params, p.name, value)
+                    let filters = []
                     if(p.meta && p.meta.split(',').length > 0) {
-                      this.$set(this.filters, p.name, [{
+                      filters.push({
                         column: 'metaClass',
                         comparison: 'IN',
                         params: p.meta
-                      }])
+                      })
+                    }
+                    if(p.filters) {
+                      filters.push(...p.filters)
+                    }
+                    if(filters.length > 0) {
+                      this.$set(this.filters, p.name, filters)
                     }
                     if(p.required) {
                       this.rules['params.' + p.name] = [
@@ -346,7 +353,7 @@ export default {
           }
           this.form.paramsList.push({
             ...p,
-            value: value
+            value: value == null? '': value
           })
         })
       }
@@ -417,12 +424,19 @@ export default {
           }
         } else if(p.type == 'Resource') {
           this.$set(this.form.params, p.name, null)
+          let filters = []
           if(p.meta && p.meta.split(',').length > 0) {
-            this.$set(this.filters, p.name, [{
+            filters.push({
               column: 'metaClass',
               comparison: 'IN',
               params: p.meta
-            }])
+            })
+          }
+          if(p.filters) {
+            filters.push(...p.filters)
+          }
+          if(filters.length > 0) {
+            this.$set(this.filters, p.name, filters)
           }
           if(p.required) {
             this.rules['params.' + p.name] = [

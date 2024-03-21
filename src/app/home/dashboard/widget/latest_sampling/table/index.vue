@@ -225,7 +225,7 @@ export default {
       this.$set(row, 'itemPage', row.items.map(i => {
         let preValue = currValue?.preData?.[i.name]
         let lastValue = currValue?.data?.[i.name]
-        if (i.dict != null && i.dict != '') {
+        if (i.dict != null && i.dict !== '') {
           if ((preValue != null && preValue != '') || (lastValue != null && lastValue != '')) {
             const dictionaryCache = this.$store.getters.dictionaryInfo
             const options = dictionaryCache[i.dict].options

@@ -92,7 +92,7 @@ export default {
 
       
       let model = JSON.parse(JSON.stringify(config));
-      let filters = [this.__newFilter("metaClass", "N_I", "SubNet,Link")];
+      let filters = [this.__newFilter("metaClass", "N_I", "Subnet,Link,hubDevice,macDevice")];
       model.filters = this.__andFilters(model.filters, filters);
 
       formDataService.page(formName, model, meta).then(res => {

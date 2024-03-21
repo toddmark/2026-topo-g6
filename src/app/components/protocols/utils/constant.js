@@ -1,3 +1,18 @@
+export const protocolOptions = [
+  {
+    label: "SSH-1",
+    value: "1",
+  },
+  {
+    label: "SSH-2",
+    value: "2",
+  },
+  {
+    label: "自动",
+    value: "-1",
+  },
+];
+
 export const handlerTypeOpts = [
   {
     value: 1,

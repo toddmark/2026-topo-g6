@@ -3,7 +3,7 @@
     <div class="health-container">
       <div class="health-left">
         <div class="health-left-top">
-          <el-tooltip placement="right" :offset="70" :visible-arrow="false" popper-class="dashboard-health-left-top-tooltip">
+          <el-tooltip v-if="form.fitnessStatus!=='normal'" placement="right" :offset="70" :visible-arrow="false" popper-class="dashboard-health-left-top-tooltip">
             <div class="health-left-top-tooltip-anchor"></div>
             <template slot="content">
               <div v-for="item in form.resultList" :key="item.column">
@@ -12,7 +12,7 @@
                     {{ item.columnDesc }}&nbsp;:&nbsp&nbsp;
                   </hite-col>
                   <hite-col :span="11" style="text-align: left!important;font-weight: 400!important;">
-                    {{ item.result }}
+                    {{ item.result || '--' }}
                   </hite-col>
                 </hite-row>
               </div>
