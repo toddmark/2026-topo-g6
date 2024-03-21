@@ -243,12 +243,19 @@ export default {
                     value = paramValues.value != null && typeof paramValues.value == 'string' && paramValues.value.split(',').length > 0? paramValues.value.split(','): paramValues.value
                   } 
                   this.$set(this.form.params, p.name, value)
+                  let filters = []
                   if(p.meta && p.meta.split(',').length > 0) {
-                    this.$set(this.filters, p.name, [{
+                    filters.push({
                       column: 'metaClass',
                       comparison: 'IN',
                       params: p.meta
-                    }])
+                    })
+                  }
+                  if(p.filters) {
+                    filters.push(...p.filters)
+                  }
+                  if(filters.length > 0) {
+                    this.$set(this.filters, p.name, filters)
                   }
                   if(p.required) {
                     this.rules['params.' + p.name] = [

@@ -129,7 +129,7 @@ export default {
     translateStatusLabel(list) {
       if(list && list.length > 0) {
         list.forEach(item => {
-          if(item.dict != null && item.dict != '' && item.status != null && item.status != '') {
+          if(item.dict != null && item.dict !== '' && item.status != null && item.status !== '') {
             const dictionaryCache = this.$store.getters.dictionaryInfo
             const options = dictionaryCache[item.dict].options
             for (let val of options) {

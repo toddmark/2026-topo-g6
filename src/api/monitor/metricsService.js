@@ -64,7 +64,7 @@ const inheritMetrics = (id, resourceClass) => {
 
 const getLatestSamplingValue = (resourceId, name) => {
   return monitorRequest({
-    url: '/api/v1/monitor/indicator/cache/' + resourceId + '/' + name,
+    url: '/api/v1/monitor/indicator/cache/data/' + resourceId + '/' + name,
     method: 'get',
   })
 }
