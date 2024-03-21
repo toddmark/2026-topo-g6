@@ -53,27 +53,22 @@ export default {
       this.getData()
       window.addEventListener('resize', this.resize)
     },
-    extractExpress(reg, regExpression) {
-      let newExpression = {}
+    extractExpress(reg, regExpression, dataSource) {
       if(reg.test(regExpression)) {
-        const willReplaceStr = reg.exec(regExpression)[0]
-        const replacedExpression = reg.exec(regExpression)[1]
-        let finalStr = regExpression.replace(willReplaceStr, replacedExpression).replace('\+', "").replace('"', "").replace('"', "");
-        newExpression = {
-          isExp: true,
-          express: replacedExpression,
-          willReplaceStr: willReplaceStr,
-          finalStr
+        regExpression = regExpression.replace(/\+/g, "").replace(/"/g, "")
+        let ret = null
+        reg.lastIndex = 0
+        while(ret = reg.exec(regExpression)) {
+          const willReplaceStr = ret[0]
+          const replacedExpression = ret[1]
+          regExpression = regExpression.replaceAll(willReplaceStr, dataSource[replacedExpression])
+          reg.lastIndex = 0
         }
-
+        return regExpression
       } else {
-        let finalStr = regExpression.replace('"', "").replace('"', "")
-        newExpression = {
-          isExp: false,
-          finalStr
-        }
+        regExpression = regExpression.replace('"', "").replace('"', "")
       }
-      return newExpression
+      return regExpression
     },
     getData() {
       reportItemsService.queryReportItemsById(this.id).then(res => {
@@ -100,8 +95,8 @@ export default {
           this.dataList = retJson.dataList
           this.page = retJson.page
           this.subDatasets = retJson.subDatasets
-          const pReg = /\$P{([a-zA-Z_0-9\.]+)}/
-          const fReg = /\$F{([a-zA-Z_0-9\.]+)}/
+          const pReg = /\$P{([a-zA-Z_0-9\.]+)}/g
+          const fReg = /\$F{([a-zA-Z_0-9\.]+)}/g
           this.pageHeight = {}
           this.elements.forEach(item => {
             if(!this.pageHeight[item.index]) {
@@ -115,7 +110,6 @@ export default {
             this.pageHeight[i] += sum
             sum += 20
           }
-          console.log('fater this.pageHeight:', JSON.parse(JSON.stringify(this.pageHeight)));
           this.elements.forEach((item, index) => {
             if(item.type == 'text') {
               let text = ''
@@ -123,50 +117,22 @@ export default {
                 text = item.data
               } else {
                 let textFieldExpression = item.textFieldExpression
-                const express = this.extractExpress(pReg, textFieldExpression)
-                if(express.isExp) {
-                  if(Object.hasOwn(this.dataList, express.express)) {
-                    text = textFieldExpression.replace(express.willReplaceStr, this.dataList[express.express]).replace('\+', "").replace('"', "").replace('"', "")
-                  } else {
-                    text = textFieldExpression.replace(express.willReplaceStr, '').replace('\+', "").replace('"', "").replace('"', "")
-                  }
-                } else {
-                  text = express.finalStr
-                }
+                text = this.extractExpress(pReg, textFieldExpression, this.dataList)
               }
               item.dataSource = text
             } else {
               let dataSourceExpression = item.dataSourceExpression
-              const express = this.extractExpress(pReg, dataSourceExpression)
-              let seriesData = this.dataList[express.express]
+              const dataName = pReg.exec(dataSourceExpression)[1]
+              pReg.lastIndex = 0
+              let seriesData = this.dataList[dataName]
               if(seriesData == null) {
                 return
               }
               if(item.type == 'pieChart') {
                 const series = []
-                const keyExpression = this.extractExpress(fReg, item.keyExpression)
-                const labelExpression = this.extractExpress(fReg, item.labelExpression)
-                const valueExpression = this.extractExpress(fReg, item.valueExpression)
-                const titleExpression = item.titleExpression? this.extractExpress(pReg, item.titleExpression): null
-                let title = ''
-                if(titleExpression) {
-                  if(titleExpression.isExp) {
-                    const willReplaceStr = pReg.exec(item.titleExpression)[0]
-                    title = item.titleExpression.replace(willReplaceStr, this.dataList[titleExpression.express]).replace('\+', "").replace('"', "").replace('"', "")
-                  } else {
-                    title = titleExpression.finalStr
-                  }
-                }
+                let title = item.titleExpression? this.extractExpress(pReg, item.titleExpression, this.dataList):''
                 seriesData.forEach(data => {
-                  let label = ''
-                  if(labelExpression) {
-                    if(labelExpression.isExp) {
-                      const willReplaceStr = fReg.exec(item.labelExpression)[0]
-                      label = item.labelExpression.replace(willReplaceStr, data[labelExpression.express]).replace('\+', "").replace('"', "").replace('"', "")
-                    } else {
-                      label = labelExpression.finalStr
-                    }
-                  }
+                  let label = this.extractExpress(fReg, item.labelExpression, data)
                   series.push({
                     label: {
                       labelName: label,
@@ -174,8 +140,8 @@ export default {
                         return label
                       }
                     },
-                    name: data[keyExpression.express],
-                    value: data[valueExpression.express]
+                    name: this.extractExpress(fReg, item.keyExpression, data),
+                    value: this.extractExpress(fReg, item.valueExpression, data)
                   })
                 })
                 item.dataSource = {
@@ -201,52 +167,27 @@ export default {
               } else if(item.type == 'barChart') {
                 const series = []
                 let xAxis = []
-                const seriesExpression = this.extractExpress(fReg, item.seriesExpression)
-                const categoryExpression = this.extractExpress(fReg, item.categoryExpression)
-                const valueExpression = this.extractExpress(fReg, item.valueExpression)
-                const titleExpression = item.titleExpression? this.extractExpress(pReg, item.titleExpression): null
-                let title = ''
-                if(titleExpression) {
-                  if(titleExpression.isExp) {
-                    const willReplaceStr = pReg.exec(item.titleExpression)[0]
-                    title = item.titleExpression.replace(willReplaceStr, this.dataList[titleExpression.express]).replace('\+', "").replace('"', "").replace('"', "")
-                  } else {
-                    title = titleExpression.finalStr
-                  }
-                }
+                let title = item.titleExpression? this.extractExpress(pReg, item.titleExpression, this.dataList):''
                 const obj = {}
                 const seriesObj = {}
                 for(let i = seriesData.length -1; i >= 0; i--) {
                   const data = seriesData[i]
-                  if(seriesExpression.isExp) {
-                    const willReplaceStr = fReg.exec(item.seriesExpression)[0]
-                    const seriesName = item.seriesExpression.replace(willReplaceStr, data[seriesExpression.express]).replace('\+', "").replace('"', "").replace('"', "")
-                    if(!seriesObj[seriesName]) {
-                      seriesObj[seriesName] = {}
-                    }
-                    if(!obj[seriesName]) {
-                      obj[seriesName] = []
-                    }
-                    if(!seriesObj[seriesName][data[categoryExpression.express]]) { // 过滤横坐标重复的数据
-                      seriesObj[seriesName][data[categoryExpression.express]] = 1
-                      obj[seriesName].unshift([data[categoryExpression.express], data[valueExpression.express]])
-                    }
-                  } else {
-                    const seriesName = data[seriesExpression.finalStr]
-                    if(!seriesObj[seriesName]) {
-                      obj[seriesName] = {}
-                    }
-                    if(!obj[seriesName]) {
-                      obj[seriesName] = []
-                    }
-                    if(!seriesObj[seriesName][data[categoryExpression.express]]) {
-                      seriesObj[seriesName][data[categoryExpression.express]] = 1
-                      obj[seriesName].unshift([data[categoryExpression.express], data[valueExpression.express]])
-                    }
+                  const dataValue = this.extractExpress(fReg, item.valueExpression, data)
+                  const seriesName = this.extractExpress(fReg, item.seriesExpression, data)
+                  const xAxisValue = this.extractExpress(fReg, item.categoryExpression, data)
+                  if(!seriesObj[seriesName]) {
+                    seriesObj[seriesName] = {}
+                  }
+                  if(!obj[seriesName]) {
+                    obj[seriesName] = []
+                  }
+                  if(!seriesObj[seriesName][xAxisValue]) { // 过滤横坐标重复的数据
+                    seriesObj[seriesName][xAxisValue] = 1
+                    obj[seriesName].unshift([xAxisValue, dataValue])
                   }
                   
-                  if(!xAxis.includes(data[categoryExpression.express])) {
-                    xAxis.unshift(data[categoryExpression.express])
+                  if(!xAxis.includes(xAxisValue)) {
+                    xAxis.unshift(xAxisValue)
                   }
                 }
                 for(let key in obj) {
@@ -260,7 +201,7 @@ export default {
                 if(this.subDatasets != null && this.subDatasets.length > 0) {
                   const subDataset = this.subDatasets.find(sd => sd.name == item.subDataset)
                   if(subDataset && subDataset.fields && subDataset.fields.length > 0) {
-                    const field = subDataset.fields.find(f => f.name == categoryExpression.finalStr)
+                    const field = subDataset.fields.find(f => f.name == xAxisValue)
                     if(field) {
                       xAxisType = field.type == 'java.util.Date'? 'time': 'category'
                     }
@@ -285,51 +226,27 @@ export default {
               } else if(item.type == 'lineChart') {
                 const series = []
                 let xAxis = []
-                const seriesExpression = this.extractExpress(fReg, item.seriesExpression)
-                const categoryExpression = this.extractExpress(fReg, item.categoryExpression)
-                const valueExpression = this.extractExpress(fReg, item.valueExpression)
-                const titleExpression = item.titleExpression? this.extractExpress(pReg, item.titleExpression): null
-                let title = ''
-                if(titleExpression) {
-                  if(titleExpression.isExp) {
-                    const willReplaceStr = pReg.exec(item.titleExpression)[0]
-                    title = item.titleExpression.replace(willReplaceStr, this.dataList[titleExpression.express]).replace('\+', "").replace('"', "").replace('"', "")
-                  } else {
-                    title = titleExpression.finalStr
-                  }
-                }
+                let title = item.titleExpression? this.extractExpress(pReg, item.titleExpression, this.dataList):''
                 const obj = {}
                 const seriesObj = {}
                 for(let i = seriesData.length -1; i >= 0; i--) {
                   const data = seriesData[i]
-                  if(seriesExpression.isExp) {
-                    const willReplaceStr = fReg.exec(item.seriesExpression)[0]
-                    const seriesName = item.seriesExpression.replace(willReplaceStr, data[seriesExpression.express]).replace('\+', "").replace('"', "").replace('"', "")
-                    if(!seriesObj[seriesName]) {
-                      seriesObj[seriesName] = {}
-                    }
-                    if(!obj[seriesName]) {
-                      obj[seriesName] = []
-                    }
-                    if(!seriesObj[seriesName][data[categoryExpression.express]]) {
-                      seriesObj[seriesName][data[categoryExpression.express]] = 1
-                      obj[seriesName].unshift([data[categoryExpression.express], data[valueExpression.express]])
-                    }
-                  } else {
-                    const seriesName = data[seriesExpression.finalStr]
-                    if(!seriesObj[seriesName]) {
-                      seriesObj[seriesName] = {}
-                    }
-                    if(!obj[seriesName]) {
-                      obj[seriesName] = []
-                    }
-                    if(!seriesObj[seriesName][data[categoryExpression.express]]) {
-                      seriesObj[seriesName][data[categoryExpression.express]] = 1
-                      obj[seriesName].unshift([data[categoryExpression.express], data[valueExpression.express]])
-                    }
+                  const dataValue = this.extractExpress(fReg, item.valueExpression, data)
+                  const seriesName = this.extractExpress(fReg, item.seriesExpression, data)
+                  const xAxisValue = this.extractExpress(fReg, item.categoryExpression, data)
+                  if(!seriesObj[seriesName]) {
+                    seriesObj[seriesName] = {}
                   }
-                  if(!xAxis.includes(data[categoryExpression.express])) {
-                    xAxis.unshift(data[categoryExpression.express])
+                  if(!obj[seriesName]) {
+                    obj[seriesName] = []
+                  }
+                  if(!seriesObj[seriesName][xAxisValue]) {
+                    seriesObj[seriesName][xAxisValue] = 1
+                    obj[seriesName].unshift([xAxisValue, dataValue])
+                  }
+
+                  if(!xAxis.includes(xAxisValue)) {
+                    xAxis.unshift(xAxisValue)
                   }
                 }
                 const dataLen = Object.keys(obj).length
@@ -345,7 +262,7 @@ export default {
                 if(this.subDatasets != null && this.subDatasets.length > 0) {
                   const subDataset = this.subDatasets.find(sd => sd.name == item.subDataset)
                   if(subDataset && subDataset.fields && subDataset.fields.length > 0) {
-                    const field = subDataset.fields.find(f => f.name == categoryExpression.finalStr)
+                    const field = subDataset.fields.find(f => f.name == xAxisValue)
                     if(field) {
                       xAxisType = field.type == 'java.util.Date'? 'time': 'category'
                     }
@@ -372,9 +289,11 @@ export default {
                 item.dataSource = seriesData
                 const propLabel = []
                 item.columnList.forEach(col => {
-                  const prop = this.extractExpress(fReg, col.expression)
+                  const ret = fReg.exec(col.expression)
+                  fReg.lastIndex = 0
+                  const colName = ret[1]
                   propLabel.push({
-                    name: prop.express,
+                    name: colName,
                     label: col.text,
                     sortable: false
                   })
