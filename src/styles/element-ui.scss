@@ -20,6 +20,14 @@
   left: 0;
   position: relative;
   margin: 0 auto;
+
+  .static-table-container td.router-tool-tip-color {
+    color: var(--basic-font-color);
+
+    .router-link {
+      cursor: auto;
+    }
+  }
 }
 
 // fix date-picker ui bug in filter-item
