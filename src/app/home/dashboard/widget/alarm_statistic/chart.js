@@ -2,7 +2,7 @@ import BarChart from './bar/index.vue'
 import LineChart from './line/index.vue'
 import PieChart from './pie/index.vue'
 import resourceMeta from '@/app/components/meta/resource/index.vue'
-import { debounce } from "lodash";
+import {debounce} from "lodash";
 
 export default {
   name: 'widgetChart',
@@ -24,18 +24,19 @@ export default {
   data() {
     return {
       showChart: true,
-      busy: false
+      busy: false,
+      resizeObserver: null
     }
   },
   created() {
-    if(this.params != null && this.params != '') {
-      if(this.params.alarmLevel != null && this.params.alarmLevel != '') {
+    if (this.params != null && this.params != '') {
+      if (this.params.alarmLevel != null && this.params.alarmLevel != '') {
         this.settingData.alarmLevel = this.params.alarmLevel
       }
-      if(this.params.chartType != null && this.params.chartType != '') {
+      if (this.params.chartType != null && this.params.chartType != '') {
         this.settingData.chartType = this.params.chartType
       }
-      if(this.params.graphProps != null) {
+      if (this.params.graphProps != null) {
         this.settingData.graphProps = this.params.graphProps
       }
     }
@@ -43,8 +44,13 @@ export default {
   mounted() {
     this.watchSize()
   },
-  computed: {
+  beforeDestroy() {
+    if (this.resizeObserver) {
+      this.resizeObserver.disconnect();
+      this.resizeObserver = null;
+    }
   },
+  computed: {},
   methods: {
     refreshChart() {
       this.showChart = false
@@ -57,15 +63,16 @@ export default {
       this.$emit('isBusy', val)
     },
     watchSize() {
-      const resizeObserver = new ResizeObserver(items=> {
-        items.forEach(() => {
-          this.resetSize()
+      if (!this.resizeObserver) {
+        this.resizeObserver = new ResizeObserver(items => {
+          items.forEach(() => {
+            this.resetSize()
+          })
+        });
+        this.$nextTick(() => {
+          this.resizeObserver.observe(this.$refs.widgetChart);
         })
-      });
-      this.$nextTick(() => {
-        if (!this.$refs.widgetChart) return;
-        resizeObserver.observe(this.$refs.widgetChart);
-      })
+      }
     },
     resetSize: debounce(function () {
       this.refreshChart()
