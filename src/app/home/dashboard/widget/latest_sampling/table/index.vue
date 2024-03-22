@@ -47,7 +47,7 @@
       </div>
     </hite-dialog>
     <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency"
-                 @beep="repaitTable"></hite-beeper>
+                 @beep="repaintTable"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
@@ -158,7 +158,7 @@ export default {
   },
   methods: {
     init() {
-      this.repaitTable().then(() => {
+      this.repaintTable().then(() => {
         this.isBeeper = true
         this.$nextTick(() => {
           if(this.$refs['wd-table-content']) {
@@ -168,7 +168,7 @@ export default {
         })
       })
     },
-    repaitTable() {
+    repaintTable() {
       return widgetService.queryWidgetByName.call(this, 'latest_sampling', {
         resourceClass: this.settingData.resourceClass,
         resourceId: this.settingData.resourceId,

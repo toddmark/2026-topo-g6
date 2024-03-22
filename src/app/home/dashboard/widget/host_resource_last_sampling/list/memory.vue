@@ -66,7 +66,7 @@
         </div>
       </div>
     </div>
-    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency" @beep="repaitChart"></hite-beeper>
+    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency" @beep="repaintChart"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
@@ -144,7 +144,7 @@
           })
         })
       },
-      repaitChart() {
+      repaintChart() {
         widgetService.queryWidgetByName.call(this, 'host_resource_last_sampling', {
           resourceId: this.settingData.resourceId,
           hardwareType: 'memory',
@@ -310,7 +310,7 @@
               }
             }
           }
-          
+
         }
         &:nth-child(n + 2) {
           margin-top: 41px;

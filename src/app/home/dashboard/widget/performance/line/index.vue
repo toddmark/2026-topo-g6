@@ -239,7 +239,7 @@
                 if(max < d.value) {
                   max = d.value
                 }
-              }) 
+              })
             }
             yAxisOptions.push({
               type: 'value',
@@ -351,7 +351,7 @@
               })
               this.form.forEach((item, index) => {
                 if(!leftYAxisIndexs.includes(index)) {
-                  if((item.unit == null || item.unit == '')) {                 
+                  if((item.unit == null || item.unit == '')) {
                     if(unitIndxObj['no-unit'] == null) {
                       unitIndxObj['no-unit'] = unitIndx
                       yAxisOptions.push({
@@ -402,9 +402,9 @@
                           }
                         }
                       })
-                      unitIndx++                   
+                      unitIndx++
                     }
-                  } else {                
+                  } else {
                     if(unitIndxObj[item.unit] == null) {
                       unitIndxObj[item.unit] = unitIndx
                       yAxisOptions.push({
@@ -506,7 +506,7 @@
                     onclick: () => {
                       this.timeSelected = '24h'
                       this.getTimeRangeTime({ timeRange: '1'})
-                      this.repaitChart()
+                      this.repaintChart()
                     }
                   },
                   my3d: {
@@ -516,7 +516,7 @@
                     onclick: () => {
                       this.timeSelected = '3d'
                       this.getTimeRangeTime({ timeRange: '3'})
-                      this.repaitChart()
+                      this.repaintChart()
                     }
                   },
                   my7d: {
@@ -526,7 +526,7 @@
                     onclick: () => {
                       this.timeSelected = '7d'
                       this.getTimeRangeTime({ timeRange: '7'})
-                      this.repaitChart()
+                      this.repaintChart()
                     }
                   },
                   my30d: {
@@ -536,7 +536,7 @@
                     onclick: () => {
                       this.timeSelected = '30d'
                       this.getTimeRangeTime({ timeRange: '30'})
-                      this.repaitChart()
+                      this.repaintChart()
                     }
                   },
                   myTableLine: {
@@ -639,7 +639,7 @@
           }
         })
       },
-      repaitChart() {
+      repaintChart() {
         return widgetService.queryWidgetByName.call(this, 'performance', {
           beginTime: this.beginTime,
           endTime: this.endTime,
@@ -742,7 +742,7 @@
                 if(max < d.value) {
                   max = d.value
                 }
-              }) 
+              })
             }
             yAxisOptions.push({
               type: 'value',
@@ -1002,7 +1002,7 @@
                 onclick: () => {
                   this.timeSelected = '24h'
                   this.getTimeRangeTime({ timeRange: '1'})
-                  this.repaitChart()
+                  this.repaintChart()
                 }
               },
               my3d: {
@@ -1012,7 +1012,7 @@
                 onclick: () => {
                   this.timeSelected = '3d'
                   this.getTimeRangeTime({ timeRange: '3'})
-                  this.repaitChart()
+                  this.repaintChart()
                 }
               },
               my7d: {
@@ -1022,7 +1022,7 @@
                 onclick: () => {
                   this.timeSelected = '7d'
                   this.getTimeRangeTime({ timeRange: '7'})
-                  this.repaitChart()
+                  this.repaintChart()
                 }
               },
               my30d: {
@@ -1032,7 +1032,7 @@
                 onclick: () => {
                   this.timeSelected = '30d'
                   this.getTimeRangeTime({ timeRange: '30'})
-                  this.repaitChart()
+                  this.repaintChart()
                 }
               },
               myTableLine: {
@@ -1078,13 +1078,13 @@
         }
         this.lineTableLock = true
         this.lineTable = 'line'
-        this.repaitChart().then(() => {
+        this.repaintChart().then(() => {
           this.lineTableLock = false
         }).catch(err => {
           this.lineTableLock = false
         })
       },
-      repaitTable() {
+      repaintTable() {
         widgetService.queryWidgetByName.call(this, this.tableType == '2'? 'performance_actual':'performance', {
           beginTime: this.beginTime,
           endTime: this.endTime,
@@ -1110,16 +1110,16 @@
       },
       tableTypeChange(type) {
         this.tableConfig.pageNum = 1
-        this.repaitTable()
+        this.repaintTable()
       },
       itemIdChange() {
         this.genTableData()
       },
       beeperRepait() {
         if(this.lineTable == 'line') {
-          this.repaitChart()
+          this.repaintChart()
         } else {
-          this.repaitTable()
+          this.repaintTable()
         }
       },
       genTableData() {
@@ -1195,7 +1195,7 @@
           this.timeSelected = '30d'
           this.getTimeRangeTime({ timeRange: '30'})
         }
-        this.repaitTable()
+        this.repaintTable()
       },
       toColorRgba(color, opacity) {
         // 16进制颜色值的正则

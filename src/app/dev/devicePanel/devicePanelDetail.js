@@ -100,7 +100,7 @@ export default {
       if(e.key === "theme"){
         _this.theme = e.newValue
         if(_this.graph) {
-          _this.repaitG6()
+          _this.repaintG6()
         }
       }
     })
@@ -161,13 +161,13 @@ export default {
           this.resourceIdArr = this.form.resourceIds != null && this.form.resourceIds != ''? this.form.resourceIds.split(','): []
           this.graphData.nodes = this.form.detailModelList.map((dm, index) => ({
             id: dm.id + '',
-            label: index + 1, 
+            label: index + 1,
             type: "port-node-design",
             direction: dm.direction,
             x: dm.x,
             y: dm.y,
             portType: dm.type,
-            
+
           }))
         } else {
           // this.$message.error(res.message);
@@ -223,11 +223,11 @@ export default {
       // })
       this.initPortEvent();
     },
-    repaitG6WidthData() {
+    repaintG6WidthData() {
       this.graph.data(this.graphData)
       this.graph.render()
     },
-    repaitG6() {
+    repaintG6() {
       this.graph.render()
     },
     resizeG6() {
@@ -259,7 +259,7 @@ export default {
     },
     confirmPortSetting() {
       this.form.portIcon = JSON.parse(JSON.stringify(this.portSettingForm))
-      this.repaitG6()
+      this.repaintG6()
       this.portSettingVisible = false
     },
     dragStartElement(type) {

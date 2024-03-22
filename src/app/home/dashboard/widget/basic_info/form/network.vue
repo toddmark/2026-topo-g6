@@ -132,8 +132,8 @@
         </tbody>
       </table>
     </main>
-    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaitTable"></hite-beeper>
-    <hite-beeper type="websocket" topics="alarm_change" @beep="repaitTable"></hite-beeper>
+    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaintTable"></hite-beeper>
+    <hite-beeper type="websocket" topics="alarm_change" @beep="repaintTable"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </hite-form>
 </template>
@@ -227,7 +227,7 @@ export default {
         })
       })
     },
-    repaitTable() {
+    repaintTable() {
       widgetService.queryWidgetByName.call(this, 'basic_info', {
         resourceClass: this.settingData.resourceClass,
         resourceId: this.settingData.resourceId,

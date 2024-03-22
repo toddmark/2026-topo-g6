@@ -56,9 +56,9 @@
       openVideo() {
         this.showLoading = true
         this.playShow = false
-        this.repaitChart()
+        this.repaintChart()
       },
-      repaitChart() {
+      repaintChart() {
         const p1 = new Promise((resolve, reject) => {
           resourceService.getResourceById(this.settingData.resourceId).then(res => {
             if (res.status == 200) {

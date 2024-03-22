@@ -30,10 +30,10 @@
       </div>
     </div>
     <no-data v-else-if="isBeeper"></no-data>
-    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaitTable" ></hite-beeper>
+    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaintTable" ></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
-  
+
 </template>
 <script>
 import widgetService from '@/api/home/widget/widgetService.js';
@@ -80,7 +80,7 @@ export default {
         })
       })
     },
-    repaitTable() {
+    repaintTable() {
       widgetService.queryWidgetByName.call(this, 'network_hardware', {
         resourceClass: this.settingData.resourceClass,
         resourceId: this.settingData.resourceId,
