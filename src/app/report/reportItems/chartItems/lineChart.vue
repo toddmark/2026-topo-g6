@@ -16,23 +16,32 @@ export default {
   data() {
     return {
       myChart: null,
+      resizeHandler: () => {
+        this.$nextTick(() => {
+          this.myChart.resize()
+        })
+      },
+      setItemEventHandler: e => {
+        if (e.key === "theme") {
+          this.$nextTick(() => {
+            this.init()
+          })
+        }
+      }
     };
   },
   mounted() {
     this.init();
-    window.addEventListener("resize", () => {
-      this.$nextTick(() => {
-        this.myChart.resize();
-      });
-    });
-    const _this = this;
-    window.addEventListener("setItemEvent", function (e) {
-      if (e.key === "theme") {
-        _this.$nextTick(() => {
-          _this.init();
-        });
-      }
-    });
+    window.addEventListener('resize', this.resizeHandler)
+    window.addEventListener("setItemEvent", this.setItemEventHandler)
+  },
+  beforeDestroy() {
+    window.removeEventListener('resize', this.resizeHandler)
+    window.removeEventListener("setItemEvent", this.setItemEventHandler)
+    if (this.myChart) {
+      this.myChart.dispose()
+      this.myChart = null
+    }
   },
   methods: {
     init() {

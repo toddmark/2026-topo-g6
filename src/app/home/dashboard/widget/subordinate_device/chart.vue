@@ -1,14 +1,14 @@
-<template >
+<template>
   <div class="container widgetChart-container" ref="widgetChart">
     <template v-if="showChart">
-      <SubordinateTable :settingData="settingData" />
+      <SubordinateTable :settingData="settingData"/>
     </template>
   </div>
 </template>
 
 <script>
 import SubordinateTable from "./table/subordinate_table.vue";
-import { debounce } from "lodash";
+import {debounce} from "lodash";
 
 export default {
   name: "HportalChart",
@@ -17,7 +17,7 @@ export default {
   },
 
   props: {
-    settingData: { type: Object },
+    settingData: {type: Object},
     params: {
       type: Object,
       default: null
@@ -30,12 +30,13 @@ export default {
       busy: false,
       topologyId: "",
       resourceId: null,
+      resizeObserver: null
     };
   },
 
   created() {
-    if(this.params != null && this.params != '') {
-      if(this.params.resourceId != null && this.params.resourceId != '') {
+    if (this.params != null && this.params != '') {
+      if (this.params.resourceId != null && this.params.resourceId != '') {
         this.settingData.resourceId = this.params.resourceId
       }
     }
@@ -43,7 +44,12 @@ export default {
   mounted() {
     this.watchSize()
   },
-
+  beforeDestroy() {
+    if (this.resizeObserver) {
+      this.resizeObserver.disconnect();
+      this.resizeObserver = null;
+    }
+  },
   methods: {
     refreshChart() {
       this.showChart = false;
@@ -56,15 +62,16 @@ export default {
       this.$emit("isBusy", val);
     },
     watchSize() {
-      const resizeObserver = new ResizeObserver(items=> {
-        items.forEach(() => {
-          this.resetSize()
+      if (!this.resizeObserver) {
+        this.resizeObserver = new ResizeObserver(items => {
+          items.forEach(() => {
+            this.resetSize()
+          })
+        });
+        this.$nextTick(() => {
+          this.resizeObserver.observe(this.$refs.widgetChart);
         })
-      });
-      this.$nextTick(() => {
-        if (!this.$refs.widgetChart) return;
-        resizeObserver.observe(this.$refs.widgetChart);
-      })
+      }
     },
     resetSize: debounce(function () {
       this.refreshChart()

@@ -1,5 +1,5 @@
 import TableChart from './table/index.vue'
-import { debounce } from "lodash";
+import {debounce} from "lodash";
 
 export default {
   name: 'widgetChart',
@@ -18,15 +18,16 @@ export default {
   data() {
     return {
       showChart: true,
-      busy: false
+      busy: false,
+      resizeObserver: null
     }
   },
   created() {
-    if(this.params != null && this.params != '') {
-      if(this.params.resourceClass != null && this.params.resourceClass != '') {
+    if (this.params != null && this.params != '') {
+      if (this.params.resourceClass != null && this.params.resourceClass != '') {
         this.settingData.resourceClass = this.params.resourceClass
       }
-      if(this.params.resourceId != null && this.params.resourceId != '') {
+      if (this.params.resourceId != null && this.params.resourceId != '') {
         this.settingData.resourceId = this.params.resourceId
       }
     }
@@ -34,8 +35,13 @@ export default {
   mounted() {
     this.watchSize()
   },
-  computed: {
+  beforeDestroy() {
+    if (this.resizeObserver) {
+      this.resizeObserver.disconnect();
+      this.resizeObserver = null;
+    }
   },
+  computed: {},
   methods: {
     refreshChart() {
       this.showChart = false
@@ -48,15 +54,16 @@ export default {
       this.$emit('isBusy', val)
     },
     watchSize() {
-      const resizeObserver = new ResizeObserver(items=> {
-        items.forEach(() => {
-          this.resetSize()
+      if (!this.resizeObserver) {
+        this.resizeObserver = new ResizeObserver(items => {
+          items.forEach(() => {
+            this.resetSize()
+          })
+        });
+        this.$nextTick(() => {
+          this.resizeObserver.observe(this.$refs.widgetChart);
         })
-      });
-      this.$nextTick(() => {
-        if (!this.$refs.widgetChart) return;
-        resizeObserver.observe(this.$refs.widgetChart);
-      })
+      }
     },
     resetSize: debounce(function () {
       this.refreshChart()
