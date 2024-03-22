@@ -213,8 +213,15 @@ export default {
     activeActions(row, index) {
       let res = [];
       for (let raw of this.config.operation.actions) {
-        if (raw.permission) {
-          const ifHasPermission = this.$hasPermission(raw.permission);
+        if (raw.permission != null) {
+          let ifHasPermission = true;
+
+          if (typeof raw.permission === "string") {
+            ifHasPermission = this.$hasPermission(raw.permission);
+          } else {
+            ifHasPermission = Boolean(raw.permission);
+          }
+          
           if (!ifHasPermission) {
             continue;
           }

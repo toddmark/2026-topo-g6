@@ -91,7 +91,8 @@ export default {
       let res = [];
       if (arr.length > 0) {
         for (let meta of arr) {
-          if (temp["cmdb:resource:" + meta.name + ":view"] == true) {
+          const hasPermission = temp["cmdb:resource:" + meta.name + ":view"] || this.$ifLikeAdministrator();
+          if (hasPermission) {
             res.push(meta);
           } else {
             meta.children = this.walk(meta.children, temp);
@@ -298,14 +299,14 @@ export default {
                     name: "edit",
                     label: "编辑",
                     icon: "edit",
-                    permission: `cmdb:resource:${val.name}:edit`,
+                    permission: this.$ifLikeAdministrator() || `cmdb:resource:${val.name}:edit`,
                     act: this.rowAction
                   },
                   {
                     name: "delete",
                     label: "删除",
                     icon: "delete",
-                    permission: `cmdb:resource:${val.name}:del`,
+                    permission: this.$ifLikeAdministrator() || `cmdb:resource:${val.name}:del`,
                     act: this.rowAction
                   }]
               };
