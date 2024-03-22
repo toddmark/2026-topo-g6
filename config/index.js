@@ -11,50 +11,42 @@ module.exports = {
     assetsPublicPath: '/',
     proxyTable: {
       '/ops/ws/notify': {
-        target: 'http://192.168.7.28:8082/ws/notify',
+        target: 'http://192.168.7.25:8082/ws/notify',
         ws: true,
         pathRewrite: {
           '^/ops/ws/notify': ''
         }
       },
       '/monitor/ws/tool': {
-        target: 'http://192.168.7.28:8082/ws/tool',
+        target: 'http://192.168.7.25:8082/ws/tool',
         ws: true,
         pathRewrite: {
           '^/monitor/ws/tool': ''
         }
       },
       '/ops': {
-        target: 'http://192.168.7.28:8082/',
-        // target: 'http://10.1.20.111:8082/',
-        // target: 'http://192.168.7.28:8082/',
+        target: 'http://192.168.7.25:8082/',
         changeOrigin: true,
         pathRewrite: {
           '^/ops': ''
         }
       },
       '/sso': {
-        target: 'http://192.168.7.28:8082/',
-        // target: 'http://10.1.20.111:8082/',
-        // target: 'http://192.168.7.28:8082/',
+        target: 'http://192.168.7.25:8082/',
         changeOrigin: true,
         pathRewrite: {
           '^/sso': ''
         }
       },
       '/monitor': {
-        target: 'http://192.168.7.28:8082/',
-        // target: 'http://10.1.20.111:8082/',
-        // target: 'http://192.168.7.28:8082/',
+        target: 'http://192.168.7.25:8082/',
         changeOrigin: true,
         pathRewrite: {
           '^/monitor': ''
         }
       },
       '/cmdb': {
-        target: 'http://192.168.7.28:8082/',
-        // target: 'http://10.1.20.111:8082/',
-        // target: 'http://192.168.7.28:8082/',
+        target: 'http://192.168.7.25:8082/',
         changeOrigin: true,
         pathRewrite: {
           '^/cmdb': ''
