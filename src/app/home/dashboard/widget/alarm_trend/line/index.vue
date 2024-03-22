@@ -107,13 +107,6 @@
                 name: this.levelEnumOptions[l],
                 symbolSize: seriesData && seriesData.length == 1? 5: 0,
                 smooth: true,
-                data: this.form[l].map(d => ({
-                  value: [d.time, d.value],
-                  label: {
-                    color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                    show: d.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-                  },
-                })),
                 data: seriesData,
                 itemStyle: {
                   color: this.__getAlarmLevelColorValue(l)
