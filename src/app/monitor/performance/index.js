@@ -12,7 +12,7 @@ export default {
   created() {
   },
   mounted() {
-    resourceService.tree().then(res => {
+    resourceService.tree("Resource","device,Subnet").then(res => {
       if (res.status == 200) {
         if (res.data != null && res.data.length > 0) {
           this.paintTree(res.data);
