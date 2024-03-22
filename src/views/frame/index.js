@@ -42,7 +42,6 @@ export default {
       accountRoleChangeTopic: null,
       sessionDeleteTopic: null,
       accountChangeVisible: false,
-      theme: 'dark',
       alarmInfo: {},
       detectAudioDialogData: {
         visible: false,
@@ -108,14 +107,7 @@ export default {
     this.initLeftMenu()
   },
   mounted() {
-    this.theme = window.localStorage.getItem('theme') || 'dark'
     this.updateWidth()
-    const _this = this
-    window.addEventListener("setItemEvent", function (e) {
-      if (e.key === "theme") {
-        _this.theme = e.newValue
-      }
-    })
     this.registerTheme()
 
     // !test
