@@ -447,8 +447,8 @@ Vue.mixin({
     __andFilter(source, column, comparison, params) {
       return filterUtils.andFilter(source, column, comparison, params);
     },
-    __andFilters(source, target) {
-      return filterUtils.andFilters(source, target);
+    __andFilters(source, target, condition) {
+      return filterUtils.andFilters(source, target, condition);
     },
     __isNullOrBlank(string) {
       if (string != null) {

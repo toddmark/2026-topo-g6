@@ -19,9 +19,21 @@
       </div>
       <div slot="rightside" class="rightsideBody">
         <div class="right-flexible-wrapper">
-          <hite-main-table ref="table" :config="config.alarmType == 'perf'? tableConfig: tableConfigTrapSyslog" v-if="showTable" :page="page" @load="loadPage">
+          <hite-main-table ref="table" :config="whichTable[currTreeType]" v-if="showTable" :page="page" @load="loadPage">
             <template #headers>
-              <hite-button @click="exportAlarm" v-if="config.alarmType == 'perf' && currTreeId > 0">导出</hite-button>
+              <hite-button @click="exportAlarm" v-if="currTreeType == 'perf' && currTreeId > 0">导出</hite-button>
+              <div v-if="Object.keys(queryCondition).length > 0" class="alert-display">
+                <div class="alert-display-text">
+                  <i class="el-icon-info"></i>
+                  <div class="alert-display-word">
+                    <span>固定查询条件&nbsp;</span>
+                    <hite-tooltip effect="dark" :content="queryConditionText" :disabled="queryConditionText == null || queryConditionText == ''" placement="top-start">
+                      <span class="query-condition-wrapper" v-html="queryConditionText">
+                      </span>
+                    </hite-tooltip>
+                  </div>
+                </div>
+              </div>
             </template>
             <template v-slot:row="data">
               <alarm-label v-if="data.column.name === 'alarmLevel'" :value="data.row.alarmLevel"></alarm-label>
@@ -33,6 +45,14 @@
               </template>
               <template v-if="data.column.name == 'resourceLabel'">
                 <a
+                  v-if="data.row.alarmType === 'trap'"
+                  style="color:#18AFFF"
+                  @click="() => handleTrapResourceClick(data)"
+                >
+                  {{ data.row.resourceLabel }}
+                </a>
+                <a
+                  v-else
                   @click="data.row.recoverReason != 'RESOURCE_DELETED'? $toPage({name: 'performanceDetail', params:{meta: data.row.resourceClass, template: 'resource', id: data.row.resourceId}}): clickTip('资源已删除')"
                   style="color:#18AFFF">
                   {{ data.row.resourceLabel}}
@@ -128,6 +148,56 @@
         }
         .file-remove {
           display: inline-block;
+        }
+      }
+    }
+    .right-flexible-wrapper {
+      ::v-deep .main-table-container {
+        .btn-group {
+          display: flex;
+          align-items: center;
+          white-space: nowrap;
+          .header-wrapper {
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+          }
+        }
+      }
+
+    }
+    .alert-display {
+      padding: 5px 16px;
+      background: rgba(20, 137, 244, 0.1);
+      border-radius: 4px;
+      opacity: 1;
+      margin-left: 8px;
+
+      .alert-display-text {
+        display: flex;
+        font-size: 0;
+        font-weight: 400;
+        color: var(--basic-font-color);
+        line-height: 22px;
+
+        .el-icon-info {
+          color: #39ADFF;
+          font-size: 14px;
+          margin-top: 4px;
+          margin-right: 4px;
+        }
+
+        .alert-display-word {
+          flex: 1;
+          overflow: hidden;
+          font-size: 14px;
+          display: flex;
+          .query-condition-wrapper {
+            flex: 1;
+            overflow: hidden; 
+            white-space: nowrap;
+            text-overflow: ellipsis;
+          }
         }
       }
     }

@@ -25,28 +25,10 @@ const getAlarm = (id) => {
 }
 
 const getAlarmCount = (params) => {
-  var urlParam = "";
-  if (params.resourceId != null) {
-    urlParam += 'resourceId=' + params.resourceId
-  }
-  if (params.detectorId != null) {
-    if (urlParam != '') {
-      urlParam = urlParam + '&'
-    }
-    urlParam += 'detectorId=' + params.detectorId
-  }
-  if (params.alarmType != null) {
-    if (urlParam != '') {
-      urlParam = urlParam + '&'
-    }
-    urlParam += 'alarmType=' + params.alarmType
-  }
-  if (urlParam != '') {
-    urlParam = '?' + urlParam
-  }
   return monitorRequest({
-    url: '/api/v1/alarm/count' + urlParam,
-    method: 'get',
+    url: '/api/v1/alarm/count',
+    method: 'post',
+    data: params
   })
 }
 

@@ -10,14 +10,14 @@ function andFilter(source, column, comparison, params){
   return andFilters(target, source);
 }
 
-function andFilters(source, target) {
+function andFilters(source, target, condition = "AND") {
   let result = [];
 
   if (source == null || source.length == 0) {
     result = target;
   } else {
     if (target != null && target.length > 0) {
-      result = [{ condition: "AND", filters: source }, { condition: "AND", filters: target }]
+      result = [{ condition: condition, filters: source }, { condition: condition, filters: target }]
     } else {
       result = source;
     }
