@@ -1,5 +1,6 @@
 import resourceService from "@/api/cmdb/resourceService";
 import toolService from "@/api/operation/toolService";
+import { name2Config } from "@/app/components/protocols/utils/config.js"
 
 // this: mainTopo
 
@@ -40,15 +41,15 @@ function contextEvent(mainTopo, type, model) {
 
     case "ping":
       // ping 测试
-      const newConfig = { ...mainTopo.pingConfig };
+      const pingConfig = name2Config("ping");
       mainTopo.pingConfig = {
-        ...mainTopo.pingConfig,
+        ...pingConfig,
         params: {
-          ...mainTopo.pingConfig.params,
+          ...pingConfig.params,
           ipAddress: model.config.resourceInfo.ip,
         },
         props: {
-          ...mainTopo.pingConfig.props,
+          ...pingConfig.props,
           ipAddress: {
             readonlys: [true, true, true, true]
           }
@@ -59,14 +60,14 @@ function contextEvent(mainTopo, type, model) {
 
     case "snmp_conn":
       // snmp 测试
-      const snmpConnNewConfig = { ...mainTopo.snmpConnConfig };
+      const snmpConnNewConfig = name2Config("snmp_conn");
       snmpConnNewConfig.params.ipAddress = model.config.resourceInfo.ip;
       snmpConnNewConfig.visible = true;
       mainTopo.snmpConnConfig = snmpConnNewConfig;
       break;
 
     case "ssh":
-      const sshNewConfig = { ...mainTopo.sshConfig };
+      const sshNewConfig = name2Config("ssh");
       sshNewConfig.params.ipAddress = model.config.resourceInfo.ip;
       sshNewConfig.visible = true;
       mainTopo.sshConfig = sshNewConfig;
@@ -74,7 +75,7 @@ function contextEvent(mainTopo, type, model) {
 
     case "snmp":
       // snmp 测试
-      const snmpNewConfig = { ...mainTopo.snmpConfig };
+      const snmpNewConfig = name2Config("snmp");
       snmpNewConfig.params.ipAddress = model.config.resourceInfo.ip;
       snmpNewConfig.visible = true;
       mainTopo.snmpConfig = snmpNewConfig;
@@ -91,14 +92,14 @@ function contextEvent(mainTopo, type, model) {
       break;
 
     case "telnet":
-      const telnetNewConfig = { ...mainTopo.telnetConfig };
+      const telnetNewConfig = name2Config("telnet");
       telnetNewConfig.params.ipAddress = model.config.resourceInfo.ip;
       telnetNewConfig.visible = true;
       mainTopo.telnetConfig = telnetNewConfig;
       break;
 
     case "onvif":
-      const onvifNewConfig = { ...mainTopo.onvifConfig };
+      const onvifNewConfig = name2Config("onvif");
       onvifNewConfig.params.ipAddress = model.config.resourceInfo.ip;
       onvifNewConfig.visible = true;
       mainTopo.onvifConfig = onvifNewConfig;

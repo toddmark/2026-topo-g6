@@ -17,7 +17,7 @@ export default {
   methods: {
 
   },
-  destroyed() {
+  beforeDestroy() {
 
   },
 }

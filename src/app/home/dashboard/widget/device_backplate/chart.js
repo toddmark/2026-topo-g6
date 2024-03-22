@@ -71,7 +71,7 @@ export default {
         });
       }
     },
-    destroyed() {
+    beforeDestroy() {
 
     },
   },

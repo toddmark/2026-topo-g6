@@ -129,7 +129,7 @@ export default {
       return [ap + '%', bp + '%', cp + '%'];
     }
   },
-  destroyed() {
+  beforeDestroy() {
 
   },
 }
