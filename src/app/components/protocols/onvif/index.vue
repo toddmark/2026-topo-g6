@@ -21,8 +21,8 @@
               <hite-form-item label="IP地址" prop="ipAddress" key="ipAddress">
                 <ip-picker
                   v-model="config.params.ipAddress"
-                  meta="webcam"
                   :readonlys="[started, started, started, started]"
+                  :meta="config.props.metaClass || 'webcam'"
                 />
               </hite-form-item>
             </hite-col>

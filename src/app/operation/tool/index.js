@@ -13,6 +13,7 @@ export default {
     return {
       filterText: '',
       treeData: [],
+      selectedData: null,
       current: "",
       currentTool : "",
       tools: [],
@@ -59,10 +60,12 @@ export default {
 
     this.treeData = getArray(treeData);
     this.current = this.treeData[0]?.name || this.current;
+    this.selectedData = this.treeData[0] || this.selectedData;
   },
   methods: {
     metaChange(data) {
       this.current = data.name;
+      this.selectedData = data;
     },
     onClick(tool){
       this.currentTool = tool;
@@ -72,6 +75,9 @@ export default {
 
       if (!config) return;
 
+      const { name: metaClass } = this.selectedData;
+
+      config.props.metaClass = metaClass;
       config.visible = true;
 
       this.act = config;

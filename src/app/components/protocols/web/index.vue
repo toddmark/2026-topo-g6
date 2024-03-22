@@ -22,6 +22,7 @@
                 <resource-picker
                   v-model="config.params.resourceId"
                   @change="handleResourceChange"
+                  :meta="config.props.metaClass"
                 />
               </hite-form-item>
             </hite-col>
