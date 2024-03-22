@@ -1,5 +1,5 @@
 <template>
-  <div class="container">
+  <div class="container resource-detail">
     <hite-no-data v-if="status == 404" info="资源已删除!"></hite-no-data>
     <section v-else-if="object != null" class="main-collapse-wrapper">
       <div class="btns-wrapper">
@@ -25,3 +25,16 @@
 </template>
 
 <script src="./view.js"></script>
+
+<style lang="scss" scoped>
+.resource-detail {
+  overflow: auto;
+  background: var(--dashboard-bg);
+  .main-content {
+    height: 100%;
+    ::v-deep .header-center {
+      height: 100%;
+    }
+  }
+}
+</style>
