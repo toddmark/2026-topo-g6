@@ -2,188 +2,188 @@
   <div class="barChart-container">
     <div ref="chart" style="width: 100%; height: 100%;"></div>
     <no-data v-show="isBeeper && showNoData"></no-data>
-    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency" @beep="init"></hite-beeper>
+    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency"
+                 @beep="init"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
 <script>
-   import * as echarts from 'echarts';
-   import widgetService from '@/api/home/widget/widgetService.js';
-   import errNotice from "@/app/home/components/err-notice/index.vue"
-   import noData from "@/app/home/components/no-data"
+import * as echarts from 'echarts';
+import widgetService from '@/api/home/widget/widgetService.js';
+import errNotice from "@/app/home/components/err-notice/index.vue"
+import noData from "@/app/home/components/no-data"
 
-   export default {
-    name: 'barChart',
-    components: {
-      errNotice,
-      noData
-    },
-    props: {
-      settingData: {
-        type: Object
-      }
-    },
-    data() {
-      return {
-        myChart: null,
-        form: null,
-        options: null,
-        isBeeper: false,
-        theme: 'dark',
-        colInfo: null,
-        showNoData: false
-      }
-    },
-    mounted() {
-      this.init()
-      this.theme = window.localStorage.getItem('theme') || 'dark'
-      const _this = this
-      window.addEventListener("setItemEvent",function(e){
-        if(e.key === "theme"){
-          _this.theme = e.newValue
-          _this.init()
+export default {
+  name: 'barChart',
+  components: {
+    errNotice,
+    noData
+  },
+  props: {
+    settingData: {
+      type: Object
+    }
+  },
+  data() {
+    return {
+      myChart: null,
+      form: null,
+      options: null,
+      isBeeper: false,
+      colInfo: null,
+      showNoData: false
+    }
+  },
+  mounted() {
+    this.init()
+  },
+  beforeDestroy() {
+    if (this.myChart) {
+      this.myChart.dispose();
+      this.myChart = null;
+    }
+  },
+  methods: {
+    init() {
+      widgetService.queryWidgetByName.call(this, 'topN', {
+        resourceClass: this.settingData.resourceClass,
+        resourceIds: this.settingData.resourceIds,
+        config: this.settingData,
+        indicator: this.settingData.indicator,
+        indicatorItem: this.settingData.indicatorItem,
+        topN: this.settingData.topN,
+        orderItem: this.settingData.indicatorItem,
+        orderType: this.settingData.orderType,
+      }).then(res => {
+        if (res.status == 200) {
+          this.colInfo = res.data[0].columns != null ? res.data[0].columns[0] : null
+          if (!this.$refs.chart) {
+            return
+          }
+          if (!this.colInfo) {
+            if (this.myChart) {
+              this.myChart.dispose()
+              this.myChart = null;
+            }
+            this.showNoData = true
+            return
+          }
+          this.form = res.data[0].list != null ? res.data[0].list : null
+          if (!this.form) {
+            if (this.myChart) {
+              this.myChart.dispose()
+              this.myChart = null;
+            }
+            this.showNoData = true
+            return
+          }
+          this.showNoData = false
+          if (this.myChart == null || this.myChart.isDisposed()) {
+            this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
+          }
+          const series = [{
+            type: 'bar',
+            data: this.form.map((item, index) => {
+              const value = item[this.colInfo.name]
+              return {
+                name: item.resourceLabel,
+                value: [item.resourceLabel, value],
+                itemStyle: {
+                  color: '#2F8FFF'
+                },
+                label: {
+                  color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+                  offset: [25, 0],
+                  position: 'right',
+                  show: item.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+                }
+              }
+            }),
+            encode: {
+              x: 1,
+              y: 0,
+            },
+          }]
+          this.options = {
+            title: {
+              show: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1,
+              subtext: this.colInfo.unit,
+              subtextStyle: {
+                color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+              },
+            },
+            tooltip: {
+              className: 'port-detail-tooltip',
+              formatter(params) {
+                if (params == null) {
+                  return ''
+                }
+                if (params.value != null) {
+                  return params.marker + params.name + ':' + params.value[1]
+                } else {
+                  return params.marker + params.name
+                }
+              }
+            },
+            toolbox: {
+              show: false
+            },
+            grid: {
+              top: 40,
+              left: 20,
+              right: 20,
+              bottom: 5,
+            },
+            xAxis: {
+              type: 'value',
+              splitLine: {
+                lineStyle: {
+                  color: [
+                    this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+                  ]
+                }
+              },
+              axisTick: {
+                lineStyle: {
+                  color: this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+                }
+              },
+              axisLabel: {
+                color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+              }
+            },
+            yAxis: {
+              type: 'category',
+              // data: this.form.map(item => item.name),
+              data: this.form.map(item => item.resourceLabel).reverse(),
+              axisLine: {
+                "lineStyle": {
+                  "color": this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+                }
+              },
+              axisLabel: {
+                color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+              }
+            },
+            series: series
+          }
+          this.myChart.setOption(this.options, true)
+          this.isBeeper = true
+        } else {
+          this.$refs.errNotice.open(res.message)
         }
       })
+
     },
-    methods: {
-      init() {
-        widgetService.queryWidgetByName.call(this, 'topN', {
-          resourceClass: this.settingData.resourceClass,
-          resourceIds: this.settingData.resourceIds,
-          config: this.settingData,
-          indicator: this.settingData.indicator,
-          indicatorItem: this.settingData.indicatorItem,
-          topN: this.settingData.topN,
-          orderItem: this.settingData.indicatorItem,
-          orderType: this.settingData.orderType,
-        }).then(res => {
-          if(res.status == 200) {
-            this.colInfo = res.data[0].columns != null? res.data[0].columns[0]: null
-            if(!this.$refs.chart) {
-              return
-            }
-            if(!this.colInfo) {
-              if(this.myChart) {
-                this.myChart.dispose()
-              }
-              this.showNoData = true
-              return
-            }       
-            this.form = res.data[0].list != null? res.data[0].list: null
-            if(!this.form) {
-              if(this.myChart) {
-                this.myChart.dispose()
-              }
-              this.showNoData = true
-              return
-            }
-            this.showNoData = false  
-            if(this.myChart == null || this.myChart.isDisposed()) {
-              this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
-            }
-            const series = [{
-              type: 'bar',
-              data: this.form.map((item, index) => {
-                const value = item[this.colInfo.name]
-                return {
-                  name: item.resourceLabel,
-                  value: [item.resourceLabel, value],
-                  itemStyle: {
-                    color: '#2F8FFF'
-                  },
-                  label: {
-                    color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                    offset: [25, 0],
-                    position: 'right',
-                    show: item.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-                  }
-                }
-              }),
-              encode: {
-                  x: 1,
-                  y: 0,
-              },
-            }]
-            this.options = {
-              title: {
-                show: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1,
-                subtext: this.colInfo.unit,
-                subtextStyle: {
-                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                },
-              },
-              tooltip: {
-                className: 'port-detail-tooltip',
-                formatter(params) {
-                  if(params == null) {
-                    return ''
-                  }
-                  if(params.value != null) {
-                    return params.marker + params.name + ':' + params.value[1]
-                  } else {
-                    return params.marker + params.name
-                  }
-                }
-              },
-              toolbox: {
-                show: false
-              },
-              grid: {
-                top: 40,
-                left: 20,
-                right: 20,
-                bottom: 5,
-              },
-              xAxis: {
-                type: 'value',
-                splitLine: {
-                  lineStyle: {
-                    color: [
-                      this.$$theme == 'dark'? "#555B67": "#DEDEDE"
-                    ]
-                  }
-                },
-                axisTick: {
-                  lineStyle: {
-                    color: this.$$theme == 'dark'? "#555B67": "#DEDEDE"
-                  }
-                },
-                axisLabel: {
-                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                }
-              },
-              yAxis: {
-                type: 'category',
-                // data: this.form.map(item => item.name),
-                data: this.form.map(item => item.resourceLabel).reverse(),
-                axisLine: {
-                  "lineStyle": {
-                    "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
-                  }
-                },
-                axisLabel: {
-                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                }
-              },
-              series: series
-            }
-            this.myChart.setOption(this.options, true)
-            this.isBeeper = true
-          } else {
-            this.$refs.errNotice.open(res.message)
-          }
-        })
-        
-      },
-    },
-  }
+  },
+}
 </script>
 
 <style lang="scss" scoped>
-  .barChart-container {
-    width: 100%;
-    height: 100%;
-    margin: 0 auto;
-    background: var(--dashboard-chart-bg);
-  }
+.barChart-container {
+  width: 100%;
+  height: 100%;
+  margin: 0 auto;
+  background: var(--dashboard-chart-bg);
+}
 </style>

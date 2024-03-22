@@ -1,4 +1,4 @@
-<template >
+<template>
   <div class="container widgetChart-container" ref="widgetChart">
     <template v-if="showChart">
       <MainTopo mode="widget" :topologyId="topologyId" @isBusy="isBusy"/>
@@ -8,7 +8,7 @@
 
 <script>
 import MainTopo from "@/app/monitor/topology/mainTopo/index.vue";
-import { debounce } from "lodash";
+import {debounce} from "lodash";
 
 export default {
   name: "HportalChart",
@@ -16,7 +16,7 @@ export default {
     MainTopo,
   },
   props: {
-    settingData: { type: Object },
+    settingData: {type: Object},
   },
 
   data() {
@@ -24,17 +24,24 @@ export default {
       showChart: true,
       busy: false,
       topologyId: "",
+      resizeObserver: null
     };
   },
 
   created() {
-    if(this.settingData.treeCheck.length > 0) {
+    if (this.settingData.treeCheck.length > 0) {
       const treeCheck = this.settingData.treeCheck.at(-1);
       this.topologyId = treeCheck.split('-').at(0);
     }
   },
   mounted() {
     this.watchSize()
+  },
+  beforeDestroy() {
+    if (this.resizeObserver) {
+      this.resizeObserver.disconnect();
+      this.resizeObserver = null;
+    }
   },
   methods: {
     refreshChart() {
@@ -48,15 +55,16 @@ export default {
       this.$emit('isBusy', val)
     },
     watchSize() {
-      const resizeObserver = new ResizeObserver(items=> {
-        items.forEach(() => {
-          this.resetSize()
+      if (!this.resizeObserver) {
+        this.resizeObserver = new ResizeObserver(items => {
+          items.forEach(() => {
+            this.resetSize()
+          })
+        });
+        this.$nextTick(() => {
+          this.resizeObserver.observe(this.$refs.widgetChart);
         })
-      });
-      this.$nextTick(() => {
-        if (!this.$refs.widgetChart) return;
-        resizeObserver.observe(this.$refs.widgetChart);
-      })
+      }
     },
     resetSize: debounce(function () {
       this.refreshChart()
