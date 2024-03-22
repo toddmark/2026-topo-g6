@@ -99,6 +99,7 @@ export default {
 </script>
 <style lang="scss" scoped>
 .template_resize_container {
+  position: relative;
   display: flex;
   height: 100%;
   background: var(--basic-bg-color);
@@ -132,6 +133,8 @@ export default {
   }
 
   .hidden-middle {
+    position: relative;
+    z-index: 3000;
     width: 5px;
     height: 100%;
     padding-left: 2px;
@@ -139,8 +142,6 @@ export default {
     // margin-left: -2px;
     // margin-right: -3px;
     background-color: transparent;
-    z-index: 1;
-
     .hidden-middle-inner {
       height: 100%;
       width: 1px;
