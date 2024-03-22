@@ -45,9 +45,9 @@ export default {
         ],
         operation: {
           actions: [
-            { label: "修改", icon: "edit", act: this.openEdit },
+            { label: "修改", icon: "edit", permission: "monitor:sampling:add", act: this.openEdit },
             {
-              label: "删除", icon: "delete", hide:true, act: this.deleteOne, validate: (row, index) => {
+              label: "删除", icon: "delete", permission: "monitor:sampling:add", hide:true, act: this.deleteOne, validate: (row, index) => {
                 return row.flag == "1";
               }
             }]
@@ -65,7 +65,7 @@ export default {
         operation:{
           width: 71,
           actions: [
-            {name: "setting", label: "高级设置", icon: "setting", act: this.advancedSettings, hide: true, validate: (row, index) => {
+            {name: "setting", label: "高级设置", icon: "setting", permission: "monitor:sampling:add", act: this.advancedSettings, hide: true, validate: (row, index) => {
               if (row.appId === "default-sampling") {
                 return row.type !== "sampling"
               }

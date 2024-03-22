@@ -4,7 +4,7 @@
       <div class="main-content">
         <hite-main-table ref="samplingTable" default-expand-all :config="tableConfig" :page="page" @load="loadPage">
           <template #headers>
-            <hite-button @click="addClick">新增</hite-button>
+            <hite-button v-permission="['monitor:sampling:add']" @click="addClick">新增</hite-button>
           </template>
           <template v-slot:row="data">
             <span
