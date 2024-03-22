@@ -22,7 +22,7 @@
                     {{ form.baseInfo.model }}
                   </span>
                 </div>
-                  
+
                 <div class="sum-item">
                   <label>
                     MAC地址：
@@ -62,7 +62,7 @@
                       </span>
                     </div>
                   </div>
-                </div>                                        
+                </div>
               </div>
             </div>
             <div class="canvas-segment sum-canvas" key="2" v-if="form.panel.shardType == 3" :style="'width: ' + panelWidth + 'px; height:' + (form.panel.height * (100 - form.panel.shardPercent) / 100) + 'px;'">
@@ -101,7 +101,7 @@
                     <span class="text-ellipsis">
                       {{ form.baseInfo.model }}
                     </span>
-                  </div> 
+                  </div>
                 </div>
                 <div class="sum-wrapper-status">
                   <div class="sum-rows-item">
@@ -127,11 +127,11 @@
                         </span>
                       </div>
                     </div>
-                  </div>                       
+                  </div>
                 </div>
               </div>
             </div>
-          </template> 
+          </template>
           <div class="canvas-segment panel-canvas" :style="'width: ' + panelWidth + 'px; height:' + panelHeight + 'px; padding: 1px 2px;'">
             <div :id="mountNodeId" key="3" style="width: 100%; height: 100%; overflow: hidden;" :style="backgroundImg? 'background: url(ops/api/v1/icon/download/' + backgroundImg + ')  50% 50% no-repeat; height: 100%;': 'height: 100%;'"></div>
           </div>
@@ -172,7 +172,7 @@
                     <span class="text-ellipsis">
                       {{ form.baseInfo.model }}
                     </span>
-                  </div> 
+                  </div>
                 </div>
                 <div class="sum-wrapper-status">
                   <div class="sum-rows-item">
@@ -198,7 +198,7 @@
                         </span>
                       </div>
                     </div>
-                  </div>                       
+                  </div>
                 </div>
               </div>
             </div>
@@ -220,7 +220,7 @@
                     {{ form.baseInfo.model }}
                   </span>
                 </div>
-                  
+
                 <div class="sum-item">
                   <label>
                     MAC地址：
@@ -260,7 +260,7 @@
                       </span>
                     </div>
                   </div>
-                </div>                                       
+                </div>
               </div>
             </div>
           </template>
@@ -325,7 +325,7 @@
                 <span class="text-ellipsis">
                   {{ form.baseInfo.model }}
                 </span>
-              </div> 
+              </div>
             </div>
             <div class="sum-wrapper-status">
               <div class="sum-rows-item">
@@ -351,13 +351,13 @@
                     </span>
                   </div>
                 </div>
-              </div>                       
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
-    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency" @beep="repaitChart"></hite-beeper>
+    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency" @beep="repaintChart"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
@@ -452,7 +452,7 @@
         if(e.key === "theme"){
           _this.theme = e.newValue
           if(_this.graph) {
-            _this.repaitG6()
+            _this.repaintG6()
           }
         }
       })
@@ -486,11 +486,11 @@
         this.graph.render()
         this.initPortEvent();
       },
-      repaitChart() {
+      repaintChart() {
         this.getPortPanelData().then(() => {
           if(this.form.panel != null) {
             this.processPanelData()
-            this.repaitG6WidthData()
+            this.repaintG6WidthData()
           } else {
             this.processHtmlData()
           }
@@ -528,7 +528,7 @@
             portData.key = portData.id + randomName(6)
             this.graphData.nodes.push({
               id: dm.id + '',
-              label: index + 1, 
+              label: index + 1,
               type: "port-node" + this.mountNodeId,
               direction: dm.direction,
               x: dm.x,
@@ -542,7 +542,7 @@
             portData.key = portData.id + randomName(6)
             this.graphData.nodes.push({
               id: dm.id + '',
-              label: index + 1, 
+              label: index + 1,
               type: "port-node" + this.mountNodeId,
               direction: dm.direction,
               x: dm.x,
@@ -556,7 +556,7 @@
             portData.key = portData.id + randomName(6)
             this.graphData.nodes.push({
               id: dm.id + '',
-              label: index + 1, 
+              label: index + 1,
               type: "port-node" + this.mountNodeId,
               direction: dm.direction,
               x: dm.x,
@@ -570,7 +570,7 @@
             if(this.settingData.showSpace) {
               this.graphData.nodes.push({
                 id: dm.id + '',
-                label: index + 1, 
+                label: index + 1,
                 type: "port-node" + this.mountNodeId,
                 direction: dm.direction,
                 x: dm.x,
@@ -582,7 +582,7 @@
             }
           }
         })
-        
+
         if(electricData.length > 0) {
           electricData.forEach(e => {
             if(e.ifAdminStatus == 1) { // 启用
@@ -719,11 +719,11 @@
           })
         }
       },
-      repaitG6WidthData() {
+      repaintG6WidthData() {
         this.graph.data(this.graphData)
         this.graph.render()
       },
-      repaitG6() {
+      repaintG6() {
         this.graph.render()
       },
       watchSize(element) {
@@ -738,7 +738,7 @@
         })
       },
       resetSize: debounce(function () {
-        this.repaitChart()
+        this.repaintChart()
       }, 200),
       popTooltip(item, e) {
         let html = this.getHtmlTooltipText(item)

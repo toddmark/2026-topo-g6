@@ -131,7 +131,7 @@
                 <div class="bar-item">
                   <span class="item-label">端口标注</span>
                   <div class="item-content">
-                    <hite-select v-model="form.showType" :options="showTypeOptions" placeholder="请选择" @change="repaitG6"></hite-select>
+                    <hite-select v-model="form.showType" :options="showTypeOptions" placeholder="请选择" @change="repaintG6"></hite-select>
                   </div>
                 </div>
                 <div class="bar-item">
@@ -146,7 +146,7 @@
                 <div class="bar-item">
                   <!-- <span class="item-label">对齐方式</span>
                   <div class="item-content">
-                    <hite-select v-model="alignType" :options="alignOptions" placeholder="请选择" @change="repaitG6"></hite-select>
+                    <hite-select v-model="alignType" :options="alignOptions" placeholder="请选择" @change="repaintG6"></hite-select>
                   </div> -->
                   <el-popover placement="bottom-start" trigger="hover">
                     <div class="topo-tools-align-type-style">
@@ -218,7 +218,7 @@
                             MACH104-20TX-FR
                           </span>
                         </div>
-                          
+
                         <div class="sum-item">
                           <label>
                             MAC地址：
@@ -300,7 +300,7 @@
                             <span class="text-ellipsis">
                               MACH104-20TX-FR
                             </span>
-                          </div> 
+                          </div>
                         </div>
                         <div class="sum-wrapper-status">
                           <div class="sum-rows-item">
@@ -326,7 +326,7 @@
                                 </span>
                               </div>
                             </div>
-                          </div>                       
+                          </div>
                         </div>
                       </div>
                       <div class="sum-remark">
@@ -374,7 +374,7 @@
                             <span class="text-ellipsis">
                               MACH104-20TX-FR
                             </span>
-                          </div> 
+                          </div>
                         </div>
                         <div class="sum-wrapper-status">
                           <div class="sum-rows-item">
@@ -400,7 +400,7 @@
                                 </span>
                               </div>
                             </div>
-                          </div>                       
+                          </div>
                         </div>
                       </div>
                       <div class="sum-remark">
@@ -425,7 +425,7 @@
                             MACH104-20TX-FR
                           </span>
                         </div>
-                          
+
                         <div class="sum-item">
                           <label>
                             MAC地址：
@@ -681,7 +681,7 @@
                       v-model="portSettingForm['hybrid'].notWorking"
                       :wh="28"
                       category="panel.port"
-                    >                   
+                    >
                     </img-setting>
                   </div>
                 </span>

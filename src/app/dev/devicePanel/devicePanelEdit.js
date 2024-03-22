@@ -133,7 +133,7 @@ export default {
       if (e.key === "theme") {
         _this.theme = e.newValue
         if (_this.graph) {
-          _this.repaitG6()
+          _this.repaintG6()
         }
       }
     })
@@ -225,7 +225,7 @@ export default {
             portType: dm.type,
 
           }))
-          
+
           this.syncGraphData();
         } else {
           // this.$message.error(res.message);
@@ -259,7 +259,7 @@ export default {
               if (index >= 0) {
                 _this.graphData.nodes.splice(index, 1)
               }
-              _this.repaitG6WidthData()
+              _this.repaintG6WidthData()
             } else if (opType != null && opType == 'rotate') {
               const model = item.getModel()
               const node = _this.graphData.nodes.find(node => node.id === model.id)
@@ -327,13 +327,13 @@ export default {
         this.initPortEvent();
       })
     },
-    repaitG6WidthData() {
+    repaintG6WidthData() {
       if (this.graph) {
         this.graph.data(this.graphData)
         this.graph.render()
       }
     },
-    repaitG6() {
+    repaintG6() {
       if (this.graph) {
         this.graph.render()
       }
@@ -478,7 +478,7 @@ export default {
     confirmPortSetting() {
       this.form.portIcon = JSON.parse(JSON.stringify(this.portSettingForm))
       this.form.portIcon['hybrid'].working = this.hybridElectricLink + ',' + this.hybridOpticalLink
-      this.repaitG6()
+      this.repaintG6()
       this.portSettingVisible = false
     },
     dragStartElement(type) {
@@ -512,7 +512,7 @@ export default {
       this.form.model = ''
     },
     activeChangeColor(val) {
-      this.repaitG6()
+      this.repaintG6()
     },
     handleCommand(command) {
       this.hybridCode = command

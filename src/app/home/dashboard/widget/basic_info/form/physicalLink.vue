@@ -45,7 +45,7 @@
               <td>{{ form.toPortName }}</td>
             </hite-tooltip>
           </tr>
-          <tr class="tr">     
+          <tr class="tr">
             <th>线缆类别</th>
             <hite-tooltip effect="dark" :content="form.cableType == '0'? '铜缆': form.monitorState == '1'? '光纤': '--'" :disabled="form.cableType == null || form.cableType == ''" placement="top-start">
               <td>{{ form.cableType == '0'? '铜缆': form.monitorState == '1'? '光纤': '--' }}</td>
@@ -96,8 +96,8 @@
         </tbody>
       </table>
     </main>
-    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaitTable" ></hite-beeper>
-    <hite-beeper type="websocket" topics="alarm_change" @beep="repaitTable"></hite-beeper>
+    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaintTable" ></hite-beeper>
+    <hite-beeper type="websocket" topics="alarm_change" @beep="repaintTable"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </hite-form>
 </template>
@@ -136,12 +136,19 @@ export default {
       },
       isBeeper: false,
       lineClampNum: 3,
-      remarkTdHeight: 36
+      remarkTdHeight: 36,
+      resizeObserver:null
     };
   },
   mounted() {
     this.init();
     this.watchRemarkTd()
+  },
+  beforeDestroy() {
+    if (this.resizeObserver) {
+      this.resizeObserver.disconnect();
+      this.resizeObserver = null;
+    }
   },
   methods: {
     init() {
@@ -160,7 +167,7 @@ export default {
         })
       })
     },
-    repaitTable() {
+    repaintTable() {
       widgetService.queryWidgetByName.call(this, 'basic_info', {
         resourceClass: this.settingData.resourceClass,
         resourceId: this.settingData.resourceId,
@@ -174,15 +181,16 @@ export default {
       })
     },
     watchRemarkTd() {
-      const resizeObserver = new ResizeObserver(items=> {
-        items.forEach(() => {
-          this.resetRemarkTd()
+      if(!this.resizeObserver) {
+        this.resizeObserver = new ResizeObserver(items => {
+          items.forEach(() => {
+            this.resetRemarkTd()
+          })
+        });
+        this.$nextTick(() => {
+          this.resizeObserver.observe(this.$refs.tableBody);
         })
-      });
-      this.$nextTick(() => {
-        if (!this.$refs.tableBody) return;
-        resizeObserver.observe(this.$refs.tableBody);
-      })
+      }
     },
     resetRemarkTd: debounce(function () {
       if(this.$refs.tableBody) {
