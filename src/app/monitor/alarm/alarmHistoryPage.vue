@@ -22,18 +22,6 @@
           <hite-main-table ref="table" :config="whichTable[currTreeType]" v-if="showTable" :page="page" @load="loadPage">
             <template #headers>
               <hite-button @click="exportAlarm" v-if="currTreeType == 'perf' && currTreeId > 0">导出</hite-button>
-              <div v-if="Object.keys(queryCondition).length > 0" class="alert-display">
-                <div class="alert-display-text">
-                  <i class="el-icon-info"></i>
-                  <div class="alert-display-word">
-                    <span>固定查询条件&nbsp;</span>
-                    <hite-tooltip effect="dark" :content="queryConditionText" :disabled="queryConditionText == null || queryConditionText == ''" placement="top-start">
-                      <span class="query-condition-wrapper" v-html="queryConditionText">
-                      </span>
-                    </hite-tooltip>
-                  </div>
-                </div>
-              </div>
             </template>
             <template v-slot:row="data">
               <alarm-label v-if="data.column.name === 'alarmLevel'" :value="data.row.alarmLevel"></alarm-label>
