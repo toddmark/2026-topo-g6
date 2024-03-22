@@ -216,13 +216,14 @@ const TopoCombo = (options) => {
           y = Math.round(width / 2);
         }
 
+
         labelText.attr({
           'opacity': showLabel ? 1 : 0,
           // visiable: showLabel,
           fill: cfg.labelCfg.style.fill,
           x: Math.round(x),
           y: Math.round(y),
-          fontSize,
+          fontSize: Math.round(fontSize),
         });
       }
     },
