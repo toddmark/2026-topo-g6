@@ -238,9 +238,9 @@ export default {
                     ]
                   }
                 } else if(p.type == 'Resource') {
-                  let value = null
-                  if(paramValues != null) {
-                    value = paramValues.value != null && typeof paramValues.value == 'string' && paramValues.value.split(',').length > 0? paramValues.value.split(','): paramValues.value
+                  let value = paramValues.value
+                  if(paramValues != null && paramValues.value != null && paramValues.value !== '' && typeof paramValues.value == 'string') {
+                    value = paramValues.value.split(',')
                   } 
                   this.$set(this.form.params, p.name, value)
                   let filters = []

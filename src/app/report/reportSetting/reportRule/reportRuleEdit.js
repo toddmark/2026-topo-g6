@@ -238,7 +238,7 @@ export default {
                       ]
                     }
                   } else if(p.type == 'Resource') {
-                    let value = null
+                    let value = paramValues.value
                     if(paramValues != null && paramValues.value != null && paramValues.value !== '' && typeof paramValues.value == 'string') {
                       value = paramValues.value.split(',')
                     } 
