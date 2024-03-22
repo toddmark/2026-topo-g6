@@ -1,7 +1,7 @@
 <template>
   <iframe :src="url" frameborder="0" id="iframe_edit_commonStored" v-show="fullscreenLoading" width="100%" height="100%"
-    marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="auto"
-    allow="microphone; camera; midi; encrypted-media;" allowfullscreen="true"></iframe>
+          marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="auto"
+          allow="microphone; camera; midi; encrypted-media;" allowfullscreen="true"></iframe>
 </template>
 
 <script>
@@ -14,7 +14,10 @@ export default {
     };
   },
   created() {
-    window.addEventListener('message',this.routeChange);
+    window.addEventListener('message', this.routeChange);
+  },
+  beforeDestroy() {
+    window.removeEventListener('message', this.routeChange);
   },
   mounted() {
     this.fullscreenLoading = true;
@@ -25,28 +28,29 @@ export default {
       iframe.onload = this.postSystemInfo;
     }
   },
-  activated(){
+  activated() {
   },
   methods: {
     postSystemInfo(event) {
       let userInfo = this.$store.state.user;
       var integrityurl = window.location.href;
-      let msg = { type: "hite-outer-pageload", token: userInfo.token , url: integrityurl};
+      let msg = {type: "hite-outer-pageload", token: userInfo.token, url: integrityurl};
       console.log(this.url);
       console.log(msg);
       document.getElementById("iframe_edit_commonStored").contentWindow.postMessage(msg, this.url);
     },
     routeChange(event) {
-      if(event.data.type == "hite-outer-pagechange"){
-            this.$toPage({ name: event.data.name,
-                params: {
-                    hiteProps: JSON.stringify(event.data.params),
-                },
-                query: event.data.query,
-                meta:{
-                  hiteProps: JSON.stringify(event.data.params),
-                }
-            });
+      if (event.data.type == "hite-outer-pagechange") {
+        this.$toPage({
+          name: event.data.name,
+          params: {
+            hiteProps: JSON.stringify(event.data.params),
+          },
+          query: event.data.query,
+          meta: {
+            hiteProps: JSON.stringify(event.data.params),
+          }
+        });
       }
     },
   },

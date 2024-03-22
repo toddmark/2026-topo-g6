@@ -49,7 +49,7 @@
                   "
                   :key="showLeft ? 'menu-drawer-pinch' : 'menu-drawer-unfold'"
                   style="width: 16px; height: 16px"
-                  v-if="theme === 'dark'"
+                  v-if="$$theme === 'dark'"
                 />
                 <svg-icon
                   :icon-class="

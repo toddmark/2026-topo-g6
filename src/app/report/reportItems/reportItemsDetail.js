@@ -1,10 +1,9 @@
-
 import reportItemsService from '@/api/report/reportItems/reportItemsService.js';
 import BarChart from './chartItems/barChart.vue'
 import LineChart from './chartItems/lineChart.vue'
 import PieChart from './chartItems/pieChart.vue'
 import domtoimage from 'dom-to-image';
-import { debounce } from "lodash";
+import {debounce} from "lodash";
 
 export default {
   name: 'reportItemsDetail',
@@ -33,7 +32,7 @@ export default {
   watch: {
     "reportName": {
       handler: debounce(function (val) {
-        const { path } = this.$route;
+        const {path} = this.$route;
         this.$updateVisitedView({
           path,
           subTitle: val,
@@ -48,20 +47,23 @@ export default {
     this.id = this.$route.params.id
     this.init()
   },
+  beforeDestroy() {
+    window.removeEventListener('resize', this.resize)
+  },
   methods: {
     init() {
       this.getData()
       window.addEventListener('resize', this.resize)
     },
     extractExpress(reg, regExpression, dataSource) {
-      if(reg.test(regExpression)) {
+      if (reg.test(regExpression)) {
         regExpression = regExpression.replace(/\+/g, "").replace(/"/g, "")
         let ret = null
         reg.lastIndex = 0
-        while(ret = reg.exec(regExpression)) {
+        while (ret = reg.exec(regExpression)) {
           const willReplaceStr = ret[0]
           const replacedExpression = ret[1]
-          if(Reflect.has(dataSource, replacedExpression)) {
+          if (Reflect.has(dataSource, replacedExpression)) {
             regExpression = regExpression.replaceAll(willReplaceStr, dataSource[replacedExpression])
           } else {
             regExpression = regExpression.replaceAll(willReplaceStr, '')
@@ -81,24 +83,24 @@ export default {
     },
     getData() {
       reportItemsService.queryReportItemsById(this.id).then(res => {
-        if(res.status == 200){
-          this.reportType = !res.data.reportType? []: res.data.reportType.split(',')
+        if (res.status == 200) {
+          this.reportType = !res.data.reportType ? [] : res.data.reportType.split(',')
           this.reportName = res.data.reportName
           this.ifShowDownloadBtn = true;
-        }else{
+        } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
         }
       })
       this.layout = []
       reportItemsService.previewRecord(this.id).then(res => {
-        if(res.status == 200){
-          if(!res.data) {
+        if (res.status == 200) {
+          if (!res.data) {
             return
           }
           let retJson = JSON.parse(res.data)
           this.elements = retJson.elements
-          if(!this.elements || this.elements.length == 0) {
+          if (!this.elements || this.elements.length == 0) {
             return
           }
           this.dataList = retJson.dataList
@@ -108,21 +110,21 @@ export default {
           const fReg = /\$F{([a-zA-Z_0-9\.]+)}/g
           this.pageHeight = {}
           this.elements.forEach(item => {
-            if(!this.pageHeight[item.index]) {
+            if (!this.pageHeight[item.index]) {
               this.pageHeight[item.index] = item.y + item.height
-            } else if(this.pageHeight[item.index] < item.y + item.height) {
+            } else if (this.pageHeight[item.index] < item.y + item.height) {
               this.pageHeight[item.index] = item.y + item.height
             }
           })
           let sum = 20
-          for(let i = 0; i < Object.keys(this.pageHeight).length; i++) {
+          for (let i = 0; i < Object.keys(this.pageHeight).length; i++) {
             this.pageHeight[i] += sum
             sum += 20
           }
           this.elements.forEach((item, index) => {
-            if(item.type == 'text') {
+            if (item.type == 'text') {
               let text = ''
-              if(typeof item.data !== 'undefined') {
+              if (typeof item.data !== 'undefined') {
                 text = item.data
               } else {
                 let textFieldExpression = item.textFieldExpression
@@ -132,12 +134,12 @@ export default {
             } else {
               const dataName = this.findTargetString(pReg, item.dataSourceExpression)
               let seriesData = this.dataList[dataName]
-              if(seriesData == null) {
+              if (seriesData == null) {
                 return
               }
-              if(item.type == 'pieChart') {
+              if (item.type == 'pieChart') {
                 const series = []
-                let title = item.titleExpression? this.extractExpress(pReg, item.titleExpression, this.dataList):''
+                let title = item.titleExpression ? this.extractExpress(pReg, item.titleExpression, this.dataList) : ''
                 seriesData.forEach(data => {
                   let label = this.extractExpress(fReg, item.labelExpression, data)
                   series.push({
@@ -154,10 +156,10 @@ export default {
                 item.dataSource = {
                   tooltip: {
                     formatter: params => {
-                      if(params == null) {
+                      if (params == null) {
                         return ''
                       }
-                      return params.marker + params.name + ':' + params.data.label.labelName  + '(' +params.percent + '%)'
+                      return params.marker + params.name + ':' + params.data.label.labelName + '(' + params.percent + '%)'
                     }
                   },
                   title: {
@@ -165,39 +167,39 @@ export default {
                     show: !!title,
                     left: 'center',
                     textStyle: {
-                      color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                      color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
                       fontSize: 14,
                     },
                   },
                   series: series
                 }
-              } else if(item.type == 'barChart') {
+              } else if (item.type == 'barChart') {
                 const series = []
                 let xAxis = []
-                let title = item.titleExpression? this.extractExpress(pReg, item.titleExpression, this.dataList):''
+                let title = item.titleExpression ? this.extractExpress(pReg, item.titleExpression, this.dataList) : ''
                 const obj = {}
                 const seriesObj = {}
-                for(let i = seriesData.length -1; i >= 0; i--) {
+                for (let i = seriesData.length - 1; i >= 0; i--) {
                   const data = seriesData[i]
                   const dataValue = this.extractExpress(fReg, item.valueExpression, data)
                   const seriesName = this.extractExpress(fReg, item.seriesExpression, data)
                   const xAxisValue = this.extractExpress(fReg, item.categoryExpression, data)
-                  if(!seriesObj[seriesName]) {
+                  if (!seriesObj[seriesName]) {
                     seriesObj[seriesName] = {}
                   }
-                  if(!obj[seriesName]) {
+                  if (!obj[seriesName]) {
                     obj[seriesName] = []
                   }
-                  if(!seriesObj[seriesName][xAxisValue]) { // 过滤横坐标重复的数据
+                  if (!seriesObj[seriesName][xAxisValue]) { // 过滤横坐标重复的数据
                     seriesObj[seriesName][xAxisValue] = 1
                     obj[seriesName].unshift([xAxisValue, dataValue])
                   }
-                  
-                  if(!xAxis.includes(xAxisValue)) {
+
+                  if (!xAxis.includes(xAxisValue)) {
                     xAxis.unshift(xAxisValue)
                   }
                 }
-                for(let key in obj) {
+                for (let key in obj) {
                   series.push({
                     name: key,
                     type: 'bar',
@@ -205,13 +207,13 @@ export default {
                   })
                 }
                 let xAxisType = 'category'
-                if(this.subDatasets != null && this.subDatasets.length > 0) {
+                if (this.subDatasets != null && this.subDatasets.length > 0) {
                   const subDataset = this.subDatasets.find(sd => sd.name == item.subDataset)
-                  if(subDataset && subDataset.fields && subDataset.fields.length > 0) {
+                  if (subDataset && subDataset.fields && subDataset.fields.length > 0) {
                     const fieldName = this.findTargetString(fReg, item.categoryExpression)
                     const field = subDataset.fields.find(f => f.name == fieldName)
-                    if(field) {
-                      xAxisType = field.type == 'java.util.Date'? 'time': 'category'
+                    if (field) {
+                      xAxisType = field.type == 'java.util.Date' ? 'time' : 'category'
                     }
                   }
                 }
@@ -225,55 +227,55 @@ export default {
                     show: !!title,
                     left: 'center',
                     textStyle: {
-                      color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                      color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
                       fontSize: 14,
                     },
                   },
                   series: series
                 }
-              } else if(item.type == 'lineChart') {
+              } else if (item.type == 'lineChart') {
                 const series = []
                 let xAxis = []
-                let title = item.titleExpression? this.extractExpress(pReg, item.titleExpression, this.dataList):''
+                let title = item.titleExpression ? this.extractExpress(pReg, item.titleExpression, this.dataList) : ''
                 const obj = {}
                 const seriesObj = {}
-                for(let i = seriesData.length -1; i >= 0; i--) {
+                for (let i = seriesData.length - 1; i >= 0; i--) {
                   const data = seriesData[i]
                   const dataValue = this.extractExpress(fReg, item.valueExpression, data)
                   const seriesName = this.extractExpress(fReg, item.seriesExpression, data)
                   const xAxisValue = this.extractExpress(fReg, item.categoryExpression, data)
-                  if(!seriesObj[seriesName]) {
+                  if (!seriesObj[seriesName]) {
                     seriesObj[seriesName] = {}
                   }
-                  if(!obj[seriesName]) {
+                  if (!obj[seriesName]) {
                     obj[seriesName] = []
                   }
-                  if(!seriesObj[seriesName][xAxisValue]) {
+                  if (!seriesObj[seriesName][xAxisValue]) {
                     seriesObj[seriesName][xAxisValue] = 1
                     obj[seriesName].unshift([xAxisValue, dataValue])
                   }
 
-                  if(!xAxis.includes(xAxisValue)) {
+                  if (!xAxis.includes(xAxisValue)) {
                     xAxis.unshift(xAxisValue)
                   }
                 }
                 const dataLen = Object.keys(obj).length
-                for(let key in obj) {
+                for (let key in obj) {
                   series.push({
                     name: key,
                     type: 'line',
-                    symbolSize: obj[key] && obj[key].length == 1? 5: 0,
+                    symbolSize: obj[key] && obj[key].length == 1 ? 5 : 0,
                     data: obj[key]
                   })
                 }
                 let xAxisType = 'category'
-                if(this.subDatasets != null && this.subDatasets.length > 0) {
+                if (this.subDatasets != null && this.subDatasets.length > 0) {
                   const subDataset = this.subDatasets.find(sd => sd.name == item.subDataset)
-                  if(subDataset && subDataset.fields && subDataset.fields.length > 0) {
+                  if (subDataset && subDataset.fields && subDataset.fields.length > 0) {
                     const fieldName = this.findTargetString(fReg, item.categoryExpression)
                     const field = subDataset.fields.find(f => f.name == fieldName)
-                    if(field) {
-                      xAxisType = field.type == 'java.util.Date'? 'time': 'category'
+                    if (field) {
+                      xAxisType = field.type == 'java.util.Date' ? 'time' : 'category'
                     }
                   }
                 }
@@ -288,13 +290,13 @@ export default {
                     left: 'center',
                     top: 0,
                     textStyle: {
-                      color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                      color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
                       fontSize: 14,
                     },
                   },
                   series: series
                 }
-              } else if(item.type == 'table') {    
+              } else if (item.type == 'table') {
                 item.dataSource = seriesData
                 const propLabel = []
                 item.columnList.forEach(col => {
@@ -307,7 +309,7 @@ export default {
                 })
                 let tableConfig = {
                   selectMode: 'null',
-                  columns:propLabel,
+                  columns: propLabel,
                   tableHeight: undefined,
                 }
                 item.tableConfig = tableConfig
@@ -318,11 +320,11 @@ export default {
           this.scaleRatio = containerWidth / this.page.width
           this.elements.forEach((item, index) => {
             let y = item.y
-            if(item.index > 0) {
+            if (item.index > 0) {
               y = item.y + this.pageHeight[item.index - 1]
-            } 
+            }
             let x = item.x * this.scaleRatio
-            let w = item.width * this.scaleRatio 
+            let w = item.width * this.scaleRatio
             let h = item.height
             this.layout.push({
               x,
@@ -331,11 +333,11 @@ export default {
               h,
               i: index
             })
-            if(item.type == 'table') {
+            if (item.type == 'table') {
               item.tableConfig.height = h
             }
           })
-        }else{
+        } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
         }
@@ -368,10 +370,10 @@ export default {
       aLink.remove();
     },
     resize() {
-      if(this.$route.name !== 'reportItemsDetail') {
+      if (this.$route.name !== 'reportItemsDetail') {
         return
       }
-      if(document.querySelector('.echarts-container')) {
+      if (document.querySelector('.echarts-container')) {
         const containerWidth = document.querySelector('.echarts-container').offsetWidth
         this.scaleRatio = containerWidth / this.page.width
         // const containerHeight = this.page.height * this.scaleRatio
@@ -379,11 +381,11 @@ export default {
         this.layout = []
         this.elements.forEach((item, index) => {
           let y = item.y
-          if(item.index > 0) {
+          if (item.index > 0) {
             y = item.y + this.pageHeight[item.index - 1]
-          } 
+          }
           let x = item.x * this.scaleRatio
-          let w = item.width * this.scaleRatio 
+          let w = item.width * this.scaleRatio
           let h = item.height
           this.layout.push({
             x,
@@ -392,14 +394,11 @@ export default {
             h,
             i: index
           })
-          if(item.type == 'table') {
+          if (item.type == 'table') {
             item.tableConfig.tableHeight = h
           }
         })
       }
     }
   },
-  beforeDestroy() {
-    window.removeEventListener('resize', this.resize)
-  }
 };
