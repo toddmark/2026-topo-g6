@@ -339,7 +339,7 @@ const getAlignType = (type, nodeItems) => {
 const combosToServer = (g6CombosData) => {
   const result = [];
   g6CombosData.forEach(item => {
-    const {config, x, y, width, height, img, label, type, id } = item.getModel();
+    const { config, x, y, width, height, img, label, type, id } = item.getModel();
     let tempItem = {
       ...item.getModel(),
       x: parseInt(x),
@@ -385,7 +385,6 @@ const combosToServer = (g6CombosData) => {
       tempItem.parentId = 0;
     }
 
-
     result.push(tempItem);
   })
 
@@ -398,7 +397,7 @@ const combosToG6 = (serverCombosData, topoConfig) => {
     if (item.type !== "group") {
       return;
     }
-    const { id, collapsed, config, showLabel, x, y } = item;
+    const { id, collapsed, config, showLabel, x, y, style } = item;
 
     let combo = {
       ...item,
@@ -406,7 +405,7 @@ const combosToG6 = (serverCombosData, topoConfig) => {
       id: id.toString(),
       labelCfg: {
         style: {
-          fill: topoConfig.labelColor,
+          fill: style.labelColor || topoConfig.labelColor,
         },
       },
     }
@@ -426,11 +425,11 @@ const combosToG6 = (serverCombosData, topoConfig) => {
     }
 
     if (!combo.config.labelPos) {
-      combo.config.labelPos = "inner";
+      combo.config.labelPos = "outer";
     }
 
     if (!combo.config.labelDir) {
-      combo.config.labelDir = "bottom";
+      combo.config.labelDir = "mid-bottom";
     }
 
     // 非常重要的偏移修复，不要乱动！

@@ -64,10 +64,16 @@
 
     <!-- ↓ 右键菜单组件 ↓ -->
     <PingVue v-if="pingConfig && pingConfig.visible" :config="pingConfig" />
-    <SnmpConnVue v-if="snmpConnConfig && snmpConnConfig.visible" :config="snmpConnConfig" />
+    <SnmpConnVue
+      v-if="snmpConnConfig && snmpConnConfig.visible"
+      :config="snmpConnConfig"
+    />
     <SshVue v-if="sshConfig && sshConfig.visible" :config="sshConfig" />
     <SnmpVue v-if="snmpConfig && snmpConfig.visible" :config="snmpConfig" />
-    <TelnetVue v-if="telnetConfig && telnetConfig.visible" :config="telnetConfig" />
+    <TelnetVue
+      v-if="telnetConfig && telnetConfig.visible"
+      :config="telnetConfig"
+    />
     <OnvifVue v-if="onvifConfig && onvifConfig.visible" :config="onvifConfig" />
     <!-- ↑ 右键菜单组件 ↑ -->
 
@@ -1563,7 +1569,14 @@ export default {
   width: 100%;
 }
 
-.custom-topo-class {
+.contextmenu_menu.menu.custom-topo-class {
   opacity: 0;
+  background: var(--basic-bg-color);
+  .menu_item__available {
+    color: var(--basic-font-color);
+    &:hover {
+      background: var(--left-menu-item-hover-bg);
+    }
+  }
 }
 </style>

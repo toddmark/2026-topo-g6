@@ -391,7 +391,7 @@
                 this.$set(item, 'duration', this.__formatDuration(item.createdTime, item.recoverTime))
               })
             }
-            this.showMore = this.tempForm.length > 99
+            this.showMore = this.form.alarmList && this.form.alarmList.length > 99
             this.checkFirstToday()
           } else {
             // this.$message.error(res.message);
@@ -621,7 +621,36 @@
         }
       },
       goAlarm() {
-        // this.$toPage("");
+        let alarmLevel = ''
+        let hasRecentRecover = false
+        if(this.currLevelArr && this.currLevelArr.length > 0) {
+          alarmLevel = this.currLevelArr.filter(l => l != 0).join(',')
+          hasRecentRecover = this.currLevelArr.includes(0)
+        } else { // 勾选过等级
+          alarmLevel = this.settingData.alarmLevel.join(',')
+          hasRecentRecover = this.settingData.showRecentRecoverInterval? true: false
+        }
+        const queryParams = {
+          source: 'timeline',
+          resourceClass: this.settingData.resourceClass != null && this.settingData.resourceClass.length > 0? this.settingData.resourceClass.join(','): null,
+          alarmType: this.currTypeArr && this.currTypeArr.length > 0? this.currTypeArr.join(','): this.alarmType,
+        }
+        if(hasRecentRecover) {
+          queryParams.recentRecoverInterval = this.settingData.recentRecoverInterval
+          // queryParams.recentRecoverAlarmLevel = this.settingData.alarmLevel.join(',')
+        }
+        if(alarmLevel) {
+          queryParams.alarmLevel = alarmLevel
+        }
+
+        this.$toPage({ 
+          name: 'alarmHistoryPage', 
+          params: {
+              resourceId: this.settingData.resourceId != null && this.settingData.resourceId.length > 0? this.settingData.resourceId.join(','): -1,
+              detectorId: -1,
+            },
+            query: queryParams,
+          })
       }
     },
   }

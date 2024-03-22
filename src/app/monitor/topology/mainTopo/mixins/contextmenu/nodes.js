@@ -106,7 +106,7 @@ function contextEvent(mainTopo, type, model) {
       break;
 
     default:
-      mainTopo.$message.info('click ' + type);
+      // mainTopo.$message.info('click ' + type);
       break;
   }
 }
