@@ -25,7 +25,7 @@
         </el-pagination>
       </div>
     </div>
-    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaitTable"></hite-beeper>
+    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaintTable"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
@@ -76,7 +76,7 @@
     },
     methods: {
       init() {
-        this.repaitTable().then(() => {
+        this.repaintTable().then(() => {
           this.isBeeper = true
           this.$nextTick(() => {
             if(this.$refs['wd-table-content']) {
@@ -86,7 +86,7 @@
           })
         })
       },
-      repaitTable() {
+      repaintTable() {
         return widgetService.queryWidgetByName.call(this, 'lldp', {
           resourceClass: this.settingData.resourceClass,
           resourceId: this.settingData.resourceId,
@@ -132,7 +132,7 @@
               }
             }
           })
-        } 
+        }
       },
       linkHandleSizeChange(val) {
         this.linkTableConfig.pageSize = val;

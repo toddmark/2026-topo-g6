@@ -293,10 +293,10 @@
       </div>
     </hite-dialog>
     <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency"
-                 @beep="repaitChart"></hite-beeper>
+                 @beep="repaintChart"></hite-beeper>
     <hite-beeper v-if="isBeeper" type="timer" :timeout="1" @beep="refreshDuration"></hite-beeper>
     1
-    <hite-beeper type="websocket" topics="alarm_change" @beep="repaitChart"></hite-beeper>
+    <hite-beeper type="websocket" topics="alarm_change" @beep="repaintChart"></hite-beeper>
   </div>
 </template>
 <script>
@@ -381,11 +381,11 @@ export default {
   },
   methods: {
     init() {
-      this.repaitChart().then(() => {
+      this.repaintChart().then(() => {
         this.isBeeper = true
       })
     },
-    repaitChart() {
+    repaintChart() {
       return widgetService.queryWidgetByName.call(this, 'alarm', {
         resourceClass: this.settingData.resourceClass != null && this.settingData.resourceClass.length > 0 ? this.settingData.resourceClass.join(',') : null,
         resourceId: this.settingData.resourceId != null && this.settingData.resourceId.length > 0 ? this.settingData.resourceId.join(',') : null,
@@ -438,7 +438,7 @@ export default {
       } else { // 选中
         this.currLevelArr.push(level)
       }
-      this.repaitChart()
+      this.repaintChart()
     },
     filterType(type) {
       if (this.currTypeArr.includes(type)) { //取消选中
@@ -446,7 +446,7 @@ export default {
       } else { // 选中
         this.currTypeArr.push(type)
       }
-      this.repaitChart()
+      this.repaintChart()
     },
     checkFirstToday() {
       let today = false

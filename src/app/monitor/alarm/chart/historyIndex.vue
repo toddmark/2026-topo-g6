@@ -129,7 +129,7 @@
                   unitIndxObj[unit] = unitIndx
                 }
               }
-              
+
               for(let i = 1; i < this.chartData.length; i++) {
                 if(unit == null || unit == '') {
                   if(this.chartData[i].unit == null || this.chartData[i].unit == '') {
@@ -153,7 +153,7 @@
                 if(max < d.value) {
                   max = d.value
                 }
-              }) 
+              })
             }
             yAxisOptions.push({
               type: 'value',
@@ -476,7 +476,7 @@
           }
         })
       },
-      repaitChart() {
+      repaintChart() {
         widgetService.queryWidgetByName('performance', {
           beginTime: this.form.beginTime,
           endTime: this.form.endTime,
@@ -533,7 +533,7 @@
                   unitIndxObj[unit] = unitIndx
                 }
               }
-              
+
               for(let i = 1; i < this.chartData.length; i++) {
                 if(unit == null || unit == '') {
                   if(this.chartData[i].unit == null || this.chartData[i].unit == '') {
@@ -557,7 +557,7 @@
                 if(max < d.value) {
                   max = d.value
                 }
-              }) 
+              })
             }
             yAxisOptions.push({
               type: 'value',
@@ -833,7 +833,7 @@
         if(val != 'custom') {
           this.timeRangeForm.dateTimeRange = null
           this.computeTime(val)
-          this.repaitChart()
+          this.repaintChart()
         }
       },
       computeTime(val) {
@@ -858,7 +858,7 @@
         }
         this.form.beginTime = this.timeRangeForm.dateTimeRange && this.timeRangeForm.dateTimeRange[0]? new Date(this.timeRangeForm.dateTimeRange[0]).getTime(): null
         this.form.endTime = this.timeRangeForm.dateTimeRange && this.timeRangeForm.dateTimeRange[1]? new Date(this.timeRangeForm.dateTimeRange[1]).getTime(): null
-        this.repaitChart()
+        this.repaintChart()
       },
       toColorRgba(color, opacity) {
         // 16进制颜色值的正则

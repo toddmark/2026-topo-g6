@@ -61,7 +61,7 @@
     },
     methods: {
       init() {
-        this.repaitTable()
+        this.repaintTable()
         this.$nextTick(() => {
           if(this.$refs['wd-table-content']) {
             const tableHeight = this.$refs['wd-table-content'].clientHeight
@@ -69,15 +69,15 @@
           }
         })
       },
-      repaitTable() {
+      repaintTable() {
         this.tableConfig.columns = this.data.items.map(item => {
           let label = item.label
           if(item.unit) {
             label += '(' + item.unit + ')'
-          }       
+          }
           return {
-            name: item.name, 
-            label: label, 
+            name: item.name,
+            label: label,
             width: 100,
             type: item.dataType === 'enum'? 'enum': 'String',
             enum: item.dict? item.dict: '',
@@ -120,7 +120,7 @@
               }
             }
           })
-        } 
+        }
       },
       multiHandleSizeChange(val) {
         this.tableConfig.pageSize = val;

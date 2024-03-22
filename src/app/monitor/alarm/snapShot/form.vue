@@ -42,14 +42,14 @@
     },
     methods: {
       init() {
-        this.repaitTable()
+        this.repaintTable()
       },
-      repaitTable() {     
+      repaintTable() {
         this.formData = this.data.items.map(item => {
           let label = item.label
           if(item.unit) {
             label += '(' + item.unit + ')'
-          } 
+          }
           let val = ''
           if(this.data.indicatorDataList != null && this.data.indicatorDataList.length > 0) {
             const vs = this.data.indicatorDataList[0]
@@ -63,8 +63,8 @@
             val = '--'
           }
           return {
-            name: item.name, 
-            label: label, 
+            name: item.name,
+            label: label,
             value: val
           }
         })
@@ -126,7 +126,7 @@
             }
             td {
               text-align: left;
-              overflow: hidden; 
+              overflow: hidden;
               white-space: nowrap;
               text-overflow: ellipsis;
               background: var(--basic-bg-color);

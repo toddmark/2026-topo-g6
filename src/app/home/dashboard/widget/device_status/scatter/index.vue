@@ -70,7 +70,7 @@
         </hite-static-table>
       </div>
     </div>
-    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaitChart"></hite-beeper>
+    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaintChart"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
@@ -112,7 +112,7 @@
     },
     methods: {
       init() {
-        this.repaitChart().then(res => {
+        this.repaintChart().then(res => {
           this.isBeeper = true
           this.$nextTick(() => {
             if(this.$refs['table-body']) {
@@ -122,7 +122,7 @@
           })
         })
       },
-      repaitChart() {
+      repaintChart() {
         return widgetService.queryWidgetByName.call(this, 'device_status', {includeList: this.settingData.includeList, excludeList: this.settingData.excludeList, config: this.settingData}).then(res => {
           if(res.status == 200) {
             this.form = res.data

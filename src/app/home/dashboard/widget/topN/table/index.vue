@@ -16,7 +16,7 @@
         </hite-static-table>
       </div>
     </div>
-    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaitTable"></hite-beeper>
+    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaintTable"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
@@ -56,7 +56,7 @@
     },
     methods: {
       init() {
-        this.repaitTable().then(() => {
+        this.repaintTable().then(() => {
           this.isBeeper = true
           this.$nextTick(() => {
             if(this.$refs['wd-table-content']) {
@@ -66,7 +66,7 @@
           })
         })
       },
-      repaitTable() {
+      repaintTable() {
         return widgetService.queryWidgetByName.call(this, 'topN', {
           resourceClass: this.settingData.resourceClass,
           resourceIds: this.settingData.resourceIds,
@@ -92,8 +92,8 @@
                 colInfo = metricsItem
               }
               return {
-                name: metricsItem.name, 
-                label: metricsItem.alias + (colInfo && colInfo.unit != null && colInfo.unit != ''? '('+ colInfo.unit +')': ''), 
+                name: metricsItem.name,
+                label: metricsItem.alias + (colInfo && colInfo.unit != null && colInfo.unit != ''? '('+ colInfo.unit +')': ''),
                 width: 100,
                 type: colInfo && colInfo.dataType === 'enum'? 'enum': colInfo && colInfo.unit && colInfo.unit == '%'? 'template': 'String',
                 enum: colInfo && colInfo.dict? colInfo.dict: '',
@@ -101,8 +101,8 @@
               }
             })
             this.tableConfig.columns.unshift({
-              name: 'resourceLabel', 
-              label: '资源名称', 
+              name: 'resourceLabel',
+              label: '资源名称',
               width: 120,
               type:"router",
               router: {name: "resourceShow", params: [{ paramKey: 'meta',  key: "resourceClass"} , {template: "resource"}, { paramKey: 'id', key: "resourceId"}]},

@@ -21,7 +21,8 @@ export default {
   data() {
     return {
       showChart: true,
-      busy: false
+      busy: false,
+      resizeObserver: null
     }
   },
   created() {
@@ -55,6 +56,12 @@ export default {
   mounted() {
     this.watchSize()
   },
+  beforeDestroy() {
+    if (this.resizeObserver) {
+      this.resizeObserver.disconnect();
+      this.resizeObserver = null;
+    }
+  },
   computed: {
   },
   methods: {
@@ -69,15 +76,16 @@ export default {
       this.$emit('isBusy', val)
     },
     watchSize() {
-      const resizeObserver = new ResizeObserver(items=> {
-        items.forEach(() => {
-          this.resetSize()
+      if (!this.resizeObserver) {
+        this.resizeObserver = new ResizeObserver(items => {
+          items.forEach(() => {
+            this.resetSize()
+          })
+        });
+        this.$nextTick(() => {
+          this.resizeObserver.observe(this.$refs.widgetChart);
         })
-      });
-      this.$nextTick(() => {
-        if (!this.$refs.widgetChart) return;
-        resizeObserver.observe(this.$refs.widgetChart);
-      })
+      }
     },
     resetSize: debounce(function () {
       this.refreshChart()

@@ -22,6 +22,7 @@ export default {
       src:null,
       boardCategory:null,
       wh:null,
+      resizeObserver:null
     }
   },
   created() {
@@ -33,14 +34,22 @@ export default {
     this.load()
   },
   mounted() {
-    const resizeObserver = new ResizeObserver(items=> {
-      items.forEach(() => {
-        this.handleResize()
+    if(!this.resizeObserver) {
+      this.resizeObserver = new ResizeObserver(items => {
+        items.forEach(() => {
+          this.handleResize()
+        })
+      });
+      this.$nextTick(() => {
+        this.resizeObserver.observe(this.$refs.container);
       })
-    });
-    this.$nextTick(() => {
-      resizeObserver.observe(this.$refs.container);
-    })
+    }
+  },
+  beforeDestroy() {
+    if (this.resizeObserver) {
+      this.resizeObserver.disconnect();
+      this.resizeObserver = null;
+    }
   },
   computed: {
 
@@ -70,9 +79,6 @@ export default {
           }
         });
       }
-    },
-    beforeDestroy() {
-
     },
   },
 };
