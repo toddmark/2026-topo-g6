@@ -73,6 +73,11 @@
                     </el-form-item>
                   </el-row>
                   <el-row>
+                    <el-form-item label="性能" v-if="column.type === 'perf'">
+                      <hite-input v-model="column.parameters.indicator" placeholder="请选择"></hite-input>
+                    </el-form-item>
+                  </el-row>
+                  <el-row>
                     <el-form-item label="路由标识" :prop="'tableConfig.columns.'+index+'.parameters.router.name'" v-if="column.type === 'router'">
                       <el-input v-model="column.parameters.router.name"></el-input>
                     </el-form-item>
