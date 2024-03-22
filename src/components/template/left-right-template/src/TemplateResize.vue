@@ -134,7 +134,7 @@ export default {
 
   .hidden-middle {
     position: relative;
-    z-index: 3000;
+    z-index: 2000;
     width: 5px;
     height: 100%;
     padding-left: 2px;
