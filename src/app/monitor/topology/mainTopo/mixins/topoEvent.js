@@ -267,14 +267,15 @@ export default {
     createCombo(evt) {
       const model = {
         id: `temp_${(Math.random() + 1).toString(36).substring(7)}_${new Date().getSeconds()}`,
-        label: `未命名组_${new Date().toLocaleTimeString().substring(3)}`,
+        label: `未命名组_${new Date().toLocaleTimeString().substring(0)}`,
         showLabel: true,
         x: parseInt(evt.x) - 25,
         y: parseInt(evt.y) - 25,
         config: {
           showType: "collapse",
-          labelPos: "inner",
-          labelDir: "bottom",
+          labelPos: "outer",
+          labelDir: "mid-bottom",
+          fontSize: 12,
         }
       };
 
