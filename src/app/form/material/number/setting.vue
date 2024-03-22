@@ -26,18 +26,18 @@
     <el-form-item label="数值精度">
       <el-input-number v-model="element.parameters.precision" :controls="false" :min="0"></el-input-number>
     </el-form-item>
-    <el-form-item label="按钮位置">
-      <hite-select v-model="element.parameters.controlsPosition" :options="[
-        { value: 'right', label: '靠右' },
-        { value: 'null', label: '正常' },
-      ]"></hite-select>
+    <el-form-item label="按钮">
+      <span style="display: flex">
+        <hite-checkbox v-model="element.parameters.controls"></hite-checkbox>
+        <hite-select v-if="element.parameters.controls == true" v-model="element.parameters.controlsPosition" :options="[{ value: 'right', label: '靠右' }, { value: 'null', label: '正常' }]" style="margin-left: 10px;"></hite-select>
+    </span>
     </el-form-item>
 
     <el-form-item label="必填">
       <hite-switch v-model="element.parameters.required"></hite-switch>
     </el-form-item>
     <el-form-item label="关联字段">
-      <property-select v-model="element.property" :meta-class="metaClass" :type="propertyType"
+      <property-select v-model="element.property" :meta-class="metaClass" :meta-template="metaTemplate" :type="propertyType"
         @change="onPropertyChange"></property-select>
     </el-form-item>
     <el-form-item label="默认值">
@@ -75,7 +75,7 @@ export default {
   },
   data() {
     return {
-      propertyType: "INTEGER",
+      propertyType: {"INTEGER":true,"DOUBLE":true,"FLOAT":true,"LONG":true},
       validatorOptions: [
         { value: "none", label: "不校验" },
         { value: "pattern", label: "正则表达式" },

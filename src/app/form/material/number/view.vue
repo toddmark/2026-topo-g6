@@ -1,8 +1,9 @@
 <template>
   <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
     <hite-form-item :label="label" prop="currentValue">
-      <el-input-number v-model="shell.currentValue" :max="element.parameters.max" :min="element.parameters.min" :step="element.parameters.step" :precision="element.parameters.precision" :controls-position="element.parameters.controlsPosition" 
-        :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange" :style="localStyle"> </el-input-number>
+      <el-input-number v-model="shell.currentValue" :max="element.parameters.max" :min="element.parameters.min" :step="element.parameters.step" 
+        :precision="element.parameters.precision" :controls="element.parameters.controls" :controls-position="element.parameters.controlsPosition" 
+        :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange" :style="localStyle" style="width:100%"></el-input-number>
     </hite-form-item>
   </hite-form>
 </template>
