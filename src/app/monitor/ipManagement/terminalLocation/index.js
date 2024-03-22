@@ -38,6 +38,7 @@ export default {
             label: "资源名称",
             width: 169,
             type: "template",
+            className: "router-tool-tip-color",
           },
           {
             name: "metaClass",
