@@ -29,7 +29,7 @@
   </div>
 </template>
 
-  <script>
+<script>
 export default {
   name: "templateResize",
   props: {
@@ -42,32 +42,23 @@ export default {
       default: "100%",
     },
   },
-  computed: {},
+  computed: {
+    switchIcon() {
+      return (this.isUnfold ? "to-left" : "to-right") + (this.isHover ? "-hover" : "") + (this.$$theme === 'light' ? "-light" : "-dark");
+    }
+  },
   data() {
     return {
       $pageDirty: false,
       lwidth: this.leftWidth,
       isUnfold: true, // 是否展开状态
-      switchIcon:
-        window.localStorage.getItem("theme") === "light"
-          ? "to-left-light"
-          : "to-left-dark",
+      isHover: false, //是否鼠标悬浮状态
     };
   },
-  created() {},
+  created() {
+  },
   mounted() {
     this.updateWidth();
-    window.addEventListener("setItemEvent", (e) => {
-      if (e.key === "theme") {
-        let temp = this.switchIcon;
-        if (e.newValue === "dark") {
-          temp = temp.replace("light", e.newValue);
-        } else {
-          temp = temp.replace("dark", e.newValue);
-        }
-        this.switchIcon = temp;
-      }
-    });
   },
   methods: {
     updateWidth() {
@@ -93,33 +84,15 @@ export default {
 
     closeLeft() {
       this.isUnfold = !this.isUnfold;
-      this.switchIcon = this.isUnfold
-        ? this.$$theme == "dark"
-          ? "to-left-dark"
-          : "to-left-light"
-        : this.$$theme == "dark"
-        ? "to-right-dark"
-        : "to-right-light";
+      this.isHover = false;
       this.$emit("closeLeft");
     },
 
     switchEnter() {
-      this.switchIcon = this.isUnfold
-        ? this.$$theme == "dark"
-          ? "to-left-hover-dark"
-          : "to-left-hover-light"
-        : this.$$theme == "dark"
-        ? "to-right-hover-dark"
-        : "to-right-hover-light";
+      this.isHover = true;
     },
     switchLeave() {
-      this.switchIcon = this.isUnfold
-        ? this.$$theme == "dark"
-          ? "to-left-dark"
-          : "to-left-light"
-        : this.$$theme == "dark"
-        ? "to-right-dark"
-        : "to-right-light";
+      this.isHover = false;
     },
   },
 };
@@ -129,8 +102,10 @@ export default {
   display: flex;
   height: 100%;
   background: var(--basic-bg-color);
+
   .left-side {
     position: relative;
+
     .switch-div {
       width: 10px;
       height: 120px;
@@ -142,17 +117,20 @@ export default {
       z-index: 3000;
     }
   }
+
   .fold {
     .leftsideBody {
       padding: 0;
       overflow: hidden;
     }
   }
+
   .right-side {
     margin-left: -5px;
     flex: 1;
     overflow: hidden;
   }
+
   .hidden-middle {
     width: 5px;
     height: 100%;
@@ -162,13 +140,16 @@ export default {
     // margin-right: -3px;
     background-color: transparent;
     z-index: 1;
+
     .hidden-middle-inner {
       height: 100%;
       width: 1px;
       background: transparent;
     }
+
     &:hover {
       cursor: col-resize;
+
       .hidden-middle-inner {
         // background: var(--right-main-section-border-left);
       }

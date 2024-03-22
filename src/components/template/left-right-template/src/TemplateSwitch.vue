@@ -33,35 +33,32 @@ export default {
     }
   },
   computed: {
+    switchIcon() {
+      return (this.isUnfold ? "to-left" : "to-right") + (this.isHover ? "-hover" : "") + (this.$$theme === 'light' ? "-light" : "-dark");
+    }
   },
   data(){
     return {
       $pageDirty: false,
       isUnfold: true, // 是否展开状态
-      switchIcon: 'to-left-dark'
+      isHover:false,
     }
   },
-  created() { 
-    this.switchIcon = this.$$theme == 'dark'? 'to-left-dark': 'to-left-light'
-    const _this = this
-    window.addEventListener("setItemEvent",function(e){
-      if(e.key === "theme"){
-        _this.switchIcon = e.newValue == 'dark'? 'to-left-dark': 'to-left-light'
-      }
-    })
+  created() {
+
   },
   mounted() {
   },
   methods: {
     closeLeft() {
       this.isUnfold = !this.isUnfold
-      this.switchIcon = this.isUnfold? (this.$$theme == 'dark'? 'to-left-dark': 'to-left-light'): (this.$$theme == 'dark'? 'to-right-dark': 'to-right-light')
+      this.isHover = false
     },
     switchEnter() {
-      this.switchIcon = this.isUnfold? (this.$$theme == 'dark'? 'to-left-hover-dark': 'to-left-hover-light'): (this.$$theme == 'dark'? 'to-right-hover-dark': 'to-right-hover-light')
+      this.isHover = true
     },
     switchLeave() {
-      this.switchIcon = this.isUnfold? (this.$$theme == 'dark'? 'to-left-dark': 'to-left-light'): (this.$$theme == 'dark'? 'to-right-dark': 'to-right-light')
+      this.isHover = false
     }
   },
 }

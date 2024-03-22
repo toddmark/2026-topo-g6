@@ -570,8 +570,8 @@ import {
   layoutOptions,
   nodeLabelOptions,
   linkLabelOptions,
-} from "../constant";
-import { executeAnimation, formatEdgeColor } from "../g6Assets/utils";
+} from "../constant.js";
+import { executeAnimation, formatEdgeColor } from "../g6Assets/utils.js";
 import componentType from "../../moSetting/componentType";
 export default {
   name: "TopoTool",
