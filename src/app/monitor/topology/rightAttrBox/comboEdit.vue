@@ -61,7 +61,12 @@
         </hite-form-item>
 
         <hite-form-item label="文本大小" iStyle=".">
-          <hite-input :maxlength="50" />
+          <hite-input-number
+            @change="updateNodeInfo"
+            v-model="form.config.fontSize"
+            :min="12"
+            :max="50"
+          />
         </hite-form-item>
 
         <hite-form-item label="组背景色" iStyle=".">
@@ -142,7 +147,7 @@ export default {
       name: ["1", "2", "3", "4"],
       form: {
         label: "",
-        config: { showType: "collapse", labelPos: "inner" },
+        config: { showType: "collapse", labelPos: "inner", fontSize: 12 },
         style: {
           fill: "",
           labelColor: "",
@@ -229,16 +234,6 @@ export default {
     },
 
     updateNodeInfo() {
-      console.log("thi", this.form);
-      if (this.form.style.fill) {
-        // 统一边线和底色样式： 该值在 form 表单中并不存在，但在 g6 画布中是分组的 border
-        this.form.style.stroke = this.form.style.fill;
-      }
-
-      if (this.form.style.labelColor) {
-        this.form.labelCfg.style.fill = this.form.style.labelColor;
-      }
-
       this.form.collapsedSubstituteIcon.img =
         "ops/api/v1/icon/download/" +
         (this.form.collapsedImgUrl || "topology_group_default");
@@ -251,6 +246,15 @@ export default {
       if (this.form.collapsedSubstituteIcon.width) {
         this.form.collapsedSubstituteIcon.height =
           this.form.collapsedSubstituteIcon.width;
+      }
+
+      if (this.form.style.fill) {
+        // 统一边线和底色样式： 该值在 form 表单中并不存在，但在 g6 画布中是分组的 border
+        this.form.style.stroke = this.form.style.fill;
+      }
+
+      if (this.form.style.labelColor) {
+        this.form.labelCfg.style.fill = this.form.style.labelColor;
       }
 
       this.$emit("updateNodeInfo", this.form);

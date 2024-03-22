@@ -120,12 +120,13 @@ const TopoCombo = (options) => {
       const style = this.getShapeStyle(cfg);
       let { showLabel, config, collapsed, } = cfg;
       // console.log("🚀 ~ updateLabelText ~ collapsed:", collapsed)
-      const { labelDir, labelPos } = config;
+      const { labelDir, labelPos, fontSize } = config;
       const labelText = group.find((ele) => ele.get('name') === 'text-shape');
       const { height: textHeight, width: textWidth } = labelText.getBBox();
       let x = 0;
       let y = 0;
-      const fontSize = 18;
+
+      const fontSizeGap = fontSize / 12 * 18;
 
       if (labelText) {
         if (labelPos === 'inner') {
@@ -136,14 +137,11 @@ const TopoCombo = (options) => {
               break;
             case "left-mid":
               x = -style.width / 2 + textWidth / 2;
-              if (collapsed) {
-                x = style.width / 2 - textWidth / 2 - 200;
-              }
               y = 0;
               break;
             case "left-bottom":
               x = -style.width / 2 + textWidth / 2;
-              y = style.height / 2 - fontSize;
+              y = style.height / 2 - fontSizeGap;
               break;
             case "mid-top":
               x = 0;
@@ -152,13 +150,10 @@ const TopoCombo = (options) => {
             case "mid":
               x = 0;
               y = 0;
-              if (collapsed) {
-                y = style.height / 2 - fontSize;
-              }
               break;
             case "mid-bottom":
               x = 0;
-              y = style.height / 2 - fontSize;
+              y = style.height / 2 - fontSizeGap;
               break;
             case "right-top":
               x = style.width / 2 - textWidth / 2;
@@ -167,13 +162,10 @@ const TopoCombo = (options) => {
             case "right-mid":
               x = style.width / 2 - textWidth / 2;
               y = 0;
-              if (collapsed) {
-                x = style.width / 2 - textWidth / 2 + 100;
-              }
               break;
             case "right-bottom":
               x = style.width / 2 - textWidth / 2;
-              y = style.height / 2 - fontSize;
+              y = style.height / 2 - fontSizeGap;
               break;
           }
         }
@@ -181,14 +173,11 @@ const TopoCombo = (options) => {
           switch (labelDir) {
             case "left-top":
               x = -style.width / 2 - textWidth / 2;
-              y = -style.height / 2 - fontSize;
+              y = -style.height / 2 - fontSizeGap;
               break;
             case "left-mid":
               x = -style.width / 2 - textWidth / 2;
               y = 0;
-              if (collapsed) {
-                x += 50;
-              }
               break;
             case "left-bottom":
               x = -style.width / 2 - textWidth / 2;
@@ -196,7 +185,7 @@ const TopoCombo = (options) => {
               break;
             case "mid-top":
               x = 0;
-              y = -style.height / 2 - fontSize;
+              y = -style.height / 2 - fontSizeGap;
               break;
             case "mid-bottom":
               x = 0;
@@ -204,14 +193,11 @@ const TopoCombo = (options) => {
               break;
             case "right-top":
               x = style.width / 2 + textWidth / 2;
-              y = -style.height / 2 - fontSize;
+              y = -style.height / 2 - fontSizeGap;
               break;
             case "right-mid":
               x = style.width / 2 + textWidth / 2 + 20; // 20 小圆半径
               y = 0;
-              if (collapsed) {
-                x = style.width / 2 - textWidth / 2 + 100;
-              }
               break;
             case "right-bottom":
               x = style.width / 2 + textWidth / 2;
@@ -224,14 +210,19 @@ const TopoCombo = (options) => {
           showLabel = false;
         }
 
-        console.log('xxxyyy',x,y);
+        if (collapsed) {
+          let { img, width, height } = cfg.collapsedSubstituteIcon;
+          x = 0;
+          y = Math.round(width / 2);
+        }
+
         labelText.attr({
           'opacity': showLabel ? 1 : 0,
           // visiable: showLabel,
           fill: cfg.labelCfg.style.fill,
           x: Math.round(x),
           y: Math.round(y),
-          fontSize: 32,
+          fontSize,
         });
       }
     },

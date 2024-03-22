@@ -6,7 +6,7 @@
         <hite-button
           v-show="!ifDetailMode"
           @click="save"
-          :disabled="!unsave && ifEditMode"
+          :disabled="!unsave"
           >保存</hite-button
         >
         <hite-button @click="testEvent">测试</hite-button>
@@ -872,7 +872,7 @@ export default {
     } else {
       this.getDetail().then(() => {
         this.$nextTick(() => {
-          this.ifEditMode && this.$watchPropsChange(["form", "linksTable"]);
+          this.ifEditMode && this.$watchPropsChange(["form"]);
         });
       });
     }

@@ -339,8 +339,7 @@ const getAlignType = (type, nodeItems) => {
 const combosToServer = (g6CombosData) => {
   const result = [];
   g6CombosData.forEach(item => {
-    const { x, y, width, height, img, label, type, id } = item.getModel();
-
+    const {config, x, y, width, height, img, label, type, id } = item.getModel();
     let tempItem = {
       ...item.getModel(),
       x: parseInt(x),
@@ -385,6 +384,7 @@ const combosToServer = (g6CombosData) => {
     } else if (tempItem.parentId === undefined || tempItem.parentId === null) {
       tempItem.parentId = 0;
     }
+
 
     result.push(tempItem);
   })

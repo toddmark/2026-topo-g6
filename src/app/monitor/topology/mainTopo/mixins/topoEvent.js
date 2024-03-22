@@ -117,6 +117,14 @@ export default {
                   } else {
                     valueDom.innerHTML = res.data[name];
                   }
+                  if (['fromId', 'toId'].includes(name)) {
+                    const node = self.graph.getNodes().filter(item => {
+                      return item.getModel().resourceId === res.data[name]
+                    })
+                    if (node.length > 0) {
+                      valueDom.innerHTML = node[0].getModel().config.resourceInfo.label;
+                    }
+                  }
                 }
               })
             } else {

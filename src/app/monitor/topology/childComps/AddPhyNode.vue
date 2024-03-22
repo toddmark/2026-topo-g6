@@ -273,7 +273,6 @@ export default {
 
 
         const newEdgeId = edgesResourceIds.map((item) => item.resourceId);
-        console.log("🚀 ~ resourceService.listResourceLinks ~ newEdgeId:", newEdgeId)
 
         alarmService.getMaxLevel(edgesResourceIds.map((item) => item.resourceId)).then((res) => {
           console.log("🚀 ~ alarmService.getMaxLevel ~ res:", typeof res);

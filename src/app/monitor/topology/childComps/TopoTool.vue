@@ -891,7 +891,7 @@ export default {
 
       let nodesOptions = [
         { label: "图元名称", options: [] },
-        { label: "图元-资源名称", options: [] },
+        { label: "资源名称", options: [] },
         { label: "管理IP", options: [] },
         { label: "MAC地址", options: [] },
       ];
