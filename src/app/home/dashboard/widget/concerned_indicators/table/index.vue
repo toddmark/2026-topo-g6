@@ -66,7 +66,7 @@
       </table>
     </main>
     <no-data v-if="showLoading" text="加载中..." class="concerned_indicators_no_data"></no-data>
-    <hite-beeper v-if="isBeeper && settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaitTable"></hite-beeper>
+    <hite-beeper v-if="isBeeper && settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaintTable"></hite-beeper>
     <hite-beeper type="websocket" :topics="'indicator_cache_compensate_'+ settingData.uuid" @beep="updateTable"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
@@ -119,7 +119,7 @@
     },
     methods: {
       init() {
-        this.repaitTable().then(() => {
+        this.repaintTable().then(() => {
           this.isBeeper = true
           this.$nextTick(() => {
             if(this.$refs['wd-table-content']) {
@@ -129,7 +129,7 @@
           })
         })
       },
-      repaitTable() {
+      repaintTable() {
         return widgetService.queryWidgetByName.call(this, 'concerned_indicators', {
           resourceClass: this.settingData.resourceClass,
           resourceId: this.settingData.resourceId,
@@ -160,15 +160,15 @@
                   }
                 }
                 return {
-                  name: metricsItem.name, 
-                  // label: metricsItem && metricsItem.unit? metricsItem.label + '('+ metricsItem.unit +')': metricsItem.label, 
-                  label: label, 
+                  name: metricsItem.name,
+                  // label: metricsItem && metricsItem.unit? metricsItem.label + '('+ metricsItem.unit +')': metricsItem.label,
+                  label: label,
                   width: 100,
                   type: colInfo && colInfo.dataType === 'enum'? 'enum': 'String',
                   enum: colInfo && colInfo.dict? colInfo.dict: '',
                   sortable:"auto"
                 }
-  
+
               })
               if(res.data[0].objectList != null && res.data[0].objectList.length > 0) {
                 this.showLoading = false
@@ -224,12 +224,12 @@
                   }
                 }
                 return {
-                  name: metricsItem.name, 
-                  // label: metricsItem && metricsItem.unit? metricsItem.label + '('+ metricsItem.unit +')': metricsItem.label, 
-                  label: label, 
+                  name: metricsItem.name,
+                  // label: metricsItem && metricsItem.unit? metricsItem.label + '('+ metricsItem.unit +')': metricsItem.label,
+                  label: label,
                   value: val
                 }
-  
+
               })
             }
           } else {
@@ -239,7 +239,7 @@
       },
       updateTable() {
         this.receiveNotify = true
-        this.repaitTable()
+        this.repaintTable()
       },
       waitNotify() {
         this.receiveNotify = false
@@ -275,7 +275,7 @@
               }
             }
           })
-        } 
+        }
       },
       multiHandleSizeChange(val) {
         this.tableConfig.pageSize = val;
@@ -381,7 +381,7 @@
             }
             td {
               text-align: left;
-              overflow: hidden; 
+              overflow: hidden;
               white-space: nowrap;
               text-overflow: ellipsis;
               background: var(--basic-bg-color);

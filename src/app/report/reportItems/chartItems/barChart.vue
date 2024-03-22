@@ -4,164 +4,173 @@
   </div>
 </template>
 <script>
-   import * as echarts from 'echarts';
-   import utils from "@/utils/utils.js";
+import * as echarts from 'echarts';
+import utils from "@/utils/utils.js";
 
-   export default {
-    name: 'barChart',
-    props: ['data', 'chartHeight', 'chartWidth'],
-    data() {
-      return {
-        myChart: null
-      }
-    },
-    mounted() {
-      this.init()
-      window.addEventListener('resize', () => {
+export default {
+  name: 'barChart',
+  props: ['data', 'chartHeight', 'chartWidth'],
+  data() {
+    return {
+      myChart: null,
+      resizeHandler: () => {
         this.$nextTick(() => {
           this.myChart.resize()
         })
-      })
-      const _this = this
-      window.addEventListener("setItemEvent",function(e){
-        if(e.key === "theme"){
-          _this.$nextTick(() => {
-            _this.init()
+      },
+      setItemEventHandler: e => {
+        if (e.key === "theme") {
+          this.$nextTick(() => {
+            this.init()
           })
         }
-      })
-    },
-    methods: {
-      init() {
-        this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
-        if(!this.data.dataSource) {
-          return
-        }
+      }
+    }
+  },
+  mounted() {
+    this.init()
+    window.addEventListener('resize', this.resizeHandler)
+    window.addEventListener("setItemEvent", this.setItemEventHandler)
+  },
+  beforeDestroy() {
+    window.removeEventListener('resize', this.resizeHandler)
+    window.removeEventListener("setItemEvent", this.setItemEventHandler)
+    if (this.myChart) {
+      this.myChart.dispose()
+      this.myChart = null
+    }
+  },
+  methods: {
+    init() {
+      this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
+      if (!this.data.dataSource) {
+        return
+      }
 
-        let gridTop = 15
-        let gridBottom = 10
-        if(this.data.chartLegend) { //显示图例
-          if(this.data.chartLegendPosition == "Top") {
-            if(this.data.dataSource.title.show) { // 显示标题
-              gridTop = 60
-              gridBottom = 10
-            } else { //不显示标题
-              gridTop = 30
-              gridBottom = 10
-            }
-          } else if(this.data.chartLegendPosition == "Bottom") {
-            if(this.data.dataSource.title.show) { // 显示标题
-              gridTop = 30
-              gridBottom = 30
-            } else { //不显示标题
-              gridTop = 15
-              gridBottom = 30
-            }
-          }
-        } else { //不显示图例
-          if(this.data.dataSource.title.show) { // 显示标题
-            gridTop = 30
+      let gridTop = 15
+      let gridBottom = 10
+      if (this.data.chartLegend) { //显示图例
+        if (this.data.chartLegendPosition == "Top") {
+          if (this.data.dataSource.title.show) { // 显示标题
+            gridTop = 60
             gridBottom = 10
           } else { //不显示标题
-            gridTop = 15
+            gridTop = 30
             gridBottom = 10
           }
+        } else if (this.data.chartLegendPosition == "Bottom") {
+          if (this.data.dataSource.title.show) { // 显示标题
+            gridTop = 30
+            gridBottom = 30
+          } else { //不显示标题
+            gridTop = 15
+            gridBottom = 30
+          }
         }
+      } else { //不显示图例
+        if (this.data.dataSource.title.show) { // 显示标题
+          gridTop = 30
+          gridBottom = 10
+        } else { //不显示标题
+          gridTop = 15
+          gridBottom = 10
+        }
+      }
 
-        this.myChart.setOption({
-          title: this.data.dataSource.title,
-          toolbox: {
-            show: false
+      this.myChart.setOption({
+        title: this.data.dataSource.title,
+        toolbox: {
+          show: false
+        },
+        legend: {
+          show: this.data.chartLegend,
+          top: this.data.chartLegendPosition == 'Top' ? (this.data.dataSource.title.show ? 30 : 0) : 'auto',
+          bottom: this.data.chartLegendPosition == 'Bottom' ? 5 : 'auto',
+          left: this.data.chartLegendPosition == 'Left' || this.data.chartLegendPosition == 'Right' ? this.data.chartLegendPosition.toLowerCase() : 'center',
+          type: 'scroll',
+          textStyle: {
+            color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
           },
-          legend: {
-            show: this.data.chartLegend,
-            top: this.data.chartLegendPosition == 'Top'? (this.data.dataSource.title.show? 30: 0): 'auto',
-            bottom: this.data.chartLegendPosition == 'Bottom'? 5: 'auto',
-            left: this.data.chartLegendPosition == 'Left' || this.data.chartLegendPosition == 'Right'? this.data.chartLegendPosition.toLowerCase(): 'center',
-            type: 'scroll',
-            textStyle: {
-              color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-            },
-          },
-          grid: {
-            top: gridTop,
-            left: 50,
-            right: 60,
-            bottom: gridBottom,
-          },
-          tooltip: {
-            show: true,
-            trigger: 'axis',
-            formatter: function(params) {
-              if(params == null || params.length == 0) {
-                return ''
+        },
+        grid: {
+          top: gridTop,
+          left: 50,
+          right: 60,
+          bottom: gridBottom,
+        },
+        tooltip: {
+          show: true,
+          trigger: 'axis',
+          formatter: function (params) {
+            if (params == null || params.length == 0) {
+              return ''
+            }
+            let str = !params[0].seriesName && params[0].seriesName != 'undefined' ? (params[0].seriesName + '<br />') : ''
+            params.forEach(param => {
+              if (param.value[1] != null && param.value[1] !== '' && param.value[1] != 'undefined') {
+                str += param.marker + param.value[0] + '&nbsp;&nbsp;' + param.value[1] + "<br />";
               }
-              let str = !params[0].seriesName && params[0].seriesName != 'undefined'?  (params[0].seriesName+ '<br />'): ''
-              params.forEach(param => {
-                if(param.value[1] != null && param.value[1] !== '' && param.value[1] != 'undefined') {
-                  str += param.marker + param.value[0] + '&nbsp;&nbsp;' + param.value[1] + "<br />";
-                }
-              })
-              return str;
+            })
+            return str;
+          }
+        },
+        xAxis: {
+          type: this.data.dataSource.xAxis.type,
+          data: this.data.dataSource.xAxis.data,
+          min: this.data.dataSource.xAxis.data[0],
+          max: this.data.dataSource.xAxis.data[this.data.dataSource.xAxis.data.length - 1],
+          axisLine: {
+            "lineStyle": {
+              "color": this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
             }
           },
-          xAxis: {
-            type: this.data.dataSource.xAxis.type,
-            data: this.data.dataSource.xAxis.data,
-            min: this.data.dataSource.xAxis.data[0],
-            max: this.data.dataSource.xAxis.data[this.data.dataSource.xAxis.data.length - 1],
-            axisLine: {
-              "lineStyle": {
-                "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
-              }
-            },
-            axisLabel: {
-              color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-              // // showMinLabel: true,
-              // showMaxLabel: true,
-              // hideOverlap: false,
-              // formatter: function (value) {
-              //   return utils.timestampToString(value, "YYYY-MM-dd HH:mm:ss");;
-              // }
-            },
-            axisTick: {
-              // interval: 0
+          axisLabel: {
+            color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+            // // showMinLabel: true,
+            // showMaxLabel: true,
+            // hideOverlap: false,
+            // formatter: function (value) {
+            //   return utils.timestampToString(value, "YYYY-MM-dd HH:mm:ss");;
+            // }
+          },
+          axisTick: {
+            // interval: 0
+          }
+        },
+        yAxis: {
+          type: 'value',
+          splitLine: {
+            lineStyle: {
+              color: [
+                this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+              ]
             }
           },
-          yAxis: {
-            type: 'value',
-            splitLine: {
-              lineStyle: {
-                color: [
-                  this.$$theme == 'dark'? "#555B67": "#DEDEDE"
-                ]
-              }
-            },
-            axisTick: {
-              lineStyle: {
-                color: this.$$theme == 'dark'? "#555B67": "#DEDEDE"
-              }
-            },
-            axisLabel: {
-              color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-              formatter: function (value) {
-                if(parseFloat(value).toString() === "NaN") {
-                  return value
-                }
-                return Math.floor(100 * parseFloat(value)) / 100
-              }
+          axisTick: {
+            lineStyle: {
+              color: this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
             }
           },
-          series: this.data.dataSource.series
-        })
-      },
-    }
-   }
+          axisLabel: {
+            color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+            formatter: function (value) {
+              if (parseFloat(value).toString() === "NaN") {
+                return value
+              }
+              return Math.floor(100 * parseFloat(value)) / 100
+            }
+          }
+        },
+        series: this.data.dataSource.series
+      })
+    },
+  }
+}
 </script>
 
 <style lang="scss" scoped>
-  .barChart-container {
-    width: 100%;
-    height: 100%;
-  }
+.barChart-container {
+  width: 100%;
+  height: 100%;
+}
 </style>

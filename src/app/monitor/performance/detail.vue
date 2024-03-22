@@ -12,6 +12,12 @@
   .performance-detail {
     overflow: auto;
     background: var(--dashboard-bg);
+    .main-content {
+      height: 100%;
+      ::v-deep .header-center {
+        height: 100%;
+      }
+    }
     ::v-deep {
       >.full-screen.widget-item {
         width: 100%;

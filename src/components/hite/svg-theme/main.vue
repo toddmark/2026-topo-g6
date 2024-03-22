@@ -1,12 +1,11 @@
 <template>
   <svg class="hite-iconfont">
     <fragment v-if="typeof icon === 'object'">
-      <use v-if="theme === 'light'" :xlink:href="icon.light"></use>
-      <use v-if="theme === 'dark'" :xlink:href="icon.dark"></use>
+      <use v-if="$$theme === 'light'" :xlink:href="icon.light"></use>
+      <use v-if="$$theme === 'dark'" :xlink:href="icon.dark"></use>
     </fragment>
     <fragment v-else>
-      <use v-if="theme === 'light'" :xlink:href="icon"></use>
-      <use v-if="theme === 'dark'" :xlink:href="icon"></use>
+      <use :xlink:href="icon"></use>
     </fragment>
   </svg>
 </template>
@@ -18,16 +17,13 @@ export default {
     icon: String | Object,
   },
   data() {
-    return { theme: "dark" };
+    return {
+
+    };
   },
 
   mounted() {
-    this.theme = window.localStorage.getItem("theme")|| "dark";
-    window.addEventListener("setItemEvent", (e) => {
-      if (e.key === "theme") {
-        this.theme = e.newValue;
-      }
-    });
+
   },
 
   methods: {},

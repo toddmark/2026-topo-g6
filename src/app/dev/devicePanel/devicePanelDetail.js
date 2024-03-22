@@ -87,23 +87,12 @@ export default {
       // showTypeOptions: [{label: '序号', value: 1}, {label: '端口索引', value: 2}, {label: '不显示', value: 3}],
       showTypeOptions: [{label: '序号', value: 1}, {label: '不显示', value: 3}],
       fontColorOptions: [{label: '白色', value: '#FFFFFF'}, {label: '黑色', value: '#000000'}],
-      theme: 'dark',
       mountNodeId: randomName(12),
       resourceClassOptions: []
     }
   },
   created() {
     this.form.id = this.$route.params.id
-    this.theme = window.localStorage.getItem('theme') || 'dark'
-    const _this = this
-    window.addEventListener("setItemEvent",function(e){
-      if(e.key === "theme"){
-        _this.theme = e.newValue
-        if(_this.graph) {
-          _this.repaitG6()
-        }
-      }
-    })
     this.init()
   },
   mounted() {
@@ -161,13 +150,13 @@ export default {
           this.resourceIdArr = this.form.resourceIds != null && this.form.resourceIds != ''? this.form.resourceIds.split(','): []
           this.graphData.nodes = this.form.detailModelList.map((dm, index) => ({
             id: dm.id + '',
-            label: index + 1, 
+            label: index + 1,
             type: "port-node-design",
             direction: dm.direction,
             x: dm.x,
             y: dm.y,
             portType: dm.type,
-            
+
           }))
         } else {
           // this.$message.error(res.message);
@@ -223,11 +212,11 @@ export default {
       // })
       this.initPortEvent();
     },
-    repaitG6WidthData() {
+    repaintG6WidthData() {
       this.graph.data(this.graphData)
       this.graph.render()
     },
-    repaitG6() {
+    repaintG6() {
       this.graph.render()
     },
     resizeG6() {
@@ -259,7 +248,7 @@ export default {
     },
     confirmPortSetting() {
       this.form.portIcon = JSON.parse(JSON.stringify(this.portSettingForm))
-      this.repaitG6()
+      this.repaintG6()
       this.portSettingVisible = false
     },
     dragStartElement(type) {

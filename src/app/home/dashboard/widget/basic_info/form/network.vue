@@ -71,7 +71,7 @@
               <td>{{ form.hwVersion }}</td>
             </hite-tooltip>
           </tr>
-          <tr class="tr">    
+          <tr class="tr">
             <th>运行状态</th>
             <hite-tooltip effect="dark" :content="form.workingState == 'online'? '在线': form.workingState == 'offline'? '离线': '未知'" placement="top-start">
               <td>
@@ -107,7 +107,7 @@
                   <div class="alarm-level lurgency">{{ lurgencyCount }}</div>
                   <div class="alarm-level general">{{ generalCount }}</div>
                   <div class="alarm-level hint">{{ hintCount }}</div>
-                </div> 
+                </div>
               </td>
               <td>
                 <div class="alarm">
@@ -116,7 +116,7 @@
                   <div class="alarm-level lurgency">{{ lurgencyCount }}</div>
                   <div class="alarm-level general">{{ generalCount }}</div>
                   <div class="alarm-level hint">{{ hintCount }}</div>
-                </div> 
+                </div>
               </td>
             </hite-tooltip>
           </tr> -->
@@ -132,8 +132,8 @@
         </tbody>
       </table>
     </main>
-    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaitTable"></hite-beeper>
-    <hite-beeper type="websocket" topics="alarm_change" @beep="repaitTable"></hite-beeper>
+    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaintTable"></hite-beeper>
+    <hite-beeper type="websocket" topics="alarm_change" @beep="repaintTable"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </hite-form>
 </template>
@@ -177,12 +177,19 @@ export default {
       generalCount: 0,
       hintCount: 0,
       lineClampNum: 3,
-      remarkTdHeight: 36
+      remarkTdHeight: 36,
+      resizeObserver:null
     };
   },
   mounted() {
     this.init();
     this.watchRemarkTd()
+  },
+  beforeDestroy() {
+    if (this.resizeObserver) {
+      this.resizeObserver.disconnect();
+      this.resizeObserver = null;
+    }
   },
   methods: {
     init() {
@@ -220,7 +227,7 @@ export default {
         })
       })
     },
-    repaitTable() {
+    repaintTable() {
       widgetService.queryWidgetByName.call(this, 'basic_info', {
         resourceClass: this.settingData.resourceClass,
         resourceId: this.settingData.resourceId,
@@ -280,15 +287,16 @@ export default {
       }
     },
     watchRemarkTd() {
-      const resizeObserver = new ResizeObserver(items=> {
-        items.forEach(() => {
-          this.resetRemarkTd()
+      if(!this.resizeObserver) {
+        this.resizeObserver = new ResizeObserver(items => {
+          items.forEach(() => {
+            this.resetRemarkTd()
+          })
+        });
+        this.$nextTick(() => {
+          this.resizeObserver.observe(this.$refs.tableBody);
         })
-      });
-      this.$nextTick(() => {
-        if (!this.$refs.tableBody) return;
-        resizeObserver.observe(this.$refs.tableBody);
-      })
+      }
     },
     resetRemarkTd: debounce(function () {
       if(this.$refs.tableBody) {

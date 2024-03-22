@@ -6,7 +6,7 @@
         <hite-img :code="item.icon" class="menu-text text-svg"
           style="transform: translateX(-200px);"
           :style="item.name === activeName? 'filter: drop-shadow(#39ADFF 200px 0)': 'filter: drop-shadow(#262626 200px 0)'"
-          v-if="level === 2 && theme == 'light'" />
+          v-if="level === 2 && $$theme == 'light'" />
         <hite-img :code="item.icon" class="menu-text text-svg"
           style="transform: translateX(-200px);"
           :style="item.name === activeName? 'filter: drop-shadow(#FFFFFF 200px 0)': 'filter: drop-shadow(#B0B6C8 200px 0)'"
@@ -36,7 +36,7 @@
           <hite-img :code="item.icon" class="menu-text text-svg"
             style="transform: translateX(-200px);"
             :style="item.name === activeName? 'filter: drop-shadow(#39ADFF 200px 0)': 'filter: drop-shadow(#262626 200px 0)'"
-            v-if="theme == 'light'" />
+            v-if="$$theme == 'light'" />
             <hite-img :code="item.icon" class="menu-text text-svg"
             style="transform: translateX(-200px);"
             :style="item.name === activeName? 'filter: drop-shadow(#FFFFFF 200px 0)': 'filter: drop-shadow(#B0B6C8 200px 0)'"
@@ -76,17 +76,11 @@ export default {
   },
   data() {
     return {
-      theme: 'dark'
+
     };
   },
   mounted() {
-    this.theme = window.localStorage.getItem('theme') || 'dark'
-    const _this = this
-    window.addEventListener("setItemEvent",function(e){
-      if(e.key === "theme"){
-        _this.theme = e.newValue
-      }
-    })
+
   },
   computed:{
     showLeft() {

@@ -59,6 +59,9 @@ export default {
       }
     })
   },
+  beforeDestroy() {
+    window.removeEventListener('resize', this.handleResize);
+  },
   methods: {
     forceRefreshPage(){
       this.refreshKey++;
@@ -99,8 +102,5 @@ export default {
         this.containerScaleY = this.containerHeight / $designHeight;
       });
     }
-  },
-  beforeDestroy() {
-    window.removeEventListener('resize', this.handleResize);
   },
 }

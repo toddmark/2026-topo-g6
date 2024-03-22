@@ -1,6 +1,7 @@
 <template>
   <div class="ip-range">
-    <div class="el-select__tags" ref="tags" v-if="showText" :style="{ 'max-width': inputWidth - 40 + 'px', width: '100%' }">
+    <div class="el-select__tags" ref="tags" v-if="showText"
+         :style="{ 'max-width': inputWidth - 40 + 'px', width: '100%' }">
       <template v-if="data.length > 0">
         <div class="tag-item" v-for="(range, index) in data" :key="index">
           <span :title="range" class="tag-item-text">{{ range }}</span>
@@ -10,60 +11,70 @@
         </div>
       </template>
     </div>
-    <el-input ref="reference" type="text" :class="{ 'input-box':true, 'input-box-not-readonly': !disabled }" readonly v-if="showText">
+    <el-input ref="reference" type="text" :class="{ 'input-box':true, 'input-box-not-readonly': !disabled }" readonly
+              v-if="showText">
       <template v-slot:append>
         <!-- <div class="append-icon" v-if="!disabled"> -->
-          <el-dropdown v-if="!disabled" ref="drop" trigger="click" placement="bottom-end" :hide-on-click="false" @visible-change="handleDDVisibleChange">
-            <div class="append-icon">
-              <svg-icon :icon-class="icon" style="width: 16px; height: 16px" :class-name="icon" />
-            </div>
+        <el-dropdown v-if="!disabled" ref="drop" trigger="click" placement="bottom-end" :hide-on-click="false"
+                     @visible-change="handleDDVisibleChange">
+          <div class="append-icon">
+            <svg-icon :icon-class="icon" style="width: 16px; height: 16px" :class-name="icon"/>
+          </div>
 
-            <el-dropdown-menu slot="dropdown" ref="dropdownMenu" :split-button="true" class="ip-range-dropdown-menu">
-              <div class="dropdown-menu-main">
-                <div class="dropdown-menu-main-header">
-                  <el-tabs v-if="ifHasBeenShown" v-model="add.mode" class="dropdown-menu-main-header-tabs" @tab-click="handleModeTabClick">
-                    <el-tab-pane v-for="opt in options" :name="opt.value" :key="opt.value">
-                      <span class="tab-label" slot="label">{{ opt.label }}</span>
-                    </el-tab-pane>
-                  </el-tabs>
-                  <hite-button class="dropdown-menu-main-cfm-btn" @click="confirmAdd" type="text" size="mini">确定</hite-button>
-                </div>
-                <div class="dropdown-menu-main-body">
-                  <hite-ip ref="begin" v-model="add.begin" :ifValidateOnChange="false" :ifValidateOnBlur="false"></hite-ip>
-                  <span class="ip-split" v-if="add.mode == 'subnet'">/</span>
-                  <hite-radio-group v-model="add.end" class="ip-radio-group" type="button" v-if="add.mode == 'subnet'"
-                      :options="[{ value: '24', label: 'C类' }, { value: '16', label: 'B类' }, { value: '8', label: 'A类' }]"></hite-radio-group>
-                  <span class="ip-split" v-if="add.mode == 'range'">-</span>
-                  <hite-ip ref="end" :readonlys="[false, false, false, false]" v-model="add.end"  v-if="add.mode == 'range'" :ifValidateOnChange="false" :ifValidateOnBlur="false"></hite-ip>
-                </div>
+          <el-dropdown-menu slot="dropdown" ref="dropdownMenu" :split-button="true" class="ip-range-dropdown-menu">
+            <div class="dropdown-menu-main">
+              <div class="dropdown-menu-main-header">
+                <el-tabs v-if="ifHasBeenShown" v-model="add.mode" class="dropdown-menu-main-header-tabs"
+                         @tab-click="handleModeTabClick">
+                  <el-tab-pane v-for="opt in options" :name="opt.value" :key="opt.value">
+                    <span class="tab-label" slot="label">{{ opt.label }}</span>
+                  </el-tab-pane>
+                </el-tabs>
+                <hite-button class="dropdown-menu-main-cfm-btn" @click="confirmAdd" type="text" size="mini">确定
+                </hite-button>
               </div>
-            </el-dropdown-menu>
-          </el-dropdown>
+              <div class="dropdown-menu-main-body">
+                <hite-ip ref="begin" v-model="add.begin" :ifValidateOnChange="false"
+                         :ifValidateOnBlur="false"></hite-ip>
+                <span class="ip-split" v-if="add.mode == 'subnet'">/</span>
+                <hite-radio-group v-model="add.end" class="ip-radio-group" type="button" v-if="add.mode == 'subnet'"
+                                  :options="[{ value: '24', label: 'C类' }, { value: '16', label: 'B类' }, { value: '8', label: 'A类' }]"></hite-radio-group>
+                <span class="ip-split" v-if="add.mode == 'range'">-</span>
+                <hite-ip ref="end" :readonlys="[false, false, false, false]" v-model="add.end"
+                         v-if="add.mode == 'range'" :ifValidateOnChange="false" :ifValidateOnBlur="false"></hite-ip>
+              </div>
+            </div>
+          </el-dropdown-menu>
+        </el-dropdown>
         <!-- </div> -->
       </template>
     </el-input>
-    <el-dropdown v-if="!disabled && !showText" ref="drop" trigger="click" placement="bottom-end" :hide-on-click="false" @visible-change="handleDDVisibleChange">
+    <el-dropdown v-if="!disabled && !showText" ref="drop" trigger="click" placement="bottom-end" :hide-on-click="false"
+                 @visible-change="handleDDVisibleChange">
       <div class="dropdown-icon">
-        <svg-icon :icon-class="icon" style="width: 16px; height: 16px" :class-name="icon" />
+        <svg-icon :icon-class="icon" style="width: 16px; height: 16px" :class-name="icon"/>
       </div>
 
       <el-dropdown-menu slot="dropdown" ref="dropdownMenu" :split-button="true" class="ip-range-dropdown-menu">
         <div class="dropdown-menu-main">
           <div class="dropdown-menu-main-header">
-            <el-tabs v-if="ifHasBeenShown" v-model="add.mode" class="dropdown-menu-main-header-tabs" @tab-click="handleModeTabClick">
+            <el-tabs v-if="ifHasBeenShown" v-model="add.mode" class="dropdown-menu-main-header-tabs"
+                     @tab-click="handleModeTabClick">
               <el-tab-pane v-for="opt in options" :name="opt.value" :key="opt.value">
                 <span class="tab-label" slot="label">{{ opt.label }}</span>
               </el-tab-pane>
             </el-tabs>
-            <hite-button class="dropdown-menu-main-cfm-btn" @click="confirmAdd" type="text" size="mini">确定</hite-button>
+            <hite-button class="dropdown-menu-main-cfm-btn" @click="confirmAdd" type="text" size="mini">确定
+            </hite-button>
           </div>
           <div class="dropdown-menu-main-body">
             <hite-ip ref="begin" v-model="add.begin" :ifValidateOnChange="false" :ifValidateOnBlur="false"></hite-ip>
             <span class="ip-split" v-if="add.mode == 'subnet'">/</span>
             <hite-radio-group v-model="add.end" class="ip-radio-group" type="button" v-if="add.mode == 'subnet'"
-                :options="[{ value: '24', label: 'C类' }, { value: '16', label: 'B类' }, { value: '8', label: 'A类' }]"></hite-radio-group>
+                              :options="[{ value: '24', label: 'C类' }, { value: '16', label: 'B类' }, { value: '8', label: 'A类' }]"></hite-radio-group>
             <span class="ip-split" v-if="add.mode == 'range'">-</span>
-            <hite-ip ref="end" :readonlys="[false, false, false, false]" v-model="add.end"  v-if="add.mode == 'range'" :ifValidateOnChange="false" :ifValidateOnBlur="false"></hite-ip>
+            <hite-ip ref="end" :readonlys="[false, false, false, false]" v-model="add.end" v-if="add.mode == 'range'"
+                     :ifValidateOnChange="false" :ifValidateOnBlur="false"></hite-ip>
           </div>
         </div>
       </el-dropdown-menu>
@@ -116,9 +127,9 @@ export default {
   },
   data() {
     let ops = {
-      "ip": { value: 'ip', label: 'IP' },
-      "subnet": { value: 'subnet', label: '子网' },
-      "range": { value: 'range', label: '网段' },
+      "ip": {value: 'ip', label: 'IP'},
+      "subnet": {value: 'subnet', label: '子网'},
+      "range": {value: 'range', label: '网段'},
     }
     let modes = this.modes;
     if (!Array.isArray(modes)) {
@@ -130,10 +141,10 @@ export default {
     }
     let end = this.defaultMode == "subnet" ? "24" : "";
     let data = [];
-    if(this.value != null && this.value != ""){
-      if(this.multiple){
+    if (this.value != null && this.value != "") {
+      if (this.multiple) {
         data = this.value;
-      }else{
+      } else {
         data = [this.value];
       }
     }
@@ -151,23 +162,27 @@ export default {
       initialInputHeight: 0,
       // tabs是否展示过
       ifHasBeenShown: false,
+      resizeHandler: () => {
+        this.resetInputHeight()
+      }
     }
   },
   created() {
   },
   mounted() {
-    if(this.showText) {
+    if (this.showText) {
       const input = this.$refs.reference.$el.querySelector("input");
       this.initialInputHeight = input.getBoundingClientRect().height;
       this.$nextTick(() => {
         this.inputWidth = this.$refs.reference.$el.getBoundingClientRect().width;
         this.resetInputHeight();
       });
-      window.addEventListener("resize", () => {
-        this.resetInputHeight();
-      });
+      window.addEventListener("resize", this.resizeHandler);
     }
-      },
+  },
+  beforeDestroy() {
+    window.removeEventListener("resize", this.resizeHandler);
+  },
   watch: {
     value: {
       handler(val) {
@@ -214,7 +229,7 @@ export default {
   methods: {
     setData(val) {
       if (val == null || val == "") {
-        if(this.data.length > 0){
+        if (this.data.length > 0) {
           this.data.splice(0, this.data.length);
         }
       } else {
@@ -279,19 +294,19 @@ export default {
         )[0];
         const sizeInMap = this.initialInputHeight || 32;
         let height = null
-        if(this.showText) {
+        if (this.showText) {
           const tags = this.$refs.tags;
-          if(tags && tags.getBoundingClientRect().height == 0) {
+          if (tags && tags.getBoundingClientRect().height == 0) {
             return
           }
           const tagsHeight = tags
             ? Math.round(tags.getBoundingClientRect().height)
             : 0;
-          if(this.data == null || this.data.length == 0) {
+          if (this.data == null || this.data.length == 0) {
             height = sizeInMap + "px"
           } else {
             height = Math.max(
-                tags ? tagsHeight + (tagsHeight > sizeInMap ? 6 : 0) : 0, sizeInMap) + "px";
+              tags ? tagsHeight + (tagsHeight > sizeInMap ? 6 : 0) : 0, sizeInMap) + "px";
           }
         } else {
           height = sizeInMap + "px"
@@ -299,7 +314,7 @@ export default {
         input.style.height = height
       });
     },
-    enterClick(event){
+    enterClick(event) {
       this.confirmAdd();
     },
     handleModeTabClick() {
@@ -342,6 +357,7 @@ export default {
   display: inline-block;
   position: relative;
   width: 100%;
+
   .tag-item {
     // display: inline-block;
     // flex: 1;
@@ -406,12 +422,15 @@ export default {
   border: 1px solid var(--el-collapse-item-border-color);
   padding-top: 0;
   padding-bottom: 0;
+
   .dropdown-menu-main {
     padding-bottom: 10px;
     // min-width: 300px;
     min-width: 216px;
+
     .dropdown-menu-main-header {
       position: relative;
+
       .dropdown-menu-main-cfm-btn {
         position: absolute;
         right: 0;
@@ -420,15 +439,18 @@ export default {
         padding: 6px 8px 2px 0;
       }
     }
+
     .dropdown-menu-main-body {
       display: flex;
       margin: 10px 8px 0;
       font-size: 14px;
+
       .ips-wrapper {
         width: 168px;
         padding: 0 10px;
         font-size: 14px;
       }
+
       .ip-split {
         font-size: 14px;
         height: 32px;
@@ -444,16 +466,21 @@ export default {
 ::v-deep {
   .dropdown-menu-main-header-tabs {
     padding-top: 6px;
+
     &.el-tabs.el-tabs--top .el-tabs__header {
       margin-bottom: 0;
+
       .el-tabs__nav-scroll {
         padding: 0 44px 0 8px;
+
         .el-tabs__nav {
           padding-bottom: 2px;
+
           .el-tabs__item {
             height: 22px;
             line-height: 22px;
             padding: 0;
+
             .tab-label {
               padding: 0 8px;
               user-select: none;;
@@ -482,6 +509,7 @@ export default {
     .native-input {
       height: 30px;
     }
+
     .dot {
       height: 30px !important;
     }
@@ -494,6 +522,7 @@ export default {
       background-color: var(--basic-bg-color);
       border-color: var(--basic-border-color);
     }
+
     .el-radio-button__orig-radio:checked + .el-radio-button__inner {
       color: #39ADFF;
       border-color: #39ADFF;

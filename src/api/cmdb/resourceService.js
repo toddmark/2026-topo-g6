@@ -3,14 +3,18 @@ import filterUtils from "@/utils/filterUtils";
 import server from '@/api/server.js'
 import { getToken } from '@/utils/auth'
 
-const tree = (root) => {
+const tree = (root,ignore) => {
+  let params =  {
+    roots: root,
+    count: true
+  };
+  if(ignore != null){
+    params.ignore = ignore;
+  }
   return cmdbRequest({
     url: '/api/v1/resource/object/tree',
     method: 'get',
-    params: {
-      roots: root,
-      count: true
-    }
+    params: params
   })
 }
 

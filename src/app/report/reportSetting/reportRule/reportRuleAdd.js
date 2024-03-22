@@ -251,12 +251,19 @@ export default {
       if(this.selectedTemplate && this.selectedTemplate.paramsList != null && this.selectedTemplate.paramsList.length > 0) {
         this.selectedTemplate.paramsList.forEach(p => {
           let value = this.form.params[p.name]
-          if((p.type == 'Resource' || p.type == 'ResourceClass') && p.multiple && this.form.params[p.name] != null) {
+          if(p.type == 'Resource' && p.multiple && this.form.params[p.name] != null) {
+            if(this.form.params[p.name].length > 0) {
+              value = this.form.params[p.name].join(',')
+            } else {
+              value = ''
+            }
+          }
+          if(p.type == 'ResourceClass' && p.multiple && this.form.params[p.name] != null && this.form.params[p.name] !== '') {
             value = this.form.params[p.name].join(',')
           }
           this.form.paramsList.push({
             ...p,
-            value: value == null? '': value
+            value: value
           })
         })
       }
@@ -322,7 +329,11 @@ export default {
             ]
           }
         } else if(p.type == 'Resource') {
-          this.$set(this.form.params, p.name, null)
+          if(p.multiple) {
+            this.$set(this.form.params, p.name, [])
+          } else {
+            this.$set(this.form.params, p.name, null)
+          }
           let filters = []
           if(p.meta && p.meta.split(',').length > 0) {
             filters.push({

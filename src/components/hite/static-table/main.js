@@ -1,13 +1,11 @@
-
 import Vue from "vue";
 import Sortable from "sortablejs";
 import indicatorService from '@/api/display/indicator';
-import { getArray, getObject } from "@/utils/index";
+import {getArray, getObject} from "@/utils/index";
 
 export default {
   name: "HiteStaticTable",
-  components: {
-  },
+  components: {},
   model: {
     prop: 'value',
     event: ['action', 'rowClick']
@@ -19,7 +17,7 @@ export default {
         return {
           // selectMode: 'multi',
           selectMode: 'single',
-          operation: { label: '操作', actions: [] },
+          operation: {label: '操作', actions: []},
           sort: {},
           columns: [],
           showEmptyImg: false
@@ -71,7 +69,7 @@ export default {
   data() {
     return {
       selection: null,
-      sort: { prop: '', order: '' },
+      sort: {prop: '', order: ''},
       defaultSelection: null,
       showEmpty: false,
       showNoColumnEmpty: false,
@@ -82,6 +80,7 @@ export default {
       tableKey: 1,
       indicators: [],
       resourceId2Indicator: {},
+      resizeObserver: null
     };
   },
   created() {
@@ -119,12 +118,17 @@ export default {
 
     this.initIndicators();
   },
-
+  beforeDestroy() {
+    if (this.resizeObserver) {
+      this.resizeObserver.disconnect();
+      this.resizeObserver = null;
+    }
+  },
   methods: {
     initIndicators() {
       const columns = getArray(this.config.columns);
       const indicators = [];
-      
+
       columns.forEach((col) => {
         const ifPerfCol = col.type === "perf";
         if (ifPerfCol) {
@@ -145,7 +149,7 @@ export default {
       let sort = null;
       let type = null;
       if (params.order != null) {
-        sort = { column: params.prop };
+        sort = {column: params.prop};
         if (params.order === "ascending") {
           sort.order = "asc";
         } else if (params.order === "descending") {
@@ -221,7 +225,7 @@ export default {
           } else {
             ifHasPermission = Boolean(raw.permission);
           }
-          
+
           if (!ifHasPermission) {
             continue;
           }
@@ -268,7 +272,7 @@ export default {
           queries = this.addQuery(queries, column.router.query, row);
         }
       }
-      let newRouter = { name: column.router.name, params: params, query: queries };
+      let newRouter = {name: column.router.name, params: params, query: queries};
       this.$toPage(newRouter);
     },
     addParam(params, param, row) {
@@ -333,7 +337,7 @@ export default {
       return "";
     },
     getPerfCellValue(row, name) {
-      const { resourceId2Indicator } = this;
+      const {resourceId2Indicator} = this;
       return resourceId2Indicator[row.id] && resourceId2Indicator[row.id][name]
     },
     evalHtml(row, html) {
@@ -402,11 +406,11 @@ export default {
     setCurrentRow(row) {
       this.$refs.table.setCurrentRow(row)
     },
-    headerCellClassNameFun({ columnIndex }) {
+    headerCellClassNameFun({columnIndex}) {
       // 当表格存在selection时（即可选），获取selection的索引
       let selectIndex = -1
       const ifMultiMode = this.config.selectMode == 'multi';
-      const { readonly, disabled, allSelectable } = this;
+      const {readonly, disabled, allSelectable} = this;
 
       // 多选模式 & 非只读且禁用||禁用全选
       if (ifMultiMode && (!readonly && disabled || !allSelectable)) {
@@ -427,7 +431,7 @@ export default {
         animation: 20,
         forceFallback: true,
         easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
-        onEnd: ({ newIndex, oldIndex }) => {
+        onEnd: ({newIndex, oldIndex}) => {
           if (newIndex == oldIndex) return
           const currRow = this.value.splice(oldIndex, 1)[0]
           this.value.splice(newIndex, 0, currRow)
@@ -442,17 +446,19 @@ export default {
       this.$set(this.config, 'height', val.contentRect.height + 1)
     },
     watchHeight() {
-      const resizeObserver = new ResizeObserver(items=> {
-        items.forEach((item) => {
-          this.resetHeight(item)
+      if (!this.resizeObserver) {
+        this.resizeObserver = new ResizeObserver(items => {
+          items.forEach((item) => {
+            this.resetHeight(item)
+          })
+        });
+        this.$nextTick(() => {
+          if (!this.$refs.table) return;
+          this.resizeObserver.observe(this.$refs.tableWrapper);
         })
-      });
-      this.$nextTick(() => {
-        if (!this.$refs.table) return;
-        resizeObserver.observe(this.$refs.tableWrapper);
-      })
+      }
     },
-    getColumnClassName({ column }) {
+    getColumnClassName({column}) {
       let columnClassNames = [];
 
       if (column.type === "router") {
@@ -483,7 +489,7 @@ export default {
       const value = getArray(this.value);
       if (indicators.length > 0 && value.length > 0) {
         const resourceIds = value.map((item) => item.id);
-        const reqData = { resourceIds, indicators };
+        const reqData = {resourceIds, indicators};
         indicatorService.queryBatchResourceIndicator(reqData)
           .then((res) => {
             if (res.status == 200) {
@@ -594,9 +600,9 @@ export default {
           }
         }
         if (this.adaptive) {
-          if(this.firstInitValue) {
+          if (this.firstInitValue) {
             this.firstInitValue = false
-          } else if(!this.heightWatched) {
+          } else if (!this.heightWatched) {
             this.heightWatched = true
             this.$nextTick(() => {
               this.watchHeight()

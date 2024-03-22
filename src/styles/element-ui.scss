@@ -1086,6 +1086,12 @@
     }
 
     &.header-center {
+      display: flex;
+      flex-direction: column;
+      .el-tabs__content {
+        flex: 1;
+        overflow: auto;
+      }
       .el-tabs__nav-scroll {
         text-align: center;
       }

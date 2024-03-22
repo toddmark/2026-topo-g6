@@ -6,7 +6,7 @@
         <hite-button
           v-show="!ifDetailMode"
           @click="save"
-          :disabled="!unsave"
+          :disabled="!unsave && !ifAddMode"
           >保存</hite-button
         >
         <hite-button @click="testEvent">测试</hite-button>
@@ -1056,7 +1056,7 @@ export default {
             if (!this.form.id) {
               this.$toPage(
                 {
-                  name: "stormSettingEdit",
+                  name: "stormSettingPreview",
                   params: {
                     id: res.data.id,
                   },

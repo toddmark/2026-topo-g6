@@ -110,7 +110,7 @@ export default {
       return rules;
     },
     noImageIconClass() {
-      return this.$store.getters.theme === 'dark' ? "close-white" : "close";
+      return this.$$theme === 'dark' ? "close-white" : "close";
     }
   },
 };

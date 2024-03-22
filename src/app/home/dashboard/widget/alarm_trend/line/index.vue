@@ -2,271 +2,265 @@
   <div class="lineChart-container">
     <div ref="chart" style="width: 100%; height: 100%;"></div>
     <no-data v-show="isBeeper && showNoData"></no-data>
-    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency" @beep="init"></hite-beeper>
+    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency"
+                 @beep="init"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
 <script>
-   import * as echarts from 'echarts';
-   import widgetService from '@/api/home/widget/widgetService.js';
-   import utils from '@/utils/utils.js'
-   import errNotice from "@/app/home/components/err-notice/index.vue"
-   import noData from "@/app/home/components/no-data"
+import * as echarts from 'echarts';
+import widgetService from '@/api/home/widget/widgetService.js';
+import utils from '@/utils/utils.js'
+import errNotice from "@/app/home/components/err-notice/index.vue"
+import noData from "@/app/home/components/no-data"
 
-   export default {
-    name: 'lineChart',
-    components: {
-      errNotice,
-      noData
-    },
-    props: {
-      settingData: {
-        type: Object
-      }
-    },
-    data() {
-      return {
-        myChart: null,
-        form: null,
-        options: null,
-        beginTime: null,
-        endTime: null,
-        levelEnumOptions: {},
-        // leverColor: {'1':'#44B2FF', '2':'#F2EB40', '3':'#F88240', '4':'#AC2DE9', '5':'#F84040'},
-        isBeeper: false,
-        theme: 'dark',
-        showNoData: false
-      }
-    },
-    mounted() {
-      const dictionaryCache = this.$store.getters.dictionaryInfo
-      dictionaryCache['monitor_detector_level'].options.forEach(op => {
-        this.levelEnumOptions['' + op.value] = op.label
-      })
-      this.init()
-      this.theme = window.localStorage.getItem('theme') || 'dark'
-      const _this = this
-      window.addEventListener("setItemEvent",function(e){
-        if(e.key === "theme"){
-          _this.theme = e.newValue
-          _this.init()
-        }
-      })
-    },
-    methods: {
-      init() {
-        this.getTimeRangeTime(this.settingData)
-        widgetService.queryWidgetByName.call(this, 'alarm_trend', {
-          beginTime: this.beginTime,
-          endTime: this.endTime,
-          config: this.settingData,
-          alarmLevel: this.settingData.alarmLevel.join(','),
-        }).then(res => {
-          if(res.status == 200) {
-            this.form = res.data[0]
-            if(!this.$refs.chart) {
-              return
-            }
-            if(!this.form) {
-              if(this.myChart) {
-                this.myChart.dispose()
-              }
-              this.showNoData = true
-              return
-            }
-            const series = []
-            const legendData = []
-            const levelArr = JSON.parse(JSON.stringify(this.settingData.alarmLevel)).sort((a,b)=>{return b-a})
-            if(!levelArr || levelArr.length == 0) {
-              if(this.myChart) {
-                this.myChart.dispose()
-              }
-              this.showNoData = true
-              return
-            }
-            this.showNoData = false
-            if(this.myChart == null || this.myChart.isDisposed()) {
-              this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
-            }
-            let maxValue = 0
-            levelArr.forEach(l => {
-              const seriesData = this.form[l].map(d => {
-                if(maxValue < d.value) {
-                  maxValue = d.value
-                }
-                return {
-                  value: [d.time, d.value],
-                  label: {
-                    color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                    show: d.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-                  },
-                }
-              })    
-              series.push({
-                type: 'line',
-                name: this.levelEnumOptions[l],
-                symbolSize: seriesData && seriesData.length == 1? 5: 0,
-                smooth: true,
-                data: this.form[l].map(d => ({
-                  value: [d.time, d.value],
-                  label: {
-                    color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                    show: d.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
-                  },
-                })),
-                data: seriesData,
-                itemStyle: {
-                  color: this.__getAlarmLevelColorValue(l)
-                }
-              })
-              legendData.push({
-                name: this.levelEnumOptions[l],
-                // 强制设置图形为圆。
-                icon: 'circle',
-              })
-            })
-            this.options = {
-              tooltip: {
-                show: true,
-                trigger: 'axis',
-                className: 'port-detail-tooltip',
-                formatter: function(params) {
-                  if(params == null || params.length == 0) {
-                    return ''
-                  }
-                  let str = ''
-                  str += utils.timestampToString(params[0].value[0], 'MM-dd HH:mm') + "<br />";
-                  params.forEach(param => {
-                    str += param.marker + param.seriesName + " : " + param.value[1] + (param.value[2] != null? param.value[2]: '') + "<br />";
-                  })
-                  return str;
-                }
-              },
-              toolbox: {
-                show: false
-              },
-              legend: {
-                type: 'scroll',
-                show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
-                data: legendData,
-                textStyle: {
-                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626"
-                },
-              },
-              "grid": {
-                top: 45,
-                left: 20,
-                right: 20,
-                bottom: 40,
-                containLabel: true
-              },
-              dataZoom: [{
-                type: 'slider',
-                orient: 'horizontal',
-                bottom: 15,
-                height: 20,
-                xAxisIndex: 0,
-                labelFormatter: params => {
-                  let str = utils.timestampToString(params, 'MM-dd HH:mm').replace(' ', '\n')
-                  return str
-                }
-              }],
-              xAxis: {
-                type: 'time',
-                boundaryGap: false,
-                min: this.beginTime,
-                max: this.endTime,
-                axisLine: {
-                  "lineStyle": {
-                    "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
-                  }
-                },
-                axisLabel: {
-                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                  formatter: function (value, index) {
-                      return utils.timestampToString(value, 'MM-dd HH:mm')
-                  }
-                },
-              },
-              yAxis: {
-                type: 'value',
-                interval: Math.ceil(maxValue / 5),
-                splitNumber: 5,
-                min: 0,
-                max: Math.ceil(maxValue / 5) * 5,
-                axisLine: {
-                  show: true,
-                  "lineStyle": {
-                    "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
-                  }
-                },
-                splitLine: {
-                  lineStyle: {
-                    color: [
-                      this.$$theme == 'dark'? "#555B67": "#DEDEDE"
-                    ]
-                  }
-                },
-                axisTick: {
-                  lineStyle: {
-                    color: this.$$theme == 'dark'? "#555B67": "#DEDEDE"
-                  }
-                },
-                axisLabel: {
-                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                  formatter: function (value) {
-                    if(parseFloat(value).toString() === "NaN") {
-                      return value
-                    }
-                    return Math.floor(100 * parseFloat(value)) / 100
-                  }
-                },
-              },
-              series: series
-            }
-            this.myChart.setOption(this.options, true)
-            this.isBeeper = true
-          } else {
-            this.$refs.errNotice.open(res.message)
+export default {
+  name: 'lineChart',
+  components: {
+    errNotice,
+    noData
+  },
+  props: {
+    settingData: {
+      type: Object
+    }
+  },
+  data() {
+    return {
+      myChart: null,
+      form: null,
+      options: null,
+      beginTime: null,
+      endTime: null,
+      levelEnumOptions: {},
+      // leverColor: {'1':'#44B2FF', '2':'#F2EB40', '3':'#F88240', '4':'#AC2DE9', '5':'#F84040'},
+      isBeeper: false,
+      showNoData: false
+    }
+  },
+  mounted() {
+    const dictionaryCache = this.$store.getters.dictionaryInfo
+    dictionaryCache['monitor_detector_level'].options.forEach(op => {
+      this.levelEnumOptions['' + op.value] = op.label
+    })
+    this.init()
+  },
+  beforeDestroy() {
+    if (this.myChart) {
+      this.myChart.dispose();
+      this.myChart = null;
+    }
+  },
+  methods: {
+    init() {
+      this.getTimeRangeTime(this.settingData)
+      widgetService.queryWidgetByName.call(this, 'alarm_trend', {
+        beginTime: this.beginTime,
+        endTime: this.endTime,
+        config: this.settingData,
+        alarmLevel: this.settingData.alarmLevel.join(','),
+      }).then(res => {
+        if (res.status == 200) {
+          this.form = res.data[0]
+          if (!this.$refs.chart) {
+            return
           }
-        })
-
-      },
-      getTimeRangeTime(settingData) {
-        if(settingData.timeRange === '1') {
-          const times = new Date()
-          this.beginTime = times.getTime() - 86400000
-          this.endTime = times.getTime()
-        } else if(settingData.timeRange === '3') {
-          const times = new Date()
-          this.beginTime = times.getTime() - 86400000*3
-          this.endTime = times.getTime()
-        } else if(settingData.timeRange === '7') {
-          const times = new Date()
-          this.beginTime = times.getTime() - 86400000*7
-          this.endTime = times.getTime()
-        } else if(settingData.timeRange === '30') {
-          const times = new Date()
-          this.beginTime = times.getTime() - 86400000*30
-          this.endTime = times.getTime()
-        } else if(settingData.timeRange === 'custom') {
-          this.beginTime = new Date(settingData.dateTimeRange[0]).getTime()
-          this.endTime = new Date(settingData.dateTimeRange[1]).getTime()
-        } else if(settingData.timeRange === 'few') {
-          const times = new Date()
-          this.beginTime = times.getTime() - 3600000 * settingData.fewHours
-          this.endTime = times.getTime()
+          if (!this.form) {
+            if (this.myChart) {
+              this.myChart.dispose()
+            }
+            this.showNoData = true
+            return
+          }
+          const series = []
+          const legendData = []
+          const levelArr = JSON.parse(JSON.stringify(this.settingData.alarmLevel)).sort((a, b) => {
+            return b - a
+          })
+          if (!levelArr || levelArr.length == 0) {
+            if (this.myChart) {
+              this.myChart.dispose()
+              this.myChart = null;
+            }
+            this.showNoData = true
+            return
+          }
+          this.showNoData = false
+          if (this.myChart == null || this.myChart.isDisposed()) {
+            this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
+          }
+          let maxValue = 0
+          levelArr.forEach(l => {
+            const seriesData = this.form[l].map(d => {
+              if (maxValue < d.value) {
+                maxValue = d.value
+              }
+              return {
+                value: [d.time, d.value],
+                label: {
+                  color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+                  show: d.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+                },
+              }
+            })
+            series.push({
+              type: 'line',
+              name: this.levelEnumOptions[l],
+              symbolSize: seriesData && seriesData.length == 1 ? 5 : 0,
+              smooth: true,
+              data: seriesData,
+              itemStyle: {
+                color: this.__getAlarmLevelColorValue(l)
+              }
+            })
+            legendData.push({
+              name: this.levelEnumOptions[l],
+              // 强制设置图形为圆。
+              icon: 'circle',
+            })
+          })
+          this.options = {
+            tooltip: {
+              show: true,
+              trigger: 'axis',
+              className: 'port-detail-tooltip',
+              formatter: function (params) {
+                if (params == null || params.length == 0) {
+                  return ''
+                }
+                let str = ''
+                str += utils.timestampToString(params[0].value[0], 'MM-dd HH:mm') + "<br />";
+                params.forEach(param => {
+                  str += param.marker + param.seriesName + " : " + param.value[1] + (param.value[2] != null ? param.value[2] : '') + "<br />";
+                })
+                return str;
+              }
+            },
+            toolbox: {
+              show: false
+            },
+            legend: {
+              type: 'scroll',
+              show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
+              data: legendData,
+              textStyle: {
+                color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626"
+              },
+            },
+            "grid": {
+              top: 45,
+              left: 20,
+              right: 20,
+              bottom: 40,
+              containLabel: true
+            },
+            dataZoom: [{
+              type: 'slider',
+              orient: 'horizontal',
+              bottom: 15,
+              height: 20,
+              xAxisIndex: 0,
+              labelFormatter: params => {
+                let str = utils.timestampToString(params, 'MM-dd HH:mm').replace(' ', '\n')
+                return str
+              }
+            }],
+            xAxis: {
+              type: 'time',
+              boundaryGap: false,
+              min: this.beginTime,
+              max: this.endTime,
+              axisLine: {
+                "lineStyle": {
+                  "color": this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+                }
+              },
+              axisLabel: {
+                color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+                formatter: function (value, index) {
+                  return utils.timestampToString(value, 'MM-dd HH:mm')
+                }
+              },
+            },
+            yAxis: {
+              type: 'value',
+              interval: Math.ceil(maxValue / 5),
+              splitNumber: 5,
+              min: 0,
+              max: Math.ceil(maxValue / 5) * 5,
+              axisLine: {
+                show: true,
+                "lineStyle": {
+                  "color": this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+                }
+              },
+              splitLine: {
+                lineStyle: {
+                  color: [
+                    this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+                  ]
+                }
+              },
+              axisTick: {
+                lineStyle: {
+                  color: this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+                }
+              },
+              axisLabel: {
+                color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+                formatter: function (value) {
+                  if (parseFloat(value).toString() === "NaN") {
+                    return value
+                  }
+                  return Math.floor(100 * parseFloat(value)) / 100
+                }
+              },
+            },
+            series: series
+          }
+          this.myChart.setOption(this.options, true)
+          this.isBeeper = true
+        } else {
+          this.$refs.errNotice.open(res.message)
         }
+      })
+
+    },
+    getTimeRangeTime(settingData) {
+      if (settingData.timeRange === '1') {
+        const times = new Date()
+        this.beginTime = times.getTime() - 86400000
+        this.endTime = times.getTime()
+      } else if (settingData.timeRange === '3') {
+        const times = new Date()
+        this.beginTime = times.getTime() - 86400000 * 3
+        this.endTime = times.getTime()
+      } else if (settingData.timeRange === '7') {
+        const times = new Date()
+        this.beginTime = times.getTime() - 86400000 * 7
+        this.endTime = times.getTime()
+      } else if (settingData.timeRange === '30') {
+        const times = new Date()
+        this.beginTime = times.getTime() - 86400000 * 30
+        this.endTime = times.getTime()
+      } else if (settingData.timeRange === 'custom') {
+        this.beginTime = new Date(settingData.dateTimeRange[0]).getTime()
+        this.endTime = new Date(settingData.dateTimeRange[1]).getTime()
+      } else if (settingData.timeRange === 'few') {
+        const times = new Date()
+        this.beginTime = times.getTime() - 3600000 * settingData.fewHours
+        this.endTime = times.getTime()
       }
     }
-   }
+  }
+}
 </script>
 
 <style lang="scss" scoped>
-  .lineChart-container {
-    width: 100%;
-    height: 100%;
-    margin: 0 auto;
-    background: var(--dashboard-chart-bg);
-  }
+.lineChart-container {
+  width: 100%;
+  height: 100%;
+  margin: 0 auto;
+  background: var(--dashboard-chart-bg);
+}
 </style>

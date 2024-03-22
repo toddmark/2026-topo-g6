@@ -1,11 +1,13 @@
 <template>
   <div class="lineChart-container">
-    <template  v-if="(lineTable == 'line' && form && form.length > 0) || (lineTable == 'table' && tableList && tableList.length > 0) ">
+    <template
+      v-if="(lineTable == 'line' && form && form.length > 0) || (lineTable == 'table' && tableList && tableList.length > 0) ">
       <div ref="chart" class="line-chart" v-show="lineTable == 'line'" key="line"></div>
       <div class="wd-table-wrapper" key="table" v-show="lineTable == 'table'">
         <div class="table-header">
           <div class="front-sec">
-            <hite-select v-model="itemId" :options="itemOptions" style="width: 100%;" @change="itemIdChange"></hite-select>
+            <hite-select v-model="itemId" :options="itemOptions" style="width: 100%;"
+                         @change="itemIdChange"></hite-select>
             <!-- <hite-radio-group v-model="tableType" :type="'button'" :options="[{label: '归并值', value: '1'}, {label: '实际值', value: '2'}]" style="margin-left: 8px;" @change="tableTypeChange"></hite-radio-group> -->
           </div>
           <div class="behind-sec">
@@ -15,7 +17,8 @@
               <span :class="{active: timeSelected == '7d'}" @click="tableTimeChange(7)">7d</span>
               <span :class="{active: timeSelected == '30d'}" @click="tableTimeChange(30)">30d</span>
             </div>
-            <img src="static/images/wd-performance-line.svg" style="width: 32px; height: 32px; cursor: pointer;" alt="折线" @click="changeToChart">
+            <img src="static/images/wd-performance-line.svg" style="width: 32px; height: 32px; cursor: pointer;"
+                 alt="折线" @click="changeToChart">
           </div>
         </div>
         <div class="wd-table-content" ref="wd-table-content">
@@ -56,991 +59,494 @@
         </div>
       </div>
     </template>
-    <no-data v-if="isBeeper && !((lineTable == 'line' && form && form.length > 0) || (lineTable == 'table' && tableList && tableList.length > 0))"></no-data>
-    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency" @beep="beeperRepait"></hite-beeper>
+    <no-data
+      v-if="isBeeper && !((lineTable == 'line' && form && form.length > 0) || (lineTable == 'table' && tableList && tableList.length > 0))"></no-data>
+    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency"
+                 @beep="beeperRepait"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
 <script>
-   import * as echarts from 'echarts';
-   import widgetService from '@/api/home/widget/widgetService.js';
-   import utils from '@/utils/utils.js'
-   import errNotice from "@/app/home/components/err-notice/index.vue"
-   import { pageSizes } from '@/app/home/common/index.js'
-   import noData from "@/app/home/components/no-data"
+import * as echarts from 'echarts';
+import widgetService from '@/api/home/widget/widgetService.js';
+import utils from '@/utils/utils.js'
+import errNotice from "@/app/home/components/err-notice/index.vue"
+import {pageSizes} from '@/app/home/common/index.js'
+import noData from "@/app/home/components/no-data"
 
-   export default {
-    name: 'lineChart',
-    components: {
-      errNotice,
-      noData
-    },
-    props: {
-      settingData: {
-        type: Object
-      }
-    },
-    data() {
-      return {
-        myChart: null,
-        form: null,
-        options: null,
-        beginTime: null,
-        endTime: null,
-        timeSelected: '',
-        lineTable: 'line',
-        lineTableLock: false,
-        itemId: null,
-        itemOptions: [],
-        tableType: '1',
-        tableConfig: {
-          selectMode: false,
-          columns: [
-            { name: "time", label: "时间", type: Date, width:180, widthFixed: true },
-            { name: "value", label: "值", width:100},
-          ],
-          tableHeight: undefined,
-          sort: { column: 'time', order: 'asc' },
-          showIndex: true,
-          pageNum: 1,
-          pageSize: 10,
-        },
-        tableList: [],
-        page: [],
-        pageCopy: [],
-        showTable: true,
-        isBeeper: false,
-        pageSizes: pageSizes,
-        theme: 'dark'
-      }
-    },
-    mounted() {
-      this.getTimeRangeTime(this.settingData)
-      if(this.settingData.timeRange == '1') {
-        this.timeSelected = '24h'
-      } else if(this.settingData.timeRange == '3') {
-        this.timeSelected = '3d'
-      } else if(this.settingData.timeRange == '7') {
-        this.timeSelected = '7d'
-      } else if(this.settingData.timeRange == '30') {
-        this.timeSelected = '30d'
-      }
-      this.init()
-      this.theme = window.localStorage.getItem('theme') || 'dark'
-      const _this = this
-      window.addEventListener("setItemEvent",function(e){
-        if(e.key === "theme"){
-          _this.theme = e.newValue
-          _this.lineTable == 'line' && _this.init()
-        }
-      })
-    },
-    methods: {
-      init() {
-        widgetService.queryWidgetByName.call(this, 'performance', {
-          beginTime: this.beginTime,
-          endTime: this.endTime,
-          config: this.settingData,
-          indicatorParams: this.settingData.indicatorPageSelected.map(item => ({
-            relateResourceId: this.settingData.relateResourceId,
-            relateResourceClass: this.settingData.relateResourceClass,
-            resourceClass: item.resourceClass,
-            resourceId: item.resourceId,
-            name: item.indicatorName,
-            itemName: item.itemName,
-            alias: item.alias,
-            unit: item.unit,
-            key: item.key,
-            config: item.config
-          }))
-        }).then(res => {
-          if(res.status == 200) {
-            this.form = res.data[0].list
-            if(!this.form || this.form.length === 0) {
-              return
-            }
-            let xAxisArr = []
-            const yAxisOptions = []
-            const leftYAxisIndexs = [] //放在左侧Y轴的序列索引
-            const legendData = []
-            const seriesData = []
-
-            const unitIndxObj = {}
-            let unitIndx = 0
-            this.itemOptions = []
-            this.form.forEach((item, index) => {
-              this.$set(item, 'itemId', index)
-              let alias = ''
-              if(JSON.parse(item.config).alias != null && JSON.parse(item.config).alias != '') {
-                alias = JSON.parse(item.config).alias
-              } else {
-                if(JSON.parse(item.config).key != null && JSON.parse(item.config).key != '') {
-                  alias = '['+ item.resourceLabel +']['+ item.indicatorLabel +']['+ item.indicatorItemLabel +'][' + item.key + ']'
-                } else {
-                  alias = '['+ item.resourceLabel +']['+ item.indicatorLabel +']['+ item.indicatorItemLabel +']'
-                }
-              }
-              this.$set(item, 'alias', alias)
-              this.itemOptions.push({
-                label: item.alias,
-                value: item.itemId
-              })
-              if(item.unit === '%') {
-                leftYAxisIndexs.push(index)
-                if(unitIndxObj['%'] == null) {
-                  unitIndxObj['%'] = unitIndx
-                }
-              }
-              legendData.push({
-                name: item.alias,
-                // 强制设置图形为圆。
-                icon: 'circle',
-              })
-              item.data && item.data.length > 0 && item.data.forEach(im => {
-                xAxisArr.push(im.time)
-              })
-            })
-            this.itemOptions.length > 0 && (this.itemId = this.itemOptions[0].value)
-            if(leftYAxisIndexs.length === 0) { // 如果leftYAxisIndexs为空，说明没有指标的单位为%，则取第一个索引放左侧Y轴
-              const unit = this.form[0].unit
-              leftYAxisIndexs.push(0)
-              if(unit == null || unit == '') {
-                unitIndxObj['no-unit'] = 0
-                if(unitIndxObj['no-unit'] == null) {
-                  unitIndxObj['no-unit'] = unitIndx
-                }
-              } else {
-                unitIndxObj[unit] = 0
-                if(unitIndxObj[unit] == null) {
-                  unitIndxObj[unit] = unitIndx
-                }
-              }
-
-              for(let i = 1; i < this.form.length; i++) {
-                if(unit == null || unit == '') {
-                  if(this.form[i].unit == null || this.form[i].unit == '') {
-                    leftYAxisIndexs.push(i)
-                    unitIndxObj['no-unit'] = i
-                  }
-                } else {
-                  if(this.form[i].unit == unit) {
-                    leftYAxisIndexs.push(i)
-                    unitIndxObj[unit] = i
-                  }
-                }
-              }
-            }
-            unitIndx++
-            xAxisArr = Array.from(new Set(xAxisArr))
-            xAxisArr.sort()
-            let max = 0
-            for(let idx of leftYAxisIndexs) {
-              this.form[idx].data.forEach(d => {
-                if(max < d.value) {
-                  max = d.value
-                }
-              }) 
-            }
-            yAxisOptions.push({
-              type: 'value',
-              // name: this.form[leftYAxisIndexs[0]].unit,
-              // nameLocation: 'end',
-              // nameTextStyle: {
-              //   align: 'center',
-              //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-              // },
-              // nameGap: 15,
-              interval: max / 5,
-              splitNumber: 5,
-              min: 0,
-              max: max,
-              position: 'left',
-              axisLine: {
-                show: true,
-                "lineStyle": {
-                  "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
-                }
-              },
-              splitLine: {
-                lineStyle: {
-                  color: [
-                    this.$$theme == 'dark'? "#555B67": "#DEDEDE"
-                  ]
-                }
-              },
-              axisTick: {
-                lineStyle: {
-                  color: this.$$theme == 'dark'? "#555B67": "#DEDEDE"
-                }
-              },
-              axisLabel: {
-                color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                formatter: value => {
-                  if(parseFloat(value).toString() === "NaN") {
-                    return value
-                  }
-                  // let v = Math.floor(100 * parseFloat(value)) / 100
-                  // v = this.numUnitTransf(v)
-                  // return v
-                  if(this.form[leftYAxisIndexs[0]].unit != '%') {
-                    return this.__tFormatUnit(value, this.form[leftYAxisIndexs[0]].unit)
-                  } else { // %的不转换
-                    return parseInt(value * 100) / 100 + this.form[leftYAxisIndexs[0]].unit
-                  }
-                }
-              }
-            })
-            leftYAxisIndexs.forEach(i => {
-              const lineData = this.form[i].data.map(item => ({
-                value: [item.time, item.value, this.form[i].unit],
-              }))
-              seriesData.push({
-                type: 'line',
-                name: this.form[i].alias,
-                symbolSize: lineData && lineData.length == 1? 5: 0,
-                smooth: true,
-                yAxisIndex: 0,
-                itemStyle: {
-                  color: this.$$colors[i]
-                },
-                connectNulls: false,
-                areaStyle: {
-                  color: {
-                    type: 'linear',
-                    x: 0,
-                    y: 0,
-                    x2: 0,
-                    y2: 1,
-                    colorStops: [{
-                        offset: 0, color: this.toColorRgba(this.$$colors[i], 0.3) // 0% 处的颜色
-                    }, {
-                        offset: 1, color: this.toColorRgba(this.$$colors[i], 0) // 100% 处的颜色
-                    }],
-                    global: false // 缺省为 false
-                  }
-                },
-                data: lineData
-              })
-            })
-            if(this.form.length > leftYAxisIndexs.length) {
-              let unitMaxObj = {}
-              this.form.forEach((item, index) => {
-                if(!leftYAxisIndexs.includes(index)) {
-                  if((item.unit == null || item.unit == '')) {
-                    item.data.forEach(d => {
-                      if(unitMaxObj['no-unit'] == null) {
-                        unitMaxObj['no-unit'] = d.value
-                      } else {
-                        if(unitMaxObj['no-unit'] < d.value) {
-                          unitMaxObj['no-unit'] = d.value
-                        }
-                      }
-                    })
-                  } else {
-                    item.data.forEach(d => {
-                      if(unitMaxObj[item.unit] == null) {
-                        unitMaxObj[item.unit] = d.value
-                      } else {
-                        if(unitMaxObj[item.unit] < d.value) {
-                          unitMaxObj[item.unit] = d.value
-                        }
-                      }
-                    })
-                  }
-                }
-              })
-              this.form.forEach((item, index) => {
-                if(!leftYAxisIndexs.includes(index)) {
-                  if((item.unit == null || item.unit == '')) {                 
-                    if(unitIndxObj['no-unit'] == null) {
-                      unitIndxObj['no-unit'] = unitIndx
-                      yAxisOptions.push({
-                        type: 'value',
-                        // name: item.unit,
-                        // nameLocation: 'end',
-                        // nameTextStyle: {
-                        //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                        // },
-                        interval: unitMaxObj['no-unit'] / 5,
-                        splitNumber: 5,
-                        min: 0,
-                        max: unitMaxObj['no-unit'],
-                        position: 'right',
-                        offset : 70 * (unitIndx - 1),
-                        axisLine: {
-                          show: true,
-                          "lineStyle": {
-                            "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
-                          }
-                        },
-                        splitLine: {
-                          lineStyle: {
-                            color: [
-                              this.$$theme == 'dark'? "#555B67": "#DEDEDE"
-                            ]
-                          }
-                        },
-                        axisTick: {
-                          lineStyle: {
-                            color: this.$$theme == 'dark'? "#555B67": "#DEDEDE"
-                          }
-                        },
-                        axisLabel: {
-                          color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                          formatter: value => {
-                            if(parseFloat(value).toString() === "NaN") {
-                              return value
-                            }
-                            // let v = Math.floor(100 * parseFloat(value)) / 100
-                            // v = this.numUnitTransf(v)
-                            // return v
-                            if(item.unit != '%') {
-                              return this.__tFormatUnit(value, item.unit)
-                            } else { // %的不转换
-                              return parseInt(value * 100) / 100 + item.unit
-                            }
-                          }
-                        }
-                      })
-                      unitIndx++                   
-                    }
-                  } else {                
-                    if(unitIndxObj[item.unit] == null) {
-                      unitIndxObj[item.unit] = unitIndx
-                      yAxisOptions.push({
-                        type: 'value',
-                        // name: item.unit,
-                        // nameLocation: 'end',
-                        // nameTextStyle: {
-                        //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                        // },
-                        interval: unitMaxObj[item.unit] / 5,
-                        splitNumber: 5,
-                        min: 0,
-                        max: unitMaxObj[item.unit],
-                        position: 'right',
-                        offset : 70 * (unitIndx - 1),
-                        axisLine: {
-                          show: true,
-                          "lineStyle": {
-                            "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
-                          }
-                        },
-                        splitLine: {
-                          lineStyle: {
-                            color: [
-                              this.$$theme == 'dark'? "#555B67": "#DEDEDE"
-                            ]
-                          }
-                        },
-                        axisTick: {
-                          lineStyle: {
-                            color: this.$$theme == 'dark'? "#555B67": "#DEDEDE"
-                          }
-                        },
-                        axisLabel: {
-                          color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                          formatter: value => {
-                            if(parseFloat(value).toString() === "NaN") {
-                              return value
-                            }
-                            // let v = Math.floor(100 * parseFloat(value)) / 100
-                            // v = this.numUnitTransf(v)
-                            // return v
-                            if(item.unit != '%') {
-                              return this.__tFormatUnit(value, item.unit)
-                            } else { // %的不转换
-                              return parseInt(value * 100) / 100 + item.unit
-                            }
-                          }
-                        }
-                      })
-                      unitIndx++
-                    }
-                  }
-                  const lineData = item.data.map(im => ({
-                    value: [im.time, im.value, item.unit],
-                  }))
-                  seriesData.push({
-                    type: 'line',
-                    name: item.alias,
-                    symbolSize: lineData && lineData.length == 1? 5: 0,
-                    smooth: true,
-                    yAxisIndex: unitIndxObj[(item.unit == null || item.unit == '')? 'no-unit': item.unit],
-                    itemStyle: {
-                      color: this.$$colors[index]
-                    },
-                    connectNulls: false,
-                    areaStyle: {
-                      color: {
-                      type: 'linear',
-                      x: 0,
-                      y: 0,
-                      x2: 0,
-                      y2: 1,
-                      colorStops: [{
-                            offset: 0, color: this.toColorRgba(this.$$colors[index], 0.3) // 0% 处的颜色
-                        }, {
-                            offset: 1, color: this.toColorRgba(this.$$colors[index], 0) // 100% 处的颜色
-                        }],
-                        global: false // 缺省为 false
-                      }
-                    },
-
-                    data: lineData,
-                  })
-                }
-              })
-            }
-            this.options = {
-              toolbox: {
-                itemGap: 0,
-                itemSize: 32,
-                showTitle: false,
-                right: 14,
-                feature: {
-                  my24h: {
-                    show: true,
-                    title: '近24小时',
-                    icon: this.timeSelected == '24h'? 'image://static/images/wd-performance-24h-active.svg': this.$$theme == 'dark'? 'image://static/images/wd-performance-24h-dark.svg': 'image://static/images/wd-performance-24h-light.svg',
-                    onclick: () => {
-                      this.timeSelected = '24h'
-                      this.getTimeRangeTime({ timeRange: '1'})
-                      this.repaitChart()
-                    }
-                  },
-                  my3d: {
-                    show: true,
-                    title: '近3天',
-                    icon: this.timeSelected == '3d'? 'image://static/images/wd-performance-3d-active.svg': this.$$theme == 'dark'? 'image://static/images/wd-performance-3d-dark.svg': 'image://static/images/wd-performance-3d-light.svg',
-                    onclick: () => {
-                      this.timeSelected = '3d'
-                      this.getTimeRangeTime({ timeRange: '3'})
-                      this.repaitChart()
-                    }
-                  },
-                  my7d: {
-                    show: true,
-                    title: '近7天',
-                    icon: this.timeSelected == '7d'? 'image://static/images/wd-performance-7d-active.svg': this.$$theme == 'dark'? 'image://static/images/wd-performance-7d-dark.svg': 'image://static/images/wd-performance-7d-light.svg',
-                    onclick: () => {
-                      this.timeSelected = '7d'
-                      this.getTimeRangeTime({ timeRange: '7'})
-                      this.repaitChart()
-                    }
-                  },
-                  my30d: {
-                    show: true,
-                    title: '近30天',
-                    icon: this.timeSelected == '30d'? 'image://static/images/wd-performance-30d-active.svg': this.$$theme == 'dark'? 'image://static/images/wd-performance-30d-dark.svg': 'image://static/images/wd-performance-30d-light.svg',
-                    onclick: () => {
-                      this.timeSelected = '30d'
-                      this.getTimeRangeTime({ timeRange: '30'})
-                      this.repaitChart()
-                    }
-                  },
-                  myTableLine: {
-                      show: true,
-                      title: '表格',
-                      icon: 'image://static/images/wd-performance-table.svg',
-                      onclick: () => {
-                        if(this.lineTableLock) {
-                          return
-                        }
-                        this.lineTableLock = true
-                        this.tableType = '1'
-                        this.tableList = this.form
-                        this.genTableData()
-                        this.lineTable = 'table'
-                        this.$nextTick(() => {
-                          if(this.$refs['wd-table-content']) {
-                            const tableHeight = this.$refs['wd-table-content'].clientHeight
-                            this.tableConfig.tableHeight = tableHeight - 33
-                          }
-                          this.lineTableLock = false
-                        })
-                      }
-                  }
-                }
-              },
-              tooltip: {
-                show: true,
-                trigger: 'axis',
-                className: 'port-detail-tooltip',
-                formatter: function(params) {
-                  if(params == null || params.length == 0) {
-                    return ''
-                  }
-                  let str = ''
-                  str += utils.timestampToString(params[0].value[0], 'MM-dd HH:mm') + "<br />";
-                  params.forEach(param => {
-                    str += param.marker + (param.value[1] != null? param.value[1]: '') + (param.value[2] != null? param.value[2]: '') + "<br />";
-                  })
-                  return str;
-                }
-              },
-              legend: {
-                type: 'scroll',
-                // right: 150,
-                padding: [5, 180],
-                show: true,
-                data: legendData,
-                textStyle: {
-                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626"
-                },
-              },
-              dataZoom: [{
-                type: 'slider',
-                orient: 'horizontal',
-                bottom: 20,
-                xAxisIndex: 0,
-                // showDetail: false,
-                labelFormatter: params => {
-                  let str = utils.timestampToString(params, 'MM-dd HH:mm').replace(' ', '\n')
-                  return str
-                }
-              }],
-              grid: {
-                left: 20,
-                right: 50,
-                top: 60,
-                bottom: 60,
-              },
-              xAxis: {
-                type: 'time',
-                boundaryGap: false,
-                data: xAxisArr,
-                min: this.beginTime,
-                max: this.endTime,
-                axisLine: {
-                  "lineStyle": {
-                    "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
-                  }
-                },
-                axisLabel: {
-                  color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                  formatter: function (value, index) {
-                      return utils.timestampToString(value, 'MM-dd HH:mm')
-                  }
-                },
-              },
-              yAxis: yAxisOptions,
-              series: seriesData
-            };
-            this.$nextTick(() => {
-              if(this.$refs.chart) {
-                this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
-                this.myChart.setOption(this.options, true)
-                this.isBeeper = true
-              }
-            })
-          } else {
-            this.$refs.errNotice && this.$refs.errNotice.open(res.message)
-          }
-        })
+export default {
+  name: 'lineChart',
+  components: {
+    errNotice,
+    noData
+  },
+  props: {
+    settingData: {
+      type: Object
+    }
+  },
+  data() {
+    return {
+      myChart: null,
+      form: null,
+      options: null,
+      beginTime: null,
+      endTime: null,
+      timeSelected: '',
+      lineTable: 'line',
+      lineTableLock: false,
+      itemId: null,
+      itemOptions: [],
+      tableType: '1',
+      tableConfig: {
+        selectMode: false,
+        columns: [
+          {name: "time", label: "时间", type: Date, width: 180, widthFixed: true},
+          {name: "value", label: "值", width: 100},
+        ],
+        tableHeight: undefined,
+        sort: {column: 'time', order: 'asc'},
+        showIndex: true,
+        pageNum: 1,
+        pageSize: 10,
       },
-      repaitChart() {
-        return widgetService.queryWidgetByName.call(this, 'performance', {
-          beginTime: this.beginTime,
-          endTime: this.endTime,
-          config: this.settingData,
-          indicatorParams: this.settingData.indicatorPageSelected.map(item => ({
-            relateResourceId: this.settingData.relateResourceId,
-            relateResourceClass: this.settingData.relateResourceClass,
-            resourceClass: item.resourceClass,
-            resourceId: item.resourceId,
-            name: item.indicatorName,
-            itemName: item.itemName,
-            alias: item.alias,
-            unit: item.unit,
-            key: item.key,
-            config: item.config
-          }))
-        }).then(res => {
-          if(res.status == 200) {
-            this.form = res.data[0].list
-            if(!this.form || this.form.length === 0) {
-              return
-            }
-            let xAxisArr = []
-            const yAxisOptions = []
-            const leftYAxisIndexs = [] //放在左侧Y轴的序列索引
-            const legendData = []
-            const seriesData = []
+      tableList: [],
+      page: [],
+      pageCopy: [],
+      showTable: true,
+      isBeeper: false,
+      pageSizes: pageSizes,
+    }
+  },
+  mounted() {
+    this.getTimeRangeTime(this.settingData)
+    if (this.settingData.timeRange == '1') {
+      this.timeSelected = '24h'
+    } else if (this.settingData.timeRange == '3') {
+      this.timeSelected = '3d'
+    } else if (this.settingData.timeRange == '7') {
+      this.timeSelected = '7d'
+    } else if (this.settingData.timeRange == '30') {
+      this.timeSelected = '30d'
+    }
+    this.init()
+  },
+  beforeDestroy() {
+    if (this.myChart) {
+      this.myChart.dispose();
+      this.myChart = null;
+    }
+  },
+  methods: {
+    init() {
+      widgetService.queryWidgetByName.call(this, 'performance', {
+        beginTime: this.beginTime,
+        endTime: this.endTime,
+        config: this.settingData,
+        indicatorParams: this.settingData.indicatorPageSelected.map(item => ({
+          relateResourceId: this.settingData.relateResourceId,
+          relateResourceClass: this.settingData.relateResourceClass,
+          resourceClass: item.resourceClass,
+          resourceId: item.resourceId,
+          name: item.indicatorName,
+          itemName: item.itemName,
+          alias: item.alias,
+          unit: item.unit,
+          key: item.key,
+          config: item.config
+        }))
+      }).then(res => {
+        if (res.status == 200) {
+          this.form = res.data[0].list
+          if (!this.form || this.form.length === 0) {
+            return
+          }
+          let xAxisArr = []
+          const yAxisOptions = []
+          const leftYAxisIndexs = [] //放在左侧Y轴的序列索引
+          const legendData = []
+          const seriesData = []
 
-            const unitIndxObj = {}
-            let unitIndx = 0
-            this.itemOptions = []
+          const unitIndxObj = {}
+          let unitIndx = 0
+          this.itemOptions = []
+          this.form.forEach((item, index) => {
+            this.$set(item, 'itemId', index)
+            let alias = ''
+            if (JSON.parse(item.config).alias != null && JSON.parse(item.config).alias != '') {
+              alias = JSON.parse(item.config).alias
+            } else {
+              if (JSON.parse(item.config).key != null && JSON.parse(item.config).key != '') {
+                alias = '[' + item.resourceLabel + '][' + item.indicatorLabel + '][' + item.indicatorItemLabel + '][' + item.key + ']'
+              } else {
+                alias = '[' + item.resourceLabel + '][' + item.indicatorLabel + '][' + item.indicatorItemLabel + ']'
+              }
+            }
+            this.$set(item, 'alias', alias)
+            this.itemOptions.push({
+              label: item.alias,
+              value: item.itemId
+            })
+            if (item.unit === '%') {
+              leftYAxisIndexs.push(index)
+              if (unitIndxObj['%'] == null) {
+                unitIndxObj['%'] = unitIndx
+              }
+            }
+            legendData.push({
+              name: item.alias,
+              // 强制设置图形为圆。
+              icon: 'circle',
+            })
+            item.data && item.data.length > 0 && item.data.forEach(im => {
+              xAxisArr.push(im.time)
+            })
+          })
+          this.itemOptions.length > 0 && (this.itemId = this.itemOptions[0].value)
+          if (leftYAxisIndexs.length === 0) { // 如果leftYAxisIndexs为空，说明没有指标的单位为%，则取第一个索引放左侧Y轴
+            const unit = this.form[0].unit
+            leftYAxisIndexs.push(0)
+            if (unit == null || unit == '') {
+              unitIndxObj['no-unit'] = 0
+              if (unitIndxObj['no-unit'] == null) {
+                unitIndxObj['no-unit'] = unitIndx
+              }
+            } else {
+              unitIndxObj[unit] = 0
+              if (unitIndxObj[unit] == null) {
+                unitIndxObj[unit] = unitIndx
+              }
+            }
+
+            for (let i = 1; i < this.form.length; i++) {
+              if (unit == null || unit == '') {
+                if (this.form[i].unit == null || this.form[i].unit == '') {
+                  leftYAxisIndexs.push(i)
+                  unitIndxObj['no-unit'] = i
+                }
+              } else {
+                if (this.form[i].unit == unit) {
+                  leftYAxisIndexs.push(i)
+                  unitIndxObj[unit] = i
+                }
+              }
+            }
+          }
+          unitIndx++
+          xAxisArr = Array.from(new Set(xAxisArr))
+          xAxisArr.sort()
+          let max = 0
+          for (let idx of leftYAxisIndexs) {
+            this.form[idx].data.forEach(d => {
+              if (max < d.value) {
+                max = d.value
+              }
+            })
+          }
+          yAxisOptions.push({
+            type: 'value',
+            // name: this.form[leftYAxisIndexs[0]].unit,
+            // nameLocation: 'end',
+            // nameTextStyle: {
+            //   align: 'center',
+            //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+            // },
+            // nameGap: 15,
+            interval: max / 5,
+            splitNumber: 5,
+            min: 0,
+            max: max,
+            position: 'left',
+            axisLine: {
+              show: true,
+              "lineStyle": {
+                "color": this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+              }
+            },
+            splitLine: {
+              lineStyle: {
+                color: [
+                  this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+                ]
+              }
+            },
+            axisTick: {
+              lineStyle: {
+                color: this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+              }
+            },
+            axisLabel: {
+              color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+              formatter: value => {
+                if (parseFloat(value).toString() === "NaN") {
+                  return value
+                }
+                // let v = Math.floor(100 * parseFloat(value)) / 100
+                // v = this.numUnitTransf(v)
+                // return v
+                if (this.form[leftYAxisIndexs[0]].unit != '%') {
+                  return this.__tFormatUnit(value, this.form[leftYAxisIndexs[0]].unit)
+                } else { // %的不转换
+                  return parseInt(value * 100) / 100 + this.form[leftYAxisIndexs[0]].unit
+                }
+              }
+            }
+          })
+          leftYAxisIndexs.forEach(i => {
+            const lineData = this.form[i].data.map(item => ({
+              value: [item.time, item.value, this.form[i].unit],
+            }))
+            seriesData.push({
+              type: 'line',
+              name: this.form[i].alias,
+              symbolSize: lineData && lineData.length == 1 ? 5 : 0,
+              smooth: true,
+              yAxisIndex: 0,
+              itemStyle: {
+                color: this.$$colors[i]
+              },
+              connectNulls: false,
+              areaStyle: {
+                color: {
+                  type: 'linear',
+                  x: 0,
+                  y: 0,
+                  x2: 0,
+                  y2: 1,
+                  colorStops: [{
+                    offset: 0, color: this.toColorRgba(this.$$colors[i], 0.3) // 0% 处的颜色
+                  }, {
+                    offset: 1, color: this.toColorRgba(this.$$colors[i], 0) // 100% 处的颜色
+                  }],
+                  global: false // 缺省为 false
+                }
+              },
+              data: lineData
+            })
+          })
+          if (this.form.length > leftYAxisIndexs.length) {
+            let unitMaxObj = {}
             this.form.forEach((item, index) => {
-              this.$set(item, 'itemId', index)
-              let alias = ''
-              if(JSON.parse(item.config).alias != null && JSON.parse(item.config).alias != '') {
-                alias = JSON.parse(item.config).alias
-              } else {
-                if(JSON.parse(item.config).key != null && JSON.parse(item.config).key != '') {
-                  alias = '['+ item.resourceLabel +']['+ item.indicatorLabel +']['+ item.indicatorItemLabel +'][' + item.key + ']'
-                } else {
-                  alias = '['+ item.resourceLabel +']['+ item.indicatorLabel +']['+ item.indicatorItemLabel +']'
-                }
-              }
-              this.$set(item, 'alias', alias)
-              this.itemOptions.push({
-                label: item.alias,
-                value: item.itemId
-              })
-              if(item.unit === '%') {
-                leftYAxisIndexs.push(index)
-                if(unitIndxObj['%'] == null) {
-                  unitIndxObj['%'] = unitIndx
-                }
-              }
-              legendData.push({
-                name: item.alias,
-                // 强制设置图形为圆。
-                icon: 'circle',
-              })
-              item.data && item.data.length > 0 && item.data.forEach(im => {
-                xAxisArr.push(im.time)
-              })
-            })
-            this.itemOptions.length > 0 && (this.itemId = this.itemOptions[0].value)
-            if(leftYAxisIndexs.length === 0) { // 如果leftYAxisIndexs为空，说明没有指标的单位为%，则取第一个索引放左侧Y轴
-              const unit = this.form[0].unit
-              leftYAxisIndexs.push(0)
-              if(unit == null || unit == '') {
-                unitIndxObj['no-unit'] = 0
-                if(unitIndxObj['no-unit'] == null) {
-                  unitIndxObj['no-unit'] = unitIndx
-                }
-              } else {
-                unitIndxObj[unit] = 0
-                if(unitIndxObj[unit] == null) {
-                  unitIndxObj[unit] = unitIndx
-                }
-              }
-
-              for(let i = 1; i < this.form.length; i++) {
-                if(unit == null || unit == '') {
-                  if(this.form[i].unit == null || this.form[i].unit == '') {
-                    leftYAxisIndexs.push(i)
-                    unitIndxObj['no-unit'] = i
-                  }
-                } else {
-                  if(this.form[i].unit == unit) {
-                    leftYAxisIndexs.push(i)
-                    unitIndxObj[unit] = i
-                  }
-                }
-              }
-            }
-            unitIndx++
-            xAxisArr = Array.from(new Set(xAxisArr))
-            xAxisArr.sort()
-            let max = 0
-            for(let idx of leftYAxisIndexs) {
-              this.form[idx].data.forEach(d => {
-                if(max < d.value) {
-                  max = d.value
-                }
-              }) 
-            }
-            yAxisOptions.push({
-              type: 'value',
-              // name: this.form[leftYAxisIndexs[0]].unit,
-              // nameLocation: 'end',
-              // nameTextStyle: {
-              //   align: 'center',
-              //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-              // },
-              // nameGap: 15,
-              interval: max / 5,
-              splitNumber: 5,
-              min: 0,
-              max: max,
-              position: 'left',
-              axisLine: {
-                show: true,
-                "lineStyle": {
-                  "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
-                }
-              },
-              splitLine: {
-                lineStyle: {
-                  color: [
-                    this.$$theme == 'dark'? "#555B67": "#DEDEDE"
-                  ]
-                }
-              },
-              axisTick: {
-                lineStyle: {
-                  color: this.$$theme == 'dark'? "#555B67": "#DEDEDE"
-                }
-              },
-              axisLabel: {
-                color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                formatter: value => {
-                  if(parseFloat(value).toString() === "NaN") {
-                    return value
-                  }
-                  // let v = Math.floor(100 * parseFloat(value)) / 100
-                  // v = this.numUnitTransf(v)
-                  // return v
-                  if(this.form[leftYAxisIndexs[0]].unit != '%') {
-                    return this.__tFormatUnit(value, this.form[leftYAxisIndexs[0]].unit)
-                  } else { // %的不转换
-                    return parseInt(value * 100) / 100 + this.form[leftYAxisIndexs[0]].unit
-                  }
-                }
-              }
-            })
-            leftYAxisIndexs.forEach(i => {
-              const lineData = this.form[i].data.map(im => ({
-                value: [im.time, im.value, im.unit],
-              }))
-              seriesData.push({
-                type: 'line',
-                name: this.form[i].alias,
-                symbolSize: lineData && lineData.length == 1? 5: 0,
-                smooth: true,
-                yAxisIndex: 0,
-                itemStyle: {
-                  color: this.$$colors[i]
-                },
-                connectNulls: false,
-                areaStyle: {
-                  color: {
-                    type: 'linear',
-                    x: 0,
-                    y: 0,
-                    x2: 0,
-                    y2: 1,
-                    colorStops: [{
-                        offset: 0, color: this.toColorRgba(this.$$colors[i], 0.3) // 0% 处的颜色
-                    }, {
-                        offset: 1, color: this.toColorRgba(this.$$colors[i], 0) // 100% 处的颜色
-                    }],
-                    global: false // 缺省为 false
-                  }
-                },
-                data: lineData,
-              })
-            })
-            if(this.form.length > leftYAxisIndexs.length) {
-              let unitMaxObj = {}
-              this.form.forEach((item, index) => {
-                if(!leftYAxisIndexs.includes(index)) {
-                  if((item.unit == null || item.unit == '')) {
-                    item.data.forEach(d => {
-                      if(unitMaxObj['no-unit'] == null) {
+              if (!leftYAxisIndexs.includes(index)) {
+                if ((item.unit == null || item.unit == '')) {
+                  item.data.forEach(d => {
+                    if (unitMaxObj['no-unit'] == null) {
+                      unitMaxObj['no-unit'] = d.value
+                    } else {
+                      if (unitMaxObj['no-unit'] < d.value) {
                         unitMaxObj['no-unit'] = d.value
-                      } else {
-                        if(unitMaxObj['no-unit'] < d.value) {
-                          unitMaxObj['no-unit'] = d.value
-                        }
                       }
-                    })
-                  } else {
-                    item.data.forEach(d => {
-                      if(unitMaxObj[item.unit] == null) {
+                    }
+                  })
+                } else {
+                  item.data.forEach(d => {
+                    if (unitMaxObj[item.unit] == null) {
+                      unitMaxObj[item.unit] = d.value
+                    } else {
+                      if (unitMaxObj[item.unit] < d.value) {
                         unitMaxObj[item.unit] = d.value
-                      } else {
-                        if(unitMaxObj[item.unit] < d.value) {
-                          unitMaxObj[item.unit] = d.value
+                      }
+                    }
+                  })
+                }
+              }
+            })
+            this.form.forEach((item, index) => {
+              if (!leftYAxisIndexs.includes(index)) {
+                if ((item.unit == null || item.unit == '')) {
+                  if (unitIndxObj['no-unit'] == null) {
+                    unitIndxObj['no-unit'] = unitIndx
+                    yAxisOptions.push({
+                      type: 'value',
+                      // name: item.unit,
+                      // nameLocation: 'end',
+                      // nameTextStyle: {
+                      //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                      // },
+                      interval: unitMaxObj['no-unit'] / 5,
+                      splitNumber: 5,
+                      min: 0,
+                      max: unitMaxObj['no-unit'],
+                      position: 'right',
+                      offset: 70 * (unitIndx - 1),
+                      axisLine: {
+                        show: true,
+                        "lineStyle": {
+                          "color": this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+                        }
+                      },
+                      splitLine: {
+                        lineStyle: {
+                          color: [
+                            this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+                          ]
+                        }
+                      },
+                      axisTick: {
+                        lineStyle: {
+                          color: this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+                        }
+                      },
+                      axisLabel: {
+                        color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+                        formatter: value => {
+                          if (parseFloat(value).toString() === "NaN") {
+                            return value
+                          }
+                          // let v = Math.floor(100 * parseFloat(value)) / 100
+                          // v = this.numUnitTransf(v)
+                          // return v
+                          if (item.unit != '%') {
+                            return this.__tFormatUnit(value, item.unit)
+                          } else { // %的不转换
+                            return parseInt(value * 100) / 100 + item.unit
+                          }
                         }
                       }
                     })
+                    unitIndx++
+                  }
+                } else {
+                  if (unitIndxObj[item.unit] == null) {
+                    unitIndxObj[item.unit] = unitIndx
+                    yAxisOptions.push({
+                      type: 'value',
+                      // name: item.unit,
+                      // nameLocation: 'end',
+                      // nameTextStyle: {
+                      //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                      // },
+                      interval: unitMaxObj[item.unit] / 5,
+                      splitNumber: 5,
+                      min: 0,
+                      max: unitMaxObj[item.unit],
+                      position: 'right',
+                      offset: 70 * (unitIndx - 1),
+                      axisLine: {
+                        show: true,
+                        "lineStyle": {
+                          "color": this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+                        }
+                      },
+                      splitLine: {
+                        lineStyle: {
+                          color: [
+                            this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+                          ]
+                        }
+                      },
+                      axisTick: {
+                        lineStyle: {
+                          color: this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+                        }
+                      },
+                      axisLabel: {
+                        color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+                        formatter: value => {
+                          if (parseFloat(value).toString() === "NaN") {
+                            return value
+                          }
+                          // let v = Math.floor(100 * parseFloat(value)) / 100
+                          // v = this.numUnitTransf(v)
+                          // return v
+                          if (item.unit != '%') {
+                            return this.__tFormatUnit(value, item.unit)
+                          } else { // %的不转换
+                            return parseInt(value * 100) / 100 + item.unit
+                          }
+                        }
+                      }
+                    })
+                    unitIndx++
                   }
                 }
-              })
-              this.form.forEach((item, index) => {
-                if(!leftYAxisIndexs.includes(index)) {
-                  if((item.unit == null || item.unit == '')) {
-                    if(unitIndxObj['no-unit'] == null) {
-                      unitIndxObj['no-unit'] = unitIndx
-                      yAxisOptions.push({
-                        type: 'value',
-                        // name: item.unit,
-                        // nameLocation: 'end',
-                        // nameTextStyle: {
-                        //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                        // },
-                        interval: unitMaxObj['no-unit'] / 5,
-                        splitNumber: 5,
-                        min: 0,
-                        max: unitMaxObj['no-unit'],
-                        position: 'right',
-                        offset : 70 * (unitIndx - 1),
-                        axisLine: {
-                          show: true,
-                          "lineStyle": {
-                            "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
-                          }
-                        },
-                        splitLine: {
-                          lineStyle: {
-                            color: [
-                              this.$$theme == 'dark'? "#555B67": "#DEDEDE"
-                            ]
-                          }
-                        },
-                        axisTick: {
-                          lineStyle: {
-                            color: this.$$theme == 'dark'? "#555B67": "#DEDEDE"
-                          }
-                        },
-                        axisLabel: {
-                          color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                          formatter: value => {
-                            if(parseFloat(value).toString() === "NaN") {
-                              return value
-                            }
-                            // let v = Math.floor(100 * parseFloat(value)) / 100
-                            // v = this.numUnitTransf(v)
-                            // return v
-                            if(item.unit != '%') {
-                              return this.__tFormatUnit(value, item.unit)
-                            } else { // %的不转换
-                              return parseInt(value * 100) / 100 + item.unit
-                            }
-                          }
-                        }
-                      })
-                      unitIndx++
-                    }
-                  } else {
-                    if(unitIndxObj[item.unit] == null) {
-                      unitIndxObj[item.unit] = unitIndx
-                      yAxisOptions.push({
-                        type: 'value',
-                        // name: item.unit,
-                        // nameLocation: 'end',
-                        // nameTextStyle: {
-                        //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                        // },
-                        interval: unitMaxObj[item.unit] / 5,
-                        splitNumber: 5,
-                        min: 0,
-                        max: unitMaxObj[item.unit],
-                        position: 'right',
-                        offset : 70 * (unitIndx - 1),
-                        axisLine: {
-                          show: true,
-                          "lineStyle": {
-                            "color": this.$$theme == 'dark'? "#555B67": "#DEDEDE"
-                          }
-                        },
-                        splitLine: {
-                          lineStyle: {
-                            color: [
-                              this.$$theme == 'dark'? "#555B67": "#DEDEDE"
-                            ]
-                          }
-                        },
-                        axisTick: {
-                          lineStyle: {
-                            color: this.$$theme == 'dark'? "#555B67": "#DEDEDE"
-                          }
-                        },
-                        axisLabel: {
-                          color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                          formatter: value => {
-                            if(parseFloat(value).toString() === "NaN") {
-                              return value
-                            }
-                            // let v = Math.floor(100 * parseFloat(value)) / 100
-                            // v = this.numUnitTransf(v)
-                            // return v
-                            if(item.unit != '%') {
-                              return this.__tFormatUnit(value, item.unit)
-                            } else { // %的不转换
-                              return parseInt(value * 100) / 100 + item.unit
-                            }
-                          }
-                        }
-                      })
-                      unitIndx++
-                    }
-                  }
-                  const lineData = item.data.map(im => ({
-                    value: [im.time, im.value, item.unit],
-                  }))
-                  seriesData.push({
-                    type: 'line',
-                    name: item.alias,
-                    symbolSize: lineData && lineData.length == 1? 5: 0,
-                    smooth: true,
-                    yAxisIndex: unitIndxObj[(item.unit == null || item.unit == '')? 'no-unit': item.unit],
-                    itemStyle: {
-                      color: this.$$colors[index]
-                    },
-                    connectNulls: false,
-                    areaStyle: {
-                      color: {
+                const lineData = item.data.map(im => ({
+                  value: [im.time, im.value, item.unit],
+                }))
+                seriesData.push({
+                  type: 'line',
+                  name: item.alias,
+                  symbolSize: lineData && lineData.length == 1 ? 5 : 0,
+                  smooth: true,
+                  yAxisIndex: unitIndxObj[(item.unit == null || item.unit == '') ? 'no-unit' : item.unit],
+                  itemStyle: {
+                    color: this.$$colors[index]
+                  },
+                  connectNulls: false,
+                  areaStyle: {
+                    color: {
                       type: 'linear',
                       x: 0,
                       y: 0,
                       x2: 0,
                       y2: 1,
                       colorStops: [{
-                            offset: 0, color: this.toColorRgba(this.$$colors[index], 0.3) // 0% 处的颜色
-                        }, {
-                            offset: 1, color: this.toColorRgba(this.$$colors[index], 0) // 100% 处的颜色
-                        }],
-                        global: false // 缺省为 false
-                      }
-                    },
-                    data: lineData,
-                  })
-                }
-              })
-            }
-            this.options.toolbox.feature = {
-              my24h: {
-                show: true,
-                title: '近24小时',
-                icon: this.timeSelected == '24h'? 'image://static/images/wd-performance-24h-active.svg': this.$$theme == 'dark'? 'image://static/images/wd-performance-24h-dark.svg': 'image://static/images/wd-performance-24h-light.svg',
-                onclick: () => {
-                  this.timeSelected = '24h'
-                  this.getTimeRangeTime({ timeRange: '1'})
-                  this.repaitChart()
-                }
-              },
-              my3d: {
-                show: true,
-                title: '近3天',
-                icon: this.timeSelected == '3d'? 'image://static/images/wd-performance-3d-active.svg': this.$$theme == 'dark'? 'image://static/images/wd-performance-3d-dark.svg': 'image://static/images/wd-performance-3d-light.svg',
-                onclick: () => {
-                  this.timeSelected = '3d'
-                  this.getTimeRangeTime({ timeRange: '3'})
-                  this.repaitChart()
-                }
-              },
-              my7d: {
-                show: true,
-                title: '近7天',
-                icon: this.timeSelected == '7d'? 'image://static/images/wd-performance-7d-active.svg': this.$$theme == 'dark'? 'image://static/images/wd-performance-7d-dark.svg': 'image://static/images/wd-performance-7d-light.svg',
-                onclick: () => {
-                  this.timeSelected = '7d'
-                  this.getTimeRangeTime({ timeRange: '7'})
-                  this.repaitChart()
-                }
-              },
-              my30d: {
-                show: true,
-                title: '近30天',
-                icon: this.timeSelected == '30d'? 'image://static/images/wd-performance-30d-active.svg': this.$$theme == 'dark'? 'image://static/images/wd-performance-30d-dark.svg': 'image://static/images/wd-performance-30d-light.svg',
-                onclick: () => {
-                  this.timeSelected = '30d'
-                  this.getTimeRangeTime({ timeRange: '30'})
-                  this.repaitChart()
-                }
-              },
-              myTableLine: {
+                        offset: 0, color: this.toColorRgba(this.$$colors[index], 0.3) // 0% 处的颜色
+                      }, {
+                        offset: 1, color: this.toColorRgba(this.$$colors[index], 0) // 100% 处的颜色
+                      }],
+                      global: false // 缺省为 false
+                    }
+                  },
+
+                  data: lineData,
+                })
+              }
+            })
+          }
+          this.options = {
+            toolbox: {
+              itemGap: 0,
+              itemSize: 32,
+              showTitle: false,
+              right: 14,
+              feature: {
+                my24h: {
+                  show: true,
+                  title: '近24小时',
+                  icon: this.timeSelected == '24h' ? 'image://static/images/wd-performance-24h-active.svg' : this.$$theme == 'dark' ? 'image://static/images/wd-performance-24h-dark.svg' : 'image://static/images/wd-performance-24h-light.svg',
+                  onclick: () => {
+                    this.timeSelected = '24h'
+                    this.getTimeRangeTime({timeRange: '1'})
+                    this.repaintChart()
+                  }
+                },
+                my3d: {
+                  show: true,
+                  title: '近3天',
+                  icon: this.timeSelected == '3d' ? 'image://static/images/wd-performance-3d-active.svg' : this.$$theme == 'dark' ? 'image://static/images/wd-performance-3d-dark.svg' : 'image://static/images/wd-performance-3d-light.svg',
+                  onclick: () => {
+                    this.timeSelected = '3d'
+                    this.getTimeRangeTime({timeRange: '3'})
+                    this.repaintChart()
+                  }
+                },
+                my7d: {
+                  show: true,
+                  title: '近7天',
+                  icon: this.timeSelected == '7d' ? 'image://static/images/wd-performance-7d-active.svg' : this.$$theme == 'dark' ? 'image://static/images/wd-performance-7d-dark.svg' : 'image://static/images/wd-performance-7d-light.svg',
+                  onclick: () => {
+                    this.timeSelected = '7d'
+                    this.getTimeRangeTime({timeRange: '7'})
+                    this.repaintChart()
+                  }
+                },
+                my30d: {
+                  show: true,
+                  title: '近30天',
+                  icon: this.timeSelected == '30d' ? 'image://static/images/wd-performance-30d-active.svg' : this.$$theme == 'dark' ? 'image://static/images/wd-performance-30d-dark.svg' : 'image://static/images/wd-performance-30d-light.svg',
+                  onclick: () => {
+                    this.timeSelected = '30d'
+                    this.getTimeRangeTime({timeRange: '30'})
+                    this.repaintChart()
+                  }
+                },
+                myTableLine: {
                   show: true,
                   title: '表格',
                   icon: 'image://static/images/wd-performance-table.svg',
                   onclick: () => {
-                    if(this.lineTableLock) {
+                    if (this.lineTableLock) {
                       return
                     }
                     this.lineTableLock = true
@@ -1049,316 +555,829 @@
                     this.genTableData()
                     this.lineTable = 'table'
                     this.$nextTick(() => {
-                      if(this.$refs['wd-table-content']) {
+                      if (this.$refs['wd-table-content']) {
                         const tableHeight = this.$refs['wd-table-content'].clientHeight
                         this.tableConfig.tableHeight = tableHeight - 33
                       }
                       this.lineTableLock = false
                     })
                   }
+                }
+              }
+            },
+            tooltip: {
+              show: true,
+              trigger: 'axis',
+              className: 'port-detail-tooltip',
+              formatter: function (params) {
+                if (params == null || params.length == 0) {
+                  return ''
+                }
+                let str = ''
+                str += utils.timestampToString(params[0].value[0], 'MM-dd HH:mm') + "<br />";
+                params.forEach(param => {
+                  str += param.marker + (param.value[1] != null ? param.value[1] : '') + (param.value[2] != null ? param.value[2] : '') + "<br />";
+                })
+                return str;
+              }
+            },
+            legend: {
+              type: 'scroll',
+              // right: 150,
+              padding: [5, 180],
+              show: true,
+              data: legendData,
+              textStyle: {
+                color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626"
+              },
+            },
+            dataZoom: [{
+              type: 'slider',
+              orient: 'horizontal',
+              bottom: 20,
+              xAxisIndex: 0,
+              // showDetail: false,
+              labelFormatter: params => {
+                let str = utils.timestampToString(params, 'MM-dd HH:mm').replace(' ', '\n')
+                return str
+              }
+            }],
+            grid: {
+              left: 20,
+              right: 50,
+              top: 60,
+              bottom: 60,
+            },
+            xAxis: {
+              type: 'time',
+              boundaryGap: false,
+              data: xAxisArr,
+              min: this.beginTime,
+              max: this.endTime,
+              axisLine: {
+                "lineStyle": {
+                  "color": this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+                }
+              },
+              axisLabel: {
+                color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+                formatter: function (value, index) {
+                  return utils.timestampToString(value, 'MM-dd HH:mm')
+                }
+              },
+            },
+            yAxis: yAxisOptions,
+            series: seriesData
+          };
+          this.$nextTick(() => {
+            if (this.$refs.chart) {
+              this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
+              this.myChart.setOption(this.options, true)
+              this.isBeeper = true
+            }
+          })
+        } else {
+          this.$refs.errNotice && this.$refs.errNotice.open(res.message)
+        }
+      })
+    },
+    repaintChart() {
+      return widgetService.queryWidgetByName.call(this, 'performance', {
+        beginTime: this.beginTime,
+        endTime: this.endTime,
+        config: this.settingData,
+        indicatorParams: this.settingData.indicatorPageSelected.map(item => ({
+          relateResourceId: this.settingData.relateResourceId,
+          relateResourceClass: this.settingData.relateResourceClass,
+          resourceClass: item.resourceClass,
+          resourceId: item.resourceId,
+          name: item.indicatorName,
+          itemName: item.itemName,
+          alias: item.alias,
+          unit: item.unit,
+          key: item.key,
+          config: item.config
+        }))
+      }).then(res => {
+        if (res.status == 200) {
+          this.form = res.data[0].list
+          if (!this.form || this.form.length === 0) {
+            return
+          }
+          let xAxisArr = []
+          const yAxisOptions = []
+          const leftYAxisIndexs = [] //放在左侧Y轴的序列索引
+          const legendData = []
+          const seriesData = []
+
+          const unitIndxObj = {}
+          let unitIndx = 0
+          this.itemOptions = []
+          this.form.forEach((item, index) => {
+            this.$set(item, 'itemId', index)
+            let alias = ''
+            if (JSON.parse(item.config).alias != null && JSON.parse(item.config).alias != '') {
+              alias = JSON.parse(item.config).alias
+            } else {
+              if (JSON.parse(item.config).key != null && JSON.parse(item.config).key != '') {
+                alias = '[' + item.resourceLabel + '][' + item.indicatorLabel + '][' + item.indicatorItemLabel + '][' + item.key + ']'
+              } else {
+                alias = '[' + item.resourceLabel + '][' + item.indicatorLabel + '][' + item.indicatorItemLabel + ']'
               }
             }
-            this.options.legend.data = legendData
-            this.options.xAxis.min = this.beginTime
-            this.options.xAxis.max = this.endTime
-            this.options.xAxis.data = xAxisArr
-            this.options.yAxis = yAxisOptions
-            this.options.seriesData = seriesData
-            this.$nextTick(() => {
-              this.myChart.setOption(this.options, true)
+            this.$set(item, 'alias', alias)
+            this.itemOptions.push({
+              label: item.alias,
+              value: item.itemId
             })
-          } else {
-            this.$refs.errNotice.open(res.message)
-          }
-        })
-      },
-      changeToChart() {
-        if(this.lineTableLock) {
-          return
-        }
-        this.lineTableLock = true
-        this.lineTable = 'line'
-        this.repaitChart().then(() => {
-          this.lineTableLock = false
-        }).catch(err => {
-          this.lineTableLock = false
-        })
-      },
-      repaitTable() {
-        widgetService.queryWidgetByName.call(this, this.tableType == '2'? 'performance_actual':'performance', {
-          beginTime: this.beginTime,
-          endTime: this.endTime,
-          config: this.settingData,
-          indicatorParams: this.settingData.indicatorPageSelected.map(item => ({
-            resourceClass: item.resourceClass,
-            resourceId: item.resourceId,
-            name: item.indicatorName,
-            itemName: item.itemName,
-            alias: item.alias,
-            unit: item.unit,
-            key: item.keyValue,
-            config: item.config
-          }))
-        }).then(res => {
-          if(res.status == 200) {
-            this.tableList = res.data[0].list
-            this.genTableData()
-          } else {
-            this.$refs.errNotice.open(res.message)
-          }
-        })
-      },
-      tableTypeChange(type) {
-        this.tableConfig.pageNum = 1
-        this.repaitTable()
-      },
-      itemIdChange() {
-        this.genTableData()
-      },
-      beeperRepait() {
-        if(this.lineTable == 'line') {
-          this.repaitChart()
-        } else {
-          this.repaitTable()
-        }
-      },
-      genTableData() {
-        this.showTable = false
-        if(!this.tableList || this.tableList.length === 0 || this.itemId == null) {
-          this.page = []
-          this.pageCopy = []
-          this.tableConfig.columns[1].label = "值"
-          this.tableConfig.total = 0
-          this.tableConfig.sort = {}
-          return
-        }
-        this.tableList.forEach((item, index) => {
-          this.$set(item, 'itemId', index)
-        })
-        for(let item of this.tableList) {
-          if(item.itemId == this.itemId) {
-            this.page = item.data
-            this.pageCopy = JSON.parse(JSON.stringify(this.page))
-            this.tableConfig.columns[1].label = (item.unit != null && item.unit != '')? '值(' + item.unit + ')': '值'
-            this.tableConfig.total = this.page.length
-            // this.orderPage('value', 'asc')
-            break
-          }
-        }
-        this.$nextTick(() => {
-          this.showTable = true
-        })
-      },
-      sortChange(sort) {
-        if(!sort) {
-          return
-        }
-        this.orderPage(sort.column, sort.order)
-      },
-      orderPage(orderColName, orderRank) {
-        if(this.pageCopy.length > 0) {
-          this.pageCopy.sort((a, b) => {
-            if(orderRank === 'desc') {
-              if(Number.isNaN(Number(b[orderColName]))) {
-                return (b[orderColName] + '').localeCompare(a[orderColName] + '')
-              } else {
-                return b[orderColName] - a[orderColName]
+            if (item.unit === '%') {
+              leftYAxisIndexs.push(index)
+              if (unitIndxObj['%'] == null) {
+                unitIndxObj['%'] = unitIndx
+              }
+            }
+            legendData.push({
+              name: item.alias,
+              // 强制设置图形为圆。
+              icon: 'circle',
+            })
+            item.data && item.data.length > 0 && item.data.forEach(im => {
+              xAxisArr.push(im.time)
+            })
+          })
+          this.itemOptions.length > 0 && (this.itemId = this.itemOptions[0].value)
+          if (leftYAxisIndexs.length === 0) { // 如果leftYAxisIndexs为空，说明没有指标的单位为%，则取第一个索引放左侧Y轴
+            const unit = this.form[0].unit
+            leftYAxisIndexs.push(0)
+            if (unit == null || unit == '') {
+              unitIndxObj['no-unit'] = 0
+              if (unitIndxObj['no-unit'] == null) {
+                unitIndxObj['no-unit'] = unitIndx
               }
             } else {
-              if(Number.isNaN(Number(a[orderColName]))) {
-                return (a[orderColName] + '').localeCompare(b[orderColName] + '')
+              unitIndxObj[unit] = 0
+              if (unitIndxObj[unit] == null) {
+                unitIndxObj[unit] = unitIndx
+              }
+            }
+
+            for (let i = 1; i < this.form.length; i++) {
+              if (unit == null || unit == '') {
+                if (this.form[i].unit == null || this.form[i].unit == '') {
+                  leftYAxisIndexs.push(i)
+                  unitIndxObj['no-unit'] = i
+                }
               } else {
-                return a[orderColName] - b[orderColName]
+                if (this.form[i].unit == unit) {
+                  leftYAxisIndexs.push(i)
+                  unitIndxObj[unit] = i
+                }
+              }
+            }
+          }
+          unitIndx++
+          xAxisArr = Array.from(new Set(xAxisArr))
+          xAxisArr.sort()
+          let max = 0
+          for (let idx of leftYAxisIndexs) {
+            this.form[idx].data.forEach(d => {
+              if (max < d.value) {
+                max = d.value
+              }
+            })
+          }
+          yAxisOptions.push({
+            type: 'value',
+            // name: this.form[leftYAxisIndexs[0]].unit,
+            // nameLocation: 'end',
+            // nameTextStyle: {
+            //   align: 'center',
+            //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+            // },
+            // nameGap: 15,
+            interval: max / 5,
+            splitNumber: 5,
+            min: 0,
+            max: max,
+            position: 'left',
+            axisLine: {
+              show: true,
+              "lineStyle": {
+                "color": this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+              }
+            },
+            splitLine: {
+              lineStyle: {
+                color: [
+                  this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+                ]
+              }
+            },
+            axisTick: {
+              lineStyle: {
+                color: this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+              }
+            },
+            axisLabel: {
+              color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+              formatter: value => {
+                if (parseFloat(value).toString() === "NaN") {
+                  return value
+                }
+                // let v = Math.floor(100 * parseFloat(value)) / 100
+                // v = this.numUnitTransf(v)
+                // return v
+                if (this.form[leftYAxisIndexs[0]].unit != '%') {
+                  return this.__tFormatUnit(value, this.form[leftYAxisIndexs[0]].unit)
+                } else { // %的不转换
+                  return parseInt(value * 100) / 100 + this.form[leftYAxisIndexs[0]].unit
+                }
               }
             }
           })
-        }
-      },
-      multiHandleSizeChange(val) {
-        this.tableConfig.pageSize = val;
-        this.tableConfig.pageNum = 1;
-      },
-      multiHandleCurrentChange(val) {
-        this.tableConfig.pageNum = val
-      },
-      tableTimeChange(v) {
-        if(v == 1) {
-          this.timeSelected = '24h'
-          this.getTimeRangeTime({ timeRange: '1'})
-        } else if(v == 3) {
-          this.timeSelected = '3d'
-          this.getTimeRangeTime({ timeRange: '3'})
-        } else if(v == 7) {
-          this.timeSelected = '7d'
-          this.getTimeRangeTime({ timeRange: '7'})
-        } else {
-          this.timeSelected = '30d'
-          this.getTimeRangeTime({ timeRange: '30'})
-        }
-        this.repaitTable()
-      },
-      toColorRgba(color, opacity) {
-        // 16进制颜色值的正则
-        const reg = /^#([0-9a-fA-f]{3}|[0-9a-fA-f]{6})$/;
-        // 把颜色变成小写
-        let lColor = color.toLowerCase();
-        if (reg.test(lColor)) {
-            // 如果只有三位的值，需要转换成六位 #fff => #ffffff
-            if (lColor.length == 4) {
-                var colorNew = '#';
-                for (var i = 1; i < 4; i += 1) {
-                    colorNew += lColor.slice(i, i + 1).concat(lColor.slice(i, i + 1));
+          leftYAxisIndexs.forEach(i => {
+            const lineData = this.form[i].data.map(im => ({
+              value: [im.time, im.value, im.unit],
+            }))
+            seriesData.push({
+              type: 'line',
+              name: this.form[i].alias,
+              symbolSize: lineData && lineData.length == 1 ? 5 : 0,
+              smooth: true,
+              yAxisIndex: 0,
+              itemStyle: {
+                color: this.$$colors[i]
+              },
+              connectNulls: false,
+              areaStyle: {
+                color: {
+                  type: 'linear',
+                  x: 0,
+                  y: 0,
+                  x2: 0,
+                  y2: 1,
+                  colorStops: [{
+                    offset: 0, color: this.toColorRgba(this.$$colors[i], 0.3) // 0% 处的颜色
+                  }, {
+                    offset: 1, color: this.toColorRgba(this.$$colors[i], 0) // 100% 处的颜色
+                  }],
+                  global: false // 缺省为 false
                 }
-                lColor = colorNew;
+              },
+              data: lineData,
+            })
+          })
+          if (this.form.length > leftYAxisIndexs.length) {
+            let unitMaxObj = {}
+            this.form.forEach((item, index) => {
+              if (!leftYAxisIndexs.includes(index)) {
+                if ((item.unit == null || item.unit == '')) {
+                  item.data.forEach(d => {
+                    if (unitMaxObj['no-unit'] == null) {
+                      unitMaxObj['no-unit'] = d.value
+                    } else {
+                      if (unitMaxObj['no-unit'] < d.value) {
+                        unitMaxObj['no-unit'] = d.value
+                      }
+                    }
+                  })
+                } else {
+                  item.data.forEach(d => {
+                    if (unitMaxObj[item.unit] == null) {
+                      unitMaxObj[item.unit] = d.value
+                    } else {
+                      if (unitMaxObj[item.unit] < d.value) {
+                        unitMaxObj[item.unit] = d.value
+                      }
+                    }
+                  })
+                }
+              }
+            })
+            this.form.forEach((item, index) => {
+              if (!leftYAxisIndexs.includes(index)) {
+                if ((item.unit == null || item.unit == '')) {
+                  if (unitIndxObj['no-unit'] == null) {
+                    unitIndxObj['no-unit'] = unitIndx
+                    yAxisOptions.push({
+                      type: 'value',
+                      // name: item.unit,
+                      // nameLocation: 'end',
+                      // nameTextStyle: {
+                      //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                      // },
+                      interval: unitMaxObj['no-unit'] / 5,
+                      splitNumber: 5,
+                      min: 0,
+                      max: unitMaxObj['no-unit'],
+                      position: 'right',
+                      offset: 70 * (unitIndx - 1),
+                      axisLine: {
+                        show: true,
+                        "lineStyle": {
+                          "color": this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+                        }
+                      },
+                      splitLine: {
+                        lineStyle: {
+                          color: [
+                            this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+                          ]
+                        }
+                      },
+                      axisTick: {
+                        lineStyle: {
+                          color: this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+                        }
+                      },
+                      axisLabel: {
+                        color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+                        formatter: value => {
+                          if (parseFloat(value).toString() === "NaN") {
+                            return value
+                          }
+                          // let v = Math.floor(100 * parseFloat(value)) / 100
+                          // v = this.numUnitTransf(v)
+                          // return v
+                          if (item.unit != '%') {
+                            return this.__tFormatUnit(value, item.unit)
+                          } else { // %的不转换
+                            return parseInt(value * 100) / 100 + item.unit
+                          }
+                        }
+                      }
+                    })
+                    unitIndx++
+                  }
+                } else {
+                  if (unitIndxObj[item.unit] == null) {
+                    unitIndxObj[item.unit] = unitIndx
+                    yAxisOptions.push({
+                      type: 'value',
+                      // name: item.unit,
+                      // nameLocation: 'end',
+                      // nameTextStyle: {
+                      //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
+                      // },
+                      interval: unitMaxObj[item.unit] / 5,
+                      splitNumber: 5,
+                      min: 0,
+                      max: unitMaxObj[item.unit],
+                      position: 'right',
+                      offset: 70 * (unitIndx - 1),
+                      axisLine: {
+                        show: true,
+                        "lineStyle": {
+                          "color": this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+                        }
+                      },
+                      splitLine: {
+                        lineStyle: {
+                          color: [
+                            this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+                          ]
+                        }
+                      },
+                      axisTick: {
+                        lineStyle: {
+                          color: this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+                        }
+                      },
+                      axisLabel: {
+                        color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+                        formatter: value => {
+                          if (parseFloat(value).toString() === "NaN") {
+                            return value
+                          }
+                          // let v = Math.floor(100 * parseFloat(value)) / 100
+                          // v = this.numUnitTransf(v)
+                          // return v
+                          if (item.unit != '%') {
+                            return this.__tFormatUnit(value, item.unit)
+                          } else { // %的不转换
+                            return parseInt(value * 100) / 100 + item.unit
+                          }
+                        }
+                      }
+                    })
+                    unitIndx++
+                  }
+                }
+                const lineData = item.data.map(im => ({
+                  value: [im.time, im.value, item.unit],
+                }))
+                seriesData.push({
+                  type: 'line',
+                  name: item.alias,
+                  symbolSize: lineData && lineData.length == 1 ? 5 : 0,
+                  smooth: true,
+                  yAxisIndex: unitIndxObj[(item.unit == null || item.unit == '') ? 'no-unit' : item.unit],
+                  itemStyle: {
+                    color: this.$$colors[index]
+                  },
+                  connectNulls: false,
+                  areaStyle: {
+                    color: {
+                      type: 'linear',
+                      x: 0,
+                      y: 0,
+                      x2: 0,
+                      y2: 1,
+                      colorStops: [{
+                        offset: 0, color: this.toColorRgba(this.$$colors[index], 0.3) // 0% 处的颜色
+                      }, {
+                        offset: 1, color: this.toColorRgba(this.$$colors[index], 0) // 100% 处的颜色
+                      }],
+                      global: false // 缺省为 false
+                    }
+                  },
+                  data: lineData,
+                })
+              }
+            })
+          }
+          this.options.toolbox.feature = {
+            my24h: {
+              show: true,
+              title: '近24小时',
+              icon: this.timeSelected == '24h' ? 'image://static/images/wd-performance-24h-active.svg' : this.$$theme == 'dark' ? 'image://static/images/wd-performance-24h-dark.svg' : 'image://static/images/wd-performance-24h-light.svg',
+              onclick: () => {
+                this.timeSelected = '24h'
+                this.getTimeRangeTime({timeRange: '1'})
+                this.repaintChart()
+              }
+            },
+            my3d: {
+              show: true,
+              title: '近3天',
+              icon: this.timeSelected == '3d' ? 'image://static/images/wd-performance-3d-active.svg' : this.$$theme == 'dark' ? 'image://static/images/wd-performance-3d-dark.svg' : 'image://static/images/wd-performance-3d-light.svg',
+              onclick: () => {
+                this.timeSelected = '3d'
+                this.getTimeRangeTime({timeRange: '3'})
+                this.repaintChart()
+              }
+            },
+            my7d: {
+              show: true,
+              title: '近7天',
+              icon: this.timeSelected == '7d' ? 'image://static/images/wd-performance-7d-active.svg' : this.$$theme == 'dark' ? 'image://static/images/wd-performance-7d-dark.svg' : 'image://static/images/wd-performance-7d-light.svg',
+              onclick: () => {
+                this.timeSelected = '7d'
+                this.getTimeRangeTime({timeRange: '7'})
+                this.repaintChart()
+              }
+            },
+            my30d: {
+              show: true,
+              title: '近30天',
+              icon: this.timeSelected == '30d' ? 'image://static/images/wd-performance-30d-active.svg' : this.$$theme == 'dark' ? 'image://static/images/wd-performance-30d-dark.svg' : 'image://static/images/wd-performance-30d-light.svg',
+              onclick: () => {
+                this.timeSelected = '30d'
+                this.getTimeRangeTime({timeRange: '30'})
+                this.repaintChart()
+              }
+            },
+            myTableLine: {
+              show: true,
+              title: '表格',
+              icon: 'image://static/images/wd-performance-table.svg',
+              onclick: () => {
+                if (this.lineTableLock) {
+                  return
+                }
+                this.lineTableLock = true
+                this.tableType = '1'
+                this.tableList = this.form
+                this.genTableData()
+                this.lineTable = 'table'
+                this.$nextTick(() => {
+                  if (this.$refs['wd-table-content']) {
+                    const tableHeight = this.$refs['wd-table-content'].clientHeight
+                    this.tableConfig.tableHeight = tableHeight - 33
+                  }
+                  this.lineTableLock = false
+                })
+              }
             }
-            // 处理六位的颜色值，转为RGB格式
-            var colorChange = [];
-            for (var i = 1; i < 7; i += 2) {
-                colorChange.push(parseInt('0x' + lColor.slice(i, i + 2)));
-            }
-            var rgbaStr = 'rgba(' + colorChange.join(',') + ',' + opacity + ')';
-            return rgbaStr;
+          }
+          this.options.legend.data = legendData
+          this.options.xAxis.min = this.beginTime
+          this.options.xAxis.max = this.endTime
+          this.options.xAxis.data = xAxisArr
+          this.options.yAxis = yAxisOptions
+          this.options.seriesData = seriesData
+          this.$nextTick(() => {
+            this.myChart.setOption(this.options, true)
+          })
         } else {
-            return lColor;
+          this.$refs.errNotice.open(res.message)
         }
-      },
-      getTimeRangeTime(settingData) {
-        if(settingData.timeRange === '1') {
-          const times = new Date()
-          this.beginTime = times.getTime() - 86400000
-          this.endTime = times.getTime()
-        } else if(settingData.timeRange === '3') {
-          const times = new Date()
-          this.beginTime = times.getTime() - 86400000*3
-          this.endTime = times.getTime()
-        } else if(settingData.timeRange === '7') {
-          const times = new Date()
-          this.beginTime = times.getTime() - 86400000*7
-          this.endTime = times.getTime()
-        } else if(settingData.timeRange === '30') {
-          const times = new Date()
-          this.beginTime = times.getTime() - 86400000*30
-          this.endTime = times.getTime()
-        } else if(settingData.timeRange === 'custom') {
-          this.beginTime = new Date(settingData.dateTimeRange[0]).getTime()
-          this.endTime = new Date(settingData.dateTimeRange[1]).getTime()
-        } else if(settingData.timeRange === 'few') {
-          const times = new Date()
-          this.beginTime = times.getTime() - 3600000 * settingData.fewHours
-          this.endTime = times.getTime()
-        }
-      },
-      numUnitTransf(v) {
-        if(v >= 10000 && v < 10000000) {
-          v = Math.floor(v / 1000) + 'K'
-        } else if(v >= 10000000 && v < 10000000000) {
-          v = Math.floor(v / 1000000) + 'M'
-        } else if(v >= 10000000000) {
-          v = Math.floor(v / 1000000000) + 'G'
-        }
-        return v
+      })
+    },
+    changeToChart() {
+      if (this.lineTableLock) {
+        return
       }
+      this.lineTableLock = true
+      this.lineTable = 'line'
+      this.repaintChart().then(() => {
+        this.lineTableLock = false
+      }).catch(err => {
+        this.lineTableLock = false
+      })
+    },
+    repaintTable() {
+      widgetService.queryWidgetByName.call(this, this.tableType == '2' ? 'performance_actual' : 'performance', {
+        beginTime: this.beginTime,
+        endTime: this.endTime,
+        config: this.settingData,
+        indicatorParams: this.settingData.indicatorPageSelected.map(item => ({
+          resourceClass: item.resourceClass,
+          resourceId: item.resourceId,
+          name: item.indicatorName,
+          itemName: item.itemName,
+          alias: item.alias,
+          unit: item.unit,
+          key: item.keyValue,
+          config: item.config
+        }))
+      }).then(res => {
+        if (res.status == 200) {
+          this.tableList = res.data[0].list
+          this.genTableData()
+        } else {
+          this.$refs.errNotice.open(res.message)
+        }
+      })
+    },
+    tableTypeChange(type) {
+      this.tableConfig.pageNum = 1
+      this.repaintTable()
+    },
+    itemIdChange() {
+      this.genTableData()
+    },
+    beeperRepait() {
+      if (this.lineTable == 'line') {
+        this.repaintChart()
+      } else {
+        this.repaintTable()
+      }
+    },
+    genTableData() {
+      this.showTable = false
+      if (!this.tableList || this.tableList.length === 0 || this.itemId == null) {
+        this.page = []
+        this.pageCopy = []
+        this.tableConfig.columns[1].label = "值"
+        this.tableConfig.total = 0
+        this.tableConfig.sort = {}
+        return
+      }
+      this.tableList.forEach((item, index) => {
+        this.$set(item, 'itemId', index)
+      })
+      for (let item of this.tableList) {
+        if (item.itemId == this.itemId) {
+          this.page = item.data
+          this.pageCopy = JSON.parse(JSON.stringify(this.page))
+          this.tableConfig.columns[1].label = (item.unit != null && item.unit != '') ? '值(' + item.unit + ')' : '值'
+          this.tableConfig.total = this.page.length
+          // this.orderPage('value', 'asc')
+          break
+        }
+      }
+      this.$nextTick(() => {
+        this.showTable = true
+      })
+    },
+    sortChange(sort) {
+      if (!sort) {
+        return
+      }
+      this.orderPage(sort.column, sort.order)
+    },
+    orderPage(orderColName, orderRank) {
+      if (this.pageCopy.length > 0) {
+        this.pageCopy.sort((a, b) => {
+          if (orderRank === 'desc') {
+            if (Number.isNaN(Number(b[orderColName]))) {
+              return (b[orderColName] + '').localeCompare(a[orderColName] + '')
+            } else {
+              return b[orderColName] - a[orderColName]
+            }
+          } else {
+            if (Number.isNaN(Number(a[orderColName]))) {
+              return (a[orderColName] + '').localeCompare(b[orderColName] + '')
+            } else {
+              return a[orderColName] - b[orderColName]
+            }
+          }
+        })
+      }
+    },
+    multiHandleSizeChange(val) {
+      this.tableConfig.pageSize = val;
+      this.tableConfig.pageNum = 1;
+    },
+    multiHandleCurrentChange(val) {
+      this.tableConfig.pageNum = val
+    },
+    tableTimeChange(v) {
+      if (v == 1) {
+        this.timeSelected = '24h'
+        this.getTimeRangeTime({timeRange: '1'})
+      } else if (v == 3) {
+        this.timeSelected = '3d'
+        this.getTimeRangeTime({timeRange: '3'})
+      } else if (v == 7) {
+        this.timeSelected = '7d'
+        this.getTimeRangeTime({timeRange: '7'})
+      } else {
+        this.timeSelected = '30d'
+        this.getTimeRangeTime({timeRange: '30'})
+      }
+      this.repaintTable()
+    },
+    toColorRgba(color, opacity) {
+      // 16进制颜色值的正则
+      const reg = /^#([0-9a-fA-f]{3}|[0-9a-fA-f]{6})$/;
+      // 把颜色变成小写
+      let lColor = color.toLowerCase();
+      if (reg.test(lColor)) {
+        // 如果只有三位的值，需要转换成六位 #fff => #ffffff
+        if (lColor.length == 4) {
+          var colorNew = '#';
+          for (var i = 1; i < 4; i += 1) {
+            colorNew += lColor.slice(i, i + 1).concat(lColor.slice(i, i + 1));
+          }
+          lColor = colorNew;
+        }
+        // 处理六位的颜色值，转为RGB格式
+        var colorChange = [];
+        for (var i = 1; i < 7; i += 2) {
+          colorChange.push(parseInt('0x' + lColor.slice(i, i + 2)));
+        }
+        var rgbaStr = 'rgba(' + colorChange.join(',') + ',' + opacity + ')';
+        return rgbaStr;
+      } else {
+        return lColor;
+      }
+    },
+    getTimeRangeTime(settingData) {
+      if (settingData.timeRange === '1') {
+        const times = new Date()
+        this.beginTime = times.getTime() - 86400000
+        this.endTime = times.getTime()
+      } else if (settingData.timeRange === '3') {
+        const times = new Date()
+        this.beginTime = times.getTime() - 86400000 * 3
+        this.endTime = times.getTime()
+      } else if (settingData.timeRange === '7') {
+        const times = new Date()
+        this.beginTime = times.getTime() - 86400000 * 7
+        this.endTime = times.getTime()
+      } else if (settingData.timeRange === '30') {
+        const times = new Date()
+        this.beginTime = times.getTime() - 86400000 * 30
+        this.endTime = times.getTime()
+      } else if (settingData.timeRange === 'custom') {
+        this.beginTime = new Date(settingData.dateTimeRange[0]).getTime()
+        this.endTime = new Date(settingData.dateTimeRange[1]).getTime()
+      } else if (settingData.timeRange === 'few') {
+        const times = new Date()
+        this.beginTime = times.getTime() - 3600000 * settingData.fewHours
+        this.endTime = times.getTime()
+      }
+    },
+    numUnitTransf(v) {
+      if (v >= 10000 && v < 10000000) {
+        v = Math.floor(v / 1000) + 'K'
+      } else if (v >= 10000000 && v < 10000000000) {
+        v = Math.floor(v / 1000000) + 'M'
+      } else if (v >= 10000000000) {
+        v = Math.floor(v / 1000000000) + 'G'
+      }
+      return v
     }
-   }
+  }
+}
 </script>
 
 <style lang="scss" scoped>
-  .lineChart-container {
+.lineChart-container {
+  width: 100%;
+  // min-width: 410px;
+  height: 100%;
+  overflow: auto;
+  padding-left: 8px;
+  padding-right: 8px;
+  padding-top: 3px;
+  padding-bottom: 3px;
+  margin: 0 auto;
+  background: var(--dashboard-chart-bg);
+
+  .line-chart {
     width: 100%;
-    // min-width: 410px;
+    min-width: 410px;
     height: 100%;
-    overflow: auto;
-    padding-left: 8px;
-    padding-right: 8px;
-    padding-top: 3px;
-    padding-bottom: 3px;
-    margin: 0 auto;
-    background: var(--dashboard-chart-bg);
-    .line-chart {
-      width: 100%;
-      min-width: 410px;
-      height: 100%;
-    }
-    .wd-table-wrapper {
+  }
+
+  .wd-table-wrapper {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    height: 100%;
+    min-width: 480px;
+
+    .table-header {
       display: flex;
-      flex-direction: column;
-      position: relative;
-      height: 100%;
-      min-width: 480px;
-      .table-header {
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 3px;
+
+      .front-sec {
+        flex: 1;
+        margin-right: 20px;
+        // padding-left: 8px;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+      }
+
+      .behind-sec {
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        margin-bottom: 3px;
-        .front-sec {
-          flex: 1;
-          margin-right: 20px;
-          // padding-left: 8px;
+        width: 157px;
+        margin-right: 20px;
+
+        .time-selected {
           display: flex;
+          align-items: center;
           justify-content: flex-start;
-          align-items: center;
-        }
-        .behind-sec {
-          display: flex;
-          align-items: center;
-          width: 157px;
-          margin-right: 20px;
-          .time-selected {
-            display: flex;
-            align-items: center;
-            justify-content: flex-start;
-            span {
-              font-size: 14px;
-              width: 32px;
-              height: 24px;
-              text-align: center;
-              line-height: 22px;
-              color: var(--basic-font-color);
-              border: 1px solid var(--dashboard-widget-item-border);
-              &:nth-child(n + 2) {
-                margin-left: -1px;
-              }
-              cursor: pointer;
-              &.active {
-                color: #39ADFF;
-                border: 1px solid #39ADFF;
-                z-index: 1;
-              }
+
+          span {
+            font-size: 14px;
+            width: 32px;
+            height: 24px;
+            text-align: center;
+            line-height: 22px;
+            color: var(--basic-font-color);
+            border: 1px solid var(--dashboard-widget-item-border);
+
+            &:nth-child(n + 2) {
+              margin-left: -1px;
+            }
+
+            cursor: pointer;
+
+            &.active {
+              color: #39ADFF;
+              border: 1px solid #39ADFF;
+              z-index: 1;
             }
           }
         }
       }
-      .wd-table-content {
-        flex: 1;
-        overflow: hidden;
-        ::v-deep .static-table-container .static-table-wrapper{
-          border: 0 none;
-          &::before {
-            height: 0;
-          }
-          &::after {
-            width: 0;
-          }
+    }
+
+    .wd-table-content {
+      flex: 1;
+      overflow: hidden;
+
+      ::v-deep .static-table-container .static-table-wrapper {
+        border: 0 none;
+
+        &::before {
+          height: 0;
         }
-        ::v-deep .el-tabs {
-          &.value-table {
-            &.el-tabs--top {
-              .el-tabs__header {
-                margin-bottom: 0;
+
+        &::after {
+          width: 0;
+        }
+      }
+
+      ::v-deep .el-tabs {
+        &.value-table {
+          &.el-tabs--top {
+            .el-tabs__header {
+              margin-bottom: 0;
+              border-bottom: 0 none;
+
+              .el-tabs__item {
                 border-bottom: 0 none;
-                .el-tabs__item {
-                  border-bottom: 0 none;
-                }
               }
-              .el-tabs__content {
-                border: 1px solid var(--el-collapse-item-border-color);
-                // border-top: 0 none;
-                min-height: 40px;
-              }
+            }
+
+            .el-tabs__content {
+              border: 1px solid var(--el-collapse-item-border-color);
+              // border-top: 0 none;
+              min-height: 40px;
             }
           }
         }
       }
     }
   }
+}
 </style>
