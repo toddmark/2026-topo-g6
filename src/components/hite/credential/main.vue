@@ -62,6 +62,7 @@
                       </el-tooltip>
                       <el-tooltip content="替换" placement="bottom">
                         <hite-button
+                          :disabled="!ifEditMode"
                           @click="
                             changeRule(
                               data[item.value].protocol,
@@ -447,6 +448,9 @@ export default {
         return this.data[item.value].id;
       });
       return result;
+    },
+    ifEditMode() {
+      return this.$route.name.includes("Edit");
     },
   },
 

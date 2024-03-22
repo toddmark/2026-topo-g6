@@ -43,6 +43,7 @@ const TopoCombo = (options) => {
           y: -style.width / 2 - cfg.padding[3],
           width: style.width,
           height: style.height,
+          radius: 4,
         },
         draggable: true,
         name: 'combo-keyShape', // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
@@ -67,6 +68,14 @@ const TopoCombo = (options) => {
       return rect;
     },
 
+    setState(name, value, combo) {
+      const { style, config } = combo.getModel();
+      const group = combo.getContainer();
+      const keyshape = group.find(ele => ele.get('name') === 'combo-keyShape');
+      let lineWidth = 1;
+      keyshape.attr('lineWidth', value ? lineWidth + 3 : lineWidth)
+    },
+
     afterDraw(cfg, group) {
       this.updateLabelText(cfg, group);
     },
@@ -75,39 +84,8 @@ const TopoCombo = (options) => {
       // Find the marker shape in the graphics group of the Combo
       const style = this.getShapeStyle(cfg);
       const group = combo.get('group');
-
-      // const editTextStyle = {
-      //   x: style.width / 2 + 4,
-      //   y: 0
-      // }
-      // 在该 Combo 的图形分组根据 name 找到编辑按钮
-      // const editText = group.find((ele) => ele.get('name') === 'edit-text-shape');
-      // // Update the position of the right circle
-      // if (cfg.collapsed || !toolRef.isEdit) {
-      //   group.removeChild(editText);
-      // } else {
-      //   if (!editText) {
-      //     group.addShape('text', {
-      //       attrs: {
-      //         text: '编辑',
-      //         // x: cfg.style.width / 2 + cfg.padding[1],
-      //         // y: (cfg.padding[2] - cfg.padding[0]) / 2,
-      //         x: editTextStyle.x,
-      //         y: editTextStyle.y,
-      //         fontSize: 12,
-      //         fill: '#1e6bc5',
-      //         cursor: "pointer",
-      //       },
-      //       // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
-      //       name: 'edit-text-shape',
-      //     });
-      //   } else {
-      //     editText.attr({
-      //       x: editTextStyle.x,
-      //       y: editTextStyle.y,
-      //     });
-      //   }
-      // }
+      const rightHandle = group.find((ele) => ele.get('name') === 'combo-marker-shape');
+      rightHandle.attr({ stroke: style.fill });
 
       this.updateLabelText(cfg, group);
 
