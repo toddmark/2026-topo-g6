@@ -5,7 +5,7 @@
         <hite-row :span="24" :gutter="20" style="margin-right: 25px">
           <hite-col :span="12">
             <hite-form-item label="IP地址" prop="ipAddress" key="ipAddress">
-              <ip-picker v-model="config.params.ipAddress" :readonlys="config.props.ipAddress.readonlys" />
+              <ip-picker v-model="config.params.ipAddress" :readonlys="config.props.ipAddress.readonlys" :meta="config.props.metaClass" />
             </hite-form-item>
           </hite-col>
           <hite-col :span="12">

@@ -23,6 +23,7 @@
                 <ip-picker
                   v-model="config.params.ipAddress"
                   :readonlys="[started, started, started, started]"
+                  :meta="config.props.metaClass"
                 />
               </hite-form-item>
             </hite-col>

@@ -1,6 +1,8 @@
 import recordService from "@/api/discovery/recordService.js";
 import resourceMeta from '@/app/components/meta/resource/index.vue';
 import discoveryService from "@/api/discovery/discover.js";
+import { filterTree } from "@/utils/tree";
+import { getArray } from "@/utils";
 import planInfo from "./plan.vue";
 import { debounce } from "lodash";
 
@@ -50,13 +52,13 @@ export default {
     };
   },
   methods: {
-    load() {
-      this.getRecord();
-      this.getTree();
+    async load() {
       this.getMessages()
+      await this.getRecord();
+      this.getTree();
     },
     getRecord() {
-      recordService.get(this.$route.params.id).then(res => {
+      return recordService.get(this.$route.params.id).then(res => {
         if (res.status == 200) {
           this.record = res.data;
           if (this.record.status != "processing") {
@@ -72,7 +74,17 @@ export default {
     getTree() {
       recordService.tree(this.$route.params.id).then(res => {
         if (res.status == 200) {
+          const excludeMetaClasses = getArray(this.record?.param?.excludeMetaClasses);
           let tree = [res.data];
+
+          if (excludeMetaClasses.length > 0) {
+            tree = filterTree({
+              root: tree,
+              condition: ({ node }) => {
+                return node.metaClass && !excludeMetaClasses.includes(node.metaClass);
+              },
+            });
+          }
           this.metaTree = tree;
           this.current = this.metaTree[0];
           this.$nextTick(() => {

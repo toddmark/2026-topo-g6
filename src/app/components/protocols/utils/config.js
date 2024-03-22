@@ -25,6 +25,7 @@ export const getPingConfig = () => {
       ipAddress: {
         readonlys: [false, false, false, false,],
       },
+      metaClass: void 0,
     },
     messages: [],
   };
@@ -62,6 +63,7 @@ export const getSnmpConfig = () => {
     },
     props: {
       visitKeyItems: null,
+      metaClass: void 0,
     },
   };
 };
@@ -84,6 +86,9 @@ export const getSSHConfig = () => {
       samplingId: null,
       protocol: "-1",
     },
+    props: {
+      metaClass: void 0,
+    },
   };
 };
 
@@ -104,6 +109,9 @@ export const getTelnetConfig = () => {
       port: 23,
       samplingId: null,
     },
+    props: {
+      metaClass: void 0,
+    },
   };
 };
 
@@ -123,6 +131,9 @@ export const getOnvifConfig = () => {
       // password: "Hitecam9",
       samplingId: null,
       fangwenxieyi: "onvif",
+    },
+    props: {
+      metaClass: void 0,
     },
   };
 };
@@ -158,6 +169,7 @@ export const getSnmpConnConfig = () => {
     },
     props: {
       visitKeyItems: null,
+      metaClass: void 0,
     },
   };
 };
@@ -171,6 +183,9 @@ export const getWebConfig = () => {
     },
     params: {
       resourceId: null,
+    },
+    props: {
+      metaClass: void 0,
     },
   };
 };
