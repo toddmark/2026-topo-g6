@@ -98,9 +98,7 @@ export default {
       });
     },
     saveSettings() {
-
       let vList = [];
-      console.info(this.$refs)
       Object.values(this.$refs).forEach(list => {
         if(Array.isArray(list)){
           list.forEach(form => {
