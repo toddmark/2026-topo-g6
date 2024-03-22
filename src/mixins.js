@@ -4,6 +4,7 @@ import utils from '@/utils/utils';
 import filterUtils from "@/utils/filterUtils";
 import server from '@/api/server.js';
 import meta from "@/utils/meta.js";
+import { getArray } from "@/utils/index";
 import formUtils from "@/app/form/service/formUtils";
 import axios from 'axios';
 import moment from 'moment';
@@ -431,6 +432,14 @@ Vue.mixin({
         }
       }
       return false
+    },
+    $ifLikeAdministrator() {
+      // 判断是否是系统管理员类型
+      const roles = getArray(this.$store.getters.roles);
+      const hasAdminRole = roles.some((role) => {
+        return ["administrator", "cmdbAdmin"].includes(role);
+      });
+      return hasAdminRole;
     },
     __newFilter(column, comparison, params, condition) {
       return filterUtils.newFilter(column, comparison, params, condition)

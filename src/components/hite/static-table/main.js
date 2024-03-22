@@ -1,7 +1,8 @@
 
 import Vue from "vue";
 import Sortable from "sortablejs";
-import { debounce } from "lodash";
+import indicatorService from '@/api/display/indicator';
+import { getArray, getObject } from "@/utils/index";
 
 export default {
   name: "HiteStaticTable",
@@ -77,7 +78,10 @@ export default {
       // 全选是否可用
       allSelectable: true,
       firstInitValue: true,
-      heightWatched: false
+      heightWatched: false,
+      tableKey: 1,
+      indicators: [],
+      resourceId2Indicator: {},
     };
   },
   created() {
@@ -112,9 +116,24 @@ export default {
     window.setTimeout(() => {
       this.showNoColumnEmpty = true
     }, 1000)
+
+    this.initIndicators();
   },
 
   methods: {
+    initIndicators() {
+      const columns = getArray(this.config.columns);
+      const indicators = [];
+      
+      columns.forEach((col) => {
+        const ifPerfCol = col.type === "perf";
+        if (ifPerfCol) {
+          indicators.push(col.name);
+        }
+      })
+
+      this.indicators = indicators;
+    },
     getPersonName(id) {
       if (id == null || id == '') {
         return ''
@@ -194,8 +213,15 @@ export default {
     activeActions(row, index) {
       let res = [];
       for (let raw of this.config.operation.actions) {
-        if (raw.permission) {
-          const ifHasPermission = this.$hasPermission(raw.permission);
+        if (raw.permission != null) {
+          let ifHasPermission = true;
+
+          if (typeof raw.permission === "string") {
+            ifHasPermission = this.$hasPermission(raw.permission);
+          } else {
+            ifHasPermission = Boolean(raw.permission);
+          }
+          
           if (!ifHasPermission) {
             continue;
           }
@@ -305,6 +331,10 @@ export default {
         console.log(ex);
       }
       return "";
+    },
+    getPerfCellValue(row, name) {
+      const { resourceId2Indicator } = this;
+      return resourceId2Indicator[row.id] && resourceId2Indicator[row.id][name]
     },
     evalHtml(row, html) {
       try {
@@ -444,7 +474,25 @@ export default {
       }
 
       return columnClassNames.join(" ");
-    }
+    },
+    refreshTable() {
+      this.tableKey += 1;
+    },
+    queryIndicatorsOnValueChange() {
+      const indicators = getArray(this.indicators);
+      const value = getArray(this.value);
+      if (indicators.length > 0 && value.length > 0) {
+        const resourceIds = value.map((item) => item.id);
+        const reqData = { resourceIds, indicators };
+        indicatorService.queryBatchResourceIndicator(reqData)
+          .then((res) => {
+            if (res.status == 200) {
+              this.resourceId2Indicator = getObject(res.data);
+              this.refreshTable();
+            }
+          })
+      }
+    },
   },
   computed: {
     // ipFormate(v) {
@@ -555,6 +603,8 @@ export default {
             })
           }
         }
+
+        this.queryIndicatorsOnValueChange();
       },
       immediate: true,
     },

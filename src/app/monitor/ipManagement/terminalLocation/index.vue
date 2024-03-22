@@ -18,6 +18,16 @@
             {{ data.row.whitelisted ? "是" : "否" }}
           </div>
         </template>
+        <template v-if="data.column.name == 'resourceLabel'">
+          <a
+            v-if="data.row.metaClass && !['ipDevice', 'unknownSwitch'].includes(data.row.metaClass)"
+            @click="$router.push({name: 'performanceDetail', params:{id: data.row.resourceId, meta: data.row.metaClass}})"
+            style="color:#18AFFF"
+          >
+            {{ data.row.resourceLabel }}
+          </a>
+          <span v-else>{{ data.row.resourceLabel }}</span>
+        </template>
       </template>
     </hite-main-table>
     <hite-dialog class="common-dialog ip-management-history-dialog" :visible.sync="ipHistoryDialog.visible" title="变更记录"

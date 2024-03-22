@@ -21,8 +21,8 @@
           <div class="form-wrapper">
             <hite-main-table ref="table" v-if="tableLoaded" v-model="tableConfig" :page="page" @load="loadPage">
               <template #headers>
-                <hite-button :permission="`cmdb:resource:${current.name}:add`" @click="addClick" v-if="notAbstract">新增</hite-button>
-                <hite-button :permission="`cmdb:resource:${current.name}:del`" @click="batchDelete">删除</hite-button>
+                <hite-button v-permission="$ifLikeAdministrator() || [`cmdb:resource:${current.name}:add`]" @click="addClick" v-if="notAbstract">新增</hite-button>
+                <hite-button v-permission="$ifLikeAdministrator() || [`cmdb:resource:${current.name}:del`]" @click="batchDelete">删除</hite-button>
                 <hite-button @click="exportResource" v-if="showExport">导出</hite-button>
               </template>
             </hite-main-table>

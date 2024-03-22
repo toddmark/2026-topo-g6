@@ -96,6 +96,15 @@ const getIndicatorConfig = (metaClass, type) => {
   })
 }
 
+// 查询资源指标缓存数据
+const queryBatchResourceIndicator = (data) => {
+  return opsRequest({
+    url: `/api/v1/monitor/indicator/cache/batchResourceIndicator`,
+    method: 'post',
+    data,
+  })
+}
+
 
 
 
@@ -110,4 +119,5 @@ export default {
   getConfig,
   updateConfig,
   getIndicatorConfig,
+  queryBatchResourceIndicator,
 }
