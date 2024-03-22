@@ -6,12 +6,12 @@
         <hite-button
           v-show="!ifDetailMode"
           @click="save"
-          :disabled="!unsave && ifEditMode"
+          :disabled="!unsave"
           >保存</hite-button
         >
         <hite-button @click="testEvent">测试</hite-button>
         <hite-button
-          v-if="!ifEditMode && !this.form.enable"
+          v-if="ifDetailMode"
           key="edit"
           @click="goEdit"
           permission="monitor:netStorm:edit"
@@ -695,6 +695,16 @@ export default {
             sortable: false,
           },
           {
+            name: "portVlan",
+            label: "Vlan",
+            sortable: false,
+          },
+          {
+            name: "portLabel",
+            label: "端口",
+            sortable: false,
+          },
+          {
             name: "enable",
             label: "状态",
             width: 100,
@@ -862,7 +872,7 @@ export default {
     } else {
       this.getDetail().then(() => {
         this.$nextTick(() => {
-          this.ifEditMode && this.$watchPropsChange(["form", "linksTable"]);
+          this.ifEditMode && this.$watchPropsChange(["form"]);
         });
       });
     }
@@ -918,15 +928,21 @@ export default {
 
       return noticeMethodService.queryConfigList(config).then((res) => {
         if (res.status == 200) {
+          let systemNoticeMethod = null;
+
           this.noticeMethodOptions = res.data.rows.map((item) => {
+            if (item.flag === "0") {
+              systemNoticeMethod = item;
+            }
+
             return {
               label: item.label,
               value: item.id,
             };
           });
 
-          if (this.ifAddMode && this.noticeMethodOptions.length > 0) {
-            this.form.noticeMethodId = this.noticeMethodOptions[0].value;
+          if (this.ifAddMode && systemNoticeMethod) {
+            this.form.noticeMethodId = systemNoticeMethod.id;
           }
         } else {
           this.$errorTip(res.message);
@@ -935,29 +951,31 @@ export default {
     },
     getDetail() {
       return new Promise((resolve, reject) => {
+        const id = this.$route.params.id;
+        if (id) {
+          stormService.getInfo(id).then((res) => {
+            if (res.status === 200) {
+              this.form = res.data;
+              this.updateLinkTable(res.data.stormNodeConfigList);
+              resolve();
+            } else {
+              reject();
+              this.$errorTip(res.message);
+            }
+          });
+        } else {
+          reject();
+        }
+
         stormService
           .getNodeInfo({ linkIds: [], resourceIds: [] })
           .then((res) => {
             const nodeData = res.data;
             if (nodeData) {
               this.renderLinkTable(nodeData);
-              const id = this.$route.params.id;
-              if (id) {
-                stormService.getInfo(id).then((res) => {
-                  if (res.status === 200) {
-                    this.form = res.data;
-                    this.updateLinkTable(res.data.stormNodeConfigList);
-                    resolve();
-                  } else {
-                    reject();
-                    this.$errorTip(res.message);
-                  }
-                });
-              } else {
-                reject();
-              }
             }
           });
+
       });
     },
 
@@ -1379,7 +1397,7 @@ export default {
     },
 
     sortChange(a) {
-      console.log("🚀 ~ sortChange ~ a:", a)
+      console.log("🚀 ~ sortChange ~ a:", a);
       this.linksTable.sort((a, b) => {
         const num1 = Number(
           a.resourceIp

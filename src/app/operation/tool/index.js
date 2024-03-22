@@ -3,6 +3,7 @@ import toolService from '@/api/operation/toolService.js';
 import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
 import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
 import { getArray } from "@/utils";
+import { filterTree } from "@/utils/tree";
 
 export default {
   components: {
@@ -12,6 +13,7 @@ export default {
     return {
       filterText: '',
       treeData: [],
+      selectedData: null,
       current: "",
       currentTool : "",
       tools: [],
@@ -48,12 +50,22 @@ export default {
     },
   },
   created() {
-    this.treeData = this.$store.getters.resourceTree.children;
-    this.current = this.treeData[0].name;
+    const treeData = filterTree({
+      root: this.$store.getters.resourceTree.children,
+      condition: ({ node, level, parent }) => {
+        const filterOutName  = ["Link", "Subnet", "macDevice", "hubDevice"];
+        return node.name && !filterOutName.includes(node.name);
+      },
+    });
+
+    this.treeData = getArray(treeData);
+    this.current = this.treeData[0]?.name || this.current;
+    this.selectedData = this.treeData[0] || this.selectedData;
   },
   methods: {
     metaChange(data) {
       this.current = data.name;
+      this.selectedData = data;
     },
     onClick(tool){
       this.currentTool = tool;
@@ -63,6 +75,9 @@ export default {
 
       if (!config) return;
 
+      const { name: metaClass } = this.selectedData;
+
+      config.props.metaClass = metaClass;
       config.visible = true;
 
       this.act = config;

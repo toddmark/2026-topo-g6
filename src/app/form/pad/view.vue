@@ -1,5 +1,5 @@
 <template>
-  <div v-show="!localHidden" style="min-height: 33px;">
+  <div v-show="!localHidden" style="display: contents;">
     <div class="blank" v-if="depth > 10">表单嵌套深度超过10, 不予显示</div>
     <template v-else>
       <component v-if="isGroup" :is="view" v-model="currentValue" :data="currentValue" :element="element" :form="form"

@@ -14,6 +14,7 @@
       :is-scale-revise="false"
       :visible.sync="isEdit"
       :step-length="50"
+      :isHotKey="false"
     >
       <div
         class="topo-graph"
@@ -29,6 +30,7 @@
       ref="rightAttrBox"
       @updateNodeInfo="updateNodeInfo"
       :autoConnectEdge="autoConnectEdge"
+      :currentTopoId="currentTopoId"
     />
 
     <!-- 弹窗组件 -->
@@ -61,12 +63,18 @@
     />
 
     <!-- ↓ 右键菜单组件 ↓ -->
-    <PingVue :config="pingConfig" />
-    <SnmpConnVue :config="snmpConnConfig" />
-    <SshVue :config="sshConfig" />
-    <SnmpVue :config="snmpConfig" />
-    <TelnetVue :config="telnetConfig" />
-    <OnvifVue :config="onvifConfig" />
+    <PingVue v-if="pingConfig && pingConfig.visible" :config="pingConfig" />
+    <SnmpConnVue
+      v-if="snmpConnConfig && snmpConnConfig.visible"
+      :config="snmpConnConfig"
+    />
+    <SshVue v-if="sshConfig && sshConfig.visible" :config="sshConfig" />
+    <SnmpVue v-if="snmpConfig && snmpConfig.visible" :config="snmpConfig" />
+    <TelnetVue
+      v-if="telnetConfig && telnetConfig.visible"
+      :config="telnetConfig"
+    />
+    <OnvifVue v-if="onvifConfig && onvifConfig.visible" :config="onvifConfig" />
     <!-- ↑ 右键菜单组件 ↑ -->
 
     <hite-beeper
@@ -881,16 +889,21 @@ export default {
       }
 
       // todo deleteElementIds deleteLineIds
-      topologySaveData.deleteElementIds = this.deleteElementIds;
-      topologySaveData.deleteLineIds = this.deleteLineIds.map((item) =>
+      topologySaveData.deleteElementIds = this.deleteElementIds.map((item) =>
         parseInt(item)
       );
+      topologySaveData.deleteLineIds = new Set(
+        this.deleteLineIds.map((item) => parseInt(item))
+      ).toJSON();
 
       this.isSaving = true;
       topologySave(topologySaveData).then((res) => {
         if (this.changeLoading) {
           this.changeLoading(false);
         }
+        this.deleteElementIds = [];
+        this.deleteLineIds = [];
+
         if (res.status === 200) {
           this.isSaving = false;
           this.unSaveChange = false;
@@ -965,19 +978,26 @@ export default {
       nodes.forEach((item) => {
         const model = item.getModel();
         isDelete = true;
-        this.graph.removeItem(item);
+        const allNodeEdge = item.getEdges();
+        allNodeEdge.map((item) => {
+          const model = item.getModel();
+          this.deleteLineIds.push(model.id);
+        });
+
         if (!model.id.includes("temp")) {
           this.deleteElementIds.push(model.id);
         }
+
+        this.graph.removeItem(item);
       });
 
       edges.forEach((item) => {
         const model = item.getModel();
         isDelete = true;
-        this.graph.removeItem(item);
         if (!model.id.includes("temp")) {
           this.deleteLineIds.push(model.id);
         }
+        this.graph.removeItem(item);
       });
 
       combos.forEach((item) => {
@@ -1046,7 +1066,7 @@ export default {
           // console.log("!!!", newModel.resourceId);
         }
 
-        if (nodeData?.type.includes("node")) {
+        if (nodeData?.type?.includes("node")) {
           if (config.isLock) {
             item.lock();
           } else {
@@ -1483,7 +1503,7 @@ export default {
 <style lang="scss">
 .topo-tools-minimap {
   // display: none;
-  position: absolute;
+  position: fixed;
   right: 2px;
   bottom: 8px;
   border: 1px solid #e2e2e2;
@@ -1547,5 +1567,16 @@ export default {
 
 .vue-ruler-content {
   width: 100%;
+}
+
+.contextmenu_menu.menu.custom-topo-class {
+  opacity: 0;
+  background: var(--basic-bg-color);
+  .menu_item__available {
+    color: var(--basic-font-color);
+    &:hover {
+      background: var(--left-menu-item-hover-bg);
+    }
+  }
 }
 </style>

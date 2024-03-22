@@ -1257,7 +1257,7 @@
     <hite-dialog
       :title="(snapshotData && (snapshotData.label + '-')) + '快照数据'"
       :visible.sync="snapshotDataDialogVisible"
-      width="800px"
+      width="80%"
       @close="closeSnapshotDataDialog"
     >
       <div class="dialog-wrapper" v-if="snapshotData">

@@ -77,7 +77,7 @@
                       prop="enable"
                     >
                       <hite-switch
-                        :disabled="ifDetailMode || ifEditMode"
+                        :disabled="ifSystemFlag"
                         v-model="form.enable"
                         :active-value="true"
                         :inactive-value="false"

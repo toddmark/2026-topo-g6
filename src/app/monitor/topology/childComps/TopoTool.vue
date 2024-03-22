@@ -40,10 +40,7 @@
         </span>
       </el-tooltip>
 
-      <div
-        v-if="currentTopoId != null"
-        v-permission="handlePermission()"
-      >
+      <div v-if="currentTopoId != null" v-permission="handlePermission()">
         <el-divider class="tools-divider" direction="vertical"></el-divider>
       </div>
 
@@ -475,7 +472,7 @@
             :key="item.value"
             :label="item.label"
             :value="item.value"
-            @click.native="changeSearchLabel(item.value)"
+            @click.native="changeSearchLabel(item.value, false)"
           >
           </el-option>
         </el-option-group>
@@ -894,7 +891,7 @@ export default {
 
       let nodesOptions = [
         { label: "图元名称", options: [] },
-        { label: "图元-资源名称", options: [] },
+        { label: "资源名称", options: [] },
         { label: "管理IP", options: [] },
         { label: "MAC地址", options: [] },
       ];
@@ -1010,13 +1007,12 @@ export default {
       ];
     },
 
-    changeSearchLabel(val) {
+    changeSearchLabel(val, focus = true) {
       const trueId = val.substring(4);
       const target = this.graph.findById(trueId);
       if (target) {
         target.setState("selected", true);
-
-        executeAnimation(target, this.graph);
+        executeAnimation(target, this.graph, focus);
       } else {
         this.clickToolItem("search");
       }

@@ -4,7 +4,7 @@
       <div class="main-content">
         <hite-main-table ref="samplingTable" default-expand-all :config="tableConfig" :page="page" @load="loadPage">
           <template #headers>
-            <hite-button @click="addClick">新增</hite-button>
+            <hite-button v-permission="['monitor:sampling:add']" @click="addClick">新增</hite-button>
           </template>
           <template v-slot:row="data">
             <span
@@ -294,13 +294,4 @@
 </script>
 
 <style lang="scss" scoped>
-::v-deep {
-  .static-table-container .static-table-wrapper .el-table__expanded-cell[class*=cell] {
-    padding: 8px 8px 8px 47px;
-    & > div {
-      border-left: none;
-      border-top: none;
-    }
-  }
-}
 </style>

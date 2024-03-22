@@ -629,7 +629,6 @@ export default {
       this.newMetricsForm.keyValue = row.keyValue
       this.newMetricsForm.lastValue = row.value
       this.newMetricsForm.lastTime = this.form.alarmTime
-      console.log('this.newMetricsForm:', this.newMetricsForm);
       this.showAlarmChartVisible = true
     },
     formatterTime(time) {

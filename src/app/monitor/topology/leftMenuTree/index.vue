@@ -287,10 +287,16 @@ export default {
       if (isEdit) {
         if (type === "文件夹") {
           editCategory(paramsTreeNode).then((res) => {
+            if (res.status !== 200) {
+              this.$errorTip(res.message);
+            }
             this.getCategoryTree();
           });
         } else {
           editTopology(paramsTreeNode).then((res) => {
+            if (res.status !== 200) {
+              this.$errorTip(res.message);
+            }
             this.getCategoryTree();
           });
         }

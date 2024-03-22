@@ -18,10 +18,20 @@
             {{ data.row.whitelisted ? "是" : "否" }}
           </div>
         </template>
+        <template v-if="data.column.name == 'resourceLabel'">
+          <a
+            v-if="data.row.metaClass && !['ipDevice', 'unknownSwitch'].includes(data.row.metaClass)"
+            @click="$router.push({name: 'performanceDetail', params:{id: data.row.resourceId, meta: data.row.metaClass}})"
+            style="color:#18AFFF"
+          >
+            {{ data.row.resourceLabel }}
+          </a>
+          <span v-else>{{ data.row.resourceLabel }}</span>
+        </template>
       </template>
     </hite-main-table>
     <hite-dialog class="common-dialog ip-management-history-dialog" :visible.sync="ipHistoryDialog.visible" title="变更记录"
-      width="1000px" height="80%" :show-close="true" @closed="historyDialogClosed">
+      width="1000px" height="80%" top="7vh" :show-close="true" @close="historyDialogClose">
       <div class="dialog-wrapper" v-loading="ipHistoryDialog.loading">
         <hite-form :model="ipHistoryDialog.form" label-position="right" label-width="21px">
           <hite-row>
@@ -53,13 +63,6 @@
 
 <style lang="scss" scoped>
 ::v-deep {
-  .static-table-container .static-table-wrapper .el-table__expanded-cell[class*="cell"] {
-    padding: 8px 8px 8px 46px;
-
-    &>div {
-      border: none;
-    }
-  }
 
   .el-dialog {
     border-radius: 8px;

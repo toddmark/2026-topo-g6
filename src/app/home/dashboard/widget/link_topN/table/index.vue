@@ -62,8 +62,8 @@
           label: item.label + (item.unit != null && item.unit != ''? '(' + item.unit + ')': ''),
           width: 120,
           sortable: 'auto',
-          type: item.dict != null && item.dict != ''? 'enum': 'text',
-          enum: item.dict != null && item.dict != ''? item.dict: undefined
+          type: item.dict != null && item.dict !== ''? 'enum': 'text',
+          enum: item.dict != null && item.dict !== ''? item.dict: undefined
         })
       })
     },
@@ -104,7 +104,7 @@
                   width: 120,
                   sortable: 'auto',
                   type: p.dataType != null && p.dataType == 'enum'? 'enum': 'text',
-                  enum: p.dict != null && p.dict != ''? p.dict: undefined
+                  enum: p.dict != null && p.dict !== ''? p.dict: undefined
                 })
               })
             }

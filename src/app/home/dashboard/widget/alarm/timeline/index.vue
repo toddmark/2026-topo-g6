@@ -2,9 +2,11 @@
   <div class="timelineChart-container">
     <div class="chart-wrapper">
       <div class="chart-head">
-        <div class="alarm-level" :class="{active: currLevelArr.includes(5)}" v-if="settingData.alarmLevel.includes(5)" @click="filterAlarm(5)">
+        <div class="alarm-level" :class="{active: currLevelArr.includes(5)}" v-if="settingData.alarmLevel.includes(5)"
+             @click="filterAlarm(5)">
           <div class="alarm-level-count">
-            <turn-page :left-num="urgencyCountTip < 10? 0: Math.floor(urgencyCountTip / 10)" :right-num="urgencyCountTip % 10" color="#EC3F3F"/>
+            <turn-page :left-num="urgencyCountTip < 10? 0: Math.floor(urgencyCountTip / 10)"
+                       :right-num="urgencyCountTip % 10" color="#EC3F3F"/>
             <i class="iconfont more" :style="'color:'+__getAlarmLevelColorValue(5)+';'" v-if="urgencyCount > 99">&#xe623;</i>
           </div>
           <div class="alarm-level-label">
@@ -12,19 +14,24 @@
             <i class="level-check iconfont">&#xe63a;</i>
           </div>
         </div>
-        <div class="alarm-level" :class="{active: currLevelArr.includes(4)}" v-if="settingData.alarmLevel.includes(4)" @click="filterAlarm(4)">
+        <div class="alarm-level" :class="{active: currLevelArr.includes(4)}" v-if="settingData.alarmLevel.includes(4)"
+             @click="filterAlarm(4)">
           <div class="alarm-level-count">
-            <turn-page :left-num="seniorCountTip < 10? 0: Math.floor(seniorCountTip / 10)" :right-num="seniorCountTip % 10" color="#C23AB5"/>
-            <i class="iconfont more" :style="'color:'+__getAlarmLevelColorValue(4)+';'" v-if="seniorCount > 99">&#xe623;</i>
+            <turn-page :left-num="seniorCountTip < 10? 0: Math.floor(seniorCountTip / 10)"
+                       :right-num="seniorCountTip % 10" color="#C23AB5"/>
+            <i class="iconfont more" :style="'color:'+__getAlarmLevelColorValue(4)+';'"
+               v-if="seniorCount > 99">&#xe623;</i>
           </div>
           <div class="alarm-level-label">
             <span>高级</span>
             <i class="level-check iconfont">&#xe63a;</i>
           </div>
         </div>
-        <div class="alarm-level" :class="{active: currLevelArr.includes(3)}" v-if="settingData.alarmLevel.includes(3)" @click="filterAlarm(3)">
+        <div class="alarm-level" :class="{active: currLevelArr.includes(3)}" v-if="settingData.alarmLevel.includes(3)"
+             @click="filterAlarm(3)">
           <div class="alarm-level-count">
-            <turn-page :left-num="lurgencyCountTip < 10? 0: Math.floor(lurgencyCountTip / 10)" :right-num="lurgencyCountTip % 10" color="#E77913"/>
+            <turn-page :left-num="lurgencyCountTip < 10? 0: Math.floor(lurgencyCountTip / 10)"
+                       :right-num="lurgencyCountTip % 10" color="#E77913"/>
             <i class="iconfont more" :style="'color:'+__getAlarmLevelColorValue(3)+';'" v-if="lurgencyCount > 99">&#xe623;</i>
           </div>
           <div class="alarm-level-label">
@@ -32,9 +39,11 @@
             <i class="level-check iconfont">&#xe63a;</i>
           </div>
         </div>
-        <div class="alarm-level" :class="{active: currLevelArr.includes(2)}" v-if="settingData.alarmLevel.includes(2)" @click="filterAlarm(2)">
+        <div class="alarm-level" :class="{active: currLevelArr.includes(2)}" v-if="settingData.alarmLevel.includes(2)"
+             @click="filterAlarm(2)">
           <div class="alarm-level-count">
-            <turn-page :left-num="generalCountTip < 10? 0: Math.floor(generalCountTip / 10)" :right-num="generalCountTip % 10" color="#D9C300"/>
+            <turn-page :left-num="generalCountTip < 10? 0: Math.floor(generalCountTip / 10)"
+                       :right-num="generalCountTip % 10" color="#D9C300"/>
             <i class="iconfont more" :style="'color:'+__getAlarmLevelColorValue(2)+';'" v-if="generalCount > 99">&#xe623;</i>
           </div>
           <div class="alarm-level-label">
@@ -42,19 +51,24 @@
             <i class="level-check iconfont">&#xe63a;</i>
           </div>
         </div>
-        <div class="alarm-level" :class="{active: currLevelArr.includes(1)}" v-if="settingData.alarmLevel.includes(1)" @click="filterAlarm(1)">
+        <div class="alarm-level" :class="{active: currLevelArr.includes(1)}" v-if="settingData.alarmLevel.includes(1)"
+             @click="filterAlarm(1)">
           <div class="alarm-level-count">
-            <turn-page :left-num="hintCountTip < 10? 0: Math.floor(hintCountTip / 10)" :right-num="hintCountTip % 10" color="#2D9EED"/>
-            <i class="iconfont more" :style="'color:'+__getAlarmLevelColorValue(1)+';'" v-if="hintCount > 99">&#xe623;</i>
+            <turn-page :left-num="hintCountTip < 10? 0: Math.floor(hintCountTip / 10)" :right-num="hintCountTip % 10"
+                       color="#2D9EED"/>
+            <i class="iconfont more" :style="'color:'+__getAlarmLevelColorValue(1)+';'"
+               v-if="hintCount > 99">&#xe623;</i>
           </div>
           <div class="alarm-level-label">
             <span>提示</span>
             <i class="level-check iconfont">&#xe63a;</i>
           </div>
         </div>
-        <div class="alarm-level" :class="{active: currLevelArr.includes(0)}" v-if="settingData.showRecentRecoverInterval" @click="filterAlarm(0)">
+        <div class="alarm-level" :class="{active: currLevelArr.includes(0)}"
+             v-if="settingData.showRecentRecoverInterval" @click="filterAlarm(0)">
           <div class="alarm-level-count">
-            <turn-page :left-num="normalCountTip < 10? 0: Math.floor(normalCountTip / 10)" :right-num="normalCountTip % 10" color="#52BC47"/>
+            <turn-page :left-num="normalCountTip < 10? 0: Math.floor(normalCountTip / 10)"
+                       :right-num="normalCountTip % 10" color="#52BC47"/>
             <i class="iconfont more" style="color: #52BC47;" v-if="normalCount > 99">&#xe623;</i>
           </div>
           <div class="alarm-level-label">
@@ -66,7 +80,8 @@
       <div class="alarm-type-wrapper">
         <span class="alarm-type-title">告警类型：</span>
         <div class="alarm-types">
-          <div class="alarm-type-label" v-for="item in settingData.alarmType"  :class="{active: currTypeArr.includes(item)}" @click="filterType(item)" :key="item">
+          <div class="alarm-type-label" v-for="item in settingData.alarmType"
+               :class="{active: currTypeArr.includes(item)}" @click="filterType(item)" :key="item">
             <hite-enum :value="item" enum="monitor_detector_type" class="type-name"></hite-enum>
             <i class="level-check iconfont">&#xe63a;</i>
           </div>
@@ -77,9 +92,13 @@
           <div class="alarm-item-wrapper">
             <div class="alarm-item" v-for="item in tempForm" :key="item.id">
               <div class="alarm-item-line">
-                <div class="alarm-item-line-ball-outer" :class="[getLevelStatusOuterBorder(item.alarmStatus === 'RECOVER'? -1: item.alarmLevel), { 'below-ball': (item.isFirstToday || item.isFirstYesterday) }]">
+                <div class="alarm-item-line-ball-outer"
+                     :class="[getLevelStatusOuterBorder(item.alarmStatus === 'RECOVER'? -1: item.alarmLevel), { 'below-ball': (item.isFirstToday || item.isFirstYesterday) }]">
                   <!-- <div :class="['alarm-item-line-ball', getLevelStatusColor(item.alarmStatus === 'RECOVER'? -1: item.alarmLevel) ]">!</div> -->
-                  <div :class="['alarm-item-line-ball', item.alarmStatus === 'RECOVER'? 'normal': __getAlarmLevelColor(item.alarmLevel)]">!</div>
+                  <div
+                    :class="['alarm-item-line-ball', item.alarmStatus === 'RECOVER'? 'normal': __getAlarmLevelColor(item.alarmLevel)]">
+                    !
+                  </div>
                 </div>
               </div>
               <div class="alarm-item-body">
@@ -87,40 +106,47 @@
                 <span class="head-top" v-else-if="item.isFirstYesterday">昨日</span>
                 <div class="alarm-item-body-head">
                   <div class="head-left">
-                    {{ (isToday(item.createdTime) === 0 || isToday(item.createdTime) === -1)? formatterTime(item.createdTime, 'HH:mm:ss'): formatterTime(item.createdTime) }}
+                    {{
+                      (isToday(item.createdTime) === 0 || isToday(item.createdTime) === -1) ? formatterTime(item.createdTime, 'HH:mm:ss') : formatterTime(item.createdTime)
+                    }}
                   </div>
                   <div class="head-center">
                     <span class="head-center-title">
                       告警名称：
                     </span>
-                    <hite-tooltip effect="dark" :content="item.alarmLabel" :disabled="item.alarmLabel == null || item.alarmLabel == ''" placement="top-start">
-                      <span class="head-center-text" @click="goAlarmDetail(item)">
+                    <hite-tooltip effect="dark" :content="item.alarmLabel"
+                                  :disabled="item.alarmLabel == null || item.alarmLabel == ''" placement="top-start">
+                      <span class="head-center-text-router" @click="goAlarmDetail(item)" v-if="adaptive">
                         {{ item.alarmLabel }}
                       </span>
+                      <span class="head-center-text">{{ item.alarmLabel }}</span>
                     </hite-tooltip>
                   </div>
                   <div class="head-right">
                     <div class="head-right-item">
                       <template v-if="$hasPermission('monitor:alarm:recover')">
-                        <i class="icon-item icon-item-disabled iconfont" title="恢复" v-if="item.alarmStatus === 'RECOVER'">&#xe630;</i>
+                        <i class="icon-item icon-item-disabled iconfont" title="恢复"
+                           v-if="item.alarmStatus === 'RECOVER'">&#xe630;</i>
                         <i class="icon-item iconfont" title="恢复" @click="recoverAlarm(item)" v-else>&#xe630;</i>
                       </template>
                       <i class="icon-item iconfont" title="留言" @click="popConfirmAlarm(item)">&#xe6a4;</i>
                     </div>
                   </div>
                 </div>
-                <div class="alarm-item-body-content">     
+                <div class="alarm-item-body-content">
                   <div class="content-row">
                     <div class="content-item" v-if="item.alarmType == 'perf'">
                       <span class="content-item-title">
                         指标名称：
                       </span>
-                      <hite-tooltip effect="dark" :content="item.indicatorLabel" :disabled="item.indicatorLabel == null || item.indicatorLabel == ''" placement="top-start">
+                      <hite-tooltip effect="dark" :content="item.indicatorLabel"
+                                    :disabled="item.indicatorLabel == null || item.indicatorLabel == ''"
+                                    placement="top-start">
                         <span class="content-item-text">
                           {{ item.indicatorLabel }}
                         </span>
                       </hite-tooltip>
-                    </div>            
+                    </div>
                     <div class="content-item">
                       <span class="content-item-title">
                         告警类型：
@@ -136,7 +162,8 @@
                       <span class="content-item-title">
                         持续时长：
                       </span>
-                      <hite-tooltip effect="dark" :content="item.duration" :disabled="item.duration == null || item.duration == ''" placement="top-start">
+                      <hite-tooltip effect="dark" :content="item.duration"
+                                    :disabled="item.duration == null || item.duration == ''" placement="top-start">
                         <span class="content-item-text">
                           {{ item.duration }}
                         </span>
@@ -146,7 +173,9 @@
                       <span class="content-item-title">
                         恢复时间：
                       </span>
-                      <hite-tooltip effect="dark" :content="formatterTime(item.recoverTime)" :disabled="item.recoverTime == null || item.recoverTime == ''" placement="top-start">
+                      <hite-tooltip effect="dark" :content="formatterTime(item.recoverTime)"
+                                    :disabled="item.recoverTime == null || item.recoverTime == ''"
+                                    placement="top-start">
                         <span class="content-item-text">
                           {{ formatterTime(item.recoverTime) }}
                         </span>
@@ -170,7 +199,7 @@
                         主题：
                       </span>
                       <span class="content-item-text-rows">
-                        {{ item.alarmValue? JSON.parse(item.alarmValue).label: '' }}
+                        {{ item.alarmValue ? JSON.parse(item.alarmValue).label : '' }}
                       </span>
                     </div>
                   </div>
@@ -180,17 +209,20 @@
                         日志内容：
                       </span>
                       <span class="content-item-text-rows">
-                        {{ item.alarmValue? JSON.parse(item.alarmValue).content: '' }}
+                        {{ item.alarmValue ? JSON.parse(item.alarmValue).content : '' }}
                       </span>
                     </div>
                   </div>
                   <div class="content-row" v-if="item.alarmType == 'ip'">
-                    <div class="content-item content-item-auto" v-if="item.alarmValue != null && item.alarmValue != '' && JSON.parse(item.alarmValue).whitelisted">
+                    <div class="content-item content-item-auto"
+                         v-if="item.alarmValue != null && item.alarmValue != '' && JSON.parse(item.alarmValue).whitelisted">
                       <span class="content-item-title">
                         准入名单：
                       </span>
                       <span class="content-item-text-rows">
-                        {{ item.detectorExpression? ('[' + item.detectorExpression.ip + '][' + item.detectorExpression.mac + '][' + item.detectorExpression.linkIp + '][' + item.detectorExpression.linkPort + ']'): '--'}}
+                        {{
+                          item.detectorExpression ? ('[' + item.detectorExpression.ip + '][' + item.detectorExpression.mac + '][' + item.detectorExpression.linkIp + '][' + item.detectorExpression.linkPort + ']') : '--'
+                        }}
                       </span>
                     </div>
                   </div>
@@ -200,10 +232,12 @@
                         当前数据：
                       </span>
                       <span class="content-item-text-rows">
-                        {{ item.alarmValue != null && item.alarmValue != ''? ('[' + JSON.parse(item.alarmValue).ip + '][' + JSON.parse(item.alarmValue).mac + '][' + JSON.parse(item.alarmValue).linkIp + '][' + JSON.parse(item.alarmValue).linkPort + ']'): '--' }}
+                        {{
+                          item.alarmValue != null && item.alarmValue != '' ? ('[' + JSON.parse(item.alarmValue).ip + '][' + JSON.parse(item.alarmValue).mac + '][' + JSON.parse(item.alarmValue).linkIp + '][' + JSON.parse(item.alarmValue).linkPort + ']') : '--'
+                        }}
                       </span>
                     </div>
-                  </div>            
+                  </div>
                 </div>
               </div>
             </div>
@@ -224,9 +258,9 @@
         <p>
           <span @click="goAlarm" class="more-text">
             <i class="more-icon el-icon-d-arrow-right"></i><br/>
-            <a  
+            <a
               style="color:#18AFFF;"
-              >
+            >
               更多
             </a>
           </span>
@@ -235,14 +269,15 @@
     </div>
     <hite-dialog title="留言" :visible.sync="dialogConfirmVisible" width="30%" @close="dialogConfirmVisible = false">
       <hite-form :model="confirmForm" :rules="confirmRules" label-position="right" label-width="80px" ref="confirmForm"
-        class="dialog-form">
+                 class="dialog-form">
         <hite-form-item label="留言" prop="confirmInfo">
-          <hite-input v-model="confirmForm.confirmInfo" placeholder="请输入" type="textarea" maxlength="1000" :rows="4"></hite-input>
+          <hite-input v-model="confirmForm.confirmInfo" placeholder="请输入" type="textarea" maxlength="1000"
+                      :rows="4"></hite-input>
         </hite-form-item>
         <hite-form-item label="文件" prop="fileCode" style="margin-bottom: 3px;">
           <a style="color:#46A0FC; line-height: 32px;" @click="uploadFile">点击上传</a>
           <form ref="fileform" style="display: none;">
-            <input type="file" ref="fileInput" @change="fileChange" />
+            <input type="file" ref="fileInput" @change="fileChange"/>
           </form>
           <div class="file-list" v-if="confirmForm.fileCode != null && confirmForm.fileCode != ''">
             <i class="el-icon-document"></i>
@@ -257,794 +292,903 @@
         <hite-button @click="confirmAlarm">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency" @beep="repaitChart"></hite-beeper>
-    <hite-beeper v-if="isBeeper" type="timer" :timeout="1" @beep="refreshDuration"></hite-beeper>1
+    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency"
+                 @beep="repaitChart"></hite-beeper>
+    <hite-beeper v-if="isBeeper" type="timer" :timeout="1" @beep="refreshDuration"></hite-beeper>
+    1
     <hite-beeper type="websocket" topics="alarm_change" @beep="repaitChart"></hite-beeper>
   </div>
 </template>
 <script>
-   import widgetService from '@/api/home/widget/widgetService.js';
-   import alarmService from '@/api/monitor/alarmService.js'
-   import utils from '@/utils/utils.js'
-   import fileService from "@/api/file/fileService.js";
-   import turnPage from "@/app/home/components/turn-page/index.vue";
+import widgetService from '@/api/home/widget/widgetService.js';
+import alarmService from '@/api/monitor/alarmService.js'
+import utils from '@/utils/utils.js'
+import fileService from "@/api/file/fileService.js";
+import turnPage from "@/app/home/components/turn-page/index.vue";
 
-   export default {
-    name: 'timelineChart',
-    components: {
-      turnPage
+export default {
+  name: 'timelineChart',
+  components: {
+    turnPage
+  },
+  props: {
+    settingData: {
+      type: Object
+    }
+  },
+  data() {
+    return {
+      form: null,
+      tempForm: null,
+      isBeeper: false,
+      urgencyCount: 0,
+      seniorCount: 0,
+      lurgencyCount: 0,
+      generalCount: 0,
+      hintCount: 0,
+      normalCount: 0,
+      currLevelArr: [],
+      currTypeArr: [],
+      dialogConfirmVisible: false,
+      confirmForm: {
+        alarmId: null,
+        confirmInfo: "",
+        fileCode: "",
+        fileName: ""
+      },
+      confirmRules: {
+        confirmInfo: [
+          {required: true, message: '不能为空', trigger: 'blur'}
+        ],
+      },
+      fileCategory: 'alarm',
+      alarmType: this.settingData.alarmType.join(','),
+      showMore: false
+    }
+  },
+  mounted() {
+    this.init()
+  },
+  beforeDestroy() {
+    this.form = null;
+    this.tempForm = null;
+  },
+  computed: {
+    urgencyCountTip() {
+      return this.urgencyCount < 99 ? this.urgencyCount : 99
     },
-    props: {
-      settingData: {
-        type: Object
+    seniorCountTip() {
+      return this.seniorCount < 99 ? this.seniorCount : 99
+    },
+    lurgencyCountTip() {
+      return this.lurgencyCount < 99 ? this.lurgencyCount : 99
+    },
+    generalCountTip() {
+      return this.generalCount < 99 ? this.generalCount : 99
+    },
+    hintCountTip() {
+      return this.hintCount < 99 ? this.hintCount : 99
+    },
+    normalCountTip() {
+      return this.normalCount < 99 ? this.normalCount : 99
+    },
+    adaptive() {
+      if (this.$$dialogOpen) {
+        return false
       }
+      return true
+    }
+  },
+  methods: {
+    init() {
+      this.repaitChart().then(() => {
+        this.isBeeper = true
+      })
     },
-    data() {
-      return {
-        form: null,
-        tempForm: null,
-        isBeeper: false,
-        urgencyCount: 0,
-        seniorCount: 0,
-        lurgencyCount: 0,
-        generalCount: 0,
-        hintCount: 0,
-        normalCount: 0,
-        currLevelArr: [],
-        currTypeArr: [],
-        dialogConfirmVisible: false,
-        confirmForm: {
-          alarmId: null,
-          confirmInfo: "",
-          fileCode: "",
-          fileName: ""
-        },
-        confirmRules: {
-          confirmInfo: [
-            { required: true, message: '不能为空', trigger: 'blur' }
-          ],
-        },
-        fileCategory: 'alarm',
-        alarmType: this.settingData.alarmType.join(','),
-        leftNum: 2,
-        rightNum: 0,
-        showMore: false
-      }
-    },
-    mounted() {
-      this.init()
-      setInterval(() => {
-        if(this.rightNum <= 8) {
-          this.rightNum++
-        }
-      }, 2000) 
-    },
-    computed: {
-      urgencyCountTip() {
-        return this.urgencyCount < 99? this.urgencyCount: 99
-      },
-      seniorCountTip() {
-        return this.seniorCount < 99? this.seniorCount: 99
-      },
-      lurgencyCountTip() {
-        return this.lurgencyCount < 99? this.lurgencyCount: 99
-      },
-      generalCountTip() {
-        return this.generalCount < 99? this.generalCount: 99
-      },
-      hintCountTip() {
-        return this.hintCount < 99? this.hintCount: 99
-      },
-      normalCountTip() {
-        return this.normalCount < 99? this.normalCount: 99
-      },
-    },
-    methods: {
-      init() {
-        this.repaitChart().then(() => {
-          this.isBeeper = true
-        })
-      },
-      repaitChart() {
-        return widgetService.queryWidgetByName.call(this, 'alarm', {
-          resourceClass: this.settingData.resourceClass != null && this.settingData.resourceClass.length > 0? this.settingData.resourceClass.join(','): null,
-          resourceId: this.settingData.resourceId != null && this.settingData.resourceId.length > 0? this.settingData.resourceId.join(','): null,
-          alarmLevel: this.currLevelArr && this.currLevelArr.length > 0? this.currLevelArr.join(','): (this.settingData.showRecentRecoverInterval? this.settingData.alarmLevel.join(',') + ',0': this.settingData.alarmLevel.join(',')),
-          alarmType: this.currTypeArr && this.currTypeArr.length > 0? this.currTypeArr.join(','): this.alarmType,
-          recentRecoverInterval: this.settingData.showRecentRecoverInterval? -this.settingData.recentRecoverInterval: null,
-          config: this.settingData,
-        }).then(res => {
-          if(res.status == 200) {
-            this.form = res.data[0]? res.data[0]: { alarmCount: [], alarmList: []}
-            this.urgencyCount = 0
-            this.seniorCount = 0
-            this.lurgencyCount = 0
-            this.generalCount = 0
-            this.hintCount = 0
-            this.normalCount = 0
-            
-            this.form.alarmCount.forEach(item => {
-              if (item.alarmLevel == 1) {
-                this.hintCount += item.count
-              } else if (item.alarmLevel == 2) {
-                this.generalCount += item.count
-              } else if (item.alarmLevel == 3) {
-                this.lurgencyCount += item.count
-              } else if (item.alarmLevel == 4) {
-                this.seniorCount += item.count
-              } else if (item.alarmLevel == 5) {
-                this.urgencyCount += item.count
-              } else if (item.alarmLevel == 0) {
-                this.normalCount += item.count
-              }
-            })
-            this.tempForm = this.form.alarmList && this.form.alarmList.length > 0? this.form.alarmList.slice(0, 99): []
-            if(this.tempForm && this.tempForm.length > 0) {
-              this.tempForm.forEach(item => {
-                this.$set(item, 'duration', this.__formatDuration(item.createdTime, item.recoverTime))
-              })
+    repaitChart() {
+      return widgetService.queryWidgetByName.call(this, 'alarm', {
+        resourceClass: this.settingData.resourceClass != null && this.settingData.resourceClass.length > 0 ? this.settingData.resourceClass.join(',') : null,
+        resourceId: this.settingData.resourceId != null && this.settingData.resourceId.length > 0 ? this.settingData.resourceId.join(',') : null,
+        alarmLevel: this.currLevelArr && this.currLevelArr.length > 0 ? this.currLevelArr.join(',') : (this.settingData.showRecentRecoverInterval ? this.settingData.alarmLevel.join(',') + ',0' : this.settingData.alarmLevel.join(',')),
+        alarmType: this.currTypeArr && this.currTypeArr.length > 0 ? this.currTypeArr.join(',') : this.alarmType,
+        recentRecoverInterval: this.settingData.showRecentRecoverInterval ? -this.settingData.recentRecoverInterval : null,
+        config: this.settingData,
+      }).then(res => {
+        if (res.status == 200) {
+          this.form = res.data[0] ? res.data[0] : {alarmCount: [], alarmList: []}
+          this.urgencyCount = 0
+          this.seniorCount = 0
+          this.lurgencyCount = 0
+          this.generalCount = 0
+          this.hintCount = 0
+          this.normalCount = 0
+
+          this.form.alarmCount.forEach(item => {
+            if (item.alarmLevel == 1) {
+              this.hintCount += item.count
+            } else if (item.alarmLevel == 2) {
+              this.generalCount += item.count
+            } else if (item.alarmLevel == 3) {
+              this.lurgencyCount += item.count
+            } else if (item.alarmLevel == 4) {
+              this.seniorCount += item.count
+            } else if (item.alarmLevel == 5) {
+              this.urgencyCount += item.count
+            } else if (item.alarmLevel == 0) {
+              this.normalCount += item.count
             }
-            this.showMore = this.tempForm.length > 99
-            this.checkFirstToday()
+          })
+          this.tempForm = this.form.alarmList && this.form.alarmList.length > 0 ? this.form.alarmList.slice(0, 99) : []
+          if (this.tempForm && this.tempForm.length > 0) {
+            this.tempForm.forEach(item => {
+              this.$set(item, 'duration', this.__formatDuration(item.createdTime, item.recoverTime))
+            })
+          }
+          this.showMore = this.form.alarmList && this.form.alarmList.length > 99
+          this.checkFirstToday()
+        } else {
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
+        }
+      })
+    },
+    filterAlarm(level) {
+      if (this.currLevelArr.includes(level)) { //取消选中
+        this.currLevelArr.splice(this.currLevelArr.indexOf(level), 1)
+      } else { // 选中
+        this.currLevelArr.push(level)
+      }
+      this.repaitChart()
+    },
+    filterType(type) {
+      if (this.currTypeArr.includes(type)) { //取消选中
+        this.currTypeArr.splice(this.currTypeArr.indexOf(type), 1)
+      } else { // 选中
+        this.currTypeArr.push(type)
+      }
+      this.repaitChart()
+    },
+    checkFirstToday() {
+      let today = false
+      let yesterday = false
+      this.tempForm && this.tempForm.forEach(tf => {
+        if (!today && this.isToday(tf.createdTime) === 0) {
+          this.$set(tf, 'isFirstToday', true)
+          this.$set(tf, 'isFirstYesterday', false)
+          today = true
+        } else if (!yesterday && this.isToday(tf.createdTime) === -1) {
+          this.$set(tf, 'isFirstYesterday', true)
+          this.$set(tf, 'isFirstToday', false)
+          yesterday = true
+        } else {
+          this.$set(tf, 'isFirstToday', false)
+          this.$set(tf, 'isFirstYesterday', false)
+        }
+      })
+    },
+    getConfirmStatusColor(status) {
+      if (status == "2") {
+        return ""
+      } else {
+        return "#339F28"
+      }
+    },
+    popConfirmAlarm(item) {
+      this.confirmForm.alarmId = item.id
+      this.confirmForm.confirmInfo = ""
+      this.confirmForm.fileCode = ""
+      this.confirmForm.fileName = ""
+      this.dialogConfirmVisible = true
+    },
+    confirmAlarm() {
+      this.$emit('isBusy', true)
+      this.$refs.confirmForm.validate(async (valid) => {
+        if (valid) {
+          if (this.confirmForm.fileCode) {
+            await fileService.confirmUpload(this.confirmForm.fileCode)
+          }
+          alarmService.confirmAlarm(this.confirmForm).then(res => {
+            if (res.status === 200) {
+              this.$message({
+                message: '留言成功',
+                type: 'success',
+              });
+              this.dialogConfirmVisible = false
+            } else {
+              // this.$message.error(res.message);
+              this.$errorTip(res.message)
+            }
+            this.$emit('isBusy', false)
+          })
+        } else {
+          this.$emit('isBusy', false)
+          return false
+        }
+      })
+    },
+    recoverAlarm(item) {
+      this.doRecoverAlarm(item.id)
+    },
+    doRecoverAlarm(ids) {
+      this.$hiteConfirm('确认恢复吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        this.$emit('isBusy', true)
+        alarmService.recoverAlarm(ids).then(res => {
+          if (res.status === 200) {
+            this.$message({
+              message: '恢复成功',
+              type: 'success',
+            });
           } else {
             // this.$message.error(res.message);
             this.$errorTip(res.message)
           }
+          this.$emit('isBusy', false)
         })
-      },
-      filterAlarm(level) {
-        if(this.currLevelArr.includes(level)) { //取消选中
-          this.currLevelArr.splice(this.currLevelArr.indexOf(level), 1)
-        } else { // 选中
-          this.currLevelArr.push(level)
-        }
-        this.repaitChart()
-      },
-      filterType(type) {
-        if(this.currTypeArr.includes(type)) { //取消选中
-          this.currTypeArr.splice(this.currTypeArr.indexOf(type), 1)
-        } else { // 选中
-          this.currTypeArr.push(type)
-        }
-        this.repaitChart()
-      },
-      checkFirstToday() {
-        let today = false
-        let yesterday = false
-        this.tempForm && this.tempForm.forEach(tf => {
-          if(!today && this.isToday(tf.createdTime) === 0) {
-            this.$set(tf, 'isFirstToday', true)
-            this.$set(tf, 'isFirstYesterday', false)
-            today = true
-          } else if(!yesterday && this.isToday(tf.createdTime) === -1) {
-            this.$set(tf, 'isFirstYesterday', true)
-            this.$set(tf, 'isFirstToday', false)
-            yesterday = true
-          } else {
-            this.$set(tf, 'isFirstToday', false)
-            this.$set(tf, 'isFirstYesterday', false)
-          }
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消操作'
         })
-      },
-      getConfirmStatusColor(status) {
-        if (status == "2") {
-          return ""
-        } else {
-          return "#339F28"
-        }
-      },
-      popConfirmAlarm(item) {
-        this.confirmForm.alarmId = item.id
-        this.confirmForm.confirmInfo = ""
-        this.confirmForm.fileCode = ""
-        this.confirmForm.fileName = ""
-        this.dialogConfirmVisible = true
-      },
-      confirmAlarm() {
-        this.$emit('isBusy', true)
-        this.$refs.confirmForm.validate(async (valid) => {
-          if (valid) {
-            if(this.confirmForm.fileCode) {
-              await fileService.confirmUpload(this.confirmForm.fileCode)
-            }
-            alarmService.confirmAlarm(this.confirmForm).then(res => {
-              if(res.status === 200) {
-                this.$message({
-                  message: '留言成功',
-                  type: 'success',
-                });
-                this.dialogConfirmVisible = false
-              } else {
-                // this.$message.error(res.message);
-                this.$errorTip(res.message)
-              } 
-              this.$emit('isBusy', false)
-            })
-          } else {
-            this.$emit('isBusy', false)
-            return false
-          }
-        })
-      },
-      recoverAlarm(item) {
-        this.doRecoverAlarm(item.id)
-      },
-      doRecoverAlarm(ids) {
-        this.$hiteConfirm('确认恢复吗?', '提示', {
-          confirmButtonText: '确定',
-          cancelButtonText: '取消',
-          type: 'warning'
-        }).then(() => {
-          this.$emit('isBusy', true)
-          alarmService.recoverAlarm(ids).then(res => {
-            if(res.status === 200) {
-              this.$message({
-                message: '恢复成功',
-                type: 'success',
-              });
-            } else {
-              // this.$message.error(res.message);
-              this.$errorTip(res.message)
-            }
-            this.$emit('isBusy', false)
-          })
-        }).catch(() => {
-          this.$message({
-            type: 'info',
-            message: '已取消操作'
-          })        
-        })
-      },
-      getLevelStatusColor(level) {
-        if (level == "1") {
-          return "hint"
-        } else if (level == "2") {
-          return "general"
-        } else if (level == "3") {
-          return "lurgency"
-        } else if (level == "4") {
-          return "senior"
-        } else if (level == "5") {
-          return "urgency"
-        } else {
-          return "normal"
-        }
-      },
-      getLevelStatusOuterBorder(level) {
-        if (level == "1") {
-          return "hint-bd"
-        } else if (level == "2") {
-          return "general-bd"
-        } else if (level == "3") {
-          return "lurgency-bd"
-        } else if (level == "4") {
-          return "senior-bd"
-        } else if (level == "5") {
-          return "urgency-bd"
-        } else {
-          return "normal-bd"
-        }
-      },
-      formatterTime(time, formatter) {
-        if(!time) {
-          return ''
-        }
-        if(formatter != null && formatter != '') {
-          return utils.timestampToString(time, formatter)
-        }
-        return utils.timestampToString(time, 'YYYY-MM-dd HH:mm:ss')
-      },
-      refreshDuration() {
-        if(this.tempForm && this.tempForm.length > 0) {
-          this.tempForm.forEach(item => {
-            item.duration = this.__formatDuration(item.createdTime, item.recoverTime)
-          })
-        }
-      },
-      uploadFile() {
-        this.$refs.fileInput.click()
-      },
-      fileChange(e) {
-        const file = e.target.files[0]
-        if(file) {
-          const mb = file.size / (1024 * 1024)
-          if(mb > 5) {
-            this.$message({
-              message: '文件不能超过5M，请重新上传！',
-              type: 'warning'
-            });
-            return
-          }
-          this.$emit('isBusy', true)
-          const formData = new FormData()
-          formData.append('file', file)
-          fileService.upload(formData, this.fileCategory).then(res => {
-            if (res.status == 200) {
-              this.confirmForm.fileCode = res.data
-              const pos = this.$refs.fileInput.value.lastIndexOf("\\")
-              this.confirmForm.fileName = this.$refs.fileInput.value.substring(pos + 1)
-            } else {
-              // this.$message.error(res.message);
-              this.$errorTip(res.message)
-            }
-            this.$emit('isBusy', false)
-          })
-        }
-      },
-      removeFile() {
-        this.confirmForm.fileCode = ""
-        this.confirmForm.fileName = ""
-      },
-      goAlarmDetail(item) {
-        this.$toPage({ name: 'alarmDetail', params: { id: item.id}} )
-      },
-      goRuleDetail(item) {
-        if(item.alarmType == 'trap') {
-          this.$toPage({ name: 'trapSettingDetail', params: { id: item.detectorId }})
-        } else if(item.alarmType == 'syslog') {
-          this.$toPage({ name: 'syslogSettingDetail', params: { id: item.detectorId }})
-        } else {
-          this.$toPage({ name: 'alarmRuleDetail',
-            query: {
-              resourceClass: item.resourceClass
-            }, 
-            params: { id: item.detectorId }} 
-          )
-        }
-      },
-      isToday(time) {
-        const currentDate = new Date();
-        const currentYear = currentDate.getFullYear();
-        const currentMonth = currentDate.getMonth() + 1;
-        const currentDay = currentDate.getDate();
-        const yesterdayDate = new Date(currentDate.getTime() - 86400000)
-        const yesterdayYear = yesterdayDate.getFullYear();
-        const yesterdayMonth = yesterdayDate.getMonth() + 1; // 注意月份是从 0 开始计算的，所以要加 1
-        const yesterdayDay = yesterdayDate.getDate();
-        const targetDate = new Date(time);
-        const targetYear = targetDate.getFullYear();
-        const targetMonth = targetDate.getMonth() + 1;
-        const targetDay = targetDate.getDate();
-        if (currentYear === targetYear && currentMonth === targetMonth && currentDay === targetDay) { // 今天
-          return 0
-        } else if(yesterdayYear === targetYear && yesterdayMonth === targetMonth && yesterdayDay === targetDay) {
-          return -1
-        } else {
-          return -2
-        }
-      },
-      goAlarm() {
-        // this.$toPage("");
+      })
+    },
+    getLevelStatusColor(level) {
+      if (level == "1") {
+        return "hint"
+      } else if (level == "2") {
+        return "general"
+      } else if (level == "3") {
+        return "lurgency"
+      } else if (level == "4") {
+        return "senior"
+      } else if (level == "5") {
+        return "urgency"
+      } else {
+        return "normal"
       }
     },
-  }
+    getLevelStatusOuterBorder(level) {
+      if (level == "1") {
+        return "hint-bd"
+      } else if (level == "2") {
+        return "general-bd"
+      } else if (level == "3") {
+        return "lurgency-bd"
+      } else if (level == "4") {
+        return "senior-bd"
+      } else if (level == "5") {
+        return "urgency-bd"
+      } else {
+        return "normal-bd"
+      }
+    },
+    formatterTime(time, formatter) {
+      if (!time) {
+        return ''
+      }
+      if (formatter != null && formatter != '') {
+        return utils.timestampToString(time, formatter)
+      }
+      return utils.timestampToString(time, 'YYYY-MM-dd HH:mm:ss')
+    },
+    refreshDuration() {
+      if (this.tempForm && this.tempForm.length > 0) {
+        this.tempForm.forEach(item => {
+          item.duration = this.__formatDuration(item.createdTime, item.recoverTime)
+        })
+      }
+    },
+    uploadFile() {
+      this.$refs.fileInput.click()
+    },
+    fileChange(e) {
+      const file = e.target.files[0]
+      if (file) {
+        const mb = file.size / (1024 * 1024)
+        if (mb > 5) {
+          this.$message({
+            message: '文件不能超过5M，请重新上传！',
+            type: 'warning'
+          });
+          return
+        }
+        this.$emit('isBusy', true)
+        const formData = new FormData()
+        formData.append('file', file)
+        fileService.upload(formData, this.fileCategory).then(res => {
+          if (res.status == 200) {
+            this.confirmForm.fileCode = res.data
+            const pos = this.$refs.fileInput.value.lastIndexOf("\\")
+            this.confirmForm.fileName = this.$refs.fileInput.value.substring(pos + 1)
+          } else {
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
+          }
+          this.$emit('isBusy', false)
+        })
+      }
+    },
+    removeFile() {
+      this.confirmForm.fileCode = ""
+      this.confirmForm.fileName = ""
+    },
+    goAlarmDetail(item) {
+      this.$toPage({name: 'alarmDetail', params: {id: item.id}})
+    },
+    goRuleDetail(item) {
+      if (item.alarmType == 'trap') {
+        this.$toPage({name: 'trapSettingDetail', params: {id: item.detectorId}})
+      } else if (item.alarmType == 'syslog') {
+        this.$toPage({name: 'syslogSettingDetail', params: {id: item.detectorId}})
+      } else {
+        this.$toPage({
+            name: 'alarmRuleDetail',
+            query: {
+              resourceClass: item.resourceClass
+            },
+            params: {id: item.detectorId}
+          }
+        )
+      }
+    },
+    isToday(time) {
+      const currentDate = new Date();
+      const currentYear = currentDate.getFullYear();
+      const currentMonth = currentDate.getMonth() + 1;
+      const currentDay = currentDate.getDate();
+      const yesterdayDate = new Date(currentDate.getTime() - 86400000)
+      const yesterdayYear = yesterdayDate.getFullYear();
+      const yesterdayMonth = yesterdayDate.getMonth() + 1; // 注意月份是从 0 开始计算的，所以要加 1
+      const yesterdayDay = yesterdayDate.getDate();
+      const targetDate = new Date(time);
+      const targetYear = targetDate.getFullYear();
+      const targetMonth = targetDate.getMonth() + 1;
+      const targetDay = targetDate.getDate();
+      if (currentYear === targetYear && currentMonth === targetMonth && currentDay === targetDay) { // 今天
+        return 0
+      } else if (yesterdayYear === targetYear && yesterdayMonth === targetMonth && yesterdayDay === targetDay) {
+        return -1
+      } else {
+        return -2
+      }
+    },
+    goAlarm() {
+      let alarmLevel = ''
+      let hasRecentRecover = false
+      if (this.currLevelArr && this.currLevelArr.length > 0) {
+        alarmLevel = this.currLevelArr.filter(l => l != 0).join(',')
+        hasRecentRecover = this.currLevelArr.includes(0)
+      } else { // 勾选过等级
+        alarmLevel = this.settingData.alarmLevel.join(',')
+        hasRecentRecover = this.settingData.showRecentRecoverInterval ? true : false
+      }
+      const queryParams = {
+        source: 'timeline',
+        resourceClass: this.settingData.resourceClass != null && this.settingData.resourceClass.length > 0 ? this.settingData.resourceClass.join(',') : null,
+        alarmType: this.currTypeArr && this.currTypeArr.length > 0 ? this.currTypeArr.join(',') : this.alarmType,
+      }
+      if (hasRecentRecover) {
+        queryParams.recentRecoverInterval = this.settingData.recentRecoverInterval
+        // queryParams.recentRecoverAlarmLevel = this.settingData.alarmLevel.join(',')
+      }
+      if (alarmLevel) {
+        queryParams.alarmLevel = alarmLevel
+      }
+
+      this.$toPage({
+        name: 'alarmHistoryPage',
+        params: {
+          resourceId: this.settingData.resourceId != null && this.settingData.resourceId.length > 0 ? this.settingData.resourceId.join(',') : -1,
+          detectorId: -1,
+        },
+        query: queryParams,
+      })
+    }
+  },
+}
 </script>
 
 <style lang="scss" scoped>
-  .timelineChart-container {
-    width: 100%;
+.timelineChart-container {
+  width: 100%;
+  height: 100%;
+  margin: 0 auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: var(--dashboard-chart-bg);
+
+  .chart-wrapper {
     height: 100%;
-    margin: 0 auto;
-    overflow-x: auto;
-    overflow-y: hidden;
-    background: var(--dashboard-chart-bg);
-    .chart-wrapper {
-      height: 100%;
-      min-width: 480px;
+    min-width: 480px;
+    display: flex;
+    flex-direction: column;
+
+    .chart-head {
+      padding: 5px 12px 6px 14px;
+      height: 92px;
+      background: var(--alarm-chart-head-bg);
       display: flex;
-      flex-direction: column;
-      .chart-head {
-        padding: 5px 12px 6px 14px;
-        height: 92px;
-        background: var(--alarm-chart-head-bg);
+      align-items: center;
+
+      .alarm-level {
+        // width: 1 / 6 * 100% ;
+        flex: 1;
+        min-width: 66px;
+        padding-top: 5px;
+        margin-left: 2px;
+        margin-right: 2px;
+        text-align: center;
+        cursor: pointer;
+        // position: relative;
+        .level-check {
+          position: absolute;
+          bottom: 0;
+          right: 2px;
+          font-size: 14px;
+          color: #39ADFF;
+          opacity: 0;
+        }
+
+        &.active {
+          background: rgba(57, 173, 255, 0.1);
+
+          .level-check {
+            opacity: 1;
+          }
+        }
+
+        .alarm-level-count {
+          margin: 0 auto;
+          width: 66px;
+          position: relative;
+
+          .more {
+            line-height: 10px;
+            font-size: 8px;
+            color: var(--basic-font-color);
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            z-index: 99;
+
+            &.normal {
+              color: #52BC47;
+            }
+
+          }
+        }
+
+        .alarm-level-label {
+          height: 22px;
+          font-size: 14px;
+          font-weight: 400;
+          color: var(--basic-font-color);
+          line-height: 22px;
+          margin-top: 2px;
+          display: inline-block;
+          position: relative;
+          padding-left: 18px;
+          padding-right: 18px;
+          max-width: 100%;
+
+          span {
+            display: inline-block;
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+          }
+        }
+      }
+    }
+
+    .alarm-type-wrapper {
+      height: 41px;
+      line-height: 40px;
+      padding-left: 14px;
+      padding-right: 14px;
+      background: var(--alarm-chart-head-bg);
+      border-top: 1px solid var(--alarm-alarm-type-wrapper-top-border-color);
+      border-bottom: 1px solid var(--alarm-alarm-type-wrapper-top-border-color);
+      display: flex;
+
+      .alarm-type-title {
+        display: inline-block;
+        white-space: nowrap;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 40px;
+        color: var(--basic-font-color);
+      }
+
+      .alarm-types {
+        flex: 1;
         display: flex;
+        justify-content: flex-start;
         align-items: center;
-        .alarm-level {
-          // width: 1 / 6 * 100% ;
-          flex: 1;
-          min-width: 66px;
-          padding-top: 5px;
+
+        .alarm-type-label {
+          position: relative;
+          // padding-left: 16px;
+          height: 24px;
+          line-height: 24px;
+          padding-right: 18px;
           margin-left: 2px;
           margin-right: 2px;
-          text-align: center;
           cursor: pointer;
-          // position: relative;
+
+          .type-name {
+            display: inline-block;
+            font-size: 14px;
+            color: var(--basic-font-color);
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+          }
+
           .level-check {
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 24px;
+            color: var(--basic-font-color);
             position: absolute;
             bottom: 0;
-            right: 2px;
-            font-size: 14px;
+            right: 3px;
             color: #39ADFF;
             opacity: 0;
           }
+
           &.active {
-            background: rgba(57, 173, 255, 0.1);
+            background: rgb(57, 173, 255, 0.2);
+
             .level-check {
               opacity: 1;
             }
           }
-          .alarm-level-count {
-            margin: 0 auto;
-            width: 66px;
-            position: relative;
-            .more {
-              line-height: 10px;
-              font-size: 8px;
-              color: var(--basic-font-color);
-              position: absolute;
-              top: 4px;
-              right: 4px;
-              z-index: 99;
-              &.normal {
-                color: #52BC47;
-              }
+        }
+      }
+    }
 
+    .chart-body {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding-left: 16px;
+      padding-right: 16px;
+      margin-top: 6px;
+      margin-bottom: 3px;
+
+      .alarm-item-wrapper {
+        // min-width: 470px;
+      }
+
+      .alarm-item {
+        display: flex;
+
+        align-items: stretch;
+
+        .alarm-item-line {
+          position: relative;
+          width: 22px;
+          margin-right: 8px;
+
+          .alarm-item-line-ball-outer {
+            width: 22px;
+            height: 22px;
+            background: var(--dashboard-chart-bg);
+            border-radius: 50%;
+            position: absolute;
+            top: 3px;
+            left: 0;
+            z-index: 1;
+
+            &.urgency-bd {
+              border: 2px solid rgba(247, 64, 64, 0.2);
+            }
+
+            &.senior-bd {
+              border: 2px solid rgba(174, 47, 233, 0.2)
+            }
+
+            &.lurgency-bd {
+              border: 2px solid rgba(248, 131, 63, 0.2)
+            }
+
+            &.general-bd {
+              border: 2px solid rgba(242, 236, 64, 0.2)
+            }
+
+            &.hint-bd {
+              border: 2px solid rgba(69, 177, 255, 0.2);
+            }
+
+            &.normal-bd {
+              border: 2px solid rgba(82, 188, 71, 0.2);
+            }
+
+            &.below-ball {
+              top: 25px;
             }
           }
-          .alarm-level-label {
+
+          .alarm-item-line-ball {
+            position: absolute;
+            top: 1px;
+            left: 1px;
+            width: 16px;
+            height: 16px;
+            padding: 0;
+            border-radius: 50%;
+            font-size: 12px;
+            line-height: 14px;
+            text-align: center;
+            color: #FFFFFF;
+
+            &.normal {
+              background: #52BC47;
+            }
+          }
+
+          &::after {
+            position: absolute;
+            content: '';
+            width: 2px;
+            background: var(--alarm-alarm-item-line-after-bg);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 0;
+          }
+        }
+
+        .alarm-item-body {
+          flex: 1;
+          overflow: hidden;
+          padding-bottom: 13px;
+          padding-top: 2px;
+
+          .head-top {
+            display: inline-block;
             height: 22px;
             font-size: 14px;
             font-weight: 400;
             color: var(--basic-font-color);
             line-height: 22px;
-            margin-top: 2px;
-            display: inline-block;
-            position: relative;
-            padding-left: 18px;
-            padding-right: 18px;
-            max-width: 100%;
-            span {
-              display: inline-block;
-              width: 100%;
-              overflow: hidden;
-              white-space: nowrap;
-              text-overflow: ellipsis;
-            }
           }
-        }
-      }
-      .alarm-type-wrapper {
-        height: 41px;
-        line-height: 40px;
-        padding-left: 14px;
-        padding-right: 14px;
-        background: var(--alarm-chart-head-bg);
-        border-top: 1px solid var(--alarm-alarm-type-wrapper-top-border-color);
-        border-bottom: 1px solid var(--alarm-alarm-type-wrapper-top-border-color);
-        display: flex;
-        .alarm-type-title {
-          display: inline-block;
-          white-space: nowrap;
-          font-size: 14px;
-          font-weight: 400;
-          line-height: 40px;
-          color: var(--basic-font-color);
-        }
-        .alarm-types {
-          flex: 1;
-          display: flex;
-          justify-content: flex-start;
-          align-items: center;
-          .alarm-type-label {
-            position: relative;
-            // padding-left: 16px;
-            height: 24px;
-            line-height: 24px;
-            padding-right: 18px;
-            margin-left: 2px;
-            margin-right: 2px;
-            cursor: pointer;
-            .type-name {
-              display: inline-block;
-              font-size: 14px;
-              color: var(--basic-font-color);
-              width: 100%;
+
+          .alarm-item-body-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 22px;
+            margin-bottom: 8px;
+
+            .head-left {
               height: 100%;
-              overflow: hidden;
-              white-space: nowrap;
-              text-overflow: ellipsis;
-            }
-            .level-check {
-              font-size: 12px;
-              font-weight: 400;
-              line-height: 24px;
-              color: var(--basic-font-color);
-              position: absolute;
-              bottom: 0;
-              right: 3px;
-              color: #39ADFF;
-              opacity: 0;
-            }
-            &.active {
-              background: rgb(57, 173, 255, 0.2);
-              .level-check {
-                opacity: 1;
-              }
-            }
-          }
-        }
-      }
-      .chart-body {
-        flex: 1;
-        overflow-y: auto;
-        overflow-x: hidden;
-        padding-left: 16px;
-        padding-right: 16px;
-        margin-top: 6px;
-        margin-bottom: 3px;
-        .alarm-item-wrapper {
-          // min-width: 470px;
-        }
-        .alarm-item {
-          display: flex;
-          
-          align-items: stretch;
-          .alarm-item-line {
-            position: relative;
-            width: 22px;
-            margin-right: 8px;
-            .alarm-item-line-ball-outer {
-              width: 22px;
-              height: 22px;
-              background: var(--dashboard-chart-bg);
-              border-radius: 50%;
-              position: absolute;
-              top: 3px;
-              left: 0;
-              z-index: 1;
-              &.urgency-bd {
-                border: 2px solid rgba(247, 64, 64, 0.2);
-              }
-              &.senior-bd {
-                border: 2px solid rgba(174, 47, 233, 0.2)              
-              }
-              &.lurgency-bd {
-                border: 2px solid rgba(248, 131, 63, 0.2)              
-              }
-              &.general-bd {
-                border: 2px solid rgba(242, 236, 64, 0.2)              
-              }
-              &.hint-bd {
-                border: 2px solid rgba(69, 177, 255, 0.2);
-              }
-              &.normal-bd {
-                border: 2px solid rgba(82, 188, 71, 0.2);
-              }
-              &.below-ball {
-                top: 25px;
-              }
-            }
-            .alarm-item-line-ball {
-              position: absolute;
-              top: 1px;
-              left: 1px;
-              width: 16px;
-              height: 16px;
-              padding: 0;
-              border-radius: 50%;
-              font-size: 12px;
-              line-height: 14px;
-              text-align: center;
-              color: #FFFFFF;
-              &.normal {
-                background: #52BC47;
-              }
-            }
-            &::after {
-              position: absolute;
-              content: '';
-              width: 2px;
-              background: var(--alarm-alarm-item-line-after-bg);
-              top: 0;
-              bottom: 0;
-              left: 50%;
-              transform: translateX(-50%);
-              z-index: 0;
-            }
-          }
-          .alarm-item-body {
-            flex: 1;
-            overflow: hidden;
-            padding-bottom: 13px;
-            padding-top: 2px;
-            .head-top {
-              display: inline-block;
-              height: 22px;
               font-size: 14px;
               font-weight: 400;
               color: var(--basic-font-color);
               line-height: 22px;
             }
-            .alarm-item-body-head {
+
+            .head-center {
+              font-size: 14px;
+              font-weight: 400;
+              color: var(--basic-font-color);
+              line-height: 22px;
               display: flex;
-              justify-content: space-between;
-              align-items: center;
-              height: 22px;
-              margin-bottom: 8px;
-              .head-left {
-                height: 100%;
-                font-size: 14px;
-                font-weight: 400;
-                color: var(--basic-font-color);
-                line-height: 22px;
+              flex: 1;
+              overflow: hidden;
+              margin-left: 16px;
+
+              .head-center-title {
+                white-space: nowrap;
+                font-weight: 600;
               }
 
-              .head-center {
-                font-size: 14px;
-                font-weight: 400;
-                color: var(--basic-font-color);
-                line-height: 22px;
-                display: flex;
+              .head-center-text-router {
                 flex: 1;
+                padding-right: 5px;
                 overflow: hidden;
-                margin-left: 16px;
-                .head-center-title {
-                  white-space: nowrap;
-                  font-weight: 600;
-                }
-                .head-center-text {
-                  flex: 1;
-                  padding-right: 5px;
-                  overflow: hidden;
-                  white-space: nowrap;
-                  text-overflow: ellipsis;
-                  color: #39ADFF;
-                  cursor: pointer;
-                }
+                white-space: nowrap;
+                text-overflow: ellipsis;
+                color: #39ADFF;
+                cursor: pointer;
               }
-              .head-right {
-                height: 100%;
-                display: flex;
-                align-items: center;
-                .head-right-item {
-                  height: 100%;
-                  font-size: 14px;
-                  font-weight: 400;
-                  color: var(--basic-font-color);
-                  line-height: 22px;
-                  position: relative;
-                  padding-left: 8px;
-                  padding-right: 8px;
-                  .icon-item {
-                    height: 100%;
-                    line-height: 22px;
-                    font-size: 16px;
-                    color: #39ADFF;
-                    cursor: pointer;
-                    &.icon-item-disabled {
-                      color: #C0C4CC;
-                      opacity: 0.6;
-                      cursor: default;
-                    }
-                  }
-                  &:nth-child(n + 2) {
-                    &::before {
-                      position: absolute;
-                      content: '';
-                      width: 1px;
-                      height: 14px;
-                      background: #C3C3C3;
-                      left: 0;
-                      top: 50%;
-                      transform: translateY(-50%);
-                    }
-                  }
-                  &:last-of-type {
-                    padding-right: 0;
-                  }
-                }
+
+              .head-center-text {
+                flex: 1;
+                padding-right: 5px;
+                overflow: hidden;
+                white-space: nowrap;
+                text-overflow: ellipsis;
               }
             }
-            .alarm-item-body-content {
-              padding: 4px 8px;
-              background: var(--alarm-alarm-item-body-content-bg);
-              .content-row {
-                display: flex;
-                align-items: flex-start;
-                flex-wrap: wrap;
-              }
-              .content-item {
+
+            .head-right {
+              height: 100%;
+              display: flex;
+              align-items: center;
+
+              .head-right-item {
+                height: 100%;
                 font-size: 14px;
                 font-weight: 400;
                 color: var(--basic-font-color);
-                line-height: 30px;
-                display: flex;
-                width: 220px;
-                .content-item-title {
-                  white-space: nowrap;
-                  font-weight: 600;
-                }
-                .content-item-text {
-                  flex: 1;
-                  padding-right: 5px;
-                  overflow: hidden;
-                  white-space: nowrap;
-                  text-overflow: ellipsis;
-                }
-                .content-item-text-rows {
-                  flex: 1;
-                  padding-right: 5px;
-                  white-space: normal;
-                  word-break: break-all;
-                }
-                .content-item-label {
+                line-height: 22px;
+                position: relative;
+                padding-left: 8px;
+                padding-right: 8px;
+
+                .icon-item {
+                  height: 100%;
+                  line-height: 22px;
+                  font-size: 16px;
                   color: #39ADFF;
                   cursor: pointer;
+
+                  &.icon-item-disabled {
+                    color: #C0C4CC;
+                    opacity: 0.6;
+                    cursor: default;
+                  }
                 }
-                &.content-item-auto {
-                  flex: 1;
-                  // overflow: hidden;
+
+                &:nth-child(n + 2) {
+                  &::before {
+                    position: absolute;
+                    content: '';
+                    width: 1px;
+                    height: 14px;
+                    background: #C3C3C3;
+                    left: 0;
+                    top: 50%;
+                    transform: translateY(-50%);
+                  }
+                }
+
+                &:last-of-type {
+                  padding-right: 0;
                 }
               }
             }
           }
-        }
 
-        .no-message {
-          height: 100%;
-          .no-msg-wrapper {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-          }
-          .no-new-msg {
-            width: 64px;
-            height: 64px;
-          }
-          .no-msg-text {
-            height: 26px;
-            line-height: 26px;
-            font-size: 14px;
-            font-weight: 400;
-            color: var(--basic-font-color);
-          }
-        }
-      }
-      .more-message {
-        p {
-          text-align: center;
-          .more-text {
-            display: inline-block;
-            padding: 5px;
-            font-size: 14px;
-            font-weight: 400;
-            text-align: center;
-            cursor: pointer;
-            .more-icon {
-              color:#18AFFF;
-              margin-bottom: 4px;
-              transform: rotate(90deg);
+          .alarm-item-body-content {
+            padding: 4px 8px;
+            background: var(--alarm-alarm-item-body-content-bg);
+
+            .content-row {
+              display: flex;
+              align-items: flex-start;
+              flex-wrap: wrap;
+            }
+
+            .content-item {
+              font-size: 14px;
+              font-weight: 400;
+              color: var(--basic-font-color);
+              line-height: 30px;
+              display: flex;
+              width: 220px;
+
+              .content-item-title {
+                white-space: nowrap;
+                font-weight: 600;
+              }
+
+              .content-item-text {
+                flex: 1;
+                padding-right: 5px;
+                overflow: hidden;
+                white-space: nowrap;
+                text-overflow: ellipsis;
+              }
+
+              .content-item-text-rows {
+                flex: 1;
+                padding-right: 5px;
+                white-space: normal;
+                word-break: break-all;
+              }
+
+              .content-item-label {
+                color: #39ADFF;
+                cursor: pointer;
+              }
+
+              &.content-item-auto {
+                flex: 1;
+                // overflow: hidden;
+              }
             }
           }
         }
       }
+
+      .no-message {
+        height: 100%;
+
+        .no-msg-wrapper {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+        }
+
+        .no-new-msg {
+          width: 64px;
+          height: 64px;
+        }
+
+        .no-msg-text {
+          height: 26px;
+          line-height: 26px;
+          font-size: 14px;
+          font-weight: 400;
+          color: var(--basic-font-color);
+        }
+      }
+    }
+
+    .more-message {
+      p {
+        text-align: center;
+
+        .more-text {
+          display: inline-block;
+          padding: 5px;
+          font-size: 14px;
+          font-weight: 400;
+          text-align: center;
+          cursor: pointer;
+
+          .more-icon {
+            color: #18AFFF;
+            margin-bottom: 4px;
+            transform: rotate(90deg);
+          }
+        }
+      }
     }
   }
-  .file-list {
-    float: right;
-    height: 32px;
-    line-height: 32px;
-    margin-right: 5px;
-    .file-success, .file-remove {
-      font-size: 12px;
-    }
+}
+
+.file-list {
+  float: right;
+  height: 32px;
+  line-height: 32px;
+  margin-right: 5px;
+
+  .file-success, .file-remove {
+    font-size: 12px;
+  }
+
+  .file-success {
+    display: inline-block;
+    color: #52BC47;
+  }
+
+  .file-remove {
+    display: none;
+    color: #606266;
+    cursor: pointer;
+  }
+
+  &:hover {
     .file-success {
-      display: inline-block;
-      color: #52BC47;
-    }
-    .file-remove {
       display: none;
-      color: #606266;
-      cursor: pointer;
     }
-    &:hover {
-      .file-success {
-        display: none;
-      }
-      .file-remove {
-        display: inline-block;
-      }
+
+    .file-remove {
+      display: inline-block;
     }
   }
+}
 </style>

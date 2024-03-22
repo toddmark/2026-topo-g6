@@ -43,6 +43,7 @@ const TopoCombo = (options) => {
           y: -style.width / 2 - cfg.padding[3],
           width: style.width,
           height: style.height,
+          radius: 4,
         },
         draggable: true,
         name: 'combo-keyShape', // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
@@ -67,6 +68,14 @@ const TopoCombo = (options) => {
       return rect;
     },
 
+    setState(name, value, combo) {
+      const { style, config } = combo.getModel();
+      const group = combo.getContainer();
+      const keyshape = group.find(ele => ele.get('name') === 'combo-keyShape');
+      let lineWidth = 1;
+      keyshape.attr('lineWidth', value ? lineWidth + 3 : lineWidth)
+    },
+
     afterDraw(cfg, group) {
       this.updateLabelText(cfg, group);
     },
@@ -75,39 +84,8 @@ const TopoCombo = (options) => {
       // Find the marker shape in the graphics group of the Combo
       const style = this.getShapeStyle(cfg);
       const group = combo.get('group');
-
-      // const editTextStyle = {
-      //   x: style.width / 2 + 4,
-      //   y: 0
-      // }
-      // 在该 Combo 的图形分组根据 name 找到编辑按钮
-      // const editText = group.find((ele) => ele.get('name') === 'edit-text-shape');
-      // // Update the position of the right circle
-      // if (cfg.collapsed || !toolRef.isEdit) {
-      //   group.removeChild(editText);
-      // } else {
-      //   if (!editText) {
-      //     group.addShape('text', {
-      //       attrs: {
-      //         text: '编辑',
-      //         // x: cfg.style.width / 2 + cfg.padding[1],
-      //         // y: (cfg.padding[2] - cfg.padding[0]) / 2,
-      //         x: editTextStyle.x,
-      //         y: editTextStyle.y,
-      //         fontSize: 12,
-      //         fill: '#1e6bc5',
-      //         cursor: "pointer",
-      //       },
-      //       // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
-      //       name: 'edit-text-shape',
-      //     });
-      //   } else {
-      //     editText.attr({
-      //       x: editTextStyle.x,
-      //       y: editTextStyle.y,
-      //     });
-      //   }
-      // }
+      const rightHandle = group.find((ele) => ele.get('name') === 'combo-marker-shape');
+      rightHandle.attr({ stroke: style.fill });
 
       this.updateLabelText(cfg, group);
 
@@ -118,76 +96,112 @@ const TopoCombo = (options) => {
 
     updateLabelText(cfg, group) {
       const style = this.getShapeStyle(cfg);
-      const { showLabel, config, collapsed, } = cfg;
+      let { showLabel, config, collapsed, } = cfg;
       // console.log("🚀 ~ updateLabelText ~ collapsed:", collapsed)
-      const { labelDir, labelPos } = config;
+      const { labelDir, labelPos, fontSize } = config;
       const labelText = group.find((ele) => ele.get('name') === 'text-shape');
       const { height: textHeight, width: textWidth } = labelText.getBBox();
       let x = 0;
       let y = 0;
-      const fontSize = 18;
+
+      const fontSizeGap = fontSize / 12 * 18;
 
       if (labelText) {
         if (labelPos === 'inner') {
           switch (labelDir) {
-            case "left":
+            case "left-top":
               x = -style.width / 2 + textWidth / 2;
-              if (collapsed) {
-                x = style.width / 2 - textWidth / 2 - 200;
-              }
-              break;
-            case "right":
-              x = style.width / 2 - textWidth / 2;
-              if (collapsed) {
-                x = style.width / 2 - textWidth / 2 + 100;
-              }
-              y = -textHeight / 2;
-              break;
-            case "top":
               y = -style.height / 2;
               break;
-            case "bottom":
-              y = style.height / 2 - fontSize;
+            case "left-mid":
+              x = -style.width / 2 + textWidth / 2;
+              y = 0;
               break;
-            case "center":
+            case "left-bottom":
+              x = -style.width / 2 + textWidth / 2;
+              y = style.height / 2 - fontSizeGap;
+              break;
+            case "mid-top":
+              x = 0;
+              y = -style.height / 2;
+              break;
+            case "mid":
               x = 0;
               y = 0;
-              if (collapsed) {
-                y = style.height / 2 - fontSize;
-              }
+              break;
+            case "mid-bottom":
+              x = 0;
+              y = style.height / 2 - fontSizeGap;
+              break;
+            case "right-top":
+              x = style.width / 2 - textWidth / 2;
+              y = -style.height / 2;
+              break;
+            case "right-mid":
+              x = style.width / 2 - textWidth / 2;
+              y = 0;
+              break;
+            case "right-bottom":
+              x = style.width / 2 - textWidth / 2;
+              y = style.height / 2 - fontSizeGap;
               break;
           }
         }
         if (labelPos === 'outer') {
           switch (labelDir) {
-            case "left":
+            case "left-top":
               x = -style.width / 2 - textWidth / 2;
-              if (collapsed) {
-                x += 50;
-              }
+              y = -style.height / 2 - fontSizeGap;
               break;
-            case "right":
-              x = style.width / 2 + textWidth / 2 + 20;
-              y = -textHeight / 2;
-              if (collapsed) {
-                x -= 50;
-              }
+            case "left-mid":
+              x = -style.width / 2 - textWidth / 2;
+              y = 0;
               break;
-            case "top":
-              y = -style.height / 2 - fontSize;
+            case "left-bottom":
+              x = -style.width / 2 - textWidth / 2;
+              y = style.height / 2;
               break;
-            case "bottom":
+            case "mid-top":
+              x = 0;
+              y = -style.height / 2 - fontSizeGap;
+              break;
+            case "mid-bottom":
+              x = 0;
+              y = style.height / 2;
+              break;
+            case "right-top":
+              x = style.width / 2 + textWidth / 2;
+              y = -style.height / 2 - fontSizeGap;
+              break;
+            case "right-mid":
+              x = style.width / 2 + textWidth / 2 + 20; // 20 小圆半径
+              y = 0;
+              break;
+            case "right-bottom":
+              x = style.width / 2 + textWidth / 2;
               y = style.height / 2;
               break;
           }
         }
 
+        if (labelPos === 'inner' && collapsed) {
+          showLabel = false;
+        }
+
+        if (collapsed) {
+          let { img, width, height } = cfg.collapsedSubstituteIcon;
+          x = 0;
+          y = Math.round(width / 2);
+        }
+
+
         labelText.attr({
           'opacity': showLabel ? 1 : 0,
           // visiable: showLabel,
-          fill: cfg.labelCfg.style.fill || labelColor,
-          x,
-          y,
+          fill: cfg.labelCfg.style.fill,
+          x: Math.round(x),
+          y: Math.round(y),
+          fontSize: Math.round(fontSize),
         });
       }
     },
@@ -195,7 +209,7 @@ const TopoCombo = (options) => {
     customUpdateCollapsedIcon(cfg, group) {
       const collapsedIcon = group.find((ele) => ele.get('name') === 'combo-collapsed-substitute-icon');
       const { collapsed } = cfg;
-      const { img, width, height } = cfg.collapsedSubstituteIcon;
+      let { img, width, height } = cfg.collapsedSubstituteIcon;
 
       if (collapsedIcon) {
         if (collapsed) {

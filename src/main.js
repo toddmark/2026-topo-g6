@@ -22,9 +22,7 @@ Vue.use(Element, { size: "mini", zIndex: 3000 });
 Vue.use(Hite);
 Vue.use(Template);
 
-if (process.env.NODE_ENV === "development") {
-  Vue.component('keep-alive', keepAlive);
-}
+Vue.component('keep-alive', keepAlive);
 
 import "@/styles/index.scss"; // global css
 

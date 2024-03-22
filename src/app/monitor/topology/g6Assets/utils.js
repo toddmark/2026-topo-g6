@@ -339,8 +339,7 @@ const getAlignType = (type, nodeItems) => {
 const combosToServer = (g6CombosData) => {
   const result = [];
   g6CombosData.forEach(item => {
-    const { x, y, width, height, img, label, type, id } = item.getModel();
-
+    const { config, x, y, width, height, img, label, type, id } = item.getModel();
     let tempItem = {
       ...item.getModel(),
       x: parseInt(x),
@@ -398,7 +397,7 @@ const combosToG6 = (serverCombosData, topoConfig) => {
     if (item.type !== "group") {
       return;
     }
-    const { id, collapsed, config, showLabel, x, y } = item;
+    const { id, collapsed, config, showLabel, x, y, style } = item;
 
     let combo = {
       ...item,
@@ -406,7 +405,7 @@ const combosToG6 = (serverCombosData, topoConfig) => {
       id: id.toString(),
       labelCfg: {
         style: {
-          fill: topoConfig.labelColor,
+          fill: style.labelColor || topoConfig.labelColor,
         },
       },
     }
@@ -426,11 +425,11 @@ const combosToG6 = (serverCombosData, topoConfig) => {
     }
 
     if (!combo.config.labelPos) {
-      combo.config.labelPos = "inner";
+      combo.config.labelPos = "outer";
     }
 
     if (!combo.config.labelDir) {
-      combo.config.labelDir = "bottom";
+      combo.config.labelDir = "mid-bottom";
     }
 
     // 非常重要的偏移修复，不要乱动！
@@ -454,7 +453,7 @@ const combosToG6 = (serverCombosData, topoConfig) => {
   return result;
 }
 
-const executeAnimation = (node, graph) => {
+const executeAnimation = (node, graph, focus = true) => {
   // graph.stopAnimate();
   let targetImg = node.get('group').findAll(() => true);
   targetImg.forEach(item => {
@@ -482,10 +481,13 @@ const executeAnimation = (node, graph) => {
       },
     );
   })
-  graph.focusItem(node, true, {
-    easing: 'easeCubic',
-    duration: 400,
-  });
+
+  if (focus) {
+    graph.focusItem(node, true, {
+      easing: 'easeCubic',
+      duration: 400,
+    });
+  }
 };
 
 const isFloatImgById = (id) => {

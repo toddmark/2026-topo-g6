@@ -35,11 +35,13 @@ const update = (model) => {
   })
 }
 
-const loopChildren = (children,handler)=>{
+const loopChildren = (parent,children,handler)=>{
   if(children && children.length){
     children.forEach((child,index)=>{
-      handler(child,index);
-      loopChildren(child.children,handler);
+      handler(parent,child,index);
+      if(child.children && child.children.length) {
+        loopChildren(child, child.children.filter(e => !e.hidden), handler);
+      }
     })
   }
 }
@@ -50,10 +52,19 @@ const get = (name) => {
     url: 'api/v1/form/' + name,
     method: 'get'
   }).then(res=>{
-    //同级加个顺序索引
-    loopChildren(res.data.elements, (child,index)=>{
-      child["sibIndex"] = index
-    });
+    if(res.data && res.data.elements && res.data.elements.length) {
+      //同级加个顺序索引、加父信息（类型、参数、顺序），用于调整localStyle样式
+      loopChildren(res.data, res.data.elements.filter(e=>!e.hidden), (parent, child, index) => {
+        child["sibIndex"] = index
+        if(parent){
+          child["parent"] = {
+            type:parent.type,
+            parameters:parent.parameters,
+            sibIndex:parent.sibIndex
+          }
+        }
+      });
+    }
     return res;
   })
 }

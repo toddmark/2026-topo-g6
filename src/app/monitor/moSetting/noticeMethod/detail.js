@@ -38,6 +38,9 @@ export default {
     ifDetailMode() {
       return this.$route.name.includes("Detail");
     },
+    ifSystemFlag() {
+      return this.form.flag === "0";
+    },
   },
   created() {
     const defaultForm = getDefaultForm();

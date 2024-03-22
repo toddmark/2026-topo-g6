@@ -29,6 +29,8 @@ import resourceService from "@/api/cmdb/resourceService";
 import ItemVue from "@/views/frame/components/LeftMenu/Item.vue";
 import { topoNodeData } from "../constant";
 import recordService from "@/api/discovery/recordService";
+import { formatEdgeLabel } from "../g6Assets/utils";
+import alarmService from "@/api/monitor/alarmService";
 export default {
   name: "AddPhyNode",
   props: ["topoConfig", "createNode", "graph"],
@@ -216,6 +218,7 @@ export default {
         ?.filter((item) => item.getModel().resourceId)
         .map((item) => item.getModel().resourceId);
 
+      //* 根据ziyuanid 查找资源上的链路
       resourceService.listResourceLinks(resourceIds).then((res) => {
         const allLinks = res.data.rows;
         let createEdge = [];
@@ -257,6 +260,7 @@ export default {
             if (allEdgesResourceIds.includes(item.id)) {
               isExist = true;
             }
+
             if (!isExist) {
               createEdge.push(edge);
             }
@@ -266,6 +270,14 @@ export default {
         const edgesResourceIds = createEdge.map((item) => ({
           resourceId: item.resourceId,
         }));
+
+
+        const newEdgeId = edgesResourceIds.map((item) => item.resourceId);
+
+        alarmService.getMaxLevel(edgesResourceIds.map((item) => item.resourceId)).then((res) => {
+          console.log("🚀 ~ alarmService.getMaxLevel ~ res:", typeof res);
+        });
+
         resourceService.topoPeek(edgesResourceIds).then((res) => {
           createEdge.forEach((item) => {
             const newModel = { ...item };
@@ -275,8 +287,10 @@ export default {
             if (resourceInfo.stpStatus) {
               newModel.stpStatus = resourceInfo.stpStatus;
             }
-            // 默认链路隐藏
-            newModel.label = "";
+
+            // 默认链路名称处理
+            newModel.config.linkLabelType = this.topoConfig.linkLabelType;
+            newModel.label = formatEdgeLabel(newModel);
 
             this.graph.addItem("edge", newModel);
             this.graph.emit("aftercreateedge");

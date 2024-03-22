@@ -81,7 +81,7 @@ export default {
             .getIndicatorConfig(v, "1")
             .then((res) => {
               if (res.status == 200) {
-                this.data = res.data.filter(item => item.selected);
+                this.data = res.data.filter((item) => item.selected);
               } else {
                 this.$error("读取失败", res);
               }
@@ -123,6 +123,11 @@ export default {
         if (this.data != null) {
           for (let item of this.data) {
             if (item.name == this.currentValue.name) {
+              if (item.name === "system.upTime") {
+                item.config.rangeMin = 0;
+                item.config.rangeMax = 24;
+                this.currentValue.reverse = true;
+              }
               return item.config;
             }
           }
@@ -220,7 +225,8 @@ export default {
 }
 .label {
   position: absolute;
-  left: -77px;
+  left: -63px;
+  top: 46px;
   color: var(--basic-font-color);
   font-weight: normal;
   // color: #606266;

@@ -357,8 +357,14 @@ export default {
 
       return noticeMethodService.queryConfigList(config).then((res) => {
         if (res.status == 200) {
+          let systemNoticeMethod = null;
+
           this.noticeMethodOptions = res.data.rows.map(
             (item) => {
+              if (item.flag === "0") {
+                systemNoticeMethod = item;
+              }
+
               return {
                 label: item.label,
                 value: item.id,
@@ -366,8 +372,8 @@ export default {
             }
           );
 
-          if (this.ifAddMode && this.noticeMethodOptions.length > 0) {
-            this.form.noticeMethodId = this.noticeMethodOptions[0].value;
+          if (this.ifAddMode && systemNoticeMethod) {
+            this.form.noticeMethodId = systemNoticeMethod.id;
           }
         } else {
           this.$errorTip(res.message);

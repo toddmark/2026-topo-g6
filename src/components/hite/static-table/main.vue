@@ -8,7 +8,7 @@
     </el-row>
 
     <div class="table-wrapper" ref="tableWrapper">
-      <el-table ref="table" :max-height="config.height"
+      <el-table ref="table" :max-height="config.height" :key="tableKey"
         :highlight-current-row="config.selectMode == 'single'"
         :height="config.tableHeight && config.tableHeight > 0 ? config.tableHeight : undefined" fit
         :stripe="$$theme == 'light' ? true : false" border lazy :data="value" :default-sort="config.sort"
@@ -103,6 +103,14 @@
               </span>
               <template v-else-if="column.type === 'vue'">
                 <span :id="column.name + scope.$index">{{ evalVue(scope.row, column, scope.$index) }}</span>
+              </template>
+              <template v-else-if="column.type === 'perf'">
+                <template v-if="__isNotEmpty(getPerfCellValue(scope.row, column.name))">
+                  <span>{{ getPerfCellValue(scope.row, column.name) }}</span>
+                </template>
+                <template v-else>
+                  <span class="column-placeholder">--</span>
+                </template>
               </template>
               <span v-else-if="column.type === 'text'">
                 <template v-if="__isNotEmpty(getCellValue(scope.row, column.name))">

@@ -29,6 +29,7 @@ export default {
         { value: 'html', label: 'html' },
         { value: 'vue', label: 'vue' },
         { value: 'ip', label: 'ip' },
+        { value: 'perf', label: '指标' },
       ],
       rules: {},
       form: {

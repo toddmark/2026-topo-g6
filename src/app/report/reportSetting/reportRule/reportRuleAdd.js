@@ -251,12 +251,12 @@ export default {
       if(this.selectedTemplate && this.selectedTemplate.paramsList != null && this.selectedTemplate.paramsList.length > 0) {
         this.selectedTemplate.paramsList.forEach(p => {
           let value = this.form.params[p.name]
-          if((p.type == 'Resource' || p.type == 'ResourceClass') && p.multiple && this.form.params[p.name]) {
+          if((p.type == 'Resource' || p.type == 'ResourceClass') && p.multiple && this.form.params[p.name] != null) {
             value = this.form.params[p.name].join(',')
           }
           this.form.paramsList.push({
             ...p,
-            value: value
+            value: value == null? '': value
           })
         })
       }
@@ -323,12 +323,19 @@ export default {
           }
         } else if(p.type == 'Resource') {
           this.$set(this.form.params, p.name, null)
+          let filters = []
           if(p.meta && p.meta.split(',').length > 0) {
-            this.$set(this.filters, p.name, [{
+            filters.push({
               column: 'metaClass',
               comparison: 'IN',
               params: p.meta
-            }])
+            })
+          }
+          if(p.filters) {
+            filters.push(...p.filters)
+          }
+          if(filters.length > 0) {
+            this.$set(this.filters, p.name, filters)
           }
           if(p.required) {
             this.rules['params.' + p.name] = [
@@ -398,13 +405,23 @@ export default {
         if (res.status == 200) {
           const rows = res.data.rows || []
           this.noticeMethodOption = []
+          let systemNoticeMethod = null;
+
           rows.forEach(item => {
+            if (item.flag === "0") {
+              systemNoticeMethod = item;
+            }
+
             this.noticeMethodOption.push({
               label: item.label,
               value: item.id,
               noticeMethod: item.noticeMethod
             })
           })
+
+          if (systemNoticeMethod) {
+            this.form.noticeMethodId = systemNoticeMethod.id;
+          }
         } else {
           this.$errorTip(res.message);
         }

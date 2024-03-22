@@ -46,6 +46,11 @@
         color: var(--knowledge-content-color);
         line-height: 22px;
         word-break: break-all;
+        ::v-deep {
+          li {
+            list-style: auto;
+          }
+        }
       }
 
       .tags {

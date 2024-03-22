@@ -25,7 +25,7 @@ export default {
         columns: [{ name: "label", label: "资源名称", width: 200 },
         { name: "metaClass", label: "资源类型", width: 100, type: "meta" },
         { name: "ip", label: "IP地址", width: 100, type: "IP" },
-        { name: "crdt", label: "访问凭据", type: "template", width: 280, widthFixed: false }],
+        { name: "crdt", label: "访问凭据", type: "template", width: 280, widthFixed: false, search: false }],
         sort: { column: 'updatedTime', order: 'desc' },
         operation: {
           actions: [
@@ -261,33 +261,19 @@ export default {
       this.$refs.table.reloadData();
     },
 
-    batchSet() {
-      (async () => {
-        const selection = this.$refs.table.getSelection();
-        let multi = item => {
-          return new Promise((resolve, reject) => {
-            //定时器模拟请求
+    async batchSet() {
+      const selection = this.$refs.table.getSelection();
+      let multi = item => {
+        return new Promise((resolve, reject) => {
+          //定时器模拟请求
 
-            // this.openReconnect(item, resolve, reject);
-            this.confirmReconnect(item, resolve, reject);
-            // resolve("第" + item.id + "个请求成功")
-            // setTimeout(() => {
-            //   //处理逻辑
-            //   arr[i] += 10;
-            // }, 1000);
-          });
-        };
-        //for循环调接口
-        for (let i = 0; i < selection.length; i++) {
-          const result = await multi(selection[i]);
-          //1秒打印一次 实现同步
-          console.log(result);
-          console.log(selection);
-        }
-        //最终结果
-        console.log(selection, "最终结果");
-      })();
-
+          this.confirmReconnect(item, resolve, reject);
+        });
+      };
+      //for循环调接口
+      for (let i = 0; i < selection.length; i++) {
+        const result = await multi(selection[i]);
+      }
     },
   },
   computed: {
