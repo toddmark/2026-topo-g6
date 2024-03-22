@@ -264,20 +264,14 @@ export default {
     this.$refs.table.reloadData()
   },
   created() {
+    this.config.alarmType = this.currTreeType
+    this.config.alarmStatus = this.currTreeId < 0 ? null : this.currTreeId%2 === 1 ? 'ALARM' : 'RECOVER'
     this.initQueryCondition()
   },
   mounted() {
     this.$nextTick(() => {
-      const currentNode = this.treeData.find(
-        (node) => node.type === this.config.alarmType
-      );
-
-      if (currentNode) {
-        this.currTreeId = currentNode.id;
-      }
-
       this.$refs.tree.setCurrentKey(this.currTreeId);
-    });
+    })
   },
   methods: {
     addMeta(meta, metaArr) {
