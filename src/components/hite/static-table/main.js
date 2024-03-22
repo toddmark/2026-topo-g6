@@ -325,6 +325,10 @@ export default {
       }
       return "";
     },
+    getPerfCellValue(row, name) {
+      const { resourceId2Indicator } = this;
+      return resourceId2Indicator[row.id] && resourceId2Indicator[row.id][name]
+    },
     evalHtml(row, html) {
       try {
         if (html != null) {

@@ -105,7 +105,12 @@
                 <span :id="column.name + scope.$index">{{ evalVue(scope.row, column, scope.$index) }}</span>
               </template>
               <template v-else-if="column.type === 'perf'">
-                <span>{{ resourceId2Indicator[scope.row.id] && resourceId2Indicator[scope.row.id][column.name] || "--" }}</span>
+                <template v-if="__isNotEmpty(getPerfCellValue(scope.row, column.name))">
+                  <span>{{ getPerfCellValue(scope.row, column.name) }}</span>
+                </template>
+                <template v-else>
+                  <span class="column-placeholder">--</span>
+                </template>
               </template>
               <span v-else-if="column.type === 'text'">
                 <template v-if="__isNotEmpty(getCellValue(scope.row, column.name))">
