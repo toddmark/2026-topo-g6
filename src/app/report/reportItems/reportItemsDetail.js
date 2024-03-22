@@ -262,7 +262,7 @@ export default {
                   series.push({
                     name: key,
                     type: 'line',
-                    symbolSize: dataLen == 1? 5: 0,
+                    symbolSize: obj[key] && obj[key].length == 1? 5: 0,
                     data: obj[key]
                   })
                 }
