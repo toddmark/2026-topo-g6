@@ -84,6 +84,7 @@ export default {
             ? null
             : JSON.parse(JSON.stringify(this.items))
           : this.items,
+      resizeObserver:null
     };
   },
   computed: {
@@ -148,19 +149,26 @@ export default {
   },
   mounted() {
     this.resetInputHeight()
-
-    const resizeObserver = new ResizeObserver(items=> {
-      items.forEach(() => {
-        this.resetInputHeight()
+    if (!this.resizeObserver) {
+      this.resizeObserver = new ResizeObserver(items => {
+        items.forEach(() => {
+          this.resetInputHeight()
+        })
+      });
+      this.$nextTick(() => {
+        if (!this.$refs.reference) return;
+        let inputChildNodes = this.$refs.reference.$el.childNodes;
+        let input = [].filter.call(inputChildNodes, (item) => item.tagName === "INPUT")[0]
+        this.resizeObserver.observe(this.$refs.tags);
+        this.resizeObserver.observe(input);
       })
-    });
-    this.$nextTick(() => {
-      if (!this.$refs.reference) return;
-      let inputChildNodes = this.$refs.reference.$el.childNodes;
-      let input = [].filter.call(inputChildNodes, (item) => item.tagName === "INPUT")[0]
-      resizeObserver.observe(this.$refs.tags);
-      resizeObserver.observe(input);
-    })
+    }
+  },
+  beforeDestroy() {
+    if (this.resizeObserver) {
+      this.resizeObserver.disconnect();
+      this.resizeObserver = null;
+    }
   },
   methods: {
     resetInputHeight() {
