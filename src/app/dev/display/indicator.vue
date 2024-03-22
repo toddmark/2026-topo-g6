@@ -135,9 +135,14 @@ export default {
 
   computed: {
     isTopType() {
-      return ["network", "host", "terminal", "database", "device"].includes(
-        this.currentTypeName
-      );
+      return [
+        "network",
+        "host",
+        "terminal",
+        "Link",
+        "Subnet",
+        "device",
+      ].includes(this.currentTypeName);
     },
   },
 

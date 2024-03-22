@@ -251,8 +251,12 @@ export default {
       if(this.selectedTemplate && this.selectedTemplate.paramsList != null && this.selectedTemplate.paramsList.length > 0) {
         this.selectedTemplate.paramsList.forEach(p => {
           let value = this.form.params[p.name]
-          if(p.type == 'Resource' && p.multiple && this.form.params[p.name] != null && this.form.params[p.name].length > 0) {
-            value = this.form.params[p.name].join(',')
+          if(p.type == 'Resource' && p.multiple && this.form.params[p.name] != null) {
+            if(this.form.params[p.name].length > 0) {
+              value = this.form.params[p.name].join(',')
+            } else {
+              value = ''
+            }
           }
           if(p.type == 'ResourceClass' && p.multiple && this.form.params[p.name] != null && this.form.params[p.name] !== '') {
             value = this.form.params[p.name].join(',')

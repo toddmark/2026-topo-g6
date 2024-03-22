@@ -55,7 +55,7 @@
                         <hite-button
                           class="test-btn"
                           v-if="data[item.value].id"
-                          @click="reconnect(mode.id, data[item.value].id)"
+                          @click="reconnect(mode.id, data[item.value].id, item.value)"
                           icon="&#xe690;"
                         >
                         </hite-button>
@@ -514,7 +514,7 @@ export default {
       }
     },
 
-    reconnect(id, credentialId) {
+    reconnect(id, credentialId, type) {
       toolService
         .testConnection(id, credentialId)
         .then((res) => {
@@ -527,16 +527,19 @@ export default {
               // this.test.message = "测试失败";
             }
             this.$success(res.message);
+            this.data[type].status = 1;
           } else {
             // this.test.message = "测试失败:" + res.message;
             // this.test.result = -1;
+            this.data[type].status = -1;
             this.$errorTip(res.message);
           }
         })
         .catch((err) => {
+          console.warn("🚀 ~ reconnect ~ err:", err)
           // this.$errorTip("测试失败");
-          this.test.result = -1;
-          this.test.message = "测试失败";
+          // this.test.result = -1;
+          // this.test.message = "测试失败";
         });
     },
 
@@ -564,11 +567,6 @@ export default {
     },
 
     $afterSave() {
-      console.log(
-        "🚀 ~ $afterSave ~ this.mode.id, this.data:",
-        this.mode.id,
-        this.data
-      );
       credentialService
         .setResourceCredential(this.mode.id, this.data)
         .then((res) => {});

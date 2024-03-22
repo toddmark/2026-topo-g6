@@ -239,9 +239,11 @@ export default {
                     }
                   } else if(p.type == 'Resource') {
                     let value = paramValues.value
-                    if(paramValues != null && paramValues.value != null && paramValues.value !== '' && paramValues.multiple && typeof paramValues.value == 'string') {
+                    if(paramValues != null && paramValues.value != null && paramValues.value !== '' && paramValues.multiple) {
                       value = paramValues.value.split(',')
-                    } 
+                    } else if(paramValues != null && paramValues.value !== '' && paramValues.multiple ) {
+                      value = []
+                    }
                     this.$set(this.form.params, p.name, value)
                     let filters = []
                     if(p.meta && p.meta.split(',').length > 0) {
@@ -348,8 +350,12 @@ export default {
       if(this.selectedTemplate && this.selectedTemplate.paramsList != null && this.selectedTemplate.paramsList.length > 0) {
         this.selectedTemplate.paramsList.forEach(p => {
           let value = this.form.params[p.name]
-          if(p.type == 'Resource' && p.multiple && this.form.params[p.name] != null && this.form.params[p.name].length > 0) {
-            value = this.form.params[p.name].join(',')
+          if(p.type == 'Resource' && p.multiple && this.form.params[p.name] != null) {
+            if(this.form.params[p.name].length > 0) {
+              value = this.form.params[p.name].join(',')
+            } else {
+              value = ''
+            }
           }
           if(p.type == 'ResourceClass' && p.multiple && this.form.params[p.name] != null && this.form.params[p.name] !== '') {
             value = this.form.params[p.name].join(',')
