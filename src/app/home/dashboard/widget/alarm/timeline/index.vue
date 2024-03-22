@@ -307,18 +307,11 @@
         },
         fileCategory: 'alarm',
         alarmType: this.settingData.alarmType.join(','),
-        leftNum: 2,
-        rightNum: 0,
         showMore: false
       }
     },
     mounted() {
       this.init()
-      setInterval(() => {
-        if(this.rightNum <= 8) {
-          this.rightNum++
-        }
-      }, 2000) 
     },
     computed: {
       urgencyCountTip() {
