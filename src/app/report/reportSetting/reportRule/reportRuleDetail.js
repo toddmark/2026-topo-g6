@@ -239,7 +239,7 @@ export default {
                   }
                 } else if(p.type == 'Resource') {
                   let value = paramValues.value
-                  if(paramValues != null && paramValues.value != null && paramValues.value !== '' && typeof paramValues.value == 'string') {
+                  if(paramValues != null && paramValues.value != null && paramValues.value !== '' && paramValues.multiple && typeof paramValues.value == 'string') {
                     value = paramValues.value.split(',')
                   } 
                   this.$set(this.form.params, p.name, value)
