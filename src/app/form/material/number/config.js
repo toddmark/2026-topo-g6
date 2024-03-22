@@ -11,6 +11,7 @@ const material = {
       max: 10,
       step: 1,
       precision: 0,
+      controls:true,
       controlsPosition: "right",
       validator: "none",
       defaultValue: 0,
