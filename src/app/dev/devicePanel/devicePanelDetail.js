@@ -87,23 +87,12 @@ export default {
       // showTypeOptions: [{label: '序号', value: 1}, {label: '端口索引', value: 2}, {label: '不显示', value: 3}],
       showTypeOptions: [{label: '序号', value: 1}, {label: '不显示', value: 3}],
       fontColorOptions: [{label: '白色', value: '#FFFFFF'}, {label: '黑色', value: '#000000'}],
-      theme: 'dark',
       mountNodeId: randomName(12),
       resourceClassOptions: []
     }
   },
   created() {
     this.form.id = this.$route.params.id
-    this.theme = window.localStorage.getItem('theme') || 'dark'
-    const _this = this
-    window.addEventListener("setItemEvent",function(e){
-      if(e.key === "theme"){
-        _this.theme = e.newValue
-        if(_this.graph) {
-          _this.repaintG6()
-        }
-      }
-    })
     this.init()
   },
   mounted() {

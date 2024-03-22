@@ -118,7 +118,6 @@ export default {
       alignType: "",
       category: '',
       uploadCategory: '',
-      theme: 'dark',
       hybridCode: '',
       mountNodeId: randomName(12),
       resourceClassOptions: [],
@@ -127,16 +126,6 @@ export default {
   },
   created() {
     this.form.id = this.$route.params.id
-    this.theme = window.localStorage.getItem('theme') || 'dark'
-    const _this = this
-    window.addEventListener("setItemEvent", function (e) {
-      if (e.key === "theme") {
-        _this.theme = e.newValue
-        if (_this.graph) {
-          _this.repaintG6()
-        }
-      }
-    })
     this.init()
   },
   mounted() {
