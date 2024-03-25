@@ -129,10 +129,11 @@ import widgetService from '@/api/home/widget/widgetService.js';
 import resourcePicker from "@/app/components/resource/picker/index.vue";
 import resourceMeta from "@/app/components/meta/resource/index.vue";
 import errNotice from "@/app/home/components/err-notice/index.vue"
-import {debounce} from "lodash";
+import onSizeChanged from "@/app/home/dashboard/onSizeChanged.js"
 
 export default {
   name: "networkForm",
+  mixins: [onSizeChanged],
   components: {
     resourcePicker,
     resourceMeta,
@@ -160,18 +161,11 @@ export default {
       isBeeper: false,
       lineClampNum: 3,
       remarkTdHeight: 36,
-      resizeObserver: null
     };
   },
   mounted() {
     this.init();
-    this.watchRemarkTd()
-  },
-  beforeDestroy() {
-    if (this.resizeObserver) {
-      this.resizeObserver.disconnect();
-      this.resizeObserver = null;
-    }
+    this.$watchSizeChanged(this.$refs.tableBody, this.resetRemarkTd, 200);
   },
   methods: {
     init() {
@@ -203,25 +197,11 @@ export default {
         }
       })
     },
-    watchRemarkTd() {
-      if (!this.resizeObserver) {
-        this.resizeObserver = new ResizeObserver(items => {
-          items.forEach(() => {
-            this.resetRemarkTd()
-          })
-        });
-        this.$nextTick(() => {
-          this.resizeObserver.observe(this.$refs.tableBody);
-        })
-      }
-    },
-    resetRemarkTd: debounce(function () {
-      if (this.$refs.tableBody) {
-        const height = this.$refs.tableBody.offsetHeight
-        this.remarkTdHeight = height - 7 * 37 - 1
-        this.lineClampNum = parseInt(this.remarkTdHeight / 26)
-      }
-    }, 200),
+    resetRemarkTd() {
+      const height = this.$refs.tableBody.offsetHeight
+      this.remarkTdHeight = height - 7 * 37 - 1
+      this.lineClampNum = parseInt(this.remarkTdHeight / 26)
+    }
   }
 };
 </script>

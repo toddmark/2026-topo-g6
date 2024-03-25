@@ -1,9 +1,11 @@
 import widgetService from "@/api/home/widget/widgetService";
 import ImgSetting from "@/app/components/imgSetting";
 import noData from "@/app/home/components/no-data"
+import onSizeChanged from "@/app/home/dashboard/onSizeChanged.js"
 
 export default {
   name: 'widgetChart',
+  mixins: [onSizeChanged],
   components: {
     ImgSetting,
     noData
@@ -19,57 +21,36 @@ export default {
   },
   data() {
     return {
-      src:null,
-      boardCategory:null,
-      wh:null,
-      resizeObserver:null
+      src: null,
+      boardCategory: null,
+      wh: null,
     }
   },
   created() {
-    if(this.params != null && this.params != '') {
-      if(this.params.resourceId != null && this.params.resourceId != '') {
+    if (this.params != null && this.params != '') {
+      if (this.params.resourceId != null && this.params.resourceId != '') {
         this.settingData.resourceId = this.params.resourceId
       }
     }
     this.load()
   },
   mounted() {
-    if(!this.resizeObserver) {
-      this.resizeObserver = new ResizeObserver(items => {
-        items.forEach(() => {
-          this.handleResize()
-        })
-      });
-      this.$nextTick(() => {
-        this.resizeObserver.observe(this.$refs.container);
-      })
-    }
-  },
-  beforeDestroy() {
-    if (this.resizeObserver) {
-      this.resizeObserver.disconnect();
-      this.resizeObserver = null;
-    }
-  },
-  computed: {
-
+    this.$watchSizeChanged(this.$refs.container, this.handleResize, 200);
   },
   methods: {
-    refreshChart(){
+    refreshChart() {
       this.load();
     },
     handleResize() {
-      if(this.$refs.container) {
-        const containerWidth = this.$refs.container.offsetWidth;
-        const containerHeight = this.$refs.container.offsetHeight;
-        this.wh = Math.min(containerWidth, containerHeight) * 0.8;
-      }
+      const containerWidth = this.$refs.container.offsetWidth;
+      const containerHeight = this.$refs.container.offsetHeight;
+      this.wh = Math.min(containerWidth, containerHeight) * 0.8;
     },
     load() {
       if (this.settingData.resourceId && this.settingData.resourceId > 0) {
-        widgetService.queryWidgetByName("device_backplate",{resourceId:this.settingData.resourceId}).then(res => {
+        widgetService.queryWidgetByName("device_backplate", {resourceId: this.settingData.resourceId}).then(res => {
           if (res.status === 200) {
-            if(res.data && res.data.length) {
+            if (res.data && res.data.length) {
               let form = res.data[0];
               this.src = form.backplaneIcon;
               this.boardCategory = 'board.' + form.type + '.' + form.name;

@@ -3,10 +3,11 @@ import LineChart from './line/index.vue'
 import PieChart from './pie/index.vue'
 import TableChart from './table/index.vue'
 import resourceMeta from '@/app/components/meta/resource/index.vue'
-import { debounce } from "lodash";
+import onSizeChanged from "@/app/home/dashboard/onSizeChanged.js"
 
 export default {
   name: 'widgetChart',
+  mixins: [onSizeChanged],
   components: {
     BarChart,
     LineChart,
@@ -27,7 +28,6 @@ export default {
     return {
       showChart: true,
       busy: false,
-      resizeObserver:null
     }
   },
   created() {
@@ -47,15 +47,7 @@ export default {
     }
   },
   mounted() {
-    this.watchSize()
-  },
-  computed: {
-  },
-  beforeDestroy() {
-    if (this.resizeObserver) {
-      this.resizeObserver.disconnect();
-      this.resizeObserver = null;
-    }
+    this.$watchSizeChanged(this.$refs.widgetChart, this.refreshChart, 200);
   },
   methods: {
     refreshChart() {
@@ -68,20 +60,5 @@ export default {
       this.busy = val
       this.$emit('isBusy', val)
     },
-    watchSize() {
-      if (!this.resizeObserver) {
-        this.resizeObserver = new ResizeObserver(items => {
-          items.forEach(() => {
-            this.resetSize()
-          })
-        });
-        this.$nextTick(() => {
-          this.resizeObserver.observe(this.$refs.widgetChart);
-        })
-      }
-    },
-    resetSize: debounce(function () {
-      this.refreshChart()
-    }, 200),
   },
 };
