@@ -4,7 +4,7 @@
       <hite-form
         :model="formData"
         label-position="right"
-        label-width="120px"
+        label-width="150px"
         ref="form"
         class="content-form"
       >

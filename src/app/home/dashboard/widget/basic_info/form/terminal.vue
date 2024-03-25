@@ -55,9 +55,9 @@
         </tr>
         <tr class="tr">
           <th>设备名称</th>
-          <hite-tooltip effect="dark" :content="form.hostname" :disabled="form.hostname == null || form.hostname == ''"
+          <hite-tooltip effect="dark" :content="form.devName" :disabled="form.devName == null || form.devName == ''"
                         placement="top-start">
-            <td>{{ form.hostname }}</td>
+            <td>{{ form.devName }}</td>
           </hite-tooltip>
           <th>序列号</th>
           <hite-tooltip effect="dark" :content="form.serialNumber"

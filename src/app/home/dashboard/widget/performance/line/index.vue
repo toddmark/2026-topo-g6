@@ -166,6 +166,7 @@ export default {
           if (!this.form || this.form.length === 0) {
             return
           }
+          const legendWidth = ((this.$refs.chart?.offsetWidth ||  730) - 400) > 50? (this.$refs.chart?.offsetWidth ||  730) - 400: 50
           let xAxisArr = []
           const yAxisOptions = []
           const leftYAxisIndexs = [] //放在左侧Y轴的序列索引
@@ -592,8 +593,14 @@ export default {
               padding: [5, 180],
               show: true,
               data: legendData,
+              tooltip: {
+                show: true,
+                position: 'inside'
+              },
               textStyle: {
-                color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626"
+                color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+                width: legendWidth,
+                overflow: 'truncate'
               },
             },
             dataZoom: [{
@@ -669,6 +676,7 @@ export default {
           if (!this.form || this.form.length === 0) {
             return
           }
+          const legendWidth = ((this.$refs.chart?.offsetWidth ||  730) - 400) > 50? (this.$refs.chart?.offsetWidth ||  730) - 400: 50
           let xAxisArr = []
           const yAxisOptions = []
           const leftYAxisIndexs = [] //放在左侧Y轴的序列索引
@@ -1066,6 +1074,7 @@ export default {
             }
           }
           this.options.legend.data = legendData
+          this.options.legend.textStyle.width = legendWidth
           this.options.xAxis.min = this.beginTime
           this.options.xAxis.max = this.endTime
           this.options.xAxis.data = xAxisArr
