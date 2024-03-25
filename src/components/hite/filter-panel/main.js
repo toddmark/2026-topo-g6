@@ -1,13 +1,15 @@
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 import indicatorItem from '@/app/components/indicator/cascader/index.vue'
 import params from './params.vue'
+import rangeParams from './components/rangeParams/index.vue'
 
 export default {
   name: "HiteFilterPanel",
   components: {
     resourceMeta,
     indicatorItem,
-    params
+    params,
+    rangeParams,
   },
   model: {
     prop: 'value',
@@ -101,7 +103,6 @@ export default {
       return data;
     },
     columnChange(val, data) {
-      console.log(val)
       data.params = null;
       let $$column = null;
       if(this.columnType == "select"){
