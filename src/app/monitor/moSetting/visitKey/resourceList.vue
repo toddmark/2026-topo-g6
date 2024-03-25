@@ -1,9 +1,6 @@
 <template>
   <el-tabs type="card" v-model="current">
     <el-tab-pane label="适用资源" name="hit">
-      <hite-button @click="batchSet">
-        <hite-svg-theme icon="#icon-qiehuan" /> 替换
-      </hite-button>
       <hite-main-table
         v-if="current === 'hit'"
         ref="table"
@@ -12,7 +9,7 @@
         @load="loadPage"
       >
         <template #headers>
-          <hite-button @click="batchSet">
+          <hite-button @click="batchSet" :loading="loading">
             <hite-svg-theme icon="#icon-qiehuan" /> 替换
           </hite-button>
         </template>

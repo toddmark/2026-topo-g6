@@ -63,7 +63,7 @@ export default {
             }}
           ]
         },
-        sort: { column: 'lastTime',order: 'desc'},
+        sort: { column: 'updatedTime',order: 'desc'},
       },
       page: [],
     }

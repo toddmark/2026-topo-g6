@@ -113,7 +113,7 @@ export default {
 
         this.ops.splice(0, this.ops.length);
         this.ops.push({ value: -1, label: "缺省" });
-        
+
         for (let tp of val) {
           this.ops.push(tp);
         }
@@ -176,7 +176,7 @@ export default {
       if (this.template.isDefault == true) {
         filters = [this.__newFilter("monitorTemplate", "EQ", this.template.id, "OR"),
         this.__newFilter("monitorTemplate", "IS_N", null, "OR")];
-        
+
       } else {
         filters = [this.__newFilter("monitorTemplate", "EQ", this.template.id)]
       }
@@ -225,6 +225,9 @@ export default {
       this.show = false;
     },
     batchSetTemplate(id) {
+      if(id === null){
+        return;
+      }
       let selection = this.$refs.table.getSelection();
       if (selection != null && selection.length > 0) {
         this.setTemplate(id, selection);

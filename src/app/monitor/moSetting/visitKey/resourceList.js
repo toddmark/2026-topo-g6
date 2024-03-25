@@ -3,8 +3,7 @@ import credentialService from '@/api/monitor/credentialService.js';
 import toolService from '@/api/operation/toolService.js';
 
 export default {
-  components: {
-  },
+  components: {},
   props: {
     credential: {
       require: true
@@ -13,8 +12,7 @@ export default {
       type: String,
       require: true
     },
-    conditions: {
-    }
+    conditions: {}
   },
   data() {
     return {
@@ -22,25 +20,27 @@ export default {
       page: [],
       hitConfig: {
         selectMode: "multi",
-        columns: [{ name: "label", label: "资源名称", width: 200 },
-        { name: "metaClass", label: "资源类型", width: 100, type: "meta" },
-        { name: "ip", label: "IP地址", width: 100, type: "IP" },
-        { name: "crdt", label: "访问凭据", type: "template", width: 280, widthFixed: false, search: false }],
-        sort: { column: 'updatedTime', order: 'desc' },
+        columns: [{name: "label", label: "资源名称", width: 200},
+          {name: "metaClass", label: "资源类型", width: 100, type: "meta"},
+          {name: "ip", label: "IP地址", width: 100, type: "IP"},
+          {name: "crdt", label: "访问凭据", type: "template", width: 280, widthFixed: false, search: false}],
+        sort: {column: 'updatedTime', order: 'desc'},
         operation: {
           actions: [
             {
-              name: "setThis", label: "使用本凭据替换当前使用凭据", icon: "&#xe6aa;", hide: true, validate: (row, index) => {
-                let cre = this.map[row.id];
-                if (cre == null) {
-                  return true;
-                } else if (cre.credentialId !== this.credential.id) {
-                  return true;
-                } else {
-                  return false;
-                }
-              }, act: (row, index) => {
-                this.confirmReconnect(row);
+              name: "setThis",
+              label: "使用本凭据替换当前使用凭据",
+              icon: "&#xe6aa;",
+              hide: true,
+              validate: this.canSetCredential,
+              act: (row, index) => {
+                this.setCredential(row.id).then(() => {
+                  this.$success("替换完成")
+                }).catch(message => {
+                  this.$error("替换失败:" + message)
+                }).finally(() => {
+                  this.refresh();
+                })
               }
             },
             {
@@ -62,11 +62,11 @@ export default {
       },
       used: [],
       usedConfig: {
-        columns: [{ name: "label", label: "资源名称", width: 200 },
-        { name: "metaClass", label: "资源类型", width: 100, type: "meta" },
-        { name: "ip", label: "IP地址", width: 100, type: "IP" },
-        { name: "crdt", label: "访问凭据", type: "template", width: 280, widthFixed: false }],
-        sort: { column: 'updatedTime', order: 'desc' },
+        columns: [{name: "label", label: "资源名称", width: 200},
+          {name: "metaClass", label: "资源类型", width: 100, type: "meta"},
+          {name: "ip", label: "IP地址", width: 100, type: "IP"},
+          {name: "crdt", label: "访问凭据", type: "template", width: 280, widthFixed: false}],
+        sort: {column: 'updatedTime', order: 'desc'},
         operation: {
           actions: [
             {
@@ -92,13 +92,13 @@ export default {
         result: 0,
         resourceId: null,
         message: ""
-      }
+      },
+      loading:false
     }
   },
   created() {
   },
-  watch: {
-  },
+  watch: {},
   mounted() {
   },
   methods: {
@@ -156,7 +156,12 @@ export default {
               ids.push(item.resourceId);
               this.$set(this.map, item.resourceId, item);
             }
-            let model = { metaClass: "Resource", pageNum: 1, pageSize: ids.length, filters: [this.__newFilter("id", "IN", ids)] };
+            let model = {
+              metaClass: "Resource",
+              pageNum: 1,
+              pageSize: ids.length,
+              filters: [this.__newFilter("id", "IN", ids)]
+            };
             resourceService.page(model).then(re => {
               if (re.status == 200) {
                 this.used = re.data.rows;
@@ -174,12 +179,13 @@ export default {
         console.log(err);
       })
     },
-    setCredential(id) {
-      credentialService.setCredential(this.credential.id, this.credential.protocol, id).then(res => {
-        if (res.status == 200) {
-          this.$refs.table.reloadData();
+    setCredential(resourceId) {
+      return credentialService.setCredential(this.credential.id, this.credential.protocol, resourceId).then(res => {
+        if (res.status === 200) {
+          return res;
+        } else {
+          return Promise.reject(res.message)
         }
-      }).catch(err => {
       })
     },
 
@@ -191,7 +197,7 @@ export default {
     },
 
     reconnect(row, resolve, reject) {
-      const { id } = row;
+      const {id} = row;
       toolService.testConnection(id, this.credential.id).then(res => {
         if (res.status == 200) {
           if (res.data === true) {
@@ -260,20 +266,40 @@ export default {
     refresh() {
       this.$refs.table.reloadData();
     },
-
-    async batchSet() {
-      const selection = this.$refs.table.getSelection();
-      let multi = item => {
-        return new Promise((resolve, reject) => {
-          //定时器模拟请求
-
-          this.confirmReconnect(item, resolve, reject);
-        });
-      };
-      //for循环调接口
-      for (let i = 0; i < selection.length; i++) {
-        const result = await multi(selection[i]);
+    canSetCredential(row) {
+      let cre = this.map[row.id];
+      if (cre == null) {
+        return true;
+      } else if (cre.credentialId !== this.credential.id) {
+        return true;
+      } else {
+        return false;
       }
+    },
+    async batchSet() {
+      let selection = this.$refs.table.getSelection();
+      if (selection.length === 0) {
+        this.$message({
+          message: '请选择要替换访问凭据的资源',
+          type: 'warning'
+        });
+        return;
+      }
+      this.loading = true;
+      let pList = [];
+      selection.forEach(r => {
+        if (this.canSetCredential(r)) {
+          pList.push(this.setCredential(r.id));
+        }
+      });
+      Promise.all(pList).then(() => {
+        this.$success("替换完成")
+      }).catch(message => {
+        this.$error("替换失败:" + message)
+      }).finally(() => {
+        this.refresh();
+        this.loading = false
+      })
     },
   },
   computed: {

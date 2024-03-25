@@ -13,9 +13,11 @@ import widgetService from '@/api/home/widget/widgetService.js';
 import utils from '@/utils/utils.js';
 import errNotice from "@/app/home/components/err-notice/index.vue"
 import noData from "@/app/home/components/no-data"
+import onThemeChanged from "@/app/home/dashboard/onThemeChanged.js"
 
 export default {
   name: 'lineChart',
+  mixins: [onThemeChanged],
   components: {
     errNotice,
     noData
@@ -49,6 +51,9 @@ export default {
     }
   },
   methods: {
+    $onThemeChanged() {
+      this.init()
+    },
     init() {
       widgetService.queryWidgetByName.call(this, 'alarm_statistic', {
         alarmLevel: this.settingData.alarmLevel.join(','),

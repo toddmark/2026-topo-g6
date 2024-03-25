@@ -34,7 +34,7 @@
                 <hite-tooltip effect="dark" :content="formData[rowIndex - 1].label" :disabled="formData[rowIndex - 1].label == null || formData[rowIndex - 1].label == ''" placement="top-start">
                   <th>{{ formData[rowIndex - 1].label }}</th>
                 </hite-tooltip>
-                <hite-tooltip effect="dark" :content="formData[rowIndex - 1].value" :disabled="formData[rowIndex - 1].value == null || formData[rowIndex - 1].value == ''" placement="top-start">
+                <hite-tooltip effect="dark" :content="formData[rowIndex - 1].value+''" :disabled="formData[rowIndex - 1].value == null || formData[rowIndex - 1].value == ''" placement="top-start">
                   <td :colspan="3">
                     <span style="color: var(--basic-font-color)">{{ formData[rowIndex - 1].value }}</span>
                   </td>
@@ -44,7 +44,7 @@
                 <hite-tooltip effect="dark" :content="formData[(rowIndex - 1) * 2].label" :disabled="formData[(rowIndex - 1) * 2].label == null || formData[(rowIndex - 1) * 2].label == ''" placement="top-start">
                   <th>{{ formData[(rowIndex - 1) * 2].label }}</th>
                 </hite-tooltip>
-                <hite-tooltip effect="dark" :content="formData[(rowIndex - 1) * 2].value" :disabled="formData[(rowIndex - 1) * 2].value == null || formData[(rowIndex - 1) * 2].value == ''" placement="top-start">
+                <hite-tooltip effect="dark" :content="formData[(rowIndex - 1) * 2].value+''" :disabled="formData[(rowIndex - 1) * 2].value == null || formData[(rowIndex - 1) * 2].value == ''" placement="top-start">
                   <td>
                     <span style="color: var(--basic-font-color)">{{ formData[(rowIndex - 1) * 2].value }}</span>
                   </td>
@@ -53,7 +53,7 @@
                   <hite-tooltip effect="dark" :content="formData[(rowIndex - 1) * 2 + 1].label" :disabled="formData[(rowIndex - 1) * 2 + 1].label == null || formData[(rowIndex - 1) * 2 + 1].label == ''" placement="top-start">
                     <th>{{ formData[(rowIndex - 1) * 2 + 1].label }}</th>
                   </hite-tooltip>
-                  <hite-tooltip effect="dark" :content="formData[(rowIndex - 1) * 2 + 1].value" :disabled="formData[(rowIndex - 1) * 2 + 1].value == null || formData[(rowIndex - 1) * 2 + 1].value == ''" placement="top-start">
+                  <hite-tooltip effect="dark" :content="formData[(rowIndex - 1) * 2 + 1].value+''" :disabled="formData[(rowIndex - 1) * 2 + 1].value == null || formData[(rowIndex - 1) * 2 + 1].value == ''" placement="top-start">
                     <td>
                       <span style="color: var(--basic-font-color)">{{ formData[(rowIndex - 1) * 2 + 1].value }}</span>
                     </td>

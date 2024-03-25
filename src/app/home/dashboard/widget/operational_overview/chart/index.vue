@@ -90,10 +90,11 @@
 <script>
 import widgetService from '@/api/home/widget/widgetService.js';
 import errNotice from "@/app/home/components/err-notice/index.vue";
-import {debounce} from "lodash";
+import onSizeChanged from "@/app/home/dashboard/onSizeChanged.js"
 
 export default {
   name: "formChart",
+  mixins: [onSizeChanged],
   components: {
     errNotice,
   },
@@ -115,7 +116,6 @@ export default {
       },
       isBeeper: false,
       ratio: 1,
-      resizeObserver: null
     }
   },
   created() {
@@ -126,13 +126,7 @@ export default {
       const offsetHeight = this.$refs.chartWrapper.offsetHeight
       this.ratio = offsetHeight / 579
     }
-    this.watchSize()
-  },
-  beforeDestroy() {
-    if (this.resizeObserver) {
-      this.resizeObserver.disconnect();
-      this.resizeObserver = null;
-    }
+    this.$watchSizeChanged(this.$refs.chartWrapper, this.resetSize, 200);
   },
   methods: {
     repaintTable() {
@@ -153,24 +147,10 @@ export default {
     isBusy(val) {
       this.$emit('isBusy', val)
     },
-    watchSize() {
-      if (!this.resizeObserver) {
-        this.resizeObserver = new ResizeObserver(items => {
-          items.forEach(() => {
-            this.resetSize()
-          })
-        });
-        this.$nextTick(() => {
-          this.resizeObserver.observe(this.$refs.chartWrapper);
-        })
-      }
-    },
-    resetSize: debounce(function () {
-      if (this.$refs.chartWrapper) {
-        const offsetHeight = this.$refs.chartWrapper.offsetHeight
-        this.ratio = offsetHeight / 579
-      }
-    }, 200),
+    resetSize() {
+      const offsetHeight = this.$refs.chartWrapper.offsetHeight
+      this.ratio = offsetHeight / 579
+    }
   },
 };
 </script>
