@@ -239,10 +239,12 @@ export default {
                     }
                   } else if(p.type == 'Resource') {
                     let value = paramValues.value
-                    if(paramValues != null && paramValues.value != null && paramValues.value !== '' && paramValues.multiple) {
-                      value = paramValues.value.split(',')
-                    } else if(paramValues != null && paramValues.value !== '' && paramValues.multiple ) {
-                      value = []
+                    if(paramValues.multiple) {
+                      if(paramValues.value != null && paramValues.value !== '') {
+                        value = paramValues.value.split(',')
+                      } else if(paramValues.value == null || paramValues.value === '') {
+                        value = []
+                      }
                     }
                     this.$set(this.form.params, p.name, value)
                     let filters = []

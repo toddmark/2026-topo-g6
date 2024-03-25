@@ -330,6 +330,12 @@ export default {
     // }, 4000);
   },
 
+  beforeDestroy() {
+    if (this.graph) {
+      this.graph.destroy();
+    }
+  },
+
   updated() {},
 
   methods: {

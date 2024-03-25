@@ -52,7 +52,7 @@ export default {
       this.formInstance = this.form;
     }
     let params = await scriptUtils.beforeLoad(this.formInstance, this.value, this.bodyMode);
-    console.log(params)
+    // console.log(params)
     this.$set(this.bodyMode, "params", params);
     scriptUtils.onLoad(this.formInstance, this.value, this.bodyMode);
   },
