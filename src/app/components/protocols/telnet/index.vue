@@ -95,7 +95,7 @@
       key="visitKey-dialog"
       width="800px"
       :showClose="true"
-      @closed="handleVxtermClose"
+      @close="handleVxtermClose"
     >
       <div class="dialog-wrapper">
         <v-xterm ref="vxterm" v-if="xtermVisiable" :config="config"></v-xterm>
