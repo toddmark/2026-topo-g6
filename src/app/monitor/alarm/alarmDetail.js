@@ -461,7 +461,8 @@ export default {
                 dataType: indicatorItem.dataType,
                 value: indicatorItemValue,
                 unit: indicatorItem.unit,
-                keyValue: this.form.indicatorKey
+                keyValue: this.form.indicatorKey,
+                dict: indicatorItem.dict
               })
             })
           }
@@ -503,6 +504,7 @@ export default {
                 indicatorName: indicator?.name,
                 itemLabel: indicatorItem?.label,
                 dataType: indicatorItem?.dataType,
+                dict: indicatorItem.dict
               })
             })
           }
