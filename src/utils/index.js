@@ -165,6 +165,16 @@ export function splitString({ data, symbol = ",", defaultValue = [] } = {}) {
   return data;
 }
 
+export function joinArray({ data, symbol = ",", filterEmpty = false } = {}) {
+  data = getArray(data);
+
+  if (filterEmpty) {
+    data = data.filter((item) => item !== "" && item != null);
+  }
+
+  return data.join(symbol);
+}
+
 /**
  * @param {Array} actual
  * @returns {Array}
