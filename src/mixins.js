@@ -794,6 +794,7 @@ Vue.mixin({
     //数据千进制
     __tFormatUnit(value, unit, defalutValue=0, fixed=2) {
       if (unit == null || unit == "") {
+        value = Number(value)
         return value.toFixed(fixed);
       } else {
         let str = "";
@@ -804,8 +805,10 @@ Vue.mixin({
             str = defalutValue + unit;
           }
         } else if(unit.toLowerCase() == 's') { //秒就不进行转换了
+          value = Number(value)
           str = value.toFixed(fixed) + unit;
         } else if(unit.toLowerCase() == 'ms') { //ms最多转换为s
+          value = Number(value)
           if(value > 1000) {
             value = value / 1000
             str = value.toFixed(fixed) + 's';
@@ -813,6 +816,7 @@ Vue.mixin({
             str = value.toFixed(fixed) + unit;
           }
         } else {
+          value = Number(value)
           str = this.__tFormat(value, unit, fixed);
         }
         return str;
@@ -846,6 +850,7 @@ Vue.mixin({
         if (u != "") {
           u = u + unit.slice(1);
           v = (v / 1000).toFixed(fixed);
+          v = Number(v)
           return this.__tFormat(v, u, fixed);
         }
       }
