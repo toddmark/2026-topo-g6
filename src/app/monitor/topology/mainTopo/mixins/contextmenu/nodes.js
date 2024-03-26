@@ -78,6 +78,7 @@ function contextEvent(mainTopo, type, model) {
       // snmp 测试
       const snmpNewConfig = name2Config("snmp");
       snmpNewConfig.params.ipAddress = model.config.resourceInfo.ip;
+      // snmpNewConfig.props.visitKeyItems = JSON.parse(JSON.stringify(model.xxx));
       snmpNewConfig.visible = true;
       mainTopo.snmpConfig = snmpNewConfig;
       break;
