@@ -45,9 +45,6 @@ export default {
     }
   },
   methods: {
-    $onThemeChanged() {
-      this.init()
-    },
     init() {
       widgetService.queryWidgetByName.call(this, 'resource', {
         resource: this.settingData.resource,

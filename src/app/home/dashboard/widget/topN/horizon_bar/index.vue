@@ -46,9 +46,6 @@ export default {
     }
   },
   methods: {
-    $onThemeChanged() {
-      this.init()
-    },
     init() {
       widgetService.queryWidgetByName.call(this, 'topN', {
         resourceClass: this.settingData.resourceClass,
