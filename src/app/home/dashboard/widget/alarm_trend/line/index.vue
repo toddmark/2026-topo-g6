@@ -54,9 +54,6 @@ export default {
     }
   },
   methods: {
-    $onThemeChanged() {
-      this.init()
-    },
     init() {
       this.getTimeRangeTime(this.settingData)
       widgetService.queryWidgetByName.call(this, 'alarm_trend', {

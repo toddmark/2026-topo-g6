@@ -122,11 +122,11 @@ export default {
   },
   mounted() {
     this.theme = window.localStorage.getItem('theme') || 'dark'
-    window.addEventListener("setItemEvent", this.setItemEventHandler)
+    window.addEventListener("themeChange", this.setItemEventHandler)
     window.addEventListener('click', this.windowClickHandler)
   },
   beforeDestroy() {
-    window.removeEventListener("setItemEvent", this.setItemEventHandler)
+    window.removeEventListener("themeChange", this.setItemEventHandler)
     window.removeEventListener('click', this.windowClickHandler)
   },
   methods: {

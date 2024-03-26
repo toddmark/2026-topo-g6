@@ -140,9 +140,6 @@ export default {
     }
   },
   methods: {
-    $onThemeChanged() {
-      this.init()
-    },
     init() {
       widgetService.queryWidgetByName.call(this, 'performance', {
         beginTime: this.beginTime,
