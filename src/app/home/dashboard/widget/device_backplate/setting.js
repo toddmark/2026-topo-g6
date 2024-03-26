@@ -36,19 +36,11 @@ export default {
           { required: true, message: '不能为空', trigger: 'change' }
         ]
       },
-      metaClass:null,
-      limited: null
+      metaClass: 'terminal',
     }
   },
   created() {
     this.getData();
-    modelService.queryMetaClasses().then(res => {
-      if (res.status === 200) {
-        this.limited = res.data.map(p=>p.name).join(",");
-      } else {
-        this.$errorTip(res.message);
-      }
-    });
   },
   watch: {
     data() {
