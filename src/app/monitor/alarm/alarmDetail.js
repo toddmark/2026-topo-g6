@@ -438,6 +438,7 @@ export default {
           const metricsItems = res.data.items
           this.isCollectionType = res.data.type == 'collection'
           this.columns = res.data.items.map(item => ({
+            ...item,
             name: item.name,
             label: item.label + (item.unit != null && item.unit != '' ? '(' + item.unit + ')' : ''),
           }))

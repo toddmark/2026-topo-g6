@@ -35,7 +35,7 @@ export default {
               validate: (row, index) => { return row.status == 'processing'; }
             },
             {
-              name: "delete", label: "删除", icon: "delete", act: this.deleteRow, hide: true,
+              name: "delete", label: "删除", icon: "delete", permission: "resource:discoveryRecord:del", act: this.deleteRow, hide: true,
               validate: (row, index) => { return row.status != 'processing'; }
             }
           ]
