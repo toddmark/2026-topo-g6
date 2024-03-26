@@ -1,7 +1,7 @@
 import G6 from "@antv/g6";
 import service from "@/api/display/indicator.js";
 import { topoNodeData } from "../../constant";
-import { edgesToServer, formatEdgeColor, isActiveTooltip, isFloatImgById, isVirtualNode } from "../../g6Assets/utils";
+import { edgesToServer, formatEdgeColor, getPosIndex, isActiveTooltip, isFloatImgById, isVirtualNode } from "../../g6Assets/utils";
 import { debounce, throttle } from "lodash";
 
 
@@ -261,8 +261,6 @@ export default {
           label: "",
         }
       }
-
-      // console.log("🚀 ~ createNode ~ tempModel:", tempModel)
       this.graph.addItem("node", tempModel);
       return tempModel;
     },
@@ -333,7 +331,7 @@ export default {
           const { x, y } = evt;
           const edge = edgeAnchor.item;
           const { controlPoints } = edge.getModel();
-          controlPoints[edgeAnchor.index] = { x: evt.x, y: evt.y };
+          controlPoints[edgeAnchor.index] = { ...controlPoints[edgeAnchor.index], x: evt.x, y: evt.y };
           edge.update({
             controlPoints
           })
@@ -345,10 +343,14 @@ export default {
         // nodes.forEach((item) => {
         //   item.clearStates("selected");
         // });
-        const edges = graph.findAllByState("edge", "selected");
-        // edges.forEach((item) => {
-        //   item.clearStates("selected");
-        // });
+        const edges = graph.getEdges();
+        edges.forEach((item) => {
+          const { type } = item.getModel();
+          if (type === 'topo-polyline') {
+            item.update({})
+          }
+
+        });
         this.$refs["rightAttrBox"].toggleVisible(false);
         this.editId = null;
       });
@@ -450,7 +452,6 @@ export default {
       });
 
       // graph.on("node:drop", (evt) => {
-      //   console.log("🚀 ~ graph.on ~ evt:", evt)
       // })
 
       graph.on("node:click", (evt) => {
@@ -464,8 +465,6 @@ export default {
       graph.on("node:dblclick", (evt) => {
         const { item } = evt;
         const { id, config } = item.getModel();
-
-        // console.log("🚀 ~ graph.on ~ config:", config, item)
         if (config?.hasDeleted) {
           // this.$message.warning("资源已删除");
           return false;
@@ -492,14 +491,14 @@ export default {
       graph.on("edge:click", (evt) => {
         const { item, target } = evt;
         graph.setItemState(item, "selected", !item.hasState("selected")); // 切换选中
+        //! for trigger topoEdge.js@afterDraw
+        item.update({});
       });
 
       graph.on("edge:dblclick", (evt) => {
         const { item } = evt;
-        // console.log("🚀 ~ graph.on ~ item:", item.getModel())
         const model = item.getModel();
-        const { controlPoints } = model;
-
+        let { controlPoints } = model;
         if (this.$refs["topoTool"].isEdit) {
           if (model.isComboEdge) {
             this.$message.warning("分组连线不可编辑");
@@ -514,34 +513,36 @@ export default {
         const mode = this.graph.getCurrentMode();
 
         if (model.type.includes("polyline") && mode === 'editNode') {
+
+          // 根据实际节点位置更新posindex
+          const group = item.getContainer();
+          const shape = group.get('children')[0];
+          controlPoints = controlPoints.map(item => {
+            const posIndex = getPosIndex(item, shape);
+            return {
+              ...item,
+              posIndex,
+            }
+          })
+
+
           if (!evt.target.get('name').includes('pointer-anchor')) {
             //create anchor
-            const group = item.getContainer();
             const anchorShape = group.find(ele => ele.get('name') === "mousemove-anchor")
 
             if (anchorShape) {
               const x = anchorShape.attr('x');
               const y = anchorShape.attr('y');
+              const posIndex = anchorShape.attr('posIndex');
               const currentPoints = controlPoints || [];
 
               const sourcePoint = item.getSource().getModel();
               const targetPoint = item.getTarget().getModel();
 
-              currentPoints.push({ x, y });
-
-              const useAxis = Math.abs(sourcePoint.x - targetPoint.x) > Math.abs(sourcePoint.y - targetPoint.y) ? 'x' : 'y';
-
-              if (sourcePoint[useAxis] < targetPoint[useAxis]) {
-                currentPoints.sort((a, b) => {
-                  return a[useAxis] - b[useAxis];
-                })
-              }
-
-              if (sourcePoint[useAxis] > targetPoint[useAxis]) {
-                currentPoints.sort((a, b) => {
-                  return b[useAxis] - a[useAxis];
-                })
-              }
+              currentPoints.push({ x, y, posIndex });
+              currentPoints.sort((a, b) => {
+                return a.posIndex - b.posIndex;
+              })
 
               item.update({
                 controlPoints: currentPoints
@@ -549,7 +550,7 @@ export default {
             }
 
           } else {
-            //exist anchor and remove
+            //exist anchor and remove. eg: parseInt("0-pointer-anchor")
             const index = parseInt(evt.target.get('name'))
             controlPoints.splice(index, 1);
             item.update({
@@ -589,7 +590,6 @@ export default {
         const mode = this.graph.getCurrentMode();
 
         if (mode === 'editNode' && this.editId === model.id) {
-          // console.log("🚀 ~ graph.on ~ evt:",item, x, y)
           item.update({
             anchorPos: { x, y },
           })
@@ -623,7 +623,12 @@ export default {
         })
       })
 
+      graph.on("combo:dragstart", (evt) => {
+        this.graph.get('canvas').set('localRefresh', false)
+      })
+
       graph.on("combo:dragend", (evt) => {
+        this.graph.get('canvas').set('localRefresh', true)
         const { item } = evt;
         const { x, y, id } = item.getModel();
         item.update({ x: parseInt(x), y: parseInt(y) });
@@ -637,7 +642,6 @@ export default {
       })
 
       graph.on("combo:mousemove", (evt) => {
-        // console.log("🚀 ~ graph.on ~ evt:", evt)
       })
 
       // graph.on("combo:mouseleave", (evt) => {

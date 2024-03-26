@@ -68,7 +68,7 @@
       v-if="snmpConnConfig && snmpConnConfig.visible"
       :config="snmpConnConfig"
     />
-    <SshVue v-if="sshConfig && sshConfig.visible" :config="sshConfig" />
+    <SshVue v-show="sshConfig" :config="sshConfig" />
     <SnmpVue v-if="snmpConfig && snmpConfig.visible" :config="snmpConfig" />
     <TelnetVue
       v-if="telnetConfig && telnetConfig.visible"
@@ -417,7 +417,13 @@ export default {
             let deleted = false;
             if (!isVirtualNode(element)) {
               if (!existedResourceIds.includes(element.resourceId)) {
-                element.config.hasDeleted = true;
+                if (!element.config) {
+                  element.config = {
+                    hasDeleted: true,
+                  };
+                } else {
+                  element.config.hasDeleted = true;
+                }
               }
             }
           });
@@ -912,10 +918,11 @@ export default {
         this.deleteLineIds = [];
 
         if (res.status === 200) {
-          this.isSaving = false;
           this.unSaveChange = false;
           this.$message.success("保存成功");
-          this.getTopologyData(this.currentTopoId);
+          this.getTopologyData(this.currentTopoId, () => {
+            this.isSaving = false;
+          });
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message);
@@ -932,7 +939,7 @@ export default {
       }
     },
 
-    delete() {
+    async delete() {
       // 查询所有选中的元素
       const nodes = this.graph.findAllByState("node", "selected");
       const edges = this.graph.findAllByState("edge", "selected");
@@ -952,6 +959,14 @@ export default {
 
       if (nodes.length + edges.length + combos.length === 0) {
         this.$message.error("请先选择元素");
+        return;
+      }
+
+      const result = await this.$hiteConfirm(
+        "是否删除所选节点或链路？",
+        "提示"
+      );
+      if (result !== "confirm") {
         return;
       }
 
@@ -1033,18 +1048,6 @@ export default {
       this.$refs["rightAttrBox"].drawer = false;
       if (id) {
         this.getTopologyData(id, () => {});
-      }
-    },
-
-    setDiffCount(relayout) {
-      this.$refs["topoTool"].diffs = 0;
-      if (relayout) {
-        this.$message.info("布局中...");
-        this.graph.updateLayout("grid");
-        setTimeout(() => {
-          this.$message.success("布局完成！");
-          this.graph.fitView(20);
-        }, 1000);
       }
     },
 
@@ -1477,11 +1480,6 @@ export default {
     },
   },
   watch: {
-    syncSet: {
-      handler(val) {
-        this.setDiffCount();
-      },
-    },
   },
 };
 </script>

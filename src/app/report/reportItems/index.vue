@@ -20,6 +20,7 @@
             default-expand-all
             :filter-node-method="(value, data, node) => this.$filterNode(value, data, node, defaultProps.label)"
             @node-click="nodeClick"
+            :render-content="renderContent"
             ref="tree">
           </hite-tree>
         </div>
@@ -64,4 +65,39 @@
     }
        
   }
+</style>
+<style lang="scss" scoped>
+::v-deep {
+  .custom-tree-node {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    overflow: hidden;
+
+    .label-icon {
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+
+      .node-icon .iconfont {
+        background: #ffffff;
+        border-radius: 2px;
+      }
+    }
+
+    .node-btns {
+      display: none;
+      align-items: center;
+    }
+
+    &:hover {
+      .node-btns {
+        display: flex;
+      }
+    }
+  }
+}
 </style>

@@ -8,6 +8,7 @@ function contextEvent(mainTopo, type, model) {
   switch (type) {
     case "real_time_alarm":
       // 实时告警
+      console.log('mm',model.resourceId, model);
       mainTopo.$toPage({
         name: 'alarmHistoryPage',
         params: {
@@ -77,6 +78,7 @@ function contextEvent(mainTopo, type, model) {
       // snmp 测试
       const snmpNewConfig = name2Config("snmp");
       snmpNewConfig.params.ipAddress = model.config.resourceInfo.ip;
+      // snmpNewConfig.props.visitKeyItems = JSON.parse(JSON.stringify(model.xxx));
       snmpNewConfig.visible = true;
       mainTopo.snmpConfig = snmpNewConfig;
       break;
@@ -142,7 +144,7 @@ export const getNodes = (mainTopo, item) => {
 
     let originData = [];
     // 需要去查询预置数据
-    if (config.contextMenuInfo.length === 0 && !config?.hasDeleted) {
+    if (!config.contextMenuInfo || (config.contextMenuInfo?.length === 0 && !config?.hasDeleted)) {
       toolService.getContextMenu(model.resourceClass).then((res) => {
         // <div  class="contextmenu_menu_item contextmenu_menu_item_clickable menu_item menu_item__available">
         //   <span  class="menu_item_label"></span>
@@ -187,7 +189,7 @@ export const getNodes = (mainTopo, item) => {
     }
 
     // 配置了右键菜单
-    if (config.contextMenuInfo.length > 0 && !config?.hasDeleted) {
+    if (config.contextMenuInfo?.length > 0 && !config?.hasDeleted) {
       setTimeout(() => {
         const menuContainer = document.getElementsByClassName("custom-topo-class")[0];
         menuContainer.style.opacity = 1;

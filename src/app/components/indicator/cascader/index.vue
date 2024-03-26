@@ -1,9 +1,9 @@
 <template>
   <div class="indicator-select">
     <el-cascader v-model="casValue" :options="indicatorOptions" :disabled="disabled" clearable :readonly="readonly"
-      separator="" :props="cascaderProps" :show-all-levels="true" @change="valuesChange">
+      separator="" :props="cascaderProps" :show-all-levels="true" @change="valuesChange" popper-class="indicator-cascader">
       <template slot-scope="{ data }">
-        <span>{{ data.label != null && data.label != '' ? data.label.slice(1, data.label.length - 1) : '' }}</span>
+        <span :class="{'right-arrow': data.children && data.children.length > 0}">{{ data.label != null && data.label != '' ? data.label.slice(1, data.label.length - 1) : '' }}</span>
       </template>
     </el-cascader>
   </div>
@@ -144,5 +144,14 @@ export default {
   }
 }
 </script>
-
-
+<style lang="scss" scoped>
+.indicator-cascader {
+  .el-cascader-panel {
+    .el-cascader-menu .el-cascader-node .el-cascader-node__label {
+      >.right-arrow {
+        padding-right: 20px;
+      }
+    }
+  }
+}
+</style>

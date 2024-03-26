@@ -244,6 +244,7 @@ export default {
                     result.push({
                       ...originData,
                       indicator: "CPU平均使用率",
+                      portName: "--",
                       value: `${item.cpu ? item.cpu + '%' : ''}`
                     })
                   }

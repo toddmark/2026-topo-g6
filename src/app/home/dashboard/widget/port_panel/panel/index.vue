@@ -475,7 +475,7 @@ export default {
   },
   methods: {
     init() {
-      this.themeChangeCallback = 'repaintG6'
+      this.$setThemeChangeCallbackName('repaintG6')
       this.getPortPanelData().then(() => {
         if (this.form.panel != null) {
           this.processPanelData()

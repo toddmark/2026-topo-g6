@@ -177,6 +177,60 @@
   }
 }
 
+.el-picker-panel {
+  background: var(--basic-bg-color);
+  border: 1px solid var(--basic-border-color);
+  color: var(--basic-font-color);
+}
+.el-date-picker__time-header {
+  border-bottom: 1px solid var(--basic-border-color);
+}
+button.el-picker-panel__icon-btn {
+  color: #B0B6C8;
+  &:hover {
+    color: var($input-active-color);
+  }
+}
+.el-date-picker__header-label {
+  color: var(--basic-font-color);
+}
+.el-date-table {
+  th {
+    color: #B0B6C8;
+    border-bottom: 1px solid var(--basic-bg-color);
+  }
+  td {
+    &.next-month {
+      color: #B0B6C8;
+    }
+    &.prev-month {
+      color: #B0B6C8;
+    }
+  }
+}
+.el-picker-panel__footer {
+  background-color: var(--basic-bg-color);
+  border-top: 1px solid var(--basic-border-color);
+
+  .el-button.is-plain {
+    background-color: var(--el-button--primary-bg);
+    border: var(--el-button--primary-border);
+    color: var(--el-button--primary-color);
+
+    &:hover {
+      background-color: var(--el-button--primary-active-bg);
+    }
+
+    &:focus {
+      background-color: var(--el-button--primary-active-bg);
+    }
+
+    &.is-disabled {
+      background-color: var(--el-button--primary-active-bg);
+      opacity: 0.6;
+    }
+  }
+}
 // ####### element date date-range组件样式结束 ##########
 
 // ####### element collapse组件样式开始 ##########
@@ -245,6 +299,24 @@
 }
 
 // ####### element collapse组件样式结束 ##########
+
+// ####### element cascader组件样式开始 ##########
+.hite-cascader {
+  .el-cascader__tags {
+    .el-tag {
+      background: var(--el-cascader-tag-bg-color);
+      border-color: var(--el-cascader-tag-border-color);
+      &.el-tag--info {
+        color: var(--basic-font-color);
+      }
+      .el-icon-close {
+        background-color: var(--el-cascader-tag-close-icon-bg-color);
+        color: var(--el-cascader-tag-close-icon-font-color);
+      }
+    }
+  }
+}
+// ####### element cascader组件样式结束 ##########
 
 // ####### element card组件样式开始 ##########
 .hite-card {
@@ -1709,6 +1781,14 @@
 
   &::after {
     border-bottom-color: var(--topo-search-suggestion-bg);
+  }
+}
+
+.el-popper[x-placement^=top] .popper__arrow {
+  border-top-color: var(--basic-border-color);
+
+  &::after {
+    border-top-color: var(--topo-search-suggestion-bg);
   }
 }
 

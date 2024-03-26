@@ -21,6 +21,14 @@
               </div>
               <hite-static-table ref="indicatorItemsTable" :config="indicatorItemsTableConfig"
                                  v-model="expand.row.itemPage" no-hover>
+                <template v-slot:row="scope">
+                  <template v-if="scope.column.name == 'preValue'">
+                    {{ scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.preValue != null && scope.row.preValue !== ''? __tFormatNumber(scope.row.preValue, scope.row.unit): scope.row.preValue }}
+                  </template>
+                  <template v-if="scope.column.name == 'lastValue'">
+                    {{ scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.lastValue != null && scope.row.lastValue !== ''? __tFormatNumber(scope.row.lastValue, scope.row.unit): scope.row.lastValue }}
+                  </template>
+                </template>
               </hite-static-table>
             </div>
           </template>
@@ -115,9 +123,9 @@ export default {
         columns: [
           {name: "itemName", label: "指标项标识", width: 123, sortable: "auto"},
           {name: "label", label: "指标项名称", width: 130, sortable: "auto"},
-          {name: "unit", label: "单位", width: 100, widthFixed: true, sortable: "auto"},
-          {name: "preValue", label: "上一次取值", width: 100, sortable: "auto"},
-          {name: "lastValue", label: "最近采集值", width: 100, sortable: "auto"},
+          // {name: "unit", label: "单位", width: 100, widthFixed: true, sortable: "auto"},
+          {name: "preValue", label: "上一次取值", width: 100, type: "template", sortable: "auto"},
+          {name: "lastValue", label: "最近采集值", width: 100, type: "template", sortable: "auto"},
         ],
         operation: {
           width: 80,

@@ -262,7 +262,7 @@ export default {
                 this.result = true;
               }
             } else {
-              const msg = res.message || "获取视频地址失败";
+              const msg = "获取视频地址失败";
               this.$errorTip(msg);
             }
           })

@@ -322,7 +322,7 @@
                           '阈值',
                           '关联条件',
                         ]"
-                        :columns="[]"
+                        :columns="columns"
                         readonly
                       ></hite-filter-panel>
                     </hite-form-item>
