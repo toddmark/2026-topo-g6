@@ -208,7 +208,7 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
     let edge = {
       ...item,
       id: tempId,
-      type: edgeType[shape] || shape, // *此写法是为了兼容老数据，一般情况下
+      type: edgeType[shape] || shape, // *此写法是为了兼容老数据，一般情况下只会获取edgeType[shape]
       label,
       source: fromId?.toString() || fromResourceId?.toString() || tempFromId?.toString(),
       target: toId?.toString() || toResourceId?.toString() || tempToId?.toString(),
@@ -625,6 +625,19 @@ const isActiveTooltip = (name) => {
   return result;
 }
 
+const getPosIndex = (target, edgeShape) => {
+  let wantPos = 0;
+  const shape = edgeShape;
+  for (let i = 0; i <= 200; i++) {
+    const indexPoint = shape.getPoint(i / 200);
+    const distance = Math.sqrt(Math.pow(target.x - indexPoint.x, 2) + Math.pow(target.y - indexPoint.y, 2));
+    if (distance < 5) {
+      wantPos = i;
+    }
+  }
+  return wantPos;
+}
+
 export {
   nodesToServer,
   nodesToG6,
@@ -641,4 +654,5 @@ export {
   formatEdgeLabel,
   formatEdgeColor,
   isActiveTooltip,
+  getPosIndex,
 }

@@ -931,7 +931,7 @@ export default {
       }
     },
 
-    delete() {
+    async delete() {
       // 查询所有选中的元素
       const nodes = this.graph.findAllByState("node", "selected");
       const edges = this.graph.findAllByState("edge", "selected");
@@ -951,6 +951,11 @@ export default {
 
       if (nodes.length + edges.length + combos.length === 0) {
         this.$message.error("请先选择元素");
+        return;
+      }
+
+      const result = await this.$hiteConfirm( "是否删除所选节点或链路？", "提示");
+      if (result !== "confirm") {
         return;
       }
 
