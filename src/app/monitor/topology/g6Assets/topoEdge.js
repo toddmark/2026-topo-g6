@@ -1,5 +1,5 @@
 import G6 from "@antv/g6";
-import { formatEdgeColor } from "./utils";
+import { formatEdgeColor, getPosIndex } from "./utils";
 import { AlarmLevel } from "./utils";
 
 /**
@@ -178,14 +178,7 @@ const TopoEdge = (options) => {
 
       if (cfg.anchorPos) {
 
-        let wantPos = 0;
-        for (let i = 0; i <= 200; i++) {
-          const target = shape.getPoint(i / 200);
-          const distance = Math.sqrt(Math.pow(cfg.anchorPos.x - target.x, 2) + Math.pow(cfg.anchorPos.y - target.y, 2));
-          if (distance < 5) {
-            wantPos = i;
-          }
-        }
+        let wantPos = getPosIndex(cfg.anchorPos, shape);
 
         const target = shape.getPoint(wantPos / 200);
         group.addShape('rect', {
@@ -195,7 +188,8 @@ const TopoEdge = (options) => {
             fill: result.stroke || '#66bc57',
             x: target.x - 3,
             y: target.y - 3,
-            cursor: "pointer"
+            cursor: "pointer",
+            posIndex: wantPos
           },
           name: "mousemove-anchor"
         });
@@ -210,6 +204,7 @@ const TopoEdge = (options) => {
               x: cfg.controlPoints[i].x,
               y: cfg.controlPoints[i].y,
               cursor: "pointer",
+              posIndex: cfg.controlPoints[i].posIndex
             },
             name: `${i}-pointer-anchor`
           });

@@ -96,11 +96,7 @@ export default {
           break;
 
         case "delete":
-          this.$hiteConfirm("是否删除所选节点或链路？", "提示").then(res => {
-            this.delete();
-          }).catch(res => {
-            console.log(res)
-          })
+          this.delete();
           break;
 
         case "zoomOut":

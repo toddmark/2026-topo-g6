@@ -145,7 +145,7 @@
           <el-tooltip
             content="删除"
             placement="bottom"
-            v-if="data.isLeaf && data.label !== '全网拓扑'"
+            v-if="data.isLeaf"
             v-permission="[`topology:id:${data.id}:del`]"
           >
             <span @click.stop="operateClick('delete', data)" class="pop-item">
@@ -263,6 +263,7 @@ export default {
       });
     },
 
+    //! 这个方法设计的，有点失败。谁维护，谁宽恕。
     openNameDialog(type, data = null, isEdit = false, confirmFn, ope) {
       // if (!data && this.currentNode) {
       //   data = this.currentNode;

@@ -198,7 +198,7 @@ const TopoCombo = (options) => {
         labelText.attr({
           'opacity': showLabel ? 1 : 0,
           // visiable: showLabel,
-          fill: cfg.labelCfg.style.fill,
+          // fill: cfg.labelCfg.style.fill,
           x: Math.round(x),
           y: Math.round(y),
           fontSize: Math.round(fontSize),
