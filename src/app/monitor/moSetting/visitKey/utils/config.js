@@ -2,6 +2,8 @@ export const protocol2Name = {
   snmpv3: "snmp",
   snmp: "snmp",
   ssh: "ssh",
+  winrm: "winrm",
+  wmic: "wmic",
 };
 
 export const couldTestProtocols = Object.keys(protocol2Name);

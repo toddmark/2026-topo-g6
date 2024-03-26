@@ -57,7 +57,6 @@
                 <hite-input
                   v-model="config.params.password"
                   type="password"
-                  :show-password="false"
                   placeholder="请输入"
                   :maxlength="255"
                   show-password

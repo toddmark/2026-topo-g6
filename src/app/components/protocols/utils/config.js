@@ -23,7 +23,7 @@ export const getPingConfig = () => {
     },
     props: {
       ipAddress: {
-        readonlys: [false, false, false, false,],
+        readonlys: [false, false, false, false],
       },
       metaClass: void 0,
     },
@@ -190,6 +190,51 @@ export const getWebConfig = () => {
   };
 };
 
+export const getWinrmConfig = () => {
+  return {
+    tool: {
+      name: "winrm",
+      type: "winrm",
+      label: "WinRM连接",
+    },
+    params: {
+      ipAddress: "",
+      userName: "",
+      password: "",
+      // ipAddress: "192.168.7.26",
+      // userName: "root",
+      // password: "Centos76",
+      port: 5985,
+      samplingId: null,
+    },
+    props: {
+      metaClass: void 0,
+    },
+  };
+};
+
+export const getWmicConfig = () => {
+  return {
+    tool: {
+      name: "wmic",
+      type: "wmic",
+      label: "Wmic连接",
+    },
+    params: {
+      ipAddress: "",
+      userName: "",
+      password: "",
+      // ipAddress: "192.168.7.26",
+      // userName: "root",
+      // password: "Centos76",
+      samplingId: null,
+    },
+    props: {
+      metaClass: void 0,
+    },
+  };
+};
+
 export const getConfigMap = () => {
   const configMap = {
     ping: getPingConfig(),
@@ -197,8 +242,10 @@ export const getConfigMap = () => {
     ssh: getSSHConfig(),
     telnet: getTelnetConfig(),
     onvif: getOnvifConfig(),
-    "snmp_conn": getSnmpConnConfig(),
+    snmp_conn: getSnmpConnConfig(),
     web: getWebConfig(),
+    winrm: getWinrmConfig(),
+    wmic: getWmicConfig(),
   };
 
   return configMap;
