@@ -340,10 +340,14 @@ export default {
         // nodes.forEach((item) => {
         //   item.clearStates("selected");
         // });
-        const edges = graph.findAllByState("edge", "selected");
-        // edges.forEach((item) => {
-        //   item.clearStates("selected");
-        // });
+        const edges = graph.getEdges();
+        edges.forEach((item) => {
+          const { type } = item.getModel();
+          if (type === 'topo-polyline') {
+            item.update({})
+          }
+
+        });
         this.$refs["rightAttrBox"].toggleVisible(false);
         this.editId = null;
       });
@@ -387,8 +391,6 @@ export default {
         const { item } = evt;
         const { id, parentId } = item.getModel();
         this.nowDrag = item;
-        console.log('item', this.graph, item);
-        console.log('11', this.graph.findById(parentId));
         // if (isFloatImgById(id)) {
         //   item.toBack();
         // }
@@ -486,6 +488,8 @@ export default {
       graph.on("edge:click", (evt) => {
         const { item, target } = evt;
         graph.setItemState(item, "selected", !item.hasState("selected")); // 切换选中
+        //! for trigger topoEdge.js@afterDraw
+        item.update({});
       });
 
       graph.on("edge:dblclick", (evt) => {

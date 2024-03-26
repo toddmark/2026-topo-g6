@@ -917,10 +917,11 @@ export default {
         this.deleteLineIds = [];
 
         if (res.status === 200) {
-          this.isSaving = false;
           this.unSaveChange = false;
           this.$message.success("保存成功");
-          this.getTopologyData(this.currentTopoId);
+          this.getTopologyData(this.currentTopoId, () => {
+            this.isSaving = false;
+          });
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message);

@@ -85,7 +85,7 @@ const TopoEdge = (options) => {
     const mode = ref.graph.getCurrentMode();
 
     let { config, labelCfg, showLabel, stpStatus, workingState,
-      alarmCount, maxLevel } = cfg;
+      alarmCount, maxLevel, style } = cfg;
 
     // 告警动画处理
     const alarmCircle = shape.getPoint(0.5);
@@ -196,18 +196,24 @@ const TopoEdge = (options) => {
       }
 
       if (cfg.controlPoints) {
-        for (let i = 0; i < cfg.controlPoints.length; i++) {
-          group.addShape('circle', {
-            attrs: {
-              r: 3,
-              fill: result.stroke || '#66bc57',
-              x: cfg.controlPoints[i].x,
-              y: cfg.controlPoints[i].y,
-              cursor: "pointer",
-              posIndex: cfg.controlPoints[i].posIndex
-            },
-            name: `${i}-pointer-anchor`
-          });
+
+        const state = group.cfg.item.hasState("selected");
+        if (state) {
+
+          for (let i = 0; i < cfg.controlPoints.length; i++) {
+            group.addShape('circle', {
+              attrs: {
+                r: 3 + style.lineWidth / 2,
+                fill: result.stroke || '#66bc57',
+                x: cfg.controlPoints[i].x,
+                y: cfg.controlPoints[i].y,
+                cursor: "pointer",
+                posIndex: cfg.controlPoints[i].posIndex,
+                opacity: 1
+              },
+              name: `${i}-pointer-anchor`
+            });
+          }
         }
       }
 
