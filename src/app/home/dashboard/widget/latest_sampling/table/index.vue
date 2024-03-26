@@ -23,10 +23,10 @@
                                  v-model="expand.row.itemPage" no-hover>
                 <template v-slot:row="scope">
                   <template v-if="scope.column.name == 'preValue'">
-                    {{ scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick'? __tFormatUnit(scope.row.preValue, scope.row.unit): scope.row.preValue }}
+                    {{ scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.preValue != null && scope.row.preValue !== ''? __tFormatNumber(scope.row.preValue, scope.row.unit): scope.row.preValue }}
                   </template>
                   <template v-if="scope.column.name == 'lastValue'">
-                    {{ scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick'? __tFormatUnit(scope.row.lastValue, scope.row.unit): scope.row.lastValue }}
+                    {{ scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.lastValue != null && scope.row.lastValue !== ''? __tFormatNumber(scope.row.lastValue, scope.row.unit): scope.row.lastValue }}
                   </template>
                 </template>
               </hite-static-table>
