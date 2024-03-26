@@ -996,7 +996,7 @@ export default {
       this.linksTable = data.map((item) => {
         return {
           ...item,
-          enable: item.enable || true,
+          enable: item.enable,
           flag: item.flag || "0", // 0 非自定义
           tableId: `${item.resourceId}-${item.portIndex}`,
         };
