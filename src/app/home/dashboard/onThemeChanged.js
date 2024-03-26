@@ -1,13 +1,18 @@
 export default {
   data() {
     return {
-      themeChangeCallback: 'init'
+      themeChangeCallbackName: 'init'
     }
   },
   mounted() {
-    window.addEventListener("themeChange", this[this.themeChangeCallback])
+    window.addEventListener("themeChange", this[this.themeChangeCallbackName])
+  },
+  methods: {
+    $setThemeChangeCallbackName(callbackName) {
+      this.themeChangeCallbackName = callbackName
+    },
   },
   beforeDestroy() {
-    window.removeEventListener("themeChange", this[this.themeChangeCallback])
+    window.removeEventListener("themeChange", this[this.themeChangeCallbackName])
   }
 }
