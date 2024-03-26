@@ -518,13 +518,10 @@ export default {
             }
           })
 
-          console.log("🚀 ~ graph.on ~ controlPoints:", controlPoints)
 
           if (!evt.target.get('name').includes('pointer-anchor')) {
             //create anchor
             const anchorShape = group.find(ele => ele.get('name') === "mousemove-anchor")
-
-
 
             if (anchorShape) {
               const x = anchorShape.attr('x');
@@ -536,22 +533,9 @@ export default {
               const targetPoint = item.getTarget().getModel();
 
               currentPoints.push({ x, y, posIndex });
-
-              console.log('currpo', currentPoints);
-
               currentPoints.sort((a, b) => {
                 return a.posIndex - b.posIndex;
               })
-              // const useAxis = Math.abs(sourcePoint.x - targetPoint.x) > Math.abs(sourcePoint.y - targetPoint.y) ? 'x' : 'y';
-
-              // if (sourcePoint[useAxis] < targetPoint[useAxis]) {
-              // }
-
-              // if (sourcePoint[useAxis] > targetPoint[useAxis]) {
-              //   currentPoints.sort((a, b) => {
-              //     return b[useAxis] - a[useAxis];
-              //   })
-              // }
 
               item.update({
                 controlPoints: currentPoints

@@ -160,7 +160,12 @@ const edgesToServer = (g6EdgesData) => {
     if (type === "topo-quadratic") {
       tempLine.shape = "topo-quadratic";
     }
-    if (tempLine.controlPoints) {
+
+    if (!tempLine.config) {
+      tempLine.config = {};
+    }
+
+    if (tempLine.controlPoints?.length > 0) {
       tempLine.config.controlPoints = tempLine.controlPoints;
     }
     if (tempLine.curveOffset) {
