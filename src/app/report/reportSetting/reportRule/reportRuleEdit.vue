@@ -36,7 +36,8 @@
                         active-value="1"
                         inactive-value="2"
                         active-text="启用"
-                        inactive-text="停用">
+                        inactive-text="停用"
+                        disabled>
                       </hite-switch>
                     </hite-form-item>
                   </hite-col>
