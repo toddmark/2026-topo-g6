@@ -178,6 +178,8 @@ export default {
       } else if (val === 'wmi') {
         this.form.resourceClass = "windows";
         this.form.parameters.port = '3306'
+      } else if (val === 'winrm') {
+        this.form.parameters.port = '5985'
       } else {
         this.form.parameters.port = null
       }

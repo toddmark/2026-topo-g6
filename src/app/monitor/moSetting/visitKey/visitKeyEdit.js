@@ -208,6 +208,8 @@ export default {
         this.form.parameters.snmpVersion = snmpVersion;
       } else if (val === 'jdbc') {
         this.form.parameters.port = '3306'
+      } else if (val === 'winrm') {
+        this.form.parameters.port = '5985'
       } else {
         this.form.parameters.port = null
       }

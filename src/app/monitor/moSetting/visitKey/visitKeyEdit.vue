@@ -111,7 +111,7 @@
                     </hite-col>
                   </template>
                   <template
-                    v-if="form.protocol === 'ssh' || form.protocol === 'snmp' || form.protocol === 'snmpv3' || form.protocol === 'jdbc'">
+                    v-if="['ssh', 'snmp', 'snmpv3', 'jdbc', 'winrm'].includes(form.protocol)">
                     <hite-col :span="12" v-if="form.protocol === 'snmp'">
                       <hite-form-item label="读共同体名" prop="parameters.communityRead" key="parameters.communityRead">
                         <hite-input v-model="form.parameters.communityRead" placeholder="请输入" maxlength="50"></hite-input>
