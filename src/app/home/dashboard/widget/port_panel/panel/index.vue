@@ -470,12 +470,8 @@ export default {
     window.removeEventListener("click", this.hideCustomMenu);
   },
   methods: {
-    $onThemeChanged() {
-      if(this.graph) {
-        this.repaintG6()
-      }
-    },
     init() {
+      this.themeChangeCallback = 'repaintG6'
       this.getPortPanelData().then(() => {
         if (this.form.panel != null) {
           this.processPanelData()
@@ -741,7 +737,7 @@ export default {
       this.graph.render()
     },
     repaintG6() {
-      this.graph.render()
+      this.graph && this.graph.render()
     },
     popTooltip(item, e) {
       let html = this.getHtmlTooltipText(item)

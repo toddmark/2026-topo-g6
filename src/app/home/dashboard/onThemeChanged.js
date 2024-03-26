@@ -1,14 +1,13 @@
 export default {
-  watch: {
-    "$store.getters.theme": {
-      handler(newTheme, oldTheme) {
-        this.$onThemeChanged(newTheme, oldTheme);
-      }
+  data() {
+    return {
+      themeChangeCallback: 'init'
     }
   },
-  methods: {
-    $onThemeChanged(newTheme, oldTheme) {
-
-    },
+  mounted() {
+    window.addEventListener("themeChange", this[this.themeChangeCallback])
+  },
+  beforeDestroy() {
+    window.removeEventListener("themeChange", this[this.themeChangeCallback])
   }
 }

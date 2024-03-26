@@ -51,9 +51,6 @@ export default {
     }
   },
   methods: {
-    $onThemeChanged() {
-      this.init()
-    },
     init() {
       widgetService.queryWidgetByName.call(this, 'alarm_statistic', {
         alarmLevel: this.settingData.alarmLevel.join(','),

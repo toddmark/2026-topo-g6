@@ -19,22 +19,20 @@ export default {
         })
       },
       setItemEventHandler: e => {
-        if (e.key === "theme") {
-          this.$nextTick(() => {
-            this.init()
-          })
-        }
+        this.$nextTick(() => {
+          this.init()
+        })
       }
     }
   },
   mounted() {
     this.init()
     window.addEventListener('resize', this.resizeHandler)
-    window.addEventListener("setItemEvent", this.setItemEventHandler)
+    window.addEventListener("themeChange", this.setItemEventHandler)
   },
   beforeDestroy() {
     window.removeEventListener('resize', this.resizeHandler)
-    window.removeEventListener("setItemEvent", this.setItemEventHandler)
+    window.removeEventListener("themeChange", this.setItemEventHandler)
     if (this.myChart) {
       this.myChart.dispose()
       this.myChart = null

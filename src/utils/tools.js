@@ -1,10 +1,12 @@
 function dispatchEventStorage() {
   const signSetItem = localStorage.setItem
   localStorage.setItem = function(key, val) {
-      let setEvent = new Event('setItemEvent')
-      setEvent.key = key
-      setEvent.newValue = val
-      window.dispatchEvent(setEvent)
+      if(key === 'theme') {
+        let setEvent = new Event('themeChange')
+        setEvent.key = key
+        setEvent.newValue = val
+        window.dispatchEvent(setEvent)
+      }
       signSetItem.apply(this, arguments)
   }
 }
