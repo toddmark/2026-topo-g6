@@ -304,7 +304,6 @@ export default {
         label: '15秒',
         value: 15
       }],
-      offlineRuleOptions: []
     }
 
   },

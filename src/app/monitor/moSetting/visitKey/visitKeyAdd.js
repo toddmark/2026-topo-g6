@@ -178,6 +178,8 @@ export default {
       } else if (val === 'wmi') {
         this.form.resourceClass = "windows";
         this.form.parameters.port = '3306'
+      } else if (val === 'winrm') {
+        this.form.parameters.port = '5985'
       } else {
         this.form.parameters.port = null
       }
@@ -203,6 +205,21 @@ export default {
         config.params.userName = userName;
         config.params.password = password;
         config.params.port = port;
+
+        config.visible = true;
+        this.act = config;
+      } else if (name === "winrm") {
+        const { username: userName, password, port } = this.form.parameters;
+        config.params.userName = userName;
+        config.params.password = password;
+        config.params.port = port;
+
+        config.visible = true;
+        this.act = config;
+      } else if (name === "wmic") {
+        const { username: userName, password } = this.form.parameters;
+        config.params.userName = userName;
+        config.params.password = password;
 
         config.visible = true;
         this.act = config;

@@ -5,6 +5,8 @@ import telnetTool from "../telnet/index.vue";
 import onvifTool from "../onvif/index.vue";
 import snmpConnTool from "../snmpConn/index.vue";
 import webTool from "../web/index.vue";
+import winrmTool from "../winrm/index.vue";
+import wmicTool from "../wmic/index.vue";
 
 export default {
   name: "ToolsDialog",
@@ -16,6 +18,8 @@ export default {
     onvifTool,
     snmpConnTool,
     webTool,
+    winrmTool,
+    wmicTool,
   },
   props: {
     config: {

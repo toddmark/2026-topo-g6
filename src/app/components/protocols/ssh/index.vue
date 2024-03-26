@@ -54,7 +54,7 @@
       </span>
     </hite-dialog>
     <hite-dialog class="xterm-dialog" :title="`${config.params.ipAddress} SSH命令下发`" :visible.sync="xtermVisiable"
-      key="visitKey-dialog" width="800px" :showClose="true" @closed="handleVxtermClose">
+      key="visitKey-dialog" width="800px" :showClose="true" @close="handleVxtermClose">
       <div class="dialog-wrapper">
         <v-xterm ref="vxterm" v-if="xtermVisiable" :config="config"></v-xterm>
       </div>

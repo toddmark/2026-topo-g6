@@ -73,9 +73,11 @@ import utils from '@/utils/utils.js'
 import errNotice from "@/app/home/components/err-notice/index.vue"
 import {pageSizes} from '@/app/home/common/index.js'
 import noData from "@/app/home/components/no-data"
+import onThemeChanged from "@/app/home/dashboard/onThemeChanged.js"
 
 export default {
   name: 'lineChart',
+  mixins: [onThemeChanged],
   components: {
     errNotice,
     noData
@@ -138,6 +140,9 @@ export default {
     }
   },
   methods: {
+    $onThemeChanged() {
+      this.init()
+    },
     init() {
       widgetService.queryWidgetByName.call(this, 'performance', {
         beginTime: this.beginTime,
@@ -161,6 +166,7 @@ export default {
           if (!this.form || this.form.length === 0) {
             return
           }
+          const legendWidth = ((this.$refs.chart?.offsetWidth ||  730) - 400) > 50? (this.$refs.chart?.offsetWidth ||  730) - 400: 50
           let xAxisArr = []
           const yAxisOptions = []
           const leftYAxisIndexs = [] //放在左侧Y轴的序列索引
@@ -587,8 +593,14 @@ export default {
               padding: [5, 180],
               show: true,
               data: legendData,
+              tooltip: {
+                show: true,
+                position: 'inside'
+              },
               textStyle: {
-                color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626"
+                color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+                width: legendWidth,
+                overflow: 'truncate'
               },
             },
             dataZoom: [{
@@ -664,6 +676,7 @@ export default {
           if (!this.form || this.form.length === 0) {
             return
           }
+          const legendWidth = ((this.$refs.chart?.offsetWidth ||  730) - 400) > 50? (this.$refs.chart?.offsetWidth ||  730) - 400: 50
           let xAxisArr = []
           const yAxisOptions = []
           const leftYAxisIndexs = [] //放在左侧Y轴的序列索引
@@ -1061,6 +1074,7 @@ export default {
             }
           }
           this.options.legend.data = legendData
+          this.options.legend.textStyle.width = legendWidth
           this.options.xAxis.min = this.beginTime
           this.options.xAxis.max = this.endTime
           this.options.xAxis.data = xAxisArr

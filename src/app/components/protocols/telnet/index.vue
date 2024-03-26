@@ -57,7 +57,6 @@
                 <hite-input
                   v-model="config.params.password"
                   type="password"
-                  :show-password="false"
                   placeholder="请输入"
                   :maxlength="255"
                   show-password
@@ -95,7 +94,7 @@
       key="visitKey-dialog"
       width="800px"
       :showClose="true"
-      @closed="handleVxtermClose"
+      @close="handleVxtermClose"
     >
       <div class="dialog-wrapper">
         <v-xterm ref="vxterm" v-if="xtermVisiable" :config="config"></v-xterm>

@@ -244,6 +244,21 @@ export default {
 
         config.visible = true;
         this.act = config;
+      } else if (name === "winrm") {
+        const { username: userName, password, port } = row.parameters;
+        config.params.userName = userName;
+        config.params.password = password;
+        config.params.port = port;
+
+        config.visible = true;
+        this.act = config;
+      } else if (name === "wmic") {
+        const { username: userName, password } = row.parameters;
+        config.params.userName = userName;
+        config.params.password = password;
+
+        config.visible = true;
+        this.act = config;
       }
     },
   },

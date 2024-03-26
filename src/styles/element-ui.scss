@@ -427,6 +427,11 @@
     }
   }
 
+  &.no-clear {
+    .el-input__validateIcon {
+      display: none;
+    }
+  }
   .el-input__suffix {
     border: 0 none;
     background: transparent;
