@@ -165,6 +165,7 @@
     height: 100%;
     margin: 0 auto;
     background: var(--dashboard-chart-bg);
+    position: relative;
     .video-wrapper {
       height: 100%;
       ::v-deep .el-loading-spinner {
