@@ -6,13 +6,15 @@ import criticalImage from "./lottie/critical.json"
 import unknownImage from "./lottie/unknown.json"
 import offlineImage from "./lottie/offline.json"
 import HiteCol from "@/components/hite/col/main.vue";
+import noData from "@/app/home/components/no-data"
 // import '../../../../../app/dev/health/mock.js';
 
 export default {
   name: 'widgetChart',
   components: {
-      HiteCol,
-    turnPage
+    HiteCol,
+    turnPage,
+    noData
   },
   props: {
     settingData: {

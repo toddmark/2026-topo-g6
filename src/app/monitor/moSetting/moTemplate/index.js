@@ -74,6 +74,12 @@ export default {
             return { color: "#18AFFF"}
           }
         },
+        selectable: (row, index) => {
+          if(this.alarmRulePage[row.indicator] && this.alarmRulePage[row.indicator].length > 0) {
+            return false
+          }
+          return true
+        },
         columns:[
           { name: 'arrow', label: "", type: 'expand', sortable: false, width:50 },
           { name: "indicator", label: "采集指标标识", width:100, sortable:"auto"},
@@ -89,6 +95,12 @@ export default {
           if(column.property == 'label') {
             return { color: "#18AFFF"}
           }
+        },
+        selectable: (row, index) => {
+          if(this.alarmRulePage[row.indicator] && this.alarmRulePage[row.indicator].length > 0) {
+            return false
+          }
+          return true
         },
         columns:[
           { name: 'arrow', label: "", type: 'expand', sortable: false, width:50 },
@@ -733,6 +745,8 @@ export default {
         item.catInterval = 15
         this.alarmRulePage[this.activeIndicator].push(item)
       })
+      const indicatorRow = this.indicatorPage.find(ip => ip.indicator == this.activeIndicator)
+      this.$refs.indicatorTable.toggleRowSelection(indicatorRow, true)
       this.dialogRulesVisible = false
     },
     selectRules(indicator) {

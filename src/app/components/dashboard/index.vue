@@ -166,7 +166,7 @@
         }
       }
       .zoom {
-        color: #147BF4;
+        color: #39ADFF;
       }
       .widget-item-body {
         flex: 1;
