@@ -6,6 +6,7 @@
   "license": "nolicense",
   "author": "echo@hite",
   "scripts": {
+    "postinstall": "patch-package",
     "dev": "npm run dev:hot:open",
     "dev:hot:open": "cross-env PORT=18061 server=dev hot=true config=hite webpack-dev-server --run --inline --progress --colors --config build/webpack.dev.conf.js --open chrome",
     "dev:hot:close": "cross-env PORT=18061 server=dev hot=false config=hite webpack-dev-server --run --inline --progress --colors --config build/webpack.dev.conf.js --open chrome",
@@ -52,6 +53,7 @@
     "normalize.css": "7.0.0",
     "nprogress": "0.2.0",
     "optimize-css-assets-webpack-plugin": "^6.0.1",
+    "patch-package": "^8.0.0",
     "path-to-regexp": "2.4.0",
     "screenfull": "4.2.0",
     "script-loader": "0.7.2",

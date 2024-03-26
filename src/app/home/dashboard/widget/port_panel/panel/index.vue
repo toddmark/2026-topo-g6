@@ -468,6 +468,10 @@ export default {
       clearTimeout(this.timer);
     }
     window.removeEventListener("click", this.hideCustomMenu);
+    if (this.graph) {
+      this.graph.destroy();
+      this.graph = null;
+    }
   },
   methods: {
     init() {
