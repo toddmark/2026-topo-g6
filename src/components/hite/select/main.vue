@@ -2,7 +2,7 @@
   <el-select v-model="selValue" :placeholder="placeholder" :size="size" @change="onChange" :multiple="multiple"
     :collapse-tags="collapseTags" :disabled="disabled" :clearable="clearable" :allow-create="allowCreate"
     :default-first-option="defaultFirstOption" ref="selectEnum" :filterable="filterable" :remote="remote"
-    class="hite-select" :popper-class="popperClass ? popperClass + ' hite-select-popper' : 'hite-select-popper'
+    :class="['hite-select', { 'no-clear': !clearable  }]" :popper-class="popperClass ? popperClass + ' hite-select-popper' : 'hite-select-popper'
       ">
     <el-option v-for="item in finalOptions" :key="item.value" :label="item.label" :value="item.value"></el-option>
     <slot></slot>

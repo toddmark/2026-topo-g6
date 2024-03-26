@@ -479,6 +479,13 @@ export default {
               { required: true, message: '不能为空', trigger: 'change' }
             ]
           }
+        } else if(p.type == 'hidden') {
+          this.$set(this.form.params, p.name, p.value)
+          if(p.required) {
+            this.rules['params.' + p.name] = [
+              { required: true, message: '不能为空', trigger: 'change' }
+            ]
+          }
         }
       })
       this.form.reportTemplateId = this.selectedTemplate.id
