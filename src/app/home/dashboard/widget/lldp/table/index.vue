@@ -4,13 +4,13 @@
       <div class="wd-table-content" ref="wd-table-content">
         <hite-static-table
           ref="linkTable"
-          :value="linkPage.slice((linkTableConfig.pageNum - 1) * linkTableConfig.pageSize, linkTableConfig.pageNum * linkTableConfig.pageSize)"
+          :value="linkPage"
           :config="linkTableConfig"
           @sortChange="linkSortChange"
         >
         </hite-static-table>
       </div>
-      <div class="pagination" v-show="linkTableConfig.total > 0">
+      <!-- <div class="pagination" v-show="linkTableConfig.total > 0">
         <el-pagination
           @size-change="linkHandleSizeChange"
           @current-change="linkHandleCurrentChange"
@@ -23,7 +23,7 @@
           popper-class="select_bottom"
         >
         </el-pagination>
-      </div>
+      </div> -->
     </div>
     <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaintTable"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
