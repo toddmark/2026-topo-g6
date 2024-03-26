@@ -134,6 +134,8 @@ export const getOnvifConfig = () => {
     },
     props: {
       metaClass: void 0,
+      showVideo: true,
+      showExcuteResult: false,
     },
   };
 };

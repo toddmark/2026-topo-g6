@@ -4,6 +4,7 @@ export const protocol2Name = {
   ssh: "ssh",
   winrm: "winrm",
   wmic: "wmic",
+  onvif: "onvif",
 };
 
 export const couldTestProtocols = Object.keys(protocol2Name);

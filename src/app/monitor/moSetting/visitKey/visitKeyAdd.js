@@ -223,6 +223,16 @@ export default {
 
         config.visible = true;
         this.act = config;
+      } else if (name === "onvif") {
+        const { username, password } = this.form.parameters;
+        config.params.username = username;
+        config.params.password = password;
+
+        config.props.showVideo = false;
+        config.props.showExcuteResult = true;
+
+        config.visible = true;
+        this.act = config;
       }
     },
   },
