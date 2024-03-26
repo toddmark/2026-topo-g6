@@ -1,144 +1,147 @@
 <template>
   <div class="main-table-container">
     <template v-if="searchBar">
-      <div class="btn-group">
-        <hite-radio-group v-model="search.mode" size="small">
-          <hite-radio-button :label="'keywords'" :border="false">模糊搜索</hite-radio-button>
-          <hite-radio-button :label="'advanced'" :border="false">高级搜索</hite-radio-button>
-        </hite-radio-group>
-        <div style="display: inline-block;margin-left: 8px;" v-on:keyup.enter="onKeywordSearch" v-if="search.mode == 'keywords'">
-          <el-input placeholder="关键字查询" v-model="search.keywords" class="input-with-select search-input" v-on:keyup.enter="onKeywordSearch">
-            <div class="search-suffix" slot="suffix" @click="onKeywordSearch">
-              <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
+      <!-- add form-item because of NMS2-2748 -->
+      <el-form-item label="" style="margin-bottom: 0;">
+        <div class="btn-group">
+          <hite-radio-group v-model="search.mode" size="small">
+            <hite-radio-button :label="'keywords'" :border="false">模糊搜索</hite-radio-button>
+            <hite-radio-button :label="'advanced'" :border="false">高级搜索</hite-radio-button>
+          </hite-radio-group>
+          <div style="display: inline-block;margin-left: 8px;" v-on:keyup.enter="onKeywordSearch" v-if="search.mode == 'keywords'">
+            <el-input placeholder="关键字查询" v-model="search.keywords" class="input-with-select search-input" v-on:keyup.enter="onKeywordSearch">
+              <div class="search-suffix" slot="suffix" @click="onKeywordSearch">
+                <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
+              </div>
+            </el-input>
+          </div>
+          <div class="split-line" v-if="$slots.headers"></div>
+          <div class="header-wrapper clearfix">
+            <slot name="headers"></slot>
+          </div>
+        </div>
+        <div class="filter-group" v-if="search.mode == 'advanced'">
+          <el-row v-for="(filter, index) in search.filters" :key="index"  :gutter="20">
+            <!-- select column start -->
+            <el-col :span="6">
+              <hite-select v-model="filter.column" :options="search.columns" first @change="(val) => changeHandle(index, val, filter)">
+              </hite-select>
+            </el-col>
+            <!-- select column end -->
+
+            <!-- comparison start -->
+            <div v-if="(enumMap[filter.column] != undefined && enumMap[filter.column] != '') || filter.meta" >
+              <el-col :span="4">
+                <hite-select v-model="filter.comparison" :enum="'meta_comparison'" @change="changeCom({ index, filter })" first>
+                </hite-select>
+              </el-col>
             </div>
-          </el-input>
-        </div>
-        <div class="split-line" v-if="$slots.headers"></div>
-        <div class="header-wrapper clearfix">
-          <slot name="headers"></slot>
-        </div>
-      </div>
-      <div class="filter-group" v-if="search.mode == 'advanced'">
-        <el-row v-for="(filter, index) in search.filters" :key="index"  :gutter="20">
-          <!-- select column start -->
-          <el-col :span="6">
-            <hite-select v-model="filter.column" :options="search.columns" first @change="(val) => changeHandle(index, val, filter)">
-            </hite-select>
-          </el-col>
-          <!-- select column end -->
 
-          <!-- comparison start -->
-          <div v-if="(enumMap[filter.column] != undefined && enumMap[filter.column] != '') || filter.meta" >
-            <el-col :span="4">
-              <hite-select v-model="filter.comparison" :enum="'meta_comparison'" @change="changeCom({ index, filter })" first>
-              </hite-select>
-            </el-col>
-          </div>
+            <div v-else-if="filter.column && filter.isBoolean" >
+              <el-col :span="4">
+                <hite-select v-model="filter.comparison" :options="[{value: 'EQ', label: '等于'}]"  @change="changeCom({ index, filter })" first>
+                </hite-select>
+              </el-col>
+            </div>
+            <div v-else>
+              <el-col :span="4">
+                <hite-select v-model="filter.comparison" :enum="'system_comparison'" @change="changeCom({ index, filter })" first>
+                </hite-select>
+              </el-col>
+            </div>
+            <!-- comparison end -->
 
-          <div v-else-if="filter.column && filter.isBoolean" >
-            <el-col :span="4">
-              <hite-select v-model="filter.comparison" :options="[{value: 'EQ', label: '等于'}]"  @change="changeCom({ index, filter })" first>
-              </hite-select>
-            </el-col>
-          </div>
-          <div v-else>
-            <el-col :span="4">
-              <hite-select v-model="filter.comparison" :enum="'system_comparison'" @change="changeCom({ index, filter })" first>
-              </hite-select>
-            </el-col>
-          </div>
-          <!-- comparison end -->
-
-          <div v-if="enumMap[filter.column] != undefined && enumMap[filter.column] != ''" >
-            <el-col :span="10">
-              <hite-select v-if="filter.comparison == 'IN' || filter.comparison == 'N_I'"
-                v-model="filter.params"
-                :enum="enumMap[filter.column]" :multiple="true"></hite-select>
-              <hite-select v-else
-                v-model="filter.params"
-                :enum="enumMap[filter.column]" first></hite-select>
-            </el-col>
-          </div>
-          <div v-else-if="filter.column && filter.meta" >
-            <el-col :span="10">
-              <resource-meta
-                v-model="filter.params"
-              ></resource-meta>
-            </el-col>
-          </div>
-          <div v-else-if="optionMap[filter.column] != undefined && optionMap[filter.column] != ''" >
-            <el-col :span="10">
-              <hite-select v-if="filter.comparison == 'IN' || filter.comparison == 'N_I'"
-                v-model="filter.params"
-                :options="optionMap[filter.column]" :multiple="true"
-              ></hite-select>
-              <hite-select v-else
-                v-model="filter.params"
-                :options="optionMap[filter.column]"></hite-select>
-            </el-col>
-          </div>
-          <div v-else-if="filter.column && filter.isBoolean" >
-            <el-col :span="10">
-              <hite-select v-model="filter.params" :options="[{value: true, label: '是'}, {value: false, label: '否'}]">
-              </hite-select>
-            </el-col>
-          </div>
-          <div v-else-if="filter.comparison.toUpperCase() == 'IS_N' || filter.comparison.toUpperCase() == 'IS_NN' " >
-            <el-col :span="10">
-            </el-col>
-          </div>
-          <div v-else-if="filter.comparison.toUpperCase() == 'BT'" >
-            <template v-if="IfTypeIsDate(filter.type)">
+            <div v-if="enumMap[filter.column] != undefined && enumMap[filter.column] != ''" >
               <el-col :span="10">
-                <el-date-picker
-                  :value="[filter.paramsFR, filter.paramsBC]"
-                  type="datetimerange"
-                  :picker-options="dateRangePickerOptions"
-                  range-separator="至"
-                  start-placeholder="开始日期"
-                  end-placeholder="结束日期"
-                  value-format="yyyy-MM-dd HH:mm:ss"
-                  align="right"
-                  @input="(value) => handleDatePickerRangeChange({ value, filter, index })"
-                >
-                </el-date-picker>
+                <hite-select v-if="filter.comparison == 'IN' || filter.comparison == 'N_I'"
+                  v-model="filter.params"
+                  :enum="enumMap[filter.column]" :multiple="true"></hite-select>
+                <hite-select v-else
+                  v-model="filter.params"
+                  :enum="enumMap[filter.column]" first></hite-select>
               </el-col>
-            </template>
-            <template v-else>
+            </div>
+            <div v-else-if="filter.column && filter.meta" >
+              <el-col :span="10">
+                <resource-meta
+                  v-model="filter.params"
+                ></resource-meta>
+              </el-col>
+            </div>
+            <div v-else-if="optionMap[filter.column] != undefined && optionMap[filter.column] != ''" >
+              <el-col :span="10">
+                <hite-select v-if="filter.comparison == 'IN' || filter.comparison == 'N_I'"
+                  v-model="filter.params"
+                  :options="optionMap[filter.column]" :multiple="true"
+                ></hite-select>
+                <hite-select v-else
+                  v-model="filter.params"
+                  :options="optionMap[filter.column]"></hite-select>
+              </el-col>
+            </div>
+            <div v-else-if="filter.column && filter.isBoolean" >
+              <el-col :span="10">
+                <hite-select v-model="filter.params" :options="[{value: true, label: '是'}, {value: false, label: '否'}]">
+                </hite-select>
+              </el-col>
+            </div>
+            <div v-else-if="filter.comparison.toUpperCase() == 'IS_N' || filter.comparison.toUpperCase() == 'IS_NN' " >
+              <el-col :span="10">
+              </el-col>
+            </div>
+            <div v-else-if="filter.comparison.toUpperCase() == 'BT'" >
+              <template v-if="IfTypeIsDate(filter.type)">
+                <el-col :span="10">
+                  <el-date-picker
+                    :value="[filter.paramsFR, filter.paramsBC]"
+                    type="datetimerange"
+                    :picker-options="dateRangePickerOptions"
+                    range-separator="至"
+                    start-placeholder="开始日期"
+                    end-placeholder="结束日期"
+                    value-format="yyyy-MM-dd HH:mm:ss"
+                    align="right"
+                    @input="(value) => handleDatePickerRangeChange({ value, filter, index })"
+                  >
+                  </el-date-picker>
+                </el-col>
+              </template>
+              <template v-else>
+                <el-col :span="5">
+                  <el-input v-model="filter.paramsFR"></el-input>
+                </el-col>
+                <el-col :span="5">
+                  <el-input v-model="filter.paramsBC"></el-input>
+                </el-col>
+              </template>
+            </div>
+            <div v-else-if="filter.comparison.toUpperCase() == 'IN' || filter.comparison.toUpperCase() == 'N_I' " >
               <el-col :span="5">
-                <el-input v-model="filter.paramsFR"></el-input>
+                <el-select
+                  v-model="filter.paramsArr"
+                  multiple
+                  filterable
+                  allow-create
+                  default-first-option
+                  placeholder="请输入并回车">
+                </el-select>
               </el-col>
-              <el-col :span="5">
-                <el-input v-model="filter.paramsBC"></el-input>
+            </div>
+            <div v-else>
+              <el-col :span="10">
+                <el-input v-model="filter.params"></el-input>
               </el-col>
-            </template>
-          </div>
-          <div v-else-if="filter.comparison.toUpperCase() == 'IN' || filter.comparison.toUpperCase() == 'N_I' " >
-            <el-col :span="5">
-              <el-select
-                v-model="filter.paramsArr"
-                multiple
-                filterable
-                allow-create
-                default-first-option
-                placeholder="请输入并回车">
-              </el-select>
+            </div>
+            <el-col :span="4">
+              <i v-if="index === (search.filters.length-1)" class="add-row el-icon-plus" @click="addFilter"></i>
+              <i v-if="search.filters.length !== 1" class="add-row el-icon-minus" @click="delFilter(index)"></i>
             </el-col>
-          </div>
-          <div v-else>
-            <el-col :span="10">
-              <el-input v-model="filter.params"></el-input>
-            </el-col>
-          </div>
-          <el-col :span="4">
-            <i v-if="index === (search.filters.length-1)" class="add-row el-icon-plus" @click="addFilter"></i>
-            <i v-if="search.filters.length !== 1" class="add-row el-icon-minus" @click="delFilter(index)"></i>
-          </el-col>
-        </el-row>
-      </div>
-      <div class="search-group" v-if="search.mode == 'advanced'">
-        <hite-button @click="onFilterSearch">确认搜索</hite-button>
-      </div>
+          </el-row>
+        </div>
+        <div class="search-group" v-if="search.mode == 'advanced'">
+          <hite-button @click="onFilterSearch">确认搜索</hite-button>
+        </div>
+      </el-form-item>
     </template>
     <div class="table-content">
       <hite-static-table ref="table" :adaptive="adaptive" v-model="page" :config="config" :readonly="readonly" @sortChange="onSortChange" :sortable="'custom'"
