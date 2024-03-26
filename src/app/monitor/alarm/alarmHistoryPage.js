@@ -579,7 +579,7 @@ export default {
           this.alarmTimeLineConfig.filters = this.__andFilters(recentRecoverIntervalFilter, this.alarmTimeLineConfig.filters, 'OR')
         }
       } else { // 不是从实时告警跳转过来的
-        if(this.config.resourceId != null) {
+        if(this.$route.params.resourceId != null && this.$route.params.resourceId != -1) {
           this.config.resourceId = this.$route.params.resourceId;
         }
         if(this.$route.params.detectorId != null && this.$route.params.detectorId != -1) {
