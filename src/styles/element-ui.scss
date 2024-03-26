@@ -246,6 +246,24 @@
 
 // ####### element collapse组件样式结束 ##########
 
+// ####### element cascader组件样式开始 ##########
+.hite-cascader {
+  .el-cascader__tags {
+    .el-tag {
+      background: var(--el-cascader-tag-bg-color);
+      border-color: var(--el-cascader-tag-border-color);
+      &.el-tag--info {
+        color: var(--basic-font-color);
+      }
+      .el-icon-close {
+        background-color: var(--el-cascader-tag-close-icon-bg-color);
+        color: var(--el-cascader-tag-close-icon-font-color);
+      }
+    }
+  }
+}
+// ####### element cascader组件样式结束 ##########
+
 // ####### element card组件样式开始 ##########
 .hite-card {
   border-radius: 8px;
