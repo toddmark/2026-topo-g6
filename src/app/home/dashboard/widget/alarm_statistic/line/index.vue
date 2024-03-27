@@ -89,6 +89,9 @@ export default {
               maxValue = this.form[l]
             }
           })
+          if(maxValue == 0) {
+            maxValue = 1
+          }
           const seriesData = levelArr.map(l => [this.levelEnumOptions[l], this.form[l]])
           this.options = {
             toolbox: {

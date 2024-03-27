@@ -120,6 +120,9 @@ export default {
                 }
               })
             }
+            if(maxValue == 0) {
+              maxValue = 1
+            }
             legendData.push({
               name: prop == 'resource' ? '资源数量' : prop == 'workingState' ? '在线数量' : '告警数量',
               itemStyle: {
