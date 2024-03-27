@@ -3,7 +3,7 @@
     <template v-if="searchBar">
       <div class="btn-group">
         <!-- add form-item because of NMS2-2748 -->
-        <el-form class="btn-group-form">
+        <el-form class="btn-group-form" @submit.native.prevent>
           <el-form-item label="" style="margin-bottom: 0;" key="search.mode">
             <hite-radio-group v-model="search.mode" size="small">
               <hite-radio-button :label="'keywords'" :border="false">模糊搜索</hite-radio-button>
@@ -12,7 +12,7 @@
           </el-form-item>
         </el-form>
         <!-- add form-item because of NMS2-2748 -->
-        <el-form v-if="search.mode == 'keywords'" class="btn-group-form">
+        <el-form v-if="search.mode == 'keywords'" class="btn-group-form" @submit.native.prevent>
           <el-form-item label="" style="margin-bottom: 0;" key="search.mode.keywords">
             <div style="display: inline-block;margin-left: 8px;" v-on:keyup.enter="onKeywordSearch">
               <el-input placeholder="关键字查询" v-model="search.keywords" class="input-with-select search-input" v-on:keyup.enter="onKeywordSearch">
@@ -29,7 +29,7 @@
         </div>
       </div>
       <!-- add form-item because of NMS2-2748 -->
-      <el-form v-if="search.mode == 'advanced'">
+      <el-form v-if="search.mode == 'advanced'" @submit.native.prevent>
         <el-form-item label="" style="margin-bottom: 0;" key="search.mode.advanced">
           <div class="filter-group">
             <el-row v-for="(filter, index) in search.filters" :key="index"  :gutter="20">
