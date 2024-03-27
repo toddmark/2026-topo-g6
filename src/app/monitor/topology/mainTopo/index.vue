@@ -336,6 +336,7 @@ export default {
   beforeDestroy() {
     if (this.graph) {
       this.graph.destroy();
+      this.graph = null;
     }
   },
 
@@ -748,10 +749,10 @@ export default {
 
       graph.on("afterrender", () => {
         setTimeout(() => {
-          this.graph.getNodes()?.forEach((item) => {
+          this.graph?.getNodes()?.forEach((item) => {
             item.toFront();
           });
-          this.graph.getCombos()?.forEach((item) => {
+          this.graph?.getCombos()?.forEach((item) => {
             item.toBack();
           });
         }, 600);

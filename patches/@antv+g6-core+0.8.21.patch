@@ -1,0 +1,17 @@
+diff --git a/node_modules/@antv/g6-core/es/behavior/behaviorOption.js b/node_modules/@antv/g6-core/es/behavior/behaviorOption.js
+index d135acf..6d3e61b 100644
+--- a/node_modules/@antv/g6-core/es/behavior/behaviorOption.js
++++ b/node_modules/@antv/g6-core/es/behavior/behaviorOption.js
+@@ -42,9 +42,9 @@ export default {
+       graph.on(event, handler);
+     });
+     // To avoid the tabs switching makes the keydown related behaviors disable
+-    document.addEventListener('visibilitychange', function () {
+-      _this.keydown = false;
+-    });
++    // document.addEventListener('visibilitychange', function () {
++    //   _this.keydown = false;
++    // });
+   },
+   unbind: function unbind(graph) {
+     var events = this.events;

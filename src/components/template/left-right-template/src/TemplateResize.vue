@@ -20,7 +20,7 @@
         />
       </div>
     </div>
-    <div class="hidden-middle">
+    <div class="hidden-middle" ref="resizeBar">
       <div class="hidden-middle-inner"></div>
     </div>
     <div class="right-side" :style="{}">
@@ -60,21 +60,22 @@ export default {
   mounted() {
     this.updateWidth();
   },
+  beforeDestroy() {
+    this.$refs.resizeBar.onmousedown = null;
+    document.onmousemove = null;
+    document.onmouseup = null;
+  },
   methods: {
     updateWidth() {
-      let resize = document.querySelector(".hidden-middle");
-      const _this = this;
-      resize.onmousedown = function (e) {
-        // resize.style.background = "#818181"
+      this.$refs.resizeBar.onmousedown = e => {
         let startX = e.clientX;
-        // resize.left = resize.offsetLeft
-        document.onmousemove = function (e) {
+        document.onmousemove = e => {
           let endX = e.clientX;
           let moveLen = endX - startX;
           startX = endX;
-          _this.lwidth += moveLen;
+          this.lwidth += moveLen;
         };
-        document.onmouseup = function () {
+        document.onmouseup = () => {
           document.onmousemove = null;
           document.onmouseup = null;
         };
@@ -142,6 +143,7 @@ export default {
     // margin-left: -2px;
     // margin-right: -3px;
     background-color: transparent;
+
     .hidden-middle-inner {
       height: 100%;
       width: 1px;

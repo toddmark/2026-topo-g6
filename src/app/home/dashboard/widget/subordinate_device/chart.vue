@@ -27,7 +27,7 @@ export default {
 
   data() {
     return {
-      showChart: true,
+      showChart: false,
       busy: false,
       topologyId: "",
       resourceId: null,

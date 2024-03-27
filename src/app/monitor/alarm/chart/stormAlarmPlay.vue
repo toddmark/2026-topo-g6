@@ -154,6 +154,13 @@ export default {
     },
   },
 
+  beforeDestroy() {
+    if (this.graph) {
+      this.graph.destroy();
+      this.graph = null;
+    }
+  },
+
   methods: {
     showDialog() {
       this.dialogVisible = !this.dialogVisible;
@@ -215,6 +222,11 @@ export default {
               };
             }),
         };
+
+        if(this.graph){
+          this.graph.destroy();
+          this.graph = null;
+        }
 
         this.graph = new G6.Graph({
           container: "storm-play-topo",
