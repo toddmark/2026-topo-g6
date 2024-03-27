@@ -209,6 +209,9 @@ button.el-picker-panel__icon-btn {
     &.prev-month {
       color: #B0B6C8;
     }
+    &.disabled div {
+      background: var(--data-picker-spinner-item-hover-bg);
+    }
   }
 }
 .el-picker-panel__footer {
@@ -232,6 +235,25 @@ button.el-picker-panel__icon-btn {
       background-color: var(--el-button--primary-active-bg);
       opacity: 0.6;
     }
+  }
+}
+.el-time-panel {
+  background: var(--basic-bg-color);
+  border-color: var(--basic-border-color);
+}
+.el-time-panel__content::after, .el-time-panel__content::before {
+  border-color: var(--basic-border-color);
+}
+.el-time-panel__footer {
+  border-color: var(--basic-border-color);
+}
+.el-time-spinner__item {
+  color: var(--basic-font-color);
+  &.active:not(.disabled) {
+    color: var(--basic-font-color);
+  }
+  &:hover:not(.disabled):not(.active) {
+    background: var(--data-picker-spinner-item-hover-bg);
   }
 }
 // ####### element date date-range组件样式结束 ##########
