@@ -6,6 +6,9 @@ import { debounce, throttle } from "lodash";
 
 
 export default {
+  beforeDestroy() {
+    window.onresize = null
+  },
   methods: {
     mouseLeaveForTip(dom) {
       dom.innerHTML = '';

@@ -3,7 +3,7 @@ const material = {
   index: 400,
   category: "advanced",
   icon: "basic-input",
-  scripts: ["change"],
+  scripts: ["change","load"],
   data: {
     parameters: {
       template: "resource"

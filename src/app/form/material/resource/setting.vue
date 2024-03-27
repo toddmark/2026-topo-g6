@@ -19,7 +19,15 @@
     <el-form-item label="关联字段">
       <property-select v-model="element.property" :meta-class="metaClass" :meta-template="metaTemplate"
         :type="propertyType" @change="onPropertyChange"></property-select>
+      <meta-resource v-model="element.parameters.meta"></meta-resource>
     </el-form-item>
+    <el-form-item label="资源类型">
+      <meta-resource v-model="element.parameters.meta"></meta-resource>
+    </el-form-item>
+    <el-form-item label="排除类型">
+      <meta-resource v-model="element.parameters.ignore" :multiple="true"></meta-resource>
+    </el-form-item>
+
   </el-form>
 </template>
 
@@ -27,9 +35,10 @@
 import labelSetting from "../../item/labelSetting.vue";
 import propertySelect from "../../item/propertySelect.vue";
 import mixins from "../settingMixins.js";
+import metaResource from "@/app/components/meta/resource/index.vue";
 export default {
   mixins: [mixins],
-  components: { propertySelect, labelSetting},
+  components: { propertySelect, labelSetting, metaResource },
   props: {
     element: {
       type: Object,

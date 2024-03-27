@@ -47,12 +47,10 @@ export default {
             this.$errorTip("保存失败:" +res.message);
           }
         }).catch(err => {
-          // this.$message.error("保存失败");
           this.$errorTip("保存失败");
           console.log(err);
         })
       }).catch(err => {
-        // this.$message.error("保存失败");
         this.$errorTip("保存失败");
         console.log(err);
       })

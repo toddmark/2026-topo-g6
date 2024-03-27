@@ -10,12 +10,13 @@
       :data="data"
       :readonly="readonly"
     ></component>
-    <span v-if="element.parameters.mode === 'html'" v-html="html"></span>
+    <span v-if="element.parameters.mode === 'html'" v-html="html" @click="onClick"></span>
   </div>
 </template>
 <script>
 import Vue from "vue";
 import mixins from "../mixins.js";
+import scriptUtils from "../../service/scriptUtils";
 
 export default {
   mixins: [mixins],
@@ -58,6 +59,9 @@ export default {
     value(val) {},
   },
   methods: {
+    onClick(){
+      scriptUtils.elementScript(this.element, "click", null, null, null, this.data, this.mode);
+    },
     bubbling(action, info) {
       this.$emit("action", action, info);
     },
@@ -79,11 +83,11 @@ export default {
   created() {},
   mounted() {
     if (this.element.parameters.mode == "vue") {
-      let html = this.html;
+      let code = this.code;
       let myRouter = this.$router;
       let bubbling = this.bubbling;
       var MyComponent = Vue.extend({
-        template: html,
+        template: code,
         methods: {
           jump(name, query, params) {
             let rt = {
@@ -100,13 +104,15 @@ export default {
       });
       var component = new MyComponent().$mount();
       document.getElementById(this.customId).appendChild(component.$el);
+    }else{
+      
     }
   },
   computed: {
     html() {
       if (this.data != null) {
         let data = this.data;
-        let result = this.element.parameters.html;
+        let result = this.element.parameters.code;
         let ks = Object.keys(data);
         for (let k of ks) {
           let place = "\\$\\{" + k + "\\}";

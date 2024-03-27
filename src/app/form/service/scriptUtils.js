@@ -1,4 +1,5 @@
 import resourceService from "@/api/cmdb/resourceService";
+import store from "@/store/index.js";
 
 function beforeLoad(form, data, mode) {
   return new Promise((resolve, reject) => {
@@ -45,7 +46,7 @@ function beforeValidate(form, data, mode) {
 }
 
 function getUtils() {
-  return { findElementByName: findElementByName, findElementByProperty: findElementByProperty };
+  return { findElementByName: findElementByName, findElementByProperty: findElementByProperty, getEnum: getEnum };
 }
 
 function findElementByName(form, name) {
@@ -53,6 +54,11 @@ function findElementByName(form, name) {
     return find(form.elements, name);
   }
   return null;
+}
+
+function getEnum(name) {
+  const dictionaryCache = store.getters.dictionaryInfo;
+  return dictionaryCache[name];
 }
 
 function find(arr, name) {
@@ -112,8 +118,8 @@ function elementScript(element, method, value, params, formScripts, data, mode) 
   try {
     let scriptText = getScriptText(method, element.scripts, formScripts);
     if (scriptText != null) {
-      new Function("value", "params", "data", "mode", "sysServices",
-        scriptText)(value, params, data, mode, buildSysServices(null),
+      new Function("value", "params", "data", "mode", "sysServices","utils",
+        scriptText)(value, params, data, mode, buildSysServices(null), getUtils()
         );
     }
   } catch (err) {
@@ -141,7 +147,7 @@ function getScriptText(key, scripts, formScripts) {
     return null;
   }
   let scriptText = scripts[key].script;
-  if (scripts != null) {
+  if (formScripts != null) {
     let methods = Object.keys(formScripts);
     for (let method of methods) {
       if (method == "beforeLoad" || method == "onLoad" || method == "beforeValidate" || method == "validate" || method == "beforeSubmit") {
