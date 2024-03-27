@@ -305,12 +305,7 @@ export default {
             type: 'success'
           });
           this.beChanged = false
-          this.handleItem(this.currItem.id)
         } else {
-          // this.$message({
-          //   message: '保存失败:'+res.message,
-          //   type: 'error'
-          // });
           this.$errorTip('保存失败:' + res.message);
         }
       })
