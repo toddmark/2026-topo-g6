@@ -53,19 +53,6 @@ function getBloods(name, template, arr) {
   return arr;
 }
 
-function is(name, target, template) {
-  if(name == target){
-    return true;
-  }
-  let meta = getMetaClass(target, template);
-  if(meta == null){
-    throw new Error("找不到类型:" + target);
-  }else{
-    return has(meta.children, name);
-  }
-}
-
-
 
 function getMMIcon(manufacturer, model) {
   if(manufacturer != null && manufacturer != "" && model != null && model != ""){
@@ -81,5 +68,5 @@ export default {
   getMetaClass,
   is,
   getBloods,
-  getMMIcon
+  getMMIcon,
 }
