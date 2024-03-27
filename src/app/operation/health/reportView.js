@@ -8,7 +8,8 @@ import {debounce} from "lodash";
 import HealthRuleBase from "@/app/operation/health/ruleBase";
 import imgSetting from '@/app/components/imgSetting'
 import watermark from '@/app/components/watermark'
-import { outputPDF } from './pdf-print';
+import {outputPDF} from './pdf-print';
+import utils from '@/utils/utils.js'
 
 export default {
   name: 'healthReportView',
@@ -54,7 +55,7 @@ export default {
             this.report.healthReportStyle.forEach(item => item.enable = false);
           }
           this.report.score = Math.ceil(this.report.score);
-          this.report.title = (this.report.healthReportStyle && this.report.healthReportStyle.length && this.report.healthReportStyle[0].enable && this.report.healthReportStyle[0].value)?this.report.healthReportStyle[0].value:"海得工业智能网管软件网络健康检测报告"
+          this.report.title = (this.report.healthReportStyle && this.report.healthReportStyle.length && this.report.healthReportStyle[0].enable && this.report.healthReportStyle[0].value) ? this.report.healthReportStyle[0].value : "海得工业智能网管软件网络健康检测报告"
           this.updateChart();
         } else {
           this.$errorTip(res.message)
@@ -184,6 +185,14 @@ export default {
             if (itemOption) {
               item.label = itemOption.label;
             }
+            //IP排序
+            if (item.ipList && item.ipList.length) {
+              item.ipList.sort((a, b) => {
+                let _a = utils.ipFillZero(a);
+                let _b = utils.ipFillZero(b);
+                return _a < _b ? -1 : (_a > _b ? 1 : 0);
+              });
+            }
           });
           //统计问题数
           this.reportComputed.issueCount += reportCategory.itemList.length;
@@ -275,7 +284,7 @@ export default {
       this.loading = true;
       setTimeout(() => {
         const filename = this.report.title + ".pdf";
-        this.htmlToPdf(this.$refs.healthViewReportContent,filename).then(()=>{
+        this.htmlToPdf(this.$refs.healthViewReportContent, filename).then(() => {
           this.loading = false;
         });
       }, 100);
@@ -340,9 +349,9 @@ export default {
       setTimeout(() => {
         const filename = this.report.title + ".pdf";
         try {
-          outputPDF({element: this.$refs.healthViewReportContent, filename:filename});
-        }catch (error){
-          this.$errorTip(typeof error === 'string'? error: JSON.stringify(error))
+          outputPDF({element: this.$refs.healthViewReportContent, filename: filename});
+        } catch (error) {
+          this.$errorTip(typeof error === 'string' ? error : JSON.stringify(error))
         }
         this.loading = false;
       }, 100);
