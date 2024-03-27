@@ -536,6 +536,20 @@ Vue.mixin({
         return "";
       }
     },
+    __washResourceIcon(list) {
+      if(list != null && list.length > 0){
+        for(let res of list){
+          if(res.icon == null || res.icon == ""){
+            res.icon = __getMetaIcon(res.metaClass);
+            let mmic = meta.getMMIcon(res.manufacturer, res.model);
+            if(mmic != null){
+              res.icon = mmic;
+            }
+          }
+        }
+      }
+      return list;
+    },
     __isMeta(name, target, template) {
       return meta.is(name, target, template);
     },

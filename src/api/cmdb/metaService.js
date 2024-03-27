@@ -1,5 +1,6 @@
 'use strict';
 import { cmdbRequest } from '@/api/restful-api'
+import { monitorRequest } from '@/api/restful-api'
 
 const getResourceTree = (root) => {
   if (root == null || root == "") {
@@ -53,11 +54,20 @@ const deleteMeta = (name) => {
 }
 
 
+const getAllMM = () => {
+  return monitorRequest({
+    url: '/api/v1/model/all/withIcon',
+    method: 'get'
+  })
+}
+
+
 export default {
   getResourceTree,
   page,
   get,
   create,
   update,
-  deleteMeta
+  deleteMeta,
+  getAllMM
 }
