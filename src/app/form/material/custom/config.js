@@ -3,7 +3,7 @@ const material = {
   index: 10,
   category:"advanced",
   icon: "advanced-custom",
-  scripts: ["focus", "blur"],
+  scripts: ["focus", "blur", "click"],
 
   data: {
     parameters: {
