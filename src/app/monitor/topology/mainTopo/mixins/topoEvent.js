@@ -324,7 +324,13 @@ export default {
         }
       });
 
-      graph.on("canvas:dragend", (evt) => { });
+      graph.on("canvas:dragstart", (evt) => {
+        this.graph.get('canvas').set('localRefresh', false)
+      });
+
+      graph.on("canvas:dragend", (evt) => {
+        this.graph.get('canvas').set('localRefresh', true)
+      });
 
       graph.on("canvas:mousemove", (evt) => {
         if (edgeAnchor) {
@@ -500,7 +506,7 @@ export default {
       graph.on("edge:dblclick", (evt) => {
         const { item } = evt;
         const model = item.getModel();
-        let { controlPoints } = model;
+        let { controlPoints = [] } = model;
         if (this.$refs["topoTool"].isEdit) {
           if (model.isComboEdge) {
             this.$message.warning("分组连线不可编辑");

@@ -130,11 +130,15 @@ export const getNodes = (mainTopo, item) => {
   const nodes = mainTopo.graph.findAllByState("node", "selected").filter(item => !item.getModel()?.config.isVirtualNode);
 
   // 编辑态
-  if (nodes.length >= 2 && mode !== 'default') {
+  if (nodes.length === 2 && mode !== 'default') {
+    const resourceIds = nodes.map(item => {
+      return item.getModel().resourceId;
+    })
+    console.log("🚀 ~ resourceIds ~ resourceIds:", resourceIds)
     result.push({
       label: "创建物理链路",
       onClick: () => {
-        mainTopo.$refs["addPhyLink"].toggleVisible();
+        mainTopo.$refs["addPhyLink"].toggleVisible({ fromId: resourceIds[0], toId: resourceIds[1] });
       },
     })
 

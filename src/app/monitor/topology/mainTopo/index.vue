@@ -334,6 +334,14 @@ export default {
   },
 
   beforeDestroy() {
+    //通过重新注册G6空组件的方法，清除G6全局注册的组件
+    //这是因为组件注册时将this作为注册方法的全局变量，存放在了注册工厂中，使this得不到释放
+    //这些注册的组件一般都放在"../g6Assets/*" , 由this.initG6进行注册
+    registryTopoNode({},true);
+    registryTopoNodeCard({},true);
+    registryTopoCombo({},true);
+    registryTopoEdge({},true);
+
     if (this.graph) {
       this.graph.destroy();
       this.graph = null;
@@ -407,18 +415,19 @@ export default {
 
             // 如果是默认图片(非用户自定义)，则需要查询上级的图片资源是否更新
             if (!currentObj.config.hasImged) {
+              console.log("item", item.icon);
               if (item.icon) {
                 currentObj.img = item.icon;
-              } else {
-                const cacheImg = "";
-                currentObj.img = cacheImg;
               }
             }
           }
 
+          let list = res.data;
+          list = this.__washResourceIcon(list);
+
           const existedResourceIds = [];
 
-          res.data.forEach((item) => {
+          list.forEach((item) => {
             if (item.metaClass === "PhysicalLink") {
               rewriteObjectForLabelType(data.lines, item);
             } else {
@@ -917,7 +926,6 @@ export default {
         return;
       }
 
-      // todo deleteElementIds deleteLineIds
       topologySaveData.deleteElementIds = this.deleteElementIds.map((item) =>
         parseInt(item)
       );
@@ -935,9 +943,9 @@ export default {
 
         if (res.status === 200) {
           this.unSaveChange = false;
-          this.$message.success("保存成功");
           this.getTopologyData(this.currentTopoId, () => {
             this.isSaving = false;
+            this.$message.success("保存成功");
           });
         } else {
           // this.$message.error(res.message);
@@ -1417,7 +1425,6 @@ export default {
     },
 
     socketGraphChange(val) {
-      // todo 处理节点线路的异步增删
       console.log("🚀 ~ socketGraphChange ~ val:", val);
     },
 

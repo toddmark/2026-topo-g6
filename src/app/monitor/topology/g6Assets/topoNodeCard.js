@@ -3,7 +3,12 @@ import G6 from "@antv/g6";
 import { nodeLabelOptions } from "../constant";
 import { AlarmLevel } from "./utils";
 
-const TopoNode = (options) => {
+const TopoNode = (options, unregister) => {
+  if (unregister) {
+    G6.registerNode('topo-node-card', {}, 'image');
+    return;
+  }
+
   const { labelColor, alarmLevel, theme, ref } = options;
   G6.registerNode(
     'topo-node-card',
@@ -33,35 +38,8 @@ const TopoNode = (options) => {
         // alarmCount = 88;
         // maxLevel = 1;
 
-        let color = '#66bc57';
-        if (showHalo && resourceId) {
-          const defaultColors = ['#66bc57', '#f1cc3d', '#ec343e'];
-          let colorList = [defaultColors[0], defaultColors[1], defaultColors[2]];
-          if (config.performance.reverse) {
-            colorList = [defaultColors[2], defaultColors[1], defaultColors[0]]
-          }
-          const val = Number(performanceValue);
-          if (config.performance.range) {
-            const [min, max] = config.performance.range;
-            if (val > min && val < max) {
-              color = colorList[1];
-            } else if (val >= max) {
-              color = colorList[2];
-            }
-          }
-
-          if (performanceValue) {
-            // group.addShape('circle', {
-            //   attrs: {
-            //     x: width / 2 + width / 2,
-            //     y: height / 2 + height / 12,
-            //     r: width / 10 + width * 0.4,
-            //     fill: color,
-            //   },
-            //   name: 'card-circle-shape',
-            // });
-          }
-        }
+        let color = '';
+        color = this.renderHaloRect(cfg, group);
 
         if (alarmCount > 0) {
           color = AlarmLevel[maxLevel].color;
@@ -292,7 +270,7 @@ const TopoNode = (options) => {
         height = height || 50;
 
         x = (width + width) / 2;
-        y = height / 2;
+        y = height / 2 + height / 10;
         const circleBg = ['', '#44b2ff', '#f2eb40', '#f88240', '#ac2de9', '#f84040',];
 
         const back1 = group.addShape('circle', {
@@ -345,6 +323,51 @@ const TopoNode = (options) => {
           },
         );
 
+      },
+
+      renderHaloRect(cfg, group) {
+        let { id, width, height, img, label,
+          showLabel, showHalo, style, resourceId, x, y,
+          alarmCount, performanceValue, config, maxLevel } = cfg;
+
+        let color = "#66bc57";
+
+        if (showHalo && resourceId) {
+          if (alarmCount > 0) {
+            return color;
+          }
+          const defaultColors = ['#66bc57', '#f1cc3d', '#ec343e'];
+          let colorList = [defaultColors[0], defaultColors[1], defaultColors[2]];
+          if (config.performance.reverse) {
+            colorList = [defaultColors[2], defaultColors[1], defaultColors[0]]
+          }
+
+          const { type, option, name } = config.performance;
+
+          const val = Number(performanceValue);
+          console.log("🚀 ~ draw ~ val:", performanceValue, config.performance)
+          if (config.performance.range) {
+            const [min, max] = config.performance.range;
+            if (val > min && val < max) {
+              color = colorList[1];
+            } else if (val >= max) {
+              color = colorList[2];
+            }
+          }
+
+          if (performanceValue) {
+            // group.addShape('circle', {
+            //   attrs: {
+            //     x: width / 2 + width / 2,
+            //     y: height / 2 + height / 12,
+            //     r: width / 10 + width * 0.4,
+            //     fill: color,
+            //   },
+            //   name: 'card-circle-shape',
+            // });
+          }
+        }
+        return color;
       },
 
       /**

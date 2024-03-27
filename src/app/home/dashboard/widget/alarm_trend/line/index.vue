@@ -121,6 +121,9 @@ export default {
               icon: 'circle',
             })
           })
+          if(maxValue == 0) {
+            maxValue = 1
+          }
           this.options = {
             tooltip: {
               show: true,
