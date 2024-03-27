@@ -227,7 +227,7 @@ export default {
     goBack() {
       this.$toPage({
         name: 'healthReports'
-      }, true)
+      })
     },
     exportPdfWithoutPaging() {
       this.loading = true;
