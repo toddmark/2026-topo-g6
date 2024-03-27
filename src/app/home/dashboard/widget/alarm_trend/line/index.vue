@@ -253,7 +253,10 @@ export default {
         this.beginTime = times.getTime() - 3600000 * settingData.fewHours
         this.endTime = times.getTime()
       }
-    }
+    },
+    refreshSize() {
+      this.myChart && this.myChart.resize()
+    },
   }
 }
 </script>

@@ -329,6 +329,16 @@
       logicHandleCurrentChange(val) {
         this.logicTableConfig.pageNum = val
       },
+      refreshSize() {
+        this.$nextTick(() => {
+          if(this.$refs['tabs-frame']) {
+            const tableHeight = this.$refs['tabs-frame'].clientHeight - 40
+            this.physicalTableConfig.tableHeight = tableHeight
+            this.sfpTableConfig.tableHeight = tableHeight
+            this.logicTableConfig.tableHeight = tableHeight
+          }
+        })
+      },
     },
   }
 </script>

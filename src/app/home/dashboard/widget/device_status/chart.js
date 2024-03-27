@@ -1,7 +1,9 @@
 import ScatterChart from './scatter/index.vue'
+import onSizeChanged from "@/app/home/dashboard/onSizeChanged.js"
 
 export default {
   name: 'widgetChart',
+  mixins: [onSizeChanged],
   components: {
     ScatterChart,
   },
@@ -36,6 +38,9 @@ export default {
       }
     }
   },
+  mounted() {
+    this.$watchSizeChanged(this.$refs.widgetChart, this.refreshSize, 200);
+  },
   computed: {
   },
   methods: {
@@ -44,6 +49,9 @@ export default {
       this.$nextTick(() => {
         this.showChart = true
       })
+    },
+    refreshSize() {
+      this.$refs.scatterChart && this.$refs.scatterChart.refreshSize()
     },
     isBusy(val) {
       this.busy = val

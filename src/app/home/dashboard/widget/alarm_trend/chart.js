@@ -18,7 +18,7 @@ export default {
   },
   data() {
     return {
-      showChart: false,
+      showChart: true,
       busy: false,
     }
   },
@@ -46,7 +46,7 @@ export default {
     }
   },
   mounted() {
-    this.$watchSizeChanged(this.$refs.widgetChart,this.refreshChart,200);
+    this.$watchSizeChanged(this.$refs.widgetChart, this.refreshSize, 200);
   },
   computed: {},
   methods: {
@@ -55,6 +55,9 @@ export default {
       this.$nextTick(() => {
         this.showChart = true
       })
+    },
+    refreshSize() {
+      this.$refs.lineChart && this.$refs.lineChart.refreshSize()
     },
     isBusy(val) {
       this.busy = val

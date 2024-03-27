@@ -21,7 +21,7 @@ export default {
   },
   data() {
     return {
-      showChart: false,
+      showChart: true,
       busy: false,
     }
   },
@@ -46,7 +46,7 @@ export default {
     }
   },
   mounted() {
-    this.$watchSizeChanged(this.$refs.widgetChart, this.refreshChart, 200);
+    this.$watchSizeChanged(this.$refs.widgetChart, this.refreshSize, 200);
   },
   methods: {
     refreshChart() {
@@ -54,6 +54,13 @@ export default {
       this.$nextTick(() => {
         this.showChart = true
       })
+    },
+    refreshSize() {
+      if(this.settingData.showType === '1') {
+        this.$refs.table && this.$refs.table.refreshSize()
+      } else if(this.settingData.showType === '2') {
+        this.$refs.barChart && this.$refs.barChart.refreshSize()
+      }
     },
     isBusy(val) {
       this.busy = val

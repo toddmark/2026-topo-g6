@@ -384,7 +384,6 @@ import portEvent from "./g6Assets/portEvent";
 import {randomName} from "@/utils";
 import errNotice from "@/app/home/components/err-notice/index.vue"
 import devicePanelService from "@/api/dev/devicePanelService.js";
-import onSizeChanged from "@/app/home/dashboard/onSizeChanged.js"
 import onThemeChanged from "@/app/home/dashboard/onThemeChanged.js"
 
 export default {
@@ -392,7 +391,7 @@ export default {
   components: {
     errNotice
   },
-  mixins: [portEvent,onSizeChanged,onThemeChanged],
+  mixins: [portEvent,onThemeChanged],
   props: {
     settingData: {
       type: Object
@@ -480,10 +479,8 @@ export default {
         if (this.form.panel != null) {
           this.processPanelData()
           this.initG6()
-          this.$watchSizeChanged(this.$refs.designerContent, this.repaintChart, 200);
         } else {
           this.processHtmlData()
-          this.$watchSizeChanged(this.$refs.htmlCanvas, this.repaintChart, 200);
         }
         this.isBeeper = true
       })

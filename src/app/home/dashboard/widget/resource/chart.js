@@ -26,7 +26,7 @@ export default {
   },
   data() {
     return {
-      showChart: false,
+      showChart: true,
       busy: false,
     }
   },
@@ -47,7 +47,7 @@ export default {
     }
   },
   mounted() {
-    this.$watchSizeChanged(this.$refs.widgetChart, this.refreshChart, 200);
+    this.$watchSizeChanged(this.$refs.widgetChart, this.refreshSize, 200);
   },
   methods: {
     refreshChart() {
@@ -55,6 +55,17 @@ export default {
       this.$nextTick(() => {
         this.showChart = true
       })
+    },
+    refreshSize() {
+      if(this.settingData.chartType === 'bar') {
+        this.$refs.barChart && this.$refs.barChart.refreshSize()
+      } else if(this.settingData.chartType === 'pie') {
+        this.$refs.pieChart && this.$refs.pieChart.refreshSize()
+      } else if(this.settingData.chartType === 'line') {
+        this.$refs.lineChart && this.$refs.lineChart.refreshSize()
+      } else if(this.settingData.chartType === 'table') {
+        this.$refs.table && this.$refs.table.refreshSize()
+      }
     },
     isBusy(val) {
       this.busy = val

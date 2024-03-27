@@ -266,7 +266,10 @@ export default {
       } else {
         return lColor;
       }
-    }
+    },
+    refreshSize() {
+      this.myChart && this.myChart.resize()
+    },
   }
 }
 </script>
