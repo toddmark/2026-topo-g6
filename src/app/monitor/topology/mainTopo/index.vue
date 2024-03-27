@@ -499,9 +499,9 @@ export default {
         this.graph.destroy();
       }
 
-      const dragNodeUpdate = (e, self) => {
+      const dragNodeUpdate = (e, targetItem, self) => {
         const nodeModel = e.item.getModel();
-        const combo = self.graph.findById(nodeModel.parentId);
+        const combo = this.graph.findById(nodeModel.parentId);
         if (combo) {
           const comboModel = combo.getModel();
           if (comboModel.config.isLock) {
@@ -515,10 +515,10 @@ export default {
       const dragNodeShouldEnd = (e, targetItem, self) => {
         try {
           let allowDrop = true;
-          const dragModel = self.graph.nowDrag?.getModel();
+          const dragModel = this.nowDrag?.getModel();
 
           if (dragModel) {
-            const combo = self.graph.findById(dragModel.parentId);
+            const combo = this.graph.findById(dragModel.parentId);
             if (combo) {
               const comboModel = combo.getModel();
               if (comboModel.config.isLock) {
@@ -530,7 +530,7 @@ export default {
           if (e.item && dragModel) {
             // 悬浮背景不能拖入分组
             if (isFloatImgById(dragModel.id) && e.item.getType() === "combo") {
-              console.warn("悬浮背景不能拖入分组!");
+              this.$message.error("悬浮背景不能拖入分组!");
               allowDrop = false;
             }
 
@@ -545,7 +545,7 @@ export default {
         }
       };
 
-      const dragComboShouldUpdate = (e, self) => {
+      const dragComboShouldUpdate = (e, targetItem, self) => {
         const model = e.item.getModel();
         const { config } = model;
         if (config.isLock) {
