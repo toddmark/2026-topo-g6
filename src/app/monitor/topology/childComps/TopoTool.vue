@@ -1023,11 +1023,11 @@ export default {
     },
 
     handlePermission() {
-      if (this.toolConfig.name === "default_topology") {
-        return true;
-      } else {
-        return [`topology:id:${this.currentTopoId}:edit`];
-      }
+      return [`topology:id:${this.currentTopoId}:edit`];
+      // if (this.toolConfig.name === "default_topology") {
+      //   return true;
+      // } else {
+      // }
     },
   },
 };

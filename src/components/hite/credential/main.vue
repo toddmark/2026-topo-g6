@@ -629,7 +629,7 @@ export default {
         })
         .catch((err) => {
           console.warn("🚀 ~ reconnect ~ err:", err);
-          // this.$errorTip("测试失败");
+          this.$errorTip("测试失败");
           // this.test.result = -1;
           // this.test.message = "测试失败";
         });
