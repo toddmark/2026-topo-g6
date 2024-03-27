@@ -415,18 +415,19 @@ export default {
 
             // 如果是默认图片(非用户自定义)，则需要查询上级的图片资源是否更新
             if (!currentObj.config.hasImged) {
+              console.log("item", item.icon);
               if (item.icon) {
                 currentObj.img = item.icon;
-              } else {
-                const cacheImg = "";
-                currentObj.img = cacheImg;
               }
             }
           }
 
+          let list = res.data;
+          list = this.__washResourceIcon(list);
+
           const existedResourceIds = [];
 
-          res.data.forEach((item) => {
+          list.forEach((item) => {
             if (item.metaClass === "PhysicalLink") {
               rewriteObjectForLabelType(data.lines, item);
             } else {
@@ -925,7 +926,6 @@ export default {
         return;
       }
 
-      // todo deleteElementIds deleteLineIds
       topologySaveData.deleteElementIds = this.deleteElementIds.map((item) =>
         parseInt(item)
       );
@@ -943,9 +943,9 @@ export default {
 
         if (res.status === 200) {
           this.unSaveChange = false;
-          this.$message.success("保存成功");
           this.getTopologyData(this.currentTopoId, () => {
             this.isSaving = false;
+            this.$message.success("保存成功");
           });
         } else {
           // this.$message.error(res.message);
@@ -1425,7 +1425,6 @@ export default {
     },
 
     socketGraphChange(val) {
-      // todo 处理节点线路的异步增删
       console.log("🚀 ~ socketGraphChange ~ val:", val);
     },
 
