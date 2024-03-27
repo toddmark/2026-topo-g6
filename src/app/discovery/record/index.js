@@ -95,7 +95,7 @@ export default {
       }).then(() => {
         recordService.deletes(ids).then(res => {
           if (res.status == 200) {
-            this.$success("删除成功");
+            this.$deleteInfo(res.data);
           } else {
             this.$error("删除失败", res);
           }
