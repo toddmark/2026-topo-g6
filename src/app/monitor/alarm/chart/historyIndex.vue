@@ -157,6 +157,9 @@ export default {
               }
             })
           }
+          if(max == 0) {
+            max = 1
+          }
           yAxisOptions.push({
             type: 'value',
             // name: this.chartData[leftYAxisIndexs[0]].unit,
@@ -266,6 +269,11 @@ export default {
                 }
               }
             })
+            for(let [key, value] of Object.entries(unitMaxObj)) {
+              if(value === 0) {
+                unitMaxObj[key] = 1
+              }
+            }
             this.chartData.forEach((item, index) => {
               if (!leftYAxisIndexs.includes(index)) {
                 if ((item.unit == null || item.unit == '')) {
@@ -561,6 +569,9 @@ export default {
               }
             })
           }
+          if(max == 0) {
+            max = 1
+          }
           yAxisOptions.push({
             type: 'value',
             // name: this.chartData[leftYAxisIndexs[0]].unit,
@@ -670,6 +681,11 @@ export default {
                 }
               }
             })
+            for(let [key, value] of Object.entries(unitMaxObj)) {
+              if(value === 0) {
+                unitMaxObj[key] = 1
+              }
+            }
             this.chartData.forEach((item, index) => {
               if (!leftYAxisIndexs.includes(index)) {
                 if ((item.unit == null || item.unit == '')) {
