@@ -52,6 +52,7 @@
                         v-model="form.resourceClass"
                         :root="root"
                         :disabled="true"
+                        ignore="Link,Subnet,device"
                       ></resource-meta>
                     </hite-form-item>
                   </hite-col>

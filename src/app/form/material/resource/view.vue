@@ -1,7 +1,7 @@
 <template>
   <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
     <hite-form-item :label="label" prop="currentValue">
-        <resource-picker v-model="shell.currentValue" :readonly="localReadonly" @change="onChange"></resource-picker>
+        <resource-picker v-model="shell.currentValue" :readonly="localReadonly" @change="onChange" @load="onLoad" :meta="element.parameters.meta" :ignore="element.parameters.ignore" :recheck="true"></resource-picker>
     </hite-form-item>
   </hite-form>
 </template>
@@ -10,6 +10,7 @@
 import viewMixins from "@/app/form/material/viewMixins.js";
 import mixins from "@/app/form/material/mixins.js";
 import resourcePicker from "@/app/components/resource/picker/index.vue";
+import scriptUtils from "../../service/scriptUtils";
 
 export default {
   mixins: [mixins, viewMixins],
@@ -68,6 +69,9 @@ export default {
     // },
   },
   methods: {
+    onLoad(params){      
+      scriptUtils.elementScript(this.element, "load", null, params, null, this.data, this.mode);
+    },
     onChange(val, content){
       this.$emit("change", val, content);
     },

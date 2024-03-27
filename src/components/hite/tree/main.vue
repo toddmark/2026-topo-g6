@@ -31,6 +31,7 @@
     @check-change="checkChange"
     @check="check"
     @current-change="currentChange"
+    @node-expand="nodeExpand"
   >
   </el-tree>
 </template>
@@ -118,6 +119,9 @@
       currentChange(...args) {
         this.$emit('current-change', ...args);
       },
+      nodeExpand(...args) {
+        this.$emit('node-expand', ...args);
+      },
       remove (val) {
         this.$refs.tree.remove(val)
       },
@@ -145,6 +149,9 @@
       getNode(key) {
         return this.$refs.tree.getNode(key);
       },
+      getCheckedNodes(leafOnly, includeHalfChecked) {
+        return this.$refs.tree.getCheckedNodes(leafOnly, includeHalfChecked);
+      }
     }
   };
 </script>

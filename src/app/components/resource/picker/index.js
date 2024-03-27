@@ -36,6 +36,10 @@ export default {
       require: false,
       default: false
     },
+    recheck: {
+      type: Boolean,
+      default: false
+    },
     readonly: {
       type: Boolean,
       default: false
@@ -248,6 +252,8 @@ export default {
               this.data = {};
               this.$error("读取资源失败", res);
             }
+            
+            this.$emit("load", this.data);
           }).catch(err => {
             this.$error("读取资源失败", err);
           });
