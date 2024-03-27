@@ -4,7 +4,7 @@ import { nodeLabelOptions } from "../constant";
 import { AlarmLevel } from "./utils";
 
 const TopoNode = (options) => {
-  const { labelColor, theme, ref } = options;
+  const { labelColor, alarmLevel, theme, ref } = options;
   G6.registerNode(
     'topo-node-card',
     {
@@ -95,6 +95,44 @@ const TopoNode = (options) => {
           draggable: true,
         });
 
+
+        const mode = ref.graph.getCurrentMode();
+        if (alarmCount > 0 && !config.hasDeleted && mode === 'default') {
+
+          if (alarmLevel) {
+            if (maxLevel && maxLevel >= alarmLevel) {
+              this.renderBreathShape(cfg, group);
+            }
+          } else {
+            group.addShape('marker', {
+              attrs: {
+                x: width * 2,
+                y: 0,
+                r: width / 5,
+                fill: AlarmLevel[maxLevel].color || "#f00",
+                symbol: 'circle',
+              },
+              // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+              name: 'card-alarm-marker-shape',
+            });
+
+            group.addShape('text', {
+              attrs: {
+                x: width * 2,
+                y: 0 + Math.round(width * 1 / 50),
+                textAlign: 'center',
+                textBaseline: 'middle',
+                text: Number(alarmCount) > 99 ? 99 : alarmCount,
+                fill: 'white',
+                fontSize: Math.round(width * 12 / 50),
+              },
+              // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+              name: 'card-alarm-text-shape',
+            });
+          }
+
+        }
+
         group.addShape('image', {
           attrs: {
             x: 0.5 + width / 2,
@@ -106,54 +144,6 @@ const TopoNode = (options) => {
           name: 'card-node-image-shape',
           draggable: true,
         });
-
-        if (id !== 'floatImgNode' && alarmCount > 0 && !config.hasDeleted) {
-
-          group.addShape('marker', {
-            attrs: {
-              x: width * 2,
-              y: 0,
-              r: width / 5,
-              fill: AlarmLevel[maxLevel].color || "#f00",
-              symbol: 'circle',
-            },
-            // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
-            name: 'card-alarm-marker-shape',
-          });
-
-          group.addShape('text', {
-            attrs: {
-              x: width * 2,
-              y: 0 + Math.round(width * 1 / 50),
-              textAlign: 'center',
-              textBaseline: 'middle',
-              text: Number(alarmCount) > 99 ? 99 : alarmCount,
-              fill: 'white',
-              fontSize: Math.round(width * 12 / 50),
-            },
-            // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
-            name: 'card-alarm-text-shape',
-          });
-        }
-
-        // if (config.resourceInfo) {
-        //   const switchLabel = ref.config.nodeLabelType;
-        //   const { customLabel, metaClass, ip } = config.resourceInfo;
-
-        //   switch (switchLabel) {
-        //     case "label":
-        //       label = label || customLabel;
-        //       break;
-        //     case "meta":
-        //       label = config.resourceInfo.label;
-        //       break;
-        //     case "ip":
-        //       label = ip;
-        //       break;
-        //     default:
-        //       break;
-        //   }
-        // }
 
 
         //!频繁改动的需求导致数据类型变化
@@ -293,6 +283,70 @@ const TopoNode = (options) => {
         }
         return keyShape;
       },
+
+      renderBreathShape(cfg, group) {
+        let { id, width, height, img, label,
+          showLabel, showHalo, style, resourceId, x, y,
+          alarmCount, performanceValue, config, maxLevel } = cfg;
+        width = width || 50;
+        height = height || 50;
+
+        x = (width + width) / 2;
+        y = height / 2;
+        const circleBg = ['', '#44b2ff', '#f2eb40', '#f88240', '#ac2de9', '#f84040',];
+
+        const back1 = group.addShape('circle', {
+          attrs: {
+            x,
+            y,
+            r: 20 * width / 50,
+            fill: circleBg[maxLevel || 1],
+            opacity: 0.5,
+          },
+          // must be assigned in G6 3.3 and later versions. it can be any string you want
+          // but should be unique in a custom item type
+          name: 'breath-circle-shape',
+        });
+
+        group.sort(); // 排序，根据zIndex 排序
+        const delayBase = Math.random() * 2000;
+        let zoom = ref?.graph.getZoom();
+
+        if (zoom < 0.5) {
+          zoom = 1 / zoom / 4;
+        } else {
+          zoom = 1;
+        }
+
+        back1.animate(
+          (ratio) => {
+
+            // 每一帧的操作，入参 ratio：这一帧的比例值（Number）。返回值：这一帧需要变化的参数集（Object）。
+            // 先变大、再变小
+
+            const diff = ratio <= 0.5 ? ratio : (1 - ratio);
+            let radius = width;
+            // 返回这一帧需要变化的参数集，这里只包含了半径
+
+            let finalR = Math.round(radius * diff * 2 * zoom);
+            if (finalR < 20 * width / 50) {
+              finalR = 20 * width / 50;
+            }
+            return {
+              r: finalR > 50 * width / 50 ? 50 * width / 50 : finalR,
+              opacity: 0.5,
+            };
+          },
+          {
+            repeat: true, // 循环
+            duration: 5000,
+            easing: 'easeCubic',
+            delay: delayBase, // 无延迟
+          },
+        );
+
+      },
+
       /**
        * 绘制后的附加操作，默认没有任何操作
        * @param  {Object} cfg 节点的配置项
