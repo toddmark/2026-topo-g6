@@ -1,6 +1,12 @@
 import G6 from "@antv/g6";
 
-const TopoCombo = (options) => {
+const TopoCombo = (options,unregister) => {
+
+  if(unregister){
+    G6.registerCombo('topo-combo',{},'rect');
+    return;
+  }
+
   const { toolRef, labelColor } = options;
   let lastImgSrc = "";
 

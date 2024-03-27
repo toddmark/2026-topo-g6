@@ -334,6 +334,14 @@ export default {
   },
 
   beforeDestroy() {
+    //通过重新注册G6空组件的方法，清除G6全局注册的组件
+    //这是因为组件注册时将this作为注册方法的全局变量，存放在了注册工厂中，使this得不到释放
+    //这些注册的组件一般都放在"../g6Assets/*" , 由this.initG6进行注册
+    registryTopoNode({},true);
+    registryTopoNodeCard({},true);
+    registryTopoCombo({},true);
+    registryTopoEdge({},true);
+
     if (this.graph) {
       this.graph.destroy();
       this.graph = null;
@@ -478,9 +486,9 @@ export default {
         this.graph.destroy();
       }
 
-      const dragNodeUpdate = (e, targetItem, self) => {
+      const dragNodeUpdate = (e, self) => {
         const nodeModel = e.item.getModel();
-        const combo = this.graph.findById(nodeModel.parentId);
+        const combo = self.graph.findById(nodeModel.parentId);
         if (combo) {
           const comboModel = combo.getModel();
           if (comboModel.config.isLock) {
@@ -494,10 +502,10 @@ export default {
       const dragNodeShouldEnd = (e, targetItem, self) => {
         try {
           let allowDrop = true;
-          const dragModel = this.nowDrag?.getModel();
+          const dragModel = self.graph.nowDrag?.getModel();
 
           if (dragModel) {
-            const combo = this.graph.findById(dragModel.parentId);
+            const combo = self.graph.findById(dragModel.parentId);
             if (combo) {
               const comboModel = combo.getModel();
               if (comboModel.config.isLock) {
@@ -509,7 +517,7 @@ export default {
           if (e.item && dragModel) {
             // 悬浮背景不能拖入分组
             if (isFloatImgById(dragModel.id) && e.item.getType() === "combo") {
-              this.$message.error("悬浮背景不能拖入分组!");
+              console.warn("悬浮背景不能拖入分组!");
               allowDrop = false;
             }
 
@@ -524,7 +532,7 @@ export default {
         }
       };
 
-      const dragComboShouldUpdate = (e, targetItem, self) => {
+      const dragComboShouldUpdate = (e, self) => {
         const model = e.item.getModel();
         const { config } = model;
         if (config.isLock) {

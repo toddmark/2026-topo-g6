@@ -9,8 +9,18 @@ import { AlarmLevel } from "./utils";
  *
  */
 
-const TopoEdge = (options) => {
+const TopoEdge = (options,unregister) => {
+
+  if(unregister){
+    G6.registerEdge('topo-line',{},'line');
+    G6.registerEdge('topo-quadratic',{},'quadratic');
+    G6.registerEdge('topo-polyline',{},'polyline');
+    G6.registerEdge('topo-cubic',{},'cubic');
+    return;
+  }
+
   const { labelColor, alarmLevel, ref } = options;
+
   // 公共方法
 
   function renderBreathShape(cfg, group) {

@@ -395,7 +395,7 @@ export default {
         this.isDraging = true;
         const { item } = evt;
         const { id, parentId } = item.getModel();
-        this.nowDrag = item;
+        graph.nowDrag = item;
         // if (isFloatImgById(id)) {
         //   item.toBack();
         // }

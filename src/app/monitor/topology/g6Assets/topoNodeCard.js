@@ -1,10 +1,15 @@
-
 import G6 from "@antv/g6";
-import { nodeLabelOptions } from "../constant";
-import { AlarmLevel } from "./utils";
+import {nodeLabelOptions} from "../constant";
+import {AlarmLevel} from "./utils";
 
-const TopoNode = (options) => {
-  const { labelColor, theme, ref } = options;
+const TopoNode = (options, unregister) => {
+
+  if (unregister) {
+    G6.registerNode('topo-node-card', {}, 'image');
+    return;
+  }
+
+  const {labelColor, theme, ref} = options;
   G6.registerNode(
     'topo-node-card',
     {
@@ -23,9 +28,11 @@ const TopoNode = (options) => {
        * 关于 keyShape 可参考文档 核心概念-节点/边/Combo-图形 Shape 与 keyShape
        */
       draw(cfg, group) {
-        let { id, width, height, img, label,
+        let {
+          id, width, height, img, label,
           showLabel, showHalo, style, resourceId, x, y,
-          alarmCount, performanceValue, config, maxLevel } = cfg;
+          alarmCount, performanceValue, config, maxLevel
+        } = cfg;
         width = width || 50;
         height = height || 50;
         img = img || 'topology_node_default';
@@ -167,7 +174,7 @@ const TopoNode = (options) => {
           showLabel = false;
         }
         if (showLabel) {
-          const { text } = style;
+          const {text} = style;
 
           group.addShape('rect', {
             attrs: {
@@ -208,7 +215,7 @@ const TopoNode = (options) => {
 
           } else {
 
-            const { label: resourceInfoLabel, customLabel, metaClass, ip } = config?.resourceInfo || {};
+            const {label: resourceInfoLabel, customLabel, metaClass, ip} = config?.resourceInfo || {};
             let indexHeight = 0;
             for (let i = 0; i < config.nodeLabelType.length; i++) {
               const whichLabel = config.nodeLabelType[i];
