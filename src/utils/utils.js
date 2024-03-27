@@ -912,6 +912,52 @@ function ipLike(ip) {
   }
 }
 
+function isIpAddress(ipString) {
+  // 定义IP地址的正则表达式
+  const ipAddressPattern = /^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/;
+
+  // 使用正则表达式进行匹配
+  return ipAddressPattern.test(ipString);
+}
+
+function parseIp(ipString) {
+  if (!isIpAddress(ipString)) {
+    return null;
+  };
+
+  // 使用正则表达式匹配IP地址的各个部分
+  const match = ipString.match(/^(\d+)\.(\d+)\.(\d+)\.(\d+)$/);
+
+  if (match) {
+      // 提取匹配到的各个部分
+      const ipAddress = match[0];
+      const octet1 = parseInt(match[1]);
+      const octet2 = parseInt(match[2]);
+      const octet3 = parseInt(match[3]);
+      const octet4 = parseInt(match[4]);
+
+      // 检查各个部分是否在合法的范围内
+      if (octet1 >= 0 && octet1 <= 255 &&
+          octet2 >= 0 && octet2 <= 255 &&
+          octet3 >= 0 && octet3 <= 255 &&
+          octet4 >= 0 && octet4 <= 255) {
+          // 返回解析后的IP地址对象
+          return {
+              ipAddress: ipAddress,
+              octet1: octet1,
+              octet2: octet2,
+              octet3: octet3,
+              octet4: octet4
+          };
+      }
+  }
+
+  // 如果无法解析IP地址，则返回null
+  return null;
+}
+
+
+
 /**
  * 拼接filter的hql语句
  */
@@ -1968,6 +2014,8 @@ export  default {
   isIE,
   fitWidth,
   ipLike,
+  isIpAddress,
+  parseIp,
   trimInstanceSystemProperties,
   base64,
   copy,
