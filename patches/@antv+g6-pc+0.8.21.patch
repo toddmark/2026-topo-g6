@@ -1,0 +1,28 @@
+diff --git a/node_modules/@antv/g6-pc/es/behavior/drag-node.js b/node_modules/@antv/g6-pc/es/behavior/drag-node.js
+index e17cc79..3e87ad2 100644
+--- a/node_modules/@antv/g6-pc/es/behavior/drag-node.js
++++ b/node_modules/@antv/g6-pc/es/behavior/drag-node.js
+@@ -101,8 +101,10 @@ export default {
+     // 绑定浏览器监听，触发拖拽结束，结束拖拽时移除
+     if (typeof window !== 'undefined' && !this.windowEventBinded) {
+       this.windowEventBinded = true;
+-      document.body.addEventListener('contextmenu', this.onDragEnd.bind(this));
+-      document.body.addEventListener('mouseup', this.onDragEnd.bind(this));
++      this.contextmenuListener = this.onDragEnd.bind(this);
++      this.onDragEnd = this.onDragEnd.bind(this);
++      document.body.addEventListener('contextmenu', this.onDragEnd);
++      document.body.addEventListener('mouseup', this.onDragEnd);
+     }
+   },
+   /**
+@@ -257,8 +259,8 @@ export default {
+     // 移除浏览器监听
+     if (typeof window !== 'undefined' && this.windowEventBinded) {
+       this.windowEventBinded = false;
+-      document.body.removeEventListener('contextmenu', this.onDragEnd.bind(this));
+-      document.body.removeEventListener('mouseup', this.onDragEnd.bind(this));
++      document.body.removeEventListener('contextmenu', this.onDragEnd);
++      document.body.removeEventListener('mouseup', this.onDragEnd);
+     }
+     if (!this.origin) {
+       return;
