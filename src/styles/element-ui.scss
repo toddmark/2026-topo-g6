@@ -145,6 +145,8 @@
       background-color: var(--el-button--primary-bg);
       border: var(--el-button--primary-border);
       color: var(--el-button--primary-color);
+      padding: 7px 16px;
+      font-size: 12px;
 
       &:hover {
         background-color: var(--el-button--primary-active-bg);
@@ -164,7 +166,8 @@
       background: var(--el-button--default-bg);
       border: var(--el-button--default-border);
       color: var(--basic-font-color);
-      padding: 7px 15px;
+      padding: 7px 16px;
+      font-size: 12px;
 
       &:hover {
         background: var(--el-button--default-bg);

@@ -21,6 +21,7 @@
         :filter-node-method="filterNode"
         :render-content="renderContent"
         @node-click="nodeClick"
+        @node-expand="nodeExpand"
         ref="tree"
         v-if="showTree"
       >
@@ -98,10 +99,17 @@ export default {
       if(data.id == 'common') {
         return true;
       }
-      if(data.manufacturerId == 'common') {
-        return true;
-      }
+      // if(data.manufacturerId == 'common') {
+      //   return true;
+      // }
       return data.label != null && data.label != '' && data.label.toUpperCase().indexOf(value.toUpperCase()) !== -1;
+    },
+    nodeExpand() {
+      this.$nextTick(() => {
+        if(this.filterText != null && this.filterText !== '') {
+          this.$refs.tree.filter(this.filterText);
+        }
+      })
     },
     loadNode(node, resolve) {
       if (node.level === 0) {
@@ -162,6 +170,11 @@ export default {
             if(res.data != null) {
               this.recursionNodes([res.data], node.data.id, node.parent.data.id)
               resolve([res.data])
+              this.$nextTick(() => {
+                if(this.filterText != null && this.filterText !== '') {
+                  this.$refs.tree.filter(this.filterText);
+                }
+              })
             } else {
               resolve([])
             }

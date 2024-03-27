@@ -134,7 +134,12 @@
   }
 
   .health-right.dark {
-    background: linear-gradient(180deg, #3C404B 0%, #505560 100%);
+    background-image: linear-gradient(
+        180deg,
+        rgba(71, 112, 151, 1) 0,
+        rgba(81, 127, 169, 0.88) 15.050396%,
+        rgba(98, 118, 137, 1) 100%
+    );
   }
   .health-right {
     display: flex;
@@ -142,17 +147,25 @@
     min-width: 269px;
     height: 322px;
     margin: 4px;
-    background: linear-gradient(180deg, #A5D3FF 0%, rgba(225, 241, 255, 0.88) 15%, #EDF6FF 100%);
+    background-image: linear-gradient(
+        180deg,
+        rgba(165, 211, 255, 1) 0,
+        rgba(225, 241, 255, 0.88) 15.050396%,
+        rgba(237, 246, 255, 1) 100%
+    );
     border-radius: 5px 4px 5px 4px;
 
     .health-status-container.dark{
+      box-shadow: 0 2px 2px 0 rgba(16, 40, 67, 0.25);
       background-image: linear-gradient(
           180deg,
-          rgba(44, 48, 59, 1) 0,
-          rgba(44, 48, 59, 0.81) 32.249272%,
-          rgba(44, 48, 59, 0.5) 100%
+          rgba(255, 255, 255, 1) 0,
+          rgba(255, 255, 255, 0.81) 32.249272%,
+          rgba(255, 255, 255, 0.5) 100%
       );
+      border: 1px solid rgba(255, 255, 255, 0.48);
     }
+
     .health-status-container {
       display: flex;
       flex-direction: row;
@@ -164,9 +177,10 @@
           rgba(255, 255, 255, 0.81) 32.249272%,
           rgba(255, 255, 255, 0.5) 100%
       );
+      border: 1px solid rgba(255, 255, 255, 1);
+
       border-radius: 4px;
       width: 253px;
-      border: 1px solid var(--basic-border-color);
       margin: 5px 0 0 8px;
 
       .health-status-icon {
@@ -178,7 +192,7 @@
       }
 
       .health-status-label {
-        color: var(--basic-font-color);
+        color: #262626;
         display: flex;
         width: 30px;
         height: 22px;
@@ -189,7 +203,7 @@
       }
 
       .health-status-desc {
-        color: var(--basic-font-color);
+        color: #262626;
         display: flex;
         width: 168px;
         font-size: 14px;

@@ -27,7 +27,7 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="资源类型" prop="resourceClass" key="resourceClass">
-                      <resource-meta v-model="form.resourceClass" :root="root" :disabled="form.protocol == 'wmi'"></resource-meta>
+                      <resource-meta v-model="form.resourceClass" :root="root" :disabled="form.protocol == 'wmi'" ignore="Link,Subnet,device"></resource-meta>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
