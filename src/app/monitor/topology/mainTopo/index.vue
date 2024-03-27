@@ -935,9 +935,9 @@ export default {
 
         if (res.status === 200) {
           this.unSaveChange = false;
-          this.$message.success("保存成功");
           this.getTopologyData(this.currentTopoId, () => {
             this.isSaving = false;
+            this.$message.success("保存成功");
           });
         } else {
           // this.$message.error(res.message);

@@ -101,7 +101,7 @@ export default {
 
   .loading {
     position: absolute;
-    z-index: 9;
+    z-index: 999;
     left: 0;
     top: 0;
     width: 100%;
