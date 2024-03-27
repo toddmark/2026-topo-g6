@@ -6,6 +6,7 @@ const meta = {
         component: {},
         asset: {},
         assetTree: {},
+        mmInfo: {}
     },
     mutations: {
         SET_RESOURCE_TREE: (state, tree) => {
@@ -21,6 +22,9 @@ const meta = {
             state.asset = asset
         },
         SET_ASSET_TREE: (state, assetTree) => {
+            state.assetTree = assetTree
+        },
+        SET_M_M: (state, assetTree) => {
             state.assetTree = assetTree
         },
     },
@@ -39,6 +43,9 @@ const meta = {
         },
         cacheAssetTree({ commit }, obj) {
             commit('SET_ASSET_TREE', obj)
+        },
+        cacheMM({ commit }, obj) {
+            commit('SET_M_M', obj)
         },
     }
 }

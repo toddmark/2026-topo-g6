@@ -536,6 +536,20 @@ Vue.mixin({
         return "";
       }
     },
+    __washResourceIcon(list) {
+      if(list != null && list.length > 0){
+        for(let res of list){
+          if(res.icon == null || res.icon == ""){
+            res.icon = __getMetaIcon(res.metaClass);
+            let mmic = meta.getMMIcon(res.manufacturer, res.model);
+            if(mmic != null){
+              res.icon = mmic;
+            }
+          }
+        }
+      }
+      return list;
+    },
     __isMeta(name, target, template) {
       return meta.is(name, target, template);
     },
@@ -698,6 +712,44 @@ Vue.mixin({
       if (code != null && code != '') {
         return `ops/api/v1/icon/download/${code}`;
       }
+    },
+    //时间戳格式化，diff单位：毫秒
+    __formatDiff(diff) {
+      diff = Math.floor(Number(diff) / 1000)
+      let d = 0;
+      let h = -1;
+      let m = -1;
+      let s = -1;
+      if (diff < 60) {
+        s = diff
+      } else if (3600 > diff && diff >= 60) {
+        m = Math.floor(diff / 60)
+        s = (diff - m * 60)
+      } else if (86400 > diff && diff >= 3600) {
+        h = Math.floor(diff / 3600)
+        m = Math.floor((diff - h * 3600) / 60)
+        s = diff - h * 3600 - m * 60
+      } else if (diff >= (86400)) {
+        d = Math.floor(diff / 86400)
+        h = Math.floor((diff - d * 86400) / 3600)
+        m = Math.floor((diff - d * 86400 - h * 3600) / 60)
+        s = diff - d * 86400 - h * 3600 - m * 60
+      }
+      let res = "";
+      if (s > 0) {
+        res = s + "秒";
+      }
+      if (m > 0) {
+        res = m + "分" + res;
+      }
+      if (h > 0) {
+        res = h + "时" + res;
+      }
+      if (d > 0) {
+        res = d + "天" + res;
+      }
+      return res;
+
     },
     __formatDuration(time1, time2) {
       if (time2 == null) {
