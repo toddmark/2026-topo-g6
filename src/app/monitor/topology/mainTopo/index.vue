@@ -61,7 +61,7 @@
       :createNode="this.createNode"
       :graph="graph"
     />
-    <AddPhyLink ref="addPhyLink"/>
+    <AddPhyLink ref="addPhyLink" />
 
     <!-- ↓ 右键菜单组件 ↓ -->
     <PingVue v-if="pingConfig && pingConfig.visible" :config="pingConfig" />
@@ -394,6 +394,7 @@ export default {
         data.elements.filter((item) => item.resourceId) || [];
       const linksResourceIds =
         data.lines.filter((item) => item.resourceId) || [];
+
       resourceService
         .topoPeek([...nodesResourceIds, ...linksResourceIds])
         .then((res) => {
@@ -406,10 +407,21 @@ export default {
             if (!currentObj.config) {
               currentObj.config = {};
             }
+
             // !要复写原 currentObj.config,不要产生新的
             currentObj.config.resourceInfo = {
               ...item,
             };
+
+            // 如果是默认图片(非用户自定义)，则需要查询上级的图片资源是否更新
+            if (!currentObj.config.hasImged) {
+              if (item.icon) {
+                currentObj.img = item.icon;
+              } else {
+                const cacheImg = "";
+                currentObj.img = cacheImg;
+              }
+            }
           }
 
           const existedResourceIds = [];
@@ -459,6 +471,7 @@ export default {
       });
       registryTopoNodeCard({
         labelColor: this.config.labelColor,
+        alarmLevel: this.config.alarmLevel,
         theme: this.$$theme,
         ref: this,
       });
@@ -985,7 +998,7 @@ export default {
         const model = item.getModel();
         if (
           !model.config.isVirtualNode &&
-          this.config.name === "whole_network_topology"
+          this.config.name === "default_topology"
         ) {
           isValidate = false;
           validateMsg = "全网拓扑图物理资源不可删除!";
@@ -996,7 +1009,7 @@ export default {
         const model = item.getModel();
         if (
           !model.config.isVirtualEdge &&
-          this.config.name === "whole_network_topology"
+          this.config.name === "default_topology"
         ) {
           isValidate = false;
           validateMsg = "全网拓扑图物理资源不可删除!";

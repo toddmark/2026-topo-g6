@@ -162,6 +162,9 @@ export default {
         }
       })
     },
+    refreshSize() {
+      this.myChart && this.myChart.resize()
+    },
   }
 }
 </script>

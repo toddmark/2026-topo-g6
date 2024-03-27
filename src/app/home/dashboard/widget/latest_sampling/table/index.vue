@@ -431,7 +431,15 @@ export default {
     },
     isBusy(val) {
       this.$emit('isBusy', val)
-    }
+    },
+    refreshSize() {
+      this.$nextTick(() => {
+        if(this.$refs['wd-table-content']) {
+          const tableHeight = this.$refs['wd-table-content'].clientHeight
+          this.indicatorTableConfig.tableHeight = tableHeight
+        }
+      })
+    },
   },
 }
 </script>

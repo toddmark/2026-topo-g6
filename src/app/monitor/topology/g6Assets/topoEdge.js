@@ -193,8 +193,8 @@ const TopoEdge = (options,unregister) => {
         const target = shape.getPoint(wantPos / 200);
         group.addShape('rect', {
           attrs: {
-            width: 6,
-            height: 6,
+            width: 6 + style.lineWidth / 2,
+            height: 6 + style.lineWidth / 2,
             fill: result.stroke || '#66bc57',
             x: target.x - 3,
             y: target.y - 3,

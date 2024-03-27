@@ -1266,10 +1266,10 @@ export default {
     },
 
     listenWebsocket(val) {
-      this.testResult = false;
       this.testBeeperResult = "";
       if (val.storm_test_result.length > 0) {
         this.testResultForm = JSON.parse(val.storm_test_result[0]);
+        this.testResult = false;
       }
     },
 

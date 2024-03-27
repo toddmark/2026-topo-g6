@@ -69,8 +69,8 @@ export default {
     // },
   },
   methods: {
-    onLoad(params){      
-      scriptUtils.elementScript(this.element, "load", null, params, null, this.data, this.mode);
+    onLoad(params){
+      scriptUtils.elementScript(this.element, this.form, "load", null, params, null, this.data, this.mode);
     },
     onChange(val, content){
       this.$emit("change", val, content);

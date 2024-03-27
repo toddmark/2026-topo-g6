@@ -1270,7 +1270,19 @@ export default {
         v = Math.floor(v / 1000000000) + 'G'
       }
       return v
-    }
+    },
+    refreshSize() {
+      if(this.lineTable == 'line') {
+        this.myChart && this.myChart.resize()
+      } else if(this.lineTable == 'table') {
+        this.$nextTick(() => {
+          if (this.$refs['wd-table-content']) {
+            const tableHeight = this.$refs['wd-table-content'].clientHeight
+            this.tableConfig.tableHeight = tableHeight - 33
+          }
+        })
+      }
+    },
   }
 }
 </script>

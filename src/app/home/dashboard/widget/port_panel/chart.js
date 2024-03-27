@@ -1,9 +1,7 @@
 import PanelChart from './panel/index.vue'
-import onSizeChanged from "@/app/home/dashboard/onSizeChanged.js"
 
 export default {
   name: 'widgetChart',
-  mixins: [onSizeChanged],
   components: {
     PanelChart,
   },
@@ -18,7 +16,7 @@ export default {
   },
   data() {
     return {
-      showChart: false,
+      showChart: true,
       busy: false
     }
   },
@@ -33,7 +31,6 @@ export default {
     }
   },
   mounted() {
-    this.$watchSizeChanged(this.$refs.widgetChart, this.refreshChart, 200);
   },
   computed: {
   },

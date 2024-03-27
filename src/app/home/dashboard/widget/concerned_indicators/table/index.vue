@@ -237,6 +237,14 @@
           }
         })
       },
+      refreshSize() {
+        this.$nextTick(() => {
+          if(this.$refs['wd-table-content']) {
+            const tableHeight = this.$refs['wd-table-content'].clientHeight
+            this.tableConfig.tableHeight = tableHeight
+          }
+        })
+      },
       updateTable() {
         this.receiveNotify = true
         this.repaintTable()

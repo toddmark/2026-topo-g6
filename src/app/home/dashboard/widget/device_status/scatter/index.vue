@@ -115,9 +115,11 @@
         this.repaintChart().then(res => {
           this.isBeeper = true
           this.$nextTick(() => {
-            if(this.$refs['table-body']) {
-              const tableHeight = this.$refs['table-body'].clientHeight
-              this.tableConfig.tableHeight = tableHeight - 12
+            if(this.settingData.showByType == 1) {
+              if(this.$refs['table-body']) {
+                const tableHeight = this.$refs['table-body'].clientHeight
+                this.tableConfig.tableHeight = tableHeight - 12
+              }
             }
           })
         })
@@ -163,7 +165,17 @@
       },
       goPerformanceDetail(item) {
         this.$router.push({name: 'performanceDetail', params:{meta: item.metaClass, id: item.id}})
-      }
+      },
+      refreshSize() {
+        this.$nextTick(() => {
+          if(this.settingData.showByType == 1) {
+            if(this.$refs['table-body']) {
+              const tableHeight = this.$refs['table-body'].clientHeight
+              this.tableConfig.tableHeight = tableHeight - 12
+            }
+          }
+        })
+      },
     },
   }
 </script>

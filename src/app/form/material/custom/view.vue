@@ -60,7 +60,7 @@ export default {
   },
   methods: {
     onClick(){
-      scriptUtils.elementScript(this.element, "click", null, null, null, this.data, this.mode);
+      scriptUtils.elementScript(this.element, this.form, "click", null, null, null, this.data, this.mode);
     },
     bubbling(action, info) {
       this.$emit("action", action, info);

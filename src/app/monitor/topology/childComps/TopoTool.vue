@@ -257,7 +257,7 @@
           key="addPhyNode"
           content="点击添加物理图元"
           placement="bottom"
-          v-if="toolConfig.name !== 'whole_network_topology'"
+          v-if="toolConfig.name !== 'default_topology'"
         >
           <span @click="clickToolItem('addPhyNode')" class="tools-item">
             <hite-svg-theme icon="#icon-tianjiajiedian" />
@@ -391,7 +391,7 @@
       <div
         v-if="
           !isEdit &&
-          toolConfig.name !== 'whole_network_topology' &&
+          toolConfig.name !== 'default_topology' &&
           currentTopoId != null
         "
       >
@@ -443,7 +443,7 @@
 
       <!-- 自动发现 -->
       <el-tooltip
-        v-if="!isEdit && toolConfig.name === 'whole_network_topology'"
+        v-if="!isEdit && toolConfig.name === 'default_topology'"
         content="自动发现"
         placement="bottom"
       >
@@ -1023,7 +1023,7 @@ export default {
     },
 
     handlePermission() {
-      if (this.toolConfig.name === "whole_network_topology") {
+      if (this.toolConfig.name === "default_topology") {
         return true;
       } else {
         return [`topology:id:${this.currentTopoId}:edit`];
