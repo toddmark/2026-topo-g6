@@ -1,16 +1,19 @@
 <template>
    <div class="ips-wrapper" :class="{ 'ips-wrapper-readonly': ifAllReadOnly }">
-    <input :value="ip1" ref="ip1" :readonly="readonlys[0]" @keyup="e => focusValid(e, 1)" class="native-input" @keydown.enter="enter" @blur="handleBlur"/>
+    <input :value="ip1" ref="ip1" :readonly="readonlys[0]" @keyup="e => focusValid(e, 1)" class="native-input" @keydown.enter="enter" @blur="handleBlur" @paste="handlePaste"/>
     <span class="dot">.</span>
-    <input :value="ip2" ref="ip2" :readonly="readonlys[1]" @keyup="e => focusValid(e, 2)" class="native-input"  @keydown.enter="enter" @blur="handleBlur"/>
+    <input :value="ip2" ref="ip2" :readonly="readonlys[1]" @keyup="e => focusValid(e, 2)" class="native-input"  @keydown.enter="enter" @blur="handleBlur" @paste="handlePaste"/>
     <span class="dot">.</span>
-    <input :value="ip3" ref="ip3" :readonly="readonlys[2]" @keyup="e => focusValid(e, 3)" class="native-input"  @keydown.enter="enter" @blur="handleBlur"/>
+    <input :value="ip3" ref="ip3" :readonly="readonlys[2]" @keyup="e => focusValid(e, 3)" class="native-input"  @keydown.enter="enter" @blur="handleBlur" @paste="handlePaste"/>
     <span class="dot">.</span>
-    <input :value="ip4" ref="ip4" :readonly="readonlys[3]" @keyup="e => focusValid(e, 4)" class="native-input"  @keydown.enter="enter" @blur="handleBlur"/>
+    <input :value="ip4" ref="ip4" :readonly="readonlys[3]" @keyup="e => focusValid(e, 4)" class="native-input"  @keydown.enter="enter" @blur="handleBlur" @paste="handlePaste"/>
   </div>
 </template>
 
 <script>
+  import utils from "@/utils/utils";
+  const { parseIp } = utils;
+
   export default {
     name: 'HiteIp',
     model: {
@@ -158,6 +161,18 @@
       validateOnBlur(val) {
         if (this.ifValidateOnBlur) {
           this.dispatch('ElFormItem', 'el.form.blur', [val]);
+        }
+      },
+      handlePaste(event) {
+        // 阻止默认粘贴行为
+        event.preventDefault();
+
+        // 获取粘贴板中的内容
+        const pastedData = event.clipboardData.getData('text');
+        const result = parseIp(pastedData);
+
+        if (result) {
+          this.$emit('change', result.ipAddress)
         }
       },
     }
