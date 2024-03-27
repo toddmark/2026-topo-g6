@@ -23,10 +23,20 @@
                                  v-model="expand.row.itemPage" no-hover>
                 <template v-slot:row="scope">
                   <template v-if="scope.column.name == 'preValue'">
-                    {{ scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.preValue != null && scope.row.preValue !== ''? __tFormatNumber(scope.row.preValue, scope.row.unit): scope.row.preValue }}
+                    <template v-if="scope.row.indicatorName == 'system' && scope.row.itemName == 'upTime'">
+                      {{ __formatDiff(scope.row.preValue * 10) }}
+                    </template>
+                    <template v-else>
+                      {{ scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.preValue != null && scope.row.preValue !== ''? __tFormatNumber(scope.row.preValue, scope.row.unit): scope.row.preValue }}
+                    </template>
                   </template>
                   <template v-if="scope.column.name == 'lastValue'">
-                    {{ scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.lastValue != null && scope.row.lastValue !== ''? __tFormatNumber(scope.row.lastValue, scope.row.unit): scope.row.lastValue }}
+                    <template v-if="scope.row.indicatorName == 'system' && scope.row.itemName == 'upTime'">
+                      {{ __formatDiff(scope.row.lastValue * 10) }}
+                    </template>
+                    <template v-else>
+                      {{ scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.lastValue != null && scope.row.lastValue !== ''? __tFormatNumber(scope.row.lastValue, scope.row.unit): scope.row.lastValue }}
+                    </template>
                   </template>
                 </template>
               </hite-static-table>
@@ -132,12 +142,12 @@ export default {
           actions: [
             {
               label: "历史数据", icon: "&#xe633;", act: this.showHistoryChart, hide: true, validate: (row, index) => {
-                return row.dataType != 'string' && row.dataType != 'enum' && !row.isKey && row.dataType != 'timetick';
+                return row.dataType != 'string' && row.dataType != 'enum' && !row.isKey && row.dataType != 'timetick' && (row.indicatorName != 'system' || (row.indicatorName == 'system' && row.itemName != 'upTime'));
               }
             },
             {
               label: "实时数据", icon: "&#xe632;", act: this.showRealTimeChart, hide: true, validate: (row, index) => {
-                return row.dataType != 'string' && row.dataType != 'enum' && !row.isKey && row.dataType != 'timetick' && row.indicatorName != 'ip_status' && row.indicatorName != 'dev_status' && this.settingData.resourceClass != 'Link' && this.settingData.resourceClass != 'PhysicalLink';
+                return row.dataType != 'string' && row.dataType != 'enum' && !row.isKey && row.dataType != 'timetick' && row.indicatorName != 'ip_status' && row.indicatorName != 'dev_status' && this.settingData.resourceClass != 'Link' && this.settingData.resourceClass != 'PhysicalLink' && (row.indicatorName != 'system' || (row.indicatorName == 'system' && row.itemName != 'upTime'));
               }
             }
           ]
