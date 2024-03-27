@@ -500,7 +500,7 @@ export default {
       graph.on("edge:dblclick", (evt) => {
         const { item } = evt;
         const model = item.getModel();
-        let { controlPoints } = model;
+        let { controlPoints = [] } = model;
         if (this.$refs["topoTool"].isEdit) {
           if (model.isComboEdge) {
             this.$message.warning("分组连线不可编辑");
