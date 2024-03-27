@@ -2,7 +2,9 @@
   <div>
     <!-- -->
     <hite-dialog :visible="visible" title="创建物理链路" @close="close">
-
+      <div>
+        <form-body v-if="form != null" v-model="object" :form="form" :mode="mode" ref="form"></form-body>
+      </div>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="close">取消</hite-button>
         <hite-button @click="confirm">保存</hite-button>
@@ -12,17 +14,36 @@
 </template>
 
 <script>
+import formService from "@/api/form/formService.js";
+import formDataService from "@/api/form/formDataService.js";
+import formBody from "@/app/form/running/body.vue";
+
 export default {
   name: "AddPhyLink",
+  components: {
+    formBody
+  },
 
   data() {
     return {
       visible: false,
-      form: {},
+      form: null,
+      formName: "",
+      mode: { type: "add" },
+      object: {metaClass:"PhysicalLink" , fromId: 1, toId: 2}
     };
   },
 
   mounted() {},
+
+  created(){ 
+    this.formName = this.__getMetaForm("PhysicalLink", "RESOURCE", "config");
+    formService.get(this.formName).then(res => {
+      if (res.status == 200) {
+        this.form = res.data;
+      }else{
+      }}).catch( err => {})
+  },
 
   methods: {
     toggleVisible() {
@@ -32,7 +53,23 @@ export default {
       this.visible = false;
     },
     confirm() {
-
+      this.$refs.form.$validate().then(valid => {
+        if (valid) {
+          formDataService.save(this.formName, this.object).then(res => {
+            if (res.status == 200) {
+              this.$success("保存成功");
+            } else {
+              this.$error("保存失败", res);
+            }
+          }).catch(err => {
+            this.$error("保存失败", err);
+            console.log(err);
+          })
+        }
+      }).catch(ex => {
+        this.$error("保存失败", ex);
+        console.log(err);
+      })
     }
   },
 };
