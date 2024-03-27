@@ -2,7 +2,7 @@
   <div>
     <!-- -->
     <hite-dialog :visible="visible" title="创建物理链路" @close="close">
-      <div>
+      <div v-if="object.fromId && object.toId">
         <form-body
           v-if="form != null"
           v-model="object"
