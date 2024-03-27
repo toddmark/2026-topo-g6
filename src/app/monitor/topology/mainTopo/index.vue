@@ -61,6 +61,7 @@
       :createNode="this.createNode"
       :graph="graph"
     />
+    <AddPhyLink ref="addPhyLink"/>
 
     <!-- ↓ 右键菜单组件 ↓ -->
     <PingVue v-if="pingConfig && pingConfig.visible" :config="pingConfig" />
@@ -125,6 +126,7 @@ import G6 from "@antv/g6";
 
 //组件
 import AddPhyNode from "../childComps/AddPhyNode.vue";
+import AddPhyLink from "../childComps/AddPhyLink.vue";
 import TopoTool from "../childComps/TopoTool.vue";
 import RightAttrBox from "../rightAttrBox/index.vue";
 import VueRulerTool from "vue-ruler-tool";
@@ -218,6 +220,7 @@ export default {
     // SyncVue,
     BackgroundSetVue,
     AddPhyNode,
+    AddPhyLink,
     VueRulerTool,
     SizeSetVue,
     PingVue,
@@ -1478,8 +1481,7 @@ export default {
       }
     },
   },
-  watch: {
-  },
+  watch: {},
 };
 </script>
 

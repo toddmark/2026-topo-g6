@@ -8,7 +8,7 @@ function contextEvent(mainTopo, type, model) {
   switch (type) {
     case "real_time_alarm":
       // 实时告警
-      console.log('mm',model.resourceId, model);
+      console.log('mm', model.resourceId, model);
       mainTopo.$toPage({
         name: 'alarmHistoryPage',
         params: {
@@ -113,62 +113,80 @@ function contextEvent(mainTopo, type, model) {
   }
 }
 
+function showContextMenu() {
+  setTimeout(() => {
+    const menuContainer = document.getElementsByClassName("custom-topo-class")[0];
+    menuContainer.style.opacity = 1;
+  }, 100)
+}
+
 export const getNodes = (mainTopo, item) => {
   const model = item.getModel();
 
   let { config } = model;
-  let result = [{
-    label: "",
-    onClick: void 0
-  }];
+  let result = [{ label: "" }];
 
+  const mode = mainTopo.graph.getCurrentMode();
   const nodes = mainTopo.graph.findAllByState("node", "selected").filter(item => !item.getModel()?.config.isVirtualNode);
-  if (nodes.length >= 2) {
+
+  // 编辑态
+  if (nodes.length >= 2 && mode !== 'default') {
     result.push({
-      label: "创建网络风暴规则",
+      label: "创建物理链路",
       onClick: () => {
-        mainTopo.$toPage({
-          name: "stormSettingAdd",
-          params: {
-            resourceId: nodes.map(item => item.getModel().resourceId),
-          }
-        });
+        mainTopo.$refs["addPhyLink"].toggleVisible();
       },
     })
 
-    setTimeout(() => {
-      const menuContainer = document.getElementsByClassName("custom-topo-class")[0];
-      menuContainer.style.opacity = 1;
-    }, 100)
-  } else {
+    showContextMenu();
+    return result;
+  }
 
-    let originData = [];
-    // 需要去查询预置数据
-    if (!config.contextMenuInfo || (config.contextMenuInfo?.length === 0 && !config?.hasDeleted)) {
-      toolService.getContextMenu(model.resourceClass).then((res) => {
-        // <div  class="contextmenu_menu_item contextmenu_menu_item_clickable menu_item menu_item__available">
-        //   <span  class="menu_item_label"></span>
-        //  <div  class="menu_item_expand_icon"></div>
-        // </div>
-        originData = res.data.map((item) => {
-          return {
-            id: item.columnValue,
-            label: item.columnLabel,
-            name: item.columnValue,
-            checked: item.selected,
-          };
-        });
+  // 运行态
+  if (mode === 'default') {
+    if (nodes.length >= 2 && mode === 'default') {
+      result.push({
+        label: "创建网络风暴规则",
+        onClick: () => {
+          mainTopo.$toPage({
+            name: "stormSettingAdd",
+            params: {
+              resourceId: nodes.map(item => item.getModel().resourceId),
+            }
+          });
+        },
+      })
 
-        const menuContainer = document.getElementsByClassName("custom-topo-class")[0];
-        menuContainer.style.opacity = 1;
-        if (menuContainer) {
-          const menuBody = menuContainer.firstElementChild;
-          let key = Object.keys(menuBody.dataset)[0];
-          key = `data-v-${key.substring(1)}`;
-          let html = '';
-          originData.forEach(item => {
-            if (item.checked) {
-              html += `
+      showContextMenu();
+    } else {
+
+      let originData = [];
+      // 需要去查询预置数据
+      if (!config.contextMenuInfo || (config.contextMenuInfo?.length === 0 && !config?.hasDeleted)) {
+        toolService.getContextMenu(model.resourceClass).then((res) => {
+          // <div  class="contextmenu_menu_item contextmenu_menu_item_clickable menu_item menu_item__available">
+          //   <span  class="menu_item_label"></span>
+          //  <div  class="menu_item_expand_icon"></div>
+          // </div>
+          originData = res.data.map((item) => {
+            return {
+              id: item.columnValue,
+              label: item.columnLabel,
+              name: item.columnValue,
+              checked: item.selected,
+            };
+          });
+
+          const menuContainer = document.getElementsByClassName("custom-topo-class")[0];
+          menuContainer.style.opacity = 1;
+          if (menuContainer) {
+            const menuBody = menuContainer.firstElementChild;
+            let key = Object.keys(menuBody.dataset)[0];
+            key = `data-v-${key.substring(1)}`;
+            let html = '';
+            originData.forEach(item => {
+              if (item.checked) {
+                html += `
             <div ${key} data-event-type="${item.name}"
               class="contextmenu_menu_item contextmenu_menu_item_clickable menu_item menu_item__available"
             >
@@ -176,69 +194,40 @@ export const getNodes = (mainTopo, item) => {
             <div ${key} class="menu_item_expand_icon"></div>
             </div>
           `;
-            }
-          })
-          menuBody.innerHTML = html;
-          menuBody.addEventListener('click', (evt) => {
-            const type = evt.target.getAttribute('data-event-type');
-            contextEvent(mainTopo, type, model);
-          })
-
-        }
-      })
-    }
-
-    // 配置了右键菜单
-    if (config.contextMenuInfo?.length > 0 && !config?.hasDeleted) {
-      setTimeout(() => {
-        const menuContainer = document.getElementsByClassName("custom-topo-class")[0];
-        menuContainer.style.opacity = 1;
-      }, 100)
-      config.contextMenuInfo.forEach(item => {
-        if (item.checked) {
-          result.push({
-            label: item.label,
-            onClick: () => {
-              if (config.hasDeleted) {
-                mainTopo.$message.error("资源已删除");
-                return;
               }
-              // id: 1, label: "实时告警", id: 2, label: "性能详情",
-              // id: 3, label: "配置详情", id: 4, label: "Ping",
-              contextEvent(mainTopo, item.name, model);
-              // switch (item.id) {
-              //   // case 1:
-              //   //   break;
-              //   case 2:
-              //     mainTopo.$toPage({
-              //       name: "performanceDetail",
-              //       params: {
-              //         meta: model.resourceClass,
-              //         id: model.resourceId
-              //       }
-              //     });
-              //     break;
-              //   case 3:
-              //     mainTopo.$toPage({
-              //       name: "resourceShow",
-              //       params: {
-              //         meta: model.resourceClass,
-              //         id: model.resourceId,
-              //         template: 'resource',
-              //       }
-              //     });
-              //     break;
-              //   default:
-              //     mainTopo.$message.info('click ' + item.label);
-              //     break;
-              // }
-            },
-          })
-        }
-      })
+            })
+            menuBody.innerHTML = html;
+            menuBody.addEventListener('click', (evt) => {
+              const type = evt.target.getAttribute('data-event-type');
+              contextEvent(mainTopo, type, model);
+            })
+
+          }
+        })
+      }
+
+      // 配置了右键菜单
+      if (config.contextMenuInfo?.length > 0 && !config?.hasDeleted) {
+        setTimeout(() => {
+          const menuContainer = document.getElementsByClassName("custom-topo-class")[0];
+          menuContainer.style.opacity = 1;
+        }, 100)
+        config.contextMenuInfo.forEach(item => {
+          if (item.checked) {
+            result.push({
+              label: item.label,
+              onClick: () => {
+                if (config.hasDeleted) {
+                  mainTopo.$message.error("资源已删除");
+                  return;
+                }
+                contextEvent(mainTopo, item.name, model);
+              },
+            })
+          }
+        })
+      }
     }
-
-
   }
 
   return result;
@@ -246,34 +235,3 @@ export const getNodes = (mainTopo, item) => {
 }
 
 export default getNodes;
-
-// { label: "前进(F)", disabled: true },
-// { label: "重新加载(R)", divided: true, icon: "el-icon-refresh" },
-// { label: "另存为(A)..." },
-// { label: "打印(P)...", icon: "el-icon-printer" },
-// { label: "投射(C)...", divided: true },
-// {
-//   label: "使用网页翻译(T)",
-//   divided: true,
-//   minWidth: 0,
-//   children: [
-//     { label: "翻译成简体中文" },
-//     { label: "翻译成繁体中文" },
-//   ],
-// },
-// {
-//   label: "截取网页(R)",
-//   minWidth: 0,
-//   children: [
-//     {
-//       label: "截取可视化区域",
-//       onClick: () => {
-//         this.message = "截取可视化区域";
-//         console.log("截取可视化区域");
-//       },
-//     },
-//     { label: "截取全屏" },
-//   ],
-// },
-// { label: "查看网页源代码(V)", icon: "el-icon-view" },
-// { label: "检查(N)" },

@@ -644,7 +644,6 @@ export default {
     },
 
     onSelect(item) {
-      console.log("🚀 ~ onSelect ~ item:", item);
       this.$set(this.data, item.protocol, {
         ...item,
         status: 0,

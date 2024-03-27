@@ -344,7 +344,9 @@ export default {
         edges.forEach((item) => {
           const { type } = item.getModel();
           if (type === 'topo-polyline') {
-            item.update({})
+            this.$nextTick(() => {
+              item.update({})
+            })
           }
 
         });
