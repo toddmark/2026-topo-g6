@@ -415,7 +415,6 @@ export default {
 
             // 如果是默认图片(非用户自定义)，则需要查询上级的图片资源是否更新
             if (!currentObj.config.hasImged) {
-              console.log("item", item.icon);
               if (item.icon) {
                 currentObj.img = item.icon;
               }

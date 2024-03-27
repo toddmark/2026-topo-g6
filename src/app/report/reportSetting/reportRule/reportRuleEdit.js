@@ -169,12 +169,12 @@ export default {
       // ],
       startPickerOptions: {
         disabledDate: (time) => {
-          return time.getTime() > new Date(this.form.endTime).getTime();
+          return time.getTime() > new Date(this.__formatTime(this.form.endTime, 'yyyy-MM-DD') + ' 00:00:00').getTime();
         },
       },
       endPickerOptions: {
         disabledDate: (time) => {
-          return time.getTime() < new Date(this.form.startTime).getTime();
+          return time.getTime() < new Date(this.__formatTime(this.form.startTime, 'yyyy-MM-DD') + ' 00:00:00').getTime();
         },
       },
       childFilter: {},
@@ -371,6 +371,13 @@ export default {
       try{
         this.$refs.form.validate((valid) => {
           if (valid) {
+            if(this.form.cycleType == 'custom' && (new Date(this.form.startTime).getTime() >= new Date(this.form.endTime).getTime())) {
+              this.$message({
+                message: '自定义开始时间不能晚于或等于结束时间',
+                type: 'warning'
+              });
+              return
+            }
             if(this.form.cycleType == 'custom') {
               this.form.mode = '1'
             } else {
