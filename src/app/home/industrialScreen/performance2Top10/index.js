@@ -228,11 +228,12 @@ export default {
     updateChart() {
       if (!this.chart) {
         this.chart = echarts.init(this.$refs.dataChart, 'hiteTheme')
+        let _this = this;
         this.chart.on('mouseover', 'series', () => {
-          this.manualHover = true;
+          _this.manualHover = true;
         });
         this.chart.on('globalout', () => {
-          this.manualHover = false;
+          _this.manualHover = false;
         });
       }
       let data = this.dataList[this.currentTabIndex];
