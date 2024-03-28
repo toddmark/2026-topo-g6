@@ -1,7 +1,8 @@
 <template>
   <el-tabs v-model="ac" :tab-position="tabPosition" :type="element.parameters.type == 'card' ? 'card' : element.parameters.type == 'border-card' ? 'border-card' : undefined" :class="['tabs-view', { 'header-center': !element.parameters.type || element.parameters.type == 'default' }]">
     <template v-for="(child, index) in element.children">
-      <el-tab-pane :key="index" :label="child.label" :name="child.name" v-if="child.hidden != true">
+      <el-tab-pane :key="index" :name="child.name" v-if="child.hidden != true">
+        <span class="label__customize" slot="label">{{ child.label }}</span>
         <form-tab-view :ref="child.name" v-if="ac == child.name" v-model="value" :mode="mode" :element="child"
           :form="form" :temp="temp" :in-sight="true" :readonly="readonly">
         </form-tab-view>
@@ -128,3 +129,19 @@ export default {
   },
 };
 </script>
+<style lang="scss" scoped>
+::v-deep {
+  .el-tabs__header {
+    .el-tabs__item {
+      height: 36px !important;
+      line-height: 36px !important;
+      padding: 0;
+
+      .label__customize {
+        display: inline-block;
+        padding: 0 16px;
+      }
+    }
+  }
+}
+</style>
