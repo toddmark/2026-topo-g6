@@ -84,6 +84,7 @@ export default {
           { name: "name", label: "指标项标识", width: 100, sortable: false },
           { name: "label", label: "指标项名称", width: 100, sortable: false },
           { name: "alias", label: "别名", width:150, type:"input", sortable:false},
+          { name: "unitConverter", label: "单位转换", width: 130, widthFixed:true, type: 'template', sortable: false }
         ],
         sort: { column: 'updatedTime',order: 'desc'},
       }
@@ -210,7 +211,10 @@ export default {
           this.form.indicator = indicator.name
           this.form.indicatorType = indicator.type
           this.form.indicatorId = indicator.id
-          this.form.metricsItemsPage = indicator.items
+          this.form.metricsItemsPage = indicator.items.map(item => {
+            this.$set(item, 'unitConverter', false)
+            return item
+          })
           this.form.indicatorItem = this.form.metricsItemsPage.map(item => item.name)
           this.$nextTick(() => {
             this.form.metricsItemsPage.forEach(item => {

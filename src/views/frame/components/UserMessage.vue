@@ -115,10 +115,6 @@ export default {
   },
   created() {
     this.loadTotal();
-
-    // window.loadTotal = (...args) => {
-    //   this.loadTotal(...args);
-    // };
   },
   mounted() {
     this.theme = window.localStorage.getItem('theme') || 'dark'
@@ -149,6 +145,7 @@ export default {
         this.show = false;
       } else {
         this.show = true;
+        this.loadList();
       }
     },
     loadList(){
@@ -283,8 +280,6 @@ export default {
       handler(val){
         if (val === 0) {
           this.list = [];
-        } else {
-          this.loadList();
         }
       }
     }

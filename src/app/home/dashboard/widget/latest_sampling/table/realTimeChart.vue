@@ -526,7 +526,7 @@ export default {
               return ''
             }
             let str = ''
-            str += utils.timestampToString(params[0].value[0], 'MM-dd HH:mm:ss') + "<br />";
+            str += utils.timestampToString(params[0].value[0], 'MM-dd HH:mm') + "<br />";
             params.forEach(param => {
               str += param.marker + (param.value[1] != null ? param.value[1] : '') + (param.value[2] != null ? param.value[2] : '') + "<br />";
             })
@@ -548,7 +548,7 @@ export default {
           bottom: 20,
           xAxisIndex: 0,
           labelFormatter: params => {
-            let str = utils.timestampToString(params, 'MM-dd HH:mm:ss').replace(' ', '\n')
+            let str = utils.timestampToString(params, 'MM-dd HH:mm').replace(' ', '\n')
             return str
           }
         }],
@@ -581,7 +581,7 @@ export default {
             align: 'center',
             hideOverlap: true,
             formatter: function (value, index) {
-              return utils.timestampToString(value, 'MM-dd HH:mm:ss')
+              return utils.timestampToString(value, 'MM-dd HH:mm')
             }
           },
         },
