@@ -23,7 +23,7 @@
                                  v-model="expand.row.itemPage" no-hover>
                 <template v-slot:row="scope">
                   <template v-if="scope.column.name == 'preValue'">
-                    <template v-if="scope.row.indicatorName == 'system' && scope.row.itemName == 'upTime'">
+                    <template v-if="(scope.row.indicatorName == 'system' && scope.row.itemName == 'upTime') || (scope.row.indicatorName == 'host_info' && scope.row.itemName == 'uptime')">
                       {{ __formatDiff(scope.row.preValue * 10) }}
                     </template>
                     <template v-else>
@@ -31,7 +31,7 @@
                     </template>
                   </template>
                   <template v-if="scope.column.name == 'lastValue'">
-                    <template v-if="scope.row.indicatorName == 'system' && scope.row.itemName == 'upTime'">
+                    <template v-if="(scope.row.indicatorName == 'system' && scope.row.itemName == 'upTime') || (scope.row.indicatorName == 'host_info' && scope.row.itemName == 'uptime')">
                       {{ __formatDiff(scope.row.lastValue * 10) }}
                     </template>
                     <template v-else>
@@ -142,12 +142,12 @@ export default {
           actions: [
             {
               label: "历史数据", icon: "&#xe633;", act: this.showHistoryChart, hide: true, validate: (row, index) => {
-                return row.dataType != 'string' && row.dataType != 'enum' && !row.isKey && row.dataType != 'timetick' && (row.indicatorName != 'system' || (row.indicatorName == 'system' && row.itemName != 'upTime'));
+                return row.dataType != 'string' && row.dataType != 'enum' && !row.isKey && row.dataType != 'timetick' && (row.indicatorName != 'host_info' || (row.indicatorName == 'host_info' && row.itemName != 'uptime')) && (row.indicatorName != 'system' || (row.indicatorName == 'system' && row.itemName != 'upTime'));
               }
             },
             {
               label: "实时数据", icon: "&#xe632;", act: this.showRealTimeChart, hide: true, validate: (row, index) => {
-                return row.dataType != 'string' && row.dataType != 'enum' && !row.isKey && row.dataType != 'timetick' && row.indicatorName != 'ip_status' && row.indicatorName != 'dev_status' && this.settingData.resourceClass != 'Link' && this.settingData.resourceClass != 'PhysicalLink' && (row.indicatorName != 'system' || (row.indicatorName == 'system' && row.itemName != 'upTime'));
+                return row.dataType != 'string' && row.dataType != 'enum' && !row.isKey && row.dataType != 'timetick' && row.indicatorName != 'ip_status' && row.indicatorName != 'dev_status' && this.settingData.resourceClass != 'Link' && this.settingData.resourceClass != 'PhysicalLink' && (row.indicatorName != 'host_info' || (row.indicatorName == 'host_info' && row.itemName != 'uptime'))  && (row.indicatorName != 'system' || (row.indicatorName == 'system' && row.itemName != 'upTime'));
               }
             }
           ]
