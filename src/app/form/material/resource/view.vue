@@ -70,6 +70,7 @@ export default {
   },
   methods: {
     onLoad(params){
+      console.log("load");
       scriptUtils.elementScript(this.element, this.form, "load", null, params, null, this.data, this.mode);
     },
     onChange(val, content){
