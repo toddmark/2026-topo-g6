@@ -23,6 +23,7 @@
               <template #headers>
                 <hite-button v-permission="$ifLikeAdministrator() || [`cmdb:resource:${current.name}:add`]" @click="addClick" v-if="notAbstract">新增</hite-button>
                 <hite-button v-permission="$ifLikeAdministrator() || [`cmdb:resource:${current.name}:del`]" @click="batchDelete">删除</hite-button>
+                <hite-button v-if="hasDiscovery(current.name,true)" @click="openBatchResourceDiscovery(current.name)">刷新</hite-button>
                 <hite-button @click="exportResource" v-if="showExport">导出</hite-button>
               </template>
             </hite-main-table>

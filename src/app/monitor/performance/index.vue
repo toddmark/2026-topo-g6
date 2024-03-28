@@ -3,7 +3,7 @@
     <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
         <div class="left-flexible-wrapper">
-          <hite-tree class="filter-tree" :data="metaTree" :props="treeProps" :highlight-current="true"
+          <hite-tree class="filter-tree" :data="metaTree" :props="treeProps" :highlight-current="true" :render-content="renderNode"
             :expand-on-click-node="false" node-key="name" default-expand-all @current-change="metaChange" ref="tree">
           </hite-tree>
         </div>
@@ -15,12 +15,14 @@
               <template #headers v-if="$hasPermission('monitor:performance:enable')">
                 <hite-button @click="batch(true);">启用</hite-button>
                 <hite-button @click="batch(false);">停用</hite-button>
+                <hite-button v-if="hasDiscovery(current,true)" @click="openBatchResourceDiscovery(current)">刷新</hite-button>
               </template>
             </hite-main-table>
           </div>
         </section>
       </div>
     </left-right-template>
+    <discovery-dialog :plan="discovery.plan" :mode="discovery.mode" v-if="discovery.visible" @done="closeDiscovery" :disableItems="discovery.disableItems"></discovery-dialog>
   </div>
 </template>
 
@@ -36,6 +38,23 @@
   .rightsideBody {
     .form-wrapper {
       height: 100%;
+    }
+  }
+}
+.custom-tree-node {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  .node-btns {
+    display: flex;
+    align-items: center;
+    visibility: hidden;
+  }
+  &:hover {
+    .node-btns {
+      visibility: visible;
     }
   }
 }
