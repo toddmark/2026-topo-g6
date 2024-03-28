@@ -302,10 +302,41 @@ export default {
             const lineData = this.form[i].data.map(item => ({
               value: [item.time, item.value, this.form[i].unit],
             }))
+            lineData[20].value[1]= 4000
             seriesData.push({
               type: 'line',
               name: this.form[i].alias,
-              symbolSize: lineData && lineData.length == 1 ? 5 : 0,
+              symbolSize: (params, data) => {
+                if(params[1] != null && params[1] !== '') {
+                  const dataIndex = data.dataIndex
+                  if(dataIndex == 0) { //第一个点
+                    if(dataIndex + 1 < lineData.length) {
+                      if(lineData[dataIndex + 1].value[1] == null || lineData[dataIndex + 1].value[1]  == '') {
+                        return 5
+                      }
+                      return 0
+                    } else { // 只有一个点
+                      return 5
+                    }
+                  } else if(dataIndex == lineData.length - 1) { // 最后一个点
+                    if(dataIndex - 1 >= 0) {
+                      if(lineData[dataIndex - 1].value[1]  == null || lineData[dataIndex - 1].value[1]  == '') {
+                        return 5
+                      }
+                      return 0
+                    } else { // 只有一个点
+                      return 0
+                    }
+                  } else {
+                    if((lineData[dataIndex - 1].value[1]  != null && lineData[dataIndex - 1].value[1]  !== '') || (lineData[dataIndex + 1].value[1]  != null && lineData[dataIndex + 1].value[1]  !== '')) {
+                      return 0
+                    } else {
+                      return 5
+                    }
+                  }
+                }
+                return 0
+              },
               smooth: true,
               yAxisIndex: 0,
               itemStyle: {
@@ -477,7 +508,37 @@ export default {
                 seriesData.push({
                   type: 'line',
                   name: item.alias,
-                  symbolSize: lineData && lineData.length == 1 ? 5 : 0,
+                  symbolSize: (params, data) => {
+                    if(params[1] != null && params[1] !== '') {
+                      const dataIndex = data.dataIndex
+                      if(dataIndex == 0) { //第一个点
+                        if(dataIndex + 1 < lineData.length) {
+                          if(lineData[dataIndex + 1].value[1]  == null || lineData[dataIndex + 1].value[1]  == '') {
+                            return 5
+                          }
+                          return 0
+                        } else { // 只有一个点
+                          return 5
+                        }
+                      } else if(dataIndex == lineData.length - 1) { // 最后一个点
+                        if(dataIndex - 1 >= 0) {
+                          if(lineData[dataIndex - 1].value[1]  == null || lineData[dataIndex - 1].value[1]  == '') {
+                            return 5
+                          }
+                          return 0
+                        } else { // 只有一个点
+                          return 0
+                        }
+                      } else {
+                        if((lineData[dataIndex - 1].value[1]  != null && lineData[dataIndex - 1].value[1]  !== '') || (lineData[dataIndex + 1].value[1]  != null && lineData[dataIndex + 1].value[1]  !== '')) {
+                          return 0
+                        } else {
+                          return 5
+                        }
+                      }
+                    }
+                    return 0
+                  },
                   smooth: true,
                   yAxisIndex: unitIndxObj[(item.unit == null || item.unit == '') ? 'no-unit' : item.unit],
                   itemStyle: {
@@ -823,7 +884,37 @@ export default {
             seriesData.push({
               type: 'line',
               name: this.form[i].alias,
-              symbolSize: lineData && lineData.length == 1 ? 5 : 0,
+              symbolSize: (params, data) => {
+                if(params[1] != null && params[1] !== '') {
+                  const dataIndex = data.dataIndex
+                  if(dataIndex == 0) { //第一个点
+                    if(dataIndex + 1 < lineData.length) {
+                      if(lineData[dataIndex + 1].value[1]  == null || lineData[dataIndex + 1].value[1]  == '') {
+                        return 5
+                      }
+                      return 0
+                    } else { // 只有一个点
+                      return 5
+                    }
+                  } else if(dataIndex == lineData.length - 1) { // 最后一个点
+                    if(dataIndex - 1 >= 0) {
+                      if(lineData[dataIndex - 1].value[1]  == null || lineData[dataIndex - 1].value[1]  == '') {
+                        return 5
+                      }
+                      return 0
+                    } else { // 只有一个点
+                      return 0
+                    }
+                  } else {
+                    if((lineData[dataIndex - 1].value[1]  != null && lineData[dataIndex - 1].value[1]  !== '') || (lineData[dataIndex + 1].value[1]  != null && lineData[dataIndex + 1].value[1]  !== '')) {
+                      return 0
+                    } else {
+                      return 5
+                    }
+                  }
+                }
+                return 0
+              },
               smooth: true,
               yAxisIndex: 0,
               itemStyle: {
@@ -995,7 +1086,37 @@ export default {
                 seriesData.push({
                   type: 'line',
                   name: item.alias,
-                  symbolSize: lineData && lineData.length == 1 ? 5 : 0,
+                  symbolSize: (params, data) => {
+                    if(params[1] != null && params[1] !== '') {
+                      const dataIndex = data.dataIndex
+                      if(dataIndex == 0) { //第一个点
+                        if(dataIndex + 1 < lineData.length) {
+                          if(lineData[dataIndex + 1].value[1]  == null || lineData[dataIndex + 1].value[1]  == '') {
+                            return 5
+                          }
+                          return 0
+                        } else { // 只有一个点
+                          return 5
+                        }
+                      } else if(dataIndex == lineData.length - 1) { // 最后一个点
+                        if(dataIndex - 1 >= 0) {
+                          if(lineData[dataIndex - 1].value[1]  == null || lineData[dataIndex - 1].value[1]  == '') {
+                            return 5
+                          }
+                          return 0
+                        } else { // 只有一个点
+                          return 0
+                        }
+                      } else {
+                        if((lineData[dataIndex - 1].value[1]  != null && lineData[dataIndex - 1].value[1]  !== '') || (lineData[dataIndex + 1].value[1]  != null && lineData[dataIndex + 1].value[1]  !== '')) {
+                          return 0
+                        } else {
+                          return 5
+                        }
+                      }
+                    }
+                    return 0
+                  },
                   smooth: true,
                   yAxisIndex: unitIndxObj[(item.unit == null || item.unit == '') ? 'no-unit' : item.unit],
                   itemStyle: {

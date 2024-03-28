@@ -12,7 +12,7 @@
                     {{ item.columnDesc }}&nbsp;:&nbsp&nbsp;
                   </hite-col>
                   <hite-col :span="11" style="text-align: left!important;font-weight: 400!important;">
-                    {{ item.result || '--' }}
+                    {{ formatResult(item.result) }}
                   </hite-col>
                 </hite-row>
               </div>

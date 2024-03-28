@@ -159,7 +159,7 @@ export default {
             if (res.status == 200) {
               let operation = {
                 actions: [
-                  { name: "config", label: "查看资源", icon: "setting", act: this.rowAction },
+                  { name: "config", label: "资源详情", icon: "setting", act: this.rowAction },
                   { name: "start", label: "启用", icon: "start", act: this.rowAction, permission: "monitor:performance:enable", hide: true, validate:(row, index)=>{
                     return row.monitorState == "0";
                   }},

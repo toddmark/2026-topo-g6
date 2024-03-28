@@ -8,7 +8,7 @@ export default {
   components: {},
   model: {
     prop: 'value',
-    event: ['action', 'rowClick']
+    event: ['action', 'rowClick', 'change']
   },
   props: {
     config: {
@@ -77,10 +77,11 @@ export default {
       allSelectable: true,
       firstInitValue: true,
       heightWatched: false,
-      tableKey: 1,
       indicators: [],
       resourceId2Indicator: {},
-      resizeObserver: null
+      resizeObserver: null,
+      // tableData是value的copy，目的是可以在内部操作数据，刷新el-table
+      tableData: [],
     };
   },
   created() {
@@ -433,8 +434,9 @@ export default {
         easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
         onEnd: ({newIndex, oldIndex}) => {
           if (newIndex == oldIndex) return
-          const currRow = this.value.splice(oldIndex, 1)[0]
-          this.value.splice(newIndex, 0, currRow)
+          // 下面的副作用是确定的，排序需要改变外面传进来的数组
+          const currRow = this.tableData.splice(oldIndex, 1)[0]
+          this.tableData.splice(newIndex, 0, currRow);
         }
       })
     },
@@ -481,20 +483,17 @@ export default {
 
       return columnClassNames.join(" ");
     },
-    refreshTable() {
-      this.tableKey += 1;
-    },
     queryIndicatorsOnValueChange() {
       const indicators = getArray(this.indicators);
-      const value = getArray(this.value);
-      if (indicators.length > 0 && value.length > 0) {
-        const resourceIds = value.map((item) => item.id);
+      const tableData = getArray(this.tableData);
+      if (indicators.length > 0 && tableData.length > 0) {
+        const resourceIds = tableData.map((item) => item.id);
         const reqData = {resourceIds, indicators};
         indicatorService.queryBatchResourceIndicator(reqData)
           .then((res) => {
             if (res.status == 200) {
               this.resourceId2Indicator = getObject(res.data);
-              this.refreshTable();
+              this.tableData = [...this.tableData];
             }
           })
       }
@@ -564,6 +563,13 @@ export default {
   watch: {
     value: {
       handler(v) {
+        // 相同引用，不更新
+        if (this.tableData === v) {
+          return;
+        }
+
+        this.tableData = v;
+
         if (this.config.selectMode == "multi") {
           const ifFunction = typeof this.config.isSelect === "function";
           const ifSelectableFunction = typeof this.config.selectable === "function";
@@ -613,6 +619,14 @@ export default {
         this.queryIndicatorsOnValueChange();
       },
       immediate: true,
+    },
+    tableData: {
+      handler(v) {
+        if (v !== this.value) {
+          this.$emit("change", v);
+        }
+      },
+      deep: true,
     },
     "config.selection": {
       handler(v) {

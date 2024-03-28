@@ -178,7 +178,37 @@ export default {
                 color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
                 show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
               },
-              symbolSize: seriesData && seriesData.length == 1 ? 5 : 0,
+              symbolSize: (params, data) => {
+                if(params[1] != null && params[1] !== '') {
+                  const dataIndex = data.dataIndex
+                  if(dataIndex == 0) { //第一个点
+                    if(dataIndex + 1 < seriesData.length) {
+                      if(seriesData[dataIndex + 1][1]  == null || seriesData[dataIndex + 1][1]  == '') {
+                        return 5
+                      }
+                      return 0
+                    } else { // 只有一个点
+                      return 5
+                    }
+                  } else if(dataIndex == seriesData.length - 1) { // 最后一个点
+                    if(dataIndex - 1 >= 0) {
+                      if(seriesData[dataIndex - 1][1]  == null || seriesData[dataIndex - 1][1]  == '') {
+                        return 5
+                      }
+                      return 0
+                    } else { // 只有一个点
+                      return 0
+                    }
+                  } else {
+                    if((seriesData[dataIndex - 1][1]  != null && seriesData[dataIndex - 1][1]  !== '') || (seriesData[dataIndex + 1][1]  != null && seriesData[dataIndex + 1][1]  !== '')) {
+                      return 0
+                    } else {
+                      return 5
+                    }
+                  }
+                }
+                return 0
+              },
               lineStyle: {
                 color: '#F84040'
               },

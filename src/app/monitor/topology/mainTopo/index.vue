@@ -1279,7 +1279,7 @@ export default {
           return acc;
         }, {});
 
-        this.graph.getNodes()?.forEach((item) => {
+        this.graph?.getNodes()?.forEach((item) => {
           const { resourceId } = item.getModel();
           const condition = Object.keys(allResource).includes(
             resourceId?.toString()
@@ -1299,7 +1299,7 @@ export default {
           return acc;
         }, {});
 
-        this.graph.getNodes()?.forEach((item) => {
+        this.graph?.getNodes()?.forEach((item) => {
           const { resourceId, config } = item.getModel();
           const condition = Object.keys(allPerformance).includes(
             resourceId?.toString()
@@ -1322,7 +1322,7 @@ export default {
           }
         });
 
-        this.graph.getEdges()?.forEach((item) => {
+        this.graph?.getEdges()?.forEach((item) => {
           const { style, resourceId, config } = item.getModel();
 
           const condition = Object.keys(allPerformance).includes(

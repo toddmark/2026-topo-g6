@@ -56,7 +56,7 @@
                           class="test-btn"
                           v-if="data[item.value].id"
                           @click="
-                            reconnect(mode.id, data[item.value].id, item.value)
+                            reconnect({ id: mode.id, credentialId: data[item.value].id, type: item.value })
                           "
                           icon="&#xe690;"
                         >
@@ -606,7 +606,9 @@ export default {
       }
     },
 
-    reconnect(id, credentialId, type) {
+    reconnect({ id, credentialId, type }) {
+      this.data[type].status = 0;
+
       toolService
         .testConnection(id, credentialId)
         .then((res) => {

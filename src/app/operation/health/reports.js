@@ -94,7 +94,7 @@ export default {
         params: {
           id: row.id
         }
-      }, true)
+      })
     },
     changeStatusColor(status) {
       if (status === '0') {
