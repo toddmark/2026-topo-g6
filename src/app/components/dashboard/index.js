@@ -143,16 +143,21 @@ export default {
     },
     zoomWidget(item) {
       item.zoom = !item.zoom
-      const ele = document.querySelector('#widget-item' + item.i)
+      const ele = document.querySelectorAll('.widget-item' + item.i)
+      if(ele && ele.length > 0) {
+        ele.forEach(e => {
+          e.parentNode.removeChild(e)
+        })
+      }
       if(item.zoom) {
         let dashboardContainer = document.querySelector('.performance-detail')
         if(!dashboardContainer) {
           dashboardContainer = document.querySelector('#dm'+ this.dashboardMetaId)
         }
-        dashboardContainer.appendChild(ele)
+        dashboardContainer.appendChild(ele[0])
       } else {
         const gridItem = document.querySelector('#grid-item' + item.i)
-        gridItem.appendChild(ele)
+        gridItem.appendChild(ele[0])
       }
     }
   }
