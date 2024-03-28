@@ -148,15 +148,15 @@
                   colInfo = metricsItem
                 }
                 let label = ''
-                if(metricsItem.alias != null && metricsItem.alias != '') {
+                if(metricsItem.alias != null && metricsItem.alias != '') { // 起了别名，就不带单位
                   label = metricsItem.alias
-                  if(metricsItem && metricsItem.unit) {
-                    label += '('+ metricsItem.unit +')'
-                  }
+                  // if(metricsItem && metricsItem.unit) {
+                  //   label += '('+ metricsItem.unit +')'
+                  // }
                 } else {
                   label = metricsItem.label
-                  if(metricsItem && metricsItem.unit) {
-                    label += '('+ metricsItem.unit +')'
+                  if(metricsItem && metricsItem.unit && !metricsItem.unitConverter) { // 如果要进行单位转换，则单位不加在表头，而是拼在数值后面
+                    label += '('+ metricsItem.unit +')'              
                   }
                 }
                 return {
@@ -170,8 +170,22 @@
                 }
 
               })
+              const unitObj = {}
+              this.settingData.metricsItemsPage.forEach(item => {
+                unitObj[item.name] = {
+                  unitConverter: item.unitConverter,
+                  unit: item.unit
+                }
+              })
               if(res.data[0].objectList != null && res.data[0].objectList.length > 0) {
                 this.showLoading = false
+                res.data[0].objectList.forEach(o => {
+                  for(let key in o) {
+                    if(o[key] != null && o[key] !== '' && unitObj[key] && unitObj[key].unitConverter && unitObj[key].unit) {
+                      o[key] = this.__tFormatUnit(o[key], unitObj[key].unit)
+                    }
+                  }
+                })
                 this.page = res.data[0].objectList
                 this.pageCopy = JSON.parse(JSON.stringify(this.page))
                 this.tableConfig.total = this.page.length
@@ -201,6 +215,9 @@
                         val = colInfo.dict && this.$store.getters.dictionaryInfo[colInfo.dict].options.find(v => v.value == vs[key]).label || vs[key]
                       } else {
                         val = vs[key]
+                        if(val != null && val !== '' && metricsItem.unitConverter && metricsItem.unit) {
+                          val = this.__tFormatUnit(val, metricsItem.unit)
+                        }
                       }
                     }
                   }
@@ -214,12 +231,12 @@
                 let label = ''
                 if(metricsItem.alias != null && metricsItem.alias != '') {
                   label = metricsItem.alias
-                  if(metricsItem && metricsItem.unit) {
-                    label += '('+ metricsItem.unit +')'
-                  }
+                  // if(metricsItem && metricsItem.unit) {
+                  //   label += '('+ metricsItem.unit +')'
+                  // }
                 } else {
                   label = metricsItem.label
-                  if(metricsItem && metricsItem.unit) {
+                  if(metricsItem && metricsItem.unit && !metricsItem.unitConverter) {
                     label += '('+ metricsItem.unit +')'
                   }
                 }

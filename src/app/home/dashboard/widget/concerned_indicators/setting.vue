@@ -72,6 +72,9 @@
                           @onManualSelectAllChange="indicatorItemSelectChange"
                           @rank-change="rankChange"
                         >
+                        <template v-slot:row="scope">
+                          <hite-checkbox v-if="scope.column.name =='unitConverter'" v-model="scope.row.unitConverter"></hite-checkbox>
+                        </template>
                       </hite-static-table>
                     </hite-form-item>
                   </hite-col>
