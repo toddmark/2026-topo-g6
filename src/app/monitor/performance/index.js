@@ -168,8 +168,10 @@ export default {
                   }}
                 ]
               };
-              this.tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);
-              this.tableConfig.sort =  { column: "label", order: "asc" };
+              let tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);
+              tableConfig.sort =  { column: "label", order: "asc" };
+              tableConfig.refresh = {topics: "meta_object_resource_change"};
+              this.tableConfig = tableConfig;
               this.tableLoaded = true;
             }
           }).catch(err => {
