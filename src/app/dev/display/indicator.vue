@@ -218,7 +218,7 @@ export default {
       const successFn = (res) => {
         if (res.status === 200) {
           this.settings = res.data;
-          this.configTable = this.settings.customEffect
+          this.configTable = this.settings.customEffect.length > 0
             ? this.settings.customConfig
             : this.settings.extendConfig;
           this.$nextTick(() => {
@@ -278,8 +278,14 @@ export default {
     },
 
     customEffectChange(val) {
-      // !只要切换，一律从父节点获取新的值
-      this.configTable = this.settings.extendConfig;
+      if (val) {
+        this.configTable = this.settings.customConfig;
+        if (this.settings.customConfig.length === 0) {
+          this.configTable = this.settings.extendConfig;
+        }
+      } else {
+        this.configTable = this.settings.extendConfig;
+      }
     },
 
     typeChange(val) {

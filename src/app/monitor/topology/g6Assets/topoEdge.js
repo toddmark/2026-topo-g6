@@ -9,13 +9,13 @@ import { AlarmLevel } from "./utils";
  *
  */
 
-const TopoEdge = (options,unregister) => {
+const TopoEdge = (options, unregister) => {
 
-  if(unregister){
-    G6.registerEdge('topo-line',{},'line');
-    G6.registerEdge('topo-quadratic',{},'quadratic');
-    G6.registerEdge('topo-polyline',{},'polyline');
-    G6.registerEdge('topo-cubic',{},'cubic');
+  if (unregister) {
+    G6.registerEdge('topo-line', {}, 'line');
+    G6.registerEdge('topo-quadratic', {}, 'quadratic');
+    G6.registerEdge('topo-polyline', {}, 'polyline');
+    G6.registerEdge('topo-cubic', {}, 'cubic');
     return;
   }
 
@@ -96,6 +96,8 @@ const TopoEdge = (options,unregister) => {
 
     let { config, labelCfg, showLabel, stpStatus, workingState,
       alarmCount, maxLevel, style } = cfg;
+
+    // alarmCount = 10;
 
     // 告警动画处理
     const alarmCircle = shape.getPoint(0.5);

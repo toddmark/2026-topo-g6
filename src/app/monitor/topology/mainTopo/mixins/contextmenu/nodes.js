@@ -1,8 +1,34 @@
 import resourceService from "@/api/cmdb/resourceService";
 import toolService from "@/api/operation/toolService";
 import { name2Config } from "@/app/components/protocols/utils/config.js"
+import credentialService from '@/api/monitor/credentialService.js';
 
 // this: mainTopo
+
+function fetchCredential(id, type, fn) {
+  credentialService.getResourceCredential(id).then(res => {
+    if (res.status == 200) {
+      if (res.data != null) {
+        for (let key in res.data) {
+          if (key === type) {
+            const credentialObj = res.data[key];
+            credentialService.get(credentialObj.credential).then((res) => {
+              if (res.status === 200) {
+                if (typeof fn === 'function') {
+                  fn(res);
+                }
+              } else {
+                // this.$message.error(res.message);
+                this.$errorTip(res.message);
+              }
+            })
+          }
+        }
+
+      }
+    }
+  })
+}
 
 function contextEvent(mainTopo, type, model) {
   switch (type) {
@@ -63,22 +89,30 @@ function contextEvent(mainTopo, type, model) {
       // snmp 测试
       const snmpConnNewConfig = name2Config("snmp_conn");
       snmpConnNewConfig.params.ipAddress = model.config.resourceInfo.ip;
-      snmpConnNewConfig.visible = true;
-      mainTopo.snmpConnConfig = snmpConnNewConfig;
+
+      fetchCredential(model.resourceId, 'snmp', (res) => {
+        snmpConnNewConfig.visible = true;
+        mainTopo.snmpConnConfig = snmpConnNewConfig;
+        snmpConnNewConfig.props.visitKeyItems = JSON.parse(JSON.stringify(res.data));
+      })
       break;
 
     case "ssh":
       const sshNewConfig = name2Config("ssh");
       sshNewConfig.params.ipAddress = model.config.resourceInfo.ip;
-      sshNewConfig.visible = true;
-      mainTopo.sshConfig = sshNewConfig;
+      fetchCredential(model.resourceId, 'ssh', (res) => {
+        sshNewConfig.visible = true;
+        sshNewConfig.params.userName = res.data.parameters.username;
+        sshNewConfig.params.password = res.data.parameters.password;
+        sshNewConfig.params.port = res.data.parameters.port;
+        mainTopo.sshConfig = sshNewConfig;
+      })
       break;
 
     case "snmp":
-      // snmp 测试
+      // snmp
       const snmpNewConfig = name2Config("snmp");
       snmpNewConfig.params.ipAddress = model.config.resourceInfo.ip;
-      // snmpNewConfig.props.visitKeyItems = JSON.parse(JSON.stringify(model.xxx));
       snmpNewConfig.visible = true;
       mainTopo.snmpConfig = snmpNewConfig;
       break;

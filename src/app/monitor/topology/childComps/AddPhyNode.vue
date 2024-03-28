@@ -271,11 +271,14 @@ export default {
           resourceId: item.resourceId,
         }));
 
-
         const newEdgeId = edgesResourceIds.map((item) => item.resourceId);
 
-        alarmService.getMaxLevel(edgesResourceIds.map((item) => item.resourceId)).then((res) => {
-          console.log("🚀 ~ alarmService.getMaxLevel ~ res:", typeof res);
+        alarmService.getMaxLevel(newEdgeId).then((res) => {
+          console.log("🚀 ~ alarmService.getMaxLevel ~ res:", res);
+          createEdge = createEdge.map((item) => {
+            item.alarmLevel = 123;
+            return item;
+          });
         });
 
         resourceService.topoPeek(edgesResourceIds).then((res) => {
@@ -291,6 +294,7 @@ export default {
             // 默认链路名称处理
             newModel.config.linkLabelType = this.topoConfig.linkLabelType;
             newModel.label = formatEdgeLabel(newModel);
+            console.log('newm',newModel.alarmLevel);
 
             this.graph.addItem("edge", newModel);
             this.graph.emit("aftercreateedge");

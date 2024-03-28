@@ -3,7 +3,7 @@ import resourceMeta from '@/app/components/meta/resource/index.vue'
 import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
 import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
 import adaptList from './adaptList.vue';
-import { protocol2Name, isShowTestBtn, hasUsernameProtocols, hasPasswordProtocols } from "./utils/config";
+import { protocol2Name, sshProtocal2Value, isShowTestBtn, hasUsernameProtocols, hasPasswordProtocols } from "./utils/config";
 import { debounce } from "lodash";
 
 export default {
@@ -118,6 +118,7 @@ export default {
         config.params.userName = userName;
         config.params.password = password;
         config.params.port = port;
+        config.params.protocol = sshProtocal2Value[this.form.protocol];
 
         config.visible = true;
         this.act = config;
