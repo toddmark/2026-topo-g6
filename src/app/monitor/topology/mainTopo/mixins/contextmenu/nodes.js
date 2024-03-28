@@ -168,7 +168,6 @@ export const getNodes = (mainTopo, item) => {
     const resourceIds = nodes.map(item => {
       return item.getModel().resourceId;
     })
-    console.log("🚀 ~ resourceIds ~ resourceIds:", resourceIds)
     result.push({
       label: "创建物理链路",
       onClick: () => {
