@@ -66,6 +66,15 @@ export default {
     }
   },
   methods: {
+    formatResult(result) {
+      if (!result) {
+        return "--";
+      }
+      if(result+""==="0.0" || result+""==="0.00" || result+""===".0" || result+""===".00"){
+        return "0";
+      }
+      return result;
+    },
     refreshChart() {
       if (this.settingData.resourceId && this.settingData.resourceId > 0) {
         this.isBusy(true)

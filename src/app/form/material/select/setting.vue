@@ -200,7 +200,7 @@ export default {
           v.isSelected = false
         }
         row.isSelected = true
-        this.element.parameters.defaultValue = row.label
+        this.element.parameters.defaultValue = row.value
       }
     },
     selectFirst(row, index) {
@@ -211,7 +211,7 @@ export default {
           v.isSelected = false
         }
         row.isSelected = true
-        this.element.parameters.defaultValue = row.label
+        this.element.parameters.defaultValue = row.value
       }
     },
     delOption(row, index) {

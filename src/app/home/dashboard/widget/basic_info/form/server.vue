@@ -127,7 +127,8 @@
             <th style="border-bottom: 0 none; vertical-align: top;">系统描述</th>
             <hite-tooltip effect="dark" :content="form.systemDesc" :disabled="form.systemDesc == null || form.systemDesc == ''" placement="top-start">
               <td colspan="3" style="padding-left: 0; padding-right: 0; border-bottom: 0 none;">
-                <textarea v-model="form.systemDesc" readonly class="mul-line-textarea" :style="'padding-top:4px;-webkit-line-clamp:' + lineClampNum + ';height:' + remarkTdHeight + 'px;'">
+                <textarea v-model="form.systemDesc" readonly class="mul-line-textarea" 
+                  :style="'padding-top:4px;border-bottom: ' + borderBottom + 'px solid transparent;-webkit-line-clamp:' + lineClampNum + ';height:' + remarkTdHeight + 'px;'">
                 </textarea>
             </td>
           </hite-tooltip>
@@ -184,6 +185,7 @@ export default {
       hintCount: 0,
       lineClampNum: 3,
       remarkTdHeight: 36,
+      borderBottom: 4,
     };
   },
   mounted() {
@@ -193,41 +195,13 @@ export default {
   methods: {
     init() {
       this.$nextTick(() => {
-        widgetService.queryWidgetByName.call(this, 'basic_info', {
-          resourceClass: this.settingData.resourceClass,
-          resourceId: this.settingData.resourceId,
-          config: this.settingData,
-        }).then(res => {
-          if (res.status == 200) {
-            this.form = res.data[0]
-            this.urgencyCount = 0
-            this.seniorCount = 0
-            this.lurgencyCount = 0
-            this.generalCount = 0
-            this.hintCount = 0
-            this.calcUpTime(this.form)
-            this.form.alarmList.forEach(item => {
-              if (item.alarmLevel == 1) {
-                this.hintCount += item.count
-              } else if (item.alarmLevel == 2) {
-                this.generalCount += item.count
-              } else if (item.alarmLevel == 3) {
-                this.lurgencyCount += item.count
-              } else if (item.alarmLevel == 4) {
-                this.seniorCount += item.count
-              } else if (item.alarmLevel == 5) {
-                this.urgencyCount += item.count
-              }
-            })
-            this.isBeeper = true
-          } else {
-            this.$refs.errNotice.open(res.message)
-          }
+        this.repaintTable().then(() => {
+          this.isBeeper = true
         })
       })
     },
     repaintTable() {
-      widgetService.queryWidgetByName.call(this, 'basic_info', {
+      return widgetService.queryWidgetByName.call(this, 'basic_info', {
         resourceClass: this.settingData.resourceClass,
         resourceId: this.settingData.resourceId,
         config: this.settingData,
@@ -276,6 +250,7 @@ export default {
       const height = this.$refs.tableBody.offsetHeight
       this.remarkTdHeight = height - 7 * 37 - 1
       this.lineClampNum = parseInt(this.remarkTdHeight / 26)
+      this.borderBottom = this.remarkTdHeight - 4 - this.lineClampNum * 26
     }
   },
 };

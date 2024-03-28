@@ -107,6 +107,7 @@ export default {
               // height: 70px;
               padding-left: 12px;
               padding-right: 12px;
+              padding-bottom: 0px;
               line-height: 26px;
               font-size: 14px;
               font-weight: 400;
@@ -118,6 +119,7 @@ export default {
               text-overflow: ellipsis;
               display: -webkit-box;
               -webkit-box-orient: vertical;
+              background-clip:content-box;
               &:focus-visible {
                 outline: none;
               }
