@@ -342,7 +342,22 @@ const TopoNode = (options, unregister) => {
             }
 
             if (name === "system.upTime") {
-              console.log("🚀 ~ renderHaloCircie ~ name:", performanceValue)
+              if (performanceValue.includes("天")) {
+                color = colorList[2];
+              } else if (performanceValue.includes("小时")) {
+                const splitArr = performanceValue.split("小时");
+                const val = Number(splitArr[0]);
+                const [min, max] = config.performance.range;
+                if (val >= min && val < max) {
+                  color = colorList[1];
+                } else if (val >= max) {
+                  color = colorList[2];
+                } else if (val < min) {
+                  color = colorList[0];
+                }
+              } else {
+                color = colorList[0];
+              }
             } else {
               const val = Number(performanceValue);
               color = colorList[0];

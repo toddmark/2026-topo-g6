@@ -344,14 +344,32 @@ const TopoNode = (options, unregister) => {
 
           const { type, option, name } = config.performance;
 
-          const val = Number(performanceValue);
-          console.log("🚀 ~ draw ~ val:", performanceValue, config.performance)
-          if (config.performance.range) {
-            const [min, max] = config.performance.range;
-            if (val > min && val < max) {
-              color = colorList[1];
-            } else if (val >= max) {
+          if (name === "system.upTime") {
+            if (performanceValue.includes("天")) {
               color = colorList[2];
+            } else if (performanceValue.includes("小时")) {
+              const splitArr = performanceValue.split("小时");
+              const val = Number(splitArr[0]);
+              const [min, max] = config.performance.range;
+              if (val >= min && val < max) {
+                color = colorList[1];
+              } else if (val >= max) {
+                color = colorList[2];
+              } else if (val < min) {
+                color = colorList[0];
+              }
+            } else {
+              color = colorList[0];
+            }
+          } else {
+            const val = Number(performanceValue);
+            if (config.performance.range) {
+              const [min, max] = config.performance.range;
+              if (val > min && val < max) {
+                color = colorList[1];
+              } else if (val >= max) {
+                color = colorList[2];
+              }
             }
           }
 
