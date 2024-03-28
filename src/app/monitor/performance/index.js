@@ -130,7 +130,7 @@ export default {
     },
     stop(row){
       if (this.btnLoading) return;
-      
+
       this.btnLoading = true;
       // let data = {id: row.id, metaClass: row.metaClass, monitorState: "0"}
       resourceService.updateStatus("0", row).then(res => {
