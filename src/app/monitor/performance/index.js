@@ -130,7 +130,7 @@ export default {
     },
     stop(row){
       if (this.btnLoading) return;
-      
+
       this.btnLoading = true;
       // let data = {id: row.id, metaClass: row.metaClass, monitorState: "0"}
       resourceService.updateStatus("0", row).then(res => {
@@ -168,7 +168,10 @@ export default {
                   }}
                 ]
               };
-              this.tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);
+              let tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);
+              tableConfig.sort =  { column: "label", order: "asc" };
+              tableConfig.refresh = {topics: "meta_object_resource_change"};
+              this.tableConfig = tableConfig;
               this.tableLoaded = true;
             }
           }).catch(err => {

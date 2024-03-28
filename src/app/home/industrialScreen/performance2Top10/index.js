@@ -225,14 +225,16 @@ export default {
     indicatorFullName(indicator) {
       return indicator.name + "." + indicator.item;
     },
+    onMouseover() {
+      this.manualHover = true;
+    },
     updateChart() {
       if (!this.chart) {
         this.chart = echarts.init(this.$refs.dataChart, 'hiteTheme')
-        this.chart.on('mouseover', 'series', () => {
-          this.manualHover = true;
-        });
+        this.$refs.dataChart.addEventListener("mousemove",this.onMouseover);
+        let _this = this;
         this.chart.on('globalout', () => {
-          this.manualHover = false;
+          _this.manualHover = false;
         });
       }
       let data = this.dataList[this.currentTabIndex];
@@ -248,6 +250,9 @@ export default {
   beforeDestroy() {
     if (this.chart) {
       this.chart.dispose();
+    }
+    if(this.$refs.dataChart){
+      this.$refs.dataChart.removeEventListener("mousemove",this.onMouseover);
     }
   },
 }
