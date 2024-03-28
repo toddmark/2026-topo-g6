@@ -169,7 +169,7 @@ export default {
                 ]
               };
               this.tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);
-              tableConfig.sort =  { column: "label", order: "asc" };
+              this.tableConfig.sort =  { column: "label", order: "asc" };
               this.tableLoaded = true;
             }
           }).catch(err => {
