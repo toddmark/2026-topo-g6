@@ -562,7 +562,6 @@ export default {
     },
 
     contextMenuCheck(data) {
-      console.log("🚀 ~ contextMenuCheck ~ data:", data);
       this.form.config.contextMenuInfo = data;
       this.$emit("updateNodeInfo", this.form);
     },
