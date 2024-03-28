@@ -52,6 +52,7 @@
                         v-model="form.resourceClass"
                         :root="root"
                         :disabled="true"
+                        ignore="Link,Subnet,device"
                       ></resource-meta>
                     </hite-form-item>
                   </hite-col>
@@ -215,13 +216,7 @@
                       </hite-form-item>
                     </hite-col>
                   </template>
-                  <template
-                    v-if="
-                      form.protocol === 'ssh' ||
-                      form.protocol === 'snmp' ||
-                      form.protocol === 'snmpv3'
-                    "
-                  >
+                  <template v-if="['ssh', 'ssh1', 'ssh2', 'snmp', 'snmpv3', 'jdbc', 'winrm'].includes(form.protocol)">
                     <!-- <hite-col :span="12" v-if="form.protocol === 'snmp'">
                     <hite-form-item label="共同体名" prop="parameters.community" key="parameters.community">
                       <hite-input

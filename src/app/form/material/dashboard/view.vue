@@ -33,7 +33,7 @@ export default {
     },
     hidden: {
       type: Boolean,
-      
+
       required: false,
       default: function () {
         return false;
@@ -53,7 +53,7 @@ export default {
   watch: {
     "mode.params":{
       handler (val){
-        console.log(val);
+        // console.log(val);
         this.params = Object.assign(this.params, val);
       }
     },

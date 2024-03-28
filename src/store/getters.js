@@ -26,6 +26,7 @@ const getters = {
   resourceMeta: state => state.meta.resource,
   componentMeta: state => state.meta.component,
   assetMeta: state => state.meta.asset,
-  dictionaryInfo: state => state.dictionary.dictionaryInfo
+  dictionaryInfo: state => state.dictionary.dictionaryInfo,
+  mmInfo: state => state.meta.mmInfo
 }
 export default getters

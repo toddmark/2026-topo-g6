@@ -384,14 +384,14 @@ import portEvent from "./g6Assets/portEvent";
 import {randomName} from "@/utils";
 import errNotice from "@/app/home/components/err-notice/index.vue"
 import devicePanelService from "@/api/dev/devicePanelService.js";
-import {debounce} from "lodash";
+import onThemeChanged from "@/app/home/dashboard/onThemeChanged.js"
 
 export default {
   name: 'panelChart',
   components: {
     errNotice
   },
-  mixins: [portEvent],
+  mixins: [portEvent,onThemeChanged],
   props: {
     settingData: {
       type: Object
@@ -441,7 +441,6 @@ export default {
       mountNodeId: randomName(12),
       customMenuId: randomName(12),
       isBeeper: false,
-      resizeObserver: null
     }
   },
   computed: {
@@ -464,25 +463,24 @@ export default {
     this.init()
   },
   beforeDestroy() {
-    if (this.resizeObserver) {
-      this.resizeObserver.disconnect();
-      this.resizeObserver = null;
-    }
     if (this.timer) {
       clearTimeout(this.timer);
     }
     window.removeEventListener("click", this.hideCustomMenu);
+    if (this.graph) {
+      this.graph.destroy();
+      this.graph = null;
+    }
   },
   methods: {
     init() {
+      this.$setThemeChangeCallbackName('repaintG6')
       this.getPortPanelData().then(() => {
         if (this.form.panel != null) {
           this.processPanelData()
           this.initG6()
-          this.watchSize(this.$refs.designerContent)
         } else {
           this.processHtmlData()
-          this.watchSize(this.$refs.htmlCanvas)
         }
         this.isBeeper = true
       })
@@ -740,23 +738,8 @@ export default {
       this.graph.render()
     },
     repaintG6() {
-      this.graph.render()
+      this.graph && this.graph.render()
     },
-    watchSize(element) {
-      if (!this.resizeObserver) {
-        this.resizeObserver = new ResizeObserver(items => {
-          items.forEach(() => {
-            this.resetSize()
-          })
-        });
-        this.$nextTick(() => {
-          this.resizeObserver.observe(element);
-        })
-      }
-    },
-    resetSize: debounce(function () {
-      this.repaintChart()
-    }, 200),
     popTooltip(item, e) {
       let html = this.getHtmlTooltipText(item)
       const tooltipDom = document.createElement("div");

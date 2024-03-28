@@ -26,7 +26,7 @@
           >
             {{ data.row.resourceLabel }}
           </a>
-          <span v-else style="color: var(--basic-font-color);">{{ data.row.resourceLabel }}</span>
+          <span v-else style="color: var(--basic-font-color);">{{ data.row.resourceLabel || "--" }}</span>
         </template>
       </template>
     </hite-main-table>

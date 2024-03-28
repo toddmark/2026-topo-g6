@@ -1,8 +1,9 @@
 import LineChart from './line/index.vue'
-import {debounce} from "lodash";
+import onSizeChanged from "@/app/home/dashboard/onSizeChanged.js"
 
 export default {
   name: 'widgetChart',
+  mixins:[onSizeChanged],
   components: {
     LineChart,
   },
@@ -19,7 +20,6 @@ export default {
     return {
       showChart: true,
       busy: false,
-      resizeObserver: null
     }
   },
   created() {
@@ -46,13 +46,7 @@ export default {
     }
   },
   mounted() {
-    this.watchSize()
-  },
-  beforeDestroy() {
-    if (this.resizeObserver) {
-      this.resizeObserver.disconnect();
-      this.resizeObserver = null;
-    }
+    this.$watchSizeChanged(this.$refs.widgetChart, this.refreshSize, 200);
   },
   computed: {},
   methods: {
@@ -62,24 +56,12 @@ export default {
         this.showChart = true
       })
     },
+    refreshSize() {
+      this.$refs.lineChart && this.$refs.lineChart.refreshSize()
+    },
     isBusy(val) {
       this.busy = val
       this.$emit('isBusy', val)
     },
-    watchSize() {
-      if (!this.resizeObserver) {
-        this.resizeObserver = new ResizeObserver(items => {
-          items.forEach(() => {
-            this.resetSize()
-          })
-        });
-        this.$nextTick(() => {
-          this.resizeObserver.observe(this.$refs.widgetChart);
-        })
-      }
-    },
-    resetSize: debounce(function () {
-      this.refreshChart()
-    }, 200),
   },
 };

@@ -103,7 +103,7 @@ export default {
     imgCoverBoxCls() {
       const { disabled, icon } = this;
       const hasIcon = Boolean(icon);
-      
+
       return { 'img-cover-disabled': disabled, "img-cover-box--has-icon": hasIcon };
     },
     accept() {
@@ -170,7 +170,7 @@ export default {
       if (file) {
         const { acceptList } = this;
         const ifAcceptFileType = acceptList.some((suffix) => this.__ends(file.name, suffix));
-        
+
         if (!ifAcceptFileType) {
           this.$message({
             message: "文件格式不正确，请重新上传！",
@@ -210,6 +210,7 @@ export default {
     onSelect(code, e) {
       this.select = code;
       this.confirmSelect();
+      this.$emit("select");
     },
     confirmSelect() {
       if (this.select === null || this.select === "") {
@@ -251,8 +252,8 @@ export default {
 .img-cover-box {
   position: relative;
   .main-icon {
-    height: 100%; 
-    width: 100%; 
+    height: 100%;
+    width: 100%;
     border-radius: 8px;
   }
   &.img-cover-disabled {

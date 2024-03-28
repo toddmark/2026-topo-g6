@@ -154,6 +154,13 @@ export default {
     },
   },
 
+  beforeDestroy() {
+    if (this.graph) {
+      this.graph.destroy();
+      this.graph = null;
+    }
+  },
+
   methods: {
     showDialog() {
       this.dialogVisible = !this.dialogVisible;
@@ -168,32 +175,38 @@ export default {
 
     initPlayStorm(serverData) {
       this.playlist = serverData.stormPlayNodeList;
+      if(this.playlist.length === 1) {
+        //! 什么是特殊时刻，这就是
+        this.playlist = this.playlist.concat(this.playlist);
+      }
 
       registryTopoNode({ ref: this });
       const allResourceId = [];
 
       setTimeout(() => {
         const data = {
-          nodes: serverData.deviceList.filter(item => item.existResource).map((item) => {
-            allResourceId.push(item.id);
+          nodes: serverData.deviceList
+            .filter((item) => item.existResource)
+            .map((item) => {
+              allResourceId.push(item.id);
 
-            return {
-              id: item.id.toString(),
-              label: item.ip,
-              img: this.__getMetaIcon(item.metaClass),
-              showLabel: true,
-              width: 50,
-              config: {
-                isVirtualNode: true,
-              },
-              alarmCount: 0,
-              style: {
-                text: {
-                  color: this.$$theme === "dark" ? "#fff" : "#000",
+              return {
+                id: item.id.toString(),
+                label: item.ip,
+                img: this.__getMetaIcon(item.metaClass),
+                showLabel: true,
+                width: 50,
+                config: {
+                  isVirtualNode: true,
                 },
-              },
-            };
-          }),
+                alarmCount: 0,
+                style: {
+                  text: {
+                    color: this.$$theme === "dark" ? "#fff" : "#000",
+                  },
+                },
+              };
+            }),
 
           edges: serverData.linkInstanceList
             .filter(
@@ -209,6 +222,11 @@ export default {
               };
             }),
         };
+
+        if(this.graph){
+          this.graph.destroy();
+          this.graph = null;
+        }
 
         this.graph = new G6.Graph({
           container: "storm-play-topo",
@@ -230,11 +248,12 @@ export default {
           modes: {
             default: [""],
           },
+          fitViewPadding: 40,
         });
 
         this.graph.data(data);
         this.graph.render();
-        // this.graph.fitView(20);
+        // this.graph.fitCenter(20);
       }, 100);
 
       // init chart

@@ -1,7 +1,7 @@
 <template>
   <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition" style="width:100%">
     <hite-form-item :label="label" prop="currentValue">        
-        <resource-meta v-if="element.parameters.template == 'resource'" v-model="shell.currentValue" :readonly="localReadonly"></resource-meta>
+        <resource-meta v-if="element.parameters.template == 'resource'" v-model="shell.currentValue" :disabled="localReadonly"></resource-meta>
         <meta-select v-else v-model="shell.currentValue" :template="element.parameters.template" :readonly="localReadonly"></meta-select>
     </hite-form-item>
   </hite-form>
@@ -11,10 +11,11 @@
 import viewMixins from "@/app/form/material/viewMixins.js";
 import mixins from "@/app/form/material/mixins.js";
 import metaSelect from '@/app/components/meta/select';
+import resourceMeta from '@/app/components/meta/resource/index.vue'
 
 export default {
   mixins: [mixins, viewMixins],
-  components: {metaSelect},
+  components: {metaSelect,resourceMeta},
   model: {
     prop: "value",
     event: ["change"],

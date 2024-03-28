@@ -1,7 +1,7 @@
 import credentialService from "@/api/monitor/credentialService";
 import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
 import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
-import { protocol2Name, isShowTestBtn } from "./utils/config";
+import { protocol2Name, sshProtocal2Value, isShowTestBtn } from "./utils/config";
 import adaptList from './adaptList.vue';
 
 export default {
@@ -241,6 +241,32 @@ export default {
         config.params.userName = userName;
         config.params.password = password;
         config.params.port = port;
+        config.params.protocol = sshProtocal2Value[row.protocol];
+
+        config.visible = true;
+        this.act = config;
+      } else if (name === "winrm") {
+        const { username: userName, password, port } = row.parameters;
+        config.params.userName = userName;
+        config.params.password = password;
+        config.params.port = port;
+
+        config.visible = true;
+        this.act = config;
+      } else if (name === "wmic") {
+        const { username: userName, password } = row.parameters;
+        config.params.userName = userName;
+        config.params.password = password;
+
+        config.visible = true;
+        this.act = config;
+      } else if (name === "onvif") {
+        const { username, password } = row.parameters;
+        config.params.username = username;
+        config.params.password = password;
+
+        config.props.showVideo = false;
+        config.props.showExcuteResult = true;
 
         config.visible = true;
         this.act = config;

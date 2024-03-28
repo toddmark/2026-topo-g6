@@ -27,7 +27,7 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="资源类型" prop="resourceClass" key="resourceClass">
-                      <resource-meta v-model="form.resourceClass" :root="root" :disabled="form.protocol == 'wmi'"></resource-meta>
+                      <resource-meta v-model="form.resourceClass" :root="root" :disabled="form.protocol == 'wmi'" ignore="Link,Subnet,device"></resource-meta>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
@@ -106,7 +106,7 @@
                       </hite-form-item>
                     </hite-col>
                   </template>
-                  <template v-if="form.protocol === 'ssh' || form.protocol === 'snmp' || form.protocol === 'snmpv3' || form.protocol === 'jdbc'">
+                  <template v-if="['ssh', 'ssh1', 'ssh2', 'snmp', 'snmpv3', 'jdbc', 'winrm'].includes(form.protocol)">
                     <!-- <hite-col :span="12" v-if="form.protocol === 'snmp'">
                     <hite-form-item label="共同体名" prop="parameters.community" key="parameters.community">
                       <hite-input v-model="form.parameters.community" placeholder="请输入" maxlength="50"></hite-input>

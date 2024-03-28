@@ -86,7 +86,7 @@ export default {
   data() {
     return {
       default: 0,
-      propertyType: { "STRING": "true", "NUMBER": "true", "ENUM": "true", "IP": "true" },
+      propertyType: { "STRING": "true", "INTEGER": "true", "ENUM": "true", "IP": "true" },
       //typeOptions: [string,number,enum三种],
       validatorOptions: [{ value: "none", label: "不校验" }, { value: "pattern", label: "正则表达式" }],
 
@@ -200,7 +200,7 @@ export default {
           v.isSelected = false
         }
         row.isSelected = true
-        this.element.parameters.defaultValue = row.label
+        this.element.parameters.defaultValue = row.value
       }
     },
     selectFirst(row, index) {
@@ -211,7 +211,7 @@ export default {
           v.isSelected = false
         }
         row.isSelected = true
-        this.element.parameters.defaultValue = row.label
+        this.element.parameters.defaultValue = row.value
       }
     },
     delOption(row, index) {

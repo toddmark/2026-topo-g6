@@ -1,17 +1,18 @@
 <template>
   <div class="container widgetChart-container" ref="widgetChart">
     <template v-if="showChart">
-      <SubordinateTable :settingData="settingData"/>
+      <SubordinateTable ref="table" :settingData="settingData"/>
     </template>
   </div>
 </template>
 
 <script>
 import SubordinateTable from "./table/subordinate_table.vue";
-import {debounce} from "lodash";
+import onSizeChanged from "@/app/home/dashboard/onSizeChanged.js"
 
 export default {
   name: "HportalChart",
+  mixins: [onSizeChanged],
   components: {
     SubordinateTable,
   },
@@ -30,7 +31,6 @@ export default {
       busy: false,
       topologyId: "",
       resourceId: null,
-      resizeObserver: null
     };
   },
 
@@ -42,13 +42,7 @@ export default {
     }
   },
   mounted() {
-    this.watchSize()
-  },
-  beforeDestroy() {
-    if (this.resizeObserver) {
-      this.resizeObserver.disconnect();
-      this.resizeObserver = null;
-    }
+    this.$watchSizeChanged(this.$refs.widgetChart, this.refreshSize, 200);
   },
   methods: {
     refreshChart() {
@@ -57,25 +51,13 @@ export default {
         this.showChart = true;
       });
     },
+    refreshSize() {
+      this.$refs.table && this.$refs.table.refreshSize()
+    },
     isBusy(val) {
       this.busy = val;
       this.$emit("isBusy", val);
     },
-    watchSize() {
-      if (!this.resizeObserver) {
-        this.resizeObserver = new ResizeObserver(items => {
-          items.forEach(() => {
-            this.resetSize()
-          })
-        });
-        this.$nextTick(() => {
-          this.resizeObserver.observe(this.$refs.widgetChart);
-        })
-      }
-    },
-    resetSize: debounce(function () {
-      this.refreshChart()
-    }, 200),
   },
 };
 </script>

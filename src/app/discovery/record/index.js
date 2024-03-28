@@ -35,7 +35,7 @@ export default {
               validate: (row, index) => { return row.status == 'processing'; }
             },
             {
-              name: "delete", label: "删除", icon: "delete", act: this.deleteRow, hide: true,
+              name: "delete", label: "删除", icon: "delete", permission: "resource:discoveryRecord:del", act: this.deleteRow, hide: true,
               validate: (row, index) => { return row.status != 'processing'; }
             }
           ]
@@ -95,7 +95,7 @@ export default {
       }).then(() => {
         recordService.deletes(ids).then(res => {
           if (res.status == 200) {
-            this.$success("删除成功");
+            this.$deleteInfo(res.data);
           } else {
             this.$error("删除失败", res);
           }

@@ -169,7 +169,15 @@
       handleCurrentChange(val) {
         this.tableConfig.pageNum = val
         this.pageDataGroup(this.orderColName, this.orderRank)
-      }
+      },
+      refreshSize() {
+        this.$nextTick(() => {
+          if(this.$refs['wd-table-content']) {
+            const tableHeight = this.$refs['wd-table-content'].clientHeight
+            this.tableConfig.tableHeight = tableHeight
+          }
+        })
+      },
     },
   }
 </script>

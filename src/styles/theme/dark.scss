@@ -99,6 +99,7 @@ body.dark {
   --date-editor-border-color: #8B9CC2;
   --date-picker-range-bg: #2875CF;
   --date-picker-range-disabled-color: rgba(255, 255, 255);
+  --data-picker-spinner-item-hover-bg:#262A35;
 
   // *menu
   --head-menu-bg: #22242F;
@@ -122,6 +123,12 @@ body.dark {
   --el-collapse-item-border-color:#3D4355;
   --el-collapse-item__header-bg:#262A35;
   --el-collapse-item__header-border-color:#3D4355;
+
+  //* cascader
+  --el-cascader-tag-bg-color: #414654;
+  --el-cascader-tag-border-color: #414654;
+  --el-cascader-tag-close-icon-bg-color: #C1C4CB;
+  --el-cascader-tag-close-icon-font-color: #3E4C6F;
 
   //* filter-panel
   --filter-panel-node-label-bg: #20232B;

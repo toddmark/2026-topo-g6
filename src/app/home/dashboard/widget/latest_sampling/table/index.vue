@@ -21,6 +21,24 @@
               </div>
               <hite-static-table ref="indicatorItemsTable" :config="indicatorItemsTableConfig"
                                  v-model="expand.row.itemPage" no-hover>
+                <template v-slot:row="scope">
+                  <template v-if="scope.column.name == 'preValue'">
+                    <template v-if="scope.row.indicatorName == 'system' && scope.row.itemName == 'upTime'">
+                      {{ __formatDiff(scope.row.preValue * 10) }}
+                    </template>
+                    <template v-else>
+                      {{ scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.preValue != null && scope.row.preValue !== ''? __tFormatNumber(scope.row.preValue, scope.row.unit): scope.row.preValue }}
+                    </template>
+                  </template>
+                  <template v-if="scope.column.name == 'lastValue'">
+                    <template v-if="scope.row.indicatorName == 'system' && scope.row.itemName == 'upTime'">
+                      {{ __formatDiff(scope.row.lastValue * 10) }}
+                    </template>
+                    <template v-else>
+                      {{ scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.lastValue != null && scope.row.lastValue !== ''? __tFormatNumber(scope.row.lastValue, scope.row.unit): scope.row.lastValue }}
+                    </template>
+                  </template>
+                </template>
               </hite-static-table>
             </div>
           </template>
@@ -115,21 +133,21 @@ export default {
         columns: [
           {name: "itemName", label: "指标项标识", width: 123, sortable: "auto"},
           {name: "label", label: "指标项名称", width: 130, sortable: "auto"},
-          {name: "unit", label: "单位", width: 100, widthFixed: true, sortable: "auto"},
-          {name: "preValue", label: "上一次取值", width: 100, sortable: "auto"},
-          {name: "lastValue", label: "最近采集值", width: 100, sortable: "auto"},
+          // {name: "unit", label: "单位", width: 100, widthFixed: true, sortable: "auto"},
+          {name: "preValue", label: "上一次取值", width: 100, type: "template", sortable: "auto"},
+          {name: "lastValue", label: "最近采集值", width: 100, type: "template", sortable: "auto"},
         ],
         operation: {
           width: 80,
           actions: [
             {
               label: "历史数据", icon: "&#xe633;", act: this.showHistoryChart, hide: true, validate: (row, index) => {
-                return row.dataType != 'string' && row.dataType != 'enum' && !row.isKey && row.dataType != 'timetick';
+                return row.dataType != 'string' && row.dataType != 'enum' && !row.isKey && row.dataType != 'timetick' && (row.indicatorName != 'system' || (row.indicatorName == 'system' && row.itemName != 'upTime'));
               }
             },
             {
               label: "实时数据", icon: "&#xe632;", act: this.showRealTimeChart, hide: true, validate: (row, index) => {
-                return row.dataType != 'string' && row.dataType != 'enum' && !row.isKey && row.dataType != 'timetick' && row.indicatorName != 'ip_status' && row.indicatorName != 'dev_status';
+                return row.dataType != 'string' && row.dataType != 'enum' && !row.isKey && row.dataType != 'timetick' && row.indicatorName != 'ip_status' && row.indicatorName != 'dev_status' && this.settingData.resourceClass != 'Link' && this.settingData.resourceClass != 'PhysicalLink' && (row.indicatorName != 'system' || (row.indicatorName == 'system' && row.itemName != 'upTime'));
               }
             }
           ]
@@ -423,7 +441,15 @@ export default {
     },
     isBusy(val) {
       this.$emit('isBusy', val)
-    }
+    },
+    refreshSize() {
+      this.$nextTick(() => {
+        if(this.$refs['wd-table-content']) {
+          const tableHeight = this.$refs['wd-table-content'].clientHeight
+          this.indicatorTableConfig.tableHeight = tableHeight
+        }
+      })
+    },
   },
 }
 </script>

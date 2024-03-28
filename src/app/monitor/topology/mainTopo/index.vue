@@ -61,6 +61,7 @@
       :createNode="this.createNode"
       :graph="graph"
     />
+    <AddPhyLink ref="addPhyLink" />
 
     <!-- ↓ 右键菜单组件 ↓ -->
     <PingVue v-if="pingConfig && pingConfig.visible" :config="pingConfig" />
@@ -68,7 +69,7 @@
       v-if="snmpConnConfig && snmpConnConfig.visible"
       :config="snmpConnConfig"
     />
-    <SshVue v-if="sshConfig && sshConfig.visible" :config="sshConfig" />
+    <SshVue v-show="sshConfig" :config="sshConfig" />
     <SnmpVue v-if="snmpConfig && snmpConfig.visible" :config="snmpConfig" />
     <TelnetVue
       v-if="telnetConfig && telnetConfig.visible"
@@ -125,6 +126,7 @@ import G6 from "@antv/g6";
 
 //组件
 import AddPhyNode from "../childComps/AddPhyNode.vue";
+import AddPhyLink from "../childComps/AddPhyLink.vue";
 import TopoTool from "../childComps/TopoTool.vue";
 import RightAttrBox from "../rightAttrBox/index.vue";
 import VueRulerTool from "vue-ruler-tool";
@@ -218,6 +220,7 @@ export default {
     // SyncVue,
     BackgroundSetVue,
     AddPhyNode,
+    AddPhyLink,
     VueRulerTool,
     SizeSetVue,
     PingVue,
@@ -330,6 +333,21 @@ export default {
     // }, 4000);
   },
 
+  beforeDestroy() {
+    //通过重新注册G6空组件的方法，清除G6全局注册的组件
+    //这是因为组件注册时将this作为注册方法的全局变量，存放在了注册工厂中，使this得不到释放
+    //这些注册的组件一般都放在"../g6Assets/*" , 由this.initG6进行注册
+    registryTopoNode({},true);
+    registryTopoNodeCard({},true);
+    registryTopoCombo({},true);
+    registryTopoEdge({},true);
+
+    if (this.graph) {
+      this.graph.destroy();
+      this.graph = null;
+    }
+  },
+
   updated() {},
 
   methods: {
@@ -376,6 +394,7 @@ export default {
         data.elements.filter((item) => item.resourceId) || [];
       const linksResourceIds =
         data.lines.filter((item) => item.resourceId) || [];
+
       resourceService
         .topoPeek([...nodesResourceIds, ...linksResourceIds])
         .then((res) => {
@@ -388,15 +407,26 @@ export default {
             if (!currentObj.config) {
               currentObj.config = {};
             }
+
             // !要复写原 currentObj.config,不要产生新的
             currentObj.config.resourceInfo = {
               ...item,
             };
+
+            // 如果是默认图片(非用户自定义)，则需要查询上级的图片资源是否更新
+            if (!currentObj.config.hasImged) {
+              if (item.icon) {
+                currentObj.img = item.icon;
+              }
+            }
           }
+
+          let list = res.data;
+          list = this.__washResourceIcon(list);
 
           const existedResourceIds = [];
 
-          res.data.forEach((item) => {
+          list.forEach((item) => {
             if (item.metaClass === "PhysicalLink") {
               rewriteObjectForLabelType(data.lines, item);
             } else {
@@ -410,7 +440,13 @@ export default {
             let deleted = false;
             if (!isVirtualNode(element)) {
               if (!existedResourceIds.includes(element.resourceId)) {
-                element.config.hasDeleted = true;
+                if (!element.config) {
+                  element.config = {
+                    hasDeleted: true,
+                  };
+                } else {
+                  element.config.hasDeleted = true;
+                }
               }
             }
           });
@@ -435,6 +471,7 @@ export default {
       });
       registryTopoNodeCard({
         labelColor: this.config.labelColor,
+        alarmLevel: this.config.alarmLevel,
         theme: this.$$theme,
         ref: this,
       });
@@ -663,7 +700,7 @@ export default {
         },
         defaultEdge: {
           type: "topo-line",
-          labelCfg: { refY: 10 },
+          labelCfg: { refY: 20 },
           style: {
             lineAppendWidth: 16,
             stroke: "#66bc57",
@@ -733,10 +770,10 @@ export default {
 
       graph.on("afterrender", () => {
         setTimeout(() => {
-          this.graph.getNodes()?.forEach((item) => {
+          this.graph?.getNodes()?.forEach((item) => {
             item.toFront();
           });
-          this.graph.getCombos()?.forEach((item) => {
+          this.graph?.getCombos()?.forEach((item) => {
             item.toBack();
           });
         }, 600);
@@ -888,7 +925,6 @@ export default {
         return;
       }
 
-      // todo deleteElementIds deleteLineIds
       topologySaveData.deleteElementIds = this.deleteElementIds.map((item) =>
         parseInt(item)
       );
@@ -905,10 +941,11 @@ export default {
         this.deleteLineIds = [];
 
         if (res.status === 200) {
-          this.isSaving = false;
           this.unSaveChange = false;
-          this.$message.success("保存成功");
-          this.getTopologyData(this.currentTopoId);
+          this.getTopologyData(this.currentTopoId, () => {
+            this.isSaving = false;
+            this.$message.success("保存成功");
+          });
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message);
@@ -925,7 +962,7 @@ export default {
       }
     },
 
-    delete() {
+    async delete() {
       // 查询所有选中的元素
       const nodes = this.graph.findAllByState("node", "selected");
       const edges = this.graph.findAllByState("edge", "selected");
@@ -948,11 +985,19 @@ export default {
         return;
       }
 
+      const result = await this.$hiteConfirm(
+        "是否删除所选节点或链路？",
+        "提示"
+      );
+      if (result !== "confirm") {
+        return;
+      }
+
       nodes.forEach((item) => {
         const model = item.getModel();
         if (
           !model.config.isVirtualNode &&
-          this.config.name === "whole_network_topology"
+          this.config.name === "default_topology"
         ) {
           isValidate = false;
           validateMsg = "全网拓扑图物理资源不可删除!";
@@ -963,7 +1008,7 @@ export default {
         const model = item.getModel();
         if (
           !model.config.isVirtualEdge &&
-          this.config.name === "whole_network_topology"
+          this.config.name === "default_topology"
         ) {
           isValidate = false;
           validateMsg = "全网拓扑图物理资源不可删除!";
@@ -1026,18 +1071,6 @@ export default {
       this.$refs["rightAttrBox"].drawer = false;
       if (id) {
         this.getTopologyData(id, () => {});
-      }
-    },
-
-    setDiffCount(relayout) {
-      this.$refs["topoTool"].diffs = 0;
-      if (relayout) {
-        this.$message.info("布局中...");
-        this.graph.updateLayout("grid");
-        setTimeout(() => {
-          this.$message.success("布局完成！");
-          this.graph.fitView(20);
-        }, 1000);
       }
     },
 
@@ -1246,7 +1279,7 @@ export default {
           return acc;
         }, {});
 
-        this.graph.getNodes()?.forEach((item) => {
+        this.graph?.getNodes()?.forEach((item) => {
           const { resourceId } = item.getModel();
           const condition = Object.keys(allResource).includes(
             resourceId?.toString()
@@ -1266,7 +1299,7 @@ export default {
           return acc;
         }, {});
 
-        this.graph.getNodes()?.forEach((item) => {
+        this.graph?.getNodes()?.forEach((item) => {
           const { resourceId, config } = item.getModel();
           const condition = Object.keys(allPerformance).includes(
             resourceId?.toString()
@@ -1289,7 +1322,7 @@ export default {
           }
         });
 
-        this.graph.getEdges()?.forEach((item) => {
+        this.graph?.getEdges()?.forEach((item) => {
           const { style, resourceId, config } = item.getModel();
 
           const condition = Object.keys(allPerformance).includes(
@@ -1391,7 +1424,6 @@ export default {
     },
 
     socketGraphChange(val) {
-      // todo 处理节点线路的异步增删
       console.log("🚀 ~ socketGraphChange ~ val:", val);
     },
 
@@ -1469,13 +1501,7 @@ export default {
       }
     },
   },
-  watch: {
-    syncSet: {
-      handler(val) {
-        this.setDiffCount();
-      },
-    },
-  },
+  watch: {},
 };
 </script>
 

@@ -22,6 +22,7 @@ export default {
   data() {
     return {
       lock: false,
+      manualHover: false,
       tabs: this.config.indicators.map(i => i.label),
       currentTabIndex: null,
       nextTabIndex: 0,
@@ -148,6 +149,9 @@ export default {
     },
     changeData() {
       if (this.lock) {
+        if (this.nextDataIndex === 0) { //需要加载数据
+          this.$refs.basePanel && this.$refs.basePanel.changeTabFailed();
+        }
         return;
       }
       if (this.nextDataIndex === 0) { //需要加载数据
@@ -190,6 +194,9 @@ export default {
       }
     },
     chartHighlightNext(lastIndex, nextIndex) {
+      if (this.manualHover) {
+        return;
+      }
       this.chart.dispatchAction({
         type: 'hideTip'
       });
@@ -221,6 +228,12 @@ export default {
     updateChart() {
       if (!this.chart) {
         this.chart = echarts.init(this.$refs.dataChart, 'hiteTheme')
+        this.chart.on('mouseover', 'series', () => {
+          this.manualHover = true;
+        });
+        this.chart.on('globalout', () => {
+          this.manualHover = false;
+        });
       }
       let data = this.dataList[this.currentTabIndex];
       this.chartOption.xAxis[0].data = [];

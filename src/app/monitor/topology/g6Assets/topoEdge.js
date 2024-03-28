@@ -1,5 +1,5 @@
 import G6 from "@antv/g6";
-import { formatEdgeColor } from "./utils";
+import { formatEdgeColor, getPosIndex } from "./utils";
 import { AlarmLevel } from "./utils";
 
 /**
@@ -9,8 +9,18 @@ import { AlarmLevel } from "./utils";
  *
  */
 
-const TopoEdge = (options) => {
+const TopoEdge = (options, unregister) => {
+
+  if (unregister) {
+    G6.registerEdge('topo-line', {}, 'line');
+    G6.registerEdge('topo-quadratic', {}, 'quadratic');
+    G6.registerEdge('topo-polyline', {}, 'polyline');
+    G6.registerEdge('topo-cubic', {}, 'cubic');
+    return;
+  }
+
   const { labelColor, alarmLevel, ref } = options;
+
   // 公共方法
 
   function renderBreathShape(cfg, group) {
@@ -85,7 +95,9 @@ const TopoEdge = (options) => {
     const mode = ref.graph.getCurrentMode();
 
     let { config, labelCfg, showLabel, stpStatus, workingState,
-      alarmCount, maxLevel } = cfg;
+      alarmCount, maxLevel, style } = cfg;
+
+    // alarmCount = 10;
 
     // 告警动画处理
     const alarmCircle = shape.getPoint(0.5);
@@ -178,41 +190,42 @@ const TopoEdge = (options) => {
 
       if (cfg.anchorPos) {
 
-        let wantPos = 0;
-        for (let i = 0; i <= 200; i++) {
-          const target = shape.getPoint(i / 200);
-          const distance = Math.sqrt(Math.pow(cfg.anchorPos.x - target.x, 2) + Math.pow(cfg.anchorPos.y - target.y, 2));
-          if (distance < 5) {
-            wantPos = i;
-          }
-        }
+        let wantPos = getPosIndex(cfg.anchorPos, shape);
 
         const target = shape.getPoint(wantPos / 200);
         group.addShape('rect', {
           attrs: {
-            width: 6,
-            height: 6,
+            width: 6 + style.lineWidth / 2,
+            height: 6 + style.lineWidth / 2,
             fill: result.stroke || '#66bc57',
             x: target.x - 3,
             y: target.y - 3,
-            cursor: "pointer"
+            cursor: "pointer",
+            posIndex: wantPos
           },
           name: "mousemove-anchor"
         });
       }
 
       if (cfg.controlPoints) {
-        for (let i = 0; i < cfg.controlPoints.length; i++) {
-          group.addShape('circle', {
-            attrs: {
-              r: 3,
-              fill: result.stroke || '#66bc57',
-              x: cfg.controlPoints[i].x,
-              y: cfg.controlPoints[i].y,
-              cursor: "pointer",
-            },
-            name: `${i}-pointer-anchor`
-          });
+
+        const state = group.cfg.item.hasState("selected");
+        if (state) {
+
+          for (let i = 0; i < cfg.controlPoints.length; i++) {
+            group.addShape('circle', {
+              attrs: {
+                r: 3 + style.lineWidth / 2,
+                fill: result.stroke || '#66bc57',
+                x: cfg.controlPoints[i].x,
+                y: cfg.controlPoints[i].y,
+                cursor: "pointer",
+                posIndex: cfg.controlPoints[i].posIndex,
+                opacity: 1
+              },
+              name: `${i}-pointer-anchor`
+            });
+          }
         }
       }
 

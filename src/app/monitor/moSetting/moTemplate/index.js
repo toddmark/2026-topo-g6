@@ -8,6 +8,7 @@ import IndicatorItem from '@/app/components/indicator/item/index.vue'
 import AlarmLabel from '@/app/components/alarm/label';
 import AlarmInput from '@/app/components/alarm/input';
 import offlineRuleService from '@/api/monitor/offlineRuleService.js'
+import noticeMethodService from "@/api/monitor/noticeMethodService";
 
 export default {
   name: 'moTemplate',
@@ -74,6 +75,12 @@ export default {
             return { color: "#18AFFF"}
           }
         },
+        selectable: (row, index) => {
+          if(this.alarmRulePage[row.indicator] && this.alarmRulePage[row.indicator].length > 0) {
+            return false
+          }
+          return true
+        },
         columns:[
           { name: 'arrow', label: "", type: 'expand', sortable: false, width:50 },
           { name: "indicator", label: "采集指标标识", width:100, sortable:"auto"},
@@ -89,6 +96,12 @@ export default {
           if(column.property == 'label') {
             return { color: "#18AFFF"}
           }
+        },
+        selectable: (row, index) => {
+          if(this.alarmRulePage[row.indicator] && this.alarmRulePage[row.indicator].length > 0) {
+            return false
+          }
+          return true
         },
         columns:[
           { name: 'arrow', label: "", type: 'expand', sortable: false, width:50 },
@@ -232,10 +245,12 @@ export default {
         manualRecover: false,
         expressions: {},
         indicator: null,
+        snapshotIndicator: null,
         customRecover: false,
         recoverExpressions: {},
         flag: "1",
         description: "",
+        noticeMethodId: null,
       },
       newAlarmRuleColumns: [],
       newAlarmRuleRules: {
@@ -304,7 +319,22 @@ export default {
         label: '15秒',
         value: 15
       }],
-      offlineRuleOptions: []
+      dialogSnapshotIndicatorVisible: false,
+      snapshotIndicatorTableConfig: {
+        selectMode: "single",
+        columns: [
+          { name: "name", label: "指标标识", width:100},
+          { name: "label", label: "指标名称", width:120, type:"template" },
+          { name: "type", label: "指标分类", type:"enum", enum: "monitor_indicator_type", width:80},
+          { name: "resourceClass", label: "来源", type: 'meta', search: false, width:80},
+          { name: "description", label: "描述", width:150, sortable:false },
+          { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
+          { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true}
+        ],
+        sort: { column: 'updatedTime', order: 'desc' },
+      },
+      snapshotIndicatorPage: [],
+      noticeMethodOptions: [],
     }
 
   },
@@ -327,6 +357,7 @@ export default {
     },
   },
   created() {
+    this.queryNoticeMethodOptions()
   },
   methods: {
     delAlarmRule(row) {
@@ -734,6 +765,8 @@ export default {
         item.catInterval = 15
         this.alarmRulePage[this.activeIndicator].push(item)
       })
+      const indicatorRow = this.indicatorPage.find(ip => ip.indicator == this.activeIndicator)
+      this.$refs.indicatorTable.toggleRowSelection(indicatorRow, true)
       this.dialogRulesVisible = false
     },
     selectRules(indicator) {
@@ -840,6 +873,9 @@ export default {
     saveConfirmRules() {
       this.$refs.newAlarmRuleForm.validate((valid) => {
         if (valid) {
+          if (this.newAlarmRuleForm.noticeMethodId === "") {
+            this.newAlarmRuleForm.noticeMethodId = null;
+          }
           alarmRuleService.saveAlarmRule(this.newAlarmRuleForm).then(res => {
             if (res.status === 200) {
               this.$message({
@@ -870,6 +906,8 @@ export default {
                 this.$set(this.alarmRulePage, this.activeIndicator, [])
               }
               this.alarmRulePage[this.activeIndicator].push(res.data)
+              const indicatorRow = this.indicatorPage.find(ip => ip.indicator == this.activeIndicator)
+              this.$refs.indicatorTable.toggleRowSelection(indicatorRow, true)
             } else {
               // this.$message.error(res.message);
               this.$errorTip(res.message)
@@ -970,6 +1008,71 @@ export default {
           this.$errorTip(res.message)
         }
       })
+    },
+    queryNoticeMethodOptions() {
+      const config = {
+        pageNum: 1,
+        pageSize: 10000,
+        filters: [],
+        order: "",
+        sort: { column: "updatedTime", order: "desc" },
+        noticeType: "alarm",
+      };
+
+      return noticeMethodService.queryConfigList(config).then((res) => {
+        if (res.status == 200) {
+          let systemNoticeMethod = null;
+
+          this.noticeMethodOptions = res.data.rows.map(
+            (item) => {
+              if (item.flag === "0") {
+                systemNoticeMethod = item;
+              }
+
+              return {
+                label: item.label,
+                value: item.id,
+              };
+            }
+          );
+
+          if (systemNoticeMethod) {
+            this.newAlarmRuleForm.noticeMethodId = systemNoticeMethod.id;
+          }
+        } else {
+          this.$errorTip(res.message);
+        }
+      });
+    },
+    getIndicatorList(config) {
+      if(!config) {
+        config = {filters: []}
+      }
+      config['selectClass'] = this.form.resourceClass
+      metricsService.queryMetricsList(config).then(res => {
+        if(res.status == 200) {
+          this.snapshotIndicatorPage = res.data.rows
+          this.snapshotIndicatorTableConfig.total = res.data.total
+        } else {
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
+        }
+      })
+    },
+    closeSnapshotIndicator() {
+      this.newAlarmRuleForm.snapshotIndicator = null
+    },
+    confirmSnapshotIndicator () {
+      const selectedIndicator = this.$refs.snapshotIndicatorTable.getSelection()
+      if (selectedIndicator == null) {
+        this.$message({
+          message: '请选择指标',
+          type: 'warning'
+        });
+        return
+      }
+      this.newAlarmRuleForm.snapshotIndicator = selectedIndicator
+      this.dialogSnapshotIndicatorVisible = false
     },
   },
 };

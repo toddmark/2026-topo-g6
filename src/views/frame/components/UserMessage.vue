@@ -79,7 +79,7 @@
         <p>
           <span @click="goHomeMessage" class="more-text">
             <i class="more-icon el-icon-d-arrow-right"></i><br/>
-            <a  
+            <a
               style="color:#18AFFF;"
               >
               更多
@@ -115,18 +115,18 @@ export default {
   },
   created() {
     this.loadTotal();
-    
+
     // window.loadTotal = (...args) => {
     //   this.loadTotal(...args);
     // };
   },
   mounted() {
     this.theme = window.localStorage.getItem('theme') || 'dark'
-    window.addEventListener("setItemEvent", this.setItemEventHandler)
+    window.addEventListener("themeChange", this.setItemEventHandler)
     window.addEventListener('click', this.windowClickHandler)
   },
   beforeDestroy() {
-    window.removeEventListener("setItemEvent", this.setItemEventHandler)
+    window.removeEventListener("themeChange", this.setItemEventHandler)
     window.removeEventListener('click', this.windowClickHandler)
   },
   methods: {
@@ -180,7 +180,7 @@ export default {
         const msgList = getArray(obj[this.topic]);
         const voiceConfig = tryParse(msgList[0]);
         const { voiceEnable, noticeType } = voiceConfig;
-        
+
         // 播放告警声音
         if (this.$store.state.app.supportAutoplayAudio && voiceEnable) {
           if (noticeType === "alarm") {
@@ -221,7 +221,7 @@ export default {
       }).catch(err => {
         console.log(err);
       })
-      
+
     },
     clickReport(item) {
       if (item.content.executeOriginalStatus == "2") {
@@ -317,11 +317,11 @@ export default {
   }
 
   .msg-card {
-    position: absolute; 
-    width: 400px; 
-    top: 55px; 
-    right: 2px; 
-    z-index: 99;
+    position: absolute;
+    width: 400px;
+    top: 55px;
+    right: 2px;
+    z-index: 6000;
     padding: 8px 16px 8px 16px;
     background: var(--basic-bg-color);
     box-shadow: var(--msg-card-box-shadow);
@@ -407,7 +407,7 @@ export default {
           }
         }
       }
-      
+
       .no-message {
         height: 462px;
         .no-msg-wrapper {

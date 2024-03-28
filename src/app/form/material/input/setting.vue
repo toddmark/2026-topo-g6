@@ -68,7 +68,7 @@ export default {
   },
   data() {
     return {
-      propertyType: "STRING",
+      propertyType: {"STRING":true,"IP":true},
       typeOptions: [{ value: "text", label: "单行文本" }, { value: "textarea", label: "多行文本" }, { value: "password", label: "密码" }],
       validatorOptions: [{ value: "none", label: "不校验" }, { value: "pattern", label: "正则表达式" }]
     };

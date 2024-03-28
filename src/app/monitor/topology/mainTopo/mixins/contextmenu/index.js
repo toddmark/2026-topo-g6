@@ -7,10 +7,6 @@ export default {
       event.preventDefault();
       event.stopPropagation();
 
-      // 编辑态没有右键
-      if (this.$refs["topoTool"].isEdit) {
-        return;
-      }
 
       let items = [];
       if (event.item) {
@@ -28,6 +24,10 @@ export default {
           items = items.concat(nodes)
         }
         if (type === 'edge') {
+          // 编辑态没有右键
+          if (this.$refs["topoTool"].isEdit) {
+            return;
+          }
           // 链路右键
           const edges = getEdges(this, event.item);
           items = items.concat(edges)

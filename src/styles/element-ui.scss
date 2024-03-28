@@ -145,6 +145,8 @@
       background-color: var(--el-button--primary-bg);
       border: var(--el-button--primary-border);
       color: var(--el-button--primary-color);
+      padding: 7px 16px;
+      font-size: 12px;
 
       &:hover {
         background-color: var(--el-button--primary-active-bg);
@@ -164,7 +166,8 @@
       background: var(--el-button--default-bg);
       border: var(--el-button--default-border);
       color: var(--basic-font-color);
-      padding: 7px 15px;
+      padding: 7px 16px;
+      font-size: 12px;
 
       &:hover {
         background: var(--el-button--default-bg);
@@ -177,6 +180,82 @@
   }
 }
 
+.el-picker-panel {
+  background: var(--basic-bg-color);
+  border: 1px solid var(--basic-border-color);
+  color: var(--basic-font-color);
+}
+.el-date-picker__time-header {
+  border-bottom: 1px solid var(--basic-border-color);
+}
+button.el-picker-panel__icon-btn {
+  color: #B0B6C8;
+  &:hover {
+    color: var($input-active-color);
+  }
+}
+.el-date-picker__header-label {
+  color: var(--basic-font-color);
+}
+.el-date-table {
+  th {
+    color: #B0B6C8;
+    border-bottom: 1px solid var(--basic-bg-color);
+  }
+  td {
+    &.next-month {
+      color: #B0B6C8;
+    }
+    &.prev-month {
+      color: #B0B6C8;
+    }
+    &.disabled div {
+      background: var(--data-picker-spinner-item-hover-bg);
+    }
+  }
+}
+.el-picker-panel__footer {
+  background-color: var(--basic-bg-color);
+  border-top: 1px solid var(--basic-border-color);
+
+  .el-button.is-plain {
+    background-color: var(--el-button--primary-bg);
+    border: var(--el-button--primary-border);
+    color: var(--el-button--primary-color);
+
+    &:hover {
+      background-color: var(--el-button--primary-active-bg);
+    }
+
+    &:focus {
+      background-color: var(--el-button--primary-active-bg);
+    }
+
+    &.is-disabled {
+      background-color: var(--el-button--primary-active-bg);
+      opacity: 0.6;
+    }
+  }
+}
+.el-time-panel {
+  background: var(--basic-bg-color);
+  border-color: var(--basic-border-color);
+}
+.el-time-panel__content::after, .el-time-panel__content::before {
+  border-color: var(--basic-border-color);
+}
+.el-time-panel__footer {
+  border-color: var(--basic-border-color);
+}
+.el-time-spinner__item {
+  color: var(--basic-font-color);
+  &.active:not(.disabled) {
+    color: var(--basic-font-color);
+  }
+  &:hover:not(.disabled):not(.active) {
+    background: var(--data-picker-spinner-item-hover-bg);
+  }
+}
 // ####### element date date-range组件样式结束 ##########
 
 // ####### element collapse组件样式开始 ##########
@@ -245,6 +324,24 @@
 }
 
 // ####### element collapse组件样式结束 ##########
+
+// ####### element cascader组件样式开始 ##########
+.hite-cascader {
+  .el-cascader__tags {
+    .el-tag {
+      background: var(--el-cascader-tag-bg-color);
+      border-color: var(--el-cascader-tag-border-color);
+      &.el-tag--info {
+        color: var(--basic-font-color);
+      }
+      .el-icon-close {
+        background-color: var(--el-cascader-tag-close-icon-bg-color);
+        color: var(--el-cascader-tag-close-icon-font-color);
+      }
+    }
+  }
+}
+// ####### element cascader组件样式结束 ##########
 
 // ####### element card组件样式开始 ##########
 .hite-card {
@@ -427,6 +524,11 @@
     }
   }
 
+  &.no-clear {
+    .el-input__validateIcon {
+      display: none;
+    }
+  }
   .el-input__suffix {
     border: 0 none;
     background: transparent;
@@ -1704,6 +1806,14 @@
 
   &::after {
     border-bottom-color: var(--topo-search-suggestion-bg);
+  }
+}
+
+.el-popper[x-placement^=top] .popper__arrow {
+  border-top-color: var(--basic-border-color);
+
+  &::after {
+    border-top-color: var(--topo-search-suggestion-bg);
   }
 }
 

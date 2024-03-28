@@ -73,9 +73,11 @@ import utils from '@/utils/utils.js'
 import errNotice from "@/app/home/components/err-notice/index.vue"
 import {pageSizes} from '@/app/home/common/index.js'
 import noData from "@/app/home/components/no-data"
+import onThemeChanged from "@/app/home/dashboard/onThemeChanged.js"
 
 export default {
   name: 'lineChart',
+  mixins: [onThemeChanged],
   components: {
     errNotice,
     noData
@@ -161,6 +163,7 @@ export default {
           if (!this.form || this.form.length === 0) {
             return
           }
+          const legendWidth = ((this.$refs.chart?.offsetWidth ||  730) - 400) > 50? (this.$refs.chart?.offsetWidth ||  730) - 400: 50
           let xAxisArr = []
           const yAxisOptions = []
           const leftYAxisIndexs = [] //放在左侧Y轴的序列索引
@@ -243,6 +246,9 @@ export default {
               }
             })
           }
+          if(max == 0) {
+            max = 1
+          }
           yAxisOptions.push({
             type: 'value',
             // name: this.form[leftYAxisIndexs[0]].unit,
@@ -296,10 +302,41 @@ export default {
             const lineData = this.form[i].data.map(item => ({
               value: [item.time, item.value, this.form[i].unit],
             }))
+            lineData[20].value[1]= 4000
             seriesData.push({
               type: 'line',
               name: this.form[i].alias,
-              symbolSize: lineData && lineData.length == 1 ? 5 : 0,
+              symbolSize: (params, data) => {
+                if(params[1] != null && params[1] !== '') {
+                  const dataIndex = data.dataIndex
+                  if(dataIndex == 0) { //第一个点
+                    if(dataIndex + 1 < lineData.length) {
+                      if(lineData[dataIndex + 1].value[1] == null || lineData[dataIndex + 1].value[1]  == '') {
+                        return 5
+                      }
+                      return 0
+                    } else { // 只有一个点
+                      return 5
+                    }
+                  } else if(dataIndex == lineData.length - 1) { // 最后一个点
+                    if(dataIndex - 1 >= 0) {
+                      if(lineData[dataIndex - 1].value[1]  == null || lineData[dataIndex - 1].value[1]  == '') {
+                        return 5
+                      }
+                      return 0
+                    } else { // 只有一个点
+                      return 0
+                    }
+                  } else {
+                    if((lineData[dataIndex - 1].value[1]  != null && lineData[dataIndex - 1].value[1]  !== '') || (lineData[dataIndex + 1].value[1]  != null && lineData[dataIndex + 1].value[1]  !== '')) {
+                      return 0
+                    } else {
+                      return 5
+                    }
+                  }
+                }
+                return 0
+              },
               smooth: true,
               yAxisIndex: 0,
               itemStyle: {
@@ -351,6 +388,11 @@ export default {
                 }
               }
             })
+            for(let [key, value] of Object.entries(unitMaxObj)) {
+              if(value === 0) {
+                unitMaxObj[key] = 1
+              }
+            }
             this.form.forEach((item, index) => {
               if (!leftYAxisIndexs.includes(index)) {
                 if ((item.unit == null || item.unit == '')) {
@@ -466,7 +508,37 @@ export default {
                 seriesData.push({
                   type: 'line',
                   name: item.alias,
-                  symbolSize: lineData && lineData.length == 1 ? 5 : 0,
+                  symbolSize: (params, data) => {
+                    if(params[1] != null && params[1] !== '') {
+                      const dataIndex = data.dataIndex
+                      if(dataIndex == 0) { //第一个点
+                        if(dataIndex + 1 < lineData.length) {
+                          if(lineData[dataIndex + 1].value[1]  == null || lineData[dataIndex + 1].value[1]  == '') {
+                            return 5
+                          }
+                          return 0
+                        } else { // 只有一个点
+                          return 5
+                        }
+                      } else if(dataIndex == lineData.length - 1) { // 最后一个点
+                        if(dataIndex - 1 >= 0) {
+                          if(lineData[dataIndex - 1].value[1]  == null || lineData[dataIndex - 1].value[1]  == '') {
+                            return 5
+                          }
+                          return 0
+                        } else { // 只有一个点
+                          return 0
+                        }
+                      } else {
+                        if((lineData[dataIndex - 1].value[1]  != null && lineData[dataIndex - 1].value[1]  !== '') || (lineData[dataIndex + 1].value[1]  != null && lineData[dataIndex + 1].value[1]  !== '')) {
+                          return 0
+                        } else {
+                          return 5
+                        }
+                      }
+                    }
+                    return 0
+                  },
                   smooth: true,
                   yAxisIndex: unitIndxObj[(item.unit == null || item.unit == '') ? 'no-unit' : item.unit],
                   itemStyle: {
@@ -587,8 +659,14 @@ export default {
               padding: [5, 180],
               show: true,
               data: legendData,
+              tooltip: {
+                show: true,
+                position: 'inside'
+              },
               textStyle: {
-                color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626"
+                color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+                width: legendWidth,
+                overflow: 'truncate'
               },
             },
             dataZoom: [{
@@ -664,6 +742,7 @@ export default {
           if (!this.form || this.form.length === 0) {
             return
           }
+          const legendWidth = ((this.$refs.chart?.offsetWidth ||  730) - 400) > 50? (this.$refs.chart?.offsetWidth ||  730) - 400: 50
           let xAxisArr = []
           const yAxisOptions = []
           const leftYAxisIndexs = [] //放在左侧Y轴的序列索引
@@ -746,6 +825,9 @@ export default {
               }
             })
           }
+          if(max == 0) {
+            max = 1
+          }
           yAxisOptions.push({
             type: 'value',
             // name: this.form[leftYAxisIndexs[0]].unit,
@@ -802,7 +884,37 @@ export default {
             seriesData.push({
               type: 'line',
               name: this.form[i].alias,
-              symbolSize: lineData && lineData.length == 1 ? 5 : 0,
+              symbolSize: (params, data) => {
+                if(params[1] != null && params[1] !== '') {
+                  const dataIndex = data.dataIndex
+                  if(dataIndex == 0) { //第一个点
+                    if(dataIndex + 1 < lineData.length) {
+                      if(lineData[dataIndex + 1].value[1]  == null || lineData[dataIndex + 1].value[1]  == '') {
+                        return 5
+                      }
+                      return 0
+                    } else { // 只有一个点
+                      return 5
+                    }
+                  } else if(dataIndex == lineData.length - 1) { // 最后一个点
+                    if(dataIndex - 1 >= 0) {
+                      if(lineData[dataIndex - 1].value[1]  == null || lineData[dataIndex - 1].value[1]  == '') {
+                        return 5
+                      }
+                      return 0
+                    } else { // 只有一个点
+                      return 0
+                    }
+                  } else {
+                    if((lineData[dataIndex - 1].value[1]  != null && lineData[dataIndex - 1].value[1]  !== '') || (lineData[dataIndex + 1].value[1]  != null && lineData[dataIndex + 1].value[1]  !== '')) {
+                      return 0
+                    } else {
+                      return 5
+                    }
+                  }
+                }
+                return 0
+              },
               smooth: true,
               yAxisIndex: 0,
               itemStyle: {
@@ -854,6 +966,11 @@ export default {
                 }
               }
             })
+            for(let [key, value] of Object.entries(unitMaxObj)) {
+              if(value === 0) {
+                unitMaxObj[key] = 1
+              }
+            }
             this.form.forEach((item, index) => {
               if (!leftYAxisIndexs.includes(index)) {
                 if ((item.unit == null || item.unit == '')) {
@@ -969,7 +1086,37 @@ export default {
                 seriesData.push({
                   type: 'line',
                   name: item.alias,
-                  symbolSize: lineData && lineData.length == 1 ? 5 : 0,
+                  symbolSize: (params, data) => {
+                    if(params[1] != null && params[1] !== '') {
+                      const dataIndex = data.dataIndex
+                      if(dataIndex == 0) { //第一个点
+                        if(dataIndex + 1 < lineData.length) {
+                          if(lineData[dataIndex + 1].value[1]  == null || lineData[dataIndex + 1].value[1]  == '') {
+                            return 5
+                          }
+                          return 0
+                        } else { // 只有一个点
+                          return 5
+                        }
+                      } else if(dataIndex == lineData.length - 1) { // 最后一个点
+                        if(dataIndex - 1 >= 0) {
+                          if(lineData[dataIndex - 1].value[1]  == null || lineData[dataIndex - 1].value[1]  == '') {
+                            return 5
+                          }
+                          return 0
+                        } else { // 只有一个点
+                          return 0
+                        }
+                      } else {
+                        if((lineData[dataIndex - 1].value[1]  != null && lineData[dataIndex - 1].value[1]  !== '') || (lineData[dataIndex + 1].value[1]  != null && lineData[dataIndex + 1].value[1]  !== '')) {
+                          return 0
+                        } else {
+                          return 5
+                        }
+                      }
+                    }
+                    return 0
+                  },
                   smooth: true,
                   yAxisIndex: unitIndxObj[(item.unit == null || item.unit == '') ? 'no-unit' : item.unit],
                   itemStyle: {
@@ -1061,6 +1208,7 @@ export default {
             }
           }
           this.options.legend.data = legendData
+          this.options.legend.textStyle.width = legendWidth
           this.options.xAxis.min = this.beginTime
           this.options.xAxis.max = this.endTime
           this.options.xAxis.data = xAxisArr
@@ -1259,7 +1407,19 @@ export default {
         v = Math.floor(v / 1000000000) + 'G'
       }
       return v
-    }
+    },
+    refreshSize() {
+      if(this.lineTable == 'line') {
+        this.myChart && this.myChart.resize()
+      } else if(this.lineTable == 'table') {
+        this.$nextTick(() => {
+          if (this.$refs['wd-table-content']) {
+            const tableHeight = this.$refs['wd-table-content'].clientHeight
+            this.tableConfig.tableHeight = tableHeight - 33
+          }
+        })
+      }
+    },
   }
 }
 </script>

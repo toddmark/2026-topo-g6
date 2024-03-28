@@ -12,9 +12,11 @@ import * as echarts from 'echarts';
 import widgetService from '@/api/home/widget/widgetService.js';
 import errNotice from "@/app/home/components/err-notice/index.vue"
 import noData from "@/app/home/components/no-data"
+import onThemeChanged from "@/app/home/dashboard/onThemeChanged.js"
 
 export default {
   name: 'barChart',
+  mixins: [onThemeChanged],
   components: {
     errNotice,
     noData
@@ -190,6 +192,9 @@ export default {
           this.$refs.errNotice.open(res.message)
         }
       })
+    },
+    refreshSize() {
+      this.myChart && this.myChart.resize()
     },
   },
 }

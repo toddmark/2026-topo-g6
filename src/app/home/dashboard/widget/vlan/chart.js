@@ -1,8 +1,9 @@
 import TableChart from './table/index.vue'
-import {debounce} from "lodash";
+import onSizeChanged from "@/app/home/dashboard/onSizeChanged.js"
 
 export default {
   name: 'widgetChart',
+  mixins: [onSizeChanged],
   components: {
     TableChart,
   },
@@ -19,7 +20,6 @@ export default {
     return {
       showChart: true,
       busy: false,
-      resizeObserver: null
     }
   },
   created() {
@@ -33,15 +33,8 @@ export default {
     }
   },
   mounted() {
-    this.watchSize()
+    this.$watchSizeChanged(this.$refs.widgetChart, this.refreshSize, 200);
   },
-  beforeDestroy() {
-    if (this.resizeObserver) {
-      this.resizeObserver.disconnect();
-      this.resizeObserver = null;
-    }
-  },
-  computed: {},
   methods: {
     refreshChart() {
       this.showChart = false
@@ -49,24 +42,12 @@ export default {
         this.showChart = true
       })
     },
+    refreshSize() {
+      this.$refs.table && this.$refs.table.refreshSize()
+    },
     isBusy(val) {
       this.busy = val
       this.$emit('isBusy', val)
     },
-    watchSize() {
-      if (!this.resizeObserver) {
-        this.resizeObserver = new ResizeObserver(items => {
-          items.forEach(() => {
-            this.resetSize()
-          })
-        });
-        this.$nextTick(() => {
-          this.resizeObserver.observe(this.$refs.widgetChart);
-        })
-      }
-    },
-    resetSize: debounce(function () {
-      this.refreshChart()
-    }, 200),
   },
 };

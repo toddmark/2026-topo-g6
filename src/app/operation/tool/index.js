@@ -53,7 +53,7 @@ export default {
     const treeData = filterTree({
       root: this.$store.getters.resourceTree.children,
       condition: ({ node, level, parent }) => {
-        const filterOutName  = ["Link", "Subnet", "macDevice", "hubDevice"];
+        const filterOutName  = ["Link", "Subnet", "device"];
         return node.name && !filterOutName.includes(node.name);
       },
     });

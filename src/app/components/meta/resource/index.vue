@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="hite-cascader">
     <hite-input
       v-if="disabled === true && value === 'Resource'"
       :value="'资源'"

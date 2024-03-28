@@ -3,10 +3,11 @@ import LineChart from './line/index.vue'
 import PieChart from './pie/index.vue'
 import TableChart from './table/index.vue'
 import resourceMeta from '@/app/components/meta/resource/index.vue'
-import { debounce } from "lodash";
+import onSizeChanged from "@/app/home/dashboard/onSizeChanged.js"
 
 export default {
   name: 'widgetChart',
+  mixins: [onSizeChanged],
   components: {
     BarChart,
     LineChart,
@@ -27,7 +28,6 @@ export default {
     return {
       showChart: true,
       busy: false,
-      resizeObserver:null
     }
   },
   created() {
@@ -47,15 +47,7 @@ export default {
     }
   },
   mounted() {
-    this.watchSize()
-  },
-  computed: {
-  },
-  beforeDestroy() {
-    if (this.resizeObserver) {
-      this.resizeObserver.disconnect();
-      this.resizeObserver = null;
-    }
+    this.$watchSizeChanged(this.$refs.widgetChart, this.refreshSize, 200);
   },
   methods: {
     refreshChart() {
@@ -64,24 +56,20 @@ export default {
         this.showChart = true
       })
     },
+    refreshSize() {
+      if(this.settingData.chartType === 'bar') {
+        this.$refs.barChart && this.$refs.barChart.refreshSize()
+      } else if(this.settingData.chartType === 'pie') {
+        this.$refs.pieChart && this.$refs.pieChart.refreshSize()
+      } else if(this.settingData.chartType === 'line') {
+        this.$refs.lineChart && this.$refs.lineChart.refreshSize()
+      } else if(this.settingData.chartType === 'table') {
+        this.$refs.table && this.$refs.table.refreshSize()
+      }
+    },
     isBusy(val) {
       this.busy = val
       this.$emit('isBusy', val)
     },
-    watchSize() {
-      if (!this.resizeObserver) {
-        this.resizeObserver = new ResizeObserver(items => {
-          items.forEach(() => {
-            this.resetSize()
-          })
-        });
-        this.$nextTick(() => {
-          this.resizeObserver.observe(this.$refs.widgetChart);
-        })
-      }
-    },
-    resetSize: debounce(function () {
-      this.refreshChart()
-    }, 200),
   },
 };

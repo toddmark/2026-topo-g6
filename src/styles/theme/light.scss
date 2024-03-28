@@ -99,6 +99,7 @@ body.light {
   --date-editor-border-color: #D9D9D9;
   --date-picker-range-bg: #F3F6F9;
   --date-picker-range-disabled-color: #8C8C8C;
+  --data-picker-spinner-item-hover-bg:#F9FAFB;
 
 
   //* menu
@@ -123,6 +124,12 @@ body.light {
    --el-collapse-item-border-color:#D9D9D9;
    --el-collapse-item__header-bg:#F9FAFB;
    --el-collapse-item__header-border-color:#D9D9D9;
+
+  //* cascader
+  --el-cascader-tag-bg-color: #F4F4F5;
+  --el-cascader-tag-border-color: #E9E9EB;
+  --el-cascader-tag-close-icon-bg-color: #C1C4CB;
+  --el-cascader-tag-close-icon-font-color: #3E4C6F;
 
   //* filter-panel
   --filter-panel-node-label-bg: #EDEDED;

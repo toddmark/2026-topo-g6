@@ -190,12 +190,12 @@ export default {
       // ],
       startPickerOptions: {
         disabledDate: (time) => {
-          return time.getTime() > new Date(this.form.endTime).getTime();
+          return time.getTime() > new Date(this.__formatTime(this.form.endTime, 'yyyy-MM-DD') + ' 00:00:00').getTime();
         },
       },
       endPickerOptions: {
         disabledDate: (time) => {
-          return time.getTime() < new Date(this.form.startTime).getTime();
+          return time.getTime() < new Date(this.__formatTime(this.form.startTime, 'yyyy-MM-DD') + ' 00:00:00').getTime();
         },
       },
       childFilter: {},
@@ -269,6 +269,13 @@ export default {
       }
       this.$refs.form.validate((valid) => {
         if (valid) {
+          if(this.form.cycleType == 'custom' && (new Date(this.form.startTime).getTime() >= new Date(this.form.endTime).getTime())) {
+            this.$message({
+              message: '自定义开始时间不能晚于或等于结束时间',
+              type: 'warning'
+            });
+            return
+          }
           if(this.form.cycleType == 'custom') {
             this.form.mode = '1'
           } else {
@@ -369,6 +376,13 @@ export default {
           }
         } else if(p.type == 'Date') {
           this.$set(this.form.params, p.name, null)
+          if(p.required) {
+            this.rules['params.' + p.name] = [
+              { required: true, message: '不能为空', trigger: 'change' }
+            ]
+          }
+        } else if(p.type == 'hidden') {
+          this.$set(this.form.params, p.name, p.value)
           if(p.required) {
             this.rules['params.' + p.name] = [
               { required: true, message: '不能为空', trigger: 'change' }

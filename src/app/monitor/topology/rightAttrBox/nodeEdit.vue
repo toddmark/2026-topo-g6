@@ -55,6 +55,7 @@
             :wh="32"
             :category="imgCategory"
             :popoverWidth="290"
+            @select="updateNodeInfo('img')"
           >
           </img-setting>
         </hite-form-item>
@@ -456,7 +457,7 @@ export default {
       }
     },
 
-    updateNodeInfo() {
+    updateNodeInfo(type) {
       if (this.form.width) {
         this.form.height = this.form.width;
       }
@@ -468,6 +469,12 @@ export default {
           this.form.config.nodeLabelType = [];
         }
       }
+
+      // 用户修改了img 视为自定义
+      if (type === "img") {
+        this.form.config.hasImged = true;
+      }
+
       this.$emit("updateNodeInfo", this.form);
     },
 
@@ -526,8 +533,9 @@ export default {
               // !qjl 找不到规律的bug
               item.disabled =
                 !isLeaf ||
-                (`${this.currentNode.id}-${this.currentNode.isLeaf}` ===
-                  item.treeId) || (item.treeId === `${this.$attrs.currentTopoId}-false`);
+                `${this.currentNode.id}-${this.currentNode.isLeaf}` ===
+                  item.treeId ||
+                item.treeId === `${this.$attrs.currentTopoId}-false`;
             });
           };
           resortTree(res.data, 0);

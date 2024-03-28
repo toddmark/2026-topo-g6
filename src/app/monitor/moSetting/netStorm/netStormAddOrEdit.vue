@@ -678,7 +678,7 @@ export default {
           {
             name: "resourceLabel",
             label: "资源名称",
-            width: 240,
+            width: 140,
             widthFixed: true,
             sortable: "auto",
           },
@@ -692,7 +692,8 @@ export default {
           {
             name: "linkLabel",
             label: "物理链路",
-            sortable: false,
+            width: 240,
+            sortable: "auto",
           },
           {
             name: "portVlan",
@@ -872,7 +873,7 @@ export default {
     } else {
       this.getDetail().then(() => {
         this.$nextTick(() => {
-          this.ifEditMode && this.$watchPropsChange(["form"]);
+          this.ifEditMode && this.$watchPropsChange(["form", "linksTable"]);
         });
       });
     }
@@ -956,7 +957,7 @@ export default {
           stormService.getInfo(id).then((res) => {
             if (res.status === 200) {
               this.form = res.data;
-              this.updateLinkTable(res.data.stormNodeConfigList);
+              this.renderLinkTable(res.data.stormNodeConfigList);
               resolve();
             } else {
               reject();
@@ -964,18 +965,16 @@ export default {
             }
           });
         } else {
+          stormService
+            .getNodeInfo({ linkIds: [], resourceIds: [] })
+            .then((res) => {
+              const nodeData = res.data;
+              if (nodeData) {
+                this.renderLinkTable(nodeData);
+              }
+            });
           reject();
         }
-
-        stormService
-          .getNodeInfo({ linkIds: [], resourceIds: [] })
-          .then((res) => {
-            const nodeData = res.data;
-            if (nodeData) {
-              this.renderLinkTable(nodeData);
-            }
-          });
-
       });
     },
 
@@ -997,16 +996,12 @@ export default {
       this.linksTable = data.map((item) => {
         return {
           ...item,
-          enable: true,
-          flag: "0", // 0 非自定义
+          enable: item.enable,
+          flag: item.flag || "0", // 0 非自定义
           tableId: `${item.resourceId}-${item.portIndex}`,
         };
       });
       this.getSpanArr(this.linksTable);
-    },
-
-    updateLinkTable(data) {
-      this.linksTable = data;
     },
 
     goback() {
@@ -1271,10 +1266,10 @@ export default {
     },
 
     listenWebsocket(val) {
-      this.testResult = false;
       this.testBeeperResult = "";
       if (val.storm_test_result.length > 0) {
         this.testResultForm = JSON.parse(val.storm_test_result[0]);
+        this.testResult = false;
       }
     },
 
@@ -1397,7 +1392,6 @@ export default {
     },
 
     sortChange(a) {
-      console.log("🚀 ~ sortChange ~ a:", a);
       this.linksTable.sort((a, b) => {
         const num1 = Number(
           a.resourceIp

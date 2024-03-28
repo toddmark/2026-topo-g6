@@ -124,14 +124,6 @@ export default {
   }
 }
 
-.excute-result {
-  color: #52bc47;
-
-  .el-icon-success {
-    margin-right: 3px;
-  }
-}
-
 .dialog-wrapper {
   padding: 15px;
 }

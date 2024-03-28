@@ -15,11 +15,11 @@ export default {
       type: String,
       require: true
     },
-    ignore:{
+    ignore: {
       require: false,
       default: "Subnet,device"
     },
-    limited :{
+    limited: {
       require: false,
       default: ""
     },
@@ -34,6 +34,10 @@ export default {
     showPara: {
       type: Boolean,
       require: false,
+      default: false
+    },
+    recheck: {
+      type: Boolean,
       default: false
     },
     readonly: {
@@ -110,12 +114,12 @@ export default {
         if (val != null) {
           if (this.multiple) {
             if (val != null && val.length > 0) {
-              for(let id of val){
-                ids[id] = {id: id};
+              for (let id of val) {
+                ids[id] = { id: id };
               }
             }
           } else {
-            ids[val] = {id: val};
+            ids[val] = { id: val };
           }
           this.ids = ids;
           this.getResource(val);
@@ -127,8 +131,8 @@ export default {
             this.data = {};
           }
         }
-        if(val == -1){
-          if(this.showPara == true){
+        if (val == -1) {
+          if (this.showPara == true) {
             this.para = true;
           }
         }
@@ -144,14 +148,14 @@ export default {
               res.push(item.id);
             }
           }
-          if(!this.first) {
+          if (!this.first) {
             this.$emit("change", res, val);
             this.$parent.$emit('el.form.change')
           } else {
             this.first = false
           }
         } else {
-          if(!this.first) {
+          if (!this.first) {
             this.$emit("change", val.id, val);
             this.$parent.$emit('el.form.change')
           } else {
@@ -162,17 +166,17 @@ export default {
       deep: true
     },
     para: {
-      handler(val){
-        if(this.multiple == false){
-          if(val){
-            this.data = {id: -1, label: "${资源}"};
-          }else{
+      handler(val) {
+        if (this.multiple == false) {
+          if (val) {
+            this.data = { id: -1, label: "${资源}" };
+          } else {
             this.data = {};
           }
-        }else{
-            this.data.splice(0,this.data.length);
-          if(val){
-            this.data.push({id: -1, label: "${资源}"});
+        } else {
+          this.data.splice(0, this.data.length);
+          if (val) {
+            this.data.push({ id: -1, label: "${资源}" });
             console.log(this.data);
           }
         }
@@ -191,21 +195,21 @@ export default {
       if (this.multiple) {
         if (val != null && val.length > 0) {
           dataChange = true;
-          for(let id of val){
-            if(id == -1){
-              this.ids[-1] = {id: -1, label: "${资源}"};
+          for (let id of val) {
+            if (id == -1) {
+              this.ids[-1] = { id: -1, label: "${资源}" };
               break;
             }
           }
           let config = { "pageNum": 1, "pageSize": val.length, "filters": [{ column: "id", comparison: "IN", params: val }] };
           formDataService.page(this.formName, config).then(res => {
             if (res.status == 200) {
-              for(let row of res.data.rows){
+              for (let row of res.data.rows) {
                 this.ids[row.id] = row;
               }
               let data = Object.values(this.ids);
-              for(let o of data){
-                if(o.label == null){
+              for (let o of data) {
+                if (o.label == null) {
                   o.label = "已删除";
                   o.__deleted = true;
                 }
@@ -220,7 +224,7 @@ export default {
           });
         }
       } else {
-        if(val != -1){
+        if (val != -1) {
           dataChange = true
           formDataService.get(this.formName, val).then(res => {
             const data = getObject(res.data);
@@ -242,24 +246,25 @@ export default {
               if (data && data.label) {
                 this.data = { id: val, deletedTip: "该资源已删除", __deleted: true, ...data };
               } else {
-                this.data = { id: val, label: "已删除", __deleted: true};
+                this.data = { id: val, label: "已删除", __deleted: true };
               }
             } else {
               this.data = {};
               this.$error("读取资源失败", res);
             }
+            this.$emit("load", this.data);
           }).catch(err => {
             this.$error("读取资源失败", err);
           });
         }
       }
-      if(this.value == -1){
+      if (this.value == -1) {
         dataChange = true
-        if(this.showPara == true){
+        if (this.showPara == true) {
           this.para = true;
         }
       }
-      if(dataChange == true && first) {
+      if (dataChange == true && first) {
         this.first = true
       }
     },
@@ -279,19 +284,19 @@ export default {
       }
       return false;
     },
-    toDetail(item){
-      if(item.__deleted == true){
+    toDetail(item) {
+      if (item.__deleted == true) {
         if (item.deletedTip) {
           this.$message.warning(item.deletedTip);
         }
-      } else if(this.detailPage == 'performance') {
-        this.$toPage({name: "performanceDetail", params: { meta:item.metaClass, template: 'resource', id:item.id}});
-      } else{
-        this.$toPage({name: "resourceShow", params: { meta:item.metaClass, id:item.id}});
+      } else if (this.detailPage == 'performance') {
+        this.$toPage({ name: "performanceDetail", params: { meta: item.metaClass, template: 'resource', id: item.id } });
+      } else {
+        this.$toPage({ name: "resourceShow", params: { meta: item.metaClass, id: item.id } });
       }
     },
     openDetail(item, event) {
-      if(!item.__deleted){
+      if (!item.__deleted) {
         this.detail.data = item;
         this.detail.visible = true;
       }
@@ -311,7 +316,7 @@ export default {
       }
     },
     openSelect() {
-      if(this.para != true){
+      if (this.para != true) {
         this.select.visible = true;
         this.select.config.pageNum = 1
       }
@@ -321,35 +326,35 @@ export default {
       let filters = [];
 
       // console.log(this.value);
-      if(this.value != null){
-        if(Array.isArray(this.value)){
-          if( this.value.length > 0){
+      if (this.value != null) {
+        if (Array.isArray(this.value)) {
+          if (this.value.length > 0) {
             filters.push(this.__newFilter("id", "N_I", this.value));
           }
-        }else{
+        } else {
           filters.push(this.__newFilter("id", "N_I", [this.value]));
         }
       }
 
-      if(this.ignore != null && this.ignore.length > 0){
+      if (this.ignore != null && this.ignore.length > 0) {
         filters.push(this.__newFilter("metaClass", "N_I", this.ignore));
       }
 
-      if(this.limited != null && this.limited.length > 0){
+      if (this.limited != null && this.limited.length > 0) {
         filters.push(this.__newFilter("metaClass", "IN", this.limited));
       }
 
-      if(this.filters != null){
-        if(Array.isArray(this.filters)){
-          for(let f of this.filters){
+      if (this.filters != null) {
+        if (Array.isArray(this.filters)) {
+          for (let f of this.filters) {
             f.condition = "AND";
             filters.push(f);
           }
-        }else{
+        } else {
           filters.push(this.filters);
         }
       }
-      if(filters.length > 0){
+      if (filters.length > 0) {
         model.filters = this.__andFilters(model.filters, filters);
       }
 
@@ -375,7 +380,16 @@ export default {
           }
         })
       } else {
-        this.data = JSON.parse(JSON.stringify(this.select.item));
+        if (this.recheck) {
+          let formName = this.__getMetaForm(this.select.item.metaClass, "RESOURCE", "config");
+          formDataService.get(formName, this.select.item.id).then(res => {
+            this.data = res.data;
+            this.$emit("load", this.data)
+          }).catch(err => { })
+        } else {
+          this.data = JSON.parse(JSON.stringify(this.select.item));
+          this.$emit("load", this.data)
+        }
       }
       this.closeSelect();
       this.$emit("confirm", this.data.id, this.data);
@@ -385,7 +399,7 @@ export default {
       this.select.page = [];
       this.select.visible = false;
     },
-    validate(item){
+    validate(item) {
       return item.__deleted != true || (item.__deleted && item.deletedTip);
     }
   }

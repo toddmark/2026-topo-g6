@@ -62,7 +62,9 @@
             </div>
             <!-- 参数 -->
             <div style="flex: 2; overflow: hidden; text-overflow: ellipsis;" :class="{ 'left-border': showHeader }">
-              <params :column="data.$$column" :comparison="data.comparison" v-model="data.params" :readonly="readonly"
+              <range-params v-if="data.comparison.toUpperCase() === 'BT'" :column="data.$$column" :comparison="data.comparison" v-model="data.params" :readonly="readonly"
+                style="width:100%"></range-params>
+              <params v-else :column="data.$$column" :comparison="data.comparison" v-model="data.params" :readonly="readonly"
                 style="width:100%"></params>
             </div>
             <!-- 关联条件 -->

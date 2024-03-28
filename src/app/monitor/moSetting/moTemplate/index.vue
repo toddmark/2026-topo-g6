@@ -211,21 +211,21 @@
                           </hite-form-item>
                         </hite-col>
                         <hite-col :span="12">
-                          <hite-form-item label="告警等级" prop="level">
-                            <alarm-input  v-model="newAlarmRuleForm.level" />
+                          <hite-form-item label="标记">
+                            <hite-select v-model="newAlarmRuleForm.flag" enum="system_flag" disabled></hite-select>
                           </hite-form-item>
                         </hite-col>
                       </hite-row>
                       <hite-row>
                         <hite-col :span="12">
-                          <hite-form-item label="告警类型" prop="type">
-                            <hite-select v-model="newAlarmRuleForm.type" enum="monitor_detector_type" placeholder="请选择"
-                              disabled></hite-select>
+                          <hite-form-item label="告警等级" prop="level">
+                            <alarm-input  v-model="newAlarmRuleForm.level" />
                           </hite-form-item>
                         </hite-col>
                         <hite-col :span="12">
-                          <hite-form-item label="标记">
-                            <hite-select v-model="newAlarmRuleForm.flag" enum="system_flag" disabled></hite-select>
+                          <hite-form-item label="告警类型" prop="type">
+                            <hite-select v-model="newAlarmRuleForm.type" enum="monitor_detector_type" placeholder="请选择"
+                              disabled></hite-select>
                           </hite-form-item>
                         </hite-col>
                       </hite-row>
@@ -267,11 +267,23 @@
                           </hite-form-item>
                         </hite-col>
                       </hite-row>
-                      <hite-form-item label="参数设置" prop="expressions"
-                        v-if="newAlarmRuleForm.indicator != null && newAlarmRuleForm.indicator != ''">
-                        <hite-filter-panel v-model="newAlarmRuleForm.expressions" :columns="newAlarmRuleColumns"
-                          :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']"></hite-filter-panel>
-                      </hite-form-item>
+                      <hite-row v-if="newAlarmRuleForm.indicator !=null && newAlarmRuleForm.indicator != ''">
+                        <hite-form-item label="参数设置" prop="expressions">
+                          <hite-filter-panel v-model="newAlarmRuleForm.expressions" :columns="newAlarmRuleColumns"
+                            :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']"></hite-filter-panel>
+                        </hite-form-item>
+                      </hite-row>
+                      <hite-row v-if="newAlarmRuleForm.indicator !=null && newAlarmRuleForm.indicator != ''">
+                        <hite-col :span="12">
+                          <hite-form-item label="快照指标" prop="snapshotIndicator">
+                            <hite-reference :items="newAlarmRuleForm.snapshotIndicator" paramKey="id" paramLabel="label" @closeItem="closeSnapshotIndicator" placeholder="请选择">
+                              <div class="append-icon" @click="dialogSnapshotIndicatorVisible=true">
+                                <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
+                              </div>
+                            </hite-reference>
+                          </hite-form-item>
+                        </hite-col>
+                      </hite-row>
                     </main>
                   </hite-collapse-item>
                   <hite-collapse-item title="恢复信息" name="3">
@@ -287,6 +299,24 @@
                         <hite-filter-panel v-model="newAlarmRuleForm.recoverExpressions" :columns="newAlarmRuleColumns"
                           :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']"></hite-filter-panel>
                       </hite-form-item>
+                    </main>
+                  </hite-collapse-item>
+                  <hite-collapse-item title="通知方式" name="4">
+                    <main class="content">
+                      <hite-row>
+                        <hite-col :span="12">
+                          <hite-form-item label="通知方式名称" prop="noticeMethodId" key="noticeMethodId">
+                            <hite-select
+                              v-model="newAlarmRuleForm.noticeMethodId"
+                              :options="noticeMethodOptions"
+                              placeholder="请选择"
+                              clearable
+                              filterable
+                              default-first-option
+                            ></hite-select>
+                          </hite-form-item>
+                        </hite-col>
+                      </hite-row>
                     </main>
                   </hite-collapse-item>
                 </hite-collapse>
@@ -314,6 +344,21 @@
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeCopyDialog">取消</hite-button>
         <hite-button @click="confirmCopy">确定</hite-button>
+      </div>
+    </hite-dialog>
+    <hite-dialog title="快照指标" :visible.sync="dialogSnapshotIndicatorVisible" width="1275px" height="80%" @close="dialogSnapshotIndicatorVisible = false">
+      <div class="dialog-wrapper">
+        <div class="dialog-table">
+          <hite-main-table ref="snapshotIndicatorTable" v-model="snapshotIndicatorTableConfig" :page="snapshotIndicatorPage" @load="getIndicatorList">
+            <template v-slot:row="scope">
+              <a @click="$router.push({name: 'metricsDetail', params:{selectClass: scope.row.resourceClass, id: scope.row.id}})" v-if="scope.column.name == 'label'">{{ scope.row.label }}</a>
+            </template>
+          </hite-main-table>
+        </div>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="default" @click="dialogSnapshotIndicatorVisible = false">取消</hite-button>
+        <hite-button @click="confirmSnapshotIndicator">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-beeper type="websocket" topics="meta_class_resource" @beep="getResourceTreeData"></hite-beeper>

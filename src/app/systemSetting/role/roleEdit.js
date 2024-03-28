@@ -660,7 +660,9 @@ export default {
       levelOrderTraversal({
         root: data,
         cb({ node }) {
-          selectedDataList.push(node);
+          if (!node.disabled) {
+            selectedDataList.push(node);
+          }
         },
       });
 

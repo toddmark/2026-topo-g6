@@ -3,8 +3,15 @@ import { nodeLabelOptions } from "../constant";
 import { AlarmLevel } from "./utils";
 
 
-const TopoNode = (options) => {
+const TopoNode = (options, unregister) => {
+
+  if (unregister) {
+    G6.registerNode('topo-node', {}, 'image');
+    return;
+  }
+
   const { labelColor, alarmLevel, ref } = options;
+
   G6.registerNode(
     'topo-node',
     {
@@ -23,9 +30,11 @@ const TopoNode = (options) => {
        * 关于 keyShape 可参考文档 核心概念-节点/边/Combo-图形 Shape 与 keyShape
        */
       draw(cfg, group) {
-        let { id, width, height, img, label,
+        let {
+          id, width, height, img, label,
           showLabel, showHalo, style, resourceId, x, y,
-          alarmCount, performanceValue, config, maxLevel, originImg } = cfg;
+          alarmCount, performanceValue, config, maxLevel, originImg
+        } = cfg;
         width = width || 50;
         height = height || 50;
         img = img || 'topology_node_default';
@@ -47,7 +56,6 @@ const TopoNode = (options) => {
           name: 'node-image-shape',
           draggable: true,
         });
-
 
 
         const keyShape = group.addShape('rect', {
@@ -245,9 +253,11 @@ const TopoNode = (options) => {
       },
 
       renderBreathShape(cfg, group) {
-        let { id, width, height, img, label,
+        let {
+          id, width, height, img, label,
           showLabel, showHalo, style, resourceId, x, y,
-          alarmCount, performanceValue, config, maxLevel } = cfg;
+          alarmCount, performanceValue, config, maxLevel
+        } = cfg;
         width = width || 50;
         height = height || 50;
         x = width / 2;
@@ -308,9 +318,11 @@ const TopoNode = (options) => {
       },
 
       renderHaloCircie(cfg, group) {
-        let { id, width, height, img, label,
+        let {
+          id, width, height, img, label,
           showLabel, showHalo, style, resourceId, x, y,
-          alarmCount, performanceValue, config, maxLevel, originImg } = cfg;
+          alarmCount, performanceValue, config, maxLevel, originImg
+        } = cfg;
         const mode = ref.graph.getCurrentMode();
 
 
@@ -329,14 +341,33 @@ const TopoNode = (options) => {
               colorList = [defaultColors[2], defaultColors[1], defaultColors[0]]
             }
 
-            const val = Number(performanceValue);
-            color = colorList[0];
-            if (config.performance.range) {
-              const [min, max] = config.performance.range;
-              if (val >= min && val < max) {
-                color = colorList[1];
-              } else if (val >= max) {
+            if (name === "system.upTime") {
+              if (performanceValue.includes("天")) {
                 color = colorList[2];
+              } else if (performanceValue.includes("小时")) {
+                const splitArr = performanceValue.split("小时");
+                const val = Number(splitArr[0]);
+                const [min, max] = config.performance.range;
+                if (val >= min && val < max) {
+                  color = colorList[1];
+                } else if (val >= max) {
+                  color = colorList[2];
+                } else if (val < min) {
+                  color = colorList[0];
+                }
+              } else {
+                color = colorList[0];
+              }
+            } else {
+              const val = Number(performanceValue);
+              color = colorList[0];
+              if (config.performance.range) {
+                const [min, max] = config.performance.range;
+                if (val >= min && val < max) {
+                  color = colorList[1];
+                } else if (val >= max) {
+                  color = colorList[2];
+                }
               }
             }
 
@@ -379,9 +410,11 @@ const TopoNode = (options) => {
        * @param  {G.Group} group 图形分组，节点中图形对象的容器
        */
       afterDraw(cfg, group) {
-        let { id, width, height, img, label,
+        let {
+          id, width, height, img, label,
           showLabel, showHalo, style, resourceId, x, y,
-          alarmCount, performanceValue, config, maxLevel } = cfg;
+          alarmCount, performanceValue, config, maxLevel
+        } = cfg;
 
         const mode = ref.graph.getCurrentMode();
 
@@ -440,7 +473,8 @@ const TopoNode = (options) => {
        * @param  {Object} cfg 节点的配置项
        * @param  {Node} node 节点
        */
-      afterUpdate(cfg, group) { },
+      afterUpdate(cfg, group) {
+      },
       /**
        * 响应节点的状态变化。
        * 在需要使用动画来响应状态变化时需要被复写，其他样式的响应参见下文提及的 [配置状态样式] 文档

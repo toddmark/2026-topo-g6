@@ -1,13 +1,15 @@
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 import indicatorItem from '@/app/components/indicator/cascader/index.vue'
 import params from './params.vue'
+import rangeParams from './components/rangeParams/index.vue'
 
 export default {
   name: "HiteFilterPanel",
   components: {
     resourceMeta,
     indicatorItem,
-    params
+    params,
+    rangeParams,
   },
   model: {
     prop: 'value',
@@ -76,6 +78,8 @@ export default {
       this.currentValue = this.walk(JSON.parse(JSON.stringify(this.value)), 1);
       this.computeLevelObj(this.currentValue.filters)
     }
+
+    this.setColumnInFilter();
   },
   mounted() {
   },
@@ -101,7 +105,6 @@ export default {
       return data;
     },
     columnChange(val, data) {
-      console.log(val)
       data.params = null;
       let $$column = null;
       if(this.columnType == "select"){
@@ -184,7 +187,31 @@ export default {
           }
         }
       }
-    }
+    },
+    setColumnInFilter() {
+      const val = this.columns;
+      
+      if(this.columnType == "select"){
+        this.currentValue.filters.forEach(data => {
+          let $$column = null;
+          for (let col of val) {
+            let v = col.value;
+            if (col.name != null) {
+              v = col.name;
+            }
+            if (v === data.column) {
+              this.__translateColumn(col);
+              $$column = col.$$column;
+              break
+            }
+          }
+          if($$column == null){
+            $$column = {type: "STRING"};
+          }
+          this.$set(data, "$$column", $$column);
+        })
+      }
+    },
   },
   watch: {
     currentValue: {
@@ -199,29 +226,10 @@ export default {
       deep: true
     },
     columns: {
-      handler(val) {
-        if(this.columnType == "select"){
-          this.currentValue.filters.forEach(data => {
-            let $$column = null;
-            for (let col of val) {
-              let v = col.value;
-              if (col.name != null) {
-                v = col.name;
-              }
-              if (v === data.column) {
-                this.__translateColumn(col);
-                $$column = col.$$column;
-                break
-              }
-            }
-            if($$column == null){
-              $$column = {type: "STRING"};
-            }
-            this.$set(data, "$$column", $$column);
-          })
-        }
+      handler() {
+        this.setColumnInFilter();
       },
-      deep: true
+      deep: true,
     }
   },
   computed: {

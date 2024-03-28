@@ -12,9 +12,11 @@ import * as echarts from 'echarts';
 import widgetService from '@/api/home/widget/widgetService.js';
 import errNotice from "@/app/home/components/err-notice/index.vue"
 import noData from "@/app/home/components/no-data"
+import onThemeChanged from "@/app/home/dashboard/onThemeChanged.js"
 
 export default {
   name: 'lineChart',
+  mixins: [onThemeChanged],
   components: {
     errNotice,
     noData
@@ -118,6 +120,9 @@ export default {
                 }
               })
             }
+            if(maxValue == 0) {
+              maxValue = 1
+            }
             legendData.push({
               name: prop == 'resource' ? '资源数量' : prop == 'workingState' ? '在线数量' : '告警数量',
               itemStyle: {
@@ -127,7 +132,37 @@ export default {
             series.push({
               type: 'line',
               name: prop == 'resource' ? '资源数量' : prop == 'workingState' ? '在线数量' : '告警数量',
-              symbolSize: seriesData && seriesData.length == 1 ? 5 : 0,
+              symbolSize: (params, data) => {
+                if(params[1] != null && params[1] !== '') {
+                  const dataIndex = data.dataIndex
+                  if(dataIndex == 0) { //第一个点
+                    if(dataIndex + 1 < seriesData.length) {
+                      if(seriesData[dataIndex + 1].value[1]  == null || seriesData[dataIndex + 1].value[1]  == '') {
+                        return 5
+                      }
+                      return 0
+                    } else { // 只有一个点
+                      return 5
+                    }
+                  } else if(dataIndex == seriesData.length - 1) { // 最后一个点
+                    if(dataIndex - 1 >= 0) {
+                      if(seriesData[dataIndex - 1].value[1]  == null || seriesData[dataIndex - 1].value[1]  == '') {
+                        return 5
+                      }
+                      return 0
+                    } else { // 只有一个点
+                      return 0
+                    }
+                  } else {
+                    if((seriesData[dataIndex - 1].value[1]  != null && seriesData[dataIndex - 1].value[1]  !== '') || (seriesData[dataIndex + 1].value[1]  != null && seriesData[dataIndex + 1].value[1]  !== '')) {
+                      return 0
+                    } else {
+                      return 5
+                    }
+                  }
+                }
+                return 0
+              },
               itemStyle: {
                 color: prop == 'resource' ? '#2F8FFF' : prop == 'workingState' ? '#4BC53F' : '#E52626'
               },
@@ -264,7 +299,10 @@ export default {
       } else {
         return lColor;
       }
-    }
+    },
+    refreshSize() {
+      this.myChart && this.myChart.resize()
+    },
   }
 }
 </script>

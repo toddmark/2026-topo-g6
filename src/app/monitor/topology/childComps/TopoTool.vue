@@ -8,7 +8,7 @@
     >
       <el-tooltip
         key="preview"
-        v-if="isEdit && currentTopoId != null"
+        v-if="isEdit && graph"
         content="退出编辑"
         v-permission="handlePermission()"
         placement="bottom"
@@ -19,7 +19,7 @@
       </el-tooltip>
       <el-tooltip
         key="save"
-        v-if="isEdit && currentTopoId != null"
+        v-if="isEdit && graph"
         v-permission="handlePermission()"
         content="保存"
         placement="bottom"
@@ -30,7 +30,7 @@
       </el-tooltip>
       <el-tooltip
         key="edit"
-        v-if="!isEdit && currentTopoId != null"
+        v-if="!isEdit && graph"
         v-permission="handlePermission()"
         content="编辑"
         placement="bottom"
@@ -40,7 +40,7 @@
         </span>
       </el-tooltip>
 
-      <div v-if="currentTopoId != null" v-permission="handlePermission()">
+      <div v-if="graph" v-permission="handlePermission()">
         <el-divider class="tools-divider" direction="vertical"></el-divider>
       </div>
 
@@ -257,7 +257,7 @@
           key="addPhyNode"
           content="点击添加物理图元"
           placement="bottom"
-          v-if="toolConfig.name !== 'whole_network_topology'"
+          v-if="toolConfig.name !== 'default_topology'"
         >
           <span @click="clickToolItem('addPhyNode')" class="tools-item">
             <hite-svg-theme icon="#icon-tianjiajiedian" />
@@ -389,14 +389,10 @@
 
       <!-- 同步设置 -->
       <div
-        v-if="
-          !isEdit &&
-          toolConfig.name !== 'whole_network_topology' &&
-          currentTopoId != null
-        "
+        v-if="!isEdit && graph && toolConfig.name !== 'default_topology'"
+        v-permission="handlePermission()"
       >
         <el-tooltip
-          v-permission="[`topology:id:${currentTopoId}:edit`]"
           key="syncSet"
           content="同步设置"
           placement="bottom"
@@ -443,7 +439,7 @@
 
       <!-- 自动发现 -->
       <el-tooltip
-        v-if="!isEdit && toolConfig.name === 'whole_network_topology'"
+        v-if="!isEdit && graph && toolConfig.name === 'default_topology'"
         content="自动发现"
         placement="bottom"
       >
@@ -1023,11 +1019,11 @@ export default {
     },
 
     handlePermission() {
-      if (this.toolConfig.name === "whole_network_topology") {
-        return true;
-      } else {
-        return [`topology:id:${this.currentTopoId}:edit`];
-      }
+      return [`topology:id:${this.currentTopoId}:edit`];
+      // if (this.toolConfig.name === "default_topology") {
+      //   return true;
+      // } else {
+      // }
     },
   },
 };

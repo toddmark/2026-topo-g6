@@ -1,6 +1,6 @@
 /**
  * this component is based on the keep-alive component of vue.
- * url of original codes: https://github.com/vuejs/vue/blob/e90cc60c4718a69e2c919275a999b7370141f3bf/src/core/components/keep-alive.js
+ * url of original codes: https://github.com/vuejs/vue/blob/v2.6.14/src/core/components/keep-alive.js
  */
 /* @flow */
 import {
@@ -23,19 +23,40 @@ export default {
     max: [String, Number]
   },
 
-  created() {
+  methods: {
+    cacheVNode() {
+      const { cache, keys, vnodeToCache, keyToCache } = this
+      if (vnodeToCache) {
+        const { tag, componentInstance, componentOptions } = vnodeToCache
+        cache[keyToCache] = {
+          name: getComponentName(componentOptions),
+          tag,
+          componentInstance,
+        }
+        keys.push(keyToCache)
+        // prune oldest entry
+        if (this.max && keys.length > parseInt(this.max)) {
+          pruneCacheEntry(cache, keys[0], keys, this._vnode)
+        }
+        this.vnodeToCache = null
+      }
+    }
+  },
+
+  created () {
     this.cache = Object.create(null)
     this.keys = []
     console.log('keep-live-development')
   },
 
-  beforeDestroy() {
+  destroyed () {
     for (const key in this.cache) {
       pruneCacheEntry(this.cache, key, this.keys)
     }
   },
 
-  mounted() {
+  mounted () {
+    this.cacheVNode()
     this.$watch('include', val => {
       pruneCache(this, name => matches(val, name))
     })
@@ -44,11 +65,29 @@ export default {
     })
   },
 
-  render() {
+  updated () {
+    this.cacheVNode()
+  },
+
+  render () {
     const slot = this.$slots.default
     const vnode = getFirstComponentChild(slot)
+
     const componentOptions = vnode && vnode.componentOptions
     if (componentOptions) {
+
+      //网上抄的修复代码 https://blog.csdn.net/web22050702/article/details/127606329
+      let p = null;
+      for (const key in this.cache){
+        const entry = this.cache[key]
+        if (entry && vnode && entry.tag && entry.tag !== vnode.tag ) {
+          //如果当前的缓存对象不为空 并且 缓存与当前加载不一样
+          entry.componentInstance.$vnode.parent.componentOptions.children = []
+          entry.componentInstance.$vnode.parent.elm = null
+        }
+      }
+
+
       // check pattern
       const name = getComponentName(componentOptions)
       const { include, exclude } = this
@@ -74,25 +113,22 @@ export default {
       }
 
       if (cache[key]) {
-        // same tag, use cache
         if (vnode.tag === cache[key].tag) {
-          vnode.componentInstance = cache[key].componentInstance;
+          vnode.componentInstance = cache[key].componentInstance
+          // make current key freshest
+          remove(keys, key)
+          keys.push(key)
         } else {
           // reload
           cache[key].componentInstance.$destroy();
-          cache[key] = vnode;
+          // delay setting the cache until update
+          this.vnodeToCache = vnode
+          this.keyToCache = key
         }
-
-        // make current key freshest
-        remove(keys, key)
-        keys.push(key)
       } else {
-        cache[key] = vnode
-        keys.push(key)
-        // prune oldest entry
-        if (this.max && keys.length > parseInt(this.max)) {
-          pruneCacheEntry(cache, keys[0], keys, this._vnode)
-        }
+        // delay setting the cache until update
+        this.vnodeToCache = vnode
+        this.keyToCache = key
       }
 
       vnode.data.keepAlive = true

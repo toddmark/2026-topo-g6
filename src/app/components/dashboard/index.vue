@@ -88,7 +88,7 @@
       position: absolute;
       left: 0;
       top: 0;
-      z-index: 9999;
+      z-index: 999;
     }
     .widget-item {
       height: 100%;
@@ -166,7 +166,7 @@
         }
       }
       .zoom {
-        color: #147BF4;
+        color: #39ADFF;
       }
       .widget-item-body {
         flex: 1;

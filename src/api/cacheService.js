@@ -6,7 +6,7 @@ import store from "@/store/index.js";
 
 const init = () => {
   return new Promise((resolve, reject) => {
-    Promise.all([loadDictionary(), loadResourceMeta(), loadComponentMeta(), loadAssetMeta()], loadAllUserInfo()).then(res => {
+    Promise.all([loadDictionary(), loadResourceMeta(), loadComponentMeta(), loadAssetMeta()], loadAllUserInfo(), loadMM()).then(res => {
       resolve(res)
     }).catch(err => {
       reject(err);
@@ -102,6 +102,25 @@ const loadComponentMeta = () => {
   });
 }
 
+const loadMM = () => {
+  return new Promise((resolve, reject) => {
+    metaService.getAllMM().then(res => {
+      if (res.status == 200) {
+        let data = res.data;
+        let map = {};
+        for (let row of data) {
+          map[row.manufacturer + "(-*-)" + row.name] = row;
+        }
+        store.dispatch('meta/cacheMM', map);
+      } else {
+        reject(res.message);
+      }
+    }).catch(err => {
+      reject(err);
+    });
+  });
+}
+
 const loadAllUserInfo = () => {
   return new Promise((resolve, reject) => {
     userService.queryAllUserInfo().then(res => {
@@ -129,4 +148,5 @@ export default {
   loadComponentMeta,
   loadAssetMeta,
   loadAllUserInfo,
+  loadMM,
 }

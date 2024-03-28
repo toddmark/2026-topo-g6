@@ -3,7 +3,7 @@ import resourceMeta from '@/app/components/meta/resource/index.vue';
 import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
 import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
 import resourceList from './resourceList.vue';
-import { protocol2Name, isShowTestBtn, snmp2SnmpVersion, hasUsernameProtocols, hasPasswordProtocols } from "./utils/config";
+import { protocol2Name, sshProtocal2Value, isShowTestBtn, snmp2SnmpVersion, hasUsernameProtocols, hasPasswordProtocols } from "./utils/config";
 
 export default {
   name: 'visitKeyAdd',
@@ -178,6 +178,8 @@ export default {
       } else if (val === 'wmi') {
         this.form.resourceClass = "windows";
         this.form.parameters.port = '3306'
+      } else if (val === 'winrm') {
+        this.form.parameters.port = '5985'
       } else {
         this.form.parameters.port = null
       }
@@ -203,6 +205,32 @@ export default {
         config.params.userName = userName;
         config.params.password = password;
         config.params.port = port;
+        config.params.protocol = sshProtocal2Value[this.form.protocol];
+
+        config.visible = true;
+        this.act = config;
+      } else if (name === "winrm") {
+        const { username: userName, password, port } = this.form.parameters;
+        config.params.userName = userName;
+        config.params.password = password;
+        config.params.port = port;
+
+        config.visible = true;
+        this.act = config;
+      } else if (name === "wmic") {
+        const { username: userName, password } = this.form.parameters;
+        config.params.userName = userName;
+        config.params.password = password;
+
+        config.visible = true;
+        this.act = config;
+      } else if (name === "onvif") {
+        const { username, password } = this.form.parameters;
+        config.params.username = username;
+        config.params.password = password;
+
+        config.props.showVideo = false;
+        config.props.showExcuteResult = true;
 
         config.visible = true;
         this.act = config;

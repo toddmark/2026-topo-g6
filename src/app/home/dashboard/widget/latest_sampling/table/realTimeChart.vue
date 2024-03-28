@@ -183,6 +183,9 @@ export default {
           }
         })
       }
+      if(max == 0) {
+        max = 1
+      }
       yAxisOptions.push({
         type: 'value',
         // name: this.chartData[leftYAxisIndexs[0]].unit,
@@ -245,7 +248,37 @@ export default {
         seriesData.push({
           type: 'line',
           name: JSON.parse(this.chartData[i].config).alias,
-          symbolSize: lineData && lineData.length == 1 ? 5 : 0,
+          symbolSize: (params, data) => {
+            if(params[1] != null && params[1] !== '') {
+              const dataIndex = data.dataIndex
+              if(dataIndex == 0) { //第一个点
+                if(dataIndex + 1 < lineData.length) {
+                  if(lineData[dataIndex + 1].value[1]  == null || lineData[dataIndex + 1].value[1]  == '') {
+                    return 5
+                  }
+                  return 0
+                } else { // 只有一个点
+                  return 5
+                }
+              } else if(dataIndex == lineData.length - 1) { // 最后一个点
+                if(dataIndex - 1 >= 0) {
+                  if(lineData[dataIndex - 1].value[1]  == null || lineData[dataIndex - 1].value[1]  == '') {
+                    return 5
+                  }
+                  return 0
+                } else { // 只有一个点
+                  return 0
+                }
+              } else {
+                if((lineData[dataIndex - 1].value[1]  != null && lineData[dataIndex - 1].value[1]  !== '') || (lineData[dataIndex + 1].value[1]  != null && lineData[dataIndex + 1].value[1]  !== '')) {
+                  return 0
+                } else {
+                  return 5
+                }
+              }
+            }
+            return 0
+          },
           smooth: true,
           yAxisIndex: 0,
           itemStyle: {
@@ -297,6 +330,11 @@ export default {
             }
           }
         })
+        for(let [key, value] of Object.entries(unitMaxObj)) {
+          if(value === 0) {
+            unitMaxObj[key] = 1
+          }
+        }
         this.chartData.forEach((item, index) => {
           if (!leftYAxisIndexs.includes(index)) {
             if ((item.unit == null || item.unit == '')) {
@@ -421,7 +459,37 @@ export default {
             seriesData.push({
               type: 'line',
               name: JSON.parse(item.config).alias,
-              symbolSize: lineData && lineData.length == 1 ? 5 : 0,
+              symbolSize: (params, data) => {
+                if(params[1] != null && params[1] !== '') {
+                  const dataIndex = data.dataIndex
+                  if(dataIndex == 0) { //第一个点
+                    if(dataIndex + 1 < lineData.length) {
+                      if(lineData[dataIndex + 1].value[1]  == null || lineData[dataIndex + 1].value[1]  == '') {
+                        return 5
+                      }
+                      return 0
+                    } else { // 只有一个点
+                      return 5
+                    }
+                  } else if(dataIndex == lineData.length - 1) { // 最后一个点
+                    if(dataIndex - 1 >= 0) {
+                      if(lineData[dataIndex - 1].value[1]  == null || lineData[dataIndex - 1].value[1]  == '') {
+                        return 5
+                      }
+                      return 0
+                    } else { // 只有一个点
+                      return 0
+                    }
+                  } else {
+                    if((lineData[dataIndex - 1].value[1]  != null && lineData[dataIndex - 1].value[1]  !== '') || (lineData[dataIndex + 1].value[1]  != null && lineData[dataIndex + 1].value[1]  !== '')) {
+                      return 0
+                    } else {
+                      return 5
+                    }
+                  }
+                }
+                return 0
+              },
               smooth: true,
               yAxisIndex: unitIndxObj[(item.unit == null || item.unit == '') ? 'no-unit' : item.unit],
               itemStyle: {

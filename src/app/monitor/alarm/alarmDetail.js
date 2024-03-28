@@ -244,6 +244,7 @@ export default {
                     result.push({
                       ...originData,
                       indicator: "CPU平均使用率",
+                      portName: "--",
                       value: `${item.cpu ? item.cpu + '%' : ''}`
                     })
                   }
@@ -438,6 +439,7 @@ export default {
           const metricsItems = res.data.items
           this.isCollectionType = res.data.type == 'collection'
           this.columns = res.data.items.map(item => ({
+            ...item,
             name: item.name,
             label: item.label + (item.unit != null && item.unit != '' ? '(' + item.unit + ')' : ''),
           }))
@@ -461,7 +463,8 @@ export default {
                 dataType: indicatorItem.dataType,
                 value: indicatorItemValue,
                 unit: indicatorItem.unit,
-                keyValue: this.form.indicatorKey
+                keyValue: this.form.indicatorKey,
+                dict: indicatorItem.dict
               })
             })
           }
@@ -503,6 +506,7 @@ export default {
                 indicatorName: indicator?.name,
                 itemLabel: indicatorItem?.label,
                 dataType: indicatorItem?.dataType,
+                dict: indicatorItem.dict
               })
             })
           }

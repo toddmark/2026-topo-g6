@@ -1,6 +1,6 @@
 <template>
   <div class="container widgetChart-container">
-    <div class="health-container">
+    <div class="health-container" v-if="settingData.resourceId>0">
       <div class="health-left">
         <div class="health-left-top">
           <el-tooltip v-if="form.fitnessStatus!=='normal'" placement="right" :offset="70" :visible-arrow="false" popper-class="dashboard-health-left-top-tooltip">
@@ -12,7 +12,7 @@
                     {{ item.columnDesc }}&nbsp;:&nbsp&nbsp;
                   </hite-col>
                   <hite-col :span="11" style="text-align: left!important;font-weight: 400!important;">
-                    {{ item.result || '--' }}
+                    {{ formatResult(item.result) }}
                   </hite-col>
                 </hite-row>
               </div>
@@ -34,13 +34,16 @@
           </div>
         </div>
       </div>
-      <div class="health-right">
-        <div class="health-status-container" v-for="item in fitnessStatusList" :key="item.value">
+      <div class="health-right" :class="$$theme==='dark'?'dark':''">
+        <div class="health-status-container" :class="$$theme==='dark'?'dark':''" v-for="item in fitnessStatusList" :key="item.value">
           <div class="health-status-icon" :style="{'background-color': getFitnessStatusColor(item.value)}"></div>
           <span class="health-status-label">{{ item.label }}</span>
           <span class="health-status-desc">{{ item.description }}</span>
         </div>
       </div>
+    </div>
+    <div class="health-container" v-else>
+      <no-data text="未获取到资源信息" class="resource-empty"></no-data>
     </div>
   </div>
 </template>
@@ -50,15 +53,15 @@
 <style lang="scss">
 .dashboard-health-left-top-tooltip {
   font-size: 14px !important;
-  color: #262626 !important;
+  color: var(--basic-font-color) !important;
   line-height: 22px !important;
   font-style: normal !important;
   text-transform: none !important;
   width: 280px !important;
-  background: rgba(255, 255, 255, 0.9) !important;
-  box-shadow: 0px 0px 16px 0px rgba(0, 0, 0, 0.16) !important;
+  background: var(--basic-bg-color) !important;
+  box-shadow: 0 0 16px 0 rgba(0, 0, 0, 0.16) !important;
   border-radius: 4px 4px 4px 4px !important;
-  border: 1px solid #D9D9D9 !important;
+  border: 1px solid var(--basic-border-color) !important;
 }
 </style>
 
@@ -130,29 +133,54 @@
     }
   }
 
+  .health-right.dark {
+    background-image: linear-gradient(
+        180deg,
+        rgba(71, 112, 151, 1) 0,
+        rgba(81, 127, 169, 0.88) 15.050396%,
+        rgba(98, 118, 137, 1) 100%
+    );
+  }
   .health-right {
     display: flex;
     flex-direction: column;
     min-width: 269px;
     height: 322px;
     margin: 4px;
-    background: linear-gradient(180deg, #A5D3FF 0%, rgba(225, 241, 255, 0.88) 15%, #EDF6FF 100%);
+    background-image: linear-gradient(
+        180deg,
+        rgba(165, 211, 255, 1) 0,
+        rgba(225, 241, 255, 0.88) 15.050396%,
+        rgba(237, 246, 255, 1) 100%
+    );
     border-radius: 5px 4px 5px 4px;
 
-    .health-status-container {
-      display: flex;
-      flex-direction: row;
-
-      box-shadow: 0px 2px 2px 0px rgba(140, 193, 255, 0.25);
+    .health-status-container.dark{
+      box-shadow: 0 2px 2px 0 rgba(16, 40, 67, 0.25);
       background-image: linear-gradient(
           180deg,
           rgba(255, 255, 255, 1) 0,
           rgba(255, 255, 255, 0.81) 32.249272%,
           rgba(255, 255, 255, 0.5) 100%
       );
+      border: 1px solid rgba(255, 255, 255, 0.48);
+    }
+
+    .health-status-container {
+      display: flex;
+      flex-direction: row;
+
+      box-shadow: 0 2px 2px 0 rgba(140, 193, 255, 0.25);
+      background-image: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 1) 0,
+          rgba(255, 255, 255, 0.81) 32.249272%,
+          rgba(255, 255, 255, 0.5) 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 1);
+
       border-radius: 4px;
       width: 253px;
-      border: 1px solid rgba(255, 255, 255, 1);
       margin: 5px 0 0 8px;
 
       .health-status-icon {
@@ -164,6 +192,7 @@
       }
 
       .health-status-label {
+        color: #262626;
         display: flex;
         width: 30px;
         height: 22px;
@@ -174,6 +203,7 @@
       }
 
       .health-status-desc {
+        color: #262626;
         display: flex;
         width: 168px;
         font-size: 14px;
@@ -182,6 +212,11 @@
         margin: 8px 8px 8px 8px;
       }
     }
+  }
+
+  .resource-empty{
+    width: 100%;
+    text-align: center;
   }
 }
 </style>

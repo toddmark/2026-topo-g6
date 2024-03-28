@@ -67,10 +67,31 @@
               </hite-form-item>
             </hite-col>
           </hite-row>
-          <hite-row :span="24" :gutter="20" style="margin-right: 25px">
+          <template v-if="config.props.showExcuteResult">
+            <hite-row
+              v-if="result"
+              :span="24"
+              :gutter="20"
+              style="margin-right: 25px"
+            >
+              <hite-col :span="24">
+                <hite-form-item label="执行结果" key="excuteResult">
+                  <div class="excute-result">
+                    <i class="el-icon-success"></i>访问正常
+                  </div>
+                </hite-form-item>
+              </hite-col>
+            </hite-row>
+          </template>
+          <hite-row
+            v-if="config.props.showVideo"
+            :span="24"
+            :gutter="20"
+            style="margin-right: 25px"
+          >
             <hite-col :span="24">
-              <hite-form-item label="执行结果" key="result">
-                <div class="excute-result">
+              <hite-form-item label="执行结果" key="videoResult">
+                <div class="video-result">
                   <video
                     id="videoElement"
                     ref="videoElement"
@@ -149,6 +170,7 @@ export default {
           },
         ],
       },
+      result: false,
       started: false,
       messages: [],
       fangwenxieyiOpts,
@@ -213,28 +235,34 @@ export default {
                 return false;
               }
 
-              if (flvjs.isSupported()) {
-                this.currentReqData = cloneDeep(reqData);
-                this.currentResData = cloneDeep(resData);
-                const videoElement = document.getElementById("videoElement");
+              if (this.config.props.showVideo) {
+                if (flvjs.isSupported()) {
+                  this.currentReqData = cloneDeep(reqData);
+                  this.currentResData = cloneDeep(resData);
+                  const videoElement = document.getElementById("videoElement");
 
-                this.flvPlayer = flvjs.createPlayer({
-                  type: "flv",
-                  isLive: true,
-                  // hasAudio: true,
-                  url: `http://${flv_url}`,
-                  // url: "http://192.168.7.25:8082/flv?port=1935&app=live&stream=694debed-9ddc-4d49-8e82-3ff93ab5be49",
-                  // url: "http://1011.hlsplay.aodianyun.com/demo/game.flv",
-                });
+                  this.flvPlayer = flvjs.createPlayer({
+                    type: "flv",
+                    isLive: true,
+                    // hasAudio: true,
+                    url: `http://${flv_url}`,
+                    // url: "http://192.168.7.25:8082/flv?port=1935&app=live&stream=694debed-9ddc-4d49-8e82-3ff93ab5be49",
+                    // url: "http://1011.hlsplay.aodianyun.com/demo/game.flv",
+                  });
 
-                this.flvPlayer.attachMediaElement(videoElement);
-                this.flvPlayer.load();
-                this.flvPlayer.play();
+                  this.flvPlayer.attachMediaElement(videoElement);
+                  this.flvPlayer.load();
+                  this.flvPlayer.play();
 
-                this.keepAlive();
+                  this.keepAlive();
+                }
+              }
+
+              if (this.config.props.showExcuteResult) {
+                this.result = true;
               }
             } else {
-              const msg = res.message || "获取视频地址失败";
+              const msg = "获取视频地址失败";
               this.$errorTip(msg);
             }
           })
@@ -314,11 +342,15 @@ export default {
   }
 }
 
-.excute-result {
-  color: #52bc47;
+.video-result {
   & > video {
     border-radius: 4px;
   }
+}
+
+.excute-result {
+  color: #52bc47;
+  line-height: 32px;
 
   .el-icon-success {
     margin-right: 3px;

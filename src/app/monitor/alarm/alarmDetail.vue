@@ -208,9 +208,12 @@
                     v-if="form.alarmType == 'perf'"
                   >
                     <template v-slot:row="data">
-                      <span v-if="data.column.name == 'value'">
-                        {{ data.row.value + data.row.unit }}
-                      </span>
+                      <template v-if="data.column.name == 'value'">
+                        <hite-enum v-model="data.row.value" :enum="data.row.dict" v-if="data.row.dataType == 'enum'"/>
+                        <span v-else>                         
+                          {{ data.row.value + data.row.unit }}
+                        </span>
+                      </template>
                     </template>
                   </hite-static-table>
                   <!-- 风暴告警值 table -->
@@ -319,7 +322,7 @@
                           '阈值',
                           '关联条件',
                         ]"
-                        :columns="[]"
+                        :columns="columns"
                         readonly
                       ></hite-filter-panel>
                     </hite-form-item>

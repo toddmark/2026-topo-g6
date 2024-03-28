@@ -24,6 +24,7 @@
       force-fallback="true"
       group="people"
       animation="1000"
+      :options="{delay: 50}"
     >
       <!-- tab-item-container 不要设置其他样式，有其他样式在.tab-item中设置 -->
       <div class="tab-item-container" :class="['tab-item-index' + index]" v-for="(tag, index) in visitedViews" :key="tag.fullPath">
