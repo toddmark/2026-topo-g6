@@ -18,7 +18,7 @@
         @change="change"></el-input-number>
     </el-form-item>
     <el-form-item label="最小值">
-      <el-input-number v-model="element.parameters.min" :controls="false" :min="0" :max="Infinity"></el-input-number>
+      <el-input-number v-model="element.parameters.min" :controls="false" :max="Infinity"></el-input-number>
     </el-form-item>
     <el-form-item label="步长">
       <el-input-number v-model="element.parameters.step" :controls="false" :min="0" :max="Infinity"></el-input-number>

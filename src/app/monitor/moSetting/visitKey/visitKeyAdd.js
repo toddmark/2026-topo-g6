@@ -2,8 +2,9 @@ import credentialService from '@/api/monitor/credentialService';
 import resourceMeta from '@/app/components/meta/resource/index.vue';
 import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
 import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
+import { protocolOptions } from "@/app/components/protocols/utils/constant";
 import resourceList from './resourceList.vue';
-import { protocol2Name, sshProtocal2Value, isShowTestBtn, snmp2SnmpVersion, hasUsernameProtocols, hasPasswordProtocols } from "./utils/config";
+import { protocol2Name, isShowTestBtn, snmp2SnmpVersion, hasUsernameProtocols, hasPasswordProtocols } from "./utils/config";
 
 export default {
   name: 'visitKeyAdd',
@@ -83,6 +84,7 @@ export default {
       },
       initialData: null,
       act: getDefaultConfig(),
+      protocolOptions: protocolOptions.filter((item) => item.value !== "-1"),
       // showResource: false,
     }
   },
@@ -167,6 +169,7 @@ export default {
       let root = "Resource";
       if(val === 'ssh') {
         this.form.parameters.port = '22'
+        this.form.parameters.protocol = '1'
       } else if(val === 'snmp' || val === 'snmpv3') {
         this.form.parameters.port = '161'
         const snmpVersion = snmp2SnmpVersion[val];
@@ -201,11 +204,11 @@ export default {
         config.visible = true;
         this.act = config;
       } else if (name === "ssh") {
-        const { username: userName, password, port } = this.form.parameters;
+        const { username: userName, password, port, protocol } = this.form.parameters;
         config.params.userName = userName;
         config.params.password = password;
         config.params.port = port;
-        config.params.protocol = sshProtocal2Value[this.form.protocol];
+        config.params.protocol = protocol;
 
         config.visible = true;
         this.act = config;

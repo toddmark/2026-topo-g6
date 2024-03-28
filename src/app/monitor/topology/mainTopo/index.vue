@@ -118,6 +118,11 @@
       topics="topology_line_delete"
       @beep="socketGraphChange"
     ></hite-beeper>
+    <hite-beeper
+      type="websocket"
+      topics="topology_resource_working_state_change"
+      @beep="listenNodeState"
+    ></hite-beeper>
   </div>
 </template>
 
@@ -337,10 +342,10 @@ export default {
     //通过重新注册G6空组件的方法，清除G6全局注册的组件
     //这是因为组件注册时将this作为注册方法的全局变量，存放在了注册工厂中，使this得不到释放
     //这些注册的组件一般都放在"../g6Assets/*" , 由this.initG6进行注册
-    registryTopoNode({},true);
-    registryTopoNodeCard({},true);
-    registryTopoCombo({},true);
-    registryTopoEdge({},true);
+    registryTopoNode({}, true);
+    registryTopoNodeCard({}, true);
+    registryTopoCombo({}, true);
+    registryTopoEdge({}, true);
 
     if (this.graph) {
       this.graph.destroy();
@@ -1425,6 +1430,24 @@ export default {
 
     socketGraphChange(val) {
       console.log("🚀 ~ socketGraphChange ~ val:", val);
+    },
+
+    listenNodeState(val) {
+      console.log("val", val);
+
+      const mock = [
+        {
+          msgList: [
+            { onOffStatusEnum: "ONLINE", resourceId: 2, time: 1711619425027 },
+            {
+              onOffStatusEnum: "OFFLINE",
+              resourceId: 553,
+              time: 1711619425029,
+            },
+          ],
+          topic: "topology_resource_working_state_change",
+        },
+      ];
     },
 
     // !abandon

@@ -22,7 +22,7 @@
           :key="item.i"
           :id="'grid-item' + item.i"
           >
-          <div :class="['widget-item', {'item-header-hide': item.showLabel === '0', 'full-screen': item.zoom}]" :id="'widget-item' + item.i">
+          <div :class="['widget-item', {'item-header-hide': item.showLabel === '0', 'full-screen': item.zoom}, 'widget-item' + item.i]" :id="'widget-item' + item.i">
             <div class="widget-item-header" v-if="item.showLabel === '1'">
               <div class="title">{{ item.label }}</div>
               <div class="btn-action">

@@ -218,7 +218,7 @@ export default {
         ?.filter((item) => item.getModel().resourceId)
         .map((item) => item.getModel().resourceId);
 
-      //* 根据ziyuanid 查找资源上的链路
+      //* 根据资源 id 查找资源上的链路
       resourceService.listResourceLinks(resourceIds).then((res) => {
         const allLinks = res.data.rows;
         let createEdge = [];
@@ -273,13 +273,14 @@ export default {
 
         const newEdgeId = edgesResourceIds.map((item) => item.resourceId);
 
-        alarmService.getMaxLevel(newEdgeId).then((res) => {
-          console.log("🚀 ~ alarmService.getMaxLevel ~ res:", res);
-          createEdge = createEdge.map((item) => {
-            item.alarmLevel = 123;
-            return item;
-          });
-        });
+        // 获取资源当前最大告警
+        // alarmService.getMaxLevel(newEdgeId).then((res) => {
+        //   console.log("🚀 ~ alarmService.getMaxLevel ~ res:", res);
+        //   createEdge = createEdge.map((item) => {
+        //     item.alarmLevel = 123;
+        //     return item;
+        //   });
+        // });
 
         resourceService.topoPeek(edgesResourceIds).then((res) => {
           createEdge.forEach((item) => {
