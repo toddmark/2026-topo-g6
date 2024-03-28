@@ -700,7 +700,7 @@ export default {
         },
         defaultEdge: {
           type: "topo-line",
-          labelCfg: { refY: 10 },
+          labelCfg: { refY: 20 },
           style: {
             lineAppendWidth: 16,
             stroke: "#66bc57",
