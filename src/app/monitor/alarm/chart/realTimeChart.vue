@@ -232,9 +232,46 @@ export default {
         }
       })
       leftYAxisIndexs.forEach(i => {
+        const lineData = this.chartData[i].data.map(item => ({
+          value: [item.time, item.value, this.chartData[i].unit],
+          label: {
+            show: false
+          },
+        }))
         seriesData.push({
           type: 'line',
           name: JSON.parse(this.chartData[i].config).alias,
+          symbolSize: (params, data) => {
+            if(params[1] != null && params[1] !== '') {
+              const dataIndex = data.dataIndex
+              if(dataIndex == 0) { //第一个点
+                if(dataIndex + 1 < lineData.length) {
+                  if(lineData[dataIndex + 1].value[1]  == null || lineData[dataIndex + 1].value[1]  == '') {
+                    return 5
+                  }
+                  return 0
+                } else { // 只有一个点
+                  return 5
+                }
+              } else if(dataIndex == lineData.length - 1) { // 最后一个点
+                if(dataIndex - 1 >= 0) {
+                  if(lineData[dataIndex - 1].value[1]  == null || lineData[dataIndex - 1].value[1]  == '') {
+                    return 5
+                  }
+                  return 0
+                } else { // 只有一个点
+                  return 0
+                }
+              } else {
+                if((lineData[dataIndex - 1].value[1]  != null && lineData[dataIndex - 1].value[1]  !== '') || (lineData[dataIndex + 1].value[1]  != null && lineData[dataIndex + 1].value[1]  !== '')) {
+                  return 0
+                } else {
+                  return 5
+                }
+              }
+            }
+            return 0
+          },
           smooth: true,
           yAxisIndex: 0,
           itemStyle: {
@@ -256,12 +293,7 @@ export default {
               global: false // 缺省为 false
             }
           },
-          data: this.chartData[i].data.map(item => ({
-            value: [item.time, item.value, this.chartData[i].unit],
-            label: {
-              show: false
-            },
-          }))
+          data: lineData
         })
       })
       if (this.chartData.length > leftYAxisIndexs.length) {
@@ -411,9 +443,46 @@ export default {
                 unitIndx++
               }
             }
+            const lineData = item.data.map(im => ({
+              value: [im.time, im.value, item.unit],
+              label: {
+                show: false
+              },
+            }))
             seriesData.push({
               type: 'line',
               name: JSON.parse(item.config).alias,
+              symbolSize: (params, data) => {
+                if(params[1] != null && params[1] !== '') {
+                  const dataIndex = data.dataIndex
+                  if(dataIndex == 0) { //第一个点
+                    if(dataIndex + 1 < lineData.length) {
+                      if(lineData[dataIndex + 1].value[1]  == null || lineData[dataIndex + 1].value[1]  == '') {
+                        return 5
+                      }
+                      return 0
+                    } else { // 只有一个点
+                      return 5
+                    }
+                  } else if(dataIndex == lineData.length - 1) { // 最后一个点
+                    if(dataIndex - 1 >= 0) {
+                      if(lineData[dataIndex - 1].value[1]  == null || lineData[dataIndex - 1].value[1]  == '') {
+                        return 5
+                      }
+                      return 0
+                    } else { // 只有一个点
+                      return 0
+                    }
+                  } else {
+                    if((lineData[dataIndex - 1].value[1]  != null && lineData[dataIndex - 1].value[1]  !== '') || (lineData[dataIndex + 1].value[1]  != null && lineData[dataIndex + 1].value[1]  !== '')) {
+                      return 0
+                    } else {
+                      return 5
+                    }
+                  }
+                }
+                return 0
+              },
               smooth: true,
               yAxisIndex: unitIndxObj[(item.unit == null || item.unit == '') ? 'no-unit' : item.unit],
               itemStyle: {
@@ -435,12 +504,7 @@ export default {
                   global: false // 缺省为 false
                 }
               },
-              data: item.data.map(im => ({
-                value: [im.time, im.value, item.unit],
-                label: {
-                  show: false
-                },
-              })),
+              data: lineData,
             })
           }
         })
