@@ -172,17 +172,8 @@
             TIP信息
             <span
               v-if="tipInfoBtnEdit"
-              class="collapse-title-edit"
-              @click.stop="tipInfoEdit"
-            >
-              <el-tooltip key="edit-tipInfo" content="编辑" placement="bottom">
-                <hite-svg-theme class="icon" icon="#icon-bianji" />
-              </el-tooltip>
-            </span>
-            <span
-              v-else
               class="collapse-title-reset"
-              @click.stop="tipInfoReset"
+              @click.stop="tipInfoEdit"
             >
               <el-tooltip
                 key="reset-tip-info"
@@ -190,6 +181,11 @@
                 placement="bottom"
               >
                 <hite-svg-theme class="icon" :icon="'#icon-zhongzhi'" />
+              </el-tooltip>
+            </span>
+            <span v-else class="collapse-title-edit" @click.stop="tipInfoReset">
+              <el-tooltip key="edit-tipInfo" content="编辑" placement="bottom">
+                <hite-svg-theme class="icon" icon="#icon-bianji" />
               </el-tooltip>
             </span>
           </template>
@@ -205,17 +201,8 @@
             右键菜单信息
             <span
               v-if="contextMenuBtnEdit"
-              class="collapse-title-edit"
-              @click.stop="contextMenuEdit"
-            >
-              <el-tooltip key="edit-tipInfo" content="编辑" placement="bottom">
-                <hite-svg-theme class="icon" icon="#icon-bianji" />
-              </el-tooltip>
-            </span>
-            <span
-              v-else
               class="collapse-title-reset"
-              @click.stop="contextMenuReset"
+              @click.stop="contextMenuEdit"
             >
               <el-tooltip
                 key="reset-menu-info"
@@ -223,6 +210,15 @@
                 placement="bottom"
               >
                 <hite-svg-theme class="icon" :icon="'#icon-zhongzhi'" />
+              </el-tooltip>
+            </span>
+            <span
+              v-else
+              class="collapse-title-edit"
+              @click.stop="contextMenuReset"
+            >
+              <el-tooltip key="edit-tipInfo" content="编辑" placement="bottom">
+                <hite-svg-theme class="icon" icon="#icon-bianji" />
               </el-tooltip>
             </span>
           </template>
@@ -473,6 +469,8 @@ export default {
       // 用户修改了img 视为自定义
       if (type === "img") {
         this.form.config.hasImged = true;
+      } else if (this.form.img === "") {
+        this.form.config.hasImged = false;
       }
 
       this.$emit("updateNodeInfo", this.form);
