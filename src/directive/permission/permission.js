@@ -39,16 +39,22 @@ function checkPermission(el, binding, vnode) {
     vnode.tag = undefined;
     vnode.data.directives = undefined;
 
-    // 判断当前元素是否是组件  如果是组件的话也替换成 注释元素
-    if (vnode.componentInstance) {
-      vnode.componentInstance.$el = comment;
-    }
+    // 清除组件
+    clearComponents(vnode);
 
     // 判断当前元素是否是文档节点或者是文档碎片节点
     if (el.parentNode) {
       // 从 DOM 树中删除 node 节点，除非它已经被删除了。
       el.parentNode.replaceChild(comment, el);
     }
+  }
+}
+
+function clearComponents(vnode){
+  if(vnode.componentInstance){
+    vnode.componentInstance.$destroy();
+  }else if(vnode.children && vnode.children.length){
+    vnode.children.forEach(child=>clearComponents(child));
   }
 }
 
