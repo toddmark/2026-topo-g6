@@ -1,16 +1,16 @@
 import G6 from "@antv/g6";
-import {nodeLabelOptions} from "../constant";
-import {AlarmLevel} from "./utils";
+import { nodeLabelOptions } from "../constant";
+import { AlarmLevel } from "./utils";
 
 
 const TopoNode = (options, unregister) => {
 
-  if(unregister){
-    G6.registerNode('topo-node',{},'image');
+  if (unregister) {
+    G6.registerNode('topo-node', {}, 'image');
     return;
   }
 
-  const {labelColor, alarmLevel, ref} = options;
+  const { labelColor, alarmLevel, ref } = options;
 
   G6.registerNode(
     'topo-node',
@@ -91,7 +91,7 @@ const TopoNode = (options, unregister) => {
         }
 
         if (showLabel) {
-          const {text} = style;
+          const { text } = style;
 
           if (config.isVirtualNode) {
             // 中文字符
@@ -117,7 +117,7 @@ const TopoNode = (options, unregister) => {
             });
 
           } else {
-            const {label: resourceInfoLabel, customLabel, metaClass, ip, mac} = config?.resourceInfo || {};
+            const { label: resourceInfoLabel, customLabel, metaClass, ip, mac } = config?.resourceInfo || {};
             let indexHeight = 0;
             for (let i = 0; i < config.nodeLabelType.length; i++) {
               const whichLabel = config.nodeLabelType[i];
@@ -331,7 +331,7 @@ const TopoNode = (options, unregister) => {
             return;
           }
 
-          const {type, option, name} = config.performance;
+          const { type, option, name } = config.performance;
 
           let color = "";
           if (type === 'range') {
@@ -341,14 +341,33 @@ const TopoNode = (options, unregister) => {
               colorList = [defaultColors[2], defaultColors[1], defaultColors[0]]
             }
 
-            const val = Number(performanceValue);
-            color = colorList[0];
-            if (config.performance.range) {
-              const [min, max] = config.performance.range;
-              if (val >= min && val < max) {
-                color = colorList[1];
-              } else if (val >= max) {
+            if (name === "system.upTime") {
+              if (performanceValue.includes("天")) {
                 color = colorList[2];
+              } else if (performanceValue.includes("小时")) {
+                const splitArr = performanceValue.split("小时");
+                const val = Number(splitArr[0]);
+                const [min, max] = config.performance.range;
+                if (val >= min && val < max) {
+                  color = colorList[1];
+                } else if (val >= max) {
+                  color = colorList[2];
+                } else if (val < min) {
+                  color = colorList[0];
+                }
+              } else {
+                color = colorList[0];
+              }
+            } else {
+              const val = Number(performanceValue);
+              color = colorList[0];
+              if (config.performance.range) {
+                const [min, max] = config.performance.range;
+                if (val >= min && val < max) {
+                  color = colorList[1];
+                } else if (val >= max) {
+                  color = colorList[2];
+                }
               }
             }
 

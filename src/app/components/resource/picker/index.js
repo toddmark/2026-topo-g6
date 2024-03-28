@@ -227,32 +227,26 @@ export default {
         if (val != -1) {
           dataChange = true
           formDataService.get(this.formName, val).then(res => {
-            const data = getObject(res.data);
-            const ifLabelEmpty = data.label == null;
-
-            if (res.status == 200 && !ifLabelEmpty) {
-              this.data = res.data;
-            } else if (res.status == 404 || ifLabelEmpty) {
-              const { composeData } = this;
-              let data = null;
-              if (typeof composeData === "function") {
-                const resultData = composeData({ data: res.data });
-
-                if (isObject(resultData)) {
-                  data = resultData;
-                }
+            if(this.recheck == true){
+              let formName = this.__getMetaForm(res.data.metaClass, "RESOURCE", "config");
+              console.log("fffff");
+              if(this.formName == formName){
+                this.setData(res)
+              }else{
+                formDataService.get(formName, val).then(rres => {
+                  if(rres.status == 200){
+                    this.setData(rres);
+                  }else{
+                    this.setData(res);
+                  }
+                }).catch( ex =>{
+                  this.setData(res);
+                })
               }
-
-              if (data && data.label) {
-                this.data = { id: val, deletedTip: "该资源已删除", __deleted: true, ...data };
-              } else {
-                this.data = { id: val, label: "已删除", __deleted: true };
-              }
-            } else {
-              this.data = {};
-              this.$error("读取资源失败", res);
+            }else{
+              this.setData(res);
             }
-            this.$emit("load", this.data);
+
           }).catch(err => {
             this.$error("读取资源失败", err);
           });
@@ -267,6 +261,34 @@ export default {
       if (dataChange == true && first) {
         this.first = true
       }
+    },
+    setData(res){
+      const data = getObject(res.data);
+      const ifLabelEmpty = data.label == null;
+
+      if (res.status == 200 && !ifLabelEmpty) {
+        this.data = res.data;
+      } else if (res.status == 404 || ifLabelEmpty) {
+        const { composeData } = this;
+        let data = null;
+        if (typeof composeData === "function") {
+          const resultData = composeData({ data: res.data });
+
+          if (isObject(resultData)) {
+            data = resultData;
+          }
+        }
+
+        if (data && data.label) {
+          this.data = { id: val, deletedTip: "该资源已删除", __deleted: true, ...data };
+        } else {
+          this.data = { id: val, label: "已删除", __deleted: true };
+        }
+      } else {
+        this.data = {};
+        this.$error("读取资源失败", res);
+      }
+      this.$emit("load", this.data);
     },
     isSame(val) {
       if (this.multiple) {

@@ -29,12 +29,12 @@
       <hite-static-table ref="usedTable" :config="usedConfig" :value="used">
         <template v-slot:row="scope">
           <template v-if="scope.column.name === 'crdt'">
-            <el-alert
-              effect="dark"
-              :type="getStatus(scope.row)"
-              :closable="false"
-              :title="getTitle(scope.row)"
-            ></el-alert>
+            <template v-if="map[scope.row.id]">
+              <span :class="getStatus(scope.row)">{{
+                getTitle(scope.row)
+              }}</span>
+            </template>
+            <span v-else>未设置</span>
           </template>
         </template>
       </hite-static-table>

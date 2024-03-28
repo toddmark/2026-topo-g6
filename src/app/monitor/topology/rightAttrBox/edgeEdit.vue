@@ -370,6 +370,7 @@ export default {
             id: item.id,
             label: item.label,
             name: item.name,
+            checked: item.selected,
             element: item.element,
             dict: item.dict,
           }));
@@ -382,7 +383,7 @@ export default {
                   id: item.id,
                   label: item.label,
                   name: item.name,
-                  checked: false,
+                  checked: item.selected,
                   element: item.element,
                   dict: item.dict,
                 });
