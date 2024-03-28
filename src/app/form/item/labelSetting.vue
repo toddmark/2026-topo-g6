@@ -6,7 +6,7 @@
         :options="[{ 'value': 'right', 'label': '居右' }, { 'value': 'left', 'label': '居左' }, { 'value': 'hidden', 'label': '隐藏' }]">
       </hite-select>
       <el-slider v-if="element.parameters.labelPosition != 'hidden'" v-model="element.parameters.labelWidth" :step="10"
-        :min="120" :max="200" style="width: calc(100% - 110px)"></el-slider>
+        :min="20" :max="300" style="width: calc(100% - 110px)"></el-slider>
     </span>
   </span>
 </template>
