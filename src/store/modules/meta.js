@@ -24,8 +24,8 @@ const meta = {
         SET_ASSET_TREE: (state, assetTree) => {
             state.assetTree = assetTree
         },
-        SET_M_M: (state, assetTree) => {
-            state.assetTree = assetTree
+        SET_M_M: (state, mmInfo) => {
+            state.mmInfo = mmInfo
         },
     },
     actions: {
