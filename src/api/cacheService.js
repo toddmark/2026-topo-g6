@@ -22,7 +22,7 @@ const loadDictionary = () => {
         res.data.rows.forEach(dic => {
           dicObj[dic.name] = dic;
         })
-        store.dispatch('dictionary/cache', dicObj);
+        store.dispatch('dictionary/initCache', dicObj);
         resolve(true);
       } else {
         reject(res.message);
