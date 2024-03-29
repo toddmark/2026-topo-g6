@@ -246,7 +246,7 @@ export default {
               const dataIndex = data.dataIndex
               if(dataIndex == 0) { //第一个点
                 if(dataIndex + 1 < lineData.length) {
-                  if(lineData[dataIndex + 1].value[1]  == null || lineData[dataIndex + 1].value[1]  == '') {
+                  if(lineData[dataIndex + 1].value[1]  == null || lineData[dataIndex + 1].value[1]  === '') {
                     return 5
                   }
                   return 0
@@ -255,7 +255,7 @@ export default {
                 }
               } else if(dataIndex == lineData.length - 1) { // 最后一个点
                 if(dataIndex - 1 >= 0) {
-                  if(lineData[dataIndex - 1].value[1]  == null || lineData[dataIndex - 1].value[1]  == '') {
+                  if(lineData[dataIndex - 1].value[1]  == null || lineData[dataIndex - 1].value[1]  === '') {
                     return 5
                   }
                   return 0
@@ -457,7 +457,7 @@ export default {
                   const dataIndex = data.dataIndex
                   if(dataIndex == 0) { //第一个点
                     if(dataIndex + 1 < lineData.length) {
-                      if(lineData[dataIndex + 1].value[1]  == null || lineData[dataIndex + 1].value[1]  == '') {
+                      if(lineData[dataIndex + 1].value[1]  == null || lineData[dataIndex + 1].value[1]  === '') {
                         return 5
                       }
                       return 0
@@ -466,7 +466,7 @@ export default {
                     }
                   } else if(dataIndex == lineData.length - 1) { // 最后一个点
                     if(dataIndex - 1 >= 0) {
-                      if(lineData[dataIndex - 1].value[1]  == null || lineData[dataIndex - 1].value[1]  == '') {
+                      if(lineData[dataIndex - 1].value[1]  == null || lineData[dataIndex - 1].value[1]  === '') {
                         return 5
                       }
                       return 0

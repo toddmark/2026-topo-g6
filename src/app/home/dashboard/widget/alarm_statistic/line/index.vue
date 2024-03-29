@@ -183,7 +183,7 @@ export default {
                   const dataIndex = data.dataIndex
                   if(dataIndex == 0) { //第一个点
                     if(dataIndex + 1 < seriesData.length) {
-                      if(seriesData[dataIndex + 1][1]  == null || seriesData[dataIndex + 1][1]  == '') {
+                      if(seriesData[dataIndex + 1][1]  == null || seriesData[dataIndex + 1][1]  === '') {
                         return 5
                       }
                       return 0
@@ -192,7 +192,7 @@ export default {
                     }
                   } else if(dataIndex == seriesData.length - 1) { // 最后一个点
                     if(dataIndex - 1 >= 0) {
-                      if(seriesData[dataIndex - 1][1]  == null || seriesData[dataIndex - 1][1]  == '') {
+                      if(seriesData[dataIndex - 1][1]  == null || seriesData[dataIndex - 1][1]  === '') {
                         return 5
                       }
                       return 0
