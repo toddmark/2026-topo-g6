@@ -24,7 +24,12 @@ const deleteDictionarys = (names) => {
     url: 'api/v1/system/enum/' + names,
     method: 'delete',
     data: names
-  })
+  }).then(res => {
+    if (res.status === 200) {
+      store.dispatch('dictionary/deleteCache', names);
+    }
+    return res;
+  });
 }
 
 

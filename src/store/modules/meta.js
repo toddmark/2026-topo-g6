@@ -30,8 +30,16 @@ const meta = {
     UPDATE_M_M: (state, mm) => {
       state.mmInfo[mm.manufacturer + "(-*-)" + mm.name] = mm
     },
-    DELETE_M_M: (state, mm) => {
-      delete state.mmInfo[mm.manufacturer + "(-*-)" + mm.name];
+    DELETE_M_M: (state, ids) => {
+      if (!Array.isArray(ids)) {
+        ids = [ids]
+      }
+      ids.forEach(id => {
+        let foundKey = Object.keys(state.mmInfo).find(key => state.mmInfo[key] && state.mmInfo[key].id === id);
+        if(foundKey){
+          delete state.mmInfo[foundKey];
+        }
+      });
     },
   },
   actions: {
@@ -56,8 +64,8 @@ const meta = {
     updateCacheMM({commit}, obj) {
       commit('UPDATE_M_M', obj)
     },
-    deleteCacheMM({commit}, obj) {
-      commit('DELETE_M_M', obj)
+    deleteCacheMMById({commit}, ids) {
+      commit('DELETE_M_M', ids)
     },
   }
 }

@@ -111,6 +111,11 @@ const deleteModel = (data) => {
     url: `/api/v1/model`,
     method: 'delete',
     data,
+  }).then(res => {
+    if (res.status === 200) {
+      store.dispatch('meta/deleteCacheMMById', data);
+    }
+    return res;
   })
 }
 
