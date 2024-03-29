@@ -1106,10 +1106,6 @@ export default {
       stormService.test(this.form).then((res) => {
         if (res.status === 200) {
           // this.testBeeperResult = res.data;
-          this.$message({
-            message: "操作成功" || res.message,
-            type: "success",
-          });
         } else {
           this.testLoading = false;
           this.$errorTip(res.message);
@@ -1270,6 +1266,10 @@ export default {
       if (val.storm_test_result.length > 0) {
         this.testResultForm = JSON.parse(val.storm_test_result[0]);
         this.testResult = false;
+        this.$message({
+          message: "操作成功" || res.message,
+          type: "success",
+        });
       }
     },
 

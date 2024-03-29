@@ -50,7 +50,6 @@ export default {
         if (res.status == 200) {
           this.form = res.data;
         } else {
-
         }
       })
       .catch((err) => {});
@@ -67,8 +66,7 @@ export default {
 
     close() {
       this.visible = false;
-      this.object.fromId = null;
-      this.object.toId = null;
+      this.object = { metaClass: "PhysicalLink", fromId: null, toId: null };
     },
     confirm() {
       this.$refs.form

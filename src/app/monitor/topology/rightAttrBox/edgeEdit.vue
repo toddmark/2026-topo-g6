@@ -143,7 +143,7 @@
             v-model="form.resourceId"
             @change="resourceChange"
             meta="Link"
-            readonly
+            :readonly="true"
           ></resource-picker>
         </hite-form-item>
       </el-collapse-item>
@@ -152,16 +152,16 @@
           TIP信息
           <span
             v-if="tipInfoBtnEdit"
-            class="collapse-title-edit"
-            @click.stop="tipInfoEdit"
+            class="collapse-title-reset"
+            @click.stop="tipInfoReset"
           >
-            <el-tooltip key="edit-tipInfo" content="编辑" placement="bottom">
-              <hite-svg-theme class="icon" icon="#icon-bianji" />
-            </el-tooltip>
-          </span>
-          <span v-else class="collapse-title-reset" @click.stop="tipInfoReset">
             <el-tooltip key="reset-tip-info" content="重置" placement="bottom">
               <hite-svg-theme class="icon" :icon="'#icon-zhongzhi'" />
+            </el-tooltip>
+          </span>
+          <span v-else class="collapse-title-edit" @click.stop="tipInfoEdit">
+            <el-tooltip key="edit-tipInfo" content="编辑" placement="bottom">
+              <hite-svg-theme class="icon" icon="#icon-bianji" />
             </el-tooltip>
           </span>
         </template>
@@ -177,20 +177,20 @@
           右键菜单信息
           <span
             v-if="contextMenuBtnEdit"
-            class="collapse-title-edit"
-            @click.stop="contextMenuEdit"
-          >
-            <el-tooltip key="edit-tipInfo" content="编辑" placement="bottom">
-              <hite-svg-theme class="icon" icon="#icon-bianji" />
-            </el-tooltip>
-          </span>
-          <span
-            v-else
             class="collapse-title-reset"
             @click.stop="contextMenuReset"
           >
             <el-tooltip key="reset-menu-info" content="重置" placement="bottom">
               <hite-svg-theme class="icon" :icon="'#icon-zhongzhi'" />
+            </el-tooltip>
+          </span>
+          <span
+            v-else
+            class="collapse-title-edit"
+            @click.stop="contextMenuEdit"
+          >
+            <el-tooltip key="edit-tipInfo" content="编辑" placement="bottom">
+              <hite-svg-theme class="icon" icon="#icon-bianji" />
             </el-tooltip>
           </span>
         </template>
@@ -214,9 +214,9 @@ import IndicatorConfig from "@/app/monitor/topology/childComps/indicatorConfig.v
 import { linkLabelOptions } from "../constant";
 
 const RIGHT_MENU = [
-  { id: 1, label: "实时告警" },
-  { id: 2, label: "性能详情" },
-  { id: 3, label: "配置详情" },
+  { id: 1, label: "实时告警", checked: true },
+  { id: 2, label: "性能详情", checked: true },
+  { id: 3, label: "配置详情", checked: true },
 ];
 
 export default {
@@ -250,6 +250,9 @@ export default {
       form: {
         label: "",
         shape: "topo-line",
+        showHalo: false,
+        resourceId: null,
+        resourceClass: "topology.default",
         config: {
           arrow: "",
           tipInfo: [],
@@ -265,9 +268,6 @@ export default {
           lineWidth: 1,
           lineDash: 1,
         },
-        showHalo: false,
-        resourceId: null,
-        resourceClass: "topology.default",
       },
       tipInfoBtnEdit: false,
       contextMenuBtnEdit: false,
@@ -286,13 +286,13 @@ export default {
   },
 
   watch: {
-    "form.resourceClass": {
-      handler(val) {
-        if (val) {
-          this.updateTipInfo(val);
-        }
-      },
-    },
+    // "form.resourceClass": {
+    //   handler(val) {
+    //     if (val) {
+    //       this.updateTipInfo(val);
+    //     }
+    //   },
+    // },
   },
 
   mounted() {},
@@ -323,9 +323,23 @@ export default {
           });
         }
 
+        if (config.tipInfoDisabled === undefined) {
+          config.tipInfoDisabled = true;
+        } else {
+          this.tipInfoBtnEdit = config.tipInfoDisabled;
+        }
+
+        if (config.contextMenuInfoDisabled === undefined) {
+          config.contextMenuInfoDisabled = true;
+        } else {
+          this.contextMenuBtnEdit = config.contextMenuInfoDisabled;
+        }
+
         if (this.form.label) {
           this.origin.label = this.form.label;
         }
+        this.updateTipInfo(this.form.resourceClass);
+        this.getContextMenuInfo(this.form.resourceClass);
       } else {
         console.error(new Error("检测到 updateForm 方法 item 类型错误"));
       }
@@ -346,8 +360,10 @@ export default {
       const { metaClass } = val;
       this.form.resourceClass = metaClass;
       this.updateTipInfo(metaClass);
+      this.getContextMenuInfo(metaClass);
       this.updateNodeInfo();
     },
+
     performanceSet(val, config) {
       if (val) {
         this.form.config.performance.reverse = val.reverse;
@@ -409,38 +425,50 @@ export default {
     },
 
     tipInfoEdit() {
-      this.tipInfoBtnEdit = false;
-      this.form.config.tipInfoDisabled = false;
+      this.tipInfoBtnEdit = true;
+      this.form.config.tipInfoDisabled = true;
       this.$emit("updateNodeInfo", this.form);
     },
 
     tipInfoReset() {
-      this.tipInfoBtnEdit = true;
-      this.form.config.tipInfoDisabled = true;
+      this.tipInfoBtnEdit = false;
+      this.form.config.tipInfoDisabled = false;
 
       this.form.config.tipInfo = [];
       this.tipInfoTreeData = JSON.parse(JSON.stringify(this.origin.tipInfo));
-      this.$refs.tipInfoList?.setCheckedKeys([]);
+      this.$refs.tipInfoList?.setCheckedKeys(this.origin.tipInfo);
       this.$emit("updateNodeInfo", this.form);
     },
 
     contextMenuEdit() {
-      this.contextMenuBtnEdit = false;
-      this.form.config.contextMenuInfoDisabled = false;
-
-      this.form.config.contextMenuInfo = [];
+      this.contextMenuBtnEdit = true;
+      this.form.config.contextMenuInfoDisabled = true;
+      // this.form.config.contextMenuInfo = [];
       this.contextMenuTreeData = JSON.parse(JSON.stringify(RIGHT_MENU));
-      this.$refs.contextMenuList?.setCheckedKeys([]);
+      this.$refs.contextMenuList?.setCheckedKeys(RIGHT_MENU);
       this.$emit("updateNodeInfo", this.form);
     },
 
     contextMenuReset() {
-      this.contextMenuBtnEdit = true;
-      this.form.config.contextMenuInfoDisabled = true;
+      this.contextMenuBtnEdit = false;
+      this.form.config.contextMenuInfoDisabled = false;
       this.form.config.contextMenuInfo = [];
       this.contextMenuTreeData = JSON.parse(JSON.stringify(RIGHT_MENU));
-      this.$refs.contextMenuList?.setCheckedKeys([]);
+      this.$refs.contextMenuList?.setCheckedKeys(RIGHT_MENU);
       this.$emit("updateNodeInfo", this.form);
+    },
+
+    getContextMenuInfo(metaClass) {
+      this.origin.contextMenuTreeData = JSON.parse(JSON.stringify(RIGHT_MENU));
+      const { config } = this.form;
+      if (config.contextMenuInfo && config.contextMenuInfo.length > 0) {
+        this.contextMenuTreeData = config.contextMenuInfo;
+      } else {
+        this.contextMenuTreeData = RIGHT_MENU;
+        this.$nextTick(() => {
+          this.$refs.contextMenuList?.setCheckedKeys(this.contextMenuTreeData);
+        });
+      }
     },
   },
 };

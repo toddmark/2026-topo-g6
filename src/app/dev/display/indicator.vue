@@ -218,9 +218,10 @@ export default {
       const successFn = (res) => {
         if (res.status === 200) {
           this.settings = res.data;
-          this.configTable = this.settings.customEffect.length > 0
+          this.configTable = this.settings.customConfig.length > 0
             ? this.settings.customConfig
             : this.settings.extendConfig;
+            console.log('thisss',this.settings.customConfig.length);
           this.$nextTick(() => {
             this.loading = false;
             this.unsave = false;

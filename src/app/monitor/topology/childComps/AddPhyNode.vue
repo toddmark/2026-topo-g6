@@ -170,13 +170,16 @@ export default {
       });
 
       resourceService.topoPeek(nodesResourceIds).then((res) => {
+        let list = res.data;
+        list = this.__washResourceIcon(list);
         const graphNodes = [];
 
         createNodes.forEach((item) => {
           const newModel = { ...item };
           const resourceInfo =
-            res.data.filter((dItem) => dItem.id === item.resourceId)[0] || {};
+            list.filter((dItem) => dItem.id === item.resourceId)[0] || {};
           newModel.config.resourceInfo = { ...resourceInfo };
+          newModel.img = newModel.icon || newModel.img;
           const node = this.createNode(item, null, newModel);
           graphNodes.push(node);
         });
@@ -295,7 +298,7 @@ export default {
             // 默认链路名称处理
             newModel.config.linkLabelType = this.topoConfig.linkLabelType;
             newModel.label = formatEdgeLabel(newModel);
-            console.log('newm',newModel.alarmLevel);
+            console.log("newm", newModel.alarmLevel);
 
             this.graph.addItem("edge", newModel);
             this.graph.emit("aftercreateedge");

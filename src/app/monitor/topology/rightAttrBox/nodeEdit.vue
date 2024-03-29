@@ -118,7 +118,7 @@
         </hite-form-item>
       </el-collapse-item>
       <fragment v-if="!form.config.isVirtualNode">
-        <el-collapse-item title="" name="2">
+        <el-collapse-item v-if="form.resourceId" title="" name="2">
           <template slot="title">
             资源信息
             <span
@@ -173,7 +173,7 @@
             <span
               v-if="tipInfoBtnEdit"
               class="collapse-title-reset"
-              @click.stop="tipInfoEdit"
+              @click.stop="tipInfoReset"
             >
               <el-tooltip
                 key="reset-tip-info"
@@ -183,7 +183,7 @@
                 <hite-svg-theme class="icon" :icon="'#icon-zhongzhi'" />
               </el-tooltip>
             </span>
-            <span v-else class="collapse-title-edit" @click.stop="tipInfoReset">
+            <span v-else class="collapse-title-edit" @click.stop="tipInfoEdit">
               <el-tooltip key="edit-tipInfo" content="编辑" placement="bottom">
                 <hite-svg-theme class="icon" icon="#icon-bianji" />
               </el-tooltip>
@@ -202,7 +202,7 @@
             <span
               v-if="contextMenuBtnEdit"
               class="collapse-title-reset"
-              @click.stop="contextMenuEdit"
+              @click.stop="contextMenuReset"
             >
               <el-tooltip
                 key="reset-menu-info"
@@ -215,7 +215,7 @@
             <span
               v-else
               class="collapse-title-edit"
-              @click.stop="contextMenuReset"
+              @click.stop="contextMenuEdit"
             >
               <el-tooltip key="edit-tipInfo" content="编辑" placement="bottom">
                 <hite-svg-theme class="icon" icon="#icon-bianji" />
@@ -448,6 +448,9 @@ export default {
           performance: {},
           tipInfo: [],
         };
+
+        this.updateTipInfo(this.form.resourceClass);
+        this.getContextMenuInfo(this.form.resourceClass);
       } else {
         console.error(new Error("检测到 updateForm 方法 item 类型错误"));
       }
@@ -466,8 +469,8 @@ export default {
         }
       }
 
-      // 用户修改了img 视为自定义
       if (type === "img") {
+        // 用户触发select 视为自定义
         this.form.config.hasImged = true;
       } else if (this.form.img === "") {
         this.form.config.hasImged = false;
@@ -528,7 +531,6 @@ export default {
               const { id, isLeaf } = item;
               item.treeId = `${item.id}-${item.isLeaf}`;
               // 相等或者不是拓扑图，均不可选择
-              // !qjl 找不到规律的bug
               item.disabled =
                 !isLeaf ||
                 `${this.currentNode.id}-${this.currentNode.isLeaf}` ===
@@ -622,32 +624,34 @@ export default {
     },
 
     tipInfoEdit() {
-      this.tipInfoBtnEdit = false;
-      this.form.config.tipInfoDisabled = false;
+      this.tipInfoBtnEdit = true;
+      this.form.config.tipInfoDisabled = true;
       this.$emit("updateNodeInfo", this.form);
     },
 
     tipInfoReset() {
-      this.tipInfoBtnEdit = true;
-      this.form.config.tipInfoDisabled = true;
+      this.tipInfoBtnEdit = false;
+      this.form.config.tipInfoDisabled = false;
       this.form.config.tipInfo = [];
       this.tipInfoTreeData = JSON.parse(JSON.stringify(this.origin.tipInfo));
-      this.$refs.tipInfoList?.setCheckedKeys([]);
+      this.$refs.tipInfoList?.setCheckedKeys(this.origin.tipInfo);
       this.$emit("updateNodeInfo", this.form);
     },
 
     contextMenuEdit() {
-      this.contextMenuBtnEdit = false;
-      this.form.config.contextMenuInfoDisabled = false;
+      this.contextMenuBtnEdit = true;
+      this.form.config.contextMenuInfoDisabled = true;
       this.$emit("updateNodeInfo", this.form);
     },
 
     contextMenuReset() {
-      this.contextMenuBtnEdit = true;
-      this.form.config.contextMenuInfoDisabled = true;
+      this.contextMenuBtnEdit = false;
+      this.form.config.contextMenuInfoDisabled = false;
       this.form.config.contextMenuInfo = [];
       this.contextMenuTreeData = this.origin.contextMenuTreeData;
-      this.$refs.contextMenuList?.setCheckedKeys([]);
+      this.$refs.contextMenuList?.setCheckedKeys(
+        this.origin.contextMenuTreeData
+      );
       this.$emit("updateNodeInfo", this.form);
     },
 
@@ -669,7 +673,9 @@ export default {
           };
         });
         const { config } = this.form;
-        this.origin.contextMenuTreeData = originData;
+        this.origin.contextMenuTreeData = JSON.parse(
+          JSON.stringify(originData)
+        );
 
         if (config.contextMenuInfo && config.contextMenuInfo.length > 0) {
           this.contextMenuTreeData = config.contextMenuInfo;

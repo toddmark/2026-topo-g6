@@ -688,6 +688,8 @@ export default {
         }
 
         if (evt.action === "zoom") {
+
+          this.graph.get('canvas').set('localRefresh', false)
           //! save changeData不能频繁调用，有严重的性能问题
           // const nowData = this.graph.save();
           // this.graph.changeData(nowData);
@@ -726,6 +728,7 @@ export default {
         if (fn) {
           fn();
         }
+        this.graph.get('canvas').set('localRefresh', true)
       }, 500)
     }
 
