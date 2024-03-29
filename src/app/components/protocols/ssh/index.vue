@@ -22,6 +22,7 @@
                 <ip-picker
                   v-model="config.params.ipAddress"
                   :meta="config.props.metaClass"
+                  @selection-change="handleIpAddressChange"
                 />
               </hite-form-item>
             </hite-col>
@@ -121,6 +122,7 @@ import toolService from "@/api/operation/toolService.js";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import ipPicker from "@/app/components/ip-picker/index.vue";
 import { validateIp } from "@/components/hite/ip/rule";
+import { fetchCredential } from "../utils/requestWrapper";
 import { getDefaultConfig } from "../utils/config";
 import { protocolOptions } from "../utils/constant";
 import vXterm from "../xterm/index.vue";
@@ -228,6 +230,16 @@ export default {
       this.xtermVisiable = false;
       this.result = false;
       this.closeTool();
+    },
+    async handleIpAddressChange(selectedItem) {
+      const resourceId = selectedItem.id;
+      const res = await fetchCredential({ resourceId, type: "ssh" });
+
+      if (!res) return;
+      
+      this.config.params.userName = res.data.parameters.username;
+      this.config.params.password = res.data.parameters.password;
+      this.config.params.port = res.data.parameters.port;
     },
   },
 };
