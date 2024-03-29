@@ -362,6 +362,9 @@ export default {
           },
           padding: [2, 50],
           top: 9,
+          pageTextStyle: {
+            color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+          },
           textStyle: {
             color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626"
           }

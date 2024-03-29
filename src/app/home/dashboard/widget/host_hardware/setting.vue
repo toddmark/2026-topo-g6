@@ -49,13 +49,15 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="硬件类型" prop="hardwareType">
-                      <hite-select v-model="form.hardwareType" :options="[{
-                        name: 'cpu',
-                        label: 'CPU'
-                      }, {
-                        name: 'memory',
-                        label: '内存'
-                      }, {
+                      <hite-select v-model="form.hardwareType" :options="[
+                      // {
+                      //   name: 'cpu',
+                      //   label: 'CPU'
+                      // }, {
+                      //   name: 'memory',
+                      //   label: '内存'
+                      // }, 
+                      {
                         name: 'fan',
                         label: '风扇'
                       }, {

@@ -134,6 +134,9 @@ export default {
               type: 'scroll',
               show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
               data: legendData,
+              pageTextStyle: {
+                color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+              },
               textStyle: {
                 color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626"
               },

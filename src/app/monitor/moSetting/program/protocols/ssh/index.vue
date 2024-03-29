@@ -6,7 +6,7 @@
           <hite-row :span="24" :gutter="20" style="margin-right: 25px">
             <hite-col :span="12">
               <hite-form-item label="IP地址" prop="ip" key="ip">
-                <ip-picker v-model="config.params.ip" />
+                <ip-picker v-model="config.params.ip" @selection-change="handleIpAddressChange"/>
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
@@ -56,6 +56,7 @@ import programService from "@/api/monitor/programService";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import ipPicker from "@/app/components/ip-picker/index.vue";
 import { validateIp } from "@/components/hite/ip/rule";
+import { fetchCredential } from "@/app/components/protocols/utils/requestWrapper";
 import { getDefaultConfig } from "../utils/config";
 import screen from "../screen/index.vue";
 
@@ -143,6 +144,16 @@ export default {
     },
     addMessage(message) {
       this.messages.push(message);
+    },
+    async handleIpAddressChange(selectedItem) {
+      const resourceId = selectedItem.id;
+      const res = await fetchCredential({ resourceId, type: "ssh" });
+
+      if (!res) return;
+      
+      this.config.params.parameters.username = res.data.parameters.username;
+      this.config.params.parameters.password = res.data.parameters.password;
+      this.config.params.parameters.port = res.data.parameters.port;
     },
   },
 };

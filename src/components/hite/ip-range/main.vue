@@ -258,6 +258,19 @@ export default {
           this.$error("请填写正确的IP地址");
           return;
         }
+
+        // 匹配最后一位是一个或多个0的IP地址的正则表达式
+        const patternEndWith0 = /\b(?:\d{1,3}\.){3}(?:0+|0+)\b/g;
+        const patternEndWith255 = /\b(?:\d{1,3}\.){3}255\b/g;
+
+        if (patternEndWith0.test(this.add.begin)) {
+          return this.$error("起始地址不能以0结尾");
+        }
+
+        if (patternEndWith255.test(this.add.end)) {
+          return this.$error("结束地址不能以255结尾");
+        }
+
         r = r + "-" + this.add.end;
       } else if (this.add.mode == "subnet") {
         r = r + "/" + this.add.end;
