@@ -37,10 +37,10 @@ export default {
         this.basePath = this.$store.state.menus.childrenMenus && this.$store.state.menus.childrenMenus.name || [];
         this.isShow = true;
         if (this.$route.meta.isLeaf) { // 是叶子节点
-          this.$router.push({ name: this.$route.name, query: this.getOtherQuery(this.$route.query) })
+          this.$toPage({ name: this.$route.name, query: this.getOtherQuery(this.$route.query) })
         } else {
           let res = this.getfirstchild(this.items);
-          this.$router.push({ name: res.name });
+          this.$toPage({ name: res.name });
         }
       });
     },
@@ -62,7 +62,7 @@ export default {
         return val[0];
     },
     listenClick(menuItem) {
-      this.$router.push({ name: menuItem.children && menuItem.children.length > 0 ? menuItem.children[0].name : menuItem.name });
+      this.$toPage({ name: menuItem.children && menuItem.children.length > 0 ? menuItem.children[0].name : menuItem.name });
     }
   },
   watch: {

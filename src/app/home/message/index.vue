@@ -20,7 +20,7 @@
             <template v-slot:row="scope">
               <template v-if="scope.column.name == 'title'">
                 <template v-if="ifSelectReport">
-                  <a v-if="scope.row.content.executeOriginalStatus == '2'" @click="$router.push({name: 'reportItemsDetail', params:{id: scope.row.messageId}})" style="color:#18AFFF">{{ scope.row.title }}</a>
+                  <a v-if="scope.row.content.executeOriginalStatus == '2'" @click="$toPage({name: 'reportItemsDetail', params:{id: scope.row.messageId}})" style="color:#18AFFF">{{ scope.row.title }}</a>
                   <span v-else>{{ scope.row.title }}</span>
                 </template>
                 <template v-else>

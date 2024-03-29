@@ -421,7 +421,7 @@ export default {
       // }
     },
     changeTopNav(tag) {
-      this.$router.push({
+      this.$toPage({
         path: tag.path,
         query: this.querys(tag),
         fullPath: tag.fullPath,
@@ -505,7 +505,7 @@ export default {
           }
 
           if (nextTag) {
-            this.$router.push({
+            this.$toPage({
               path: nextTag.path,
               query: this.querys(nextTag),
               fullPath: nextTag.fullPath,

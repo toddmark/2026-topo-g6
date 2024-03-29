@@ -263,7 +263,7 @@ export default {
               // 清除dialog计数
               this.$store.dispatch('app/resetDialog');
               const path = this.redirect != null && this.redirect != '' && this.redirect != '/login'? this.redirect: '/'
-              this.$router.push({ path: path, query: this.otherQuery })
+              this.$toPage({ path: path, query: this.otherQuery })
               this.loading = false
               Cookies.set('remember', this.remember)
               if(this.remember) {
