@@ -28,7 +28,7 @@ export default {
   data() {
     return {
       myChart: null,
-      chartData: [],
+      chartData: null,
       options: null,
       lottieOptions: {
         jsonData,
@@ -42,6 +42,7 @@ export default {
   },
   mounted() {
     this.init()
+    window.addEventListener('resize', this.resize)
   },
   beforeDestroy() {
     if (this.myChart) {
@@ -51,6 +52,7 @@ export default {
     if(this.widgetExecutor) {
       this.widgetExecutor.disconnect()
     }
+    window.removeEventListener('resize', this.resize)
   },
   methods: {
     init() {
@@ -119,9 +121,7 @@ export default {
       if (!this.chartData) {
         return
       }
-      let xAxisArr = []
       const yAxisOptions = []
-      const leftYAxisIndexs = [] //放在左侧Y轴的序列索引
       const legendData = []
       const seriesData = []
 
@@ -130,12 +130,6 @@ export default {
         // 强制设置图形为圆。
         icon: 'circle',
       })
-      this.chartData.data && this.chartData.data.length > 0 && this.chartData.data.forEach(im => {
-        xAxisArr.push(im.time)
-      })
-
-      xAxisArr = Array.from(new Set(xAxisArr))
-      xAxisArr.sort()
       let max = 0
       this.chartData.data.forEach(d => {
         if (max < d.value) {
@@ -257,7 +251,6 @@ export default {
         tooltip: {
           show: true,
           trigger: 'axis',
-          className: 'port-detail-tooltip',
           formatter: function (params) {
             if (params == null || params.length == 0) {
               return ''
@@ -299,27 +292,24 @@ export default {
           bottom: 60,
         },
         xAxis: {
-          type: 'time',
+          type: 'category',
           boundaryGap: false,
-          data: xAxisArr,
-          min: xAxisArr[0],
-          max: xAxisArr[xAxisArr.length - 1],
-          splitNumber: xAxisArr.length <= 5 ? xAxisArr.length : 5,
-          axisTick: {
-            alignWithLabel: true
-          },
           axisLine: {
+            show: false, onZero: false,
             "lineStyle": {
               "color": this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
             }
           },
+          splitLine: {
+            show: false,
+            lineStyle: {
+              type: "dashed",
+              color: "#E5E5E5",
+              width: 1,
+            },
+          },
           axisLabel: {
-            interval: 30,
             color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
-            // showMinLabel: true,
-            // showMaxLabel: true,
-            align: 'center',
-            hideOverlap: true,
             formatter: function (value, index) {
               return utils.timestampToString(value, 'MM-dd HH:mm:ss')
             }
@@ -329,6 +319,11 @@ export default {
         series: seriesData
       }
       this.myChart.setOption(this.options, true)
+    },
+    resize() {
+      this.$nextTick(() => {
+        this.myChart && this.myChart.resize()
+      })
     },
     toColorRgba(color, opacity) {
       // 16进制颜色值的正则
@@ -365,7 +360,7 @@ export default {
       }
       return v
     },
-  }
+  },
 }
 </script>
 

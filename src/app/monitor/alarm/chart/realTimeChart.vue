@@ -45,8 +45,13 @@ export default {
     window.addEventListener('resize', this.resize)
   },
   beforeDestroy() {
-    this.widgetExecutor.disconnect()
-    window.removeEventListener('resize', this.resize)
+    if (this.myChart) {
+      this.myChart.dispose();
+      this.myChart = null;
+    }
+    if(this.widgetExecutor) {
+      this.widgetExecutor.disconnect()
+    }
   },
   methods: {
     init() {
@@ -58,6 +63,9 @@ export default {
         onClose: this.disconnected,
         onMessage: this.onMsg,
       });
+      if (!this.$refs.chart) {
+        return
+      }
       this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
       this.loading = true
       // const config = {
@@ -112,7 +120,6 @@ export default {
       if (!this.chartData) {
         return
       }
-      let xAxisArr = []
       const yAxisOptions = []
       const legendData = []
       const seriesData = []
@@ -122,22 +129,6 @@ export default {
         // 强制设置图形为圆。
         icon: 'circle',
       })
-      if(this.chartData.data && this.chartData.data.length > 0 && this.chartData.data.length < 5) {
-        const curTime = this.chartData.data[0].time
-        const supplyNum = 5 - this.chartData.data.length
-        for(let i = 1; i <= supplyNum; i++) {
-          this.chartData.data.push({
-            time: curTime + 3000 * i,
-            value: null
-          })
-        }
-      }
-      this.chartData.data && this.chartData.data.length > 0 && this.chartData.data.forEach(im => {
-        xAxisArr.push(im.time)
-      })
-
-      xAxisArr = Array.from(new Set(xAxisArr))
-      xAxisArr.sort()
       let max = 0
       this.chartData.data.forEach(d => {
         if (max < d.value) {
@@ -300,29 +291,24 @@ export default {
           bottom: 60,
         },
         xAxis: {
-          type: 'time',
+          type: 'category',
           boundaryGap: false,
-          min: xAxisArr[0],
-          max: xAxisArr[xAxisArr.length - 1],
-          splitNumber: 5,
-          // interval: (xAxisArr[xAxisArr.length - 1] - xAxisArr[0]) / (xAxisArr.length < 5? xAxisArr.length - 1: 5),
-          // interval: (xAxisArr[xAxisArr.length - 1] - xAxisArr[0]) / 5,
-          // interval: xAxisArr.length < 6? parseInt((xAxisArr[xAxisArr.length - 1] - xAxisArr[0]) / (xAxisArr.length - 1)): parseInt((xAxisArr[xAxisArr.length - 1] - xAxisArr[0]) / 5),
-          interval: parseInt((xAxisArr[xAxisArr.length - 1] - xAxisArr[0]) / 5),
           axisLine: {
+            show: false, onZero: false,
             "lineStyle": {
               "color": this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
             }
           },
-          // axisTick: {
-          //   interval: parseInt((xAxisArr[xAxisArr.length - 1] - xAxisArr[0]) / 5),
-          // },
+          splitLine: {
+            show: false,
+            lineStyle: {
+              type: "dashed",
+              color: "#E5E5E5",
+              width: 1,
+            },
+          },
           axisLabel: {
             color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
-            width: 300,
-            // showMinLabel: true,
-            // showMaxLabel: true,
-            // hideOverlap: false,
             formatter: function (value, index) {
               return utils.timestampToString(value, 'MM-dd HH:mm:ss')
             }
