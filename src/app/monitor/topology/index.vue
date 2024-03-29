@@ -7,10 +7,11 @@
       @closeLeft="closeLeft"
     >
       <div class="leftsideBody" slot="leftside">
-        <LeftMenuTree ref="leftTree" @changeCurrentTopo="changeCurrentTopo" />
+        <LeftMenuTree v-if="loadedUserDetail" ref="leftTree" @changeCurrentTopo="changeCurrentTopo" />
       </div>
       <div slot="rightside">
         <MainTopo
+          v-if="loadedUserDetail"
           ref="mainTopo"
           :getLeftTree="getLeftTree"
           :changeLoading="changeLoading"
@@ -45,15 +46,27 @@ export default {
       lottieOptions: {
         jsonData,
       },
+      loadedUserDetail: false,
       loading: false,
       loadingText: "拓扑图渲染中...",
       time: new Date(),
     };
   },
 
-  mounted() {},
+  created() {
+    this.refreshUserDetail();
+  },
 
   methods: {
+    async refreshUserDetail() {
+      this.loadedUserDetail = false;
+      try {
+        await this.$store.dispatch("user/getUserInfo")
+      } catch(err) {
+        console.error(err);
+      }
+      this.loadedUserDetail = true;
+    },
     changeCurrentTopo(id) {
       this.time = new Date();
       this.loading = true;
