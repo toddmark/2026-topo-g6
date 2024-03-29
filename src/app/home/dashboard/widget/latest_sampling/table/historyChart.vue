@@ -513,6 +513,9 @@ export default {
               // padding: [2, 50],
               show: true,
               data: legendData,
+              pageTextStyle: {
+                color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+              },
               textStyle: {
                 color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626"
               },

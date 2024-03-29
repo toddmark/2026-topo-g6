@@ -263,7 +263,7 @@ export default {
               return ''
             }
             let str = ''
-            str += utils.timestampToString(params[0].value[0], 'MM-dd HH:mm') + "<br />";
+            str += utils.timestampToString(params[0].value[0], 'MM-dd HH:mm:ss') + "<br />";
             params.forEach(param => {
               str += param.marker + (param.value[1] != null ? param.value[1] : '') + (param.value[2] != null ? param.value[2] : '') + "<br />";
             })
@@ -275,6 +275,9 @@ export default {
           // padding: [2, 50],
           show: true,
           data: legendData,
+          pageTextStyle: {
+            color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+          },
           textStyle: {
             color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626"
           },
@@ -285,13 +288,13 @@ export default {
           bottom: 20,
           xAxisIndex: 0,
           labelFormatter: params => {
-            let str = utils.timestampToString(params, 'MM-dd HH:mm').replace(' ', '\n')
+            let str = utils.timestampToString(params, 'MM-dd HH:mm:ss').replace(' ', '\n')
             return str
           }
         }],
         grid: {
           left: 20,
-          right: 50,
+          right: 60,
           top: 60,
           bottom: 60,
         },
@@ -318,7 +321,7 @@ export default {
             align: 'center',
             hideOverlap: true,
             formatter: function (value, index) {
-              return utils.timestampToString(value, 'MM-dd HH:mm')
+              return utils.timestampToString(value, 'MM-dd HH:mm:ss')
             }
           },
         },

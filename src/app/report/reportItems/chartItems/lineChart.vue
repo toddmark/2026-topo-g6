@@ -103,6 +103,9 @@ export default {
               : "center",
           type: "scroll",
           data: legendData,
+          pageTextStyle: {
+            color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+          },
           textStyle: {
             color: this.$$theme == "dark" ? "#FFFFFF" : "#262626",
           },

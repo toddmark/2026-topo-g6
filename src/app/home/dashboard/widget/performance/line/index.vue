@@ -663,6 +663,9 @@ export default {
                 show: true,
                 position: 'inside'
               },
+              pageTextStyle: {
+                color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+              },
               textStyle: {
                 color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
                 width: legendWidth,
