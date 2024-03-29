@@ -164,7 +164,7 @@
         })
       },
       goPerformanceDetail(item) {
-        this.$router.push({name: 'performanceDetail', params:{meta: item.metaClass, id: item.id}})
+        this.$toPage({name: 'performanceDetail', params:{meta: item.metaClass, id: item.id}})
       },
       refreshSize() {
         this.$nextTick(() => {

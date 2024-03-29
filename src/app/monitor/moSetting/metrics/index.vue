@@ -17,7 +17,7 @@
               <hite-button permission="monitor:metrics:del" @click="batchDelMetrics">删除</hite-button>
             </template>
             <template v-slot:row="scope">
-              <a @click="$router.push({name: 'metricsDetail', params:{selectClass: config.selectClass, id: scope.row.id}})" style="color:#18AFFF" v-if="scope.column.name == 'label'">{{ scope.row.label }}</a>
+              <a @click="$toPage({name: 'metricsDetail', params:{selectClass: config.selectClass, id: scope.row.id}})" style="color:#18AFFF" v-if="scope.column.name == 'label'">{{ scope.row.label }}</a>
             </template>
           </hite-main-table>
         </div>

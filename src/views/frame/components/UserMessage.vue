@@ -222,7 +222,7 @@ export default {
     },
     clickReport(item) {
       if (item.content.executeOriginalStatus == "2") {
-        this.$router.push({name: 'reportItemsDetail', params:{id: item.messageId}})
+        this.$toPage({name: 'reportItemsDetail', params:{id: item.messageId}})
       }
     },
     readAll(){

@@ -413,7 +413,7 @@ export default {
     async logout() {
       console.log('Userbar logout');
       await this.$store.dispatch('user/userLogout')
-      this.$router.push(`/login`)
+      this.$toPage(`/login`)
     },
     popLogout() {
       this.$hiteConfirm('确认注销吗?', '提示', {
@@ -444,7 +444,7 @@ export default {
               });
               this.dialogResetPasswordVisible = false
               await this.$store.dispatch('user/userLogout')
-              this.$router.push(`/login?redirect=${this.$route.fullPath}`)
+              this.$toPage(`/login?redirect=${this.$route.fullPath}`)
             } else if (res.status === 2000) {
               this.form.oldWrongPwd = this.form.old;
               this.$refs.passform.validate(()=>{});

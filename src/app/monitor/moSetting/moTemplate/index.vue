@@ -92,7 +92,7 @@
                       :disabled="mode === 'review'" @onManualSelectAllChange="indicatorTableSelectionChange" @onManualSelectChange="indicatorTableSelectionChange">
                       <template v-slot:row="scope">
                         <a v-if="scope.column.name == 'label'"
-                          @click="$router.push({ name: 'metricsDetail', params: { selectClass: form.resourceClass, id: scope.row.indicatorId } })"
+                          @click="$toPage({ name: 'metricsDetail', params: { selectClass: form.resourceClass, id: scope.row.indicatorId } })"
                           style="color:#18AFFF">{{ scope.row.label }}</a>
                         <hite-checkbox v-model="scope.row.persistence" disabled v-if="scope.column.name == 'persistence'"></hite-checkbox>
                       </template>
@@ -180,7 +180,7 @@
               <hite-checkbox v-if="data.column.name == 'manualRecover'" v-model="data.row.manualRecover"
                 disabled></hite-checkbox>
               <template v-if="data.column.name == 'indicator'">
-                <a @click="$router.push({ name: 'metricsDetail', params: { selectClass: form.resourceClass, id: data.row.indicator.id } })"
+                <a @click="$toPage({ name: 'metricsDetail', params: { selectClass: form.resourceClass, id: data.row.indicator.id } })"
                   style="color:#18AFFF" v-if="data.row.indicator">
                   {{ data.row.indicator.label }}
                 </a>
@@ -351,7 +351,7 @@
         <div class="dialog-table">
           <hite-main-table ref="snapshotIndicatorTable" v-model="snapshotIndicatorTableConfig" :page="snapshotIndicatorPage" @load="getIndicatorList">
             <template v-slot:row="scope">
-              <a @click="$router.push({name: 'metricsDetail', params:{selectClass: scope.row.resourceClass, id: scope.row.id}})" v-if="scope.column.name == 'label'">{{ scope.row.label }}</a>
+              <a @click="$toPage({name: 'metricsDetail', params:{selectClass: scope.row.resourceClass, id: scope.row.id}})" v-if="scope.column.name == 'label'">{{ scope.row.label }}</a>
             </template>
           </hite-main-table>
         </div>

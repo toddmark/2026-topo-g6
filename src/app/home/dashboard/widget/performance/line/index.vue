@@ -302,7 +302,6 @@ export default {
             const lineData = this.form[i].data.map(item => ({
               value: [item.time, item.value, this.form[i].unit],
             }))
-            lineData[20].value[1]= 4000
             seriesData.push({
               type: 'line',
               name: this.form[i].alias,
