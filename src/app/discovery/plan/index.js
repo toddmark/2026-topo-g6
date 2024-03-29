@@ -1,6 +1,7 @@
 import discoveryService from "@/api/discovery/discover.js";
 import planService from "@/api/discovery/planService.js";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
+import healthRuleService from "@/api/operation/healthRuleService";
 
 export default {
   props: {
@@ -117,15 +118,24 @@ export default {
       })
     },
     deleteRow(row, rowIndex) {
-      planService.deletes(row.id).then(res => {
-        if (res.status == 200) {
-          this.$success("删除成功");
-        } else {
-          this.$error("删除失败", res);
-        }
-      }).catch(err => {
-        this.$error("删除失败", err);
-        console.log(err);
+      this.$hiteConfirm('确认删除吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        planService.deletes(row.id).then(res => {
+          if (res.status === 200) {
+            this.$deleteInfo(res.data);
+            this.$refs.table.reloadData();
+          } else {
+            this.$errorTip("删除失败:" + res.message);
+          }
+        })
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消操作'
+        })
       })
     },
   },
