@@ -20,7 +20,7 @@ export default {
       const permissions = this.$store.getters.permissions
       if (permissions) {
         if (!permissions.includes(`cmdb:resource:${metaName}:discover`)) {
-          return false;
+          // return false;
         }
       }
       //ipDevice和unknownSwitch特殊处理，
@@ -68,13 +68,12 @@ export default {
       this.discovery.plan.label = this.metaDiscoveryLabel(data.name);
       this.discovery.plan.ipRanges = [];
       this.discovery.plan.method = "direct";
+      this.discovery.plan.meta = "custom";
+      this.discovery.plan.metaClasses = [data.name];
+
+      //增加特殊参数，用于对未知设备和未知交换机进行识别
       if (data.name === "ipDevice" || data.name === "unknownSwitch") {
-        this.discovery.plan.meta = "all";
-        //增加特殊参数，用于对未知设备和未知交换机进行识别
         this.discovery.plan.flushMetaClass = true;
-      } else {
-        this.discovery.plan.meta = "custom";
-        this.discovery.plan.metaClasses = [data.name];
       }
 
       const children = getArray(data.children);
@@ -104,12 +103,14 @@ export default {
       this.discovery.plan.label = this.metaDiscoveryLabel(metaName);
       this.discovery.plan.ipRanges = selection.map(row => row.ip);
       this.discovery.plan.method = "refresh";
+      this.discovery.plan.meta = "custom";
+      this.discovery.plan.metaClasses = [metaName];
+
+      //增加特殊参数，用于对未知设备和未知交换机进行识别
       if (metaName === "ipDevice" || metaName === "unknownSwitch") {
-        this.discovery.plan.meta = "all";
-      } else {
-        this.discovery.plan.meta = "custom";
-        this.discovery.plan.metaClasses = [metaName];
+        this.discovery.plan.flushMetaClass = true;
       }
+
       this.discovery.mode = "static";
       this.discovery.visible = true;
     },
@@ -117,12 +118,14 @@ export default {
       this.discovery.plan.label = row.label;
       this.discovery.plan.ipRanges = [row.ip];
       this.discovery.plan.method = "refresh";
+      this.discovery.plan.meta = "custom";
+      this.discovery.plan.metaClasses = [row.metaClass];
+
+      //增加特殊参数，用于对未知设备和未知交换机进行识别
       if (row.metaClass === "ipDevice" || row.metaClass === "unknownSwitch") {
-        this.discovery.plan.meta = "all";
-      } else {
-        this.discovery.plan.meta = "custom";
-        this.discovery.plan.metaClasses = [row.metaClass];
+        this.discovery.plan.flushMetaClass = true;
       }
+
       this.discovery.mode = "static";
       this.discovery.visible = true;
     },
