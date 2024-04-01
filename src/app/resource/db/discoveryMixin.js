@@ -16,8 +16,14 @@ export default {
   },
   methods: {
     hasDiscovery(metaName, isRow) {
+      //权限控制
+      const permissions = this.$store.getters.permissions
+      if (permissions) {
+        if (!permissions.includes(`cmdb:resource:${metaName}:discover`)) {
+          return false;
+        }
+      }
       //TODO 暂时去除左侧树上的ipDevice和unknownSwitch的发现操作，待NMS2-2489确定后再修改
-      //TODO 这里还应增加权限控制
       if (isRow) {
         if (metaName === "ipDevice" || metaName === 'unknownSwitch') {
           return true;
