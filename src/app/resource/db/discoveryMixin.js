@@ -23,12 +23,11 @@ export default {
           return false;
         }
       }
-      //TODO 暂时去除左侧树上的ipDevice和unknownSwitch的发现操作，待NMS2-2489确定后再修改
-      if (isRow) {
-        if (metaName === "ipDevice" || metaName === 'unknownSwitch') {
-          return true;
-        }
+      //ipDevice和unknownSwitch特殊处理，
+      if (metaName === "ipDevice" || metaName === 'unknownSwitch') {
+        return true;
       }
+
       return !this.__isMeta(metaName, 'Link') && !this.__isMeta(metaName, 'Subnet') && !this.__isMeta(metaName, 'device');
     },
     renderNode(h, {node, data, store}) {
@@ -53,9 +52,9 @@ export default {
       }
       return res;
     },
-    metaDiscoveryLabel(metaName){
+    metaDiscoveryLabel(metaName) {
       let meta = this.__getMetaClass(metaName);
-      if(!meta){
+      if (!meta) {
         return metaName;
       }
       let label = "[";
@@ -69,12 +68,13 @@ export default {
       this.discovery.plan.label = this.metaDiscoveryLabel(data.name);
       this.discovery.plan.ipRanges = [];
       this.discovery.plan.method = "direct";
-      //TODO 待NMS2-2489确定后，可能需要修改
       if (data.name === "ipDevice" || data.name === "unknownSwitch") {
         this.discovery.plan.meta = "all";
+        //增加特殊参数，用于对未知设备和未知交换机进行识别
+        this.discovery.plan.flushMetaClass = true;
       } else {
-      this.discovery.plan.meta = "custom";
-      this.discovery.plan.metaClasses = [data.name];
+        this.discovery.plan.meta = "custom";
+        this.discovery.plan.metaClasses = [data.name];
       }
 
       const children = getArray(data.children);
@@ -92,7 +92,7 @@ export default {
       this.discovery.mode = "free";
       this.discovery.visible = true;
     },
-    openBatchResourceDiscovery(metaName){
+    openBatchResourceDiscovery(metaName) {
       let selection = this.$refs.table.getSelection();
       if (selection.length === 0) {
         this.$message({
@@ -102,7 +102,7 @@ export default {
         return;
       }
       this.discovery.plan.label = this.metaDiscoveryLabel(metaName);
-      this.discovery.plan.ipRanges = selection.map(row=>row.ip);
+      this.discovery.plan.ipRanges = selection.map(row => row.ip);
       this.discovery.plan.method = "refresh";
       if (metaName === "ipDevice" || metaName === "unknownSwitch") {
         this.discovery.plan.meta = "all";
@@ -134,7 +134,7 @@ export default {
       }
     },
     validateDiscovery(data) {
-      return this.hasDiscovery(data.metaClass,true);
+      return this.hasDiscovery(data.metaClass, true);
     },
   },
 };
