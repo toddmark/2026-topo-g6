@@ -272,7 +272,9 @@ export default {
     renderContent(h, { node, data, store }) {
       return (
         <div class="custom-tree-node">
-          <div class="label-icon">{data.label}</div>
+          <hite-tooltip content={data.label}>
+            <div class="label-icon">{data.label}</div>
+          </hite-tooltip>
         </div>
       );
     }

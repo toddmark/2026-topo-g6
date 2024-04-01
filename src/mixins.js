@@ -908,13 +908,19 @@ Vue.mixin({
         }
       }
       let str = parseInt(value * 100) / 100;
-      return str + unit;
+      const reg = /([kmgtp]bytes?)/i
+      if(reg.test(unit)) {
+        const willReplaceStr = reg.exec(unit)[1]
+        return str + unit.replaceAll(willReplaceStr.slice(2), '')
+      } else {
+        return str + unit;
+      }
     },
     //数据千进制
     __tFormatUnit(value, unit, defalutValue=0, fixed=2) {
       if (unit == null || unit == "") {
         value = Number(value)
-        return value.toFixed(fixed);
+        return value !== 0? value.toFixed(fixed): 0;
       } else {
         let str = "";
         if (value == null) {
@@ -925,14 +931,14 @@ Vue.mixin({
           }
         } else if(unit.toLowerCase() == 's') { //秒就不进行转换了
           value = Number(value)
-          str = value.toFixed(fixed) + unit;
+          str = (value !== 0? value.toFixed(fixed): 0) + unit;
         } else if(unit.toLowerCase() == 'ms') { //ms最多转换为s
           value = Number(value)
           if(value > 1000) {
             value = value / 1000
             str = value.toFixed(fixed) + 's';
           } else {
-            str = value.toFixed(fixed) + unit;
+            str = (value !== 0? value.toFixed(fixed): 0) + unit;
           }
         } else {
           value = Number(value)
@@ -973,11 +979,19 @@ Vue.mixin({
           return this.__tFormat(v, u, fixed);
         }
       }
-      let str = value.toFixed(fixed) + "";
+      let str = (value !== 0? value.toFixed(fixed): 0) + "";
       if (str.endsWith(".00")) {
         str = str.substring(0, str.length);
       }
-      return str + unit;
+
+      const reg = /([kmgtp]bytes?)/i
+      if(reg.test(unit)) {
+        const willReplaceStr = reg.exec(unit)[1]
+        return str + unit.replaceAll(willReplaceStr.slice(2), '')
+      } else {
+        return str + unit;
+      }
+
     },
     randomName(length, chars) {
       if (!length) {
