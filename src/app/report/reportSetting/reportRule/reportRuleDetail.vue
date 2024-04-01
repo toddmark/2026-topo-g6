@@ -24,8 +24,8 @@
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="报表类型" prop="category">
-                      <hite-select v-model="form.category" enum="report_category" disabled></hite-select>
+                    <hite-form-item label="报表模板" prop="reportTemplateId">
+                      <hite-input :value="reportTemplateName" readonly="readonly"></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
@@ -38,13 +38,6 @@
                         inactive-text="停用"
                         disabled>
                       </hite-switch>
-                    </hite-form-item>
-                  </hite-col>
-                </hite-row>
-                <hite-row>
-                  <hite-col :span="12">
-                    <hite-form-item label="报表模板" prop="reportTemplateId">
-                      <hite-input :value="reportTemplateName" readonly="readonly"></hite-input>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
