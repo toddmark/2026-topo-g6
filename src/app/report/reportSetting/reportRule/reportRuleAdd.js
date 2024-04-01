@@ -32,7 +32,6 @@ export default {
       id: null,
       form: {
         name: "",
-        category: "",
         createdBy: "",
         createdTime: "",
         cycleType: "day",
@@ -58,9 +57,6 @@ export default {
         name: [
           { required: true, message: '不能为空', trigger: 'blur' }
         ],
-        category: [
-          { required: true, message: '不能为空', trigger: 'change' }
-        ],
         reportTemplateId: [
           { required: true, message: '不能为空', trigger: 'change' }
         ],
@@ -80,9 +76,6 @@ export default {
       rulesParam: {
         name: [
           { required: true, message: '不能为空', trigger: 'blur' }
-        ],
-        category: [
-          { required: true, message: '不能为空', trigger: 'change' }
         ],
         reportTemplateId: [
           { required: true, message: '不能为空', trigger: 'change' }

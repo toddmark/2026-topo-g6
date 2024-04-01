@@ -36,7 +36,7 @@ export default {
         },
         columns:[
           { name: "name", label: "规则名称", width:120, type:"router", router: {name: "reportRuleDetail", params: "id"}},
-          { name: "category", label: "报表类型", type:"enum", enum: "report_category", width:80},
+          // { name: "category", label: "报表类型", type:"enum", enum: "report_category", width:80},
           { name: "mode", label: "执行方式", type:"enum", enum: "report_exec_mode", width:80},
           { name: "nextTime", label: "下次执行时间", width:100},
           { name: "lastTime", label: "最近执行时间", width:100},
