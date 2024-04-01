@@ -36,7 +36,7 @@ export const getSnmpConfig = () => {
     tool: {
       name: "snmp",
       type: "snmp",
-      label: "SNMP",
+      label: "SNMP浏览",
     },
     params: {
       oid: "",
