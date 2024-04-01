@@ -79,7 +79,8 @@ export default {
         search: true,
         type: "text",
         parameters: {},
-        description: ""
+        description: "",
+        unit: ""
       })
     },
     typeChange(v, column) {
