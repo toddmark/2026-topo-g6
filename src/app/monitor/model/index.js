@@ -85,6 +85,7 @@ export default {
             },
           ],
         },
+        sort: {column: 'updatedTime', order: 'desc'},
       },
       page: [],
       // model dialog start
