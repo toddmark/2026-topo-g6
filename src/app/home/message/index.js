@@ -1,5 +1,6 @@
 import userService from "@/api/userService";
 import { getTreeDataWithCount, getTreeData } from "./util";
+import { debounce } from "lodash";
 
 export default {
   components: {
@@ -99,6 +100,12 @@ export default {
       
       return tableConfig;
     },
+  },
+  created() {
+    this.changeRefreshData({ add: true });
+  },
+  beforeDestroy() {
+    this.changeRefreshData({ remove: true });
   },
   methods: {
     typeClick(type) {
@@ -306,8 +313,17 @@ export default {
         });
       });
     },
-    refreshData() {
-      this.$refs.table?.reloadData();
+    changeRefreshData({ add = false, remove = false } = {}) {
+      if (add) {
+        this.refreshData = debounce(() => {
+          this.$refs.table?.reloadData();
+        }, 5000, { leading: true, trailing: true })
+      }
+
+      if (remove) {
+        this.refreshData?.cancel();
+        this.refreshData = null;
+      }
     },
     renderContent(h, { node, data }) {
       return (
