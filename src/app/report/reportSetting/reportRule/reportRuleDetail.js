@@ -36,6 +36,7 @@ export default {
         createdBy: "",
         createdTime: "",
         cycleType: "",
+        category: "",
         flag: "",
         enable: "",
         id: 0,

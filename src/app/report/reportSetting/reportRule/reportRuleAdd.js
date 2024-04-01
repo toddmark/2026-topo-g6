@@ -35,6 +35,7 @@ export default {
         createdBy: "",
         createdTime: "",
         cycleType: "day",
+        category: "",
         flag: "1",
         enable: "1",
         id: 0,
@@ -384,6 +385,7 @@ export default {
         }
       })
       this.form.reportTemplateId = this.selectedTemplate.id
+      this.form.category = this.selectedTemplate.category
       this.reportTemplateName = this.selectedTemplate.name
       this.dialogReportTemplateVisible = false
       this.$nextTick(() => {
