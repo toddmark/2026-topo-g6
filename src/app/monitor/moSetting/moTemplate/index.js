@@ -782,6 +782,13 @@ export default {
       this.newAlarmRuleForm.indicator.name = row.indicator
       this.newAlarmRuleForm.expressions = {}
       this.newAlarmRuleForm.recoverExpressions = {}
+
+      const systemNoticeMethod = this.noticeMethodOptions.find((item) => item.flag === "0");
+
+      if (systemNoticeMethod) {
+        this.newAlarmRuleForm.noticeMethodId = systemNoticeMethod.id;
+      }
+
       this.newAlarmRuleColumns = []
       metricsService.getMetrics(indicatorId).then(res => {
         if(res.status == 200) {
@@ -1021,24 +1028,15 @@ export default {
 
       return noticeMethodService.queryConfigList(config).then((res) => {
         if (res.status == 200) {
-          let systemNoticeMethod = null;
-
           this.noticeMethodOptions = res.data.rows.map(
             (item) => {
-              if (item.flag === "0") {
-                systemNoticeMethod = item;
-              }
-
               return {
+                ...item,
                 label: item.label,
                 value: item.id,
               };
             }
           );
-
-          if (systemNoticeMethod) {
-            this.newAlarmRuleForm.noticeMethodId = systemNoticeMethod.id;
-          }
         } else {
           this.$errorTip(res.message);
         }
