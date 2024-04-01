@@ -300,9 +300,15 @@
       .el-checkbox__input.is-disabled + span.el-checkbox__label {
         color: var(--basic-font-color);
       }
-      .el-checkbox .el-checkbox__input.is-disabled .el-checkbox__inner {
-        background-color: var(--el-checkbox__input-is-disabled-checkbox__inner-bg);
-        border-color: var(--el-checkbox__input-is-disabled-checkbox__inner-border);
+      .el-checkbox .el-checkbox__input.is-disabled {
+        .el-checkbox__inner {
+          background-color: var(--el-checkbox__input-is-disabled-checkbox__inner-bg);
+          border-color: var(--el-checkbox__input-is-disabled-checkbox__inner-border);
+        }
+        &.is-checked .el-checkbox__inner {
+          background-color: var(--el-radio__inner-disabled-checked-bg);
+          border-color: var(--el-checkbox__input-is-disabled-checkbox__inner-border);
+        }
       }
     }
     .tree-main {
