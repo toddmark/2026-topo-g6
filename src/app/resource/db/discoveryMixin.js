@@ -20,7 +20,7 @@ export default {
       const permissions = this.$store.getters.permissions
       if (permissions) {
         if (!permissions.includes(`cmdb:resource:${metaName}:discover`)) {
-          // return false;
+          return false;
         }
       }
       //ipDevice和unknownSwitch特殊处理，
