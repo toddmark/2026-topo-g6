@@ -164,6 +164,7 @@
                   // label: metricsItem && metricsItem.unit? metricsItem.label + '('+ metricsItem.unit +')': metricsItem.label,
                   label: label,
                   width: 100,
+                  unit: metricsItem.unitConverter? metricsItem.unit: null,
                   type: colInfo && colInfo.dataType === 'enum'? 'enum': 'String',
                   enum: colInfo && colInfo.dict? colInfo.dict: '',
                   sortable:"auto"
@@ -179,13 +180,13 @@
               })
               if(res.data[0].objectList != null && res.data[0].objectList.length > 0) {
                 this.showLoading = false
-                res.data[0].objectList.forEach(o => {
-                  for(let key in o) {
-                    if(o[key] != null && o[key] !== '' && unitObj[key] && unitObj[key].unitConverter && unitObj[key].unit) {
-                      o[key] = this.__tFormatUnit(o[key], unitObj[key].unit)
-                    }
-                  }
-                })
+                // res.data[0].objectList.forEach(o => {
+                //   for(let key in o) {
+                //     if(o[key] != null && o[key] !== '' && unitObj[key] && unitObj[key].unitConverter && unitObj[key].unit) {
+                //       o[key] = this.__tFormatUnit(o[key], unitObj[key].unit)
+                //     }
+                //   }
+                // })
                 this.page = res.data[0].objectList
                 this.pageCopy = JSON.parse(JSON.stringify(this.page))
                 this.tableConfig.total = this.page.length
