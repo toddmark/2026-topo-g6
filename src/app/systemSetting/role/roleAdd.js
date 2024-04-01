@@ -346,7 +346,8 @@ export default {
           data.actions = [
             {label: '新增', type: "add", permission: 'cmdb:resource:'+data.name+':add'},
             {label: '编辑', type: "edit", permission: 'cmdb:resource:'+data.name+':edit'},
-            {label: '删除', type: "del", permission: 'cmdb:resource:'+data.name+':del'}
+            {label: '删除', type: "del", permission: 'cmdb:resource:'+data.name+':del'},
+            {label: '发现', type: "del", permission: 'cmdb:resource:'+data.name+':discover'},
           ]
           if(this.allResourcePermissions['cmdb:resource:'+data.name+':view']) {
             data.viewId = this.allResourcePermissions['cmdb:resource:'+data.name+':view'].id
@@ -428,7 +429,7 @@ export default {
                   ))
                 }
               </hite-checkbox-group>
-              <a style="color:#18AFFF" class="row-permission" onClick={ () => this.openRowPermission(data) }>行权限配置</a>
+              {/* <a style="color:#18AFFF" class="row-permission" onClick={ () => this.openRowPermission(data) }>行权限配置</a> */}
             </span>
           }
         </span>
