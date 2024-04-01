@@ -304,6 +304,8 @@ export default {
             delete: this.permissionIdList.includes(node[_deleteId])
           };
 
+          node._disabled = { view: true, update: true, delete: true };
+
           tableData.push(node);
         }
       });

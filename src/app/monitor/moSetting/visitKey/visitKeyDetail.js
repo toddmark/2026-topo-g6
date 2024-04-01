@@ -32,7 +32,7 @@ export default {
       hasUsernameProtocols,
       hasPasswordProtocols,
       act: getDefaultConfig(),
-      protocolOptions: protocolOptions.filter((item) => item.value !== "-1"),
+      protocolOptions,
       showResource: false,
     }
   },

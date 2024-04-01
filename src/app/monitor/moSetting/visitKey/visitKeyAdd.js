@@ -84,7 +84,7 @@ export default {
       },
       initialData: null,
       act: getDefaultConfig(),
-      protocolOptions: protocolOptions.filter((item) => item.value !== "-1"),
+      protocolOptions,
       // showResource: false,
     }
   },
@@ -169,7 +169,7 @@ export default {
       let root = "Resource";
       if(val === 'ssh') {
         this.form.parameters.port = '22'
-        this.form.parameters.protocol = '1'
+        this.form.parameters.protocol = '-1'
       } else if(val === 'snmp' || val === 'snmpv3') {
         this.form.parameters.port = '161'
         const snmpVersion = snmp2SnmpVersion[val];
