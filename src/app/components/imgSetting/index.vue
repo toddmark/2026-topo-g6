@@ -164,6 +164,7 @@ export default {
       this.$refs.fileInput.click();
       // 点击上传后，隐藏popover
       this.show = false;
+      this.$emit("select");
     },
     uploaded(e) {
       const file = e.target.files[0];

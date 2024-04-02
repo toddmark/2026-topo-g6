@@ -4,7 +4,7 @@ export const getNodes = (mainTopo, item) => {
 
   let result = [];
   const RIGHT_MENU = [
-    { id: 1, label: "实时告警", checked: true },
+    { id: 1, label: "当前告警", checked: true },
     { id: 2, label: "性能详情", checked: true },
     { id: 3, label: "配置详情", checked: true },
   ];

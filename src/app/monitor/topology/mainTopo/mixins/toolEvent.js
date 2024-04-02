@@ -491,6 +491,7 @@ export default {
           });
 
 
+          console.log("🚀 ~ emitToolsClick ~ items:", items)
           if (items.length >= 1) {
             items.forEach(item => {
 

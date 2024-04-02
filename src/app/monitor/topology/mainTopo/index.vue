@@ -61,7 +61,7 @@
       :createNode="this.createNode"
       :graph="graph"
     />
-    <AddPhyLink ref="addPhyLink" />
+    <AddPhyLink ref="addPhyLink" @createLink="createLink" />
 
     <!-- ↓ 右键菜单组件 ↓ -->
     <PingVue v-if="pingConfig && pingConfig.visible" :config="pingConfig" />
@@ -165,6 +165,8 @@ import {
   isFloatImgById,
   isVirtualNode,
   Grid,
+  formatEdgeLabel,
+  isWholeNetTopo,
 } from "../g6Assets/utils";
 
 // mixins
@@ -384,6 +386,20 @@ export default {
       if (!this.config.linkLabelType) {
         // none port
         this.config.linkLabelType = [];
+      }
+
+      if (isWholeNetTopo(this.config.name)) {
+        if (
+          !this.config.syncResourceClass ||
+          this.config.syncResourceClass?.length === 0
+        ) {
+          this.config.syncResourceClass = [
+            "network",
+            "host",
+            "terminal",
+            "Link",
+          ];
+        }
       }
       // this.syncSet = {
       //   syncAll,
@@ -998,27 +1014,23 @@ export default {
         return;
       }
 
-      nodes.forEach((item) => {
-        const model = item.getModel();
-        if (
-          !model.config.isVirtualNode &&
-          this.config.name === "default_topology"
-        ) {
-          isValidate = false;
-          validateMsg = "全网拓扑图物理资源不可删除!";
-        }
-      });
+      // !requirement changed!
+      // nodes.forEach((item) => {
+      //   const model = item.getModel();
+      //   if (!model.config.isVirtualNode && isWholeNetTopo(this.config.name)) {
+      //     isValidate = false;
+      //     validateMsg = "全网拓扑图物理资源不可删除!";
+      //   }
+      // });
 
-      edges.forEach((item) => {
-        const model = item.getModel();
-        if (
-          !model.config.isVirtualEdge &&
-          this.config.name === "default_topology"
-        ) {
-          isValidate = false;
-          validateMsg = "全网拓扑图物理资源不可删除!";
-        }
-      });
+      // !requirement changed!
+      // edges.forEach((item) => {
+      //   const model = item.getModel();
+      //   if (!model.config.isVirtualEdge && isWholeNetTopo(this.config.name)) {
+      //     isValidate = false;
+      //     validateMsg = "全网拓扑图物理资源不可删除!";
+      //   }
+      // });
 
       if (!isValidate) {
         this.$message.error(validateMsg);
@@ -1433,7 +1445,7 @@ export default {
     },
 
     listenNodeState(val) {
-      console.log("val", val);
+      // console.log("val", val);
 
       const mock = [
         {
@@ -1508,6 +1520,7 @@ export default {
         });
       });
     },
+
     changeSize() {
       const graph = this.graph;
       if (!graph || graph.get("destroyed")) return;
@@ -1517,13 +1530,17 @@ export default {
         const container = document.getElementById("mountNode");
         if (!container || !container.scrollWidth || !container.scrollHeight)
           return;
-        console.log("!", container);
         this.$nextTick(() => {
           graph.changeSize(container.scrollWidth, container.scrollHeight);
         });
       }
     },
+
+    createLink() {
+      this.getTopologyData(this.currentTopoId);
+    },
   },
+
   watch: {},
 };
 </script>

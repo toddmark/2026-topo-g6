@@ -347,7 +347,6 @@ export default {
         this.config.params.snmpV3Param.privType = this.config.props.visitKeyItems.parameters.privType
         this.config.params.snmpV3Param.privPass = this.config.props.visitKeyItems.parameters.privPass
       }
-      console.log('this.config.props.visitKeyItems:', this.config.props.visitKeyItems);
     },
     async handleIpAddressChange(selectedItem) {
       const resourceId = selectedItem.id;

@@ -257,7 +257,7 @@
           key="addPhyNode"
           content="点击添加物理图元"
           placement="bottom"
-          v-if="toolConfig.name !== 'default_topology'"
+          v-if="!isWholeNetTopo(toolConfig.name)"
         >
           <span @click="clickToolItem('addPhyNode')" class="tools-item">
             <hite-svg-theme icon="#icon-tianjiajiedian" />
@@ -388,15 +388,8 @@
       </el-tooltip>
 
       <!-- 同步设置 -->
-      <div
-        v-if="!isEdit && graph && toolConfig.name !== 'default_topology'"
-        v-permission="handlePermission()"
-      >
-        <el-tooltip
-          key="syncSet"
-          content="同步设置"
-          placement="bottom"
-        >
+      <div v-if="!isEdit && graph" v-permission="handlePermission()">
+        <el-tooltip key="syncSet" content="同步设置" placement="bottom">
           <span @click="clickToolItem('syncSet')" class="tools-item">
             <el-popover
               placement="bottom-start"
@@ -439,7 +432,12 @@
 
       <!-- 自动发现 -->
       <el-tooltip
-        v-if="!isEdit && graph && toolConfig.name === 'default_topology'"
+        v-if="
+          !isEdit &&
+          graph &&
+          isWholeNetTopo(toolConfig.name) &&
+          $store.getters.roles.includes('administrator')
+        "
         content="自动发现"
         placement="bottom"
       >
@@ -567,7 +565,11 @@ import {
   nodeLabelOptions,
   linkLabelOptions,
 } from "../constant.js";
-import { executeAnimation, formatEdgeColor } from "../g6Assets/utils.js";
+import {
+  executeAnimation,
+  formatEdgeColor,
+  isWholeNetTopo,
+} from "../g6Assets/utils.js";
 import componentType from "../../moSetting/componentType";
 export default {
   name: "TopoTool",
@@ -1004,12 +1006,14 @@ export default {
     },
 
     changeSearchLabel(val, focus = true) {
-      const trueId = val.substring(4);
-      const target = this.graph.findById(trueId);
-      if (target) {
+      if (!focus) {
+        // 精确点击
+        const trueId = val.substring(4);
+        const target = this.graph.findById(trueId);
         target.setState("selected", true);
         executeAnimation(target, this.graph, focus);
       } else {
+        // 模糊搜索
         this.clickToolItem("search");
       }
     },
@@ -1024,6 +1028,9 @@ export default {
       //   return true;
       // } else {
       // }
+    },
+    isWholeNetTopo(name) {
+      return isWholeNetTopo(name);
     },
   },
 };

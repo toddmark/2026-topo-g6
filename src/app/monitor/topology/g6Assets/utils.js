@@ -643,6 +643,10 @@ const getPosIndex = (target, edgeShape) => {
   return wantPos;
 }
 
+const isWholeNetTopo = (name) => {
+  return name === 'default_topology';
+}
+
 export {
   nodesToServer,
   nodesToG6,
@@ -660,4 +664,5 @@ export {
   formatEdgeColor,
   isActiveTooltip,
   getPosIndex,
+  isWholeNetTopo,
 }

@@ -364,6 +364,10 @@ export default {
       });
 
       graph.on("node:mouseenter", (evt) => {
+        if (this.isMoving) {
+          return;
+        }
+        this.isMoving = true;
         const { item } = evt;
         const { id } = item.getModel();
         if (!isVirtualNode(item.getModel())) {
@@ -384,6 +388,10 @@ export default {
         //   edge.toBack();
         // });
         this.sortLayerOrder();
+
+        setTimeout(() => {
+          this.isMoving = false;
+        }, 1000)
       });
 
       const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
@@ -461,7 +469,22 @@ export default {
         const { item } = evt;
         const { id, config } = item.getModel();
         if (config?.hasDeleted) {
-          // this.$message.warning("资源已删除");
+          this.$confirm('当前资源已删除，是否选择删除图元?', '提示', {
+            confirmButtonText: '确定',
+            cancelButtonText: '取消',
+            type: 'warning'
+          }).then(() => {
+            this.graph.removeItem(item);
+            this.$message({
+              type: 'success',
+              message: '删除成功!'
+            });
+          }).catch(() => {
+            this.$message({
+              type: 'info',
+              message: '已取消删除'
+            });
+          });
           return false;
         }
 
@@ -711,6 +734,7 @@ export default {
         graph.changeSize(container.scrollWidth, container.scrollHeight);
       };
 
+      this.sortLayerOrder();
     },
 
     sortLayerOrder(fn) {
@@ -721,6 +745,7 @@ export default {
         this.graph.getEdges()?.forEach(item => {
           item.toBack();
         })
+        this.graph.updateCombos();
         // const floatImg = this.graph.findById("floatImgNode");
         // if (floatImg) {
         //   floatImg.toBack();

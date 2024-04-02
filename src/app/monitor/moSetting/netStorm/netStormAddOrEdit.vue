@@ -459,7 +459,7 @@
               </hite-col>
 
               <hite-col :span="12">
-                <hite-form-item label="采集点名称">
+                <hite-form-item label="采集器">
                   <hite-input
                     class="float-collect"
                     v-model="testResultForm.collectorServerLabel"
@@ -867,7 +867,7 @@ export default {
         .then((res) => {
           const nodeData = res.data;
           if (nodeData) {
-            this.renderLinkTable(nodeData);
+            this.renderLinkTable(nodeData, true);
           }
         });
     } else {
@@ -970,7 +970,7 @@ export default {
             .then((res) => {
               const nodeData = res.data;
               if (nodeData) {
-                this.renderLinkTable(nodeData);
+                this.renderLinkTable(nodeData, true);
               }
             });
           reject();
@@ -990,13 +990,14 @@ export default {
       );
     },
 
-    renderLinkTable(data) {
+    renderLinkTable(data, init = false) {
+      console.trace(init);
       // console.log("🚀 ~ renderLinkTable ~ data:", data)
       this.clearSpan();
       this.linksTable = data.map((item) => {
         return {
           ...item,
-          enable: item.enable,
+          enable: init ? init : item.enable,
           flag: item.flag || "0", // 0 非自定义
           tableId: `${item.resourceId}-${item.portIndex}`,
         };
@@ -1418,7 +1419,7 @@ export default {
         .then((res) => {
           const nodeData = res.data;
           if (nodeData) {
-            this.renderLinkTable(nodeData);
+            this.renderLinkTable(nodeData, true);
           }
         });
     },

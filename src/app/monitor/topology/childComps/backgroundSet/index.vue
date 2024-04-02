@@ -177,16 +177,18 @@ export default {
       switch (newVal) {
         case "0":
           // 填充
-          bgStyle = "background-size: cover; background-repeat: no-repeat;";
+          bgStyle =
+            "background-size: cover; background-repeat: no-repeat;background-position: 0 0;";
           break;
         case "1":
           // 适应;
           bgStyle =
-            "background-size: contain;background-repeat: no-repeat;background-position: center;";
+            "background-size: contain;background-repeat: no-repeat;background-position: 0 0;";
           break;
         case "2":
           // 拉伸;
-          bgStyle = "background-size: 100% 100%;background-repeat: no-repeat;";
+          bgStyle =
+            "background-size: 100% 100%;background-repeat: no-repeat;background-position: center;";
           break;
         case "3":
           // 平铺;
@@ -195,7 +197,8 @@ export default {
           break;
         case "4":
           // 居中;
-          bgStyle = "background-size: auto;background-position: center;";
+          bgStyle =
+            "background-size: auto;background-repeat: no-repeat;background-position: center;";
           break;
       }
       this.backgroundSet.bgStyle = bgStyle;
