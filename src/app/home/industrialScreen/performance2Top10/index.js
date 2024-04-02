@@ -113,6 +113,7 @@ export default {
           {
             name: 'link',
             type: 'bar',
+            cursor: 'default',
             barWidth: 30,
             label: {
               show: false

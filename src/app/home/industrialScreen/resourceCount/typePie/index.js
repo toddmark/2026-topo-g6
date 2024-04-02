@@ -36,6 +36,7 @@ export default {
           {
             name: 'ResourceCount',
             type: 'pie',
+            silent: true,
             radius: ['75%', '100%'],
             avoidLabelOverlap: false,
             startAngle: 230,

@@ -94,6 +94,7 @@ export default {
           {
             name: 'right',
             type: 'bar',
+            cursor: 'default',
             stack: 'Total',
             barWidth: 10,
             label: {
@@ -120,6 +121,7 @@ export default {
           {
             name: 'left',
             type: 'bar',
+            cursor: 'default',
             stack: 'Total',
             barWidth: 10,
             label: {
@@ -148,6 +150,7 @@ export default {
           {
             name: 'lines-right',
             type: 'lines',
+            silent: true,
             coordinateSystem: 'cartesian2d',
             effect: {
               show: true,
@@ -169,6 +172,7 @@ export default {
           {
             name: 'lines-left',
             type: 'lines',
+            silent: true,
             coordinateSystem: 'cartesian2d',
             effect: {
               show: true,

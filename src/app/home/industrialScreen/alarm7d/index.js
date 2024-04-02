@@ -72,6 +72,7 @@ export default {
           {
             name: 'alarm7d',
             type: 'line',
+            silent: true,
             symbol: 'circle',
             symbolSize: 32,
             showSymbol: true,
@@ -134,6 +135,7 @@ export default {
           {
             name: "bar",
             type: "bar",
+            silent: true,
             barWidth: 50,
             label: {
               show: false
