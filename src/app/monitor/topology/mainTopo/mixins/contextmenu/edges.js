@@ -30,7 +30,7 @@ export const getNodes = (mainTopo, item) => {
                     resourceId: model.resourceId,
                     detectorId: -1,
                   },
-                  query: { excludeAlarmType: 'storm' },
+                  query: { excludeAlarmType: 'storm', source: 'topo' },
                 });
                 break;
               case 2:
