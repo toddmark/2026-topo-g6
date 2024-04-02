@@ -571,6 +571,7 @@ import {
   isWholeNetTopo,
 } from "../g6Assets/utils.js";
 import componentType from "../../moSetting/componentType";
+const SPECIAL = "~special~";
 export default {
   name: "TopoTool",
   props: {
@@ -652,6 +653,7 @@ export default {
   watch: {
     topoConfig(newVal) {
       this.toolConfig = newVal;
+      this.searchLabel = "";
       if (newVal.nodeLabelType) {
         this.nodeLabelType = newVal.nodeLabelType;
       }
@@ -1006,20 +1008,30 @@ export default {
     },
 
     changeSearchLabel(val, focus = true) {
-      if (!focus) {
-        // 精确点击
+      if (val === "") {
+        return;
+      }
+      if (val.includes(SPECIAL)) {
+        val = val.replace(SPECIAL, "");
         const trueId = val.substring(4);
         const target = this.graph.findById(trueId);
-        target.setState("selected", true);
-        executeAnimation(target, this.graph, focus);
+        if (target) {
+          // 精确点击
+          target.setState("selected", true);
+          executeAnimation(target, this.graph, focus);
+        }
       } else {
         // 模糊搜索
         this.clickToolItem("search");
+        // 清空方便实现重复搜索
+        setTimeout(() => {
+          this.searchLabel = "";
+        }, 1000);
       }
     },
 
     specialId(prefix, id) {
-      return prefix + id;
+      return prefix + id + SPECIAL;
     },
 
     handlePermission() {

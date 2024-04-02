@@ -145,7 +145,7 @@
           <el-tooltip
             content="删除"
             placement="bottom"
-            v-if="data.isLeaf && data.flag==='1'"
+            v-if="data.isLeaf && data.flag === '1'"
             v-permission="[`topology:id:${data.id}:del`]"
           >
             <span @click.stop="operateClick('delete', data)" class="pop-item">

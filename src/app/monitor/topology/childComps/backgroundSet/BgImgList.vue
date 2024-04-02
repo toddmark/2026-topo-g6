@@ -77,6 +77,7 @@ export default {
         iconService.deleteIcon(code).then((res) => {
           if (res.status === 200) {
             this.$message.success(res.message);
+            this.change({code: ''})
           } else {
             // this.$message.error(res.message);
             this.$errorTip(res.message)

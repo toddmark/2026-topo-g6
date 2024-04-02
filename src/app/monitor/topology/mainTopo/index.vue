@@ -198,7 +198,7 @@ const originConfigInit = {
     floatImg: { img: "" },
     bgStyle: "",
   },
-  labelColor: "rgba(204, 204, 204, 1)",
+  labelColor: "#263238",
   eagleEye: true,
   name: "",
   nodeStyle: "normal" || "card",
@@ -767,7 +767,7 @@ export default {
         nodeStateStyles: {
           selected: {
             fill: "rgba(0,179,254,0.6)",
-            lineWidth: 1,
+            lineWidth: 2,
             radius: 3,
             stroke: "#00B5FF",
           },
@@ -931,10 +931,19 @@ export default {
             item.showHalo &&
             Object.keys(item.config.performance).length === 0
           ) {
-            this.$error(
-              `节点[${item.config.resourceInfo.ip}]开启光圈且未设置性能指标,请检查`
-            );
-            validate = false;
+            // this.$error(
+            //   `节点[${item.config.resourceInfo.ip}]开启光圈且未设置性能指标,请检查`
+            // );
+            console.log("item", item);
+            const showHaloNode = this.graph.findById(item.id);
+            const model = showHaloNode.getModel();
+            showHaloNode.update({
+              ...model,
+              showHalo: false,
+            });
+
+            item.showHalo = false;
+            // validate = false;
           }
         }
       });
@@ -1442,21 +1451,49 @@ export default {
     },
 
     listenNodeState(val) {
+      // val = {
+      //   topology_resource_working_state_change: [
+      //     { onOffStatusEnum: "OFFLINE", resourceId: 109, time: 1712037810667 },
+      //     { onOffStatusEnum: "OFFLINE", resourceId: 92, time: 1712037810711 },
+      //     { onOffStatusEnum: "OFFLINE", resourceId: 110, time: 1712037809945 },
+      //   ],
+      // };
+
       // console.log("val", val);
 
-      const mock = [
-        {
-          msgList: [
-            { onOffStatusEnum: "ONLINE", resourceId: 2, time: 1711619425027 },
-            {
-              onOffStatusEnum: "OFFLINE",
-              resourceId: 553,
-              time: 1711619425029,
-            },
-          ],
-          topic: "topology_resource_working_state_change",
-        },
-      ];
+      if (val.topology_resource_working_state_change) {
+        const nodesChange = val.topology_resource_working_state_change?.reduce(
+          (acc, cur, i) => {
+            acc[cur.resourceId] = cur;
+            return acc;
+          },
+          {}
+        );
+        const nodesChangeResourceIds =
+          val.topology_resource_working_state_change.map(
+            (item) => item.resourceId
+          );
+
+        this.graph.getNodes()?.forEach((item) => {
+          const model = item.getModel();
+          if (nodesChangeResourceIds.includes(model.resourceId)) {
+            // 画布更新
+            const { config } = item.getModel();
+            if (!config.resourceInfo) {
+              config.resourceInfo = {};
+            }
+            item.update({
+              config: {
+                ...config,
+                resourceInfo: {
+                  ...config.resourceInfo,
+                  workingState: nodesChange[model.resourceId].onOffStatusEnum,
+                },
+              },
+            });
+          }
+        });
+      }
     },
 
     // !abandon
