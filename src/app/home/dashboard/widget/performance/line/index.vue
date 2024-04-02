@@ -1166,6 +1166,8 @@ export default {
         endTime: this.endTime,
         config: this.settingData,
         indicatorParams: this.settingData.indicatorPageSelected.map(item => ({
+          relateResourceId: this.settingData.relateResourceId,
+          relateResourceClass: this.settingData.relateResourceClass,
           resourceClass: item.resourceClass,
           resourceId: item.resourceId,
           name: item.indicatorName,
