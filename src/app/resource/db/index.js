@@ -101,7 +101,6 @@ export default {
     metaChange(data, node) {
       this.current = data;
       this.currentNode = node
-      console.log('this.currentNode:', this.currentNode);
     },
     loadPage(model) {
       if (!this.isExport) {
@@ -184,6 +183,9 @@ export default {
     exportResource() {
       this.isExport = true
       this.$refs.table.reloadData()
+      this.$nextTick(() => {
+        this.isExport = false
+      })
     }
   },
   watch: {
