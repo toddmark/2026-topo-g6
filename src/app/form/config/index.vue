@@ -22,11 +22,11 @@
               </el-upload>
             </el-form-item>
           </el-col>
-          <!-- <el-col :span="21">
-                    <el-form-item label="标识" label-width="100px">
-                      <span>{{ importConfig.name }}</span>
-                    </el-form-item>
-                </el-col> -->
+          <el-col :span="21">
+            <el-form-item label="标识" label-width="100px" v-show="importConfig.text != ''">
+              <el-input v-model="importConfig.name"></el-input>
+            </el-form-item>
+          </el-col>
           <el-col :span="21" v-show="importConfig.text != ''">
             <el-form-item label="内容" label-width="100px">
               <el-input v-model="importConfig.text" type="textarea" :rows="24"></el-input>
@@ -42,9 +42,9 @@
     </hite-dialog>
   </div>
 </template>
-  
+
 <script src="./index.js"></script>
-  
+
 <style lang="scss">
 .form-container {}
 </style>

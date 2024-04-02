@@ -57,7 +57,7 @@ export default {
         name: "",
         parameters: {},
         protocol: "",
-        resourceClass: ""
+        resourceClass: "Resource"
       },
       hasUsernameProtocols,
       hasPasswordProtocols,
@@ -69,9 +69,9 @@ export default {
         protocol: [
           { required: true, message: '不能为空', trigger: 'blur' }
         ],
-        resourceClass: [
-          { required: true, message: '不能为空', trigger: 'blur' }
-        ],
+        // resourceClass: [
+        //   { required: true, message: '不能为空', trigger: 'blur' }
+        // ],
         'parameters.username': [
           { required: true, validator: checkParamsUsername,trigger: 'blur' }
         ],
@@ -113,7 +113,8 @@ export default {
             }
           }
         }
-      }
+      },
+      immediate: true,
     }
   },
   methods: {
@@ -176,10 +177,10 @@ export default {
         this.form.parameters.snmpVersion = snmpVersion;
       } else if (val === 'jdbc') {
         root = "database";
-        this.form.resourceClass = "";
+        // this.form.resourceClass = "";
         this.form.parameters.port = '3306'
       } else if (val === 'wmi') {
-        this.form.resourceClass = "windows";
+        // this.form.resourceClass = "windows";
         this.form.parameters.port = '3306'
       } else if (val === 'winrm') {
         this.form.parameters.port = '5985'

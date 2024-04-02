@@ -42,7 +42,7 @@
                       ></hite-select>
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="12">
+                  <!-- <hite-col :span="12">
                     <hite-form-item
                       label="资源类型"
                       prop="resourceClass"
@@ -55,7 +55,7 @@
                         ignore="Link,Subnet,device"
                       ></resource-meta>
                     </hite-form-item>
-                  </hite-col>
+                  </hite-col> -->
                   <hite-col :span="12">
                     <hite-form-item
                       label="协议类型"

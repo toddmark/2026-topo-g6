@@ -1,5 +1,6 @@
 import userService from "@/api/userService";
 import { getTreeDataWithCount, getTreeData } from "./util";
+import { debounce } from "lodash";
 
 export default {
   components: {
@@ -14,10 +15,10 @@ export default {
         //   topics: "notice_message_" + this.$store.getters.userInfo.id,
         // },
         selectMode: "multi",
-        columns: [{ name: "content.content", label: "消息内容", search: false, width: 150 },
+        columns: [{ name: "content.content", label: "消息内容", search: false, width: 150, sortable: false },
         { name: "title", label: "告警名称", type: "template", className: "router-tool-tip-color", width: 150 },
         { name: "time", label: "时间", type: Date, width: 100 },
-        { name: "content.alarmType", label: "类型", enum: "monitor_detector_type", type: "enum", search: false, width: 100 },
+        { name: "content.alarmType", label: "类型", enum: "monitor_detector_type", type: "enum", search: false, width: 100, sortable: false },
         { name: "status", label: "状态", enum: "message_status", type: "template", width: 100 },
         ],
         operation: {
@@ -46,7 +47,7 @@ export default {
         //   topics: "notice_message_" + this.$store.getters.userInfo.id,
         // },
         selectMode: "multi",
-        columns: [{ name: "content.content", label: "消息内容", search: false, width: 150 },
+        columns: [{ name: "content.content", label: "消息内容", search: false, width: 150, sortable: false },
         { name: "title", label: "报表名称", type: "template", className: "router-tool-tip-color", width: 150 },
         { name: "content.executeTime", label: "执行时间", search: false, type: Date, width: 100 },
         { name: "content.endTime", label: "结束时间", search: false, type: Date, width: 100 },
@@ -99,6 +100,12 @@ export default {
       
       return tableConfig;
     },
+  },
+  created() {
+    this.changeRefreshData({ add: true });
+  },
+  beforeDestroy() {
+    this.changeRefreshData({ remove: true });
   },
   methods: {
     typeClick(type) {
@@ -306,8 +313,17 @@ export default {
         });
       });
     },
-    refreshData() {
-      this.$refs.table?.reloadData();
+    changeRefreshData({ add = false, remove = false } = {}) {
+      if (add) {
+        this.refreshData = debounce(() => {
+          this.$refs.table?.reloadData();
+        }, 5000, { leading: true, trailing: true })
+      }
+
+      if (remove) {
+        this.refreshData?.cancel();
+        this.refreshData = null;
+      }
     },
     renderContent(h, { node, data }) {
       return (

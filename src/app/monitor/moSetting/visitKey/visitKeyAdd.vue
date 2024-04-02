@@ -25,11 +25,11 @@
                         placeholder="自定义"></hite-select>
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="12">
+                  <!-- <hite-col :span="12">
                     <hite-form-item label="资源类型" prop="resourceClass" key="resourceClass">
                       <resource-meta v-model="form.resourceClass" :root="root" :disabled="form.protocol == 'wmi'" ignore="Link,Subnet,device"></resource-meta>
                     </hite-form-item>
-                  </hite-col>
+                  </hite-col> -->
                   <hite-col :span="12">
                     <hite-form-item label="协议类型" prop="protocol" key="protocol">
                       <hite-select v-model="form.protocol" enum="monitor_credential_protocol" @change="protocolChange"></hite-select>

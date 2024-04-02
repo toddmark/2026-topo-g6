@@ -38,7 +38,7 @@ export default {
       this.$toPage("resourceDB", true);
     },
     save() {
-      this.$refs.form.$validate().then(res => {
+      this.$refs.form.$validate().then(re => {
         formDataService.save(this.formName, this.object).then(res => {
           if (res.status == 200) {
             this.$success("保存成功");
@@ -51,7 +51,6 @@ export default {
           console.log(err);
         })
       }).catch(err => {
-        this.$errorTip("保存失败");
         console.log(err);
       })
     }

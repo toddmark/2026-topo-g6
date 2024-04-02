@@ -102,6 +102,11 @@
                       <el-input type="textarea" :rows="3" v-model="column.parameters.vue" readonly resize="none" class="params-text"></el-input>
                     </el-form-item>
                   </el-row>
+                  <el-row>
+                    <el-form-item label="单位" v-if="column.type === 'text'">
+                      <el-input v-model="column.parameters.unit"></el-input>
+                    </el-form-item>
+                  </el-row>
                 </div>
               </template>
               <div class="empty-col" v-else>

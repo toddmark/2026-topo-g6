@@ -105,7 +105,11 @@ export default {
             } else if(col.type === 'vue') {
               col.parameters = {vue: params.vue}
             } else {
-              col.parameters = {}
+              if(params.unit != null && params.unit != ""){
+                col.parameters = {unit: params.unit};
+              }else{
+                col.parameters = {}
+              }
             }
           })
           formService.update(formTemp).then(res => {

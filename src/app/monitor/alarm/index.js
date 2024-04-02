@@ -400,33 +400,6 @@ export default {
         return "#339F28"
       }
     },
-    //参数是告警时间，返回的是告警时长
-    alarmDuration(time1, time2) {
-      let now = Math.floor((time1 - time2) / 1000);
-      let h = 0;
-      let m = 0;
-      let s = 0;
-      let d = 0;
-      if (now < 60) {
-        s = now
-        return (s + "秒")
-      } else if (now >= 60 && now < 3600) {
-        m = Math.floor(now / 60)
-        s = now % 60
-        return (m + "分" + s + "秒")
-      } else if (now >= 3600 && now < 86400) {
-        h = Math.floor(now / 3600)
-        m = Math.floor((now % 3600) / 60)
-        s = now % 60
-        return (h + "时" + m + "分" + s + "秒")
-      } else {
-        d = Math.floor(now / 86400)
-        h = Math.floor((now % 86400) / 3600)
-        m = Math.floor((now % 3600) / 60)
-        s = now % 60
-        return (d + "天" + h + "时" + m + "分" + s + "秒")
-      }
-    },
     popConfirmAlarm({ id }) {
       this.confirmForm.alarmId = id
       this.confirmForm.confirmInfo = ""
