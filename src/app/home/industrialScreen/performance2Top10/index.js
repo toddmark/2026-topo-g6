@@ -55,7 +55,7 @@ export default {
             return obj;
           },
           formatter: (params) => {
-            return "链路名称：" + params[0].name + "<br />当前值&emsp;：" + params[0].value + this.dataList[this.currentTabIndex].columns[0].unit;
+            return "链路名称：" + params[0].name + "<br />当前值&emsp;：" + params[0].value + this.dataList[this.currentTabIndex].extraColumn.find(c=>c.name===this.config.indicators[this.nextTabIndex].item).unit;
           }
         },
         legend: {
@@ -165,7 +165,7 @@ export default {
           let lastDataIndex = this.currentDataIndex;
           this.currentDataIndex = this.nextDataIndex;
           this.nextDataIndex = this.nextDataIndex + 1;
-          if (this.nextDataIndex >= this.dataList[this.currentTabIndex].list.length) {
+          if (this.nextDataIndex >= this.dataList[this.currentTabIndex].linkData.length) {
             this.nextDataIndex = 0;
           }
           this.updateChart();
@@ -187,7 +187,7 @@ export default {
         let lastDataIndex = this.currentDataIndex;
         this.currentDataIndex = this.nextDataIndex;
         this.nextDataIndex = this.nextDataIndex + 1;
-        if (this.nextDataIndex >= this.dataList[this.currentTabIndex].list.length) {
+        if (this.nextDataIndex >= this.dataList[this.currentTabIndex].linkData.length) {
           this.nextDataIndex = 0;
         }
         this.chartHighlightNext(lastDataIndex, this.currentDataIndex);
@@ -207,7 +207,7 @@ export default {
       });
     },
     loadData() {
-      return industrialScreenService.queryPerformanceTopN({
+      return industrialScreenService.queryLinkPerformanceTopN({
         resourceClass: this.config.resourceClass,
         indicator: this.config.indicators[this.nextTabIndex].name,
         indicatorItem: this.indicatorFullName(this.config.indicators[this.nextTabIndex]),
@@ -223,7 +223,7 @@ export default {
       });
     },
     indicatorFullName(indicator) {
-      return indicator.name + "." + indicator.item;
+      return indicator.name + "#" + indicator.item;
     },
     onMouseover() {
       this.manualHover = true;
@@ -240,9 +240,9 @@ export default {
       let data = this.dataList[this.currentTabIndex];
       this.chartOption.xAxis[0].data = [];
       this.chartOption.series[0].data = [];
-      data.list.forEach(p => {
-        this.chartOption.xAxis[0].data.push(p.resourceLabel);
-        this.chartOption.series[0].data.push(p[this.indicatorFullName(this.config.indicators[this.currentTabIndex])]);
+      data.linkData.forEach(p => {
+        this.chartOption.xAxis[0].data.push(p.linkLabel);
+        this.chartOption.series[0].data.push(p.extraValue);
       });
       this.chart.setOption(this.chartOption, true);
     }
