@@ -84,7 +84,9 @@ export default {
       this.$emit("dirty", val);
     },
     onDirty() {
-      this.$emit("dirty");
+        this.$pageDirty = true;
+        this.$emit("dirty", true);
+        console.log("bubbleeee dirty", this.element);
     },
     $validate() {
       if (this.$refs.viewpad != null && this.$refs.viewpad.$validate != null && this.localHidden != true) {

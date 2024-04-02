@@ -4,7 +4,7 @@
     :default-first-option="defaultFirstOption" ref="selectEnum" :filterable="filterable" :remote="remote"
     :class="['hite-select', { 'no-clear': !clearable  }]" :popper-class="popperClass ? popperClass + ' hite-select-popper' : 'hite-select-popper'
       ">
-    <el-option v-for="item in finalOptions" :key="item.value" :label="item.label" :value="item.value"></el-option>
+    <el-option v-for="item in finalOptions" :key="item.value" :label="item.label" :value="item.value" :disabled="item.disabled"></el-option>
     <slot></slot>
   </el-select>
 </template>
@@ -129,11 +129,11 @@ export default {
         this.finalOptions = [];
         for (let val of this.options) {
           if (typeof val === "object" && "value" in val) {
-            this.finalOptions.push({ label: val.label, value: val.value });
+            this.finalOptions.push({ label: val.label, value: val.value, disabled: val.disabled });
           } else if (typeof val === "object" && "name" in val) {
-            this.finalOptions.push({ label: val.label, value: val.name });
+            this.finalOptions.push({ label: val.label, value: val.name, disabled: val.disabled });
           } else {
-            this.finalOptions.push({ label: val, value: val });
+            this.finalOptions.push({ label: val, value: val, disabled: val.disabled });
           }
         }
         if (
@@ -164,6 +164,7 @@ export default {
             this.finalOptions.push({
               label: val.label,
               value: enumValue,
+              disabled: val.disabled 
             });
           }
         }

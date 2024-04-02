@@ -99,8 +99,8 @@
                 <span :id="column.name + scope.$index">{{ evalVue(scope.row, column, scope.$index) }}</span>
               </template>
               <template v-else-if="column.type === 'perf'">
-                <template v-if="__isNotEmpty(getPerfCellValue(scope.row, column.name))">
-                  <span>{{ getPerfCellValue(scope.row, column.name) }}</span>
+                <template v-if="__isNotEmpty(getPerfCellValue(scope.row, column))">
+                  <span>{{ getPerfCellValue(scope.row, column) }}</span>
                 </template>
                 <template v-else>
                   <span class="column-placeholder">--</span>
