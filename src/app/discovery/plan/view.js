@@ -39,7 +39,7 @@ export default {
       },
       rules: {
         label: [{ required: true, message: "不能为空", trigger: "blur" }],
-        ipRanges: [{ required: true, message: "不能为空", trigger: "blur" }]
+        ipRanges: [{ required: true, type: "array", message: "不能为空", trigger: "blur" }]
       },
       radars:{'dark':  {jsonData: radarDark}, 'light': {jsonData: radarLight}}
     }
