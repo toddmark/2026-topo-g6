@@ -59,8 +59,9 @@ export default {
   },
   created() {
     this.setCurrentValue(this.value);
-    if (this.value == "" || this.value == undefined)
+    if (this.value == "" || this.value == undefined && this.element.parameters.defaultValue != null && this.element.parameters.defaultValue != ""){
       this.shell.currentValue = this.element.parameters.defaultValue;
+    }
   },
   watch: {
     value(val) {
