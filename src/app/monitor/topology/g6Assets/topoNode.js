@@ -109,7 +109,7 @@ const TopoNode = (options, unregister) => {
                 textBaseline: 'middle',
                 text: label.length > 10 ? (label.substr(0, ruleStrLen)) : label,
                 fontSize: 12 || Math.round(width * 12 / 50),
-                fill: text?.color || labelColor || '#eee',
+                fill: text?.color || labelColor || '#263238',
               },
               draggable: true,
               zIndex: 999,
@@ -159,7 +159,7 @@ const TopoNode = (options, unregister) => {
                   // text: label.length > 10 ? (label.substr(0, ruleStrLen)) : label,
                   text: label,
                   fontSize: 12 || Math.round(width * 12 / 50),
-                  fill: text?.color || labelColor || '#eee',
+                  fill: text?.color || labelColor || '#263238',
                 },
                 draggable: true,
                 zIndex: 999,
@@ -233,6 +233,34 @@ const TopoNode = (options, unregister) => {
             name: 'delete-node-image-shape',
             draggable: true,
           });
+        } else if (config.resourceInfo?.workingState.toUpperCase() === 'OFFLINE') {
+          // offline icon
+          group.addShape('rect', {
+            attrs: {
+              x: 0,
+              y: 0,
+              width,
+              height,
+              radius: 4, // 左上、右上、右下、左下
+              fill: "#e6363e",
+              fillOpacity: 0.2,
+            },
+            name: 'offline-node-rect-shape',
+            draggable: true,
+          });
+
+          group.addShape('image', {
+            attrs: {
+              x: (width - width / 50 * 40) / 2,
+              y: (height - width / 50 * 40) / 2,
+              width: width / 50 * 40,
+              height: width / 50 * 40,
+              img: '/static/images/topo/offline.svg',
+            },
+            name: 'offline-node-image-shape',
+            draggable: true,
+          });
+
         }
 
         if (config?.resourceInfo?.isRM) {
@@ -327,7 +355,7 @@ const TopoNode = (options, unregister) => {
 
 
         if (showHalo && resourceId && mode === 'default') {
-          if (alarmCount > 0) {
+          if (alarmCount > 0 || config.resourceInfo?.workingState.toUpperCase() === "OFFLINE") {
             return;
           }
 
@@ -418,7 +446,12 @@ const TopoNode = (options, unregister) => {
 
         const mode = ref.graph.getCurrentMode();
 
-        if (alarmCount > 0 && !config.hasDeleted && mode === 'default') {
+        if (
+          alarmCount > 0 &&
+          !config.hasDeleted &&
+          mode === 'default' &&
+          config.resourceInfo?.workingState.toUpperCase() !== 'OFFLINE'
+        ) {
 
           if (alarmLevel) {
             if (maxLevel && maxLevel >= alarmLevel) {

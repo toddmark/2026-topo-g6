@@ -356,7 +356,7 @@
         </div>
         <div class="test-result" v-else>
           <hite-row :gutter="10">
-            <hite-form label-position="right" label-width="120px">
+            <hite-form label-position="right" label-width="140px">
               <hite-col :span="12">
                 <hite-form-item label="总耗时(ms)">
                   <hite-input
@@ -1555,7 +1555,7 @@ export default {
   }
 }
 .float-collect {
-  width: 81%;
+  width: 97%;
   float: right;
   margin-right: 5px;
 }

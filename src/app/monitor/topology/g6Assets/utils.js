@@ -69,7 +69,8 @@ const nodesToG6 = (serverNodesData) => {
     let node = {
       ...topoNodeData,
       ...item,
-      id: id.toString()
+      id: id.toString(),
+      label: label || "",
     };
 
     if (['node', 'virtualNode'].includes(item.type)) {
@@ -461,31 +462,143 @@ const combosToG6 = (serverCombosData, topoConfig) => {
 const executeAnimation = (node, graph, focus = true) => {
   // graph.stopAnimate();
   let targetImg = node.get('group').findAll(() => true);
-  targetImg.forEach(item => {
-    const { width, height, r, x, y } = item.attrs;
-    const name = item.get('name');
+  const { type } = node.getModel();
+  // normal style
+  if (type === "topo-node") {
+    const hideItems = []
+    targetImg.forEach(item => {
+      const { width, height, r, x, y, fontSize } = item.attrs;
+      const name = item.get('name');
 
-    // 不响应动画
-    if (['card-node-image-shape', 'rm-device-node-image-shape'].includes(name)) {
-      return;
-    }
+      // 不响应动画
+      if ([
+        "alarm-marker-shape",
+        "alarm-text-shape",
+        "performance-circle-shape",
+        "breath-circle-shape",
+        "rm-device-node-image-shape"
+      ].includes(name)) {
+        item.hide();
+        hideItems.push(item);
+        return;
+      }
 
+      if (name.includes("node-text-shape")) {
+        item.animate(
+          (ratio) => {
+            const diff = ratio <= 0.5 ? ratio * 100 : (1 - ratio) * 100;
+            return {
+              x: x - diff / 4,
+              y: y + diff / 2,
+              fontSize: fontSize + diff / 8,
+            };
+          },
+          {
+            duration: 2000,
+            easing: 'easeCubic',
+          },
+        );
+      } else {
+        const sizeRatio = width / height;
+        item.animate(
+          (ratio) => {
+            const diff = ratio <= 0.5 ? ratio * 100 : (1 - ratio) * 100;
+            return {
+              x: x - diff / 2,
+              y: y - diff / 2,
+              width: width + diff,
+              height: height + diff / sizeRatio,
+            };
+          },
+          {
+            duration: 2000,
+            easing: 'easeCubic',
+            callback: () => {
+              hideItems.forEach(item => {
+                item.show();
+              })
+            }
+          },
+        );
+      }
+    })
+  }
 
+  if (type === 'topo-node-card') {
+    const hideItems = []
+    targetImg.forEach(item => {
+      const { width, height, r, x, y, fontSize } = item.attrs;
+      const name = item.get('name');
 
-    item.animate(
-      (ratio) => {
-        const diff = ratio <= 0.5 ? ratio * 100 : (1 - ratio) * 100;
-        return {
-          width: diff + width,
-          height: diff + height,
-        };
-      },
-      {
-        duration: 2000,
-        easing: 'easeCubic',
-      },
-    );
-  })
+      // 不响应动画
+      if ([
+        // 'card-node-image-shape',
+        "card-breath-circle-shape",
+        "rm-device-node-image-shape"
+      ].includes(name)) {
+        item.hide();
+        hideItems.push(item);
+        return;
+      }
+
+      if (name.includes("card-node-text-rect-shape")) {
+        // 卡片模式文字底图色块
+        item.animate(
+          (ratio) => {
+            const diff = ratio <= 0.5 ? ratio * 100 : (1 - ratio) * 100;
+            return {
+              x: x - diff / 2,
+              y: y + diff / 4,
+              width: width + diff,
+            };
+          },
+          {
+            duration: 2000,
+            easing: 'easeCubic',
+          },
+        );
+      } else if (name.includes("card-node-text-shape-")) {
+        //卡片文字
+        item.animate(
+          (ratio) => {
+            const diff = ratio <= 0.5 ? ratio * 100 : (1 - ratio) * 100;
+            return {
+              x: x - diff / 10,
+              y: y + diff / 4,
+              fontSize: fontSize + diff / 8,
+            };
+          },
+          {
+            duration: 2000,
+            easing: 'easeCubic',
+          },
+        );
+      } else {
+        const sizeRatio = width / height;
+        item.animate(
+          (ratio) => {
+            const diff = ratio <= 0.5 ? ratio * 100 : (1 - ratio) * 100;
+            return {
+              x: x - diff / 2,
+              y: y - diff / 2,
+              width: width + diff,
+              height: height + diff / sizeRatio,
+            };
+          },
+          {
+            duration: 2000,
+            easing: 'easeCubic',
+            callback: () => {
+              hideItems.forEach(item => {
+                item.show();
+              })
+            }
+          },
+        );
+      }
+    })
+  }
+
 
   if (focus) {
     graph.focusItem(node, true, {
