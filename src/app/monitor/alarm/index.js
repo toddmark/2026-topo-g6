@@ -507,17 +507,17 @@ export default {
       });
       return
     },
-    handleTrapResourceClick(data) {
+    handleTrapResourceClick(rowData) {
       const meta = "Resource";
       const formName = this.__getMetaForm(meta, "RESOURCE", "config");
 
-      formDataService.get(formName, data.row.resourceId).then(res => {
+      formDataService.get(formName, rowData.row.resourceId).then(res => {
         const data = getObject(res.data);
         const ifHasResource = res.status == 200 && data.label;
         const ifResourceDeleted = res.status == 404 || !data.label;
 
         if (ifHasResource) {
-          this.$toPage({name: 'resourceShow', params:{meta: data.row.resourceClass, template: 'resource', id: data.row.resourceId}});
+          this.$toPage({name: 'resourceShow', params:{meta: rowData.row.resourceClass, template: 'resource', id: rowData.row.resourceId}});
         } else if (ifResourceDeleted) {
           this.$message.warning("该资源已删除");
         } else {

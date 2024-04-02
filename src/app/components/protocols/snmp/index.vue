@@ -117,7 +117,7 @@
               </hite-col>
             </template>
 
-            <template v-if="config.params.version == 1 || config.params.version == 2">
+            <template v-if="config.params.version == 2">
               <template v-if="config.params.handlerType == 4">
                 <hite-col :span="12">
                   <hite-form-item label="写共同体名" prop="writeCommunity" key="writeCommunity">

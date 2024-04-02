@@ -41,7 +41,7 @@
               </hite-form-item>
             </hite-col>
 
-            <hite-col :span="12" v-if="config.params.version == 1 || config.params.version == 2">
+            <hite-col :span="12" v-if="config.params.version == 2">
               <hite-form-item
                 label="读共同体名"
                 prop="readCommunity"
@@ -88,7 +88,7 @@
               </hite-form-item>
             </hite-col>
 
-            <hite-col :span="12" v-if="config.params.version == 1 || config.params.version == 2">
+            <hite-col :span="12" v-if="config.params.version == 2">
               <hite-form-item
                 label="写共同体名"
                 prop="writeCommunity"

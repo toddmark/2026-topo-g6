@@ -49,7 +49,7 @@
                   <hite-form-item v-if="plan.method == 'direct'" label="生效IP网段" prop="ipRanges">
                     <hite-ip-range v-model="plan.ipRanges" :multiple="true"></hite-ip-range>
                   </hite-form-item>
-                  <hite-form-item v-else label="生效IP网段">
+                  <hite-form-item v-else label="生效IP网段" prop="ipRanges">
                     <hite-ip-range v-model="plan.ipRanges" :multiple="true"></hite-ip-range>
                   </hite-form-item>
                   <hite-form-item label="排除IP网段">

@@ -251,13 +251,6 @@ export default {
           }
           yAxisOptions.push({
             type: 'value',
-            // name: this.form[leftYAxisIndexs[0]].unit,
-            // nameLocation: 'end',
-            // nameTextStyle: {
-            //   align: 'center',
-            //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-            // },
-            // nameGap: 15,
             interval: max / 5,
             splitNumber: 5,
             min: 0,
@@ -287,14 +280,7 @@ export default {
                 if (parseFloat(value).toString() === "NaN") {
                   return value
                 }
-                // let v = Math.floor(100 * parseFloat(value)) / 100
-                // v = this.numUnitTransf(v)
-                // return v
-                if (this.form[leftYAxisIndexs[0]].unit != '%') {
-                  return this.__tFormatUnit(value, this.form[leftYAxisIndexs[0]].unit)
-                } else { // %的不转换
-                  return parseInt(value * 100) / 100 + this.form[leftYAxisIndexs[0]].unit
-                }
+                return this.__tFormatUnit(value, this.form[leftYAxisIndexs[0]].unit)
               }
             }
           })
@@ -399,11 +385,6 @@ export default {
                     unitIndxObj['no-unit'] = unitIndx
                     yAxisOptions.push({
                       type: 'value',
-                      // name: item.unit,
-                      // nameLocation: 'end',
-                      // nameTextStyle: {
-                      //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                      // },
                       interval: unitMaxObj['no-unit'] / 5,
                       splitNumber: 5,
                       min: 0,
@@ -434,14 +415,7 @@ export default {
                           if (parseFloat(value).toString() === "NaN") {
                             return value
                           }
-                          // let v = Math.floor(100 * parseFloat(value)) / 100
-                          // v = this.numUnitTransf(v)
-                          // return v
-                          if (item.unit != '%') {
-                            return this.__tFormatUnit(value, item.unit)
-                          } else { // %的不转换
-                            return parseInt(value * 100) / 100 + item.unit
-                          }
+                          return this.__tFormatUnit(value, item.unit)
                         }
                       }
                     })
@@ -452,11 +426,6 @@ export default {
                     unitIndxObj[item.unit] = unitIndx
                     yAxisOptions.push({
                       type: 'value',
-                      // name: item.unit,
-                      // nameLocation: 'end',
-                      // nameTextStyle: {
-                      //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                      // },
                       interval: unitMaxObj[item.unit] / 5,
                       splitNumber: 5,
                       min: 0,
@@ -487,14 +456,7 @@ export default {
                           if (parseFloat(value).toString() === "NaN") {
                             return value
                           }
-                          // let v = Math.floor(100 * parseFloat(value)) / 100
-                          // v = this.numUnitTransf(v)
-                          // return v
-                          if (item.unit != '%') {
-                            return this.__tFormatUnit(value, item.unit)
-                          } else { // %的不转换
-                            return parseInt(value * 100) / 100 + item.unit
-                          }
+                          return this.__tFormatUnit(value, item.unit)
                         }
                       }
                     })
@@ -640,14 +602,14 @@ export default {
               show: true,
               trigger: 'axis',
               className: 'port-detail-tooltip',
-              formatter: function (params) {
+              formatter: params => {
                 if (params == null || params.length == 0) {
                   return ''
                 }
                 let str = ''
                 str += utils.timestampToString(params[0].value[0], 'MM-dd HH:mm') + "<br />";
                 params.forEach(param => {
-                  str += param.marker + (param.value[1] != null ? param.value[1] : '') + (param.value[2] != null ? param.value[2] : '') + "<br />";
+                  str += param.marker + this.__tFormatUnit(param.value[1], param.value[2]) + "<br />";
                 })
                 return str;
               }
@@ -832,13 +794,6 @@ export default {
           }
           yAxisOptions.push({
             type: 'value',
-            // name: this.form[leftYAxisIndexs[0]].unit,
-            // nameLocation: 'end',
-            // nameTextStyle: {
-            //   align: 'center',
-            //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-            // },
-            // nameGap: 15,
             interval: max / 5,
             splitNumber: 5,
             min: 0,
@@ -868,14 +823,7 @@ export default {
                 if (parseFloat(value).toString() === "NaN") {
                   return value
                 }
-                // let v = Math.floor(100 * parseFloat(value)) / 100
-                // v = this.numUnitTransf(v)
-                // return v
-                if (this.form[leftYAxisIndexs[0]].unit != '%') {
-                  return this.__tFormatUnit(value, this.form[leftYAxisIndexs[0]].unit)
-                } else { // %的不转换
-                  return parseInt(value * 100) / 100 + this.form[leftYAxisIndexs[0]].unit
-                }
+                return this.__tFormatUnit(value, this.form[leftYAxisIndexs[0]].unit)
               }
             }
           })
@@ -980,11 +928,6 @@ export default {
                     unitIndxObj['no-unit'] = unitIndx
                     yAxisOptions.push({
                       type: 'value',
-                      // name: item.unit,
-                      // nameLocation: 'end',
-                      // nameTextStyle: {
-                      //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                      // },
                       interval: unitMaxObj['no-unit'] / 5,
                       splitNumber: 5,
                       min: 0,
@@ -1015,14 +958,7 @@ export default {
                           if (parseFloat(value).toString() === "NaN") {
                             return value
                           }
-                          // let v = Math.floor(100 * parseFloat(value)) / 100
-                          // v = this.numUnitTransf(v)
-                          // return v
-                          if (item.unit != '%') {
-                            return this.__tFormatUnit(value, item.unit)
-                          } else { // %的不转换
-                            return parseInt(value * 100) / 100 + item.unit
-                          }
+                          return this.__tFormatUnit(value, item.unit)
                         }
                       }
                     })
@@ -1033,11 +969,6 @@ export default {
                     unitIndxObj[item.unit] = unitIndx
                     yAxisOptions.push({
                       type: 'value',
-                      // name: item.unit,
-                      // nameLocation: 'end',
-                      // nameTextStyle: {
-                      //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                      // },
                       interval: unitMaxObj[item.unit] / 5,
                       splitNumber: 5,
                       min: 0,
@@ -1068,14 +999,7 @@ export default {
                           if (parseFloat(value).toString() === "NaN") {
                             return value
                           }
-                          // let v = Math.floor(100 * parseFloat(value)) / 100
-                          // v = this.numUnitTransf(v)
-                          // return v
-                          if (item.unit != '%') {
-                            return this.__tFormatUnit(value, item.unit)
-                          } else { // %的不转换
-                            return parseInt(value * 100) / 100 + item.unit
-                          }
+                          return this.__tFormatUnit(value, item.unit)
                         }
                       }
                     })
@@ -1242,6 +1166,8 @@ export default {
         endTime: this.endTime,
         config: this.settingData,
         indicatorParams: this.settingData.indicatorPageSelected.map(item => ({
+          relateResourceId: this.settingData.relateResourceId,
+          relateResourceClass: this.settingData.relateResourceClass,
           resourceClass: item.resourceClass,
           resourceId: item.resourceId,
           name: item.indicatorName,

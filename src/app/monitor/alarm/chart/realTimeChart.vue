@@ -68,29 +68,6 @@ export default {
       }
       this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
       this.loading = true
-      // const config = {
-      //   resourceClass: this.data.resourceClass,
-      //   resourceId: this.data.resourceId,
-      //   indicatorId: this.data.indicatorId,
-      //   name: this.data.indicatorName,
-      //   itemName: this.data.itemName,
-      //   alias: this.data.alias,
-      //   unit: this.data.unit,
-      //   key: this.data.keyValue
-      // }
-      // this.chartData = [{
-      //   config: JSON.stringify(config),
-      //   data: [
-      //     {
-      //       time: this.data.lastTime,
-      //       value: this.data.lastValue
-      //     },
-      //   ],
-      //   label: this.data.alias,
-      //   unit: this.data.unit,
-      //   key: this.data.keyValue
-      // }]
-      // this.initChart()
     },
     connected() {
       this.widgetExecutor.send({
@@ -165,21 +142,11 @@ export default {
         },
         axisLabel: {
           color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
-          // showMinLabel: true,
-          // showMaxLabel: true,
-          // hideOverlap: false,
           formatter: value => {
             if (parseFloat(value).toString() === "NaN") {
               return value
             }
-            // let v = Math.floor(100 * parseFloat(value)) / 100
-            // v = this.numUnitTransf(v)
-            // return v
-            if (this.chartData.unit != '%') {
-              return this.__tFormatUnit(value, this.chartData.unit)
-            } else { // %的不转换
-              return parseInt(value * 100) / 100 + this.chartData.unit
-            }
+            return this.__tFormatUnit(value, this.chartData.unit)
           }
         }
       })
@@ -250,14 +217,14 @@ export default {
         tooltip: {
           show: true,
           trigger: 'axis',
-          formatter: function (params) {
+          formatter: params => {
             if (params == null || params.length == 0) {
               return ''
             }
             let str = ''
             str += utils.timestampToString(params[0].value[0], 'MM-dd HH:mm:ss') + "<br />";
             params.forEach(param => {
-              str += param.marker + (param.value[1] != null ? param.value[1] : '') + (param.value[2] != null ? param.value[2] : '') + "<br />";
+              str += param.marker + this.__tFormatUnit(param.value[1], param.value[2]) + "<br />";
             })
             return str;
           }

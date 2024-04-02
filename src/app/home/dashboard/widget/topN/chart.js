@@ -77,9 +77,9 @@ export default {
     refreshSize() {
       if(this.settingData.showType === '1') {
         this.$refs.table && this.$refs.table.refreshSize()
-      } else if(this.settingData.chartType === '2') {
+      } else if(this.settingData.showType === '2') {
         this.$refs.barChart && this.$refs.barChart.refreshSize()
-      } else if(this.settingData.chartType === '3') {
+      } else if(this.settingData.showType === '3') {
         this.$refs.horizonBarChart && this.$refs.horizonBarChart.refreshSize()
       }
     },

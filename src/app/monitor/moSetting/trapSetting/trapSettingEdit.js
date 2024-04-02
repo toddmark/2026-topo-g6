@@ -8,9 +8,7 @@ export default {
   },
   data() {
     var validateAlarmConfig = (rule, value, callback) => {
-      if(!value || !value.filters || value.filters.length === 0) {
-        return callback(new Error('参数设置不能为空'));
-      } else if(this.form.alarmConfig && this.form.alarmConfig.filters && this.form.alarmConfig.filters.length > 0) {
+      if(this.form.alarmConfig && this.form.alarmConfig.filters && this.form.alarmConfig.filters.length > 0) {
         for(let filter of this.form.alarmConfig.filters.values()) {
           if(filter.column == null || filter.column == '') {
             return callback(new Error('请填写OID'));
@@ -22,9 +20,7 @@ export default {
       callback();
     };
     var validateRestoreConfig = (rule, value, callback) => {
-      if(!value || !value.filters || value.filters.length === 0) {
-        return callback(new Error('参数设置不能为空'));
-      } else if(this.form.restoreConfig && this.form.restoreConfig.filters && this.form.restoreConfig.filters.length > 0) {
+      if(this.form.restoreConfig && this.form.restoreConfig.filters && this.form.restoreConfig.filters.length > 0) {
         for(let filter of this.form.restoreConfig.filters.values()) {
           if(filter.column == null || filter.column == '') {
             return callback(new Error('请填写OID'));
@@ -64,11 +60,11 @@ export default {
         version: [
           { required: true, message: '不能为空', trigger: 'change'  }
         ],
-        // alarmConfig: [
-        //   { required: true, validator: validateAlarmConfig, trigger: 'change'  }
-        // ],
+        alarmConfig: [
+          { required: false, validator: validateAlarmConfig, trigger: 'change'  }
+        ],
         restoreConfig: [
-          { required: true, validator: validateRestoreConfig, trigger: 'change'  }
+          { required: false, validator: validateRestoreConfig, trigger: 'change'  }
         ],
       },
       snmpOptions: [{

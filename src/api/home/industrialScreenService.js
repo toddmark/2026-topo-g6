@@ -16,9 +16,18 @@ const queryIpCount = function() {
   })
 }
 
+//该接口仅用于网络设备和服务器，不要用于链路，链路使用专门接口 /api/v1/index/widget/data/link_topN
 const queryPerformanceTopN = function(params) {
   return opsRequest({
     url: '/api/v1/index/widget/data/multiIndicatorTopN',
+    method: 'post',
+    data: params
+  })
+}
+
+const queryLinkPerformanceTopN = function(params) {
+  return opsRequest({
+    url: '/api/v1/index/widget/data/link_topN',
     method: 'post',
     data: params
   })
@@ -71,6 +80,7 @@ export default {
   queryResourceCount,
   queryAlarms,
   queryPerformanceTopN,
+  queryLinkPerformanceTopN,
   queryAlarmDayN,
   queryHealthCount,
   queryIpCount,
