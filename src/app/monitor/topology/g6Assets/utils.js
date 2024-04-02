@@ -488,7 +488,7 @@ const executeAnimation = (node, graph, focus = true) => {
           (ratio) => {
             const diff = ratio <= 0.5 ? ratio * 100 : (1 - ratio) * 100;
             return {
-              x: x - diff / 4,
+              x: x - diff / 10,
               y: y + diff / 2,
               fontSize: fontSize + diff / 8,
             };
