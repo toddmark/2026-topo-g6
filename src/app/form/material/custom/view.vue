@@ -18,9 +18,10 @@
 import Vue from "vue";
 import mixins from "../mixins.js";
 import scriptUtils from "../../service/scriptUtils";
+import viewMixins from '../viewMixins.js';
 
 export default {
-  mixins: [mixins],
+  mixins: [mixins, viewMixins],
   props: {
     element: {
       required: false,

@@ -81,12 +81,13 @@ export default {
     },
     onChange(val, content) {
       scriptUtils.elementScript(this.element, this.form, "change", val, content, this.form.scripts, this.currentValue, this.getMode());
+      console.log("bubbleeee dirty", this.element.name);
       this.$emit("dirty", val);
     },
     onDirty() {
         this.$pageDirty = true;
         this.$emit("dirty", true);
-        console.log("bubbleeee dirty", this.element);
+        console.log("bubbleeee dirty", this.element.name);
     },
     $validate() {
       if (this.$refs.viewpad != null && this.$refs.viewpad.$validate != null && this.localHidden != true) {
