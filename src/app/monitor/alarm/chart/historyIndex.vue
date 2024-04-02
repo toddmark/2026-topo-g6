@@ -148,11 +148,7 @@ export default {
                 if (parseFloat(value).toString() === "NaN") {
                   return value
                 }
-                if (this.chartData.unit != '%') {
-                  return this.__tFormatUnit(value, this.chartData.unit)
-                } else { // %的不转换
-                  return parseInt(value * 100) / 100 + this.chartData.unit
-                }
+                return this.__tFormatUnit(value, this.chartData.unit)
               }
             }
           })
@@ -224,14 +220,14 @@ export default {
             tooltip: {
               show: true,
               trigger: 'axis',
-              formatter: function (params) {
+              formatter: params => {
                 if (params == null || params.length == 0) {
                   return ''
                 }
                 let str = ''
                 str += utils.timestampToString(params[0].value[0], 'MM-dd HH:mm') + "<br />";
                 params.forEach(param => {
-                  str += param.marker + (param.value[1] != null ? param.value[1] : '') + (param.value[2] != null ? param.value[2] : '') + "<br />";
+                  str += param.marker + this.__tFormatUnit(param.value[1], param.value[2]) + "<br />";
                 })
                 return str;
               }
@@ -367,11 +363,7 @@ export default {
                 if (parseFloat(value).toString() === "NaN") {
                   return value
                 }
-                if (this.chartData.unit != '%') {
-                  return this.__tFormatUnit(value, this.chartData.unit)
-                } else { // %的不转换
-                  return parseInt(value * 100) / 100 + this.chartData.unit
-                }
+                return this.__tFormatUnit(value, this.chartData.unit)
               }
             }
           })
