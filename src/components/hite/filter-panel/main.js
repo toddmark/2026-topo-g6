@@ -220,7 +220,9 @@ export default {
         this.computeLevelObj(val.filters)
         let changed = this.unwalk(JSON.parse(JSON.stringify(val)));
         if(JSON.stringify(this.value)!==JSON.stringify(changed)) {
-          this.$emit("change", this.unwalk(changed));
+          const val = this.unwalk(changed);
+          this.$emit("change", val);
+          this.dispatch('ElFormItem', 'el.form.change', [val]);
         }
       },
       deep: true
