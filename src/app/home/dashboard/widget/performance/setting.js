@@ -4,7 +4,6 @@ import resourcePicker from "@/app/components/resource/picker/index.vue";
 import resourceService from "@/api/cmdb/resourceService.js";
 import enumSelect from '@/app/components/enum/select';
 import indicatorItemCascader from '@/app/components/indicator/cascader/index.vue'
-import { min } from 'lodash';
 
 export default {
   name: 'widgetSetting',
@@ -62,7 +61,7 @@ export default {
             callback(new Error('有指标项漏选！'));
             break;
           } else if (valueItem.config.indicatorType == 'collection' && (valueItem.key == null || valueItem.key == '')) {
-            callback(new Error('有键值未填写！'));
+            callback(new Error('有索引未填写！'));
             break;
           }
           let itemSignature = valueItem.resourceClass+"/"+valueItem.resourceId+"/"+valueItem.indicatorName+"/"+valueItem.key;
