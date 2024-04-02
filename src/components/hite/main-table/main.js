@@ -65,6 +65,7 @@ export default {
       optionMap: {},
       resourceNameLabelMap: {},
       dateRangePickerOptions: getDatePickerOptions(),
+      advancedSearched: false // 是否进行过高级搜索
     }
   },
   computed: {
@@ -137,7 +138,7 @@ export default {
       }
     },
     reloadData() {
-      if (this.search.mode == 'advanced' && this.search.filters && this.search.filters.length > 0) {
+      if (this.search.mode == 'advanced' && this.search.filters && this.search.filters.length > 0 && !this.advancedSearched) {
         return
       }
       // this.config.pageNum = 1
@@ -153,6 +154,7 @@ export default {
     onFilterSearch() {
       this.config.pageNum = 1
       this.loadPage();
+      this.advancedSearched = true
     },
     addFilter() {
       this.search.filters.push({
@@ -388,6 +390,7 @@ export default {
           this.search.filters.push({column: "", comparison: "EQ", params: "", condition: "AND"});
           this.search.keywords = "";
         }
+        this.advancedSearched = false
       }
     },
     "config.columns": {
