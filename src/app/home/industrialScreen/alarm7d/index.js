@@ -189,12 +189,14 @@ export default {
       }
       this.chartOption.xAxis[0].data = [];
       this.chartOption.series[0].data = [];
+      this.chartOption.series[1].data = [];
+      this.chartOption.series[2].data = [];
       this.alarmData.forEach(p => {
         let date = new Date(p.time);
         this.chartOption.xAxis[0].data.push((date.getMonth() + 1) + "-" + date.getDate());
         this.chartOption.series[0].data.push(p.value);
         this.chartOption.series[1].data.push(p.value);
-        this.chartOption.series[2].data.push(0);
+        this.chartOption.series[2].data.push(null);
       });
       this.chart.setOption(this.chartOption, true);
     }
