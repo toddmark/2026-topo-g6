@@ -71,10 +71,7 @@
     />
     <SshVue v-show="sshConfig" :config="sshConfig" />
     <SnmpVue v-if="snmpConfig && snmpConfig.visible" :config="snmpConfig" />
-    <TelnetVue
-      v-if="telnetConfig && telnetConfig.visible"
-      :config="telnetConfig"
-    />
+    <TelnetVue v-show="telnetConfig" :config="telnetConfig" />
     <OnvifVue v-if="onvifConfig && onvifConfig.visible" :config="onvifConfig" />
     <!-- ↑ 右键菜单组件 ↑ -->
 
