@@ -177,7 +177,7 @@ import {
   getLineListByResourceId,
 } from "@/api/topology";
 import resourceService from "@/api/cmdb/resourceService";
-import { nodeLabelOptions } from "../constant";
+import { linkLabelOptions, nodeLabelOptions } from "../constant";
 import {
   getOnvifConfig,
   getPingConfig,
@@ -378,11 +378,11 @@ export default {
         !this.config.nodeLabelType ||
         typeof this.config.nodeLabelType === "string"
       ) {
-        this.config.nodeLabelType = [nodeLabelOptions[2].value];
+        this.config.nodeLabelType = [nodeLabelOptions[1].value];
       }
       if (!this.config.linkLabelType) {
         // none port
-        this.config.linkLabelType = [];
+        this.config.linkLabelType = [linkLabelOptions[2].value];
       }
 
       if (isWholeNetTopo(this.config.name)) {
