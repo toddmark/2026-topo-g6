@@ -108,19 +108,23 @@ export default {
         icon: 'circle',
       })
       let max = 0
+      let min = 0
       this.chartData.data.forEach(d => {
         if (max < d.value) {
           max = d.value
         }
+        if(min > d.value) {
+          min = d.value
+        }
       })
-      if(max == 0) {
+      if(min == 0 && max == 0) {
         max = 1
       }
       yAxisOptions.push({
         type: 'value',
-        interval: max / 5,
+        interval: (max - min) / 5,
         splitNumber: 5,
-        min: 0,
+        min: min,
         max: max,
         position: 'left',
         axisLine: {

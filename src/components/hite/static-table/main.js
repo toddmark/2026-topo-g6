@@ -331,7 +331,7 @@ export default {
         }
         let result = eval("row." + name);
         if (result != null) {
-          if(column.unit != null && !column.unit == ""){
+          if(column.unit != null && column.unit != ""){
             return this.__tFormatUnit(result, column.unit);
           }else{
             return result;
@@ -342,9 +342,14 @@ export default {
       }
       return "";
     },
-    getPerfCellValue(row, name) {
+    getPerfCellValue(row, column) {
+      let name = column.name;
       const {resourceId2Indicator} = this;
-      return resourceId2Indicator[row.id] && resourceId2Indicator[row.id][name]
+      let result = resourceId2Indicator[row.id] && resourceId2Indicator[row.id][name];
+      if(result != null && column.unit != null && column.unit != ""){
+        return this.__tFormatUnit(result, column.unit);
+      }
+      return result;
     },
     evalHtml(row, html) {
       try {

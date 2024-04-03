@@ -231,7 +231,6 @@ export default {
           formDataService.get(this.formName, val).then(res => {
             if (this.recheck == true) {
               let formName = this.__getMetaForm(res.data.metaClass, "RESOURCE", "config");
-              console.log("fffff");
               if (this.formName == formName) {
                 this.setData(res)
               } else {

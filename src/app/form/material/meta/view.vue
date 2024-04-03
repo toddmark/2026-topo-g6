@@ -52,12 +52,12 @@ export default {
   data() {
     return {
       shell: {
-        currentValue: null,
+        currentValue: this.value,
       },
     };
   },
   created() {
-      this.setCurrentValue(this.value);
+      // this.setCurrentValue(this.value);
   },
   watch: {
     value(val) {
