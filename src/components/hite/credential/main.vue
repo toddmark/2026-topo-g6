@@ -67,7 +67,7 @@
                           :disabled="!ifEditMode"
                           @click="
                             changeRule(
-                              data[item.value].protocol,
+                              data[item.value].protocol || item.value,
                               data[item.value].id
                             )
                           "
@@ -685,6 +685,7 @@ export default {
     },
 
     changeRule(protocol, id) {
+      console.log("🚀 ~ changeRule ~ protocol, id:", protocol, id)
       this.currentClick = {
         protocol,
         id,

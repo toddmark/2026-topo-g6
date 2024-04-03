@@ -388,7 +388,7 @@ export default {
         case "edgeLabel":
           this.graph.getEdges()?.forEach(item => {
             const model = item.getModel();
-            const { config } = model;
+            const { config, labelCfg } = model;
             if (!config) {
               return;
             }
@@ -416,6 +416,10 @@ export default {
 
             item.update({
               showLabel,
+              labelCfg: {
+                ...labelCfg,
+                refY: this.config.linkLabelType.length * 7
+              },
               label: resultLabel,
               config: newConfig
             })

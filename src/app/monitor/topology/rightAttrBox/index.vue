@@ -241,9 +241,32 @@ export default {
       border-bottom-right-radius: 4px;
       cursor: pointer;
     }
+
     .short-width-for-reset {
       .el-input__inner {
         // padding-right: 38px;
+      }
+    }
+
+    .multi-label {
+      &-container {
+        margin: 10px -8px;
+        padding: 10px 8px;
+        background: var(--scrollbar-track-bg);
+      }
+      &-icon {
+        margin-left: 15px;
+        color: #39ADFF;
+      }
+      &-tip {
+        color: #39ADFF;
+      }
+      &-input {
+        margin-right: 8px;
+        width: 85%;
+      }
+      &-checkbox {
+        transform: scale(1.2);
       }
     }
 

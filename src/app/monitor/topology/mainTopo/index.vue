@@ -718,7 +718,7 @@ export default {
         },
         defaultEdge: {
           type: "topo-line",
-          labelCfg: { refY: 20 },
+          labelCfg: { refY: 0 },
           style: {
             lineAppendWidth: 16,
             stroke: "#66bc57",
@@ -1129,6 +1129,8 @@ export default {
             item.unlock();
           }
         }
+
+        console.log('item',item.getModel());
 
         this.graph.updateItem(item, newModel);
       }

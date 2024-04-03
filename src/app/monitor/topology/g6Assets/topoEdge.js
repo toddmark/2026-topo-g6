@@ -92,6 +92,8 @@ const TopoEdge = (options, unregister) => {
     const path = group.getChildren()[0];
     const text = group.getChildren()[1];
     const shape = group.get('children')[0];
+    const length = shape.getTotalLength();
+    console.log("🚀 ~ afterDraw ~ length:", length)
     const mode = ref.graph.getCurrentMode();
 
     let { config, labelCfg, showLabel, stpStatus, workingState,

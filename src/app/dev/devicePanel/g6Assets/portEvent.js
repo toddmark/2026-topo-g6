@@ -156,8 +156,6 @@ export default {
         }
       });
 
-      graph.on("canvas:dragend", (evt) => { });
-
       graph.on("canvas:click", (evt) => {
         const nodes = graph.findAllByState("node", "selected");
         nodes.forEach((item) => {
@@ -177,6 +175,9 @@ export default {
         // tooltipDom.innerHTML = '';
         graph.setItemState(item, "hover", false);
       });
+      graph.on('node:dragstart', evt => {
+        this.graph.get('canvas').set('localRefresh', false)
+      })
       graph.on('node:drag', evt => { 
         const { item } = evt;
         let x = item._cfg.model.x
@@ -235,9 +236,18 @@ export default {
             y: y
           })
         }
+        this.graph.get('canvas').set('localRefresh', true)
       });
 
       graph.on("node:click", (evt) => {
+      });
+
+      graph.on("canvas:dragstart", (evt) => {
+        this.graph.get('canvas').set('localRefresh', false)
+      });
+
+      graph.on("canvas:dragend", (evt) => {
+        this.graph.get('canvas').set('localRefresh', true)
       });
 
     },
