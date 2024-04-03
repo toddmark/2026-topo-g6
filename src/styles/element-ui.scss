@@ -28,6 +28,11 @@
       cursor: auto;
     }
   }
+
+  .resource-picker .clear-input .tag-item .tag-item-text {
+    color: var(--basic-font-color);
+    cursor: auto;
+  }
 }
 
 // fix date-picker ui bug in filter-item
