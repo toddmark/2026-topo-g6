@@ -33,7 +33,7 @@
         <!-- 物理链路 -->
         <div v-if="form.resourceId" class="multi-label-container">
           <span class="iconfont icon-cuowutishi multi-label-icon"></span>
-          <span class="multi-label-tip">勾选图元下标显示内容</span>
+          <span class="multi-label-tip">勾选链路下标显示内容</span>
           <hite-form-item :label="linkLabelOptions[0].label" iStyle=".">
             <hite-input
               :maxlength="50"
