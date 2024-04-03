@@ -11,7 +11,6 @@ const material = {
       options:[],
       dataType:"",//string,number,enum
       validator: "none",
-      defaultValue: "",
     },
     style: {
     },

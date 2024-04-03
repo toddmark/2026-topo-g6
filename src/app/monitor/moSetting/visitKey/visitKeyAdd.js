@@ -57,7 +57,7 @@ export default {
         name: "",
         parameters: {},
         protocol: "",
-        resourceClass: ""
+        resourceClass: "Resource"
       },
       hasUsernameProtocols,
       hasPasswordProtocols,
@@ -69,9 +69,9 @@ export default {
         protocol: [
           { required: true, message: '不能为空', trigger: 'blur' }
         ],
-        resourceClass: [
-          { required: true, message: '不能为空', trigger: 'blur' }
-        ],
+        // resourceClass: [
+        //   { required: true, message: '不能为空', trigger: 'blur' }
+        // ],
         'parameters.username': [
           { required: true, validator: checkParamsUsername,trigger: 'blur' }
         ],
@@ -84,7 +84,7 @@ export default {
       },
       initialData: null,
       act: getDefaultConfig(),
-      protocolOptions: protocolOptions.filter((item) => item.value !== "-1"),
+      protocolOptions,
       // showResource: false,
     }
   },
@@ -113,7 +113,8 @@ export default {
             }
           }
         }
-      }
+      },
+      immediate: true,
     }
   },
   methods: {
@@ -169,17 +170,17 @@ export default {
       let root = "Resource";
       if(val === 'ssh') {
         this.form.parameters.port = '22'
-        this.form.parameters.protocol = '1'
+        this.form.parameters.protocol = '-1'
       } else if(val === 'snmp' || val === 'snmpv3') {
         this.form.parameters.port = '161'
         const snmpVersion = snmp2SnmpVersion[val];
         this.form.parameters.snmpVersion = snmpVersion;
       } else if (val === 'jdbc') {
         root = "database";
-        this.form.resourceClass = "";
+        // this.form.resourceClass = "";
         this.form.parameters.port = '3306'
       } else if (val === 'wmi') {
-        this.form.resourceClass = "windows";
+        // this.form.resourceClass = "windows";
         this.form.parameters.port = '3306'
       } else if (val === 'winrm') {
         this.form.parameters.port = '5985'

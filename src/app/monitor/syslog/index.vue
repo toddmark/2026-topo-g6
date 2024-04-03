@@ -76,7 +76,7 @@ export default {
             type: "router",
             width: 120,
             router: {
-              name: "resourceShow",
+              name: "resourceView",
               params: [{paramKey: 'meta', key: "resourceClass"}, {template: "resource"}, {
                 paramKey: 'id',
                 key: "resourceId"

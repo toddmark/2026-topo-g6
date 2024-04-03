@@ -47,7 +47,7 @@
                 <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-report"></svg-icon></div>
                 <div class="msg-content-text">
                   <div class="msg-content-text-row"><span class="content-label">执行时间：</span><span>{{ item.time }}</span></div>
-                  <div class="msg-content-text-row"><span class="content-label">执行消息：</span><span class="content-info">{{ item.title }}</span></div>
+                  <div class="msg-content-text-row"><span class="content-label">执行消息：</span><span class="content-info">{{ item.content.content }}</span></div>
                 </div>
               </div>
               <i class="iconfont msg-close" @click="closeMsg(item)">&#xe63e;</i>
@@ -57,7 +57,7 @@
                 <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-notice"></svg-icon></div>
                 <div class="msg-content-text">
                   <div class="msg-content-text-row"><span class="content-label">通知时间：</span><span>{{ item.time }}</span></div>
-                  <div class="msg-content-text-row"><span class="content-label">通知消息：</span><span class="content-info">{{ item.title }}</span></div>
+                  <div class="msg-content-text-row"><span class="content-label">通知消息：</span><span class="content-info">{{ item.content.content }}</span></div>
                 </div>
               </div>
               <i class="iconfont msg-close" @click="closeMsg(item)">&#xe63e;</i>
@@ -222,7 +222,7 @@ export default {
     },
     clickReport(item) {
       if (item.content.executeOriginalStatus == "2") {
-        this.$router.push({name: 'reportItemsDetail', params:{id: item.messageId}})
+        this.$toPage({name: 'reportItemsDetail', params:{id: item.messageId}})
       }
     },
     readAll(){

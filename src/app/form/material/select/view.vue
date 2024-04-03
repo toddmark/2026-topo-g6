@@ -51,16 +51,17 @@ export default {
     },
   },
   data() {
+    let v = this.value;
+    if (v == "" || v == undefined && this.element.parameters.defaultValue != null && this.element.parameters.defaultValue != ""){
+      v = this.element.parameters.defaultValue;
+    }
     return {
       shell: {
-        currentValue: null,
+        currentValue: v,
       },
     };
   },
   created() {
-    this.setCurrentValue(this.value);
-    if (this.value == "" || this.value == undefined)
-      this.shell.currentValue = this.element.parameters.defaultValue;
   },
   watch: {
     value(val) {

@@ -17,7 +17,12 @@
             </hite-col>
             <hite-col :span="12">
               <hite-form-item label="IP地址" prop="ipAddress" key="ipAddress">
-                <ip-picker v-model="config.params.ipAddress" :readonlys="[started, started, started, started]" :meta="config.props.metaClass" />
+                <ip-picker
+                  v-model="config.params.ipAddress"
+                  :readonlys="[started, started, started, started]"
+                  :meta="config.props.metaClass"
+                  @selection-change="handleIpAddressChange"
+                />
               </hite-form-item>
             </hite-col>
 
@@ -112,7 +117,7 @@
               </hite-col>
             </template>
 
-            <template v-if="config.params.version == 1 || config.params.version == 2">
+            <template v-if="config.params.version == 2">
               <template v-if="config.params.handlerType == 4">
                 <hite-col :span="12">
                   <hite-form-item label="写共同体名" prop="writeCommunity" key="writeCommunity">
@@ -186,6 +191,7 @@ import samplingSelect from "@/app/components/sampling-select/index.vue";
 import oidSelect from '@/app/components/oid/select/index.vue';
 import ipPicker from "@/app/components/ip-picker/index.vue";
 import { validateIp } from "@/components/hite/ip/rule";
+import { fetchCredential } from "../utils/requestWrapper";
 import { getDefaultConfig } from "../utils/config";
 import { handlerTypeOpts, versionOpts } from "../utils/constant";
 import screen from "../screen/index.vue";
@@ -341,7 +347,16 @@ export default {
         this.config.params.snmpV3Param.privType = this.config.props.visitKeyItems.parameters.privType
         this.config.params.snmpV3Param.privPass = this.config.props.visitKeyItems.parameters.privPass
       }
-      console.log('this.config.props.visitKeyItems:', this.config.props.visitKeyItems);
+    },
+    async handleIpAddressChange(selectedItem) {
+      const resourceId = selectedItem.id;
+      const res = await fetchCredential({ resourceId, type: "snmp" });
+
+      if (!res) return;
+
+      const visitKeyItems = res.data;
+
+      this.config.props.visitKeyItems = visitKeyItems;
     },
     visitKeyLoadPage(config) {
       if (!config) {

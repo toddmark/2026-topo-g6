@@ -356,7 +356,7 @@
         </div>
         <div class="test-result" v-else>
           <hite-row :gutter="10">
-            <hite-form label-position="right" label-width="120px">
+            <hite-form label-position="right" label-width="140px">
               <hite-col :span="12">
                 <hite-form-item label="总耗时(ms)">
                   <hite-input
@@ -459,7 +459,7 @@
               </hite-col>
 
               <hite-col :span="12">
-                <hite-form-item label="采集点名称">
+                <hite-form-item label="采集器">
                   <hite-input
                     class="float-collect"
                     v-model="testResultForm.collectorServerLabel"
@@ -867,7 +867,7 @@ export default {
         .then((res) => {
           const nodeData = res.data;
           if (nodeData) {
-            this.renderLinkTable(nodeData);
+            this.renderLinkTable(nodeData, true);
           }
         });
     } else {
@@ -970,7 +970,7 @@ export default {
             .then((res) => {
               const nodeData = res.data;
               if (nodeData) {
-                this.renderLinkTable(nodeData);
+                this.renderLinkTable(nodeData, true);
               }
             });
           reject();
@@ -990,13 +990,14 @@ export default {
       );
     },
 
-    renderLinkTable(data) {
+    renderLinkTable(data, init = false) {
+      console.trace(init);
       // console.log("🚀 ~ renderLinkTable ~ data:", data)
       this.clearSpan();
       this.linksTable = data.map((item) => {
         return {
           ...item,
-          enable: item.enable,
+          enable: init ? init : item.enable,
           flag: item.flag || "0", // 0 非自定义
           tableId: `${item.resourceId}-${item.portIndex}`,
         };
@@ -1106,10 +1107,6 @@ export default {
       stormService.test(this.form).then((res) => {
         if (res.status === 200) {
           // this.testBeeperResult = res.data;
-          this.$message({
-            message: "操作成功" || res.message,
-            type: "success",
-          });
         } else {
           this.testLoading = false;
           this.$errorTip(res.message);
@@ -1270,6 +1267,10 @@ export default {
       if (val.storm_test_result.length > 0) {
         this.testResultForm = JSON.parse(val.storm_test_result[0]);
         this.testResult = false;
+        this.$message({
+          message: "操作成功" || res.message,
+          type: "success",
+        });
       }
     },
 
@@ -1418,7 +1419,7 @@ export default {
         .then((res) => {
           const nodeData = res.data;
           if (nodeData) {
-            this.renderLinkTable(nodeData);
+            this.renderLinkTable(nodeData, true);
           }
         });
     },
@@ -1554,7 +1555,7 @@ export default {
   }
 }
 .float-collect {
-  width: 81%;
+  width: 97%;
   float: right;
   margin-right: 5px;
 }

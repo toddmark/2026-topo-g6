@@ -137,7 +137,7 @@ export default {
                   const dataIndex = data.dataIndex
                   if(dataIndex == 0) { //第一个点
                     if(dataIndex + 1 < seriesData.length) {
-                      if(seriesData[dataIndex + 1].value[1]  == null || seriesData[dataIndex + 1].value[1]  == '') {
+                      if(seriesData[dataIndex + 1].value[1]  == null || seriesData[dataIndex + 1].value[1]  === '') {
                         return 5
                       }
                       return 0
@@ -146,7 +146,7 @@ export default {
                     }
                   } else if(dataIndex == seriesData.length - 1) { // 最后一个点
                     if(dataIndex - 1 >= 0) {
-                      if(seriesData[dataIndex - 1].value[1]  == null || seriesData[dataIndex - 1].value[1]  == '') {
+                      if(seriesData[dataIndex - 1].value[1]  == null || seriesData[dataIndex - 1].value[1]  === '') {
                         return 5
                       }
                       return 0
@@ -194,6 +194,9 @@ export default {
               type: 'scroll',
               show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
               data: legendData,
+              pageTextStyle: {
+                color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+              },
               textStyle: {
                 color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626"
               },

@@ -95,93 +95,47 @@ export default {
         }]
       }).then(res => {
         if (res.status == 200) {
-          this.chartData = res.data[0].list
           if (!this.$refs.chart) {
             return
           }
-          if (!this.chartData || this.chartData.length === 0) {
+          if (!res.data[0].list || res.data[0].list.length === 0) {
             return
           }
+          this.chartData = res.data[0].list[0]
           this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
           let xAxisArr = []
           const yAxisOptions = []
-          const leftYAxisIndexs = [] //放在左侧Y轴的序列索引
           const legendData = []
           const seriesData = []
 
-          const unitIndxObj = {}
-          let unitIndx = 0
-          this.chartData.forEach((item, index) => {
-            if (item.unit === '%') {
-              leftYAxisIndexs.push(index)
-              if (unitIndxObj['%'] == null) {
-                unitIndxObj['%'] = unitIndx
-              }
-            }
-            legendData.push({
-              name: JSON.parse(item.config).alias,
-              // 强制设置图形为圆。
-              icon: 'circle',
-            })
-            item.data && item.data.length > 0 && item.data.forEach(im => {
-              xAxisArr.push(im.time)
-            })
+          legendData.push({
+            name: JSON.parse(this.chartData.config).alias,
+            // 强制设置图形为圆。
+            icon: 'circle',
           })
-          if (leftYAxisIndexs.length === 0) { // 如果leftYAxisIndexs为空，说明没有指标的单位为%，则取第一个索引放左侧Y轴
-            const unit = this.chartData[0].unit
-            leftYAxisIndexs.push(0)
-            if (unit == null || unit == '') {
-              unitIndxObj['no-unit'] = 0
-              if (unitIndxObj['no-unit'] == null) {
-                unitIndxObj['no-unit'] = unitIndx
-              }
-            } else {
-              unitIndxObj[unit] = 0
-              if (unitIndxObj[unit] == null) {
-                unitIndxObj[unit] = unitIndx
-              }
-            }
-
-            for (let i = 1; i < this.chartData.length; i++) {
-              if (unit == null || unit == '') {
-                if (this.chartData[i].unit == null || this.chartData[i].unit == '') {
-                  leftYAxisIndexs.push(i)
-                  unitIndxObj['no-unit'] = i
-                }
-              } else {
-                if (this.chartData[i].unit == unit) {
-                  leftYAxisIndexs.push(i)
-                  unitIndxObj[unit] = i
-                }
-              }
-            }
-          }
-          unitIndx++
+          this.chartData.data && this.chartData.data.length > 0 && this.chartData.data.forEach(im => {
+            xAxisArr.push(im.time)
+          })
           xAxisArr = Array.from(new Set(xAxisArr))
           xAxisArr.sort()
           let max = 0
-          for (let idx of leftYAxisIndexs) {
-            this.chartData[idx].data.forEach(d => {
-              if (max < d.value) {
-                max = d.value
-              }
-            })
-          }
-          if(max == 0) {
+          let min = 0
+          this.chartData.data.forEach(d => {
+            if (max < d.value) {
+              max = d.value
+            }
+            if(min > d.value) {
+              min = d.value
+            }
+          })
+          if(min == 0 && max == 0) {
             max = 1
           }
           yAxisOptions.push({
             type: 'value',
-            // name: this.chartData[leftYAxisIndexs[0]].unit,
-            // nameLocation: 'end',
-            // nameTextStyle: {
-            //   align: 'center',
-            //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-            // },
-            // nameGap: 15,
-            interval: max / 5,
+            interval: (max - min) / 5,
             splitNumber: 5,
-            min: 0,
+            min: min,
             max: max,
             position: 'left',
             axisLine: {
@@ -208,302 +162,86 @@ export default {
                 if (parseFloat(value).toString() === "NaN") {
                   return value
                 }
-                // let v = Math.floor(100 * parseFloat(value)) / 100
-                // v = this.numUnitTransf(v)
-                // return v
-                if (this.chartData[leftYAxisIndexs[0]].unit != '%') {
-                  return this.__tFormatUnit(value, this.chartData[leftYAxisIndexs[0]].unit)
-                } else { // %的不转换
-                  return parseInt(value * 100) / 100 + this.chartData[leftYAxisIndexs[0]].unit
-                }
+                return this.__tFormatUnit(value, this.chartData.unit)
               }
             }
           })
-          leftYAxisIndexs.forEach(i => {
-            const lineData = this.chartData[i].data.map(item => ({
-              value: [item.time, item.value, this.chartData[i].unit],
-              label: {
-                show: false
-              },
-            }))
-            seriesData.push({
-              type: 'line',
-              name: JSON.parse(this.chartData[i].config).alias,
-              symbolSize: (params, data) => {
-                if(params[1] != null && params[1] !== '') {
-                  const dataIndex = data.dataIndex
-                  if(dataIndex == 0) { //第一个点
-                    if(dataIndex + 1 < lineData.length) {
-                      if(lineData[dataIndex + 1].value[1] == null || lineData[dataIndex + 1].value[1]  == '') {
-                        return 5
-                      }
-                      return 0
-                    } else { // 只有一个点
+          const lineData = this.chartData.data.map(item => ({
+            value: [item.time, item.value, this.chartData.unit],
+            label: {
+              show: false
+            },
+          }))
+          seriesData.push({
+            type: 'line',
+            name: JSON.parse(this.chartData.config).alias,
+            symbolSize: (params, data) => {
+              if(params[1] != null && params[1] !== '') {
+                const dataIndex = data.dataIndex
+                if(dataIndex == 0) { //第一个点
+                  if(dataIndex + 1 < lineData.length) {
+                    if(lineData[dataIndex + 1].value[1] == null || lineData[dataIndex + 1].value[1]  === '') {
                       return 5
-                    }
-                  } else if(dataIndex == lineData.length - 1) { // 最后一个点
-                    if(dataIndex - 1 >= 0) {
-                      if(lineData[dataIndex - 1].value[1]  == null || lineData[dataIndex - 1].value[1]  == '') {
-                        return 5
-                      }
-                      return 0
-                    } else { // 只有一个点
-                      return 0
-                    }
-                  } else {
-                    if((lineData[dataIndex - 1].value[1]  != null && lineData[dataIndex - 1].value[1]  !== '') || (lineData[dataIndex + 1].value[1]  != null && lineData[dataIndex + 1].value[1]  !== '')) {
-                      return 0
-                    } else {
-                      return 5
-                    }
-                  }
-                }
-                return 0
-              },
-              smooth: true,
-              yAxisIndex: 0,
-              itemStyle: {
-                color: this.$$colors[i]
-              },
-              connectNulls: false,
-              areaStyle: {
-                color: {
-                  type: 'linear',
-                  x: 0,
-                  y: 0,
-                  x2: 0,
-                  y2: 1,
-                  colorStops: [{
-                    offset: 0, color: this.toColorRgba(this.$$colors[i], 0.3) // 0% 处的颜色
-                  }, {
-                    offset: 1, color: this.toColorRgba(this.$$colors[i], 0) // 100% 处的颜色
-                  }],
-                  global: false // 缺省为 false
-                }
-              },
-              data: lineData
-            })
-          })
-          if (this.chartData.length > leftYAxisIndexs.length) {
-            let unitMaxObj = {}
-            this.chartData.forEach((item, index) => {
-              if (!leftYAxisIndexs.includes(index)) {
-                if ((item.unit == null || item.unit == '')) {
-                  item.data.forEach(d => {
-                    if (unitMaxObj['no-unit'] == null) {
-                      unitMaxObj['no-unit'] = d.value
-                    } else {
-                      if (unitMaxObj['no-unit'] < d.value) {
-                        unitMaxObj['no-unit'] = d.value
-                      }
-                    }
-                  })
-                } else {
-                  item.data.forEach(d => {
-                    if (unitMaxObj[item.unit] == null) {
-                      unitMaxObj[item.unit] = d.value
-                    } else {
-                      if (unitMaxObj[item.unit] < d.value) {
-                        unitMaxObj[item.unit] = d.value
-                      }
-                    }
-                  })
-                }
-              }
-            })
-            for(let [key, value] of Object.entries(unitMaxObj)) {
-              if(value === 0) {
-                unitMaxObj[key] = 1
-              }
-            }
-            this.chartData.forEach((item, index) => {
-              if (!leftYAxisIndexs.includes(index)) {
-                if ((item.unit == null || item.unit == '')) {
-                  if (unitIndxObj['no-unit'] == null) {
-                    unitIndxObj['no-unit'] = unitIndx
-                    yAxisOptions.push({
-                      type: 'value',
-                      // name: item.unit,
-                      // nameLocation: 'end',
-                      // nameTextStyle: {
-                      //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                      // },
-                      interval: unitMaxObj['no-unit'] / 5,
-                      splitNumber: 5,
-                      min: 0,
-                      max: unitMaxObj['no-unit'],
-                      position: 'right',
-                      offset: 70 * (unitIndx - 1),
-                      axisLine: {
-                        show: true,
-                        "lineStyle": {
-                          "color": this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
-                        }
-                      },
-                      splitLine: {
-                        lineStyle: {
-                          color: [
-                            this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
-                          ]
-                        }
-                      },
-                      axisTick: {
-                        lineStyle: {
-                          color: this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
-                        }
-                      },
-                      axisLabel: {
-                        color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
-                        formatter: value => {
-                          if (parseFloat(value).toString() === "NaN") {
-                            return value
-                          }
-                          // let v = Math.floor(100 * parseFloat(value)) / 100
-                          // v = this.numUnitTransf(v)
-                          // return v
-                          if (item.unit != '%') {
-                            return this.__tFormatUnit(value, item.unit)
-                          } else { // %的不转换
-                            return parseInt(value * 100) / 100 + item.unit
-                          }
-                        }
-                      }
-                    })
-                    unitIndx++
-                  }
-                } else {
-                  if (unitIndxObj[item.unit] == null) {
-                    unitIndxObj[item.unit] = unitIndx
-                    yAxisOptions.push({
-                      type: 'value',
-                      // name: item.unit,
-                      // nameLocation: 'end',
-                      // nameTextStyle: {
-                      //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                      // },
-                      interval: unitMaxObj[item.unit] / 5,
-                      splitNumber: 5,
-                      min: 0,
-                      max: unitMaxObj[item.unit],
-                      position: 'right',
-                      offset: 70 * (unitIndx - 1),
-                      axisLine: {
-                        show: true,
-                        "lineStyle": {
-                          "color": this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
-                        }
-                      },
-                      splitLine: {
-                        lineStyle: {
-                          color: [
-                            this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
-                          ]
-                        }
-                      },
-                      axisTick: {
-                        lineStyle: {
-                          color: this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
-                        }
-                      },
-                      axisLabel: {
-                        color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
-                        formatter: value => {
-                          if (parseFloat(value).toString() === "NaN") {
-                            return value
-                          }
-                          // let v = Math.floor(100 * parseFloat(value)) / 100
-                          // v = this.numUnitTransf(v)
-                          // return v
-                          if (item.unit != '%') {
-                            return this.__tFormatUnit(value, item.unit)
-                          } else { // %的不转换
-                            return parseInt(value * 100) / 100 + item.unit
-                          }
-                        }
-                      }
-                    })
-                    unitIndx++
-                  }
-                }
-                const lineData = item.data.map(im => ({
-                  value: [im.time, im.value, item.unit],
-                  label: {
-                    show: false
-                  },
-                }))
-                seriesData.push({
-                  type: 'line',
-                  name: JSON.parse(item.config).alias,
-                  symbolSize: (params, data) => {
-                    if(params[1] != null && params[1] !== '') {
-                      const dataIndex = data.dataIndex
-                      if(dataIndex == 0) { //第一个点
-                        if(dataIndex + 1 < lineData.length) {
-                          if(lineData[dataIndex + 1].value[1]  == null || lineData[dataIndex + 1].value[1]  == '') {
-                            return 5
-                          }
-                          return 0
-                        } else { // 只有一个点
-                          return 5
-                        }
-                      } else if(dataIndex == lineData.length - 1) { // 最后一个点
-                        if(dataIndex - 1 >= 0) {
-                          if(lineData[dataIndex - 1].value[1]  == null || lineData[dataIndex - 1].value[1]  == '') {
-                            return 5
-                          }
-                          return 0
-                        } else { // 只有一个点
-                          return 0
-                        }
-                      } else {
-                        if((lineData[dataIndex - 1].value[1]  != null && lineData[dataIndex - 1].value[1]  !== '') || (lineData[dataIndex + 1].value[1]  != null && lineData[dataIndex + 1].value[1]  !== '')) {
-                          return 0
-                        } else {
-                          return 5
-                        }
-                      }
                     }
                     return 0
-                  },
-                  smooth: true,
-                  yAxisIndex: unitIndxObj[(item.unit == null || item.unit == '') ? 'no-unit' : item.unit],
-                  itemStyle: {
-                    color: this.$$colors[index]
-                  },
-                  connectNulls: false,
-                  areaStyle: {
-                    color: {
-                      type: 'linear',
-                      x: 0,
-                      y: 0,
-                      x2: 0,
-                      y2: 1,
-                      colorStops: [{
-                        offset: 0, color: this.toColorRgba(this.$$colors[index], 0.3) // 0% 处的颜色
-                      }, {
-                        offset: 1, color: this.toColorRgba(this.$$colors[index], 0) // 100% 处的颜色
-                      }],
-                      global: false // 缺省为 false
+                  } else { // 只有一个点
+                    return 5
+                  }
+                } else if(dataIndex == lineData.length - 1) { // 最后一个点
+                  if(dataIndex - 1 >= 0) {
+                    if(lineData[dataIndex - 1].value[1]  == null || lineData[dataIndex - 1].value[1]  === '') {
+                      return 5
                     }
-                  },
-                  data: lineData,
-                })
+                    return 0
+                  } else { // 只有一个点
+                    return 0
+                  }
+                } else {
+                  if((lineData[dataIndex - 1].value[1]  != null && lineData[dataIndex - 1].value[1]  !== '') || (lineData[dataIndex + 1].value[1]  != null && lineData[dataIndex + 1].value[1]  !== '')) {
+                    return 0
+                  } else {
+                    return 5
+                  }
+                }
               }
-            })
-          }
+              return 0
+            },
+            smooth: true,
+            yAxisIndex: 0,
+            itemStyle: {
+              color: this.$$colors[0]
+            },
+            connectNulls: false,
+            areaStyle: {
+              color: {
+                type: 'linear',
+                x: 0,
+                y: 0,
+                x2: 0,
+                y2: 1,
+                colorStops: [{
+                  offset: 0, color: this.toColorRgba(this.$$colors[0], 0.3) // 0% 处的颜色
+                }, {
+                  offset: 1, color: this.toColorRgba(this.$$colors[0], 0) // 100% 处的颜色
+                }],
+                global: false // 缺省为 false
+              }
+            },
+            data: lineData
+          })
           this.options = {
             tooltip: {
               show: true,
               trigger: 'axis',
               className: 'port-detail-tooltip',
-              formatter: function (params) {
+              formatter: params => {
                 if (params == null || params.length == 0) {
                   return ''
                 }
                 let str = ''
                 str += utils.timestampToString(params[0].value[0], 'MM-dd HH:mm') + "<br />";
                 params.forEach(param => {
-                  str += param.marker + (param.value[1] != null ? param.value[1] : '') + (param.value[2] != null ? param.value[2] : '') + "<br />";
+                  str += param.marker + this.__tFormatUnit(param.value[1], param.value[2]) + "<br />";
                 })
                 return str;
               }
@@ -513,6 +251,9 @@ export default {
               // padding: [2, 50],
               show: true,
               data: legendData,
+              pageTextStyle: {
+                color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+              },
               textStyle: {
                 color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626"
               },
@@ -576,89 +317,43 @@ export default {
         }]
       }).then(res => {
         if (res.status == 200) {
-          this.chartData = res.data[0].list
-          if (!this.chartData || this.chartData.length === 0) {
+          if (!res.data[0].list || res.data[0].list.length === 0) {
             return
           }
+          this.chartData = res.data[0].list[0]
           let xAxisArr = []
           const yAxisOptions = []
-          const leftYAxisIndexs = [] //放在左侧Y轴的序列索引
           const legendData = []
           const seriesData = []
 
-          const unitIndxObj = {}
-          let unitIndx = 0
-          this.chartData.forEach((item, index) => {
-            if (item.unit === '%') {
-              leftYAxisIndexs.push(index)
-              if (unitIndxObj['%'] == null) {
-                unitIndxObj['%'] = unitIndx
-              }
-            }
-            legendData.push({
-              name: JSON.parse(item.config).alias,
-              // 强制设置图形为圆。
-              icon: 'circle',
-            })
-            item.data && item.data.length > 0 && item.data.forEach(im => {
-              xAxisArr.push(im.time)
-            })
+          legendData.push({
+            name: JSON.parse(this.chartData.config).alias,
+            // 强制设置图形为圆。
+            icon: 'circle',
           })
-          if (leftYAxisIndexs.length === 0) { // 如果leftYAxisIndexs为空，说明没有指标的单位为%，则取第一个索引放左侧Y轴
-            const unit = this.chartData[0].unit
-            leftYAxisIndexs.push(0)
-            if (unit == null || unit == '') {
-              unitIndxObj['no-unit'] = 0
-              if (unitIndxObj['no-unit'] == null) {
-                unitIndxObj['no-unit'] = unitIndx
-              }
-            } else {
-              unitIndxObj[unit] = 0
-              if (unitIndxObj[unit] == null) {
-                unitIndxObj[unit] = unitIndx
-              }
-            }
-
-            for (let i = 1; i < this.chartData.length; i++) {
-              if (unit == null || unit == '') {
-                if (this.chartData[i].unit == null || this.chartData[i].unit == '') {
-                  leftYAxisIndexs.push(i)
-                  unitIndxObj['no-unit'] = i
-                }
-              } else {
-                if (this.chartData[i].unit == unit) {
-                  leftYAxisIndexs.push(i)
-                  unitIndxObj[unit] = i
-                }
-              }
-            }
-          }
-          unitIndx++
+          this.chartData.data && this.chartData.data.length > 0 && this.chartData.data.forEach(im => {
+            xAxisArr.push(im.time)
+          })
           xAxisArr = Array.from(new Set(xAxisArr))
           xAxisArr.sort()
           let max = 0
-          for (let idx of leftYAxisIndexs) {
-            this.chartData[idx].data.forEach(d => {
-              if (max < d.value) {
-                max = d.value
-              }
-            })
-          }
-          if(max == 0) {
+          let min = 0
+          this.chartData.data.forEach(d => {
+            if (max < d.value) {
+              max = d.value
+            }
+            if(min > d.value) {
+              min = d.value
+            }
+          })
+          if(min == 0 && max == 0) {
             max = 1
           }
           yAxisOptions.push({
             type: 'value',
-            // name: this.chartData[leftYAxisIndexs[0]].unit,
-            // nameLocation: 'end',
-            // nameTextStyle: {
-            //   align: 'center',
-            //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-            // },
-            // nameGap: 15,
-            interval: max / 5,
+            interval: (max - min) / 5,
             splitNumber: 5,
-            min: 0,
+            min: min,
             max: max,
             position: 'left',
             axisLine: {
@@ -685,289 +380,73 @@ export default {
                 if (parseFloat(value).toString() === "NaN") {
                   return value
                 }
-                // let v = Math.floor(100 * parseFloat(value)) / 100
-                // v = this.numUnitTransf(v)
-                // return v
-                if (this.chartData[leftYAxisIndexs[0]].unit != '%') {
-                  return this.__tFormatUnit(value, this.chartData[leftYAxisIndexs[0]].unit)
-                } else { // %的不转换
-                  return parseInt(value * 100) / 100 + this.chartData[leftYAxisIndexs[0]].unit
-                }
+                return this.__tFormatUnit(value, this.chartData.unit)
               }
             }
           })
-          leftYAxisIndexs.forEach(i => {
-            const lineData = this.chartData[i].data.map(im => ({
-              value: [im.time, im.value, im.unit],
-              label: {
-                show: false,
-              },
-            }))
-            seriesData.push({
-              type: 'line',
-              name: JSON.parse(this.chartData[i].config).alias,
-              symbolSize: (params, data) => {
-                if(params[1] != null && params[1] !== '') {
-                  const dataIndex = data.dataIndex
-                  if(dataIndex == 0) { //第一个点
-                    if(dataIndex + 1 < lineData.length) {
-                      if(lineData[dataIndex + 1].value[1]  == null || lineData[dataIndex + 1].value[1]  == '') {
-                        return 5
-                      }
-                      return 0
-                    } else { // 只有一个点
+          const lineData = this.chartData.data.map(im => ({
+            value: [im.time, im.value, im.unit],
+            label: {
+              show: false,
+            },
+          }))
+          seriesData.push({
+            type: 'line',
+            name: JSON.parse(this.chartData.config).alias,
+            symbolSize: (params, data) => {
+              if(params[1] != null && params[1] !== '') {
+                const dataIndex = data.dataIndex
+                if(dataIndex == 0) { //第一个点
+                  if(dataIndex + 1 < lineData.length) {
+                    if(lineData[dataIndex + 1].value[1]  == null || lineData[dataIndex + 1].value[1]  === '') {
                       return 5
-                    }
-                  } else if(dataIndex == lineData.length - 1) { // 最后一个点
-                    if(dataIndex - 1 >= 0) {
-                      if(lineData[dataIndex - 1].value[1]  == null || lineData[dataIndex - 1].value[1]  == '') {
-                        return 5
-                      }
-                      return 0
-                    } else { // 只有一个点
-                      return 0
-                    }
-                  } else {
-                    if((lineData[dataIndex - 1].value[1]  != null && lineData[dataIndex - 1].value[1]  !== '') || (lineData[dataIndex + 1].value[1]  != null && lineData[dataIndex + 1].value[1]  !== '')) {
-                      return 0
-                    } else {
-                      return 5
-                    }
-                  }
-                }
-                return 0
-              },
-              smooth: true,
-              yAxisIndex: 0,
-              itemStyle: {
-                color: this.$$colors[i]
-              },
-              connectNulls: false,
-              areaStyle: {
-                color: {
-                  type: 'linear',
-                  x: 0,
-                  y: 0,
-                  x2: 0,
-                  y2: 1,
-                  colorStops: [{
-                    offset: 0, color: this.toColorRgba(this.$$colors[i], 0.3) // 0% 处的颜色
-                  }, {
-                    offset: 1, color: this.toColorRgba(this.$$colors[i], 0) // 100% 处的颜色
-                  }],
-                  global: false // 缺省为 false
-                }
-              },
-              data: lineData,
-            })
-          })
-          if (this.chartData.length > leftYAxisIndexs.length) {
-            let unitMaxObj = {}
-            this.chartData.forEach((item, index) => {
-              if (!leftYAxisIndexs.includes(index)) {
-                if ((item.unit == null || item.unit == '')) {
-                  item.data.forEach(d => {
-                    if (unitMaxObj['no-unit'] == null) {
-                      unitMaxObj['no-unit'] = d.value
-                    } else {
-                      if (unitMaxObj['no-unit'] < d.value) {
-                        unitMaxObj['no-unit'] = d.value
-                      }
-                    }
-                  })
-                } else {
-                  item.data.forEach(d => {
-                    if (unitMaxObj[item.unit] == null) {
-                      unitMaxObj[item.unit] = d.value
-                    } else {
-                      if (unitMaxObj[item.unit] < d.value) {
-                        unitMaxObj[item.unit] = d.value
-                      }
-                    }
-                  })
-                }
-              }
-            })
-            for(let [key, value] of Object.entries(unitMaxObj)) {
-              if(value === 0) {
-                unitMaxObj[key] = 1
-              }
-            }
-            this.chartData.forEach((item, index) => {
-              if (!leftYAxisIndexs.includes(index)) {
-                if ((item.unit == null || item.unit == '')) {
-                  if (unitIndxObj['no-unit'] == null) {
-                    unitIndxObj['no-unit'] = unitIndx
-                    yAxisOptions.push({
-                      type: 'value',
-                      // name: item.unit,
-                      // nameLocation: 'end',
-                      // nameTextStyle: {
-                      //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                      // },
-                      interval: unitMaxObj['no-unit'] / 5,
-                      splitNumber: 5,
-                      min: 0,
-                      max: unitMaxObj['no-unit'],
-                      position: 'right',
-                      offset: 70 * (unitIndx - 1),
-                      axisLine: {
-                        show: true,
-                        "lineStyle": {
-                          "color": this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
-                        }
-                      },
-                      splitLine: {
-                        lineStyle: {
-                          color: [
-                            this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
-                          ]
-                        }
-                      },
-                      axisTick: {
-                        lineStyle: {
-                          color: this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
-                        }
-                      },
-                      axisLabel: {
-                        color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
-                        formatter: value => {
-                          if (parseFloat(value).toString() === "NaN") {
-                            return value
-                          }
-                          // let v = Math.floor(100 * parseFloat(value)) / 100
-                          // v = this.numUnitTransf(v)
-                          // return v
-                          if (item.unit != '%') {
-                            return this.__tFormatUnit(value, item.unit)
-                          } else { // %的不转换
-                            return parseInt(value * 100) / 100 + item.unit
-                          }
-                        }
-                      }
-                    })
-                    unitIndx++
-                  }
-                } else {
-                  if (unitIndxObj[item.unit] == null) {
-                    unitIndxObj[item.unit] = unitIndx
-                    yAxisOptions.push({
-                      type: 'value',
-                      // name: item.unit,
-                      // nameLocation: 'end',
-                      // nameTextStyle: {
-                      //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                      // },
-                      interval: unitMaxObj[item.unit] / 5,
-                      splitNumber: 5,
-                      min: 0,
-                      max: unitMaxObj[item.unit],
-                      position: 'right',
-                      offset: 70 * (unitIndx - 1),
-                      axisLine: {
-                        show: true,
-                        "lineStyle": {
-                          "color": this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
-                        }
-                      },
-                      splitLine: {
-                        lineStyle: {
-                          color: [
-                            this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
-                          ]
-                        }
-                      },
-                      axisTick: {
-                        lineStyle: {
-                          color: this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
-                        }
-                      },
-                      axisLabel: {
-                        color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
-                        formatter: value => {
-                          if (parseFloat(value).toString() === "NaN") {
-                            return value
-                          }
-                          // let v = Math.floor(100 * parseFloat(value)) / 100
-                          // v = this.numUnitTransf(v)
-                          // return v
-                          if (item.unit != '%') {
-                            return this.__tFormatUnit(value, item.unit)
-                          } else { // %的不转换
-                            return parseInt(value * 100) / 100 + item.unit
-                          }
-                        }
-                      }
-                    })
-                    unitIndx++
-                  }
-                }
-                const lineData = item.data.map(im => ({
-                  value: [im.time, im.value, item.unit],
-                  label: {
-                    show: false,
-                  },
-                }))
-                seriesData.push({
-                  type: 'line',
-                  name: JSON.parse(item.config).alias,
-                  symbolSize: (params, data) => {
-                    if(params[1] != null && params[1] !== '') {
-                      const dataIndex = data.dataIndex
-                      if(dataIndex == 0) { //第一个点
-                        if(dataIndex + 1 < lineData.length) {
-                          if(lineData[dataIndex + 1].value[1]  == null || lineData[dataIndex + 1].value[1]  == '') {
-                            return 5
-                          }
-                          return 0
-                        } else { // 只有一个点
-                          return 5
-                        }
-                      } else if(dataIndex == lineData.length - 1) { // 最后一个点
-                        if(dataIndex - 1 >= 0) {
-                          if(lineData[dataIndex - 1].value[1]  == null || lineData[dataIndex - 1].value[1]  == '') {
-                            return 5
-                          }
-                          return 0
-                        } else { // 只有一个点
-                          return 0
-                        }
-                      } else {
-                        if((lineData[dataIndex - 1].value[1]  != null && lineData[dataIndex - 1].value[1]  !== '') || (lineData[dataIndex + 1].value[1]  != null && lineData[dataIndex + 1].value[1]  !== '')) {
-                          return 0
-                        } else {
-                          return 5
-                        }
-                      }
                     }
                     return 0
-                  },
-                  smooth: true,
-                  yAxisIndex: unitIndxObj[(item.unit == null || item.unit == '') ? 'no-unit' : item.unit],
-                  itemStyle: {
-                    color: this.$$colors[index]
-                  },
-                  connectNulls: false,
-                  areaStyle: {
-                    color: {
-                      type: 'linear',
-                      x: 0,
-                      y: 0,
-                      x2: 0,
-                      y2: 1,
-                      colorStops: [{
-                        offset: 0, color: this.toColorRgba(this.$$colors[index], 0.3) // 0% 处的颜色
-                      }, {
-                        offset: 1, color: this.toColorRgba(this.$$colors[index], 0) // 100% 处的颜色
-                      }],
-                      global: false // 缺省为 false
+                  } else { // 只有一个点
+                    return 5
+                  }
+                } else if(dataIndex == lineData.length - 1) { // 最后一个点
+                  if(dataIndex - 1 >= 0) {
+                    if(lineData[dataIndex - 1].value[1]  == null || lineData[dataIndex - 1].value[1]  === '') {
+                      return 5
                     }
-                  },
-                  data: lineData,
-                })
+                    return 0
+                  } else { // 只有一个点
+                    return 0
+                  }
+                } else {
+                  if((lineData[dataIndex - 1].value[1]  != null && lineData[dataIndex - 1].value[1]  !== '') || (lineData[dataIndex + 1].value[1]  != null && lineData[dataIndex + 1].value[1]  !== '')) {
+                    return 0
+                  } else {
+                    return 5
+                  }
+                }
               }
-            })
-          }
+              return 0
+            },
+            smooth: true,
+            yAxisIndex: 0,
+            itemStyle: {
+              color: this.$$colors[0]
+            },
+            connectNulls: false,
+            areaStyle: {
+              color: {
+                type: 'linear',
+                x: 0,
+                y: 0,
+                x2: 0,
+                y2: 1,
+                colorStops: [{
+                  offset: 0, color: this.toColorRgba(this.$$colors[0], 0.3) // 0% 处的颜色
+                }, {
+                  offset: 1, color: this.toColorRgba(this.$$colors[0], 0) // 100% 处的颜色
+                }],
+                global: false // 缺省为 false
+              }
+            },
+            data: lineData,
+          })
           this.options.legend.data = legendData
           this.options.xAxis.min = this.form.beginTime
           this.options.xAxis.max = this.form.endTime

@@ -78,7 +78,7 @@ export default {
         container.style.display = "none";
       }
       if (this.$$dialogOpen) {
-        this.$warn("请先关闭当前弹窗!");
+        // this.$warn("请先关闭当前弹窗!");
       }
     },
   },

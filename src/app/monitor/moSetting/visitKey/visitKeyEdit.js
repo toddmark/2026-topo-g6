@@ -72,9 +72,9 @@ export default {
         protocol: [
           { required: true, message: '不能为空', trigger: 'blur' }
         ],
-        resourceClass: [
-          { required: true, message: '不能为空', trigger: 'blur' }
-        ],
+        // resourceClass: [
+        //   { required: true, message: '不能为空', trigger: 'blur' }
+        // ],
         'parameters.username': [
           { required: true, validator: checkParamsUsername,trigger: 'blur' }
         ],
@@ -86,7 +86,7 @@ export default {
         ],
       },
       act: getDefaultConfig(),
-      protocolOptions: protocolOptions.filter((item) => item.value !== "-1"),
+      protocolOptions,
       showResource: false,
     }
   },
@@ -136,6 +136,7 @@ export default {
       return credentialService.get(this.name).then(res => {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
+          this.form.resourceClass = "Resource";
           let sto = this.__getMetaClass(this.form.resourceClass)
           this.properties.splice(0, this.properties.length)
           for (var key in sto.properties) {
@@ -204,7 +205,7 @@ export default {
       
       if(val === 'ssh') {
         this.form.parameters.port = '22'
-        this.form.parameters.protocol = '1'
+        this.form.parameters.protocol = '-1'
       } else if(val === 'snmp' || val === 'snmpv3') {
         this.form.parameters.port = '161'
         const snmpVersion = snmp2SnmpVersion[val];

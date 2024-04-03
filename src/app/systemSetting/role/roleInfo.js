@@ -304,6 +304,8 @@ export default {
             delete: this.permissionIdList.includes(node[_deleteId])
           };
 
+          node._disabled = { view: true, update: true, delete: true };
+
           tableData.push(node);
         }
       });
@@ -365,7 +367,8 @@ export default {
           data.actions = [
             {label: '新增', permission: 'cmdb:resource:'+data.name+':add'},
             {label: '编辑', permission: 'cmdb:resource:'+data.name+':edit'},
-            {label: '删除', permission: 'cmdb:resource:'+data.name+':del'}
+            {label: '删除', permission: 'cmdb:resource:'+data.name+':del'},
+            {label: '发现', permission: 'cmdb:resource:'+data.name+':discover'},
           ]
           if(this.allResourcePermissions['cmdb:resource:'+data.name+':view']) {
             data.viewId = this.allResourcePermissions['cmdb:resource:'+data.name+':view'].id

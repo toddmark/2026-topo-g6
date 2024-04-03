@@ -25,8 +25,13 @@
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="报表类型" prop="category">
-                      <hite-select v-model="form.category" enum="report_category" placeholder="请选择"></hite-select>
+                    <hite-form-item label="报表模板" prop="reportTemplateId">
+                      <!-- <hite-input :value="reportTemplateName" placeholder="请选择">
+                        <div class="append-icon" slot="append" @click="openReportTemplateDialog">
+                          <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
+                        </div>
+                      </hite-input> -->
+                      <hite-input :value="reportTemplateName" readonly="readonly"></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
@@ -39,17 +44,6 @@
                         inactive-text="停用"
                         disabled>
                       </hite-switch>
-                    </hite-form-item>
-                  </hite-col>
-                </hite-row>
-                <hite-row>
-                  <hite-col :span="12">
-                    <hite-form-item label="报表模板" prop="reportTemplateId">
-                      <hite-input :value="reportTemplateName" placeholder="请选择">
-                        <div class="append-icon" slot="append" @click="openReportTemplateDialog">
-                          <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
-                        </div>
-                      </hite-input>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

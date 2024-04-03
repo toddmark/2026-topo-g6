@@ -572,9 +572,9 @@
                         name: 'alarmHistoryPage',
                         params: {
                           resourceId: form.resourceId,
-                          detectorId: form.detectorId,
+                          detectorId: form.detectorId,                   
                         },
-                        query: { alarmType: form.alarmType },
+                        query: { alarmType: form.alarmType, source: 'alarmDetail', isOffAlarm: form.detectorExpression && form.detectorExpression.isOffAlarm? true: false },
                       })
                     "
                     style="color: #39adff"

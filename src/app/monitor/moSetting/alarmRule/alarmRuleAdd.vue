@@ -145,11 +145,7 @@
     <hite-dialog title="指标" :visible.sync="dialogIndicatorVisible" width="1275px" height="80%" @close="dialogIndicatorVisible = false">
       <div class="dialog-wrapper">
         <div class="dialog-table">
-          <hite-main-table ref="indicatorTable" v-model="indicatorTableConfig" :page="indicatorPage" @load="getIndicatorList">
-            <template v-slot:row="scope">
-              <a @click="$router.push({name: 'metricsDetail', params:{selectClass: scope.row.resourceClass, id: scope.row.id}})" v-if="scope.column.name == 'label'">{{ scope.row.label }}</a>
-            </template>
-          </hite-main-table>
+          <hite-main-table ref="indicatorTable" v-model="indicatorTableConfig" :page="indicatorPage" @load="getIndicatorList" />
         </div>
       </div>
       <div slot="footer" class="dialog-footer">
@@ -162,7 +158,7 @@
         <div class="dialog-table">
           <hite-main-table ref="snapshotIndicatorTable" v-model="indicatorTableConfig" :page="indicatorPage" @load="getIndicatorList">
             <template v-slot:row="scope">
-              <a @click="$router.push({name: 'metricsDetail', params:{selectClass: scope.row.resourceClass, id: scope.row.id}})" v-if="scope.column.name == 'label'">{{ scope.row.label }}</a>
+              <a @click="$toPage({name: 'metricsDetail', params:{selectClass: scope.row.resourceClass, id: scope.row.id}})" v-if="scope.column.name == 'label'">{{ scope.row.label }}</a>
             </template>
           </hite-main-table>
         </div>

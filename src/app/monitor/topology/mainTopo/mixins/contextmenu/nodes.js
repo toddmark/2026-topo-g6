@@ -9,8 +9,10 @@ function fetchCredential(id, type, fn) {
   credentialService.getResourceCredential(id).then(res => {
     if (res.status == 200) {
       if (res.data != null) {
+        let ifNot = true;
         for (let key in res.data) {
           if (key === type) {
+            ifNot = false;
             const credentialObj = res.data[key];
             credentialService.get(credentialObj.credential).then((res) => {
               if (res.status === 200) {
@@ -23,6 +25,9 @@ function fetchCredential(id, type, fn) {
               }
             })
           }
+        }
+        if (ifNot) {
+          fn();
         }
 
       }
@@ -41,7 +46,7 @@ function contextEvent(mainTopo, type, model) {
           resourceId: model.resourceId,
           detectorId: -1,
         },
-        query: { excludeAlarmType: 'storm' },
+        query: { excludeAlarmType: 'storm', source: 'topo' },
       });
       break;
     case "indicator_detail":
@@ -92,8 +97,10 @@ function contextEvent(mainTopo, type, model) {
 
       fetchCredential(model.resourceId, 'snmp', (res) => {
         snmpConnNewConfig.visible = true;
+        if (res) {
+          snmpConnNewConfig.props.visitKeyItems = JSON.parse(JSON.stringify(res.data));
+        }
         mainTopo.snmpConnConfig = snmpConnNewConfig;
-        snmpConnNewConfig.props.visitKeyItems = JSON.parse(JSON.stringify(res.data));
       })
       break;
 
@@ -102,9 +109,11 @@ function contextEvent(mainTopo, type, model) {
       sshNewConfig.params.ipAddress = model.config.resourceInfo.ip;
       fetchCredential(model.resourceId, 'ssh', (res) => {
         sshNewConfig.visible = true;
-        sshNewConfig.params.userName = res.data.parameters.username;
-        sshNewConfig.params.password = res.data.parameters.password;
-        sshNewConfig.params.port = res.data.parameters.port;
+        if (res) {
+          sshNewConfig.params.userName = res.data.parameters.username;
+          sshNewConfig.params.password = res.data.parameters.password;
+          sshNewConfig.params.port = res.data.parameters.port;
+        }
         mainTopo.sshConfig = sshNewConfig;
       })
       break;
@@ -112,9 +121,15 @@ function contextEvent(mainTopo, type, model) {
     case "snmp":
       // snmp
       const snmpNewConfig = name2Config("snmp");
-      snmpNewConfig.params.ipAddress = model.config.resourceInfo.ip;
-      snmpNewConfig.visible = true;
-      mainTopo.snmpConfig = snmpNewConfig;
+      fetchCredential(model.resourceId, 'snmp', (res) => {
+        snmpNewConfig.visible = true;
+        if (res) {
+          snmpNewConfig.props.visitKeyItems = JSON.parse(JSON.stringify(res.data));
+          snmpNewConfig.params.ipAddress = model.config.resourceInfo.ip;
+        }
+        mainTopo.snmpConfig = snmpNewConfig;
+      })
+
       break;
 
     case "web":
@@ -168,7 +183,6 @@ export const getNodes = (mainTopo, item) => {
     const resourceIds = nodes.map(item => {
       return item.getModel().resourceId;
     })
-    console.log("🚀 ~ resourceIds ~ resourceIds:", resourceIds)
     result.push({
       label: "创建物理链路",
       onClick: () => {

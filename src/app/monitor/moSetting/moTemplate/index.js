@@ -75,12 +75,12 @@ export default {
             return { color: "#18AFFF"}
           }
         },
-        selectable: (row, index) => {
-          if(this.alarmRulePage[row.indicator] && this.alarmRulePage[row.indicator].length > 0) {
-            return false
-          }
-          return true
-        },
+        // selectable: (row, index) => {
+        //   if(this.alarmRulePage[row.indicator] && this.alarmRulePage[row.indicator].length > 0) {
+        //     return false
+        //   }
+        //   return true
+        // },
         columns:[
           { name: 'arrow', label: "", type: 'expand', sortable: false, width:50 },
           { name: "indicator", label: "采集指标标识", width:100, sortable:"auto"},
@@ -97,12 +97,12 @@ export default {
             return { color: "#18AFFF"}
           }
         },
-        selectable: (row, index) => {
-          if(this.alarmRulePage[row.indicator] && this.alarmRulePage[row.indicator].length > 0) {
-            return false
-          }
-          return true
-        },
+        // selectable: (row, index) => {
+        //   if(this.alarmRulePage[row.indicator] && this.alarmRulePage[row.indicator].length > 0) {
+        //     return false
+        //   }
+        //   return true
+        // },
         columns:[
           { name: 'arrow', label: "", type: 'expand', sortable: false, width:50 },
           { name: "indicator", label: "采集指标标识", width:100, sortable:"auto"},
@@ -401,7 +401,7 @@ export default {
             row.retryInterval = this.tempData.retryInterval
             row.persistence = this.tempData.persistence
           }
-          this.$refs.indicatorTable.toggleRowSelection(row, true)
+          // this.$refs.indicatorTable.toggleRowSelection(row, true)
           this.dialogSetIndicatorVisible = false
         } else {
           return false;
@@ -640,11 +640,11 @@ export default {
     },
     saveMoTemplate() {
       if(this.alarmRulePage) {
-        this.indicatorPage.forEach(ip => {
-          if(this.alarmRulePage[ip.indicator] && this.alarmRulePage[ip.indicator].length > 0) {
-            this.$refs.indicatorTable.toggleRowSelection(ip, true)
-          }
-        })
+        // this.indicatorPage.forEach(ip => {
+        //   if(this.alarmRulePage[ip.indicator] && this.alarmRulePage[ip.indicator].length > 0) {
+        //     this.$refs.indicatorTable.toggleRowSelection(ip, true)
+        //   }
+        // })
         for(let ip of this.indicatorPage) {
           if(this.alarmRulePage[ip.indicator] && this.alarmRulePage[ip.indicator].length > 0) {
             if(this.alarmRulePage[ip.indicator].findIndex(item => item.catInterval > ip.interval) >= 0) {
@@ -765,8 +765,8 @@ export default {
         item.catInterval = 15
         this.alarmRulePage[this.activeIndicator].push(item)
       })
-      const indicatorRow = this.indicatorPage.find(ip => ip.indicator == this.activeIndicator)
-      this.$refs.indicatorTable.toggleRowSelection(indicatorRow, true)
+      // const indicatorRow = this.indicatorPage.find(ip => ip.indicator == this.activeIndicator)
+      // this.$refs.indicatorTable.toggleRowSelection(indicatorRow, true)
       this.dialogRulesVisible = false
     },
     selectRules(indicator) {
@@ -782,6 +782,13 @@ export default {
       this.newAlarmRuleForm.indicator.name = row.indicator
       this.newAlarmRuleForm.expressions = {}
       this.newAlarmRuleForm.recoverExpressions = {}
+
+      const systemNoticeMethod = this.noticeMethodOptions.find((item) => item.flag === "0");
+
+      if (systemNoticeMethod) {
+        this.newAlarmRuleForm.noticeMethodId = systemNoticeMethod.id;
+      }
+
       this.newAlarmRuleColumns = []
       metricsService.getMetrics(indicatorId).then(res => {
         if(res.status == 200) {
@@ -906,8 +913,8 @@ export default {
                 this.$set(this.alarmRulePage, this.activeIndicator, [])
               }
               this.alarmRulePage[this.activeIndicator].push(res.data)
-              const indicatorRow = this.indicatorPage.find(ip => ip.indicator == this.activeIndicator)
-              this.$refs.indicatorTable.toggleRowSelection(indicatorRow, true)
+              // const indicatorRow = this.indicatorPage.find(ip => ip.indicator == this.activeIndicator)
+              // this.$refs.indicatorTable.toggleRowSelection(indicatorRow, true)
             } else {
               // this.$message.error(res.message);
               this.$errorTip(res.message)
@@ -1021,24 +1028,15 @@ export default {
 
       return noticeMethodService.queryConfigList(config).then((res) => {
         if (res.status == 200) {
-          let systemNoticeMethod = null;
-
           this.noticeMethodOptions = res.data.rows.map(
             (item) => {
-              if (item.flag === "0") {
-                systemNoticeMethod = item;
-              }
-
               return {
+                ...item,
                 label: item.label,
                 value: item.id,
               };
             }
           );
-
-          if (systemNoticeMethod) {
-            this.newAlarmRuleForm.noticeMethodId = systemNoticeMethod.id;
-          }
         } else {
           this.$errorTip(res.message);
         }

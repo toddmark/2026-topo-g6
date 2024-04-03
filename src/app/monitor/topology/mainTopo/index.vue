@@ -61,7 +61,7 @@
       :createNode="this.createNode"
       :graph="graph"
     />
-    <AddPhyLink ref="addPhyLink" />
+    <AddPhyLink ref="addPhyLink" @createLink="createLink" />
 
     <!-- ↓ 右键菜单组件 ↓ -->
     <PingVue v-if="pingConfig && pingConfig.visible" :config="pingConfig" />
@@ -71,10 +71,7 @@
     />
     <SshVue v-show="sshConfig" :config="sshConfig" />
     <SnmpVue v-if="snmpConfig && snmpConfig.visible" :config="snmpConfig" />
-    <TelnetVue
-      v-if="telnetConfig && telnetConfig.visible"
-      :config="telnetConfig"
-    />
+    <TelnetVue v-show="telnetConfig" :config="telnetConfig" />
     <OnvifVue v-if="onvifConfig && onvifConfig.visible" :config="onvifConfig" />
     <!-- ↑ 右键菜单组件 ↑ -->
 
@@ -165,6 +162,8 @@ import {
   isFloatImgById,
   isVirtualNode,
   Grid,
+  formatEdgeLabel,
+  isWholeNetTopo,
 } from "../g6Assets/utils";
 
 // mixins
@@ -178,7 +177,7 @@ import {
   getLineListByResourceId,
 } from "@/api/topology";
 import resourceService from "@/api/cmdb/resourceService";
-import { nodeLabelOptions } from "../constant";
+import { linkLabelOptions, nodeLabelOptions } from "../constant";
 import {
   getOnvifConfig,
   getPingConfig,
@@ -199,7 +198,7 @@ const originConfigInit = {
     floatImg: { img: "" },
     bgStyle: "",
   },
-  labelColor: "rgba(204, 204, 204, 1)",
+  labelColor: "#263238",
   eagleEye: true,
   name: "",
   nodeStyle: "normal" || "card",
@@ -379,11 +378,25 @@ export default {
         !this.config.nodeLabelType ||
         typeof this.config.nodeLabelType === "string"
       ) {
-        this.config.nodeLabelType = [nodeLabelOptions[2].value];
+        this.config.nodeLabelType = [nodeLabelOptions[1].value];
       }
       if (!this.config.linkLabelType) {
         // none port
-        this.config.linkLabelType = [];
+        this.config.linkLabelType = [linkLabelOptions[2].value];
+      }
+
+      if (isWholeNetTopo(this.config.name)) {
+        if (
+          !this.config.syncResourceClass ||
+          this.config.syncResourceClass?.length === 0
+        ) {
+          this.config.syncResourceClass = [
+            "network",
+            "host",
+            "terminal",
+            "Link",
+          ];
+        }
       }
       // this.syncSet = {
       //   syncAll,
@@ -705,7 +718,7 @@ export default {
         },
         defaultEdge: {
           type: "topo-line",
-          labelCfg: { refY: 20 },
+          labelCfg: { refY: 0 },
           style: {
             lineAppendWidth: 16,
             stroke: "#66bc57",
@@ -754,7 +767,7 @@ export default {
         nodeStateStyles: {
           selected: {
             fill: "rgba(0,179,254,0.6)",
-            lineWidth: 1,
+            lineWidth: 2,
             radius: 3,
             stroke: "#00B5FF",
           },
@@ -918,10 +931,19 @@ export default {
             item.showHalo &&
             Object.keys(item.config.performance).length === 0
           ) {
-            this.$error(
-              `节点[${item.config.resourceInfo.ip}]开启光圈且未设置性能指标,请检查`
-            );
-            validate = false;
+            // this.$error(
+            //   `节点[${item.config.resourceInfo.ip}]开启光圈且未设置性能指标,请检查`
+            // );
+            console.log("item", item);
+            const showHaloNode = this.graph.findById(item.id);
+            const model = showHaloNode.getModel();
+            showHaloNode.update({
+              ...model,
+              showHalo: false,
+            });
+
+            item.showHalo = false;
+            // validate = false;
           }
         }
       });
@@ -998,27 +1020,23 @@ export default {
         return;
       }
 
-      nodes.forEach((item) => {
-        const model = item.getModel();
-        if (
-          !model.config.isVirtualNode &&
-          this.config.name === "default_topology"
-        ) {
-          isValidate = false;
-          validateMsg = "全网拓扑图物理资源不可删除!";
-        }
-      });
+      // !requirement changed!
+      // nodes.forEach((item) => {
+      //   const model = item.getModel();
+      //   if (!model.config.isVirtualNode && isWholeNetTopo(this.config.name)) {
+      //     isValidate = false;
+      //     validateMsg = "全网拓扑图物理资源不可删除!";
+      //   }
+      // });
 
-      edges.forEach((item) => {
-        const model = item.getModel();
-        if (
-          !model.config.isVirtualEdge &&
-          this.config.name === "default_topology"
-        ) {
-          isValidate = false;
-          validateMsg = "全网拓扑图物理资源不可删除!";
-        }
-      });
+      // !requirement changed!
+      // edges.forEach((item) => {
+      //   const model = item.getModel();
+      //   if (!model.config.isVirtualEdge && isWholeNetTopo(this.config.name)) {
+      //     isValidate = false;
+      //     validateMsg = "全网拓扑图物理资源不可删除!";
+      //   }
+      // });
 
       if (!isValidate) {
         this.$message.error(validateMsg);
@@ -1111,6 +1129,8 @@ export default {
             item.unlock();
           }
         }
+
+        console.log('item',item.getModel());
 
         this.graph.updateItem(item, newModel);
       }
@@ -1433,21 +1453,49 @@ export default {
     },
 
     listenNodeState(val) {
-      console.log("val", val);
+      // val = {
+      //   topology_resource_working_state_change: [
+      //     { onOffStatusEnum: "OFFLINE", resourceId: 109, time: 1712037810667 },
+      //     { onOffStatusEnum: "OFFLINE", resourceId: 92, time: 1712037810711 },
+      //     { onOffStatusEnum: "OFFLINE", resourceId: 110, time: 1712037809945 },
+      //   ],
+      // };
 
-      const mock = [
-        {
-          msgList: [
-            { onOffStatusEnum: "ONLINE", resourceId: 2, time: 1711619425027 },
-            {
-              onOffStatusEnum: "OFFLINE",
-              resourceId: 553,
-              time: 1711619425029,
-            },
-          ],
-          topic: "topology_resource_working_state_change",
-        },
-      ];
+      // console.log("val", val);
+
+      if (val.topology_resource_working_state_change) {
+        const nodesChange = val.topology_resource_working_state_change?.reduce(
+          (acc, cur, i) => {
+            acc[cur.resourceId] = cur;
+            return acc;
+          },
+          {}
+        );
+        const nodesChangeResourceIds =
+          val.topology_resource_working_state_change.map(
+            (item) => item.resourceId
+          );
+
+        this.graph.getNodes()?.forEach((item) => {
+          const model = item.getModel();
+          if (nodesChangeResourceIds.includes(model.resourceId)) {
+            // 画布更新
+            const { config } = item.getModel();
+            if (!config.resourceInfo) {
+              config.resourceInfo = {};
+            }
+            item.update({
+              config: {
+                ...config,
+                resourceInfo: {
+                  ...config.resourceInfo,
+                  workingState: nodesChange[model.resourceId].onOffStatusEnum,
+                },
+              },
+            });
+          }
+        });
+      }
     },
 
     // !abandon
@@ -1508,6 +1556,7 @@ export default {
         });
       });
     },
+
     changeSize() {
       const graph = this.graph;
       if (!graph || graph.get("destroyed")) return;
@@ -1517,13 +1566,17 @@ export default {
         const container = document.getElementById("mountNode");
         if (!container || !container.scrollWidth || !container.scrollHeight)
           return;
-        console.log("!", container);
         this.$nextTick(() => {
           graph.changeSize(container.scrollWidth, container.scrollHeight);
         });
       }
     },
+
+    createLink() {
+      this.getTopologyData(this.currentTopoId);
+    },
   },
+
   watch: {},
 };
 </script>

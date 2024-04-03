@@ -35,7 +35,7 @@ export default {
       }
       if (this.params.relate != null && this.params.relate != '') {
         this.settingData.relateResourceId = this.params.relate.id
-        this.settingData.relateResourceClass = this.params.relate.metaClass
+        this.settingData.relateResourceClass = this.params.relate.meta
       }
       if (this.params.indicatorPageSelected != null) {
         this.settingData.indicatorPageSelected = this.params.indicatorPageSelected

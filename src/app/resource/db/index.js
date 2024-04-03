@@ -1,13 +1,12 @@
 import resourceService from '@/api/cmdb/resourceService.js';
 import formService from '@/api/form/formService.js';
 import formDataService from "@/api/form/formDataService.js";
-import discoveryDialog from "@/app/discovery/quick/dialog.vue";
-import {getArray} from "@/utils/index";
+import discoveryMixin from "@/app/resource/db/discoveryMixin.js"
 
 export default {
   props: {},
+  mixins:[discoveryMixin],
   components: {
-    discoveryDialog
   },
   computed: {
     notAbstract() {
@@ -47,11 +46,6 @@ export default {
       add: {
         visible: false,
         meta: ""
-      },
-      discovery: {
-        visible: false,
-        plan: {},
-        disableItems: {},
       },
       isExport: false
     }
@@ -104,87 +98,9 @@ export default {
       }
       return res;
     },
-    renderNode(h, {node, data, store}) {
-      let res = (
-        <span class="custom-tree-node">
-          <span>{data.label} ({data.count})</span>
-          <span class="node-btns">
-          </span>
-        </span>
-      );
-      if (this.hasDiscovery(data.name)) {
-        res = (
-          <span class="custom-tree-node">
-            <span>{data.label} ({data.count})</span>
-            <span class="node-btns">
-              <i style="width: 28px;height: 32px;padding: 4px 2px;" class="iconfont" title="发现"
-                 on-click={(e) => this.openMetaDiscovery(e, data)}>&#xe67b;</i>
-            </span>
-          </span>
-        );
-      } else {
-      }
-      return res;
-    },
-    openMetaDiscovery(e, data) {
-      let label = "[";
-      if (data.parent != "Resource") {
-        label = label + this.__getMetaLabel(data.parent) + "-";
-      }
-      label = label + data.label + "]"
-      this.discovery.plan.label = label;
-
-      this.discovery.plan.ipRanges = [];
-      this.discovery.plan.method = "direct";
-      // this.discovery.mode = "meta";
-      if (data.name === "ipDevice" || data.name === "unknownSwitch") {
-        this.discovery.plan.meta = "all";
-      } else {
-        this.discovery.plan.meta = "custom";
-        this.discovery.plan.metaClasses = [data.name];
-      }
-
-      const children = getArray(data.children);
-
-      if (children.length) {
-        this.discovery.disableItems = {};
-      } else {
-        this.discovery.disableItems = {
-          meta: true,
-          metaClasses: true,
-          excludeMetaClasses: true,
-        };
-      }
-
-      this.discovery.mode = "free";
-      this.discovery.visible = true;
-    },
-    openResourceDiscovery(row) {
-      this.discovery.plan.label = row.label;
-
-      this.discovery.plan.ipRanges = [row.ip];
-      this.discovery.plan.method = "refresh";
-      // this.discovery.mode = "resource";
-      if (row.metaClass === "ipDevice" || row.metaClass === "unknownSwitch") {
-        this.discovery.plan.meta = "all";
-      } else {
-        this.discovery.plan.meta = "custom";
-        this.discovery.plan.metaClasses = [row.metaClass];
-      }
-      this.discovery.mode = "static";
-      this.discovery.visible = true;
-    },
-    closeDiscovery(id) {
-      this.discovery.visible = false;
-      this.discovery.plan = {};
-      if (id != null) {
-        this.$toPage({name: "discoveryRecordDetail", params: {id: id}});
-      }
-    },
     metaChange(data, node) {
       this.current = data;
       this.currentNode = node
-      console.log('this.currentNode:', this.currentNode);
     },
     loadPage(model) {
       if (!this.isExport) {
@@ -211,7 +127,7 @@ export default {
     },
     batchDelete() {
       let selection = this.$refs.table.getSelection();
-      if (selection.length == 0) {
+      if (selection.length === 0) {
         this.$warn("请选择需要删除的资源!");
         return
       }
@@ -233,11 +149,11 @@ export default {
       })
     },
     rowAction(row, index, action) {
-      if (action == "dicovery") {
+      if (action === "discovery") {
         this.openResourceDiscovery(row);
-      } else if (action == "edit") {
+      } else if (action === "edit") {
         this.editAction(row);
-      } else if (action == "delete") {
+      } else if (action === "delete") {
         this.$hiteConfirm('确认删除吗?', '提示', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
@@ -247,12 +163,6 @@ export default {
         }).catch(() => {
         })
       }
-    },
-    validateDiscovery(data) {
-      return this.hasDiscovery(data.metaClass);
-    },
-    hasDiscovery(meta) {
-      return meta === "ipDevice" || meta === 'unknownSwitch' || (!this.__isMeta(meta, 'Link') && !this.__isMeta(meta, 'Subnet') && !this.__isMeta(meta, 'device'));
     },
     editAction(row) {
       this.$toPage({name: "resourceEdit", params: {id: row.id, meta: row.metaClass}});
@@ -273,6 +183,9 @@ export default {
     exportResource() {
       this.isExport = true
       this.$refs.table.reloadData()
+      this.$nextTick(() => {
+        this.isExport = false
+      })
     }
   },
   watch: {
@@ -288,8 +201,8 @@ export default {
               let operation = {
                 actions: [
                   {
-                    name: "dicovery",
-                    label: "发现",
+                    name: "discovery",
+                    label: "刷新",
                     icon: "&#xe67b;",
                     hide: true,
                     act: this.rowAction,

@@ -33,10 +33,10 @@ export default {
       id: null,
       form: {
         name: "",
-        category: "",
         createdBy: "",
         createdTime: "",
         cycleType: "",
+        category: "",
         flag: "",
         enable: "",
         id: 0,
@@ -60,9 +60,6 @@ export default {
       rulesParam: {
         name: [
           { required: true, message: '不能为空', trigger: 'blur' }
-        ],
-        category: [
-          { required: true, message: '不能为空', trigger: 'change' }
         ],
         reportTemplateId: [
           { required: true, message: '不能为空', trigger: 'change' }
@@ -496,6 +493,7 @@ export default {
         }
       })
       this.form.reportTemplateId = this.selectedTemplate.id
+      this.form.category = this.selectedTemplate.category
       this.reportTemplateName = this.selectedTemplate.name
       this.dialogReportTemplateVisible = false
       this.$nextTick(() => {

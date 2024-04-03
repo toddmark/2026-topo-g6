@@ -1,3 +1,11 @@
+//生产环境屏蔽控制台输出
+if (process.env.NODE_ENV === 'production') {
+  console.log = () => {}
+  console.info = () => {}
+  console.warn = () => {}
+  console.debug = () => {}
+}
+
 import Element from "element-ui";
 import Vue from "vue";
 import "normalize.css/normalize.css";

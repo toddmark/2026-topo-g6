@@ -4,10 +4,10 @@
       <el-tab-pane :key="index" :name="child.name" v-if="child.hidden != true">
         <span class="label__customize" slot="label">{{ child.label }}</span>
         <form-tab-view :ref="child.name" v-if="ac == child.name" v-model="value" :mode="mode" :element="child"
-          :form="form" :temp="temp" :in-sight="true" :readonly="readonly">
+          :form="form" :temp="temp" :in-sight="true" :readonly="readonly" @dirty="setDirty">
         </form-tab-view>
         <form-tab-view :ref="child.name" v-else v-model="value" :mode="mode" :element="child" :form="form" :temp="temp"
-          :in-sight="false" :readonly="readonly">
+          :in-sight="false" :readonly="readonly" @dirty="setDirty">
         </form-tab-view>
       </el-tab-pane>
     </template>

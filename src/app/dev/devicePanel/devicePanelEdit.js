@@ -131,15 +131,14 @@ export default {
   mounted() {
   },
   watch: {
-    // 'graphData.nodes': {
-    //   handler() {
-    //     if(this.graph) {
-    //       this.graph.data(this.graphData)
-    //       this.graph.render()
-    //     }
-    //   },
-    //   deep: true
-    // }
+    'graphData.nodes': {
+      handler() {
+        if(this.graph) {
+          this.unsave = true
+        }
+      },
+      deep: true
+    },
     "form.label": {
       handler: debounce(function (val) {
         const {path} = this.$route;
@@ -189,11 +188,6 @@ export default {
         this.$nextTick(() => {
           this.initG6().then(() => {
             this.$watchPropsChange(['form'])
-            this.$watch("graphData.nodes", debounce(function () {
-              this.syncGraphData();
-            }, 300), {
-              deep: true
-            })
           })
         })
       })
@@ -215,7 +209,6 @@ export default {
 
           }))
 
-          this.syncGraphData();
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
@@ -359,15 +352,6 @@ export default {
         name: 'devicePanelAdd'
       });
     },
-    syncGraphData() {
-      this.form.detailModelList = this.graphData.nodes.map((node) => ({
-        id: node.id.startsWith('temp_') ? undefined : JSON.parse(node.id),
-        direction: node.direction,
-        type: node.portType,
-        x: node.x,
-        y: node.y
-      }))
-    },
     save() {
       this.$refs.form.validate(async (valid) => {
         if (valid) {
@@ -428,7 +412,13 @@ export default {
           if (codes.length > 0) {
             await iconService.batchConfirmUpload(codes)
           }
-          this.syncGraphData();
+          this.form.detailModelList = this.graphData.nodes.map((node) => ({
+            id: node.id.startsWith('temp_') ? undefined : JSON.parse(node.id),
+            direction: node.direction,
+            type: node.portType,
+            x: node.x,
+            y: node.y
+          }))
           devicePanelService.updatePanel(this.form).then(res => {
             if (res.status === 200) {
               this.$message({

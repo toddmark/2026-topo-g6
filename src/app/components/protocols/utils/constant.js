@@ -33,9 +33,9 @@ export const handlerTypeOpts = [
 ];
 
 export const versionOpts = [
-  { value: 1, label: "v1" },
-  { value: 2, label: "v2c" },
-  { value: 3, label: "v3" },
+  { value: 2, label: "V1/V2C" },
+  { value: 3, label: "V3" },
+  // { value: 3, label: "v3" },
 ];
 
 export const fangwenxieyiOpts = [

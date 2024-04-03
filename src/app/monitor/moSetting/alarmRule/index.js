@@ -27,7 +27,12 @@ export default {
   watch: {
     "config.resourceClass": {
       handler: debounce(function (val) {
-        this.$router.push(`${this.$route.path}?resourceClass=${this.config.resourceClass}`)
+        this.$toPage({
+          name: 'alarmRule', 
+          query: {
+          resourceClass: this.config.resourceClass
+          }
+        })
       }, 300),
       immediate: true,
     },

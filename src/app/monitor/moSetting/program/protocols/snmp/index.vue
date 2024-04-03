@@ -6,7 +6,11 @@
           <hite-row :span="24" :gutter="20" style="margin-right: 25px">
             <hite-col :span="12">
               <hite-form-item label="IP地址" prop="ip" key="ip">
-                <ip-picker v-model="config.params.ip" :readonlys="[started, started, started, started]" />
+                <ip-picker
+                  v-model="config.params.ip"
+                  :readonlys="[started, started, started, started]"
+                  @selection-change="handleIpAddressChange"
+                />
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
@@ -159,6 +163,7 @@ import samplingSelect from "@/app/components/sampling-select/index.vue";
 import oidSelect from '@/app/components/oid/select/index.vue';
 import ipPicker from "@/app/components/ip-picker/index.vue";
 import { validateIp } from "@/components/hite/ip/rule";
+import { fetchCredential } from "@/app/components/protocols/utils/requestWrapper";
 import { getDefaultConfig, versionOpts } from "../utils/config";
 import screen from "../screen/index.vue";
 
@@ -288,6 +293,16 @@ export default {
         this.config.params.parameters.privPass = this.config.props.visitKeyItems.parameters.privPass
       }
       console.log('this.config.props.visitKeyItems:', this.config.props.visitKeyItems);
+    },
+    async handleIpAddressChange(selectedItem) {
+      const resourceId = selectedItem.id;
+      const res = await fetchCredential({ resourceId, type: "snmp" });
+
+      if (!res) return;
+
+      const visitKeyItems = res.data;
+
+      this.config.props.visitKeyItems = visitKeyItems;
     },
     visitKeyLoadPage(config) {
       if (!config) {

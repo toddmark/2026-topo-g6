@@ -218,7 +218,7 @@ export default {
       const successFn = (res) => {
         if (res.status === 200) {
           this.settings = res.data;
-          this.configTable = this.settings.customEffect.length > 0
+          this.configTable = this.settings.customEffect
             ? this.settings.customConfig
             : this.settings.extendConfig;
           this.$nextTick(() => {

@@ -73,11 +73,6 @@
                     </el-form-item>
                   </el-row>
                   <el-row>
-                    <el-form-item label="性能" v-if="column.type === 'perf'">
-                      <hite-input v-model="column.parameters.indicator" placeholder="请选择"></hite-input>
-                    </el-form-item>
-                  </el-row>
-                  <el-row>
                     <el-form-item label="路由标识" :prop="'tableConfig.columns.'+index+'.parameters.router.name'" v-if="column.type === 'router'">
                       <el-input v-model="column.parameters.router.name"></el-input>
                     </el-form-item>
@@ -100,6 +95,11 @@
                   <el-row>
                     <el-form-item label="vue" :prop="'tableConfig.columns.'+index+'.parameters'" v-if="column.type === 'vue'">
                       <el-input type="textarea" :rows="3" v-model="column.parameters.vue" readonly resize="none" class="params-text"></el-input>
+                    </el-form-item>
+                  </el-row>
+                  <el-row>
+                    <el-form-item label="单位" v-if="column.type === 'perf' || column.type === 'text'">
+                      <el-input v-model="column.parameters.unit"></el-input>
                     </el-form-item>
                   </el-row>
                 </div>

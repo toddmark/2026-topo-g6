@@ -36,13 +36,13 @@ export const getSnmpConfig = () => {
     tool: {
       name: "snmp",
       type: "snmp",
-      label: "SNMP",
+      label: "SNMP浏览",
     },
     params: {
       oid: "",
       port: 161,
       ipAddress: "",
-      version: null,
+      version: 2,
       handlerType: 1,
       readCommunity: null,
       writeCommunity: null,
@@ -150,7 +150,7 @@ export const getSnmpConnConfig = () => {
     params: {
       port: 161,
       ipAddress: "",
-      version: 1,
+      version: 2,
       handlerType: 1,
       readCommunity: null,
       writeCommunity: null,

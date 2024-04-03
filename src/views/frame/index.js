@@ -230,7 +230,7 @@ export default {
       this.accountChangeVisible = false;
       console.log('views/frame/index.js toLogout');
       await this.$store.dispatch('user/userLogout')
-      this.$router.push(`/login?redirect=${this.$route.fullPath}`)
+      this.$toPage(`/login?redirect=${this.$route.fullPath}`)
     },
     registerTheme() {
       echarts.registerTheme('hiteTheme', {
@@ -362,6 +362,9 @@ export default {
           },
           padding: [2, 50],
           top: 9,
+          pageTextStyle: {
+            color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+          },
           textStyle: {
             color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626"
           }
@@ -423,7 +426,7 @@ export default {
       // });
       // window.open(href, '_blank');
 
-      // this.$router.push({ path: "/kb/kbManagement" })
+      // this.$toPage({ path: "/kb/kbManagement" })
 
       // start macro task to waiting for first layout
       this.$toPage({

@@ -59,23 +59,14 @@ const TopoNode = (options, unregister) => {
           draggable: true,
         });
 
-        const keyShape = group.addShape('rect', {
-          attrs: {
-            width: width + width,
-            height: height + height / 2,
-            stroke: color,
-            lineWidth: 2,
-            radius: 4, // 左上、右上、右下、左下
-            // fill: theme === "dark" ? "#fff" : "#fff",
-            fillOpacity: 1,
-          },
-          name: 'card-node-rect-key-shape',
-          draggable: true,
-        });
-
 
         const mode = ref.graph.getCurrentMode();
-        if (alarmCount > 0 && !config.hasDeleted && mode === 'default') {
+
+        if (alarmCount > 0 &&
+          !config.hasDeleted &&
+          mode === 'default' &&
+          config.resourceInfo?.workingState.toUpperCase() !== 'OFFLINE'
+        ) {
 
           if (alarmLevel) {
             if (maxLevel && maxLevel >= alarmLevel) {
@@ -231,6 +222,20 @@ const TopoNode = (options, unregister) => {
 
         group.sort();
 
+        const keyShape = group.addShape('rect', {
+          attrs: {
+            width: width + width,
+            height: height + height / 2,
+            stroke: color,
+            lineWidth: 2,
+            radius: 4, // 左上、右上、右下、左下
+            // fill: theme === "dark" ? "#fff" : "#fff",
+            fillOpacity: 1,
+          },
+          name: 'card-node-rect-key-shape',
+          draggable: true,
+        });
+
         if (!config.isVirtualNode && config.hasDeleted) {
           // delete icon
           group.addShape('rect', {
@@ -243,7 +248,7 @@ const TopoNode = (options, unregister) => {
               fill: "#8AB2FF",
               fillOpacity: 0.2,
             },
-            name: 'delete-node-rect-shape',
+            name: 'card-delete-node-rect-shape',
             draggable: true,
           });
 
@@ -255,10 +260,39 @@ const TopoNode = (options, unregister) => {
               height: 40 * height / 50,
               img: '/static/images/topo/hasDelete.svg',
             },
-            name: 'delete-node-image-shape',
+            name: 'card-delete-node-image-shape',
             draggable: true,
           });
+        } else if (config.resourceInfo?.workingState.toUpperCase() === 'OFFLINE') {
+          // offline icon
+          group.addShape('rect', {
+            attrs: {
+              x: 0,
+              y: 0,
+              width: width + width,
+              height: height + height / 2,
+              radius: 4, // 左上、右上、右下、左下
+              fill: "#e6363e",
+              fillOpacity: 0.2,
+            },
+            name: 'card-offline-node-rect-shape',
+            draggable: true,
+          });
+
+          group.addShape('image', {
+            attrs: {
+              x: (width + width - 40 * width / 50) / 2,
+              y: height / 4,
+              width: 40 * width / 50,
+              height: 40 * height / 50,
+              img: '/static/images/topo/offline.svg',
+            },
+            name: 'card-offline-node-image-shape',
+            draggable: true,
+          });
+
         }
+
         return keyShape;
       },
 
@@ -283,7 +317,7 @@ const TopoNode = (options, unregister) => {
           },
           // must be assigned in G6 3.3 and later versions. it can be any string you want
           // but should be unique in a custom item type
-          name: 'breath-circle-shape',
+          name: 'card-breath-circle-shape',
         });
 
         group.sort(); // 排序，根据zIndex 排序
@@ -333,7 +367,7 @@ const TopoNode = (options, unregister) => {
         let color = "#66bc57";
 
         if (showHalo && resourceId) {
-          if (alarmCount > 0) {
+          if (alarmCount > 0 || config.resourceInfo?.workingState.toUpperCase() === "OFFLINE") {
             return color;
           }
           const defaultColors = ['#66bc57', '#f1cc3d', '#ec343e'];

@@ -26,6 +26,7 @@ import formBody from "@/app/form/running/body.vue";
 
 export default {
   name: "AddPhyLink",
+  props: ["graph"],
   components: {
     formBody,
   },
@@ -66,8 +67,7 @@ export default {
 
     close() {
       this.visible = false;
-      this.object.fromId = null;
-      this.object.toId = null;
+      this.object = { metaClass: "PhysicalLink", fromId: null, toId: null };
     },
     confirm() {
       this.$refs.form
@@ -80,19 +80,20 @@ export default {
                 if (res.status == 200) {
                   this.$success("保存成功");
                   this.close();
+                  this.$emit("createLink", res.data);
                 } else {
-                  this.$error("保存失败", res);
+                  this.$errorTip(res.message);
                 }
               })
               .catch((err) => {
-                this.$error("保存失败", err);
-                console.log(err);
+                // this.$error("保存失败", err);
+                // console.log(err);
               });
           }
         })
         .catch((ex) => {
-          this.$error("保存失败", ex);
-          console.log(err);
+          // this.$error("保存失败", ex);
+          console.log(ex);
         });
     },
   },

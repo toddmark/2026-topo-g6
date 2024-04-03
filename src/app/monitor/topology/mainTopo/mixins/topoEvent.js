@@ -200,9 +200,11 @@ export default {
             }
             return edge;
           })
+
           if (!edgesCollect[item].some(item => item.config.hasParallelEdges)) {
-            G6.Util.processParallelEdges(edgesCollect[item], 15, "topo-quadratic");
+            G6.Util.processParallelEdges(edgesCollect[item], 60, "topo-quadratic");
           }
+
         } else if (edgesCollect[item].length === 1 && edgesCollect[item][0].type === 'topo-quadratic') {
           //* item: 资源id ${model.source}-${model.target}
           // 当且仅当两点之间只有一条边，且边类型为二次曲线时
@@ -227,12 +229,17 @@ export default {
     },
 
     createNode(evt, type, model) {
+      const typeStyle = {
+        'normal': "topo-node",
+        'card': "topo-node-card",
+      }
       let tempModel = {
         ...topoNodeData,
         x: parseInt(evt.x) - 25,
         y: parseInt(evt.y) - 25,
         id: `temp_${(Math.random() + 1).toString(36).substring(7)}_${new Date().getSeconds()}`,
         label: `未命名节点_${new Date().toLocaleTimeString().substring(3)}`,
+        type: typeStyle[this.config.nodeStyle]
       };
 
       if (this.config.labelColor) {
@@ -364,6 +371,10 @@ export default {
       });
 
       graph.on("node:mouseenter", (evt) => {
+        if (this.isMoving) {
+          return;
+        }
+        this.isMoving = true;
         const { item } = evt;
         const { id } = item.getModel();
         if (!isVirtualNode(item.getModel())) {
@@ -384,6 +395,10 @@ export default {
         //   edge.toBack();
         // });
         this.sortLayerOrder();
+
+        setTimeout(() => {
+          this.isMoving = false;
+        }, 500)
       });
 
       const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
@@ -461,7 +476,22 @@ export default {
         const { item } = evt;
         const { id, config } = item.getModel();
         if (config?.hasDeleted) {
-          // this.$message.warning("资源已删除");
+          this.$confirm('当前资源已删除，是否选择删除图元?', '提示', {
+            confirmButtonText: '确定',
+            cancelButtonText: '取消',
+            type: 'warning'
+          }).then(() => {
+            this.graph.removeItem(item);
+            this.$message({
+              type: 'success',
+              message: '删除成功!'
+            });
+          }).catch(() => {
+            this.$message({
+              type: 'info',
+              message: '已取消删除'
+            });
+          });
           return false;
         }
 
@@ -688,6 +718,8 @@ export default {
         }
 
         if (evt.action === "zoom") {
+
+          this.graph.get('canvas').set('localRefresh', false)
           //! save changeData不能频繁调用，有严重的性能问题
           // const nowData = this.graph.save();
           // this.graph.changeData(nowData);
@@ -709,6 +741,7 @@ export default {
         graph.changeSize(container.scrollWidth, container.scrollHeight);
       };
 
+      this.sortLayerOrder();
     },
 
     sortLayerOrder(fn) {
@@ -719,6 +752,9 @@ export default {
         this.graph.getEdges()?.forEach(item => {
           item.toBack();
         })
+        if (!this.isDraging) {
+          this.graph.updateCombos();
+        }
         // const floatImg = this.graph.findById("floatImgNode");
         // if (floatImg) {
         //   floatImg.toBack();
@@ -726,6 +762,7 @@ export default {
         if (fn) {
           fn();
         }
+        this.graph.get('canvas').set('localRefresh', true)
       }, 500)
     }
 

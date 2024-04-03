@@ -104,8 +104,18 @@ export default {
               col.parameters = {html: params.html}
             } else if(col.type === 'vue') {
               col.parameters = {vue: params.vue}
+            } else if(col.type === 'perf') {
+              if(params.unit != null && params.unit != ""){
+                col.parameters = {unit: params.unit};
+              }else{
+                col.parameters = {}
+              }
             } else {
-              col.parameters = {}
+              if(params.unit != null && params.unit != ""){
+                col.parameters = {unit: params.unit};
+              }else{
+                col.parameters = {}
+              }
             }
           })
           formService.update(formTemp).then(res => {

@@ -239,28 +239,25 @@ export default {
           xAxisArr = Array.from(new Set(xAxisArr))
           xAxisArr.sort()
           let max = 0
+          let min = 0
           for (let idx of leftYAxisIndexs) {
             this.form[idx].data.forEach(d => {
               if (max < d.value) {
                 max = d.value
               }
+              if(min > d.value) {
+                min = d.value
+              }
             })
           }
-          if(max == 0) {
+          if(min == 0 && max == 0) {
             max = 1
           }
           yAxisOptions.push({
             type: 'value',
-            // name: this.form[leftYAxisIndexs[0]].unit,
-            // nameLocation: 'end',
-            // nameTextStyle: {
-            //   align: 'center',
-            //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-            // },
-            // nameGap: 15,
-            interval: max / 5,
+            interval: (max - min) / 5,
             splitNumber: 5,
-            min: 0,
+            min: min,
             max: max,
             position: 'left',
             axisLine: {
@@ -287,14 +284,7 @@ export default {
                 if (parseFloat(value).toString() === "NaN") {
                   return value
                 }
-                // let v = Math.floor(100 * parseFloat(value)) / 100
-                // v = this.numUnitTransf(v)
-                // return v
-                if (this.form[leftYAxisIndexs[0]].unit != '%') {
-                  return this.__tFormatUnit(value, this.form[leftYAxisIndexs[0]].unit)
-                } else { // %的不转换
-                  return parseInt(value * 100) / 100 + this.form[leftYAxisIndexs[0]].unit
-                }
+                return this.__tFormatUnit(value, this.form[leftYAxisIndexs[0]].unit)
               }
             }
           })
@@ -302,7 +292,6 @@ export default {
             const lineData = this.form[i].data.map(item => ({
               value: [item.time, item.value, this.form[i].unit],
             }))
-            lineData[20].value[1]= 4000
             seriesData.push({
               type: 'line',
               name: this.form[i].alias,
@@ -311,7 +300,7 @@ export default {
                   const dataIndex = data.dataIndex
                   if(dataIndex == 0) { //第一个点
                     if(dataIndex + 1 < lineData.length) {
-                      if(lineData[dataIndex + 1].value[1] == null || lineData[dataIndex + 1].value[1]  == '') {
+                      if(lineData[dataIndex + 1].value[1] == null || lineData[dataIndex + 1].value[1]  === '') {
                         return 5
                       }
                       return 0
@@ -320,7 +309,7 @@ export default {
                     }
                   } else if(dataIndex == lineData.length - 1) { // 最后一个点
                     if(dataIndex - 1 >= 0) {
-                      if(lineData[dataIndex - 1].value[1]  == null || lineData[dataIndex - 1].value[1]  == '') {
+                      if(lineData[dataIndex - 1].value[1]  == null || lineData[dataIndex - 1].value[1]  === '') {
                         return 5
                       }
                       return 0
@@ -363,15 +352,20 @@ export default {
           })
           if (this.form.length > leftYAxisIndexs.length) {
             let unitMaxObj = {}
+            let unitMinObj = {}
             this.form.forEach((item, index) => {
               if (!leftYAxisIndexs.includes(index)) {
                 if ((item.unit == null || item.unit == '')) {
                   item.data.forEach(d => {
                     if (unitMaxObj['no-unit'] == null) {
                       unitMaxObj['no-unit'] = d.value
+                      unitMinObj['no-unit'] = d.value
                     } else {
                       if (unitMaxObj['no-unit'] < d.value) {
                         unitMaxObj['no-unit'] = d.value
+                      }
+                      if (unitMinObj['no-unit'] > d.value) {
+                        unitMinObj['no-unit'] = d.value
                       }
                     }
                   })
@@ -379,9 +373,13 @@ export default {
                   item.data.forEach(d => {
                     if (unitMaxObj[item.unit] == null) {
                       unitMaxObj[item.unit] = d.value
+                      unitMinObj[item.unit] = d.value
                     } else {
                       if (unitMaxObj[item.unit] < d.value) {
                         unitMaxObj[item.unit] = d.value
+                      }
+                      if (unitMinObj[item.unit] > d.value) {
+                        unitMinObj[item.unit] = d.value
                       }
                     }
                   })
@@ -389,7 +387,7 @@ export default {
               }
             })
             for(let [key, value] of Object.entries(unitMaxObj)) {
-              if(value === 0) {
+              if(value === 0 && unitMinObj[key] === 0) {
                 unitMaxObj[key] = 1
               }
             }
@@ -400,14 +398,9 @@ export default {
                     unitIndxObj['no-unit'] = unitIndx
                     yAxisOptions.push({
                       type: 'value',
-                      // name: item.unit,
-                      // nameLocation: 'end',
-                      // nameTextStyle: {
-                      //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                      // },
-                      interval: unitMaxObj['no-unit'] / 5,
+                      interval: (unitMaxObj['no-unit'] - unitMinObj['no-unit']) / 5,
                       splitNumber: 5,
-                      min: 0,
+                      min: unitMinObj['no-unit'],
                       max: unitMaxObj['no-unit'],
                       position: 'right',
                       offset: 70 * (unitIndx - 1),
@@ -435,14 +428,7 @@ export default {
                           if (parseFloat(value).toString() === "NaN") {
                             return value
                           }
-                          // let v = Math.floor(100 * parseFloat(value)) / 100
-                          // v = this.numUnitTransf(v)
-                          // return v
-                          if (item.unit != '%') {
-                            return this.__tFormatUnit(value, item.unit)
-                          } else { // %的不转换
-                            return parseInt(value * 100) / 100 + item.unit
-                          }
+                          return this.__tFormatUnit(value, item.unit)
                         }
                       }
                     })
@@ -453,14 +439,9 @@ export default {
                     unitIndxObj[item.unit] = unitIndx
                     yAxisOptions.push({
                       type: 'value',
-                      // name: item.unit,
-                      // nameLocation: 'end',
-                      // nameTextStyle: {
-                      //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                      // },
-                      interval: unitMaxObj[item.unit] / 5,
+                      interval: (unitMaxObj[item.unit] - unitMinObj[item.unit]) / 5,
                       splitNumber: 5,
-                      min: 0,
+                      min: unitMinObj[item.unit],
                       max: unitMaxObj[item.unit],
                       position: 'right',
                       offset: 70 * (unitIndx - 1),
@@ -488,14 +469,7 @@ export default {
                           if (parseFloat(value).toString() === "NaN") {
                             return value
                           }
-                          // let v = Math.floor(100 * parseFloat(value)) / 100
-                          // v = this.numUnitTransf(v)
-                          // return v
-                          if (item.unit != '%') {
-                            return this.__tFormatUnit(value, item.unit)
-                          } else { // %的不转换
-                            return parseInt(value * 100) / 100 + item.unit
-                          }
+                          return this.__tFormatUnit(value, item.unit)
                         }
                       }
                     })
@@ -513,7 +487,7 @@ export default {
                       const dataIndex = data.dataIndex
                       if(dataIndex == 0) { //第一个点
                         if(dataIndex + 1 < lineData.length) {
-                          if(lineData[dataIndex + 1].value[1]  == null || lineData[dataIndex + 1].value[1]  == '') {
+                          if(lineData[dataIndex + 1].value[1]  == null || lineData[dataIndex + 1].value[1]  === '') {
                             return 5
                           }
                           return 0
@@ -522,7 +496,7 @@ export default {
                         }
                       } else if(dataIndex == lineData.length - 1) { // 最后一个点
                         if(dataIndex - 1 >= 0) {
-                          if(lineData[dataIndex - 1].value[1]  == null || lineData[dataIndex - 1].value[1]  == '') {
+                          if(lineData[dataIndex - 1].value[1]  == null || lineData[dataIndex - 1].value[1]  === '') {
                             return 5
                           }
                           return 0
@@ -641,14 +615,14 @@ export default {
               show: true,
               trigger: 'axis',
               className: 'port-detail-tooltip',
-              formatter: function (params) {
+              formatter: params => {
                 if (params == null || params.length == 0) {
                   return ''
                 }
                 let str = ''
                 str += utils.timestampToString(params[0].value[0], 'MM-dd HH:mm') + "<br />";
                 params.forEach(param => {
-                  str += param.marker + (param.value[1] != null ? param.value[1] : '') + (param.value[2] != null ? param.value[2] : '') + "<br />";
+                  str += param.marker + this.__tFormatUnit(param.value[1], param.value[2]) + "<br />";
                 })
                 return str;
               }
@@ -662,6 +636,9 @@ export default {
               tooltip: {
                 show: true,
                 position: 'inside'
+              },
+              pageTextStyle: {
+                color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
               },
               textStyle: {
                 color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
@@ -818,28 +795,26 @@ export default {
           xAxisArr = Array.from(new Set(xAxisArr))
           xAxisArr.sort()
           let max = 0
+          let min = 0
           for (let idx of leftYAxisIndexs) {
             this.form[idx].data.forEach(d => {
               if (max < d.value) {
                 max = d.value
               }
+              if(min > d.value) {
+                min = d.value
+              }
             })
           }
-          if(max == 0) {
+          
+          if(min == 0 && max == 0) {
             max = 1
           }
           yAxisOptions.push({
             type: 'value',
-            // name: this.form[leftYAxisIndexs[0]].unit,
-            // nameLocation: 'end',
-            // nameTextStyle: {
-            //   align: 'center',
-            //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-            // },
-            // nameGap: 15,
-            interval: max / 5,
+            interval: (max - min) / 5,
             splitNumber: 5,
-            min: 0,
+            min: min,
             max: max,
             position: 'left',
             axisLine: {
@@ -866,14 +841,7 @@ export default {
                 if (parseFloat(value).toString() === "NaN") {
                   return value
                 }
-                // let v = Math.floor(100 * parseFloat(value)) / 100
-                // v = this.numUnitTransf(v)
-                // return v
-                if (this.form[leftYAxisIndexs[0]].unit != '%') {
-                  return this.__tFormatUnit(value, this.form[leftYAxisIndexs[0]].unit)
-                } else { // %的不转换
-                  return parseInt(value * 100) / 100 + this.form[leftYAxisIndexs[0]].unit
-                }
+                return this.__tFormatUnit(value, this.form[leftYAxisIndexs[0]].unit)
               }
             }
           })
@@ -889,7 +857,7 @@ export default {
                   const dataIndex = data.dataIndex
                   if(dataIndex == 0) { //第一个点
                     if(dataIndex + 1 < lineData.length) {
-                      if(lineData[dataIndex + 1].value[1]  == null || lineData[dataIndex + 1].value[1]  == '') {
+                      if(lineData[dataIndex + 1].value[1]  == null || lineData[dataIndex + 1].value[1]  === '') {
                         return 5
                       }
                       return 0
@@ -898,7 +866,7 @@ export default {
                     }
                   } else if(dataIndex == lineData.length - 1) { // 最后一个点
                     if(dataIndex - 1 >= 0) {
-                      if(lineData[dataIndex - 1].value[1]  == null || lineData[dataIndex - 1].value[1]  == '') {
+                      if(lineData[dataIndex - 1].value[1]  == null || lineData[dataIndex - 1].value[1]  === '') {
                         return 5
                       }
                       return 0
@@ -941,15 +909,20 @@ export default {
           })
           if (this.form.length > leftYAxisIndexs.length) {
             let unitMaxObj = {}
+            let unitMinObj = {}
             this.form.forEach((item, index) => {
               if (!leftYAxisIndexs.includes(index)) {
                 if ((item.unit == null || item.unit == '')) {
                   item.data.forEach(d => {
                     if (unitMaxObj['no-unit'] == null) {
                       unitMaxObj['no-unit'] = d.value
+                      unitMinObj['no-unit'] = d.value
                     } else {
                       if (unitMaxObj['no-unit'] < d.value) {
                         unitMaxObj['no-unit'] = d.value
+                      }
+                      if (unitMinObj['no-unit'] > d.value) {
+                        unitMinObj['no-unit'] = d.value
                       }
                     }
                   })
@@ -957,9 +930,13 @@ export default {
                   item.data.forEach(d => {
                     if (unitMaxObj[item.unit] == null) {
                       unitMaxObj[item.unit] = d.value
+                      unitMinObj[item.unit] = d.value
                     } else {
                       if (unitMaxObj[item.unit] < d.value) {
                         unitMaxObj[item.unit] = d.value
+                      }
+                      if (unitMinObj[item.unit] > d.value) {
+                        unitMinObj[item.unit] = d.value
                       }
                     }
                   })
@@ -967,7 +944,7 @@ export default {
               }
             })
             for(let [key, value] of Object.entries(unitMaxObj)) {
-              if(value === 0) {
+              if(value === 0 && unitMinObj[key] === 0) {
                 unitMaxObj[key] = 1
               }
             }
@@ -978,14 +955,9 @@ export default {
                     unitIndxObj['no-unit'] = unitIndx
                     yAxisOptions.push({
                       type: 'value',
-                      // name: item.unit,
-                      // nameLocation: 'end',
-                      // nameTextStyle: {
-                      //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                      // },
-                      interval: unitMaxObj['no-unit'] / 5,
+                      interval: (unitMaxObj['no-unit'] - unitMinObj['no-unit']) / 5,
                       splitNumber: 5,
-                      min: 0,
+                      min: unitMinObj['no-unit'],
                       max: unitMaxObj['no-unit'],
                       position: 'right',
                       offset: 70 * (unitIndx - 1),
@@ -1013,14 +985,7 @@ export default {
                           if (parseFloat(value).toString() === "NaN") {
                             return value
                           }
-                          // let v = Math.floor(100 * parseFloat(value)) / 100
-                          // v = this.numUnitTransf(v)
-                          // return v
-                          if (item.unit != '%') {
-                            return this.__tFormatUnit(value, item.unit)
-                          } else { // %的不转换
-                            return parseInt(value * 100) / 100 + item.unit
-                          }
+                          return this.__tFormatUnit(value, item.unit)
                         }
                       }
                     })
@@ -1031,14 +996,9 @@ export default {
                     unitIndxObj[item.unit] = unitIndx
                     yAxisOptions.push({
                       type: 'value',
-                      // name: item.unit,
-                      // nameLocation: 'end',
-                      // nameTextStyle: {
-                      //   color: this.$$theme == 'dark'? "#FFFFFF": "#262626",
-                      // },
-                      interval: unitMaxObj[item.unit] / 5,
+                      interval: (unitMaxObj[item.unit] - unitMinObj[item.unit]) / 5,
                       splitNumber: 5,
-                      min: 0,
+                      min: unitMinObj[item.unit],
                       max: unitMaxObj[item.unit],
                       position: 'right',
                       offset: 70 * (unitIndx - 1),
@@ -1066,14 +1026,7 @@ export default {
                           if (parseFloat(value).toString() === "NaN") {
                             return value
                           }
-                          // let v = Math.floor(100 * parseFloat(value)) / 100
-                          // v = this.numUnitTransf(v)
-                          // return v
-                          if (item.unit != '%') {
-                            return this.__tFormatUnit(value, item.unit)
-                          } else { // %的不转换
-                            return parseInt(value * 100) / 100 + item.unit
-                          }
+                          return this.__tFormatUnit(value, item.unit)
                         }
                       }
                     })
@@ -1091,7 +1044,7 @@ export default {
                       const dataIndex = data.dataIndex
                       if(dataIndex == 0) { //第一个点
                         if(dataIndex + 1 < lineData.length) {
-                          if(lineData[dataIndex + 1].value[1]  == null || lineData[dataIndex + 1].value[1]  == '') {
+                          if(lineData[dataIndex + 1].value[1]  == null || lineData[dataIndex + 1].value[1]  === '') {
                             return 5
                           }
                           return 0
@@ -1100,7 +1053,7 @@ export default {
                         }
                       } else if(dataIndex == lineData.length - 1) { // 最后一个点
                         if(dataIndex - 1 >= 0) {
-                          if(lineData[dataIndex - 1].value[1]  == null || lineData[dataIndex - 1].value[1]  == '') {
+                          if(lineData[dataIndex - 1].value[1]  == null || lineData[dataIndex - 1].value[1]  === '') {
                             return 5
                           }
                           return 0
@@ -1240,6 +1193,8 @@ export default {
         endTime: this.endTime,
         config: this.settingData,
         indicatorParams: this.settingData.indicatorPageSelected.map(item => ({
+          relateResourceId: this.settingData.relateResourceId,
+          relateResourceClass: this.settingData.relateResourceClass,
           resourceClass: item.resourceClass,
           resourceId: item.resourceId,
           name: item.indicatorName,

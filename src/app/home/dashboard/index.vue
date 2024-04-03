@@ -177,7 +177,7 @@
         <hite-button :disabled="selectedWidget == null" @click="confirmAddWidget">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="面板" :visible.sync="dialogSettingWidgetVisible" width="1000px" @close="closeSettingWidgetDialog">
+    <hite-dialog title="面板" :visible.sync="dialogSettingWidgetVisible" width="1200px" @close="closeSettingWidgetDialog">
       <div class="dialog-wrapper">
         <component :is="copyItem.name + '-setting'" v-if="dialogSettingWidgetVisible" :ref="copyItem.name + 'Setting'" :data="copyItem" :dashboardType="dashboardType"/>
       </div>

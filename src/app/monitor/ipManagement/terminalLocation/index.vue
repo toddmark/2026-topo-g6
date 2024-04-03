@@ -21,7 +21,7 @@
         <template v-if="data.column.name == 'resourceLabel'">
           <a
             v-if="data.row.metaClass && !['ipDevice', 'unknownSwitch'].includes(data.row.metaClass)"
-            @click="$router.push({name: 'performanceDetail', params:{id: data.row.resourceId, meta: data.row.metaClass}})"
+            @click="$toPage({name: 'performanceDetail', params:{id: data.row.resourceId, meta: data.row.metaClass}})"
             style="color:#18AFFF"
           >
             {{ data.row.resourceLabel }}

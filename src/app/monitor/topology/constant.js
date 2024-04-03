@@ -132,7 +132,7 @@ export const topoNodeData = {
     performance: {},
     isVirtualNode: false,
     virtualNode: {},
-    nodeLabelType: [nodeLabelOptions[2].value],
+    nodeLabelType: [nodeLabelOptions[1].value],
   },
   // "name": "string",
   // "parentId": 0,

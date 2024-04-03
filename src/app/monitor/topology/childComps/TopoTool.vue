@@ -257,7 +257,7 @@
           key="addPhyNode"
           content="点击添加物理图元"
           placement="bottom"
-          v-if="toolConfig.name !== 'default_topology'"
+          v-if="!isWholeNetTopo(toolConfig.name)"
         >
           <span @click="clickToolItem('addPhyNode')" class="tools-item">
             <hite-svg-theme icon="#icon-tianjiajiedian" />
@@ -388,15 +388,8 @@
       </el-tooltip>
 
       <!-- 同步设置 -->
-      <div
-        v-if="!isEdit && graph && toolConfig.name !== 'default_topology'"
-        v-permission="handlePermission()"
-      >
-        <el-tooltip
-          key="syncSet"
-          content="同步设置"
-          placement="bottom"
-        >
+      <div v-if="!isEdit && graph" v-permission="handlePermission()">
+        <el-tooltip key="syncSet" content="同步设置" placement="bottom">
           <span @click="clickToolItem('syncSet')" class="tools-item">
             <el-popover
               placement="bottom-start"
@@ -439,7 +432,12 @@
 
       <!-- 自动发现 -->
       <el-tooltip
-        v-if="!isEdit && graph && toolConfig.name === 'default_topology'"
+        v-if="
+          !isEdit &&
+          graph &&
+          isWholeNetTopo(toolConfig.name) &&
+          $store.getters.roles.includes('administrator')
+        "
         content="自动发现"
         placement="bottom"
       >
@@ -567,8 +565,13 @@ import {
   nodeLabelOptions,
   linkLabelOptions,
 } from "../constant.js";
-import { executeAnimation, formatEdgeColor } from "../g6Assets/utils.js";
+import {
+  executeAnimation,
+  formatEdgeColor,
+  isWholeNetTopo,
+} from "../g6Assets/utils.js";
 import componentType from "../../moSetting/componentType";
+const SPECIAL = "~special~";
 export default {
   name: "TopoTool",
   props: {
@@ -650,6 +653,7 @@ export default {
   watch: {
     topoConfig(newVal) {
       this.toolConfig = newVal;
+      this.searchLabel = "";
       if (newVal.nodeLabelType) {
         this.nodeLabelType = newVal.nodeLabelType;
       }
@@ -1004,18 +1008,30 @@ export default {
     },
 
     changeSearchLabel(val, focus = true) {
-      const trueId = val.substring(4);
-      const target = this.graph.findById(trueId);
-      if (target) {
-        target.setState("selected", true);
-        executeAnimation(target, this.graph, focus);
+      if (val === "") {
+        return;
+      }
+      if (val.includes(SPECIAL)) {
+        val = val.replace(SPECIAL, "");
+        const trueId = val.substring(4);
+        const target = this.graph.findById(trueId);
+        if (target) {
+          // 精确点击
+          target.setState("selected", true);
+          executeAnimation(target, this.graph, focus);
+        }
       } else {
+        // 模糊搜索
         this.clickToolItem("search");
+        // 清空方便实现重复搜索
+        setTimeout(() => {
+          this.searchLabel = "";
+        }, 1000);
       }
     },
 
     specialId(prefix, id) {
-      return prefix + id;
+      return prefix + id + SPECIAL;
     },
 
     handlePermission() {
@@ -1024,6 +1040,9 @@ export default {
       //   return true;
       // } else {
       // }
+    },
+    isWholeNetTopo(name) {
+      return isWholeNetTopo(name);
     },
   },
 };

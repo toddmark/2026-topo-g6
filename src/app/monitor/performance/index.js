@@ -1,10 +1,12 @@
 import resourceService from '@/api/cmdb/resourceService.js';
 import formService from '@/api/form/formService.js';
 import formDataService from "@/api/form/formDataService.js";
+import discoveryMixin from "@/app/resource/db/discoveryMixin.js"
 
 export default {
   props: {
   },
+  mixins:[discoveryMixin],
   components: {
   },
   computed: {
@@ -84,11 +86,13 @@ export default {
       });
     },
     rowAction(row, index, action) {
-      if (action == "config") {
+      if (action === "discovery") {
+        this.openResourceDiscovery(row);
+      }else if (action === "config") {
         this.goConfig(row);
-      } else if (action == "start") {
+      } else if (action === "start") {
         this.start(row);
-      } else if (action == "stop") {
+      } else if (action === "stop") {
         this.stop(row);
       }
     },
@@ -97,7 +101,7 @@ export default {
     },
     batch(val){
       let selection = this.$refs.table.getSelection();
-      if(selection.length == 0) {
+      if(selection.length === 0) {
         this.$message({
           message: '请至少选择一条记录',
           type: 'warning'
@@ -165,7 +169,15 @@ export default {
                   }},
                   { name: "stop", label: "停用", icon: "stop", act: this.rowAction, permission: "monitor:performance:enable", hide: true, validate:(row, index)=>{
                     return row.monitorState == "1";
-                  }}
+                  }},
+                  {
+                    name: "discovery",
+                    label: "刷新",
+                    icon: "&#xe67b;",
+                    hide: true,
+                    act: this.rowAction,
+                    validate: this.validateDiscovery
+                  },
                 ]
               };
               let tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);

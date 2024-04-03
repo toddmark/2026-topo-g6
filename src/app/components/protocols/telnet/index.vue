@@ -217,6 +217,7 @@ export default {
     },
     handleVxtermClose() {
       this.xtermVisiable = false;
+      this.result = false;
       this.closeTool();
     },
   },

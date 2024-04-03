@@ -270,7 +270,7 @@ export default {
       const res = this.__getMetaClass(meta)
       if(res && res.children && res.children.length > 0) {
         res.children.forEach(child => {
-          this.addMeta(child, metaArr)
+          this.addMeta(child.name, metaArr)
         })
       }
     },
@@ -279,10 +279,11 @@ export default {
       const model = JSON.parse(JSON.stringify(config));
       if(this.source == 'timeline') {
         model.filters = this.__andFilters(model.filters, this.alarmTimeLineConfig.filters)
+      } else if(this.source == 'topo') {
+        model.filters = this.__andFilters(model.filters, this.alarmTimeLineConfig.filters)
+      } else if(this.source == 'alarmDetail') {
+        model.filters = this.__andFilters(model.filters, this.alarmTimeLineConfig.filters)
       }
-      const { treeData } = getTreeData(this.targetTypes, this.excludeAlarmType);
-      this.treeData = treeData;
-      this.initAlarmCount(this.alarmTimeLineConfig);
       if(!this.isExport) {
         alarmService.queryAlarmList(model).then((res) => {
           if (res.status == 200) {
@@ -387,33 +388,6 @@ export default {
         return "";
       } else {
         return "#339F28";
-      }
-    },
-    //参数是告警时间，返回的是告警时长
-    alarmDuration(time1, time2) {
-      let now = Math.floor((time1 - time2) / 1000);
-      let h = 0;
-      let m = 0;
-      let s = 0;
-      let d = 0;
-      if (now < 60) {
-        s = now;
-        return s + "秒";
-      } else if (now >= 60 && now < 3600) {
-        m = Math.floor(now / 60);
-        s = now % 60;
-        return m + "分" + s + "秒";
-      } else if (now >= 3600 && now < 86400) {
-        h = Math.floor(now / 3600);
-        m = Math.floor((now % 3600) / 60);
-        s = now % 60;
-        return h + "时" + m + "分" + s + "秒";
-      } else {
-        d = Math.floor(now / 86400);
-        h = Math.floor((now % 86400) / 3600);
-        m = Math.floor((now % 3600) / 60);
-        s = now % 60;
-        return d + "天" + h + "时" + m + "分" + s + "秒";
       }
     },
     popConfirmAlarm({ id }) {
@@ -576,7 +550,32 @@ export default {
           if(this.$route.query.alarmType != null && this.$route.query.alarmType !== '') {
             recentRecoverIntervalFilter.push(this.__newFilter('alarmType', 'IN', this.$route.query.alarmType.split(','), 'AND'))
           }
-          this.alarmTimeLineConfig.filters = this.__andFilters(recentRecoverIntervalFilter, this.alarmTimeLineConfig.filters, 'OR')
+          this.alarmTimeLineConfig.filters = this.__andFilters(recentRecoverIntervalFilter, this.alarmTimeLineConfig.filters)
+        }
+      } else if(this.source == 'topo') {
+        if(this.$route.params.resourceId != null && this.$route.params.resourceId != -1) {
+          this.alarmTimeLineConfig.filters.push(this.__newFilter('resourceId', 'EQ', this.$route.params.resourceId, 'AND'))
+        }
+      } else if(this.source == 'alarmDetail') {
+        if(this.$route.params.resourceId != null && this.$route.params.resourceId != -1) {
+          this.alarmTimeLineConfig.filters.push(this.__newFilter('resourceId', 'EQ', this.$route.params.resourceId, 'AND'))
+        }
+        if(this.$route.params.detectorId != null && this.$route.params.detectorId != -1) {
+          this.alarmTimeLineConfig.filters.push(this.__newFilter('detectorId', 'EQ', this.$route.params.detectorId, 'AND'))
+        }
+        if(this.$route.query.alarmType != null && this.$route.query.alarmType !== '') {
+          this.alarmTimeLineConfig.filters.push(this.__newFilter('alarmType', 'EQ', this.$route.query.alarmType, 'AND'))
+          this.targetTypes = [this.config.alarmType];
+        }
+        if(this.$route.query.isOffAlarm != null && this.$route.query.isOffAlarm !== '') {
+          const isOffAlarm = Boolean(this.$route.query.isOffAlarm)
+          if(isOffAlarm) {
+            this.alarmTimeLineConfig.filters.push(this.__newFilter('indicatorId', 'EQ', -1, 'AND'))
+          } else {
+            this.alarmTimeLineConfig.filters.push(this.__newFilter('indicatorId', 'NE', -1, 'AND'))
+          }
+        } else {
+          this.alarmTimeLineConfig.filters.push(this.__newFilter('indicatorId', 'NE', -1, 'AND'))
         }
       } else { // 不是从实时告警跳转过来的
         if(this.$route.params.resourceId != null && this.$route.params.resourceId != -1) {
@@ -595,6 +594,9 @@ export default {
           this.targetTypes = [this.config.alarmType];
         }
       }
+      const { treeData } = getTreeData(this.targetTypes, this.excludeAlarmType);
+      this.treeData = treeData;
+      this.initAlarmCount(this.alarmTimeLineConfig);
     }
   },
 };

@@ -15,70 +15,32 @@
               v-if="showText">
       <template v-slot:append>
         <!-- <div class="append-icon" v-if="!disabled"> -->
-        <el-dropdown v-if="!disabled" ref="drop" trigger="click" placement="bottom-end" :hide-on-click="false"
-                     @visible-change="handleDDVisibleChange">
-          <div class="append-icon">
-            <svg-icon :icon-class="icon" style="width: 16px; height: 16px" :class-name="icon"/>
-          </div>
-
-          <el-dropdown-menu slot="dropdown" ref="dropdownMenu" :split-button="true" class="ip-range-dropdown-menu">
-            <div class="dropdown-menu-main">
-              <div class="dropdown-menu-main-header">
-                <el-tabs v-if="ifHasBeenShown" v-model="add.mode" class="dropdown-menu-main-header-tabs"
-                         @tab-click="handleModeTabClick">
-                  <el-tab-pane v-for="opt in options" :name="opt.value" :key="opt.value">
-                    <span class="tab-label" slot="label">{{ opt.label }}</span>
-                  </el-tab-pane>
-                </el-tabs>
-                <hite-button class="dropdown-menu-main-cfm-btn" @click="confirmAdd" type="text" size="mini">确定
-                </hite-button>
-              </div>
-              <div class="dropdown-menu-main-body">
-                <hite-ip ref="begin" v-model="add.begin" :ifValidateOnChange="false"
-                         :ifValidateOnBlur="false"></hite-ip>
-                <span class="ip-split" v-if="add.mode == 'subnet'">/</span>
-                <hite-radio-group v-model="add.end" class="ip-radio-group" type="button" v-if="add.mode == 'subnet'"
-                                  :options="[{ value: '24', label: 'C类' }, { value: '16', label: 'B类' }, { value: '8', label: 'A类' }]"></hite-radio-group>
-                <span class="ip-split" v-if="add.mode == 'range'">-</span>
-                <hite-ip ref="end" :readonlys="[false, false, false, false]" v-model="add.end"
-                         v-if="add.mode == 'range'" :ifValidateOnChange="false" :ifValidateOnBlur="false"></hite-ip>
-              </div>
-            </div>
-          </el-dropdown-menu>
-        </el-dropdown>
+        <ip-range-dropdown
+          v-if="!disabled"
+          :icon="icon"
+          :mode.sync="add.mode"
+          :begin.sync="add.begin"
+          :end.sync="add.end"
+          :modes="modes"
+          :defaultMode="defaultMode"
+          @confirm="handleIpRangeDropdownConfirm"
+        >
+        </ip-range-dropdown>
         <!-- </div> -->
       </template>
     </el-input>
-    <el-dropdown v-if="!disabled && !showText" ref="drop" trigger="click" placement="bottom-end" :hide-on-click="false"
-                 @visible-change="handleDDVisibleChange">
-      <div class="dropdown-icon">
-        <svg-icon :icon-class="icon" style="width: 16px; height: 16px" :class-name="icon"/>
-      </div>
-
-      <el-dropdown-menu slot="dropdown" ref="dropdownMenu" :split-button="true" class="ip-range-dropdown-menu">
-        <div class="dropdown-menu-main">
-          <div class="dropdown-menu-main-header">
-            <el-tabs v-if="ifHasBeenShown" v-model="add.mode" class="dropdown-menu-main-header-tabs"
-                     @tab-click="handleModeTabClick">
-              <el-tab-pane v-for="opt in options" :name="opt.value" :key="opt.value">
-                <span class="tab-label" slot="label">{{ opt.label }}</span>
-              </el-tab-pane>
-            </el-tabs>
-            <hite-button class="dropdown-menu-main-cfm-btn" @click="confirmAdd" type="text" size="mini">确定
-            </hite-button>
-          </div>
-          <div class="dropdown-menu-main-body">
-            <hite-ip ref="begin" v-model="add.begin" :ifValidateOnChange="false" :ifValidateOnBlur="false"></hite-ip>
-            <span class="ip-split" v-if="add.mode == 'subnet'">/</span>
-            <hite-radio-group v-model="add.end" class="ip-radio-group" type="button" v-if="add.mode == 'subnet'"
-                              :options="[{ value: '24', label: 'C类' }, { value: '16', label: 'B类' }, { value: '8', label: 'A类' }]"></hite-radio-group>
-            <span class="ip-split" v-if="add.mode == 'range'">-</span>
-            <hite-ip ref="end" :readonlys="[false, false, false, false]" v-model="add.end" v-if="add.mode == 'range'"
-                     :ifValidateOnChange="false" :ifValidateOnBlur="false"></hite-ip>
-          </div>
-        </div>
-      </el-dropdown-menu>
-    </el-dropdown>
+    <ip-range-dropdown
+      v-if="!disabled && !showText"
+      :icon="icon"
+      :mode.sync="add.mode"
+      :begin.sync="add.begin"
+      :end.sync="add.end"
+      :modes="modes"
+      :defaultMode="defaultMode"
+      iconWrapperClass="dropdown-icon"
+      @confirm="handleIpRangeDropdownConfirm"
+    >
+    </ip-range-dropdown>
   </div>
 </template>
 
@@ -126,18 +88,9 @@ export default {
     }
   },
   data() {
-    let ops = {
-      "ip": {value: 'ip', label: 'IP'},
-      "subnet": {value: 'subnet', label: '子网'},
-      "range": {value: 'range', label: '网段'},
-    }
     let modes = this.modes;
     if (!Array.isArray(modes)) {
       modes = modes.split(",");
-    }
-    let options = [];
-    for (let mode of modes) {
-      options.push(ops[mode]);
     }
     let end = this.defaultMode == "subnet" ? "24" : "";
     let data = [];
@@ -154,10 +107,7 @@ export default {
         begin: "",
         end: end,
         mode: this.defaultMode,
-        // 记录上次选择的mode
-        lastSelectedMode: this.defaultMode,
       },
-      options: options,
       inputWidth: 0,
       initialInputHeight: 0,
       // tabs是否展示过
@@ -206,24 +156,6 @@ export default {
         }
         this.resetInputHeight();
       }
-    },
-    "add.mode": {
-      handler(val) {
-        if (val == "subnet") {
-          this.add.end = "24";
-        } else if (val == "range") {
-          this.add.end = this.add.begin;
-        } else {
-          this.add.end = "";
-        }
-      }
-    },
-    "add.begin": {
-      handler(val) {
-        if (this.add.mode == "range") {
-          this.add.end = val;
-        }
-      }
     }
   },
   methods: {
@@ -246,43 +178,6 @@ export default {
     },
     remove(index) {
       this.data.splice(index, 1);
-    },
-    confirmAdd() {
-      if (!this.$refs.begin.validate()) {
-        this.$error("请填写正确的IP地址");
-        return;
-      }
-      let r = this.add.begin;
-      if (this.add.mode == "range") {
-        if (!this.$refs.end.validate()) {
-          this.$error("请填写正确的IP地址");
-          return;
-        }
-        r = r + "-" + this.add.end;
-      } else if (this.add.mode == "subnet") {
-        r = r + "/" + this.add.end;
-      }
-      if (this.multiple || this.data.length == 0) {
-        this.data.push(r);
-      } else {
-        this.$set(this.data, 0, r);
-      }
-      this.closeAdd();
-      this.$nextTick(() => {
-        this.$emit('confirm')
-      })
-    },
-    addChange(val) {
-      if (val) {
-      } else {
-        this.closeAdd()
-      }
-    },
-    closeAdd() {
-      this.$refs.drop.hide();
-      this.add.mode = this.defaultMode;
-      this.add.begin = "";
-      this.add.end = "";
     },
     resetInputHeight() {
       this.$nextTick(() => {
@@ -314,39 +209,21 @@ export default {
         input.style.height = height
       });
     },
-    enterClick(event) {
-      this.confirmAdd();
-    },
-    handleModeTabClick() {
-      this.add.lastSelectedMode = this.add.mode;
-      // 重新渲染dropdown-menu的位置
-      this.$nextTick(() => {
-        this.$refs.dropdownMenu.updatePopper();
-      });
-    },
-    handleEnterKeyDown(e) {
-      const key = e.keyCode
-
-      // keycode of enter key
-      if (key === 13) {
-        this.confirmAdd();
-      }
-    },
-    handleDDVisibleChange(val) {
-      this.ifHasBeenShown = true;
-      // 显示时监听按下enter，隐藏时移除
-      if (val) {
-        this._handleEnterKeyDown = this.handleEnterKeyDown.bind(this);
-        document.addEventListener("keydown", this._handleEnterKeyDown);
-      } else {
-        document.removeEventListener("keydown", this._handleEnterKeyDown);
-        this._handleEnterKeyDown = null;
-      }
-    },
     validateOnChange(val) {
       if (this.ifValidateOnChange) {
         this.dispatch('ElFormItem', 'el.form.change', [val]);
       }
+    },
+    handleIpRangeDropdownConfirm(r) {
+      if (this.multiple || this.data.length == 0) {
+        this.data.push(r);
+      } else {
+        this.$set(this.data, 0, r);
+      }
+      
+      this.$nextTick(() => {
+        this.$emit('confirm')
+      })
     },
   }
 };
@@ -406,127 +283,15 @@ export default {
       border: 1px solid var(--date-editor-border-color);
     }
   }
+}
 
-
+::v-deep {
   .dropdown-icon {
     padding-left: 8px;
     padding-right: 8px;
     height: 30px;
     line-height: 30px;
     cursor: pointer;
-  }
-}
-
-.ip-range-dropdown-menu {
-  background: var(--el-dialog__body-bg);
-  border: 1px solid var(--el-collapse-item-border-color);
-  padding-top: 0;
-  padding-bottom: 0;
-
-  .dropdown-menu-main {
-    padding-bottom: 10px;
-    // min-width: 300px;
-    min-width: 216px;
-
-    .dropdown-menu-main-header {
-      position: relative;
-
-      .dropdown-menu-main-cfm-btn {
-        position: absolute;
-        right: 0;
-        top: 0;
-        border: none;
-        padding: 6px 8px 2px 0;
-      }
-    }
-
-    .dropdown-menu-main-body {
-      display: flex;
-      margin: 10px 8px 0;
-      font-size: 14px;
-
-      .ips-wrapper {
-        width: 168px;
-        padding: 0 10px;
-        font-size: 14px;
-      }
-
-      .ip-split {
-        font-size: 14px;
-        height: 32px;
-        line-height: 32px;
-        margin-left: 4px;
-        margin-right: 4px;
-        color: var(--ip-range-split-color);
-      }
-    }
-  }
-}
-
-::v-deep {
-  .dropdown-menu-main-header-tabs {
-    padding-top: 6px;
-
-    &.el-tabs.el-tabs--top .el-tabs__header {
-      margin-bottom: 0;
-
-      .el-tabs__nav-scroll {
-        padding: 0 44px 0 8px;
-
-        .el-tabs__nav {
-          padding-bottom: 2px;
-
-          .el-tabs__item {
-            height: 22px;
-            line-height: 22px;
-            padding: 0;
-
-            .tab-label {
-              padding: 0 8px;
-              user-select: none;;
-            }
-          }
-        }
-      }
-    }
-
-    .dropdown-menu-main-cfm-btn {
-      font-size: 14px;
-    }
-  }
-
-  .dropdown-menu-main-cfm-btn {
-    & > span {
-      display: inline-block;
-      height: 22px;
-      line-height: 22px;
-      color: #39ADFF;
-    }
-  }
-
-
-  .ips-wrapper {
-    .native-input {
-      height: 30px;
-    }
-
-    .dot {
-      height: 30px !important;
-    }
-  }
-
-  .ip-radio-group {
-    .el-radio-button .el-radio-button__inner {
-      padding: 0 5px;
-      color: var(--basic-font-color);
-      background-color: var(--basic-bg-color);
-      border-color: var(--basic-border-color);
-    }
-
-    .el-radio-button__orig-radio:checked + .el-radio-button__inner {
-      color: #39ADFF;
-      border-color: #39ADFF;
-    }
   }
 }
 
@@ -544,6 +309,5 @@ export default {
       }
     }
   }
-
 }
 </style>

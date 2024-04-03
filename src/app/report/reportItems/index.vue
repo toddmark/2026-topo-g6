@@ -39,7 +39,7 @@
                 enum="report_exec_status"
               ></hite-enum>
               <template v-if="data.column.name == 'reportName'">
-                <a @click="$router.push({name: 'reportItemsDetail', params:{id: data.row.id}})" style="color:#18AFFF" v-if="data.row.status == '2'">{{ data.row.reportName }}</a>
+                <a @click="$toPage({name: 'reportItemsDetail', params:{id: data.row.id}})" style="color:#18AFFF" v-if="data.row.status == '2'">{{ data.row.reportName }}</a>
                 <span v-else>{{ data.row.reportName }}</span>
               </template>
             </template>

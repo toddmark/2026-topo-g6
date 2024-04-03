@@ -147,6 +147,7 @@ export default {
       }
 
       this.currentValue = selection.ip;
+      this.$emit("selection-change", selection);
       this.resourceFormVisible = false;
     },
   }

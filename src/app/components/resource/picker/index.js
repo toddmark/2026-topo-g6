@@ -110,6 +110,7 @@ export default {
   watch: {
     value: {
       handler(val) {
+        console.log("🚀 ~ handler ~ val:", val)
         let ids = {};
         if (val != null) {
           if (this.multiple) {
@@ -155,6 +156,7 @@ export default {
             this.first = false
           }
         } else {
+
           if (!this.first) {
             this.$emit("change", val.id, val);
             this.$parent.$emit('el.form.change')
@@ -227,23 +229,22 @@ export default {
         if (val != -1) {
           dataChange = true
           formDataService.get(this.formName, val).then(res => {
-            if(this.recheck == true){
+            if (this.recheck == true) {
               let formName = this.__getMetaForm(res.data.metaClass, "RESOURCE", "config");
-              console.log("fffff");
-              if(this.formName == formName){
+              if (this.formName == formName) {
                 this.setData(res)
-              }else{
+              } else {
                 formDataService.get(formName, val).then(rres => {
-                  if(rres.status == 200){
+                  if (rres.status == 200) {
                     this.setData(rres);
-                  }else{
+                  } else {
                     this.setData(res);
                   }
-                }).catch( ex =>{
+                }).catch(ex => {
                   this.setData(res);
                 })
               }
-            }else{
+            } else {
               this.setData(res);
             }
 
@@ -262,7 +263,7 @@ export default {
         this.first = true
       }
     },
-    setData(res){
+    setData(res) {
       const data = getObject(res.data);
       const ifLabelEmpty = data.label == null;
 

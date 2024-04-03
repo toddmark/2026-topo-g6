@@ -1,4 +1,5 @@
 import { monitorRequest } from '@/api/restful-api'
+import store from "@/store/index.js";
 
 const list = (manufacturer) => {
   return monitorRequest({
@@ -80,6 +81,11 @@ const addModel = (data) => {
     url: '/api/v1/model',
     method: 'post',
     data,
+  }).then(res => {
+    if (res.status === 200) {
+      store.dispatch('meta/updateCacheMM', res.data);
+    }
+    return res;
   })
 }
 
@@ -91,6 +97,11 @@ const editModel = (data) => {
     url: `/api/v1/model/${id}`,
     method: 'put',
     data,
+  }).then(res => {
+    if (res.status === 200) {
+      store.dispatch('meta/updateCacheMM', res.data);
+    }
+    return res;
   })
 }
 
@@ -100,6 +111,11 @@ const deleteModel = (data) => {
     url: `/api/v1/model`,
     method: 'delete',
     data,
+  }).then(res => {
+    if (res.status === 200) {
+      store.dispatch('meta/deleteCacheMMById', data);
+    }
+    return res;
   })
 }
 

@@ -14,7 +14,7 @@
               @change="(value, event) => handleCheckAllChange({ scope, value, event })">查看</el-checkbox>
           </template>
           <template slot-scope="scope">
-            <el-checkbox :value="scope.row._check[scope.column.property]" :disabled="disabled"
+            <el-checkbox :value="scope.row._check[scope.column.property]" :disabled="disabled || scope.row._disabled[scope.column.property]"
               @change="(value, event) => handleCheckChange({ scope, value, event })">查看</el-checkbox>
           </template>
         </el-table-column>

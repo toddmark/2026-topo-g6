@@ -86,6 +86,9 @@ export default {
           bottom: this.data.chartLegendPosition == 'Bottom' ? 5 : 'auto',
           left: this.data.chartLegendPosition == 'Left' || this.data.chartLegendPosition == 'Right' ? this.data.chartLegendPosition.toLowerCase() : 'center',
           type: 'scroll',
+          pageTextStyle: {
+            color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+          },
           textStyle: {
             color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
           },

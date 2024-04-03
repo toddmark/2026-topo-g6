@@ -19,7 +19,7 @@
                     <el-dropdown @command="(cmd) => { setTemplate(cmd, scope.row); }">
                       <i class="iconfont" style="font-size: 16px; line-height: 22px; color: #39ADFF;">&#xe698;</i>
                       <el-dropdown-menu slot="dropdown">
-                        <el-dropdown-item v-for="tp in ops" :command="tp.value" :key="tp.value">{{ tp.label
+                        <el-dropdown-item v-for="tp in getTableRowOpts({ scope })" :command="tp.value" :key="tp.value">{{ tp.label
                         }}</el-dropdown-item>
                       </el-dropdown-menu>
                     </el-dropdown>
@@ -40,7 +40,7 @@
                     <el-dropdown @command="(cmd) => { setTemplate(cmd, scope.row); }">
                       <i class="iconfont" style="font-size: 16px; line-height: 22px; color: #39ADFF;">&#xe698;</i>
                       <el-dropdown-menu slot="dropdown">
-                        <el-dropdown-item v-for="tp in ops" :command="tp.value" :key="tp.value">{{ tp.label
+                        <el-dropdown-item v-for="tp in getTableRowOpts({ scope })" :command="tp.value" :key="tp.value">{{ tp.label
                         }}</el-dropdown-item>
                       </el-dropdown-menu>
                     </el-dropdown>
@@ -156,6 +156,10 @@ export default {
       }).catch(err => {
         console.log(err);
       });
+    },
+    getTableRowOpts({ scope }) {
+      const monitorTemplate = scope.row.monitorTemplate || -1;
+      return this.ops.filter((op) => op.value !== monitorTemplate);
     },
     getTemplateLabel(id) {
       if (id == null) {

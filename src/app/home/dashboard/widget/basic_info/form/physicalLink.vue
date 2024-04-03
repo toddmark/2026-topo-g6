@@ -23,34 +23,34 @@
           </hite-tooltip>
         </tr>
         <tr class="tr">
-          <th>A端资源</th>
+          <th>起点资源</th>
           <td>
             <resource-picker v-model="form.fromId" :meta="'Resource'" :readonly="true"></resource-picker>
           </td>
-          <th>B端资源</th>
+          <th>终点资源</th>
           <td>
             <resource-picker v-model="form.toId" :meta="'Resource'" :readonly="true"></resource-picker>
           </td>
         </tr>
         <tr class="tr">
-          <th>A端IP</th>
+          <th>起点地址</th>
           <hite-tooltip effect="dark" :content="form.fromIp" :disabled="form.fromIp == null || form.fromIp == ''"
                         placement="top-start">
             <td>{{ form.fromIp }}</td>
           </hite-tooltip>
-          <th>B端IP</th>
+          <th>终点地址</th>
           <hite-tooltip effect="dark" :content="form.toIp" :disabled="form.toIp == null || form.toIp == ''"
                         placement="top-start">
             <td>{{ form.toIp }}</td>
           </hite-tooltip>
         </tr>
         <tr class="tr">
-          <th>A端端口</th>
+          <th>起点端口</th>
           <hite-tooltip effect="dark" :content="form.fromPortName"
                         :disabled="form.fromPortName == null || form.fromPortName == ''" placement="top-start">
             <td>{{ form.fromPortName }}</td>
           </hite-tooltip>
-          <th>B端端口</th>
+          <th>终点端口</th>
           <hite-tooltip effect="dark" :content="form.toPortName"
                         :disabled="form.toPortName == null || form.toPortName == ''" placement="top-start">
             <td>{{ form.toPortName }}</td>
@@ -62,11 +62,10 @@
                         :disabled="form.cableType == null || form.cableType == ''" placement="top-start">
             <td>{{ form.cableType == '0' ? '铜缆' : form.monitorState == '1' ? '光纤' : '--' }}</td>
           </hite-tooltip>
-          <th>上行方向</th>
-          <hite-tooltip effect="dark" :content="form.uplinkDirection"
-                        :disabled="form.uplinkDirection == null || form.uplinkDirection == ''" placement="top-start">
-            <td>{{ form.uplinkDirection }}</td>
-          </hite-tooltip>
+          <th>取数资源</th>
+          <td>
+            <resource-picker :value="form.getDataDirection == 'to'? form.toId: form.fromId" :meta="'Resource'" :readonly="true"></resource-picker>
+          </td>
         </tr>
         <tr class="tr">
           <th>管理状态</th>
@@ -82,13 +81,6 @@
               </div>
             </td>
           </hite-tooltip>
-          <th>取数方向</th>
-          <hite-tooltip effect="dark" :content="form.getDataDirection"
-                        :disabled="form.getDataDirection == null || form.getDataDirection == ''" placement="top-start">
-            <td>{{ form.getDataDirection }}</td>
-          </hite-tooltip>
-        </tr>
-        <tr class="tr">
           <th>运行状态</th>
           <hite-tooltip effect="dark"
                         :content="form.workingState == 'online'? '在线': form.workingState == 'offline'? '离线': '未知'"
@@ -101,16 +93,17 @@
               </div>
             </td>
           </hite-tooltip>
+          
         </tr>
         <tr class="tr">
-          <th style="border-bottom: 0 none; vertical-align: top;">系统描述</th>
-          <hite-tooltip effect="dark" :content="form.systemDesc" :disabled="form.systemDesc == null || form.systemDesc == ''" placement="top-start">
+          <th style="border-bottom: 0 none; vertical-align: top;">描述</th>
+          <el-tooltip effect="dark" :content="form.systemDesc" :disabled="form.systemDesc == null || form.systemDesc == ''" placement="top-start">
             <td colspan="3" style="padding-left: 0; padding-right: 0; border-bottom: 0 none;">
                 <textarea v-model="form.systemDesc" readonly class="mul-line-textarea"
                   :style="'padding-top:4px;border-bottom: ' + borderBottom + 'px solid transparent;-webkit-line-clamp:' + lineClampNum + ';height:' + remarkTdHeight + 'px;'">
                 </textarea>
             </td>
-          </hite-tooltip>
+          </el-tooltip>
         </tr>
         </tbody>
       </table>

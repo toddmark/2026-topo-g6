@@ -24,6 +24,7 @@
                   v-model="config.params.ipAddress"
                   :readonlys="[started, started, started, started]"
                   :meta="config.props.metaClass"
+                  @selection-change="handleIpAddressChange"
                 />
               </hite-form-item>
             </hite-col>
@@ -40,7 +41,7 @@
               </hite-form-item>
             </hite-col>
 
-            <hite-col :span="12" v-if="config.params.version == 1 || config.params.version == 2">
+            <hite-col :span="12" v-if="config.params.version == 2">
               <hite-form-item
                 label="读共同体名"
                 prop="readCommunity"
@@ -87,7 +88,7 @@
               </hite-form-item>
             </hite-col>
 
-            <hite-col :span="12" v-if="config.params.version == 1 || config.params.version == 2">
+            <hite-col :span="12" v-if="config.params.version == 2">
               <hite-form-item
                 label="写共同体名"
                 prop="writeCommunity"
@@ -317,6 +318,7 @@ import credentialService from "@/api/monitor/credentialService";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import ipPicker from "@/app/components/ip-picker/index.vue";
 import { validateIp } from "@/components/hite/ip/rule";
+import { fetchCredential } from "../utils/requestWrapper";
 import { getDefaultConfig } from "../utils/config";
 import { versionOpts } from "../utils/constant";
 import screen from "../screen/index.vue";
@@ -518,6 +520,16 @@ export default {
         "this.config.props.visitKeyItems:",
         this.config.props.visitKeyItems
       );
+    },
+    async handleIpAddressChange(selectedItem) {
+      const resourceId = selectedItem.id;
+      const res = await fetchCredential({ resourceId, type: "snmp" });
+
+      if (!res) return;
+
+      const visitKeyItems = res.data;
+
+      this.config.props.visitKeyItems = visitKeyItems;
     },
     visitKeyLoadPage(config) {
       if (!config) {

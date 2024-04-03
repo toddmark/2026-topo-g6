@@ -64,13 +64,13 @@ export default {
           { name: "operator", label: "执行人", width:100}],
         operation:{
           actions: [
-            {name: "del", label: "删除", icon: "delete", permission: "report:record:del", act: this.delReportItems},
             {name: "downloadWord", label: "下载Word",  permission: "report:record:download", icon: "&#xe6a9;", act: this.downloadWord, validate:(row, index)=>{
               return row.status == "2";
             }},
             {name: "downloadPdf", label: "下载PDF", permission: "report:record:download", icon: "&#xe6a8;", act: this.downloadPdf, validate:(row, index)=>{
               return row.status == "2";
             }},
+            {name: "del", label: "删除", icon: "delete", permission: "report:record:del", act: this.delReportItems},
           ]
         },
         sort: { column: 'createdTime',order: 'desc'},
@@ -272,7 +272,9 @@ export default {
     renderContent(h, { node, data, store }) {
       return (
         <div class="custom-tree-node">
-          <div class="label-icon">{data.label}</div>
+          <hite-tooltip content={data.label}>
+            <div class="label-icon">{data.label}</div>
+          </hite-tooltip>
         </div>
       );
     }

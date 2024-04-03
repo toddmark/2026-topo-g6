@@ -85,6 +85,7 @@ export default {
             },
           ],
         },
+        sort: {column: 'updatedTime', order: 'desc'},
       },
       page: [],
       // model dialog start
@@ -163,7 +164,7 @@ export default {
 
       const ifReloadSameTreeNode =
         data && this.selectedData && data.name === this.selectedData.name;
-      
+
         // 记录新节点
       this.selectedData = data;
 
@@ -171,7 +172,7 @@ export default {
         this.$refs.table.search.mode = "keywords";
         this.tableConfig.pageNum = 1;
       }
-      
+
       this.$refs.table.reloadData();
     },
     async refreshTree({ selectedName }) {
@@ -315,7 +316,7 @@ export default {
     },
     async openModelDialogToAdd() {
       if (!this.selectedData) return;
-      
+
       this.modelDialogTitle = "新增型号";
       this.modelForm = {
         ...getDefaultModelForm(),
@@ -387,6 +388,7 @@ export default {
           .deleteModel(deletingIds)
           .then((res) => {
             if (res.status === 200) {
+              this.$refs.table.reloadData();
               this.$deleteInfo(res.data);
             } else {
               this.$errorTip("删除失败:" + res.message);
@@ -410,6 +412,7 @@ export default {
           .deleteModel([id])
           .then((res) => {
             if (res.status === 200) {
+              this.$refs.table.reloadData();
               this.$deleteInfo(res.data);
             } else {
               // this.$message({

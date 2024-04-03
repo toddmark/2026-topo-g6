@@ -11,6 +11,7 @@ export default {
     setDirty(){
       this.$pageDirty = true;
       this.$emit("dirty", true);
+      console.log("dttt", this.element.name);
     },
     initPropertyValue(val){
       if(this.element.property != null && this.element.property != ""){

@@ -312,8 +312,9 @@ export default {
       queries[queryKey] = row[key];
       return queries;
     },
-    getCellValue(row, name) {
+    getCellValue(row, column) {
       try {
+        let name = column.name;
         // 如果name的组成形式是 A.B，则先要判断row.A是否为null，否则直接获取，容易报错Cannot read properties of null
         const ns = name.split('.')
         if (ns.length > 1) {
@@ -330,16 +331,25 @@ export default {
         }
         let result = eval("row." + name);
         if (result != null) {
-          return result;
+          if(column.unit != null && column.unit != ""){
+            return this.__tFormatUnit(result, column.unit);
+          }else{
+            return result;
+          }
         }
       } catch (ex) {
         console.log(ex);
       }
       return "";
     },
-    getPerfCellValue(row, name) {
+    getPerfCellValue(row, column) {
+      let name = column.name;
       const {resourceId2Indicator} = this;
-      return resourceId2Indicator[row.id] && resourceId2Indicator[row.id][name]
+      let result = resourceId2Indicator[row.id] && resourceId2Indicator[row.id][name];
+      if(result != null && column.unit != null && column.unit != ""){
+        return this.__tFormatUnit(result, column.unit);
+      }
+      return result;
     },
     evalHtml(row, html) {
       try {
