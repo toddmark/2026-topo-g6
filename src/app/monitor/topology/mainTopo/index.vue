@@ -198,7 +198,7 @@ const originConfigInit = {
     floatImg: { img: "" },
     bgStyle: "",
   },
-  labelColor: "#263238",
+  labelColor: window.localStorage.getItem("theme") === "dark" ? "#FFFFFF" : "#263238",
   eagleEye: true,
   name: "",
   nodeStyle: "normal" || "card",
@@ -383,7 +383,7 @@ export default {
       }
       if (!this.config.linkLabelType) {
         // none port
-        this.config.linkLabelType = [linkLabelOptions[2].value];
+        this.config.linkLabelType = [];
       }
 
       if (isWholeNetTopo(this.config.name)) {
