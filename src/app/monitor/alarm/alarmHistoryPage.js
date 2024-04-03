@@ -255,6 +255,12 @@ export default {
     this.$refs.table.reloadData()
   },
   created() {
+    if(this.$route.query.alarmType != null && this.$route.query.alarmType !== '') {
+      const alarmTypes = this.$route.query.alarmType.split(',')
+      if(!alarmTypes.includes(this.currTreeType)) {
+        this.currTreeType = alarmTypes[0]
+      }
+    }
     this.config.alarmType = this.currTreeType
     this.config.alarmStatus = this.currTreeId < 0 ? null : this.currTreeId%2 === 1 ? 'ALARM' : 'RECOVER'
     this.initQueryCondition()
