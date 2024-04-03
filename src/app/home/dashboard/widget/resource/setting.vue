@@ -68,15 +68,6 @@
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="属性设置" prop="propertiesArr">
-                      <hite-checkbox-group v-model="form.propertiesArr">
-                        <hite-checkbox label="resource">资源数量</hite-checkbox>
-                        <hite-checkbox label="workingState">在线数量</hite-checkbox>
-                        <hite-checkbox label="alarm">告警数量</hite-checkbox>
-                      </hite-checkbox-group>
-                    </hite-form-item>
-                  </hite-col>
-                  <hite-col :span="12">
                     <hite-form-item label="图形属性">
                       <hite-checkbox-group v-model="form.graphProps">
                         <hite-checkbox label="showLegend">图例</hite-checkbox>

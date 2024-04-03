@@ -48,7 +48,7 @@ export default {
     init() {
       widgetService.queryWidgetByName.call(this, 'resource', {
         resource: this.settingData.resource,
-        properties: this.settingData.propertiesArr.join(',')
+        properties: "resource,workingState,offline,unknown"
       }).then(res => {
         if (res.status == 200) {
           this.form = res.data
@@ -63,90 +63,68 @@ export default {
             this.showNoData = true
             return
           }
-          if (!this.settingData.propertiesArr || this.settingData.propertiesArr.length == 0) {
-            if (this.myChart) {
-              this.myChart.dispose()
-              this.myChart = null;
-            }
-            this.showNoData = true
-            return
-          }
           this.showNoData = false
           if (this.myChart == null || this.myChart.isDisposed()) {
             this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
           }
-          const series = []
-          const legendData = []
+          
           let maxValue = 0
-          this.settingData.propertiesArr.forEach(prop => {
-            let seriesData = null
-            if (prop == 'resource') {
-              seriesData = this.form.map((item, index) => {
-                if (maxValue < item.count) {
-                  maxValue = item.count
-                }
-                return {
-                  value: [item.label, item.count],
-                  label: {
-                    color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
-                    show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1 && item.count != null && item.count != 0,
-                  }
-                }
-              })
-            } else if (prop == 'workingState') {
-              seriesData = this.form.map((item, index) => {
-                if (maxValue < item.workingState) {
-                  maxValue = item.workingState
-                }
-                return {
-                  value: [item.label, item.workingState],
-                  label: {
-                    color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
-                    show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1 && item.workingState != null && item.workingState != 0,
-                  }
-                }
-              })
-            } else {
-              seriesData = this.form.map((item, index) => {
-                if (maxValue < item.alarm) {
-                  maxValue = item.alarm
-                }
-                return {
-                  value: [item.label, item.alarm],
-                  label: {
-                    color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
-                    show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1 && item.alarm != null && item.alarm != 0,
-                  }
-                }
-              })
+
+          const workingStateSeriesData = this.form.map((item, index) => {
+            if (maxValue < item.workingState) {
+              maxValue = item.workingState
             }
-            if(maxValue == 0) {
-              maxValue = 1
+            return {
+              value: [item.label, item.workingState, item],
+              label: {
+                color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+                show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1 && item.workingState != null && item.workingState != 0,
+              }
             }
-            legendData.push({
-              name: prop == 'resource' ? '资源数量' : prop == 'workingState' ? '在线数量' : '告警数量',
-              itemStyle: {
-                color: prop == 'resource' ? '#2F8FFF' : prop == 'workingState' ? '#4BC53F' : '#E52626'
-              },
-            })
-            series.push({
+          })
+          const offlineSeriesData = this.form.map((item, index) => {
+            if (maxValue < item.offline) {
+              maxValue = item.offline
+            }
+            return {
+              value: [item.label, item.offline, item],
+              label: {
+                color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+                show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1 && item.offline != null && item.offline != 0,
+              }
+            }
+          })
+          const unknownSeriesData = this.form.map((item, index) => {
+            if (maxValue < item.unknown) {
+              maxValue = item.unknown
+            }
+            return {
+              value: [item.label, item.unknown, item],
+              label: {
+                color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+                show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1 && item.unknown != null && item.unknown != 0,
+              }
+            }
+          })
+          const series = [
+            {
               type: 'line',
-              name: prop == 'resource' ? '资源数量' : prop == 'workingState' ? '在线数量' : '告警数量',
+              name: '在线数量',
               symbolSize: (params, data) => {
                 if(params[1] != null && params[1] !== '') {
                   const dataIndex = data.dataIndex
                   if(dataIndex == 0) { //第一个点
-                    if(dataIndex + 1 < seriesData.length) {
-                      if(seriesData[dataIndex + 1].value[1]  == null || seriesData[dataIndex + 1].value[1]  === '') {
+                    if(dataIndex + 1 < workingStateSeriesData.length) {
+                      if(workingStateSeriesData[dataIndex + 1].value[1]  == null || workingStateSeriesData[dataIndex + 1].value[1]  === '') {
                         return 5
                       }
                       return 0
                     } else { // 只有一个点
                       return 5
                     }
-                  } else if(dataIndex == seriesData.length - 1) { // 最后一个点
+                  } else if(dataIndex == workingStateSeriesData.length - 1) { // 最后一个点
                     if(dataIndex - 1 >= 0) {
-                      if(seriesData[dataIndex - 1].value[1]  == null || seriesData[dataIndex - 1].value[1]  === '') {
+                      if(workingStateSeriesData[dataIndex - 1].value[1]  == null || workingStateSeriesData[dataIndex - 1].value[1]  === '') {
                         return 5
                       }
                       return 0
@@ -154,7 +132,7 @@ export default {
                       return 0
                     }
                   } else {
-                    if((seriesData[dataIndex - 1].value[1]  != null && seriesData[dataIndex - 1].value[1]  !== '') || (seriesData[dataIndex + 1].value[1]  != null && seriesData[dataIndex + 1].value[1]  !== '')) {
+                    if((workingStateSeriesData[dataIndex - 1].value[1]  != null && workingStateSeriesData[dataIndex - 1].value[1]  !== '') || (workingStateSeriesData[dataIndex + 1].value[1]  != null && workingStateSeriesData[dataIndex + 1].value[1]  !== '')) {
                       return 0
                     } else {
                       return 5
@@ -162,9 +140,6 @@ export default {
                   }
                 }
                 return 0
-              },
-              itemStyle: {
-                color: prop == 'resource' ? '#2F8FFF' : prop == 'workingState' ? '#4BC53F' : '#E52626'
               },
               areaStyle: {
                 color: {
@@ -175,17 +150,127 @@ export default {
                   y2: 1,
                   colorStops: [{
                     offset: 0,
-                    color: this.toColorRgba(prop == 'resource' ? '#2F8FFF' : prop == 'workingState' ? '#4BC53F' : '#E52626', 0.3) // 0% 处的颜色
+                    color: this.toColorRgba('#4BC53F', 0.3) // 0% 处的颜色
                   }, {
                     offset: 1,
-                    color: this.toColorRgba(prop == 'resource' ? '#2F8FFF' : prop == 'workingState' ? '#4BC53F' : '#E52626', 0) // 100% 处的颜色
+                    color: this.toColorRgba('#4BC53F', 0) // 100% 处的颜色
                   }],
                   global: false // 缺省为 false
                 }
               },
-              data: seriesData,
-            })
-          })
+              data: workingStateSeriesData,
+            },
+            {
+              type: 'line',
+              name: '离线数量',
+              symbolSize: (params, data) => {
+                if(params[1] != null && params[1] !== '') {
+                  const dataIndex = data.dataIndex
+                  if(dataIndex == 0) { //第一个点
+                    if(dataIndex + 1 < offlineSeriesData.length) {
+                      if(offlineSeriesData[dataIndex + 1].value[1]  == null || offlineSeriesData[dataIndex + 1].value[1]  === '') {
+                        return 5
+                      }
+                      return 0
+                    } else { // 只有一个点
+                      return 5
+                    }
+                  } else if(dataIndex == offlineSeriesData.length - 1) { // 最后一个点
+                    if(dataIndex - 1 >= 0) {
+                      if(offlineSeriesData[dataIndex - 1].value[1]  == null || offlineSeriesData[dataIndex - 1].value[1]  === '') {
+                        return 5
+                      }
+                      return 0
+                    } else { // 只有一个点
+                      return 0
+                    }
+                  } else {
+                    if((offlineSeriesData[dataIndex - 1].value[1]  != null && offlineSeriesData[dataIndex - 1].value[1]  !== '') || (offlineSeriesData[dataIndex + 1].value[1]  != null && offlineSeriesData[dataIndex + 1].value[1]  !== '')) {
+                      return 0
+                    } else {
+                      return 5
+                    }
+                  }
+                }
+                return 0
+              },
+              areaStyle: {
+                color: {
+                  type: 'linear',
+                  x: 0,
+                  y: 0,
+                  x2: 0,
+                  y2: 1,
+                  colorStops: [{
+                    offset: 0,
+                    color: this.toColorRgba('#2F8FFF', 0.3) // 0% 处的颜色
+                  }, {
+                    offset: 1,
+                    color: this.toColorRgba('#2F8FFF', 0) // 100% 处的颜色
+                  }],
+                  global: false // 缺省为 false
+                }
+              },
+              data: offlineSeriesData,
+            },
+            {
+              type: 'line',
+              name: '未知数量',
+              symbolSize: (params, data) => {
+                if(params[1] != null && params[1] !== '') {
+                  const dataIndex = data.dataIndex
+                  if(dataIndex == 0) { //第一个点
+                    if(dataIndex + 1 < unknownSeriesData.length) {
+                      if(unknownSeriesData[dataIndex + 1].value[1]  == null || unknownSeriesData[dataIndex + 1].value[1]  === '') {
+                        return 5
+                      }
+                      return 0
+                    } else { // 只有一个点
+                      return 5
+                    }
+                  } else if(dataIndex == unknownSeriesData.length - 1) { // 最后一个点
+                    if(dataIndex - 1 >= 0) {
+                      if(unknownSeriesData[dataIndex - 1].value[1]  == null || unknownSeriesData[dataIndex - 1].value[1]  === '') {
+                        return 5
+                      }
+                      return 0
+                    } else { // 只有一个点
+                      return 0
+                    }
+                  } else {
+                    if((unknownSeriesData[dataIndex - 1].value[1]  != null && unknownSeriesData[dataIndex - 1].value[1]  !== '') || (unknownSeriesData[dataIndex + 1].value[1]  != null && unknownSeriesData[dataIndex + 1].value[1]  !== '')) {
+                      return 0
+                    } else {
+                      return 5
+                    }
+                  }
+                }
+                return 0
+              },
+              areaStyle: {
+                color: {
+                  type: 'linear',
+                  x: 0,
+                  y: 0,
+                  x2: 0,
+                  y2: 1,
+                  colorStops: [{
+                    offset: 0,
+                    color: this.toColorRgba('#E52626', 0.3) // 0% 处的颜色
+                  }, {
+                    offset: 1,
+                    color: this.toColorRgba('#E52626', 0) // 100% 处的颜色
+                  }],
+                  global: false // 缺省为 false
+                }
+              },
+              data: unknownSeriesData,
+            }
+          ]
+
+          if(maxValue == 0) {
+            maxValue = 1
+          }
           this.options = {
             toolbox: {
               show: false
@@ -193,7 +278,7 @@ export default {
             legend: {
               type: 'scroll',
               show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
-              data: legendData,
+              // data: legendData,
               pageTextStyle: {
                 color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
               },
@@ -215,11 +300,14 @@ export default {
                 if (params == null || params.length == 0) {
                   return ''
                 }
-                let str = params[0].name + '<br />'
-                params.forEach(param => {
-                  str += param.marker + param.seriesName + ':' + param.value[1] + "<br />";
-                })
-                return str;
+                return `
+                  ${params[0].data.value[0]}<br/>
+                  资源数量: ${params[0].data.value[1]}<br/>
+                  在线数量: ${params[0].data.value[2].workingState}<br/>
+                  离线数量: ${params[0].data.value[2].offline}<br/>
+                  未知数量: ${params[0].data.value[2].unknown}<br/>
+                  在线率: ${parseInt(params[0].data.value[2].workingState * 100) / params[0].data.value[2].count}%<br/>
+                `
               }
             },
             xAxis: {
