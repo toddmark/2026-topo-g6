@@ -549,9 +549,11 @@ export default {
           }
           if(this.$route.query.alarmType != null && this.$route.query.alarmType !== '') {
             recentRecoverIntervalFilter.push(this.__newFilter('alarmType', 'IN', this.$route.query.alarmType.split(','), 'AND'))
-            this.targetTypes = this.$route.query.alarmType.split(',')
           }
           this.alarmTimeLineConfig.filters = this.__andFilters(recentRecoverIntervalFilter, this.alarmTimeLineConfig.filters)
+        }
+        if(this.$route.query.alarmType != null && this.$route.query.alarmType !== '') {
+          this.targetTypes = this.$route.query.alarmType.split(',')
         }
       } else if(this.source == 'topo') {
         if(this.$route.params.resourceId != null && this.$route.params.resourceId != -1) {
