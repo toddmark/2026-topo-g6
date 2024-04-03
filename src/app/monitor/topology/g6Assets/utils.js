@@ -259,7 +259,13 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
     }
 
     edge.label = formatEdgeLabel(edge);
-    edge.labelCfg.refY = edge.config.linkLabelType.length * 7;
+    if (edge.labelCfg) {
+      edge.labelCfg.refY = edge.config.linkLabelType?.length * 7 || 0;
+    } else {
+      edge.labelCfg = {
+        refY: 0
+      }
+    }
 
     result.push(edge);
   })
