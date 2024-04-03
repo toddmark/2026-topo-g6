@@ -88,7 +88,7 @@
                     <hite-filter-panel v-model="form.expressions" :columns="columns" v-if="showfilterPanel" :headerTitles="['参数', '指标项名称', '比较符', '阈值', '关联条件']"></hite-filter-panel>
                   </hite-form-item>
                 </hite-row>
-                <hite-row v-if="form.indicator !=null && form.indicator != ''">
+                <hite-row v-if="form.indicator !=null && form.indicator != '' && form.resourceClass != 'Link' && form.resourceClass != 'PhysicalLink'">
                   <hite-col :span="12">
                     <hite-form-item label="快照指标" prop="snapshotIndicator">
                       <hite-reference :items="form.snapshotIndicator" paramKey="id" paramLabel="label" @closeItem="closeSnapshotIndicator" placeholder="请选择">
