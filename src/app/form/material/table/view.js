@@ -66,12 +66,12 @@ export default {
         tableConfig: null
       },
       shell: {
-        currentValue: null,
+        currentValue: this.value,
       },
     };
   },
   created() {
-    this.setCurrentValue(this.value);
+    // this.setCurrentValue(this.value);
     formService.get(this.element.parameters.form).then(res => {
       if (res.status == 200) {
         this.formInstance = res.data;
