@@ -11,7 +11,7 @@
         >
         <hite-button @click="testEvent">测试</hite-button>
         <hite-button
-          v-if="ifDetailMode"
+          v-if="ifDetailMode && !form.enable"
           key="edit"
           @click="goEdit"
           permission="monitor:netStorm:edit"
@@ -605,7 +605,7 @@ export default {
         stormNodeConfigList: [],
         collectorCount: 0,
         stormRate: 30,
-        enable: "",
+        enable: true,
       },
       testResultForm: {},
       linksTable: [],
