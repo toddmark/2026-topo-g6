@@ -8,7 +8,7 @@
   >
     <el-collapse class="collapse" @change="handleChange" v-model="name">
       <el-collapse-item title="基本信息" name="1">
-        <hite-form-item label="图元名称" iStyle=".">
+        <hite-form-item label="图元名称" iStyle="." v-if="!form.resourceId">
           <hite-input
             :maxlength="50"
             @blur="updateNodeInfo"
@@ -31,7 +31,78 @@
         </hite-form-item>
 
         <!-- 物理节点 -->
-        <hite-form-item label="图元下标" iStyle="." v-if="form.resourceId">
+        <div v-if="form.resourceId" class="multi-label-container">
+          <span class="iconfont icon-cuowutishi multi-label-icon"></span>
+          <span class="multi-label-tip">勾选图元下标显示内容</span>
+          <hite-form-item :label="nodeLabelOptions[0].label" iStyle=".">
+            <hite-input
+              :maxlength="50"
+              @blur="updateNodeInfo"
+              v-model="form.label"
+              :class="form.resourceId && 'multi-label-input'"
+            ></hite-input>
+            <hite-checkbox
+              class="multi-label-checkbox"
+              :checked="
+                form.config.nodeLabelType.includes(nodeLabelOptions[0].value)
+              "
+              @change="changeMultiLabel(nodeLabelOptions[0].value)"
+            />
+          </hite-form-item>
+
+          <hite-form-item :label="nodeLabelOptions[1].label" iStyle=".">
+            <hite-input
+              :maxlength="50"
+              @blur="updateNodeInfo"
+              :value="form.config.resourceInfo.label"
+              :class="form.resourceId && 'multi-label-input'"
+              readonly
+            ></hite-input>
+            <hite-checkbox
+              class="multi-label-checkbox"
+              :checked="
+                form.config.nodeLabelType.includes(nodeLabelOptions[1].value)
+              "
+              @change="changeMultiLabel(nodeLabelOptions[1].value)"
+            />
+          </hite-form-item>
+
+          <hite-form-item :label="nodeLabelOptions[2].label" iStyle=".">
+            <hite-input
+              :maxlength="50"
+              @blur="updateNodeInfo"
+              :value="form.config.resourceInfo.ip"
+              :class="form.resourceId && 'multi-label-input'"
+              readonly
+            ></hite-input>
+            <hite-checkbox
+              class="multi-label-checkbox"
+              :checked="
+                form.config.nodeLabelType.includes(nodeLabelOptions[2].value)
+              "
+              @change="changeMultiLabel(nodeLabelOptions[2].value)"
+            />
+          </hite-form-item>
+
+          <hite-form-item :label="nodeLabelOptions[3].label" iStyle=".">
+            <hite-input
+              :maxlength="50"
+              @blur="updateNodeInfo"
+              :value="form.config.resourceInfo.mac"
+              :class="form.resourceId && 'multi-label-input'"
+              readonly
+            ></hite-input>
+            <hite-checkbox
+              class="multi-label-checkbox"
+              :checked="
+                form.config.nodeLabelType.includes(nodeLabelOptions[3].value)
+              "
+              @change="changeMultiLabel(nodeLabelOptions[3].value)"
+            />
+          </hite-form-item>
+        </div>
+
+        <!-- <hite-form-item label="图元下标" iStyle="." v-if="form.resourceId">
           <hite-select
             v-model="form.config.nodeLabelType"
             collapse-tags
@@ -45,7 +116,7 @@
               :label="item.label"
             ></el-option>
           </hite-select>
-        </hite-form-item>
+        </hite-form-item> -->
         <hite-form-item label="图元logo" iStyle=".">
           <img-setting
             :auto-commit="true"
@@ -684,6 +755,17 @@ export default {
         }
         this.$refs.contextMenuList?.setCheckedKeys(this.contextMenuTreeData);
       });
+    },
+    changeMultiLabel(type) {
+      if (this.form.config.nodeLabelType.includes(type)) {
+        this.form.config.nodeLabelType.splice(
+          this.form.config.nodeLabelType.indexOf(type),
+          1
+        );
+      } else {
+        this.form.config.nodeLabelType.push(type);
+      }
+      this.updateNodeInfo();
     },
   },
 };

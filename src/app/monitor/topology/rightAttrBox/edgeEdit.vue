@@ -8,7 +8,8 @@
   >
     <el-collapse class="collapse" @change="handleChange" v-model="name">
       <el-collapse-item title="基本信息" name="1">
-        <hite-form-item label="链路名称" iStyle=".">
+        <!-- 示意链路 -->
+        <hite-form-item v-if="!form.resourceId" label="链路名称" iStyle=".">
           <hite-input
             :maxlength="50"
             @blur="updateNodeInfo"
@@ -19,7 +20,6 @@
             <hite-svg-theme class="icon" :icon="'#icon-zhongzhi'" />
           </span> -->
         </hite-form-item>
-        <!-- 示意链路 -->
         <hite-form-item v-if="!form.resourceId" label="链路下标" iStyle=".">
           <hite-switch
             v-model="form.showLabel"
@@ -29,8 +29,63 @@
           >
           </hite-switch>
         </hite-form-item>
+
         <!-- 物理链路 -->
-        <hite-form-item v-else label="链路下标" iStyle=".">
+        <div v-if="form.resourceId" class="multi-label-container">
+          <span class="iconfont icon-cuowutishi multi-label-icon"></span>
+          <span class="multi-label-tip">勾选图元下标显示内容</span>
+          <hite-form-item :label="linkLabelOptions[0].label" iStyle=".">
+            <hite-input
+              :maxlength="50"
+              @blur="updateNodeInfo"
+              v-model="form.config.labelName"
+              :class="form.resourceId && 'multi-label-input'"
+            ></hite-input>
+            <hite-checkbox
+              class="multi-label-checkbox"
+              :checked="
+                form.config.linkLabelType.includes(linkLabelOptions[0].value)
+              "
+              @change="changeMultiLabel(linkLabelOptions[0].value)"
+            />
+          </hite-form-item>
+
+          <hite-form-item :label="linkLabelOptions[1].label" iStyle=".">
+            <hite-input
+              :maxlength="50"
+              @blur="updateNodeInfo"
+              :value="form.config.resourceInfo.label"
+              :class="form.resourceId && 'multi-label-input'"
+              readonly
+            ></hite-input>
+            <hite-checkbox
+              class="multi-label-checkbox"
+              :checked="
+                form.config.linkLabelType.includes(linkLabelOptions[1].value)
+              "
+              @change="changeMultiLabel(linkLabelOptions[1].value)"
+            />
+          </hite-form-item>
+
+          <hite-form-item :label="linkLabelOptions[2].label" iStyle=".">
+            <hite-input
+              :maxlength="50"
+              @blur="updateNodeInfo"
+              :value="`${form.config.resourceInfo.fromPortName}-${form.config.resourceInfo.fromPortName}`"
+              :class="form.resourceId && 'multi-label-input'"
+              readonly
+            ></hite-input>
+            <hite-checkbox
+              class="multi-label-checkbox"
+              :checked="
+                form.config.linkLabelType.includes(linkLabelOptions[2].value)
+              "
+              @change="changeMultiLabel(linkLabelOptions[2].value)"
+            />
+          </hite-form-item>
+        </div>
+
+        <!-- <hite-form-item v-else label="链路下标" iStyle=".">
           <hite-select
             v-model="form.config.linkLabelType"
             collapse-tags
@@ -44,7 +99,8 @@
               :label="item.label"
             ></el-option>
           </hite-select>
-        </hite-form-item>
+        </hite-form-item> -->
+
         <hite-form-item
           label="线条形状"
           iStyle="."
@@ -469,6 +525,18 @@ export default {
           this.$refs.contextMenuList?.setCheckedKeys(this.contextMenuTreeData);
         });
       }
+    },
+
+    changeMultiLabel(type) {
+      if (this.form.config.linkLabelType.includes(type)) {
+        this.form.config.linkLabelType.splice(
+          this.form.config.linkLabelType.indexOf(type),
+          1
+        );
+      } else {
+        this.form.config.linkLabelType.push(type);
+      }
+      this.updateNodeInfo();
     },
   },
 };
