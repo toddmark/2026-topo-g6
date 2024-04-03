@@ -135,8 +135,6 @@ export default {
       handler() {
         if(this.graph) {
           this.unsave = true
-          this.graph.data(this.graphData)
-          this.graph.render()
         }
       },
       deep: true
