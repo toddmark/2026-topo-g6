@@ -134,8 +134,8 @@ export default {
           this.checkChildren(checkedNode.children);
         }
         checkedNode.children.map((child) => {
+          console.log("🚀 ~ checkedNode.children.map ~ child:", child)
           child.checked = true;
-          // child.disabled = true;
         });
       });
     },
