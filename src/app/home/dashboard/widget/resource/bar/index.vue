@@ -72,6 +72,9 @@ export default {
               type: 'bar',
               name: '在线数量',
               stack: 'total',
+              itemStyle: {
+                color: '#339F28'
+              },
               data: this.form.map(item => ({
                 value: [item.label, item.workingState, item],
                 label: {
@@ -91,6 +94,9 @@ export default {
               type: 'bar',
               name: '离线数量',
               stack: 'total',
+              itemStyle: {
+                color: '#EC3F3F'
+              },
               data: this.form.map(item => ({
                 value: [item.label, item.offline, item],
                 label: {
@@ -110,6 +116,9 @@ export default {
               type: 'bar',
               name: '未知数量',
               stack: 'total',
+              itemStyle: {
+                color: '#D9D9D9'
+              },
               data: this.form.map(item => ({
                 value: [item.label, item.unknown, item],
                 label: {

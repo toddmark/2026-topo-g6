@@ -110,6 +110,9 @@ export default {
             {
               type: 'line',
               name: '在线数量',
+              itemStyle: {
+                color: '#339F28'
+              },
               symbolSize: (params, data) => {
                 if(params[1] != null && params[1] !== '') {
                   const dataIndex = data.dataIndex
@@ -150,10 +153,10 @@ export default {
                   y2: 1,
                   colorStops: [{
                     offset: 0,
-                    color: this.toColorRgba('#4BC53F', 0.3) // 0% 处的颜色
+                    color: this.toColorRgba('#339F28', 0.3) // 0% 处的颜色
                   }, {
                     offset: 1,
-                    color: this.toColorRgba('#4BC53F', 0) // 100% 处的颜色
+                    color: this.toColorRgba('#339F28', 0) // 100% 处的颜色
                   }],
                   global: false // 缺省为 false
                 }
@@ -163,6 +166,9 @@ export default {
             {
               type: 'line',
               name: '离线数量',
+              itemStyle: {
+                color: '#EC3F3F'
+              },
               symbolSize: (params, data) => {
                 if(params[1] != null && params[1] !== '') {
                   const dataIndex = data.dataIndex
@@ -203,10 +209,10 @@ export default {
                   y2: 1,
                   colorStops: [{
                     offset: 0,
-                    color: this.toColorRgba('#2F8FFF', 0.3) // 0% 处的颜色
+                    color: this.toColorRgba('#EC3F3F', 0.3) // 0% 处的颜色
                   }, {
                     offset: 1,
-                    color: this.toColorRgba('#2F8FFF', 0) // 100% 处的颜色
+                    color: this.toColorRgba('#EC3F3F', 0) // 100% 处的颜色
                   }],
                   global: false // 缺省为 false
                 }
@@ -216,6 +222,9 @@ export default {
             {
               type: 'line',
               name: '未知数量',
+              itemStyle: {
+                color: '#D9D9D9'
+              },
               symbolSize: (params, data) => {
                 if(params[1] != null && params[1] !== '') {
                   const dataIndex = data.dataIndex
@@ -256,10 +265,10 @@ export default {
                   y2: 1,
                   colorStops: [{
                     offset: 0,
-                    color: this.toColorRgba('#E52626', 0.3) // 0% 处的颜色
+                    color: this.toColorRgba('#D9D9D9', 0.3) // 0% 处的颜色
                   }, {
                     offset: 1,
-                    color: this.toColorRgba('#E52626', 0) // 100% 处的颜色
+                    color: this.toColorRgba('#D9D9D9', 0) // 100% 处的颜色
                   }],
                   global: false // 缺省为 false
                 }
