@@ -370,6 +370,7 @@ export default {
         // this.config,
         data.config
       );
+      this.config.syncResourceClass = data.syncResourceClass.split(",") || [];
       // }
 
       const { syncAll, syncElement, syncLine, syncRule, name } = data;
@@ -388,7 +389,7 @@ export default {
       if (isWholeNetTopo(this.config.name)) {
         if (
           !this.config.syncResourceClass ||
-          this.config.syncResourceClass?.length === 0
+          this.config.syncResourceClass.length === 0
         ) {
           this.config.syncResourceClass = [
             "network",
@@ -1130,7 +1131,7 @@ export default {
           }
         }
 
-        console.log('item',item.getModel());
+        console.log("item", item.getModel());
 
         this.graph.updateItem(item, newModel);
       }
