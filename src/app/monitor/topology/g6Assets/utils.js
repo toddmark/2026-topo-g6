@@ -260,7 +260,7 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
 
     edge.label = formatEdgeLabel(edge);
     if (edge.labelCfg) {
-      edge.labelCfg.refY = edge.config.linkLabelType?.length * 7 || 0;
+      edge.labelCfg.refY = edge.config?.linkLabelType?.length * 7 || 0;
     } else {
       edge.labelCfg = {
         refY: 0
