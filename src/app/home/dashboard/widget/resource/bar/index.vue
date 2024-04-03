@@ -48,7 +48,7 @@ export default {
     init() {
       widgetService.queryWidgetByName.call(this, 'resource', {
         resource: this.settingData.resource,
-        properties: this.settingData.propertiesArr.join(',')
+        properties: "resource,workingState,offline,unknown"
       }).then(res => {
         if (res.status == 200) {
           this.form = res.data
@@ -63,69 +63,70 @@ export default {
             this.showNoData = true
             return
           }
-          if (!this.settingData.propertiesArr || this.settingData.propertiesArr.length == 0) {
-            if (this.myChart) {
-              this.myChart.dispose()
-              this.myChart = null;
-            }
-            this.showNoData = true
-            return
-          }
           this.showNoData = false
           if (this.myChart == null || this.myChart.isDisposed()) {
             this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
           }
-          const series = []
-          const legendData = []
-          this.settingData.propertiesArr.forEach(prop => {
-            let seriesData = null
-            if (prop == 'resource') {
-              seriesData = this.form.map((item, index) => ({
-                value: [item.label, item.count],
-                itemStyle: {
-                  color: '#2F8FFF'
-                },
-                label: {
-                  color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
-                  show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1 && item.count != null && item.count != 0,
-                }
-              }))
-            } else if (prop == 'workingState') {
-              seriesData = this.form.map((item, index) => ({
-                value: [item.label, item.workingState],
-                itemStyle: {
-                  color: '#4BC53F'
-                },
-                label: {
-                  color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
-                  show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1 && item.workingState != null && item.workingState != 0,
-                }
-              }))
-            } else {
-              seriesData = this.form.map((item, index) => ({
-                value: [item.label, item.alarm],
-                itemStyle: {
-                  color: '#E52626'
-                },
-                label: {
-                  color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
-                  show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1 && item.alarm != null && item.alarm != 0,
-                }
-              }))
-            }
-            legendData.push({
-              name: prop == 'resource' ? '资源数量' : prop == 'workingState' ? '在线数量' : '告警数量',
-              itemStyle: {
-                color: prop == 'resource' ? '#2F8FFF' : prop == 'workingState' ? '#4BC53F' : '#E52626'
-              },
-            })
-            series.push({
+          const series = [
+            {
               type: 'bar',
-              name: prop == 'resource' ? '资源数量' : prop == 'workingState' ? '在线数量' : '告警数量',
-              data: seriesData,
-            })
-          })
+              name: '在线数量',
+              stack: 'total',
+              data: this.form.map(item => ({
+                value: [item.label, item.workingState, item],
+                label: {
+                  show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1 && item.workingState != null && item.workingState > 0,
+                  color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+                  position: 'inside',
+                  formatter(param) {
+                    if (param == null) {
+                      return ''
+                    }
+                    return param.value[1]
+                  },
+                }
+              })),
+            },
+            {
+              type: 'bar',
+              name: '离线数量',
+              stack: 'total',
+              data: this.form.map(item => ({
+                value: [item.label, item.offline, item],
+                label: {
+                  show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1 && item.offline != null && item.offline > 0,
+                  color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+                  position: 'inside',
+                  formatter(param) {
+                    if (param == null) {
+                      return ''
+                    }
+                    return param.value[1]
+                  },
+                }
+              })),
+            },
+            {
+              type: 'bar',
+              name: '未知数量',
+              stack: 'total',
+              data: this.form.map(item => ({
+                value: [item.label, item.unknown, item],
+                label: {
+                  show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1 && item.unknown != null && item.unknown > 0,
+                  color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+                  position: 'inside',
+                  formatter(param) {
+                    if (param == null) {
+                      return ''
+                    }
+                    return param.value[1]
+                  },
+                }
+              })),
+            },
 
+          ]
           this.options = {
             toolbox: {
               show: false
@@ -133,7 +134,6 @@ export default {
             legend: {
               type: 'scroll',
               show: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1,
-              data: legendData,
               pageTextStyle: {
                 color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
               },
@@ -149,6 +149,19 @@ export default {
             },
             tooltip: {
               className: 'port-detail-tooltip',
+              formatter(param) {
+                if (param == null) {
+                  return ''
+                }
+                return `
+                  ${param.data.value[0]}<br/>
+                  资源数量: ${param.data.value[1]}<br/>
+                  在线数量: ${param.data.value[2].workingState}<br/>
+                  离线数量: ${param.data.value[2].offline}<br/>
+                  未知数量: ${param.data.value[2].unknown}<br/>
+                  在线率: ${parseInt(param.data.value[2].workingState * 100) / param.data.value[2].count}%<br/>
+                `
+              },
             },
             xAxis: {
               type: 'category',
