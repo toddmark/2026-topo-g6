@@ -25,6 +25,7 @@
       }"
       :show-all-levels="false"
       @change="changeHandle"
+      @expand-change="expandChange"
     >
       <slot></slot>
     </el-cascader-panel>
@@ -129,15 +130,19 @@ export default {
   mounted() {},
   methods: {
     checkChildren(nodeList) {
+      console.log("🚀 ~ checkChildren ~ nodeList:", nodeList)
       nodeList.map((checkedNode) => {
         if (checkedNode.children.length > 0) {
           this.checkChildren(checkedNode.children);
         }
         checkedNode.children.map((child) => {
-          console.log("🚀 ~ checkedNode.children.map ~ child:", child)
           child.checked = true;
         });
       });
+    },
+
+    expandChange(node) {
+      // console.log('nn',node);
     },
 
     changeHandle(val) {
