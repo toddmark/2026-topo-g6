@@ -306,7 +306,7 @@ export default {
                   在线数量: ${params[0].data.value[2].workingState}<br/>
                   离线数量: ${params[0].data.value[2].offline}<br/>
                   未知数量: ${params[0].data.value[2].unknown}<br/>
-                  在线率: ${parseInt(params[0].data.value[2].workingState * 100) / params[0].data.value[2].count}%<br/>
+                  在线率: ${parseInt(params[0].data.value[2].workingState * 10000 / params[0].data.value[2].count) / 100}%<br/>
                 `
               }
             },

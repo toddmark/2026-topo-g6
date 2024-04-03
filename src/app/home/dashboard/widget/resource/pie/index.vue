@@ -127,7 +127,7 @@
                     在线数量: ${param.data.data.workingState}<br/>
                     离线数量: ${param.data.data.offline}<br/>
                     未知数量: ${param.data.data.unknown}<br/>
-                    在线率: ${parseInt(param.data.data.workingState * 100) / param.data.data.count}%<br/>
+                    在线率: ${parseInt(param.data.data.workingState * 10000 / param.data.data.count) / 100}%<br/>
                   `
                 },
               },           
@@ -135,7 +135,7 @@
               {
                   type: 'pie',
                   center: ['50%', '50%'],
-                  radius: ['30%', '50%'],
+                  radius: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1? ['45%', '70%']:['45%', '80%'],
                   data: this.form.map(item => ({value: item.count, name: item.label, data: item})),
                   label: {
                     show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
@@ -144,7 +144,7 @@
                       if (param == null) {
                         return ''
                       }
-                      return param.data.data.label+ ':' + param.data.data.count + '(在线率:'+ parseInt(param.data.data.workingState * 100) / param.data.data.count +'%)'
+                      return param.data.data.label+ ':' + param.data.data.count + '(在线率:'+ parseInt(param.data.data.workingState * 10000 / param.data.data.count) / 100 +'%)'
                     },
                   }
                 }
