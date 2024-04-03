@@ -12,8 +12,8 @@ const material = {
     },
     rules: {
       currentValue: [
-        { required: false, message: '不能为空', trigger: 'blur' },
-        { pattern: '', message: '错误', trigger: 'blur' }]
+        { required: false, message: '不能为空', trigger: 'change' },
+        { pattern: '', message: '错误', trigger: 'change' }]
     },
   }
 };

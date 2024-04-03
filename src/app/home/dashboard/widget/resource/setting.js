@@ -15,13 +15,6 @@ export default {
     }
   },
   data() {
-    const checkPropertiesArr = (rule, value, callback) => {
-      if (value === null || value.length == 0) {
-        callback(new Error('请选择属性设置'));
-      } else {
-        callback();
-      }
-    }
     return {
       id: null,
       localData: JSON.parse(JSON.stringify(this.data)),
@@ -34,7 +27,6 @@ export default {
         frequency: -1,
         resource: [],
         chartType: "table",
-        propertiesArr: [],
         graphProps: ['showUnit'],
       },
       rules: {
@@ -44,9 +36,6 @@ export default {
         resource: [
           { required: true, message: '不能为空', trigger: 'change' }
         ],
-        propertiesArr: [
-          { validator: checkPropertiesArr, required: true, trigger: 'change' }
-        ]
       },
       // chartTypeOptions: [
       //   { value: 'bar', label: '柱状图'},
@@ -75,7 +64,6 @@ export default {
         this.form.frequency = this.localData.frequency
         this.form.resource = this.localData.config.resource
         this.form.chartType = this.localData.config.chartType
-        this.form.propertiesArr = this.localData.config.propertiesArr
         this.form.graphProps = this.localData.config.graphProps? this.localData.config.graphProps: []
       } else {
         this.form.id = this.localData.config.id

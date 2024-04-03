@@ -255,6 +255,12 @@ export default {
     this.$refs.table.reloadData()
   },
   created() {
+    if(this.$route.query.alarmType != null && this.$route.query.alarmType !== '') {
+      const alarmTypes = this.$route.query.alarmType.split(',')
+      if(!alarmTypes.includes(this.currTreeType)) {
+        this.currTreeType = alarmTypes[0]
+      }
+    }
     this.config.alarmType = this.currTreeType
     this.config.alarmStatus = this.currTreeId < 0 ? null : this.currTreeId%2 === 1 ? 'ALARM' : 'RECOVER'
     this.initQueryCondition()
@@ -552,9 +558,15 @@ export default {
           }
           this.alarmTimeLineConfig.filters = this.__andFilters(recentRecoverIntervalFilter, this.alarmTimeLineConfig.filters)
         }
+        if(this.$route.query.alarmType != null && this.$route.query.alarmType !== '') {
+          this.targetTypes = this.$route.query.alarmType.split(',')
+        }
       } else if(this.source == 'topo') {
         if(this.$route.params.resourceId != null && this.$route.params.resourceId != -1) {
           this.alarmTimeLineConfig.filters.push(this.__newFilter('resourceId', 'EQ', this.$route.params.resourceId, 'AND'))
+        }
+        if(this.$route.query.excludeAlarmType != null) {
+          this.excludeAlarmType = this.$route.query.excludeAlarmType;
         }
       } else if(this.source == 'alarmDetail') {
         if(this.$route.params.resourceId != null && this.$route.params.resourceId != -1) {
@@ -565,7 +577,7 @@ export default {
         }
         if(this.$route.query.alarmType != null && this.$route.query.alarmType !== '') {
           this.alarmTimeLineConfig.filters.push(this.__newFilter('alarmType', 'EQ', this.$route.query.alarmType, 'AND'))
-          this.targetTypes = [this.config.alarmType];
+          this.targetTypes = [this.$route.query.alarmType];
         }
         if(this.$route.query.isOffAlarm != null && this.$route.query.isOffAlarm !== '') {
           const isOffAlarm = Boolean(this.$route.query.isOffAlarm)

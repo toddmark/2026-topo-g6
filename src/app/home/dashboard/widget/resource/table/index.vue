@@ -6,7 +6,6 @@
           ref="multiTable"
           :value="form"
           :config="tableConfig"
-          v-if="showTable"
         >
         </hite-static-table>
       </div>
@@ -37,11 +36,15 @@
           selectMode: false,
           columns:[
             { name: "label", label: "资源类型", width:120, sortable:"auto" },
+            { name: "count", label: "资源数量", width:100, sortable:"auto" },
+            { name: "workingState", label: "在线数量", width:100, sortable:"auto" },
+            { name: "offline", label: "离线数量", width:100, sortable:"auto" },
+            { name: "unknown", label: "未知数量", width:100, sortable:"auto" },
+            { name: "offlineRate", label: "在线率", width:100, sortable:"auto" },
           ],
           tableHeight: undefined,
           showIndex: true,
         },
-        showTable: true,
         unit: '',
       }
     },
@@ -63,26 +66,15 @@
       repaintTable() {
         return widgetService.queryWidgetByName.call(this, 'resource', {
           resource: this.settingData.resource,
-          properties: this.settingData.propertiesArr.join(',')
+          properties: "resource,workingState,offline,unknown"
         }).then(res => {
           if(res.status == 200) {
             this.form = res.data
-            this.tableConfig.columns = [
-              { name: "label", label: "资源类型", width:120, sortable:"auto" }
-            ]
-            this.settingData.propertiesArr.forEach(prop => {
-              if(prop == 'resource') {
-                this.tableConfig.columns.push({ name: "count", label: "资源数量", width:100, sortable:"auto" })
-              } else if(prop == 'workingState') {
-                this.tableConfig.columns.push({ name: "workingState", label: "在线数量", width:100, sortable:"auto" })
-              } else {
-                this.tableConfig.columns.push({ name: "alarm", label: "告警数量", width:100, sortable:"auto" })
-              }
-            })
-            this.showTable = false
-            this.$nextTick(() => {
-              this.showTable = true
-            })
+            if(this.form && this.form.length > 0) {
+              this.form.forEach(item => {
+                this.$set(item, 'offlineRate', parseInt(item.workingState * 10000 / item.count) / 100 + '%')
+              })
+            }
           } else {
             this.$refs.errNotice.open(res.message)
           }

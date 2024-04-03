@@ -198,7 +198,7 @@ const originConfigInit = {
     floatImg: { img: "" },
     bgStyle: "",
   },
-  labelColor: "#263238",
+  labelColor: window.localStorage.getItem("theme") === "dark" ? "#FFFFFF" : "#263238",
   eagleEye: true,
   name: "",
   nodeStyle: "normal" || "card",
@@ -370,6 +370,7 @@ export default {
         // this.config,
         data.config
       );
+      this.config.syncResourceClass = data.syncResourceClass.split(",") || [];
       // }
 
       const { syncAll, syncElement, syncLine, syncRule, name } = data;
@@ -382,13 +383,13 @@ export default {
       }
       if (!this.config.linkLabelType) {
         // none port
-        this.config.linkLabelType = [linkLabelOptions[2].value];
+        this.config.linkLabelType = [];
       }
 
       if (isWholeNetTopo(this.config.name)) {
         if (
           !this.config.syncResourceClass ||
-          this.config.syncResourceClass?.length === 0
+          this.config.syncResourceClass.length === 0
         ) {
           this.config.syncResourceClass = [
             "network",
@@ -1130,7 +1131,7 @@ export default {
           }
         }
 
-        console.log('item',item.getModel());
+        console.log("item", item.getModel());
 
         this.graph.updateItem(item, newModel);
       }
