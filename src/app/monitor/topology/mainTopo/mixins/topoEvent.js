@@ -481,6 +481,7 @@ export default {
             cancelButtonText: '取消',
             type: 'warning'
           }).then(() => {
+            this.deleteElementIds.push(parseInt(id));
             this.graph.removeItem(item);
             this.$message({
               type: 'success',

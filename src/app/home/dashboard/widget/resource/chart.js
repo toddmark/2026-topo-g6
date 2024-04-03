@@ -38,9 +38,6 @@ export default {
       if(this.params.chartType != null && this.params.chartType != '') {
         this.settingData.chartType = this.params.chartType
       }
-      if(this.params.propertiesArr != null && this.params.propertiesArr != '') {
-        this.settingData.propertiesArr = this.params.propertiesArr
-      }
       if(this.params.graphProps != null) {
         this.settingData.graphProps = this.params.graphProps
       }

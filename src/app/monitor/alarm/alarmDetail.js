@@ -142,7 +142,7 @@ export default {
             },
             {
               label: "实时数据", icon: "&#xe632;", act: this.showAlarmChart, hide: true, validate: (row, index) => {
-                return row.dataType != 'string' && row.dataType != 'enum' && !row.isKey && row.dataType != 'timetick' && row.indicatorName != 'ip_status' && row.indicatorName != 'dev_status' && this.form.resourceClass != 'Link' && this.form.resourceClass != 'PhysicalLink' && (row.indicatorName != 'host_info' || (row.indicatorName == 'host_info' && row.itemName != 'uptime'))  && (row.indicatorName != 'system' || (row.indicatorName == 'system' && row.itemName != 'upTime'));
+                return row.dataType != 'string' && row.dataType != 'enum' && !row.isKey && row.dataType != 'timetick' && row.indicatorName != 'ip_status' && row.indicatorName != 'dev_status' && this.form.resourceClass != 'Link' && this.form.resourceClass != 'PhysicalLink' && (row.indicatorName != 'host_info' || (row.indicatorName == 'host_info' && row.itemName != 'uptime')) && (row.indicatorName != 'system' || (row.indicatorName == 'system' && row.itemName != 'upTime'));
               }
             }
           ]
@@ -228,65 +228,63 @@ export default {
       const result = [];
       this.form.alarmValue.map(item => {
 
-        if (item.resourceId) {
-          // console.log("🚀 ~ stormAlarmTable ~ Object.keys(item):", Object.keys(item), item.ip)
-          for (let key of Object.keys(item)) {
-            if (key === 'connector') {
-              const originData = {
-                resourceLabel: item.resourceLabel,
-                ip: item.ip,
-                portName: item.portName,
-              }
-              if (item[key]) {
-                //connector: true
-                if (item.cpu && item.cpuException) {
-                  if (!result.map(item => item.ip).includes(item.ip)) {
-                    result.push({
-                      ...originData,
-                      indicator: "CPU平均使用率",
-                      portName: "--",
-                      value: `${item.cpu ? item.cpu + '%' : ''}`
-                    })
-                  }
-                }
-                if (item.inPkt && item.inPktException) {
-                  result.push({
-                    ...originData,
-                    indicator: "最大进广播包",
-                    value: `${item.inPkt ? item.inPkt : ''}pps`
-                  })
-                }
-                if (item.outPkt && item.outPktException) {
-                  result.push({
-                    ...originData,
-                    indicator: "最大出广播包",
-                    value: `${item.outPkt ? item.outPkt + 'pps' : ''}`
-                  })
-                }
-                if (item.outDiscard && item.outDiscardException) {
-                  result.push({
-                    ...originData,
-                    indicator: "端口发送丢包数",
-                    value: `${item.inDiscard ? item.inDiscard + 'pps' : ''}`
-                  })
-                }
-                if (item.inDiscard && item.inDiscardException) {
-                  result.push({
-                    ...originData,
-                    indicator: "端口接受丢包数",
-                    value: `${item.inDiscard ? item.inDiscard + 'pps' : ''}`
-                  })
-                }
-              } else {
-                //connector: false
+        // console.log("🚀 ~ stormAlarmTable ~ Object.keys(item):", Object.keys(item), item.ip)
+        for (let key of Object.keys(item)) {
+          if (key === 'connector') {
+            const originData = {
+              resourceLabel: item.resourceLabel || item.ip,
+              ip: item.ip,
+              portName: item.portName,
+            }
+            if (item[key]) {
+              //connector: true
+              if (item.cpu && item.cpuException) {
                 if (!result.map(item => item.ip).includes(item.ip)) {
                   result.push({
                     ...originData,
+                    indicator: "CPU平均使用率",
                     portName: "--",
-                    indicator: "通断状态",
-                    value: "断开"
+                    value: `${item.cpu ? item.cpu + '%' : ''}`
                   })
                 }
+              }
+              if (item.inPkt && item.inPktException) {
+                result.push({
+                  ...originData,
+                  indicator: "最大进广播包",
+                  value: `${item.inPkt ? item.inPkt : ''}pps`
+                })
+              }
+              if (item.outPkt && item.outPktException) {
+                result.push({
+                  ...originData,
+                  indicator: "最大出广播包",
+                  value: `${item.outPkt ? item.outPkt + 'pps' : ''}`
+                })
+              }
+              if (item.outDiscard && item.outDiscardException) {
+                result.push({
+                  ...originData,
+                  indicator: "端口发送丢包数",
+                  value: `${item.inDiscard ? item.inDiscard + 'pps' : ''}`
+                })
+              }
+              if (item.inDiscard && item.inDiscardException) {
+                result.push({
+                  ...originData,
+                  indicator: "端口接受丢包数",
+                  value: `${item.inDiscard ? item.inDiscard + 'pps' : ''}`
+                })
+              }
+            } else {
+              //connector: false
+              if (!result.map(item => item.ip).includes(item.ip)) {
+                result.push({
+                  ...originData,
+                  portName: "--",
+                  indicator: "通断状态",
+                  value: "断开"
+                })
               }
             }
           }
