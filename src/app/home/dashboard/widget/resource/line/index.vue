@@ -311,7 +311,7 @@ export default {
                 }
                 return `
                   ${params[0].data.value[0]}<br/>
-                  资源数量: ${params[0].data.value[1]}<br/>
+                  资源数量: ${params[0].data.value[2].count}<br/>
                   在线数量: ${params[0].data.value[2].workingState}<br/>
                   离线数量: ${params[0].data.value[2].offline}<br/>
                   未知数量: ${params[0].data.value[2].unknown}<br/>
