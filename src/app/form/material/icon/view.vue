@@ -56,14 +56,11 @@ export default {
   data() {
     return {
       shell: {
-        currentValue: null,
+        currentValue: this.value,
       },
     };
   },
   created() {
-    this.setCurrentValue(this.value);
-    if (this.value == null || this.value == '')
-      this.shell.currentValue = this.element.parameters.defaultValue
   },
   watch: {
     value(val) {

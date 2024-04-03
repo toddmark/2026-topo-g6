@@ -704,7 +704,7 @@ export default {
       //   this.data[item.value].name = item.name;
       // });
 
-      this.$emit("dirty");
+      this.$emit("dirty");  
     },
 
     $afterSave() {

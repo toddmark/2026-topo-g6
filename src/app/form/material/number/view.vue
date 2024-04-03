@@ -49,19 +49,18 @@ export default {
     },
   },
   data() {
-    return {
-      shell: {
-        currentValue: null,
-      },
-    };
-  },
-  created() {
     let v = this.value;
     if(v == null && this.element.parameters.defaultValue != null && this.element.parameters.defaultValue != ''){
       v = this.element.parameters.defaultValue;
       v = Number(v);
     }
-    this.setCurrentValue(v);
+    return {
+      shell: {
+        currentValue: v,
+      },
+    };
+  },
+  created() {
   },
   activated() {
   },
