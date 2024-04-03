@@ -475,7 +475,7 @@ export default {
       graph.on("node:dblclick", (evt) => {
         const { item } = evt;
         const { id, config } = item.getModel();
-        if (config?.hasDeleted) {
+        if (config?.hasDeleted && this.graph.getCurrentMode() !== 'default') {
           this.$confirm('当前资源已删除，是否选择删除图元?', '提示', {
             confirmButtonText: '确定',
             cancelButtonText: '取消',

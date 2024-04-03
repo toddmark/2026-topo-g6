@@ -97,7 +97,7 @@
                         lineHeight: 40,
                         fontSize: 32,
                         fontWeight: 600,
-                        fill: this.theme === 'dark'? 'rgba(255, 255, 255, 1)': 'rgba(38, 38, 38, 1)',
+                        fill: this.$$theme === 'dark'? 'rgba(255, 255, 255, 1)': 'rgba(38, 38, 38, 1)',
                       }
                     },
                     { // 图形中间文字
@@ -110,7 +110,7 @@
                         lineHeight: 26,
                         fontSize: 14,
                         fontWeight: 400,
-                        fill: this.theme === 'dark'? 'rgba(255, 255, 255, 0.8)': 'rgba(38, 38, 38, 0.8)',
+                        fill: this.$$theme === 'dark'? 'rgba(255, 255, 255, 0.8)': 'rgba(38, 38, 38, 0.8)',
                       }
                     }
                   ]
