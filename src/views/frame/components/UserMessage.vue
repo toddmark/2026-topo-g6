@@ -8,7 +8,7 @@
     <div class="msg-wrapper" @click="setShow" v-else>
       <svg-icon class="hite-msg" icon-class="hite-msg"></svg-icon>
     </div>
-    <el-card v-show="show" class="msg-card" :body-style="{ padding: '10px 0px 0px 0px' }" ref="msgCard">
+    <el-card v-show="show" class="msg-card" :body-style="{ padding: '10px 0px 0px 0px' }" ref="msgCard" v-loading="ifLoadingMessage">
       <div slot="header" class="msg-header">
         <div class="msg-header-item">
           <i class="icon-item iconfont" title="全部已读">&#xe636;</i>
@@ -109,6 +109,7 @@ export default {
       topic: "notice_message_" + this.$store.getters.userInfo.id,
       theme: 'dark',
       ifLoadingCount: false,
+      ifLoadingMessage: false,
     }
   },
   computed: {
@@ -140,17 +141,23 @@ export default {
         this.show = false
       }
     },
-    setShow() {
+    async setShow() {
       if (this.show) {
         this.show = false;
       } else {
         this.show = true;
-        this.loadList();
+        this.ifLoadingMessage = true;
+        try {
+          await this.loadList();
+        } catch(err) {
+          console.error(err);
+        }
+        this.ifLoadingMessage = false;
       }
     },
     loadList(){
       let params = { pageNum: 1, pageSize: 100, status:"2", sort: { column: "updatedTime", order: "desc" } };
-      userService.pageMessage(params).then(res => {
+      return userService.pageMessage(params).then(res => {
         if (res.status == 200) {
           for(let row of res.data.rows){
             let content = {};

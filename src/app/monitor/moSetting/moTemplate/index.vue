@@ -46,7 +46,7 @@
                     <hite-col :span="12">
                       <hite-form-item label="监控模板" prop="label">
                         <hite-input v-model="form.label" :placeholder="mode != 'review' ? '请输入' : ''"
-                          :readonly="mode == 'review'"></hite-input>
+                          :readonly="mode == 'review'" maxlength="30"></hite-input>
                       </hite-form-item>
                     </hite-col>
                     <hite-col :span="12">
@@ -128,7 +128,7 @@
         <hite-form :model="tempData" :rules="indicatorRules" label-position="left" label-width="80px" ref="indicatorForm"
           class="passwd-content-form dialog-form">
           <hite-row>
-            <hite-form-item label="采样频率" prop="interval">
+            <hite-form-item label="采集频率" prop="interval">
               <hite-select v-model="tempData.interval" enum="monitor_sampling_interval" :ignore="[0]"></hite-select>
             </hite-form-item>
           </hite-row>
@@ -336,7 +336,7 @@
           class="dialog-form">
           <hite-row>
             <hite-form-item label="监控模板" prop="label">
-              <hite-input v-model="copyForm.label" placeholder="请输入"></hite-input>
+              <hite-input v-model="copyForm.label" placeholder="请输入" maxlength="30"></hite-input>
             </hite-form-item>
           </hite-row>
         </hite-form>
