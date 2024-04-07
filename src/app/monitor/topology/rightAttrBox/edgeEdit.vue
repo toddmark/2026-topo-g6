@@ -319,6 +319,7 @@ export default {
           resourceInfo: {},
           labelName: "",
           curveOffset: 0,
+          linkLabelType: [],
         },
         style: {
           lineWidth: 1,
@@ -358,18 +359,19 @@ export default {
       this.topoConfig = topoConfig;
       const { config } = item;
       if (item) {
-        this.form = {
-          ...this.form,
-          ...item,
-        };
         if (!config) {
           this.form.config = {
+            ...this.form.config,
             arrow: "",
             tipInfo: [],
             contextMenuInfo: [],
             performance: {},
           };
         }
+        this.form = {
+          ...this.form,
+          ...item,
+        };
         if (!this.form.config.performance) {
           this.form.config.performance = {};
         }
@@ -394,8 +396,11 @@ export default {
         if (this.form.label) {
           this.origin.label = this.form.label;
         }
-        this.updateTipInfo(this.form.resourceClass);
-        this.getContextMenuInfo(this.form.resourceClass);
+
+        if (!this.form.config.isVirtualEdge) {
+          this.updateTipInfo(this.form.resourceClass);
+          this.getContextMenuInfo(this.form.resourceClass);
+        }
       } else {
         console.error(new Error("检测到 updateForm 方法 item 类型错误"));
       }
