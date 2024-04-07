@@ -46,7 +46,7 @@
                     <hite-col :span="12">
                       <hite-form-item label="监控模板" prop="label">
                         <hite-input v-model="form.label" :placeholder="mode != 'review' ? '请输入' : ''"
-                          :readonly="mode == 'review'"></hite-input>
+                          :readonly="mode == 'review'" maxlength="30"></hite-input>
                       </hite-form-item>
                     </hite-col>
                     <hite-col :span="12">
@@ -336,7 +336,7 @@
           class="dialog-form">
           <hite-row>
             <hite-form-item label="监控模板" prop="label">
-              <hite-input v-model="copyForm.label" placeholder="请输入"></hite-input>
+              <hite-input v-model="copyForm.label" placeholder="请输入" maxlength="30"></hite-input>
             </hite-form-item>
           </hite-row>
         </hite-form>
