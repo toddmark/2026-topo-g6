@@ -39,7 +39,7 @@
 <script src="./index.js"></script>
 
 
-<style lang="scss">
+<style lang="scss" scoped>
 .resource-container {
   .leftsideBody {
     .filter-tree {
@@ -52,22 +52,24 @@
     }
   }
 
-.custom-tree-node {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 14px;
-  .node-btns {
-    display: flex;
-    align-items: center;
-    visibility: hidden;
-  }
-  &:hover {
-    .node-btns {
-      visibility: visible;
+  ::v-deep {
+    .custom-tree-node {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      .node-btns {
+        display: flex;
+        align-items: center;
+        visibility: hidden;
+      }
+      &:hover {
+        .node-btns {
+          visibility: visible;
+        }
+      }
     }
   }
-}
 }
 </style>
