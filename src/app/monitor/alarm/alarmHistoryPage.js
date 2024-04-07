@@ -255,15 +255,21 @@ export default {
     this.$refs.table.reloadData()
   },
   created() {
+    this.initQueryCondition()
     if(this.$route.query.alarmType != null && this.$route.query.alarmType !== '') {
       const alarmTypes = this.$route.query.alarmType.split(',')
       if(!alarmTypes.includes(this.currTreeType)) {
-        this.currTreeType = alarmTypes[0]
+        for(let data of this.treeData) {
+          if(alarmTypes.includes(data.type)) {
+            this.currTreeType = data.type
+            this.currTreeId = data.id
+            break
+          }
+        }
       }
     }
     this.config.alarmType = this.currTreeType
     this.config.alarmStatus = this.currTreeId < 0 ? null : this.currTreeId%2 === 1 ? 'ALARM' : 'RECOVER'
-    this.initQueryCondition()
   },
   mounted() {
     this.$nextTick(() => {
