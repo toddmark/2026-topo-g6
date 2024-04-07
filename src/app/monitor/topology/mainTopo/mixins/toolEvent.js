@@ -162,6 +162,7 @@ export default {
             "concentric": {
               type: "concentric",
               nodeSize: 100,             // 可选
+              sortBy: 'x',
               preventOverlap: true,     // 可选，必须配合 nodeSize
               strictRadial: false,       // 可选
               workerEnabled: false
@@ -359,6 +360,7 @@ export default {
           // this.rePaint();
           this.config.nodeStyle = "normal";
           this.graph.changeData();
+          this.sortLayerOrder();
           break;
 
         case "nodeStyleCard":
@@ -368,6 +370,7 @@ export default {
           // this.rePaint();
           this.config.nodeStyle = "card";
           this.graph.changeData();
+          this.sortLayerOrder();
           break;
 
         case "nodeLabel":
@@ -495,7 +498,7 @@ export default {
           });
 
 
-          console.log("🚀 ~ emitToolsClick ~ items:", items)
+          // console.log("🚀 ~ emitToolsClick ~ items:", items)
           if (items.length >= 1) {
             items.forEach(item => {
 

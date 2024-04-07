@@ -750,10 +750,8 @@ export default {
         // this.graph.getCombos()?.forEach(item => {
         //   item.toBack();
         // })
-        this.graph.getEdges()?.forEach(item => {
-          item.toBack();
-        })
-        if (!this.isDraging) {
+        const combosCount = this.graph.getCombos().length;
+        if (!this.isDraging && combosCount > 0) {
           this.graph.updateCombos();
         }
         // const floatImg = this.graph.findById("floatImgNode");
@@ -764,6 +762,9 @@ export default {
           fn();
         }
         this.graph.get('canvas').set('localRefresh', true)
+        this.graph.getEdges()?.forEach(item => {
+          item.toBack();
+        })
       }, 500)
     }
 

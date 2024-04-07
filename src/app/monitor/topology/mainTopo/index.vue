@@ -1132,8 +1132,6 @@ export default {
           }
         }
 
-        console.log("item", item.getModel());
-
         this.graph.updateItem(item, newModel);
       }
     },
@@ -1451,7 +1449,7 @@ export default {
     },
 
     socketGraphChange(val) {
-      console.log("🚀 ~ socketGraphChange ~ val:", val);
+      // console.log("🚀 ~ socketGraphChange ~ val:", val);
     },
 
     listenNodeState(val) {

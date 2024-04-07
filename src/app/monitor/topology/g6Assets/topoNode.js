@@ -148,6 +148,7 @@ const TopoNode = (options, unregister) => {
               const regStr = /[\u4e00-\u9fa5]/g;
               let ruleStrLen = regStr.test(label) ? 8 : 15;
               ruleStrLen = Math.round(width * ruleStrLen / 50);
+
               group.addShape('text', {
                 attrs: {
                   // ...style,
