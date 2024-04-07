@@ -110,6 +110,9 @@ export default {
         filters = this.conditions.filters;
       }
       params.filters = this.__andFilters(config.filters, filters);
+      const newFilters = [this.__newFilter("metaClass", "N_I", "Subnet,Link,Device,ipDevice,hubDevice,macDevice,unknownSwitch")];
+      params.filters = this.__andFilters(params.filters, newFilters);
+
       resourceService.page(params).then(res => {
         if (res.status == 200) {
           let ids = [];
