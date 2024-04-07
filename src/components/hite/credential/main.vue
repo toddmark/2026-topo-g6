@@ -667,7 +667,14 @@ export default {
               // this.test.result = -1;
               // this.test.message = "测试失败";
             }
-            this.$success(res.message);
+
+            let message = res.message;
+            
+            if (type === "snmp") {
+              message = "SNMP读测试：成功"
+            }
+
+            this.$success(message);
             this.data[type].status = 1;
           } else {
             // this.test.message = "测试失败:" + res.message;
