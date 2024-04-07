@@ -517,7 +517,7 @@ export default {
         const ifResourceDeleted = res.status == 404 || !data.label;
 
         if (ifHasResource) {
-          this.$toPage({name: 'resourceShow', params:{meta: rowData.row.resourceClass, template: 'resource', id: rowData.row.resourceId}});
+          this.$toPage({name: 'resourceView', params:{meta: rowData.row.resourceClass, template: 'resource', id: rowData.row.resourceId}});
         } else if (ifResourceDeleted) {
           this.$message.warning("该资源已删除");
         } else {
