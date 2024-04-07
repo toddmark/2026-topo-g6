@@ -2,41 +2,41 @@ import { mapActions } from 'vuex'
 import metricsService from '@/api/monitor/metricsService.js';
 import alarmService from '@/api/monitor/alarmService.js'
 import resourcePicker from "@/app/components/resource/picker/index.vue";
-import RealTimeChart from "@/app/monitor/alarm/chart/realTimeChart.vue";
-import HistoryChart from "@/app/monitor/alarm/chart/historyIndex.vue";
 import StormAlarmPlay from "@/app/monitor/alarm/chart/stormAlarmPlay.vue";
-import utils from '@/utils/utils.js'
 import { getArray, isObject } from "@/utils/index.js";
 import { flatTree } from "@/utils/tree";
 import fileService from "@/api/file/fileService.js";
-import moTemplateService from "@/api/monitor/moTemplateService.js";
 import kbLabelService from "@/api/kb/kbSetting/kbLabel/kbLabelService";
 import kbTypeService from '@/api/kb/kbSetting/kbType/kbTypeService';
 import kbKnowledgeService from "@/api/kb/kbKnowledge/kbKnowledgeService";
-import samplingSelect from "@/app/components/sampling-select/index.vue";
+
 import snapShotTable from "@/app/monitor/alarm/snapShot/table.vue";
 import snapShotForm from "@/app/monitor/alarm/snapShot/form.vue";
 
 import Tinymce from "@/components/element-admin/Tinymce";
-import { syslogLevel, syslogType } from '../moSetting/sampling/constant';
 
-import conditionTableVue from "../moSetting/syslogSetting/conditionTable.vue";
 import { debounce } from "lodash";
 import AlarmLabel from '@/app/components/alarm/label';
+import DetailIp from '@/app/monitor/alarm/detail/ip.vue';
+import DetailPerf from '@/app/monitor/alarm/detail/perf.vue';
+import DetailStorm from '@/app/monitor/alarm/detail/storm.vue';
+import DetailSyslog from '@/app/monitor/alarm/detail/syslog.vue';
+import DetailTrap from '@/app/monitor/alarm/detail/trap.vue';
 
 export default {
   name: 'alarmDetail',
   components: {
-    samplingSelect,
     resourcePicker,
-    RealTimeChart,
-    HistoryChart,
-    conditionTableVue,
     Tinymce,
     StormAlarmPlay,
     AlarmLabel,
     snapShotTable,
-    snapShotForm
+    snapShotForm,
+    DetailIp,
+    DetailPerf,
+    DetailStorm,
+    DetailSyslog,
+    DetailTrap
   },
   data() {
     return {
@@ -65,18 +65,8 @@ export default {
         updatedBy: "",
         syslogExpression: [],
       },
-      newMetricsForm: {
-        resourceClass: '',
-        resourceId: null,
-        indicatorId: null,
-        itemName: '',
-        alias: '',
-        unit: '',
-        keyValue: '',
-      },
       columns: [],
-      rules: {
-      },
+      rules: {},
       confirmForm: {
         alarmId: null,
         confirmInfo: "",
@@ -119,38 +109,6 @@ export default {
         ],
       },
       isBeeper: false,
-      indicatorItemTableConfig: {
-        selectMode: false,
-        columns: [
-          { name: "indicatorLabel", label: "指标名称", width: 100 },
-          // { name: "itemName", label: "指标项标识", width: 80 },
-          { name: "itemLabel", label: "指标项名称", width: 100 },
-          {
-            name: "keyValue", label: "键值", width: 80, hidden: () => {
-              return !this.isCollectionType
-            }
-          },
-          { name: "value", label: "采集值", type: 'template', width: 100 }
-        ],
-        operation: {
-          width: 80,
-          actions: [
-            {
-              label: "历史数据", icon: "&#xe633;", act: this.showRecoverChart, hide: true, validate: (row, index) => {
-                return row.dataType != 'string' && row.dataType != 'enum' && !row.isKey && row.dataType != 'timetick' && (row.indicatorName != 'host_info' || (row.indicatorName == 'host_info' && row.itemName != 'uptime')) && (row.indicatorName != 'system' || (row.indicatorName == 'system' && row.itemName != 'upTime'));
-              }
-            },
-            {
-              label: "实时数据", icon: "&#xe632;", act: this.showAlarmChart, hide: true, validate: (row, index) => {
-                return row.dataType != 'string' && row.dataType != 'enum' && !row.isKey && row.dataType != 'timetick' && row.indicatorName != 'ip_status' && row.indicatorName != 'dev_status' && this.form.resourceClass != 'Link' && this.form.resourceClass != 'PhysicalLink' && (row.indicatorName != 'host_info' || (row.indicatorName == 'host_info' && row.itemName != 'uptime')) && (row.indicatorName != 'system' || (row.indicatorName == 'system' && row.itemName != 'upTime'));
-              }
-            }
-          ]
-        },
-        sort: { column: 'value', order: 'desc' },
-        pageNum: 1,
-        pageSize: 15,
-      },
       indicatorItemPage: [],
       showfilterPanel: true,
       fileCategory: 'alarm',
@@ -161,49 +119,14 @@ export default {
         label: 'V2C/V3',
         value: 'V2C'
       }],
-      trapTableConfig: {
-        selectMode: false,
-        columns: [
-          { name: "key", label: "OID", width: 120, sortable: false },
-          { name: "value", label: "当前值", width: 120, sortable: false },
-          { name: "description", label: "描述", width: 180, sortable: false }
-        ],
-        sort: {},
-      },
-      ipTableConfig: {
-        selectMode: false,
-        columns: [
-          { name: "ip", label: "IP地址", sortable: false },
-          { name: "mac", label: "MAC地址", sortable: false },
-          { name: "linkIp", label: "接入设备", sortable: false },
-          { name: "linkPort", label: "接入端口", sortable: false }
-        ],
-        sort: {},
-      },
       variableList: [],
-      stormAlarmTableConfig: {
-        selectMode: false,
-        height: 330,
-        columns: [
-          { name: "resourceLabel", label: "资源名称", width: 120, sortable: false },
-          { name: "ip", label: "管理IP", width: 120, sortable: false },
-          { name: "portName", label: "端口名称", width: 120, sortable: false },
-          { name: "indicator", label: "指标名称", width: 120, sortable: false },
-          { name: "value", label: "监测值", type: "template", width: 180, sortable: false }
-        ],
-        sort: {},
-      },
       ipAlarmValueList: [],
       ipAlarmRuleList: [],
-      syslogLevel,
-      syslogType,
       isCollectionType: false,
       fishboneData: [],
       showMore: false,
       showEllipsis: false,
-      alarmRuleDetailVisible: false,
       delayOptions: [{ value: 0, label: "0次" }, { value: 1, label: "1次" }, { value: 2, label: "2次" }, { value: 3, label: "3次" }],
-      templateOptions: [],
       showLeaveMessageTooltip: false,
       confirmRecoverDialogVisible: false,
       handleConfirmDialogCfmLoading: false,
@@ -315,116 +238,121 @@ export default {
           if (!this.form.detectorExpression) {
             this.form.detectorExpression = {};
           }
+          if (this.form.alarmType === 'syslog') {
+            this.form.syslogExpression = JSON.parse(res.data.syslogExpression);
+          }
           if (this.form.alarmType == 'perf' && this.form.snapshotIndicatorValue) {
             this.snapshotData = JSON.parse(this.form.snapshotIndicatorValue)
           } else {
             this.snapshotData = null
           }
-          this.getNodeTemplateList()
-          this.fishboneData = []
-          if (this.form.historyAlarmList && this.form.historyAlarmList.length > 0) {
-            //如果查询到的历史告警条数超过8条，显示更多按钮(无论当前告警在不在里面，因为如果不在则说明实际历史告警条数比查询到的更多)
-            if (this.form.historyAlarmList.length > 8) {
-              this.showMore = true;
-            }
-            const index = this.form.historyAlarmList.findIndex(h => h.id == this.form.id)
-            if (index < 0 || index > 7) { // 当前告警不在最新8条告警中时，需要显示为：当前告警(鱼尾) ... 最新7条告警(鱼头)
-              this.showEllipsis = true
-              for (let i = 0; i < 7; i++) {
-                const item = this.form.historyAlarmList[i]
-                this.fishboneData.push({
-                  id: item.id,
-                  isCurrent: false,
-                  alarmTime: item.alarmTime,
-                  alarmStatus: item.alarmStatus,
-                  left: 0
-                })
-              }
-              this.fishboneData.push({
-                id: this.form.id,
-                isCurrent: true,
-                alarmTime: this.form.alarmTime,
-                alarmStatus: this.form.alarmStatus,
-                left: 0
-              })
-            } else { // 当前告警在最新8条告警中时，仅需要显示最新8条告警
-              this.showEllipsis = false
-              let len = Math.min(this.form.historyAlarmList.length, 8)
-              for (let i = 0; i < len; i++) {
-                const item = this.form.historyAlarmList[i]
-                this.fishboneData.push({
-                  id: item.id,
-                  isCurrent: i === index,
-                  alarmTime: item.alarmTime,
-                  alarmStatus: item.alarmStatus,
-                  left: 0
-                })
-              }
-            }
-          } else {
-            this.showMore = false
-            this.showEllipsis = false
-            this.fishboneData.push({
-              id: this.form.id,
-              isCurrent: true,
-              alarmTime: this.form.alarmTime,
-              alarmStatus: this.form.alarmStatus,
-              left: 0
-            })
-          }
+          this.$set(this.form, 'duration', this.__formatDuration(this.form.alarmTime, this.form.recoverTime))
+          // this.fishboneData = []
+          // if (this.form.historyAlarmList && this.form.historyAlarmList.length > 0) {
+          //   //如果查询到的历史告警条数超过8条，显示更多按钮(无论当前告警在不在里面，因为如果不在则说明实际历史告警条数比查询到的更多)
+          //   if (this.form.historyAlarmList.length > 8) {
+          //     this.showMore = true;
+          //   }
+          //   const index = this.form.historyAlarmList.findIndex(h => h.id == this.form.id)
+          //   if (index < 0 || index > 7) { // 当前告警不在最新8条告警中时，需要显示为：当前告警(鱼尾) ... 最新7条告警(鱼头)
+          //     this.showEllipsis = true
+          //     for (let i = 0; i < 7; i++) {
+          //       const item = this.form.historyAlarmList[i]
+          //       this.fishboneData.push({
+          //         id: item.id,
+          //         isCurrent: false,
+          //         alarmTime: item.alarmTime,
+          //         alarmStatus: item.alarmStatus,
+          //         left: 0
+          //       })
+          //     }
+          //     this.fishboneData.push({
+          //       id: this.form.id,
+          //       isCurrent: true,
+          //       alarmTime: this.form.alarmTime,
+          //       alarmStatus: this.form.alarmStatus,
+          //       left: 0
+          //     })
+          //   } else { // 当前告警在最新8条告警中时，仅需要显示最新8条告警
+          //     this.showEllipsis = false
+          //     let len = Math.min(this.form.historyAlarmList.length, 8)
+          //     for (let i = 0; i < len; i++) {
+          //       const item = this.form.historyAlarmList[i]
+          //       this.fishboneData.push({
+          //         id: item.id,
+          //         isCurrent: i === index,
+          //         alarmTime: item.alarmTime,
+          //         alarmStatus: item.alarmStatus,
+          //         left: 0
+          //       })
+          //     }
+          //   }
+          // } else {
+          //   this.showMore = false
+          //   this.showEllipsis = false
+          //   this.fishboneData.push({
+          //     id: this.form.id,
+          //     isCurrent: true,
+          //     alarmTime: this.form.alarmTime,
+          //     alarmStatus: this.form.alarmStatus,
+          //     left: 0
+          //   })
+          // }
           try {
-            this.form.alarmValue = res.data.alarmValue != null && res.data.alarmValue != '' ? JSON.parse(res.data.alarmValue) : {}
-            this.form.alarmValue.variable = this.form.alarmValue.variable != null && this.form.alarmValue.variable != '' ? JSON.parse(this.form.alarmValue.variable) : {}
+            if(res.data.alarmType === "ip") {
+              this.form.alarmValue = res.data.alarmValue != null && res.data.alarmValue != '' ? res.data.alarmValue : {}
+              this.form.alarmValue.variable = this.form.alarmValue.variable != null && this.form.alarmValue.variable != '' ? this.form.alarmValue.variable: {}
+            } else {
+              this.form.alarmValue = res.data.alarmValue != null && res.data.alarmValue != '' ? JSON.parse(res.data.alarmValue) : {}
+              this.form.alarmValue.variable = this.form.alarmValue.variable != null && this.form.alarmValue.variable != '' ? JSON.parse(this.form.alarmValue.variable) : {}
+            }
           } catch (error) {
             console.log(error);
           }
-          if (res.data) {
-            this.$set(this.form, 'duration', this.__formatDuration(this.form.alarmTime, this.form.recoverTime))
-            if (this.form.alarmType == 'perf') {
-              if (this.form.detectorExpression?.isOffAlarm) {
-                this.showfilterPanel = true;
-                this.getMetricsIfOffline();
-              } else {
-                if (this.form.indicatorId != null && this.form.indicatorId != '') {
-                  this.getMetrics();
-                }
-              }
-            }
-          }
+          // if (res.data) {
+          //   if (this.form.alarmType == 'perf') {
+          //     if (this.form.detectorExpression?.isOffAlarm) {
+          //       this.showfilterPanel = true;
+          //       this.getMetricsIfOffline();
+          //     } else {
+          //       if (this.form.indicatorId != null && this.form.indicatorId != '') {
+          //         this.getMetrics();
+          //       }
+          //     }
+          //   }
+          // }
           if (this.form.alarmStatus == 'ALARM') {
             this.isBeeper = true
           } else {
             this.isBeeper = false
           }
-          if (this.form.alarmType == 'trap') {
-            this.variableList = []
-            if (this.form.alarmValue && this.form.alarmValue.variable != null) {
-              for (let [k, v] of Object.entries(this.form.alarmValue.variable)) {
-                this.variableList.push({
-                  key: k,
-                  value: v,
-                  description: ''
-                })
-              }
-            }
-            this.showfilterPanel = true
-          }
+          // if (this.form.alarmType == 'trap') {
+          //   this.variableList = []
+          //   if (this.form.alarmValue && this.form.alarmValue.variable != null) {
+          //     for (let [k, v] of Object.entries(this.form.alarmValue.variable)) {
+          //       this.variableList.push({
+          //         key: k,
+          //         value: v,
+          //         description: ''
+          //       })
+          //     }
+          //   }
+          //   this.showfilterPanel = true
+          // }
 
-          if (this.form.alarmType === 'syslog') {
-            this.form.syslogExpression = JSON.parse(res.data.syslogExpression);
-          }
+          
 
-          if (this.form.alarmType === "ip") {
-            if (isObject(this.form.alarmValue) && Object.keys(this.form.alarmValue).length > 0) {
-              this.ipAlarmValueList = [this.form.alarmValue];
-            }
+          // if (this.form.alarmType === "ip") {
+          //   if (isObject(this.form.alarmValue) && Object.keys(this.form.alarmValue).length > 0) {
+          //     this.ipAlarmValueList = [this.form.alarmValue];
+          //   }
 
-            if (res.data.detectorExpression) {
-              this.ipAlarmRuleList = [res.data.detectorExpression]
-            }
-          }
+          //   if (res.data.detectorExpression) {
+          //     this.ipAlarmRuleList = [res.data.detectorExpression]
+          //   }
+          // }
 
-          this.ensureLineLeftPosition()
+          // this.ensureLineLeftPosition()
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
@@ -610,38 +538,6 @@ export default {
         }
       }
     },
-    showRecoverChart(row) {
-      this.newMetricsForm.resourceClass = row.resourceClass
-      this.newMetricsForm.resourceId = row.resourceId
-      this.newMetricsForm.indicatorName = row.indicatorName
-      this.newMetricsForm.itemName = row.itemName
-      this.newMetricsForm.alias = row.keyValue != null && row.keyValue != '' ? row.indicatorLabel + '-' + row.itemLabel + '-' + row.keyValue : row.indicatorLabel + '-' + row.itemLabel
-      this.newMetricsForm.unit = row.unit
-      this.newMetricsForm.keyValue = row.keyValue
-      this.showRecoverChartVisible = true
-    },
-    showAlarmChart(row) {
-      this.newMetricsForm.resourceClass = row.resourceClass
-      this.newMetricsForm.resourceId = row.resourceId
-      this.newMetricsForm.indicatorId = row.indicatorId
-      this.newMetricsForm.indicatorName = row.indicatorName
-      this.newMetricsForm.itemName = row.itemName
-      this.newMetricsForm.alias = row.keyValue != null && row.keyValue != '' ? row.indicatorLabel + '-' + row.itemLabel + '-' + row.keyValue : row.indicatorLabel + '-' + row.itemLabel
-      this.newMetricsForm.unit = row.unit
-      this.newMetricsForm.keyValue = row.keyValue
-      this.newMetricsForm.lastValue = row.value
-      this.newMetricsForm.lastTime = this.form.alarmTime
-      this.showAlarmChartVisible = true
-    },
-    formatterTime(time) {
-      if (!time) {
-        return ''
-      }
-      return utils.timestampToString(time, 'YYYY-MM-dd HH:mm:ss')
-    },
-    downFile(fileCode) {
-      fileService.download(fileCode)
-    },
     uploadFile() {
       this.$refs.fileInput.click()
     },
@@ -683,26 +579,6 @@ export default {
         },
         params: {
           id: this.form.detectorId
-        }
-      })
-    },
-    toMetricsDetail() {
-      this.$toPage({
-        name: 'metricsDetail',
-        params: {
-          selectClass: this.form.resourceClass,
-          id: this.form.indicatorId
-        }
-      })
-    },
-    goDetail(item) {
-      if (item.isCurrent) {
-        return
-      }
-      this.$toPage({
-        name: 'alarmDetail',
-        params: {
-          id: item.id
         }
       })
     },
@@ -887,36 +763,6 @@ export default {
     },
     tinymceLoadFinish() {
       this.addKbData.tinymceLoading = false;
-    },
-    popAlarmRuleDetail() {
-      this.alarmRuleDetailVisible = true
-    },
-    getNodeTemplateList() {
-      if (!this.form.detectorExpression.resourceClass) {
-        this.templateOptions = []
-        return
-      }
-      return moTemplateService.queryTemplateList({
-        filters: [],
-        pageNum: 1,
-        pageSize: 100,
-        resourceClass: this.form.detectorExpression.resourceClass
-      }).then(res => {
-        if (res.status == 200) {
-          const templateList = res.data.rows
-          this.templateOptions = []
-          templateList && templateList.length > 0 && templateList.forEach(item => {
-            this.templateOptions.push({
-              label: item.label,
-              value: item.id,
-              isDefault: item.isDefault,
-            })
-          })
-        } else {
-          // this.$message.error(res.message);
-          this.$errorTip(res.message)
-        }
-      })
     },
     showStormAlarmPlay() {
       this.$refs.stormAlarmPlay.showDialog();
