@@ -241,6 +241,8 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
       } else {
         edge.config.linkLabelType = [];
       }
+    } else {
+      edge.config.linkLabelType = [];
     }
 
     if (edge.config?.controlPoints) {
