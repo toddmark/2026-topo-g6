@@ -14,11 +14,11 @@
         >
         <hite-button type="primary" @click="showSnapshotData" v-if="form.alarmType == 'perf' && snapshotData">快照数据</hite-button>
       </div>
-      <detail-ip v-if="form.alarmType == 'ip'" @openAddKbDialog="openAddKbDialog" @openSearchKbDialog="openSearchKbDialog" :form="form" :showfilterPanel="showfilterPanel"/>
-      <detail-perf v-if="form.alarmType == 'perf'" @openAddKbDialog="openAddKbDialog" @openSearchKbDialog="openSearchKbDialog" :form="form" :showfilterPanel="showfilterPanel"/>
-      <detail-storm v-if="form.alarmType == 'storm'" @openAddKbDialog="openAddKbDialog" @openSearchKbDialog="openSearchKbDialog" :form="form" :showfilterPanel="showfilterPanel"/>
-      <detail-syslog v-if="form.alarmType == 'syslog'" @openAddKbDialog="openAddKbDialog" @openSearchKbDialog="openSearchKbDialog" :form="form" :showfilterPanel="showfilterPanel"/>
-      <detail-trap v-if="form.alarmType == 'trap'" @openAddKbDialog="openAddKbDialog" @openSearchKbDialog="openSearchKbDialog" :form="form" :showfilterPanel="showfilterPanel"/>
+      <detail-ip v-if="form.alarmType == 'ip'" @openAddKbDialog="openAddKbDialog" @openSearchKbDialog="openSearchKbDialog" :form="form"/>
+      <detail-perf v-if="form.alarmType == 'perf'" @openAddKbDialog="openAddKbDialog" @openSearchKbDialog="openSearchKbDialog" :form="form"/>
+      <detail-storm v-if="form.alarmType == 'storm'" @openAddKbDialog="openAddKbDialog" @openSearchKbDialog="openSearchKbDialog" :form="form"/>
+      <detail-syslog v-if="form.alarmType == 'syslog'" @openAddKbDialog="openAddKbDialog" @openSearchKbDialog="openSearchKbDialog" :form="form"/>
+      <detail-trap v-if="form.alarmType == 'trap'" @openAddKbDialog="openAddKbDialog" @openSearchKbDialog="openSearchKbDialog" :form="form"/>
     </section>
     <div class="leave-message-entry-container">
       <hite-tooltip

@@ -547,10 +547,6 @@
       form: {
         type: Object
       },
-      showfilterPanel: {
-        type: Boolean,
-        default: true
-      },
     },
     data() {
       return {

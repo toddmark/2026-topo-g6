@@ -142,7 +142,6 @@
               <template v-if="form.detectorExpression.isOffAlarm">
                 <hite-form-item label="参数设置">
                   <hite-filter-panel
-                    v-if="showfilterPanel"
                     v-model="form.detectorExpression"
                     :level-limit="2"
                     column-type="indicator"
@@ -164,7 +163,6 @@
                   <hite-filter-panel
                     v-model="form.detectorExpression.expressions"
                     :columns="columns"
-                    v-if="showfilterPanel"
                     :headerTitles="[
                       '参数',
                       '指标项名称',
@@ -950,10 +948,6 @@
     props: {
       form: {
         type: Object
-      },
-      showfilterPanel: {
-        type: Boolean,
-        default: true
       },
     },
     data() {

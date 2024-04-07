@@ -140,7 +140,6 @@
                 <hite-filter-panel
                   :value="form.detectorExpression.expressions"
                   :column-type="'input'"
-                  v-if="showfilterPanel"
                   :headerTitles="[
                     '参数',
                     'OID',
@@ -461,10 +460,6 @@
     props: {
       form: {
         type: Object
-      },
-      showfilterPanel: {
-        type: Boolean,
-        default: true
       },
     },
     data() {
