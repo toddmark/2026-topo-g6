@@ -29,10 +29,10 @@ export default {
           const img = portType == 1? 'device-panel-electric-rotate.svg': portType == 2? 'device-panel-optical-rotate.svg': 'device-panel-hybrid-rotate.svg'
           group.addShape('image', {
             attrs: {
-              x: -width / 2 + 0.5,
-              y: -height / 2 + 0.5,
-              width: width - 1,
-              height: height - 1,
+              x: -width / 2,
+              y: -height / 2,
+              width: width,
+              height: height,
               img: '/static/images/devicePanel/' + img,
             },
             name: 'port-image-design-shape',
