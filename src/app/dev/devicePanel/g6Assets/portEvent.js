@@ -27,16 +27,27 @@ export default {
           const width = portType == 1? _this.form.portIcon['electric'].width: portType == 2? _this.form.portIcon['optical'].width: _this.form.portIcon['hybrid'].width
           const height = portType == 1? _this.form.portIcon['electric'].height: portType == 2? _this.form.portIcon['optical'].height: _this.form.portIcon['hybrid'].height
           const img = portType == 1? 'device-panel-electric-rotate.svg': portType == 2? 'device-panel-optical-rotate.svg': 'device-panel-hybrid-rotate.svg'
-          const keyShape = group.addShape('image', {
+          group.addShape('image', {
+            attrs: {
+              x: -width / 2 + 0.5,
+              y: -height / 2 + 0.5,
+              width: width - 1,
+              height: height - 1,
+              img: '/static/images/devicePanel/' + img,
+            },
+            name: 'port-image-design-shape',
+            draggable: true,
+          });
+
+          const keyShape = group.addShape('rect', {
             attrs: {
               x: -width / 2,
               y: -height / 2,
               width,
               height,
               portType: portType,
-              img: '/static/images/devicePanel/' + img,
             },
-            name: 'port-image-shape',
+            name: 'port-rect-design-shape',
             draggable: true,
           });
           
@@ -60,7 +71,7 @@ export default {
                 fontSize: 14,
                 fill: _this.form.fontColor? _this.form.fontColor: '#FFFFFF'
               },
-              name: 'port-text-shape',
+              name: 'port-text-design-shape',
             });
             let textShapeMatrix = textShape.getMatrix();
             if (!textShapeMatrix) textShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];

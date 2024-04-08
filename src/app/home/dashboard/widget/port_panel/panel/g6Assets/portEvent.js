@@ -50,17 +50,28 @@ export default {
             }
           }
 
-          const keyShape = group.addShape('image', {
+          group.addShape('image', {
+            attrs: {
+              x: -width / 2 + 0.5,
+              y: -height / 2 + 0.5,
+              width: width - 1,
+              height: height - 1,
+              img: 'ops/api/v1/icon/download/' + img,
+            },
+            name: 'port-image-shape',
+            draggable: false,
+          });
+
+          const keyShape = group.addShape('rect', {
             attrs: {
               x: -width / 2,
               y: -height / 2,
               width,
               height,
               portType: portType,
-              img: 'ops/api/v1/icon/download/' + img,
             },
-            name: 'port-image-shape',
-            draggable: false,
+            name: 'port-rect-shape',
+            draggable: true,
           });
 
 
