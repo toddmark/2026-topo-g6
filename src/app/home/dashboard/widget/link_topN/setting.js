@@ -154,7 +154,7 @@ export default {
       config['selectClass'] = this.root
       metricsService.queryMetricsList(config).then(res => {
         if(res.status == 200) {
-          this.indicatorOptions = res.data.rows.map(r => ({
+          this.indicatorOptions = res.data.rows.filter(row => row.name != 'ip_status' && row.name != 'dev_status').map(r => ({
             value: r.id,
             label: r.label,
           }))
