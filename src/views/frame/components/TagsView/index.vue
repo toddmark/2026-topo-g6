@@ -727,7 +727,7 @@ export default {
 .custom-menu {
   display: none;
   position: fixed;
-  z-index: 999;
+  z-index: 1000;
   width: 150px;
   // padding-top: 4px;
   // padding-bottom: 4px;
