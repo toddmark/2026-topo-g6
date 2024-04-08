@@ -198,12 +198,12 @@ const originConfigInit = {
     floatImg: { img: "" },
     bgStyle: "",
   },
-  labelColor: window.localStorage.getItem("theme") === "dark" ? "#FFFFFF" : "#263238",
+  labelColor:
+    window.localStorage.getItem("theme") === "dark" ? "#FFFFFF" : "#263238",
   eagleEye: true,
   name: "",
   nodeStyle: "normal" || "card",
 };
-
 
 export default {
   name: "MainTopoIndex",
@@ -1614,7 +1614,7 @@ export default {
 
 .topo-graph .g6-component-tooltip {
   padding: 10px;
-  width: 280px;
+  width: 316px;
   background-color: var(--basic-bg-color);
   box-shadow: 2px 2px 10px 0px rgba(0, 0, 0, 0.25);
   border-radius: 4px 4px 4px 4px;
@@ -1639,11 +1639,21 @@ export default {
       .label {
         display: inline-block;
         white-space: pre;
+        text-align: right;
+        width: 110px;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       .value {
         white-space: pre;
         text-overflow: ellipsis;
         overflow: hidden;
+        .green-value {
+          color: #52BC47;
+        }
+        .red-value {
+          color: #EC3F3F;
+        }
       }
       .tooltip-loading {
         position: absolute;

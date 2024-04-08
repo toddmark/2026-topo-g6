@@ -93,7 +93,7 @@ export default {
                   if (tipObj[name].element === 'ratio') {
                     // render progressbar
                     const numValue = parseInt(res.data[name]) || 0;
-                    const progressHTML = `<div style="width: 170px;position: absolute; left:0; top: -42px;"
+                    const progressHTML = `<div style="width: 170px;position: absolute; right: 80px; top: -42px;"
                     class="el-progress el-progress--line is-success el-progress--text-inside"
                   >
                     <div class="el-progress-bar">
@@ -116,7 +116,15 @@ export default {
                     const dict = tipObj[name].dict;
                     const dictValue = res.data[name];
                     const value = self.__translateByEnum(dict, dictValue);
-                    valueDom.innerHTML = value;
+                    const greenArr = ["启用", "在线"];
+                    const redArr = ["禁用", "停用", "离线"];
+                    if (greenArr.includes(value)) {
+                      valueDom.innerHTML = `<span class="green-value">${value}</span>`;
+                    } else if (redArr.includes(value)) {
+                      valueDom.innerHTML = `<span class="red-value">${value}</span>`;
+                    } else {
+                      valueDom.innerHTML = value;
+                    }
                   } else {
                     valueDom.innerHTML = res.data[name];
                   }
@@ -410,7 +418,6 @@ export default {
         }
       });
 
-
       graph.on("node:dragstart", (evt) => {
         this.isDraging = true;
         const { item } = evt;
@@ -650,14 +657,14 @@ export default {
       })
 
       graph.on("combo:dragstart", (evt) => {
-        this.graph.get('canvas').set('localRefresh', false)
+        // this.graph.get('canvas').set('localRefresh', false)
       })
 
       graph.on("combo:dragend", (evt) => {
-        this.graph.get('canvas').set('localRefresh', true)
+        // this.graph.get('canvas').set('localRefresh', true)
         const { item } = evt;
         const { x, y, id } = item.getModel();
-        item.update({ x: parseInt(x), y: parseInt(y) });
+        // item.update({ x: parseInt(x), y: parseInt(y) });
 
         this.sortLayerOrder();
 
