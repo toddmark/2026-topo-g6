@@ -267,5 +267,13 @@ export default {
       this.form.snapshotIndicator = selectedIndicator
       this.dialogSnapshotIndicatorVisible = false
     },
+    openIndicatorDialog() {
+      this.indicatorTableConfig.pageNum = 1
+      this.dialogIndicatorVisible=true
+    },
+    openSnapshotIndicatorDialog() {
+      this.indicatorTableConfig.pageNum = 1
+      this.dialogSnapshotIndicatorVisible=true
+    }
   },
 };

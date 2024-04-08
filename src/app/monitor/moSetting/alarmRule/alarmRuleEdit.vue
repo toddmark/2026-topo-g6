@@ -92,7 +92,7 @@
                   <hite-col :span="12">
                     <hite-form-item label="快照指标" prop="snapshotIndicator">
                       <hite-reference :items="form.snapshotIndicator" paramKey="id" paramLabel="label" @closeItem="closeSnapshotIndicator" placeholder="请选择">
-                        <div class="append-icon" @click="dialogSnapshotIndicatorVisible=true">
+                        <div class="append-icon" @click="openSnapshotIndicatorDialog">
                           <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
                         </div>
                       </hite-reference>
