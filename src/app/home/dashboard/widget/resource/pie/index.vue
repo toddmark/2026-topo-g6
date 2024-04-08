@@ -114,7 +114,7 @@
                       }
                     }
                   ]
-              }, 
+              },
               tooltip: {
                 className: 'port-detail-tooltip',
                 formatter(param) {
@@ -127,10 +127,10 @@
                     在线数量: ${param.data.data.workingState}<br/>
                     离线数量: ${param.data.data.offline}<br/>
                     未知数量: ${param.data.data.unknown}<br/>
-                    在线率: ${parseInt(param.data.data.workingState * 10000 / param.data.data.count) / 100}%<br/>
+                    在线率: ${param.data.data.count === 0 ? '--': (parseInt(param.data.data.workingState * 10000 / param.data.data.count) / 100 + '%')}<br/>
                   `
                 },
-              },           
+              },
               series: [
               {
                   type: 'pie',

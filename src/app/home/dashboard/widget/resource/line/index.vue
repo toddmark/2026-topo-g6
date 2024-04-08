@@ -67,7 +67,7 @@ export default {
           if (this.myChart == null || this.myChart.isDisposed()) {
             this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
           }
-          
+
           let maxValue = 0
 
           const workingStateSeriesData = this.form.map((item, index) => {
@@ -315,7 +315,7 @@ export default {
                   在线数量: ${params[0].data.value[2].workingState}<br/>
                   离线数量: ${params[0].data.value[2].offline}<br/>
                   未知数量: ${params[0].data.value[2].unknown}<br/>
-                  在线率: ${parseInt(params[0].data.value[2].workingState * 10000 / params[0].data.value[2].count) / 100}%<br/>
+                  在线率: ${params[0].data.value[2].count === 0 ? '--': (parseInt(params[0].data.value[2].workingState * 10000 / params[0].data.value[2].count) / 100 + '%')}<br/>
                 `
               }
             },

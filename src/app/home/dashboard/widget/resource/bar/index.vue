@@ -168,7 +168,7 @@ export default {
                   在线数量: ${param.data.value[2].workingState}<br/>
                   离线数量: ${param.data.value[2].offline}<br/>
                   未知数量: ${param.data.value[2].unknown}<br/>
-                  在线率: ${parseInt(param.data.value[2].workingState * 10000 / param.data.value[2].count) / 100}%<br/>
+                  在线率: ${param.data.value[2].count === 0 ? '--': (parseInt(param.data.value[2].workingState * 10000 / param.data.value[2].count) / 100 + '%')}<br/>
                 `
               },
             },

@@ -9,7 +9,7 @@ const state = {
   device: 'desktop',
   size: Cookies.get('size') || 'medium',
   showDialog: false,
-  theme: window.localStorage.getItem('theme') || 'dark',
+  theme: window.localStorage.getItem('theme') || 'light',
   // 右上角搜索dialog
   showHelpCenterDialog: false,
   // 右上角搜索关键字
@@ -80,7 +80,7 @@ const mutations = {
     document.querySelector("#hite-sw-title").innerHTML = systemTitle;
 
     const faviconDom = document.querySelector("link[rel='shortcut icon']");
-    
+
     if (systemFavicon) {
       faviconDom.href = `ops/api/v1/icon/download/${systemFavicon}`;
     } else {
@@ -138,7 +138,7 @@ const actions = {
     return new Promise((resolve, reject) => {
       orgService.getSystemInfo().then(response => {
         const { data } = response
-        
+
         if (!data) {
           commit('SET_SYSTEM_INFO', defaultSystemInfo);
           reject('Get system info failed, please Login again.')
