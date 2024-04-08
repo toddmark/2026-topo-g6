@@ -9,6 +9,7 @@ export const fetchCredential = async ({ resourceId, type }) => {
     );
 
     if (credentialListRes.status != 200 || credentialListRes.data == null) {
+      this.$errorTip(credentialListRes.message || "获取访问凭据失败");
       return result;
     }
 

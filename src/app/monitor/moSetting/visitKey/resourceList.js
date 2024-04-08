@@ -1,9 +1,19 @@
 import resourceService from '@/api/cmdb/resourceService.js';
 import credentialService from '@/api/monitor/credentialService.js';
 import toolService from '@/api/operation/toolService.js';
+import { getObject } from "@/utils/index";
+import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
+import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
+import { fetchCredential } from "@/app/components/protocols/utils/requestWrapper";
+
+const protocol2Name = {
+  onvif: "onvif",
+};
 
 export default {
-  components: {},
+  components: {
+    toolsDialog,
+  },
   props: {
     credential: {
       require: true
@@ -93,7 +103,8 @@ export default {
         resourceId: null,
         message: ""
       },
-      loading:false
+      loading:false,
+      act: getDefaultConfig(),
     }
   },
   created() {
@@ -190,10 +201,52 @@ export default {
     },
 
     openReconnect(row, resolve, reject) {
-      this.test.result = 0;
-      this.test.resourceId = row.id;
-      // this.test.visible = true;
-      this.reconnect(row, resolve, reject)
+      const { protocol } = this.credential;
+      const name = protocol2Name[protocol];
+      const config = name2Config(name);
+
+      if (config) {
+        this.openToolsDialog(row);
+      } else {
+        this.test.result = 0;
+        this.test.resourceId = row.id;
+        // this.test.visible = true;
+        this.reconnect(row, resolve, reject)
+      }
+    },
+
+    async openToolsDialog(row) {
+      if (this.fetchingCredential) return;
+      
+      const { protocol } = this.credential;
+
+      this.fetchingCredential = true;
+      const res = await fetchCredential({ resourceId: row.id, type: protocol });
+      this.fetchingCredential = false;
+      
+      if (!res) return;
+      
+      const name = protocol2Name[protocol];
+      const config = name2Config(name);
+
+      if (protocol === "onvif") {
+        const onvifData = res.data;
+        const parameters = getObject(onvifData.parameters);
+        const { username, password } = parameters;
+
+        if (row.ip) {
+          config.params.ipAddress = row.ip;
+        }
+
+        config.params.username = username;
+        config.params.password = password;
+
+        config.props.showVideo = false;
+        config.props.showExcuteResult = true;
+
+        config.visible = true;
+        this.act = config;
+      }
     },
 
     reconnect(row, resolve, reject) {
