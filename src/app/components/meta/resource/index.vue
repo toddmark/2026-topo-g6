@@ -130,7 +130,6 @@ export default {
   mounted() {},
   methods: {
     checkChildren(nodeList) {
-      console.log("🚀 ~ checkChildren ~ nodeList:", nodeList)
       nodeList.map((checkedNode) => {
         if (checkedNode.children.length > 0) {
           this.checkChildren(checkedNode.children);
@@ -142,7 +141,11 @@ export default {
     },
 
     expandChange(node) {
-      // console.log('nn',node);
+      const dom = this.$refs["casc"].$el;
+      console.log("🚀 ~ expandChange ~ dom:", dom)
+      const getCheckedNodes = this.$refs["casc"].getCheckedNodes();
+      console.log("expandChange", node);
+      console.log("🚀 ~ expandChange ~ getCheckedNodes:", getCheckedNodes.map(item => item.value));
     },
 
     changeHandle(val) {
@@ -154,6 +157,7 @@ export default {
       let meta = this.__getMetaClass(val);
       this.$emit("change", val);
     },
+
     getData() {
       let rt = this.root == "" ? "Resource" : this.root;
       // console.log(rt);
@@ -175,6 +179,7 @@ export default {
         );
       }
     },
+
     //需要去循环封装好的数据，将没有值的children设置为undefined，这样就可以解决显示"没有数据"的问题
     getTreeData(data, ignore) {
       let res = [];

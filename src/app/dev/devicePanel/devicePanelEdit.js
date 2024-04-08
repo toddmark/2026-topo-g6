@@ -281,7 +281,6 @@ export default {
               fill: "rgba(0,179,254,0.6)",
               lineWidth: 1,
               radius: 3,
-              stroke: "#00B5FF",
             },
           },
           plugins: [grid, menu],

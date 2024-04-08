@@ -61,11 +61,12 @@ export default {
       let user = this.$store.getters.userInfo;
       let res = [];
       for (let i = 0; i < data.length; i++) {
-        // if (data[i].name == "dev" && user.name != "dev") {
-        //   continue;
-        // } else {
-        res.push(data[i]);
-        // }
+        const devMode = localStorage.getItem('devMode')
+        if (data[i].name == "dev" && user.name != "dev" && devMode != 'devManager') {
+          continue;
+        } else {
+          res.push(data[i]);
+        }
       }
       return res;
     },

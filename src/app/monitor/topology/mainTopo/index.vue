@@ -198,12 +198,12 @@ const originConfigInit = {
     floatImg: { img: "" },
     bgStyle: "",
   },
-  labelColor: window.localStorage.getItem("theme") === "dark" ? "#FFFFFF" : "#263238",
+  labelColor:
+    window.localStorage.getItem("theme") === "dark" ? "#FFFFFF" : "#263238",
   eagleEye: true,
   name: "",
   nodeStyle: "normal" || "card",
 };
-
 
 export default {
   name: "MainTopoIndex",
@@ -432,6 +432,14 @@ export default {
             currentObj.config.resourceInfo = {
               ...item,
             };
+
+            if (item.workingState) {
+              currentObj.workingState = item.workingState;
+            }
+
+            if (item.stpStatus) {
+              currentObj.stpStatus = item.stpStatus;
+            }
 
             // 如果是默认图片(非用户自定义)，则需要查询上级的图片资源是否更新
             if (!currentObj.config.hasImged) {
@@ -1132,8 +1140,6 @@ export default {
           }
         }
 
-        console.log("item", item.getModel());
-
         this.graph.updateItem(item, newModel);
       }
     },
@@ -1451,7 +1457,7 @@ export default {
     },
 
     socketGraphChange(val) {
-      console.log("🚀 ~ socketGraphChange ~ val:", val);
+      // console.log("🚀 ~ socketGraphChange ~ val:", val);
     },
 
     listenNodeState(val) {
@@ -1616,7 +1622,7 @@ export default {
 
 .topo-graph .g6-component-tooltip {
   padding: 10px;
-  width: 280px;
+  width: 316px;
   background-color: var(--basic-bg-color);
   box-shadow: 2px 2px 10px 0px rgba(0, 0, 0, 0.25);
   border-radius: 4px 4px 4px 4px;
@@ -1641,11 +1647,21 @@ export default {
       .label {
         display: inline-block;
         white-space: pre;
+        text-align: right;
+        width: 110px;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       .value {
         white-space: pre;
         text-overflow: ellipsis;
         overflow: hidden;
+        .green-value {
+          color: #52bc47;
+        }
+        .red-value {
+          color: #ec3f3f;
+        }
       }
       .tooltip-loading {
         position: absolute;

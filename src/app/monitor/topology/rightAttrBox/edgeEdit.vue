@@ -43,9 +43,7 @@
             ></hite-input>
             <hite-checkbox
               class="multi-label-checkbox"
-              :checked="
-                form.config.linkLabelType.includes(linkLabelOptions[0].value)
-              "
+              :value="labelNameChecked"
               @change="changeMultiLabel(linkLabelOptions[0].value)"
             />
           </hite-form-item>
@@ -60,9 +58,7 @@
             ></hite-input>
             <hite-checkbox
               class="multi-label-checkbox"
-              :checked="
-                form.config.linkLabelType.includes(linkLabelOptions[1].value)
-              "
+              :value="labelChecked"
               @change="changeMultiLabel(linkLabelOptions[1].value)"
             />
           </hite-form-item>
@@ -77,9 +73,7 @@
             ></hite-input>
             <hite-checkbox
               class="multi-label-checkbox"
-              :checked="
-                form.config.linkLabelType.includes(linkLabelOptions[2].value)
-              "
+              :value="portChecked"
               @change="changeMultiLabel(linkLabelOptions[2].value)"
             />
           </hite-form-item>
@@ -352,6 +346,20 @@ export default {
     // },
   },
 
+  computed: {
+    labelNameChecked() {
+      return this.form.config.linkLabelType.includes(linkLabelOptions[0].value);
+    },
+
+    labelChecked() {
+      return this.form.config.linkLabelType.includes(linkLabelOptions[1].value);
+    },
+
+    portChecked() {
+      return this.form.config.linkLabelType.includes(linkLabelOptions[2].value);
+    },
+  },
+
   mounted() {},
 
   methods: {
@@ -359,6 +367,10 @@ export default {
       this.topoConfig = topoConfig;
       const { config } = item;
       if (item) {
+        this.form = {
+          ...this.form,
+          ...item,
+        };
         if (!config) {
           this.form.config = {
             ...this.form.config,
@@ -366,12 +378,14 @@ export default {
             tipInfo: [],
             contextMenuInfo: [],
             performance: {},
+            ...item.config,
+          };
+        } else {
+          this.form.config = {
+            ...this.form.config,
+            ...item.config,
           };
         }
-        this.form = {
-          ...this.form,
-          ...item,
-        };
         if (!this.form.config.performance) {
           this.form.config.performance = {};
         }
