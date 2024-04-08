@@ -409,6 +409,7 @@ export default {
     handleChange(val) {},
 
     updateNodeInfo(type) {
+      console.log('this',this.form.config.linkLabelType);
       const result = edgesToG6([this.form], this.topoConfig)[0];
       if (type === "radian") {
         // 弧度被调整过了！
