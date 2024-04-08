@@ -108,6 +108,7 @@ export default {
       if (!config) return;
 
       if (name === "snmp") {
+        config.tool.label = "SNMP测试";
         config.params.oid = "1.3.6.1.2.1.1.2.0";
         config.params.handlerType = 1;
         config.params.port = 161;
