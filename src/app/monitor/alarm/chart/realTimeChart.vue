@@ -160,6 +160,10 @@ export default {
           show: false
         },
       }))
+      let linearY = -1
+      if(lineData.find(ld => ld.value[1] > 0)) {
+        linearY = 1
+      }
       seriesData.push({
         type: 'line',
         name: JSON.parse(this.chartData.config).alias,
@@ -204,9 +208,9 @@ export default {
           color: {
             type: 'linear',
             x: 0,
-            y: 0,
+            y: linearY < 0? 1: 0,
             x2: 0,
-            y2: 1,
+            y2: linearY > 0? 1: 0,
             colorStops: [{
               offset: 0, color: this.toColorRgba(this.$$colors[0], 0.3) // 0% 处的颜色
             }, {

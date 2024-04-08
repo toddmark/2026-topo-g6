@@ -292,6 +292,10 @@ export default {
             const lineData = this.form[i].data.map(item => ({
               value: [item.time, item.value, this.form[i].unit],
             }))
+            let linearY = -1
+            if(lineData.find(ld => ld.value[1] > 0)) {
+              linearY = 1
+            }
             seriesData.push({
               type: 'line',
               name: this.form[i].alias,
@@ -336,9 +340,9 @@ export default {
                 color: {
                   type: 'linear',
                   x: 0,
-                  y: 0,
+                  y: linearY < 0? 1: 0,
                   x2: 0,
-                  y2: 1,
+                  y2: linearY > 0? 1: 0,
                   colorStops: [{
                     offset: 0, color: this.toColorRgba(this.$$colors[i], 0.3) // 0% 处的颜色
                   }, {
@@ -479,6 +483,10 @@ export default {
                 const lineData = item.data.map(im => ({
                   value: [im.time, im.value, item.unit],
                 }))
+                let linearY = -1
+                if(lineData.find(ld => ld.value[1] > 0)) {
+                  linearY = 1
+                }
                 seriesData.push({
                   type: 'line',
                   name: item.alias,
@@ -523,9 +531,9 @@ export default {
                     color: {
                       type: 'linear',
                       x: 0,
-                      y: 0,
+                      y: linearY < 0? 1: 0,
                       x2: 0,
-                      y2: 1,
+                      y2: linearY > 0? 1: 0,
                       colorStops: [{
                         offset: 0, color: this.toColorRgba(this.$$colors[index], 0.3) // 0% 处的颜色
                       }, {
@@ -849,6 +857,10 @@ export default {
             const lineData = this.form[i].data.map(im => ({
               value: [im.time, im.value, im.unit],
             }))
+            let linearY = -1
+            if(lineData.find(ld => ld.value[1] > 0)) {
+              linearY = 1
+            }
             seriesData.push({
               type: 'line',
               name: this.form[i].alias,
@@ -893,9 +905,9 @@ export default {
                 color: {
                   type: 'linear',
                   x: 0,
-                  y: 0,
+                  y: linearY < 0? 1: 0,
                   x2: 0,
-                  y2: 1,
+                  y2: linearY > 0? 1: 0,
                   colorStops: [{
                     offset: 0, color: this.toColorRgba(this.$$colors[i], 0.3) // 0% 处的颜色
                   }, {
@@ -1036,6 +1048,10 @@ export default {
                 const lineData = item.data.map(im => ({
                   value: [im.time, im.value, item.unit],
                 }))
+                let linearY = -1
+                if(lineData.find(ld => ld.value[1] > 0)) {
+                  linearY = 1
+                }
                 seriesData.push({
                   type: 'line',
                   name: item.alias,
@@ -1080,9 +1096,9 @@ export default {
                     color: {
                       type: 'linear',
                       x: 0,
-                      y: 0,
+                      y: linearY < 0? 1: 0,
                       x2: 0,
-                      y2: 1,
+                      y2: linearY > 0? 1: 0,
                       colorStops: [{
                         offset: 0, color: this.toColorRgba(this.$$colors[index], 0.3) // 0% 处的颜色
                       }, {

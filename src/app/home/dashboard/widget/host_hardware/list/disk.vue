@@ -119,10 +119,12 @@ export default {
       return enumValue
     },
     getStatusColor(status) {
-      if(status == 'running') {
+      if(status == 1) {
         return 'normal'
-      } else {
+      } else if(status == 2) {
         return 'exception'
+      } else {
+        return 'unknown'
       }
     }
   },

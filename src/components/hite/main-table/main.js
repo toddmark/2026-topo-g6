@@ -231,7 +231,7 @@ export default {
                 const options = dictionaryCache[col.enumName].options;
                 const ks = []
                 for (let option of options) {
-                  if (option.label.includes(this.search.keywords)) {
+                  if (option.label.toLowerCase().includes(this.search.keywords.toLowerCase())) {
                     const enumValue = this.changeType(dictionaryCache[col.enumName], option.value)
                     ks.push(enumValue)
                   }
@@ -246,7 +246,7 @@ export default {
               } else if (col.options != undefined && col.options.length > 0) {
                 let arr = [];
                 for (let option of col.options) {
-                  if (option.label.includes(this.search.keywords)) {
+                  if (option.label.toLowerCase().includes(this.search.keywords.toLowerCase())) {
                     arr.push(option.value)
                   }
                 }
@@ -260,7 +260,7 @@ export default {
               } else if (col.meta) {
                 const ks = []
                 for (let entry of Object.entries(this.resourceNameLabelMap)) {
-                  if (entry[1].includes(this.search.keywords)) {
+                  if (entry[1].toLowerCase().includes(this.search.keywords.toLowerCase())) {
                     ks.push(entry[0])
                   }
                 }
