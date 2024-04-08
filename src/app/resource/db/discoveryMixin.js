@@ -67,7 +67,7 @@ export default {
     openMetaDiscovery(e, data) {
       this.discovery.plan.label = this.metaDiscoveryLabel(data.name);
       this.discovery.plan.ipRanges = [];
-      this.discovery.plan.method = "direct";
+      this.discovery.plan.method = "refresh";
       this.discovery.plan.meta = "custom";
       this.discovery.plan.metaClasses = [data.name];
 
