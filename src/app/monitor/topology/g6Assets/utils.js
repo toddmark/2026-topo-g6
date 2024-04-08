@@ -242,7 +242,11 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
         edge.config.linkLabelType = [];
       }
     } else {
-      edge.config.linkLabelType = [];
+      if (edge.config?.linkLabelType) {
+        // console.log('!!',);
+      } else {
+        edge.config.linkLabelType = [];
+      }
     }
 
     if (edge.config?.controlPoints) {
