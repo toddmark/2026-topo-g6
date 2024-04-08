@@ -75,9 +75,7 @@
             </hite-tooltip>
             <th>部署类型</th>
             <hite-tooltip effect="dark" :content="form.deployType" :disabled="form.deployType == null || form.deployType == ''" placement="top-start">
-              <td>
-                <hite-enum v-model="form.deployType" enum="deploy_type"/>
-              </td>
+              <td>{{ form.deployType }}</td>
             </hite-tooltip>
           </tr>
           <tr class="tr">
