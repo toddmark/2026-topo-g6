@@ -43,9 +43,7 @@
             ></hite-input>
             <hite-checkbox
               class="multi-label-checkbox"
-              :checked="
-                form.config.linkLabelType.includes(linkLabelOptions[0].value)
-              "
+              v-model="labelNameChecked"
               @change="changeMultiLabel(linkLabelOptions[0].value)"
             />
           </hite-form-item>
@@ -58,13 +56,8 @@
               :class="form.resourceId && 'multi-label-input'"
               readonly
             ></hite-input>
-            <hite-checkbox
-              class="multi-label-checkbox"
-              :checked="
-                form.config.linkLabelType.includes(linkLabelOptions[1].value)
-              "
-              @change="changeMultiLabel(linkLabelOptions[1].value)"
-            />
+            <hite-checkbox class="multi-label-checkbox" v-model="labelChecked"
+            @change="changeMultiLabel(linkLabelOptions[1].value)" />
           </hite-form-item>
 
           <hite-form-item :label="linkLabelOptions[2].label" iStyle=".">
@@ -77,9 +70,7 @@
             ></hite-input>
             <hite-checkbox
               class="multi-label-checkbox"
-              :checked="
-                form.config.linkLabelType.includes(linkLabelOptions[2].value)
-              "
+              v-model="portChecked"
               @change="changeMultiLabel(linkLabelOptions[2].value)"
             />
           </hite-form-item>
@@ -352,6 +343,20 @@ export default {
     // },
   },
 
+  computed: {
+    labelNameChecked() {
+      return this.form.config.linkLabelType.includes(linkLabelOptions[0].value);
+    },
+
+    labelChecked() {
+      return this.form.config.linkLabelType.includes(linkLabelOptions[1].value);
+    },
+
+    portChecked() {
+      return this.form.config.linkLabelType.includes(linkLabelOptions[2].value);
+    },
+  },
+
   mounted() {},
 
   methods: {
@@ -359,6 +364,10 @@ export default {
       this.topoConfig = topoConfig;
       const { config } = item;
       if (item) {
+        this.form = {
+          ...this.form,
+          ...item,
+        };
         if (!config) {
           this.form.config = {
             ...this.form.config,
@@ -366,12 +375,14 @@ export default {
             tipInfo: [],
             contextMenuInfo: [],
             performance: {},
+            ...item.config,
+          };
+        } else {
+          this.form.config = {
+            ...this.form.config,
+            ...item.config,
           };
         }
-        this.form = {
-          ...this.form,
-          ...item,
-        };
         if (!this.form.config.performance) {
           this.form.config.performance = {};
         }
@@ -409,7 +420,6 @@ export default {
     handleChange(val) {},
 
     updateNodeInfo(type) {
-      console.log('this',this.form.config.linkLabelType);
       const result = edgesToG6([this.form], this.topoConfig)[0];
       if (type === "radian") {
         // 弧度被调整过了！
