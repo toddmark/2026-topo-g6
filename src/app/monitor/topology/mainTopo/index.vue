@@ -433,6 +433,14 @@ export default {
               ...item,
             };
 
+            if (item.workingState) {
+              currentObj.workingState = item.workingState;
+            }
+
+            if (item.stpStatus) {
+              currentObj.stpStatus = item.stpStatus;
+            }
+
             // 如果是默认图片(非用户自定义)，则需要查询上级的图片资源是否更新
             if (!currentObj.config.hasImged) {
               if (item.icon) {
@@ -1649,10 +1657,10 @@ export default {
         text-overflow: ellipsis;
         overflow: hidden;
         .green-value {
-          color: #52BC47;
+          color: #52bc47;
         }
         .red-value {
-          color: #EC3F3F;
+          color: #ec3f3f;
         }
       }
       .tooltip-loading {
