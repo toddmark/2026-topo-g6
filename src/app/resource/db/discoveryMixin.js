@@ -115,7 +115,7 @@ export default {
       this.discovery.visible = true;
     },
     openResourceDiscovery(row) {
-      this.discovery.plan.label = row.label;
+      this.discovery.plan.label = row.label || row.ip;
       this.discovery.plan.ipRanges = [row.ip];
       this.discovery.plan.method = "refresh";
       this.discovery.plan.meta = "custom";

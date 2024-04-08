@@ -32,7 +32,8 @@ export default {
       meta: "custom",
       visible: true,
       rules:{
-        ipRanges: [{ type: "array", required: true, message: "不能为空", trigger: "change" }]
+        ipRanges: [{ type: "array", required: true, message: "不能为空", trigger: "change" }],
+        label: [{ required: true, message: "不能为空", trigger: "blur" }]
       }
     };
   },
@@ -64,19 +65,19 @@ export default {
     metaDisabled() {
       const { meta } = this.disableItems;
       const ifBool = typeof meta === "boolean";
-      
+
       return ifBool ? meta : this.disabled;
     },
     metaClassesDisabled() {
       const { metaClasses } = this.disableItems;
       const ifBool = typeof metaClasses === "boolean";
-      
+
       return ifBool ? metaClasses : this.disabled;
     },
     excludeMetaClassesDisabled() {
       const { excludeMetaClasses } = this.disableItems;
       const ifBool = typeof excludeMetaClasses === "boolean";
-      
+
       return ifBool ? excludeMetaClasses : this.disabled;
     },
   },
