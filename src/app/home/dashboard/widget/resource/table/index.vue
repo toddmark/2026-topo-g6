@@ -72,7 +72,7 @@
             this.form = res.data
             if(this.form && this.form.length > 0) {
               this.form.forEach(item => {
-                this.$set(item, 'offlineRate', parseInt(item.workingState * 10000 / item.count) / 100 + '%')
+                this.$set(item, 'offlineRate', item.count === 0 ? '--': (parseInt(item.workingState * 10000 / item.count) / 100 + '%'))
               })
             }
           } else {
