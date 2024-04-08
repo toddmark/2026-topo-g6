@@ -212,6 +212,10 @@ export default {
         this.$emit("close");
       });
     },
+    emitResult(data) {
+      data = Object.assign(data, { type: "onvif" });
+      this.$emit("result-change", data);
+    },
     openFlv() {
       this.closeFlv();
 
@@ -229,8 +233,11 @@ export default {
             if (res.status === 200) {
               const resData = getObject(res.data);
               const flv_url = resData.httpUrl;
+              const hasFlvUrl = Boolean(flv_url);
 
-              if (flv_url == null || flv_url === "") {
+              this.emitResult({ result: hasFlvUrl });
+
+              if (!hasFlvUrl) {
                 this.$errorTip("未获取到视频地址");
                 return false;
               }
@@ -264,6 +271,8 @@ export default {
             } else {
               const msg = "获取视频地址失败";
               this.$errorTip(msg);
+
+              this.emitResult({ result: false });
             }
           })
           .finally(() => {
