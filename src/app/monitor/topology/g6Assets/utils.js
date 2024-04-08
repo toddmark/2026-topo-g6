@@ -1,4 +1,3 @@
-import { template } from "lodash";
 import { linkLabelOptions, topoNodeData } from "../constant";
 
 // 节点对象到表结构
@@ -732,7 +731,7 @@ const formatEdgeColor = (edgeModel) => {
     result.stroke = "#a8a8a8";
     result.lineDash = 1;
   } else {
-    result.stroke = "#5dbc50";
+    result.stroke = "#5dbc50"; // green
   }
 
   if (

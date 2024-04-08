@@ -144,6 +144,7 @@ const TopoEdge = (options, unregister) => {
       优先级 为 1 > 2 > 3
     */
     const result = formatEdgeColor(cfg);
+    console.log("🚀 ~ afterDraw ~ result:", result)
     path.attrs.stroke = result.stroke;
     // path.attrs.lineDash = result.lineDash;
 
