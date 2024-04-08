@@ -30,7 +30,7 @@
             <hite-collapse-item title="配置信息" name="2">
               <main class="content">
                 <hite-row>
-                  <hite-col :span="12">
+                  <hite-col :span="24">
                     <hite-form-item label="选择链路" prop="linkIds">
                       <hite-reference :items="form.linkLabels" paramKey="id" paramLabel="label" multiple @closeItem="closeLinkIds" placeholder="请选择">
                         <div class="append-icon" @click="openLinkTableDialog">
@@ -39,7 +39,7 @@
                       </hite-reference>
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="12">
+                  <hite-col :span="24">
                     <hite-form-item label="性能指标项" prop="showItems">
                       <hite-reference :items="form.showItemsArray" paramKey="id" paramLabel="label" multiple @closeItem="closeShowItems" placeholder="请选择">
                         <div class="append-icon" @click="openIndicatorItemDialog">
