@@ -266,7 +266,7 @@ export default {
       deleteElementIds: [],
       deleteLineIds: [],
       isDraging: false,
-      isMoving: false,
+      isHover: false,
       createEdgeId: null,
       pingConfig: getPingConfig(),
       snmpConnConfig: getSnmpConnConfig(),
@@ -359,6 +359,7 @@ export default {
     async getTopologyData(id, fn) {
       this.graphTitle = "_拓扑图_" + new Date().toLocaleString();
       const { data, status, message } = await getTopology(id);
+
       if (!data) {
         this.changeLoading(false);
         console.info(message);

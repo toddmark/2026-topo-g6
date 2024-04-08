@@ -240,6 +240,7 @@ export default {
                     label: item.label,
                   })
                 );
+
                 this.currentNode = {
                   ...item,
                 };
