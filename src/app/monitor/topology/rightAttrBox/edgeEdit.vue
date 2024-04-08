@@ -43,7 +43,7 @@
             ></hite-input>
             <hite-checkbox
               class="multi-label-checkbox"
-              v-model="labelNameChecked"
+              :value="labelNameChecked"
               @change="changeMultiLabel(linkLabelOptions[0].value)"
             />
           </hite-form-item>
@@ -56,8 +56,11 @@
               :class="form.resourceId && 'multi-label-input'"
               readonly
             ></hite-input>
-            <hite-checkbox class="multi-label-checkbox" v-model="labelChecked"
-            @change="changeMultiLabel(linkLabelOptions[1].value)" />
+            <hite-checkbox
+              class="multi-label-checkbox"
+              :value="labelChecked"
+              @change="changeMultiLabel(linkLabelOptions[1].value)"
+            />
           </hite-form-item>
 
           <hite-form-item :label="linkLabelOptions[2].label" iStyle=".">
@@ -70,7 +73,7 @@
             ></hite-input>
             <hite-checkbox
               class="multi-label-checkbox"
-              v-model="portChecked"
+              :value="portChecked"
               @change="changeMultiLabel(linkLabelOptions[2].value)"
             />
           </hite-form-item>
