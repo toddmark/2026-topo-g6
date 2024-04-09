@@ -195,7 +195,8 @@ export default {
       childFilter: {},
       filters: {},
       noticeMethodOption: [],
-      showParams: true
+      showParams: true,
+      paramRelations: []
     }
   },
   computed: {
@@ -270,6 +271,35 @@ export default {
             });
             return
           }
+          if(this.paramRelations && this.paramRelations.length > 0) {
+            let flag = false
+            for(let relate of this.paramRelations) {
+              const rs = relate.split(',')
+              for(const r of rs) {
+                const param = this.selectedTemplate.paramsList.find(p => p.name == r)
+                if(param.multiple) {
+                  if(this.form.params[r] && this.form.params[r].length > 0) {
+                    flag = true
+                  }
+                } else {
+                  if(this.form.params[r] != null && this.form.params[r] !== '') {
+                    flag = true
+                  }
+                }
+              }
+            }
+            if(!flag) {
+              for(let relate of this.paramRelations) {
+                const rs = relate.split(',')
+                const params = this.selectedTemplate.paramsList.filter(p => rs.includes(p.name))
+                this.$message({
+                  message: '参数'+params.map(p => p.label).join(',')+'至少要填一项',
+                  type: 'warning'
+                });
+                return
+              }
+            }
+          }
           if(this.form.cycleType == 'custom') {
             this.form.mode = '1'
           } else {
@@ -314,11 +344,15 @@ export default {
       }
       this.selectedTemplate = selection
       this.showParams = false
-      this.$set(this.form, 'params', {})
       this.childFilter = {}
       this.filters = {}
       this.rules = {...this.rulesParam}
+      this.paramRelations = []
+      this.$set(this.form, 'params', {})
       this.selectedTemplate.paramsList.forEach(p => {
+        if(p.relation != null && p.relation !== '') {
+          this.paramRelations.push(p.relation)
+        }
         if(p.type == 'ResourceClass') {
           this.$set(this.form.params, p.name, '')
           if(p.meta && p.meta.split(',').length > 0) {
