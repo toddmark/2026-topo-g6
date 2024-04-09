@@ -16,6 +16,9 @@ export default {
     },
 
     getTipInfo(evt) {
+      if (!this.isHover) {
+        return;
+      }
       const { item } = evt;
       const model = item.getModel();
       const { id } = model;
@@ -299,6 +302,7 @@ export default {
     initTopoEvent() {
       let edgeAnchor = null;
       const graph = this.graph;
+      let hoverTimer = null;
 
       graph.on("mousedown", (evt) => {
         if (evt.item) {
@@ -371,10 +375,13 @@ export default {
       });
 
       graph.on("node:mouseenter", (evt) => {
-        if (this.isMoving) {
-          return;
-        }
-        this.isMoving = true;
+        this.isHover = true;
+        hoverTimer = setTimeout(() => {
+          if (isActiveTooltip(name)) {
+            this.getTipInfo(evt);
+          }
+        }, 200)
+
         const { item } = evt;
         const { id } = item.getModel();
         if (!isVirtualNode(item.getModel())) {
@@ -385,24 +392,19 @@ export default {
         // 处理 tooltip 中的数据展示
         const name = evt.target.get('name');
 
-        // 这里的值来源 toponode 和 toponodecard 的 keyShape
-        if (isActiveTooltip(name)) {
-          this.getTipInfo(evt);
-        }
 
         // const edges = item.getEdges();
         // edges.forEach((edge) => {
         //   edge.toBack();
         // });
         this.sortLayerOrder();
-
-        setTimeout(() => {
-          this.isMoving = false;
-        }, 500)
       });
 
       const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
       graph.on("node:mouseleave", (evt) => {
+        this.isHover = false;
+        clearInterval(hoverTimer);
+
         const { item } = evt;
         if (tooltipDom) {
           // !快速滑动时，动画的延迟会让前后数据重叠，所以，直接干掉数据节点,调试tooltip数据时，建议注释下行代码
@@ -587,18 +589,16 @@ export default {
       });
 
       graph.on("edge:mouseenter", (evt) => {
-        if (this.isMoving) {
-          return;
-        }
-        this.isMoving = true;
-        this.getTipInfo(evt);
-        setTimeout(() => {
-          this.isMoving = false;
-        }, 1000)
-
+        this.isHover = true;
+        hoverTimer = setTimeout(() => {
+          this.getTipInfo(evt);
+        }, 200)
       })
 
       graph.on("edge:mouseleave", (evt) => {
+        this.isHover = false;
+        clearInterval(hoverTimer);
+
         const { item } = evt;
         // !快速滑动时，动画的延迟会让前后数据重叠，所以，直接干掉数据节点,调试tooltip数据时，建议注释下行代码
         if (tooltipDom) {
