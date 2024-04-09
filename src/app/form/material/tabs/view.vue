@@ -135,7 +135,6 @@ export default {
     .el-tabs__item {
       height: 36px !important;
       line-height: 36px !important;
-      padding: 0;
 
       .label__customize {
         display: inline-block;
