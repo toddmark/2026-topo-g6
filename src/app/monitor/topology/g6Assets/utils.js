@@ -577,7 +577,7 @@ const executeAnimation = (node, graph, focus = true) => {
             return {
               x: x - diff / 10,
               y: y + diff / 4,
-              fontSize: fontSize + diff / 8,
+              // fontSize: fontSize + diff / 20,
             };
           },
           {

@@ -1644,7 +1644,7 @@ export default {
       color: var(--basic-font-color);
       position: relative;
       height: 20px;
-      justify-content: space-between;
+      justify-content: start;
       .label {
         display: inline-block;
         white-space: pre;
@@ -1654,6 +1654,9 @@ export default {
         text-overflow: ellipsis;
       }
       .value {
+        margin-left: 10px;
+        width: 150px;
+        text-overflow: ellipsis;
         white-space: pre;
         text-overflow: ellipsis;
         overflow: hidden;

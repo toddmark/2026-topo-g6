@@ -96,7 +96,7 @@ export default {
                   if (tipObj[name].element === 'ratio') {
                     // render progressbar
                     const numValue = parseInt(res.data[name]) || 0;
-                    const progressHTML = `<div style="width: 170px;position: absolute; right: 80px; top: -42px;"
+                    const progressHTML = `<div style="width: 170px;position: absolute; right: 86px; top: -42px;"
                     class="el-progress el-progress--line is-success el-progress--text-inside"
                   >
                     <div class="el-progress-bar">

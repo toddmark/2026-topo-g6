@@ -59,48 +59,7 @@ const TopoNode = (options, unregister) => {
           draggable: true,
         });
 
-
         const mode = ref.graph.getCurrentMode();
-
-        if (alarmCount > 0 &&
-          !config.hasDeleted &&
-          mode === 'default' &&
-          config.resourceInfo?.workingState.toUpperCase() !== 'OFFLINE'
-        ) {
-
-          if (alarmLevel) {
-            if (maxLevel && maxLevel >= alarmLevel) {
-              this.renderBreathShape(cfg, group);
-            }
-          } else {
-            group.addShape('marker', {
-              attrs: {
-                x: width * 2,
-                y: 0,
-                r: width / 5,
-                fill: AlarmLevel[maxLevel].color || "#f00",
-                symbol: 'circle',
-              },
-              // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
-              name: 'card-alarm-marker-shape',
-            });
-
-            group.addShape('text', {
-              attrs: {
-                x: width * 2,
-                y: 0 + Math.round(width * 1 / 50),
-                textAlign: 'center',
-                textBaseline: 'middle',
-                text: Number(alarmCount) > 99 ? 99 : alarmCount,
-                fill: 'white',
-                fontSize: Math.round(width * 12 / 50),
-              },
-              // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
-              name: 'card-alarm-text-shape',
-            });
-          }
-
-        }
 
         group.addShape('image', {
           attrs: {
@@ -115,6 +74,23 @@ const TopoNode = (options, unregister) => {
         });
 
 
+
+
+        const keyShape = group.addShape('rect', {
+          attrs: {
+            width: width + width,
+            height: height + height / 2,
+            stroke: color,
+            lineWidth: 2,
+            radius: 4, // 左上、右上、右下、左下
+            // fill: theme === "dark" ? "#fff" : "#fff",
+            fillOpacity: 1,
+          },
+          name: 'card-node-rect-key-shape',
+          draggable: true,
+        });
+
+        // label text render
         //!频繁改动的需求导致数据类型变化
         if (!config.nodeLabelType) {
           config.nodeLabelType = [nodeLabelOptions[2].value]
@@ -130,9 +106,9 @@ const TopoNode = (options, unregister) => {
 
           group.addShape('rect', {
             attrs: {
-              x: 0,
+              x: 1,
               y: Math.round(height + height / 2 - 50 / 3),
-              width: width + width,
+              width: width + width - 2,
               height: 50 / 3 || height / 3,
               fill: color,
               radius: [0, 0, 4, 4],
@@ -219,22 +195,50 @@ const TopoNode = (options, unregister) => {
             }
           }
         }
+        // end label text render
 
-        group.sort();
+        if (alarmCount > 0 &&
+          !config.hasDeleted &&
+          mode === 'default' &&
+          config.resourceInfo?.workingState.toUpperCase() !== 'OFFLINE'
+        ) {
 
-        const keyShape = group.addShape('rect', {
-          attrs: {
-            width: width + width,
-            height: height + height / 2,
-            stroke: color,
-            lineWidth: 2,
-            radius: 4, // 左上、右上、右下、左下
-            // fill: theme === "dark" ? "#fff" : "#fff",
-            fillOpacity: 1,
-          },
-          name: 'card-node-rect-key-shape',
-          draggable: true,
-        });
+          if (alarmLevel) {
+            if (maxLevel && maxLevel >= alarmLevel) {
+              this.renderBreathShape(cfg, group);
+            }
+          } else {
+            group.addShape('marker', {
+              attrs: {
+                x: width * 2,
+                y: 0,
+                r: width / 5,
+                fill: AlarmLevel[maxLevel].color || "#f00",
+                symbol: 'circle',
+              },
+              // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+              name: 'card-alarm-marker-shape',
+            });
+
+            group.addShape('text', {
+              attrs: {
+                x: width * 2,
+                y: 0 + Math.round(width * 1 / 50),
+                textAlign: 'center',
+                textBaseline: 'middle',
+                text: Number(alarmCount) > 99 ? 99 : alarmCount,
+                fill: 'white',
+                fontSize: Math.round(width * 12 / 50),
+              },
+              // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+              name: 'card-alarm-text-shape',
+            });
+          }
+
+        }
+
+
+
 
         if (!config.isVirtualNode && config.hasDeleted) {
           // delete icon
@@ -293,6 +297,21 @@ const TopoNode = (options, unregister) => {
 
         }
 
+        if (config?.resourceInfo?.isRM) {
+          group.addShape('image', {
+            attrs: {
+              x: 0, // if want to center use (- width / 5)
+              y: 0,
+              width: width / 50 * 20,
+              height: height / 50 * 20,
+              img: '/static/images/topo/RM.svg',
+            },
+            name: 'rm-device-node-image-shape',
+            draggable: true,
+          });
+        }
+
+        group.sort();
         return keyShape;
       },
 
