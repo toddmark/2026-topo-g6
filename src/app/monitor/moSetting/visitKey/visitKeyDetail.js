@@ -4,7 +4,7 @@ import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
 import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
 import { protocolOptions } from "@/app/components/protocols/utils/constant";
 import adaptList from './adaptList.vue';
-import { protocol2Name, isShowTestBtn, hasUsernameProtocols, hasPasswordProtocols } from "./utils/config";
+import { protocol2Name, isShowTestBtn, snmp2SnmpVersion, hasUsernameProtocols, hasPasswordProtocols } from "./utils/config";
 import { debounce } from "lodash";
 
 export default {
@@ -33,7 +33,8 @@ export default {
       hasPasswordProtocols,
       act: getDefaultConfig(),
       protocolOptions,
-      showResource: false,
+      snmp2SnmpVersion,
+      // showResource: false,
     }
   },
   computed: {

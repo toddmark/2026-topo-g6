@@ -13,10 +13,10 @@ export const isShowTestBtn = (val) => {
   return couldTestProtocols.includes(val);
 };
 
-export const snmp2SnmpVersion = {
-  snmp: "2c",
-  snmpv3: "3",
-};
+export const snmp2SnmpVersion = [
+  { value: "2c", label: "V1/V2C" },
+  { value: "3", label: "V3" },
+];
 
 export const hasUsernameProtocols = ['ssh', 'jdbc', 'snmpv3', 'wmi', 'onvif', 'winrm', 'wmic'];
 export const hasPasswordProtocols = ['ssh', 'jdbc', 'wmi', 'onvif', 'winrm', 'wmic'];

@@ -37,6 +37,11 @@
                         placeholder="请选择"></hite-select>
                     </hite-form-item>
                   </hite-col>
+                  <hite-col :span="12" v-if="form.protocol === 'snmp'">
+                    <hite-form-item label="协议版本" prop="parameters.snmpVersion" key="parameters.snmpVersion">
+                      <hite-select v-model="form.parameters.snmpVersion" :options="snmp2SnmpVersion" />
+                    </hite-form-item>
+                  </hite-col>
                   <template
                     v-if="hasUsernameProtocols.includes(form.protocol)">
                     <hite-col :span="12">
