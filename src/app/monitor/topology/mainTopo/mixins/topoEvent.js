@@ -787,6 +787,7 @@ export default {
         const combosCount = this.graph.getCombos().length;
         if (!this.isDraging && combosCount > 0) {
           this.graph.updateCombos();
+
         }
         // const floatImg = this.graph.findById("floatImgNode");
         // if (floatImg) {

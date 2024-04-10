@@ -142,13 +142,26 @@ export default {
 
     expandChange(node) {
       const dom = this.$refs["casc"].$el;
-      console.log("🚀 ~ expandChange ~ dom:", dom);
       const getCheckedNodes = this.$refs["casc"].getCheckedNodes();
-      console.log("expandChange", node);
-      console.log(
-        "🚀 ~ expandChange ~ getCheckedNodes:",
-        getCheckedNodes.map((item) => item.value)
-      );
+      const lastChoice = node.at(-1);
+      const checkedValue = getCheckedNodes.map((item) => item.value);
+      if (checkedValue.includes(lastChoice)) {
+        this.$nextTick(() => {
+          const menulist = dom.getElementsByClassName("el-cascader-menu");
+          let choiceLength = checkedValue.includes(node.at(0)) ? 2 : 1;
+          Array.from(menulist).map((item, index) => {
+            const menuItem = item.getElementsByClassName('el-checkbox__input');
+            if(index >= menulist.length - choiceLength && index !== 0) {
+              Array.from(menuItem).map((itemCheck, index) => {
+                itemCheck.classList.add("is-disabled");
+                itemCheck.parentElement.style.pointerEvents="none";
+              })
+            }
+          })
+        });
+      } else {
+        // console.log("out");
+      }
     },
 
     changeHandle(val) {
@@ -207,3 +220,21 @@ export default {
   },
 };
 </script>
+
+<style lang="scss">
+.el-cascader-panel {
+  position: relative;
+  overflow: hidden;
+  .disable-maker {
+    background: #666;
+    position: absolute;
+    left: 180px;
+    top: 0;
+    z-index: 999;
+    width: 100%;
+    height: 100%;
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+}
+</style>
