@@ -105,7 +105,7 @@ export default {
       dashboardTableConfig: {
         selectMode: "single",
         columns:[
-          { name: "label", label: "名称", width:150}, 
+          { name: "label", label: "名称", width:150},
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
           { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true},
         ],
@@ -131,7 +131,7 @@ export default {
       const reg = /^(https?:|http:)/;
       const hasProtocol = reg.test(path);
       const url = hasProtocol ? path : `http://${path}`;
-      
+
       return url;
     },
   },
@@ -158,7 +158,7 @@ export default {
           this.$nextTick(() => {
             this.$refs.tree.setCurrentKey(this.form.name);
           })
-        }) 
+        })
       })
     },
     refresh() {
@@ -185,7 +185,7 @@ export default {
     async exitEditing() {
       const { ifContinue } = await this.checkIfChange();
       if (!ifContinue) return;
-      
+
       this.edite = false;
       this.treeData = cloneDeep(this.treeDataCopy);
 
@@ -291,7 +291,7 @@ export default {
         this.fetchDashboardLabel(this.form.parameters.props.dashboardName)
       }
       if (this.form.title == '') {
-        this.form.title = this.form.name     
+        this.form.title = this.form.name
       }
     },
     menuTypeChange(val) {
@@ -304,7 +304,7 @@ export default {
         }
       }
     },
-    newMenu(e, data, node) {
+    newMenu(e, data,node) {
       if (e.stopPropagation) {
         e.stopPropagation()
       } else {
@@ -353,7 +353,7 @@ export default {
               type: 'warning',
             });
             return
-          } 
+          }
           if (this.tempForm.name != '' && /^\d/.test(this.tempForm.name)) {
             this.$message({
               message: '菜单标识不能以数字开头',
@@ -379,7 +379,7 @@ export default {
           this.dialogAddVisible = false
           this.toAdd = true
           this.hasNewOrg = true
-          this.$nextTick(() => { 
+          this.$nextTick(() => {
             this.$refs.tree.setCurrentKey(this.tempForm.name)
             this.unsave = false
           })
@@ -436,9 +436,8 @@ export default {
         <span class="custom-tree-node">
           <span>{node.label}</span>
           <span class="node-btns">
-            {(!this.toAdd && !this.edite) || (data.flag == '0' && data.type == 'group') && this.$hasPermission('sso:menu:edit') && <svg-icon icon-class="add" title="新建" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newMenu(e, data)} />}
-            {(!this.toAdd && !this.edite) || data.flag != '0' && this.$hasPermission('sso:menu:edit') && <svg-icon icon-class="add" title="新建" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newMenu(e, data, node)} />}
-            {(!this.toAdd && !this.edite) || data.flag !== '0'  && this.$hasPermission('sso:menu:edit') && <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.delMenu(e, data.name, node, data)} />}
+            {(this.toAdd || this.edite) && node.level<3 && (data.flag !== '0' || data.type === 'group') && this.$hasPermission('sso:menu:edit') && <svg-icon icon-class="add" title="新建" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.newMenu(e, data,node)} />}
+            {(this.toAdd || this.edite) && data.flag !== '0'  && this.$hasPermission('sso:menu:edit') && <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.delMenu(e, data.name, node, data)} />}
           </span>
         </span>
       );
@@ -470,7 +469,7 @@ export default {
         } else {
           return false;
         }
-      })      
+      })
     },
     //wait,外部界面
     toReviewPATH() {
