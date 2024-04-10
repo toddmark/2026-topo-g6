@@ -55,6 +55,7 @@
                       <hite-select
                         v-model="form.dataType"
                         :options="dataType_options"
+                        :disabled="form.flag === '0'"
                       ></hite-select>
                     </hite-form-item>
                   </hite-col>
@@ -101,12 +102,14 @@
                             v-model="scope.row.value"
                             :options="boolean_options"
                             placeholder="false"
+                            :disabled="scope.row.flag === '0'"
                           ></hite-select>
                           <hite-input
                             v-else
                             v-model="scope.row.value"
                             placeholder=""
                             maxlength="100"
+                            :disabled="scope.row.flag === '0'"
                           ></hite-input>
                         </div>
                       </template>

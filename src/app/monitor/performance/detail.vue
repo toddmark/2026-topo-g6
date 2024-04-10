@@ -102,6 +102,9 @@
             }
           }
         }
+        .zoom {
+          color: #39ADFF;
+        }
         .widget-item-body {
           flex: 1;
           background: var(--basic-bg-color);

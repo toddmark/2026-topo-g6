@@ -28,7 +28,7 @@
         </div>
       </div>
     </left-right-template>
-    <hite-beeper type="websocket" topics="department_change" @beep="freshOrgTree"></hite-beeper>
+    <hite-beeper type="websocket" topics="user_change" @beep="freshOrgTree"></hite-beeper>
   </div>
 </template>
 

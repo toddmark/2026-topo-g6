@@ -32,7 +32,6 @@ export default {
       widgets: [],
       boardName: this.dashboardName,
       dashboardMetaId: randomName(12),
-      showWdList: true,
     }
   },
   created() {
@@ -46,12 +45,6 @@ export default {
       this.boardName = v
       this.init()
     }
-  },
-  activated() {
-    this.showWdList = true
-  },
-  deactivated() {
-    this.showWdList = false
   },
   methods: {
     load() {
