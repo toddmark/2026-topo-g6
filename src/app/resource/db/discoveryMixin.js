@@ -1,5 +1,4 @@
 import discoveryDialog from "@/app/discovery/quick/dialog.vue";
-import {getArray} from "@/utils/index.js";
 
 export default {
   components: {
@@ -15,7 +14,7 @@ export default {
     }
   },
   methods: {
-    hasDiscovery(metaName, isRow) {
+    hasDiscovery(metaName) {
       //权限控制
       const permissions = this.$store.getters.permissions
       if (permissions) {
@@ -76,17 +75,11 @@ export default {
         this.discovery.plan.flushMetaClass = true;
       }
 
-      const children = getArray(data.children);
-
-      if (children.length) {
-        this.discovery.disableItems = {};
-      } else {
-        this.discovery.disableItems = {
-          meta: true,
-          metaClasses: true,
-          excludeMetaClasses: true,
-        };
-      }
+      this.discovery.disableItems = {
+        meta: true,
+        metaClasses: true,
+        excludeMetaClasses: true,
+      };
 
       this.discovery.mode = "free";
       this.discovery.visible = true;

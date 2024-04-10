@@ -138,7 +138,7 @@
             <hite-row>
               <hite-form-item label="参数设置">
                 <hite-filter-panel
-                  :value="form.detectorExpression.expressions"
+                  :value="form.detectorExpression"
                   :column-type="'input'"
                   :headerTitles="[
                     '参数',

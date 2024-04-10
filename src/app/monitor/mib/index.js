@@ -619,10 +619,12 @@ export default {
         this.visitKeyItems = selectedVisitKey
         if(this.visitKeyItems.protocol == 'snmp') {
           this.testForm.version = 2
+          this.testForm.port = this.visitKeyItems.parameters.port
           this.testForm.readCommunity = this.visitKeyItems.parameters.communityRead
           this.testForm.writeCommunity = this.visitKeyItems.parameters.communityWrite
         } else if(this.visitKeyItems.protocol == 'snmpv3') {
           this.testForm.version = 3
+          this.testForm.port = this.visitKeyItems.parameters.port
           this.testForm.snmpV3Param.userName = this.visitKeyItems.parameters.username
           this.testForm.snmpV3Param.security = this.visitKeyItems.parameters.security
           this.testForm.snmpV3Param.authType = this.visitKeyItems.parameters.authType
