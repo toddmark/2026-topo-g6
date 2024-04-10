@@ -426,7 +426,6 @@ export default {
       const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
       graph.on("node:mouseleave", (evt) => {
 
-        console.log('mouseleave',);
         timerMouseLeave();
 
         const { item } = evt;
@@ -446,6 +445,9 @@ export default {
         // }
         item.toFront();
         this.sortLayerOrder();
+        this.graph.getEdges().map(item => {
+          item.enableCapture(false);
+        })
       })
 
 
@@ -484,6 +486,9 @@ export default {
         })
 
         this.sortLayerOrder();
+        this.graph.getEdges().map(item => {
+          item.enableCapture(true);
+        })
       });
 
       // graph.on("node:drop", (evt) => {
@@ -794,7 +799,7 @@ export default {
         this.graph.getEdges()?.forEach(item => {
           item.toBack();
         })
-      }, 500)
+      }, 1000)
     }
 
   },

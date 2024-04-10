@@ -293,5 +293,12 @@ const TopoEdge = (options, unregister) => {
     update: undefined,
   }, 'cubic',);
 
+  // G6.registerEdge('topo-arc', {
+  //   labelAutoRotate: true,
+  //   afterDraw,
+  //   setState,
+  //   update: undefined,
+  // }, 'arc',);
+
 }
 export default TopoEdge;

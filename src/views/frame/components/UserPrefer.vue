@@ -57,7 +57,7 @@ export default {
   },
 
   mounted() {
-    const theme = window.localStorage.getItem('theme') || 'dark';
+    const theme = window.localStorage.getItem('theme') || 'light';
     this.tab = theme;
     this.resetBodyClass(theme);
   },

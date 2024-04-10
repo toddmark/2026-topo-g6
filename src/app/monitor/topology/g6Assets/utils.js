@@ -208,12 +208,13 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
       quadratic: "topo-quadratic",
       polyline: "topo-polyline",
       cubic: "topo-cubic",
+      arc: "topo-arc",
     }
 
     let edge = {
       ...item,
       id: tempId,
-      type: edgeType[shape] || shape, // *此写法是为了兼容老数据，一般情况下只会获取edgeType[shape]
+      type: edgeType[shape] || shape, // *此写法是为了兼容老数据，一般情况下只会获取 shape
       label,
       source: fromId?.toString() || fromResourceId?.toString() || tempFromId?.toString(),
       target: toId?.toString() || toResourceId?.toString() || tempToId?.toString(),
@@ -252,7 +253,7 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
       edge.controlPoints = edge.config.controlPoints;
     }
 
-    if (edge.type !== 'topo-polyline') {
+    if (edge.type === 'topo-quadratic') {
       edge.controlPoints = [];
       if (edge.config) {
         edge.config.controlPoints = [];
@@ -264,6 +265,7 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
     }
 
     edge.label = formatEdgeLabel(edge);
+
     if (edge.labelCfg) {
       edge.labelCfg.refY = edge.config?.linkLabelType?.length * 7 || 0;
     } else {

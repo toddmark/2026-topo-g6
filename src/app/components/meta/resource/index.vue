@@ -142,14 +142,18 @@ export default {
 
     expandChange(node) {
       const dom = this.$refs["casc"].$el;
-      console.log("🚀 ~ expandChange ~ dom:", dom)
+      console.log("🚀 ~ expandChange ~ dom:", dom);
       const getCheckedNodes = this.$refs["casc"].getCheckedNodes();
       console.log("expandChange", node);
-      console.log("🚀 ~ expandChange ~ getCheckedNodes:", getCheckedNodes.map(item => item.value));
+      console.log(
+        "🚀 ~ expandChange ~ getCheckedNodes:",
+        getCheckedNodes.map((item) => item.value)
+      );
     },
 
     changeHandle(val) {
       const getCheckedNodes = this.$refs["casc"].getCheckedNodes();
+
       this.checkChildren(getCheckedNodes);
 
       if (!this.multiple) this.$refs.casc.dropDownVisible = false;

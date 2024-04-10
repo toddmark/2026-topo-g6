@@ -124,7 +124,7 @@
           </div>
         </hite-form-item>
         <hite-form-item
-          v-if="form.shape === 'topo-quadratic'"
+          v-if="form.shape === 'topo-quadratic' || form.shape === 'topo-arc'"
           label="弧度"
           iStyle="."
           class="edge-edit-line-shape"
@@ -284,7 +284,8 @@ export default {
         { value: "topo-line", label: "直线" },
         { value: "topo-quadratic", label: "弧线" },
         { value: "topo-polyline", label: "折线" },
-        // { value: "quadratic", label: "平行边", disabled: true, },
+
+        // { value: "topo-arc", label: "圆弧" }, // label 为空无法进入编辑态，弃用
         { value: "topo-cubic", label: "三次贝塞尔曲线" },
       ],
       typeOptions: [

@@ -346,7 +346,7 @@ export default {
           break;
 
         case "syncSet":
-          // this.$refs["syncSetDialog"].visible = true;
+          // topoToolVue.$refs["syncSetDialog"].expandChange();
           break;
 
         case "sync":
