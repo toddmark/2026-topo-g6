@@ -295,6 +295,9 @@ export default {
           labelPos: "outer",
           labelDir: "mid-bottom",
           fontSize: 12,
+        },
+        labelCfg: {
+          style: { fill: this.config.labelColor },
         }
       };
 

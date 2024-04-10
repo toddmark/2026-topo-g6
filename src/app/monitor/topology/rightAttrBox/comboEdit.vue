@@ -62,6 +62,7 @@
 
         <hite-form-item label="文本大小" iStyle=".">
           <hite-input-number
+            controls-position="right"
             @change="updateNodeInfo"
             v-model="form.config.fontSize"
             :min="12"
@@ -274,13 +275,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.combo-edit {
-  ::v-deep .el-input-number__increase,
-  ::v-deep .el-input-number__decrease {
-    border: none;
-    line-height: 30px;
-  }
-}
 .combo-edit-picker {
   ::v-deep .font-color-outer-wrapper {
     width: 180px;
