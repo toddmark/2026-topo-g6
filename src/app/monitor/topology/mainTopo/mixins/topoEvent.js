@@ -312,6 +312,23 @@ export default {
       const graph = this.graph;
       let hoverTimer = null;
 
+      const timerMouseEnter = (evt) => {
+        if (hoverTimer) {
+          clearInterval(hoverTimer);
+        }
+
+        hoverTimer = setTimeout(() => {
+          this.isHover = true;
+          this.getTipInfo(evt);
+        }, 200)
+      }
+
+      const timerMouseLeave = () => {
+        this.isHover = false;
+        clearInterval(hoverTimer);
+        hoverTimer = null;
+      }
+
       graph.on("mousedown", (evt) => {
         if (evt.item) {
           const controlPoints = evt.item.getModel().controlPoints;
@@ -383,12 +400,12 @@ export default {
       });
 
       graph.on("node:mouseenter", (evt) => {
-        this.isHover = true;
-        hoverTimer = setTimeout(() => {
-          if (isActiveTooltip(name)) {
-            this.getTipInfo(evt);
-          }
-        }, 200)
+        // 处理 tooltip 中的数据展示
+        const name = evt.target.get('name');
+
+        // if (isActiveTooltip(name)) {
+        timerMouseEnter(evt);
+        // }
 
         const { item } = evt;
         const { id } = item.getModel();
@@ -397,8 +414,6 @@ export default {
         }
         graph.setItemState(item, "hover", true);
 
-        // 处理 tooltip 中的数据展示
-        const name = evt.target.get('name');
 
 
         // const edges = item.getEdges();
@@ -410,8 +425,9 @@ export default {
 
       const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
       graph.on("node:mouseleave", (evt) => {
-        this.isHover = false;
-        clearInterval(hoverTimer);
+
+        console.log('mouseleave',);
+        timerMouseLeave();
 
         const { item } = evt;
         if (tooltipDom) {
@@ -552,6 +568,8 @@ export default {
           // 根据实际节点位置更新posindex
           const group = item.getContainer();
           const shape = group.get('children')[0];
+          const lineDash = model.style.lineDash === 1 ? 1 : [4];
+
           controlPoints = controlPoints.map(item => {
             const posIndex = getPosIndex(item, shape);
             return {
@@ -580,6 +598,10 @@ export default {
               })
 
               item.update({
+                style: {
+                  ...model.style,
+                  lineDash
+                },
                 controlPoints: currentPoints
               })
             }
@@ -589,6 +611,10 @@ export default {
             const index = parseInt(evt.target.get('name'))
             controlPoints.splice(index, 1);
             item.update({
+              style: {
+                ...model.style,
+                lineDash
+              },
               controlPoints: controlPoints
             })
           }
@@ -596,15 +622,11 @@ export default {
       });
 
       graph.on("edge:mouseenter", (evt) => {
-        this.isHover = true;
-        hoverTimer = setTimeout(() => {
-          this.getTipInfo(evt);
-        }, 200)
+        timerMouseEnter(evt);
       })
 
       graph.on("edge:mouseleave", (evt) => {
-        this.isHover = false;
-        clearInterval(hoverTimer);
+        timerMouseLeave();
 
         const { item } = evt;
         // !快速滑动时，动画的延迟会让前后数据重叠，所以，直接干掉数据节点,调试tooltip数据时，建议注释下行代码

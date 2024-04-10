@@ -744,6 +744,7 @@ const formatEdgeColor = (edgeModel) => {
 }
 
 const isActiveTooltip = (name) => {
+  //! 这方法不合理，引用而不使用了！
   if (!name) {
     return false;
   }
