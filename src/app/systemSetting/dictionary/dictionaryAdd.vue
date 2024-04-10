@@ -105,6 +105,7 @@
                             v-else
                             v-model="scope.row.value"
                             placeholder=""
+                            maxlength="100"
                           ></hite-input>
                         </div>
                       </template>
