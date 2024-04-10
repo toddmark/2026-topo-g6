@@ -1644,7 +1644,7 @@ export default {
       color: var(--basic-font-color);
       position: relative;
       height: 20px;
-      justify-content: start;
+      justify-content: flex-start;
       .label {
         display: inline-block;
         white-space: pre;
