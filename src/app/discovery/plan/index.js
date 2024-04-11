@@ -150,7 +150,15 @@ export default {
         });
         return;
       }
-      this.del(selection.filter(item=>item.status === "waiting").map(item => item.id).join(","));
+      let ids = selection.filter(item=>item.status === "waiting").map(item => item.id);
+      if(ids.length === 0){
+        this.$message({
+          message: '正在执行的规则无法删除',
+          type: 'warning'
+        });
+        return;
+      }
+      this.del(ids.join(","));
     },
   },
 };
