@@ -142,7 +142,7 @@ const TopoNode = (options, unregister) => {
                 textAlign: 'center',
                 textBaseline: 'middle',
                 text,
-                fontSize: 12 || Math.round(width * 12 / 50),
+                fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
                 fill: text?.color || labelColor || '#eee',
               },
               draggable: true,
@@ -176,7 +176,7 @@ const TopoNode = (options, unregister) => {
               }
 
               if (label) {
-                indexHeight += 50 / 3;
+                indexHeight += 50 / 3 * (config.fontSize || 12) / 12;
               }
 
               // 中文字符
@@ -193,7 +193,7 @@ const TopoNode = (options, unregister) => {
                   textAlign: 'center',
                   textBaseline: 'middle',
                   text: label.length > 10 ? (label.substr(0, ruleStrLen)) : label,
-                  fontSize: 12 || Math.round(width * 12 / 50),
+                  fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
                   fill: text?.color || labelColor || '#fff',
                 },
                 draggable: true,
