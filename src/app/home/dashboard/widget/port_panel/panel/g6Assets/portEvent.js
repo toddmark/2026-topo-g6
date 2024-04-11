@@ -438,7 +438,7 @@ export default {
             <span class="text" style="${data.ifOperStatus == 1 ? 'color: #52BC47;' : data.ifOperStatus == 2 ? 'color: #EC3F3F;' : ''}">${data.ifOperStatus == 1 ? '已连接' : data.ifOperStatus == 2 ? '未连接' : ''}</span>
           </li>
           <li>
-            <span class="label">名义速率：</span>
+            <span class="label">传输速率：</span>
             <span class="text">${data.bitRate != null ? this.changeUnit(data.bitRate, data.bitRateUnit) : ''}</span>
           </li>
           <li>

@@ -25,7 +25,7 @@
               <bar-chart :data="elements[index]" :chartHeight="item.h" :chartWidth="item.w" v-else-if="elements[index].type=='barChart'" :key="item.i +'b'"  :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'"/>
               <line-chart :data="elements[index]" :chartHeight="item.h" :chartWidth="item.w" v-else-if="elements[index].type=='lineChart'" :key="item.i +'l'" :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'"/>
               <div v-if="elements[index].type=='table'" class="wd-table-wrapper" :key="item.i +'t'" :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'">
-                <hite-static-table ref="accountTable" v-model="elements[index].dataSource" :config="elements[index].tableConfig">
+                <hite-static-table v-model="elements[index].dataSource" :config="elements[index].tableConfig">
                 </hite-static-table>
               </div>
             </template>
@@ -48,16 +48,17 @@
       // color: var(--basic-font-color);
     }
     .main-content {
-      padding-bottom: 25px;
+      padding-bottom: 20px;
     }
     .echarts-wrapper {
       background: var(--dashboard-chart-bg);;
-      padding: 20px 40px;
+      padding: 20px 40px 0;
       height: 100%;
       overflow: auto;
     }
     .echarts-container {
       width: 100%;
+      height: 100%;
       position: relative;
     }
     .wd-table-wrapper {

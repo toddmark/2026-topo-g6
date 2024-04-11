@@ -910,7 +910,7 @@ export default {
                 <span class="text" style="${item.ifOperStatus == 1 ? 'color: #52BC47;' : item.ifOperStatus == 2 ? 'color: #EC3F3F;' : ''}">${item.ifOperStatus == 1 ? '已连接' : item.ifOperStatus == 2 ? '未连接' : ''}</span>
               </li>
               <li>
-                <span class="label">名义速率：</span>
+                <span class="label">传输速率：</span>
                 <span class="text">${item.bitRate != null ? this.changeUnit(item.bitRate, item.bitRateUnit) : ''}</span>
               </li>
               <li>
