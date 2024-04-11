@@ -117,13 +117,13 @@ export default {
         }
       })
     },
-    deleteRow(row, rowIndex) {
+    del(ids) {
       this.$hiteConfirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
       }).then(() => {
-        planService.deletes(row.id).then(res => {
+        planService.deletes(ids).then(res => {
           if (res.status === 200) {
             this.$deleteInfo(res.data);
             this.$refs.table.reloadData();
@@ -137,6 +137,20 @@ export default {
           message: '已取消操作'
         })
       })
+    },
+    deleteRow(row) {
+      this.del(row.id);
+    },
+    batchDel() {
+      let selection = this.$refs.table.getSelection();
+      if (selection.length === 0) {
+        this.$message({
+          message: '请至少选择一条记录，再批量删除',
+          type: 'warning'
+        });
+        return;
+      }
+      this.del(selection.filter(item=>item.status === "waiting").map(item => item.id).join(","));
     },
   },
 };
