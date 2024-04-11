@@ -554,8 +554,10 @@ export default {
           tipInfo: [],
         };
 
-        this.updateTipInfo(this.form.resourceClass);
-        this.getContextMenuInfo(this.form.resourceClass);
+        if (!this.form.config.isVirtualNode) {
+          this.updateTipInfo(this.form.resourceClass);
+          this.getContextMenuInfo(this.form.resourceClass);
+        }
       } else {
         console.error(new Error("检测到 updateForm 方法 item 类型错误"));
       }

@@ -106,32 +106,31 @@ const TopoNode = (options, unregister) => {
           showLabel = true;
         }
 
+        group.addShape('rect', {
+          attrs: {
+            x: 1,
+            y: Math.round(height + height / 2 - 50 / 3),
+            width: width + width - 2,
+            height: 50 / 3 || height / 3,
+            fill: color,
+            radius: [0, 0, 4, 4],
+          },
+          name: 'card-node-text-rect-shape',
+          draggable: true,
+        });
+
         if (showLabel) {
-          const { text } = style;
-
-          group.addShape('rect', {
-            attrs: {
-              x: 1,
-              y: Math.round(height + height / 2 - 50 / 3),
-              width: width + width - 2,
-              height: 50 / 3 || height / 3,
-              fill: color,
-              radius: [0, 0, 4, 4],
-            },
-            name: 'card-node-text-rect-shape',
-            draggable: true,
-          });
-
 
           if (config.isVirtualNode || config.hasDeleted) {
             // 中文字符
             const regStr = /[\u4e00-\u9fa5]/g;
             let ruleStrLen = regStr.test(label) ? 8 : 15;
             ruleStrLen = Math.round(width * ruleStrLen / 50);
-            let text = label.length > 10 ? (label.substr(0, ruleStrLen)) : ip;
+            let text = label.length > 10 ? (label.substr(0, ruleStrLen)) : label;
             if (config.hasDeleted) {
               text = ip;
             }
+            console.log('test',text);
 
             group.addShape('text', {
               attrs: {
@@ -143,7 +142,7 @@ const TopoNode = (options, unregister) => {
                 textBaseline: 'middle',
                 text,
                 fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
-                fill: text?.color || labelColor || '#eee',
+                fill: style.text?.color || labelColor || '#eee',
               },
               draggable: true,
               zIndex: 999,
@@ -194,7 +193,7 @@ const TopoNode = (options, unregister) => {
                   textBaseline: 'middle',
                   text: label.length > 10 ? (label.substr(0, ruleStrLen)) : label,
                   fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
-                  fill: text?.color || labelColor || '#fff',
+                  fill: style.text?.color || labelColor || '#fff',
                 },
                 draggable: true,
                 zIndex: 999,

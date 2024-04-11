@@ -94,14 +94,13 @@ const TopoNode = (options, unregister) => {
         }
 
         if (showLabel) {
-          const { text } = style;
 
           if (config.isVirtualNode || config.hasDeleted) {
             // 中文字符
             const regStr = /[\u4e00-\u9fa5]/g;
             let ruleStrLen = regStr.test(label) ? 8 : 15;
             ruleStrLen = Math.round(width * ruleStrLen / 50);
-            let text = label.length > 10 ? (label.substr(0, ruleStrLen)) : ip;
+            let text = label.length > 10 ? (label.substr(0, ruleStrLen)) : label;
             if (config.hasDeleted) {
               text = ip;
             }
@@ -116,7 +115,7 @@ const TopoNode = (options, unregister) => {
                 textBaseline: 'middle',
                 text,
                 fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
-                fill: text?.color || labelColor || '#263238',
+                fill: style.text?.color || labelColor || '#263238',
               },
               draggable: true,
               zIndex: 999,
@@ -167,7 +166,7 @@ const TopoNode = (options, unregister) => {
                   // text: label.length > 10 ? (label.substr(0, ruleStrLen)) : label,
                   text: label,
                   fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
-                  fill: text?.color || labelColor || '#263238',
+                  fill: style.text?.color || labelColor || '#263238',
                 },
                 draggable: true,
                 zIndex: 999,
