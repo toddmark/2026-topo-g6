@@ -242,7 +242,7 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
       } else {
         edge.config = {
           ...edge.config,
-          linkLabelType: [];
+          linkLabelType: [],
         }
       }
     } else {
@@ -251,7 +251,7 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
       } else {
         edge.config = {
           ...edge.config,
-          linkLabelType: [];
+          linkLabelType: [],
         }
       }
     }
