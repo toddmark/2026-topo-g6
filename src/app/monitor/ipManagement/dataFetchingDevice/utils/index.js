@@ -19,20 +19,18 @@ const defaultConfigDialog = {
   selectedTableConfig: {
     selectMode: "multi",
     columns: [
-      { name: "ip", label: "管理IP", width: 160, sortable: "auto" },
+      { name: "ip", label: "管理IP", width: 160},
       {
         name: "manufacturer",
         label: "厂商",
         type: "meta",
         width: 160,
-        sortable: "auto",
       },
       {
         name: "model",
         label: "型号",
         type: "ip",
         width: 160,
-        sortable: "auto",
       },
     ],
     total: 0,
