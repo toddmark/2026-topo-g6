@@ -33,7 +33,7 @@ const TopoNode = (options, unregister) => {
         let {
           id, width, height, img, label,
           showLabel, showHalo, style, resourceId, x, y,
-          alarmCount, performanceValue, config, maxLevel, originImg
+          alarmCount, performanceValue, config, maxLevel, originImg, ip
         } = cfg;
         width = width || 50;
         height = height || 50;
@@ -87,17 +87,24 @@ const TopoNode = (options, unregister) => {
           } else {
             showLabel = false;
           }
+        }
 
+        if (config.hasDeleted) {
+          showLabel = true;
         }
 
         if (showLabel) {
           const { text } = style;
 
-          if (config.isVirtualNode) {
+          if (config.isVirtualNode || config.hasDeleted) {
             // 中文字符
             const regStr = /[\u4e00-\u9fa5]/g;
             let ruleStrLen = regStr.test(label) ? 8 : 15;
             ruleStrLen = Math.round(width * ruleStrLen / 50);
+            let text = label.length > 10 ? (label.substr(0, ruleStrLen)) : ip;
+            if (config.hasDeleted) {
+              text = ip;
+            }
 
             group.addShape('text', {
               attrs: {
@@ -107,8 +114,8 @@ const TopoNode = (options, unregister) => {
                 // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
                 textAlign: 'center',
                 textBaseline: 'middle',
-                text: label.length > 10 ? (label.substr(0, ruleStrLen)) : label,
-                fontSize: 12 || Math.round(width * 12 / 50),
+                text,
+                fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
                 fill: text?.color || labelColor || '#263238',
               },
               draggable: true,
@@ -141,13 +148,14 @@ const TopoNode = (options, unregister) => {
               }
 
               if (label) {
-                indexHeight += 16;
+                indexHeight += 16 * (config.fontSize || 12) / 12;
               }
 
               // 中文字符
               const regStr = /[\u4e00-\u9fa5]/g;
               let ruleStrLen = regStr.test(label) ? 8 : 15;
               ruleStrLen = Math.round(width * ruleStrLen / 50);
+
               group.addShape('text', {
                 attrs: {
                   // ...style,
@@ -158,7 +166,7 @@ const TopoNode = (options, unregister) => {
                   textBaseline: 'middle',
                   // text: label.length > 10 ? (label.substr(0, ruleStrLen)) : label,
                   text: label,
-                  fontSize: 12 || Math.round(width * 12 / 50),
+                  fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
                   fill: text?.color || labelColor || '#263238',
                 },
                 draggable: true,

@@ -398,6 +398,7 @@
             >
               <div class="topo-tools-align-type-style">
                 <meta-resource
+                  ref="syncSetDialog"
                   :panelMode="true"
                   v-model="toolConfig.syncResourceClass"
                   :multiple="true"

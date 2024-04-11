@@ -908,10 +908,16 @@ Vue.mixin({
         }
       }
       let str = parseInt(value * 100) / 100;
-      const reg = /([kmgtp]bytes?)/i
+      const reg = /([kmgtp]?)(bytes?)/i
       if(reg.test(unit)) {
-        const willReplaceStr = reg.exec(unit)[1]
-        return str + unit.replaceAll(willReplaceStr.slice(2), '')
+        const ret = reg.exec(unit)
+        const magnitudeStr = ret[1]
+        const unitStr = ret[2]
+        if(unitStr != null) {
+          return str + unit.replaceAll(magnitudeStr, magnitudeStr.toLocaleUpperCase()).replaceAll(unitStr, 'B')
+        } else {
+          return str + unit.replaceAll(magnitudeStr, 'B')
+        }
       } else {
         return str + unit;
       }
@@ -984,10 +990,16 @@ Vue.mixin({
         str = str.substring(0, str.length);
       }
 
-      const reg = /([kmgtp]bytes?)/i
+      const reg = /([kmgtp]?)(bytes?)/i
       if(reg.test(unit)) {
-        const willReplaceStr = reg.exec(unit)[1]
-        return str + unit.replaceAll(willReplaceStr.slice(2), '')
+        const ret = reg.exec(unit)
+        const magnitudeStr = ret[1]
+        const unitStr = ret[2]
+        if(unitStr != null) {
+          return str + unit.replaceAll(magnitudeStr, magnitudeStr.toLocaleUpperCase()).replaceAll(unitStr, 'B')
+        } else {
+          return str + unit.replaceAll(magnitudeStr, 'B')
+        }
       } else {
         return str + unit;
       }

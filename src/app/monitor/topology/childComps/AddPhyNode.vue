@@ -180,6 +180,7 @@ export default {
             list.filter((dItem) => dItem.id === item.resourceId)[0] || {};
           newModel.config.resourceInfo = { ...resourceInfo };
           newModel.img = resourceInfo.icon || newModel.img;
+          newModel.ip = resourceInfo.ip;
           const node = this.createNode(item, null, newModel);
           graphNodes.push(node);
         });

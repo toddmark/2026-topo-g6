@@ -18,6 +18,13 @@ export default {
           return false;
         }
 
+        if (config?.contextMenuInfo.length > 0) {
+          const checkedLength = config.contextMenuInfo.filter(item => item.checked).length;
+          if(checkedLength ===0 ) {
+            return false;
+          }
+        }
+
         if (type === 'node') {
           // 图元右键
           const nodes = getNodes(this, event.item);

@@ -488,7 +488,6 @@ export default {
       }
 
       this.config.props.visitKeyItems = selectedVisitKey;
-      this.handleVisitKeyChange();
 
       this.dialogVisitKeyVisible = false;
     },
@@ -496,6 +495,8 @@ export default {
       if (this.config.props.visitKeyItems.protocol == "snmp") {
         this.config.params.version = 2;
         this.config.params.snmpVersion = "2c";
+        this.config.params.port =
+          this.config.props.visitKeyItems.parameters.port;
         this.config.params.readCommunity =
           this.config.props.visitKeyItems.parameters.communityRead;
         this.config.params.writeCommunity =
@@ -503,6 +504,8 @@ export default {
       } else if (this.config.props.visitKeyItems.protocol == "snmpv3") {
         this.config.params.version = 3;
         this.config.params.snmpVersion = "3";
+        this.config.params.port =
+          this.config.props.visitKeyItems.parameters.port;
         this.config.params.snmpV3Param.userName =
           this.config.props.visitKeyItems.parameters.username;
         this.config.params.snmpV3Param.security =

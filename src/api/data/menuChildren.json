@@ -84,19 +84,19 @@
       "name": "dictionaryAdd",
       "path": "dictionaryAdd",
       "url": "systemSetting/dictionary/dictionaryAdd.vue",
-      "title": "新增字典"
+      "title": "新增常数字典"
     },
     {
       "name": "dictionaryEdit",
       "path": "dictionaryEdit/:name",
       "url": "systemSetting/dictionary/dictionaryEdit.vue",
-      "title": "编辑字典"
+      "title": "编辑常数字典"
     },
     {
       "name": "dictionaryDetail",
       "path": "dictionaryDetail/:name",
       "url": "systemSetting/dictionary/dictionaryDetail.vue",
-      "title": "字典详情"
+      "title": "常数字典详情"
     }
   ],
   "dataSource": [
@@ -624,19 +624,19 @@
       "name": "healthRuleView",
       "path": "healthRuleView/:id",
       "url": "operation/health/ruleView.vue",
-      "title": "规则详情"
+      "title": "健康规则详情"
     },
     {
       "name": "healthRuleAdd",
       "path": "healthRuleAdd",
       "url": "operation/health/ruleAdd.vue",
-      "title": "新增规则"
+      "title": "新增健康规则"
     },
     {
       "name": "healthRuleEdit",
       "path": "healthRuleEdit/:id",
       "url": "operation/health/ruleEdit.vue",
-      "title": "编辑规则"
+      "title": "编辑健康规则"
     }
   ],
   "trapRecognize": [

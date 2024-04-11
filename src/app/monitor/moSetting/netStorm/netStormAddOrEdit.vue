@@ -449,7 +449,7 @@
               </hite-col>
 
               <hite-col :span="12">
-                <hite-form-item label="采集点进广播包(pps)">
+                <hite-form-item label="采集器进广播包(pps)">
                   <hite-input
                     class="float-collect"
                     v-model="testResultForm.collectorServerInPkt"
@@ -459,7 +459,7 @@
               </hite-col>
 
               <hite-col :span="12">
-                <hite-form-item label="采集器">
+                <hite-form-item label="采集器名称">
                   <hite-input
                     class="float-collect"
                     v-model="testResultForm.collectorServerLabel"
@@ -469,7 +469,7 @@
               </hite-col>
 
               <hite-col :span="12">
-                <hite-form-item label="采集点IP">
+                <hite-form-item label="采集器IP">
                   <hite-input
                     class="float-collect"
                     v-model="testResultForm.collectorServerIp"

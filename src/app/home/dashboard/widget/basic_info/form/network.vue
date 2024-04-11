@@ -99,39 +99,12 @@
             <hite-tooltip effect="dark" :content="form.upTime" :disabled="form.upTime == null || form.upTime == ''" placement="top-start">
               <td>{{ form.upTime }}</td>
             </hite-tooltip>
-            <!-- <th>端口数量</th>
-            <hite-tooltip effect="dark" :content="form.portNum" :disabled="form.portNum == null || form.portNum == ''" placement="top-start">
-              <td>{{ form.portNum }}</td>
-            </hite-tooltip> -->
           </tr>
-          <!-- <tr class="tr">
-            <th>实时告警</th>
-            <hite-tooltip effect="dark" placement="top-start">
-              <td slot="content">
-                <div class="alarm-tooltip">
-                  <div class="alarm-level urgency">{{ urgencyCount }}</div>
-                  <div class="alarm-level senior">{{ seniorCount }}</div>
-                  <div class="alarm-level lurgency">{{ lurgencyCount }}</div>
-                  <div class="alarm-level general">{{ generalCount }}</div>
-                  <div class="alarm-level hint">{{ hintCount }}</div>
-                </div>
-              </td>
-              <td>
-                <div class="alarm">
-                  <div class="alarm-level urgency">{{ urgencyCount }}</div>
-                  <div class="alarm-level senior">{{ seniorCount }}</div>
-                  <div class="alarm-level lurgency">{{ lurgencyCount }}</div>
-                  <div class="alarm-level general">{{ generalCount }}</div>
-                  <div class="alarm-level hint">{{ hintCount }}</div>
-                </div>
-              </td>
-            </hite-tooltip>
-          </tr> -->
           <tr class="tr">
             <th style="border-bottom: 0 none; vertical-align: top;">系统描述</th>
-            <el-tooltip effect="dark" :content="form.systemDesc" :disabled="form.systemDesc == null || form.systemDesc == ''" placement="top-start">
+            <el-tooltip effect="dark" :content="form.systemDesc" :disabled="!showTooltip" placement="top-start">
               <td colspan="3" style="padding-left: 0; padding-right: 0; border-bottom: 0 none;">
-                <textarea v-model="form.systemDesc" readonly class="mul-line-textarea" 
+                <textarea readonly class="mul-line-textarea" ref="systemDesc"
                   :style="'padding-top:4px;border-bottom: ' + borderBottom + 'px solid transparent;-webkit-line-clamp:' + lineClampNum + ';height:' + remarkTdHeight + 'px;'">
                 </textarea>
             </td>
@@ -189,16 +162,17 @@ export default {
       lineClampNum: 3,
       remarkTdHeight: 36,
       borderBottom: 4,
+      showTooltip: false
     };
   },
   mounted() {
     this.init();
-    this.$watchSizeChanged(this.$refs.tableBody, this.resetRemarkTd, 200);
   },
   methods: {
     init() {
       this.$nextTick(() => {
         this.repaintTable().then(() => {
+          this.$watchSizeChanged(this.$refs.tableBody, this.resetRemarkTd, 200);
           this.isBeeper = true
         })
       })
@@ -211,6 +185,10 @@ export default {
       }).then(res => {
         if (res.status == 200) {
           this.form = res.data[0]
+          if(this.form.systemDesc == null || this.form.systemDesc === '') {
+            this.form.systemDesc = ''
+          }
+          this.$refs.systemDesc.innerHTML = this.form.systemDesc
           this.urgencyCount = 0
           this.seniorCount = 0
           this.lurgencyCount = 0
@@ -267,7 +245,26 @@ export default {
       this.remarkTdHeight = height - 7 * 37 - 1
       this.lineClampNum = parseInt(this.remarkTdHeight / 26)
       this.borderBottom = this.remarkTdHeight - 4 - this.lineClampNum * 26
+      this.$nextTick(() => {
+        this.measureTextHeight()
+      })
     },
+    measureTextHeight() {
+      const offsetWidth = this.$refs.systemDesc.offsetWidth
+      const div = document.createElement('div')
+      div.style.cssText="display: block;padding-left: 12px; padding-right: 12px; padding-top:4px; padding-bottom: 0px; line-height: 26px; font-size: 14px; font-weight: 400; width:" + offsetWidth + 'px; border-bottom: ' + this.borderBottom + 'px solid transparent;'
+      div.innerHTML = this.form.systemDesc.replace(/\n/g, "<br/>")
+      document.body.appendChild(div);
+      // 获取高度
+      const height = div.offsetHeight;
+      document.body.removeChild(div);
+      const rows = (height - 4 - this.borderBottom) / 26
+      if(rows > this.lineClampNum) {
+        this.showTooltip = true
+      } else {
+        this.showTooltip = false
+      }
+    }
   }
 };
 </script>

@@ -289,7 +289,13 @@ export default {
       padding: 5px;
       cursor: pointer;
     }
+
+    &-text-size {
+      width: 180px;
+      line-height: 32px;
+    }
   }
+
   .el-tree-node {
     position: relative;
   }

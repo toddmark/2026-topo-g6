@@ -16,6 +16,9 @@ export default {
     },
 
     getTipInfo(evt) {
+      if (!this.isHover) {
+        return;
+      }
       const { item } = evt;
       const model = item.getModel();
       const { id } = model;
@@ -93,7 +96,7 @@ export default {
                   if (tipObj[name].element === 'ratio') {
                     // render progressbar
                     const numValue = parseInt(res.data[name]) || 0;
-                    const progressHTML = `<div style="width: 170px;position: absolute; left:0; top: -42px;"
+                    const progressHTML = `<div style="width: 170px;position: absolute; right: 86px; top: -42px;"
                     class="el-progress el-progress--line is-success el-progress--text-inside"
                   >
                     <div class="el-progress-bar">
@@ -116,7 +119,15 @@ export default {
                     const dict = tipObj[name].dict;
                     const dictValue = res.data[name];
                     const value = self.__translateByEnum(dict, dictValue);
-                    valueDom.innerHTML = value;
+                    const greenArr = ["启用", "在线"];
+                    const redArr = ["禁用", "停用", "离线"];
+                    if (greenArr.includes(value)) {
+                      valueDom.innerHTML = `<span class="green-value">${value}</span>`;
+                    } else if (redArr.includes(value)) {
+                      valueDom.innerHTML = `<span class="red-value">${value}</span>`;
+                    } else {
+                      valueDom.innerHTML = value;
+                    }
                   } else {
                     valueDom.innerHTML = res.data[name];
                   }
@@ -127,6 +138,9 @@ export default {
                     if (node.length > 0) {
                       valueDom.innerHTML = node[0].getModel().config.resourceInfo.label;
                     }
+                  }
+                  if (valueDom.innerHTML === "") {
+                    valueDom.innerHTML = '-';
                   }
                 }
               })
@@ -284,6 +298,9 @@ export default {
           labelPos: "outer",
           labelDir: "mid-bottom",
           fontSize: 12,
+        },
+        labelCfg: {
+          style: { fill: this.config.labelColor },
         }
       };
 
@@ -299,6 +316,24 @@ export default {
     initTopoEvent() {
       let edgeAnchor = null;
       const graph = this.graph;
+      let hoverTimer = null;
+
+      const timerMouseEnter = (evt) => {
+        if (hoverTimer) {
+          clearInterval(hoverTimer);
+        }
+
+        hoverTimer = setTimeout(() => {
+          this.isHover = true;
+          this.getTipInfo(evt);
+        }, 200)
+      }
+
+      const timerMouseLeave = () => {
+        this.isHover = false;
+        clearInterval(hoverTimer);
+        hoverTimer = null;
+      }
 
       graph.on("mousedown", (evt) => {
         if (evt.item) {
@@ -371,10 +406,13 @@ export default {
       });
 
       graph.on("node:mouseenter", (evt) => {
-        if (this.isMoving) {
-          return;
-        }
-        this.isMoving = true;
+        // 处理 tooltip 中的数据展示
+        const name = evt.target.get('name');
+
+        // if (isActiveTooltip(name)) {
+        timerMouseEnter(evt);
+        // }
+
         const { item } = evt;
         const { id } = item.getModel();
         if (!isVirtualNode(item.getModel())) {
@@ -382,34 +420,26 @@ export default {
         }
         graph.setItemState(item, "hover", true);
 
-        // 处理 tooltip 中的数据展示
-        const name = evt.target.get('name');
 
-        // 这里的值来源 toponode 和 toponodecard 的 keyShape
-        if (isActiveTooltip(name)) {
-          this.getTipInfo(evt);
-        }
 
         // const edges = item.getEdges();
         // edges.forEach((edge) => {
         //   edge.toBack();
         // });
         this.sortLayerOrder();
-
-        setTimeout(() => {
-          this.isMoving = false;
-        }, 500)
       });
 
       const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
       graph.on("node:mouseleave", (evt) => {
+
+        timerMouseLeave();
+
         const { item } = evt;
         if (tooltipDom) {
           // !快速滑动时，动画的延迟会让前后数据重叠，所以，直接干掉数据节点,调试tooltip数据时，建议注释下行代码
           this.mouseLeaveForTip(tooltipDom);
         }
       });
-
 
       graph.on("node:dragstart", (evt) => {
         this.isDraging = true;
@@ -421,6 +451,9 @@ export default {
         // }
         item.toFront();
         this.sortLayerOrder();
+        this.graph.getEdges().map(item => {
+          item.enableCapture(false);
+        })
       })
 
 
@@ -459,6 +492,9 @@ export default {
         })
 
         this.sortLayerOrder();
+        this.graph.getEdges().map(item => {
+          item.enableCapture(true);
+        })
       });
 
       // graph.on("node:drop", (evt) => {
@@ -543,6 +579,8 @@ export default {
           // 根据实际节点位置更新posindex
           const group = item.getContainer();
           const shape = group.get('children')[0];
+          const lineDash = model.style.lineDash === 1 ? 1 : [4];
+
           controlPoints = controlPoints.map(item => {
             const posIndex = getPosIndex(item, shape);
             return {
@@ -571,6 +609,10 @@ export default {
               })
 
               item.update({
+                style: {
+                  ...model.style,
+                  lineDash
+                },
                 controlPoints: currentPoints
               })
             }
@@ -580,6 +622,10 @@ export default {
             const index = parseInt(evt.target.get('name'))
             controlPoints.splice(index, 1);
             item.update({
+              style: {
+                ...model.style,
+                lineDash
+              },
               controlPoints: controlPoints
             })
           }
@@ -587,18 +633,12 @@ export default {
       });
 
       graph.on("edge:mouseenter", (evt) => {
-        if (this.isMoving) {
-          return;
-        }
-        this.isMoving = true;
-        this.getTipInfo(evt);
-        setTimeout(() => {
-          this.isMoving = false;
-        }, 1000)
-
+        timerMouseEnter(evt);
       })
 
       graph.on("edge:mouseleave", (evt) => {
+        timerMouseLeave();
+
         const { item } = evt;
         // !快速滑动时，动画的延迟会让前后数据重叠，所以，直接干掉数据节点,调试tooltip数据时，建议注释下行代码
         if (tooltipDom) {
@@ -650,14 +690,14 @@ export default {
       })
 
       graph.on("combo:dragstart", (evt) => {
-        this.graph.get('canvas').set('localRefresh', false)
+        // this.graph.get('canvas').set('localRefresh', false)
       })
 
       graph.on("combo:dragend", (evt) => {
-        this.graph.get('canvas').set('localRefresh', true)
+        // this.graph.get('canvas').set('localRefresh', true)
         const { item } = evt;
         const { x, y, id } = item.getModel();
-        item.update({ x: parseInt(x), y: parseInt(y) });
+        // item.update({ x: parseInt(x), y: parseInt(y) });
 
         this.sortLayerOrder();
 
@@ -750,11 +790,10 @@ export default {
         // this.graph.getCombos()?.forEach(item => {
         //   item.toBack();
         // })
-        this.graph.getEdges()?.forEach(item => {
-          item.toBack();
-        })
-        if (!this.isDraging) {
+        const combosCount = this.graph.getCombos().length;
+        if (!this.isDraging && combosCount > 0) {
           this.graph.updateCombos();
+
         }
         // const floatImg = this.graph.findById("floatImgNode");
         // if (floatImg) {
@@ -764,7 +803,10 @@ export default {
           fn();
         }
         this.graph.get('canvas').set('localRefresh', true)
-      }, 500)
+        this.graph.getEdges()?.forEach(item => {
+          item.toBack();
+        })
+      }, 1000)
     }
 
   },

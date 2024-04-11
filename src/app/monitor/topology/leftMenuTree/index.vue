@@ -223,13 +223,18 @@ export default {
         if (res.data.length > 0) {
           const resortTree = (branch, parentId) => {
             branch.forEach((item, index) => {
-              if (item.children && item.children.length > 0) {
+              if (
+                item.children &&
+                item.children.length > 0
+              ) {
                 resortTree(item.children, item.id);
               }
               const { id, isLeaf } = item;
 
               item.treeId = `${item.id}-${item.isLeaf}`;
-              if (!window.localStorage.getItem("currentTopoNode")) {
+              if (!window.localStorage.getItem("currentTopoNode") &&
+                item.flag === "0" // 系统预置
+              ) {
                 window.localStorage.setItem(
                   "currentTopoNode",
                   JSON.stringify({
@@ -240,6 +245,7 @@ export default {
                     label: item.label,
                   })
                 );
+
                 this.currentNode = {
                   ...item,
                 };

@@ -174,6 +174,25 @@
           </div>
         </hite-form-item>
 
+        <hite-form-item label="文本颜色" iStyle=".">
+          <hite-color-picker
+            v-model="form.style.text.color"
+            @change="updateNodeInfo"
+            class="node-edit-picker"
+          ></hite-color-picker>
+        </hite-form-item>
+
+        <hite-form-item label="文本大小" iStyle=".">
+          <hite-input-number
+            controls-position="right"
+            @change="updateNodeInfo"
+            v-model="form.config.fontSize"
+            :min="12"
+            :max="50"
+            class="node-edit-form-text-size"
+          />
+        </hite-form-item>
+
         <hite-form-item
           v-if="form.config.isVirtualNode"
           label="图元层级"
@@ -413,6 +432,12 @@ export default {
           tipInfoDisabled: true,
           contextMenuInfo: [],
           contextMenuInfoDisabled: true,
+          fontSize: 12,
+        },
+        style: {
+          text: {
+            color: "",
+          },
         },
       },
       tipInfoBtnEdit: false,
@@ -460,7 +485,15 @@ export default {
     updateForm(item) {
       if (item) {
         // this.nodeInfo = item;
+        // *1.先组合config
+        this.form.config = {
+          ...this.form.config,
+          ...item.config,
+        };
+        // *2.再删掉config
+        delete item.config;
         this.form = {
+          ...this.form,
           ...item,
           x: parseInt(item.x),
           y: parseInt(item.y),
@@ -800,6 +833,15 @@ export default {
   .hite-iconfont {
     width: 18px;
     height: 18px;
+  }
+}
+.node-edit-picker {
+  ::v-deep .font-color-outer-wrapper {
+    width: 180px;
+    height: 32px;
+  }
+  ::v-deep .color-eye {
+    width: 170px;
   }
 }
 </style>

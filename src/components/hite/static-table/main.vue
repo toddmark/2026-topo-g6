@@ -107,7 +107,7 @@
                 </template>
               </template>
               <span v-else-if="column.type === 'input'">
-                <el-input :readonly="readonly" v-model="scope.row[column.name]"></el-input>
+                <el-input :readonly="readonly" v-model="scope.row[column.name]" :maxlength="column.maxlength || 255"></el-input>
               </span>
               <span v-else-if="column.type === 'person'">
                 <template v-if="__isNotEmpty(getPersonName(getCellValue(scope.row, column)))">
@@ -213,7 +213,7 @@
                       </template>
                     </span>
                     <span v-else-if="nestColumn.type === 'input'">
-                      <el-input :readonly="readonly" v-model="nestScope.row[nestColumn.name]"></el-input>
+                      <el-input :readonly="readonly" v-model="nestScope.row[nestColumn.name]" :maxlength="nestColumn.maxlength || 255"></el-input>
                     </span>
                     <span v-else-if="nestColumn.type === 'person'">
                       <template v-if="__isNotEmpty(getPersonName(getCellValue(nestScope.row, nestColumn)))">

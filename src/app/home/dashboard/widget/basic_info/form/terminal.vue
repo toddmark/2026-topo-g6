@@ -106,9 +106,9 @@
         </tr>
         <tr class="tr">
           <th style="border-bottom: 0 none; vertical-align: top;">描述</th>
-          <el-tooltip effect="dark" :content="form.systemDesc" :disabled="form.systemDesc == null || form.systemDesc == ''" placement="top-start">
+          <el-tooltip effect="dark" :content="form.systemDesc" :disabled="!showTooltip" placement="top-start">
             <td colspan="3" style="padding-left: 0; padding-right: 0; border-bottom: 0 none;">
-              <textarea v-model="form.systemDesc" readonly class="mul-line-textarea"
+              <textarea readonly class="mul-line-textarea" ref="systemDesc"
                 :style="'padding-top:4px;border-bottom: ' + borderBottom + 'px solid transparent;-webkit-line-clamp:' + lineClampNum + ';height:' + remarkTdHeight + 'px;'">
               </textarea>
             </td>
@@ -161,16 +161,17 @@ export default {
       lineClampNum: 3,
       remarkTdHeight: 36,
       borderBottom: 4,
+      showTooltip: false
     };
   },
   mounted() {
     this.init();
-    this.$watchSizeChanged(this.$refs.tableBody, this.resetRemarkTd, 200);
   },
   methods: {
     init() {
       this.$nextTick(() => {
         this.repaintTable().then(() => {
+          this.$watchSizeChanged(this.$refs.tableBody, this.resetRemarkTd, 200);
           this.isBeeper = true
         })
       })
@@ -183,6 +184,10 @@ export default {
       }).then(res => {
         if (res.status == 200) {
           this.form = res.data[0]
+          if(this.form.systemDesc == null || this.form.systemDesc === '') {
+            this.form.systemDesc = ''
+          }
+          this.$refs.systemDesc.innerHTML = this.form.systemDesc
         } else {
           this.$refs.errNotice.open(res.message)
         }
@@ -193,6 +198,25 @@ export default {
       this.remarkTdHeight = height - 6 * 37 - 1
       this.lineClampNum = parseInt(this.remarkTdHeight / 26)
       this.borderBottom = this.remarkTdHeight - 4 - this.lineClampNum * 26
+      this.$nextTick(() => {
+        this.measureTextHeight()
+      })
+    },
+    measureTextHeight() {
+      const offsetWidth = this.$refs.systemDesc.offsetWidth
+      const div = document.createElement('div')
+      div.style.cssText="display: block;padding-left: 12px; padding-right: 12px; padding-top:4px; padding-bottom: 0px; line-height: 26px; font-size: 14px; font-weight: 400; width:" + offsetWidth + 'px; border-bottom: ' + this.borderBottom + 'px solid transparent;'
+      div.innerHTML = this.form.systemDesc.replace(/\n/g, "<br/>")
+      document.body.appendChild(div);
+      // 获取高度
+      const height = div.offsetHeight;
+      document.body.removeChild(div);
+      const rows = (height - 4 - this.borderBottom) / 26
+      if(rows > this.lineClampNum) {
+        this.showTooltip = true
+      } else {
+        this.showTooltip = false
+      }
     }
   }
 };

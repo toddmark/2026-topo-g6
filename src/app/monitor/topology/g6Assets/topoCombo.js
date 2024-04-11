@@ -1,9 +1,9 @@
 import G6 from "@antv/g6";
 
-const TopoCombo = (options,unregister) => {
+const TopoCombo = (options, unregister) => {
 
-  if(unregister){
-    G6.registerCombo('topo-combo',{},'rect');
+  if (unregister) {
+    G6.registerCombo('topo-combo', {}, 'rect');
     return;
   }
 
@@ -91,7 +91,9 @@ const TopoCombo = (options,unregister) => {
       const style = this.getShapeStyle(cfg);
       const group = combo.get('group');
       const rightHandle = group.find((ele) => ele.get('name') === 'combo-marker-shape');
-      rightHandle.attr({ stroke: style.fill });
+      if (rightHandle) {
+        rightHandle.attr({ stroke: style.fill });
+      }
 
       this.updateLabelText(cfg, group);
 
@@ -203,11 +205,11 @@ const TopoCombo = (options,unregister) => {
 
         labelText.attr({
           'opacity': showLabel ? 1 : 0,
-          // visiable: showLabel,
           // fill: cfg.labelCfg.style.fill,
           x: Math.round(x),
           y: Math.round(y),
           fontSize: Math.round(fontSize),
+          fontFamily: "monospace", //  解决残影
         });
       }
     },

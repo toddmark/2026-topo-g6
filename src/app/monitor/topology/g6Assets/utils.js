@@ -1,4 +1,3 @@
-import { template } from "lodash";
 import { linkLabelOptions, topoNodeData } from "../constant";
 
 // 节点对象到表结构
@@ -209,12 +208,13 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
       quadratic: "topo-quadratic",
       polyline: "topo-polyline",
       cubic: "topo-cubic",
+      arc: "topo-arc",
     }
 
     let edge = {
       ...item,
       id: tempId,
-      type: edgeType[shape] || shape, // *此写法是为了兼容老数据，一般情况下只会获取edgeType[shape]
+      type: edgeType[shape] || shape, // *此写法是为了兼容老数据，一般情况下只会获取 shape
       label,
       source: fromId?.toString() || fromResourceId?.toString() || tempFromId?.toString(),
       target: toId?.toString() || toResourceId?.toString() || tempToId?.toString(),
@@ -241,13 +241,19 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
       } else {
         edge.config.linkLabelType = [];
       }
+    } else {
+      if (edge.config?.linkLabelType) {
+        // console.log('!!',);
+      } else {
+        edge.config.linkLabelType = [];
+      }
     }
 
     if (edge.config?.controlPoints) {
       edge.controlPoints = edge.config.controlPoints;
     }
 
-    if (edge.type !== 'topo-polyline') {
+    if (edge.type === 'topo-quadratic') {
       edge.controlPoints = [];
       if (edge.config) {
         edge.config.controlPoints = [];
@@ -259,6 +265,7 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
     }
 
     edge.label = formatEdgeLabel(edge);
+
     if (edge.labelCfg) {
       edge.labelCfg.refY = edge.config?.linkLabelType?.length * 7 || 0;
     } else {
@@ -572,7 +579,7 @@ const executeAnimation = (node, graph, focus = true) => {
             return {
               x: x - diff / 10,
               y: y + diff / 4,
-              fontSize: fontSize + diff / 8,
+              // fontSize: fontSize + diff / 20,
             };
           },
           {
@@ -726,7 +733,7 @@ const formatEdgeColor = (edgeModel) => {
     result.stroke = "#a8a8a8";
     result.lineDash = 1;
   } else {
-    result.stroke = "#5dbc50";
+    result.stroke = "#5dbc50"; // green
   }
 
   if (
@@ -739,6 +746,7 @@ const formatEdgeColor = (edgeModel) => {
 }
 
 const isActiveTooltip = (name) => {
+  //! 这方法不合理，引用而不使用了！
   if (!name) {
     return false;
   }

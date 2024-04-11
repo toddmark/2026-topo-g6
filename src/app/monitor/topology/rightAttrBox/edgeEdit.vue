@@ -43,9 +43,7 @@
             ></hite-input>
             <hite-checkbox
               class="multi-label-checkbox"
-              :checked="
-                form.config.linkLabelType.includes(linkLabelOptions[0].value)
-              "
+              :value="labelNameChecked"
               @change="changeMultiLabel(linkLabelOptions[0].value)"
             />
           </hite-form-item>
@@ -60,9 +58,7 @@
             ></hite-input>
             <hite-checkbox
               class="multi-label-checkbox"
-              :checked="
-                form.config.linkLabelType.includes(linkLabelOptions[1].value)
-              "
+              :value="labelChecked"
               @change="changeMultiLabel(linkLabelOptions[1].value)"
             />
           </hite-form-item>
@@ -77,9 +73,7 @@
             ></hite-input>
             <hite-checkbox
               class="multi-label-checkbox"
-              :checked="
-                form.config.linkLabelType.includes(linkLabelOptions[2].value)
-              "
+              :value="portChecked"
               @change="changeMultiLabel(linkLabelOptions[2].value)"
             />
           </hite-form-item>
@@ -130,7 +124,7 @@
           </div>
         </hite-form-item>
         <hite-form-item
-          v-if="form.shape === 'topo-quadratic'"
+          v-if="form.shape === 'topo-quadratic' || form.shape === 'topo-arc'"
           label="弧度"
           iStyle="."
           class="edge-edit-line-shape"
@@ -290,7 +284,8 @@ export default {
         { value: "topo-line", label: "直线" },
         { value: "topo-quadratic", label: "弧线" },
         { value: "topo-polyline", label: "折线" },
-        // { value: "quadratic", label: "平行边", disabled: true, },
+
+        // { value: "topo-arc", label: "圆弧" }, // label 为空无法进入编辑态，弃用
         { value: "topo-cubic", label: "三次贝塞尔曲线" },
       ],
       typeOptions: [
@@ -319,6 +314,7 @@ export default {
           resourceInfo: {},
           labelName: "",
           curveOffset: 0,
+          linkLabelType: [],
         },
         style: {
           lineWidth: 1,
@@ -351,6 +347,20 @@ export default {
     // },
   },
 
+  computed: {
+    labelNameChecked() {
+      return this.form.config.linkLabelType.includes(linkLabelOptions[0].value);
+    },
+
+    labelChecked() {
+      return this.form.config.linkLabelType.includes(linkLabelOptions[1].value);
+    },
+
+    portChecked() {
+      return this.form.config.linkLabelType.includes(linkLabelOptions[2].value);
+    },
+  },
+
   mounted() {},
 
   methods: {
@@ -364,10 +374,17 @@ export default {
         };
         if (!config) {
           this.form.config = {
+            ...this.form.config,
             arrow: "",
             tipInfo: [],
             contextMenuInfo: [],
             performance: {},
+            ...item.config,
+          };
+        } else {
+          this.form.config = {
+            ...this.form.config,
+            ...item.config,
           };
         }
         if (!this.form.config.performance) {
@@ -394,8 +411,11 @@ export default {
         if (this.form.label) {
           this.origin.label = this.form.label;
         }
-        this.updateTipInfo(this.form.resourceClass);
-        this.getContextMenuInfo(this.form.resourceClass);
+
+        if (!this.form.config.isVirtualEdge) {
+          this.updateTipInfo(this.form.resourceClass);
+          this.getContextMenuInfo(this.form.resourceClass);
+        }
       } else {
         console.error(new Error("检测到 updateForm 方法 item 类型错误"));
       }

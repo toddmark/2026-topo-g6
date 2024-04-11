@@ -13,7 +13,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="规则名称" prop="name">
-                      <hite-input v-model="form.name" readonly="readonly"></hite-input>
+                      <hite-input v-model="form.name" readonly="readonly" :maxlength="200"></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">

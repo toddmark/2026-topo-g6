@@ -1,31 +1,8 @@
 import dashboardService from '@/api/home/dashboard/dashboardService.js';
-import ResourceChart from '@/app/home/dashboard/widget/resource/chart.vue'
-import device_statusChart from '@/app/home/dashboard/widget/device_status/chart.vue'
-import Concerned_indicatorsChart from '@/app/home/dashboard/widget/concerned_indicators/chart.vue'
-import PerformanceChart from '@/app/home/dashboard/widget/performance/chart.vue'
-import AlarmChart from '@/app/home/dashboard/widget/alarm/chart.vue'
-import Basic_infoChart from '@/app/home/dashboard/widget/basic_info/chart.vue'
-import Host_hardwareChart from '@/app/home/dashboard/widget/host_hardware/chart.vue'
-import Network_hardwareChart from '@/app/home/dashboard/widget/network_hardware/chart.vue'
-import VlanChart from '@/app/home/dashboard/widget/vlan/chart.vue'
-import Latest_samplingChart from '@/app/home/dashboard/widget/latest_sampling/chart.vue'
-import Port_tableChart from '@/app/home/dashboard/widget/port_table/chart.vue'
-import TopNChart from '@/app/home/dashboard/widget/topN/chart.vue'
-import Alarm_statisticChart from '@/app/home/dashboard/widget/alarm_statistic/chart.vue'
-import Alarm_trendChart from '@/app/home/dashboard/widget/alarm_trend/chart.vue'
-import LldpChart from '@/app/home/dashboard/widget/lldp/chart.vue'
-import Port_panelChart from '@/app/home/dashboard/widget/port_panel/chart.vue'
-import TopologyChart from '@/app/home/dashboard/widget/topology/chart.vue'
-import Link_topNChart from '@/app/home/dashboard/widget/link_topN/chart.vue'
-import Host_resource_last_samplingChart from '@/app/home/dashboard/widget/host_resource_last_sampling/chart.vue'
-import Subordinate_deviceChart from '@/app/home/dashboard/widget/subordinate_device/chart.vue';
-import HealthChart from '@/app/home/dashboard/widget/health/chart.vue';
-import Operational_overviewChart from '@/app/home/dashboard/widget/operational_overview/chart.vue'
-import Webcam_screenChart from '@/app/home/dashboard/widget/webcam_screen/chart.vue'
-import Device_backplateChart from '@/app/home/dashboard/widget/device_backplate/chart.vue'
-
+import Vue from "vue";
 import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
+const files = require.context('@/app/home/dashboard/widget/', true, /chart.vue/);
 
 export default {
   name: 'dashboardMeta',
@@ -44,30 +21,6 @@ export default {
   components: {
     GridLayout,
     GridItem,
-    ResourceChart,
-    device_statusChart,
-    Concerned_indicatorsChart,
-    PerformanceChart,
-    AlarmChart,
-    Basic_infoChart,
-    Host_hardwareChart,
-    Network_hardwareChart,
-    VlanChart,
-    Latest_samplingChart,
-    Port_tableChart,
-    TopNChart,
-    Alarm_statisticChart,
-    Alarm_trendChart,
-    LldpChart,
-    Port_panelChart,
-    TopologyChart,
-    Link_topNChart,
-    Host_resource_last_samplingChart,
-    Subordinate_deviceChart,
-    HealthChart,
-    Operational_overviewChart,
-    Webcam_screenChart,
-    Device_backplateChart
   },
   computed: {
   },
@@ -79,10 +32,10 @@ export default {
       widgets: [],
       boardName: this.dashboardName,
       dashboardMetaId: randomName(12),
-      showWdList: true,
     }
   },
   created() {
+    this.load()
     this.init()
   },
   mounted() {
@@ -93,13 +46,19 @@ export default {
       this.init()
     }
   },
-  activated() {
-    this.showWdList = true
-  },
-  deactivated() {
-    this.showWdList = false
-  },
   methods: {
+    load() {
+      for (let src of files.keys()) {
+        src = src.slice(2)
+        const names = src.split('/')
+        const name = names[0] + names[1][0].toUpperCase() + names[1].slice(1, names[1].length - 4)
+        this.registComponent(name, src)
+      }
+    },
+    registComponent(name, src) {
+      const path = (resolve) => require([`@/app/home/dashboard/widget/${src}`], resolve);
+      Vue.component(name, path);
+    },
     init() {
       if (this.boardName != null && this.boardName != '') {
         this.handleItem(this.boardName)

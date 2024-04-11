@@ -30,7 +30,7 @@ const TopoNode = (options, unregister) => {
       draw(cfg, group) {
         let { id, width, height, img, label,
           showLabel, showHalo, style, resourceId, x, y,
-          alarmCount, performanceValue, config, maxLevel } = cfg;
+          alarmCount, performanceValue, config, maxLevel, ip } = cfg;
         width = width || 50;
         height = height || 50;
         img = img || 'topology_node_default';
@@ -59,8 +59,152 @@ const TopoNode = (options, unregister) => {
           draggable: true,
         });
 
-
         const mode = ref.graph.getCurrentMode();
+
+        group.addShape('image', {
+          attrs: {
+            x: 0.5 + width / 2,
+            y: 0.5 + height / 12,
+            width: width - 1,
+            height: height - 1,
+            img: 'ops/api/v1/icon/download/' + img,
+          },
+          name: 'card-node-image-shape',
+          draggable: true,
+        });
+
+
+
+
+        const keyShape = group.addShape('rect', {
+          attrs: {
+            width: width + width,
+            height: height + height / 2,
+            stroke: color,
+            lineWidth: 2,
+            radius: 4, // 左上、右上、右下、左下
+            // fill: theme === "dark" ? "#fff" : "#fff",
+            fillOpacity: 1,
+          },
+          name: 'card-node-rect-key-shape',
+          draggable: true,
+        });
+
+        // label text render
+        //!频繁改动的需求导致数据类型变化
+        if (!config.nodeLabelType) {
+          config.nodeLabelType = [nodeLabelOptions[2].value]
+        }
+
+        if (config.nodeLabelType?.length > 0) {
+          showLabel = true;
+        } else {
+          showLabel = false;
+        }
+
+        if (config.hasDeleted) {
+          showLabel = true;
+        }
+
+        if (showLabel) {
+          const { text } = style;
+
+          group.addShape('rect', {
+            attrs: {
+              x: 1,
+              y: Math.round(height + height / 2 - 50 / 3),
+              width: width + width - 2,
+              height: 50 / 3 || height / 3,
+              fill: color,
+              radius: [0, 0, 4, 4],
+            },
+            name: 'card-node-text-rect-shape',
+            draggable: true,
+          });
+
+
+          if (config.isVirtualNode || config.hasDeleted) {
+            // 中文字符
+            const regStr = /[\u4e00-\u9fa5]/g;
+            let ruleStrLen = regStr.test(label) ? 8 : 15;
+            ruleStrLen = Math.round(width * ruleStrLen / 50);
+            let text = label.length > 10 ? (label.substr(0, ruleStrLen)) : ip;
+            if (config.hasDeleted) {
+              text = ip;
+            }
+
+            group.addShape('text', {
+              attrs: {
+                // ...style,
+                x: (width + width + 2) / 2,
+                y: Math.round(height + height / 2 - 50 / 8),
+                // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
+                textAlign: 'center',
+                textBaseline: 'middle',
+                text,
+                fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
+                fill: text?.color || labelColor || '#eee',
+              },
+              draggable: true,
+              zIndex: 999,
+              name: 'card-node-text-shape',
+            });
+
+          } else {
+
+            const { label: resourceInfoLabel, customLabel, metaClass, ip } = config?.resourceInfo || {};
+            let indexHeight = 0;
+            for (let i = 0; i < config.nodeLabelType.length; i++) {
+              const whichLabel = config.nodeLabelType[i];
+
+              switch (whichLabel) {
+                case nodeLabelOptions[0].value:
+                  label = cfg.label || customLabel || "";
+                  break;
+                case nodeLabelOptions[1].value:
+                  // resourceName
+                  label = config.resourceInfo?.label || "";
+                  break;
+                case nodeLabelOptions[2].value:
+                  // ip
+                  label = ip || "";
+                  break;
+                case nodeLabelOptions[3].value:
+                  // mac
+                  label = cfg.mac || '';
+                  break;
+              }
+
+              if (label) {
+                indexHeight += 50 / 3 * (config.fontSize || 12) / 12;
+              }
+
+              // 中文字符
+              const regStr = /[\u4e00-\u9fa5]/g;
+              let ruleStrLen = regStr.test(label) ? 8 : 15;
+              ruleStrLen = Math.round(width * ruleStrLen / 50);
+
+              group.addShape('text', {
+                attrs: {
+                  // ...style,
+                  x: (width + width + 2) / 2,
+                  y: Math.round(height + height / 2 - 22 + indexHeight),
+                  // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
+                  textAlign: 'center',
+                  textBaseline: 'middle',
+                  text: label.length > 10 ? (label.substr(0, ruleStrLen)) : label,
+                  fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
+                  fill: text?.color || labelColor || '#fff',
+                },
+                draggable: true,
+                zIndex: 999,
+                name: `card-node-text-shape-${i}`,
+              });
+
+            }
+          }
+        }
+        // end label text render
 
         if (alarmCount > 0 &&
           !config.hasDeleted &&
@@ -102,139 +246,8 @@ const TopoNode = (options, unregister) => {
 
         }
 
-        group.addShape('image', {
-          attrs: {
-            x: 0.5 + width / 2,
-            y: 0.5 + height / 12,
-            width: width - 1,
-            height: height - 1,
-            img: 'ops/api/v1/icon/download/' + img,
-          },
-          name: 'card-node-image-shape',
-          draggable: true,
-        });
 
 
-        //!频繁改动的需求导致数据类型变化
-        if (!config.nodeLabelType) {
-          config.nodeLabelType = [nodeLabelOptions[2].value]
-        }
-
-        if (config.nodeLabelType?.length > 0) {
-          showLabel = true;
-        } else {
-          showLabel = false;
-        }
-        if (showLabel) {
-          const { text } = style;
-
-          group.addShape('rect', {
-            attrs: {
-              x: 0,
-              y: Math.round(height + height / 2 - 50 / 3),
-              width: width + width,
-              height: 50 / 3 || height / 3,
-              fill: color,
-              radius: [0, 0, 4, 4],
-            },
-            name: 'card-node-text-rect-shape',
-            draggable: true,
-          });
-
-
-          if (config.isVirtualNode) {
-            // 中文字符
-            const regStr = /[\u4e00-\u9fa5]/g;
-            let ruleStrLen = regStr.test(label) ? 8 : 15;
-            ruleStrLen = Math.round(width * ruleStrLen / 50);
-
-            group.addShape('text', {
-              attrs: {
-                // ...style,
-                x: (width + width + 2) / 2,
-                y: Math.round(height + height / 2 - 50 / 8),
-                // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
-                textAlign: 'center',
-                textBaseline: 'middle',
-                text: label.length > 10 ? (label.substr(0, ruleStrLen)) : label,
-                fontSize: 12 || Math.round(width * 12 / 50),
-                fill: text?.color || labelColor || '#eee',
-              },
-              draggable: true,
-              zIndex: 999,
-              name: 'card-node-text-shape',
-            });
-
-          } else {
-
-            const { label: resourceInfoLabel, customLabel, metaClass, ip } = config?.resourceInfo || {};
-            let indexHeight = 0;
-            for (let i = 0; i < config.nodeLabelType.length; i++) {
-              const whichLabel = config.nodeLabelType[i];
-
-              switch (whichLabel) {
-                case nodeLabelOptions[0].value:
-                  label = cfg.label || customLabel || "";
-                  break;
-                case nodeLabelOptions[1].value:
-                  // resourceName
-                  label = config.resourceInfo?.label || "";
-                  break;
-                case nodeLabelOptions[2].value:
-                  // ip
-                  label = ip || "";
-                  break;
-                case nodeLabelOptions[3].value:
-                  // mac
-                  label = cfg.mac || '';
-                  break;
-              }
-
-              if (label) {
-                indexHeight += 50 / 3;
-              }
-
-              // 中文字符
-              const regStr = /[\u4e00-\u9fa5]/g;
-              let ruleStrLen = regStr.test(label) ? 8 : 15;
-              ruleStrLen = Math.round(width * ruleStrLen / 50);
-
-              group.addShape('text', {
-                attrs: {
-                  // ...style,
-                  x: (width + width + 2) / 2,
-                  y: Math.round(height + height / 2 - 22 + indexHeight),
-                  // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
-                  textAlign: 'center',
-                  textBaseline: 'middle',
-                  text: label.length > 10 ? (label.substr(0, ruleStrLen)) : label,
-                  fontSize: 12 || Math.round(width * 12 / 50),
-                  fill: text?.color || labelColor || '#fff',
-                },
-                draggable: true,
-                zIndex: 999,
-                name: `card-node-text-shape-${i}`,
-              });
-
-            }
-          }
-        }
-
-        group.sort();
-
-        const keyShape = group.addShape('rect', {
-          attrs: {
-            width: width + width,
-            height: height + height / 2,
-            stroke: color,
-            lineWidth: 2,
-            radius: 4, // 左上、右上、右下、左下
-            // fill: theme === "dark" ? "#fff" : "#fff",
-            fillOpacity: 1,
-          },
-          name: 'card-node-rect-key-shape',
-          draggable: true,
-        });
 
         if (!config.isVirtualNode && config.hasDeleted) {
           // delete icon
@@ -293,6 +306,21 @@ const TopoNode = (options, unregister) => {
 
         }
 
+        if (config?.resourceInfo?.isRM) {
+          group.addShape('image', {
+            attrs: {
+              x: 0, // if want to center use (- width / 5)
+              y: 0,
+              width: width / 50 * 20,
+              height: height / 50 * 20,
+              img: '/static/images/topo/RM.svg',
+            },
+            name: 'rm-device-node-image-shape',
+            draggable: true,
+          });
+        }
+
+        group.sort();
         return keyShape;
       },
 

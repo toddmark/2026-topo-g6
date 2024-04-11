@@ -198,7 +198,8 @@ const originConfigInit = {
     floatImg: { img: "" },
     bgStyle: "",
   },
-  labelColor: window.localStorage.getItem("theme") === "dark" ? "#FFFFFF" : "#263238",
+  labelColor:
+    window.localStorage.getItem("theme") === "dark" ? "#FFFFFF" : "#263238",
   eagleEye: true,
   name: "",
   nodeStyle: "normal" || "card",
@@ -265,7 +266,7 @@ export default {
       deleteElementIds: [],
       deleteLineIds: [],
       isDraging: false,
-      isMoving: false,
+      isHover: false,
       createEdgeId: null,
       pingConfig: getPingConfig(),
       snmpConnConfig: getSnmpConnConfig(),
@@ -358,6 +359,7 @@ export default {
     async getTopologyData(id, fn) {
       this.graphTitle = "_拓扑图_" + new Date().toLocaleString();
       const { data, status, message } = await getTopology(id);
+
       if (!data) {
         this.changeLoading(false);
         console.info(message);
@@ -431,6 +433,14 @@ export default {
             currentObj.config.resourceInfo = {
               ...item,
             };
+
+            if (item.workingState) {
+              currentObj.workingState = item.workingState;
+            }
+
+            if (item.stpStatus) {
+              currentObj.stpStatus = item.stpStatus;
+            }
 
             // 如果是默认图片(非用户自定义)，则需要查询上级的图片资源是否更新
             if (!currentObj.config.hasImged) {
@@ -1131,8 +1141,6 @@ export default {
           }
         }
 
-        console.log("item", item.getModel());
-
         this.graph.updateItem(item, newModel);
       }
     },
@@ -1450,7 +1458,7 @@ export default {
     },
 
     socketGraphChange(val) {
-      console.log("🚀 ~ socketGraphChange ~ val:", val);
+      // console.log("🚀 ~ socketGraphChange ~ val:", val);
     },
 
     listenNodeState(val) {
@@ -1615,7 +1623,7 @@ export default {
 
 .topo-graph .g6-component-tooltip {
   padding: 10px;
-  width: 280px;
+  width: 316px;
   background-color: var(--basic-bg-color);
   box-shadow: 2px 2px 10px 0px rgba(0, 0, 0, 0.25);
   border-radius: 4px 4px 4px 4px;
@@ -1636,15 +1644,28 @@ export default {
       color: var(--basic-font-color);
       position: relative;
       height: 20px;
-      justify-content: space-between;
+      justify-content: flex-start;
       .label {
         display: inline-block;
         white-space: pre;
+        text-align: right;
+        width: 110px;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       .value {
+        margin-left: 10px;
+        width: 150px;
+        text-overflow: ellipsis;
         white-space: pre;
         text-overflow: ellipsis;
         overflow: hidden;
+        .green-value {
+          color: #52bc47;
+        }
+        .red-value {
+          color: #ec3f3f;
+        }
       }
       .tooltip-loading {
         position: absolute;

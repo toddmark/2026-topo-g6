@@ -1183,8 +1183,7 @@ button.el-picker-panel__icon-btn {
         height: 32px;
         line-height: 32px;
         color: var(--basic-font-color);
-        padding-left: 16px;
-        padding-right: 16px;
+        padding: 0;
 
         &.is-active {
           color: #39ADFF;
@@ -1712,6 +1711,7 @@ button.el-picker-panel__icon-btn {
     .el-cascader-node {
       padding-left: 20px;
       padding-right: 5px;
+      width: 160px; //http://192.168.7.24:8585/browse/NMS2-2980?filter=10306
       border-radius: 4px 4px 4px 4px;
       font-size: 14px;
       font-weight: 400;

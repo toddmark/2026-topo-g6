@@ -7,7 +7,7 @@
             <main class="content" style="padding:12px 1px 1px 1px;">
               <hite-row>
                 <hite-col :span="12">
-                  <hite-form-item label="发现名称">
+                  <hite-form-item label="发现名称" prop="label">
                     <hite-input v-model="params.label" />
                   </hite-form-item>
                   <hite-form-item label="采集器">

@@ -145,7 +145,7 @@ const TopoEdge = (options, unregister) => {
     */
     const result = formatEdgeColor(cfg);
     path.attrs.stroke = result.stroke;
-    // path.attrs.lineDash = result.lineDash;
+    // path.attrs.lineDash = [4] || result.lineDash;
 
     let blockPoint = shape.getPoint(0.2);
     let showBlock = false;
@@ -292,6 +292,13 @@ const TopoEdge = (options, unregister) => {
     setState,
     update: undefined,
   }, 'cubic',);
+
+  // G6.registerEdge('topo-arc', {
+  //   labelAutoRotate: true,
+  //   afterDraw,
+  //   setState,
+  //   update: undefined,
+  // }, 'arc',);
 
 }
 export default TopoEdge;

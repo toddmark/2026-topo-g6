@@ -9,4 +9,7 @@
 <script src="./chart.js"></script>
 
 <style lang="scss" scoped>
+.widgetChart-container {
+    user-select: none;
+}
 </style>

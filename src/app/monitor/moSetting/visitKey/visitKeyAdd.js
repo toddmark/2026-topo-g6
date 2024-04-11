@@ -69,6 +69,9 @@ export default {
         protocol: [
           { required: true, message: '不能为空', trigger: 'blur' }
         ],
+        'parameters.snmpVersion': [
+          { required: true, message: '不能为空', trigger: 'change' }
+        ],
         // resourceClass: [
         //   { required: true, message: '不能为空', trigger: 'blur' }
         // ],
@@ -85,6 +88,7 @@ export default {
       initialData: null,
       act: getDefaultConfig(),
       protocolOptions,
+      snmp2SnmpVersion,
       // showResource: false,
     }
   },
@@ -171,10 +175,10 @@ export default {
       if(val === 'ssh') {
         this.form.parameters.port = '22'
         this.form.parameters.protocol = '-1'
-      } else if(val === 'snmp' || val === 'snmpv3') {
+      } else if(val === 'snmp') {
         this.form.parameters.port = '161'
-        const snmpVersion = snmp2SnmpVersion[val];
-        this.form.parameters.snmpVersion = snmpVersion;
+        // const snmpVersion = snmp2SnmpVersion[val];
+        this.form.parameters.snmpVersion = '2c';
       } else if (val === 'jdbc') {
         root = "database";
         // this.form.resourceClass = "";
@@ -196,6 +200,7 @@ export default {
       if (!config) return;
 
       if (name === "snmp") {
+        config.tool.label = "SNMP测试";
         config.params.oid = "1.3.6.1.2.1.1.2.0";
         config.params.handlerType = 1;
         config.params.port = 161;
