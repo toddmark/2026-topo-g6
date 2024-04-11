@@ -119,7 +119,7 @@
                       <span class="head-center-text-router" @click="goAlarmDetail(item)" v-if="adaptive">
                         {{ item.alarmLabel }}
                       </span>
-                      <span class="head-center-text">{{ item.alarmLabel }}</span>
+                      <span class="head-center-text" v-else>{{ item.alarmLabel }}</span>
                     </hite-tooltip>
                   </div>
                   <div class="head-right">
@@ -256,13 +256,15 @@
       </div>
       <div class="more-message" v-if="showMore">
         <p>
-          <span @click="goAlarm" class="more-text">
-            <i class="more-icon el-icon-d-arrow-right"></i><br/>
+          <span @click="goAlarm" class="more-text" :style="'cursor:' + (adaptive? 'pointer': 'not-allowed')">
+            <i class="more-icon el-icon-d-arrow-right" :style="'color:' + (adaptive? '#18AFFF': 'var(--basic-font-color)')"></i><br/>
             <a
               style="color:#18AFFF;"
+              v-if="adaptive"
             >
               更多
             </a>
+            <span style="color: var(--basic-font-color)" v-else>更多</span>
           </span>
         </p>
       </div>
@@ -1147,10 +1149,9 @@ export default {
           font-size: 14px;
           font-weight: 400;
           text-align: center;
-          cursor: pointer;
 
           .more-icon {
-            color: #18AFFF;
+            // color: #18AFFF;
             margin-bottom: 4px;
             transform: rotate(90deg);
           }
