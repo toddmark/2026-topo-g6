@@ -43,7 +43,7 @@
                     </hite-form-item>
                   </hite-col>
                   <template
-                    v-if="hasUsernameProtocols.includes(form.protocol)">
+                    v-if="hasUsernameProtocols.includes(form.protocol) || (form.protocol === 'snmp' && form.parameters.snmpVersion == '3')">
                     <hite-col :span="12">
                       <hite-form-item label="用户名" prop="parameters.username" key="parameters.username">
                         <hite-input v-model="form.parameters.username" placeholder="请输入" maxlength="50"></hite-input>
@@ -67,7 +67,7 @@
                       </hite-form-item>
                     </hite-col>
                   </template>
-                  <template v-if="form.protocol == 'snmpv3'">
+                  <template v-if="form.protocol === 'snmp' && form.parameters.snmpVersion == '3'">
                     <hite-col :span="12">
                       <hite-form-item label="认证协议" prop="parameters.authType" key="parameters.authType">
                         <hite-select v-model="form.parameters.authType" :options="[{
@@ -88,7 +88,7 @@
                       </hite-form-item>
                     </hite-col>
                   </template>
-                  <template v-if="form.protocol == 'snmpv3' && form.parameters.security == 3">
+                  <template v-if="form.protocol === 'snmp' && form.parameters.snmpVersion == '3' && form.parameters.security == 3">
                     <hite-col :span="12">
                       <hite-form-item label="加密协议" prop="parameters.privType" key="parameters.privType">
                         <hite-select v-model="form.parameters.privType" :options="[{
@@ -116,8 +116,8 @@
                     </hite-col>
                   </template>
                   <template
-                    v-if="['ssh', 'snmp', 'snmpv3', 'jdbc', 'winrm'].includes(form.protocol)">
-                    <hite-col :span="12" v-if="form.protocol === 'snmp'">
+                    v-if="['ssh', 'snmp', 'jdbc', 'winrm'].includes(form.protocol)">
+                    <hite-col :span="12" v-if="form.protocol === 'snmp' && form.parameters.snmpVersion == '2c'">
                       <hite-form-item label="读共同体名" prop="parameters.communityRead" key="parameters.communityRead">
                         <hite-input v-model="form.parameters.communityRead" placeholder="请输入" maxlength="50"></hite-input>
                       </hite-form-item>
@@ -141,7 +141,7 @@
                         <hite-input v-model="form.parameters.database" placeholder="请输入" maxlength="50" />
                       </hite-form-item>
                     </hite-col>
-                    <hite-col :span="12" v-if="form.protocol === 'snmp'">
+                    <hite-col :span="12" v-if="form.protocol === 'snmp' && form.parameters.snmpVersion == '2c'">
                       <hite-form-item label="写共同体名" prop="parameters.communityWrite" key="parameters.communityWrite">
                         <hite-input v-model="form.parameters.communityWrite" placeholder="请输入"
                           maxlength="50"></hite-input>

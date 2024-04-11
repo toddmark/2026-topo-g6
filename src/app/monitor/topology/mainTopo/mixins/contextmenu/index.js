@@ -18,7 +18,7 @@ export default {
           return false;
         }
 
-        if (config?.contextMenuInfo.length > 0) {
+        if (config?.contextMenuInfo?.length > 0) {
           const checkedLength = config.contextMenuInfo.filter(item => item.checked).length;
           if(checkedLength ===0 ) {
             return false;
