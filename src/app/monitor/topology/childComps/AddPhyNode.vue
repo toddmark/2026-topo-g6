@@ -165,6 +165,12 @@ export default {
           y: startPoint.y + 100 * row,
         };
 
+        console.log("tttconfig", this.topoConfig.nodeLabelType);
+
+        if (this.topoConfig?.nodeLabelType) {
+          addModel.config.nodeLabelType = this.topoConfig.nodeLabelType;
+        }
+
         createNodes.push(addModel);
         nodesResourceIds.push({ resourceId: item.id });
       });
