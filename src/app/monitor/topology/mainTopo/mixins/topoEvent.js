@@ -140,14 +140,14 @@ export default {
                     }
                   }
                   if (valueDom.innerHTML === "") {
-                    valueDom.innerHTML = '-';
+                    valueDom.innerHTML = '--';
                   }
                 }
               })
             } else {
               liItems && liItems.forEach(item => {
                 const valueDom = item.getElementsByClassName('value')[0];
-                valueDom.innerHTML = '-';
+                valueDom.innerHTML = '--';
               })
             }
 
