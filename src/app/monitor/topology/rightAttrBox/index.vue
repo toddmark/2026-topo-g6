@@ -256,10 +256,10 @@ export default {
       }
       &-icon {
         margin-left: 15px;
-        color: #39ADFF;
+        color: #39adff;
       }
       &-tip {
-        color: #39ADFF;
+        color: #39adff;
       }
       &-input {
         margin-right: 8px;
@@ -294,6 +294,7 @@ export default {
       width: 180px;
       line-height: 32px;
     }
+
   }
 
   .el-tree-node {

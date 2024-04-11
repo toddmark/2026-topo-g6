@@ -183,7 +183,7 @@
         </hite-form-item>
 
         <hite-form-item label="文本大小" iStyle=".">
-          <hite-input-number
+          <el-input-number
             controls-position="right"
             @change="updateNodeInfo"
             v-model="form.config.fontSize"
@@ -492,6 +492,7 @@ export default {
         };
         // *2.再删掉config
         delete item.config;
+
         this.form = {
           ...this.form,
           ...item,

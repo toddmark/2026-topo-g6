@@ -177,6 +177,7 @@
             </el-option>
           </hite-select>
         </el-form-item>
+
         <hite-form-item label="粗细" iStyle=".">
           <el-input-number
             v-model="form.style.lineWidth"
@@ -185,6 +186,25 @@
             :min="1"
             :max="4"
           ></el-input-number>
+        </hite-form-item>
+
+        <hite-form-item label="文本颜色" iStyle=".">
+          <hite-color-picker
+            v-model="form.style.text.color"
+            @change="updateNodeInfo"
+            class="edge-edit-picker"
+          ></hite-color-picker>
+        </hite-form-item>
+
+        <hite-form-item label="文本大小" iStyle=".">
+          <el-input-number
+            controls-position="right"
+            @change="updateNodeInfo"
+            v-model="form.config.fontSize"
+            :min="12"
+            :max="50"
+            class="edge-edit-form-text-size"
+          />
         </hite-form-item>
       </el-collapse-item>
       <el-collapse-item v-if="form.resourceId" title="资源信息" name="2">
@@ -315,10 +335,14 @@ export default {
           labelName: "",
           curveOffset: 0,
           linkLabelType: [],
+          fontSize: 12,
         },
         style: {
           lineWidth: 1,
           lineDash: 1,
+          text: {
+            color: "",
+          },
         },
       },
       tipInfoBtnEdit: false,
@@ -368,6 +392,19 @@ export default {
       this.topoConfig = topoConfig;
       const { config } = item;
       if (item) {
+        // *1.先组合config
+        this.form.config = {
+          ...this.form.config,
+          ...item.config,
+        };
+        this.form.style = {
+          ...this.form.style,
+          ...item.style,
+        };
+        // *2.再删掉config
+        delete item.config;
+        delete item.style;
+
         this.form = {
           ...this.form,
           ...item,
@@ -566,7 +603,7 @@ export default {
 .edge-edit {
   ::v-deep .el-input-number__increase,
   ::v-deep .el-input-number__decrease {
-    border: none;
+    // border: none;
     line-height: 30px;
   }
 }
@@ -579,6 +616,16 @@ export default {
     position: absolute;
     top: 4px;
     left: 18px;
+  }
+}
+
+.edge-edit-picker {
+  ::v-deep .font-color-outer-wrapper {
+    width: 180px;
+    height: 32px;
+  }
+  ::v-deep .color-eye {
+    width: 170px;
   }
 }
 </style>

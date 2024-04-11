@@ -226,7 +226,8 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
       },
       labelCfg: {
         style: {
-          fill: topoConfig.labelColor,
+          fill: style?.text?.color || topoConfig.labelColor,
+          fontSize: config?.fontSize || 12,
         },
       },
     }
@@ -274,6 +275,7 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
       }
     }
 
+    console.log("🚀 ~ edgesToG6 ~ edge:", edge)
     result.push(edge);
   })
   return result;
