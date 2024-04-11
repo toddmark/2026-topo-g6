@@ -139,6 +139,9 @@ export default {
                       valueDom.innerHTML = node[0].getModel().config.resourceInfo.label;
                     }
                   }
+                  if (valueDom.innerHTML === "") {
+                    valueDom.innerHTML = '-';
+                  }
                 }
               })
             } else {
