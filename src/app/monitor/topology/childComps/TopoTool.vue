@@ -901,7 +901,7 @@ export default {
         const { config } = item;
         if (item.config.isVirtualNode) {
           // 示意
-          if (item.label) {
+          if (item.label && item.showLabel) {
             nodesOptions[0].options.push({
               label: item.label,
               value: this.specialId("vrno", item.id),

@@ -1503,7 +1503,7 @@ export default {
             (item) => item.resourceId
           );
 
-        this.graph.getNodes()?.forEach((item) => {
+        this.graph?.getNodes()?.forEach((item) => {
           const model = item.getModel();
           if (nodesChangeResourceIds.includes(model.resourceId)) {
             // 画布更新
