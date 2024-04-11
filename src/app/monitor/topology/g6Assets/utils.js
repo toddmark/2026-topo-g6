@@ -240,13 +240,19 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
       if (edge.showLabel) {
         edge.config.linkLabelType = [linkLabelOptions[0].value];
       } else {
-        edge.config.linkLabelType = [];
+        edge.config = {
+          ...edge.config,
+          linkLabelType: [];
+        }
       }
     } else {
       if (edge.config?.linkLabelType) {
         // console.log('!!',);
       } else {
-        edge.config.linkLabelType = [];
+        edge.config = {
+          ...edge.config,
+          linkLabelType: [];
+        }
       }
     }
 
