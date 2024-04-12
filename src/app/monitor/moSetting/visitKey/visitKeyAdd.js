@@ -168,7 +168,12 @@ export default {
         }
       });
     },
+    snmpVersionChange(val) {
+      this.form.parameters = {}
+      this.form.parameters.snmpVersion = val
+    },
     protocolChange(val) {
+      this.form.parameters = {}
       this.$set(this.form.parameters, 'snmpVersion', void 0)
       let root = "Resource";
       if(val === 'ssh') {
