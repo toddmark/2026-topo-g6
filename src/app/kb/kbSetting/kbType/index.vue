@@ -58,7 +58,7 @@
                     <el-col :span="24">
                       <hite-form-item label="描述">
                         <hite-input type="textarea" :rows="2" :placeholder="editable ? '请输入' : ''"
-                          v-model="editForm.description" :maxlength="500" :readonly="!editable">
+                          v-model="editForm.description" v-hite-filter-emoji :maxlength="500" :readonly="!editable">
                         </hite-input>
                       </hite-form-item>
                     </el-col>
