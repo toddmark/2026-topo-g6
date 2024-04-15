@@ -19,11 +19,12 @@
     .echart-tooltip {
       display: none;
       width: 256px;
-      height: 100px;
+      min-height: 100px;
       background-color: rgba(7, 11, 19, 0.8) !important;
       border-radius: 8px 8px 8px 8px !important;
       color: #FFFFFF !important;
       border: 0 !important;
+      word-break: break-all !important;;
       white-space: break-spaces !important;
       font-size: 12px !important;
     }
