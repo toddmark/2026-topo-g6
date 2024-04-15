@@ -83,10 +83,19 @@ export default {
     }
   },
   mounted() {
-    this.$nextTick(() => {
-      this.$watchPropsChange(['form', 'ips', 'oids', 'alarmEvent', 'restoreOids', 'restoreEvent'] )
-    })
-    this.queryNoticeMethodOptions()
+    this.queryNoticeMethodOptions().finally(() => {
+      this.$nextTick(() => {
+        // watch props change after response of request
+        this.$watchPropsChange([
+          "form",
+          "ips",
+          "oids",
+          "alarmEvent",
+          "restoreOids",
+          "restoreEvent",
+        ]);
+      });
+    });
   },
   methods: {
     goback() {
