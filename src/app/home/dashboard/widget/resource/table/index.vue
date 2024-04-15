@@ -35,12 +35,12 @@
         tableConfig: {
           selectMode: false,
           columns:[
-            { name: "label", label: "资源类型", width:120, sortable:"auto" },
-            { name: "count", label: "资源数量", width:100, sortable:"auto" },
-            { name: "workingState", label: "在线数量", width:100, sortable:"auto" },
-            { name: "offline", label: "离线数量", width:100, sortable:"auto" },
-            { name: "unknown", label: "未知数量", width:100, sortable:"auto" },
-            { name: "offlineRate", label: "在线率", width:100, sortable:"auto" },
+            { name: "label", label: "资源类型", width:120 },
+            { name: "count", label: "资源数量", width:100 },
+            { name: "workingState", label: "在线数量", width:100 },
+            { name: "offline", label: "离线数量", width:100 },
+            { name: "unknown", label: "未知数量", width:100 },
+            { name: "offlineRate", label: "在线率", width:100 },
           ],
           tableHeight: undefined,
           showIndex: true,

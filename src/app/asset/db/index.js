@@ -37,10 +37,10 @@ export default {
       selResourceTableConfig: {
         selectMode: "multi",
         columns:[
-          { name: "label", label: "资源名称", width:120, sortable:"auto"},
-          { name: "metaClass", label: "资源类型", type:"meta",  width:80, sortable:"auto"}, 
-          { name: "ip", label: "IP地址", type: 'ip', width:100 , sortable:"auto"},
-          { name: "description", label: "描述", width:120 , sortable:"auto"}
+          { name: "label", label: "资源名称", width:120},
+          { name: "metaClass", label: "资源类型", type:"meta",  width:80}, 
+          { name: "ip", label: "IP地址", type: 'ip', width:100 },
+          { name: "description", label: "描述", width:120 }
         ]
       },
       selResourcePage: []

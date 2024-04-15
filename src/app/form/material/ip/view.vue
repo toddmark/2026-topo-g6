@@ -47,16 +47,18 @@ export default {
     },
   },
   data() {
-      let v = this.value;
-      if(v == null || v == '')
-        v = this.element.parameters.defaultValue
     return {
       shell: {
-        currentValue: v,
+        currentValue: null
       },
     };
   },
   created() {
+      let v = this.value;
+      if(v == null || v == ''){
+        v = this.element.parameters.defaultValue
+      }
+      this.setCurrentValue(v);
   },
   watch: {
     value(val) {

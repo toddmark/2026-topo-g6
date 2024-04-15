@@ -204,9 +204,13 @@ export default {
         }
       });
     },
+    snmpVersionChange(val) {
+      this.form.parameters = {}
+      this.form.parameters.snmpVersion = val
+    },
     protocolChange(val) {
+      this.form.parameters = {}
       this.$set(this.form.parameters, 'snmpVersion', void 0)
-      
       if(val === 'ssh') {
         this.form.parameters.port = '22'
         this.form.parameters.protocol = '-1'

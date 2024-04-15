@@ -80,8 +80,7 @@
             label: label,
             width: 100,
             type: item.dataType === 'enum'? 'enum': 'String',
-            enum: item.dict? item.dict: '',
-            sortable:"auto"
+            enum: item.dict? item.dict: ''
           }
         })
         if(this.data.indicatorDataList != null && this.data.indicatorDataList.length > 0) {

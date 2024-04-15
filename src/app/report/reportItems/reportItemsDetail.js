@@ -117,7 +117,7 @@ export default {
             }
           })
           let sum = 20
-          for (let i = 0; i < Object.keys(this.pageHeight).length; i++) {
+          for (let i = 0; i < Object.keys(this.pageHeight).length - 1; i++) { // 最后一屏不需要加间隔
             this.pageHeight[i] += sum
             sum += 20
           }

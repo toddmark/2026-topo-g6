@@ -586,14 +586,12 @@ export default {
           this.targetTypes = [this.$route.query.alarmType];
         }
         if(this.$route.query.isOffAlarm != null && this.$route.query.isOffAlarm !== '') {
-          const isOffAlarm = Boolean(this.$route.query.isOffAlarm)
+          const isOffAlarm = this.$route.query.isOffAlarm == 'true'? true: this.$route.query.isOffAlarm == 'false'? false: Boolean(this.$route.query.isOffAlarm)
           if(isOffAlarm) {
             this.alarmTimeLineConfig.filters.push(this.__newFilter('indicatorId', 'EQ', -1, 'AND'))
           } else {
             this.alarmTimeLineConfig.filters.push(this.__newFilter('indicatorId', 'NE', -1, 'AND'))
           }
-        } else {
-          this.alarmTimeLineConfig.filters.push(this.__newFilter('indicatorId', 'NE', -1, 'AND'))
         }
       } else { // 不是从实时告警跳转过来的
         if(this.$route.params.resourceId != null && this.$route.params.resourceId != -1) {

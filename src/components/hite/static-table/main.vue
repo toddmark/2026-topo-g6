@@ -40,11 +40,11 @@
         <template v-for="(column, index) in config.columns">
           <el-table-column :show-overflow-tooltip="column.type != 'input' && column.type != 'template'"
             v-if="!column.hidden || (column.hidden && typeof column.hidden == 'function' && !column.hidden())" :key="index"
-            :sortable="column.sortable == 'auto' ? true : (column.sortable == false ? false : 'custom')"
+            :sortable="sortable == 'custom' ? (column.sortable == false? false: 'custom') : (column.sortable == false ? false : true )"
             :sort-method="typeof column.sortMethod === 'function' ? column.sortMethod : void 0"
             :prop="column.name" :fixed="column.fixed" :width="column.widthFixed ? column.width : null"
             :min-width="(column.widthFixed ? 100 : column.width)" :type="column.type == 'expand' ? 'expand' : null"
-            :class-name="getColumnClassName({ column, index })">
+            :class-name="getColumnClassName({ column, index })" :sort-orders="['ascending', 'descending']" >
             <template slot="header">
               <hite-tooltip effect="dark" type="table-header" :content="column.label" :disabled="column.label == null || column.label == ''" placement="top-start">
                 <span class="table-header-title">{{ column.label }}</span>
@@ -146,11 +146,10 @@
               <template v-for="nestColumn in column.nestColumns">
                 <el-table-column :show-overflow-tooltip="nestColumn.type != 'input' && nestColumn.type != 'template'" :key="nestColumn.name"
                   v-if="!nestColumn.hidden || (nestColumn.hidden && typeof nestColumn.hidden == 'function' && !nestColumn.hidden())"
-                  :sortable="nestColumn.sortable == 'auto' ? true : (nestColumn.sortable == false ? false : 'custom')"
+                  :sortable="sortable == 'custom' ? (nestColumn.sortable == false? false: 'custom') : (nestColumn.sortable == false ? false : true )"
                   :prop="nestColumn.name" :fixed="nestColumn.fixed" :width="nestColumn.widthFixed ? nestColumn.width : null"
                   :min-width="(nestColumn.widthFixed ? 100 : nestColumn.width)" :type="nestColumn.type == 'expand' ? 'expand' : null"
-                  :class-name="(nestColumn.type === 'router') ? 'router-tool-tip-color' : ''"
-                >
+                  :class-name="(nestColumn.type === 'router') ? 'router-tool-tip-color' : ''" :sort-orders="['ascending', 'descending']" >
                   <template slot="header">
                     <hite-tooltip effect="dark" :content="nestColumn.label" :disabled="nestColumn.label == null || nestColumn.label == ''" placement="top-start">
                       <span class="table-header-title">{{ nestColumn.label }}</span>

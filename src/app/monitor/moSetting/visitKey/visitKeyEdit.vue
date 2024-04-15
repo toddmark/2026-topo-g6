@@ -39,7 +39,7 @@
                   </hite-col>
                   <hite-col :span="12" v-if="form.protocol === 'snmp'">
                     <hite-form-item label="协议版本" prop="parameters.snmpVersion" key="parameters.snmpVersion">
-                      <hite-select v-model="form.parameters.snmpVersion" :options="snmp2SnmpVersion" />
+                      <hite-select v-model="form.parameters.snmpVersion" :options="snmp2SnmpVersion" @change="snmpVersionChange"/>
                     </hite-form-item>
                   </hite-col>
                   <template

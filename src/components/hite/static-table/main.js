@@ -31,8 +31,6 @@ export default {
       }
     },
     sortable: {
-      type: String,
-      default: "auto"
     },
     readonly: {
       type: Boolean,

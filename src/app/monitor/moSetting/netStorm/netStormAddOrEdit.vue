@@ -680,20 +680,17 @@ export default {
             label: "资源名称",
             width: 140,
             widthFixed: true,
-            sortable: "auto",
           },
           {
             name: "resourceIp",
             label: "管理IP",
             width: 140,
             widthFixed: true,
-            sortable: "auto",
           },
           {
             name: "linkLabel",
             label: "物理链路",
             width: 240,
-            sortable: "auto",
           },
           {
             name: "portVlan",

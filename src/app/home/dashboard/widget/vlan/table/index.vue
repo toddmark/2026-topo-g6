@@ -40,9 +40,9 @@
         tableConfig: {
           selectMode: false,
           columns:[
-            { name: "vlanId", label: "VlanID", width: 70, sortable:"auto" },
-            { name: "vlanLabel", label: "Vlan名称", width: 100, sortable:"auto" },
-            { name: "status", label: "当前状态", width: 80, type: "enum", enum: "vlan_current_status", sortable:"auto" },
+            { name: "vlanId", label: "VlanID", width: 70 },
+            { name: "vlanLabel", label: "Vlan名称", width: 100 },
+            { name: "status", label: "当前状态", width: 80, type: "enum", enum: "vlan_current_status" },
             { name: "egressPorts", label: "当前端口名称", width: 100, sortable: false },
             { name: "untaggedPorts", label: "UnTagged端口", type: 'template', sortable: false, width: 100 },
           ],

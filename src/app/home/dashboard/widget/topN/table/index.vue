@@ -40,8 +40,8 @@
         tableConfig: {
           selectMode: false,
           columns:[
-            // { name: "label", label: "名称", width:120, sortable:"auto" },
-            // { name: "value", label: "值", type:"template", width:120, sortable:"auto" }
+            // { name: "label", label: "名称", width:120 },
+            // { name: "value", label: "值", type:"template", width:120 }
           ],
           tableHeight: undefined,
           showIndex: true,
@@ -97,7 +97,6 @@
                 width: 100,
                 type: colInfo && colInfo.dataType === 'enum'? 'enum': colInfo && colInfo.unit && colInfo.unit == '%'? 'template': 'String',
                 enum: colInfo && colInfo.dict? colInfo.dict: '',
-                sortable:"auto"
               }
             })
             this.tableConfig.columns.unshift({
@@ -106,7 +105,6 @@
               width: 120,
               type:"router",
               router: {name: "resourceShow", params: [{ paramKey: 'meta',  key: "resourceClass"} , {template: "resource"}, { paramKey: 'id', key: "resourceId"}]},
-              sortable:"auto"
             })
             if(res.data[0].list != null) {
               this.page = res.data[0].list

@@ -57,14 +57,12 @@ export default {
             label: "IP地址",
             width: 140,
             widthFixed: true,
-            sortable: "auto",
           },
           {
             name: "mac",
             label: "MAC地址",
             width: 140,
             widthFixed: true,
-            sortable: "auto",
           },
           {
             name: "ipStatus",

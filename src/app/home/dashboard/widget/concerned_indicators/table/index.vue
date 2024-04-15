@@ -167,7 +167,6 @@
                   unit: metricsItem.unitConverter? metricsItem.unit: null,
                   type: colInfo && colInfo.dataType === 'enum'? 'enum': 'String',
                   enum: colInfo && colInfo.dict? colInfo.dict: '',
-                  sortable:"auto"
                 }
 
               })

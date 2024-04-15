@@ -96,7 +96,7 @@ export default {
         selectMode: false,
         columns: [
           {name: 'arrow', label: "", type: 'expand', sortable: false, width: 50},
-          {name: "name", label: "采集指标标识", width: 123, sortable: "auto"},
+          {name: "name", label: "采集指标标识", width: 123},
           {
             name: "label",
             label: "采集指标名称",
@@ -110,7 +110,6 @@ export default {
                 { paramKey: 'selectClass', key: "selectClass"}
               ],
             },
-            sortable: "auto"
           },
           {
             name: "interval",
@@ -118,10 +117,9 @@ export default {
             type: 'enum',
             enum: 'monitor_sampling_interval',
             width: 80,
-            sortable: "auto"
           },
-          {name: "type", label: "指标分类", type: 'enum', enum: 'monitor_indicator_type', width: 110, widthFixed: true,sortable: "auto"},
-          {name: "collectorTime", label: "最近采集时间", type: Date, width: 180, widthFixed: true, sortable: "auto"}
+          {name: "type", label: "指标分类", type: 'enum', enum: 'monitor_indicator_type', width: 110, widthFixed: true},
+          {name: "collectorTime", label: "最近采集时间", type: Date, width: 180, widthFixed: true}
         ],
         tableHeight: undefined,
         sort: {column: 'collectorTime', order: 'desc'},
@@ -131,11 +129,10 @@ export default {
       indicatorItemsTableConfig: {
         selectMode: false,
         columns: [
-          {name: "itemName", label: "指标项标识", width: 123, sortable: "auto"},
-          {name: "label", label: "指标项名称", width: 130, sortable: "auto"},
-          // {name: "unit", label: "单位", width: 100, widthFixed: true, sortable: "auto"},
-          {name: "preValue", label: "上一次取值", width: 100, type: "template", sortable: "auto"},
-          {name: "lastValue", label: "最近采集值", width: 100, type: "template", sortable: "auto"},
+          {name: "itemName", label: "指标项标识", width: 123},
+          {name: "label", label: "指标项名称", width: 130},
+          {name: "preValue", label: "上一次取值", width: 100, type: "template"},
+          {name: "lastValue", label: "最近采集值", width: 100, type: "template"},
         ],
         operation: {
           width: 80,
