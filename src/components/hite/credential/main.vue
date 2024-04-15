@@ -113,7 +113,7 @@
                 v-if="
                   data[item.value].protocol == 'ssh' ||
                   data[item.value].protocol == 'jdbc' ||
-                  data[item.value].protocol == 'snmpv3' ||
+                  isSnmpV3(item) ||
                   data[item.value].protocol == 'wmi'
                 "
               >
@@ -236,7 +236,7 @@
                   </hite-form-item>
                 </hite-col>
               </template>
-              <template v-if="data[item.value].protocol == 'snmpv3'">
+              <template v-if="isSnmpV3(item)">
                 <hite-col :span="12">
                   <hite-form-item
                     label="认证协议"
@@ -279,7 +279,7 @@
               </template>
               <template
                 v-if="
-                  data[item.value].protocol == 'snmpv3' &&
+                  isSnmpV3(item) &&
                   data[item.value].parameters.security == 3
                 "
               >
@@ -334,8 +334,8 @@
               <template
                 v-if="
                   data[item.value].protocol === 'ssh' ||
-                  data[item.value].protocol === 'snmp' ||
-                  data[item.value].protocol === 'snmpv3'
+                  isSnmpV1OrV2(item) ||
+                  isSnmpV3(item)
                 "
               >
                 <!-- <hite-col :span="12" v-if="data[item.value].protocol === 'snmp'">
@@ -348,7 +348,7 @@
                   </hite-col> -->
                 <hite-col
                   :span="12"
-                  v-if="data[item.value].protocol === 'snmp'"
+                  v-if="isSnmpV1OrV2(item)"
                 >
                   <hite-form-item
                     label="读共同体名"
@@ -396,21 +396,25 @@
                     </div>
                   </hite-form-item>
                 </hite-col>
-                <hite-col :span="12">
+                <hite-col
+                  :span="12"
+                  v-if="data[item.value].protocol === 'snmp'"
+                >
                   <hite-form-item
-                    label="端口"
-                    prop="parameters.port"
-                    key="parameters.port"
+                    label="协议版本"
+                    prop="parameters.snmpVersion"
+                    key="parameters.snmpVersion"
                   >
-                    <hite-input
-                      v-model="data[item.value].parameters.port"
-                      readonly="readonly"
-                    ></hite-input>
+                    <hite-select
+                      v-model="data[item.value].parameters.snmpVersion"
+                      :options="snmp2SnmpVersion"
+                      :disabled="true"
+                    />
                   </hite-form-item>
                 </hite-col>
                 <hite-col
                   :span="12"
-                  v-if="data[item.value].protocol === 'snmp'"
+                  v-if="isSnmpV1OrV2(item)"
                 >
                   <hite-form-item
                     label="写共同体名"
@@ -458,6 +462,18 @@
                     </div>
                   </hite-form-item>
                 </hite-col>
+                <hite-col :span="12">
+                  <hite-form-item
+                    label="端口"
+                    prop="parameters.port"
+                    key="parameters.port"
+                  >
+                    <hite-input
+                      v-model="data[item.value].parameters.port"
+                      readonly="readonly"
+                    ></hite-input>
+                  </hite-form-item>
+                </hite-col>
               </template>
               <hite-col :span="24" v-if="data[item.value].id">
                 <hite-form-item
@@ -501,7 +517,7 @@ import resourceMeta from "@/app/components/meta/resource/index.vue";
 import toolService from "@/api/operation/toolService.js";
 import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
 
-import { protocol2Name } from "./utils/config";
+import { protocol2Name, snmp2SnmpVersion } from "./utils/config";
 
 export default {
   name: "HiteCredential",
@@ -534,6 +550,7 @@ export default {
     }
     return {
       options,
+      snmp2SnmpVersion,
       mode: this.$attrs.mode,
       set: set,
       data: data,
@@ -669,8 +686,8 @@ export default {
             }
 
             let message = res.message;
-            
-            if (type === "snmp") {
+
+            if (this.isSnmpV1OrV2({ value: type })) {
               message = "SNMP读测试：成功"
             }
 
@@ -720,13 +737,27 @@ export default {
       //   this.data[item.value].name = item.name;
       // });
 
-      this.$emit("dirty");  
+      this.$emit("dirty");
     },
 
     $afterSave() {
       credentialService
         .setResourceCredential(this.mode.id, this.data)
         .then((res) => {});
+    },
+
+    isSnmpV1OrV2({ value }) {
+      const { data } = this;
+      const ifSnmp = data[value].protocol === "snmp";
+
+      return ifSnmp && data[value].parameters.snmpVersion === "2c";
+    },
+
+    isSnmpV3({ value }) {
+      const { data } = this;
+      const ifSnmp = data[value].protocol === "snmp";
+
+      return ifSnmp && data[value].parameters.snmpVersion === "3";
     },
   },
 };
