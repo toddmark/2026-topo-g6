@@ -492,37 +492,43 @@ export default {
       this.dialogVisitKeyVisible = false;
     },
     handleVisitKeyChange() {
-      if (this.config.props.visitKeyItems.protocol == "snmp") {
-        this.config.params.version = 2;
-        this.config.params.snmpVersion = "2c";
-        this.config.params.port =
-          this.config.props.visitKeyItems.parameters.port;
-        this.config.params.readCommunity =
-          this.config.props.visitKeyItems.parameters.communityRead;
-        this.config.params.writeCommunity =
-          this.config.props.visitKeyItems.parameters.communityWrite;
-      } else if (this.config.props.visitKeyItems.protocol == "snmpv3") {
-        this.config.params.version = 3;
-        this.config.params.snmpVersion = "3";
-        this.config.params.port =
-          this.config.props.visitKeyItems.parameters.port;
-        this.config.params.snmpV3Param.userName =
-          this.config.props.visitKeyItems.parameters.username;
-        this.config.params.snmpV3Param.security =
-          this.config.props.visitKeyItems.parameters.security;
-        this.config.params.snmpV3Param.authType =
-          this.config.props.visitKeyItems.parameters.authType;
-        this.config.params.snmpV3Param.authPass =
-          this.config.props.visitKeyItems.parameters.authPass;
-        this.config.params.snmpV3Param.privType =
-          this.config.props.visitKeyItems.parameters.privType;
-        this.config.params.snmpV3Param.privPass =
-          this.config.props.visitKeyItems.parameters.privPass;
+      const ifSnmp = this.config.props.visitKeyItems.protocol == "snmp";
+
+      if (ifSnmp) {
+        const ifV1OrV2 = this.config.props.visitKeyItems?.parameters?.snmpVersion === "2c";
+        const ifV3 = this.config.props.visitKeyItems?.parameters?.snmpVersion === "3";
+        if (ifV1OrV2) {
+          this.config.params.version = 2;
+          this.config.params.snmpVersion = "2c";
+          this.config.params.port =
+            this.config.props.visitKeyItems.parameters.port;
+          this.config.params.readCommunity =
+            this.config.props.visitKeyItems.parameters.communityRead;
+          this.config.params.writeCommunity =
+            this.config.props.visitKeyItems.parameters.communityWrite;
+        } else if (ifV3) {
+          this.config.params.version = 3;
+          this.config.params.snmpVersion = "3";
+          this.config.params.port =
+            this.config.props.visitKeyItems.parameters.port;
+          this.config.params.snmpV3Param.userName =
+            this.config.props.visitKeyItems.parameters.username;
+          this.config.params.snmpV3Param.security =
+            this.config.props.visitKeyItems.parameters.security;
+          this.config.params.snmpV3Param.authType =
+            this.config.props.visitKeyItems.parameters.authType;
+          this.config.params.snmpV3Param.authPass =
+            this.config.props.visitKeyItems.parameters.authPass;
+          this.config.params.snmpV3Param.privType =
+            this.config.props.visitKeyItems.parameters.privType;
+          this.config.params.snmpV3Param.privPass =
+            this.config.props.visitKeyItems.parameters.privPass;
+        }
+        console.log(
+          "this.config.props.visitKeyItems:",
+          this.config.props.visitKeyItems
+        );
       }
-      console.log(
-        "this.config.props.visitKeyItems:",
-        this.config.props.visitKeyItems
-      );
     },
     async handleIpAddressChange(selectedItem) {
       const resourceId = selectedItem.id;
