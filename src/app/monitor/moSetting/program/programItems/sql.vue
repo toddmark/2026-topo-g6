@@ -62,7 +62,7 @@
               type="textarea"
               rows="9"
               placeholder="请输入"
-              @change="changeHandle"
+              @input="changeHandle"
             ></hite-input>
           </hite-form-item>
           <hite-form-item label="sql" v-else>
