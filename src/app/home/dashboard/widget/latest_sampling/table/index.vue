@@ -15,7 +15,7 @@
                    v-if="expand.row.type === 'collection'">
                 <span class="title">键值</span>
                 <div class="select-btn">
-                  <hite-select v-model="expand.row.componentId" :options="expand.row.keyOptions" placeholder="请选择"
+                  <hite-select v-if="expand.row.hasOwnProperty('value')" v-model="expand.row.componentId" :options="expand.row.keyOptions" placeholder="请选择"
                                @change="keyValueChange(expand.row)"></hite-select>
                 </div>
               </div>

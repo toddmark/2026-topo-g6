@@ -183,7 +183,7 @@
         </hite-form-item>
 
         <hite-form-item label="文本大小" iStyle=".">
-          <hite-input-number
+          <el-input-number
             controls-position="right"
             @change="updateNodeInfo"
             v-model="form.config.fontSize"
@@ -492,6 +492,7 @@ export default {
         };
         // *2.再删掉config
         delete item.config;
+
         this.form = {
           ...this.form,
           ...item,
@@ -553,8 +554,10 @@ export default {
           tipInfo: [],
         };
 
-        this.updateTipInfo(this.form.resourceClass);
-        this.getContextMenuInfo(this.form.resourceClass);
+        if (!this.form.config.isVirtualNode) {
+          this.updateTipInfo(this.form.resourceClass);
+          this.getContextMenuInfo(this.form.resourceClass);
+        }
       } else {
         console.error(new Error("检测到 updateForm 方法 item 类型错误"));
       }

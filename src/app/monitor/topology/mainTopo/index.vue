@@ -1155,7 +1155,25 @@ export default {
         item.update({ style: { text: { color: val } } });
       });
       edges.forEach((item) => {
-        item.update({ labelCfg: { style: { fill: val } } });
+        const model = item.getModel();
+        const { config } = model;
+
+        item.update({
+          style: {
+            ...model.style,
+            text: {
+              ...model.style?.text?.color,
+              color: val,
+            },
+          },
+          labelCfg: {
+            style: {
+              fill: val,
+              fontSize: config?.fontSize || 12,
+              // text: { color: val },
+            },
+          },
+        });
       });
 
       combos.forEach((item) => {
@@ -1485,7 +1503,7 @@ export default {
             (item) => item.resourceId
           );
 
-        this.graph.getNodes()?.forEach((item) => {
+        this.graph?.getNodes()?.forEach((item) => {
           const model = item.getModel();
           if (nodesChangeResourceIds.includes(model.resourceId)) {
             // 画布更新

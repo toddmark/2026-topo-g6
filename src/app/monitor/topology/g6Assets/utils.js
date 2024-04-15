@@ -226,7 +226,8 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
       },
       labelCfg: {
         style: {
-          fill: topoConfig.labelColor,
+          fill: style?.text?.color || topoConfig.labelColor,
+          fontSize: config?.fontSize || 12,
         },
       },
     }
@@ -239,13 +240,19 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
       if (edge.showLabel) {
         edge.config.linkLabelType = [linkLabelOptions[0].value];
       } else {
-        edge.config.linkLabelType = [];
+        edge.config = {
+          ...edge.config,
+          linkLabelType: [],
+        }
       }
     } else {
       if (edge.config?.linkLabelType) {
         // console.log('!!',);
       } else {
-        edge.config.linkLabelType = [];
+        edge.config = {
+          ...edge.config,
+          linkLabelType: [],
+        }
       }
     }
 
@@ -274,6 +281,7 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
       }
     }
 
+    console.log("🚀 ~ edgesToG6 ~ edge:", edge)
     result.push(edge);
   })
   return result;

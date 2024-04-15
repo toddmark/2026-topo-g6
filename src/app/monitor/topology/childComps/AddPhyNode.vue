@@ -165,6 +165,12 @@ export default {
           y: startPoint.y + 100 * row,
         };
 
+        console.log("tttconfig", this.topoConfig.nodeLabelType);
+
+        if (this.topoConfig?.nodeLabelType) {
+          addModel.config.nodeLabelType = this.topoConfig.nodeLabelType;
+        }
+
         createNodes.push(addModel);
         nodesResourceIds.push({ resourceId: item.id });
       });
@@ -180,6 +186,7 @@ export default {
             list.filter((dItem) => dItem.id === item.resourceId)[0] || {};
           newModel.config.resourceInfo = { ...resourceInfo };
           newModel.img = resourceInfo.icon || newModel.img;
+          newModel.ip = resourceInfo.ip;
           const node = this.createNode(item, null, newModel);
           graphNodes.push(node);
         });

@@ -139,12 +139,15 @@ export default {
                       valueDom.innerHTML = node[0].getModel().config.resourceInfo.label;
                     }
                   }
+                  if (valueDom.innerHTML === "") {
+                    valueDom.innerHTML = '--';
+                  }
                 }
               })
             } else {
               liItems && liItems.forEach(item => {
                 const valueDom = item.getElementsByClassName('value')[0];
-                valueDom.innerHTML = '-';
+                valueDom.innerHTML = '--';
               })
             }
 

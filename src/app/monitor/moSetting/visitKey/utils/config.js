@@ -1,5 +1,4 @@
 export const protocol2Name = {
-  snmpv3: "snmp",
   snmp: "snmp",
   ssh: "ssh",
   winrm: "winrm",
@@ -18,5 +17,5 @@ export const snmp2SnmpVersion = [
   { value: "3", label: "V3" },
 ];
 
-export const hasUsernameProtocols = ['ssh', 'jdbc', 'snmpv3', 'wmi', 'onvif', 'winrm', 'wmic'];
+export const hasUsernameProtocols = ['ssh', 'jdbc', 'wmi', 'onvif', 'winrm', 'wmic'];
 export const hasPasswordProtocols = ['ssh', 'jdbc', 'wmi', 'onvif', 'winrm', 'wmic'];

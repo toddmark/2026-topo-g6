@@ -20,8 +20,9 @@ import MessageBox from '@/components/packages/message-box/index.js';
 /** dirctive start **/
 import elDragDialog from "@/directive/el-drag-dialog";
 import permission from "@/directive/permission";
+import filterEmoji from "@/directive/filterEmoji";
 Vue.use(elDragDialog);
-Vue.use(permission);
+Vue.use(filterEmoji);
 /** dirctive end **/
 
 import "@/utils/checkAutoplaySupport";

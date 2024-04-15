@@ -15,7 +15,7 @@ export default {
   },
   data() {
     const checkParamsPort = (rule, value, callback) => {
-      if(this.form.protocol === 'ssh' || this.form.protocol === 'snmp' || this.form.protocol === 'snmpv3' || this.form.protocol === 'jdbc') {
+      if(this.form.protocol === 'ssh' || this.form.protocol === 'snmp' || this.form.protocol === 'jdbc') {
         if (value == null || value == '') {
           callback(new Error('请输入端口'));
         } else {
@@ -26,7 +26,7 @@ export default {
       }
     }
     const checkParamsUsername = (rule, value, callback) => {
-      if(hasUsernameProtocols.includes(this.form.protocol)) {
+      if(hasUsernameProtocols.includes(this.form.protocol) || (this.form.protocol === 'snmp' && this.form.parameters.snmpVersion == '3')) {
         if (value == null || value == '') {
           callback(new Error('请输入用户名'));
         } else {
@@ -37,7 +37,7 @@ export default {
       }
     }
     const checkParamsCommunity = (rule, value, callback) => {
-      if(this.form.protocol === 'snmp') {
+      if(this.form.protocol === 'snmp' && this.form.parameters.snmpVersion == '2c') {
         if (value == null || value == '') {
           callback(new Error('请输入共同体名'));
         } else {
@@ -111,7 +111,6 @@ export default {
           this.$message.error(val + "里没有field值")
         } else {
           for (var key in res.properties) {
-            console.log(key);
             if(key != "id" && key != "monitorTemplate" && key != "credential"){
               this.properties.push({ label: res.properties[key].label, value: res.properties[key].name });
             }
@@ -169,8 +168,13 @@ export default {
         }
       });
     },
+    snmpVersionChange(val) {
+      this.form.parameters = {}
+      this.form.parameters.snmpVersion = val
+    },
     protocolChange(val) {
-      this.form.parameters.snmpVersion = void 0;
+      this.form.parameters = {}
+      this.$set(this.form.parameters, 'snmpVersion', void 0)
       let root = "Resource";
       if(val === 'ssh') {
         this.form.parameters.port = '22'

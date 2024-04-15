@@ -170,7 +170,7 @@
                       resourceId: form.resourceId,
                       detectorId: form.detectorId,                   
                     },
-                    query: { alarmType: form.alarmType, source: 'alarmDetail', isOffAlarm: form.detectorExpression && form.detectorExpression.isOffAlarm? true: false },
+                    query: { alarmType: form.alarmType, source: 'alarmDetail' },
                   })
                 "
                 style="color: #39adff"

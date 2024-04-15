@@ -33,7 +33,12 @@
           <i class="button el-icon-caret-right" @click="stepClick('right')"></i>
         </div>
 
-        <hite-static-table ref="table" :value="tableList" :config="tableConfig">
+        <hite-static-table
+          ref="table"
+          :value="tableList"
+          :config="tableConfig"
+          @sortChange="sortChange"
+        >
           <template v-slot:row="data">
             <template v-if="data.column.name === 'connector'">
               <span v-if="data.row.connector">连通</span>
@@ -146,9 +151,11 @@ export default {
 
         topoData.forEach((item) => {
           const node = this.graph.findById(item.id);
-          node.update({
-            alarmCount: item.alarmCount,
-          });
+          if (node) {
+            node.update({
+              alarmCount: item.alarmCount,
+            });
+          }
         });
       }
     },
@@ -175,7 +182,7 @@ export default {
 
     initPlayStorm(serverData) {
       this.playlist = serverData.stormPlayNodeList;
-      if(this.playlist.length === 1) {
+      if (this.playlist.length === 1) {
         //! 什么是特殊时刻，这就是
         this.playlist = this.playlist.concat(this.playlist);
       }
@@ -223,7 +230,7 @@ export default {
             }),
         };
 
-        if(this.graph){
+        if (this.graph) {
           this.graph.destroy();
           this.graph = null;
         }
@@ -379,6 +386,39 @@ export default {
       });
 
       return result;
+    },
+
+    sortChange(prop) {
+      if (prop) {
+        this.tableList.sort((a, b) => {
+          console.log("aaa", prop.column);
+          if (prop.column === "resourceLabel") {
+            const num1 = Number(
+              a.ip
+                .split(".")
+                .map((num) => `000${num}`.slice(-3))
+                .join("")
+            );
+            const num2 = Number(
+              b.ip
+                .split(".")
+                .map((num) => `000${num}`.slice(-3))
+                .join("")
+            );
+            if (prop.order === "asc") {
+              return num1 - num2;
+            } else {
+              return num2 - num1;
+            }
+          }
+
+          if (prop.order === "asc") {
+            return a[prop.column] - b[prop.column];
+          } else {
+            return b[prop.column] - a[prop.column];
+          }
+        });
+      }
     },
   },
 };

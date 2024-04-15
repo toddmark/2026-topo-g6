@@ -901,10 +901,12 @@ export default {
         const { config } = item;
         if (item.config.isVirtualNode) {
           // 示意
-          nodesOptions[0].options.push({
-            label: item.label,
-            value: this.specialId("vrno", item.id),
-          });
+          if (item.label && item.showLabel) {
+            nodesOptions[0].options.push({
+              label: item.label,
+              value: this.specialId("vrno", item.id),
+            });
+          }
         } else {
           let label = "";
           // 物理

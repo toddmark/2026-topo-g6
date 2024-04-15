@@ -30,7 +30,7 @@ const TopoNode = (options, unregister) => {
       draw(cfg, group) {
         let { id, width, height, img, label,
           showLabel, showHalo, style, resourceId, x, y,
-          alarmCount, performanceValue, config, maxLevel } = cfg;
+          alarmCount, performanceValue, config, maxLevel, ip } = cfg;
         width = width || 50;
         height = height || 50;
         img = img || 'topology_node_default';
@@ -101,28 +101,36 @@ const TopoNode = (options, unregister) => {
         } else {
           showLabel = false;
         }
+
+        if (config.hasDeleted) {
+          showLabel = true;
+        }
+
+        group.addShape('rect', {
+          attrs: {
+            x: 1,
+            y: Math.round(height + height / 2 - 50 / 3),
+            width: width + width - 2,
+            height: 50 / 3 || height / 3,
+            fill: color,
+            radius: [0, 0, 4, 4],
+          },
+          name: 'card-node-text-rect-shape',
+          draggable: true,
+        });
+
         if (showLabel) {
-          const { text } = style;
 
-          group.addShape('rect', {
-            attrs: {
-              x: 1,
-              y: Math.round(height + height / 2 - 50 / 3),
-              width: width + width - 2,
-              height: 50 / 3 || height / 3,
-              fill: color,
-              radius: [0, 0, 4, 4],
-            },
-            name: 'card-node-text-rect-shape',
-            draggable: true,
-          });
-
-
-          if (config.isVirtualNode) {
+          if (config.isVirtualNode || config.hasDeleted) {
             // 中文字符
             const regStr = /[\u4e00-\u9fa5]/g;
             let ruleStrLen = regStr.test(label) ? 8 : 15;
             ruleStrLen = Math.round(width * ruleStrLen / 50);
+            let text = label.length > 10 ? (label.substr(0, ruleStrLen)) : label;
+            if (config.hasDeleted) {
+              text = ip;
+            }
+            console.log('test',text);
 
             group.addShape('text', {
               attrs: {
@@ -132,9 +140,9 @@ const TopoNode = (options, unregister) => {
                 // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
                 textAlign: 'center',
                 textBaseline: 'middle',
-                text: label.length > 10 ? (label.substr(0, ruleStrLen)) : label,
-                fontSize: 12 || Math.round(width * 12 / 50),
-                fill: text?.color || labelColor || '#eee',
+                text,
+                fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
+                fill: style.text?.color || labelColor || '#eee',
               },
               draggable: true,
               zIndex: 999,
@@ -167,7 +175,7 @@ const TopoNode = (options, unregister) => {
               }
 
               if (label) {
-                indexHeight += 50 / 3;
+                indexHeight += 50 / 3 * (config.fontSize || 12) / 12;
               }
 
               // 中文字符
@@ -184,8 +192,8 @@ const TopoNode = (options, unregister) => {
                   textAlign: 'center',
                   textBaseline: 'middle',
                   text: label.length > 10 ? (label.substr(0, ruleStrLen)) : label,
-                  fontSize: 12 || Math.round(width * 12 / 50),
-                  fill: text?.color || labelColor || '#fff',
+                  fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
+                  fill: style.text?.color || labelColor || '#fff',
                 },
                 draggable: true,
                 zIndex: 999,

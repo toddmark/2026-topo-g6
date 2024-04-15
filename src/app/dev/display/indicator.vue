@@ -161,7 +161,7 @@ export default {
       columnConfig: {
         selectMode: "multi",
         selectable: () => {
-          return this.settings.customEffect && !this.isTopType;
+          return this.settings.customEffect //&& !this.isTopType;
         },
         isSelect: (row) => {
           return row.selected;
