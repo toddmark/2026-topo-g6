@@ -11,7 +11,7 @@
         <div class="right-top">
           <!-- <div class="select-template" v-show="mode === 'review'"> -->
           <el-select v-model="form.id" v-show="mode === 'review'" placeholder="请选择" style="width:360px" class="hite-select" popper-class="hite-select-popper" @change="templateChange">
-            <div v-show="ifSelectDefaultTemplate" class="iconfont-star-container" slot="prefix">
+            <div v-if="ifSelectDefaultTemplate" class="iconfont-star-container" slot="prefix">
               <i class="iconfont iconfont-star">&#xe699;</i>
             </div>
             <el-option v-for="item in templateOptions" :key="item.value" :value="item.value" :label="item.label">
