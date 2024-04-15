@@ -100,7 +100,9 @@ export default {
   created() {
   },
   mounted() {
-    this.initialData = JSON.stringify(this.form)
+    this.$nextTick(() => {
+      this.initialData = JSON.stringify(this.form)
+    });
   },
   watch: {
     "form.resourceClass": {
