@@ -191,7 +191,7 @@ export default {
                 let text = file.currentTarget.result;
                 let form = JSON.parse(text);
                 if(form.category != this.localCategory){
-                  this.$message.error( "文件解析失败: 不支持此分类的飙到导入");
+                  this.$message.error( "文件解析失败: 不支持此分类的表单导入");
                   this.$refs.upload.clearFiles();
                 }else{
                   this.importConfig.name = form.name;
