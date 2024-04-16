@@ -31,13 +31,6 @@ export default {
           } else {
             img = portType == 1 ? _this.form.panel.portIcon['electric'].working : portType == 2 ? _this.form.panel.portIcon['optical'].working : _this.form.panel.portIcon['hybrid'].working?.split(",")[0]
             if (portData != null) {
-              // if(portData.ifAdminStatus == 2) { // 关闭
-              //   img = portType == 1? _this.form.panel.portIcon['electric'].shutDown: portType == 2? _this.form.panel.portIcon['optical'].shutDown: _this.form.panel.portIcon['hybrid'].shutDown
-              // } else if(portData.ifOperStatus == 1) { // 工作
-              //   img = portType == 1? _this.form.panel.portIcon['electric'].working: portType == 2? _this.form.panel.portIcon['optical'].working: _this.form.panel.portIcon['hybrid'].working
-              // } else if(portData.ifOperStatus == 2) { // 非工作
-              //   img = portType == 1? _this.form.panel.portIcon['electric'].notWorking: portType == 2? _this.form.panel.portIcon['optical'].notWorking: _this.form.panel.portIcon['hybrid'].notWorking
-              // }
               if (portData.ifAdminStatus == 1) { // 启用
                 if (portData.ifOperStatus == 1) { // 连接
                   img = portType == 1 ? _this.form.panel.portIcon['electric'].working : portType == 2 ? _this.form.panel.portIcon['optical'].working : portData.type == '电口' ? _this.form.panel.portIcon['hybrid'].working?.split(",")[0] : _this.form.panel.portIcon['hybrid'].working?.split(",")[1]
@@ -50,18 +43,6 @@ export default {
             }
           }
 
-          group.addShape('image', {
-            attrs: {
-              x: -width / 2 + 0.5,
-              y: -height / 2 + 0.5,
-              width: width - 1,
-              height: height - 1,
-              img: 'ops/api/v1/icon/download/' + img,
-            },
-            name: 'port-image-shape',
-            draggable: false,
-          });
-
           const keyShape = group.addShape('rect', {
             attrs: {
               x: -width / 2,
@@ -73,8 +54,6 @@ export default {
             name: 'port-rect-shape',
             draggable: true,
           });
-
-
           const transform = ext.transform;
           let keyShapeMatrix = keyShape.getMatrix();
           if (!keyShapeMatrix) keyShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
@@ -82,6 +61,24 @@ export default {
             ['r', Math.PI / 2 * (direction - 1)]
           ])
           keyShape.setMatrix(newKeyShapeMatrix)
+          
+          const imgShape = group.addShape('image', {
+            attrs: {
+              x: -width / 2 + 0.5,
+              y: -height / 2 + 0.5,
+              width: width - 1,
+              height: height - 1,
+              img: 'ops/api/v1/icon/download/' + img,
+            },
+            name: 'port-image-shape',
+            draggable: false,
+          });
+          let imgShapeMatrix = imgShape.getMatrix();
+          if (!imgShapeMatrix) imgShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+          const newImgShapeMatrix = transform(keyShapeMatrix, [
+            ['r', Math.PI / 2 * (direction - 1) ]
+          ])
+          imgShape.setMatrix(newImgShapeMatrix)
 
           if (_this.form.panel.showType != 3) {
             const textShape = group.addShape('text', {

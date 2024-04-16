@@ -122,6 +122,7 @@ export default {
       mountNodeId: randomName(12),
       resourceClassOptions: [],
       showBackground: false,
+      selectedItems: []
     }
   },
   created() {
@@ -268,6 +269,16 @@ export default {
                 multiple: true,
                 trigger: "ctrl",
               },
+              {
+                type: "brush-select",
+                trigger: "ctrl",
+                onSelect(nodes) {
+                  console.log('onSelect nodes:', nodes);
+                },
+                onDeselect(nodes) {
+                  console.log('onDeselect nodes:', nodes);
+                }
+              }
             ],
           },
           nodeStateStyles: {
@@ -289,22 +300,10 @@ export default {
         this.graph.on('afterrender', () => {
           resolve()
         })
+        this.graph.on('nodeselectchange', (e) => {
+          this.selectedItems = e.selectedItems.nodes
+        })
         this.graph.render()
-        // this.graph.get('canvas').set('localRefresh', false);
-        // const node = this.graph.findById('-1');
-        // node.lock();
-        // this.graph.on('node:dblclick', (evt) => {
-        //   const { item } = evt;
-        //   const model = item.getModel()
-        //   const node = this.graphData.nodes.find(node => node.id === model.id)
-        //   if(node) {
-        //     node.direction++
-        //     if(node.direction >= 5) {
-        //       node.direction = 1
-        //     }
-        //     item.update(node)
-        //   }
-        // })
         this.initPortEvent();
       })
     },
