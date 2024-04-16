@@ -28,7 +28,7 @@ export default {
     return {
       dashboardType: this.type,
       currItem: null,
-      rowHeight: 10,
+      rowHeight: 4,
       widgets: [],
       boardName: this.dashboardName,
       dashboardMetaId: randomName(12),

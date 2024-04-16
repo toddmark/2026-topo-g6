@@ -31,7 +31,7 @@ export default {
           { required: true, message: '不能为空', trigger: 'blur' }
         ]
       },
-      rowHeight: 10,
+      rowHeight: 4,
       widgets: [],
       currWidget: {},
       state: 'view',
