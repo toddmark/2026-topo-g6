@@ -124,43 +124,9 @@
                     key="parameters.username"
                   >
                     <hite-input
-                      :type="
-                        protocolInputType[`${data[item.value].protocol}User`]
-                      "
                       v-model="data[item.value].parameters.username"
                       readonly="readonly"
-                      :ref="`${data[item.value].protocol}-username`"
                     ></hite-input>
-                    <div
-                      class="show-button"
-                      v-if="data[item.value].parameters.username"
-                    >
-                      <el-tooltip
-                        :content="
-                          protocolInputType[
-                            `${data[item.value].protocol}User`
-                          ] === 'text'
-                            ? '隐藏密码'
-                            : '显示密码'
-                        "
-                      >
-                        <svg-icon
-                          @click.native="
-                            changeInputType(
-                              $refs[`${data[item.value].protocol}-username`],
-                              `${data[item.value].protocol}User`
-                            )
-                          "
-                          :icon-class="
-                            protocolInputType[
-                              `${data[item.value].protocol}User`
-                            ] === 'text'
-                              ? 'eye-see'
-                              : 'eye-hidden'
-                          "
-                        />
-                      </el-tooltip>
-                    </div>
                   </hite-form-item>
                 </hite-col>
                 <hite-col
@@ -273,7 +239,41 @@
                       v-model="data[item.value].parameters.authPass"
                       maxlength="255"
                       readonly="readonly"
+                      :type="
+                        protocolInputType[`${data[item.value].protocol}AuthPass`]
+                      "
+                      :ref="`${data[item.value].protocol}-authPass`"
                     ></hite-input>
+                    <div
+                      class="show-button"
+                      v-if="data[item.value].parameters.authPass"
+                    >
+                      <el-tooltip
+                        :content="
+                          protocolInputType[
+                            `${data[item.value].protocol}AuthPass`
+                          ] === 'text'
+                            ? '隐藏密码'
+                            : '显示密码'
+                        "
+                      >
+                        <svg-icon
+                          @click.native="
+                            changeInputType(
+                              $refs[`${data[item.value].protocol}-authPass`],
+                              `${data[item.value].protocol}AuthPass`
+                            )
+                          "
+                          :icon-class="
+                            protocolInputType[
+                              `${data[item.value].protocol}AuthPass`
+                            ] === 'text'
+                              ? 'eye-see'
+                              : 'eye-hidden'
+                          "
+                        />
+                      </el-tooltip>
+                    </div>
                   </hite-form-item>
                 </hite-col>
               </template>
@@ -327,7 +327,41 @@
                       v-model="data[item.value].parameters.privPass"
                       maxlength="255"
                       readonly="readonly"
+                      :type="
+                        protocolInputType[`${data[item.value].protocol}PrivPass`]
+                      "
+                      :ref="`${data[item.value].protocol}-privPass`"
                     ></hite-input>
+                    <div
+                      class="show-button"
+                      v-if="data[item.value].parameters.privPass"
+                    >
+                      <el-tooltip
+                        :content="
+                          protocolInputType[
+                            `${data[item.value].protocol}PrivPass`
+                          ] === 'text'
+                            ? '隐藏密码'
+                            : '显示密码'
+                        "
+                      >
+                        <svg-icon
+                          @click.native="
+                            changeInputType(
+                              $refs[`${data[item.value].protocol}-privPass`],
+                              `${data[item.value].protocol}PrivPass`
+                            )
+                          "
+                          :icon-class="
+                            protocolInputType[
+                              `${data[item.value].protocol}PrivPass`
+                            ] === 'text'
+                              ? 'eye-see'
+                              : 'eye-hidden'
+                          "
+                        />
+                      </el-tooltip>
+                    </div>
                   </hite-form-item>
                 </hite-col>
               </template>
@@ -541,6 +575,8 @@ export default {
       if (option.value === "snmp") {
         protocolInputType[`${option.value}Read`] = "password";
         protocolInputType[`${option.value}Write`] = "password";
+        protocolInputType[`${option.value}PrivPass`] = "password";
+        protocolInputType[`${option.value}AuthPass`] = "password";
       } else if (["ssh", "jdbc", "wmi"].includes(option.value)) {
         protocolInputType[`${option.value}User`] = "password";
         protocolInputType[`${option.value}Pwd`] = "password";
