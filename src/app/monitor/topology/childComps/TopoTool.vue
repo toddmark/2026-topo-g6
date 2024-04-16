@@ -402,6 +402,7 @@
                   :panelMode="true"
                   v-model="toolConfig.syncResourceClass"
                   :multiple="true"
+                  checkedChildren
                 ></meta-resource>
               </div>
               <hite-svg-theme
