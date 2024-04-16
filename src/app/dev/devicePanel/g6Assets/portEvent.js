@@ -8,13 +8,6 @@ export default {
     G6.registerNode(
       'port-node-design',
       {
-        // options: {
-        //   style: {
-        //   },
-        //   stateStyles: {
-        //   },
-        //   // ... 其他状态
-        // },
         /**
          * 绘制节点，包含文本
          * @param  {Object} cfg 节点的配置项
@@ -27,20 +20,18 @@ export default {
           const width = portType == 1? _this.form.portIcon['electric'].width: portType == 2? _this.form.portIcon['optical'].width: _this.form.portIcon['hybrid'].width
           const height = portType == 1? _this.form.portIcon['electric'].height: portType == 2? _this.form.portIcon['optical'].height: _this.form.portIcon['hybrid'].height
           const img = portType == 1? 'device-panel-electric-rotate.svg': portType == 2? 'device-panel-optical-rotate.svg': 'device-panel-hybrid-rotate.svg'
-          const keyShape = group.addShape('image', {
+
+          const keyShape = group.addShape('rect', {
             attrs: {
               x: -width / 2,
               y: -height / 2,
               width,
               height,
               portType: portType,
-              img: '/static/images/devicePanel/' + img,
             },
-            name: 'port-image-shape',
+            name: 'port-rect-design-shape',
             draggable: true,
           });
-          
-  
           const transform = ext.transform;
           let keyShapeMatrix = keyShape.getMatrix();
           if (!keyShapeMatrix) keyShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
@@ -48,7 +39,25 @@ export default {
             ['r', Math.PI / 2 * (direction - 1) ]
           ])
           keyShape.setMatrix(newKeyShapeMatrix)
-  
+
+          const imgShape = group.addShape('image', {
+            attrs: {
+              x: -width / 2,
+              y: -height / 2,
+              width: width,
+              height: height,
+              img: '/static/images/devicePanel/' + img,
+            },
+            name: 'port-image-design-shape',
+            draggable: true,
+          });
+          let imgShapeMatrix = imgShape.getMatrix();
+          if (!imgShapeMatrix) imgShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+          const newImgShapeMatrix = transform(keyShapeMatrix, [
+            ['r', Math.PI / 2 * (direction - 1) ]
+          ])
+          imgShape.setMatrix(newImgShapeMatrix)
+
           if(_this.form.showType != 3) {
             const textShape = group.addShape('text', {
               attrs: {
@@ -60,7 +69,7 @@ export default {
                 fontSize: 14,
                 fill: _this.form.fontColor? _this.form.fontColor: '#FFFFFF'
               },
-              name: 'port-text-shape',
+              name: 'port-text-design-shape',
             });
             let textShapeMatrix = textShape.getMatrix();
             if (!textShapeMatrix) textShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
@@ -69,7 +78,6 @@ export default {
             const offsetY = (direction == 2 || direction == 4)? 0: direction == 1? (-height / 2 - 6): (height / 2 + 9)
   
             const newTextShapeMatrix = transform(textShapeMatrix, [
-              // ['r', Math.PI / 2 * (direction - 1) ],
               ['t', offsetX, offsetY]
             ])
             textShape.setMatrix(newTextShapeMatrix)
@@ -212,29 +220,47 @@ export default {
         let y = item._cfg.model.y 
         const model = item._cfg.model
 
-        const width = model.portType == 1? this.form.portIcon['electric'].width: model.portType == 2? this.form.portIcon['optical'].width: this.form.portIcon['hybrid'].width
-        const height = model.portType == 1? this.form.portIcon['electric'].height: model.portType == 2? this.form.portIcon['optical'].height: this.form.portIcon['hybrid'].height
-        const [minX, minY, maxX, maxY] = [0 + width / 2 + 1, 0 + height / 2 + 1, this.panelWidth - width / 2 - 4, this.panelHeight - height / 2 - 4]; 
-        let flag = false
-        if (x < minX) { 
-          x = minX
-          flag = true
-        } else if (x > maxX) {
-          x = maxX
-          flag = true
-        }
-        if (y < minY) { 
-          y = minY
-          flag = true
-        } else if (y > maxY) {  
-          y = maxY
-          flag = true
-        }
-        if(flag) {
-          item.updatePosition({
-            x: x,
-            y: y
+        if(!this.selectedItems || this.selectedItems.length == 0 || this.selectedItems.length == 1) {
+          const width = model.portType == 1? this.form.portIcon['electric'].width: model.portType == 2? this.form.portIcon['optical'].width: this.form.portIcon['hybrid'].width
+          const height = model.portType == 1? this.form.portIcon['electric'].height: model.portType == 2? this.form.portIcon['optical'].height: this.form.portIcon['hybrid'].height
+          const [minX, minY, maxX, maxY] = [0 + width / 2 + 1, 0 + height / 2 + 1, this.panelWidth - width / 2 - 4, this.panelHeight - height / 2 - 4]; 
+          let flag = false
+          if (x < minX) { 
+            x = minX
+            flag = true
+          } else if (x > maxX) {
+            x = maxX
+            flag = true
+          }
+          if (y < minY) { 
+            y = minY
+            flag = true
+          } else if (y > maxY) {  
+            y = maxY
+            flag = true
+          }
+          if(flag) {
+            item.updatePosition({
+              x: x,
+              y: y
+            })
+          }
+        } else { //多个元素一起拖拽
+          console.log('this.selectedItems:', this.selectedItems);
+          const dragEle = this.selectedItems.find(ele => ele._cfg.id === item._cfg.id)
+          let minX = 0, minY = 0, maxX = 0, maxY = 0
+          this.selectedItems.forEach(ele => {
+            const eleModel = ele._cfg.model
+            const width = eleModel.portType == 1? this.form.portIcon['electric'].width: eleModel.portType == 2? this.form.portIcon['optical'].width: this.form.portIcon['hybrid'].width
+            const height = eleModel.portType == 1? this.form.portIcon['electric'].height: eleModel.portType == 2? this.form.portIcon['optical'].height: this.form.portIcon['hybrid'].height
+            minX = 0 + width / 2 + 1
+            minY = 0 + height / 2 + 1
+            maxX = this.panelWidth - width / 2 - 4
+            maxY = this.panelHeight - height / 2 - 4
+            
           })
+
+          console.log('dragEle:', dragEle);
         }
         this.graph.get('canvas').set('localRefresh', true)
       });

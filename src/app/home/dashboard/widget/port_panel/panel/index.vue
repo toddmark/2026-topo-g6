@@ -293,7 +293,7 @@
                   </div>
                   <div class="port-node port-node-bottom" :key="2*(colIndex-1)+ index" v-if="index % 2 != 0"
                        @mouseover="popTooltip(item, $event)" @mouseout="closeTooltip(item, $event)">
-                    <div class="node-icon" style="width: 40px; height: 40px;">
+                    <div class="node-icon" style="width: 40px; height: 40px; transform: rotate(180deg);">
                       <svg-icon :icon-class="item.img"
                                 style="width: 100%; height: 100%; vertical-align: middle;"></svg-icon>
                     </div>
