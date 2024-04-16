@@ -231,10 +231,14 @@ export default {
               return ''
             }
             let str = ''
-            str += utils.timestampToString(params[0].value[0], 'MM-dd HH:mm:ss') + "<br />";
             params.forEach(param => {
-              str += param.marker + this.__tFormatUnit(param.value[1], param.value[2]) + "<br />";
+              if(param.value[1] != null) {
+                str += param.marker + this.__tFormatUnit(param.value[1], param.value[2]) + "<br />";
+              }
             })
+            if(str) {
+              str = utils.timestampToString(params[0].value[0], 'MM-dd HH:mm') + "<br />" + str;
+            }
             return str;
           }
         },

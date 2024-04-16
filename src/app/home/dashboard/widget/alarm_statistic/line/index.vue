@@ -116,10 +116,14 @@ export default {
                   return ''
                 }
                 let str = ''
-                str += utils.timestampToString(params[0].value[0], 'MM-dd HH:mm') + "<br />";
                 params.forEach(param => {
-                  str += '<span style="display:inline-block;margin-right:4px;border-radius:10px;width:10px;height:10px;background-color:#F84040;"></span>' + param.name + " : " + (param.value[1] != null ? param.value[1] : '') + "<br />";
+                  if(param.value[1] != null) {
+                    str += '<span style="display:inline-block;margin-right:4px;border-radius:10px;width:10px;height:10px;background-color:#F84040;"></span>' + param.name + " : " + (param.value[1] != null ? param.value[1] : '') + "<br />";
+                  }
                 })
+                if(str) {
+                  str = utils.timestampToString(params[0].value[0], 'MM-dd HH:mm') + "<br />" + str;
+                }
                 return str;
               }
             },
