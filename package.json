@@ -34,7 +34,7 @@
     "driver.js": "0.9.5",
     "dropzone": "5.5.1",
     "echarts": "^5.5.0",
-    "element-ui": "2.13.2",
+    "element-ui": "^2.15.14",
     "file-saver": "2.0.1",
     "flv.js": "^1.6.2",
     "fuse.js": "3.4.4",
