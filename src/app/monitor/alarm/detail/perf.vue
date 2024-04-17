@@ -929,11 +929,9 @@
 </template>
 
 <script>
-  import { syslogLevel, syslogType } from '@/app/monitor/moSetting/sampling/constant.js';
   import fileService from "@/api/file/fileService.js";
   import moTemplateService from "@/api/monitor/moTemplateService.js";
   import metricsService from '@/api/monitor/metricsService.js';
-  import { isObject } from "@/utils/index.js";
   import utils from '@/utils/utils.js'
   import AlarmLabel from '@/app/components/alarm/label';
   import RealTimeChart from "@/app/monitor/alarm/chart/realTimeChart.vue";
@@ -959,7 +957,7 @@
             // { name: "itemName", label: "指标项标识", width: 80 },
             { name: "itemLabel", label: "指标项名称", width: 100 },
             {
-              name: "keyValue", label: "键值", width: 80, hidden: () => {
+              name: "keyValueLabel", label: "键值", width: 80, hidden: () => {
                 return !this.isCollectionType
               }
             },
@@ -984,39 +982,6 @@
           pageNum: 1,
           pageSize: 15,
         },
-        trapTableConfig: {
-          selectMode: false,
-          columns: [
-            { name: "key", label: "OID", width: 120, sortable: false },
-            { name: "value", label: "当前值", width: 120, sortable: false },
-            { name: "description", label: "描述", width: 180, sortable: false }
-          ],
-          sort: {},
-        },
-        ipTableConfig: {
-          selectMode: false,
-          columns: [
-            { name: "ip", label: "IP地址", sortable: false },
-            { name: "mac", label: "MAC地址", sortable: false },
-            { name: "linkIp", label: "接入设备", sortable: false },
-            { name: "linkPort", label: "接入端口", sortable: false }
-          ],
-          sort: {},
-        },
-        stormAlarmTableConfig: {
-          selectMode: false,
-          height: 330,
-          columns: [
-            { name: "resourceLabel", label: "资源名称", width: 120, sortable: false },
-            { name: "ip", label: "管理IP", width: 120, sortable: false },
-            { name: "portName", label: "端口名称", width: 120, sortable: false },
-            { name: "indicator", label: "指标名称", width: 120, sortable: false },
-            { name: "value", label: "监测值", type: "template", width: 180, sortable: false }
-          ],
-          sort: {},
-        },
-        syslogLevel,
-        syslogType,
         rules: {},
         newMetricsForm: {
           resourceClass: '',
@@ -1036,8 +1001,6 @@
         variableList: [],
         showMore: false,
         showEllipsis: false,
-        ipAlarmValueList: [],
-        ipAlarmRuleList: [],
         isCollectionType: false,
         columns: [],
         indicatorItemPage: [],
@@ -1106,27 +1069,6 @@
             if (this.form.indicatorId != null && this.form.indicatorId != '') {
               this.getMetrics();
             }
-          }
-        }
-        if (this.form.alarmType == 'trap') {
-          this.variableList = []
-          if (this.form.alarmValue && this.form.alarmValue.variable != null) {
-            for (let [k, v] of Object.entries(this.form.alarmValue.variable)) {
-              this.variableList.push({
-                key: k,
-                value: v,
-                description: ''
-              })
-            }
-          }
-        }
-        if (this.form.alarmType === "ip") {
-          if (isObject(this.form.alarmValue) && Object.keys(this.form.alarmValue).length > 0) {
-            this.ipAlarmValueList = [this.form.alarmValue];
-          }
-
-          if (this.form.detectorExpression) {
-            this.ipAlarmRuleList = [this.form.detectorExpression]
           }
         }
         this.ensureLineLeftPosition()
@@ -1345,7 +1287,8 @@
                   dataType: indicatorItem.dataType,
                   value: indicatorItemValue,
                   unit: indicatorItem.unit,
-                  keyValue: this.form.indicatorKey,
+                  keyValue: this.form.indicatorKey != null && this.form.indicatorKey !== ''? this.form.indicatorKey.split(':')[0]: '',
+                  keyValueLabel: this.form.indicatorKey != null && this.form.indicatorKey !== ''? this.form.indicatorKey.split(':')[1]: '',
                   dict: indicatorItem.dict
                 })
               })
@@ -1379,7 +1322,8 @@
                 this.indicatorItemPage.push({
                   indicatorLabel: indicator?.label,
                   itemName: indicatorItem?.name,
-                  keyValue: this.form.indicatorKey,
+                  keyValue: this.form.indicatorKey != null && this.form.indicatorKey !== ''? this.form.indicatorKey.split(':')[0]: '',
+                  keyValueLabel: this.form.indicatorKey != null && this.form.indicatorKey !== ''? this.form.indicatorKey.split(':')[1]: '',
                   value: alarmValueItem?.value,
                   unit: indicatorItem?.unit || "",
                   resourceClass: this.form.resourceClass,
