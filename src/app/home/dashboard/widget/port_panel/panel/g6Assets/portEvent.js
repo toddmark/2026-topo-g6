@@ -436,7 +436,7 @@ export default {
           </li>
           <li>
             <span class="label">传输速率：</span>
-            <span class="text">${data.bitRate != null ? this.changeUnit(data.bitRate, data.bitRateUnit) : ''}</span>
+            <span class="text">${data.bitRate != null ? parseInt(data.bitRate * 100) / 100 + data.bitRateUnit : ''}</span>
           </li>
           <li>
             <span class="label">发送功率：</span>

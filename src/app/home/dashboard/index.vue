@@ -12,7 +12,7 @@
             </hite-tooltip>
             <el-input class="label-input" v-model="renameLabel" v-if="renameId === item.id"></el-input>
             <svg-icon icon-class="rename" title="重命名" class="li-btn" class-name="rename" v-if="renameId !== item.id" @click="renameDashboard(item)" />
-            <svg-icon icon-class="delete" class="li-btn" class-name="delete" v-if="renameId !== item.id && $hasPermission('index:dashboard:del')" @click="delDashboard(item)" />
+            <i :class="['li-btn iconfont', {'li-btn-disabled': item.flag === '0'}]" v-if="renameId !== item.id && $hasPermission('index:dashboard:del')" @click="item.flag !== '0'? delDashboard(item): null">&#xe691;</i>
             <i class="li-btn el-icon-check" v-if="renameId === item.id" @click="rename(item)"></i>
             <i class="li-btn el-icon-close" v-if="renameId === item.id"  @click="unRename(item)"></i>
           </li>
@@ -215,12 +215,17 @@
           .li-btn {
             width: 20px;
             height: 32px;
+            font-size: 16px;
             line-height: 32px;
             color: #39ADFF;
             padding: 0px 2px;
             cursor: pointer;
             &:not(:first-of-type) {
               margin-left: 2px;
+            }
+            &.li-btn-disabled {
+              cursor: not-allowed;
+              color: #C0C4CC;
             }
           }
         }
