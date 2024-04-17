@@ -1,5 +1,5 @@
 export const protocol2Name = {
-  snmp: "snmp",
+  snmp: "snmp_conn",
   ssh: "ssh",
   winrm: "winrm",
   wmic: "wmic",
