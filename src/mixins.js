@@ -923,11 +923,11 @@ Vue.mixin({
       }
     },
     __toFixed(params = {}) {
-      const { value, fixed, Remove0FromEnd = true } = params;
+      const { value, fixed, remove0FromEnd = true } = params;
 
       let result = value.toFixed(fixed);
 
-      if (Remove0FromEnd) {
+      if (remove0FromEnd) {
         result = `${Number(result)}`
       }
 
