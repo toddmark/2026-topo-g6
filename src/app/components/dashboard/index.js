@@ -32,7 +32,30 @@ export default {
       widgets: [],
       boardName: this.dashboardName,
       dashboardMetaId: randomName(12),
+      showWdList: true,
     }
+  },
+  activated() {
+    for (let w of this.widgets) {
+      this.$set(w, 'zoom', false)
+    }
+    let dashboardContainer = null
+    if(this.params && this.params.resourceId != null) {
+      dashboardContainer = document.querySelector('.performance-detail' + this.params.resourceId)
+    }
+    if(!dashboardContainer) {
+      dashboardContainer = document.querySelector('#dm'+ this.dashboardMetaId)
+    }
+    const ele = dashboardContainer.querySelectorAll('.widget-item')
+    if(ele && ele.length > 0) {
+      ele.forEach(e => {
+        e.parentNode.removeChild(e)
+      })
+    }
+    this.showWdList = true
+  },
+  deactivated() {
+    this.showWdList = false
   },
   created() {
     this.load()
@@ -109,7 +132,10 @@ export default {
         })
       }
       if(item.zoom) {
-        let dashboardContainer = document.querySelector('.performance-detail')
+        let dashboardContainer = null
+        if(this.params && this.params.resourceId != null) {
+          dashboardContainer = document.querySelector('.performance-detail' + this.params.resourceId)
+        }
         if(!dashboardContainer) {
           dashboardContainer = document.querySelector('#dm'+ this.dashboardMetaId)
         }

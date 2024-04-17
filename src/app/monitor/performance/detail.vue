@@ -1,5 +1,5 @@
 <template>
-  <div class="container performance-detail" v-if="object != null">
+  <div class="container performance-detail" :id="'performance-detail' + id" v-if="object != null">
     <section class="main-content">
       <form-body v-model="object" :form="form" :mode="mode" ref="form"></form-body>
     </section>
