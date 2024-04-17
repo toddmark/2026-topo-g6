@@ -112,7 +112,7 @@
         <!-- <hite-button v-if="flvPlayer" type="primary" @click="closeFlv"
           >停止</hite-button
         > -->
-        <hite-button type="primary" :loading="started" @click="openFlv"
+        <hite-button type="primary" :loading="started" @click="executeTool"
           >执行</hite-button
         >
       </span>
@@ -212,72 +212,84 @@ export default {
         this.$emit("close");
       });
     },
-    emitResult(data) {
-      data = Object.assign(data, { type: "onvif" });
-      this.$emit("result-change", data);
-    },
-    openFlv() {
+    executeTool() {
       this.closeFlv();
-
       this.validate().then(() => {
         const { samplingId: appId } = this.config.params;
-        const params = { appId };
-        const { username, password, ipAddress } = this.config.params;
-        const data = { username, password, ipAddress };
-        const reqData = { params, data };
+        const { type } = this.config.tool;
+        const params = { appId, type };
+        const data = cloneDeep(this.config.params);
+
+        if (data.protocol === "-1") {
+          delete data.protocol;
+        }
+
         this.started = true;
 
         toolService
-          .openCamera(reqData)
+          .checkConnection({ params, data })
           .then((res) => {
             if (res.status === 200) {
-              const resData = getObject(res.data);
-              const flv_url = resData.httpUrl;
-              const hasFlvUrl = Boolean(flv_url);
-
-              this.emitResult({ result: hasFlvUrl });
-
-              if (!hasFlvUrl) {
-                this.$errorTip("未获取到视频地址");
-                return false;
-              }
-
-              if (this.config.props.showVideo) {
-                if (flvjs.isSupported()) {
-                  this.currentReqData = cloneDeep(reqData);
-                  this.currentResData = cloneDeep(resData);
-                  const videoElement = document.getElementById("videoElement");
-
-                  this.flvPlayer = flvjs.createPlayer({
-                    type: "flv",
-                    isLive: true,
-                    // hasAudio: true,
-                    url: `http://${flv_url}`,
-                    // url: "http://192.168.7.25:8082/flv?port=1935&app=live&stream=694debed-9ddc-4d49-8e82-3ff93ab5be49",
-                    // url: "http://1011.hlsplay.aodianyun.com/demo/game.flv",
-                  });
-
-                  this.flvPlayer.attachMediaElement(videoElement);
-                  this.flvPlayer.load();
-                  this.flvPlayer.play();
-
-                  this.keepAlive();
-                }
-              }
-
               if (this.config.props.showExcuteResult) {
                 this.result = true;
               }
-            } else {
-              const msg = "获取视频地址失败";
-              this.$errorTip(msg);
 
-              this.emitResult({ result: false });
+              if (this.config.props.showVideo) {
+                return this.openFlv();
+              }
+            } else {
+              const msg = res.message || "失败";
+              // this.$message.error(msg);
+              this.$errorTip(msg);
             }
           })
           .finally(() => {
             this.started = false;
           });
+      });
+    },
+    openFlv() {
+      const { samplingId: appId } = this.config.params;
+      const params = { appId };
+      const { username, password, ipAddress } = this.config.params;
+      const data = { username, password, ipAddress };
+      const reqData = { params, data };
+
+      return toolService.openCamera(reqData).then((res) => {
+        if (res.status === 200) {
+          const resData = getObject(res.data);
+          const flv_url = resData.httpUrl;
+          const hasFlvUrl = Boolean(flv_url);
+
+          if (!hasFlvUrl) {
+            this.$errorTip("未获取到视频地址");
+            return false;
+          }
+
+          if (flvjs.isSupported()) {
+            this.currentReqData = cloneDeep(reqData);
+            this.currentResData = cloneDeep(resData);
+            const videoElement = document.getElementById("videoElement");
+
+            this.flvPlayer = flvjs.createPlayer({
+              type: "flv",
+              isLive: true,
+              // hasAudio: true,
+              url: `http://${flv_url}`,
+              // url: "http://192.168.7.25:8082/flv?port=1935&app=live&stream=694debed-9ddc-4d49-8e82-3ff93ab5be49",
+              // url: "http://1011.hlsplay.aodianyun.com/demo/game.flv",
+            });
+
+            this.flvPlayer.attachMediaElement(videoElement);
+            this.flvPlayer.load();
+            this.flvPlayer.play();
+
+            this.keepAlive();
+          }
+        } else {
+          const msg = "获取视频地址失败";
+          this.$errorTip(msg);
+        }
       });
     },
     closeFlv() {

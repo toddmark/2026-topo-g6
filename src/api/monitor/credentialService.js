@@ -86,7 +86,7 @@ const setCredential = (id, protocol, resourceIds) => {
   }
   return monitorRequest({
     url: 'api/v1/monitor/credential/resource/' + protocol + "/" + id + "?status=1",
-    method: 'put',
+    method: 'post',
     data: data
   })
 }

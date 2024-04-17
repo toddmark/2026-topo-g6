@@ -537,21 +537,16 @@
       style="height: 25px; margin-top: -8px"
       @select="onSelect"
     ></credential-select>
-
-    <tools-dialog :config="act" @result-change="toolsDialogResultChange"></tools-dialog>
   </section>
 </template>
 
 <script>
-import { getObject } from "@/utils/index";
 import credentialService from "@/api/monitor/credentialService.js";
-import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
 import credentialSelect from "@/app/components/credential/select/index.vue";
 import resourceMeta from "@/app/components/meta/resource/index.vue";
 import toolService from "@/api/operation/toolService.js";
-import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
 
-import { protocol2Name, snmp2SnmpVersion } from "./utils/config";
+import { snmp2SnmpVersion } from "./utils/config";
 
 export default {
   name: "HiteCredential",
@@ -559,7 +554,6 @@ export default {
   components: {
     resourceMeta,
     credentialSelect,
-    toolsDialog,
   },
 
   data() {
@@ -592,7 +586,6 @@ export default {
       data: data,
       currentClick: {},
       protocolInputType,
-      act: getDefaultConfig(),
     };
   },
 
@@ -668,45 +661,7 @@ export default {
       }
     },
 
-    reconnect(params) {
-      const { type } = params;
-
-      const name = protocol2Name[type];
-      const config = name2Config(name);
-
-      if (config) {
-        this.openToolsDialog(params);
-      } else {
-        this.commonReconnect(params);
-      }
-    },
-
-    openToolsDialog(params) {
-      const { type } = params;
-      const name = protocol2Name[type];
-      const config = name2Config(name);
-
-      if (type === "onvif") {
-        const onvifData = getObject(this.data[type]);
-        const parameters = getObject(onvifData.parameters);
-        const { username, password } = parameters;
-
-        if (this.$attrs.data?.ip) {
-          config.params.ipAddress = this.$attrs.data.ip;
-        }
-
-        config.params.username = username;
-        config.params.password = password;
-
-        config.props.showVideo = false;
-        config.props.showExcuteResult = true;
-
-        config.visible = true;
-        this.act = config;
-      }
-    },
-
-    commonReconnect({ id, credentialId, type }) {
+    reconnect({ id, credentialId, type }) {
       this.data[type].status = 0;
 
       toolService
