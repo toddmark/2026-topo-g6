@@ -40,12 +40,6 @@ export default {
             } else if (row.status == "3") {
               return { color: "#E46043" }
             }
-          } else if(column.property == 'reportName') {
-            if(row.status == '2') {
-              return { color: "#18AFFF" }
-            } else {
-              return { color: "var(--basic-font-color)" }
-            }
           }
         },
         columns:[

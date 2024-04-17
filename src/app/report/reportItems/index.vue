@@ -39,8 +39,10 @@
                 enum="report_exec_status"
               ></hite-enum>
               <template v-if="data.column.name == 'reportName'">
-                <a @click="$toPage({name: 'reportItemsDetail', params:{id: data.row.id}})" style="color:#18AFFF" v-if="data.row.status == '2'">{{ data.row.reportName }}</a>
-                <span v-else>{{ data.row.reportName }}</span>
+                <hite-tooltip effect="dark" :content="data.row.reportName" placement="top">
+                  <a @click="$toPage({name: 'reportItemsDetail', params:{id: data.row.id}})" class="report-name-cell" style="color:#18AFFF;" v-if="data.row.status == '2'">{{ data.row.reportName }}</a>
+                  <span  class="report-name-cell" v-else>{{ data.row.reportName }}</span>
+                </hite-tooltip>
               </template>
             </template>
           </hite-main-table>
@@ -63,7 +65,13 @@
         background-color: transparent;
       }
     }
-       
+    .report-name-cell {
+      display: inline-block;
+      white-space: nowrap;
+      width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }   
   }
 </style>
 <style lang="scss" scoped>
