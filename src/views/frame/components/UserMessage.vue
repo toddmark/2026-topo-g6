@@ -118,7 +118,7 @@ export default {
     this.loadTotal();
   },
   mounted() {
-    this.theme = window.localStorage.getItem('theme') || 'dark'
+    this.theme = window.localStorage.getItem('theme') || 'light'
     window.addEventListener("themeChange", this.setItemEventHandler)
     window.addEventListener('click', this.windowClickHandler)
   },
