@@ -79,7 +79,8 @@ const TopoNode = (options, unregister) => {
         const keyShape = group.addShape('rect', {
           attrs: {
             width: width + width,
-            height: height + height / 2,
+            height: height + height / 2 + (config?.nodeLabelType?.length >= 2 ? 1 : 0) * 50 / 3,
+
             stroke: color,
             lineWidth: 2,
             radius: 4, // 左上、右上、右下、左下
@@ -111,7 +112,7 @@ const TopoNode = (options, unregister) => {
             x: 1,
             y: Math.round(height + height / 2 - 50 / 3),
             width: width + width - 2,
-            height: 50 / 3 || height / 3,
+            height: (config?.nodeLabelType?.length >= 2 ? 2 : config.nodeLabelType.length) * 50 / 3 || height / 3,
             fill: color,
             radius: [0, 0, 4, 4],
           },
@@ -130,7 +131,6 @@ const TopoNode = (options, unregister) => {
             if (config.hasDeleted) {
               text = ip;
             }
-            console.log('test',text);
 
             group.addShape('text', {
               attrs: {
@@ -175,7 +175,7 @@ const TopoNode = (options, unregister) => {
               }
 
               if (label) {
-                indexHeight += 50 / 3 * (config.fontSize || 12) / 12;
+                indexHeight += 50 / 3 * (config.fontSize || 12) / 13;
               }
 
               // 中文字符
@@ -191,7 +191,7 @@ const TopoNode = (options, unregister) => {
                   // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
                   textAlign: 'center',
                   textBaseline: 'middle',
-                  text: label.length > 10 ? (label.substr(0, ruleStrLen)) : label,
+                  text: label.length > ruleStrLen ? (label.substr(0, ruleStrLen - 3)) + '...' : label,
                   fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
                   fill: style.text?.color || labelColor || '#fff',
                 },

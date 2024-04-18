@@ -232,6 +232,10 @@ const TopoEdge = (options, unregister) => {
 
     }
 
+    if(cfg.config.arrow) {
+      console.log('!!!', group.get('children'));
+    }
+
     // toBack 非常重要 @antv/g6-pc/es/behavior/create-edge.js 130 行，因为groupByTypes = false,创建边的时候，需要将边放在最底部
     group.toBack();
   }

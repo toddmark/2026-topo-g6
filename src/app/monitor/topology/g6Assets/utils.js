@@ -1,4 +1,5 @@
 import { linkLabelOptions, topoNodeData } from "../constant";
+import G6 from "@antv/g6";
 
 // 节点对象到表结构
 const nodesToServer = (g6NodesData) => {
@@ -15,6 +16,10 @@ const nodesToServer = (g6NodesData) => {
     let tempItem = {
       ...item.getModel()
     };
+
+    if (tempItem.config === undefined) {
+      tempItem.config = {};
+    }
 
     if (id.includes("temp")) {
       tempItem.tempId = tempItem.id;
@@ -281,7 +286,37 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
       }
     }
 
-    console.log("🚀 ~ edgesToG6 ~ edge:", edge)
+    if (edge.config?.arrow) {
+      console.log("🚀 ~ edgesToG6 ~ edge.config?.arrow:", edge.config?.arrow)
+      const arrowType = ["topo-line", "left-right", "left", "right"];
+      const isAll = edge.config.arrow === "left-right";
+      const start = edge.config.arrow === "left";
+      const end = edge.config.arrow === "right";
+
+      if (isAll || start) {
+        edge.style.startArrow = {
+          path: G6.Arrow.vee(10, 10, 25),
+          fill: '#66bc57',
+          stroke: "#66bc57",
+          d: 25,
+        };
+      } else {
+        delete edge.style.startArrow;
+      }
+
+      if (isAll || end) {
+        edge.style.endArrow = {
+          path: G6.Arrow.vee(10, 10, 25),
+          fill: '#66bc57',
+          stroke: "#66bc57",
+          d: 25,
+        };
+      } else {
+        delete edge.style.endArrow;
+      }
+    }
+
+
     result.push(edge);
   })
   return result;
