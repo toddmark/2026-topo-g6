@@ -226,23 +226,7 @@ export default {
 
         this.started = true;
 
-        toolService
-          .checkConnection({ params, data })
-          .then((res) => {
-            if (res.status === 200) {
-              if (this.config.props.showExcuteResult) {
-                this.result = true;
-              }
-
-              if (this.config.props.showVideo) {
-                return this.openFlv();
-              }
-            } else {
-              const msg = res.message || "失败";
-              // this.$message.error(msg);
-              this.$errorTip(msg);
-            }
-          })
+        this.openFlv()
           .finally(() => {
             this.started = false;
           });
