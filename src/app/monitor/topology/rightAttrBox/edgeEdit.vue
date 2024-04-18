@@ -343,6 +343,7 @@ export default {
           curveOffset: 0,
           linkLabelType: [],
           fontSize: 12,
+          disableLineShape: false,
         },
         style: {
           lineWidth: 1,
@@ -404,6 +405,7 @@ export default {
           ...this.form.config,
           ...item.config,
         };
+        console.log("item", item.config.disableLineShape);
         this.form.style = {
           ...this.form.style,
           ...item.style,
@@ -416,6 +418,9 @@ export default {
           ...this.form,
           ...item,
         };
+        if (this.form.type !== "topo-quadratic") {
+          this.form.config.disableLineShape = false;
+        }
         if (!config) {
           this.form.config = {
             ...this.form.config,

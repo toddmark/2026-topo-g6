@@ -287,7 +287,7 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
     }
 
     if (edge.config?.arrow) {
-      console.log("🚀 ~ edgesToG6 ~ edge.config?.arrow:", edge.config?.arrow)
+      // console.log("🚀 ~ edgesToG6 ~ edge.config?.arrow:", edge.config?.arrow)
       const arrowType = ["topo-line", "left-right", "left", "right"];
       const isAll = edge.config.arrow === "left-right";
       const start = edge.config.arrow === "left";
