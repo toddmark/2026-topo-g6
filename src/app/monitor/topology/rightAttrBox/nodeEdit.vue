@@ -787,7 +787,7 @@ export default {
             name: item.columnValue,
             checked: item.selected,
           };
-        });
+        }).filter(item => item.label);
         const { config } = this.form;
         this.origin.contextMenuTreeData = JSON.parse(
           JSON.stringify(originData)

@@ -152,10 +152,10 @@ const TopoEdge = (options, unregister) => {
 
     if (mode === 'default' && !ref.isDraging) {
       if (stpStatus === "T") {
-        blockPoint = shape.getPoint(0.3);
+        blockPoint = shape.getPoint(0.7);
         showBlock = true;
       } else if (stpStatus === "F") {
-        blockPoint = shape.getPoint(0.7);
+        blockPoint = shape.getPoint(0.3);
         showBlock = true;
       }
 

@@ -590,6 +590,8 @@ const executeAnimation = (node, graph, focus = true) => {
       // 不响应动画
       if ([
         // 'card-node-image-shape',
+        "card-alarm-marker-shape",
+        "card-alarm-text-shape",
         "card-breath-circle-shape",
         "rm-device-node-image-shape"
       ].includes(name)) {
