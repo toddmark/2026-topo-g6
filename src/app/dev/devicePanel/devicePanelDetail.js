@@ -36,7 +36,8 @@ export default {
         shardType: 1,
         background: '',
         portIcon: {},
-        detailModelList: []
+        detailModelList: [],
+        scalingRate: 100
       },
       portSettingForm: {
         electric: {
@@ -98,15 +99,6 @@ export default {
   mounted() {
   },
   watch: {
-    // 'graphData.nodes': {
-    //   handler() {
-    //     if(this.graph) {
-    //       this.graph.data(this.graphData)
-    //       this.graph.render()
-    //     }
-    //   },
-    //   deep: true
-    // }
     "form.label": {
       handler: debounce(function (val) {
         const { path } = this.$route;
@@ -147,6 +139,9 @@ export default {
       return devicePanelService.getPanel(this.form.id).then(res => {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
+          if(!this.form.scalingRate) {
+            this.$set(this.form, 'scalingRate', 100)
+          }
           this.resourceIdArr = this.form.resourceIds != null && this.form.resourceIds != ''? this.form.resourceIds.split(','): []
           this.graphData.nodes = this.form.detailModelList.map((dm, index) => ({
             id: dm.id + '',
@@ -156,7 +151,8 @@ export default {
             x: dm.x,
             y: dm.y,
             portType: dm.type,
-
+            width: dm.width,
+            height: dm.height
           }))
         } else {
           // this.$message.error(res.message);
@@ -171,8 +167,8 @@ export default {
       }
       this.graph = new G6.Graph({
         container: this.mountNodeId, // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
-        width: this.panelWidth - 4,
-        height: this.panelHeight - 4,
+        width: this.panelWidth,
+        height: this.panelHeight,
         linkCenter: true,
         nodeStateStyles: {
           hover: {
@@ -190,26 +186,8 @@ export default {
         },
         plugins: [grid],
       });
-      // const data = {
-      //   nodes: [...this.graphData.nodes]
-      // }
       this.graph.data(this.graphData)
       this.graph.render()
-      // this.graph.get('canvas').set('localRefresh', false);
-      // const node = this.graph.findById('-1');
-      // node.lock();
-      // this.graph.on('node:dblclick', (evt) => {
-      //   const { item } = evt;
-      //   const model = item.getModel()
-      //   const node = this.graphData.nodes.find(node => node.id === model.id)
-      //   if(node) {
-      //     node.direction++
-      //     if(node.direction >= 5) {
-      //       node.direction = 1
-      //     }
-      //     item.update(node)
-      //   }
-      // })
       this.initPortEvent();
     },
     repaintG6WidthData() {
@@ -220,7 +198,7 @@ export default {
       this.graph.render()
     },
     resizeG6() {
-      this.graph.changeSize(this.panelWidth - 5, this.panelHeight - 5)
+      this.graph.changeSize(this.panelWidth, this.panelHeight)
     },
     goback() {
       this.$toPage({

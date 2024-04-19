@@ -114,9 +114,6 @@ export default {
           } else if (this.tempForm.resourceClass != null && this.tempForm.resourceClass != '') {
             this.tempForm.resourceIds = ''
           }
-          if (this.tempForm.label == '') {
-            this.tempForm.label = this.tempForm.name
-          }
           if (this.tempForm.label == ''){
             this.tempForm.label = this.tempForm.name
           }

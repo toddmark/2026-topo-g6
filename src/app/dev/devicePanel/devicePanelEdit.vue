@@ -81,49 +81,48 @@
             <el-tab-pane label="背板设计" name="designer" class="designer-tab">
               <main class="tool-bar">
                 <div class="bar-item">
-                  <el-dropdown placement="bottom-start">
-                    <svg-icon icon-class="device-panel-port-add" style="width: 24px; height: 24px;"/>
-                    <el-dropdown-menu slot="dropdown"  class="port-sel-dropdown-menu">
-                      <el-dropdown-item draggable="true">
-                        <hite-tooltip content="电口" placement="right">
-                          <span
-                            @dragstart="dragStartElement(1)"
-                            @dragend="dragEndElement"
-                            class="add-item"
-                            draggable="true"
-                          >
-                            <!-- <svg-icon icon-class="device-panel-electric-rotate" style="width: 40px; height: 40px;"/> -->
-                            <img src="/static/images/devicePanel/device-panel-electric-rotate.svg"  style="width: 40px; height: 40px;">
-                          </span>
-                        </hite-tooltip>
-                      </el-dropdown-item>
-                      <el-dropdown-item draggable="true">
-                        <hite-tooltip content="光口" placement="right">
-                          <span
-                            @dragstart="dragStartElement(2)"
-                            @dragend="dragEndElement"
-                            class="add-item"
-                            draggable="true"
-                          >
-                            <!-- <svg-icon icon-class="device-panel-optical-rotate" style="width: 40px; height: 40px;"/> -->
-                            <img src="/static/images/devicePanel/device-panel-optical-rotate.svg"  style="width: 40px; height: 40px;">
-                          </span>
-                        </hite-tooltip>
-                      </el-dropdown-item>
-                      <el-dropdown-item draggable="true">
-                        <hite-tooltip content="光电混合" placement="right">
-                          <span
-                            @dragstart="dragStartElement(3)"
-                            @dragend="dragEndElement"
-                            class="add-item"
-                            draggable="true"
-                          >
-                            <img src="/static/images/devicePanel/device-panel-hybrid-rotate.svg"  style="width: 80px; height: 40px;">
-                          </span>
-                        </hite-tooltip>
-                      </el-dropdown-item>
-                    </el-dropdown-menu>
-                  </el-dropdown>
+                  <el-tooltip content="电口" placement="right">
+                    <span
+                      @dragstart="dragStartElement(1)"
+                      @dragend="dragEndElement"
+                      draggable="true"
+                    >
+                      <img src="/static/images/devicePanel/device-panel-electric-rotate.svg"  style="width: 24px; height: 24px; vertical-align: middle;">
+                    </span>
+                  </el-tooltip>
+                </div>
+                <div class="bar-item">
+                  <el-tooltip content="光口" placement="right">
+                    <span
+                      @dragstart="dragStartElement(2)"
+                      @dragend="dragEndElement"
+                      draggable="true"
+                    >
+                      <img src="/static/images/devicePanel/device-panel-optical-rotate.svg"  style="width: 24px; height: 24px; vertical-align: middle;">
+                    </span>
+                  </el-tooltip>
+                </div>
+                <div class="bar-item">
+                  <el-tooltip content="光电混合" placement="right">
+                    <span
+                      @dragstart="dragStartElement(3)"
+                      @dragend="dragEndElement"
+                      draggable="true"
+                    >
+                      <img src="/static/images/devicePanel/device-panel-hybrid-rotate.svg"  style="width: 48px; height: 24px; vertical-align: middle;">
+                    </span>
+                  </el-tooltip>
+                </div>
+                <div class="bar-item">
+                  <el-tooltip content="板卡" placement="right">
+                    <span
+                      @dragstart="dragStartElement(4)"
+                      @dragend="dragEndElement"
+                      draggable="true"
+                    >
+                      <div class="pcb-element"></div>
+                    </span>
+                  </el-tooltip>
                 </div>
                 <div class="bar-item" style="cursor: pointer;" @click="popPortSetting">
                   <svg-icon icon-class="device-panel-port-setting" style="width: 24px; height: 24px;"/>
@@ -144,10 +143,6 @@
                   </div>
                 </div>
                 <div class="bar-item">
-                  <!-- <span class="item-label">对齐方式</span>
-                  <div class="item-content">
-                    <hite-select v-model="alignType" :options="alignOptions" placeholder="请选择" @change="repaintG6"></hite-select>
-                  </div> -->
                   <el-popover placement="bottom-start" trigger="hover">
                     <div class="topo-tools-align-type-style">
                       <p @click="changeAlignType(item)" v-for="item in alignOptions" :key="item.value">
@@ -194,6 +189,12 @@
                   <span class="item-label">高</span>
                   <div class="item-content">
                     <el-input-number v-model="form.height" :min="400" controls-position="right" @change="resizeG6"></el-input-number>
+                  </div>
+                </div>
+                <div class="bar-item">
+                  <span class="item-label">缩放比例(%)</span>
+                  <div class="item-content">
+                    <el-input-number v-model="form.scalingRate" :min="40" :max="500" controls-position="right"></el-input-number>
                   </div>
                 </div>
               </main>
@@ -334,8 +335,9 @@
                       </div>
                     </div>
                   </template>
-                  <div class="canvas-segment panel-canvas" :style="'width: ' + panelWidth + 'px; height:' + panelHeight + 'px; padding: 1px 2px;'">
-                    <div :id="mountNodeId" key="3" :style="'background: url(ops/api/v1/icon/download/' + form.background + ')  50% 50% no-repeat; height: 100%;'"></div>
+                  <div class="canvas-segment panel-canvas" :style="'width: ' + panelWidth + 'px; height:' + panelHeight + 'px;'">
+                    <img class="panel-background" :src="'ops/api/v1/icon/download/' + form.background" v-if="form.background" :style="'transform: translate(-50%, -50%)'">
+                    <div :id="mountNodeId" key="3" style="display: flex; justify-content: center; align-items: center; width: 100%; height: 100%; overflow: hidden; position: absolute; left: 0px; top: 0px;"></div>
                   </div>
                   <template v-if="form.shardType == 1 || form.shardType == 4">
                     <div class="canvas-segment sum-canvas" key="4" v-if="form.shardType == 1" :style="'width: 100%; height:' + (form.height * (100 - form.shardPercent) / 100) + 'px; border-top: 1px dashed var(--basic-border-color);'">
@@ -666,13 +668,6 @@
                       </el-dropdown-menu>
                     </el-dropdown>
                   </div>
-                  <!-- <img-setting
-                    ref="imgSetting"
-                    v-model="portSettingForm['hybrid'].working"
-                    :wh="32"
-                    category="panel.port"
-                  >
-                  </img-setting> -->
                 </span>
                 <span class="port-img-span">
                   <div class="img-frame">
@@ -715,6 +710,29 @@
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="portSettingVisible = false">取消</hite-button>
         <hite-button @click="confirmPortSetting">确定</hite-button>
+      </div>
+    </hite-dialog>
+    <hite-dialog title="板卡配置" :visible.sync="pcbSettingVisible" width="800px" :appendToBody="false" @close="pcbSettingClose">
+      <div class="dialog-wrapper">
+        <hite-form :model="pcbSettingForm" label-position="left" label-width="80px"
+          ref="pcbSettingForm" class="passwd-content-form dialog-form">
+          <hite-row>
+            <hite-col :span="12">
+              <hite-form-item label="宽度" prop="width">
+                <el-input-number v-model="pcbSettingForm.width" :min="40" controls-position="right" style="width: 200px;"></el-input-number>
+              </hite-form-item>
+            </hite-col>
+            <hite-col :span="12">
+              <hite-form-item label="高度" prop="height">
+                <el-input-number v-model="pcbSettingForm.height" :min="40" controls-position="right" style="width: 200px;"></el-input-number>
+              </hite-form-item>
+            </hite-col>
+          </hite-row>
+        </hite-form>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="default" @click="pcbSettingClose">取消</hite-button>
+        <hite-button @click="confirmPcbSetting">确定</hite-button>
       </div>
     </hite-dialog>
   </div>
@@ -771,6 +789,11 @@
         }
 
       }
+      .pcb-element {
+        width: 24px;
+        height: 24px;
+        border: 1px solid var(--basic-border-color);
+      }
     }
     .designer-content {
       padding-top: 10px;
@@ -784,6 +807,11 @@
         background: var(--basic-bg-color);
         .panel-canvas {
           overflow: auto;
+          .panel-background {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+          }
         }
         .canvas-segment {
           box-sizing: border-box;
@@ -1100,6 +1128,7 @@
     border-radius: 4px 4px 4px 4px;
     opacity: 1;
     border: 1px solid var(--basic-border-color);
+    z-index: 999;
     .port-context-menu-ul {
       padding: 0;
       margin-top: 7px;

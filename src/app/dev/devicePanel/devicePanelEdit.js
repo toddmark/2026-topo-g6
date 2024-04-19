@@ -36,7 +36,8 @@ export default {
         shardType: 1,
         background: '',
         portIcon: {},
-        detailModelList: []
+        detailModelList: [],
+        scalingRate: 100
       },
       portSettingForm: {
         electric: {
@@ -122,7 +123,13 @@ export default {
       mountNodeId: randomName(12),
       resourceClassOptions: [],
       showBackground: false,
-      selectedItems: []
+      selectedItems: [],
+      pcbSettingVisible: false,
+      pcbSettingForm: {
+        width: 340,
+        height: 50
+      },
+      pcbNode: null
     }
   },
   created() {
@@ -198,6 +205,9 @@ export default {
       return devicePanelService.getPanel(this.form.id).then(res => {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
+          if(!this.form.scalingRate) {
+            this.$set(this.form, 'scalingRate', 100)
+          }
           this.resourceIdArr = this.form.resourceIds != null && this.form.resourceIds != '' ? this.form.resourceIds.split(',') : []
           this.graphData.nodes = this.form.detailModelList.map((dm, index) => ({
             id: dm.id + '',
@@ -207,7 +217,8 @@ export default {
             x: dm.x,
             y: dm.y,
             portType: dm.type,
-
+            width: dm.width,
+            height: dm.height
           }))
 
         } else {
@@ -258,8 +269,8 @@ export default {
         });
         this.graph = new G6.Graph({
           container: this.mountNodeId, // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
-          width: this.panelWidth - 4,
-          height: this.panelHeight - 4,
+          width: this.panelWidth,
+          height: this.panelHeight,
           linkCenter: true,
           modes: {
             default: [
@@ -303,6 +314,12 @@ export default {
         this.graph.on('nodeselectchange', (e) => {
           this.selectedItems = e.selectedItems.nodes
         })
+        this.graph.on('port-pcb-design-shape:dblclick', (e) => {
+          this.pcbNode = e.item
+          this.pcbSettingForm.width = e.item.getModel().width
+          this.pcbSettingForm.height = e.item.getModel().height
+          this.pcbSettingVisible = true
+        })
         this.graph.render()
         this.initPortEvent();
       })
@@ -320,7 +337,7 @@ export default {
     },
     resizeG6() {
       if (this.graph) {
-        this.graph.changeSize(this.panelWidth - 5, this.panelHeight - 5)
+        this.graph.changeSize(this.panelWidth, this.panelHeight)
       }
     },
     goback() {
@@ -415,7 +432,9 @@ export default {
             direction: node.direction,
             type: node.portType,
             x: node.x,
-            y: node.y
+            y: node.y,
+            width: node.width,
+            height: node.height
           }))
           devicePanelService.updatePanel(this.form).then(res => {
             if (res.status === 200) {
@@ -457,6 +476,19 @@ export default {
       this.form.portIcon['hybrid'].working = this.hybridElectricLink + ',' + this.hybridOpticalLink
       this.repaintG6()
       this.portSettingVisible = false
+    },
+    confirmPcbSetting() {
+      const node = this.graphData.nodes.find(node => node.id === this.pcbNode.getModel().id)
+      if (node) {
+        node.width = this.pcbSettingForm.width
+        node.height = this.pcbSettingForm.height
+        this.pcbNode.update(node)
+      }
+      this.pcbSettingVisible = false
+    },
+    pcbSettingClose() {
+      this.pcbNode = null
+      this.pcbSettingVisible = false
     },
     dragStartElement(type) {
       this.dragElementType = type;
@@ -516,6 +548,6 @@ export default {
           this.uploadCategory = 'board.' + this.resourceMetaArr[0]
         }
       }
-    }
+    },
   },
 };

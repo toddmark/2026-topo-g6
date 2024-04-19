@@ -16,22 +16,47 @@ export default {
          * 关于 keyShape 可参考文档 核心概念-节点/边/Combo-图形 Shape 与 keyShape
          */
         draw(cfg, group) {
-          let { label, portType, direction } = cfg;
-          const width = portType == 1? _this.form.portIcon['electric'].width: portType == 2? _this.form.portIcon['optical'].width: _this.form.portIcon['hybrid'].width
-          const height = portType == 1? _this.form.portIcon['electric'].height: portType == 2? _this.form.portIcon['optical'].height: _this.form.portIcon['hybrid'].height
-          const img = portType == 1? 'device-panel-electric-rotate.svg': portType == 2? 'device-panel-optical-rotate.svg': 'device-panel-hybrid-rotate.svg'
+          let { label, portType, direction, width, height} = cfg;
+          let nodeWidth = 0
+          let nodeHeight = 0
+          let img = ''
+          if(portType === 4) {
+            nodeWidth = width || 340
+            nodeHeight = height || 50
+          } else {
+            nodeWidth = portType == 1? _this.form.portIcon['electric'].width: portType == 2? _this.form.portIcon['optical'].width: _this.form.portIcon['hybrid'].width
+            nodeHeight = portType == 1? _this.form.portIcon['electric'].height: portType == 2? _this.form.portIcon['optical'].height: _this.form.portIcon['hybrid'].height
+            img = portType == 1? 'device-panel-electric-rotate.svg': portType == 2? 'device-panel-optical-rotate.svg': 'device-panel-hybrid-rotate.svg'
+          }
 
-          const keyShape = group.addShape('rect', {
-            attrs: {
-              x: -width / 2,
-              y: -height / 2,
-              width,
-              height,
-              portType: portType,
-            },
-            name: 'port-rect-design-shape',
-            draggable: true,
-          });
+          let keyShape = null
+          if(portType === 4) {
+            keyShape = group.addShape('rect', {
+              attrs: {
+                x: -nodeWidth / 2,
+                y: -nodeHeight / 2,
+                width: nodeWidth,
+                height: nodeHeight,
+                portType: portType,
+                fill: '#147BF4',
+                opacity: 0.16
+              },
+              name: 'port-pcb-design-shape',
+              draggable: true,
+            });        
+          } else {
+            keyShape = group.addShape('rect', {
+              attrs: {
+                x: -nodeWidth / 2,
+                y: -nodeHeight / 2,
+                width: nodeWidth,
+                height: nodeHeight,
+                portType: portType,
+              },
+              name: 'port-rect-design-shape',
+              draggable: true,
+            });
+          }
           const transform = ext.transform;
           let keyShapeMatrix = keyShape.getMatrix();
           if (!keyShapeMatrix) keyShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
@@ -40,23 +65,25 @@ export default {
           ])
           keyShape.setMatrix(newKeyShapeMatrix)
 
-          const imgShape = group.addShape('image', {
-            attrs: {
-              x: -width / 2,
-              y: -height / 2,
-              width: width,
-              height: height,
-              img: '/static/images/devicePanel/' + img,
-            },
-            name: 'port-image-design-shape',
-            draggable: true,
-          });
-          let imgShapeMatrix = imgShape.getMatrix();
-          if (!imgShapeMatrix) imgShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
-          const newImgShapeMatrix = transform(keyShapeMatrix, [
-            ['r', Math.PI / 2 * (direction - 1) ]
-          ])
-          imgShape.setMatrix(newImgShapeMatrix)
+          if(img) {
+            const imgShape = group.addShape('image', {
+              attrs: {
+                x: -nodeWidth / 2,
+                y: -nodeHeight / 2,
+                width: nodeWidth,
+                height: nodeHeight,
+                img: '/static/images/devicePanel/' + img,
+              },
+              name: 'port-image-design-shape',
+              draggable: true,
+            });
+            let imgShapeMatrix = imgShape.getMatrix();
+            if (!imgShapeMatrix) imgShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+            const newImgShapeMatrix = transform(imgShapeMatrix, [
+              ['r', Math.PI / 2 * (direction - 1) ]
+            ])
+            imgShape.setMatrix(newImgShapeMatrix)
+          }
 
           if(_this.form.showType != 3) {
             const textShape = group.addShape('text', {
@@ -74,8 +101,8 @@ export default {
             let textShapeMatrix = textShape.getMatrix();
             if (!textShapeMatrix) textShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
   
-            const offsetX = (direction == 1 || direction == 3)? 0: direction == 2? (height / 2 + 6): (-height / 2 - 6)
-            const offsetY = (direction == 2 || direction == 4)? 0: direction == 1? (-height / 2 - 6): (height / 2 + 9)
+            const offsetX = (direction == 1 || direction == 3)? 0: direction == 2? (nodeHeight / 2 + 6): (-nodeHeight / 2 - 6)
+            const offsetY = (direction == 2 || direction == 4)? 0: direction == 1? (-nodeHeight / 2 - 6): (nodeHeight / 2 + 9)
   
             const newTextShapeMatrix = transform(textShapeMatrix, [
               ['t', offsetX, offsetY]
@@ -132,10 +159,24 @@ export default {
       const graph = this.graph;
       graph.on("canvas:drop", (evt) => {
         const type = this.dragElementType;
-        if ([1, 2, 3].includes(type)) {
-          const width = type == 1? this.form.portIcon['electric'].width: type == 2? this.form.portIcon['optical'].width: this.form.portIcon['hybrid'].width
-          const height = type == 1? this.form.portIcon['electric'].height: type == 2? this.form.portIcon['optical'].height: this.form.portIcon['hybrid'].height
-          const [minX, minY, maxX, maxY] = [0 + width / 2 + 1, 0 + height / 2 + 1, this.panelWidth - width / 2 - 4, this.panelHeight - height / 2 - 4]; 
+        if ([1, 2, 3, 4].includes(type)) { // 电口，光口，光电混合口，板卡
+          let minX = 0
+          let minY = 0
+          let maxX = 0
+          let maxY = 0
+          let width = 0
+          let height = 0
+          if(type === 4) {
+            width = 340
+            height = 50
+          } else {
+            width = type == 1? this.form.portIcon['electric'].width: type == 2? this.form.portIcon['optical'].width: this.form.portIcon['hybrid'].width
+            height = type == 1? this.form.portIcon['electric'].height: type == 2? this.form.portIcon['optical'].height: this.form.portIcon['hybrid'].height
+          }
+          minX = 0 + width / 2
+          minY = 0 + height / 2
+          maxX = this.panelWidth - width / 2
+          maxY = this.panelHeight - height / 2
           let x = evt.x
           let y = evt.y
           if (x < minX) { 
@@ -156,7 +197,9 @@ export default {
             direction: 1,
             x: x,
             y: y,
-            portType: type
+            portType: type,
+            width,
+            height
           };
           this.graphData.nodes.push(config)
           graph.data(this.graphData)
@@ -190,11 +233,25 @@ export default {
         const { item } = evt;
         let x = item._cfg.model.x
         let y = item._cfg.model.y
-        const model = item._cfg.model
+        const model = item.getModel()
 
-        const width = model.portType == 1? this.form.portIcon['electric'].width: model.portType == 2? this.form.portIcon['optical'].width: this.form.portIcon['hybrid'].width
-        const height = model.portType == 1? this.form.portIcon['electric'].height: model.portType == 2? this.form.portIcon['optical'].height: this.form.portIcon['hybrid'].height
-        const [minX, minY, maxX, maxY] = [0 + width / 2 + 1, 0 + height / 2 + 1, this.panelWidth - width / 2 - 4, this.panelHeight - height / 2 - 4]; 
+        let minX = 0
+        let minY = 0
+        let maxX = 0
+        let maxY = 0
+        let width = 0
+        let height = 0
+        if(model.portType === 4) {
+          width = model.width
+          height = model.height
+        } else {
+          width = model.portType == 1? this.form.portIcon['electric'].width: model.portType == 2? this.form.portIcon['optical'].width: this.form.portIcon['hybrid'].width
+          height = model.portType == 1? this.form.portIcon['electric'].height: model.portType == 2? this.form.portIcon['optical'].height: this.form.portIcon['hybrid'].height
+        }
+        minX = 0 + width / 2
+        minY = 0 + height / 2
+        maxX = this.panelWidth - width / 2
+        maxY = this.panelHeight - height / 2
         let flag = false
         if (x < minX) { 
           flag = true
@@ -218,12 +275,26 @@ export default {
         const { item } = evt;  
         let x = item._cfg.model.x
         let y = item._cfg.model.y 
-        const model = item._cfg.model
+        const model = item.getModel()
 
         if(!this.selectedItems || this.selectedItems.length == 0 || this.selectedItems.length == 1) {
-          const width = model.portType == 1? this.form.portIcon['electric'].width: model.portType == 2? this.form.portIcon['optical'].width: this.form.portIcon['hybrid'].width
-          const height = model.portType == 1? this.form.portIcon['electric'].height: model.portType == 2? this.form.portIcon['optical'].height: this.form.portIcon['hybrid'].height
-          const [minX, minY, maxX, maxY] = [0 + width / 2 + 1, 0 + height / 2 + 1, this.panelWidth - width / 2 - 4, this.panelHeight - height / 2 - 4]; 
+          let minX = 0
+          let minY = 0
+          let maxX = 0
+          let maxY = 0
+          let width = 0
+          let height = 0
+          if(model.portType === 4) {
+            width = model.width
+            height = model.height
+          } else {
+            width = model.portType == 1? this.form.portIcon['electric'].width: model.portType == 2? this.form.portIcon['optical'].width: this.form.portIcon['hybrid'].width
+            height = model.portType == 1? this.form.portIcon['electric'].height: model.portType == 2? this.form.portIcon['optical'].height: this.form.portIcon['hybrid'].height
+          }
+          minX = 0 + width / 2
+          minY = 0 + height / 2
+          maxX = this.panelWidth - width / 2
+          maxY = this.panelHeight - height / 2
           let flag = false
           if (x < minX) { 
             x = minX
@@ -253,10 +324,10 @@ export default {
             const eleModel = ele._cfg.model
             const width = eleModel.portType == 1? this.form.portIcon['electric'].width: eleModel.portType == 2? this.form.portIcon['optical'].width: this.form.portIcon['hybrid'].width
             const height = eleModel.portType == 1? this.form.portIcon['electric'].height: eleModel.portType == 2? this.form.portIcon['optical'].height: this.form.portIcon['hybrid'].height
-            minX = 0 + width / 2 + 1
-            minY = 0 + height / 2 + 1
-            maxX = this.panelWidth - width / 2 - 4
-            maxY = this.panelHeight - height / 2 - 4
+            minX = 0 + width / 2
+            minY = 0 + height / 2
+            maxX = this.panelWidth - width / 2
+            maxY = this.panelHeight - height / 2
             
           })
 
