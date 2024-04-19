@@ -168,7 +168,7 @@
                     name: 'alarmHistoryPage',
                     params: {
                       resourceId: form.resourceId,
-                      detectorId: form.detectorId,                   
+                      detectorId: form.detectorId,
                     },
                     query: { alarmType: form.alarmType, source: 'alarmDetail' },
                   })
@@ -675,3 +675,113 @@
     }
   }
 </script>
+<style lang="scss" scoped>
+.msg-container {
+  padding: 24px 92px;
+  .side-msg-container {
+    .msg-head {
+      display: flex;
+      align-items: center;
+      .confirm-file,
+      .confirm-name {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        max-width: 150px;
+      }
+      .confirm-file {
+        color: rgb(57, 173, 255);
+        .confirm-file-title {
+          color: var(--basic-font-color);
+        }
+      }
+    }
+    .msg-body .confirm-msg {
+      word-break: break-all;
+    }
+  }
+
+  .left-msg-container {
+    width: 57%;
+    margin-right: auto;
+    .msg-head {
+      padding-left: 56px;
+      text-align: left;
+      height: 22px;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--basic-font-color);
+      line-height: 22px;
+      margin-bottom: 4px;
+      justify-content: start;
+      > span:nth-child(n + 2) {
+        margin-left: 24px;
+      }
+    }
+    .msg-body {
+      display: flex;
+      justify-content: flex-start;
+      align-items: flex-start;
+      .confirm-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        margin-right: 16px;
+      }
+      .confirm-msg {
+        flex: 1;
+        padding: 10px;
+        font-size: 14px;
+        font-weight: 400;
+        color: var(--basic-font-color);
+        line-height: 22px;
+        word-wrap: break-word;
+        text-align: left;
+        background: rgba(173, 211, 255, 0.4);
+        border-radius: 4px 4px 4px 4px;
+      }
+    }
+  }
+  .right-msg-container {
+    width: 57%;
+    margin-left: auto;
+    .msg-head {
+      padding-right: 56px;
+      text-align: right;
+      height: 22px;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--basic-font-color);
+      line-height: 22px;
+      margin-bottom: 4px;
+      justify-content: end;
+      > span:not(:last-child) {
+        margin-right: 24px;
+      }
+    }
+    .msg-body {
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-start;
+      .confirm-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        margin-left: 16px;
+      }
+      .confirm-msg {
+        flex: 1;
+        padding: 10px;
+        font-size: 14px;
+        font-weight: 400;
+        color: var(--basic-font-color);
+        line-height: 22px;
+        word-wrap: break-word;
+        text-align: left;
+        background: rgba(166, 166, 166, 0.2);
+        border-radius: 4px 4px 4px 4px;
+      }
+    }
+  }
+}
+</style>

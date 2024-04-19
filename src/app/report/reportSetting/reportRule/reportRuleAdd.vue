@@ -62,27 +62,6 @@
                   </hite-col>
                   <hite-col :span="12" v-if="form.cycleType == 'custom'">
                     <hite-form-item label="范围" prop="startTime">
-                      <!-- <div class="time" v-if="form.cycleType != 'custom'">
-                        <hite-select v-model="form.startDay" :options="form.cycleType == 'week'? weekOptions: monthOptions" v-if="form.cycleType == 'week' || form.cycleType == 'month'" style="width: 70px; margin-right: 4px;"></hite-select>
-                        <el-time-picker
-                          v-model="form.startTime"
-                          default-value="2023-01-01 00:00:00"
-                          value-format="HH:mm:ss"
-                          placeholder="开始时间"
-                          class="time-picker"
-                          >
-                        </el-time-picker>
-                        <div class="separator">至</div>
-                        <hite-select v-model="form.endDay" :options="form.cycleType == 'week'? weekOptions: monthOptions" v-if="form.cycleType == 'week' || form.cycleType == 'month'" style="width: 70px; margin-right: 4px;"></hite-select>
-                        <el-time-picker
-                          v-model="form.endTime"
-                          default-value="2023-01-01 23:59:59"
-                          value-format="HH:mm:ss"
-                          placeholder="结束时间"
-                          class="time-picker"
-                          >
-                        </el-time-picker>
-                      </div> -->
                       <div class="time">
                         <el-date-picker
                           v-model="form.startTime"

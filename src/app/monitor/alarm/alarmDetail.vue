@@ -67,7 +67,9 @@
                     v-if="confirmForm.fileCode != null && confirmForm.fileCode != ''"
                   >
                     <i class="el-icon-document"></i>
-                    <span class="file-name">{{ confirmForm.fileName }}</span>
+                    <hite-tooltip :content="confirmForm.fileName" effect="dark" placement="top">
+                      <span class="file-name">{{ confirmForm.fileName }}</span>
+                    </hite-tooltip>
                     <i class="file-success iconfont">&#xe63a;</i>
                     <i class="file-remove iconfont" @click="removeFile">&#xe62f;</i>
                   </div>

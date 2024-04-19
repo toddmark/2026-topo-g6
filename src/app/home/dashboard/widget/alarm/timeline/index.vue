@@ -271,21 +271,25 @@
     </div>
     <hite-dialog title="留言" :visible.sync="dialogConfirmVisible" width="30%" @close="dialogConfirmVisible = false">
       <hite-form :model="confirmForm" :rules="confirmRules" label-position="right" label-width="80px" ref="confirmForm"
-                 class="dialog-form">
+                 class="dialog-form leave-message-entry-form">
         <hite-form-item label="留言" prop="confirmInfo">
           <hite-input v-model="confirmForm.confirmInfo" placeholder="请输入" type="textarea" maxlength="1000"
                       :rows="4"></hite-input>
         </hite-form-item>
         <hite-form-item label="文件" prop="fileCode" style="margin-bottom: 3px;">
-          <a style="color:#46A0FC; line-height: 32px;" @click="uploadFile">点击上传</a>
+          <a class="upload-file" style="color:#46A0FC; line-height: 32px;" @click="uploadFile">点击上传</a>
           <form ref="fileform" style="display: none;">
             <input type="file" ref="fileInput" @change="fileChange"/>
           </form>
-          <div class="file-list" v-if="confirmForm.fileCode != null && confirmForm.fileCode != ''">
-            <i class="el-icon-document"></i>
-            <span>{{ confirmForm.fileName }}</span>
-            <i class="file-success iconfont">&#xe63a;</i>
-            <i class="file-remove iconfont" @click="removeFile">&#xe62f;</i>
+          <div class="file-list-container">
+            <div class="file-list" v-if="confirmForm.fileCode != null && confirmForm.fileCode != ''">
+              <i class="el-icon-document"></i>
+              <hite-tooltip :content="confirmForm.fileName" effect="dark" placement="top">
+                <span class="file-name">{{ confirmForm.fileName }}</span>
+              </hite-tooltip>
+              <i class="file-success iconfont">&#xe63a;</i>
+              <i class="file-remove iconfont" @click="removeFile">&#xe62f;</i>
+            </div>
           </div>
         </hite-form-item>
       </hite-form>
@@ -1161,34 +1165,55 @@ export default {
   }
 }
 
-.file-list {
-  float: right;
-  height: 32px;
-  line-height: 32px;
-  margin-right: 5px;
-
-  .file-success, .file-remove {
-    font-size: 12px;
-  }
-
-  .file-success {
-    display: inline-block;
-    color: #52BC47;
-  }
-
-  .file-remove {
-    display: none;
-    color: #606266;
-    cursor: pointer;
-  }
-
-  &:hover {
-    .file-success {
-      display: none;
+.leave-message-entry-form {
+  ::v-deep {
+    .el-form-item__content {
+      display: flex;
+      .upload-file {
+        white-space: nowrap;
+      }
     }
-
-    .file-remove {
-      display: inline-block;
+  }
+  .file-list-container {
+    flex: 1;
+    overflow: hidden;
+    margin-left: 20px;
+    .file-list {
+      max-width: 100%;
+      display: inline-flex;
+      float: right;
+      height: 32px;
+      line-height: 32px;
+      .el-icon-document {
+        line-height: 32px;
+      }
+      .file-name {
+        flex: 1;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      .file-success,
+      .file-remove {
+        font-size: 12px;
+      }
+      .file-success {
+        display: inline-block;
+        color: #52bc47;
+      }
+      .file-remove {
+        display: none;
+        color: #606266;
+        cursor: pointer;
+      }
+      &:hover {
+        .file-success {
+          display: none;
+        }
+        .file-remove {
+          display: inline-block;
+        }
+      }
     }
   }
 }
