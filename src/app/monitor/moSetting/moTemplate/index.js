@@ -539,7 +539,7 @@ export default {
       return Promise.all([p1, p2]).then(ps => {
         if (ps[1].status == 200) {
           this.form = ps[1].data
-          this.form.offlineRuleId = this.form.offlineData? this.form.offlineData.id: null
+          this.$set(this.form, 'offlineRuleId', this.form.offlineData? this.form.offlineData.id: null)
           this.alarmRulePage = {}
           this.form.detectors.forEach(detector => {
             if(!this.alarmRulePage[detector.indicator.name]) {
