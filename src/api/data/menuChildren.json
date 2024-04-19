@@ -678,5 +678,25 @@
       "url": "dev/trapTranslate/view.vue",
       "title": "Trap翻译详情"
     }
+  ],
+  "pcb": [
+    {
+      "name": "pcbAdd",
+      "path": "pcbAdd/:resourceClass",
+      "url": "dev/pcb/pcbAdd.vue",
+      "title": "新增板卡"
+    },
+    {
+      "name": "pcbEdit",
+      "path": "pcbEdit/:id",
+      "url": "dev/pcb/pcbEdit.vue",
+      "title": "编辑板卡"
+    },
+    {
+      "name": "pcbDetail",
+      "path": "pcbDetail/:id",
+      "url": "dev/pcb/pcbDetail.vue",
+      "title": "板卡详情"
+    }
   ]
 }
