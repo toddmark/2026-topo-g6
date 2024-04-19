@@ -156,9 +156,9 @@ export default {
             this.first = false
           }
         } else {
-
           if (!this.first) {
-            this.$emit("change", val.id, val);
+            let id = val == null? null:val.id;
+            this.$emit("change", id, val);
             this.$parent.$emit('el.form.change')
           } else {
             this.first = false
@@ -293,7 +293,7 @@ export default {
     },
     isSame(val) {
       if (this.multiple) {
-        if (val.length > 0 && this.data != null) {
+        if (val != null && val.length > 0 && this.data != null) {
           let temp = [];
           for (let item of this.data) {
             temp.push(item.id);
