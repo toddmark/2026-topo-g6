@@ -3,6 +3,7 @@ import service from "@/api/display/indicator.js";
 import { topoNodeData } from "../../constant";
 import { edgesToServer, formatEdgeColor, getPosIndex, isActiveTooltip, isFloatImgById, isVirtualNode } from "../../g6Assets/utils";
 import { debounce, throttle } from "lodash";
+import { getTopology } from "@/api/topology";
 
 
 export default {
@@ -540,10 +541,18 @@ export default {
             const leftTree = this.$attrs.getLeftTree()
             if (config.virtualNode) {
               const { id, isLeaf } = config.virtualNode;
-              leftTree.nodeClick({
-                id,
-                isLeaf,
-              })
+              if (id) {
+                getTopology(id).then(res => {
+                  if (res.status === 200) {
+                    leftTree.nodeClick({
+                      id,
+                      isLeaf,
+                    })
+                  } else {
+                    this.$errorTip(res.message);
+                  }
+                })
+              }
             }
           }
         }
@@ -626,8 +635,9 @@ export default {
                 ...model.style,
                 lineDash
               },
-              controlPoints: controlPoints
+              controlPoints,
             })
+            console.log("🚀 ~ graph.on ~ controlPoints:", controlPoints)
           }
         }
       });

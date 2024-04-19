@@ -170,6 +170,7 @@ export default {
 
     changeHandle(val) {
       const getCheckedNodes = this.$refs["casc"].getCheckedNodes();
+      console.log("🚀 ~ changeHandle ~ getCheckedNodes:", getCheckedNodes.length)
 
       this.multiple && this.checkedChildren && this.checkChildren(getCheckedNodes);
 

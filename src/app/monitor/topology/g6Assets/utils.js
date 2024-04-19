@@ -170,7 +170,7 @@ const edgesToServer = (g6EdgesData) => {
       tempLine.config = {};
     }
 
-    if (tempLine.controlPoints?.length > 0) {
+    if (tempLine.controlPoints?.length >= 0) {
       tempLine.config.controlPoints = tempLine.controlPoints;
     }
     if (tempLine.curveOffset) {

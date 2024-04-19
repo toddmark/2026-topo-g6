@@ -45,10 +45,12 @@ const TopoNode = (options, unregister) => {
           color = AlarmLevel[maxLevel].color;
         }
 
+        const textTotalHeight = config?.nodeLabelType?.length * height / 3 || height / 3;
+
         group.addShape('rect', {
           attrs: {
             width: width + width,
-            height: height + height / 2,
+            height: Math.round(height + height / 2 - height / 3) + textTotalHeight,
             stroke: color,
             lineWidth: 2,
             radius: 4, // 左上、右上、右下、左下
@@ -64,8 +66,7 @@ const TopoNode = (options, unregister) => {
         const keyShape = group.addShape('rect', {
           attrs: {
             width: width + width,
-            height: height + height / 2 + (config?.nodeLabelType?.length >= 2 ? 1 : 0) * 50 / 3,
-
+            height: Math.round(height + height / 2 - height / 3) + textTotalHeight,
             stroke: color,
             lineWidth: 2,
             radius: 4, // 左上、右上、右下、左下
@@ -95,9 +96,9 @@ const TopoNode = (options, unregister) => {
         group.addShape('rect', {
           attrs: {
             x: 1,
-            y: Math.round(height + height / 2 - 50 / 3),
+            y: Math.round(height + height / 2 - height / 3),
             width: width + width - 2,
-            height: (config?.nodeLabelType?.length >= 2 ? 2 : config.nodeLabelType.length) * 50 / 3 || height / 3,
+            height: textTotalHeight,
             fill: color,
             radius: [0, 0, 4, 4],
           },
@@ -172,7 +173,7 @@ const TopoNode = (options, unregister) => {
                 attrs: {
                   // ...style,
                   x: (width + width + 2) / 2,
-                  y: Math.round(height + height / 2 - 22 + indexHeight),
+                  y: Math.round(height + height * 2 / 50 + indexHeight),
                   // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
                   textAlign: 'center',
                   textBaseline: 'middle',
@@ -302,8 +303,8 @@ const TopoNode = (options, unregister) => {
         if (config?.resourceInfo?.isRM) {
           group.addShape('image', {
             attrs: {
-              x: 0, // if want to center use (- width / 5)
-              y: 0,
+              x: 1, // if want to center use (- width / 5)
+              y: 1,
               width: width / 50 * 20,
               height: height / 50 * 20,
               img: '/static/images/topo/RM.svg',

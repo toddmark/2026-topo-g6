@@ -279,17 +279,7 @@ export default {
   },
 
   mounted() {
-    try {
-      const node = JSON.parse(window.localStorage.getItem("currentTopoNode"));
-      if (this.topologyId) {
-        this.changeCurrentTopo(this.topologyId);
-      } else if (node && node.isLeaf) {
-        this.changeCurrentTopo(node.id);
-      }
-    } catch (error) {
-      console.error("error", error);
-    }
-
+    this.initTopo();
     // setInterval(() => {
     //   const mock = {
     //     topology_alarm: [
@@ -338,6 +328,12 @@ export default {
     // }, 4000);
   },
 
+  activated() {
+    if(!this.graph) {
+      this.initTopo();
+    }
+  },
+
   beforeDestroy() {
     //通过重新注册G6空组件的方法，清除G6全局注册的组件
     //这是因为组件注册时将this作为注册方法的全局变量，存放在了注册工厂中，使this得不到释放
@@ -356,6 +352,18 @@ export default {
   updated() {},
 
   methods: {
+    initTopo() {
+      try {
+        const node = JSON.parse(window.localStorage.getItem("currentTopoNode"));
+        if (this.topologyId) {
+          this.changeCurrentTopo(this.topologyId);
+        } else if (node && node.isLeaf) {
+          this.changeCurrentTopo(node.id);
+        }
+      } catch (error) {
+        console.error("error", error);
+      }
+    },
     async getTopologyData(id, fn) {
       this.graphTitle = "_拓扑图_" + new Date().toLocaleString();
       const { data, status, message } = await getTopology(id);

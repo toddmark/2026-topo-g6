@@ -232,7 +232,7 @@ const TopoEdge = (options, unregister) => {
 
     }
 
-    if(cfg.config.arrow) {
+    if(cfg.config?.arrow) {
       // console.log('!!!', group.get('children'));
     }
 
