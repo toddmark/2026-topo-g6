@@ -161,7 +161,7 @@ const TopoNode = (options, unregister) => {
               }
 
               if (label) {
-                indexHeight += 50 / 3 * (config.fontSize || 12) / 13;
+                indexHeight += height / 4 + (config.fontSize || 12) / 3;
               }
 
               // 中文字符
