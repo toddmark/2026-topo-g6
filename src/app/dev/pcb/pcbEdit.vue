@@ -425,11 +425,11 @@
     .designer-content {
       padding-top: 10px;
       padding-bottom: 10px;
-      height: calc(100% - 40px);
+      min-height: calc(100% - 40px);
       background: var(--tags-view-bg);
       .canvas {
         box-sizing: content-box;
-        margin: 75px auto;
+        margin: 75px auto 0;
         overflow: auto;
         border: 1px solid var(--right-main-section-border-left);
         background: var(--basic-bg-color);
