@@ -91,7 +91,9 @@ const TopoCombo = (options,unregister) => {
       const style = this.getShapeStyle(cfg);
       const group = combo.get('group');
       const rightHandle = group.find((ele) => ele.get('name') === 'combo-marker-shape');
-      rightHandle.attr({ stroke: style.fill });
+      if(rightHandle) {
+        rightHandle.attr({ stroke: style.fill });
+      }
 
       this.updateLabelText(cfg, group);
 
