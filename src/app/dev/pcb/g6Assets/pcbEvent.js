@@ -1,0 +1,281 @@
+import G6 from "@antv/g6";
+import { createUniqueString } from "@/utils/index.js";
+import { ext } from '@antv/matrix-util';
+
+export default {
+  mounted() {
+    const _this = this
+    G6.registerNode(
+      'pcb-node-design',
+      {
+        /**
+         * 绘制节点，包含文本
+         * @param  {Object} cfg 节点的配置项
+         * @param  {G.Group} group 图形分组，节点中图形对象的容器
+         * @return {G.Shape} 返回一个绘制的图形作为 keyShape，通过 node.get('keyShape') 可以获取。
+         * 关于 keyShape 可参考文档 核心概念-节点/边/Combo-图形 Shape 与 keyShape
+         */
+        draw(cfg, group) {
+          let { label, portType, direction } = cfg;
+          const width = portType == 1? _this.form.portIcon['electric'].width: portType == 2? _this.form.portIcon['optical'].width: _this.form.portIcon['hybrid'].width
+          const height = portType == 1? _this.form.portIcon['electric'].height: portType == 2? _this.form.portIcon['optical'].height: _this.form.portIcon['hybrid'].height
+          const img = portType == 1? 'device-panel-electric-rotate.svg': portType == 2? 'device-panel-optical-rotate.svg': 'device-panel-hybrid-rotate.svg'
+
+          const keyShape = group.addShape('rect', {
+            attrs: {
+              x: -width / 2,
+              y: -height / 2,
+              width,
+              height,
+              portType: portType,
+            },
+            name: 'pcb-rect-design-shape',
+            draggable: true,
+          });
+          const transform = ext.transform;
+          let keyShapeMatrix = keyShape.getMatrix();
+          if (!keyShapeMatrix) keyShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+          const newKeyShapeMatrix = transform(keyShapeMatrix, [
+            ['r', Math.PI / 2 * (direction - 1) ]
+          ])
+          keyShape.setMatrix(newKeyShapeMatrix)
+
+          const imgShape = group.addShape('image', {
+            attrs: {
+              x: -width / 2,
+              y: -height / 2,
+              width: width,
+              height: height,
+              img: '/static/images/devicePanel/' + img,
+            },
+            name: 'pcb-image-design-shape',
+            draggable: true,
+          });
+          let imgShapeMatrix = imgShape.getMatrix();
+          if (!imgShapeMatrix) imgShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+          const newImgShapeMatrix = transform(imgShapeMatrix, [
+            ['r', Math.PI / 2 * (direction - 1) ]
+          ])
+          imgShape.setMatrix(newImgShapeMatrix)
+
+          if(_this.form.showType != 3) {
+            const textShape = group.addShape('text', {
+              attrs: {
+                x: 0,
+                y: 0,
+                textAlign: 'center',
+                textBaseline: 'middle',
+                text: label,
+                fontSize: 14,
+                fill: _this.form.fontColor? _this.form.fontColor: '#FFFFFF'
+              },
+              name: 'pcb-text-design-shape',
+            });
+            let textShapeMatrix = textShape.getMatrix();
+            if (!textShapeMatrix) textShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+  
+            const offsetX = (direction == 1 || direction == 3)? 0: direction == 2? (height / 2 + 6): (-height / 2 - 6)
+            const offsetY = (direction == 2 || direction == 4)? 0: direction == 1? (-height / 2 - 6): (height / 2 + 9)
+  
+            const newTextShapeMatrix = transform(textShapeMatrix, [
+              ['t', offsetX, offsetY]
+            ])
+            textShape.setMatrix(newTextShapeMatrix)
+          }
+          return keyShape;
+        },
+        /**
+         * 绘制后的附加操作，默认没有任何操作
+         * @param  {Object} cfg 节点的配置项
+         * @param  {G.Group} group 图形分组，节点中图形对象的容器
+         */
+        // afterDraw(cfg, group) { },
+        /**
+         * 更新节点，包含文本
+         * @override
+         * @param  {Object} cfg 节点的配置项
+         * @param  {Node} node 节点
+         */
+        // https://github.com/antvis/G6/issues/2082 百度搜索少见的有用
+        update: undefined,
+        /**
+         * 更新节点后的操作，一般同 afterDraw 配合使用
+         * @override
+         * @param  {Object} cfg 节点的配置项
+         * @param  {Node} node 节点
+         */
+        // afterUpdate(cfg, node) { },
+        /**
+         * 响应节点的状态变化。
+         * 在需要使用动画来响应状态变化时需要被复写，其他样式的响应参见下文提及的 [配置状态样式] 文档
+         * @param  {String} name 状态名称
+         * @param  {Object} value 状态值
+         * @param  {Node} node 节点
+         */
+        // setState(name, value, node) {
+        // },
+        /**
+         * 获取锚点（相关边的连入点）
+         * @param  {Object} cfg 节点的配置项
+         * @return {Array|null} 锚点（相关边的连入点）的数组,如果为 null，则没有控制点
+         */
+        // getAnchorPoints(cfg) { },
+      },
+      // 继承内置节点类型的名字，例如基类 'single-node'，或 'circle', 'rect' 等
+      // 当不指定该参数则代表不继承任何内置节点类型
+      'image',
+    );
+  
+  },
+  methods: {
+    initPortEvent() {
+      const graph = this.graph;
+      graph.on("canvas:drop", (evt) => {
+        const type = this.dragElementType;
+        if ([1, 2, 3].includes(type)) {
+          const width = type == 1? this.form.portIcon['electric'].width: type == 2? this.form.portIcon['optical'].width: this.form.portIcon['hybrid'].width
+          const height = type == 1? this.form.portIcon['electric'].height: type == 2? this.form.portIcon['optical'].height: this.form.portIcon['hybrid'].height
+          const [minX, minY, maxX, maxY] = [0 + width / 2, 0 + height / 2, this.form.width - width / 2, this.form.height - height / 2]; 
+          let x = evt.x
+          let y = evt.y
+          if (x < minX) { 
+            x = minX
+          } else if (x > maxX) {
+            x = maxX
+          }
+          if (y < minY) { 
+            y = minY
+          } else if (y > maxY) {  
+            y = maxY
+          }
+
+          const config = {
+            id: `temp_${createUniqueString()}`,
+            label: this.graphData.nodes.length + 1,
+            type: "pcb-node-design",
+            direction: 1,
+            x: x,
+            y: y,
+            portType: type
+          };
+          this.graphData.nodes.push(config)
+          graph.data(this.graphData)
+          graph.render()
+        }
+      });
+
+      graph.on("canvas:click", (evt) => {
+        const nodes = graph.findAllByState("node", "selected");
+        nodes.forEach((item) => {
+          item.clearStates("selected");
+        });
+      });
+
+      graph.on("node:mouseenter", (evt) => {
+        const { item } = evt;
+        graph.setItemState(item, "hover", true);
+      });
+
+      graph.on("node:mouseleave", (evt) => {
+        const { item } = evt;
+        // const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
+        // // 快速滑动时，动画的延迟会让前后数据重叠，所以，直接干掉数据节点
+        // tooltipDom.innerHTML = '';
+        graph.setItemState(item, "hover", false);
+      });
+      graph.on('node:dragstart', evt => {
+        this.graph.get('canvas').set('localRefresh', false)
+      })
+      graph.on('node:drag', evt => { 
+        const { item } = evt;
+        let x = item._cfg.model.x
+        let y = item._cfg.model.y
+        const model = item._cfg.model
+
+        const width = model.portType == 1? this.form.portIcon['electric'].width: model.portType == 2? this.form.portIcon['optical'].width: this.form.portIcon['hybrid'].width
+        const height = model.portType == 1? this.form.portIcon['electric'].height: model.portType == 2? this.form.portIcon['optical'].height: this.form.portIcon['hybrid'].height
+        const [minX, minY, maxX, maxY] = [0 + width / 2, 0 + height / 2 + 1, this.form.width - width / 2, this.form.height - height / 2]; 
+        let flag = false
+        if (x < minX) { 
+          flag = true
+        } else if (x > maxX) {
+          flag = true
+        }
+        if (y < minY) { 
+          flag = true
+        } else if (y > maxY) {  
+          flag = true
+        }
+        if(flag) {
+          evt.stopPropagation();  
+          evt.preventDefault();
+          evt.bubbles = false
+          evt.propagationStopped = true
+        }
+      });
+      
+      graph.on("node:dragend", (evt) => {
+        const { item } = evt;  
+        let x = item._cfg.model.x
+        let y = item._cfg.model.y 
+        const model = item._cfg.model
+
+        if(!this.selectedItems || this.selectedItems.length == 0 || this.selectedItems.length == 1) {
+          const width = model.portType == 1? this.form.portIcon['electric'].width: model.portType == 2? this.form.portIcon['optical'].width: this.form.portIcon['hybrid'].width
+          const height = model.portType == 1? this.form.portIcon['electric'].height: model.portType == 2? this.form.portIcon['optical'].height: this.form.portIcon['hybrid'].height
+          const [minX, minY, maxX, maxY] = [0 + width / 2, 0 + height / 2, this.form.width - width / 2, this.form.height - height / 2]; 
+          let flag = false
+          if (x < minX) { 
+            x = minX
+            flag = true
+          } else if (x > maxX) {
+            x = maxX
+            flag = true
+          }
+          if (y < minY) { 
+            y = minY
+            flag = true
+          } else if (y > maxY) {  
+            y = maxY
+            flag = true
+          }
+          if(flag) {
+            item.updatePosition({
+              x: x,
+              y: y
+            })
+          }
+        } else { //多个元素一起拖拽
+          console.log('this.selectedItems:', this.selectedItems);
+          const dragEle = this.selectedItems.find(ele => ele._cfg.id === item._cfg.id)
+          let minX = 0, minY = 0, maxX = 0, maxY = 0
+          this.selectedItems.forEach(ele => {
+            const eleModel = ele._cfg.model
+            const width = eleModel.portType == 1? this.form.portIcon['electric'].width: eleModel.portType == 2? this.form.portIcon['optical'].width: this.form.portIcon['hybrid'].width
+            const height = eleModel.portType == 1? this.form.portIcon['electric'].height: eleModel.portType == 2? this.form.portIcon['optical'].height: this.form.portIcon['hybrid'].height
+            minX = 0 + width / 2
+            minY = 0 + height / 2
+            maxX = this.form.width - width / 2
+            maxY = this.form.height - height / 2
+            
+          })
+
+          console.log('dragEle:', dragEle);
+        }
+        this.graph.get('canvas').set('localRefresh', true)
+      });
+
+      graph.on("node:click", (evt) => {
+      });
+
+      graph.on("canvas:dragstart", (evt) => {
+        this.graph.get('canvas').set('localRefresh', false)
+      });
+
+      graph.on("canvas:dragend", (evt) => {
+        this.graph.get('canvas').set('localRefresh', true)
+      });
+
+    },
+  },
+}
