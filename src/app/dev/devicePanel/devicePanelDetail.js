@@ -171,15 +171,9 @@ export default {
         height: this.panelHeight,
         linkCenter: true,
         nodeStateStyles: {
-          hover: {
-            // fill: "rgba(0,179,254,0.6)",
-            lineWidth: 1,
-            radius: 3,
-            stroke: "#00B5FF",
-          },
           selected: {
             fill: "rgba(0,179,254,0.6)",
-            lineWidth: 1,
+            lineWidth: 2,
             radius: 3,
             stroke: "#00B5FF",
           },

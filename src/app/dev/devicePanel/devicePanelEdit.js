@@ -283,26 +283,15 @@ export default {
               {
                 type: "brush-select",
                 trigger: "ctrl",
-                onSelect(nodes) {
-                  console.log('onSelect nodes:', nodes);
-                },
-                onDeselect(nodes) {
-                  console.log('onDeselect nodes:', nodes);
-                }
               }
             ],
           },
           nodeStateStyles: {
-            // hover: {
-            //   fill: "rgba(0,179,254,0.6)",
-            //   lineWidth: 1,
-            //   radius: 3,
-            //   stroke: "#00B5FF",
-            // },
             selected: {
               fill: "rgba(0,179,254,0.6)",
-              lineWidth: 1,
+              lineWidth: 2,
               radius: 3,
+              stroke: "#00B5FF",
             },
           },
           plugins: [grid, menu],
@@ -313,6 +302,9 @@ export default {
         })
         this.graph.on('nodeselectchange', (e) => {
           this.selectedItems = e.selectedItems.nodes
+          this.selectedItems.forEach(item => {
+            item.toFront()
+          })
         })
         this.graph.on('port-pcb-design-shape:dblclick', (e) => {
           this.pcbNode = e.item

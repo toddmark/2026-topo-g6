@@ -792,7 +792,7 @@
       .pcb-element {
         width: 24px;
         height: 24px;
-        border: 1px solid var(--basic-border-color);
+        background: #147BF4;
       }
     }
     .designer-content {
