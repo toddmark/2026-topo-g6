@@ -189,12 +189,15 @@ export default {
       graph.on('node:drag', evt => { 
         const { item } = evt;
         const model = item.getModel()
+        const direction = model.direction
         let x = model.x
         let y = model.y
 
         const width = model.portType == 1? this.form.portIcon['electric'].width: model.portType == 2? this.form.portIcon['optical'].width: this.form.portIcon['hybrid'].width
         const height = model.portType == 1? this.form.portIcon['electric'].height: model.portType == 2? this.form.portIcon['optical'].height: this.form.portIcon['hybrid'].height
-        const [minX, minY, maxX, maxY] = [0 + width / 2, 0 + height / 2, this.form.width - width / 2, this.form.height - height / 2]; 
+        let horizontalWidth = (direction == 1 || direction == 3)? width: height
+        let verticalHeight = (direction == 1 || direction == 3)? height: width
+        const [minX, minY, maxX, maxY] = [0 + horizontalWidth / 2, 0 + verticalHeight / 2, this.form.width - horizontalWidth / 2, this.form.height - verticalHeight / 2]; 
         let flag = false
         if (x < minX) { 
           flag = true
@@ -218,11 +221,14 @@ export default {
         if(!this.selectedItems || this.selectedItems.length == 0 || this.selectedItems.length == 1) {
           const { item } = evt;
           const model = item.getModel()
+          const direction = model.direction
           let x = model.x
           let y = model.y 
           const width = model.portType == 1? this.form.portIcon['electric'].width: model.portType == 2? this.form.portIcon['optical'].width: this.form.portIcon['hybrid'].width
           const height = model.portType == 1? this.form.portIcon['electric'].height: model.portType == 2? this.form.portIcon['optical'].height: this.form.portIcon['hybrid'].height
-          const [minX, minY, maxX, maxY] = [0 + width / 2, 0 + height / 2, this.form.width - width / 2, this.form.height - height / 2]; 
+          let horizontalWidth = (direction == 1 || direction == 3)? width: height
+          let verticalHeight = (direction == 1 || direction == 3)? height: width
+          const [minX, minY, maxX, maxY] = [0 + horizontalWidth / 2, 0 + verticalHeight / 2, this.form.width - horizontalWidth / 2, this.form.height - verticalHeight / 2]; 
           let flag = false
           if (x < minX) { 
             x = minX
@@ -252,70 +258,68 @@ export default {
           // 寻找图元最左/上/右/下边缘对应的图元
           const firstEle = this.selectedItems[0]
           const firstEleModel = firstEle.getModel()
+          const firstDirection = firstEleModel.direction
           let firstWidth = firstEleModel.portType == 1? this.form.portIcon['electric'].width: firstEleModel.portType == 2? this.form.portIcon['optical'].width: this.form.portIcon['hybrid'].width
           let firstHeight = firstEleModel.portType == 1? this.form.portIcon['electric'].height: firstEleModel.portType == 2? this.form.portIcon['optical'].height: this.form.portIcon['hybrid'].height
-          
+          let firstHorizontalWidth = (firstDirection == 1 || firstDirection == 3)? firstWidth: firstHeight
+          let firstVerticalHeight = (firstDirection == 1 || firstDirection == 3)? firstHeight: firstWidth
           let leftMeta = {
             ele: firstEle,
-            width: firstWidth,
-            height: firstHeight
+            width: firstHorizontalWidth,
+            height: firstVerticalHeight
           }
           let topMeta = {
             ele: firstEle,
-            width: firstWidth,
-            height: firstHeight
+            width: firstHorizontalWidth,
+            height: firstVerticalHeight
           }
           let rightMeta = {
             ele: firstEle,
-            width: firstWidth,
-            height: firstHeight
+            width: firstHorizontalWidth,
+            height: firstVerticalHeight
           }
           let bottomMeta = {
             ele: firstEle,
-            width: firstWidth,
-            height: firstHeight
+            width: firstHorizontalWidth,
+            height: firstVerticalHeight
           }
           this.selectedItems.forEach(ele => {
             const eleModel = ele.getModel()
-            let width = 0
-            let height = 0
-            if(eleModel.portType === 4) {
-              width = eleModel.width
-              height = eleModel.height
-            } else {
-              width = eleModel.portType == 1? this.form.portIcon['electric'].width: eleModel.portType == 2? this.form.portIcon['optical'].width: this.form.portIcon['hybrid'].width
-              height = eleModel.portType == 1? this.form.portIcon['electric'].height: eleModel.portType == 2? this.form.portIcon['optical'].height: this.form.portIcon['hybrid'].height
-            }
-            if(minX > eleModel.x - width / 2) {
-              minX = eleModel.x - width / 2
+            const direction = eleModel.direction
+            const width = eleModel.portType == 1? this.form.portIcon['electric'].width: eleModel.portType == 2? this.form.portIcon['optical'].width: this.form.portIcon['hybrid'].width
+            const height = eleModel.portType == 1? this.form.portIcon['electric'].height: eleModel.portType == 2? this.form.portIcon['optical'].height: this.form.portIcon['hybrid'].height
+            const horizontalWidth = (direction == 1 || direction == 3)? width: height
+            const verticalHeight = (direction == 1 || direction == 3)? height: width
+            if(minX > eleModel.x - horizontalWidth / 2) {
+              minX = eleModel.x - horizontalWidth / 2
               leftMeta = {
                 ele,
-                width,
-                height
+                width: horizontalWidth,
+                height: verticalHeight
               }
             }
-            if(minY > eleModel.y - height / 2) {
-              minY = eleModel.y - height / 2
+            if(minY > eleModel.y - verticalHeight / 2) {
+              minY = eleModel.y - verticalHeight / 2
               topMeta = {
                 ele,
-                width,
-                height
+                width: horizontalWidth,
+                height: verticalHeight
               }
             }
-            if(maxX < eleModel.x + width / 2) {
-              maxX = eleModel.x + width / 2
+            if(maxX < eleModel.x + horizontalWidth / 2) {
+              maxX = eleModel.x + horizontalWidth / 2
               rightMeta = {
                 ele,
-                width,
-                height
+                width: horizontalWidth,
+                height: verticalHeight
               }
             }
-            if(maxY < eleModel.y + height / 2) {
-              maxY = eleModel.y + height / 2
+            if(maxY < eleModel.y + verticalHeight / 2) {
+              maxY = eleModel.y + verticalHeight / 2
               bottomMeta = {
                 ele,
-                width,
-                height
+                width: horizontalWidth,
+                height: verticalHeight
               }
             }
           })
