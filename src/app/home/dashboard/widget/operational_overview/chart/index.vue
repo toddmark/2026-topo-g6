@@ -1,89 +1,55 @@
 <template>
-  <div class="operational_overview-container">
-    <div class="chart_wrapper" :style="'width:' + 610 * ratio + 'px;'" ref="chartWrapper">
-      <div class="chart-item chart-main"
-           :style="'left: 50%; transform: translateX(-50%); top: 0; width:' + 303 * ratio + 'px; height:' + 391 * ratio + 'px;'">
-        <svg-icon icon-class="wd_run_overview_main" style="width: 100%; height: 100%;"/>
-        <span class="chart-statistic" :style="'top:' + 72 * ratio + 'px;'">
-          <span class="chart-statistic-sum">{{ form.storm }}</span>
-          <span class="chart-statistic-unit">次</span>
-        </span>
-        <span class="chart-label" :style="'top:' + 168 * ratio + 'px;'">
-          网络风暴告警
-        </span>
-        <span class="chart-title" :style="'top:' + 242 * ratio + 'px;'">
-          近24小时运行概览
-        </span>
+  <div class="operational_overview-container" ref="overviewContainer">
+    <div class="chart_wrapper" :style="'width:' + 560 * ratio + 'px; height:' + 360 * ratio + 'px;'">
+      <div class="earth">
+        近24小时运行概览
       </div>
-      <div class="chart-item chart-secondary"
-           :style="'left: 0; top: ' + 190 * ratio + 'px; width:' + 150 * ratio + 'px; height:' + 184 * ratio + 'px;'">
-        <svg-icon icon-class="wd_run_overview_secondary" style="width: 100%; height: 100%;"/>
-        <span class="chart-statistic" :style="'top:' + (-16) + 'px;'">
-          <span class="chart-statistic-sum">{{ form.offline }}</span>
-          <span class="chart-statistic-unit">次</span>
-        </span>
-        <span class="chart-label" :style="'top:' + 58 * ratio + 'px;'">
-          离线告警
-        </span>
-      </div>
-      <div class="chart-item chart-secondary"
-           :style="'right: 0; top: ' + 190 * ratio + 'px; width:' + 150 * ratio + 'px; height:' + 184 * ratio + 'px;'">
-        <svg-icon icon-class="wd_run_overview_secondary" style="width: 100%; height: 100%;"/>
-        <span class="chart-statistic" :style="'top:' + (-16) + 'px;'">
-          <span class="chart-statistic-sum">{{ form.ringChange }}</span>
-          <span class="chart-statistic-unit">次</span>
-        </span>
-        <span class="chart-label" :style="'top:' + 58 * ratio + 'px;'">
-          环网切换
-        </span>
-      </div>
-      <div class="chart-item chart-least"
-           :style="'left: ' + 12 * ratio + 'px; top: ' + 296 * ratio + 'px; width:' + 124 * ratio + 'px; height:' + 151 * ratio + 'px;'">
-        <svg-icon icon-class="wd_run_overview_least" style="width: 100%; height: 100%;"/>
-        <span class="chart-statistic" :style="'top:' + (-15) + 'px;'">
-          <span class="chart-statistic-sum">{{ form.perf }}</span>
-          <span class="chart-statistic-unit">次</span>
-        </span>
-        <span class="chart-label" :style="'top:' + 52 * ratio + 'px;'">
+      <hite-lottie :options="lottieOptions" class="ellipse"/>
+      <div class="ball perf" :style="'left:' + (-23 * ratio) + 'px; top: ' + 90 * ratio + 'px;'">
+        <p class="ball-sum">{{ form.perf }}</p>
+        <span class="ball-label">
           性能告警
         </span>
       </div>
-      <div class="chart-item chart-least"
-           :style="'right: ' + 16 * ratio + 'px; top: ' + 296 * ratio + 'px; width:' + 124 * ratio + 'px; height:' + 151 * ratio + 'px;'">
-        <svg-icon icon-class="wd_run_overview_least" style="width: 100%; height: 100%;"/>
-        <span class="chart-statistic" :style="'top:' + (-15) + 'px;'">
-          <span class="chart-statistic-sum">{{ form.syslog }}</span>
-          <span class="chart-statistic-unit">次</span>
-        </span>
-        <span class="chart-label" :style="'top:' + 52 * ratio + 'px;'">
-          Syslog告警
+      <div class="ball offline" :style="'left:' + (86 * ratio) + 'px; top: ' + (-21) * ratio + 'px;'">
+        <p class="ball-sum">{{ form.offline }}</p>
+        <span class="ball-label">
+          离线告警
         </span>
       </div>
-      <div class="chart-item chart-least"
-           :style="'left: ' + 133 * ratio + 'px; top: ' + 360 * ratio + 'px; width:' + 124 * ratio + 'px; height:' + 151 * ratio + 'px;'">
-        <svg-icon icon-class="wd_run_overview_least" style="width: 100%; height: 100%;"/>
-        <span class="chart-statistic" :style="'top:' + (-15) + 'px;'">
-          <span class="chart-statistic-sum">{{ form.ip }}</span>
-          <span class="chart-statistic-unit">次</span>
-        </span>
-        <span class="chart-label" :style="'top:' + 52 * ratio + 'px;'">
+      <div class="ball ip" :style="'left:' + (65 * ratio) + 'px; top: ' + (220) * ratio + 'px;'">
+        <p class="ball-sum">{{ form.ip }}</p>
+        <span class="ball-label">
           IP告警
         </span>
       </div>
-      <div class="chart-item chart-least"
-           :style="'right: ' + 136 * ratio + 'px; top: ' + 360 * ratio + 'px; width:' + 124 * ratio + 'px; height:' + 151 * ratio + 'px;'">
-        <svg-icon icon-class="wd_run_overview_least" style="width: 100%; height: 100%;"/>
-        <span class="chart-statistic" :style="'top:' + (-15) + 'px;'">
-          <span class="chart-statistic-sum">{{ form.trap }}</span>
-          <span class="chart-statistic-unit">次</span>
+      <div class="ball storm" :style="'left:' + (293 * ratio) + 'px; top: ' + (-10) * ratio + 'px;'">
+        <p class="ball-sum">{{ form.storm }}</p>
+        <span class="ball-label">
+          网络风暴告警
         </span>
-        <span class="chart-label" :style="'top:' + 52 * ratio + 'px;'">
+      </div>
+      <div class="ball trap" :style="'left:' + (276 * ratio) + 'px; top: ' + (287) * ratio + 'px;'">
+        <p class="ball-sum">{{ form.trap }}</p>
+        <span class="ball-label">
           Trap告警
+        </span>
+      </div>
+      <div class="ball ringChange" :style="'left:' + (450 * ratio) + 'px; top: ' + (99) * ratio + 'px;'">
+        <p class="ball-sum">{{ form.ringChange }}</p>
+        <span class="ball-label">
+          环网切换
+        </span>
+      </div>
+      <div class="ball syslog" :style="'left:' + (460 * ratio) + 'px; top: ' + (249) * ratio + 'px;'">
+        <p class="ball-sum">{{ form.syslog }}</p>
+        <span class="ball-label">
+          Syslog告警
         </span>
       </div>
     </div>
     <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency"
-                 @beep="repaintTable"></hite-beeper>
+                 @beep=""></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
   </div>
 </template>
@@ -91,6 +57,8 @@
 import widgetService from '@/api/home/widget/widgetService.js';
 import errNotice from "@/app/home/components/err-notice/index.vue";
 import onSizeChanged from "@/app/home/dashboard/onSizeChanged.js"
+import jsonData from "@/app/home/dashboard/widget/operational_overview/imgs/wd_run_overview_ellipse.json";
+
 
 export default {
   name: "formChart",
@@ -114,6 +82,9 @@ export default {
         syslog: 0,
         perf: 0
       },
+      lottieOptions: {
+        jsonData,
+      },
       isBeeper: false,
       ratio: 1,
     }
@@ -122,16 +93,13 @@ export default {
     this.init()
   },
   mounted() {
-    if (this.$refs.chartWrapper) {
-      const offsetHeight = this.$refs.chartWrapper.offsetHeight
-      this.ratio = offsetHeight / 579
+    if (this.$refs.overviewContainer) {
+      const offsetWidth = this.$refs.overviewContainer.offsetWidth
+      this.ratio = offsetWidth / 630
     }
-    this.$watchSizeChanged(this.$refs.chartWrapper, this.resetSize, 200);
+    this.$watchSizeChanged(this.$refs.overviewContainer, this.resetSize, 200);
   },
   methods: {
-    repaintTable() {
-
-    },
     init() {
       widgetService.queryWidgetByName.call(this, 'operational_overview', {
         config: this.settingData,
@@ -148,8 +116,8 @@ export default {
       this.$emit('isBusy', val)
     },
     resetSize() {
-      const offsetHeight = this.$refs.chartWrapper.offsetHeight
-      this.ratio = offsetHeight / 579
+      const offsetWidth = this.$refs.overviewContainer.offsetWidth
+      this.ratio = offsetWidth / 630
     }
   },
 };
@@ -158,76 +126,78 @@ export default {
 .operational_overview-container {
   width: 100%;
   height: 100%;
+  min-width: 530px;
   overflow-y: auto;
   overflow-x: auto;
-  // padding-left: 53px;
-  // padding-right: 40px;
-  // padding-top: 29px;
-  // padding-bottom: 37px;
-  padding-left: 8px;
-  padding-right: 8px;
-  padding-top: 8px;
-  padding-bottom: 8px;
+  padding-left: 50px;
+  padding-right: 20px;
+  padding-top: 40px;
+  padding-bottom: 30px;
   margin: 0 auto;
   background: var(--dashboard-chart-bg);
 
   .chart_wrapper {
     height: 100%;
-    min-width: 588px;
-    min-height: 412px;
     margin: 0 auto;
     position: relative;
-
-    .chart-item {
+    .earth {
+      width: 260px;
+      height: 260px;
       position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      background: url('/static/images/wd_run_overview_earth.webp');
+      font-weight: 700;
+      font-size: 20px;
+      color: #262626;
+      line-height: 260px;
+      text-align: center;
+    }
+    .ellipse {
 
-      .chart-statistic {
-        position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
-        height: 40px;
-        line-height: 40px;
-        font-weight: 400;
-        white-space: nowrap;
+    }
+    .ball {
+      width: 98px;
+      height: 98px;
+      position: absolute;
+      background: url('/static/images/wd_run_overview_ball.svg');
+      text-align: center;
+      &.perf {
 
-        .chart-statistic-sum {
-          // display: inline-block;
-          font-size: 30px;
-          color: #EC3F3F;
-          line-height: 40px;
-        }
-
-        .chart-statistic-unit {
-          // display: inline-block;
-          font-size: 13px;
-          color: #EC3F3F;
-          vertical-align: bottom;
-        }
       }
+      &.offline {
 
-      .chart-label {
-        position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
+      }
+      &.ip {
+
+      }
+      &.storm {
+
+      }
+      &.trap {
+
+      }
+      &.ringChange {
+
+      }
+      &.syslog {
+
+      }
+      .ball-sum {
+        font-weight: 400;
+        font-size: 24px;
+        color: #262626;
+        height: 30px;
+        line-height: 30px;
+        margin-top: 22px;
+      }
+      .ball-label {
         font-weight: 400;
         font-size: 14px;
         color: #262626;
+        height: 22px;
         line-height: 22px;
-        text-align: center;
-        white-space: nowrap;
-        z-index: 99;
-      }
-
-      .chart-title {
-        position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
-        font-weight: 400;
-        font-size: 14px;
-        color: #000000;
-        line-height: 22px;
-        text-align: center;
-        z-index: 99;
       }
     }
   }
