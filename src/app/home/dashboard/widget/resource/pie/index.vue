@@ -141,10 +141,11 @@
                     show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
                     color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
                     formatter(param) {
+                      console.log('formatter param:', param);
                       if (param == null) {
                         return ''
                       }
-                      return param.data.data.label+ ':' + param.data.data.count + '(在线率:'+ param.data.data.count === 0 ? '--': (parseInt(param.data.data.workingState * 10000 / param.data.data.count) / 100 +'%)')
+                      return param.data.data.label+ ':' + param.data.data.count + '(在线率:'+ (param.data.data.count === 0 ? '--': (parseInt(param.data.data.workingState * 10000 / param.data.data.count) / 100 +'%)'))
                     },
                   }
                 }
