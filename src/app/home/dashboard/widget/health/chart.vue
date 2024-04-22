@@ -14,9 +14,9 @@
                   <hite-col :span="11" style="text-align: left!important;font-weight: 400!important;">
                     <div class="health-progress-item-body" v-if="item.result && item.result.endsWith('%')">
                       <div class="progress-outer">
-                        <div class="progress-inner" :style="{width: percentToNumber(item.result) * 100 + '%'}"></div>
+                        <div class="progress-inner" :style="{width: percentToNumber(item.result) + '%'}"></div>
                         <p class="percent">
-                          <span class="percent-value">{{ percentToNumber(item.result) * 100 }}</span><span class="percent-symbol">%</span>
+                          <span class="percent-value">{{ percentToNumber(item.result) }}</span><span class="percent-symbol">%</span>
                         </p>
                       </div>
                     </div>
@@ -126,12 +126,10 @@
           height: 100%;
           line-height: 22px;
           font-size: 14px;
-          font-weight: 600;
           color: var(--basic-font-color);
         }
         .percent-symbol {
           font-size: 14px;
-          font-weight: 600;
           color: var(--basic-font-color);
           vertical-align: baseline;
         }
