@@ -29,13 +29,8 @@
             <td>{{ form.ip }}</td>
           </hite-tooltip>
           <th>厂商</th>
-          <hite-tooltip effect="dark" :disabled="form.manufacturer == null || form.manufacturer == ''"
+          <hite-tooltip effect="dark" :content="__translateByEnum('network_manufacturer', form.manufacturer)" :disabled="form.manufacturer == null || form.manufacturer == ''"
                         placement="top-start">
-              <span slot="content">
-                {{
-                  $store.getters.dictionaryInfo['network_manufacturer'].options.find(v => v.value == form.manufacturer) != null ? $store.getters.dictionaryInfo['network_manufacturer'].options.find(v => v.value == form.manufacturer).label : form.manufacturer
-                }}
-              </span>
             <td>
               <hite-enum v-model="form.manufacturer" enum="network_manufacturer"></hite-enum>
             </td>

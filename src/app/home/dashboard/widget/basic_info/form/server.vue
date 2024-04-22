@@ -29,13 +29,8 @@
             <td>{{ form.ip }}</td>
           </hite-tooltip>
           <th>厂商</th>
-          <hite-tooltip effect="dark" :disabled="form.manufacturer == null || form.manufacturer == ''"
+          <hite-tooltip effect="dark" :content="__translateByEnum('network_manufacturer', form.manufacturer)" :disabled="form.manufacturer == null || form.manufacturer == ''"
                         placement="top-start">
-              <span slot="content">
-                {{
-                  $store.getters.dictionaryInfo['network_manufacturer'].options.find(v => v.value == form.manufacturer) != null ? $store.getters.dictionaryInfo['network_manufacturer'].options.find(v => v.value == form.manufacturer).label : form.manufacturer
-                }}
-              </span>
               <td>
                 <hite-enum v-model="form.manufacturer" enum="network_manufacturer"></hite-enum>
               </td>
@@ -74,7 +69,7 @@
               </td>
             </hite-tooltip>
             <th>部署类型</th>
-            <hite-tooltip effect="dark" :content="form.deployType" :disabled="form.deployType == null || form.deployType == ''" placement="top-start">
+            <hite-tooltip effect="dark" :content="__translateByEnum('deploy_type', form.deployType)" :disabled="form.deployType == null || form.deployType == ''" placement="top-start">
               <td>
                 <hite-enum v-model="form.deployType" enum="deploy_type"/>
               </td>
