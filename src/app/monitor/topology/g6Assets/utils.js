@@ -183,7 +183,8 @@ const edgesToServer = (g6EdgesData) => {
 }
 
 // 表结构到链路对象
-const edgesToG6 = (serverEdgesData, topoConfig) => {
+const edgesToG6 = (serverEdgesData, topoConfig, graph) => {
+
   const result = [];
   serverEdgesData.forEach(item => {
     let { shape, label, config, style, id, fromId, toId,
@@ -293,26 +294,54 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
       const start = edge.config.arrow === "left";
       const end = edge.config.arrow === "right";
 
+      const result = formatEdgeColor(edge);
+
       if (isAll || start) {
-        edge.style.startArrow = {
-          path: G6.Arrow.vee(10, 10, 25),
-          fill: '#66bc57',
-          stroke: "#66bc57",
-          d: 25,
-        };
+        const fromNode = graph?.findById(edge.source.toString());
+        let width = 50;
+        if (fromNode) {
+          const model = fromNode.getModel();
+          width = model.width;
+          if (model.type === "topo-node-card") {
+            width = width;
+          } else {
+            width = Math.round(width / 2);
+          }
+
+          edge.style.startArrow = {
+            path: G6.Arrow.vee(10, 10, width),
+            fill: result.stroke,
+            stroke: result.stroke,
+            d: width,
+          };
+        }
+
       } else {
-        delete edge.style.startArrow;
+        edge.style.startArrow = false;
       }
 
       if (isAll || end) {
-        edge.style.endArrow = {
-          path: G6.Arrow.vee(10, 10, 25),
-          fill: '#66bc57',
-          stroke: "#66bc57",
-          d: 25,
-        };
+        const toNode = graph?.findById(edge.target.toString());
+        let width = 50;
+        if (toNode) {
+          const model = toNode.getModel();
+          width = model.width;
+          if (model.type === "topo-node-card") {
+            width = width;
+          } else {
+            width = Math.round(width / 2);
+          }
+
+          edge.style.endArrow = {
+            path: G6.Arrow.vee(10, 10, width),
+            fill: result.stroke,
+            stroke: result.stroke,
+            d: width,
+          };
+        }
+
       } else {
-        delete edge.style.endArrow;
+        edge.style.endArrow = false;
       }
     }
 

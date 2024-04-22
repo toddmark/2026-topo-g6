@@ -31,6 +31,7 @@
       @updateNodeInfo="updateNodeInfo"
       :autoConnectEdge="autoConnectEdge"
       :currentTopoId="currentTopoId"
+      :graph="graph"
     />
 
     <!-- 弹窗组件 -->
@@ -329,7 +330,7 @@ export default {
   },
 
   activated() {
-    if(!this.graph) {
+    if (!this.graph) {
       this.initTopo();
     }
   },
@@ -1533,7 +1534,7 @@ export default {
       }
     },
 
-    // !abandon
+    // *requirement abandon
     autoConnectEdge(resourceId, nodeId) {
       const currentResource = this.graph
         .getNodes()

@@ -50,7 +50,7 @@ const TopoNode = (options, unregister) => {
         group.addShape('rect', {
           attrs: {
             width: width + width,
-            height: Math.round(height + height / 2 - height / 3) + textTotalHeight,
+            height: Math.round(height + height / 6) + textTotalHeight,
             stroke: color,
             lineWidth: 2,
             radius: 4, // 左上、右上、右下、左下
@@ -66,7 +66,7 @@ const TopoNode = (options, unregister) => {
         const keyShape = group.addShape('rect', {
           attrs: {
             width: width + width,
-            height: Math.round(height + height / 2 - height / 3) + textTotalHeight,
+            height: Math.round(height + height / 6) + textTotalHeight,
             stroke: color,
             lineWidth: 2,
             radius: 4, // 左上、右上、右下、左下
@@ -96,7 +96,7 @@ const TopoNode = (options, unregister) => {
         group.addShape('rect', {
           attrs: {
             x: 1,
-            y: Math.round(height + height / 2 - height / 3),
+            y: Math.round(height + height / 6),
             width: width + width - 2,
             height: textTotalHeight,
             fill: color,

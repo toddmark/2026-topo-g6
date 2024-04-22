@@ -800,7 +800,7 @@ export default {
         // this.graph.getCombos()?.forEach(item => {
         //   item.toBack();
         // })
-        const combosCount = this.graph.getCombos().length;
+        const combosCount = this.graph.getCombos()?.length;
         if (!this.isDraging && combosCount > 0) {
           this.graph.updateCombos();
 

@@ -405,7 +405,7 @@ export default {
           ...this.form.config,
           ...item.config,
         };
-        console.log("item", item.config.disableLineShape);
+
         this.form.style = {
           ...this.form.style,
           ...item.style,
@@ -472,7 +472,7 @@ export default {
     handleChange(val) {},
 
     updateNodeInfo(type) {
-      const result = edgesToG6([this.form], this.topoConfig)[0];
+      const result = edgesToG6([this.form], this.topoConfig, this.$attrs.graph)[0];
       if (type === "radian") {
         // 弧度被调整过了！
         result.config.hasParallelEdges = true;
