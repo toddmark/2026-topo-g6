@@ -1,7 +1,7 @@
 import G6 from "@antv/g6";
 import service from "@/api/display/indicator.js";
 import { topoNodeData } from "../../constant";
-import { edgesToServer, formatEdgeColor, getPosIndex, isActiveTooltip, isFloatImgById, isVirtualNode } from "../../g6Assets/utils";
+import { edgesToServer, formatBytes, formatEdgeColor, getPosIndex, isActiveTooltip, isFloatImgById, isVirtualNode } from "../../g6Assets/utils";
 import { debounce, throttle } from "lodash";
 import { getTopology } from "@/api/topology";
 
@@ -130,7 +130,14 @@ export default {
                       valueDom.innerHTML = value;
                     }
                   } else {
-                    valueDom.innerHTML = res.data[name];
+                    if (res.data[name]?.toString()?.includes('bit/s')) {
+                      // unit convert
+                      const number = parseInt(res.data[name]);
+                      const size = formatBytes(number / 8);
+                      valueDom.innerHTML = size + '/s';
+                    } else {
+                      valueDom.innerHTML = res.data[name];
+                    }
                   }
                   if (['fromId', 'toId'].includes(name)) {
                     const node = self.graph.getNodes().filter(item => {
@@ -676,9 +683,15 @@ export default {
         const { item } = evt;
         item.toBack();
         const name = evt.target.get("name");
-        const { id } = item.getModel();
+        const { id, config } = item.getModel();
         if (name === "combo-marker-shape") {
           this.graph.collapseExpandCombo(item);
+          item.update({
+            config: {
+              ...config,
+              collapsed: !config.collapsed
+            }
+          });
           // 点击编辑不要选中
           setTimeout(() => {
             item.setState("selected", false);

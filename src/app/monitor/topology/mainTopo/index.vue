@@ -572,8 +572,12 @@ export default {
               allowDrop = false;
             }
 
-            if (targetItem && targetItem.getModel().config?.isLock) {
-              allowDrop = false;
+            if (targetItem) {
+              const { config } = targetItem.getModel();
+              console.log("🚀 ~ dragNodeShouldEnd ~ config?.collapsed:", config?.isLock)
+              if (config?.isLock || config?.collapsed) {
+                allowDrop = false;
+              }
             }
           }
 

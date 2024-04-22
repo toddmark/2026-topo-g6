@@ -56,7 +56,11 @@
                           class="test-btn"
                           v-if="data[item.value].id"
                           @click="
-                            reconnect({ id: mode.id, credentialId: data[item.value].id, type: item.value })
+                            reconnect({
+                              id: mode.id,
+                              credentialId: data[item.value].id,
+                              type: item.value,
+                            })
                           "
                           icon="&#xe690;"
                         >
@@ -111,10 +115,10 @@
               </hite-col>
               <template
                 v-if="
-                  data[item.value].protocol == 'ssh' ||
-                  data[item.value].protocol == 'jdbc' ||
                   isSnmpV3(item) ||
-                  data[item.value].protocol == 'wmi'
+                  ['ssh', 'jdbc', 'winrm', 'wmi'].includes(
+                    data[item.value].protocol
+                  )
                 "
               >
                 <hite-col :span="12">
@@ -132,9 +136,9 @@
                 <hite-col
                   :span="12"
                   v-if="
-                    data[item.value].protocol == 'ssh' ||
-                    data[item.value].protocol == 'jdbc' ||
-                    data[item.value].protocol == 'wmi'
+                    ['ssh', 'jdbc', 'winrm', 'wmi'].includes(
+                      data[item.value].protocol
+                    )
                   "
                 >
                   <hite-form-item
@@ -179,6 +183,7 @@
                     </div>
                   </hite-form-item>
                 </hite-col>
+
                 <hite-col :span="12" v-else>
                   <hite-form-item
                     label="安全级别"
@@ -199,6 +204,22 @@
                       ]"
                       :disabled="true"
                     ></hite-select>
+                  </hite-form-item>
+                </hite-col>
+
+                <hite-col
+                  v-if="['winrm'].includes(data[item.value].protocol)"
+                  :span="12"
+                >
+                  <hite-form-item
+                    label="端口"
+                    prop="parameters.port"
+                    key="parameters.port"
+                  >
+                    <hite-input
+                      v-model="data[item.value].parameters.port"
+                      readonly="readonly"
+                    ></hite-input>
                   </hite-form-item>
                 </hite-col>
               </template>
@@ -240,7 +261,9 @@
                       maxlength="255"
                       readonly="readonly"
                       :type="
-                        protocolInputType[`${data[item.value].protocol}AuthPass`]
+                        protocolInputType[
+                          `${data[item.value].protocol}AuthPass`
+                        ]
                       "
                       :ref="`${data[item.value].protocol}-authPass`"
                     ></hite-input>
@@ -279,8 +302,7 @@
               </template>
               <template
                 v-if="
-                  isSnmpV3(item) &&
-                  data[item.value].parameters.security == 3
+                  isSnmpV3(item) && data[item.value].parameters.security == 3
                 "
               >
                 <hite-col :span="12">
@@ -328,7 +350,9 @@
                       maxlength="255"
                       readonly="readonly"
                       :type="
-                        protocolInputType[`${data[item.value].protocol}PrivPass`]
+                        protocolInputType[
+                          `${data[item.value].protocol}PrivPass`
+                        ]
                       "
                       :ref="`${data[item.value].protocol}-privPass`"
                     ></hite-input>
@@ -380,10 +404,7 @@
                       ></hite-input>
                     </hite-form-item>
                   </hite-col> -->
-                <hite-col
-                  :span="12"
-                  v-if="isSnmpV1OrV2(item)"
-                >
+                <hite-col :span="12" v-if="isSnmpV1OrV2(item)">
                   <hite-form-item
                     label="读共同体名"
                     prop="parameters.communityRead"
@@ -446,10 +467,7 @@
                     />
                   </hite-form-item>
                 </hite-col>
-                <hite-col
-                  :span="12"
-                  v-if="isSnmpV1OrV2(item)"
-                >
+                <hite-col :span="12" v-if="isSnmpV1OrV2(item)">
                   <hite-form-item
                     label="写共同体名"
                     prop="parameters.communityWrite"
@@ -679,7 +697,7 @@ export default {
             let message = res.message;
 
             if (this.isSnmpV1OrV2({ value: type })) {
-              message = "SNMP读测试：成功"
+              message = "SNMP读测试：成功";
             }
 
             this.$success(message);
@@ -709,7 +727,7 @@ export default {
     },
 
     changeRule(protocol, id) {
-      console.log("🚀 ~ changeRule ~ protocol, id:", protocol, id)
+      console.log("🚀 ~ changeRule ~ protocol, id:", protocol, id);
       this.currentClick = {
         protocol,
         id,
