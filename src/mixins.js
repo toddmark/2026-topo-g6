@@ -823,7 +823,8 @@ Vue.mixin({
       let dict = this.__getEnum(name);
       if (value != null && dict != null && dict.options != null) {
         for (let op of dict.options) {
-          if ((value + "") === op.value) {
+          let enumValue = this.changeType(dict, op.value)
+          if (value === enumValue) {
             return op.label;
           }
         }
@@ -1126,6 +1127,16 @@ Vue.mixin({
     },
     copyObject(obj) {
       return utils.copy(obj);
+    },
+    changeType(val,enumValue) {
+      if (val.dataType === "number"){
+        enumValue = +enumValue;
+      } else if (val.dataType === "boolean" && enumValue === "true"){
+        enumValue = true;
+      }else if (val.dataType === "boolean" && enumValue === "false"){
+        enumValue = false;
+      }
+      return enumValue
     },
   },
 })
