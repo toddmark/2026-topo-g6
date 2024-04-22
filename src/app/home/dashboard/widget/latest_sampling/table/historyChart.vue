@@ -464,7 +464,7 @@ export default {
           this.options.xAxis.max = this.form.endTime
           this.options.xAxis.data = xAxisArr
           this.options.yAxis = yAxisOptions
-          this.options.seriesData = seriesData
+          this.options.series = seriesData
           this.myChart.setOption(this.options, true)
         } else {
           // this.$message.error(res.message);

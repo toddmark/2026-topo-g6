@@ -93,11 +93,11 @@
                       top:"bottom",
                       style:{
                         text: sum,
-                        height: 40,
-                        lineHeight: 40,
+                        lineHeight: 32,
                         fontSize: 32,
                         fontWeight: 600,
                         fill: this.$$theme === 'dark'? 'rgba(255, 255, 255, 1)': 'rgba(38, 38, 38, 1)',
+                        textVerticalAlign: 'bottom',
                       }
                     },
                     { // 图形中间文字
@@ -106,11 +106,11 @@
                       top:"top",
                       style:{
                         text: '资源总数',
-                        height: 26,
-                        lineHeight: 26,
+                        lineHeight: 20,
                         fontSize: 14,
                         fontWeight: 400,
                         fill: this.$$theme === 'dark'? 'rgba(255, 255, 255, 0.8)': 'rgba(38, 38, 38, 0.8)',
+                        textVerticalAlign: 'top',
                       }
                     }
                   ]
@@ -135,7 +135,7 @@
               {
                   type: 'pie',
                   center: ['50%', '50%'],
-                  radius: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1? ['45%', '70%']:['45%', '80%'],
+                  radius: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1? ['48%', '70%']:['48%', '80%'],
                   data: this.form.map(item => ({value: item.count, name: item.label, data: item})),
                   label: {
                     show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
@@ -144,7 +144,7 @@
                       if (param == null) {
                         return ''
                       }
-                      return param.data.data.label+ ':' + param.data.data.count + '(在线率:'+ param.data.data.count === 0 ? '--': (parseInt(param.data.data.workingState * 10000 / param.data.data.count) / 100 +'%)')
+                      return param.data.data.label+ ':' + param.data.data.count + '(在线率:'+ (param.data.data.count === 0 ? '--': (parseInt(param.data.data.workingState * 10000 / param.data.data.count) / 100 +'%)'))
                     },
                   }
                 }

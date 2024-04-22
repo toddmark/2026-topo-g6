@@ -1186,7 +1186,7 @@ export default {
           this.options.xAxis.max = this.endTime
           this.options.xAxis.data = xAxisArr
           this.options.yAxis = yAxisOptions
-          this.options.seriesData = seriesData
+          this.options.series = seriesData
           this.$nextTick(() => {
             this.myChart.setOption(this.options, true)
           })
