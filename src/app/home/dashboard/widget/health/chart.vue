@@ -6,13 +6,21 @@
           <el-tooltip v-if="form.fitnessStatus!=='normal'" placement="right" :offset="70" :visible-arrow="false" popper-class="dashboard-health-left-top-tooltip">
             <div class="health-left-top-tooltip-anchor"></div>
             <template slot="content">
-              <div v-for="item in form.resultList" :key="item.column">
+              <div v-for="item in form.resultList" style="margin-top: 2px; margin-bottom: 2px;" :key="item.column">
                 <hite-row>
                   <hite-col :span="13" style="text-align: right!important;font-weight: 600!important;">
-                    {{ item.columnDesc }}&nbsp;:&nbsp&nbsp;
+                    {{ item.columnDesc }}&nbsp;:&nbsp;&nbsp;
                   </hite-col>
                   <hite-col :span="11" style="text-align: left!important;font-weight: 400!important;">
-                    {{ formatResult(item.result) }}
+                    <div class="health-progress-item-body" v-if="item.result && item.result.endsWith('%')">
+                      <div class="progress-outer">
+                        <div class="progress-inner" :style="{width: percentToNumber(item.result) * 100 + '%'}"></div>
+                        <p class="percent">
+                          <span class="percent-value">{{ percentToNumber(item.result) * 100 }}</span><span class="percent-symbol">%</span>
+                        </p>
+                      </div>
+                    </div>
+                    <span v-else>{{ formatResult(item.result) }}</span>
                   </hite-col>
                 </hite-row>
               </div>
@@ -54,7 +62,7 @@
 .dashboard-health-left-top-tooltip {
   font-size: 14px !important;
   color: var(--basic-font-color) !important;
-  line-height: 22px !important;
+  line-height: 24px !important;
   font-style: normal !important;
   text-transform: none !important;
   width: 280px !important;
@@ -62,6 +70,74 @@
   box-shadow: 0 0 16px 0 rgba(0, 0, 0, 0.16) !important;
   border-radius: 4px 4px 4px 4px !important;
   border: 1px solid var(--basic-border-color) !important;
+  .health-progress-item-body {
+    .progress-outer {
+      position: relative;
+      height: 22px;
+      width: 100%;
+      background: var(--memory-progress-outer-bg);
+      border-radius: 4px 4px 4px 4px;
+      overflow: hidden;
+      .progress-inner {
+        position: absolute;
+        height: 22px;
+        left: 0;
+        top: 0;
+        background: linear-gradient(270deg, #6FD665 0%, #44A83A 100%);
+        &::before {
+          position: absolute;
+          content: "";
+          inset: 0;
+          background-color: #ffffff;
+          opacity: 0;
+          animation-name: flow;
+          animation-duration: 2.4s;
+          animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+          animation-iteration-count: infinite;
+        }
+        @keyframes flow {
+          0% {
+            transform: translateX(-100%) scaleX(0);
+            opacity: 0.1;
+          }
+          20% {
+            transform: translateX(-100%) scaleX(0);
+            opacity: 0.5;
+          }
+          to {
+            transform: translateX(0) scaleX(1);
+            opacity: 0;
+          }
+        }
+      }
+
+      .percent {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        line-height: 22px;
+        text-align: center;
+        >span {
+          display: inline-block;
+        }
+        .percent-value {
+          height: 100%;
+          line-height: 22px;
+          font-size: 14px;
+          font-weight: 600;
+          color: var(--basic-font-color);
+        }
+        .percent-symbol {
+          font-size: 14px;
+          font-weight: 600;
+          color: var(--basic-font-color);
+          vertical-align: baseline;
+        }
+      }
+    }
+  }
 }
 </style>
 
