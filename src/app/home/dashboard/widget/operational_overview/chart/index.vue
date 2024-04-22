@@ -11,7 +11,7 @@
           性能告警
         </span>
       </div>
-      <div class="ball offline" :style="'left:' + (86 * ratio) + 'px; top: ' + (-21) * ratio + 'px;'">
+      <div class="ball offline" :style="'left:' + (86 * ratio) + 'px; top: ' + (-15) * ratio + 'px;'">
         <p class="ball-sum">{{ form.offline }}</p>
         <span class="ball-label">
           离线告警
@@ -23,25 +23,25 @@
           IP告警
         </span>
       </div>
-      <div class="ball storm" :style="'left:' + (293 * ratio) + 'px; top: ' + (-10) * ratio + 'px;'">
+      <div class="ball storm" :style="'left:' + (290 * ratio) + 'px; top: ' + (-10) * ratio + 'px;'">
         <p class="ball-sum">{{ form.storm }}</p>
         <span class="ball-label">
           网络风暴告警
         </span>
       </div>
-      <div class="ball trap" :style="'left:' + (276 * ratio) + 'px; top: ' + (287) * ratio + 'px;'">
+      <div class="ball trap" :style="'left:' + (255 * ratio) + 'px; top: ' + (287) * ratio + 'px;'">
         <p class="ball-sum">{{ form.trap }}</p>
         <span class="ball-label">
           Trap告警
         </span>
       </div>
-      <div class="ball ringChange" :style="'left:' + (450 * ratio) + 'px; top: ' + (99) * ratio + 'px;'">
+      <div class="ball ringChange" :style="'left:' + (460 * ratio) + 'px; top: ' + (85) * ratio + 'px;'">
         <p class="ball-sum">{{ form.ringChange }}</p>
         <span class="ball-label">
           环网切换
         </span>
       </div>
-      <div class="ball syslog" :style="'left:' + (460 * ratio) + 'px; top: ' + (249) * ratio + 'px;'">
+      <div class="ball syslog" :style="'left:' + (450 * ratio) + 'px; top: ' + (245) * ratio + 'px;'">
         <p class="ball-sum">{{ form.syslog }}</p>
         <span class="ball-label">
           Syslog告警
@@ -146,7 +146,7 @@ export default {
       position: absolute;
       left: 50%;
       top: 50%;
-      transform: translate(-50%, -50%);
+      transform: translate(-145px, -50%);
       background: url('/static/images/wd_run_overview_earth.webp');
       font-weight: 700;
       font-size: 20px;
