@@ -2,7 +2,7 @@
   <div class="container person-container">
     <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
-        <kb-knowledge-tree 
+        <kb-knowledge-tree
           :nodeClick="getOrgPersons"
           :nodeId="categoryId"
           ref="orgTree"
@@ -32,15 +32,6 @@
       font-size: 16px;
       .btn-icon {
         padding: 3px 3px;
-      }
-    }
-       
-    ::v-deep {
-      .btn-group {
-        margin: 0;
-        & > div {
-          margin-bottom: 10px;
-        }
       }
     }
   }
