@@ -145,22 +145,18 @@ export default {
           true
         );
       };
-      if (this.unsave) {
-        this.$hiteConfirm("有数据未保存，要返回吗?", "提示", {
-          confirmButtonText: "继续",
-          cancelButtonText: "取消",
-          type: "warning",
-        })
-          .then(back2List)
-          .catch(() => {
-            this.$message({
-              type: "info",
-              message: "已取消操作",
-            });
+      this.$hiteConfirm("有数据未保存，要返回吗?", "提示", {
+        confirmButtonText: "继续",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(back2List)
+        .catch(() => {
+          this.$message({
+            type: "info",
+            message: "已取消操作",
           });
-      } else {
-        back2List();
-      }
+        });
     },
     goEdit() {
       this.$toPage(
@@ -211,11 +207,7 @@ export default {
                 );
               } else {
                 // 编辑成功后重新请求当前页数据
-                this.getInfo().then(() => {
-                  this.$nextTick(() => {
-                    this.unsave = false;
-                  });
-                });
+                this.getInfo();
               }
             } else {
               this.$errorTip(res.message);
@@ -256,7 +248,6 @@ export default {
       );
     },
     checkResourceNode() {
-      this.unsave = true;
       const checkedResourceNodes = this.$refs.resourceTree.getCheckedNodes();
       this.form.resourceClass = joinArray({
         data: checkedResourceNodes.map((item) => item.name),
