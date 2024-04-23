@@ -92,7 +92,7 @@ export default {
     getHistoryStateColor(status) {
       if (status === "1") {
         return "green-column";
-      } else if (status === "2") {
+      } else if (status === "0") {
         return "red-column";
       }
     },

@@ -68,7 +68,7 @@ const defaultHistoryDialog = {
       { name: "createdTime", type: "Date", label: "发送时间", width: 170 },
       { name: "content", label: "发送内容", width: 120 },
       { name: "count", label: "数据数量", width: 120 },
-      { name: "state", label: "状态", width: 120 },
+      { name: "state", label: "状态", type: "template", width: 120 },
       {
         name: "duration",
         type: "template",
