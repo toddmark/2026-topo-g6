@@ -161,8 +161,6 @@ export const getRules = () => {
     description: [{ required: true, message: "不能为空" }],
     host: [{ required: true, message: "不能为空" }],
     port: [{ required: true, message: "不能为空" }],
-    userName: [{ required: true, message: "不能为空" }],
-    password: [{ required: true, message: "不能为空" }],
     resourceTopic: [{ required: true, message: "不能为空" }],
     resourceFrequency: [{ required: true, message: "不能为空" }],
     performanceTopic: [{ required: true, message: "不能为空" }],
