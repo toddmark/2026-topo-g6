@@ -589,7 +589,7 @@ aside {
   .table-content {
     flex: 1;
     overflow: auto;
-    border-bottom: 1px solid var(--static-table-wrapper-border-color);
+    // border-bottom: 1px solid var(--static-table-wrapper-border-color);
     &.hide-bottom-border {
       border-bottom: 0 none;
     }

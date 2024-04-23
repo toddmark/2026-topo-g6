@@ -1,10 +1,10 @@
 <template>
   <div class="manual-card">
-    <div class="title">{{ data.title }}</div>
+    <div class="title" v-html="data.title" />
     <div class="manual-card-list">
       <div class="manual-card-item" v-for="child in data.children" :key="child.title + child.index"
         @click="(e) => handleManualCardClick({ e, child })">
-        <div class="subtitle" v-if="child.title">{{ child.title }}</div>
+        <div class="subtitle" v-if="child.title" v-html="child.title" />
         <div class="content" v-html="child.content" />
       </div>
     </div>

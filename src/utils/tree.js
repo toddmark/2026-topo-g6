@@ -16,21 +16,28 @@ export const levelOrderTraversal = ({ root, cb, rootLevel = 1 } = {}) => {
   const queue = [];
   arrayRoot.forEach((node) => {
     // 将根节点和他所对应的层数入队列
-    queue.push({ node, level: rootLevel });
+    queue.push({ node, level: rootLevel, parent: null, parentList: [] });
   });
 
   // 循环队列
   while (queue.length) {
     // 出队
-    const { node, level } = queue.shift();
+    const { node, level, parentList, parent } = queue.shift();
     // 调用回调
-    const breakLoop = typeof cb === "function" && cb({ node, level });
+    const breakLoop =
+      typeof cb === "function" && cb({ node, level, parentList, parent });
 
     if (breakLoop) break;
 
     if (Array.isArray(node.children) && node.children.length) {
+      const parent = node;
       node.children.forEach((node) => {
-        queue.push({ node, level: level + 1 });
+        queue.push({
+          node,
+          level: level + 1,
+          parent,
+          parentList: [parent, ...parentList],
+        });
       });
     }
   }

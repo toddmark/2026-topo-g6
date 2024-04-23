@@ -94,7 +94,9 @@
                         <a v-if="scope.column.name == 'label'"
                           @click="$toPage({ name: 'metricsDetail', params: { selectClass: form.resourceClass, id: scope.row.indicatorId } })"
                           style="color:#18AFFF">{{ scope.row.label }}</a>
-                        <hite-checkbox v-model="scope.row.persistence" disabled v-if="scope.column.name == 'persistence'"></hite-checkbox>
+                        <template v-if="scope.column.name == 'persistence'">
+                          {{ scope.row.persistence ? "是" : "否" }}
+                        </template>
                       </template>
                       <template v-slot:expand="expand">
                         <div>
@@ -143,7 +145,7 @@
             </hite-form-item>
           </hite-row>
           <hite-row>
-            <hite-form-item label="持久化" prop="persistence">
+            <hite-form-item label="历史记录" prop="persistence">
               <hite-checkbox v-model="tempData.persistence"></hite-checkbox>
             </hite-form-item>
           </hite-row>
