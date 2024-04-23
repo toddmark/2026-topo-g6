@@ -294,6 +294,11 @@ export default {
                 // this.$message.error(errObj.msg);
                 this.$errorTip(errObj.msg);
               }
+
+              if (this.loginMsg && this.loginMsg.msg === "账号锁定") {
+                this.loginMsg.msg = "";
+              }
+
             })
         } else {
           console.log('error submit!!')
