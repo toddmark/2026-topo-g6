@@ -147,7 +147,7 @@ export default {
       const createNodes = [];
       const nodesResourceIds = [];
       checks.forEach((item, index) => {
-        const row = Math.floor(index / rectSize) + 1;
+        const row = Math.floor(index / rectSize);
         const col = (index % rectSize) + 1;
         const addModel = {
           mac: item.mac,
@@ -164,8 +164,6 @@ export default {
           x: startPoint.x + 125 * col,
           y: startPoint.y + 100 * row,
         };
-
-        console.log("tttconfig", this.topoConfig.nodeLabelType);
 
         if (this.topoConfig?.nodeLabelType) {
           addModel.config.nodeLabelType = this.topoConfig.nodeLabelType;

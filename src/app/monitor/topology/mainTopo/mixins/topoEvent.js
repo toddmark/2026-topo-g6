@@ -345,7 +345,8 @@ export default {
 
       graph.on("mousedown", (evt) => {
         if (evt.item) {
-          const controlPoints = evt.item.getModel().controlPoints;
+          const { controlPoints, style, } = evt.item.getModel();
+
           if (controlPoints) {
             controlPoints.forEach((item, index) => {
               const distance = Math.sqrt(Math.pow(item.x - evt.x, 2) + Math.pow(item.y - evt.y, 2));
@@ -358,7 +359,17 @@ export default {
       });
 
       graph.on("mouseup", (evt) => {
-        edgeAnchor = null;
+        if (edgeAnchor) {
+          const edge = edgeAnchor.item;
+          const { style } = edge.getModel();
+          edge.update({
+            style: {
+              ...style,
+              lineAppendWidth: 16,
+            }
+          })
+          edgeAnchor = null;
+        }
       });
 
       graph.on("canvas:drop", (evt) => {
@@ -383,9 +394,16 @@ export default {
       });
 
       graph.on("canvas:mousemove", (evt) => {
+        const { x, y } = evt;
         if (edgeAnchor) {
-          const { x, y } = evt;
           const edge = edgeAnchor.item;
+          const { style } = edge.getModel();
+          edge.update({
+            style: {
+              ...style,
+              lineAppendWidth: 0,
+            }
+          })
           const { controlPoints } = edge.getModel();
           controlPoints[edgeAnchor.index] = { ...controlPoints[edgeAnchor.index], x: evt.x, y: evt.y };
           edge.update({
