@@ -116,7 +116,7 @@
               <template
                 v-if="
                   isSnmpV3(item) ||
-                  ['ssh', 'jdbc', 'winrm', 'wmi'].includes(
+                  ['ssh', 'jdbc', 'winrm', 'wmi', 'onvif'].includes(
                     data[item.value].protocol
                   )
                 "
@@ -136,7 +136,7 @@
                 <hite-col
                   :span="12"
                   v-if="
-                    ['ssh', 'jdbc', 'winrm', 'wmi'].includes(
+                    ['ssh', 'jdbc', 'winrm', 'wmi', 'onvif'].includes(
                       data[item.value].protocol
                     )
                   "

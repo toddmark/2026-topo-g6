@@ -280,7 +280,12 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph) => {
     edge.label = formatEdgeLabel(edge);
 
     if (edge.labelCfg) {
-      edge.labelCfg.refY = edge.config?.linkLabelType?.length * 7 || 0;
+      let length = edge.config?.linkLabelType?.length;
+      if (edge.config?.linkLabelType.includes("port")) {
+        length -= 1;
+      }
+      edge.labelCfg.refY = length * 7 || 0;
+
     } else {
       edge.labelCfg = {
         refY: 0
@@ -782,7 +787,7 @@ const formatEdgeLabel = (edgeModel) => {
       }
 
       if (switchLabel.includes("port")) {
-        resultLabel += `[${fromPortName || '空'}]-[${toPortName || '空'}]\n`;
+        // resultLabel += `[${fromPortName || '空'}]-[${toPortName || '空'}]\n`;
       }
     }
 

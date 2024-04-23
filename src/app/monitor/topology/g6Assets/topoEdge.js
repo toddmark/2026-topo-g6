@@ -150,12 +150,30 @@ const TopoEdge = (options, unregister) => {
     let blockPoint = shape.getPoint(0.2);
     let showBlock = false;
 
+    const totalLength = shape.getTotalLength();
     if (mode === 'default' && !ref.isDraging) {
-      if (stpStatus === "T") {
-        blockPoint = shape.getPoint(0.7);
+      let pointValue = 0.2;
+      if (totalLength <= 300) {
+        pointValue = 0.2
+      } else if (totalLength > 300 && totalLength <= 1200) {
+        const ratio = Math.round((totalLength - 200) / 100);
+        pointValue = 0.2 - ratio * 0.01
+      } else {
+        const ratio = Math.round((totalLength - 1200) / 500);
+        pointValue = 0.1 - ratio * 0.005
+        if (pointValue < 0.05) {
+          pointValue = 0.05;
+        }
+      }
+
+      const { fromId, toId } = cfg;
+      if (true || stpStatus === "F") {
+        const fromNode = ref.graph.findById(fromId.toString());
+        const { width } = fromNode.getModel();
+        blockPoint = shape.getPoint(pointValue);
         showBlock = true;
-      } else if (stpStatus === "F") {
-        blockPoint = shape.getPoint(0.3);
+      } else if (stpStatus === "T") {
+        blockPoint = shape.getPoint(1 - pointValue);
         showBlock = true;
       }
 
@@ -196,11 +214,11 @@ const TopoEdge = (options, unregister) => {
         const target = shape.getPoint(wantPos / 200);
         group.addShape('rect', {
           attrs: {
-            width: 6 + style.lineWidth / 2,
-            height: 6 + style.lineWidth / 2,
+            width: 4 + style.lineWidth / 2,
+            height: 4 + style.lineWidth / 2,
             fill: result.stroke || '#66bc57',
-            x: target.x - 3,
-            y: target.y - 3,
+            x: target.x,
+            y: target.y,
             cursor: "pointer",
             posIndex: wantPos
           },
@@ -216,7 +234,7 @@ const TopoEdge = (options, unregister) => {
           for (let i = 0; i < cfg.controlPoints.length; i++) {
             group.addShape('circle', {
               attrs: {
-                r: 3 + style.lineWidth / 2,
+                r: 3 + style.lineWidth,
                 fill: result.stroke || '#66bc57',
                 x: cfg.controlPoints[i].x,
                 y: cfg.controlPoints[i].y,
@@ -230,6 +248,56 @@ const TopoEdge = (options, unregister) => {
         }
       }
 
+    }
+
+    if (cfg?.config?.resourceInfo) {
+      const { fromPortName, toPortName, } = config.resourceInfo;
+
+      let pointValue = 0.3;
+      if (totalLength <= 300) {
+        pointValue = pointValue
+      } else if (totalLength > 300 && totalLength <= 1200) {
+        const ratio = Math.round((totalLength - 200) / 100);
+        pointValue = pointValue - ratio * 0.01
+      } else {
+        const ratio = Math.round((totalLength - 1200) / 500);
+        pointValue = 0.15 - ratio * 0.005
+        if (pointValue < 0.05) {
+          pointValue = 0.05;
+        }
+      }
+
+      const fromPoint = shape.getPoint(pointValue);
+
+      group.addShape('text', {
+        attrs: {
+          x: fromPoint.x,
+          y: fromPoint.y - 10,
+          textAlign: 'center',
+          textBaseline: 'middle',
+          text: fromPortName,
+          fill: style?.text?.color,
+          fontSize: config?.fontSize || 12,
+        },
+        // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+        name: 'fromPortName-text-shape',
+      });
+
+      const toPoint = shape.getPoint(1 - pointValue);
+
+      group.addShape('text', {
+        attrs: {
+          x: toPoint.x,
+          y: toPoint.y - 10,
+          textAlign: 'center',
+          textBaseline: 'middle',
+          text: toPortName,
+          fill: style?.text?.color,
+          fontSize: config?.fontSize || 12,
+        },
+        // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+        name: 'fromPortName-text-shape',
+      });
     }
 
     // toBack 非常重要 @antv/g6-pc/es/behavior/create-edge.js 130 行，因为groupByTypes = false,创建边的时候，需要将边放在最底部
