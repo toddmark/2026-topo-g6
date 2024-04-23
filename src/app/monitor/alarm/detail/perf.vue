@@ -193,6 +193,7 @@
                 style="width: 1241px; height: 353px"
               />
               <svg-icon
+                v-permission="[`knowledge:content:add`]"
                 :icon-class="
                   $$theme == 'dark'
                     ? 'fishbone-add-kb-dark'
