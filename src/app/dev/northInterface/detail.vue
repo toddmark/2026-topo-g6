@@ -361,23 +361,17 @@
         >
           <hite-form-item label="指标" prop="_indicators" key="_indicators">
             <div class="checkbox-group-wrapper">
-              <hite-form-item
+              <el-checkbox
+                v-model="indicatorDialog.form._checkAllIndicators"
                 label="全选"
-                prop="_checkAllIndicators"
                 key="_checkAllIndicators"
-              >
-                <el-checkbox
-                  v-model="indicatorDialog.form._checkAllIndicators"
-                  label="全选"
-                  key="_checkAllIndicators"
-                  :indeterminate="
-                    indicatorDialog.form._indicators.length > 0 &&
-                    indicatorDialog.form._indicators.length <
-                      indicatorDialog.indicatorOptions.length
-                  "
-                  @change="chooseAll('indicator')"
-                ></el-checkbox>
-              </hite-form-item>
+                :indeterminate="
+                  indicatorDialog.form._indicators.length > 0 &&
+                  indicatorDialog.form._indicators.length <
+                    indicatorDialog.indicatorOptions.length
+                "
+                @change="chooseAll('indicator')"
+              ></el-checkbox>
               <hite-checkbox-group
                 v-model="indicatorDialog.form._indicators"
                 @change="checkIndicator"

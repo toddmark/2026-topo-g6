@@ -43,7 +43,7 @@
         >
           <template v-slot:row="data">
             <span v-if="data.column.name == 'duration'">{{
-              __formatDiff(data.row.duration)
+              data.row.duration ? `${data.row.duration}毫秒` : ""
             }}</span>
             <span
               v-if="data.column.name === 'state'"

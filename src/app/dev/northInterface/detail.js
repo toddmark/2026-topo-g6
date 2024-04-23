@@ -127,7 +127,8 @@ export default {
         root: resourceTree,
         cb({ node, level }) {
           resourceTreeLevel = Math.max(resourceTreeLevel, level);
-          node._indicators = metaClass2Indicators[node.name].indicators;
+          const indicators = metaClass2Indicators[node.name]?.indicators || [];
+          node._indicators = indicators;
         },
       });
       this.resourceTreeLevel = resourceTreeLevel;
