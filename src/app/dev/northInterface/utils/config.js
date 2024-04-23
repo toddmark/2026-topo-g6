@@ -1,0 +1,174 @@
+import { cloneDeep } from "lodash";
+
+export const getTableConfig = function () {
+  return {
+    selectMode: "multi",
+    refresh: {
+      topics: "",
+    },
+    columns: [
+      {
+        name: "label",
+        label: "名称",
+        width: 150,
+        type: "router",
+        router: {
+          name: "northInterfaceDetail",
+          params: "id",
+          params: [{ paramKey: "id", key: "id" }],
+        },
+      },
+      {
+        name: "type",
+        label: "类型",
+        width: 156,
+      },
+      {
+        name: "lastTime",
+        label: "上次发送时间",
+        type: "Date",
+        width: 170,
+      },
+      {
+        name: "state",
+        label: "管理状态",
+        type: "template",
+        width: 95,
+        search: false,
+        sortable: false,
+      },
+      {
+        name: "description",
+        label: "描述",
+        width: 156,
+      },
+      {
+        name: "updatedTime",
+        label: "更新时间",
+        type: "Date",
+        width: 170,
+      },
+    ],
+    sort: { column: "updatedTime", order: "desc" },
+  };
+};
+
+const defaultHistoryDialog = {
+  visible: false,
+  loading: false,
+  form: {
+    outboundId: "",
+  },
+  tableConfig: {
+    selectMode: "multi",
+    refresh: {
+      topics: "",
+    },
+    columns: [
+      { name: "createdTime", type: "Date", label: "发送时间", width: 170 },
+      { name: "content", label: "发送内容", width: 120 },
+      { name: "count", label: "数据数量", width: 120 },
+      { name: "state", label: "状态", width: 120 },
+      {
+        name: "duration",
+        type: "template",
+        label: "耗时",
+        width: 180,
+        sortable: false,
+        search: false,
+      },
+    ],
+    sort: { column: "id", order: "desc" },
+  },
+  page: [],
+};
+
+export const getDefaultHistoryDialog = () => {
+  return cloneDeep(defaultHistoryDialog);
+};
+
+export const typeOpts = [
+  {
+    label: "MQTT",
+    value: "MQTT",
+  },
+];
+
+export const ENUM = {
+  resource: "resource",
+  performance: "performance",
+  alarm: "alarm",
+};
+
+export const methodOpts = [
+  {
+    label: "资源",
+    value: ENUM.resource,
+    disabled: true,
+    component: "Resource",
+  },
+  {
+    label: "性能",
+    value: ENUM.performance,
+    component: "Performance",
+  },
+  {
+    label: "告警",
+    value: ENUM.alarm,
+    component: "Alarm",
+  },
+];
+
+export const methodMap = methodOpts.reduce((map, opt) => {
+  map.set(opt.value, opt);
+  return map;
+}, new Map());
+
+export const getDefaultForm = () => {
+  return {
+    label: "",
+    flag: "1",
+    type: "MQTT",
+    state: false,
+    description: "",
+    host: "",
+    port: "",
+    userName: "",
+    password: "",
+    resourceEnable: true,
+    resourceTopic: "",
+    resourceFrequency: null,
+    resourceNext: "",
+    performanceEnable: false,
+    performanceTopic: "",
+    performanceConfig: "",
+    performanceFrequency: null,
+    performanceNext: "",
+    alarmEnable: false,
+    alarmTopic: "",
+    alarmFrequency: null,
+    alarmNext: "",
+    _alarmType: [],
+    _alarmStatus: [],
+  };
+};
+
+export const getRules = () => {
+  return {
+    label: [{ required: true, message: "不能为空" }],
+    type: [{ required: true, message: "不能为空" }],
+    description: [{ required: true, message: "不能为空" }],
+    host: [{ required: true, message: "不能为空" }],
+    port: [{ required: true, message: "不能为空" }],
+    userName: [{ required: true, message: "不能为空" }],
+    password: [{ required: true, message: "不能为空" }],
+    resourceTopic: [{ required: true, message: "不能为空" }],
+    resourceFrequency: [{ required: true, message: "不能为空" }],
+    performanceTopic: [{ required: true, message: "不能为空" }],
+    performanceFrequency: [{ required: true, message: "不能为空" }],
+    alarmTopic: [{ required: true, message: "不能为空" }],
+    alarmFrequency: [{ required: true, message: "不能为空" }],
+    _alarmType: [{ required: true, type: "array", message: "不能为空" }],
+    _alarmStatus: [{ required: true, type: "array", message: "不能为空" }],
+  };
+};
