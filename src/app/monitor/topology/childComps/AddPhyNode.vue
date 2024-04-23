@@ -194,6 +194,11 @@ export default {
           nodeItem.setState("selected", true);
         });
 
+        this.graph.focusItem(graphNodes[0].id, true, {
+          easing: "easeCubic",
+          duration: 400,
+        });
+
         // render link
         this.createLink();
 

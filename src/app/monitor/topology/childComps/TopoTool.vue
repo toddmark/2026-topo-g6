@@ -388,7 +388,7 @@
       </el-tooltip>
 
       <!-- 同步设置 -->
-      <div v-if="!isEdit && graph" v-permission="handlePermission()">
+      <div v-if="isEdit && graph" v-permission="handlePermission()">
         <el-tooltip key="syncSet" content="同步设置" placement="bottom">
           <span @click="clickToolItem('syncSet')" class="tools-item">
             <el-popover

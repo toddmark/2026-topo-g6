@@ -167,7 +167,7 @@ const TopoEdge = (options, unregister) => {
       }
 
       const { fromId, toId } = cfg;
-      if (true || stpStatus === "F") {
+      if (stpStatus === "F") {
         const fromNode = ref.graph.findById(fromId.toString());
         const { width } = fromNode.getModel();
         blockPoint = shape.getPoint(pointValue);
