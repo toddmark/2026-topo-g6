@@ -21,10 +21,8 @@ export default {
         userId: null,
         userName: "",
         wechat: "",
+        tableRoleSelected: [],
       },
-
-      tableRoleSelected: [],
-
 
       weiXin: false,
       dingDing: false,
@@ -63,7 +61,8 @@ export default {
     getData() {
       accountService.queryAccountById(this.$route.params.id).then(res => {
         if (res.status === 200) {
-          this.form = res.data ? res.data : {}
+          const data = res.data ? res.data : {}
+          this.form = { ...this.form, ...data };
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
@@ -77,10 +76,10 @@ export default {
         if (res.status === 200) {
           if (res.data == null)
             return false
-          this.tableRoleSelected = []
+          this.form.tableRoleSelected = []
           for (let i = 0; i < res.data.length; i++)
-            this.tableRoleSelected.push(res.data[i])
-          this.totalCountSelected = this.tableRoleSelected.length
+            this.form.tableRoleSelected.push(res.data[i])
+          this.totalCountSelected = this.form.tableRoleSelected.length
 
         } else {
           // this.$message.error(res.message);
