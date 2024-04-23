@@ -319,5 +319,14 @@ export default {
         this.closeIndicatorDialog();
       });
     },
+    handleEnableChange(value, checked) {
+      if (checked) {
+        this.currentTab = value;
+      } else {
+        if (this.currentTab === value) {
+          this.currentTab = this.methods[0].value;
+        }
+      }
+    },
   },
 };

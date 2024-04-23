@@ -147,16 +147,27 @@
                   <hite-col :span="12">
                     <hite-form-item
                       class="northInterface-form-item"
-                      label="类型"
+                      label="通知类型"
                       prop="method"
                     >
                       <el-checkbox v-model="form.resourceEnable" disabled
                         >资源</el-checkbox
                       >
-                      <el-checkbox v-model="form.performanceEnable"
+                      <el-checkbox
+                        v-model="form.performanceEnable"
+                        @change="
+                          (checked) =>
+                            handleEnableChange(ENUM.performance, checked)
+                        "
                         >性能</el-checkbox
                       >
-                      <el-checkbox v-model="form.alarmEnable">告警</el-checkbox>
+                      <el-checkbox
+                        v-model="form.alarmEnable"
+                        @change="
+                          (checked) => handleEnableChange(ENUM.alarm, checked)
+                        "
+                        >告警</el-checkbox
+                      >
                     </hite-form-item>
                   </hite-col>
                   <el-col :span="24">
