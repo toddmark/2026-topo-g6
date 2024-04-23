@@ -127,17 +127,20 @@ export default {
   width: 100%;
   height: 100%;
   min-width: 530px;
+  min-height: 535px;
   overflow-y: auto;
   overflow-x: auto;
   padding-left: 50px;
   padding-right: 20px;
-  padding-top: 40px;
+  padding-top: 30px;
   padding-bottom: 30px;
   margin: 0 auto;
   background: var(--dashboard-chart-bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
 
   .chart_wrapper {
-    height: 100%;
     margin: 0 auto;
     position: relative;
     .earth {
