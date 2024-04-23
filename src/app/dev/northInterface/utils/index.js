@@ -63,7 +63,7 @@ const defaultIndicatorDialog = {
   loading: false,
   form: {
     _indicators: [],
-    allIndicators: true,
+    _checkAllIndicators: false,
   },
   rules: {},
   indicatorOptions: [],

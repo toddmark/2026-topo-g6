@@ -259,7 +259,7 @@ export default {
     },
     chooseAll(type) {
       if (type === "indicator") {
-        if (this.indicatorDialog.form.allIndicators) {
+        if (this.indicatorDialog.form._checkAllIndicators) {
           this.indicatorDialog.form._indicators =
             this.indicatorDialog.indicatorOptions.map((item) => item.value);
         } else {
@@ -267,10 +267,12 @@ export default {
         }
       }
     },
-    checkIndicator(checked) {
-      const allIndicators =
-        checked.length === this.indicatorDialog.indicatorOptions.length;
-      this.$set(this.indicatorDialog.form, "allIndicators", allIndicators);
+    checkIndicator() {
+      const _checkAllIndicators =
+        this.indicatorDialog.form._indicators.length ===
+        this.indicatorDialog.indicatorOptions.length;
+      this.indicatorDialog.form._checkAllIndicators = _checkAllIndicators;
+      this.indicatorDialog = { ...this.indicatorDialog };
     },
     queryIndicatorOptions(data) {
       const config = { filters: [], pageNum: 1, pageSize: 10000 };
@@ -282,7 +284,7 @@ export default {
             value: r.name,
             label: "[" + r.name + "][" + r.label + "]",
           }));
-          this.indicatorDialog.form.allIndicators =
+          this.indicatorDialog.form._checkAllIndicators =
             this.indicatorDialog.form._indicators.length ===
             this.indicatorDialog.indicatorOptions.length;
         } else {
