@@ -138,9 +138,6 @@
                         id: form.indicatorId,
                       }"
                     ></indicator-label>
-                    <!-- <hite-link :border="true" @click="toMetricsDetail">{{
-                      form.indicatorLabel
-                    }}</hite-link> -->
                   </hite-form-item>
                 </hite-col>
               </template>
