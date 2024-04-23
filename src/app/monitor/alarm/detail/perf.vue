@@ -131,9 +131,16 @@
                 </hite-col>
                 <hite-col :span="12">
                   <hite-form-item label="指标名称" prop="indicatorLabel">
-                    <hite-link :border="true" @click="toMetricsDetail">{{
+                    <indicator-label
+                      :label="form.indicatorLabel"
+                      :params="{
+                        selectClass: form.resourceClass,
+                        id: form.indicatorId,
+                      }"
+                    ></indicator-label>
+                    <!-- <hite-link :border="true" @click="toMetricsDetail">{{
                       form.indicatorLabel
-                    }}</hite-link>
+                    }}</hite-link> -->
                   </hite-form-item>
                 </hite-col>
               </template>
@@ -934,12 +941,14 @@
   import moTemplateService from "@/api/monitor/moTemplateService.js";
   import metricsService from '@/api/monitor/metricsService.js';
   import utils from '@/utils/utils.js'
+  import IndicatorLabel from '@/app/components/indicator/label';
   import AlarmLabel from '@/app/components/alarm/label';
   import RealTimeChart from "@/app/monitor/alarm/chart/realTimeChart.vue";
   import HistoryChart from "@/app/monitor/alarm/chart/historyIndex.vue";
 
   export default {
     components: {
+      IndicatorLabel,
       AlarmLabel,
       RealTimeChart,
       HistoryChart
