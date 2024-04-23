@@ -14,12 +14,11 @@ export const getForm = (data) => {
   return form;
 };
 
-export const extractForm = ({ form, checkedResourceNodes, resourceTree }) => {
+export const extractForm = ({ form, resourceTree }) => {
   const { _alarmType, _alarmStatus, ...data } = cloneDeep(form);
 
   data.alarmType = joinArray({ data: _alarmType });
   data.alarmStatus = joinArray({ data: _alarmStatus });
-  data.resourceClass = checkedResourceNodes.map((item) => item.name);
 
   if (data.performanceEnable) {
     // 选中性能项
@@ -38,7 +37,7 @@ export const extractForm = ({ form, checkedResourceNodes, resourceTree }) => {
       },
     });
 
-    data.performanceConfig = performanceConfig;
+    data.performanceConfig = JSON.stringify(performanceConfig);
   } else {
     // 取消性能项
     data.performanceTopic = null;

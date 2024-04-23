@@ -2,7 +2,7 @@ import { cloneDeep } from "lodash";
 import northInterfaceService from "@/api/dev/northInterfaceService";
 import metricsService from "@/api/monitor/metricsService.js";
 import ipPicker from "@/app/components/ip-picker/index.vue";
-import { getArray, getObject } from "@/utils";
+import { getArray, splitString, getObject, joinArray, tryParse } from "@/utils";
 import { levelOrderTraversal } from "@/utils/tree";
 import { getForm, extractForm, getDefaultIndicatorDialog } from "./utils";
 import {
@@ -90,14 +90,13 @@ export default {
 
         if (id) {
           const p1 = this.getInfo();
-          p1.then(() => {
-            this.getResourceTree();
-          });
-
           ps.push(p1);
         }
 
-        Promise.allSettled(ps).then(resolve, reject);
+        Promise.allSettled(ps).then(() => {
+          resolve();
+          this.getResourceTree();
+        }, reject);
       });
     },
     getInfo() {
@@ -115,8 +114,8 @@ export default {
       const rt = "Resource";
       const resourceTree = this.__getMetaClass(rt).children;
       let resourceTreeLevel = 0;
-      const performanceConfig = getArray(this.form.performanceConfig);
-      const resourceClass = getArray(this.form.resourceClass);
+      const performanceConfig = tryParse(this.form.performanceConfig, []);
+      const resourceClass = splitString({ data: this.form.resourceClass });
       const metaClass2Indicators = performanceConfig.reduce((map, config) => {
         const { metaClass, indicators } = config;
         map[metaClass] = { indicators: getArray(indicators) };
@@ -188,11 +187,8 @@ export default {
             ? northInterfaceService.addOutbound
             : northInterfaceService.editOutbound;
 
-          const checkedResourceNodes =
-            this.$refs.resourceTree.getCheckedNodes();
           const form = extractForm({
             form: this.form,
-            checkedResourceNodes,
             resourceTree,
           });
 
@@ -208,7 +204,7 @@ export default {
                   {
                     name: "northInterfaceEdit",
                     params: {
-                      id: res.data.id,
+                      id: res.data,
                     },
                   },
                   true
@@ -226,6 +222,10 @@ export default {
             }
           });
         } else {
+          this.$message({
+            type: "warning",
+            message: "存在必填项未填写",
+          });
           return false;
         }
       });
@@ -257,6 +257,10 @@ export default {
     },
     checkResourceNode() {
       this.unsave = true;
+      const checkedResourceNodes = this.$refs.resourceTree.getCheckedNodes();
+      this.form.resourceClass = joinArray({
+        data: checkedResourceNodes.map((item) => item.name),
+      });
     },
     chooseAll(type) {
       if (type === "indicator") {

@@ -30,6 +30,14 @@ const editOutbound = (data) => {
   });
 };
 
+// 停用启用
+const enableOutbound = (id) => {
+  return opsRequest({
+    url: `api/v1/pipeline/outbound/enable/${id}`,
+    method: "put",
+  });
+};
+
 // 删除
 const deleteOutbound = (data) => {
   return opsRequest({
@@ -69,6 +77,7 @@ export default {
   queryOutboundList,
   addOutbound,
   editOutbound,
+  enableOutbound,
   deleteOutbound,
   queryOutboundDetail,
   queryRecordList,

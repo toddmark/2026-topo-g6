@@ -98,18 +98,15 @@ export default {
     },
     changeState(row) {
       const { id, state } = row;
-      const params = { id, state: !state };
-      northInterfaceService.editOutbound(params).then((res) => {
+      northInterfaceService.enableOutbound(id).then((res) => {
         if (res.status === 200) {
           this.$message({
-            message: params.state ? "启用成功" : "停用成功",
+            message: state ? "停用成功" : "启用成功",
             type: "success",
           });
           this.$refs.table.reloadData();
         } else {
-          this.$errorTip(
-            (params.state ? "启用失败：" : "停用失败：") + res.message
-          );
+          this.$errorTip((state ? "停用失败：" : "启用失败：") + res.message);
         }
       });
     },
@@ -192,7 +189,7 @@ export default {
         });
     },
     singleDel(row) {
-      if (row.enable) {
+      if (row.state) {
         this.$message({
           message: "启用状态，不能删除",
           type: "warning",

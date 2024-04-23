@@ -135,6 +135,7 @@ export const getDefaultForm = () => {
     port: "",
     userName: "",
     password: "",
+    resourceClass: null,
     resourceEnable: true,
     resourceTopic: "",
     resourceFrequency: null,
@@ -170,5 +171,6 @@ export const getRules = () => {
     alarmFrequency: [{ required: true, message: "不能为空" }],
     _alarmType: [{ required: true, type: "array", message: "不能为空" }],
     _alarmStatus: [{ required: true, type: "array", message: "不能为空" }],
+    resourceClass: [{ required: true, message: "不能为空" }],
   };
 };

@@ -14,7 +14,6 @@
           v-if="ifAddMode || ifEditMode"
           key="save"
           @click="save"
-          :disabled="!unsave"
           >保存</hite-button
         >
         <hite-button
@@ -298,6 +297,7 @@
                                     <hite-select
                                       v-model="form._alarmType"
                                       enum="monitor_detector_type"
+                                      :ignore="['ip', 'storm']"
                                       placeholder="请选择"
                                       multiple
                                     ></hite-select>
@@ -325,8 +325,9 @@
                     </hite-form-item>
                   </el-col>
                   <el-col :span="24">
-                    <hite-form-item label="资源配置">
+                    <hite-form-item label="资源配置" key="resourceClass" prop="resourceClass">
                       <div class="tree-wrapper">
+                        <el-input v-show="false" v-model="form.resourceClass"></el-input>
                         <hite-tree
                           class="filter-tree resource-tree"
                           key="resourceTree"
