@@ -74,6 +74,7 @@
           </template>
           <template slot-scope="scope">
             <el-checkbox
+              v-if="isNotDefaultTopo(scope.row)"
               :value="scope.row._check[scope.column.property]"
               :disabled="disabled || scope.row._disabled[scope.column.property]"
               @change="
@@ -127,6 +128,11 @@ export default {
   data() {
     return {};
   },
+  computed: {
+    filteredData() {
+      return this.data.filter(this.isNotDefaultTopo);
+    },
+  },
   methods: {
     handleCheckAllChange(data) {
       const {
@@ -168,13 +174,13 @@ export default {
     setItemCheck({ row, property, value }) {
       row._check[property] = value;
 
-      const checkedCount = this.data.filter((row) => {
+      const checkedCount = this.filteredData.filter((row) => {
         return row._check[property];
       }).length;
 
-      const ifCheckAll = checkedCount > 0 && checkedCount === this.data.length;
+      const ifCheckAll = checkedCount > 0 && checkedCount === this.filteredData.length;
       const ifIndeterminate =
-        checkedCount > 0 && checkedCount < this.data.length;
+        checkedCount > 0 && checkedCount < this.filteredData.length;
 
       this.checkAll[property] = ifCheckAll;
       this.indeterminate[property] = ifIndeterminate;
@@ -208,6 +214,9 @@ export default {
     },
     setItemDisabled({ row, property, value }) {
       row._disabled[property] = value;
+    },
+    isNotDefaultTopo(data) {
+      return data.resourceId !== 1;
     },
   },
 };
