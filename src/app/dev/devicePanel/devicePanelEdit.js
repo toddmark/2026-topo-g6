@@ -211,7 +211,7 @@ export default {
           this.resourceIdArr = this.form.resourceIds != null && this.form.resourceIds != '' ? this.form.resourceIds.split(',') : []
           this.graphData.nodes = this.form.detailModelList.map((dm, index) => ({
             id: dm.id + '',
-            label: index + 1,
+            label: dm.num != null && dm.num !== ''? dm.num: (index + 1),
             type: "port-node-design",
             direction: dm.direction,
             x: dm.x,
@@ -310,6 +310,7 @@ export default {
           this.pcbNode = e.item
           this.pcbSettingForm.width = e.item.getModel().width
           this.pcbSettingForm.height = e.item.getModel().height
+          this.pcbSettingForm.num = e.item.getModel().label
           this.pcbSettingVisible = true
         })
         this.graph.render()
@@ -426,7 +427,8 @@ export default {
             x: node.x,
             y: node.y,
             width: node.width,
-            height: node.height
+            height: node.height,
+            num: node.label
           }))
           devicePanelService.updatePanel(this.form).then(res => {
             if (res.status === 200) {
@@ -474,6 +476,7 @@ export default {
       if (node) {
         node.width = this.pcbSettingForm.width
         node.height = this.pcbSettingForm.height
+        node.label = this.pcbSettingForm.num
         this.pcbNode.update(node)
       }
       this.pcbSettingVisible = false
