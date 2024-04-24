@@ -1022,6 +1022,20 @@ export default {
         if (target) {
           // 精确点击
           target.setState("selected", true);
+          const model = target.getModel();
+          const combo = this.graph.findById(model.parentId.toString());
+          if (combo) {
+            const comboModel = combo.getModel();
+            if (comboModel.collapsed && model.parentId) {
+              combo.update({
+                config: {
+                  ...comboModel.config,
+                  selectedItem: target,
+                },
+              });
+            }
+          }
+
           executeAnimation(target, this.graph, focus);
         }
       } else {

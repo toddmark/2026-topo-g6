@@ -216,8 +216,22 @@ const TopoCombo = (options, unregister) => {
 
     customUpdateCollapsedIcon(cfg, group) {
       const collapsedIcon = group.find((ele) => ele.get('name') === 'combo-collapsed-substitute-icon');
-      const { collapsed } = cfg;
+
+      const { collapsed, config } = cfg;
       let { img, width, height } = cfg.collapsedSubstituteIcon;
+
+      if (config.selectedItem) {
+        group.addShape('rect', {
+          attrs: {
+            x: -width / 2,
+            y: 35 - height,
+            width: width,
+            height: height,
+            stroke: cfg.style.fill,
+          },
+          name: "combo-selected-rect"
+        })
+      }
 
       if (collapsedIcon) {
         if (collapsed) {
@@ -229,6 +243,7 @@ const TopoCombo = (options, unregister) => {
             y: 35 - height,
           })
         }
+
 
         collapsedIcon.attr({
           width,
