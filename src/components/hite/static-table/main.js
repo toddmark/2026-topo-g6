@@ -218,11 +218,17 @@ export default {
       for (let raw of this.config.operation.actions) {
         if (raw.permission != null) {
           let ifHasPermission = true;
+          let permission = raw.permission;
 
-          if (typeof raw.permission === "string") {
-            ifHasPermission = this.$hasPermission(raw.permission);
+          if (typeof permission === "function") {
+            // use result of permission function
+            permission = permission({ row, index });
+          }
+
+          if (typeof permission === "string") {
+            ifHasPermission = this.$hasPermission(permission);
           } else {
-            ifHasPermission = Boolean(raw.permission);
+            ifHasPermission = Boolean(permission);
           }
 
           if (!ifHasPermission) {

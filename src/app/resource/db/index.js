@@ -212,14 +212,14 @@ export default {
                     name: "edit",
                     label: "编辑",
                     icon: "edit",
-                    permission: this.$ifLikeAdministrator() || `cmdb:resource:${val.name}:edit`,
+                    permission: ({ row }) => this.$ifLikeAdministrator() || `cmdb:resource:${row.metaClass}:edit`,
                     act: this.rowAction
                   },
                   {
                     name: "delete",
                     label: "删除",
                     icon: "delete",
-                    permission: this.$ifLikeAdministrator() || `cmdb:resource:${val.name}:del`,
+                    permission: ({ row }) => this.$ifLikeAdministrator() || `cmdb:resource:${row.metaClass}:del`,
                     act: this.rowAction
                   }]
               };
