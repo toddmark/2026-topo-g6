@@ -194,11 +194,11 @@
                       v-model="data[item.value].parameters.security"
                       :options="[
                         {
-                          label: 'auth_nopriv',
+                          label: 'authNoPriv',
                           value: 2,
                         },
                         {
-                          label: 'auth_priv',
+                          label: 'authPriv',
                           value: 3,
                         },
                       ]"

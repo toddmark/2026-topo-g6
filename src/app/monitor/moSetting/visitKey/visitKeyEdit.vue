@@ -58,10 +58,10 @@
                     <hite-col :span="12" v-else>
                       <hite-form-item label="安全级别" prop="parameters.security" key="parameters.security">
                         <hite-select v-model="form.parameters.security" :options="[{
-                          label: 'auth_nopriv',
+                          label: 'authNoPriv',
                           value: 2
                         }, {
-                          label: 'auth_priv',
+                          label: 'authPriv',
                           value: 3
                         }]" first></hite-select>
                       </hite-form-item>
