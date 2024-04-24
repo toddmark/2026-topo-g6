@@ -538,13 +538,13 @@ export default {
       let opticalData = this.form.baseInfo.optical ? this.form.baseInfo.optical : []
       let hybridData = this.form.baseInfo.hybrid ? this.form.baseInfo.hybrid : []
 
-      let pureElectricData = electricData.filter(ele => ele.slotIndex == null || ele.slotIndex == '')
-      let pureOpticalData = opticalData.filter(ele => ele.slotIndex == null || ele.slotIndex == '')
-      let pureHybridData = hybridData.filter(ele => ele.slotIndex == null || ele.slotIndex == '')
+      let pureElectricData = electricData.filter(ele => ele.slotIndex == null || ele.slotIndex == '' || ele.panelBoardsModel != null || ele.panelBoardsModel !== '')
+      let pureOpticalData = opticalData.filter(ele => ele.slotIndex == null || ele.slotIndex == '' || ele.panelBoardsModel != null || ele.panelBoardsModel !== '')
+      let pureHybridData = hybridData.filter(ele => ele.slotIndex == null || ele.slotIndex == '' || ele.panelBoardsModel != null || ele.panelBoardsModel !== '')
 
-      let pcbElectricData = electricData.filter(ele => ele.slotIndex != null && ele.slotIndex != '')
-      let pcbOpticalData = opticalData.filter(ele => ele.slotIndex != null && ele.slotIndex != '')
-      let pcbHybridData = hybridData.filter(ele => ele.slotIndex != null && ele.slotIndex != '')
+      let pcbElectricData = electricData.filter(ele => ele.slotIndex != null && ele.slotIndex != '' && ele.panelBoardsModel != null && ele.panelBoardsModel !== '')
+      let pcbOpticalData = opticalData.filter(ele => ele.slotIndex != null && ele.slotIndex != '' && ele.panelBoardsModel != null && ele.panelBoardsModel !== '')
+      let pcbHybridData = hybridData.filter(ele => ele.slotIndex != null && ele.slotIndex != '' && ele.panelBoardsModel != null && ele.panelBoardsModel !== '')
 
       let electricIndex = 0
       let opticalIndex = 0
