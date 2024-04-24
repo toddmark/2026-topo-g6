@@ -101,8 +101,8 @@ export default {
                 },
                 label: {
                   color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
-                  offset: [25, 0],
                   position: 'right',
+                  align: 'auto',
                   show: item.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
                 }
               }
