@@ -61,6 +61,7 @@
         </hite-main-table>
       </div>
     </hite-dialog>
+    <hite-beeper type="websocket" topics="pipeline_outbound_change" @beep="refresh"></hite-beeper>
   </div>
 </template>
 <script src="./index.js"></script>

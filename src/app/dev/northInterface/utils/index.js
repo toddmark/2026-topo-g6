@@ -21,17 +21,25 @@ export const extractForm = ({ form, resourceTree }) => {
   data.alarmStatus = joinArray({ data: _alarmStatus });
 
   if (data.performanceEnable) {
+    const resourceClassMap = splitString({ data: data.resourceClass }).reduce(
+      (map, resourceClass) => {
+        map[resourceClass] = true;
+        return map;
+      },
+      {}
+    );
     // 选中性能项
     let performanceConfig = [];
 
     levelOrderTraversal({
       root: resourceTree,
       cb({ node, parent }) {
-        const { _indicators } = node;
+        const { _indicators, name } = node;
+        const ifSelectedNode = resourceClassMap[name];
         const item = {
           metaClass: node.name,
           parent: parent?.name,
-          indicators: _indicators,
+          indicators: ifSelectedNode ? _indicators : [],
         };
         performanceConfig.push(item);
       },

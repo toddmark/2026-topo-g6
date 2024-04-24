@@ -275,5 +275,8 @@ export default {
           });
         });
     },
+    refresh() {
+      this.$refs.table.reloadData();
+    },
   },
 };
