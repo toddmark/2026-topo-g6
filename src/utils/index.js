@@ -164,6 +164,14 @@ export function splitString({ data, symbol = ",", defaultValue = [] } = {}) {
   return data;
 }
 
+export function callFunction(func, defaultValue) {
+  if (typeof func === "function") {
+    defaultValue = func();
+  }
+
+  return defaultValue;
+}
+
 export function joinArray({ data, symbol = ",", filterEmpty = false } = {}) {
   data = getArray(data);
 

@@ -97,7 +97,7 @@ export default {
         "2": this.reportConfig,
       };
       const tableConfig = tableConfigMap[this.selectedData.type];
-      
+
       return tableConfig;
     },
   },
@@ -188,7 +188,7 @@ export default {
       }
 
       const ids = selection.map((item) => item.id).join(",");
-      
+
       userService.readMessage(ids).then(res => {
         if (res.status == 200) {
           this.$refs.table.reloadData();
@@ -214,7 +214,7 @@ export default {
         console.log(err);
       })
     },
-    del({id}) { 
+    del({id}) {
       this.$hiteConfirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
@@ -236,7 +236,7 @@ export default {
         this.$message({
           type: 'info',
           message: '已取消操作'
-        })        
+        })
       })
     },
     batchDel() {
@@ -269,12 +269,12 @@ export default {
             // });
             this.$errorTip('删除失败:'+res.message);
           }
-        }) 
+        })
       }).catch(() => {
         this.$message({
           type: 'info',
           message: '已取消操作'
-        })        
+        })
       })
     },
     readAndGoDetail(row) {
@@ -298,13 +298,13 @@ export default {
         return ""
       }
     },
-    handleNodeClick(data) {
+    handleNodeClick: debounce(function (data) {
       this.alarmConfig.pageNum = 1;
       this.selectedData = data;
       this.$nextTick(() => {
         this.$refs.table?.reloadData();
       });
-    },
+    }, 500),
     refreshCount() {
       return getTreeDataWithCount().then(({ treeData }) => {
         this.treeData = treeData;
@@ -330,7 +330,7 @@ export default {
         <div class="custom-tree-node">
           <div class="label-icon">
             <span>
-              {data.label}<span> ({data.count})</span> 
+              {data.label}<span> ({data.count})</span>
             </span>
           </div>
         </div>

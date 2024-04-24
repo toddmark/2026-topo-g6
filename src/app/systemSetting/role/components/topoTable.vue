@@ -1,45 +1,87 @@
 <template>
   <div class="static-table-container">
-    <el-table class="static-table-wrapper" :data="data" header-row-class-name="headerRowClassName" :header-cell-style="{
-      height: '32px',
-    }" :row-style="{ height: '36px' }" row-class-name="rowClassName" cell-class-name="cellClassName"
-      style="width: 100%">
-      <el-table-column prop="label" label="拓扑图">
-      </el-table-column>
+    <el-table
+      class="static-table-wrapper"
+      :data="data"
+      header-row-class-name="headerRowClassName"
+      :header-cell-style="{
+        height: '32px',
+      }"
+      :row-style="{ height: '36px' }"
+      row-class-name="rowClassName"
+      cell-class-name="cellClassName"
+      style="width: 100%"
+    >
+      <el-table-column prop="label" label="拓扑图"> </el-table-column>
       <el-table-column label="操作权限">
         <el-table-column prop="view" width="79">
           <template slot="header" slot-scope="scope">
-            <el-checkbox :indeterminate="indeterminate[scope.column.property]" :value="checkAll[scope.column.property]"
+            <el-checkbox
+              :indeterminate="indeterminate[scope.column.property]"
+              :value="checkAll[scope.column.property]"
               :disabled="disabled || disableAll[scope.column.property]"
-              @change="(value, event) => handleCheckAllChange({ scope, value, event })">查看</el-checkbox>
+              @change="
+                (value, event) => handleCheckAllChange({ scope, value, event })
+              "
+              >查看</el-checkbox
+            >
           </template>
           <template slot-scope="scope">
-            <el-checkbox :value="scope.row._check[scope.column.property]" :disabled="disabled || scope.row._disabled[scope.column.property]"
-              @change="(value, event) => handleCheckChange({ scope, value, event })">查看</el-checkbox>
+            <el-checkbox
+              :value="scope.row._check[scope.column.property]"
+              :disabled="disabled || scope.row._disabled[scope.column.property]"
+              @change="
+                (value, event) => handleCheckChange({ scope, value, event })
+              "
+              >查看</el-checkbox
+            >
           </template>
         </el-table-column>
         <el-table-column prop="update" width="79">
           <template slot="header" slot-scope="scope">
-            <el-checkbox :indeterminate="indeterminate[scope.column.property]" :value="checkAll[scope.column.property]"
+            <el-checkbox
+              :indeterminate="indeterminate[scope.column.property]"
+              :value="checkAll[scope.column.property]"
               :disabled="disabled || disableAll[scope.column.property]"
-              @change="(value, event) => handleCheckAllChange({ scope, value, event })">编辑</el-checkbox>
+              @change="
+                (value, event) => handleCheckAllChange({ scope, value, event })
+              "
+              >编辑</el-checkbox
+            >
           </template>
           <template slot-scope="scope">
-            <el-checkbox :value="scope.row._check[scope.column.property]"
+            <el-checkbox
+              :value="scope.row._check[scope.column.property]"
               :disabled="disabled || scope.row._disabled[scope.column.property]"
-              @change="(value, event) => handleCheckChange({ scope, value, event })">编辑</el-checkbox>
+              @change="
+                (value, event) => handleCheckChange({ scope, value, event })
+              "
+              >编辑</el-checkbox
+            >
           </template>
         </el-table-column>
         <el-table-column prop="delete" label="删除">
           <template slot="header" slot-scope="scope">
-            <el-checkbox :indeterminate="indeterminate[scope.column.property]" :value="checkAll[scope.column.property]"
+            <el-checkbox
+              :indeterminate="indeterminate[scope.column.property]"
+              :value="checkAll[scope.column.property]"
               :disabled="disabled || disableAll[scope.column.property]"
-              @change="(value, event) => handleCheckAllChange({ scope, value, event })">删除</el-checkbox>
+              @change="
+                (value, event) => handleCheckAllChange({ scope, value, event })
+              "
+              >删除</el-checkbox
+            >
           </template>
           <template slot-scope="scope">
-            <el-checkbox :value="scope.row._check[scope.column.property]"
+            <el-checkbox
+              v-if="isNotDefaultTopo(scope.row)"
+              :value="scope.row._check[scope.column.property]"
               :disabled="disabled || scope.row._disabled[scope.column.property]"
-              @change="(value, event) => handleCheckChange({ scope, value, event })">删除</el-checkbox>
+              @change="
+                (value, event) => handleCheckChange({ scope, value, event })
+              "
+              >删除</el-checkbox
+            >
           </template>
         </el-table-column>
       </el-table-column>
@@ -86,9 +128,19 @@ export default {
   data() {
     return {};
   },
+  computed: {
+    filteredData() {
+      return this.data.filter(this.isNotDefaultTopo);
+    },
+  },
   methods: {
     handleCheckAllChange(data) {
-      const { scope: { column: { property } }, value } = data;
+      const {
+        scope: {
+          column: { property },
+        },
+        value,
+      } = data;
 
       // 点击查看
       // 若check查看，则编辑和删除取消禁用；
@@ -111,7 +163,10 @@ export default {
     },
     handleCheckChange(data) {
       const { scope, value } = data;
-      const { column: { property }, row } = scope;
+      const {
+        column: { property },
+        row,
+      } = scope;
 
       this.setItemCheck({ row, property, value });
     },
@@ -119,12 +174,13 @@ export default {
     setItemCheck({ row, property, value }) {
       row._check[property] = value;
 
-      const checkedCount = this.data.filter((row) => {
+      const checkedCount = this.filteredData.filter((row) => {
         return row._check[property];
       }).length;
 
-      const ifCheckAll = checkedCount > 0 && checkedCount === this.data.length;
-      const ifIndeterminate = checkedCount > 0 && checkedCount < this.data.length;
+      const ifCheckAll = checkedCount > 0 && checkedCount === this.filteredData.length;
+      const ifIndeterminate =
+        checkedCount > 0 && checkedCount < this.filteredData.length;
 
       this.checkAll[property] = ifCheckAll;
       this.indeterminate[property] = ifIndeterminate;
@@ -159,6 +215,9 @@ export default {
     setItemDisabled({ row, property, value }) {
       row._disabled[property] = value;
     },
+    isNotDefaultTopo(data) {
+      return data.resourceId !== 1;
+    },
   },
-}
+};
 </script>

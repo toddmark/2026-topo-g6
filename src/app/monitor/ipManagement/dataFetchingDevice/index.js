@@ -171,7 +171,7 @@ export default {
     },
     queryToBeSelectedList(config) {
       let model = JSON.parse(JSON.stringify(config));
-      const currentSelectedPage = [...this.configDialog.pager.list];
+      const currentSelectedPage = [...this.configDialog.pager.getList()];
       if (currentSelectedPage.length > 0) {
         let ids = [];
         for (let res of currentSelectedPage) {
