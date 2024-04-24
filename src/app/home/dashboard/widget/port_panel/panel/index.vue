@@ -138,9 +138,9 @@
             </div>
           </template>
           <div class="canvas-segment panel-canvas"
-               :style="'width: ' + panelWidth + 'px; height:' + panelHeight + 'px; padding: 1px 2px;'">
-            <div :id="mountNodeId" key="3" style="width: 100%; height: 100%; overflow: hidden;"
-                 :style="backgroundImg? 'background: url(ops/api/v1/icon/download/' + backgroundImg + ')  50% 50% no-repeat; height: 100%;': 'height: 100%;'"></div>
+            :style="'width: ' + panelWidth + 'px; height:' + panelHeight + 'px;'">
+            <img class="panel-background" :src="'ops/api/v1/icon/download/' + backgroundImg" v-if="backgroundImg" :style="'transform: translate(-50%, -50%) scale(' + zoom * 100 + '%)'">
+            <div :id="mountNodeId" key="3" style="display: flex; justify-content: center; align-items: center; width: 100%; height: 100%; overflow: hidden; position: absolute; left: 0px; top: 0px;"></div>
           </div>
           <template v-if="form.panel.shardType == 1 || form.panel.shardType == 4">
             <div class="canvas-segment sum-canvas" key="4" v-if="form.panel.shardType == 1"
@@ -439,8 +439,8 @@ export default {
       },
       backgroundImg: '',
       mountNodeId: randomName(12),
-      customMenuId: randomName(12),
       isBeeper: false,
+      zoom: 1
     }
   },
   computed: {
@@ -457,7 +457,7 @@ export default {
       } else {
         return this.form.panel.height
       }
-    }
+    },
   },
   mounted() {
     this.init()
@@ -490,13 +490,14 @@ export default {
       }
       this.graph = new G6.Graph({
         container: this.mountNodeId, // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
-        width: this.panelWidth - 4,
-        height: this.panelHeight - 4,
+        width: this.panelWidth,
+        height: this.panelHeight,
         linkCenter: true,
         plugins: [this.tooltip()],
       });
       this.graph.data(this.graphData)
       this.graph.render()
+      this.graph.zoom(this.zoom, { x: (this.panelWidth) / 2, y: (this.panelHeight) / 2 })
       this.initPortEvent();
     },
     repaintChart() {
@@ -516,6 +517,16 @@ export default {
       }).then(res => {
         if (res.status == 200) {
           this.form = res.data[0]
+          if(this.form.baseInfo.electric && this.form.baseInfo.electric.length > 0) {
+            this.form.baseInfo.electric.forEach(item => item.portType = 1)
+          }
+          if(this.form.baseInfo.optical && this.form.baseInfo.optical.length > 0) {
+            this.form.baseInfo.optical.forEach(item => item.portType = 2)
+          }
+          if(this.form.baseInfo.hybrid && this.form.baseInfo.hybrid.length > 0) {
+            this.form.baseInfo.hybrid.forEach(item => item.portType = 3)
+          }
+          this.zoom = (this.form.panel?.scalingRate / 100) || 1
           this.backgroundImg = this.form.panel ? this.form.panel.background : ''
         } else {
           this.$refs.errNotice.open(res.message)
@@ -526,6 +537,15 @@ export default {
       let electricData = this.form.baseInfo.electric ? this.form.baseInfo.electric : []
       let opticalData = this.form.baseInfo.optical ? this.form.baseInfo.optical : []
       let hybridData = this.form.baseInfo.hybrid ? this.form.baseInfo.hybrid : []
+
+      let pureElectricData = electricData.filter(ele => ele.slotIndex == null || ele.slotIndex == '')
+      let pureOpticalData = opticalData.filter(ele => ele.slotIndex == null || ele.slotIndex == '')
+      let pureHybridData = hybridData.filter(ele => ele.slotIndex == null || ele.slotIndex == '')
+
+      let pcbElectricData = electricData.filter(ele => ele.slotIndex != null && ele.slotIndex != '')
+      let pcbOpticalData = opticalData.filter(ele => ele.slotIndex != null && ele.slotIndex != '')
+      let pcbHybridData = hybridData.filter(ele => ele.slotIndex != null && ele.slotIndex != '')
+
       let electricIndex = 0
       let opticalIndex = 0
       let hybridIndex = 0
@@ -536,12 +556,12 @@ export default {
       this.graphData.nodes = []
       this.form.panel.detailModelList.forEach((dm, index) => {
         let portData = null
-        if (dm.type == 1 && electricData && electricData.length >= electricIndex + 1) {
-          portData = electricData[electricIndex]
+        if (dm.type == 1 && pureElectricData && pureElectricData.length >= electricIndex + 1) {
+          portData = pureElectricData[electricIndex]
           portData.key = portData.id + randomName(6)
           this.graphData.nodes.push({
             id: dm.id + '',
-            label: index + 1,
+            label: dm.num,
             type: "port-node" + this.mountNodeId,
             direction: dm.direction,
             x: dm.x,
@@ -550,12 +570,12 @@ export default {
             portData: portData
           })
           electricIndex++
-        } else if (dm.type == 2 && opticalData && opticalData.length >= opticalIndex + 1) {
-          portData = opticalData[opticalIndex]
+        } else if (dm.type == 2 && pureOpticalData && pureOpticalData.length >= opticalIndex + 1) {
+          portData = pureOpticalData[opticalIndex]
           portData.key = portData.id + randomName(6)
           this.graphData.nodes.push({
             id: dm.id + '',
-            label: index + 1,
+            label: dm.num,
             type: "port-node" + this.mountNodeId,
             direction: dm.direction,
             x: dm.x,
@@ -564,12 +584,12 @@ export default {
             portData: portData
           })
           opticalIndex++
-        } else if (dm.type == 3 && hybridData && hybridData.length >= hybridIndex + 1) {
-          portData = hybridData[hybridIndex]
+        } else if (dm.type == 3 && pureHybridData && pureHybridData.length >= hybridIndex + 1) {
+          portData = pureHybridData[hybridIndex]
           portData.key = portData.id + randomName(6)
           this.graphData.nodes.push({
             id: dm.id + '',
-            label: index + 1,
+            label: dm.num,
             type: "port-node" + this.mountNodeId,
             direction: dm.direction,
             x: dm.x,
@@ -578,6 +598,81 @@ export default {
             portData: portData
           })
           hybridIndex++
+        } else if (dm.type == 4) {
+          const slot = this.form.slots && this.form.slots.find(slot => slot.slotIndex == dm.num && slot.model != null && slot.model !== '')
+          let img = ''
+          let pcb = null
+          if(slot && this.form.panel && this.form.panel.panelBoardsModelList) {
+            pcb = this.form.panel.panelBoardsModelList.find(item => item.model === slot.model) 
+            if(pcb) {
+              img = pcb.background
+            }
+          }
+          this.graphData.nodes.push({
+            id: dm.id + '',
+            label: dm.num,
+            type: "port-node" + this.mountNodeId,
+            direction: dm.direction,
+            x: dm.x,
+            y: dm.y,
+            portType: dm.type,
+            pcbImg: img,
+            pcbWidth: dm.width,
+            pcbHeight: dm.height
+          })
+          if(slot && pcb) {
+            let pcbElectricIndex = -1
+            let pcbOpticalIndex = -1
+            let pcbHybridIndex = -1
+            let pcbIndex = 0
+            slot.ports.forEach(port => {
+              const pcbData = this.findPcbDataByIfIndex(port, pcbElectricData, pcbOpticalData, pcbHybridData)
+              if(pcbData) {
+                let portData = pcbData
+                portData.key = portData.id + randomName(6)
+                let portInfo = null
+                if(portData.portType == 1) {
+                  portInfo = pcb.detailModelList.find((model, index) => {
+                    let flag = model.type == 1 && index > pcbElectricIndex
+                    if(flag) {
+                      pcbElectricIndex = index
+                      pcbIndex = index                
+                    }
+                    return flag
+                  })
+                } else if(portData.portType == 2) {
+                  portInfo = pcb.detailModelList.find((model, index) => {
+                    let flag = model.type == 2 && index > pcbOpticalIndex
+                    if(flag) {
+                      pcbOpticalIndex = index
+                      pcbIndex = index                
+                    }
+                    return flag
+                  })
+                } else if(portData.portType == 3) {
+                  portInfo = pcb.detailModelList.find((model, index) => {
+                    let flag = model.type == 3 && index > pcbHybridIndex
+                    if(flag) {
+                      pcbHybridIndex = index
+                      pcbIndex = index                
+                    }
+                    return flag
+                  })
+                }
+                portInfo && this.graphData.nodes.push({
+                  id: dm.id + '_' + portInfo.id,
+                  label: pcbIndex + 1,
+                  type: "port-node" + this.mountNodeId,
+                  direction: portInfo.direction,
+                  x: dm.x - dm.width / 2 + portInfo.x,
+                  y: dm.y - dm.height / 2 + portInfo.y,
+                  portType: portInfo.type,
+                  portData: portData
+                })
+              }
+    
+            })
+          }
         } else {
           this.unknownCount++
           if (this.settingData.showSpace) {
@@ -636,6 +731,17 @@ export default {
           }
         })
       }
+    },
+    findPcbDataByIfIndex(ifIndex, pcbElectricData, pcbOpticalData, pcbHybridData) {
+      let ret = null
+      ret = pcbElectricData.find(ele => ele.ifIndex === ifIndex)
+      if(!ret) {
+        ret = pcbOpticalData.find(ele => ele.ifIndex === ifIndex)
+      }
+      if(!ret) {
+        ret = pcbHybridData.find(ele => ele.ifIndex === ifIndex)
+      }
+      return ret
     },
     processHtmlData() {
       let electricData = this.form.baseInfo.electric ? this.form.baseInfo.electric : []
@@ -963,9 +1069,15 @@ export default {
         box-sizing: content-box;
         margin: 0 auto;
         overflow: auto;
+        border: 1px solid transparent;
 
         .panel-canvas {
           overflow: auto;
+          .panel-background {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+          }
         }
 
         .canvas-segment {
