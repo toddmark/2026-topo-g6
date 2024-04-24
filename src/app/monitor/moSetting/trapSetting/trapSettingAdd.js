@@ -82,6 +82,28 @@ export default {
       noticeMethodOptions: []
     }
   },
+  created() {
+    this.form.oid = this.$route.query.oid
+    this.form.version = this.$route.query.version
+    this.form.ip = this.$route.query.manageIp
+    this.oids = this.form.oid != null && this.form.oid != ''? this.form.oid.split(','): []
+    this.ips = this.form.ip != null && this.form.ip != ''? this.form.ip.split(','): []
+    const params = this.$route.query.params
+    if(params) {
+      const paramsObj = JSON.parse(params)
+      this.form.alarmConfig = {
+        filters: [
+          {
+            column: paramsObj.oid,
+            params: paramsObj.value,
+            filters: [],
+            condition: "OR",
+            comparison: "EQ"
+          },
+        ]
+      }
+    }
+  },
   mounted() {
     this.queryNoticeMethodOptions().finally(() => {
       this.$nextTick(() => {
