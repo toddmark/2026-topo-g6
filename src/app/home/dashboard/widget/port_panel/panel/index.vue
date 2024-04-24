@@ -667,7 +667,8 @@ export default {
                   x: dm.x - dm.width / 2 + portInfo.x,
                   y: dm.y - dm.height / 2 + portInfo.y,
                   portType: portInfo.type,
-                  portData: portData
+                  portData: portData,
+                  pcb: pcb
                 })
               }
     
