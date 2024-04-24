@@ -22,33 +22,41 @@ export default {
          * 关于 keyShape 可参考文档 核心概念-节点/边/Combo-图形 Shape 与 keyShape
          */
         draw(cfg, group) {
-          let {label, portType, blankNode, direction, portData} = cfg;
-          const width = portType == 1 ? _this.form.panel.portIcon['electric'].width : portType == 2 ? _this.form.panel.portIcon['optical'].width : _this.form.panel.portIcon['hybrid'].width
-          const height = portType == 1 ? _this.form.panel.portIcon['electric'].height : portType == 2 ? _this.form.panel.portIcon['optical'].height : _this.form.panel.portIcon['hybrid'].height
+          let {label, portType, blankNode, direction, portData, pcbWidth, pcbHeight, pcbImg} = cfg;
+          let nodeWidth = 0
+          let nodeHeight = 0
           let img = ''
-          if (blankNode) { // 空白
-            img = portType == 1 ? _this.form.panel.portIcon['electric'].blank : portType == 2 ? _this.form.panel.portIcon['optical'].blank : _this.form.panel.portIcon['hybrid'].blank
+          if(portType === 4) {
+            nodeWidth = pcbWidth || 340
+            nodeHeight = pcbHeight || 50
+            img = pcbImg
           } else {
-            img = portType == 1 ? _this.form.panel.portIcon['electric'].working : portType == 2 ? _this.form.panel.portIcon['optical'].working : _this.form.panel.portIcon['hybrid'].working?.split(",")[0]
-            if (portData != null) {
-              if (portData.ifAdminStatus == 1) { // 启用
-                if (portData.ifOperStatus == 1) { // 连接
-                  img = portType == 1 ? _this.form.panel.portIcon['electric'].working : portType == 2 ? _this.form.panel.portIcon['optical'].working : portData.type == '电口' ? _this.form.panel.portIcon['hybrid'].working?.split(",")[0] : _this.form.panel.portIcon['hybrid'].working?.split(",")[1]
-                } else if (portData.ifOperStatus == 2) { // 未连接
-                  img = portType == 1 ? _this.form.panel.portIcon['electric'].notWorking : portType == 2 ? _this.form.panel.portIcon['optical'].notWorking : _this.form.panel.portIcon['hybrid'].notWorking
+            nodeWidth = portType == 1 ? _this.form.panel.portIcon['electric'].width : portType == 2 ? _this.form.panel.portIcon['optical'].width : _this.form.panel.portIcon['hybrid'].width
+            nodeHeight = portType == 1 ? _this.form.panel.portIcon['electric'].height : portType == 2 ? _this.form.panel.portIcon['optical'].height : _this.form.panel.portIcon['hybrid'].height
+            if (blankNode) { // 空白
+              img = portType == 1 ? _this.form.panel.portIcon['electric'].blank : portType == 2 ? _this.form.panel.portIcon['optical'].blank : _this.form.panel.portIcon['hybrid'].blank
+            } else {
+              img = portType == 1 ? _this.form.panel.portIcon['electric'].working : portType == 2 ? _this.form.panel.portIcon['optical'].working : _this.form.panel.portIcon['hybrid'].working?.split(",")[0]
+              if (portData != null) {
+                if (portData.ifAdminStatus == 1) { // 启用
+                  if (portData.ifOperStatus == 1) { // 连接
+                    img = portType == 1 ? _this.form.panel.portIcon['electric'].working : portType == 2 ? _this.form.panel.portIcon['optical'].working : portData.type == '电口' ? _this.form.panel.portIcon['hybrid'].working?.split(",")[0] : _this.form.panel.portIcon['hybrid'].working?.split(",")[1]
+                  } else if (portData.ifOperStatus == 2) { // 未连接
+                    img = portType == 1 ? _this.form.panel.portIcon['electric'].notWorking : portType == 2 ? _this.form.panel.portIcon['optical'].notWorking : _this.form.panel.portIcon['hybrid'].notWorking
+                  }
+                } else if (portData.ifAdminStatus == 2) { // 禁用
+                  img = portType == 1 ? _this.form.panel.portIcon['electric'].shutDown : portType == 2 ? _this.form.panel.portIcon['optical'].shutDown : _this.form.panel.portIcon['hybrid'].shutDown
                 }
-              } else if (portData.ifAdminStatus == 2) { // 禁用
-                img = portType == 1 ? _this.form.panel.portIcon['electric'].shutDown : portType == 2 ? _this.form.panel.portIcon['optical'].shutDown : _this.form.panel.portIcon['hybrid'].shutDown
               }
             }
           }
 
           const keyShape = group.addShape('rect', {
             attrs: {
-              x: -width / 2,
-              y: -height / 2,
-              width,
-              height,
+              x: -nodeWidth / 2,
+              y: -nodeHeight / 2,
+              width: nodeWidth,
+              height: nodeHeight,
               portType: portType,
             },
             name: 'port-rect-shape',
@@ -62,25 +70,52 @@ export default {
           ])
           keyShape.setMatrix(newKeyShapeMatrix)
           
-          const imgShape = group.addShape('image', {
-            attrs: {
-              x: -width / 2 + 0.5,
-              y: -height / 2 + 0.5,
-              width: width - 1,
-              height: height - 1,
-              img: 'ops/api/v1/icon/download/' + img,
-            },
-            name: 'port-image-shape',
-            draggable: false,
-          });
-          let imgShapeMatrix = imgShape.getMatrix();
-          if (!imgShapeMatrix) imgShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
-          const newImgShapeMatrix = transform(keyShapeMatrix, [
-            ['r', Math.PI / 2 * (direction - 1) ]
-          ])
-          imgShape.setMatrix(newImgShapeMatrix)
+          if(img) {
+            let imgShape = null
+            if(portType === 4) {
+              let image = new Image();
+              image.onload = () => {
+                imgShape = group.addShape('image', {
+                  attrs: {
+                    x: -image.width / 2,
+                    y: -image.height / 2,
+                    width: image.width,
+                    height: image.height,
+                    img: image,
+                  },
+                  name: 'port-image-shape',
+                  draggable: false,
+                });
+                let imgShapeMatrix = imgShape.getMatrix();
+                if (!imgShapeMatrix) imgShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+                const newImgShapeMatrix = transform(keyShapeMatrix, [
+                  ['r', Math.PI / 2 * (direction - 1) ]
+                ])
+                imgShape.setMatrix(newImgShapeMatrix)
+              };
+              image.src = 'ops/api/v1/icon/download/' + img;
+            } else {
+              imgShape = group.addShape('image', {
+                attrs: {
+                  x: -nodeWidth / 2,
+                  y: -nodeHeight / 2,
+                  width: nodeWidth,
+                  height: nodeHeight,
+                  img: 'ops/api/v1/icon/download/' + img,
+                },
+                name: 'port-image-shape',
+                draggable: false,
+              });
+              let imgShapeMatrix = imgShape.getMatrix();
+              if (!imgShapeMatrix) imgShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+              const newImgShapeMatrix = transform(keyShapeMatrix, [
+                ['r', Math.PI / 2 * (direction - 1) ]
+              ])
+              imgShape.setMatrix(newImgShapeMatrix)
+            }
+          }
 
-          if (_this.form.panel.showType != 3) {
+          if (_this.form.panel.showType != 3 && portType !== 4) {
             const textShape = group.addShape('text', {
               attrs: {
                 x: 0,
@@ -96,8 +131,8 @@ export default {
             let textShapeMatrix = textShape.getMatrix();
             if (!textShapeMatrix) textShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
 
-            const offsetX = (direction == 1 || direction == 3) ? 0 : direction == 2 ? (height / 2 + 6) : (-height / 2 - 6)
-            const offsetY = (direction == 2 || direction == 4) ? 0 : direction == 1 ? (-height / 2 - 6) : (height / 2 + 9)
+            const offsetX = (direction == 1 || direction == 3) ? 0 : direction == 2 ? (nodeHeight / 2 + 6) : (-nodeHeight / 2 - 6)
+            const offsetY = (direction == 2 || direction == 4) ? 0 : direction == 1 ? (-nodeHeight / 2 - 6) : (nodeHeight / 2 + 9)
 
             const newTextShapeMatrix = transform(textShapeMatrix, [
               // ['r', Math.PI / 2 * (direction - 1) ],

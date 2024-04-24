@@ -145,7 +145,7 @@ export default {
           this.resourceIdArr = this.form.resourceIds != null && this.form.resourceIds != ''? this.form.resourceIds.split(','): []
           this.graphData.nodes = this.form.detailModelList.map((dm, index) => ({
             id: dm.id + '',
-            label: index + 1,
+            label: dm.num != null && dm.num !== ''? dm.num: (index + 1),
             type: "port-node-design",
             direction: dm.direction,
             x: dm.x,
