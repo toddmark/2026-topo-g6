@@ -252,6 +252,7 @@ const TopoEdge = (options, unregister) => {
 
     if (cfg?.config?.resourceInfo) {
       const { fromPortName, toPortName, } = config.resourceInfo;
+      const result = formatEdgeColor(cfg);
 
       let pointValue = 0.3;
       if (totalLength <= 300) {
@@ -269,39 +270,75 @@ const TopoEdge = (options, unregister) => {
 
       const fromPoint = shape.getPoint(pointValue);
 
-      group.addShape('text', {
-        attrs: {
-          x: fromPoint.x,
-          y: fromPoint.y - 10,
-          textAlign: 'center',
-          textBaseline: 'middle',
-          text: fromPortName,
-          fill: style?.text?.color,
-          fontSize: config?.fontSize || 12,
-        },
-        // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
-        name: 'fromPortName-text-shape',
-      });
+      if (fromPortName) {
 
-      const toPoint = shape.getPoint(1 - pointValue);
+        const fromPortText = group.addShape('text', {
+          zIndex: 99,
+          attrs: {
+            x: fromPoint.x,
+            y: fromPoint.y,
+            textAlign: 'center',
+            textBaseline: 'middle',
+            text: fromPortName,
+            fill: style?.text?.color || labelColor,
+            fontSize: config?.fontSize || 12,
+          },
+          // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+          name: 'fromPortName-text-shape',
+        });
 
-      group.addShape('text', {
-        attrs: {
-          x: toPoint.x,
-          y: toPoint.y - 10,
-          textAlign: 'center',
-          textBaseline: 'middle',
-          text: toPortName,
-          fill: style?.text?.color,
-          fontSize: config?.fontSize || 12,
-        },
-        // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
-        name: 'fromPortName-text-shape',
-      });
+        const fromPortTextSize = fromPortText.getBBox();
+        group.addShape('rect', {
+          attrs: {
+            width: fromPortTextSize.width,
+            height: fromPortTextSize.height + 4,
+            x: fromPoint.x - fromPortTextSize.width / 2,
+            y: fromPoint.y - fromPortTextSize.height / 2 - 3,
+            fill: "#f8f8f8",
+            stroke: result.stroke || '#66bc57',
+          },
+          name: "fromPortName-text-rect"
+        })
+      }
+
+      if (toPortName) {
+
+
+        const toPoint = shape.getPoint(1 - pointValue);
+
+        const toPointText = group.addShape('text', {
+          zIndex: 99,
+          attrs: {
+            x: toPoint.x,
+            y: toPoint.y,
+            textAlign: 'center',
+            textBaseline: 'middle',
+            text: toPortName,
+            fill: style?.text?.color || labelColor,
+            fontSize: config?.fontSize || 12,
+          },
+          // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+          name: 'fromPortName-text-shape',
+        });
+
+        const toPointTextSize = toPointText.getBBox();
+        group.addShape('rect', {
+          attrs: {
+            width: toPointTextSize.width,
+            height: toPointTextSize.height + 4,
+            x: toPoint.x - toPointTextSize.width / 2,
+            y: toPoint.y - toPointTextSize.height / 2 - 3,
+            fill: "#f8f8f8",
+            stroke: result.stroke || '#66bc57',
+          },
+          name: "fromPortName-text-rect"
+        })
+      }
     }
 
     // toBack 非常重要 @antv/g6-pc/es/behavior/create-edge.js 130 行，因为groupByTypes = false,创建边的时候，需要将边放在最底部
     group.toBack();
+    group.sort();
   }
 
   function setState(name, value, edge) {

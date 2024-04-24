@@ -704,16 +704,27 @@ export default {
         const { id, config } = item.getModel();
         if (name === "combo-marker-shape") {
           this.graph.collapseExpandCombo(item);
+          const group = item.getContainer();
+          const selectedRect = group.findAll((ele) => ele.get('name') === 'combo-selected-rect');
+          if (selectedRect.length > 0) {
+            selectedRect.map(item => {
+              group.removeChild(item);
+            })
+            this.graph.focusItem(config.selectedItem);
+            config.selectedItem.setState("selected", true)
+          }
+
           item.update({
             config: {
               ...config,
-              collapsed: !config.collapsed
+              collapsed: !config.collapsed,
+              selectedItem: null,
             }
           });
           // 点击编辑不要选中
-          setTimeout(() => {
-            item.setState("selected", false);
-          }, 0)
+          // setTimeout(() => {
+          //   item.setState("selected", false);
+          // }, 0)
         }
       })
 

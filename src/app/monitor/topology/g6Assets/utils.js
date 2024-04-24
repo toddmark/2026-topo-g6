@@ -692,7 +692,6 @@ const executeAnimation = (node, graph, focus = true) => {
     })
   }
 
-
   if (focus) {
     graph.focusItem(node, true, {
       easing: 'easeCubic',
