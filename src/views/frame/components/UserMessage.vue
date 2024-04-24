@@ -228,9 +228,21 @@ export default {
 
     },
     clickReport(item) {
-      if (item.content.executeOriginalStatus == "2") {
-        this.$toPage({name: 'reportItemsDetail', params:{id: item.messageId}})
-      }
+      userService.readMessage(item.id).then(res => {
+        if (res.status == 200) {
+          this.show = false;
+          this.loadTotal()
+          if (item.content.executeOriginalStatus == "2") {
+            this.$toPage({name: 'reportItemsDetail', params:{id: item.messageId}})
+          }
+        } else {
+          // this.$message.error("已读消息失败：" + res.message);
+          this.$errorTip("已读消息失败：" + res.message);
+          console.log(res);
+        }
+      }).catch(err => {
+        console.log(err);
+      })
     },
     readAll(){
       userService.readAllMessage().then(res => {
