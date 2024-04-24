@@ -494,7 +494,8 @@ export default {
         const { id, x, y, parentId } = item.getModel();
 
         // keycode 处理在分组中拖拽不灵敏的情况
-        this.graph.updateCombos();
+        // this.graph.updateCombos();
+
         // 这里设计不好，如果节点种类很多，需要考虑给节点注册 updateForm 事件，这样直接触发就可以，不用 if else 了
         if (isFloatImgById(id)) {
           this.config.backgroundSet.floatImg.x = x;
@@ -682,6 +683,9 @@ export default {
         item.update({
           anchorPos: null
         })
+        this.graph.getCombos()?.map(item => {
+          item.toBack();
+        })
       });
 
       graph.on("edge:mousemove", (evt) => {
@@ -699,7 +703,6 @@ export default {
 
       graph.on("combo:click", (evt) => {
         const { item } = evt;
-        item.toBack();
         const name = evt.target.get("name");
         const { id, config } = item.getModel();
         if (name === "combo-marker-shape") {
@@ -726,6 +729,8 @@ export default {
           //   item.setState("selected", false);
           // }, 0)
         }
+
+        item.toBack();
       })
 
       graph.on("combo:dblclick", (evt) => {
@@ -845,7 +850,6 @@ export default {
         const combosCount = this.graph.getCombos()?.length;
         if (!this.isDraging && combosCount > 0) {
           this.graph.updateCombos();
-
         }
         // const floatImg = this.graph.findById("floatImgNode");
         // if (floatImg) {
@@ -856,6 +860,9 @@ export default {
         }
         this.graph.get('canvas').set('localRefresh', true)
         this.graph.getEdges()?.forEach(item => {
+          item.toBack();
+        })
+        this.graph.getCombos()?.forEach(item => {
           item.toBack();
         })
       }, 1000)
