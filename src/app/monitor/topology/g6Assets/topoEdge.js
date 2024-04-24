@@ -269,8 +269,9 @@ const TopoEdge = (options, unregister) => {
       }
 
       const fromPoint = shape.getPoint(pointValue);
+      let showPort = config.linkLabelType?.includes("port") || false;
 
-      if (fromPortName) {
+      if (fromPortName && showPort) {
 
         const fromPortText = group.addShape('text', {
           zIndex: 99,
@@ -301,8 +302,7 @@ const TopoEdge = (options, unregister) => {
         })
       }
 
-      if (toPortName) {
-
+      if (toPortName && showPort) {
 
         const toPoint = shape.getPoint(1 - pointValue);
 
