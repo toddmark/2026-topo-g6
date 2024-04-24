@@ -46,13 +46,15 @@
                     状态：
                   </label>
                   <div class="text-ellipsis-wrapper">
-
                     <div class="text-ellipsis-row">
                       <span class="text-state-info">
                         <span style="color: #52BC47; margin-right: 4px;">连接</span><span>{{ connectedCount }}</span>
                       </span>
                       <span class="text-state-info">
                         <span style="color: #30A7FE; margin-right: 4px;">断开</span><span>{{ disconnectedCount }}</span>
+                      </span>
+                      <span class="text-state-info" style="cursor: pointer;" @click="openHiddenPortDialog" v-if="showMore">
+                        <span style="color: var(--basic-font-color); margin-right: 4px;">更多</span><span>{{ hiddenCount }}</span>
                       </span>
                     </div>
                     <div class="text-ellipsis-row">
@@ -106,13 +108,12 @@
                     </span>
                   </div>
                 </div>
-                <div class="sum-wrapper-status">
+                <div class="sum-wrapper-status" :style="'width:' + (showMore? '265px': '190px')">
                   <div class="sum-rows-item">
                     <label>
                       状态：
                     </label>
                     <div class="text-ellipsis-wrapper">
-
                       <div class="text-ellipsis-row">
                         <span class="text-state-info">
                           <span style="color: #52BC47; margin-right: 4px;">连接</span><span>{{ connectedCount }}</span>
@@ -121,6 +122,9 @@
                           <span style="color: #30A7FE; margin-right: 4px;">断开</span><span>{{
                             disconnectedCount
                           }}</span>
+                        </span>
+                        <span class="text-state-info" style="cursor: pointer;" @click="openHiddenPortDialog" v-if="showMore">
+                          <span style="color: var(--basic-font-color); margin-right: 4px;">更多</span><span>{{ hiddenCount }}</span>
                         </span>
                       </div>
                       <div class="text-ellipsis-row">
@@ -182,7 +186,7 @@
                     </span>
                   </div>
                 </div>
-                <div class="sum-wrapper-status">
+                <div class="sum-wrapper-status" :style="'width:' + (showMore? '265px': '190px')">
                   <div class="sum-rows-item">
                     <label>
                       状态：
@@ -197,6 +201,9 @@
                           <span style="color: #30A7FE; margin-right: 4px;">断开</span><span>{{
                             disconnectedCount
                           }}</span>
+                        </span>
+                        <span class="text-state-info" style="cursor: pointer;" @click="openHiddenPortDialog" v-if="showMore">
+                          <span style="color: var(--basic-font-color); margin-right: 4px;">更多</span><span>{{ hiddenCount }}</span>
                         </span>
                       </div>
                       <div class="text-ellipsis-row">
@@ -260,6 +267,9 @@
                       </span>
                       <span class="text-state-info">
                         <span style="color: #30A7FE; margin-right: 4px;">断开</span><span>{{ disconnectedCount }}</span>
+                      </span>
+                      <span class="text-state-info" style="cursor: pointer;" @click="openHiddenPortDialog" v-if="showMore">
+                        <span style="color: var(--basic-font-color); margin-right: 4px;">更多</span><span>{{ hiddenCount }}</span>
                       </span>
                     </div>
                     <div class="text-ellipsis-row">
@@ -372,6 +382,17 @@
         </div>
       </div>
     </div>
+    <hite-dialog title="未显示的端口数据" :visible.sync="dialogHiddenPortVisible" width="700" @close="closeHiddenPortDialog">
+      <div class="dialog-wrapper">
+        <div class="dialog-table" style="padding: 10px 26px 10px 26px; max-height: 500px; overflow: auto;">
+          <hite-static-table ref="hiddenPortTable" v-model="hiddenPortTableData" :config="hiddenPortTableConfig">
+          </hite-static-table>
+        </div>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="closeHiddenPortDialog">关闭</hite-button>
+      </div>
+    </hite-dialog>
     <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency"
                  @beep="repaintChart"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
@@ -433,6 +454,7 @@ export default {
       disconnectedCount: 0,
       disabledCount: 0,
       unknownCount: 0,
+      hiddenCount: 0,
       tooltipPortData: {
         portType: 1,
         data: {}
@@ -440,7 +462,22 @@ export default {
       backgroundImg: '',
       mountNodeId: randomName(12),
       isBeeper: false,
-      zoom: 1
+      zoom: 1,
+      showMore: false,
+      ifIndexList: [],
+      dialogHiddenPortVisible: false,
+      hiddenPortTableConfig: {
+        selectMode: 'null',
+        height: 480,
+        columns:[
+          { name: "index", label: "端口索引", width: 100 },
+          { name: "name", label: "端口名称", width: 100 },
+          { name: "slotIndex", label: "插槽", width: 100 },
+          { name: "ifAdminStatus", label: "管理状态", type: "enum", enum: "port_admin_status", width: 100 },
+          { name: "ifOperStatus", label: "运行状态", type: "enum", enum: "port_status", width: 100 },
+        ],
+      },
+      hiddenPortTableData: []
     }
   },
   computed: {
@@ -534,18 +571,18 @@ export default {
       })
     },
     processPanelData() {
+      this.ifIndexList = []
       let electricData = this.form.baseInfo.electric ? this.form.baseInfo.electric : []
       let opticalData = this.form.baseInfo.optical ? this.form.baseInfo.optical : []
       let hybridData = this.form.baseInfo.hybrid ? this.form.baseInfo.hybrid : []
 
-      let pureElectricData = electricData.filter(ele => ele.slotIndex == null || ele.slotIndex == '' || ele.panelBoardsModel != null || ele.panelBoardsModel !== '')
-      let pureOpticalData = opticalData.filter(ele => ele.slotIndex == null || ele.slotIndex == '' || ele.panelBoardsModel != null || ele.panelBoardsModel !== '')
-      let pureHybridData = hybridData.filter(ele => ele.slotIndex == null || ele.slotIndex == '' || ele.panelBoardsModel != null || ele.panelBoardsModel !== '')
+      let pureElectricData = electricData.filter(ele => ele.slotIndex == null || ele.slotIndex === '' || ele.panelBoardsModel == null || ele.panelBoardsModel === '' || !this.form.panel.detailModelList ||  this.form.panel.detailModelList.findIndex(d => d.num === ele.slotIndex) < 0)
+      let pureOpticalData = opticalData.filter(ele => ele.slotIndex == null || ele.slotIndex === '' || ele.panelBoardsModel == null || ele.panelBoardsModel === '' || !this.form.panel.detailModelList ||  this.form.panel.detailModelList.findIndex(d => d.num === ele.slotIndex) < 0)
+      let pureHybridData = hybridData.filter(ele => ele.slotIndex == null || ele.slotIndex === '' || ele.panelBoardsModel == null || ele.panelBoardsModel === '' || !this.form.panel.detailModelList ||  this.form.panel.detailModelList.findIndex(d => d.num === ele.slotIndex) < 0)
 
-      let pcbElectricData = electricData.filter(ele => ele.slotIndex != null && ele.slotIndex != '' && ele.panelBoardsModel != null && ele.panelBoardsModel !== '')
-      let pcbOpticalData = opticalData.filter(ele => ele.slotIndex != null && ele.slotIndex != '' && ele.panelBoardsModel != null && ele.panelBoardsModel !== '')
-      let pcbHybridData = hybridData.filter(ele => ele.slotIndex != null && ele.slotIndex != '' && ele.panelBoardsModel != null && ele.panelBoardsModel !== '')
-
+      let pcbElectricData = electricData.filter(ele => ele.slotIndex != null && ele.slotIndex !== '' && ele.panelBoardsModel != null && ele.panelBoardsModel !== '' && this.form.panel.detailModelList && this.form.panel.detailModelList.findIndex(d => d.num === ele.slotIndex) >= 0)
+      let pcbOpticalData = opticalData.filter(ele => ele.slotIndex != null && ele.slotIndex !== '' && ele.panelBoardsModel != null && ele.panelBoardsModel !== '' && this.form.panel.detailModelList && this.form.panel.detailModelList.findIndex(d => d.num === ele.slotIndex) >= 0)
+      let pcbHybridData = hybridData.filter(ele => ele.slotIndex != null && ele.slotIndex !== '' && ele.panelBoardsModel != null && ele.panelBoardsModel !== '' && this.form.panel.detailModelList && this.form.panel.detailModelList.findIndex(d => d.num === ele.slotIndex) >= 0)
       let electricIndex = 0
       let opticalIndex = 0
       let hybridIndex = 0
@@ -553,12 +590,14 @@ export default {
       this.disconnectedCount = 0
       this.disabledCount = 0
       this.unknownCount = 0
+      this.hiddenCount = 0
       this.graphData.nodes = []
       this.form.panel.detailModelList.forEach((dm, index) => {
         let portData = null
         if (dm.type == 1 && pureElectricData && pureElectricData.length >= electricIndex + 1) {
           portData = pureElectricData[electricIndex]
           portData.key = portData.id + randomName(6)
+          this.ifIndexList.push(portData.ifIndex)
           this.graphData.nodes.push({
             id: dm.id + '',
             label: dm.num,
@@ -573,6 +612,7 @@ export default {
         } else if (dm.type == 2 && pureOpticalData && pureOpticalData.length >= opticalIndex + 1) {
           portData = pureOpticalData[opticalIndex]
           portData.key = portData.id + randomName(6)
+          this.ifIndexList.push(portData.ifIndex)
           this.graphData.nodes.push({
             id: dm.id + '',
             label: dm.num,
@@ -587,6 +627,7 @@ export default {
         } else if (dm.type == 3 && pureHybridData && pureHybridData.length >= hybridIndex + 1) {
           portData = pureHybridData[hybridIndex]
           portData.key = portData.id + randomName(6)
+          this.ifIndexList.push(portData.ifIndex)
           this.graphData.nodes.push({
             id: dm.id + '',
             label: dm.num,
@@ -659,17 +700,20 @@ export default {
                     return flag
                   })
                 }
-                portInfo && this.graphData.nodes.push({
-                  id: dm.id + '_' + portInfo.id,
-                  label: pcbIndex + 1,
-                  type: "port-node" + this.mountNodeId,
-                  direction: portInfo.direction,
-                  x: dm.x - dm.width / 2 + portInfo.x,
-                  y: dm.y - dm.height / 2 + portInfo.y,
-                  portType: portInfo.type,
-                  portData: portData,
-                  pcb: pcb
-                })
+                if(portInfo) {
+                  this.ifIndexList.push(portData.ifIndex)
+                  this.graphData.nodes.push({
+                    id: dm.id + '_' + portInfo.id,
+                    label: pcbIndex + 1,
+                    type: "port-node" + this.mountNodeId,
+                    direction: portInfo.direction,
+                    x: dm.x - dm.width / 2 + portInfo.x,
+                    y: dm.y - dm.height / 2 + portInfo.y,
+                    portType: portInfo.type,
+                    portData: portData,
+                    pcb: pcb
+                  })
+                }
               }
     
             })
@@ -691,6 +735,12 @@ export default {
           }
         }
       })
+      if(electricData.length + opticalData.length + hybridData.length > this.ifIndexList.length) {
+        this.showMore = true
+        this.hiddenCount = electricData.length + opticalData.length + hybridData.length - this.ifIndexList.length
+      } else {
+        this.showMore = false
+      }
 
       if (electricData.length > 0) {
         electricData.forEach(e => {
@@ -1044,6 +1094,32 @@ export default {
       }
       document.body.removeChild(document.querySelector('.html-port-detail-tooltip'));
     },
+    openHiddenPortDialog() {
+      let electricData = this.form.baseInfo.electric ? this.form.baseInfo.electric : []
+      let opticalData = this.form.baseInfo.optical ? this.form.baseInfo.optical : []
+      let hybridData = this.form.baseInfo.hybrid ? this.form.baseInfo.hybrid : []
+      this.hiddenPortTableData = []
+      electricData.forEach(item => {
+        if(!this.ifIndexList.includes(item.ifIndex)) {
+          this.hiddenPortTableData.push(item)
+        }
+      })
+      opticalData.forEach(item => {
+        if(!this.ifIndexList.includes(item.ifIndex)) {
+          this.hiddenPortTableData.push(item)
+        }
+      })
+      hybridData.forEach(item => {
+        if(!this.ifIndexList.includes(item.ifIndex)) {
+          this.hiddenPortTableData.push(item)
+        }
+      })
+      this.dialogHiddenPortVisible = true
+    },
+    closeHiddenPortDialog() {
+      this.dialogHiddenPortVisible = false
+      this.hiddenPortTableData = []
+    }
   },
 }
 </script>
