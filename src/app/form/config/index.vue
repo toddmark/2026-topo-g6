@@ -24,7 +24,7 @@
           </el-col>
           <el-col :span="21">
             <el-form-item label="标识" label-width="100px" v-show="importConfig.text != ''">
-              <el-input v-model="importConfig.name"></el-input>
+              <el-input v-model="importConfig.name" disabled></el-input>
             </el-form-item>
           </el-col>
           <el-col :span="21" v-show="importConfig.text != ''">

@@ -146,6 +146,7 @@
             :active-value="true"
             :inactive-value="false"
             @change="updateNodeInfo"
+            :disabled="form.comboId !== undefined"
           >
           </hite-switch>
         </hite-form-item>
@@ -780,14 +781,16 @@ export default {
 
     getContextMenuInfo(metaClass) {
       toolService.getContextMenu(metaClass).then((res) => {
-        const originData = res.data.map((item) => {
-          return {
-            id: item.columnValue,
-            label: item.columnLabel,
-            name: item.columnValue,
-            checked: item.selected,
-          };
-        }).filter(item => item.label);
+        const originData = res.data
+          .map((item) => {
+            return {
+              id: item.columnValue,
+              label: item.columnLabel,
+              name: item.columnValue,
+              checked: item.selected,
+            };
+          })
+          .filter((item) => item.label);
         const { config } = this.form;
         this.origin.contextMenuTreeData = JSON.parse(
           JSON.stringify(originData)
