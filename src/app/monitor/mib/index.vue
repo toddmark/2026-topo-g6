@@ -2,7 +2,7 @@
   <div class="container mib-container">
     <left-right-template :leftWidth="320" height="100%">
       <div class="leftsideBody" slot="leftside">
-        <mib-tree 
+        <mib-tree
           @nodeClick="getNodeInfo"
           @node-del="nodeDel"
           :currNodeId="currNodeId"
@@ -49,7 +49,7 @@
                       </hite-form-item>
                     </el-col>
                   </el-row>
-                </main> 
+                </main>
               </hite-collapse-item>
               <hite-collapse-item title="MIB文件信息" name="2" v-if="currNodeType == 'document'">
                 <main class="content">
@@ -108,7 +108,7 @@
                       </hite-form-item>
                     </el-col>
                   </el-row>
-                </main> 
+                </main>
               </hite-collapse-item>
               <hite-collapse-item title="MIB信息" name="3" v-else-if="currNodeType == 1 || currNodeType == 2">
                 <main class="content">
@@ -191,7 +191,7 @@
                       </hite-form-item>
                     </el-col>
                   </el-row>
-                </main> 
+                </main>
               </hite-collapse-item>
             </hite-collapse>
           </hite-form>
@@ -262,10 +262,10 @@
                   v-model="testForm.snmpV3Param.security"
                   @change="securityChange"
                   :options="[{
-                    label: 'auth_nopriv',
+                    label: 'authNoPriv',
                     value: 2
                   }, {
-                    label: 'auth_priv',
+                    label: 'authPriv',
                     value: 3
                   }]"
                 ></hite-select>
@@ -388,7 +388,7 @@
               <el-tab-pane label="执行日志">
                 <div style="padding:8px;" :style="$$theme == 'dark'?{'background-color': '#171717' }:{}">
                   <div style="height: 400px; overflow:auto;">
-                    <span style="overflow-wrap: break-word; 
+                    <span style="overflow-wrap: break-word;
                       font-size: 14px; text-align: left; line-height: 22px;">
                       <template v-for="(message, index) in testResult">
                         <span :style="$$theme == 'dark'?{'color': '#FFFFFF'}:{}" :key="index">{{ message}}<br /></span>
@@ -498,7 +498,7 @@
   .mib-container {
     .visitKey-btn {
       background: transparent;
-      border: 1px solid var(--basic-border-color); 
+      border: 1px solid var(--basic-border-color);
       text-align: center;
       margin-left: 2px;
       border-radius: 4px 4px 4px 4px;
