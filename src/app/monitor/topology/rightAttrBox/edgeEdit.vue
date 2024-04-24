@@ -162,8 +162,12 @@
             />
           </div>
         </hite-form-item>
-        <el-form-item v-if="false" label="箭头">
-          <hite-select v-model="form.config.arrow" placeholder="请选择">
+        <el-form-item label="箭头" class="edge-edit-line-shape">
+          <hite-select
+            v-model="form.config.arrow"
+            placeholder="请选择"
+            @change="updateNodeInfo"
+          >
             <el-option
               v-for="item in arrowOptions"
               :key="item.value"
@@ -176,6 +180,9 @@
               </span>
             </el-option>
           </hite-select>
+          <div class="line-shape-selected">
+            <img :src="`/static/images/topo/arrow/${form.config.arrow}.svg`" />
+          </div>
         </el-form-item>
 
         <hite-form-item label="粗细" iStyle=".">
@@ -313,10 +320,10 @@ export default {
         { value: 4, label: "虚线", img: "dash" },
       ],
       arrowOptions: [
-        { value: 1, label: "无", img: "topo-line" },
-        { value: 2, label: "双向箭头", img: "left-right" },
-        { value: 3, label: "单向箭头-起点", img: "left" },
-        { value: 4, label: "单向箭头-终点", img: "right" },
+        { value: "topo-line", label: "无", img: "topo-line" },
+        { value: "left-right", label: "双向箭头", img: "left-right" },
+        { value: "left", label: "单向箭头-左", img: "left" },
+        { value: "right", label: "单向箭头-右", img: "right" },
       ],
       form: {
         label: "",
@@ -325,7 +332,7 @@ export default {
         resourceId: null,
         resourceClass: "topology.default",
         config: {
-          arrow: "",
+          arrow: "topo-line",
           tipInfo: [],
           tipInfoDisabled: true,
           contextMenuInfo: [],
@@ -336,6 +343,7 @@ export default {
           curveOffset: 0,
           linkLabelType: [],
           fontSize: 12,
+          disableLineShape: false,
         },
         style: {
           lineWidth: 1,
@@ -397,6 +405,7 @@ export default {
           ...this.form.config,
           ...item.config,
         };
+
         this.form.style = {
           ...this.form.style,
           ...item.style,
@@ -409,10 +418,12 @@ export default {
           ...this.form,
           ...item,
         };
+        if (this.form.type !== "topo-quadratic") {
+          this.form.config.disableLineShape = false;
+        }
         if (!config) {
           this.form.config = {
             ...this.form.config,
-            arrow: "",
             tipInfo: [],
             contextMenuInfo: [],
             performance: {},
@@ -461,7 +472,7 @@ export default {
     handleChange(val) {},
 
     updateNodeInfo(type) {
-      const result = edgesToG6([this.form], this.topoConfig)[0];
+      const result = edgesToG6([this.form], this.topoConfig, this.$attrs.graph)[0];
       if (type === "radian") {
         // 弧度被调整过了！
         result.config.hasParallelEdges = true;

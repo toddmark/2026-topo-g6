@@ -149,7 +149,6 @@ export function tryParse(jsonString, defaultValue = {}) {
   try {
     return JSON.parse(jsonString);
   } catch (err) {
-    console.error(err);
     return defaultValue;
   }
 }
@@ -163,6 +162,14 @@ export function splitString({ data, symbol = ",", defaultValue = [] } = {}) {
   data = data.length ? data.split(symbol) : defaultValue;
 
   return data;
+}
+
+export function callFunction(func, defaultValue) {
+  if (typeof func === "function") {
+    defaultValue = func();
+  }
+
+  return defaultValue;
 }
 
 export function joinArray({ data, symbol = ",", filterEmpty = false } = {}) {

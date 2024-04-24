@@ -20,7 +20,7 @@ export default {
           {
             name: "ip",
             label: "IP地址",
-            width: 118,
+            width: 150,
             type: "IP",
             // router: {
             //   name: "terminalLocationDetail",
@@ -49,13 +49,13 @@ export default {
           {
             name: "linkIp",
             label: "接入设备",
-            width: 260,
+            width: 244,
             sortable: false,
           },
           {
             name: "linkPort",
             label: "接入端口",
-            width: 260,
+            width: 244,
             sortable: false,
           },
           {
@@ -152,7 +152,7 @@ export default {
           if (res.status == 200) {
             const data = getObject(res.data);
             const rows = getArray(data.rows);
-  
+
             this.page = rows;
             this.tableConfig.total = res.data.total;
           } else {

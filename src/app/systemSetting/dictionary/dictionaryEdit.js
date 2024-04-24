@@ -251,7 +251,7 @@ export default {
       });
     },
     createOption() {
-      this.form.options.push({})
+      this.form.options.push({ flag: "1" })
     },
     delOption(row, index) {
       this.form.options.splice(index, 1)

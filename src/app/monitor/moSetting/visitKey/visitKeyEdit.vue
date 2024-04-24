@@ -58,10 +58,10 @@
                     <hite-col :span="12" v-else>
                       <hite-form-item label="安全级别" prop="parameters.security" key="parameters.security">
                         <hite-select v-model="form.parameters.security" :options="[{
-                          label: 'auth_nopriv',
+                          label: 'authNoPriv',
                           value: 2
                         }, {
-                          label: 'auth_priv',
+                          label: 'authPriv',
                           value: 3
                         }]" first></hite-select>
                       </hite-form-item>
@@ -124,7 +124,7 @@
                     </hite-col>
                     <hite-col :span="12">
                       <hite-form-item label="端口" prop="parameters.port" key="parameters.port">
-                        <el-input-number v-model="form.parameters.port" :min="1" :max="8000" :controls="false"
+                        <hite-input-number v-model="form.parameters.port" :min="1" :max="8000" :controls="false"
                           placeholder="请输入" style="width:100%;" />
                       </hite-form-item>
                     </hite-col>

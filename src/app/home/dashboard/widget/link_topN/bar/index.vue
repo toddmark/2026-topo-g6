@@ -1,8 +1,11 @@
 <template>
   <div class="barChart-container">
     <div class="item-selected">
-      <span :class="{active: item.id == showIndicatorItem.id}" @click="itemChange(item)"
-            v-for="item in settingData.showItemsArray" :key="item.id">{{ item.label }}</span>
+      <span class="unit" v-if="settingData.graphProps.findIndex(p => p === 'showUnit') > -1">{{ colInfo && colInfo.unit }}</span>
+      <div class="item-wrapper">
+        <span :class="{active: item.id == showIndicatorItem.id}" @click="itemChange(item)"
+              v-for="item in settingData.showItemsArray" :key="item.id">{{ item.label }}</span>
+      </div>
     </div>
     <div ref="chart" style="width: 100%; height: calc(100% - 36px);"></div>
     <no-data v-show="isBeeper && showNoData"></no-data>
@@ -120,14 +123,6 @@ export default {
             data: seriesData
           }]
           this.options = {
-            title: {
-              left: 5,
-              show: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1,
-              subtext: this.colInfo.unit,
-              subtextStyle: {
-                color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
-              },
-            },
             tooltip: {
               className: 'port-detail-tooltip',
               formatter(params) {
@@ -145,10 +140,10 @@ export default {
               show: false
             },
             grid: {
-              top: 40,
+              top: 10,
               left: 20,
               right: 20,
-              bottom: 20,
+              bottom: 10,
             },
             xAxis: {
               type: 'category',
@@ -231,32 +226,38 @@ export default {
   .item-selected {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: space-between;
     margin-top: 8px;
     margin-bottom: 4px;
     margin-right: 8px;
-
-    span {
-      font-size: 14px;
-      height: 24px;
-      text-align: center;
-      line-height: 22px;
-      padding: 0 4px;
+    margin-left: 20px;
+    .unit {
       color: var(--basic-font-color);
-      border: 1px solid var(--dashboard-widget-item-border);
-
-      &:nth-child(n + 2) {
-        margin-left: -1px;
-      }
-
-      cursor: pointer;
-
-      &.active {
-        color: #39ADFF;
-        border: 1px solid #39ADFF;
-        z-index: 1;
+      font-size: 12px;
+    }
+    .item-wrapper {
+      span {
+        font-size: 14px;
+        height: 24px;
+        text-align: center;
+        line-height: 22px;
+        padding: 0 4px;
+        color: var(--basic-font-color);
+        border: 1px solid var(--dashboard-widget-item-border);
+        cursor: pointer;
+  
+        &:nth-child(n + 2) {
+          margin-left: -1px;
+        }
+        &.active {
+          position: relative;
+          color: #39ADFF;
+          border: 1px solid #39ADFF;
+          z-index: 1;
+        }
       }
     }
+
   }
 }
 </style>

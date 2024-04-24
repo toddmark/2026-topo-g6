@@ -113,7 +113,8 @@ export default {
           document.getElementById("mountNode").requestFullscreen();
           break;
         case "adjust":
-          this.graph.fitView(50);
+          // this.graph.fitView(0);
+          this.graph.fitView([20,20,200,20]);
           break;
         case "eagleEye":
           const domEagleEye =
@@ -325,7 +326,8 @@ export default {
 
           this.$nextTick(() => {
             // http://192.168.7.24:8585/browse/NMS2-1390?filter=10306
-            this.graph.changeData();
+            const saveData = this.graph.save();
+            this.graph.changeData(saveData);
             this.sortLayerOrder();
             nodes.forEach(item => {
               this.graph.setItemState(item, "selected", true);

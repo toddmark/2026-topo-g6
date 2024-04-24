@@ -639,6 +639,26 @@
       "title": "编辑健康规则"
     }
   ],
+  "northInterface": [
+    {
+      "name": "northInterfaceDetail",
+      "path": "detail/:id",
+      "url": "dev/northInterface/detail.vue",
+      "title": "北向接口详情"
+    },
+    {
+      "name": "northInterfaceAdd",
+      "path": "add",
+      "url": "dev/northInterface/detail.vue",
+      "title": "新增北向接口"
+    },
+    {
+      "name": "northInterfaceEdit",
+      "path": "edit/:id",
+      "url": "dev/northInterface/detail.vue",
+      "title": "编辑北向接口"
+    }
+  ],
   "trapRecognize": [
     {
       "name": "trapRecognizeAdd",
@@ -677,6 +697,26 @@
       "path": "trapTranslateView/:id",
       "url": "dev/trapTranslate/view.vue",
       "title": "Trap翻译详情"
+    }
+  ],
+  "pcb": [
+    {
+      "name": "pcbAdd",
+      "path": "pcbAdd/:resourceClass",
+      "url": "dev/pcb/pcbAdd.vue",
+      "title": "新增板卡"
+    },
+    {
+      "name": "pcbEdit",
+      "path": "pcbEdit/:id",
+      "url": "dev/pcb/pcbEdit.vue",
+      "title": "编辑板卡"
+    },
+    {
+      "name": "pcbDetail",
+      "path": "pcbDetail/:id",
+      "url": "dev/pcb/pcbDetail.vue",
+      "title": "板卡详情"
     }
   ]
 }

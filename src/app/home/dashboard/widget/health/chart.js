@@ -96,6 +96,11 @@ export default {
     },
     getFitnessStatusColor(status) {
       return this.imageJsonMap[status].color;
+    },
+    percentToNumber(percentStr) {
+      // 移除百分号
+      const numberStr = percentStr.replace('%', '');
+      return parseInt(numberStr * 100) / 100
     }
   },
 };

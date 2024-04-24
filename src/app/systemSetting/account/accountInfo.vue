@@ -108,12 +108,12 @@
 
             <hite-collapse-item title="角色信息" name="2">
               <main class="content">
-                <hite-form-item label="角色">
+                <hite-form-item label="角色" prop="tableRoleSelected">
                   <div class="main-table-container">
                     <hite-static-table
                       ref="tableSelected"
                       :value="
-                        tableRoleSelected.slice(
+                        form.tableRoleSelected.slice(
                           (currentPageSelected - 1) * pageSizeSelected,
                           currentPageSelected * pageSizeSelected
                         )
@@ -121,7 +121,7 @@
                       :config="tableConfigSelected"
                     >
                     </hite-static-table>
-                    <div class="pagination" v-show="tableRoleSelected.length / pageSizeSelected > 1">
+                    <div class="pagination" v-show="form.tableRoleSelected.length / pageSizeSelected > 1">
                       <el-pagination
                         @size-change="handleSizeChangeSelected"
                         @current-change="handleCurrentChangeSelected"

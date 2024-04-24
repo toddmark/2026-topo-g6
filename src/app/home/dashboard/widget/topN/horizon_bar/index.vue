@@ -79,6 +79,12 @@ export default {
             this.showNoData = true
             return
           }
+          let yLabelWidth = this.$refs.chart.offsetWidth  * 0.25
+          if(yLabelWidth < 100) {
+            yLabelWidth = 100
+          } else if(yLabelWidth > 200) {
+            yLabelWidth = 150
+          }
           this.showNoData = false
           if (this.myChart == null || this.myChart.isDisposed()) {
             this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
@@ -95,8 +101,8 @@ export default {
                 },
                 label: {
                   color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
-                  offset: [25, 0],
                   position: 'right',
+                  align: 'auto',
                   show: item.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
                 }
               }
@@ -164,6 +170,10 @@ export default {
                 }
               },
               axisLabel: {
+                width: yLabelWidth,
+                interval: 0,
+                overflow: 'truncate',
+                ellipsis: '...',
                 color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
               }
             },

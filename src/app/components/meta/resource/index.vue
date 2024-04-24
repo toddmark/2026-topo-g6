@@ -105,6 +105,10 @@ export default {
       type: Boolean,
       default: false,
     },
+    checkedChildren: { // 选择节点，是否自动选择子孙节点
+      type: Boolean,
+      default: false,
+    }
   },
   data() {
     return {
@@ -166,8 +170,9 @@ export default {
 
     changeHandle(val) {
       const getCheckedNodes = this.$refs["casc"].getCheckedNodes();
+      console.log("🚀 ~ changeHandle ~ getCheckedNodes:", getCheckedNodes.length)
 
-      this.checkChildren(getCheckedNodes);
+      this.multiple && this.checkedChildren && this.checkChildren(getCheckedNodes);
 
       if (!this.multiple) this.$refs.casc.dropDownVisible = false;
       this.$emit("input", val);

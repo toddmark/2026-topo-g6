@@ -173,6 +173,7 @@
                 style="width: 1241px; height: 353px"
               />
               <svg-icon
+                v-permission="[`knowledge:content:add`]"
                 :icon-class="
                   $$theme == 'dark'
                     ? 'fishbone-add-kb-dark'
@@ -201,7 +202,7 @@
                     name: 'alarmHistoryPage',
                     params: {
                       resourceId: form.resourceId,
-                      detectorId: form.detectorId,                   
+                      detectorId: form.detectorId,
                     },
                     query: { alarmType: form.alarmType, source: 'alarmDetail' },
                   })
@@ -468,95 +469,17 @@
     },
     data() {
       return {
-        indicatorItemTableConfig: {
-          selectMode: false,
-          columns: [
-            { name: "indicatorLabel", label: "指标名称", width: 100 },
-            // { name: "itemName", label: "指标项标识", width: 80 },
-            { name: "itemLabel", label: "指标项名称", width: 100 },
-            {
-              name: "keyValue", label: "键值", width: 80, hidden: () => {
-                return !this.isCollectionType
-              }
-            },
-            { name: "value", label: "采集值", type: 'template', width: 100 }
-          ],
-          operation: {
-            width: 80,
-            actions: [
-              {
-                label: "历史数据", icon: "&#xe633;", act: this.showRecoverChart, hide: true, validate: (row, index) => {
-                  return row.dataType != 'string' && row.dataType != 'enum' && !row.isKey && row.dataType != 'timetick' && (row.indicatorName != 'host_info' || (row.indicatorName == 'host_info' && row.itemName != 'uptime')) && (row.indicatorName != 'system' || (row.indicatorName == 'system' && row.itemName != 'upTime'));
-                }
-              },
-              {
-                label: "实时数据", icon: "&#xe632;", act: this.showAlarmChart, hide: true, validate: (row, index) => {
-                  return row.dataType != 'string' && row.dataType != 'enum' && !row.isKey && row.dataType != 'timetick' && row.indicatorName != 'ip_status' && row.indicatorName != 'dev_status' && this.form.resourceClass != 'Link' && this.form.resourceClass != 'PhysicalLink' && (row.indicatorName != 'host_info' || (row.indicatorName == 'host_info' && row.itemName != 'uptime')) && (row.indicatorName != 'system' || (row.indicatorName == 'system' && row.itemName != 'upTime'));
-                }
-              }
-            ]
-          },
-          sort: { column: 'value', order: 'desc' },
-          pageNum: 1,
-          pageSize: 15,
-        },
-        trapTableConfig: {
-          selectMode: false,
-          columns: [
-            { name: "key", label: "OID", width: 120, sortable: false },
-            { name: "value", label: "当前值", width: 120, sortable: false },
-            { name: "description", label: "描述", width: 180, sortable: false }
-          ],
-          sort: {},
-        },
-        ipTableConfig: {
-          selectMode: false,
-          columns: [
-            { name: "ip", label: "IP地址", sortable: false },
-            { name: "mac", label: "MAC地址", sortable: false },
-            { name: "linkIp", label: "接入设备", sortable: false },
-            { name: "linkPort", label: "接入端口", sortable: false }
-          ],
-          sort: {},
-        },
-        stormAlarmTableConfig: {
-          selectMode: false,
-          height: 330,
-          columns: [
-            { name: "resourceLabel", label: "资源名称", width: 120, sortable: false },
-            { name: "ip", label: "管理IP", width: 120, sortable: false },
-            { name: "portName", label: "端口名称", width: 120, sortable: false },
-            { name: "indicator", label: "指标名称", width: 120, sortable: false },
-            { name: "value", label: "监测值", type: "template", width: 180, sortable: false }
-          ],
-          sort: {},
-        },
         syslogLevel,
         syslogType,
         rules: {},
-        newMetricsForm: {
-          resourceClass: '',
-          resourceId: null,
-          indicatorId: null,
-          itemName: '',
-          alias: '',
-          unit: '',
-          keyValue: '',
-        },
-        showRecoverChartVisible: false,
-        showAlarmChartVisible: false,
-        alarmRuleDetailVisible: false,
         delayOptions: [{ value: 0, label: "0次" }, { value: 1, label: "1次" }, { value: 2, label: "2次" }, { value: 3, label: "3次" }],
         templateOptions: [],
         fishboneData: [],
         variableList: [],
         showMore: false,
         showEllipsis: false,
-        ipAlarmValueList: [],
-        ipAlarmRuleList: [],
         isCollectionType: false,
         columns: [],
-        indicatorItemPage: [],
       }
     },
     created() {
@@ -614,36 +537,6 @@
             alarmStatus: this.form.alarmStatus,
             left: 0
           })
-        }
-        if (this.form.alarmType == 'perf') {
-          if (this.form.detectorExpression?.isOffAlarm) {
-            this.getMetricsIfOffline();
-          } else {
-            if (this.form.indicatorId != null && this.form.indicatorId != '') {
-              this.getMetrics();
-            }
-          }
-        }
-        if (this.form.alarmType == 'trap') {
-          this.variableList = []
-          if (this.form.alarmValue && this.form.alarmValue.variable != null) {
-            for (let [k, v] of Object.entries(this.form.alarmValue.variable)) {
-              this.variableList.push({
-                key: k,
-                value: v,
-                description: ''
-              })
-            }
-          }
-        }
-        if (this.form.alarmType === "ip") {
-          if (isObject(this.form.alarmValue) && Object.keys(this.form.alarmValue).length > 0) {
-            this.ipAlarmValueList = [this.form.alarmValue];
-          }
-
-          if (this.form.detectorExpression) {
-            this.ipAlarmRuleList = [this.form.detectorExpression]
-          }
         }
         this.ensureLineLeftPosition()
         this.getNodeTemplateList()
@@ -777,15 +670,6 @@
       downFile(fileCode) {
         fileService.download(fileCode)
       },
-      toMetricsDetail() {
-        this.$toPage({
-          name: 'metricsDetail',
-          params: {
-            selectClass: this.form.resourceClass,
-            id: this.form.indicatorId
-          }
-        })
-      },
       openAddKbDialog() {
         this.$emit('openAddKbDialog')
       },
@@ -806,110 +690,117 @@
       downFile(fileCode) {
         fileService.download(fileCode)
       },
-      showRecoverChart(row) {
-        this.newMetricsForm.resourceClass = row.resourceClass
-        this.newMetricsForm.resourceId = row.resourceId
-        this.newMetricsForm.indicatorName = row.indicatorName
-        this.newMetricsForm.itemName = row.itemName
-        this.newMetricsForm.alias = row.keyValue != null && row.keyValue != '' ? row.indicatorLabel + '-' + row.itemLabel + '-' + row.keyValue : row.indicatorLabel + '-' + row.itemLabel
-        this.newMetricsForm.unit = row.unit
-        this.newMetricsForm.keyValue = row.keyValue
-        this.showRecoverChartVisible = true
-      },
-      showAlarmChart(row) {
-        this.newMetricsForm.resourceClass = row.resourceClass
-        this.newMetricsForm.resourceId = row.resourceId
-        this.newMetricsForm.indicatorId = row.indicatorId
-        this.newMetricsForm.indicatorName = row.indicatorName
-        this.newMetricsForm.itemName = row.itemName
-        this.newMetricsForm.alias = row.keyValue != null && row.keyValue != '' ? row.indicatorLabel + '-' + row.itemLabel + '-' + row.keyValue : row.indicatorLabel + '-' + row.itemLabel
-        this.newMetricsForm.unit = row.unit
-        this.newMetricsForm.keyValue = row.keyValue
-        this.newMetricsForm.lastValue = row.value
-        this.newMetricsForm.lastTime = this.form.alarmTime
-        this.showAlarmChartVisible = true
-      },
-      getMetrics() {
-        metricsService.getMetrics(this.form.indicatorId).then(res => {
-          if (res.status == 200) {
-            const metricsItems = res.data.items
-            this.isCollectionType = res.data.type == 'collection'
-            this.columns = res.data.items.map(item => ({
-              ...item,
-              name: item.name,
-              label: item.label + (item.unit != null && item.unit != '' ? '(' + item.unit + ')' : ''),
-            }))
-            this.indicatorItemPage = []
-            if (this.form.alarmValue) {
-              // const alarmValue = JSON.parse(this.form.alarmValue)
-              this.form.alarmValue.forEach(item => {
-                const entry = Object.entries(item)[0]
-                const indicatorItemName = entry[0]
-                const indicatorItemValue = entry[1]
-                const indicatorItem = metricsItems.find(c => c.name === indicatorItemName)
-                this.indicatorItemPage.push({
-                  resourceClass: this.form.resourceClass,
-                  resourceId: this.form.resourceId,
-                  indicatorId: res.data.id,
-                  indicatorName: res.data.name,
-                  indicatorLabel: res.data.label,
-                  itemName: indicatorItemName,
-                  itemLabel: indicatorItem.label,
-                  dataType: indicatorItem.dataType,
-                  value: indicatorItemValue,
-                  unit: indicatorItem.unit,
-                  keyValue: this.form.indicatorKey,
-                  dict: indicatorItem.dict
-                })
-              })
-            }
-          } else {
-            // this.$message.error(res.message);
-            this.$errorTip(res.message)
-          }
-        })
-      },
-      getMetricsIfOffline() {
-        const config = { filters: [], pageNum: 1, pageSize: 10000, sort: { column: "updatedTime", order: "desc" }, selectClass: this.form.resourceClass };
-
-        return metricsService.queryMetricsList(config, true).then(res => {
-          if (res.status == 200) {
-            const rows = res.data.rows;
-
-            this.indicatorItemPage = []
-
-            if (this.form.alarmValue) {
-              this.form.alarmValue.forEach(alarmValueItem => {
-                let indicator = null;
-                let indicatorItem = null;
-
-                indicator = rows.find((row) => row.name === alarmValueItem.indicator);
-
-                if (indicator) {
-                  indicatorItem = indicator.items.find((item) => item.name === alarmValueItem.indicatorItem);
-                }
-
-                this.indicatorItemPage.push({
-                  indicatorLabel: indicator?.label,
-                  itemName: indicatorItem?.name,
-                  keyValue: this.form.indicatorKey,
-                  value: alarmValueItem?.value,
-                  unit: indicatorItem?.unit || "",
-                  resourceClass: this.form.resourceClass,
-                  resourceId: this.form.resourceId,
-                  indicatorId: indicator?.id,
-                  indicatorName: indicator?.name,
-                  itemLabel: indicatorItem?.label,
-                  dataType: indicatorItem?.dataType,
-                  dict: indicatorItem.dict
-                })
-              })
-            }
-          } else {
-            this.$errorTip(res.message)
-          }
-        })
-      },
     }
   }
 </script>
+
+<style lang="scss" scoped>
+.msg-container {
+  padding: 24px 92px;
+  .side-msg-container {
+    .msg-head {
+      display: flex;
+      align-items: center;
+      .confirm-file,
+      .confirm-name {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        max-width: 150px;
+      }
+      .confirm-file {
+        color: rgb(57, 173, 255);
+        .confirm-file-title {
+          color: var(--basic-font-color);
+        }
+      }
+    }
+    .msg-body .confirm-msg {
+      word-break: break-all;
+    }
+  }
+
+  .left-msg-container {
+    width: 57%;
+    margin-right: auto;
+    .msg-head {
+      padding-left: 56px;
+      text-align: left;
+      height: 22px;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--basic-font-color);
+      line-height: 22px;
+      margin-bottom: 4px;
+      justify-content: start;
+      > span:nth-child(n + 2) {
+        margin-left: 24px;
+      }
+    }
+    .msg-body {
+      display: flex;
+      justify-content: flex-start;
+      align-items: flex-start;
+      .confirm-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        margin-right: 16px;
+      }
+      .confirm-msg {
+        flex: 1;
+        padding: 10px;
+        font-size: 14px;
+        font-weight: 400;
+        color: var(--basic-font-color);
+        line-height: 22px;
+        word-wrap: break-word;
+        text-align: left;
+        background: rgba(173, 211, 255, 0.4);
+        border-radius: 4px 4px 4px 4px;
+      }
+    }
+  }
+  .right-msg-container {
+    width: 57%;
+    margin-left: auto;
+    .msg-head {
+      padding-right: 56px;
+      text-align: right;
+      height: 22px;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--basic-font-color);
+      line-height: 22px;
+      margin-bottom: 4px;
+      justify-content: end;
+      > span:not(:last-child) {
+        margin-right: 24px;
+      }
+    }
+    .msg-body {
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-start;
+      .confirm-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        margin-left: 16px;
+      }
+      .confirm-msg {
+        flex: 1;
+        padding: 10px;
+        font-size: 14px;
+        font-weight: 400;
+        color: var(--basic-font-color);
+        line-height: 22px;
+        word-wrap: break-word;
+        text-align: left;
+        background: rgba(166, 166, 166, 0.2);
+        border-radius: 4px 4px 4px 4px;
+      }
+    }
+  }
+}
+</style>

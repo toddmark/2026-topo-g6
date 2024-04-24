@@ -195,7 +195,7 @@ export default {
     openReconnect(row, resolve, reject) {
       this.test.result = 0;
       this.test.resourceId = row.id;
-      // this.test.visible = true;
+      this.test.visible = true;
       this.reconnect(row, resolve, reject)
     },
 
@@ -228,6 +228,7 @@ export default {
         if (res.status == 200) {
           this.closeReconnect();
           this.refresh();
+          this.$success("设置成功");
           if (resolve) {
             resolve(res);
           }

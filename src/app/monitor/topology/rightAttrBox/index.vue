@@ -11,6 +11,7 @@
         v-if="editType === 'edge'"
         ref="edgeEdit"
         @updateNodeInfo="updateNodeInfo"
+        v-bind="$attrs"
       />
       <FloatImgVue
         v-if="editType === 'floatImg'"

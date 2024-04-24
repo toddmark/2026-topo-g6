@@ -42,7 +42,7 @@ export default {
       },
       rules: {
         label: [{ required: true, message: "不能为空", trigger: "blur" }],
-        ipRanges: [{ required: true, type: "array", message: "不能为空", trigger: "blur" }],
+        ipRanges: [{ required: true, type: "array", message: "不能为空" }],
         metaClasses: [{ required: true, message: "不能为空", trigger: "change" }],
       }
     }

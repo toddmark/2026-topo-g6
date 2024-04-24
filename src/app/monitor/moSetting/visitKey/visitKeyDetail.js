@@ -108,8 +108,7 @@ export default {
 
       if (!config) return;
 
-      if (name === "snmp") {
-        config.tool.label = "SNMP测试";
+      if (name === "snmp_conn") {
         config.params.oid = "1.3.6.1.2.1.1.2.0";
         config.params.handlerType = 1;
         config.params.port = 161;
@@ -119,7 +118,7 @@ export default {
         config.visible = true;
         this.act = config;
       } else if (name === "ssh") {
-        const { username: userName, password, port } = this.form.parameters;
+        const { username: userName, password, port, protocol } = this.form.parameters;
         config.params.userName = userName;
         config.params.password = password;
         config.params.port = port;

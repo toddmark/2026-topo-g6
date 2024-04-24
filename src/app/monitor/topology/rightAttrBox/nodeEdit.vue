@@ -146,6 +146,7 @@
             :active-value="true"
             :inactive-value="false"
             @change="updateNodeInfo"
+            :disabled="form.comboId !== undefined"
           >
           </hite-switch>
         </hite-form-item>
@@ -188,7 +189,7 @@
             @change="updateNodeInfo"
             v-model="form.config.fontSize"
             :min="12"
-            :max="50"
+            :max="Math.round((form.width * 12) / 50)"
             class="node-edit-form-text-size"
           />
         </hite-form-item>
@@ -653,17 +654,26 @@ export default {
     },
 
     virtualNodeTreeCheck(data, { checkedNodes, checkedKeys }) {
-      if (this.$refs.virtualNodeTree.getCheckedKeys().length === 0) {
+      const selectedLength = this.$refs.virtualNodeTree.getCheckedKeys().length;
+      console.log(
+        "🚀 ~ virtualNodeTreeCheck ~ selectedLength:",
+        selectedLength
+      );
+      if (selectedLength === 0) {
         this.$refs.virtualNodeTree.setCheckedNodes([]);
       } else {
         this.$refs.virtualNodeTree.setCheckedNodes([data]);
       }
 
-      this.form.config.virtualNode = {
-        id: data.id,
-        isLeaf: data.isLeaf,
-        label: data.label,
-      };
+      if (selectedLength === 0) {
+        this.form.config.virtualNode = {};
+      } else {
+        this.form.config.virtualNode = {
+          id: data.id,
+          isLeaf: data.isLeaf,
+          label: data.label,
+        };
+      }
 
       this.$emit("updateNodeInfo", this.form);
     },
@@ -771,14 +781,16 @@ export default {
 
     getContextMenuInfo(metaClass) {
       toolService.getContextMenu(metaClass).then((res) => {
-        const originData = res.data.map((item) => {
-          return {
-            id: item.columnValue,
-            label: item.columnLabel,
-            name: item.columnValue,
-            checked: item.selected,
-          };
-        });
+        const originData = res.data
+          .map((item) => {
+            return {
+              id: item.columnValue,
+              label: item.columnLabel,
+              name: item.columnValue,
+              checked: item.selected,
+            };
+          })
+          .filter((item) => item.label);
         const { config } = this.form;
         this.origin.contextMenuTreeData = JSON.parse(
           JSON.stringify(originData)

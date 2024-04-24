@@ -61,7 +61,7 @@ export default {
       let user = this.$store.getters.userInfo;
       let res = [];
       for (let i = 0; i < data.length; i++) {
-        const devMode = localStorage.getItem('devMode')
+        const devMode = sessionStorage.getItem('devMode')
         if (data[i].name == "dev" && user.name != "dev" && devMode != 'devManager') {
           continue;
         } else {

@@ -86,7 +86,7 @@ export default {
           { name: "indicator", label: "采集指标标识", width:100},
           { name: "label", label: "采集指标名称", width:120, type:"template" },
           { name: "interval", label: "采集频率", type: 'enum', enum: 'monitor_sampling_interval', width:100},
-          { name: "persistence", label: "持久化", width:100, type:"template", sortable: false},
+          { name: "persistence", label: "历史记录", width:100, type:"template", sortable: false},
         ],
       },
       indicatorTableConfigOp: {
@@ -108,7 +108,7 @@ export default {
           { name: "indicator", label: "采集指标标识", width:100},
           { name: "label", label: "采集指标名称", width:120, type:"template" },
           { name: "interval", label: "采集频率", type: 'enum', enum: 'monitor_sampling_interval', width:100},
-          { name: "persistence", label: "持久化", width:100, type:"template", sortable: false},
+          { name: "persistence", label: "历史记录", width:100, type:"template", sortable: false},
         ],
         operation:{
           width: 60,
@@ -539,7 +539,7 @@ export default {
       return Promise.all([p1, p2]).then(ps => {
         if (ps[1].status == 200) {
           this.form = ps[1].data
-          this.form.offlineRuleId = this.form.offlineData? this.form.offlineData.id: null
+          this.$set(this.form, 'offlineRuleId', this.form.offlineData? this.form.offlineData.id: null)
           this.alarmRulePage = {}
           this.form.detectors.forEach(detector => {
             if(!this.alarmRulePage[detector.indicator.name]) {

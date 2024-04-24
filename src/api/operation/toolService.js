@@ -23,6 +23,7 @@ const checkConnection = ({ params, data }) => {
     url: `/api/v1/tool/${appId}/${type}/checkConnection`,
     method: "post",
     data,
+    timeout: 0,
   });
 };
 

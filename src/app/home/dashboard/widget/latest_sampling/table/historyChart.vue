@@ -243,10 +243,14 @@ export default {
                   return ''
                 }
                 let str = ''
-                str += utils.timestampToString(params[0].value[0], 'MM-dd HH:mm') + "<br />";
                 params.forEach(param => {
-                  str += param.marker + this.__tFormatUnit(param.value[1], param.value[2]) + "<br />";
+                  if(param.value[1] != null) {
+                    str += param.marker + this.__tFormatUnit(param.value[1], param.value[2]) + "<br />";
+                  }
                 })
+                if(str) {
+                  str = utils.timestampToString(params[0].value[0], 'MM-dd HH:mm') + "<br />" + str;
+                }
                 return str;
               }
             },
@@ -460,7 +464,7 @@ export default {
           this.options.xAxis.max = this.form.endTime
           this.options.xAxis.data = xAxisArr
           this.options.yAxis = yAxisOptions
-          this.options.seriesData = seriesData
+          this.options.series = seriesData
           this.myChart.setOption(this.options, true)
         } else {
           // this.$message.error(res.message);

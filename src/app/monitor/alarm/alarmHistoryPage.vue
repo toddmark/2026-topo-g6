@@ -29,7 +29,7 @@
                 {{ data.row.alarmValue != null && data.row.alarmValue != '' && JSON.parse(data.row.alarmValue).label }}
               </template>
               <template v-if="data.column.name === 'indicatorLabel'">
-                {{ data.row.indicatorKey + data.row.indicatorLabel }}
+                {{ (data.row.indicatorKey != null && data.row.indicatorKey !== ''? data.row.indicatorKey.split(':')[1]: '') + data.row.indicatorLabel }}
               </template>
               <template v-if="data.column.name == 'resourceLabel'">
                 <a

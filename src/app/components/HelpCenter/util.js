@@ -30,13 +30,13 @@ export const formatList = ({ list, word, category }) => {
     if (typeof index === "number") {
       formattedItem = formatted[index];
     } else {
-      formattedItem = { title, children: [] };
+      formattedItem = { title: keywordsColorful(title, word), children: [] };
       record[title] = formatted.length;
       formatted.push(formattedItem);
     }
 
     if (typeof content === "string") {
-      const child = { title: subTitle, category, content: keywordsColorful(content, word), _data: item };
+      const child = { title: keywordsColorful(subTitle, word), category, content: keywordsColorful(content, word), _data: item };
       formattedItem.children.push(child);
     }
   });

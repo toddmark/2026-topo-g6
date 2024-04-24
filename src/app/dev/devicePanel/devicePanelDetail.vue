@@ -123,6 +123,12 @@
                     <el-input-number v-model="form.height" :min="400" controls-position="right" disabled></el-input-number>
                   </div>
                 </div>
+                <div class="bar-item">
+                  <span class="item-label">缩放比例(%)</span>
+                  <div class="item-content">
+                    <el-input-number v-model="form.scalingRate" :min="40" :max="500" controls-position="right"></el-input-number>
+                  </div>
+                </div>
               </main>
               <section class="designer-content">
                 <div class="canvas" :style="{width: form.width + 'px', height: form.height + 'px', display: (form.shardType == 2 || form.shardType == 4)? 'flex': 'block'}">
@@ -262,7 +268,8 @@
                     </div>
                   </template>
                   <div class="canvas-segment panel-canvas" :style="'width: ' + panelWidth + 'px; height:' + panelHeight + 'px; padding: 1px 2px;'">
-                    <div :id="mountNodeId" key="3" :style="'background: url(ops/api/v1/icon/download/' + form.background + ')  50% 50% no-repeat; height: 100%;'"></div>
+                    <img class="panel-background" :src="'ops/api/v1/icon/download/' + form.background" v-if="form.background" :style="'transform: translate(-50%, -50%)'">
+                    <div :id="mountNodeId" key="3" style="display: flex; justify-content: center; align-items: center; width: 100%; height: 100%; overflow: hidden; position: absolute; left: 0px; top: 0px;"></div>
                   </div>
                   <template v-if="form.shardType == 1 || form.shardType == 4">
                     <div class="canvas-segment sum-canvas" key="4" v-if="form.shardType == 1" :style="'width: 100%; height:' + (form.height * (100 - form.shardPercent) / 100) + 'px; border-top: 1px dashed var(--basic-border-color);'">
@@ -460,6 +467,11 @@
         }
         
       }
+      .pcb-element {
+        width: 24px;
+        height: 24px;
+        background: #147BF4;
+      }
     }
     .designer-content {
       padding-top: 10px;
@@ -473,6 +485,11 @@
         background: var(--basic-bg-color);
         .panel-canvas {
           overflow: auto;
+          .panel-background {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+          }
         }
         .canvas-segment {
           box-sizing: border-box;
@@ -669,31 +686,4 @@
   bottom: 140px;
   border: 1px solid #e2e2e2;
 }
-</style>
-<style lang="scss">
-  .port-context-menu {
-    width: 140px;
-    background: var(--basic-bg-color);
-    box-shadow: 0px 0px 6px 0px rgba(0,0,0,0.2);
-    border-radius: 4px 4px 4px 4px;
-    opacity: 1;
-    border: 1px solid var(--basic-border-color);
-    .port-context-menu-ul {
-      padding: 0;
-      margin-top: 7px;
-      margin-bottom: 7px;
-      li {
-        height: 32px;
-        line-height: 32px;
-        color: var(--basic-font-color);
-        font-size: 14px;
-        font-weight: 400;
-        text-align: center;
-        &:hover {
-          background: rgba(20,123,244,0.2);
-          color: #39ADFF;
-        }
-      }
-    }
-  }
 </style>

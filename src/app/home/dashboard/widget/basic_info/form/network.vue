@@ -6,9 +6,9 @@
     ref="form"
     class="content-form"
   >
-    <main class="content">
+    <main class="content" ref="tableBody">
       <table border="0" class="base_info-table">
-        <tbody class="table-body" ref="tableBody">
+        <tbody class="table-body">
         <tr class="tr">
           <th>资源名称</th>
           <hite-tooltip effect="dark" :content="form.label" :disabled="form.label == null || form.label == ''"
@@ -29,13 +29,8 @@
             <td>{{ form.ip }}</td>
           </hite-tooltip>
           <th>厂商</th>
-          <hite-tooltip effect="dark" :disabled="form.manufacturer == null || form.manufacturer == ''"
+          <hite-tooltip effect="dark" :content="__translateByEnum('network_manufacturer', form.manufacturer)" :disabled="form.manufacturer == null || form.manufacturer == ''"
                         placement="top-start">
-              <span slot="content">
-                {{
-                  $store.getters.dictionaryInfo['network_manufacturer'].options.find(v => v.value == form.manufacturer) != null ? $store.getters.dictionaryInfo['network_manufacturer'].options.find(v => v.value == form.manufacturer).label : form.manufacturer
-                }}
-              </span>
               <td>
                 <hite-enum v-model="form.manufacturer" enum="network_manufacturer"></hite-enum>
               </td>
@@ -154,11 +149,6 @@ export default {
         alarmList: []
       },
       isBeeper: false,
-      urgencyCount: 0,
-      seniorCount: 0,
-      lurgencyCount: 0,
-      generalCount: 0,
-      hintCount: 0,
       lineClampNum: 3,
       remarkTdHeight: 36,
       borderBottom: 4,
@@ -189,25 +179,7 @@ export default {
             this.form.systemDesc = ''
           }
           this.$refs.systemDesc.innerHTML = this.form.systemDesc
-          this.urgencyCount = 0
-          this.seniorCount = 0
-          this.lurgencyCount = 0
-          this.generalCount = 0
-          this.hintCount = 0
           this.calcUpTime(this.form)
-          this.form.alarmList.forEach(item => {
-            if (item.alarmLevel == 1) {
-              this.hintCount += item.count
-            } else if (item.alarmLevel == 2) {
-              this.generalCount += item.count
-            } else if (item.alarmLevel == 3) {
-              this.lurgencyCount += item.count
-            } else if (item.alarmLevel == 4) {
-              this.seniorCount += item.count
-            } else if (item.alarmLevel == 5) {
-              this.urgencyCount += item.count
-            }
-          })
         } else {
           this.$refs.errNotice.open(res.message)
         }

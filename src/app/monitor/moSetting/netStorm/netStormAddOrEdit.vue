@@ -214,6 +214,7 @@
                     <hite-col :span="12">
                       <hite-form-item label="采集器">
                         <samplingSelect
+                          @change="samplingSelectChange"
                           :disabled="ifDetailMode"
                           v-model="form.collectorId"
                         ></samplingSelect>
@@ -462,7 +463,7 @@
                 <hite-form-item label="采集器名称">
                   <hite-input
                     class="float-collect"
-                    v-model="testResultForm.collectorServerLabel"
+                    v-model="selectedLabel"
                     readonly
                   />
                 </hite-form-item>
@@ -763,6 +764,7 @@ export default {
         },
       },
       noticeMethodOptions: [],
+      selectedLabel: "",
     };
   },
 
@@ -988,7 +990,6 @@ export default {
     },
 
     renderLinkTable(data, init = false) {
-      console.trace(init);
       // console.log("🚀 ~ renderLinkTable ~ data:", data)
       this.clearSpan();
       this.linksTable = data.map((item) => {
@@ -1419,6 +1420,10 @@ export default {
             this.renderLinkTable(nodeData, true);
           }
         });
+    },
+
+    samplingSelectChange(id, item) {
+      this.selectedLabel = item.label;
     },
   },
 };

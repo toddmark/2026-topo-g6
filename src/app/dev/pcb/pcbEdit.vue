@@ -1,0 +1,611 @@
+<template>
+  <div class="container pcbEdit-container">
+    <section class="main-collapse-wrapper">
+      <div class="btns-wrapper">
+        <hite-button @click="goback">返回</hite-button>
+        <hite-button :disabled="!unsave" @click="save">保存</hite-button>
+        <hite-button @click="goAdd">新增</hite-button>
+      </div>
+      <section class="main-content">
+        <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form" class="content-form">
+          <el-tabs type="card" v-model="currentTab" :class="{ 'designer-tabs': currentTab === 'designer' }">
+            <el-tab-pane label="概览" name="basic">
+              <main class="content">
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="型号" prop="model">
+                      <hite-input v-model="form.model" maxlength="20"></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="标记">
+                      <hite-select
+                        v-model="form.flag"
+                        enum="system_flag"
+                        disabled
+                      ></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="资源类型" prop="resourceClass">
+                      <meta-resource
+                        v-model="form.resourceClass"
+                        :root="root"
+                        disabled
+                      ></meta-resource>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+              </main>
+            </el-tab-pane>
+            <el-tab-pane label="板卡设计" name="designer" class="designer-tab">
+              <main class="tool-bar">
+                <div class="bar-item">
+                  <el-dropdown placement="bottom-start">
+                    <svg-icon icon-class="device-panel-port-add" style="width: 24px; height: 24px;"/>
+                    <el-dropdown-menu slot="dropdown"  class="port-sel-dropdown-menu">
+                      <el-dropdown-item draggable="true">
+                        <hite-tooltip content="电口" placement="right">
+                          <span
+                            @dragstart="dragStartElement(1)"
+                            @dragend="dragEndElement"
+                            class="add-item"
+                            draggable="true"
+                          >
+                            <!-- <svg-icon icon-class="device-panel-electric-rotate" style="width: 40px; height: 40px;"/> -->
+                            <img src="/static/images/devicePanel/device-panel-electric-rotate.svg"  style="width: 40px; height: 40px;">
+                          </span>
+                        </hite-tooltip>
+                      </el-dropdown-item>
+                      <el-dropdown-item draggable="true">
+                        <hite-tooltip content="光口" placement="right">
+                          <span
+                            @dragstart="dragStartElement(2)"
+                            @dragend="dragEndElement"
+                            class="add-item"
+                            draggable="true"
+                          >
+                            <!-- <svg-icon icon-class="device-panel-optical-rotate" style="width: 40px; height: 40px;"/> -->
+                            <img src="/static/images/devicePanel/device-panel-optical-rotate.svg"  style="width: 40px; height: 40px;">
+                          </span>
+                        </hite-tooltip>
+                      </el-dropdown-item>
+                      <el-dropdown-item draggable="true">
+                        <hite-tooltip content="光电混合" placement="right">
+                          <span
+                            @dragstart="dragStartElement(3)"
+                            @dragend="dragEndElement"
+                            class="add-item"
+                            draggable="true"
+                          >
+                            <img src="/static/images/devicePanel/device-panel-hybrid-rotate.svg"  style="width: 80px; height: 40px;">
+                          </span>
+                        </hite-tooltip>
+                      </el-dropdown-item>
+                    </el-dropdown-menu>
+                  </el-dropdown>
+                </div>
+                <div class="bar-item" style="cursor: pointer;" @click="popPortSetting">
+                  <svg-icon icon-class="device-panel-port-setting" style="width: 24px; height: 24px;"/>
+                </div>
+                <div class="bar-item">
+                  <span class="item-label">端口标注</span>
+                  <div class="item-content">
+                    <hite-select v-model="form.showType" :options="showTypeOptions" placeholder="请选择" @change="repaintG6"></hite-select>
+                  </div>
+                </div>
+                <div class="bar-item">
+                  <span class="item-label">标注颜色</span>
+                  <div style="margin-left: 8px;">
+                    <hite-color-picker
+                      v-model="form.fontColor"
+                      @change="activeChangeColor"
+                    />
+                  </div>
+                </div>
+                <div class="bar-item">
+                  <div class="split-line"></div>
+                </div>
+                <div class="bar-item">
+                  <img-setting v-model="form.background" :category="category" :uploadCategory="uploadCategory" v-if="showBackground">
+                    <svg-icon icon-class="device-panel-bg-settings" style="width: 24px; height: 24px;" slot="img-cover" />
+                  </img-setting>
+                </div>
+                <div class="bar-item">
+                  <span class="item-label">宽</span>
+                  <div class="item-content">
+                    <el-input-number v-model="form.width" :min="40" controls-position="right" @change="resizeG6"></el-input-number>
+                  </div>
+                </div>
+                <div class="bar-item">
+                  <span class="item-label">高</span>
+                  <div class="item-content">
+                    <el-input-number v-model="form.height" :min="40" controls-position="right" @change="resizeG6"></el-input-number>
+                  </div>
+                </div>
+              </main>
+              <section class="designer-content">
+                <div class="canvas" :style="{width: form.width + 'px', height: form.height + 'px'}">
+                  <div :id="mountNodeId" key="3" style="display: flex; justify-content: center; align-items: center;" :style="'background: url(ops/api/v1/icon/download/' + form.background + ')  50% 50% no-repeat; height: 100%;'"></div>
+                </div>
+              </section>
+            </el-tab-pane>
+          </el-tabs>
+        </hite-form>
+      </section>
+    </section>
+    <hite-dialog title="端口配置" :visible.sync="portSettingVisible" width="800px" :appendToBody="false" @close="portSettingVisible = false">
+      <div class="dialog-wrapper">
+        <div class="dialog-table">
+          <div class="table">
+            <div class="table-header">
+              <div class="tr">
+                <span>
+                  端口类型
+                </span>
+                <span>
+                  图片宽
+                </span>
+                <span>
+                  图片高
+                </span>
+                <span>
+                  连接
+                </span>
+                <span>
+                  断开
+                </span>
+                <span>
+                  禁用
+                </span>
+                <span>
+                  未知
+                </span>
+              </div>
+            </div>
+            <div class="table-body">
+              <div class="tr">
+                <span>电口</span>
+                <span>
+                  <el-input-number v-model="portSettingForm['electric'].width" :min="1" controls-position="right" style="width: 200px;"></el-input-number>
+                </span>
+                <span>
+                  <el-input-number v-model="portSettingForm['electric'].height" :min="1" controls-position="right" style="width: 200px;"></el-input-number>
+                </span>
+                <span class="port-img-span">
+                  <div class="img-frame">
+                    <img-setting
+                      ref="imgSetting"
+                      v-model="portSettingForm['electric'].working"
+                      :wh="28"
+                      category="panel.port"
+                    >
+                    </img-setting>
+                  </div>
+                </span>
+                <span class="port-img-span">
+                  <div class="img-frame">
+                    <img-setting
+                      ref="imgSetting"
+                      v-model="portSettingForm['electric'].notWorking"
+                      :wh="28"
+                      category="panel.port"
+                    >
+                    </img-setting>
+                  </div>
+                </span>
+                <span class="port-img-span">
+                  <div class="img-frame">
+                    <img-setting
+                      ref="imgSetting"
+                      v-model="portSettingForm['electric'].shutDown"
+                      :wh="28"
+                      category="panel.port"
+                    >
+                    </img-setting>
+                  </div>
+                </span>
+                <span class="port-img-span">
+                  <div class="img-frame">
+                    <img-setting
+                      ref="imgSetting"
+                      v-model="portSettingForm['electric'].blank"
+                      :wh="28"
+                      category="panel.port"
+                    >
+                    </img-setting>
+                  </div>
+                </span>
+              </div>
+              <div class="tr">
+                <span>光口</span>
+                <span>
+                  <el-input-number v-model="portSettingForm['optical'].width" :min="1" controls-position="right" style="width: 200px;"></el-input-number>
+                </span>
+                <span>
+                  <el-input-number v-model="portSettingForm['optical'].height" :min="1" controls-position="right" style="width: 200px;"></el-input-number>
+                </span>
+                <span class="port-img-span">
+                  <div class="img-frame">
+                    <img-setting
+                      ref="imgSetting"
+                      v-model="portSettingForm['optical'].working"
+                      :wh="28"
+                      category="panel.port"
+                    >
+                    </img-setting>
+                  </div>
+                </span>
+                <span class="port-img-span">
+                  <div class="img-frame">
+                    <img-setting
+                      ref="imgSetting"
+                      v-model="portSettingForm['optical'].notWorking"
+                      :wh="28"
+                      category="panel.port"
+                    >
+                    </img-setting>
+                  </div>
+                </span>
+                <span class="port-img-span">
+                  <div class="img-frame">
+                    <img-setting
+                      ref="imgSetting"
+                      v-model="portSettingForm['optical'].shutDown"
+                      :wh="28"
+                      category="panel.port"
+                    >
+                    </img-setting>
+                  </div>
+                </span>
+                <span class="port-img-span">
+                  <div class="img-frame">
+                    <img-setting
+                      ref="imgSetting"
+                      v-model="portSettingForm['optical'].blank"
+                      :wh="28"
+                      category="panel.port"
+                    >
+                    </img-setting>
+                  </div>
+                </span>
+              </div>
+              <div class="tr">
+                <span>光电混合</span>
+                <span>
+                  <el-input-number v-model="portSettingForm['hybrid'].width" :min="1" controls-position="right" style="width: 200px;"></el-input-number>
+                </span>
+                <span>
+                  <el-input-number v-model="portSettingForm['hybrid'].height" :min="1" controls-position="right" style="width: 200px;"></el-input-number>
+                </span>
+                <span class="port-img-span">
+                  <div class="hybrid-section">
+                    <div class="img-frame">
+                      <hite-img :code="hybridCode" alt="" style="width: 28px; height: 28px;" />
+                    </div>
+                    <el-dropdown placement="bottom-start" @command="handleCommand">
+                      <span class="hibrid-spinner"><i class="spinner-icon el-icon-caret-bottom"></i></span>
+                      <el-dropdown-menu slot="dropdown" class="port-sel-dropdown-menu" v-if="portSettingVisible">
+                        <el-dropdown-item :command="hybridElectricLink">
+                          <div class="img-wrapper">
+                            <span class="img-title">
+                              电口连接
+                            </span>
+                            <div class="img-icon">
+                              <img-setting
+                                ref="imgSetting"
+                                v-model="hybridElectricLink"
+                                :wh="32"
+                                category="panel.port"
+                              >
+                              </img-setting>
+                            </div>
+                          </div>
+                        </el-dropdown-item>
+                        <el-dropdown-item :command="hybridOpticalLink">
+                          <div class="img-wrapper">
+                            <span class="img-title">
+                              光口连接
+                            </span>
+                            <div class="img-icon">
+                              <img-setting
+                                ref="imgSetting"
+                                v-model="hybridOpticalLink"
+                                :wh="32"
+                                category="panel.port"
+                              >
+                              </img-setting>
+                            </div>
+                          </div>
+                        </el-dropdown-item>
+                      </el-dropdown-menu>
+                    </el-dropdown>
+                  </div>
+                </span>
+                <span class="port-img-span">
+                  <div class="img-frame">
+                    <img-setting
+                      ref="imgSetting"
+                      v-model="portSettingForm['hybrid'].notWorking"
+                      :wh="28"
+                      category="panel.port"
+                    >
+                    </img-setting>
+                  </div>
+                </span>
+                <span class="port-img-span">
+                  <div class="img-frame">
+                    <img-setting
+                      ref="imgSetting"
+                      v-model="portSettingForm['hybrid'].shutDown"
+                      :wh="28"
+                      category="panel.port"
+                    >
+                    </img-setting>
+                  </div>
+                </span>
+                <span class="port-img-span">
+                  <div class="img-frame">
+                    <img-setting
+                      ref="imgSetting"
+                      v-model="portSettingForm['hybrid'].blank"
+                      :wh="28"
+                      category="panel.port"
+                    >
+                    </img-setting>
+                  </div>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="default" @click="portSettingVisible = false">取消</hite-button>
+        <hite-button @click="confirmPortSetting">确定</hite-button>
+      </div>
+    </hite-dialog>
+  </div>
+</template>
+
+<script src="./pcbEdit.js">
+</script>
+
+<style lang="scss" scoped>
+.pcbEdit-container {
+  .main-content {
+    margin-left: -8px;
+    margin-right: -8px;
+  }
+  .content-form {
+    height: 100%;
+  }
+  .designer-tabs {
+    height: 100%;
+  }
+  .designer-tab {
+    height: 100%;
+    .tool-bar {
+      height: 40px;
+      padding-left: 8px;
+      padding-right: 8px;
+      background: var(--el-collapse-item__header-bg);
+      display: flex;
+      align-items: center;
+      .bar-item {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        &:nth-child(n + 2) {
+          margin-left: 16px;
+        }
+        .item-label {
+          font-size: 14px;
+          white-space: nowrap;
+          color: var(--basic-font-color);
+        }
+        .item-content {
+          margin-left: 8px;
+          min-width: 110px;
+          .el-select, .el-input-number {
+            max-width: 160px;
+          }
+        }
+        .split-line {
+          display: inline-block;
+          width: 1px;
+          height: 16px;
+          background: var(--leftside-body-border-color);
+        }
+
+      }
+    }
+    .designer-content {
+      padding-top: 10px;
+      padding-bottom: 10px;
+      min-height: calc(100% - 40px);
+      background: var(--tags-view-bg);
+      .canvas {
+        box-sizing: content-box;
+        margin: 75px auto 0;
+        overflow: auto;
+        border: 1px solid var(--right-main-section-border-left);
+        background: var(--basic-bg-color);
+      }
+    }
+  }
+  ::v-deep {
+    .el-tabs__content {
+      height: calc(100% - 41px);
+      overflow: auto;
+    }
+  }
+  .table {
+    display: table;
+    width: 100%;
+    border-collapse:collapse;
+    .table-header {
+      display: table-header-group;
+      background: var(--breadcrumb-nav-bg);
+      .tr {
+        display: table-row;
+        height: 40px;
+        >span {
+          display: table-cell;
+          padding-left: 16px;
+          font-size: 14px;
+          font-weight: 600;
+          text-align: center;
+          color: var(--basic-font-color);
+          vertical-align: middle;
+          &:last-child {
+            padding-right: 16px;
+          }
+        }
+      }
+    }
+    .table-body {
+      display: table-row-group;
+      .tr {
+        display: table-row;
+        height: 48px;
+        >span {
+          display: table-cell;
+          padding-left: 16px;
+          font-size: 14px;
+          font-weight: 400;
+          text-align: center;
+          color: var(--basic-font-color);
+          vertical-align: middle;
+          &:last-child {
+            padding-right: 16px;
+          }
+          &.port-img-span {
+            padding-left: 24px;
+          }
+        }
+        .img-frame {
+          width: 32px;
+          height: 32px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          border-radius: 2px 2px 2px 2px;
+          border: 1px solid var(--basic-border-color);
+          background: var(--el-dialog__body-bg);
+          ::v-deep {
+            .el-popover__reference-wrapper {
+              .img-cover-box {
+                .main-icon {
+                  border-radius: 0;
+                }
+              }
+            }
+          }
+        }
+        .hybrid-section {
+          display: flex;
+          justify-content: flex-start;
+          align-items: center;
+          margin-right: -18px;
+          .hibrid-spinner {
+            display: inline-block;
+            height: 32px;
+            line-height: 32px;
+            padding-left: 3px;
+            padding-right: 3px;
+            cursor: pointer;
+            .spinner-icon {
+              font-size: 10px;
+              color: var(--basic-font-color);
+            }
+          }
+        }
+      }
+    }
+  }
+}
+.add-item {
+  display: inline-block;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  width: 80px;
+  height: 40px;
+  text-align: center;
+  cursor: move;
+}
+
+.port-sel-dropdown-menu {
+  .el-dropdown-menu__item {
+    cursor: default;
+    .img-wrapper {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      .img-title {
+        margin-right: 8px;
+        color: var(--basic-font-color);
+      }
+      .img-icon {
+        cursor: pointer;
+      }
+    }
+  }
+}
+
+.topo-tools-align-type-style {
+  margin: 2px;
+  p {
+    padding-left: 4px;
+    width: 140px;
+    height: 34px;
+    line-height: 34px;
+    color: var(--basic-font-color);
+    font-size: 14px;
+    cursor: pointer;
+    &:hover {
+      color: var(--text-color-hover);
+      background: var(--text-color-hover20);
+    }
+    .icon {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+    }
+    .label {
+      vertical-align: super;
+    }
+  }
+}
+
+</style>
+<style lang="scss">
+  .port-context-menu {
+    width: 140px;
+    background: var(--basic-bg-color);
+    box-shadow: 0px 0px 6px 0px rgba(0,0,0,0.2);
+    border-radius: 4px 4px 4px 4px;
+    opacity: 1;
+    border: 1px solid var(--basic-border-color);
+    z-index: 999;
+    .port-context-menu-ul {
+      padding: 0;
+      margin-top: 7px;
+      margin-bottom: 7px;
+      li {
+        height: 32px;
+        line-height: 32px;
+        color: var(--basic-font-color);
+        font-size: 14px;
+        font-weight: 400;
+        text-align: center;
+        &:hover {
+          background: rgba(20,123,244,0.2);
+          color: #39ADFF;
+        }
+      }
+    }
+  }
+</style>

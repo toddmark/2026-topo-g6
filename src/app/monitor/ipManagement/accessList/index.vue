@@ -25,6 +25,16 @@
                 <hite-enum :value="data.row.ipStatus" enum="ip_monitor_status"></hite-enum>
               </div>
             </template>
+            <template v-if="data.column.name == 'resourceLabel'">
+              <a
+                v-if="data.row.metaClass && !['ipDevice', 'unknownSwitch'].includes(data.row.metaClass)"
+                @click="$toPage({name: 'performanceDetail', params:{id: data.row.resourceId, meta: data.row.metaClass}})"
+                style="color:#18AFFF;white-space: nowrap;"
+              >
+                {{ data.row.resourceLabel }}
+              </a>
+              <span v-else style="color: var(--basic-font-color);">{{ data.row.resourceLabel || "--" }}</span>
+            </template>
           </template>
         </hite-main-table>
       </div>

@@ -42,7 +42,7 @@ export default {
         formDataService.save(this.formName, this.object).then(res => {
           if (res.status == 200) {
             this.$success("保存成功");
-            this.$toPage("resourceDB", true);
+            this.$toPage({name: "resourceEdit", params: {id: res.data.id, meta: res.data.metaClass}}, true);
           }else{
             this.$errorTip("保存失败:" +res.message);
           }

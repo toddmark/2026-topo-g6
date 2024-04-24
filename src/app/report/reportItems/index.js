@@ -40,12 +40,6 @@ export default {
             } else if (row.status == "3") {
               return { color: "#E46043" }
             }
-          } else if(column.property == 'reportName') {
-            if(row.status == '2') {
-              return { color: "#18AFFF" }
-            } else {
-              return { color: "var(--basic-font-color)" }
-            }
           }
         },
         columns:[
@@ -56,8 +50,8 @@ export default {
           { name: "reportRuleName", label: "报表规则", width:120, search: false, hidden: () => {
             return this.currLevel == 3
           }},
-          { name: "createdTime", label: "开始时间", type: Date, width:100},
-          { name: "endTime", label: "结束时间", type: Date, width:100},
+          { name: "createdTime", label: "开始时间", type: Date, width:150},
+          { name: "endTime", label: "结束时间", type: Date, width:150},
           { name: "duration", label: "总耗时(秒)", width:100},
           { name: "status", label: "执行状态", type:"template", enum: "report_exec_status", width:100},
           { name: "mode", label: "执行方式", type:"enum", enum: "report_exec_mode", width:100},

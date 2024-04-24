@@ -65,7 +65,8 @@ export default {
     },
     currentValue: {
       handler(v) {
-        this.$emit("change", v);
+        const choose = this.items.filter(item => item.value === v);
+        this.$emit("change", v, choose[0]);
         if (this.items.length == 1) {
           // this.$emit("atom", true);
         }

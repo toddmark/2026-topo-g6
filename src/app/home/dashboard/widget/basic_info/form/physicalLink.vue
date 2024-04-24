@@ -6,9 +6,9 @@
     ref="form"
     class="content-form"
   >
-    <main class="content">
+    <main class="content" ref="tableBody">
       <table border="0" class="base_info-table">
-        <tbody class="table-body" ref="tableBody">
+        <tbody class="table-body">
         <tr class="tr">
           <th>资源名称</th>
           <hite-tooltip effect="dark" :content="form.label" :disabled="form.label == null || form.label == ''"

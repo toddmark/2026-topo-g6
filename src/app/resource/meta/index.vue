@@ -210,7 +210,7 @@
                   <el-date-picker v-else v-model="propForm.defaultValue" type="datetime"
                     value-format="yyyy-MM-dd HH:mm:ss" placeholder="选择日期时间"></el-date-picker>
                 </el-col>
-                <el-col :span="8">
+                <el-col :span="8" style="padding-left: 10px">
                   <el-checkbox v-model="defaultDate">当前时间</el-checkbox></el-col>
               </el-row>
             </hite-form-item>
@@ -301,7 +301,7 @@
                   <el-date-picker v-else v-model="propDetailData.defaultValue" type="datetime"
                     value-format="yyyy-MM-dd HH:mm:ss" :readonly="true" disabled></el-date-picker>
                 </hite-col>
-                <hite-col :span="8">
+                <hite-col :span="8" style="padding-left: 10px">
                   <hite-checkbox v-model="defaultDate" disabled>当前时间</hite-checkbox></hite-col>
               </hite-row>
             </hite-form-item>

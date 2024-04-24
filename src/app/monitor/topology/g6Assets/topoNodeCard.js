@@ -45,10 +45,12 @@ const TopoNode = (options, unregister) => {
           color = AlarmLevel[maxLevel].color;
         }
 
+        const textTotalHeight = config?.nodeLabelType?.length * height / 3 || height / 3;
+
         group.addShape('rect', {
           attrs: {
             width: width + width,
-            height: height + height / 2,
+            height: Math.round(height + height / 6) + textTotalHeight,
             stroke: color,
             lineWidth: 2,
             radius: 4, // 左上、右上、右下、左下
@@ -61,25 +63,10 @@ const TopoNode = (options, unregister) => {
 
         const mode = ref.graph.getCurrentMode();
 
-        group.addShape('image', {
-          attrs: {
-            x: 0.5 + width / 2,
-            y: 0.5 + height / 12,
-            width: width - 1,
-            height: height - 1,
-            img: 'ops/api/v1/icon/download/' + img,
-          },
-          name: 'card-node-image-shape',
-          draggable: true,
-        });
-
-
-
-
         const keyShape = group.addShape('rect', {
           attrs: {
             width: width + width,
-            height: height + height / 2,
+            height: Math.round(height + height / 6) + textTotalHeight,
             stroke: color,
             lineWidth: 2,
             radius: 4, // 左上、右上、右下、左下
@@ -109,9 +96,9 @@ const TopoNode = (options, unregister) => {
         group.addShape('rect', {
           attrs: {
             x: 1,
-            y: Math.round(height + height / 2 - 50 / 3),
+            y: Math.round(height + height / 6),
             width: width + width - 2,
-            height: 50 / 3 || height / 3,
+            height: textTotalHeight,
             fill: color,
             radius: [0, 0, 4, 4],
           },
@@ -130,7 +117,6 @@ const TopoNode = (options, unregister) => {
             if (config.hasDeleted) {
               text = ip;
             }
-            console.log('test',text);
 
             group.addShape('text', {
               attrs: {
@@ -175,7 +161,7 @@ const TopoNode = (options, unregister) => {
               }
 
               if (label) {
-                indexHeight += 50 / 3 * (config.fontSize || 12) / 12;
+                indexHeight += height / 4 + (config.fontSize || 12) / 3;
               }
 
               // 中文字符
@@ -187,11 +173,11 @@ const TopoNode = (options, unregister) => {
                 attrs: {
                   // ...style,
                   x: (width + width + 2) / 2,
-                  y: Math.round(height + height / 2 - 22 + indexHeight),
+                  y: Math.round(height + height * 2 / 50 + indexHeight),
                   // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
                   textAlign: 'center',
                   textBaseline: 'middle',
-                  text: label.length > 10 ? (label.substr(0, ruleStrLen)) : label,
+                  text: label.length > ruleStrLen ? (label.substr(0, ruleStrLen - 3)) + '...' : label,
                   fontSize: config.fontSize || 12 || Math.round(width * 12 / 50),
                   fill: style.text?.color || labelColor || '#fff',
                 },
@@ -245,8 +231,17 @@ const TopoNode = (options, unregister) => {
 
         }
 
-
-
+        group.addShape('image', {
+          attrs: {
+            x: 0.5 + width / 2,
+            y: 0.5 + height / 12,
+            width: width - 1,
+            height: height - 1,
+            img: 'ops/api/v1/icon/download/' + img,
+          },
+          name: 'card-node-image-shape',
+          draggable: true,
+        });
 
         if (!config.isVirtualNode && config.hasDeleted) {
           // delete icon
@@ -308,8 +303,8 @@ const TopoNode = (options, unregister) => {
         if (config?.resourceInfo?.isRM) {
           group.addShape('image', {
             attrs: {
-              x: 0, // if want to center use (- width / 5)
-              y: 0,
+              x: 1, // if want to center use (- width / 5)
+              y: 1,
               width: width / 50 * 20,
               height: height / 50 * 20,
               img: '/static/images/topo/RM.svg',

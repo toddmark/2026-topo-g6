@@ -1,4 +1,5 @@
 import { linkLabelOptions, topoNodeData } from "../constant";
+import G6 from "@antv/g6";
 
 // 节点对象到表结构
 const nodesToServer = (g6NodesData) => {
@@ -15,6 +16,10 @@ const nodesToServer = (g6NodesData) => {
     let tempItem = {
       ...item.getModel()
     };
+
+    if (tempItem.config === undefined) {
+      tempItem.config = {};
+    }
 
     if (id.includes("temp")) {
       tempItem.tempId = tempItem.id;
@@ -165,7 +170,7 @@ const edgesToServer = (g6EdgesData) => {
       tempLine.config = {};
     }
 
-    if (tempLine.controlPoints?.length > 0) {
+    if (tempLine.controlPoints?.length >= 0) {
       tempLine.config.controlPoints = tempLine.controlPoints;
     }
     if (tempLine.curveOffset) {
@@ -178,7 +183,8 @@ const edgesToServer = (g6EdgesData) => {
 }
 
 // 表结构到链路对象
-const edgesToG6 = (serverEdgesData, topoConfig) => {
+const edgesToG6 = (serverEdgesData, topoConfig, graph) => {
+
   const result = [];
   serverEdgesData.forEach(item => {
     let { shape, label, config, style, id, fromId, toId,
@@ -274,14 +280,77 @@ const edgesToG6 = (serverEdgesData, topoConfig) => {
     edge.label = formatEdgeLabel(edge);
 
     if (edge.labelCfg) {
-      edge.labelCfg.refY = edge.config?.linkLabelType?.length * 7 || 0;
+      let length = edge.config?.linkLabelType?.length;
+      if (edge.config?.linkLabelType.includes("port")) {
+        length -= 1;
+      }
+      edge.labelCfg.refY = length * 7 || 0;
+
     } else {
       edge.labelCfg = {
         refY: 0
       }
     }
 
-    console.log("🚀 ~ edgesToG6 ~ edge:", edge)
+    if (edge.config?.arrow) {
+      // console.log("🚀 ~ edgesToG6 ~ edge.config?.arrow:", edge.config?.arrow)
+      const arrowType = ["topo-line", "left-right", "left", "right"];
+      const isAll = edge.config.arrow === "left-right";
+      const start = edge.config.arrow === "left";
+      const end = edge.config.arrow === "right";
+
+      const result = formatEdgeColor(edge);
+
+      if (isAll || start) {
+        const fromNode = graph?.findById(edge.source.toString());
+        let width = 50;
+        if (fromNode) {
+          const model = fromNode.getModel();
+          width = model.width;
+          if (model.type === "topo-node-card") {
+            width = width;
+          } else {
+            width = Math.round(width / 2);
+          }
+
+          edge.style.startArrow = {
+            path: G6.Arrow.vee(10, 10, width),
+            fill: result.stroke,
+            stroke: result.stroke,
+            d: width,
+          };
+        }
+
+      } else {
+        edge.style.startArrow = false;
+      }
+
+      if (isAll || end) {
+        const toNode = graph?.findById(edge.target.toString());
+        let width = 50;
+        if (toNode) {
+          const model = toNode.getModel();
+          width = model.width;
+          if (model.type === "topo-node-card") {
+            width = width;
+          } else {
+            width = Math.round(width / 2);
+          }
+
+          edge.style.endArrow = {
+            path: G6.Arrow.vee(10, 10, width),
+            fill: result.stroke,
+            stroke: result.stroke,
+            d: width,
+          };
+        }
+
+      } else {
+        edge.style.endArrow = false;
+      }
+    }
+
+
     result.push(edge);
   })
   return result;
@@ -555,6 +624,8 @@ const executeAnimation = (node, graph, focus = true) => {
       // 不响应动画
       if ([
         // 'card-node-image-shape',
+        "card-alarm-marker-shape",
+        "card-alarm-text-shape",
         "card-breath-circle-shape",
         "rm-device-node-image-shape"
       ].includes(name)) {
@@ -620,7 +691,6 @@ const executeAnimation = (node, graph, focus = true) => {
       }
     })
   }
-
 
   if (focus) {
     graph.focusItem(node, true, {
@@ -716,7 +786,7 @@ const formatEdgeLabel = (edgeModel) => {
       }
 
       if (switchLabel.includes("port")) {
-        resultLabel += `[${fromPortName || '空'}]-[${toPortName || '空'}]\n`;
+        // resultLabel += `[${fromPortName || '空'}]-[${toPortName || '空'}]\n`;
       }
     }
 
@@ -783,6 +853,18 @@ const isWholeNetTopo = (name) => {
   return name === 'default_topology';
 }
 
+const formatBytes = (bytes, decimals = 2) => {
+  if (!+bytes) return '0 Bytes'
+
+  const k = 1024
+  const dm = decimals < 0 ? 0 : decimals
+  const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB']
+
+  const i = Math.floor(Math.log(bytes) / Math.log(k))
+
+  return `${parseFloat((bytes / Math.pow(k, i)).toFixed(dm))} ${sizes[i]}`
+}
+
 export {
   nodesToServer,
   nodesToG6,
@@ -801,4 +883,5 @@ export {
   isActiveTooltip,
   getPosIndex,
   isWholeNetTopo,
+  formatBytes,
 }

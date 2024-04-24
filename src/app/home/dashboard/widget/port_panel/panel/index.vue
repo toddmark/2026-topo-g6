@@ -46,13 +46,15 @@
                     状态：
                   </label>
                   <div class="text-ellipsis-wrapper">
-
                     <div class="text-ellipsis-row">
                       <span class="text-state-info">
                         <span style="color: #52BC47; margin-right: 4px;">连接</span><span>{{ connectedCount }}</span>
                       </span>
                       <span class="text-state-info">
                         <span style="color: #30A7FE; margin-right: 4px;">断开</span><span>{{ disconnectedCount }}</span>
+                      </span>
+                      <span class="text-state-info" style="cursor: pointer;" @click="openHiddenPortDialog" v-if="showMore">
+                        <span style="color: var(--basic-font-color); margin-right: 4px;">更多</span><span>{{ hiddenCount }}</span>
                       </span>
                     </div>
                     <div class="text-ellipsis-row">
@@ -106,13 +108,12 @@
                     </span>
                   </div>
                 </div>
-                <div class="sum-wrapper-status">
+                <div class="sum-wrapper-status" :style="'width:' + (showMore? '265px': '190px')">
                   <div class="sum-rows-item">
                     <label>
                       状态：
                     </label>
                     <div class="text-ellipsis-wrapper">
-
                       <div class="text-ellipsis-row">
                         <span class="text-state-info">
                           <span style="color: #52BC47; margin-right: 4px;">连接</span><span>{{ connectedCount }}</span>
@@ -121,6 +122,9 @@
                           <span style="color: #30A7FE; margin-right: 4px;">断开</span><span>{{
                             disconnectedCount
                           }}</span>
+                        </span>
+                        <span class="text-state-info" style="cursor: pointer;" @click="openHiddenPortDialog" v-if="showMore">
+                          <span style="color: var(--basic-font-color); margin-right: 4px;">更多</span><span>{{ hiddenCount }}</span>
                         </span>
                       </div>
                       <div class="text-ellipsis-row">
@@ -138,9 +142,9 @@
             </div>
           </template>
           <div class="canvas-segment panel-canvas"
-               :style="'width: ' + panelWidth + 'px; height:' + panelHeight + 'px; padding: 1px 2px;'">
-            <div :id="mountNodeId" key="3" style="width: 100%; height: 100%; overflow: hidden;"
-                 :style="backgroundImg? 'background: url(ops/api/v1/icon/download/' + backgroundImg + ')  50% 50% no-repeat; height: 100%;': 'height: 100%;'"></div>
+            :style="'width: ' + panelWidth + 'px; height:' + panelHeight + 'px;'">
+            <img class="panel-background" :src="'ops/api/v1/icon/download/' + backgroundImg" v-if="backgroundImg" :style="'transform: translate(-50%, -50%) scale(' + zoom * 100 + '%)'">
+            <div :id="mountNodeId" key="3" style="display: flex; justify-content: center; align-items: center; width: 100%; height: 100%; overflow: hidden; position: absolute; left: 0px; top: 0px;"></div>
           </div>
           <template v-if="form.panel.shardType == 1 || form.panel.shardType == 4">
             <div class="canvas-segment sum-canvas" key="4" v-if="form.panel.shardType == 1"
@@ -182,7 +186,7 @@
                     </span>
                   </div>
                 </div>
-                <div class="sum-wrapper-status">
+                <div class="sum-wrapper-status" :style="'width:' + (showMore? '265px': '190px')">
                   <div class="sum-rows-item">
                     <label>
                       状态：
@@ -197,6 +201,9 @@
                           <span style="color: #30A7FE; margin-right: 4px;">断开</span><span>{{
                             disconnectedCount
                           }}</span>
+                        </span>
+                        <span class="text-state-info" style="cursor: pointer;" @click="openHiddenPortDialog" v-if="showMore">
+                          <span style="color: var(--basic-font-color); margin-right: 4px;">更多</span><span>{{ hiddenCount }}</span>
                         </span>
                       </div>
                       <div class="text-ellipsis-row">
@@ -261,6 +268,9 @@
                       <span class="text-state-info">
                         <span style="color: #30A7FE; margin-right: 4px;">断开</span><span>{{ disconnectedCount }}</span>
                       </span>
+                      <span class="text-state-info" style="cursor: pointer;" @click="openHiddenPortDialog" v-if="showMore">
+                        <span style="color: var(--basic-font-color); margin-right: 4px;">更多</span><span>{{ hiddenCount }}</span>
+                      </span>
                     </div>
                     <div class="text-ellipsis-row">
                       <span class="text-state-info">
@@ -293,7 +303,7 @@
                   </div>
                   <div class="port-node port-node-bottom" :key="2*(colIndex-1)+ index" v-if="index % 2 != 0"
                        @mouseover="popTooltip(item, $event)" @mouseout="closeTooltip(item, $event)">
-                    <div class="node-icon" style="width: 40px; height: 40px;">
+                    <div class="node-icon" style="width: 40px; height: 40px; transform: rotate(180deg);">
                       <svg-icon :icon-class="item.img"
                                 style="width: 100%; height: 100%; vertical-align: middle;"></svg-icon>
                     </div>
@@ -372,6 +382,17 @@
         </div>
       </div>
     </div>
+    <hite-dialog title="未显示的端口数据" :visible.sync="dialogHiddenPortVisible" width="700" @close="closeHiddenPortDialog">
+      <div class="dialog-wrapper">
+        <div class="dialog-table" style="padding: 10px 26px 10px 26px; max-height: 500px; overflow: auto;">
+          <hite-static-table ref="hiddenPortTable" v-model="hiddenPortTableData" :config="hiddenPortTableConfig">
+          </hite-static-table>
+        </div>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="closeHiddenPortDialog">关闭</hite-button>
+      </div>
+    </hite-dialog>
     <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency"
                  @beep="repaintChart"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
@@ -433,14 +454,30 @@ export default {
       disconnectedCount: 0,
       disabledCount: 0,
       unknownCount: 0,
+      hiddenCount: 0,
       tooltipPortData: {
         portType: 1,
         data: {}
       },
       backgroundImg: '',
       mountNodeId: randomName(12),
-      customMenuId: randomName(12),
       isBeeper: false,
+      zoom: 1,
+      showMore: false,
+      ifIndexList: [],
+      dialogHiddenPortVisible: false,
+      hiddenPortTableConfig: {
+        selectMode: 'null',
+        height: 480,
+        columns:[
+          { name: "index", label: "端口索引", width: 100 },
+          { name: "name", label: "端口名称", width: 100 },
+          { name: "slotIndex", label: "插槽", width: 100 },
+          { name: "ifAdminStatus", label: "管理状态", type: "enum", enum: "port_admin_status", width: 100 },
+          { name: "ifOperStatus", label: "运行状态", type: "enum", enum: "port_status", width: 100 },
+        ],
+      },
+      hiddenPortTableData: []
     }
   },
   computed: {
@@ -457,7 +494,7 @@ export default {
       } else {
         return this.form.panel.height
       }
-    }
+    },
   },
   mounted() {
     this.init()
@@ -490,13 +527,14 @@ export default {
       }
       this.graph = new G6.Graph({
         container: this.mountNodeId, // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
-        width: this.panelWidth - 4,
-        height: this.panelHeight - 4,
+        width: this.panelWidth,
+        height: this.panelHeight,
         linkCenter: true,
         plugins: [this.tooltip()],
       });
       this.graph.data(this.graphData)
       this.graph.render()
+      this.graph.zoom(this.zoom, { x: (this.panelWidth) / 2, y: (this.panelHeight) / 2 })
       this.initPortEvent();
     },
     repaintChart() {
@@ -516,6 +554,16 @@ export default {
       }).then(res => {
         if (res.status == 200) {
           this.form = res.data[0]
+          if(this.form.baseInfo.electric && this.form.baseInfo.electric.length > 0) {
+            this.form.baseInfo.electric.forEach(item => item.portType = 1)
+          }
+          if(this.form.baseInfo.optical && this.form.baseInfo.optical.length > 0) {
+            this.form.baseInfo.optical.forEach(item => item.portType = 2)
+          }
+          if(this.form.baseInfo.hybrid && this.form.baseInfo.hybrid.length > 0) {
+            this.form.baseInfo.hybrid.forEach(item => item.portType = 3)
+          }
+          this.zoom = (this.form.panel?.scalingRate / 100) || 1
           this.backgroundImg = this.form.panel ? this.form.panel.background : ''
         } else {
           this.$refs.errNotice.open(res.message)
@@ -523,9 +571,18 @@ export default {
       })
     },
     processPanelData() {
+      this.ifIndexList = []
       let electricData = this.form.baseInfo.electric ? this.form.baseInfo.electric : []
       let opticalData = this.form.baseInfo.optical ? this.form.baseInfo.optical : []
       let hybridData = this.form.baseInfo.hybrid ? this.form.baseInfo.hybrid : []
+
+      let pureElectricData = electricData.filter(ele => ele.slotIndex == null || ele.slotIndex === '' || ele.panelBoardsModel == null || ele.panelBoardsModel === '' || !this.form.panel.detailModelList ||  this.form.panel.detailModelList.findIndex(d => d.num === ele.slotIndex) < 0)
+      let pureOpticalData = opticalData.filter(ele => ele.slotIndex == null || ele.slotIndex === '' || ele.panelBoardsModel == null || ele.panelBoardsModel === '' || !this.form.panel.detailModelList ||  this.form.panel.detailModelList.findIndex(d => d.num === ele.slotIndex) < 0)
+      let pureHybridData = hybridData.filter(ele => ele.slotIndex == null || ele.slotIndex === '' || ele.panelBoardsModel == null || ele.panelBoardsModel === '' || !this.form.panel.detailModelList ||  this.form.panel.detailModelList.findIndex(d => d.num === ele.slotIndex) < 0)
+
+      let pcbElectricData = electricData.filter(ele => ele.slotIndex != null && ele.slotIndex !== '' && ele.panelBoardsModel != null && ele.panelBoardsModel !== '' && this.form.panel.detailModelList && this.form.panel.detailModelList.findIndex(d => d.num === ele.slotIndex) >= 0)
+      let pcbOpticalData = opticalData.filter(ele => ele.slotIndex != null && ele.slotIndex !== '' && ele.panelBoardsModel != null && ele.panelBoardsModel !== '' && this.form.panel.detailModelList && this.form.panel.detailModelList.findIndex(d => d.num === ele.slotIndex) >= 0)
+      let pcbHybridData = hybridData.filter(ele => ele.slotIndex != null && ele.slotIndex !== '' && ele.panelBoardsModel != null && ele.panelBoardsModel !== '' && this.form.panel.detailModelList && this.form.panel.detailModelList.findIndex(d => d.num === ele.slotIndex) >= 0)
       let electricIndex = 0
       let opticalIndex = 0
       let hybridIndex = 0
@@ -533,15 +590,17 @@ export default {
       this.disconnectedCount = 0
       this.disabledCount = 0
       this.unknownCount = 0
+      this.hiddenCount = 0
       this.graphData.nodes = []
       this.form.panel.detailModelList.forEach((dm, index) => {
         let portData = null
-        if (dm.type == 1 && electricData && electricData.length >= electricIndex + 1) {
-          portData = electricData[electricIndex]
+        if (dm.type == 1 && pureElectricData && pureElectricData.length >= electricIndex + 1) {
+          portData = pureElectricData[electricIndex]
           portData.key = portData.id + randomName(6)
+          this.ifIndexList.push(portData.ifIndex)
           this.graphData.nodes.push({
             id: dm.id + '',
-            label: index + 1,
+            label: dm.num,
             type: "port-node" + this.mountNodeId,
             direction: dm.direction,
             x: dm.x,
@@ -550,12 +609,13 @@ export default {
             portData: portData
           })
           electricIndex++
-        } else if (dm.type == 2 && opticalData && opticalData.length >= opticalIndex + 1) {
-          portData = opticalData[opticalIndex]
+        } else if (dm.type == 2 && pureOpticalData && pureOpticalData.length >= opticalIndex + 1) {
+          portData = pureOpticalData[opticalIndex]
           portData.key = portData.id + randomName(6)
+          this.ifIndexList.push(portData.ifIndex)
           this.graphData.nodes.push({
             id: dm.id + '',
-            label: index + 1,
+            label: dm.num,
             type: "port-node" + this.mountNodeId,
             direction: dm.direction,
             x: dm.x,
@@ -564,12 +624,13 @@ export default {
             portData: portData
           })
           opticalIndex++
-        } else if (dm.type == 3 && hybridData && hybridData.length >= hybridIndex + 1) {
-          portData = hybridData[hybridIndex]
+        } else if (dm.type == 3 && pureHybridData && pureHybridData.length >= hybridIndex + 1) {
+          portData = pureHybridData[hybridIndex]
           portData.key = portData.id + randomName(6)
+          this.ifIndexList.push(portData.ifIndex)
           this.graphData.nodes.push({
             id: dm.id + '',
-            label: index + 1,
+            label: dm.num,
             type: "port-node" + this.mountNodeId,
             direction: dm.direction,
             x: dm.x,
@@ -578,6 +639,85 @@ export default {
             portData: portData
           })
           hybridIndex++
+        } else if (dm.type == 4) {
+          const slot = this.form.slots && this.form.slots.find(slot => slot.slotIndex == dm.num && slot.model != null && slot.model !== '')
+          let img = ''
+          let pcb = null
+          if(slot && this.form.panel && this.form.panel.panelBoardsModelList) {
+            pcb = this.form.panel.panelBoardsModelList.find(item => item.model === slot.model) 
+            if(pcb) {
+              img = pcb.background
+            }
+          }
+          this.graphData.nodes.push({
+            id: dm.id + '',
+            label: dm.num,
+            type: "port-node" + this.mountNodeId,
+            direction: dm.direction,
+            x: dm.x,
+            y: dm.y,
+            portType: dm.type,
+            pcbImg: img,
+            pcbWidth: dm.width,
+            pcbHeight: dm.height
+          })
+          if(slot && pcb) {
+            let pcbElectricIndex = -1
+            let pcbOpticalIndex = -1
+            let pcbHybridIndex = -1
+            let pcbIndex = 0
+            slot.ports.forEach(port => {
+              const pcbData = this.findPcbDataByIfIndex(port, pcbElectricData, pcbOpticalData, pcbHybridData)
+              if(pcbData) {
+                let portData = pcbData
+                portData.key = portData.id + randomName(6)
+                let portInfo = null
+                if(portData.portType == 1) {
+                  portInfo = pcb.detailModelList.find((model, index) => {
+                    let flag = model.type == 1 && index > pcbElectricIndex
+                    if(flag) {
+                      pcbElectricIndex = index
+                      pcbIndex = index                
+                    }
+                    return flag
+                  })
+                } else if(portData.portType == 2) {
+                  portInfo = pcb.detailModelList.find((model, index) => {
+                    let flag = model.type == 2 && index > pcbOpticalIndex
+                    if(flag) {
+                      pcbOpticalIndex = index
+                      pcbIndex = index                
+                    }
+                    return flag
+                  })
+                } else if(portData.portType == 3) {
+                  portInfo = pcb.detailModelList.find((model, index) => {
+                    let flag = model.type == 3 && index > pcbHybridIndex
+                    if(flag) {
+                      pcbHybridIndex = index
+                      pcbIndex = index                
+                    }
+                    return flag
+                  })
+                }
+                if(portInfo) {
+                  this.ifIndexList.push(portData.ifIndex)
+                  this.graphData.nodes.push({
+                    id: dm.id + '_' + portInfo.id,
+                    label: pcbIndex + 1,
+                    type: "port-node" + this.mountNodeId,
+                    direction: portInfo.direction,
+                    x: dm.x - dm.width / 2 + portInfo.x,
+                    y: dm.y - dm.height / 2 + portInfo.y,
+                    portType: portInfo.type,
+                    portData: portData,
+                    pcb: pcb
+                  })
+                }
+              }
+    
+            })
+          }
         } else {
           this.unknownCount++
           if (this.settingData.showSpace) {
@@ -595,6 +735,12 @@ export default {
           }
         }
       })
+      if(electricData.length + opticalData.length + hybridData.length > this.ifIndexList.length) {
+        this.showMore = true
+        this.hiddenCount = electricData.length + opticalData.length + hybridData.length - this.ifIndexList.length
+      } else {
+        this.showMore = false
+      }
 
       if (electricData.length > 0) {
         electricData.forEach(e => {
@@ -636,6 +782,17 @@ export default {
           }
         })
       }
+    },
+    findPcbDataByIfIndex(ifIndex, pcbElectricData, pcbOpticalData, pcbHybridData) {
+      let ret = null
+      ret = pcbElectricData.find(ele => ele.ifIndex === ifIndex)
+      if(!ret) {
+        ret = pcbOpticalData.find(ele => ele.ifIndex === ifIndex)
+      }
+      if(!ret) {
+        ret = pcbHybridData.find(ele => ele.ifIndex === ifIndex)
+      }
+      return ret
     },
     processHtmlData() {
       let electricData = this.form.baseInfo.electric ? this.form.baseInfo.electric : []
@@ -911,7 +1068,7 @@ export default {
               </li>
               <li>
                 <span class="label">传输速率：</span>
-                <span class="text">${item.bitRate != null ? this.changeUnit(item.bitRate, item.bitRateUnit) : ''}</span>
+                <span class="text">${item.bitRate != null ? parseInt(item.bitRate * 100) / 100 + item.bitRateUnit : ''}</span>
               </li>
               <li>
                 <span class="label">发送功率：</span>
@@ -937,6 +1094,32 @@ export default {
       }
       document.body.removeChild(document.querySelector('.html-port-detail-tooltip'));
     },
+    openHiddenPortDialog() {
+      let electricData = this.form.baseInfo.electric ? this.form.baseInfo.electric : []
+      let opticalData = this.form.baseInfo.optical ? this.form.baseInfo.optical : []
+      let hybridData = this.form.baseInfo.hybrid ? this.form.baseInfo.hybrid : []
+      this.hiddenPortTableData = []
+      electricData.forEach(item => {
+        if(!this.ifIndexList.includes(item.ifIndex)) {
+          this.hiddenPortTableData.push(item)
+        }
+      })
+      opticalData.forEach(item => {
+        if(!this.ifIndexList.includes(item.ifIndex)) {
+          this.hiddenPortTableData.push(item)
+        }
+      })
+      hybridData.forEach(item => {
+        if(!this.ifIndexList.includes(item.ifIndex)) {
+          this.hiddenPortTableData.push(item)
+        }
+      })
+      this.dialogHiddenPortVisible = true
+    },
+    closeHiddenPortDialog() {
+      this.dialogHiddenPortVisible = false
+      this.hiddenPortTableData = []
+    }
   },
 }
 </script>
@@ -963,9 +1146,15 @@ export default {
         box-sizing: content-box;
         margin: 0 auto;
         overflow: auto;
+        border: 1px solid transparent;
 
         .panel-canvas {
           overflow: auto;
+          .panel-background {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+          }
         }
 
         .canvas-segment {

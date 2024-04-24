@@ -80,10 +80,10 @@
                   <span class="column-placeholder">--</span>
                 </template>
               </span>
-              <span v-else-if="column.type === 'template'" class="col-template" style="white-space: nowrap">
+              <template v-else-if="column.type === 'template'">
                 <slot name="row" v-bind:row="scope.row" v-bind:column="column"
                   v-bind:cell="getCellValue(scope.row, column)" v-bind:index="scope.rowIndex"></slot>
-              </span>
+              </template>
               <span v-else-if="column.type === 'eval'">
                 <template v-if="__isNotEmpty(evalCell(scope.row, scope.rowIndex, column.eval, scope))">
                   {{ evalCell(scope.row, scope.rowIndex, column.eval, scope) }}

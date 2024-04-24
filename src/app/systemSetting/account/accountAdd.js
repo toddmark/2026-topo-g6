@@ -21,10 +21,9 @@ export default {
         userId: null,
         userName: "",
         wechat: "",
-        role: ""
+        role: "",
+        tableRoleSelected: [],
       },
-
-      tableRoleSelected: [],
 
       tableDataBackToAccount:
       {
@@ -56,6 +55,9 @@ export default {
         ],
         role: [
           { required: true, message: "不能为空", trigger: "blur" }
+        ],
+        tableRoleSelected: [
+          { required: true, type: "array", message: "不能为空" }
         ],
         email: [
           { type: 'email', message: '请输入正确的邮箱地址', trigger: ['blur', 'change'] },
@@ -92,7 +94,7 @@ export default {
         selectable: (row) => {
           const ifSelected = this.selectedRoleMap[row.id];
           const selectable = !ifSelected;
-          
+
           return selectable;
         },
         refresh: {
@@ -127,7 +129,7 @@ export default {
   },
   computed: {
     selectedRoleMap() {
-      return this.tableRoleSelected.reduce((selectedRoleMap, selectedRole) => {
+      return this.form.tableRoleSelected.reduce((selectedRoleMap, selectedRole) => {
         const { id } = selectedRole;
 
         selectedRoleMap[id] = true;
@@ -234,7 +236,7 @@ export default {
 
     roleDel(row) {
       let id = row["id"];
-      this.tableRoleSelected = this.tableRoleSelected.filter((item) => item.id != id);
+      this.form.tableRoleSelected = this.form.tableRoleSelected.filter((item) => item.id != id);
       this.totalCountSelected = this.totalCountSelected - 1;
       let totalPage = Math.ceil((this.totalCountSelected) / this.pageSizeSelected)
       let currentPage = this.currentPageSelected > totalPage ? totalPage : this.currentPageSelected
@@ -248,7 +250,7 @@ export default {
       const length = this.multipleSelectionSelected.length;
       for (let i = 0; i < length; i++) {
         let id = this.multipleSelectionSelected[i].id;
-        this.tableRoleSelected = this.tableRoleSelected.filter((item) => item.id != id);
+        this.form.tableRoleSelected = this.form.tableRoleSelected.filter((item) => item.id != id);
         this.totalCountSelected = this.totalCountSelected - 1;
       }
       let totalPage = Math.ceil((this.totalCountSelected) / this.pageSizeSelected)
@@ -271,10 +273,10 @@ export default {
       this.tableDataBackToAccount["flag"] = this.form.flag;
 
       this.tableDataBackToAccount["roleIdList"] = []
-      for (let i = 0; i < this.tableRoleSelected.length; i++) {
-        this.tableDataBackToAccount["roleIdList"].push(this.tableRoleSelected[i].id)
+      for (let i = 0; i < this.form.tableRoleSelected.length; i++) {
+        this.tableDataBackToAccount["roleIdList"].push(this.form.tableRoleSelected[i].id)
       }
-      
+
       this.$refs.form.validate((valid) => {
         if (!valid) return;
 
@@ -314,13 +316,13 @@ export default {
       let selected = []
       for (let i = 0; i < this.multipleSelectionAll.length; i++)
         selected.push(this.multipleSelectionAll[i].id)
-      for (let i = 0; i < this.tableRoleSelected.length; i++)
-        if (selected.indexOf(this.tableRoleSelected[i].id) != -1)
-          selected.splice(selected.findIndex(v => v === this.tableRoleSelected[i].id), 1)
+      for (let i = 0; i < this.form.tableRoleSelected.length; i++)
+        if (selected.indexOf(this.form.tableRoleSelected[i].id) != -1)
+          selected.splice(selected.findIndex(v => v === this.form.tableRoleSelected[i].id), 1)
       for (let i = 0; i < this.multipleSelectionAll.length; i++)
         if (selected.indexOf(this.multipleSelectionAll[i].id) != -1)
-          this.tableRoleSelected.push(this.multipleSelectionAll[i])
-      this.totalCountSelected = this.tableRoleSelected.length;
+          this.form.tableRoleSelected.push(this.multipleSelectionAll[i])
+      this.totalCountSelected = this.form.tableRoleSelected.length;
       this.dialogRoleVisible = false
     },
   },

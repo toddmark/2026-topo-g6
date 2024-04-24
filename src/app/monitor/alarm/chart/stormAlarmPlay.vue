@@ -193,18 +193,18 @@ export default {
       setTimeout(() => {
         const data = {
           nodes: serverData.deviceList
-            .filter((item) => item.existResource)
             .map((item) => {
               allResourceId.push(item.id);
 
               return {
                 id: item.id.toString(),
-                label: item.ip,
+                label: item.ip || item.label,
+                ip: item.ip || item.label,
                 img: this.__getMetaIcon(item.metaClass),
-                showLabel: true,
                 width: 50,
                 config: {
-                  isVirtualNode: true,
+                  nodeLabelType: ["labelName"],
+                  hasDeleted: !item.existResource,
                 },
                 alarmCount: 0,
                 style: {

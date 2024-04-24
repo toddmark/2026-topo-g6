@@ -56,7 +56,11 @@
                           class="test-btn"
                           v-if="data[item.value].id"
                           @click="
-                            reconnect({ id: mode.id, credentialId: data[item.value].id, type: item.value })
+                            reconnect({
+                              id: mode.id,
+                              credentialId: data[item.value].id,
+                              type: item.value,
+                            })
                           "
                           icon="&#xe690;"
                         >
@@ -111,10 +115,10 @@
               </hite-col>
               <template
                 v-if="
-                  data[item.value].protocol == 'ssh' ||
-                  data[item.value].protocol == 'jdbc' ||
                   isSnmpV3(item) ||
-                  data[item.value].protocol == 'wmi'
+                  ['ssh', 'jdbc', 'winrm', 'wmi', 'onvif'].includes(
+                    data[item.value].protocol
+                  )
                 "
               >
                 <hite-col :span="12">
@@ -124,51 +128,17 @@
                     key="parameters.username"
                   >
                     <hite-input
-                      :type="
-                        protocolInputType[`${data[item.value].protocol}User`]
-                      "
                       v-model="data[item.value].parameters.username"
                       readonly="readonly"
-                      :ref="`${data[item.value].protocol}-username`"
                     ></hite-input>
-                    <div
-                      class="show-button"
-                      v-if="data[item.value].parameters.username"
-                    >
-                      <el-tooltip
-                        :content="
-                          protocolInputType[
-                            `${data[item.value].protocol}User`
-                          ] === 'text'
-                            ? '隐藏密码'
-                            : '显示密码'
-                        "
-                      >
-                        <svg-icon
-                          @click.native="
-                            changeInputType(
-                              $refs[`${data[item.value].protocol}-username`],
-                              `${data[item.value].protocol}User`
-                            )
-                          "
-                          :icon-class="
-                            protocolInputType[
-                              `${data[item.value].protocol}User`
-                            ] === 'text'
-                              ? 'eye-see'
-                              : 'eye-hidden'
-                          "
-                        />
-                      </el-tooltip>
-                    </div>
                   </hite-form-item>
                 </hite-col>
                 <hite-col
                   :span="12"
                   v-if="
-                    data[item.value].protocol == 'ssh' ||
-                    data[item.value].protocol == 'jdbc' ||
-                    data[item.value].protocol == 'wmi'
+                    ['ssh', 'jdbc', 'winrm', 'wmi', 'onvif'].includes(
+                      data[item.value].protocol
+                    )
                   "
                 >
                   <hite-form-item
@@ -213,6 +183,7 @@
                     </div>
                   </hite-form-item>
                 </hite-col>
+
                 <hite-col :span="12" v-else>
                   <hite-form-item
                     label="安全级别"
@@ -223,16 +194,32 @@
                       v-model="data[item.value].parameters.security"
                       :options="[
                         {
-                          label: 'auth_nopriv',
+                          label: 'authNoPriv',
                           value: 2,
                         },
                         {
-                          label: 'auth_priv',
+                          label: 'authPriv',
                           value: 3,
                         },
                       ]"
                       :disabled="true"
                     ></hite-select>
+                  </hite-form-item>
+                </hite-col>
+
+                <hite-col
+                  v-if="['winrm'].includes(data[item.value].protocol)"
+                  :span="12"
+                >
+                  <hite-form-item
+                    label="端口"
+                    prop="parameters.port"
+                    key="parameters.port"
+                  >
+                    <hite-input
+                      v-model="data[item.value].parameters.port"
+                      readonly="readonly"
+                    ></hite-input>
                   </hite-form-item>
                 </hite-col>
               </template>
@@ -273,14 +260,49 @@
                       v-model="data[item.value].parameters.authPass"
                       maxlength="255"
                       readonly="readonly"
+                      :type="
+                        protocolInputType[
+                          `${data[item.value].protocol}AuthPass`
+                        ]
+                      "
+                      :ref="`${data[item.value].protocol}-authPass`"
                     ></hite-input>
+                    <div
+                      class="show-button"
+                      v-if="data[item.value].parameters.authPass"
+                    >
+                      <el-tooltip
+                        :content="
+                          protocolInputType[
+                            `${data[item.value].protocol}AuthPass`
+                          ] === 'text'
+                            ? '隐藏密码'
+                            : '显示密码'
+                        "
+                      >
+                        <svg-icon
+                          @click.native="
+                            changeInputType(
+                              $refs[`${data[item.value].protocol}-authPass`],
+                              `${data[item.value].protocol}AuthPass`
+                            )
+                          "
+                          :icon-class="
+                            protocolInputType[
+                              `${data[item.value].protocol}AuthPass`
+                            ] === 'text'
+                              ? 'eye-see'
+                              : 'eye-hidden'
+                          "
+                        />
+                      </el-tooltip>
+                    </div>
                   </hite-form-item>
                 </hite-col>
               </template>
               <template
                 v-if="
-                  isSnmpV3(item) &&
-                  data[item.value].parameters.security == 3
+                  isSnmpV3(item) && data[item.value].parameters.security == 3
                 "
               >
                 <hite-col :span="12">
@@ -327,7 +349,43 @@
                       v-model="data[item.value].parameters.privPass"
                       maxlength="255"
                       readonly="readonly"
+                      :type="
+                        protocolInputType[
+                          `${data[item.value].protocol}PrivPass`
+                        ]
+                      "
+                      :ref="`${data[item.value].protocol}-privPass`"
                     ></hite-input>
+                    <div
+                      class="show-button"
+                      v-if="data[item.value].parameters.privPass"
+                    >
+                      <el-tooltip
+                        :content="
+                          protocolInputType[
+                            `${data[item.value].protocol}PrivPass`
+                          ] === 'text'
+                            ? '隐藏密码'
+                            : '显示密码'
+                        "
+                      >
+                        <svg-icon
+                          @click.native="
+                            changeInputType(
+                              $refs[`${data[item.value].protocol}-privPass`],
+                              `${data[item.value].protocol}PrivPass`
+                            )
+                          "
+                          :icon-class="
+                            protocolInputType[
+                              `${data[item.value].protocol}PrivPass`
+                            ] === 'text'
+                              ? 'eye-see'
+                              : 'eye-hidden'
+                          "
+                        />
+                      </el-tooltip>
+                    </div>
                   </hite-form-item>
                 </hite-col>
               </template>
@@ -346,10 +404,7 @@
                       ></hite-input>
                     </hite-form-item>
                   </hite-col> -->
-                <hite-col
-                  :span="12"
-                  v-if="isSnmpV1OrV2(item)"
-                >
+                <hite-col :span="12" v-if="isSnmpV1OrV2(item)">
                   <hite-form-item
                     label="读共同体名"
                     prop="parameters.communityRead"
@@ -412,10 +467,7 @@
                     />
                   </hite-form-item>
                 </hite-col>
-                <hite-col
-                  :span="12"
-                  v-if="isSnmpV1OrV2(item)"
-                >
+                <hite-col :span="12" v-if="isSnmpV1OrV2(item)">
                   <hite-form-item
                     label="写共同体名"
                     prop="parameters.communityWrite"
@@ -503,21 +555,16 @@
       style="height: 25px; margin-top: -8px"
       @select="onSelect"
     ></credential-select>
-
-    <tools-dialog :config="act" @result-change="toolsDialogResultChange"></tools-dialog>
   </section>
 </template>
 
 <script>
-import { getObject } from "@/utils/index";
 import credentialService from "@/api/monitor/credentialService.js";
-import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
 import credentialSelect from "@/app/components/credential/select/index.vue";
 import resourceMeta from "@/app/components/meta/resource/index.vue";
 import toolService from "@/api/operation/toolService.js";
-import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
 
-import { protocol2Name, snmp2SnmpVersion } from "./utils/config";
+import { snmp2SnmpVersion } from "./utils/config";
 
 export default {
   name: "HiteCredential",
@@ -525,7 +572,6 @@ export default {
   components: {
     resourceMeta,
     credentialSelect,
-    toolsDialog,
   },
 
   data() {
@@ -541,6 +587,8 @@ export default {
       if (option.value === "snmp") {
         protocolInputType[`${option.value}Read`] = "password";
         protocolInputType[`${option.value}Write`] = "password";
+        protocolInputType[`${option.value}PrivPass`] = "password";
+        protocolInputType[`${option.value}AuthPass`] = "password";
       } else if (["ssh", "jdbc", "wmi"].includes(option.value)) {
         protocolInputType[`${option.value}User`] = "password";
         protocolInputType[`${option.value}Pwd`] = "password";
@@ -556,7 +604,6 @@ export default {
       data: data,
       currentClick: {},
       protocolInputType,
-      act: getDefaultConfig(),
     };
   },
 
@@ -632,45 +679,7 @@ export default {
       }
     },
 
-    reconnect(params) {
-      const { type } = params;
-
-      const name = protocol2Name[type];
-      const config = name2Config(name);
-
-      if (config) {
-        this.openToolsDialog(params);
-      } else {
-        this.commonReconnect(params);
-      }
-    },
-
-    openToolsDialog(params) {
-      const { type } = params;
-      const name = protocol2Name[type];
-      const config = name2Config(name);
-
-      if (type === "onvif") {
-        const onvifData = getObject(this.data[type]);
-        const parameters = getObject(onvifData.parameters);
-        const { username, password } = parameters;
-
-        if (this.$attrs.data?.ip) {
-          config.params.ipAddress = this.$attrs.data.ip;
-        }
-
-        config.params.username = username;
-        config.params.password = password;
-
-        config.props.showVideo = false;
-        config.props.showExcuteResult = true;
-
-        config.visible = true;
-        this.act = config;
-      }
-    },
-
-    commonReconnect({ id, credentialId, type }) {
+    reconnect({ id, credentialId, type }) {
       this.data[type].status = 0;
 
       toolService
@@ -688,7 +697,7 @@ export default {
             let message = res.message;
 
             if (this.isSnmpV1OrV2({ value: type })) {
-              message = "SNMP读测试：成功"
+              message = "SNMP读测试：成功";
             }
 
             this.$success(message);
@@ -718,7 +727,7 @@ export default {
     },
 
     changeRule(protocol, id) {
-      console.log("🚀 ~ changeRule ~ protocol, id:", protocol, id)
+      console.log("🚀 ~ changeRule ~ protocol, id:", protocol, id);
       this.currentClick = {
         protocol,
         id,

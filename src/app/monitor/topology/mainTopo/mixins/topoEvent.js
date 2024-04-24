@@ -1,8 +1,9 @@
 import G6 from "@antv/g6";
 import service from "@/api/display/indicator.js";
 import { topoNodeData } from "../../constant";
-import { edgesToServer, formatEdgeColor, getPosIndex, isActiveTooltip, isFloatImgById, isVirtualNode } from "../../g6Assets/utils";
+import { edgesToServer, formatBytes, formatEdgeColor, getPosIndex, isActiveTooltip, isFloatImgById, isVirtualNode } from "../../g6Assets/utils";
 import { debounce, throttle } from "lodash";
+import { getTopology } from "@/api/topology";
 
 
 export default {
@@ -129,7 +130,14 @@ export default {
                       valueDom.innerHTML = value;
                     }
                   } else {
-                    valueDom.innerHTML = res.data[name];
+                    if (res.data[name]?.toString()?.includes('bit/s')) {
+                      // unit convert
+                      const number = parseInt(res.data[name]);
+                      const size = formatBytes(number / 8);
+                      valueDom.innerHTML = size + '/s';
+                    } else {
+                      valueDom.innerHTML = res.data[name];
+                    }
                   }
                   if (['fromId', 'toId'].includes(name)) {
                     const node = self.graph.getNodes().filter(item => {
@@ -337,7 +345,8 @@ export default {
 
       graph.on("mousedown", (evt) => {
         if (evt.item) {
-          const controlPoints = evt.item.getModel().controlPoints;
+          const { controlPoints, style, } = evt.item.getModel();
+
           if (controlPoints) {
             controlPoints.forEach((item, index) => {
               const distance = Math.sqrt(Math.pow(item.x - evt.x, 2) + Math.pow(item.y - evt.y, 2));
@@ -350,7 +359,17 @@ export default {
       });
 
       graph.on("mouseup", (evt) => {
-        edgeAnchor = null;
+        if (edgeAnchor) {
+          const edge = edgeAnchor.item;
+          const { style } = edge.getModel();
+          edge.update({
+            style: {
+              ...style,
+              lineAppendWidth: 16,
+            }
+          })
+          edgeAnchor = null;
+        }
       });
 
       graph.on("canvas:drop", (evt) => {
@@ -375,9 +394,16 @@ export default {
       });
 
       graph.on("canvas:mousemove", (evt) => {
+        const { x, y } = evt;
         if (edgeAnchor) {
-          const { x, y } = evt;
           const edge = edgeAnchor.item;
+          const { style } = edge.getModel();
+          edge.update({
+            style: {
+              ...style,
+              lineAppendWidth: 0,
+            }
+          })
           const { controlPoints } = edge.getModel();
           controlPoints[edgeAnchor.index] = { ...controlPoints[edgeAnchor.index], x: evt.x, y: evt.y };
           edge.update({
@@ -468,7 +494,8 @@ export default {
         const { id, x, y, parentId } = item.getModel();
 
         // keycode 处理在分组中拖拽不灵敏的情况
-        this.graph.updateCombos();
+        // this.graph.updateCombos();
+
         // 这里设计不好，如果节点种类很多，需要考虑给节点注册 updateForm 事件，这样直接触发就可以，不用 if else 了
         if (isFloatImgById(id)) {
           this.config.backgroundSet.floatImg.x = x;
@@ -540,10 +567,18 @@ export default {
             const leftTree = this.$attrs.getLeftTree()
             if (config.virtualNode) {
               const { id, isLeaf } = config.virtualNode;
-              leftTree.nodeClick({
-                id,
-                isLeaf,
-              })
+              if (id) {
+                getTopology(id).then(res => {
+                  if (res.status === 200) {
+                    leftTree.nodeClick({
+                      id,
+                      isLeaf,
+                    })
+                  } else {
+                    this.$errorTip(res.message);
+                  }
+                })
+              }
             }
           }
         }
@@ -626,8 +661,9 @@ export default {
                 ...model.style,
                 lineDash
               },
-              controlPoints: controlPoints
+              controlPoints,
             })
+            console.log("🚀 ~ graph.on ~ controlPoints:", controlPoints)
           }
         }
       });
@@ -647,6 +683,9 @@ export default {
         item.update({
           anchorPos: null
         })
+        this.graph.getCombos()?.map(item => {
+          item.toBack();
+        })
       });
 
       graph.on("edge:mousemove", (evt) => {
@@ -664,16 +703,34 @@ export default {
 
       graph.on("combo:click", (evt) => {
         const { item } = evt;
-        item.toBack();
         const name = evt.target.get("name");
-        const { id } = item.getModel();
+        const { id, config } = item.getModel();
         if (name === "combo-marker-shape") {
           this.graph.collapseExpandCombo(item);
+          const group = item.getContainer();
+          const selectedRect = group.findAll((ele) => ele.get('name') === 'combo-selected-rect');
+          if (selectedRect.length > 0) {
+            selectedRect.map(item => {
+              group.removeChild(item);
+            })
+            this.graph.focusItem(config.selectedItem);
+            config.selectedItem.setState("selected", true)
+          }
+
+          item.update({
+            config: {
+              ...config,
+              collapsed: !config.collapsed,
+              selectedItem: null,
+            }
+          });
           // 点击编辑不要选中
-          setTimeout(() => {
-            item.setState("selected", false);
-          }, 0)
+          // setTimeout(() => {
+          //   item.setState("selected", false);
+          // }, 0)
         }
+
+        item.toBack();
       })
 
       graph.on("combo:dblclick", (evt) => {
@@ -790,10 +847,9 @@ export default {
         // this.graph.getCombos()?.forEach(item => {
         //   item.toBack();
         // })
-        const combosCount = this.graph.getCombos().length;
+        const combosCount = this.graph.getCombos()?.length;
         if (!this.isDraging && combosCount > 0) {
           this.graph.updateCombos();
-
         }
         // const floatImg = this.graph.findById("floatImgNode");
         // if (floatImg) {
@@ -804,6 +860,9 @@ export default {
         }
         this.graph.get('canvas').set('localRefresh', true)
         this.graph.getEdges()?.forEach(item => {
+          item.toBack();
+        })
+        this.graph.getCombos()?.forEach(item => {
           item.toBack();
         })
       }, 1000)

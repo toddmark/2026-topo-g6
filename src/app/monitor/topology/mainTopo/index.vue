@@ -31,6 +31,7 @@
       @updateNodeInfo="updateNodeInfo"
       :autoConnectEdge="autoConnectEdge"
       :currentTopoId="currentTopoId"
+      :graph="graph"
     />
 
     <!-- 弹窗组件 -->
@@ -279,17 +280,7 @@ export default {
   },
 
   mounted() {
-    try {
-      const node = JSON.parse(window.localStorage.getItem("currentTopoNode"));
-      if (this.topologyId) {
-        this.changeCurrentTopo(this.topologyId);
-      } else if (node && node.isLeaf) {
-        this.changeCurrentTopo(node.id);
-      }
-    } catch (error) {
-      console.error("error", error);
-    }
-
+    this.initTopo();
     // setInterval(() => {
     //   const mock = {
     //     topology_alarm: [
@@ -338,6 +329,12 @@ export default {
     // }, 4000);
   },
 
+  activated() {
+    if (!this.graph) {
+      this.initTopo();
+    }
+  },
+
   beforeDestroy() {
     //通过重新注册G6空组件的方法，清除G6全局注册的组件
     //这是因为组件注册时将this作为注册方法的全局变量，存放在了注册工厂中，使this得不到释放
@@ -356,6 +353,18 @@ export default {
   updated() {},
 
   methods: {
+    initTopo() {
+      try {
+        const node = JSON.parse(window.localStorage.getItem("currentTopoNode"));
+        if (this.topologyId) {
+          this.changeCurrentTopo(this.topologyId);
+        } else if (node && node.isLeaf) {
+          this.changeCurrentTopo(node.id);
+        }
+      } catch (error) {
+        console.error("error", error);
+      }
+    },
     async getTopologyData(id, fn) {
       this.graphTitle = "_拓扑图_" + new Date().toLocaleString();
       const { data, status, message } = await getTopology(id);
@@ -563,8 +572,11 @@ export default {
               allowDrop = false;
             }
 
-            if (targetItem && targetItem.getModel().config?.isLock) {
-              allowDrop = false;
+            if (targetItem) {
+              const { config } = targetItem.getModel();
+              if (config?.isLock || config?.collapsed) {
+                allowDrop = false;
+              }
             }
           }
 
@@ -1292,7 +1304,10 @@ export default {
           correctDOM.style.backgroundColor = "var(--basic-bg-color)";
           correctDOM.style.backgroundImage = `url(ops/api/v1/icon/download/${backgroundSet.bgImg})`;
           const styleString = correctDOM.getAttribute("style");
+
           correctDOM.style = styleString + backgroundSet.bgStyle;
+          correctDOM.style.width = "100%";
+          correctDOM.style.height = "100%";
 
           // miniMapDom.style.backgroundImage = `url(ops/api/v1/icon/download/${backgroundSet.bgImg})`;
           // const minimapStyle = miniMapDom.getAttribute("style");
@@ -1525,7 +1540,7 @@ export default {
       }
     },
 
-    // !abandon
+    // *requirement abandon
     autoConnectEdge(resourceId, nodeId) {
       const currentResource = this.graph
         .getNodes()
@@ -1619,6 +1634,7 @@ export default {
     height: calc(100vh - 160px);
   }
   .mount-node {
+    position: relative;
     &:fullscreen {
       background-color: var(--basic-bg-color);
     }

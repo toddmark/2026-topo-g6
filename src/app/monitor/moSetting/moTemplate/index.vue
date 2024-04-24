@@ -11,7 +11,7 @@
         <div class="right-top">
           <!-- <div class="select-template" v-show="mode === 'review'"> -->
           <el-select v-model="form.id" v-show="mode === 'review'" placeholder="请选择" style="width:360px" class="hite-select" popper-class="hite-select-popper" @change="templateChange">
-            <div v-show="ifSelectDefaultTemplate" class="iconfont-star-container" slot="prefix">
+            <div v-if="ifSelectDefaultTemplate" class="iconfont-star-container" slot="prefix">
               <i class="iconfont iconfont-star">&#xe699;</i>
             </div>
             <el-option v-for="item in templateOptions" :key="item.value" :value="item.value" :label="item.label">
@@ -94,7 +94,9 @@
                         <a v-if="scope.column.name == 'label'"
                           @click="$toPage({ name: 'metricsDetail', params: { selectClass: form.resourceClass, id: scope.row.indicatorId } })"
                           style="color:#18AFFF">{{ scope.row.label }}</a>
-                        <hite-checkbox v-model="scope.row.persistence" disabled v-if="scope.column.name == 'persistence'"></hite-checkbox>
+                        <template v-if="scope.column.name == 'persistence'">
+                          {{ scope.row.persistence ? "是" : "否" }}
+                        </template>
                       </template>
                       <template v-slot:expand="expand">
                         <div>
@@ -143,7 +145,7 @@
             </hite-form-item>
           </hite-row>
           <hite-row>
-            <hite-form-item label="持久化" prop="persistence">
+            <hite-form-item label="历史记录" prop="persistence">
               <hite-checkbox v-model="tempData.persistence"></hite-checkbox>
             </hite-form-item>
           </hite-row>

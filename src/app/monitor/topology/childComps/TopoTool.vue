@@ -388,7 +388,7 @@
       </el-tooltip>
 
       <!-- 同步设置 -->
-      <div v-if="!isEdit && graph" v-permission="handlePermission()">
+      <div v-if="isEdit && graph" v-permission="handlePermission()">
         <el-tooltip key="syncSet" content="同步设置" placement="bottom">
           <span @click="clickToolItem('syncSet')" class="tools-item">
             <el-popover
@@ -402,6 +402,7 @@
                   :panelMode="true"
                   v-model="toolConfig.syncResourceClass"
                   :multiple="true"
+                  checkedChildren
                 ></meta-resource>
               </div>
               <hite-svg-theme
@@ -1021,6 +1022,20 @@ export default {
         if (target) {
           // 精确点击
           target.setState("selected", true);
+          const model = target.getModel();
+          const combo = this.graph.findById(model.parentId.toString());
+          if (combo) {
+            const comboModel = combo.getModel();
+            if (comboModel.collapsed && model.parentId) {
+              combo.update({
+                config: {
+                  ...comboModel.config,
+                  selectedItem: target,
+                },
+              });
+            }
+          }
+
           executeAnimation(target, this.graph, focus);
         }
       } else {

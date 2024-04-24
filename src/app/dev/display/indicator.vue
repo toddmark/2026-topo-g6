@@ -47,7 +47,7 @@
             <hite-button
               class="save-btn"
               @click="saveSettings"
-              :disabled="!unsave"
+              :disabled="!unsave || !settings.customEffect"
               >保存</hite-button
             >
             <hite-radio-group
@@ -89,6 +89,7 @@
                 class="custom-collapse"
               >
                 <hite-static-table
+                  :key="settings.customEffect.toString()"
                   ref="configTable"
                   :config="columnConfig"
                   :value="configTable"
@@ -161,7 +162,7 @@ export default {
       columnConfig: {
         selectMode: "multi",
         selectable: () => {
-          return this.settings.customEffect //&& !this.isTopType;
+          return this.settings.customEffect; //&& !this.isTopType;
         },
         isSelect: (row) => {
           return row.selected;
@@ -250,7 +251,7 @@ export default {
           this.settings.customConfig = this.configTable;
         }
       } else {
-        this.settings.customConfig = [];
+        // this.settings.customConfig = [];
       }
       const successFn = (res) => {
         if (res.status === 200) {

@@ -83,7 +83,7 @@
               <hite-collapse-item title="恢复信息" name="3">
                 <main class="content">
                   <hite-form-item label="恢复信息">
-                    <hite-radio-group :value="false">
+                    <hite-radio-group :value="false" :disabled="mode === 'review'">
                       <el-radio :label="false">不满足告警条件</el-radio>
                     </hite-radio-group>
                   </hite-form-item>

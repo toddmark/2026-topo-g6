@@ -40,10 +40,10 @@
               <hite-col :span="12">
                 <hite-form-item label="安全级别" prop="parameters.security" key="parameters.security">
                   <hite-select v-model="config.params.parameters.security" :options="[{
-                    label: 'auth_nopriv',
+                    label: 'authNoPriv',
                     value: 2
                   }, {
-                    label: 'auth_priv',
+                    label: 'authPriv',
                     value: 3
                   }]"></hite-select>
                 </hite-form-item>
@@ -278,19 +278,26 @@ export default {
       this.dialogVisitKeyVisible = false
     },
     handleVisitKeyChange() {
-      if (this.config.props.visitKeyItems.protocol == 'snmp') {
-        this.config.params.parameters.snmpVersion = "2c";
-        this.config.params.parameters.port = this.config.props.visitKeyItems.parameters.port;
-        this.config.params.parameters.communityRead = this.config.props.visitKeyItems.parameters.communityRead;
-      } else if (this.config.props.visitKeyItems.protocol == 'snmpv3') {
-        this.config.params.parameters.snmpVersion = "3";
-        this.config.params.parameters.port = this.config.props.visitKeyItems.parameters.port;
-        this.config.params.parameters.username = this.config.props.visitKeyItems.parameters.username
-        this.config.params.parameters.security = this.config.props.visitKeyItems.parameters.security
-        this.config.params.parameters.authType = this.config.props.visitKeyItems.parameters.authType
-        this.config.params.parameters.authPass = this.config.props.visitKeyItems.parameters.authPass
-        this.config.params.parameters.privType = this.config.props.visitKeyItems.parameters.privType
-        this.config.params.parameters.privPass = this.config.props.visitKeyItems.parameters.privPass
+      const ifSnmp = this.config.props.visitKeyItems.protocol == "snmp";
+
+      if (ifSnmp) {
+        const ifV1OrV2 = this.config.props.visitKeyItems?.parameters?.snmpVersion === "2c";
+        const ifV3 = this.config.props.visitKeyItems?.parameters?.snmpVersion === "3";
+
+        if (ifV1OrV2) {
+          this.config.params.parameters.snmpVersion = "2c";
+          this.config.params.parameters.port = this.config.props.visitKeyItems.parameters.port;
+          this.config.params.parameters.communityRead = this.config.props.visitKeyItems.parameters.communityRead;
+        } else if (ifV3) {
+          this.config.params.parameters.snmpVersion = "3";
+          this.config.params.parameters.port = this.config.props.visitKeyItems.parameters.port;
+          this.config.params.parameters.username = this.config.props.visitKeyItems.parameters.username
+          this.config.params.parameters.security = this.config.props.visitKeyItems.parameters.security
+          this.config.params.parameters.authType = this.config.props.visitKeyItems.parameters.authType
+          this.config.params.parameters.authPass = this.config.props.visitKeyItems.parameters.authPass
+          this.config.params.parameters.privType = this.config.props.visitKeyItems.parameters.privType
+          this.config.params.parameters.privPass = this.config.props.visitKeyItems.parameters.privPass
+        }
       }
       console.log('this.config.props.visitKeyItems:', this.config.props.visitKeyItems);
     },

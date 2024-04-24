@@ -32,9 +32,14 @@ export default {
         selectMode: false,
         columns: [
           { name: "key", label: "OID", width: 120, sortable: false },
-          { name: "value", label: "当前值", width: 120, sortable: false },
-          { name: "description", label: "描述", width: 180, sortable: false }
+          { name: "value", label: "值", width: 120, sortable: false },
         ],
+        operation: {
+          width: 100,
+          actions: [
+            {name: "add", label: "新增告警规则", icon: "&#xe623;", permission: "monitor:logRule:add", act: this.addTrapSetting},
+          ]
+        },
         sort: {},
       },
       snmpOptions: [{
@@ -115,5 +120,19 @@ export default {
     getDefaultResource() {
       return this.__getDefaultResourceLabel(this.form);
     },
+    addTrapSetting(row) {
+      this.$toPage({
+        name: 'trapSettingAdd',
+        query: {
+          oid: this.form.oid,
+          version: this.form.version,
+          manageIp: this.form.manageIp,
+          params: JSON.stringify({
+            oid: row.key,
+            value: row.value
+          })
+        },
+      });
+    }
   },
 };

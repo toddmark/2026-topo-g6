@@ -35,7 +35,7 @@ export default {
     }
   },
   mounted() {
-    this.$watchSizeChanged(this.$refs.widgetChart, this.refreshChart, 200);
+    this.$watchSizeChanged(this.$refs.widgetChart, this.refreshSize, 200);
   },
   methods: {
     refreshChart() {
@@ -43,6 +43,9 @@ export default {
       this.$nextTick(() => {
         this.showChart = true;
       });
+    },
+    refreshSize() {
+      this.refreshChart()
     },
     isBusy(val) {
       this.busy = val

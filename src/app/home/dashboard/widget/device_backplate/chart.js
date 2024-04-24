@@ -35,13 +35,13 @@ export default {
     this.load()
   },
   mounted() {
-    this.$watchSizeChanged(this.$refs.container, this.handleResize, 200);
+    this.$watchSizeChanged(this.$refs.container, this.refreshSize, 200);
   },
   methods: {
     refreshChart() {
       this.load();
     },
-    handleResize() {
+    refreshSize() {
       const containerWidth = this.$refs.container.offsetWidth;
       const containerHeight = this.$refs.container.offsetHeight;
       this.wh = Math.min(containerWidth, containerHeight) * 0.8;

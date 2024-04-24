@@ -162,7 +162,7 @@ export default {
               const { id, isLeaf } = item;
               item.value = `${item.id}-${item.isLeaf}`;
               // 相等或者不是拓扑图，均不可选择
-              // item.disabled = !isLeaf;
+              item.disabled = !isLeaf;
             });
           };
           resortTree(res.data, 0);
