@@ -10,10 +10,7 @@
           @click="goEdit"
           >编辑</hite-button
         >
-        <hite-button
-          v-if="ifAddMode || ifEditMode"
-          key="save"
-          @click="save"
+        <hite-button v-if="ifAddMode || ifEditMode" key="save" @click="save"
           >保存</hite-button
         >
         <hite-button
@@ -115,6 +112,8 @@
                     <hite-form-item label="端口" prop="port">
                       <el-input-number
                         class="interface-number"
+                        :min="1"
+                        :precision="0"
                         v-model="form.port"
                         :controls="false"
                         placeholder="请输入"
@@ -205,6 +204,8 @@
                                     key="resourceFrequency"
                                   >
                                     <el-input-number
+                                      :min="1"
+                                      :precision="0"
                                       class="interface-number"
                                       v-model="form.resourceFrequency"
                                       :controls="false"
@@ -238,6 +239,8 @@
                                     key="performanceFrequency"
                                   >
                                     <el-input-number
+                                      :min="1"
+                                      :precision="0"
                                       class="interface-number"
                                       v-model="form.performanceFrequency"
                                       :controls="false"
@@ -281,6 +284,8 @@
                                     key="alarmFrequency"
                                   >
                                     <el-input-number
+                                      :min="1"
+                                      :precision="0"
                                       class="interface-number"
                                       v-model="form.alarmFrequency"
                                       :controls="false"
@@ -325,9 +330,16 @@
                     </hite-form-item>
                   </el-col>
                   <el-col :span="24">
-                    <hite-form-item label="资源配置" key="resourceClass" prop="resourceClass">
+                    <hite-form-item
+                      label="资源配置"
+                      key="resourceClass"
+                      prop="resourceClass"
+                    >
                       <div class="tree-wrapper">
-                        <el-input v-show="false" v-model="form.resourceClass"></el-input>
+                        <el-input
+                          v-show="false"
+                          v-model="form.resourceClass"
+                        ></el-input>
                         <hite-tree
                           class="filter-tree resource-tree"
                           key="resourceTree"
