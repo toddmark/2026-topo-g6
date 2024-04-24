@@ -22,7 +22,7 @@ export default {
          * 关于 keyShape 可参考文档 核心概念-节点/边/Combo-图形 Shape 与 keyShape
          */
         draw(cfg, group) {
-          let {label, portType, blankNode, direction, portData, pcbWidth, pcbHeight, pcbImg} = cfg;
+          let {label, portType, blankNode, direction, portData, pcbWidth, pcbHeight, pcbImg, pcb} = cfg;
           let nodeWidth = 0
           let nodeHeight = 0
           let img = ''
@@ -31,8 +31,13 @@ export default {
             nodeHeight = pcbHeight || 50
             img = pcbImg
           } else {
-            nodeWidth = portType == 1 ? _this.form.panel.portIcon['electric'].width : portType == 2 ? _this.form.panel.portIcon['optical'].width : _this.form.panel.portIcon['hybrid'].width
-            nodeHeight = portType == 1 ? _this.form.panel.portIcon['electric'].height : portType == 2 ? _this.form.panel.portIcon['optical'].height : _this.form.panel.portIcon['hybrid'].height
+            if(pcb) { // pcb不为空，说明是板卡中的端口
+              nodeWidth = portType == 1 ? pcb.portIcon['electric'].width : portType == 2 ? pcb.portIcon['optical'].width : pcb.portIcon['hybrid'].width
+              nodeHeight = portType == 1 ? pcb.portIcon['electric'].height : portType == 2 ? pcb.portIcon['optical'].height : pcb.portIcon['hybrid'].height
+            } else {
+              nodeWidth = portType == 1 ? _this.form.panel.portIcon['electric'].width : portType == 2 ? _this.form.panel.portIcon['optical'].width : _this.form.panel.portIcon['hybrid'].width
+              nodeHeight = portType == 1 ? _this.form.panel.portIcon['electric'].height : portType == 2 ? _this.form.panel.portIcon['optical'].height : _this.form.panel.portIcon['hybrid'].height
+            }
             if (blankNode) { // 空白
               img = portType == 1 ? _this.form.panel.portIcon['electric'].blank : portType == 2 ? _this.form.panel.portIcon['optical'].blank : _this.form.panel.portIcon['hybrid'].blank
             } else {
