@@ -574,7 +574,6 @@ export default {
 
             if (targetItem) {
               const { config } = targetItem.getModel();
-              console.log("🚀 ~ dragNodeShouldEnd ~ config?.collapsed:", config?.isLock)
               if (config?.isLock || config?.collapsed) {
                 allowDrop = false;
               }
@@ -1305,7 +1304,10 @@ export default {
           correctDOM.style.backgroundColor = "var(--basic-bg-color)";
           correctDOM.style.backgroundImage = `url(ops/api/v1/icon/download/${backgroundSet.bgImg})`;
           const styleString = correctDOM.getAttribute("style");
+
           correctDOM.style = styleString + backgroundSet.bgStyle;
+          correctDOM.style.width = "100%";
+          correctDOM.style.height = "100%";
 
           // miniMapDom.style.backgroundImage = `url(ops/api/v1/icon/download/${backgroundSet.bgImg})`;
           // const minimapStyle = miniMapDom.getAttribute("style");
@@ -1632,6 +1634,7 @@ export default {
     height: calc(100vh - 160px);
   }
   .mount-node {
+    position: relative;
     &:fullscreen {
       background-color: var(--basic-bg-color);
     }
