@@ -140,13 +140,14 @@ export default {
       })
     },
     saveAdd(){
-      let arr = this.shell.currentValue;
-      if(arr == null){
-        arr = [];
+      // let arr = this.shell.currentValue;
+      // console.log(arr)
+      if(this.shell.currentValue == null){
+        this.shell.currentValue = [];
       }
       this.add.data.metaClass = this.element.parameters.meta;
-      arr.push(this.add.data);
-      this.shell.currentValue = arr;
+      this.shell.currentValue.push(this.add.data);
+      // this.shell.currentValue = arr;
       this.closeAdd();
     },
     closeAdd(){

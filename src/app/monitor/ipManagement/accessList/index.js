@@ -72,16 +72,8 @@ export default {
             name: "resourceLabel",
             label: "资源名称",
             width: 170,
-            widthFixed: true,
-            type: "router",
-            router: {
-              name: "performanceDetail",
-              params: [
-                { paramKey: "meta", key: "metaClass" },
-                { template: "resource" },
-                { paramKey: "id", key: "resourceId" },
-              ],
-            },
+            type: "template",
+            className: "router-tool-tip-color",
           },
           {
             name: "metaClass",
