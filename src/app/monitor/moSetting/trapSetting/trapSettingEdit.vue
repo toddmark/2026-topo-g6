@@ -93,13 +93,6 @@
                   </hite-col>
                 </hite-row>
                 <hite-row>
-                  <hite-col :span="12">
-                    <hite-form-item label="告警事件">
-                      <hite-select v-model="alarmEvent" enum="monitor_trap_handler" multiple placeholder="请选择"></hite-select>
-                    </hite-form-item>
-                  </hite-col>
-                </hite-row>
-                <hite-row>
                   <hite-form-item label="参数设置" prop="alarmConfig">
                     <hite-filter-panel v-model="form.alarmConfig" v-if="showfilterPanel" :headerTitles="['参数', 'OID', '比较符', '阈值', '关联条件']" columnType="input"></hite-filter-panel>
                   </hite-form-item>
@@ -114,12 +107,7 @@
                       <hite-checkbox :value="true" disabled>人工恢复</hite-checkbox>
                       <hite-checkbox v-model="form.restoreCustom">自定义</hite-checkbox>
                     </hite-form-item>
-                  </hite-col>
-                  <hite-col :span="12" v-if="form.restoreCustom">
-                    <hite-form-item label="告警事件">
-                      <hite-select v-model="restoreEvent" enum="monitor_trap_handler" multiple placeholder="请选择"></hite-select>
-                    </hite-form-item>
-                  </hite-col>
+                  </hite-col>               
                 </hite-row>
                 <hite-row v-if="form.version == 'V1' && form.restoreCustom">
                   <hite-col :span="12">
@@ -153,6 +141,18 @@
                         filterable
                         default-first-option
                       ></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="告警驱动">
+                      <hite-select v-model="alarmEvent" enum="monitor_trap_handler" multiple placeholder="请选择"></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12" v-if="form.restoreCustom">
+                    <hite-form-item label="恢复驱动">
+                      <hite-select v-model="restoreEvent" enum="monitor_trap_handler" multiple placeholder="请选择"></hite-select>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
