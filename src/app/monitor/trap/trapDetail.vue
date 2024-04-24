@@ -22,12 +22,7 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-row>
-                  <hite-col :span="12">
-                    <hite-form-item label="资源名称" prop="resourceId">
-                      <resource-picker v-model="form.resourceId" :meta="'Resource'" :readonly="true" :composeData="getDefaultResource"></resource-picker>
-                    </hite-form-item>
-                  </hite-col>
+                <hite-row>             
                   <hite-col :span="12">
                     <hite-form-item label="资源类型" prop="resourceClass">
                       <resource-meta
@@ -39,22 +34,20 @@
                       <hite-input value="其它" disabled v-else></hite-input>
                     </hite-form-item>
                   </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="Enterprise/OID" prop="oid">
+                      <hite-input v-model="form.oid" readonly></hite-input>
+                    </hite-form-item>
+                  </hite-col>
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="管理IP" prop="ip">
-                      <hite-input v-model="form.ip" readonly></hite-input>
+                    <hite-form-item label="资源名称" prop="resourceId">
+                      <resource-picker v-model="form.resourceId" :meta="'Resource'" :readonly="true" :composeData="getDefaultResource"></resource-picker>
                     </hite-form-item>
-                  </hite-col>                
+                  </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="接收时间" prop="collectTime">
-                      <hite-input :value="formatterTime(form.collectTime)" readonly="readonly"></hite-input>
-                    </hite-form-item>
-                  </hite-col> 
-                </hite-row>
-                <!-- <hite-row>
-                  <hite-col :span="12">
-                    <hite-form-item label="版本" prop="protocol">
+                    <hite-form-item label="版本" prop="version">
                       <hite-select
                         v-model="form.version"
                         :options="snmpOptions"
@@ -62,24 +55,31 @@
                       ></hite-select>
                     </hite-form-item>
                   </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="管理IP" prop="manageIp">
+                      <hite-input v-model="form.manageIp" readonly></hite-input>
+                    </hite-form-item>
+                  </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="共同体名" prop="community">
                       <hite-input v-model="form.community" readonly></hite-input>
                     </hite-form-item>
-                  </hite-col>
-                </hite-row> -->
-                <!-- <hite-row>
+                  </hite-col>               
+                </hite-row>
+                <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="Trap类型" prop="type">
-                      <hite-select v-model="form.type" enum="generic_trap" disabled></hite-select>
+                    <hite-form-item label="发送地址" prop="ip">
+                      <hite-input v-model="form.ip" readonly></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="企业OID" prop="oid">
-                      <hite-input v-model="form.oid" readonly></hite-input>
+                    <hite-form-item label="接收时间" prop="collectTime">
+                      <hite-input :value="formatterTime(form.collectTime)" readonly="readonly"></hite-input>
                     </hite-form-item>
-                  </hite-col>
-                </hite-row> -->
+                  </hite-col> 
+                </hite-row>
               </main>
             </hite-collapse-item>
             <hite-collapse-item title="日志信息" name="2">
