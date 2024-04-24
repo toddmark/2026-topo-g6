@@ -576,13 +576,13 @@ export default {
       let opticalData = this.form.baseInfo.optical ? this.form.baseInfo.optical : []
       let hybridData = this.form.baseInfo.hybrid ? this.form.baseInfo.hybrid : []
 
-      let pureElectricData = electricData.filter(ele => ele.slotIndex == null || ele.slotIndex == '' || ele.panelBoardsModel != null || ele.panelBoardsModel !== '' || !this.form.panel.detailModelList ||  this.form.panel.detailModelList.findIndex(d => d.num === ele.slotIndex) < 0)
-      let pureOpticalData = opticalData.filter(ele => ele.slotIndex == null || ele.slotIndex == '' || ele.panelBoardsModel != null || ele.panelBoardsModel !== '' || !this.form.panel.detailModelList ||  this.form.panel.detailModelList.findIndex(d => d.num === ele.slotIndex) < 0)
-      let pureHybridData = hybridData.filter(ele => ele.slotIndex == null || ele.slotIndex == '' || ele.panelBoardsModel != null || ele.panelBoardsModel !== '' || !this.form.panel.detailModelList ||  this.form.panel.detailModelList.findIndex(d => d.num === ele.slotIndex) < 0)
+      let pureElectricData = electricData.filter(ele => ele.slotIndex == null || ele.slotIndex === '' || ele.panelBoardsModel == null || ele.panelBoardsModel === '' || !this.form.panel.detailModelList ||  this.form.panel.detailModelList.findIndex(d => d.num === ele.slotIndex) < 0)
+      let pureOpticalData = opticalData.filter(ele => ele.slotIndex == null || ele.slotIndex === '' || ele.panelBoardsModel == null || ele.panelBoardsModel === '' || !this.form.panel.detailModelList ||  this.form.panel.detailModelList.findIndex(d => d.num === ele.slotIndex) < 0)
+      let pureHybridData = hybridData.filter(ele => ele.slotIndex == null || ele.slotIndex === '' || ele.panelBoardsModel == null || ele.panelBoardsModel === '' || !this.form.panel.detailModelList ||  this.form.panel.detailModelList.findIndex(d => d.num === ele.slotIndex) < 0)
 
-      let pcbElectricData = electricData.filter(ele => ele.slotIndex != null && ele.slotIndex != '' && ele.panelBoardsModel != null && ele.panelBoardsModel !== '' && this.form.panel.detailModelList && this.form.panel.detailModelList.findIndex(d => d.num === ele.slotIndex) >= 0)
-      let pcbOpticalData = opticalData.filter(ele => ele.slotIndex != null && ele.slotIndex != '' && ele.panelBoardsModel != null && ele.panelBoardsModel !== '' && this.form.panel.detailModelList && this.form.panel.detailModelList.findIndex(d => d.num === ele.slotIndex) >= 0)
-      let pcbHybridData = hybridData.filter(ele => ele.slotIndex != null && ele.slotIndex != '' && ele.panelBoardsModel != null && ele.panelBoardsModel !== '' && this.form.panel.detailModelList && this.form.panel.detailModelList.findIndex(d => d.num === ele.slotIndex) >= 0)
+      let pcbElectricData = electricData.filter(ele => ele.slotIndex != null && ele.slotIndex !== '' && ele.panelBoardsModel != null && ele.panelBoardsModel !== '' && this.form.panel.detailModelList && this.form.panel.detailModelList.findIndex(d => d.num === ele.slotIndex) >= 0)
+      let pcbOpticalData = opticalData.filter(ele => ele.slotIndex != null && ele.slotIndex !== '' && ele.panelBoardsModel != null && ele.panelBoardsModel !== '' && this.form.panel.detailModelList && this.form.panel.detailModelList.findIndex(d => d.num === ele.slotIndex) >= 0)
+      let pcbHybridData = hybridData.filter(ele => ele.slotIndex != null && ele.slotIndex !== '' && ele.panelBoardsModel != null && ele.panelBoardsModel !== '' && this.form.panel.detailModelList && this.form.panel.detailModelList.findIndex(d => d.num === ele.slotIndex) >= 0)
       let electricIndex = 0
       let opticalIndex = 0
       let hybridIndex = 0
