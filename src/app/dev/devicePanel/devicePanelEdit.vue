@@ -728,6 +728,13 @@
               </hite-form-item>
             </hite-col>
           </hite-row>
+          <hite-row>
+            <hite-col :span="12">
+              <hite-form-item label="槽位" prop="num">
+                <el-input-number v-model="pcbSettingForm.num" controls-position="right" style="width: 200px;"></el-input-number>
+              </hite-form-item>
+            </hite-col>
+          </hite-row>
         </hite-form>
       </div>
       <div slot="footer" class="dialog-footer">

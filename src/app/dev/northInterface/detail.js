@@ -137,26 +137,12 @@ export default {
       });
     },
     goback() {
-      const back2List = () => {
-        this.$toPage(
-          {
-            name: "northInterface",
-          },
-          true
-        );
-      };
-      this.$hiteConfirm("有数据未保存，要返回吗?", "提示", {
-        confirmButtonText: "继续",
-        cancelButtonText: "取消",
-        type: "warning",
-      })
-        .then(back2List)
-        .catch(() => {
-          this.$message({
-            type: "info",
-            message: "已取消操作",
-          });
-        });
+      this.$toPage(
+        {
+          name: "northInterface",
+        },
+        true
+      );
     },
     goEdit() {
       this.$toPage(
