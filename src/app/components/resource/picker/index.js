@@ -281,9 +281,9 @@ export default {
         }
 
         if (data && data.label) {
-          this.data = { id: val, deletedTip: "该资源已删除", __deleted: true, ...data };
+          this.data = { id: data.id, deletedTip: "该资源已删除", __deleted: true, ...data };
         } else {
-          this.data = { id: val, label: "已删除", __deleted: true };
+          this.data = { id: null, label: "已删除", __deleted: true };
         }
       } else {
         this.data = {};
