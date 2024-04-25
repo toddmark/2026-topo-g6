@@ -117,6 +117,7 @@ export default {
           cancelButtonText: '取消',
           type: 'warning'
         }).then(() => {
+          this.state = 'view'
           this.handleItem(id)
         }).catch(() => {
           this.$message({
@@ -125,6 +126,7 @@ export default {
           })
         })
       } else {
+        this.state = 'view'
         this.handleItem(id)
       }
     },
