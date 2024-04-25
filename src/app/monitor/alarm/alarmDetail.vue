@@ -20,7 +20,7 @@
       <detail-syslog v-if="form.alarmType == 'syslog'" @openAddKbDialog="openAddKbDialog" @openSearchKbDialog="openSearchKbDialog" :form="form"/>
       <detail-trap v-if="form.alarmType == 'trap'" @openAddKbDialog="openAddKbDialog" @openSearchKbDialog="openSearchKbDialog" :form="form"/>
     </section>
-    <div class="leave-message-entry-container">
+    <div class="leave-message-entry-container" v-permission="['monitor:alarm:message']">
       <hite-tooltip
         :value="showLeaveMessageTooltip"
         popper-class="leave-message-tooltip"

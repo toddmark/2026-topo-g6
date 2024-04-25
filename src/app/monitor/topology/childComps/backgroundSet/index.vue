@@ -155,7 +155,7 @@ export default {
   },
   watch: {
     value(newValue, oldValue) {
-      this.backgroundSet = newValue;
+      this.backgroundSet = JSON.parse(JSON.stringify(newValue));
     },
     dialogVisible(newValue) {
       if (newValue) {
@@ -254,6 +254,7 @@ export default {
       const { code, fileName } = item;
       if (this.currentTab === "bg") {
         this.backgroundSet.bgImg = code;
+        // this.$emit("renderBackgroundImg", this.backgroundSet);
       } else if (this.currentTab === "float") {
         // this.backgroundSet.floatImg.img = code;
         // this.backgroundSet.floatImg.label = fileName;

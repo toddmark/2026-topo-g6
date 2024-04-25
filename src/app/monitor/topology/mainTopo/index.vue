@@ -849,7 +849,7 @@ export default {
         });
       }
 
-      this.renderBackgroundImg(this.config);
+      this.renderBackgroundImg(this.config.backgroundSet);
 
       // floatimg
       // if (this.config.backgroundSet.floatImg) {
@@ -957,7 +957,7 @@ export default {
             // this.$error(
             //   `节点[${item.config.resourceInfo.ip}]开启光圈且未设置性能指标,请检查`
             // );
-            console.log("item", item);
+            // console.log("item", item);
             const showHaloNode = this.graph.findById(item.id);
             const model = showHaloNode.getModel();
             showHaloNode.update({
@@ -1256,6 +1256,7 @@ export default {
     // },
 
     renderBackgroundImg(backgroundSet) {
+      // console.log("🚀 ~ renderBackgroundImg ~ backgroundSet:", backgroundSet)
       // !该方法的渲染层级逻辑较为繁琐，需要参考DOM节点层级实际情况再修改！注意，层级不是层叠而是节点树。
       // !头都秃了
       if (!this.graph) {
@@ -1265,11 +1266,19 @@ export default {
         backgroundSet = this.config.backgroundSet;
       } else {
         backgroundSet = { ...this.config.backgroundSet, ...backgroundSet };
+        this.config.backgroundSet = backgroundSet;
       }
 
       const currentMode = this.graph.getCurrentMode();
       const miniMapDom =
         document.getElementsByClassName("topo-tools-minimap")[0];
+      const canvas = this.$refs.mountNode.getElementsByTagName("canvas")[0];
+      let bgWidth = "100%";
+      let bgHeight = "100%";
+      if (canvas) {
+        bgWidth = canvas.width;
+        bgHeight = canvas.height;
+      }
 
       if (currentMode === "default") {
         if (backgroundSet.usePureColor) {
@@ -1282,6 +1291,8 @@ export default {
             this.$refs.mountNode.style = imgUrl + bgStyle;
             // const minimapStyle = miniMapDom.getAttribute("style");
             // minimapStyle.style = minimapStyle + imgUrl + bgStyle;
+            this.$refs.mountNode.style.width = bgWidth + 'px';
+            this.$refs.mountNode.style.height = bgHeight + 'px';
           }
         } else {
           // !to origin
@@ -1306,8 +1317,6 @@ export default {
           const styleString = correctDOM.getAttribute("style");
 
           correctDOM.style = styleString + backgroundSet.bgStyle;
-          correctDOM.style.width = "100%";
-          correctDOM.style.height = "100%";
 
           // miniMapDom.style.backgroundImage = `url(ops/api/v1/icon/download/${backgroundSet.bgImg})`;
           // const minimapStyle = miniMapDom.getAttribute("style");

@@ -488,7 +488,8 @@ export default {
           margin-right: 8px;
           white-space: nowrap;
           color: var(--basic-font-color);
-          line-height: 32px;
+          font-size: 14px;
+          line-height: 36px;
         }
 
         .select-btn {

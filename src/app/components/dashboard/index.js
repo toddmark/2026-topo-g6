@@ -134,7 +134,7 @@ export default {
       if(item.zoom) {
         let dashboardContainer = null
         if(this.params && this.params.resourceId != null) {
-          dashboardContainer = document.querySelector('.performance-detail' + this.params.resourceId)
+          dashboardContainer = document.querySelector('#performance-detail' + this.params.resourceId)
         }
         if(!dashboardContainer) {
           dashboardContainer = document.querySelector('#dm'+ this.dashboardMetaId)

@@ -296,6 +296,31 @@ const RIGHT_MENU = [
   { id: 3, label: "配置详情", checked: true },
 ];
 
+const FormInit = {
+  config: {
+    arrow: "topo-line",
+    tipInfo: [],
+    tipInfoDisabled: true,
+    contextMenuInfo: [],
+    contextMenuInfoDisabled: true,
+    performance: {},
+    resourceInfo: {},
+    labelName: "",
+    curveOffset: 0,
+    linkLabelType: [],
+    fontSize: 12,
+    disableLineShape: false,
+  },
+
+  style: {
+    lineWidth: 1,
+    lineDash: 1,
+    text: {
+      color: "",
+    },
+  },
+};
+
 export default {
   name: "TopoEdgeEdit",
   components: {
@@ -332,25 +357,10 @@ export default {
         resourceId: null,
         resourceClass: "topology.default",
         config: {
-          arrow: "topo-line",
-          tipInfo: [],
-          tipInfoDisabled: true,
-          contextMenuInfo: [],
-          contextMenuInfoDisabled: true,
-          performance: {},
-          resourceInfo: {},
-          labelName: "",
-          curveOffset: 0,
-          linkLabelType: [],
-          fontSize: 12,
-          disableLineShape: false,
+          ...JSON.parse(JSON.stringify(FormInit.config)),
         },
         style: {
-          lineWidth: 1,
-          lineDash: 1,
-          text: {
-            color: "",
-          },
+          ...JSON.parse(JSON.stringify(FormInit.style)),
         },
       },
       tipInfoBtnEdit: false,
@@ -402,12 +412,12 @@ export default {
       if (item) {
         // *1.先组合config
         this.form.config = {
-          ...this.form.config,
+          ...JSON.parse(JSON.stringify(FormInit.config)),
           ...item.config,
         };
 
         this.form.style = {
-          ...this.form.style,
+          ...JSON.parse(JSON.stringify(FormInit.style)),
           ...item.style,
         };
         // *2.再删掉config
@@ -418,6 +428,8 @@ export default {
           ...this.form,
           ...item,
         };
+        console.log("🚀 ~ updateForm ~ form:", this.form);
+
         if (this.form.type !== "topo-quadratic") {
           this.form.config.disableLineShape = false;
         }
@@ -472,7 +484,11 @@ export default {
     handleChange(val) {},
 
     updateNodeInfo(type) {
-      const result = edgesToG6([this.form], this.topoConfig, this.$attrs.graph)[0];
+      const result = edgesToG6(
+        [this.form],
+        this.topoConfig,
+        this.$attrs.graph
+      )[0];
       if (type === "radian") {
         // 弧度被调整过了！
         result.config.hasParallelEdges = true;

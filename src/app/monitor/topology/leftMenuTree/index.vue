@@ -52,6 +52,7 @@
     >
       <div
         class="custom-tree-node"
+        :class="!data.isLeaf && 'is-not-leaf'"
         :data-treeId="`${data.id}-${data.isLeaf}`"
         slot-scope="{ data }"
       >
@@ -223,16 +224,14 @@ export default {
         if (res.data.length > 0) {
           const resortTree = (branch, parentId) => {
             branch.forEach((item, index) => {
-              if (
-                item.children &&
-                item.children.length > 0
-              ) {
+              if (item.children && item.children.length > 0) {
                 resortTree(item.children, item.id);
               }
               const { id, isLeaf } = item;
 
               item.treeId = `${item.id}-${item.isLeaf}`;
-              if (!window.localStorage.getItem("currentTopoNode") &&
+              if (
+                !window.localStorage.getItem("currentTopoNode") &&
                 item.flag === "0" // 系统预置
               ) {
                 window.localStorage.setItem(
@@ -489,24 +488,28 @@ export default {
     },
 
     nodeClick(data) {
-      this.currentNode = data;
-      // 只写入需要的数据，不要无脑往storage丢东西
-      window.localStorage.setItem(
-        "currentTopoNode",
-        JSON.stringify({
-          id: data.id,
-          isLeaf: data.isLeaf,
-          parentId: data.parentId,
-          sort: data.sort,
-          label: data.label,
-        })
-      );
-
-      this.$refs.tree.setCurrentKey(`${data.id}-${data.isLeaf}`);
-
       if (data.isLeaf) {
+        this.currentNode = data;
+        // 只写入需要的数据，不要无脑往storage丢东西
+        window.localStorage.setItem(
+          "currentTopoNode",
+          JSON.stringify({
+            id: data.id,
+            isLeaf: data.isLeaf,
+            parentId: data.parentId,
+            sort: data.sort,
+            label: data.label,
+          })
+        );
+
+        this.$refs.tree.setCurrentKey(`${data.id}-${data.isLeaf}`);
+
         // 更新拓扑图的逻辑
         this.$emit("changeCurrentTopo", data.id);
+      } else {
+        this.$refs.tree.setCurrentKey(
+          `${this.currentNode.id}-${this.currentNode.isLeaf}`
+        );
       }
     },
 

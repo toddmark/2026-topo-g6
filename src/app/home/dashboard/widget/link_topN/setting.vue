@@ -117,23 +117,28 @@
             <hite-select v-model="newMetricsForm.indicatorId" :options="indicatorOptions" @change="v => indicatorChange(v)"></hite-select>
           </div>
           <div class="sync-body">
-            <div class="body-title">待选指标项({{ indicatorItemsPage? indicatorItemsPage.length: 0 }})</div>
+            <div class="body-title">待选指标项({{ unSelectedIndicatorItemsPage? unSelectedIndicatorItemsPage.length: 0 }})</div>
             <div class="left-table">
-              <hite-static-table class="newMetrics-static-table" ref="indicatorItemsTable" :config="indicatorItemsTableConfig" :value="indicatorItemsPage">
+              <hite-static-table class="newMetrics-static-table" ref="indicatorItemsTable" :config="indicatorItemsTableConfig" 
+                :value="unSelectedIndicatorItemsPage" @selectionChange="indicatorItemsTableSelectionChange"
+                >
               </hite-static-table>
             </div>
           </div>
         </div>
-        <div class="sync-middle" @click="addResource">
+        <div class="sync-middle-wrapper">
+          <div class="sync-middle to-right" :class="{disabled: (unSelectedIndicatorItemsPage.length == 0 || indicatorItemsTableSelectedCount == 0)}" @click="addResource">
+          </div>
+          <div class="sync-middle to-left" :class="{disabled: (form.selIndicatorItemsPage.length == 0 || selIndicatorItemsTableSelectedCount == 0)}" @click="removeResource">
+          </div>
         </div>
         <div class="sync-right">
           <div class="sync-body">
             <div class="body-title">已选指标项({{ form.selIndicatorItemsPage? form.selIndicatorItemsPage.length: 0 }})</div>
-            <div class="del-div">
-              <hite-button @click="batchDelSelIndicatorItems">删除</hite-button>
-            </div>
             <div class="right-table">
-              <hite-static-table class="newMetrics-static-table" ref="selIndicatorItemsTable" :config="indicatorItemsTableConfig" :value="form.selIndicatorItemsPage">
+              <hite-static-table class="newMetrics-static-table" ref="selIndicatorItemsTable" :config="indicatorItemsTableConfig" 
+              :value="form.selIndicatorItemsPage" @selectionChange="selIndicatorItemsTableSelectionChange"
+              >
               </hite-static-table>
             </div>
           </div>
@@ -208,21 +213,42 @@
         border-bottom: 0 none;
       }
     }
-    .sync-middle {
+    .sync-middle-wrapper {
       width: 40px;
-      height: 36px;
-      background: #147BF4;
-      border-radius: 4px 4px 4px 4px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       margin-left: 24px;
       margin-right: 24px;
-      cursor: pointer;
-      text-align: center;
-      &::before {
-        content: '>';
-        color: rgba(255,255,255,0.96);
-        font-size: 14px;
-        line-height: 36px;
+      .sync-middle {
+        width: 40px;
+        height: 36px;
+        background: #147BF4;
+        border-radius: 4px 4px 4px 4px;
+        cursor: pointer;
         text-align: center;
+        margin: 2px 0;
+        &.to-right {
+          &::before {
+            content: '>';
+          }
+        }
+        &.to-left {
+          &::before {
+            content: '<';
+          }
+        }
+        &::before {
+          color: rgba(255,255,255,0.96);
+          font-size: 14px;
+          line-height: 36px;
+          text-align: center;
+        }
+        &.disabled {
+          background: #74B9FF;
+        }
       }
     }
 
