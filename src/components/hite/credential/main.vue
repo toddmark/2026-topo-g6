@@ -589,7 +589,7 @@ export default {
         protocolInputType[`${option.value}Write`] = "password";
         protocolInputType[`${option.value}PrivPass`] = "password";
         protocolInputType[`${option.value}AuthPass`] = "password";
-      } else if (["ssh", "jdbc", "wmic", "winrm"].includes(option.value)) {
+      } else if (["ssh", "jdbc", "wmic", "winrm", "onvif"].includes(option.value)) {
         protocolInputType[`${option.value}User`] = "password";
         protocolInputType[`${option.value}Pwd`] = "password";
       } else {
