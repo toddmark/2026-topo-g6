@@ -34,12 +34,12 @@
                   <hite-svg-theme icon="#icon-tuichubianji" />
                 </span>
               </el-tooltip>
-              <el-tooltip content="保存" placement="bottom">
+              <el-tooltip content="保存" placement="bottom" v-if="$hasPermission('index:dashboard:edit')">
                 <span @click="save" class="tools-item">
                   <hite-svg-theme icon="#icon-baocun" />
                 </span>
               </el-tooltip>
-              <el-tooltip content="添加面板" placement="bottom" v-if="$hasPermission('index:dashboard:add')">
+              <el-tooltip content="添加面板" placement="bottom" v-if="$hasPermission('index:dashboard:edit')">
                 <span @click="addWidget" class="tools-item">
                   <hite-svg-theme icon="#icon-add-widget" />
                 </span>
