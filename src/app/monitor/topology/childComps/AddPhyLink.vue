@@ -9,6 +9,7 @@
           :form="form"
           :mode="mode"
           ref="form"
+          class="topo-add-phy-link"
         ></form-body>
       </div>
       <div slot="footer" class="dialog-footer">
@@ -99,3 +100,10 @@ export default {
   },
 };
 </script>
+<style lang="scss">
+.topo-add-phy-link {
+  .clear-input .tag-item .close-tag {
+    display: none;
+  }
+}
+</style>

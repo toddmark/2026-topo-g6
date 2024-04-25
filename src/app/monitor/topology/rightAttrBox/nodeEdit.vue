@@ -13,14 +13,16 @@
             :maxlength="50"
             @blur="updateNodeInfo"
             v-model="form.label"
-            :class="form.resourceId && 'short-width-for-reset'"
+            :class="'multi-label-input'"
           ></hite-input>
+
+          <hite-checkbox v-model="form.showLabel" @change="updateNodeInfo" />
           <!-- <span v-if="form.resourceId" class="label-reset" @click="labelReset">
             <hite-svg-theme class="icon" :icon="'#icon-zhongzhi'" />
           </span> -->
         </hite-form-item>
         <!-- 示意节点 -->
-        <hite-form-item label="图元下标" iStyle="." v-if="!form.resourceId">
+        <!-- <hite-form-item label="图元下标" iStyle="." v-if="!form.resourceId">
           <hite-switch
             v-model="form.showLabel"
             :active-value="true"
@@ -28,7 +30,7 @@
             @change="updateNodeInfo"
           >
           </hite-switch>
-        </hite-form-item>
+        </hite-form-item> -->
 
         <!-- 物理节点 -->
         <div v-if="form.resourceId" class="multi-label-container">
@@ -42,6 +44,7 @@
               :class="form.resourceId && 'multi-label-input'"
             ></hite-input>
             <hite-checkbox
+              :key="form.id"
               class="multi-label-checkbox"
               :checked="
                 form.config.nodeLabelType.includes(nodeLabelOptions[0].value)
@@ -59,6 +62,7 @@
               readonly
             ></hite-input>
             <hite-checkbox
+              :key="form.id"
               class="multi-label-checkbox"
               :checked="
                 form.config.nodeLabelType.includes(nodeLabelOptions[1].value)
@@ -76,6 +80,7 @@
               readonly
             ></hite-input>
             <hite-checkbox
+              :key="form.id"
               class="multi-label-checkbox"
               :checked="
                 form.config.nodeLabelType.includes(nodeLabelOptions[2].value)
@@ -93,6 +98,7 @@
               readonly
             ></hite-input>
             <hite-checkbox
+              :key="form.id"
               class="multi-label-checkbox"
               :checked="
                 form.config.nodeLabelType.includes(nodeLabelOptions[3].value)
@@ -398,6 +404,25 @@ import DragCheckListVue from "../childComps/DragCheckList.vue";
 import { nodeLabelOptions } from "../constant";
 import toolService from "@/api/operation/toolService";
 
+const FormInit = {
+  config: {
+    isVirtualNode: false, // 是否示意图元
+    nodeLayer: 1,
+    virtualNode: {},
+    performance: {},
+    tipInfo: [],
+    tipInfoDisabled: true,
+    contextMenuInfo: [],
+    contextMenuInfoDisabled: true,
+    fontSize: 12,
+  },
+  style: {
+    text: {
+      color: "",
+    },
+  },
+};
+
 export default {
   name: "TopoNodeEdit",
 
@@ -425,20 +450,10 @@ export default {
         resourceId: null,
         resourceClass: "topology.default",
         config: {
-          isVirtualNode: false, // 是否示意图元
-          nodeLayer: 1,
-          virtualNode: {},
-          performance: {},
-          tipInfo: [],
-          tipInfoDisabled: true,
-          contextMenuInfo: [],
-          contextMenuInfoDisabled: true,
-          fontSize: 12,
+          ...JSON.parse(JSON.stringify(FormInit.config)),
         },
         style: {
-          text: {
-            color: "",
-          },
+          ...JSON.parse(JSON.stringify(FormInit.style)),
         },
       },
       tipInfoBtnEdit: false,
@@ -488,7 +503,7 @@ export default {
         // this.nodeInfo = item;
         // *1.先组合config
         this.form.config = {
-          ...this.form.config,
+          ...JSON.parse(JSON.stringify(FormInit.config)),
           ...item.config,
         };
         // *2.再删掉config
