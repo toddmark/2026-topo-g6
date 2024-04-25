@@ -104,6 +104,7 @@ export default {
         this.form.indicator = []
       } else {
         this.form.resourceClass = val.metaClass
+        this.form.indicator = []
         // this.form.indicator = []
         if(this.form.resourceClass != null && this.form.resourceClass != '') {
           this.getMetricsList()

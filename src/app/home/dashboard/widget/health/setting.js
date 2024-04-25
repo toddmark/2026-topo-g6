@@ -25,7 +25,7 @@ export default {
         label: "",
         showLabel: '1',
         frequency: -1,
-        resourceId: -1
+        resourceId: null
       },
       rules: {
         label: [

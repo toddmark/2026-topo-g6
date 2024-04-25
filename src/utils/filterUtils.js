@@ -35,7 +35,7 @@ function translateColumn(column) {
     type = column.dataType;
   }
   if (type == null) {
-    throw new Error('NO TYPE')
+    console.warn('NO TYPE')
   }
   type = (type + "").toUpperCase();
   switch (type) {
