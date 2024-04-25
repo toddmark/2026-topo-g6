@@ -78,6 +78,8 @@ export default {
       linkPage: [],
       linkTableConfig: null,
       linkTableLoaded: false,
+      indicatorItemsTableSelectedCount: 0,
+      selIndicatorItemsTableSelectedCount: 0,
     }
   },
   created() {
@@ -102,6 +104,17 @@ export default {
         this.form.orderItem = null
       }
     },
+  },
+  computed: {
+    unSelectedIndicatorItemsPage() {
+      return this.indicatorItemsPage.filter(item => {
+        if(!this.form.selIndicatorItemsPage || this.form.selIndicatorItemsPage.length == 0) {
+          return true
+        } else {
+          return this.form.selIndicatorItemsPage.findIndex(selItem => selItem.id == item.id) < 0
+        }
+      })
+    }
   },
   methods: {
     getData() {
@@ -202,7 +215,7 @@ export default {
         this.form.selIndicatorItemsPage.push(item)
       })
     },
-    batchDelSelIndicatorItems() {
+    removeResource() {
       let selection = this.$refs.selIndicatorItemsTable.getSelection()
       if(!selection || selection.length == 0) {
         this.$message({
@@ -215,6 +228,12 @@ export default {
         const index = this.form.selIndicatorItemsPage.findIndex(item => item.id === sel.id)
         index >= 0 && this.form.selIndicatorItemsPage.splice(index, 1)
       })
+    },
+    indicatorItemsTableSelectionChange() {
+      this.indicatorItemsTableSelectedCount = this.$refs.indicatorItemsTable.getSelection().length
+    },
+    selIndicatorItemsTableSelectionChange() {
+      this.selIndicatorItemsTableSelectedCount = this.$refs.selIndicatorItemsTable.getSelection().length
     },
     confirmNewMetrics() {
       if(!this.form.selIndicatorItemsPage || this.form.selIndicatorItemsPage.length == 0) {
