@@ -472,6 +472,7 @@ export default {
         columns:[
           { name: "index", label: "端口索引", width: 100 },
           { name: "name", label: "端口名称", width: 100 },
+          { name: "portType", label: "端口类型", type: 'enum', options: [{label: '电口', value: 1}, {label: '光口', value: 1},{label: '广电混合', value: 3}], width: 100 },
           { name: "slotIndex", label: "插槽", width: 100 },
           { name: "ifAdminStatus", label: "管理状态", type: "enum", enum: "port_admin_status", width: 100 },
           { name: "ifOperStatus", label: "运行状态", type: "enum", enum: "port_status", width: 100 },
@@ -657,9 +658,9 @@ export default {
             x: dm.x,
             y: dm.y,
             portType: dm.type,
-            pcbImg: img,
-            pcbWidth: dm.width,
-            pcbHeight: dm.height
+            pcbSlotImg: img,
+            pcbSlotWidth: dm.width,
+            pcbSlotHeight: dm.height
           })
           if(slot && pcb) {
             let pcbElectricIndex = -1
@@ -702,13 +703,30 @@ export default {
                 }
                 if(portInfo) {
                   this.ifIndexList.push(portData.ifIndex)
+                  let portX = 0
+                  let portY = 0
+                  if (dm.direction == 1) {
+                    portX = dm.x - dm.width / 2 + portInfo.x
+                    portY = dm.y - dm.height / 2 + portInfo.y
+                  } else if (dm.direction == 2) {
+                    portX = dm.x - dm.height / 2 + dm.height - portInfo.y
+                    portY = dm.y - dm.width / 2 + portInfo.x
+                  } else if (dm.direction == 3) {
+                    portX = dm.x - dm.width / 2 + dm.width - portInfo.x
+                    portY = dm.y - dm.height / 2 + dm.height - portInfo.y
+                  } else if (dm.direction == 4) {
+                    portX = dm.x - dm.height / 2 + portInfo.y
+                    portY = dm.y - dm.width / 2 + dm.width - portInfo.x
+                  }
+
                   this.graphData.nodes.push({
                     id: dm.id + '_' + portInfo.id,
                     label: pcbIndex + 1,
                     type: "port-node" + this.mountNodeId,
                     direction: portInfo.direction,
-                    x: dm.x - dm.width / 2 + portInfo.x,
-                    y: dm.y - dm.height / 2 + portInfo.y,
+                    x: portX,
+                    y: portY,
+                    slotData: dm,
                     portType: portInfo.type,
                     portData: portData,
                     pcb: pcb
