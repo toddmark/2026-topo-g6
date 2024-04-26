@@ -825,6 +825,9 @@ button.el-picker-panel__icon-btn {
 }
 
 .el-input-number {
+  .el-input__inner {
+    text-align: left !important;
+  }
 
   &.is-controls-right[class*=mini] {
     width: 100%;
