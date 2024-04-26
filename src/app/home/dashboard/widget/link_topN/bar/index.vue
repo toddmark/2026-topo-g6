@@ -140,7 +140,7 @@ export default {
               show: false
             },
             grid: {
-              top: 10,
+              top: 15,
               left: 20,
               right: 20,
               bottom: 10,
