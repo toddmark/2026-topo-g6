@@ -178,7 +178,14 @@ export default {
       currentReqData: null,
       currentResData: null,
       keepAliveTimer: null,
+      id: null,
     };
+  },
+  created() {
+    this.id = Date.now();
+  },
+  beforeDestroy() {
+    this.id = null;
   },
   methods: {
     validate() {
@@ -238,8 +245,11 @@ export default {
       const { username, password, ipAddress } = this.config.params;
       const data = { username, password, ipAddress };
       const reqData = { params, data };
+      const { id } = this;
 
       return toolService.openCamera(reqData).then((res) => {
+        if (this.id !== id) return;
+
         if (res.status === 200) {
           const resData = getObject(res.data);
           const flv_url = resData.httpUrl;
@@ -250,25 +260,31 @@ export default {
             return false;
           }
 
-          if (flvjs.isSupported()) {
-            this.currentReqData = cloneDeep(reqData);
-            this.currentResData = cloneDeep(resData);
-            const videoElement = document.getElementById("videoElement");
+          if (this.config.props.showVideo) {
+            if (flvjs.isSupported()) {
+              this.currentReqData = cloneDeep(reqData);
+              this.currentResData = cloneDeep(resData);
+              const videoElement = document.getElementById("videoElement");
 
-            this.flvPlayer = flvjs.createPlayer({
-              type: "flv",
-              isLive: true,
-              // hasAudio: true,
-              url: `http://${flv_url}`,
-              // url: "http://192.168.7.25:8082/flv?port=1935&app=live&stream=694debed-9ddc-4d49-8e82-3ff93ab5be49",
-              // url: "http://1011.hlsplay.aodianyun.com/demo/game.flv",
-            });
+              this.flvPlayer = flvjs.createPlayer({
+                type: "flv",
+                isLive: true,
+                // hasAudio: true,
+                url: `http://${flv_url}`,
+                // url: "http://192.168.7.25:8082/flv?port=1935&app=live&stream=694debed-9ddc-4d49-8e82-3ff93ab5be49",
+                // url: "http://1011.hlsplay.aodianyun.com/demo/game.flv",
+              });
 
-            this.flvPlayer.attachMediaElement(videoElement);
-            this.flvPlayer.load();
-            this.flvPlayer.play();
+              this.flvPlayer.attachMediaElement(videoElement);
+              this.flvPlayer.load();
+              this.flvPlayer.play();
 
-            this.keepAlive();
+              this.keepAlive();
+            }
+          }
+
+          if (this.config.props.showExcuteResult) {
+            this.result = true;
           }
         } else {
           const msg = "获取视频地址失败";
