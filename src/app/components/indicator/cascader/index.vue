@@ -144,14 +144,13 @@ export default {
   }
 }
 </script>
-<style lang="scss" scoped>
+<style lang="scss">
 .indicator-cascader {
   .el-cascader-panel {
-    .el-cascader-menu .el-cascader-node .el-cascader-node__label {
-      >.right-arrow {
-        padding-right: 20px;
-      }
+    .el-cascader-menu .el-cascader-node .el-cascader-node__label:has(>.right-arrow) {
+      padding-right: 20px !important;
     }
   }
+
 }
 </style>
