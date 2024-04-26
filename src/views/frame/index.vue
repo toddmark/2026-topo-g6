@@ -127,6 +127,11 @@
       topics="storm_alarm_notice"
       @beep="listenStormNotice"
     ></hite-beeper>
+    <hite-beeper
+      v-if="token"
+      :topics="`login_out_${token}`"
+      @beep="tokenExpired"
+    ></hite-beeper>
   </el-container>
 </template>
 

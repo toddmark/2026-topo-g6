@@ -1,4 +1,4 @@
-import { mapState } from "vuex";
+import { mapState, mapGetters } from "vuex";
 import { Userbar, LeftMenu, AppMain, TagsView, NetStorm } from "./components";
 
 import ResizeMixin from "./mixin/ResizeHandler";
@@ -52,6 +52,7 @@ export default {
   },
   mixins: [ResizeMixin],
   computed: {
+    ...mapGetters(["token"]),
     ...mapState({
       systemName: state => state.app.systemName,
       systemLogo: state => state.app.systemLogo,
@@ -227,9 +228,12 @@ export default {
         this.toLogout()
       }
     },
+    async tokenExpired() {
+      await this.$store.dispatch('user/clearOnLogout')
+      this.$toPage(`/login?redirect=${this.$route.fullPath}`)
+    },
     async toLogout() {
       this.accountChangeVisible = false;
-      console.log('views/frame/index.js toLogout');
       await this.$store.dispatch('user/userLogout')
       this.$toPage(`/login?redirect=${this.$route.fullPath}`)
     },
