@@ -90,7 +90,7 @@ export default {
               attrs: {
                 x: 0,
                 y: 0,
-                textAlign: 'center',
+                textAlign: (direction == 1 || direction == 3)? 'center': direction == 2? 'left': 'right',
                 textBaseline: 'middle',
                 text: label,
                 fontSize: 14,
@@ -101,7 +101,7 @@ export default {
             let textShapeMatrix = textShape.getMatrix();
             if (!textShapeMatrix) textShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
   
-            const offsetX = (direction == 1 || direction == 3)? 0: direction == 2? (nodeHeight / 2 + 6): (-nodeHeight / 2 - 6)
+            const offsetX = (direction == 1 || direction == 3)? 0: direction == 2? (nodeHeight / 2): (-nodeHeight / 2)
             const offsetY = (direction == 2 || direction == 4)? 0: direction == 1? (-nodeHeight / 2 - 6): (nodeHeight / 2 + 9)
   
             const newTextShapeMatrix = transform(textShapeMatrix, [
