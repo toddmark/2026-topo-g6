@@ -14,13 +14,13 @@
                   <hite-col :span="11" style="text-align: left!important;font-weight: 400!important;">
                     <div class="health-progress-item-body" v-if="item.result && item.result.endsWith('%')">
                       <div class="progress-outer">
-                        <div class="progress-inner" :style="{width: percentToNumber(item.result) + '%'}"></div>
+                        <div class="progress-inner" :class="{ alarmProgress: item.shot }" :style="{width: percentToNumber(item.result) + '%'}"></div>
                         <p class="percent">
                           <span class="percent-value">{{ percentToNumber(item.result) }}</span><span class="percent-symbol">%</span>
                         </p>
                       </div>
                     </div>
-                    <span v-else>{{ formatResult(item.result) }}</span>
+                    <span :style="'color:' + (item.shot? '#F84040': 'var(--basic-font-color);')" v-else>{{ formatResult(item.result) }}</span>
                   </hite-col>
                 </hite-row>
               </div>
@@ -84,6 +84,9 @@
         left: 0;
         top: 0;
         background: linear-gradient(270deg, #6FD665 0%, #44A83A 100%);
+        &.alarmProgress {
+          background: #F84040;
+        }
         &::before {
           position: absolute;
           content: "";
