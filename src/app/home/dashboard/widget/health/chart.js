@@ -81,6 +81,11 @@ export default {
         resourceHealthSettingService.getResourceFitness(this.settingData.resourceId).then(res => {
           if (res.status === 200) {
             this.form = res.data;
+            //链路的提示要求与设备不一样
+            if(["Link","PhysicalLink"].includes(this.form.metaClass)){
+              let linkList = ["链路的各项指标正常","链路可能存在非严重性异常","链路出现关键性故障或性能严重下降，可能影响到网络服务的稳定性和可用性","链路状态无法获取或者通讯中断，无法确定其健康状况","链路断开或者链接设备处于离线状态"];
+              this.fitnessStatusList.forEach((item,index)=> item.description=linkList[index])
+            }
           } else {
             this.$errorTip(res.message);
           }
