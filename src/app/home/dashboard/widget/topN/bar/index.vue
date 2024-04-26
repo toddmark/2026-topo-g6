@@ -89,7 +89,7 @@ export default {
               const value = item[this.colInfo.name]
               return {
                 name: item.resourceLabel,
-                value: [item.resourceLabel, value],
+                value: [item.resourceId+"", value],
                 itemStyle: {
                   color: '#2F8FFF'
                 },
@@ -133,7 +133,7 @@ export default {
             },
             xAxis: {
               type: 'category',
-              data: this.form.map(item => item.resourceLabel),
+              data: this.form.map(item => item.resourceId),
               axisLine: {
                 "lineStyle": {
                   "color": this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
@@ -141,6 +141,14 @@ export default {
               },
               axisLabel: {
                 width: 100,
+                formatter: (param) => {
+                  if(param == null || param === '') {
+                    return ''
+                  } else {
+                    const item = this.form.find(item => item.resourceId == param)
+                    return item? item.resourceLabel: ''
+                  }
+                },
                 showMinLabel: true,
                 showMaxLabel: true,
                 interval: 0,
