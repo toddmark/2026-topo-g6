@@ -104,6 +104,19 @@
         <hite-button @click="toLogout">立即登出</hite-button>
       </div>
     </hite-dialog>
+    <hite-dialog title="提示" :visible.sync="tokenExpiredVisible" width="400px" custom-class="account-change-dialog" @close="tokenExpiredVisible = false">
+      <p class="text">
+        <svg-icon
+          icon-class="blue-warn2"
+          style="width: 24; height: 24; vertical-align: middle"
+          class-name="blue-warn"
+        />
+        <span class="desc">您的账号已于其它地点登录，请重新连接。</span>
+      </p>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="logoutOnTokenExpired">确认</hite-button>
+      </div>
+    </hite-dialog>
     <hite-dialog
       title="提醒"
       class="common-dialog detect-audio-dialog"

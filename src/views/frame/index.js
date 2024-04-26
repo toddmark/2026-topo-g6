@@ -42,6 +42,7 @@ export default {
       accountRoleChangeTopic: null,
       sessionDeleteTopic: null,
       accountChangeVisible: false,
+      tokenExpiredVisible: false,
       alarmInfo: {},
       detectAudioDialogData: {
         visible: false,
@@ -228,7 +229,11 @@ export default {
         this.toLogout()
       }
     },
-    async tokenExpired() {
+    tokenExpired() {
+      this.tokenExpiredVisible = true;
+    },
+    async logoutOnTokenExpired() {
+      this.tokenExpiredVisible = false;
       await this.$store.dispatch('user/clearOnLogout')
       this.$toPage(`/login?redirect=${this.$route.fullPath}`)
     },
