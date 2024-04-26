@@ -45,7 +45,11 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="拓扑图">
-                      <el-cascader v-model="form.treeCheck" @change="treeCheck" :options="treeData"></el-cascader>
+                      <el-cascader
+                        v-model="form.treeCheck"
+                        @change="treeCheck"
+                        :options="treeData"
+                      ></el-cascader>
                     </hite-form-item>
                     <!-- <el-tree
                       ref="topoTree"
@@ -162,7 +166,7 @@ export default {
               const { id, isLeaf } = item;
               item.value = `${item.id}-${item.isLeaf}`;
               // 相等或者不是拓扑图，均不可选择
-              item.disabled = !isLeaf;
+              item.disabled = !isLeaf && item.children.length === 0;
             });
           };
           resortTree(res.data, 0);

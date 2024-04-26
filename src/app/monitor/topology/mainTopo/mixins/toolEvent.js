@@ -25,6 +25,7 @@ export default {
       if (!this.graph) {
         return;
       }
+      this.$refs["rightAttrBox"].toggleVisible(false);
 
       if (!["addEdge"].includes(type)) {
         //immature

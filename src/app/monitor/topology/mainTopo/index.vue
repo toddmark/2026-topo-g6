@@ -381,6 +381,13 @@ export default {
         // this.config,
         data.config
       );
+
+      if (!data.config) {
+        // 初始化颜色
+        this.config.labelColor =
+          this.$$theme === "dark" ? "#ffffff" : "#000000";
+      }
+
       this.config.syncResourceClass = data.syncResourceClass.split(",") || [];
       // }
 
@@ -1291,8 +1298,8 @@ export default {
             this.$refs.mountNode.style = imgUrl + bgStyle;
             // const minimapStyle = miniMapDom.getAttribute("style");
             // minimapStyle.style = minimapStyle + imgUrl + bgStyle;
-            this.$refs.mountNode.style.width = bgWidth + 'px';
-            this.$refs.mountNode.style.height = bgHeight + 'px';
+            this.$refs.mountNode.style.width = bgWidth + "px";
+            this.$refs.mountNode.style.height = bgHeight + "px";
           }
         } else {
           // !to origin

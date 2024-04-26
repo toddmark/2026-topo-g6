@@ -132,6 +132,30 @@ export default {
       })
       this.getManufacturerOptions()
     },
+    refreshG6DataGraph() {
+      return this.getData().then(() => {
+        if (this.form.resourceClass != null && this.form.resourceClass != '') { // 有资源类型
+          if(this.form.model != null && this.form.model !== '') { // 有型号
+            const ms = this.form.model.split(',')
+            if(ms.length > 1) { // 多型号
+              this.category = [...ms.map(m => 'board.' + this.form.resourceClass + '.' + m), 'board.common.' + this.form.id]
+              this.uploadCategory = 'board.common.' + this.form.id
+            } else {
+              this.category = 'board.' + this.form.resourceClass + '.' + ms[0]
+              this.uploadCategory = 'board.' + this.form.resourceClass + '.' + ms[0]
+            }
+          } else { // 无型号
+            this.category = 'panel.background.' + this.form.id
+            this.uploadCategory = 'panel.background.' + this.form.id
+          }
+        }
+        this.initG6().then(() => {
+          this.$nextTick(() => {
+            this.unsave = false
+          })
+        })
+      })
+    },
     getData() {
       return boardCardService.getBoardCard(this.form.id).then(res => {
         if (res.status === 200) {
@@ -345,11 +369,7 @@ export default {
                 message: "保存成功",
                 type: 'success'
               });
-              this.getData().then(() => {
-                this.$nextTick(() => {
-                  this.unsave = false
-                })
-              })
+              this.refreshG6DataGraph()
             } else {
               // this.$message.error(res.message)
               this.$errorTip(res.message)

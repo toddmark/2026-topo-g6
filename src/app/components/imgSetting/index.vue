@@ -1,6 +1,13 @@
 <template>
-  <el-popover popper-class="imgSetting-container" placement="bottom-start" :width="popoverWidth" v-model="show"
-    trigger="click" :disabled="disabled" @hide="hidePopover">
+  <el-popover
+    popper-class="imgSetting-container"
+    placement="bottom-start"
+    :width="popoverWidth"
+    v-model="show"
+    trigger="click"
+    :disabled="disabled"
+    @hide="hidePopover"
+  >
     <div class="title">
       <a @click="openUpload">上传</a>
       <!-- <a @click="confirmSelect" :class="[{ active: select != '' }, 'syscomfirm']"
@@ -11,28 +18,40 @@
     </form>
     <div class="main">
       <div class="main-pic">
-        <div v-for="item in codeList" :key="item" class="pic-frame" :style="'width:' +
-          imgSize +
-          'px;height:' +
-          imgSize +
-          'px; padding:' +
-          Math.ceil(imgSize / 7) +
-          'px;'
-          " :class="{ active: select == item, 'pic-frame-svg-icon': ifSvgIcon }" @click="(e) => onSelect(item, e)">
+        <div
+          v-for="item in codeList"
+          :key="item"
+          class="pic-frame"
+          :style="
+            'width:' +
+            imgSize +
+            'px;height:' +
+            imgSize +
+            'px; padding:' +
+            Math.ceil(imgSize / 7) +
+            'px;'
+          "
+          :class="{ active: select == item, 'pic-frame-svg-icon': ifSvgIcon }"
+          @click="(e) => onSelect(item, e)"
+        >
           <hite-img :code="item" :key="item" />
         </div>
       </div>
     </div>
     <template slot="reference">
       <slot name="img-cover">
-        <div class="img-cover-box" :class="[imgCoverBoxCls]" :style="{ width: wh + 'px', height: wh + 'px' }">
+        <div
+          class="img-cover-box"
+          :class="[imgCoverBoxCls]"
+          :style="{ width: wh + 'px', height: wh + 'px' }"
+        >
           <template v-if="icon != ''">
-            <div class="img-container" style="height: 100%; width: 100%;">
-              <hite-img :code="icon" class="main-icon"/>
+            <div class="img-container" style="height: 100%; width: 100%">
+              <hite-img :code="icon" class="main-icon" />
             </div>
           </template>
           <template v-else>
-            <div class="img-noImg" style="height: 100%; width: 100%;">
+            <div class="img-noImg" style="height: 100%; width: 100%">
               <slot name="blank"></slot>
             </div>
           </template>
@@ -61,7 +80,7 @@ export default {
     },
     acceptList: {
       type: Array,
-      default: () => ([...defaultAccept]),
+      default: () => [...defaultAccept],
     },
     wh: {
       type: Number,
@@ -104,7 +123,10 @@ export default {
       const { disabled, icon } = this;
       const hasIcon = Boolean(icon);
 
-      return { 'img-cover-disabled': disabled, "img-cover-box--has-icon": hasIcon };
+      return {
+        "img-cover-disabled": disabled,
+        "img-cover-box--has-icon": hasIcon,
+      };
     },
     accept() {
       return this.acceptList.join(", ");
@@ -113,12 +135,12 @@ export default {
       return this.category === "menu.system";
     },
     uploadCategoryFix() {
-      if(this.uploadCategory) {
-        return this.uploadCategory
+      if (this.uploadCategory) {
+        return this.uploadCategory;
       } else {
-        return this.category? this.category: ''
+        return this.category ? this.category : "";
       }
-    }
+    },
   },
   data() {
     return {
@@ -137,28 +159,24 @@ export default {
     },
     icon(val, oldVal) {
       // 初始化不用触发此逻辑，优化拓扑图逻辑渲染
-      if (
-        oldVal !== "<init>" &&
-        val !== "topology_node_default" &&
-        val !== "topology_group_default"
-      ) {
+      if (oldVal !== "<init>") {
         this.$emit("change", val);
       }
     },
-    show(val) { },
+    show(val) {},
     category: {
       handler(val) {
         if (val != null && val != "") {
           this.queryCodeList();
         }
       },
-      immediate: true
-    }
+      immediate: true,
+    },
   },
   created() {
     this.icon = this.value;
   },
-  mounted() { },
+  mounted() {},
   methods: {
     openUpload() {
       this.$refs.fileInput.click();
@@ -170,7 +188,9 @@ export default {
       const file = e.target.files[0];
       if (file) {
         const { acceptList } = this;
-        const ifAcceptFileType = acceptList.some((suffix) => this.__ends(file.name, suffix));
+        const ifAcceptFileType = acceptList.some((suffix) =>
+          this.__ends(file.name, suffix)
+        );
 
         if (!ifAcceptFileType) {
           this.$message({
@@ -259,7 +279,8 @@ export default {
   }
   &.img-cover-disabled {
     background: var(--input__inner-disabled-bg);
-    .img-cover, .img-noImg {
+    .img-cover,
+    .img-noImg {
       cursor: not-allowed;
     }
   }
@@ -324,7 +345,9 @@ export default {
     margin-top: 8px;
 
     .popper__arrow {
-      border-bottom-color: var(--img-setting-bg-popover-border-color) !important;
+      border-bottom-color: var(
+        --img-setting-bg-popover-border-color
+      ) !important;
     }
 
     .popper__arrow::after {
@@ -374,15 +397,17 @@ export default {
           border: 1px solid #39adff;
         }
 
-        >img {
+        > img {
           width: 100%;
           height: 100%;
         }
 
         &.pic-frame-svg-icon {
-          >img {
+          > img {
             color: var(--basic-font-color);
-            filter: drop-shadow(var(--img-setting-bg-popover-svg-color) 100000px 0px);
+            filter: drop-shadow(
+              var(--img-setting-bg-popover-svg-color) 100000px 0px
+            );
             transform: translateX(-100000px);
           }
         }
