@@ -195,7 +195,11 @@
             @change="updateNodeInfo"
             v-model="form.config.fontSize"
             :min="12"
-            :max="Math.round((form.width * 12) / 50)"
+            :max="
+              form.type === 'topo-node'
+                ? 50
+                : Math.round((form.width * 12) / 50)
+            "
             class="node-edit-form-text-size"
           />
         </hite-form-item>

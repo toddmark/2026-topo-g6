@@ -313,6 +313,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph) => {
             width = Math.round(width / 2);
           }
 
+            console.log("🚀 ~ edgesToG6 ~ width:", width)
           edge.style.startArrow = {
             path: G6.Arrow.vee(10, 10, width),
             fill: result.stroke,

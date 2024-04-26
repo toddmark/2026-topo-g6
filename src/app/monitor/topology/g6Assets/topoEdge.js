@@ -153,7 +153,11 @@ const TopoEdge = (options, unregister) => {
     const totalLength = shape.getTotalLength();
     if (mode === 'default' && !ref.isDraging) {
       let pointValue = 0.2;
-      if (totalLength <= 300) {
+      if (totalLength <= 200) {
+        pointValue = 0.4
+      } else if (totalLength < 300 && totalLength > 200) {
+        pointValue = 0.3
+      } else if (totalLength <= 300) {
         pointValue = 0.2
       } else if (totalLength > 300 && totalLength <= 1200) {
         const ratio = Math.round((totalLength - 200) / 100);
