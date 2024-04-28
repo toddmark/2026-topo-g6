@@ -212,10 +212,6 @@ export default {
             }
           });
         } else {
-          this.$message({
-            type: "warning",
-            message: "存在必填项未填写",
-          });
           return false;
         }
       });
