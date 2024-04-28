@@ -313,8 +313,7 @@ export default {
           nodeStateStyles: {
             selected: {
               fill: "rgba(0,179,254,0.6)",
-              lineWidth: 2,
-              radius: 3,
+              lineWidth: 4,
               stroke: "#00B5FF",
             },
           },
