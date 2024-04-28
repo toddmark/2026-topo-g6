@@ -43,49 +43,37 @@
             <el-tab-pane label="板卡设计" name="designer" class="designer-tab">
               <main class="tool-bar">
                 <div class="bar-item">
-                  <el-dropdown placement="bottom-start">
-                    <svg-icon icon-class="device-panel-port-add" style="width: 24px; height: 24px;"/>
-                    <el-dropdown-menu slot="dropdown"  class="port-sel-dropdown-menu">
-                      <el-dropdown-item draggable="true">
-                        <hite-tooltip content="电口" placement="right">
-                          <span
-                            @dragstart="dragStartElement(1)"
-                            @dragend="dragEndElement"
-                            class="add-item"
-                            draggable="true"
-                          >
-                            <!-- <svg-icon icon-class="device-panel-electric-rotate" style="width: 40px; height: 40px;"/> -->
-                            <img src="/static/images/devicePanel/device-panel-electric-rotate.svg"  style="width: 40px; height: 40px;">
-                          </span>
-                        </hite-tooltip>
-                      </el-dropdown-item>
-                      <el-dropdown-item draggable="true">
-                        <hite-tooltip content="光口" placement="right">
-                          <span
-                            @dragstart="dragStartElement(2)"
-                            @dragend="dragEndElement"
-                            class="add-item"
-                            draggable="true"
-                          >
-                            <!-- <svg-icon icon-class="device-panel-optical-rotate" style="width: 40px; height: 40px;"/> -->
-                            <img src="/static/images/devicePanel/device-panel-optical-rotate.svg"  style="width: 40px; height: 40px;">
-                          </span>
-                        </hite-tooltip>
-                      </el-dropdown-item>
-                      <el-dropdown-item draggable="true">
-                        <hite-tooltip content="光电混合" placement="right">
-                          <span
-                            @dragstart="dragStartElement(3)"
-                            @dragend="dragEndElement"
-                            class="add-item"
-                            draggable="true"
-                          >
-                            <img src="/static/images/devicePanel/device-panel-hybrid-rotate.svg"  style="width: 80px; height: 40px;">
-                          </span>
-                        </hite-tooltip>
-                      </el-dropdown-item>
-                    </el-dropdown-menu>
-                  </el-dropdown>
+                  <el-tooltip content="电口" placement="right">
+                    <span
+                      @dragstart="dragStartElement(1)"
+                      @dragend="dragEndElement"
+                      draggable="true"
+                    >
+                      <img src="/static/images/devicePanel/device-panel-electric-rotate.svg"  style="width: 24px; height: 24px; vertical-align: middle;">
+                    </span>
+                  </el-tooltip>
+                </div>
+                <div class="bar-item">
+                  <el-tooltip content="光口" placement="right">
+                    <span
+                      @dragstart="dragStartElement(2)"
+                      @dragend="dragEndElement"
+                      draggable="true"
+                    >
+                      <img src="/static/images/devicePanel/device-panel-optical-rotate.svg"  style="width: 24px; height: 24px; vertical-align: middle;">
+                    </span>
+                  </el-tooltip>
+                </div>
+                <div class="bar-item">
+                  <el-tooltip content="光电混合" placement="right">
+                    <span
+                      @dragstart="dragStartElement(3)"
+                      @dragend="dragEndElement"
+                      draggable="true"
+                    >
+                      <img src="/static/images/devicePanel/device-panel-hybrid-rotate.svg"  style="width: 48px; height: 24px; vertical-align: middle;">
+                    </span>
+                  </el-tooltip>
                 </div>
                 <div class="bar-item" style="cursor: pointer;" @click="popPortSetting">
                   <svg-icon icon-class="device-panel-port-setting" style="width: 24px; height: 24px;"/>
@@ -104,6 +92,23 @@
                       @change="activeChangeColor"
                     />
                   </div>
+                </div>
+                <div class="bar-item">
+                  <el-popover placement="bottom-start" trigger="hover">
+                    <div class="topo-tools-align-type-style">
+                      <p @click="changeAlignType(item)" v-for="item in alignOptions" :key="item.value">
+                        <span class="icon">
+                          <hite-svg-theme :icon="item.icon" />
+                        </span>
+                        <span class="label"> {{ item.label }} </span>
+                      </p>
+                    </div>
+                    <hite-svg-theme
+                      slot="reference"
+                      :icon="'#icon-duiqifangshi1'"
+                      style="width: 24px; height: 24px;"
+                    />
+                  </el-popover>
                 </div>
                 <div class="bar-item">
                   <div class="split-line"></div>

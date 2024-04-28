@@ -74,8 +74,31 @@ export default {
       portSettingVisible: false,
       showTypeOptions: [{label: '序号', value: 1}, {label: '不显示', value: 3}],
       fontColorOptions: [{label: '白色', value: '#FFFFFF'}, {label: '黑色', value: '#000000'}],
+      alignOptions: [
+        {
+          value: "left",
+          label: "左对齐",
+          icon: {dark: '#icon-duiqifangshi-zuoduiqi2', light: '#icon-duiqifangshi-zuoduiqi1'},
+        },
+        {
+          value: "right",
+          label: "右对齐",
+          icon: {dark: '#icon-duiqifangshi-youduiqi2', light: '#icon-duiqifangshi-youduiqi1'},
+        },
+        {
+          value: "top",
+          label: "顶部对齐",
+          icon: {dark: '#icon-duiqifangshi-dingbuduiqi2', light: '#icon-duiqifangshi-dingbuduiqi1'},
+        },
+        {
+          value: "bottom",
+          label: "底部对齐",
+          icon: {dark: '#icon-duiqifangshi-dibuduiqi2', light: '#icon-duiqifangshi-dibuduiqi1'},
+        },
+      ],
       hybridElectricLink: "", // 光电混合的电口连接
       hybridOpticalLink: "", // 光电混合的光口连接
+      alignType: "",
       category: '',
       uploadCategory: '',
       hybridCode: '',
@@ -238,8 +261,7 @@ export default {
           nodeStateStyles: {
             selected: {
               fill: "rgba(0,179,254,0.6)",
-              lineWidth: 2,
-              radius: 3,
+              lineWidth: 4,
               stroke: "#00B5FF",
             },
           },
@@ -405,6 +427,24 @@ export default {
     },
     dragEndElement() {
       this.dragElementType = "";
+    },
+    changeAlignType(item) {
+      this.alignType = item.value;
+      const nodes = this.graph.findAllByState('node', 'selected');
+      if (nodes.length < 2) {
+        this.$message.warning('请选中至少两个节点');
+        return;
+      }
+      const updateNodes = this.getAlignType(this.alignType, nodes);
+
+      const selectNodes = this.graph.findAllByState("node", "selected");
+      selectNodes.forEach((item) => {
+        item.clearStates("selected");
+      });
+
+      updateNodes.map(item => {
+        this.graph.updateItem(item.node, item.model);
+      });
     },
     activeChangeColor(val) {
       this.repaintG6()
