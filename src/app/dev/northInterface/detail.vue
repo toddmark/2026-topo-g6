@@ -204,7 +204,7 @@
                                     key="resourceFrequency"
                                   >
                                     <el-input-number
-                                      :min="1"
+                                      :min="60"
                                       :precision="0"
                                       class="interface-number"
                                       v-model="form.resourceFrequency"
