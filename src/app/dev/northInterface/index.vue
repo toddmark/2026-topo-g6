@@ -45,6 +45,9 @@
             <span v-if="data.column.name == 'duration'">{{
               data.row.duration ? `${data.row.duration}毫秒` : ""
             }}</span>
+            <span v-if="data.column.name === 'content'">
+              {{ historyDialog.methodMap.get(data.row.content).label }}
+            </span>
             <span
               v-if="data.column.name === 'state'"
               :class="getHistoryStateColor(data.row.state)"
@@ -61,7 +64,11 @@
         </hite-main-table>
       </div>
     </hite-dialog>
-    <hite-beeper type="websocket" topics="pipeline_outbound_change" @beep="refresh"></hite-beeper>
+    <hite-beeper
+      type="websocket"
+      topics="pipeline_outbound_change"
+      @beep="refresh"
+    ></hite-beeper>
   </div>
 </template>
 <script src="./index.js"></script>
