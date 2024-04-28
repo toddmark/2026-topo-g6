@@ -1,4 +1,4 @@
-import { cloneDeep } from "lodash";
+import { cloneDeep, debounce } from "lodash";
 import northInterfaceService from "@/api/dev/northInterfaceService";
 import metricsService from "@/api/monitor/metricsService.js";
 import ipPicker from "@/app/components/ip-picker/index.vue";
@@ -73,6 +73,18 @@ export default {
       }
 
       return methods;
+    },
+  },
+  watch: {
+    "form.label": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
     },
   },
   created() {
