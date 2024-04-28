@@ -158,9 +158,6 @@
 
   export default {
     props: {
-      form: {
-        type: Object
-      },
       fishboneData: {
         type: Array,
         default: []
@@ -174,12 +171,18 @@
         default: false
       },
     },
+    inject: ['formData', 'onOpenAddKbDialog', 'onOpenSearchKbDialog'],
+    computed: {
+      form() {
+        return this.formData()
+      },
+    },
     methods: {
       openAddKbDialog() {
-        this.$emit('openAddKbDialog')
+        this.onOpenAddKbDialog()
       },
       openSearchKbDialog() {
-        this.$emit('openSearchKbDialog')
+        this.onOpenSearchKbDialog()
       },
       goDetail(item) {
         if (item.isCurrent) {

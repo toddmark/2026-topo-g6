@@ -186,7 +186,7 @@
           name="4"
           class="fishbone-collapse-item"
         >
-          <fishbone-chart @openAddKbDialog="openAddKbDialog" @openSearchKbDialog="openSearchKbDialog" :form="form" :fishboneData="fishboneData" :showMore="showMore" :showEllipsis="showEllipsis"/>
+          <fishbone-chart :fishboneData="fishboneData" :showMore="showMore" :showEllipsis="showEllipsis"/>
         </hite-collapse-item>
         <hite-collapse-item title="留言信息" name="5">
           <main
@@ -791,6 +791,7 @@
   import RealTimeChart from "@/app/monitor/alarm/chart/realTimeChart.vue";
   import HistoryChart from "@/app/monitor/alarm/chart/historyIndex.vue";
   import FishboneChart from "@/app/monitor/alarm/detail/fishbone-chart.vue";
+  import resourceService from "@/api/cmdb/resourceService";
 
   export default {
     components: {
@@ -800,11 +801,7 @@
       HistoryChart,
       FishboneChart
     },
-    props: {
-      form: {
-        type: Object
-      },
-    },
+    inject: ['formData'],
     data() {
       return {
         indicatorItemTableConfig: {
@@ -825,12 +822,12 @@
             actions: [
               {
                 label: "历史数据", icon: "&#xe633;", act: this.showRecoverChart, hide: true, validate: (row, index) => {
-                  return row.dataType != 'string' && row.dataType != 'enum' && !row.isKey && row.dataType != 'timetick' && (row.indicatorName != 'host_info' || (row.indicatorName == 'host_info' && row.itemName != 'uptime')) && (row.indicatorName != 'system' || (row.indicatorName == 'system' && row.itemName != 'upTime'));
+                  return row.dataType != 'string' && row.dataType != 'enum' && !row.isKey && row.dataType != 'timetick' && (row.indicatorName != 'host_info' || (row.indicatorName == 'host_info' && row.itemName != 'uptime')) && (row.indicatorName != 'system' || (row.indicatorName == 'system' && row.itemName != 'upTime')) && !this.resourceDeleted;
                 }
               },
               {
                 label: "实时数据", icon: "&#xe632;", act: this.showAlarmChart, hide: true, validate: (row, index) => {
-                  return row.dataType != 'string' && row.dataType != 'enum' && !row.isKey && row.dataType != 'timetick' && row.indicatorName != 'ip_status' && row.indicatorName != 'dev_status' && this.form.resourceClass != 'Link' && this.form.resourceClass != 'PhysicalLink' && (row.indicatorName != 'host_info' || (row.indicatorName == 'host_info' && row.itemName != 'uptime')) && (row.indicatorName != 'system' || (row.indicatorName == 'system' && row.itemName != 'upTime'));
+                  return row.dataType != 'string' && row.dataType != 'enum' && !row.isKey && row.dataType != 'timetick' && row.indicatorName != 'ip_status' && row.indicatorName != 'dev_status' && this.form.resourceClass != 'Link' && this.form.resourceClass != 'PhysicalLink' && (row.indicatorName != 'host_info' || (row.indicatorName == 'host_info' && row.itemName != 'uptime')) && (row.indicatorName != 'system' || (row.indicatorName == 'system' && row.itemName != 'upTime')) && !this.resourceDeleted;
                 }
               }
             ]
@@ -861,7 +858,13 @@
         isCollectionType: false,
         columns: [],
         indicatorItemPage: [],
+        resourceDeleted: false
       }
+    },
+    computed: {
+      form() {
+        return this.formData()
+      },
     },
     created() {
       this.init()
@@ -919,15 +922,22 @@
             left: 0
           })
         }
-        if (this.form.alarmType == 'perf') {
-          if (this.form.detectorExpression?.isOffAlarm) {
-            this.getMetricsIfOffline();
-          } else {
-            if (this.form.indicatorId != null && this.form.indicatorId != '') {
-              this.getMetrics();
-            }
+
+        if (this.form.detectorExpression?.isOffAlarm) {
+          this.getMetricsIfOffline();
+        } else {
+          if (this.form.indicatorId != null && this.form.indicatorId != '') {
+            this.getMetrics();
           }
         }
+        resourceService.getResourceById(this.form.resourceId).then(res => {
+          if (res.status == 200) {
+            this.resourceDeleted = false
+          } else {
+            this.resourceDeleted = true
+          }
+        })
+        
         this.ensureLineLeftPosition()
         this.getNodeTemplateList()
       },
