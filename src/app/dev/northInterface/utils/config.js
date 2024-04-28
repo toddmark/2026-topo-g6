@@ -129,7 +129,7 @@ export const getDefaultForm = () => {
     label: "",
     flag: "1",
     type: "MQTT",
-    state: false,
+    state: true,
     description: "",
     host: "",
     port: "",

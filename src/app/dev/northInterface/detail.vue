@@ -4,7 +4,7 @@
       <div class="btns-wrapper">
         <hite-button key="back" @click="goback">返回</hite-button>
         <hite-button
-          v-if="ifDetailMode"
+          v-if="ifDetailMode && !form.state"
           key="edit"
           permission="knowledge:content:edit"
           @click="goEdit"
