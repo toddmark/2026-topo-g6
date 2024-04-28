@@ -7,6 +7,8 @@ import IndustrialScreenAlarm from "@/app/home/industrialScreen/alarm/index.vue";
 import IndustrialScreenTopo from "@/app/home/industrialScreen/topo/index.vue";
 import IndustrialScreenTopoRef from "@/app/home/industrialScreen/topoRef/index.vue";
 import industrialScreenService from '@/api/home/industrialScreenService.js';
+import { debounce } from "lodash";
+
 // import './mock.js';
 import midLeftJson from "./midLeft.json"
 import midRightJson from "./midRight.json"
@@ -45,7 +47,8 @@ export default {
       containerScaleY: 1,
       date: this.dateStr(),
       config: null,
-      refreshKey:0
+      refreshKey:0,
+      resizeObserver:null
     }
   },
   mounted() {
@@ -54,13 +57,23 @@ export default {
         this.config = res.data;
         this.$nextTick(()=>{
           this.handleResize();
-          window.addEventListener('resize', this.handleResize);
+          // window.addEventListener('resize', this.handleResize);
+          this.resizeObserver = new ResizeObserver(items => {
+            items.forEach(() => {
+              this.handleResize()
+            })
+          })
+          this.resizeObserver.observe(this.$refs.containerWrapper);
         })
       }
     })
   },
   beforeDestroy() {
-    window.removeEventListener('resize', this.handleResize);
+    // window.removeEventListener('resize', this.handleResize);
+    if (this.resizeObserver) {
+      this.resizeObserver.disconnect();
+      this.resizeObserver = null;
+    }
   },
   methods: {
     forceRefreshPage(){
@@ -80,10 +93,10 @@ export default {
       const seconds = String(now.getSeconds()).padStart(2, '0'); // 用'0'填充至两位数
       return `${year}年${month}月${day}日 \xa0 星期${weekDay} \xa0 ${hours}:${minutes}:${seconds}`;
     },
-    handleResize() {
-      let nowWidth = this.$refs.container.parentElement.offsetWidth;
+    handleResize: debounce(function() {
+      let nowWidth = this.$refs.containerWrapper.offsetWidth;
       let calcHeightByNowWidth = nowWidth / $designWidth * $designHeight;
-      let nowHeight = this.$refs.container.parentElement.offsetHeight;
+      let nowHeight = this.$refs.containerWrapper.offsetHeight;
       let calcWidthByNowHeight = nowHeight / $designHeight * $designWidth;
       let fullWidth = calcWidthByNowHeight >= nowWidth;
       this.$nextTick(() => {
@@ -101,6 +114,6 @@ export default {
         this.containerScaleX = this.containerWidth / $designWidth;
         this.containerScaleY = this.containerHeight / $designHeight;
       });
-    }
+    }, 200),
   },
 }
