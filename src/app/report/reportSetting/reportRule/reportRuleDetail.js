@@ -151,11 +151,11 @@ export default {
       reportRuleService.queryReportRuleById(this.id).then(res => {
         if(res.status == 200) {
           this.form = res.data? res.data: {}
+          this.$set(this.form, 'params', {})
           reportTemplateService.queryReportTemplateById(this.form.reportTemplateId).then(res => {
             if(res.status == 200) {
               this.selectedTemplate = res.data
               this.showParams = false
-              this.$set(this.form, 'params', {})
               this.childFilter = {}
               this.filters = {}
               this.rules = JSON.parse(JSON.stringify(this.rulesParam))
