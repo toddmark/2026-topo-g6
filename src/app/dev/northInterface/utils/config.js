@@ -197,7 +197,6 @@ export const getRules = () => {
   return {
     label: [{ required: true, message: "不能为空" }],
     type: [{ required: true, message: "不能为空" }],
-    description: [{ required: true, message: "不能为空" }],
     host: [{ required: true, message: "不能为空" }],
     port: [{ required: true, message: "不能为空" }],
     resourceTopic: [{ required: true, message: "不能为空" }],
