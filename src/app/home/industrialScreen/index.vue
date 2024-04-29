@@ -1,56 +1,58 @@
 <template>
-  <div class="industrial-screen-container" ref="container"
-       :style="{width:'100%',height:containerHeight+'px','padding-left':containerMarginLeft+'px','padding-right':containerMarginLeft+'px'}">
-    <div class="real-industrial-screen-container" ref="realContainer"
-         :style="{transform:'scaleX('+containerScaleX+') scaleY('+containerScaleY+')'}" v-if="config" :key="refreshKey">
-      <span class="industrial-screen-title" :data-text="config.title">{{ config.title }}</span>
-      <span class="industrial-screen-date">{{ date }}</span>
-
-      <div class="industrial-screen-bottom-image">
+  <div class="industrial-screen-container-wrapper" ref="containerWrapper">
+    <div class="industrial-screen-container" ref="container"
+         :style="{width:'100%',height:containerHeight+'px','padding-left':containerMarginLeft+'px','padding-right':containerMarginLeft+'px'}">
+      <div class="real-industrial-screen-container" ref="realContainer"
+           :style="{transform:'scaleX('+containerScaleX+') scaleY('+containerScaleY+')'}" v-if="config" :key="refreshKey">
+        <span class="industrial-screen-title" :data-text="config.title">{{ config.title }}</span>
+        <span class="industrial-screen-date">{{ date }}</span>
+  
+        <div class="industrial-screen-bottom-image">
+        </div>
+        <div class="industrial-screen-top-image2">
+        </div>
+        <div class="industrial-screen-top-image">
+          <hite-lottie :options="imageJson.topImage"/>
+        </div>
+        <div class="industrial-screen-mid-top-image">
+          <hite-lottie :options="imageJson.midTopImage"/>
+        </div>
+        <div class="industrial-screen-mid-left-image">
+          <hite-lottie :options="imageJson.midLeftImage"/>
+        </div>
+        <div class="industrial-screen-mid-right-image">
+          <hite-lottie :options="imageJson.midRightImage"/>
+        </div>
+  
+        <div class="industrial-screen-resource-count">
+          <industrial-screen-resource-count :config="config.resourceCountConfig"/>
+        </div>
+        <div class="industrial-screen-network-top5">
+          <industrial-screen-performance-top5 :config="config.networkTop5Config"/>
+        </div>
+        <div class="industrial-screen-host-top5">
+          <industrial-screen-performance-top5 :config="config.hostTop5Config"/>
+        </div>
+        <div class="industrial-screen-link-top10">
+          <industrial-screen-performance2-top10 :config="config.linkTop10Config"/>
+        </div>
+        <div class="industrial-screen-alarm">
+          <industrial-screen-alarm :config="config.currentAlarmConfig" />
+        </div>
+        <div class="industrial-screen-health">
+          <industrial-screen-health :config="config.healthConfig" />
+        </div>
+        <div class="industrial-screen-alarm-d7">
+          <industrial-screen-alarm7d :config="config.alarm7dConfig" />
+        </div>
+  
+        <div class="industrial-screen-topo-container">
+          <industrial-screen-topo-ref :config="config.topoRefConfig" v-if="config.topoRefConfig && config.topoRefConfig.active" />
+          <industrial-screen-topo :config="config.topoConfig" v-else />
+        </div>
+        <hite-beeper type="timer" :timeout="1" @beep="updateDate"></hite-beeper>
+        <hite-beeper v-if="config" type="timer" :timeout="config.pageRefreshSeconds" @beep="forceRefreshPage"></hite-beeper>
       </div>
-      <div class="industrial-screen-top-image2">
-      </div>
-      <div class="industrial-screen-top-image">
-        <hite-lottie :options="imageJson.topImage"/>
-      </div>
-      <div class="industrial-screen-mid-top-image">
-        <hite-lottie :options="imageJson.midTopImage"/>
-      </div>
-      <div class="industrial-screen-mid-left-image">
-        <hite-lottie :options="imageJson.midLeftImage"/>
-      </div>
-      <div class="industrial-screen-mid-right-image">
-        <hite-lottie :options="imageJson.midRightImage"/>
-      </div>
-
-      <div class="industrial-screen-resource-count">
-        <industrial-screen-resource-count :config="config.resourceCountConfig"/>
-      </div>
-      <div class="industrial-screen-network-top5">
-        <industrial-screen-performance-top5 :config="config.networkTop5Config"/>
-      </div>
-      <div class="industrial-screen-host-top5">
-        <industrial-screen-performance-top5 :config="config.hostTop5Config"/>
-      </div>
-      <div class="industrial-screen-link-top10">
-        <industrial-screen-performance2-top10 :config="config.linkTop10Config"/>
-      </div>
-      <div class="industrial-screen-alarm">
-        <industrial-screen-alarm :config="config.currentAlarmConfig" />
-      </div>
-      <div class="industrial-screen-health">
-        <industrial-screen-health :config="config.healthConfig" />
-      </div>
-      <div class="industrial-screen-alarm-d7">
-        <industrial-screen-alarm7d :config="config.alarm7dConfig" />
-      </div>
-
-      <div class="industrial-screen-topo-container">
-        <industrial-screen-topo-ref :config="config.topoRefConfig" v-if="config.topoRefConfig && config.topoRefConfig.active" />
-        <industrial-screen-topo :config="config.topoConfig" v-else />
-      </div>
-      <hite-beeper type="timer" :timeout="1" @beep="updateDate"></hite-beeper>
-      <hite-beeper v-if="config" type="timer" :timeout="config.pageRefreshSeconds" @beep="forceRefreshPage"></hite-beeper>
     </div>
   </div>
 </template>
@@ -59,7 +61,10 @@
 </script>
 
 <style lang="scss" scoped>
-
+.industrial-screen-container-wrapper {
+  width: 100%;
+  height: 100%;
+}
 .industrial-screen-container {
   background: linear-gradient(180deg, #0D0C1A 0%, #0C0C19 59%, #14243D 100%);
 }

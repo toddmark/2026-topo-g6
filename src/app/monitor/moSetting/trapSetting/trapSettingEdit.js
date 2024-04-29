@@ -48,8 +48,6 @@ export default {
         version: "",
         noticeMethodId: null
       },
-      alarmEvent: [],
-      restoreEvent: [],
       oids: [],
       restoreOids: [],
       ips: [],
@@ -96,7 +94,7 @@ export default {
     this.form.id = this.$route.params.id
     this.init().then(() => {
       this.$nextTick(() => {
-        this.$watchPropsChange(['form', 'ips', 'oids', 'alarmEvent', 'restoreOids', 'restoreEvent'] )
+        this.$watchPropsChange(['form', 'ips', 'oids', 'restoreOids'] )
       })
     })
     this.queryNoticeMethodOptions()
@@ -107,8 +105,6 @@ export default {
       return trapSettingService.getTrapAlarm(this.form.id).then(res => {
         if(res.status == 200) {
           this.form = res.data
-          this.alarmEvent = this.form.alarmEvent != null && this.form.alarmEvent != ''? this.form.alarmEvent.split(','): []
-          this.restoreEvent = this.form.restoreEvent != null && this.form.restoreEvent != ''? this.form.restoreEvent.split(','): []
           this.oids = this.form.oid != null && this.form.oid != ''? this.form.oid.split(','): []
           this.restoreOids = this.form.restoreOid != null && this.form.restoreOid != ''? this.form.restoreOid.split(','): []
           this.oidOptions = []
@@ -186,8 +182,6 @@ export default {
       this.form.oid = this.oids?.join(',')
       this.form.restoreOid = this.restoreOids?.join(',')
       this.form.ip = this.ips?.join(',')
-      this.form.alarmEvent = this.alarmEvent && this.alarmEvent.length > 0? this.alarmEvent.join(','): ""
-      this.form.restoreEvent = this.restoreEvent && this.restoreEvent.length > 0? this.restoreEvent.join(','): ""
       this.$refs.form.validate((valid) => {
         if (valid) {
           if(!this.form.restoreCustom && this.form.restoreConfig) {

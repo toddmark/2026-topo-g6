@@ -48,11 +48,9 @@ export default {
         restoreTrapType: "",
         restoreOid: "",
         restoreCustom: false,
-        version: "",
+        version: "V1",
         noticeMethodId: null
       },
-      alarmEvent: [],
-      restoreEvent: [],
       oids: [],
       restoreOids: [],
       ips: [],
@@ -79,30 +77,16 @@ export default {
       }],
       oidOptions: [],
       restoreOidOptions: [],
-      noticeMethodOptions: []
+      noticeMethodOptions: [],
+      first: true
     }
   },
+  activated() {
+    !this.first && this.init()
+  },
   created() {
-    this.form.oid = this.$route.query.oid
-    this.form.version = this.$route.query.version
-    this.form.ip = this.$route.query.manageIp
-    this.oids = this.form.oid != null && this.form.oid != ''? this.form.oid.split(','): []
-    this.ips = this.form.ip != null && this.form.ip != ''? this.form.ip.split(','): []
-    const params = this.$route.query.params
-    if(params) {
-      const paramsObj = JSON.parse(params)
-      this.form.alarmConfig = {
-        filters: [
-          {
-            column: paramsObj.oid,
-            params: paramsObj.value,
-            filters: [],
-            condition: "OR",
-            comparison: "EQ"
-          },
-        ]
-      }
-    }
+    this.init()
+    this.first = false
   },
   mounted() {
     this.queryNoticeMethodOptions().finally(() => {
@@ -112,14 +96,41 @@ export default {
           "form",
           "ips",
           "oids",
-          "alarmEvent",
           "restoreOids",
-          "restoreEvent",
         ]);
       });
     });
   },
   methods: {
+    init() {
+      if(this.$route.query.oid != null && this.$route.query.oid !== '') {
+        this.form.oid = this.$route.query.oid
+
+      }
+      if(this.$route.query.version != null && this.$route.query.version !== '') {
+        this.form.version = this.$route.query.version
+      }
+      if(this.$route.query.manageIp != null && this.$route.query.manageIp !== '') {
+        this.form.ip = this.$route.query.manageIp
+      }
+      this.oids = this.form.oid != null && this.form.oid != ''? this.form.oid.split(','): []
+      this.ips = this.form.ip != null && this.form.ip != ''? this.form.ip.split(','): []
+      const params = this.$route.query.params
+      if(params) {
+        const paramsObj = JSON.parse(params)
+        this.form.alarmConfig = {
+          filters: [
+            {
+              column: paramsObj.oid,
+              params: paramsObj.value,
+              filters: [],
+              condition: "OR",
+              comparison: "EQ"
+            },
+          ]
+        }
+      }
+    },
     goback() {
       if(this.unsave) {
         this.$hiteConfirm('有数据未保存，要返回吗?', '提示', {
@@ -181,8 +192,6 @@ export default {
       this.form.oid = this.oids?.join(',')
       this.form.restoreOid = this.restoreOids?.join(',')
       this.form.ip = this.ips?.join(',')
-      this.form.alarmEvent = this.alarmEvent && this.alarmEvent.length > 0? this.alarmEvent.join(','): ""
-      this.form.restoreEvent = this.restoreEvent && this.restoreEvent.length > 0? this.restoreEvent.join(','): ""
       this.$refs.form.validate((valid) => {
         if (valid) {
           if(!this.form.restoreCustom && this.form.restoreConfig) {

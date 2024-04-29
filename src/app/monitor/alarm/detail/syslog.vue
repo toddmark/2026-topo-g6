@@ -162,7 +162,7 @@
           name="4"
           class="fishbone-collapse-item"
         >
-          <fishbone-chart @openAddKbDialog="openAddKbDialog" @openSearchKbDialog="openSearchKbDialog" :form="form" :fishboneData="fishboneData" :showMore="showMore" :showEllipsis="showEllipsis"/>
+          <fishbone-chart :fishboneData="fishboneData" :showMore="showMore" :showEllipsis="showEllipsis"/>
         </hite-collapse-item>
         <hite-collapse-item title="留言信息" name="5">
           <main
@@ -312,11 +312,12 @@
       conditionTableVue,
       FishboneChart
     },
-    props: {
-      form: {
-        type: Object
-      },
-    },
+    // props: {
+    //   form: {
+    //     type: Object
+    //   },
+    // },
+    inject: ['formData'],
     data() {
       return {
         syslogLevel,
@@ -331,6 +332,11 @@
         isCollectionType: false,
         columns: [],
       }
+    },
+    computed: {
+      form() {
+        return this.formData()
+      },
     },
     created() {
       this.init()

@@ -127,15 +127,6 @@
 }
 
 ::v-deep {
-
-  .main-table-container .btn-group {
-    margin-bottom: 0;
-
-    &>div {
-      margin-bottom: 10px;
-    }
-  }
-
   .el-radio-group {
     padding-right: 0;
     .el-radio {

@@ -116,11 +116,11 @@
                 <div class="bar-item">
                   <el-tooltip content="板卡" placement="right">
                     <span
-                      @dragstart="dragStartElement(4)"
-                      @dragend="dragEndElement"
-                      draggable="true"
+                    @dragstart="dragStartElement(4)"
+                    @dragend="dragEndElement"
+                    draggable="true"
                     >
-                      <div class="pcb-element"></div>
+                      <img src="/static/images/devicePanel/device-panel-pcb.svg"  style="width: 24px; height: 24px; vertical-align: middle;">
                     </span>
                   </el-tooltip>
                 </div>

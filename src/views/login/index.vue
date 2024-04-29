@@ -144,6 +144,7 @@ import { removeAudioDetectFlag } from "@/utils/checkAutoplaySupport";
 import utils from "@/utils/utils.js";
 const { trim } = utils;
 import { getDefaultErrorMsg } from "./utils/config";
+import { getToken } from '@/utils/auth'
 
 export default {
   name: 'Login',
@@ -195,6 +196,12 @@ export default {
     }
   },
   created() {
+    const token = getToken()
+    console.log('token:', token);
+    if(token) {
+      this.$toPage({ path: '/' })
+      return
+    }
     this.remember = Cookies.get('remember') === 'true'? true: false
     if(this.remember) {
       this.loginForm.password = crypt.decrypt(Cookies.get('password'))

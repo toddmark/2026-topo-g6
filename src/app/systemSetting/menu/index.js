@@ -17,7 +17,7 @@ export default {
     return {
       filterText: '',
       treeData: [],
-      treeDataCopy: [],
+      treeDataCopy: "",
       defaultProps: {
         //label	指定节点标签为节点对象的某个属性值
         //children	指定子树为节点对象的某个属性值
@@ -187,7 +187,7 @@ export default {
       if (!ifContinue) return;
 
       this.edite = false;
-      this.treeData = cloneDeep(this.treeDataCopy);
+      this.treeData = JSON.parse(this.treeDataCopy);
 
       levelOrderTraversal({
         root: this.treeData,
@@ -249,7 +249,7 @@ export default {
             },
           });
 
-          this.treeDataCopy = cloneDeep(this.treeData);
+          this.treeDataCopy = JSON.stringify(this.treeData);
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)

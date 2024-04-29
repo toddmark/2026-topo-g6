@@ -97,21 +97,29 @@ const actions = {
   },
 
   // user logout
-  userLogout({ commit, state, dispatch }) {
+  userLogout({ dispatch }) {
     return new Promise((resolve, reject) => {
       userService.logout().then(() => {
-        commit('SET_TOKEN', '')
-        commit('SET_USERINFO', '')
-        removeToken()
-        // resetRouter()
-        // reset visited views and cached views
-        // to fixed https://github.com/PanJiaChen/vue-element-admin/issues/2485
-        dispatch('tagsView/delAllViews', null, { root: true })
-        websocket.close()
-        resolve()
+        dispatch('clearOnLogout').then(() => {
+          resolve()
+        })
       }).catch(error => {
         reject(error)
       })
+    })
+  },
+
+  clearOnLogout({ commit, dispatch }) {
+    return new Promise((resolve) => {
+      commit('SET_TOKEN', '')
+      commit('SET_USERINFO', '')
+      removeToken()
+      // resetRouter()
+      // reset visited views and cached views
+      // to fixed https://github.com/PanJiaChen/vue-element-admin/issues/2485
+      dispatch('tagsView/delAllViews', null, { root: true })
+      websocket.close()
+      resolve();
     })
   },
 

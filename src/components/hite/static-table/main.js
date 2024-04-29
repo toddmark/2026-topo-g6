@@ -577,6 +577,10 @@ export default {
   watch: {
     value: {
       handler(v) {
+        if(v == null) {
+          this.tableData = []
+          return
+        }
         // 相同引用，不更新
         if (this.tableData === v) {
           return;

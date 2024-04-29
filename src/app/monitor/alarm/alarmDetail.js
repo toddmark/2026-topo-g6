@@ -35,6 +35,13 @@ export default {
     DetailSyslog,
     DetailTrap
   },
+  provide() {
+    return {
+      formData: () => this.form,
+      onOpenAddKbDialog: this.openAddKbDialog,
+      onOpenSearchKbDialog: this.openSearchKbDialog,
+    }
+  },
   data() {
     return {
       form: {
@@ -108,7 +115,7 @@ export default {
       confirmRecoverDialogVisible: false,
       handleConfirmDialogCfmLoading: false,
       snapshotDataDialogVisible: false,
-      snapshotData: null
+      snapshotData: null,
     }
   },
   watch: {
