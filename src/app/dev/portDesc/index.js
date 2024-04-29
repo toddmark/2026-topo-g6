@@ -14,7 +14,7 @@ export default {
           topics: "monitor_abbreviate_port_change"
         },
         columns:[
-          { name: "originalPort", label: "原始端口描述参考样例", width:150}, 
+          { name: "originalPort", label: "原始端口描述", width:150}, 
           { name: "matchStrategy", label: "匹配策略", width:120, sortable:false}, 
           { name: "showStrategy", label: "显示策略", width:100}, 
           { name: "matchResult", label: "显示样例", width:100}, 
@@ -158,7 +158,7 @@ export default {
     getResult() {
       if(!this.form.originalPort) {
         this.$message({
-          message: '请输入原始端口描述参考样例',
+          message: '请输入原始端口描述',
           type: 'warning'
         });
         return

@@ -13,7 +13,7 @@
     <hite-dialog
       :title="mode == 'edit'? '编辑端口描述': '新增端口描述'"
       :visible.sync="portDescVisible"
-      width="1000"
+      width="650"
       :close-on-click-modal="false"
       @close="dialogPortDescCancel"
       :close-on-press-escape="false"
@@ -23,32 +23,40 @@
         :model="form"
         :rules="rules"
         label-position="right"
-        label-width="150px"
+        label-width="130px"
         ref="form"
-        class="dialog-form"
+        class="dialog-form matchResult-form"
       >
         <hite-row>
-          <hite-col :span="12">
-            <hite-form-item label="原始端口描述参考样例" prop="originalPort">
+          <hite-col :span="24">
+            <hite-form-item label="原始端口描述" prop="originalPort">
               <hite-input v-model="form.originalPort" placeholder="请输入"></hite-input>
             </hite-form-item>
           </hite-col>
-          <hite-col :span="12">
+        </hite-row>
+        <hite-row>
+          <hite-col :span="24">
             <hite-form-item label="匹配策略" prop="matchStrategy">
               <hite-input v-model="form.matchStrategy" placeholder="请输入"></hite-input>
             </hite-form-item>
           </hite-col>
         </hite-row>
         <hite-row>
-          <hite-col :span="12">
+          <hite-col :span="24">
             <hite-form-item label="显示策略" prop="showStrategy">
               <hite-input v-model="form.showStrategy" placeholder="请输入"></hite-input>
             </hite-form-item>
           </hite-col>
         </hite-row>
         <hite-row>
-          <hite-button @click="getResult">获取结果</hite-button>
-          <hite-input v-model="matchResult" placeholder="请输入"></hite-input>
+          <hite-col :span="24">
+            <hite-form-item label="显示样例">
+              <div class="matchResult-col">
+                <hite-input v-model="matchResult" placeholder="请输入" readonly></hite-input>
+                <hite-button class="matchResult-test" @click="getResult">测试</hite-button>
+              </div>
+            </hite-form-item>
+          </hite-col>
         </hite-row>
       </hite-form>
       <div slot="footer" class="dialog-footer">
@@ -62,8 +70,15 @@
 <script src="./index.js">
 </script>
 
-<style lang="scss">
-  .portDesc-container {
-    
+<style lang="scss" scoped>
+  .matchResult-form {
+    .matchResult-col {
+      display: flex;
+      align-items: center;
+      .matchResult-test {
+        height: 30px;
+        margin-left: 4px;
+      }
+    }
   }
 </style>
