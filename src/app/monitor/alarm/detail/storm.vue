@@ -122,7 +122,7 @@
                   </hite-form-item>
                 </el-col>
                 <el-col :span="12">
-                  <hite-form-item label="运行状态">
+                  <hite-form-item label="Ping状态">
                     <el-checkbox
                       style="margin-left: 6%;"
                       :disabled="true"
@@ -147,7 +147,7 @@
                 </el-col>
                 <el-col :span="12">
                   <hite-form-item
-                    label="端口发送广播包(pps)"
+                    label="端口出广播包(pps)"
                     class="el-form-item-with-ckb"
                   >
                     <el-input-number
@@ -162,7 +162,7 @@
                 </el-col>
                 <el-col :span="12">
                   <hite-form-item
-                    label="端口接受丢包数(pps)"
+                    label="端口入丢包数(pps)"
                     class="el-form-item-with-ckb"
                   >
                     <el-input-number
@@ -177,7 +177,7 @@
                 </el-col>
                 <el-col :span="12">
                   <hite-form-item
-                    label="端口发送丢包数(pps)"
+                    label="端口出丢包数(pps)"
                     class="el-form-item-with-ckb"
                   >
                     <el-input-number
@@ -464,14 +464,14 @@
                 if (item.outDiscard && item.outDiscardException) {
                   result.push({
                     ...originData,
-                    indicator: "端口发送丢包数",
+                    indicator: "端口出丢包数",
                     value: `${item.inDiscard ? item.inDiscard + 'pps' : ''}`
                   })
                 }
                 if (item.inDiscard && item.inDiscardException) {
                   result.push({
                     ...originData,
-                    indicator: "端口接受丢包数",
+                    indicator: "端口入丢包数",
                     value: `${item.inDiscard ? item.inDiscard + 'pps' : ''}`
                   })
                 }

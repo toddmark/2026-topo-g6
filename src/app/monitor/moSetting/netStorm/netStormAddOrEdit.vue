@@ -52,6 +52,8 @@
                         :disabled="ifDetailMode"
                         v-model="form.enable"
                       />
+                      <span v-if="form.enable" class="green-column">启用</span>
+                      <span v-else="form.enable" class="red-column">停用</span>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -510,7 +512,7 @@
         title="配置监测点"
         :visible.sync="customPointDialog"
         width="60%"
-        @close="customPointDialog = false"
+        @close="closeCustomPointDialog"
       >
         <div class="custom-point-content">
           <resource-picker
@@ -528,7 +530,7 @@
           </hite-static-table>
         </div>
         <div slot="footer" class="dialog-footer">
-          <hite-button @click="customPointDialog = false">取消</hite-button>
+          <hite-button @click="closeCustomPointDialog">取消</hite-button>
           <hite-button @click="confirmCustomPoint">确定</hite-button>
         </div>
       </hite-dialog>
@@ -641,6 +643,7 @@ export default {
       resourceObj: {},
       portsTable: [],
       portsTableConfig: {
+        height: 400,
         selectMode: "multi",
         columns: [
           {
@@ -737,6 +740,9 @@ export default {
               label: "删除",
               icon: "delete",
               act: this.deleteLinkTableItem,
+              validate: (row, index) => {
+                return row.flag !== "0";
+              },
             },
           ],
         },
@@ -1273,24 +1279,26 @@ export default {
     },
 
     resourceChange(id, val) {
-      // console.log("🚀 ~ resourceChange ~ val:", val);
+      // console.log("🚀 ~ resourceChange ~ val:", val.id);
       this.resourceObj = val;
       const { resourceId } = val;
-      resourceService.getResourceById(id, "ports").then((res) => {
-        const existPorts = this.linksTable.map(
-          (item) => `${item.resourceId}-${item.index}`
-        );
-        this.portsTable = [];
-        const resPorts = res.data.ports;
-        for (let i = 0; i < resPorts.length; i++) {
-          const checkID = `${resourceId}-${resPorts[i].index}`;
-          if (!existPorts.includes(checkID)) {
-            this.portsTable.push(resPorts[i]);
-          } else {
-            // console.info('已去除', checkID);
+      this.portsTable = [];
+      if (id) {
+        resourceService.getResourceById(id, "ports").then((res) => {
+          const existPorts = this.linksTable.map(
+            (item) => `${item.resourceId}-${item.index}`
+          );
+          const resPorts = res.data.ports;
+          for (let i = 0; i < resPorts.length; i++) {
+            const checkID = `${resourceId}-${resPorts[i].index}`;
+            if (!existPorts.includes(checkID)) {
+              this.portsTable.push(resPorts[i]);
+            } else {
+              // console.info('已去除', checkID);
+            }
           }
-        }
-      });
+        });
+      }
 
       // stormService
       //   .getNodeInfo({ linkIds: [], resourceIds: [val.id] })
@@ -1324,11 +1332,12 @@ export default {
         }
       });
 
+      this.spanArr1.push(needConcat.length);
+      this.spanArr2.push(needConcat.length);
       this.linksTable = this.linksTable.concat(needConcat);
       this.switchAll = false;
       this.portsTable = [];
-      this.spanArr1.push(needConcat.length);
-      this.spanArr2.push(needConcat.length);
+      this.sortChange({column: 'resourceIp', order: 'asc'})
     },
 
     addNewRule() {
@@ -1350,6 +1359,11 @@ export default {
           const deleteIds = selection
             .filter((item) => item.flag === "1")
             .map((item) => item.tableId);
+          if (deleteIds.length > 0) {
+            this.$message.success(`成功删除${deleteIds.length}条`);
+          } else {
+            this.$message.warning("预置节点不可删除");
+          }
           this.linksTable = this.linksTable.filter(
             (item) => !deleteIds.includes(item.tableId)
           );
@@ -1424,6 +1438,10 @@ export default {
 
     samplingSelectChange(id, item) {
       this.selectedLabel = item.label;
+    },
+    closeCustomPointDialog() {
+      this.customPointDialog = false;
+      this.portsTable = [];
     },
   },
 };
