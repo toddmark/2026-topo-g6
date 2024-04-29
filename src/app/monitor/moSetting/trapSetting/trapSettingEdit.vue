@@ -54,7 +54,6 @@
                       <hite-select
                         v-model="form.version"
                         :options="snmpOptions"
-                        first
                       ></hite-select>
                     </hite-form-item>
                   </hite-col>
@@ -145,14 +144,14 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="告警驱动">
-                      <hite-select v-model="alarmEvent" enum="monitor_trap_handler" multiple placeholder="请选择"></hite-select>
+                      <hite-select v-model="form.alarmEvent" enum="monitor_trap_handler" placeholder="请选择"></hite-select>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12" v-if="form.restoreCustom">
                     <hite-form-item label="恢复驱动">
-                      <hite-select v-model="restoreEvent" enum="monitor_trap_handler" multiple placeholder="请选择"></hite-select>
+                      <hite-select v-model="form.restoreEvent" enum="monitor_trap_handler" placeholder="请选择"></hite-select>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
