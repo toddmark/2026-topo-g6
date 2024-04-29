@@ -129,7 +129,7 @@
                            v-if="item.alarmStatus === 'RECOVER'">&#xe630;</i>
                         <i class="icon-item iconfont" title="恢复" @click="recoverAlarm(item)" v-else>&#xe630;</i>
                       </template>
-                      <i class="icon-item iconfont" title="留言" @click="popConfirmAlarm(item)">&#xe6a4;</i>
+                      <i class="icon-item iconfont" title="留言" v-if="$hasPermission('monitor:alarm:message')" @click="popConfirmAlarm(item)">&#xe6a4;</i>
                     </div>
                   </div>
                 </div>

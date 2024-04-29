@@ -14,8 +14,8 @@
         <!-- add form-item because of NMS2-2748 -->
         <el-form v-if="search.mode == 'keywords'" class="btn-group-form" @submit.native.prevent>
           <el-form-item label="" style="margin-bottom: 0;" key="search.mode.keywords">
-            <div style="display: inline-block;margin-left: 8px;" v-on:keyup.enter="onKeywordSearch">
-              <el-input placeholder="关键字查询" v-model="search.keywords" class="input-with-select search-input" v-on:keyup.enter="onKeywordSearch">
+            <div style="display: inline-block;margin-left: 8px;">
+              <el-input placeholder="关键字查询" v-model="search.keywords" class="input-with-select search-input" @keyup.enter.native="onKeywordSearch">
                 <div class="search-suffix" slot="suffix" @click="onKeywordSearch">
                   <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
                 </div>
@@ -119,10 +119,10 @@
                 </template>
                 <template v-else>
                   <el-col :span="5">
-                    <el-input v-model="filter.paramsFR"></el-input>
+                    <el-input v-model="filter.paramsFR" @keyup.enter.native="onFilterSearch"></el-input>
                   </el-col>
                   <el-col :span="5">
-                    <el-input v-model="filter.paramsBC"></el-input>
+                    <el-input v-model="filter.paramsBC" @keyup.enter.native="onFilterSearch"></el-input>
                   </el-col>
                 </template>
               </div>
@@ -140,7 +140,7 @@
               </div>
               <div v-else>
                 <el-col :span="10">
-                  <el-input v-model="filter.params"></el-input>
+                  <el-input v-model="filter.params" @keyup.enter.native="onFilterSearch"></el-input>
                 </el-col>
               </div>
               <el-col :span="4">

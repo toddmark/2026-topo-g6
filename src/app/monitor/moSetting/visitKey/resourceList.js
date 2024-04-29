@@ -209,10 +209,10 @@ export default {
             this.confirmReconnect(row, resolve, reject);
           } else {
             this.test.result = -1;
-            this.test.message = "测试失败";
+            this.test.message = res.message;
           }
         } else {
-          this.test.message = "测试失败:" + res.message;
+          this.test.message = res.message;
           this.test.result = -1;
         }
       }).catch(err => {

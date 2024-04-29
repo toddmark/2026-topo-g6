@@ -74,8 +74,21 @@ export default {
       portSettingVisible: false,
       showTypeOptions: [{label: '序号', value: 1}, {label: '不显示', value: 3}],
       fontColorOptions: [{label: '白色', value: '#FFFFFF'}, {label: '黑色', value: '#000000'}],
+      alignOptions: [
+        {
+          value: "centerHorizontal",
+          label: "水平居中",
+          icon: '#icon-duiqifangshi-shuipingjuzhong1',
+        },
+        {
+          value: "verticalCenter",
+          label: "垂直居中",
+          icon: '#icon-duiqifangshi-chuizhijuzhong1',
+        },
+      ],
       hybridElectricLink: "", // 光电混合的电口连接
       hybridOpticalLink: "", // 光电混合的光口连接
+      alignType: "",
       category: '',
       uploadCategory: '',
       hybridCode: '',
@@ -131,6 +144,30 @@ export default {
         })
       })
       this.getManufacturerOptions()
+    },
+    refreshG6DataGraph() {
+      return this.getData().then(() => {
+        if (this.form.resourceClass != null && this.form.resourceClass != '') { // 有资源类型
+          if(this.form.model != null && this.form.model !== '') { // 有型号
+            const ms = this.form.model.split(',')
+            if(ms.length > 1) { // 多型号
+              this.category = [...ms.map(m => 'board.' + this.form.resourceClass + '.' + m), 'board.common.' + this.form.id]
+              this.uploadCategory = 'board.common.' + this.form.id
+            } else {
+              this.category = 'board.' + this.form.resourceClass + '.' + ms[0]
+              this.uploadCategory = 'board.' + this.form.resourceClass + '.' + ms[0]
+            }
+          } else { // 无型号
+            this.category = 'panel.background.' + this.form.id
+            this.uploadCategory = 'panel.background.' + this.form.id
+          }
+        }
+        this.initG6().then(() => {
+          this.$nextTick(() => {
+            this.unsave = false
+          })
+        })
+      })
     },
     getData() {
       return boardCardService.getBoardCard(this.form.id).then(res => {
@@ -214,8 +251,7 @@ export default {
           nodeStateStyles: {
             selected: {
               fill: "rgba(0,179,254,0.6)",
-              lineWidth: 2,
-              radius: 3,
+              lineWidth: 4,
               stroke: "#00B5FF",
             },
           },
@@ -345,11 +381,7 @@ export default {
                 message: "保存成功",
                 type: 'success'
               });
-              this.getData().then(() => {
-                this.$nextTick(() => {
-                  this.unsave = false
-                })
-              })
+              this.refreshG6DataGraph()
             } else {
               // this.$message.error(res.message)
               this.$errorTip(res.message)
@@ -385,6 +417,24 @@ export default {
     },
     dragEndElement() {
       this.dragElementType = "";
+    },
+    changeAlignType(item) {
+      this.alignType = item.value;
+      const nodes = this.graph.findAllByState('node', 'selected');
+      if (nodes.length < 2) {
+        this.$message.warning('请选中至少两个节点');
+        return;
+      }
+      const updateNodes = this.getAlignType(this.alignType, nodes);
+
+      const selectNodes = this.graph.findAllByState("node", "selected");
+      selectNodes.forEach((item) => {
+        item.clearStates("selected");
+      });
+
+      updateNodes.map(item => {
+        this.graph.updateItem(item.node, item.model);
+      });
     },
     activeChangeColor(val) {
       this.repaintG6()

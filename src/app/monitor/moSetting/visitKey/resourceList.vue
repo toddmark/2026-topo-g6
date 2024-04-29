@@ -61,7 +61,7 @@
           type="error"
           v-if="test.result === -1"
           :closable="false"
-          >失败: {{ test.message }}</el-alert
+          >失败{{ test.message ? `: ${test.message}` : '' }}</el-alert
         >
         <el-alert
           effect="dark"

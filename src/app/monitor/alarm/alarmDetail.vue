@@ -14,13 +14,13 @@
         >
         <hite-button type="primary" @click="showSnapshotData" v-if="form.alarmType == 'perf' && snapshotData">快照数据</hite-button>
       </div>
-      <detail-ip v-if="form.alarmType == 'ip'" @openAddKbDialog="openAddKbDialog" @openSearchKbDialog="openSearchKbDialog" :form="form"/>
-      <detail-perf v-if="form.alarmType == 'perf'" @openAddKbDialog="openAddKbDialog" @openSearchKbDialog="openSearchKbDialog" :form="form"/>
-      <detail-storm v-if="form.alarmType == 'storm'" @openAddKbDialog="openAddKbDialog" @openSearchKbDialog="openSearchKbDialog" :form="form"/>
-      <detail-syslog v-if="form.alarmType == 'syslog'" @openAddKbDialog="openAddKbDialog" @openSearchKbDialog="openSearchKbDialog" :form="form"/>
-      <detail-trap v-if="form.alarmType == 'trap'" @openAddKbDialog="openAddKbDialog" @openSearchKbDialog="openSearchKbDialog" :form="form"/>
+      <detail-ip v-if="form.alarmType == 'ip'"/>
+      <detail-perf v-if="form.alarmType == 'perf'"/>
+      <detail-storm v-if="form.alarmType == 'storm'"/>
+      <detail-syslog v-if="form.alarmType == 'syslog'"/>
+      <detail-trap v-if="form.alarmType == 'trap'"/>
     </section>
-    <div class="leave-message-entry-container">
+    <div class="leave-message-entry-container" v-permission="['monitor:alarm:message']">
       <hite-tooltip
         :value="showLeaveMessageTooltip"
         popper-class="leave-message-tooltip"

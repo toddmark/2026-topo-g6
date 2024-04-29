@@ -30,10 +30,7 @@
             <!-- second row -->
             <hite-row>
               <hite-col :span="12">
-                <hite-form-item v-if="['trap', 'syslog'].includes(this.form.alarmType) && form.resourceId == null || ['ip'].includes(this.form.alarmType)" label="IP地址">
-                  <hite-input v-model="form.resourceIp" :readonly="true"></hite-input>
-                </hite-form-item>
-                <hite-form-item v-else label="资源名称" prop="resourceId">
+                <hite-form-item label="资源名称" prop="resourceId">
                   <!-- <resource-picker
                     v-model="form.resourceId"
                     :meta="'Resource'"
@@ -48,6 +45,22 @@
                   <hite-select
                     v-model="form.alarmType"
                     enum="monitor_detector_type"
+                    disabled
+                  ></hite-select>
+                </hite-form-item>
+              </hite-col>
+            </hite-row>
+            <hite-row>
+              <hite-col :span="12">
+                <hite-form-item label="管理IP">
+                  <hite-input v-model="form.resourceIp" :readonly="true"></hite-input>
+                </hite-form-item>
+              </hite-col>
+              <hite-col :span="12">
+                <hite-form-item label="SNMP版本" prop="version">
+                  <hite-select
+                    v-model="form.alarmValue.version"
+                    :options="snmpOptions"
                     disabled
                   ></hite-select>
                 </hite-form-item>
@@ -94,15 +107,41 @@
         </hite-collapse-item>
         <hite-collapse-item title="告警值" name="2">
           <main class="content">
-            <hite-form-item label="">
-              <hite-static-table
-                ref="trapTable"
-                :value="variableList"
-                :config="trapTableConfig"
-                key="2"
-              >
-              </hite-static-table>
-            </hite-form-item>
+            <hite-row
+              v-if="
+                form.alarmValue &&
+                form.alarmValue.version == 'V1'
+              "
+            >
+              <hite-col :span="12">
+                <hite-form-item label="Trap类型" prop="ruleTrapType">
+                  <hite-select
+                    :value="form.alarmValue && form.alarmValue.type"
+                    enum="generic_trap"
+                    disabled
+                  ></hite-select>
+                </hite-form-item>
+              </hite-col>
+              <hite-col :span="12">
+                <hite-form-item label="企业OID" prop="ruleOid">
+                  <hite-input
+                    :value="form.alarmValue && form.alarmValue.oid"
+                    readonly
+                  ></hite-input>
+                </hite-form-item>
+              </hite-col>
+            </hite-row>
+            <hite-row>
+              <hite-form-item label="">
+                <hite-static-table
+                  ref="trapTable"
+                  :value="variableList"
+                  :config="trapTableConfig"
+                  key="2"
+                >
+                </hite-static-table>
+              </hite-form-item>
+            </hite-row>
           </main>
         </hite-collapse-item>
 
@@ -118,18 +157,18 @@
               "
             >
               <hite-col :span="12">
-                <hite-form-item label="Trap类型" prop="type">
+                <hite-form-item label="Trap类型" prop="ruleTrapType">
                   <hite-select
-                    :value="form.alarmValue && form.alarmValue.type"
+                    :value="form.alarmValue && form.alarmValue.ruleTrapType"
                     enum="generic_trap"
                     disabled
                   ></hite-select>
                 </hite-form-item>
               </hite-col>
               <hite-col :span="12">
-                <hite-form-item label="企业OID" prop="oid">
+                <hite-form-item label="企业OID" prop="ruleOid">
                   <hite-input
-                    :value="form.alarmValue && form.alarmValue.oid"
+                    :value="form.alarmValue && form.alarmValue.ruleOid"
                     readonly
                   ></hite-input>
                 </hite-form-item>
@@ -160,159 +199,7 @@
           name="4"
           class="fishbone-collapse-item"
         >
-          <main class="fishbone-box">
-            <div class="fishbone">
-              <svg-icon
-                :icon-class="
-                  $$theme == 'dark'
-                    ? 'fishbone-body-dark'
-                    : 'fishbone-body-light'
-                "
-                style="width: 1241px; height: 353px"
-              />
-              <svg-icon
-                v-permission="[`knowledge:content:add`]"
-                :icon-class="
-                  $$theme == 'dark'
-                    ? 'fishbone-add-kb-dark'
-                    : 'fishbone-add-kb-light'
-                "
-                class="fishbone-add-kb"
-                title="新增知识"
-                style="width: 40px; height: 40px"
-                @click="openAddKbDialog"
-              />
-              <svg-icon
-                :icon-class="
-                  $$theme == 'dark'
-                    ? 'fishbone-kb-search-dark'
-                    : 'fishbone-kb-search-light'
-                "
-                class="fishbone-kb-search"
-                title="知识查询"
-                style="width: 52px; height: 52px"
-                @click="openSearchKbDialog"
-              />
-
-              <a
-                @click="
-                  $toPage({
-                    name: 'alarmHistoryPage',
-                    params: {
-                      resourceId: form.resourceId,
-                      detectorId: form.detectorId,
-                    },
-                    query: { alarmType: form.alarmType, source: 'alarmDetail' },
-                  })
-                "
-                style="color: #39adff"
-                class="to-more-page"
-                v-if="showMore"
-              >
-                更多
-              </a>
-
-              <template v-for="(item, index) in fishboneData">
-                <div
-                  class="fishbone-data-item fishbone-data-item-top"
-                  :style="'left: ' + item.left + 'px'"
-                  :key="item.id"
-                  v-if="index % 2 == 0"
-                >
-                  <div class="fishbone-data-item-text">
-                    <div class="fishbone-data-item-text-icon">
-                      <svg-icon
-                        :icon-class="
-                          $$theme == 'dark'
-                            ? 'fishbone-text-dark'
-                            : 'fishbone-text-light'
-                        "
-                        class="fishbone-text"
-                        style="width: 194px; height: 36px"
-                      />
-                    </div>
-                    <div
-                      :class="[
-                        'fishbone-data-item-text-content',
-                        { current: item.isCurrent },
-                      ]"
-                      @click="goDetail(item)"
-                    >
-                      {{ formatterTime(item.alarmTime) }}
-                    </div>
-                  </div>
-                  <div class="fishbone-data-item-line">
-                    <svg-icon
-                      icon-class="fishbone-line-top"
-                      class="fishbone-line-top"
-                      style="width: 38px; height: 67px"
-                    />
-                    <div
-                      class="fishbone-line-unrecover-div"
-                      v-if="item.alarmStatus == 'ALARM'"
-                    >
-                      <svg-icon
-                        icon-class="fishbone-line-unrecover"
-                        class="fishbone-line-unrecover"
-                        style="width: 20px; height: 20px"
-                      />
-                    </div>
-                  </div>
-                </div>
-                <div
-                  class="fishbone-data-item fishbone-data-item-bottom"
-                  :style="'left: ' + item.left + 'px'"
-                  :key="item.id"
-                  v-else
-                >
-                  <div class="fishbone-data-item-line">
-                    <svg-icon
-                      icon-class="fishbone-line-bottom"
-                      class="fishbone-line-bottom"
-                      style="width: 37px; height: 67px"
-                    />
-                    <div
-                      class="fishbone-line-unrecover-div"
-                      v-if="item.alarmStatus == 'ALARM'"
-                    >
-                      <svg-icon
-                        icon-class="fishbone-line-unrecover"
-                        class="fishbone-line-unrecover"
-                        style="width: 20px; height: 20px"
-                      />
-                    </div>
-                  </div>
-                  <div class="fishbone-data-item-text">
-                    <div class="fishbone-data-item-text-icon">
-                      <svg-icon
-                        :icon-class="
-                          $$theme == 'dark'
-                            ? 'fishbone-text-dark'
-                            : 'fishbone-text-light'
-                        "
-                        class="fishbone-text"
-                        style="width: 194px; height: 36px"
-                      />
-                    </div>
-                    <div
-                      :class="[
-                        'fishbone-data-item-text-content',
-                        { current: item.isCurrent },
-                      ]"
-                      @click="goDetail(item)"
-                    >
-                      {{ formatterTime(item.alarmTime) }}
-                    </div>
-                  </div>
-                </div>
-              </template>
-              <div class="more-symbol-wrapper" v-if="showEllipsis">
-                <div class="more-symbol"></div>
-                <div class="more-symbol"></div>
-                <div class="more-symbol"></div>
-              </div>
-            </div>
-          </main>
+          <fishbone-chart :fishboneData="fishboneData" :showMore="showMore" :showEllipsis="showEllipsis"/>
         </hite-collapse-item>
         <hite-collapse-item title="留言信息" name="5">
           <main
@@ -448,20 +335,21 @@
 <script>
   import fileService from "@/api/file/fileService.js";
   import moTemplateService from "@/api/monitor/moTemplateService.js";
-  import metricsService from '@/api/monitor/metricsService.js';
-  import { isObject } from "@/utils/index.js";
   import utils from '@/utils/utils.js'
   import AlarmLabel from '@/app/components/alarm/label';
+  import FishboneChart from "@/app/monitor/alarm/detail/fishbone-chart.vue";
 
   export default {
     components: {
       AlarmLabel,
+      FishboneChart
     },
-    props: {
-      form: {
-        type: Object
-      },
-    },
+    // props: {
+    //   form: {
+    //     type: Object
+    //   },
+    // },
+    inject: ['formData'],
     data() {
       return {
         trapTableConfig: {
@@ -483,7 +371,19 @@
         showEllipsis: false,
         isCollectionType: false,
         columns: [],
+        snmpOptions: [{
+          label: 'V1',
+          value: 'V1'
+        }, {
+          label: 'V2C',
+          value: 'V2C'
+        }],
       }
+    },
+    computed: {
+      form() {
+        return this.formData()
+      },
     },
     created() {
       this.init()
@@ -690,17 +590,6 @@
       },
       openSearchKbDialog() {
         this.$emit('openSearchKbDialog')
-      },
-      goDetail(item) {
-        if (item.isCurrent) {
-          return
-        }
-        this.$toPage({
-          name: 'alarmDetail',
-          params: {
-            id: item.id
-          }
-        })
       },
       downFile(fileCode) {
         fileService.download(fileCode)

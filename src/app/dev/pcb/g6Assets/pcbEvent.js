@@ -63,7 +63,7 @@ export default {
               attrs: {
                 x: 0,
                 y: 0,
-                textAlign: 'center',
+                textAlign: (direction == 1 || direction == 3)? 'center': direction == 2? 'left': 'right',
                 textBaseline: 'middle',
                 text: label,
                 fontSize: 14,
@@ -74,7 +74,7 @@ export default {
             let textShapeMatrix = textShape.getMatrix();
             if (!textShapeMatrix) textShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
   
-            const offsetX = (direction == 1 || direction == 3)? 0: direction == 2? (height / 2 + 6): (-height / 2 - 6)
+            const offsetX = (direction == 1 || direction == 3)? 0: direction == 2? (height / 2): (-height / 2)
             const offsetY = (direction == 2 || direction == 4)? 0: direction == 1? (-height / 2 - 6): (height / 2 + 9)
   
             const newTextShapeMatrix = transform(textShapeMatrix, [
@@ -365,5 +365,54 @@ export default {
       });
 
     },
+    getAlignType(type, nodeItems){
+      const yAxis = ['centerHorizontal', 'verticalCenter'];
+      let sortableX = []
+      let sortableY = []
+      if (yAxis.includes(type)) {
+        if(type === 'centerHorizontal') {
+          sortableY = nodeItems.sort((a, b) => {
+            return a.getModel().y - b.getModel().y;
+          });
+        } else {
+          sortableX = nodeItems.sort((a, b) => {
+            return a.getModel().x - b.getModel().x;
+          });
+        }
+      }
+    
+      let nodes = nodeItems.map(item => item.getModel());
+      const allX = nodes.map(item => item.x);
+      const allY = nodes.map(item => item.y);
+      const minX = Math.min(...allX);
+      const maxX = Math.max(...allX);
+      const minY = Math.min(...allY);
+      const maxY = Math.max(...allY);
+      const result = [];
+      switch (type) {
+        case "centerHorizontal":
+          const targetX = (maxX + minX) / 2;
+          const avgY = (maxY - minY) / (nodes.length - 1);
+  
+          sortableY.forEach((item, index) => {
+            const offY = sortableY[0].getModel().y + index * avgY;
+            result.push({ node: item, model: { ...item.getModel(), x: targetX, y: offY } })
+          })
+        break;
+        case "verticalCenter":
+          const targetY = (maxY + minY) / 2;
+          const avgX = (maxX - minX) / (nodes.length - 1);
+          
+          sortableX.forEach((item, index) => {
+            const offX = sortableX[0].getModel().x + index * avgX;
+            result.push({ node: item, model: { ...item.getModel(), x: offX, y: targetY } })
+          })
+        break;
+    
+        default:
+          break;
+      }
+      return result;
+    }
   },
 }

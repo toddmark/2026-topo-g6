@@ -562,7 +562,7 @@ export default {
           if(this.$route.query.alarmType != null && this.$route.query.alarmType !== '') {
             recentRecoverIntervalFilter.push(this.__newFilter('alarmType', 'IN', this.$route.query.alarmType.split(','), 'AND'))
           }
-          this.alarmTimeLineConfig.filters = this.__andFilters(recentRecoverIntervalFilter, this.alarmTimeLineConfig.filters)
+          this.alarmTimeLineConfig.filters = this.__andFilters(recentRecoverIntervalFilter, this.alarmTimeLineConfig.filters, 'OR')
         }
         if(this.$route.query.alarmType != null && this.$route.query.alarmType !== '') {
           this.targetTypes = this.$route.query.alarmType.split(',')

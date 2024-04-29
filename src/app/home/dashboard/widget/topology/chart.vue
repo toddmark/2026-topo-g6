@@ -35,7 +35,8 @@ export default {
     }
   },
   mounted() {
-    this.$watchSizeChanged(this.$refs.widgetChart, this.refreshSize, 200);
+    // this.$watchSizeChanged(this.$refs.widgetChart, this.refreshSize, 200);
+    this.refreshChart();
   },
   methods: {
     refreshChart() {

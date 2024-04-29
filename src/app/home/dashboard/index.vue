@@ -11,7 +11,7 @@
               </div>
             </hite-tooltip>
             <el-input class="label-input" v-model="renameLabel" v-if="renameId === item.id"></el-input>
-            <svg-icon icon-class="rename" title="重命名" class="li-btn" class-name="rename" v-if="renameId !== item.id" @click="renameDashboard(item)" />
+            <svg-icon icon-class="rename" title="重命名" class="li-btn" class-name="rename" v-if="renameId !== item.id && $hasPermission('index:dashboard:edit')" @click="renameDashboard(item)" />
             <i :class="['li-btn iconfont', {'li-btn-disabled': item.flag === '0'}]" v-if="renameId !== item.id && $hasPermission('index:dashboard:del')" @click="item.flag !== '0'? delDashboard(item): null">&#xe691;</i>
             <i class="li-btn el-icon-check" v-if="renameId === item.id" @click="rename(item)"></i>
             <i class="li-btn el-icon-close" v-if="renameId === item.id"  @click="unRename(item)"></i>
@@ -34,12 +34,12 @@
                   <hite-svg-theme icon="#icon-tuichubianji" />
                 </span>
               </el-tooltip>
-              <el-tooltip content="保存" placement="bottom">
+              <el-tooltip content="保存" placement="bottom" v-if="$hasPermission('index:dashboard:edit')">
                 <span @click="save" class="tools-item">
                   <hite-svg-theme icon="#icon-baocun" />
                 </span>
               </el-tooltip>
-              <el-tooltip content="添加面板" placement="bottom" v-if="$hasPermission('index:dashboard:add')">
+              <el-tooltip content="添加面板" placement="bottom" v-if="$hasPermission('index:dashboard:edit')">
                 <span @click="addWidget" class="tools-item">
                   <hite-svg-theme icon="#icon-add-widget" />
                 </span>

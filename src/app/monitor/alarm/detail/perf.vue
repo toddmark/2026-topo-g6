@@ -186,159 +186,7 @@
           name="4"
           class="fishbone-collapse-item"
         >
-          <main class="fishbone-box">
-            <div class="fishbone">
-              <svg-icon
-                :icon-class="
-                  $$theme == 'dark'
-                    ? 'fishbone-body-dark'
-                    : 'fishbone-body-light'
-                "
-                style="width: 1241px; height: 353px"
-              />
-              <svg-icon
-                v-permission="[`knowledge:content:add`]"
-                :icon-class="
-                  $$theme == 'dark'
-                    ? 'fishbone-add-kb-dark'
-                    : 'fishbone-add-kb-light'
-                "
-                class="fishbone-add-kb"
-                title="新增知识"
-                style="width: 40px; height: 40px"
-                @click="openAddKbDialog"
-              />
-              <svg-icon
-                :icon-class="
-                  $$theme == 'dark'
-                    ? 'fishbone-kb-search-dark'
-                    : 'fishbone-kb-search-light'
-                "
-                class="fishbone-kb-search"
-                title="知识查询"
-                style="width: 52px; height: 52px"
-                @click="openSearchKbDialog"
-              />
-
-              <a
-                @click="
-                  $toPage({
-                    name: 'alarmHistoryPage',
-                    params: {
-                      resourceId: form.resourceId,
-                      detectorId: form.detectorId,
-                    },
-                    query: { alarmType: form.alarmType, source: 'alarmDetail', isOffAlarm: form.detectorExpression && form.detectorExpression.isOffAlarm? true: false },
-                  })
-                "
-                style="color: #39adff"
-                class="to-more-page"
-                v-if="showMore"
-              >
-                更多
-              </a>
-
-              <template v-for="(item, index) in fishboneData">
-                <div
-                  class="fishbone-data-item fishbone-data-item-top"
-                  :style="'left: ' + item.left + 'px'"
-                  :key="item.id"
-                  v-if="index % 2 == 0"
-                >
-                  <div class="fishbone-data-item-text">
-                    <div class="fishbone-data-item-text-icon">
-                      <svg-icon
-                        :icon-class="
-                          $$theme == 'dark'
-                            ? 'fishbone-text-dark'
-                            : 'fishbone-text-light'
-                        "
-                        class="fishbone-text"
-                        style="width: 194px; height: 36px"
-                      />
-                    </div>
-                    <div
-                      :class="[
-                        'fishbone-data-item-text-content',
-                        { current: item.isCurrent },
-                      ]"
-                      @click="goDetail(item)"
-                    >
-                      {{ formatterTime(item.alarmTime) }}
-                    </div>
-                  </div>
-                  <div class="fishbone-data-item-line">
-                    <svg-icon
-                      icon-class="fishbone-line-top"
-                      class="fishbone-line-top"
-                      style="width: 38px; height: 67px"
-                    />
-                    <div
-                      class="fishbone-line-unrecover-div"
-                      v-if="item.alarmStatus == 'ALARM'"
-                    >
-                      <svg-icon
-                        icon-class="fishbone-line-unrecover"
-                        class="fishbone-line-unrecover"
-                        style="width: 20px; height: 20px"
-                      />
-                    </div>
-                  </div>
-                </div>
-                <div
-                  class="fishbone-data-item fishbone-data-item-bottom"
-                  :style="'left: ' + item.left + 'px'"
-                  :key="item.id"
-                  v-else
-                >
-                  <div class="fishbone-data-item-line">
-                    <svg-icon
-                      icon-class="fishbone-line-bottom"
-                      class="fishbone-line-bottom"
-                      style="width: 37px; height: 67px"
-                    />
-                    <div
-                      class="fishbone-line-unrecover-div"
-                      v-if="item.alarmStatus == 'ALARM'"
-                    >
-                      <svg-icon
-                        icon-class="fishbone-line-unrecover"
-                        class="fishbone-line-unrecover"
-                        style="width: 20px; height: 20px"
-                      />
-                    </div>
-                  </div>
-                  <div class="fishbone-data-item-text">
-                    <div class="fishbone-data-item-text-icon">
-                      <svg-icon
-                        :icon-class="
-                          $$theme == 'dark'
-                            ? 'fishbone-text-dark'
-                            : 'fishbone-text-light'
-                        "
-                        class="fishbone-text"
-                        style="width: 194px; height: 36px"
-                      />
-                    </div>
-                    <div
-                      :class="[
-                        'fishbone-data-item-text-content',
-                        { current: item.isCurrent },
-                      ]"
-                      @click="goDetail(item)"
-                    >
-                      {{ formatterTime(item.alarmTime) }}
-                    </div>
-                  </div>
-                </div>
-              </template>
-              <div class="more-symbol-wrapper" v-if="showEllipsis">
-                <div class="more-symbol"></div>
-                <div class="more-symbol"></div>
-                <div class="more-symbol"></div>
-              </div>
-            </div>
-          </main>
+          <fishbone-chart :fishboneData="fishboneData" :showMore="showMore" :showEllipsis="showEllipsis"/>
         </hite-collapse-item>
         <hite-collapse-item title="留言信息" name="5">
           <main
@@ -942,19 +790,18 @@
   import AlarmLabel from '@/app/components/alarm/label';
   import RealTimeChart from "@/app/monitor/alarm/chart/realTimeChart.vue";
   import HistoryChart from "@/app/monitor/alarm/chart/historyIndex.vue";
+  import FishboneChart from "@/app/monitor/alarm/detail/fishbone-chart.vue";
+  import resourceService from "@/api/cmdb/resourceService";
 
   export default {
     components: {
       IndicatorLabel,
       AlarmLabel,
       RealTimeChart,
-      HistoryChart
+      HistoryChart,
+      FishboneChart
     },
-    props: {
-      form: {
-        type: Object
-      },
-    },
+    inject: ['formData'],
     data() {
       return {
         indicatorItemTableConfig: {
@@ -975,12 +822,12 @@
             actions: [
               {
                 label: "历史数据", icon: "&#xe633;", act: this.showRecoverChart, hide: true, validate: (row, index) => {
-                  return row.dataType != 'string' && row.dataType != 'enum' && !row.isKey && row.dataType != 'timetick' && (row.indicatorName != 'host_info' || (row.indicatorName == 'host_info' && row.itemName != 'uptime')) && (row.indicatorName != 'system' || (row.indicatorName == 'system' && row.itemName != 'upTime'));
+                  return row.dataType != 'string' && row.dataType != 'enum' && !row.isKey && row.dataType != 'timetick' && (row.indicatorName != 'host_info' || (row.indicatorName == 'host_info' && row.itemName != 'uptime')) && (row.indicatorName != 'system' || (row.indicatorName == 'system' && row.itemName != 'upTime')) && !this.resourceDeleted;
                 }
               },
               {
                 label: "实时数据", icon: "&#xe632;", act: this.showAlarmChart, hide: true, validate: (row, index) => {
-                  return row.dataType != 'string' && row.dataType != 'enum' && !row.isKey && row.dataType != 'timetick' && row.indicatorName != 'ip_status' && row.indicatorName != 'dev_status' && this.form.resourceClass != 'Link' && this.form.resourceClass != 'PhysicalLink' && (row.indicatorName != 'host_info' || (row.indicatorName == 'host_info' && row.itemName != 'uptime')) && (row.indicatorName != 'system' || (row.indicatorName == 'system' && row.itemName != 'upTime'));
+                  return row.dataType != 'string' && row.dataType != 'enum' && !row.isKey && row.dataType != 'timetick' && row.indicatorName != 'ip_status' && row.indicatorName != 'dev_status' && this.form.resourceClass != 'Link' && this.form.resourceClass != 'PhysicalLink' && (row.indicatorName != 'host_info' || (row.indicatorName == 'host_info' && row.itemName != 'uptime')) && (row.indicatorName != 'system' || (row.indicatorName == 'system' && row.itemName != 'upTime')) && !this.resourceDeleted;
                 }
               }
             ]
@@ -1011,7 +858,13 @@
         isCollectionType: false,
         columns: [],
         indicatorItemPage: [],
+        resourceDeleted: false
       }
+    },
+    computed: {
+      form() {
+        return this.formData()
+      },
     },
     created() {
       this.init()
@@ -1069,15 +922,22 @@
             left: 0
           })
         }
-        if (this.form.alarmType == 'perf') {
-          if (this.form.detectorExpression?.isOffAlarm) {
-            this.getMetricsIfOffline();
-          } else {
-            if (this.form.indicatorId != null && this.form.indicatorId != '') {
-              this.getMetrics();
-            }
+
+        if (this.form.detectorExpression?.isOffAlarm) {
+          this.getMetricsIfOffline();
+        } else {
+          if (this.form.indicatorId != null && this.form.indicatorId != '') {
+            this.getMetrics();
           }
         }
+        resourceService.getResourceById(this.form.resourceId).then(res => {
+          if (res.status == 200) {
+            this.resourceDeleted = false
+          } else {
+            this.resourceDeleted = true
+          }
+        })
+        
         this.ensureLineLeftPosition()
         this.getNodeTemplateList()
       },
@@ -1227,17 +1087,6 @@
       },
       openSearchKbDialog() {
         this.$emit('openSearchKbDialog')
-      },
-      goDetail(item) {
-        if (item.isCurrent) {
-          return
-        }
-        this.$toPage({
-          name: 'alarmDetail',
-          params: {
-            id: item.id
-          }
-        })
       },
       downFile(fileCode) {
         fileService.download(fileCode)

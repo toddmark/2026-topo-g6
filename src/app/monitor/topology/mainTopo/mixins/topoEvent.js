@@ -417,16 +417,18 @@ export default {
         // nodes.forEach((item) => {
         //   item.clearStates("selected");
         // });
-        const edges = graph.getEdges();
-        edges.forEach((item) => {
-          const { type } = item.getModel();
-          if (type === 'topo-polyline') {
-            this.$nextTick(() => {
-              item.update({})
-            })
-          }
 
-        });
+        // ! 重新绘制链路会导致放大图元时，链路绘制偏移
+        // const edges = graph.getEdges();
+        // edges.forEach((item) => {
+        //   const { type } = item.getModel();
+        //   if (type === 'topo-polyline') {
+        //     this.$nextTick(() => {
+        //       item.update({})
+        //     })
+        //   }
+        // });
+
         this.$refs["rightAttrBox"].toggleVisible(false);
         this.editId = null;
       });

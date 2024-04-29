@@ -155,6 +155,7 @@ export default {
         reportRuleService.queryReportRuleById(this.id).then(res => {
           if(res.status == 200) {
             this.form = res.data? res.data: {}
+            this.$set(this.form, 'params', {})
             reportTemplateService.queryReportTemplateById(this.form.reportTemplateId).then(res => {
               if (res.status === 200) {
                 this.selectedTemplate = res.data
@@ -163,7 +164,6 @@ export default {
                 this.filters = {}
                 this.rules = {...this.rulesParam}
                 this.paramRelations = []
-                this.$set(this.form, 'params', {})
                 this.selectedTemplate.paramsList.forEach(p => {
                   if(p.relation != null && p.relation !== '') {
                     this.paramRelations.push(p.relation)
@@ -337,7 +337,6 @@ export default {
               let flag = false
               for(let relate of this.paramRelations) {
                 const rs = relate.split(',')
-                console.log('this.form.params:', this.form.params);
                 for(const r of rs) {
                   const param = this.selectedTemplate.paramsList.find(p => p.name == r)
                   if(param.multiple) {

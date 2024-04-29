@@ -47,16 +47,13 @@
             <hite-button
               class="save-btn"
               @click="saveSettings"
-              :disabled="!unsave || !settings.customEffect"
+              :disabled="!unsave"
               >保存</hite-button
             >
             <hite-radio-group
               v-if="!isTopType"
               v-model="settings.customEffect"
-              :options="[
-                { value: false, label: '继承父级定义' },
-                { value: true, label: '自定义' },
-              ]"
+              :options="customEffectOptions"
               @change="customEffectChange"
             />
           </div>
@@ -180,6 +177,10 @@ export default {
         customEffect: false,
       },
       currentTypeName: "",
+      customEffectOptions: [
+        { value: false, label: "继承父级定义" },
+        { value: true, label: "自定义" },
+      ],
     };
   },
 
@@ -226,6 +227,14 @@ export default {
             this.loading = false;
             this.unsave = false;
           });
+          if (this.settings.extendConfig.length === 0) {
+            this.customEffectOptions = [{ value: true, label: "自定义" }];
+          } else {
+            this.customEffectOptions = [
+              { value: false, label: "继承父级定义" },
+              { value: true, label: "自定义" },
+            ];
+          }
         } else {
           this.loading = false;
           this.$errorTip(res.message);
@@ -251,7 +260,7 @@ export default {
           this.settings.customConfig = this.configTable;
         }
       } else {
-        // this.settings.customConfig = [];
+        this.settings.customConfig = [];
       }
       const successFn = (res) => {
         if (res.status === 200) {

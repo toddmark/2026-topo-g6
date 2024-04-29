@@ -117,6 +117,7 @@ export default {
           cancelButtonText: '取消',
           type: 'warning'
         }).then(() => {
+          this.state = 'view'
           this.handleItem(id)
         }).catch(() => {
           this.$message({
@@ -125,6 +126,7 @@ export default {
           })
         })
       } else {
+        this.state = 'view'
         this.handleItem(id)
       }
     },
@@ -379,7 +381,9 @@ export default {
               this.dialogAddDashboardVisible = false
               this.getDashboardList()
               this.handleItem(res.data)
-              this.state = 'edit'
+              if(this.$hasPermission('index:dashboard:edit')) {
+                this.state = 'edit'
+              }
             } else {
               // this.$message({
               //   message: '新增失败:'+res.message,

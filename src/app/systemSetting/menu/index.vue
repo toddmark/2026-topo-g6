@@ -169,7 +169,7 @@
         <hite-button @click="dialogAdd">保存</hite-button>
       </div>
     </hite-dialog>
-    <hite-beeper type="websocket" topics="menu" @beep="getData"></hite-beeper>
+    <!-- <hite-beeper type="websocket" topics="menu" @beep="getData"></hite-beeper> -->
   </div>
 </template>
 

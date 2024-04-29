@@ -94,24 +94,14 @@ export default {
       fontColorOptions: [{label: '白色', value: '#FFFFFF'}, {label: '黑色', value: '#000000'}],
       alignOptions: [
         {
-          value: "left",
-          label: "左对齐",
-          icon: {dark: '#icon-duiqifangshi-zuoduiqi2', light: '#icon-duiqifangshi-zuoduiqi1'},
+          value: "centerHorizontal",
+          label: "水平居中",
+          icon: '#icon-duiqifangshi-shuipingjuzhong1',
         },
         {
-          value: "right",
-          label: "右对齐",
-          icon: {dark: '#icon-duiqifangshi-youduiqi2', light: '#icon-duiqifangshi-youduiqi1'},
-        },
-        {
-          value: "top",
-          label: "顶部对齐",
-          icon: {dark: '#icon-duiqifangshi-dingbuduiqi2', light: '#icon-duiqifangshi-dingbuduiqi1'},
-        },
-        {
-          value: "bottom",
-          label: "底部对齐",
-          icon: {dark: '#icon-duiqifangshi-dibuduiqi2', light: '#icon-duiqifangshi-dibuduiqi1'},
+          value: "verticalCenter",
+          label: "垂直居中",
+          icon: '#icon-duiqifangshi-chuizhijuzhong1',
         },
       ],
       hybridElectricLink: "", // 光电混合的电口连接
@@ -201,6 +191,30 @@ export default {
       })
       this.getManufacturerOptions()
     },
+    refreshG6DataGraph() {
+      return this.getData().then(() => {
+        if (this.form.resourceClass != null && this.form.resourceClass != '') { // 有资源类型
+          if(this.form.model != null && this.form.model !== '') { // 有型号
+            const ms = this.form.model.split(',')
+            if(ms.length > 1) { // 多型号
+              this.category = [...ms.map(m => 'board.' + this.form.resourceClass + '.' + m), 'board.common.' + this.form.id]
+              this.uploadCategory = 'board.common.' + this.form.id
+            } else {
+              this.category = 'board.' + this.form.resourceClass + '.' + ms[0]
+              this.uploadCategory = 'board.' + this.form.resourceClass + '.' + ms[0]
+            }
+          } else { // 无型号
+            this.category = 'panel.background.' + this.form.id
+            this.uploadCategory = 'panel.background.' + this.form.id
+          }
+        }
+        this.initG6().then(() => {
+          this.$nextTick(() => {
+            this.unsave = false
+          })
+        })
+      })
+    },
     getData() {
       return devicePanelService.getPanel(this.form.id).then(res => {
         if (res.status === 200) {
@@ -289,8 +303,7 @@ export default {
           nodeStateStyles: {
             selected: {
               fill: "rgba(0,179,254,0.6)",
-              lineWidth: 2,
-              radius: 3,
+              lineWidth: 4,
               stroke: "#00B5FF",
             },
           },
@@ -436,11 +449,7 @@ export default {
                 message: "保存成功",
                 type: 'success'
               });
-              this.getData().then(() => {
-                this.$nextTick(() => {
-                  this.unsave = false
-                })
-              })
+              this.refreshG6DataGraph()
             } else {
               // this.$message.error(res.message)
               this.$errorTip(res.message)
@@ -507,7 +516,7 @@ export default {
       selectNodes.forEach((item) => {
         item.clearStates("selected");
       });
-
+      console.log('updateNodes:', updateNodes);
       updateNodes.map(item => {
         this.graph.updateItem(item.node, item.model);
       });

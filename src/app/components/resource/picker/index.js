@@ -232,20 +232,20 @@ export default {
             if (this.recheck == true) {
               let formName = this.__getMetaForm(res.data.metaClass, "RESOURCE", "config");
               if (this.formName == formName) {
-                this.setData(res)
+                this.setData(res, val)
               } else {
                 formDataService.get(formName, val).then(rres => {
                   if (rres.status == 200) {
-                    this.setData(rres);
+                    this.setData(rres, val);
                   } else {
-                    this.setData(res);
+                    this.setData(res, val);
                   }
                 }).catch(ex => {
-                  this.setData(res);
+                  this.setData(res, val);
                 })
               }
             } else {
-              this.setData(res);
+              this.setData(res, val);
             }
 
           }).catch(err => {
@@ -263,7 +263,7 @@ export default {
         this.first = true
       }
     },
-    setData(res) {
+    setData(res, id) {
       const data = getObject(res.data);
       const ifLabelEmpty = data.label == null;
 
@@ -281,9 +281,9 @@ export default {
         }
 
         if (data && data.label) {
-          this.data = { id: val, deletedTip: "该资源已删除", __deleted: true, ...data };
+          this.data = { id: id, deletedTip: "该资源已删除", __deleted: true, ...data };
         } else {
-          this.data = { id: val, label: "已删除", __deleted: true };
+          this.data = { id: id, label: "已删除", __deleted: true };  
         }
       } else {
         this.data = {};
@@ -406,12 +406,12 @@ export default {
         if (this.recheck) {
           let formName = this.__getMetaForm(this.select.item.metaClass, "RESOURCE", "config");
           formDataService.get(formName, this.select.item.id).then(res => {
-            this.data = res.data;
+            this.setData(res, this.select.item.id);
             this.$emit("load", this.data)
           }).catch(err => { })
         } else {
           this.data = JSON.parse(JSON.stringify(this.select.item));
-          this.$emit("load", this.data)
+          this.$emit("load", this.data);
         }
       }
       this.closeSelect();

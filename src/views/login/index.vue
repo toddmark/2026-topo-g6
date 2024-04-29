@@ -141,7 +141,10 @@ import crypt from '@/utils/crypt.js'
 import cacheService from "@/api/cacheService.js";
 import aboutService from "@/api/systemSetting/about/aboutService.js";
 import { removeAudioDetectFlag } from "@/utils/checkAutoplaySupport";
+import utils from "@/utils/utils.js";
+const { trim } = utils;
 import { getDefaultErrorMsg } from "./utils/config";
+import { getToken } from '@/utils/auth'
 
 export default {
   name: 'Login',
@@ -193,6 +196,12 @@ export default {
     }
   },
   created() {
+    const token = getToken()
+    console.log('token:', token);
+    if(token) {
+      this.$toPage({ path: '/' })
+      return
+    }
     this.remember = Cookies.get('remember') === 'true'? true: false
     if(this.remember) {
       this.loginForm.password = crypt.decrypt(Cookies.get('password'))
@@ -283,6 +292,9 @@ export default {
                 this.loginMsg = errObj
                 this.errorMsg.password = errObj.msg;
               } else if(errObj.code === 3002 || errObj.code === 3003) {
+                if (trim(errObj?.msg) === "账号锁定") {
+                  errObj.msg = "";
+                }
                 this.loginMsg = errObj
                 this.lockAccountVisible = true
               } else if(errObj.code === 5000 || errObj.code === 5001 || errObj.code === 5002) {
@@ -294,11 +306,6 @@ export default {
                 // this.$message.error(errObj.msg);
                 this.$errorTip(errObj.msg);
               }
-
-              if (this.loginMsg && this.loginMsg.msg === "账号锁定") {
-                this.loginMsg.msg = "";
-              }
-
             })
         } else {
           console.log('error submit!!')

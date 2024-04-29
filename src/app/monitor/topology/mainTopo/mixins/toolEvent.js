@@ -25,6 +25,7 @@ export default {
       if (!this.graph) {
         return;
       }
+      this.$refs["rightAttrBox"].toggleVisible(false);
 
       if (!["addEdge"].includes(type)) {
         //immature
@@ -114,7 +115,7 @@ export default {
           break;
         case "adjust":
           // this.graph.fitView(0);
-          this.graph.fitView([20,20,200,20]);
+          this.graph.fitView([20, 20, 200, 20]);
           break;
         case "eagleEye":
           const domEagleEye =
@@ -274,13 +275,19 @@ export default {
           } else {
 
             const subgraphLayout = new G6.Layout[layoutConfig[topoToolVue.layoutType].type](layoutConfig[topoToolVue.layoutType]);
+            const lockedCombos = renderData.combos.filter(item => item.config.isLock).map(item => item.id);
+            console.log("🚀 ~ emitToolsClick ~ lockedCombos:", lockedCombos)
+
+            const renderDataNodes = renderData.nodes.filter(item =>
+              !item.config.isLock &&
+              (item.comboId && !lockedCombos.includes(item.comboId))
+            );
 
             subgraphLayout.init({
-              nodes: renderData.nodes.filter(item => !item.config.isLock),
+              nodes: renderDataNodes,
               combos: renderData.combos.filter(item => !item.config.isLock),
               // edges: renderData.edges,
             });
-
 
             // 执行布局
             subgraphLayout.execute();
@@ -293,7 +300,7 @@ export default {
               if (topoToolVue.layoutType === 'force') {
                 const subgraphLayout = new G6.Layout[topoToolVue.layoutType](layoutConfig[topoToolVue.layoutType]);
                 subgraphLayout.init({
-                  nodes: renderData.nodes.filter(item => !item.config.isLock),
+                  nodes: renderDataNodes,
                   combos: renderData.combos.filter(item => !item.config.isLock),
                   // edges: renderData.edges,
                 });
@@ -361,7 +368,7 @@ export default {
           })
           // this.rePaint();
           this.config.nodeStyle = "normal";
-          this.graph.changeData();
+          this.graph.changeData(renderData);
           this.sortLayerOrder();
           break;
 
@@ -371,7 +378,7 @@ export default {
           })
           // this.rePaint();
           this.config.nodeStyle = "card";
-          this.graph.changeData();
+          this.graph.changeData(renderData);
           this.sortLayerOrder();
           break;
 

@@ -48,8 +48,6 @@ export default {
         version: "",
         noticeMethodId: null
       },
-      alarmEvent: [],
-      restoreEvent: [],
       oids: [],
       restoreOids: [],
       ips: [],
@@ -106,8 +104,6 @@ export default {
         this.status = res.status
         if(res.status == 200) {
           this.form = res.data
-          this.alarmEvent = this.form.alarmEvent != null && this.form.alarmEvent != ''? this.form.alarmEvent.split(','): []
-          this.restoreEvent = this.form.restoreEvent != null && this.form.restoreEvent != ''? this.form.restoreEvent.split(','): []
           this.oids = this.form.oid != null && this.form.oid != ''? this.form.oid.split(','): []
           this.restoreOids = this.form.restoreOid != null && this.form.restoreOid != ''? this.form.restoreOid.split(','): []
           this.oidOptions = []

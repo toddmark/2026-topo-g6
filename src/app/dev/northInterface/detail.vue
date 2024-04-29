@@ -4,7 +4,7 @@
       <div class="btns-wrapper">
         <hite-button key="back" @click="goback">返回</hite-button>
         <hite-button
-          v-if="ifDetailMode"
+          v-if="ifDetailMode && !form.state"
           key="edit"
           permission="knowledge:content:edit"
           @click="goEdit"
@@ -204,7 +204,7 @@
                                     key="resourceFrequency"
                                   >
                                     <el-input-number
-                                      :min="1"
+                                      :min="60"
                                       :precision="0"
                                       class="interface-number"
                                       v-model="form.resourceFrequency"

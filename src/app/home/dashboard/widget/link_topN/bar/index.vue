@@ -96,7 +96,7 @@ export default {
             const extra = data.extraList.find(e => e.name == this.colInfo.name)
             return {
               name: data.linkLabel,
-              value: [data.linkLabel, extra.value],
+              value: [data.linkId+"", extra.value],
               itemStyle: {
                 color: '#2F8FFF'
               },
@@ -140,7 +140,7 @@ export default {
               show: false
             },
             grid: {
-              top: 10,
+              top: 15,
               left: 20,
               right: 20,
               bottom: 10,
@@ -149,7 +149,7 @@ export default {
               type: 'category',
               // data: this.form.map(item => item.resourceLabel),
               data: this.form.filter(item => item.extraList && item.extraList.length > 0 && item.extraList.findIndex(e => e.name == this.colInfo.name) >= 0).map(data => {
-                return data.linkLabel
+                return data.linkId
               }),
               axisLine: {
                 "lineStyle": {
@@ -157,9 +157,15 @@ export default {
                 }
               },
               axisLabel: {
-                // rotate: 50,
                 width: 100,
-                // align: 'right',
+                formatter: (param) => {
+                  if(param == null || param === '') {
+                    return ''
+                  } else {
+                    const item = this.form.find(item => item.linkId == param)
+                    return item? item.linkLabel: ''
+                  }
+                },
                 showMinLabel: true,
                 showMaxLabel: true,
                 // alignMinLabel: 'center',
