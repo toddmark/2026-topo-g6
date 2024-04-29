@@ -78,7 +78,8 @@ export default {
       oidOptions: [],
       restoreOidOptions: [],
       noticeMethodOptions: [],
-      first: true
+      first: true,
+      showAlarmConfig: true
     }
   },
   activated() {
@@ -105,7 +106,6 @@ export default {
     init() {
       if(this.$route.query.oid != null && this.$route.query.oid !== '') {
         this.form.oid = this.$route.query.oid
-
       }
       if(this.$route.query.version != null && this.$route.query.version !== '') {
         this.form.version = this.$route.query.version
@@ -117,6 +117,7 @@ export default {
       this.ips = this.form.ip != null && this.form.ip != ''? this.form.ip.split(','): []
       const params = this.$route.query.params
       if(params) {
+        this.showAlarmConfig = false
         const paramsObj = JSON.parse(params)
         this.form.alarmConfig = {
           filters: [
@@ -129,6 +130,9 @@ export default {
             },
           ]
         }
+        this.$nextTick(() => {
+          this.showAlarmConfig = true
+        })
       }
     },
     goback() {
