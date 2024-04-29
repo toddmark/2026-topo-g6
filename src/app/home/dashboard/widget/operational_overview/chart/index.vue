@@ -25,7 +25,7 @@
           </span>
         </div>
         <div class="ball storm" :style="'left:' + (290 * ratio) + 'px; top: ' + (-10) * ratio + 'px;'">
-          <p class="ball-sum">{{ form.storm }}|{{ ratio.toFixed(2) }}</p>
+          <p class="ball-sum">{{ form.storm }}</p>
           <span class="ball-label">
             网络风暴告警
           </span>
