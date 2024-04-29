@@ -52,6 +52,8 @@
                         :disabled="ifDetailMode"
                         v-model="form.enable"
                       />
+                      <span v-if="form.enable" class="green-column">启用</span>
+                      <span v-else="form.enable" class="red-column">停用</span>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -737,6 +739,9 @@ export default {
               label: "删除",
               icon: "delete",
               act: this.deleteLinkTableItem,
+              validate: (row, index) => {
+                return row.flag !== "0";
+              },
             },
           ],
         },
@@ -1350,6 +1355,11 @@ export default {
           const deleteIds = selection
             .filter((item) => item.flag === "1")
             .map((item) => item.tableId);
+          if (deleteIds.length > 0) {
+            this.$message.success(`成功删除${deleteIds.length}条`);
+          } else {
+            this.$message.warning("预置节点不可删除");
+          }
           this.linksTable = this.linksTable.filter(
             (item) => !deleteIds.includes(item.tableId)
           );

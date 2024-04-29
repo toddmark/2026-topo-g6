@@ -162,7 +162,11 @@
             />
           </div>
         </hite-form-item>
-        <el-form-item label="箭头" class="edge-edit-line-shape">
+        <el-form-item
+          v-if="form.shape !== 'topo-polyline'"
+          label="箭头"
+          class="edge-edit-line-shape"
+        >
           <hite-select
             v-model="form.config.arrow"
             placeholder="请选择"
@@ -187,6 +191,7 @@
 
         <hite-form-item label="粗细" iStyle=".">
           <el-input-number
+            controls-position="right"
             v-model="form.style.lineWidth"
             @change="updateNodeInfo"
             :step="0.1"
@@ -411,7 +416,7 @@ export default {
       const { config } = item;
       if (item) {
         // *1.先组合config
-        this.form.config = {
+        const tempConfig = {
           ...JSON.parse(JSON.stringify(FormInit.config)),
           ...item.config,
         };
@@ -420,9 +425,6 @@ export default {
           ...JSON.parse(JSON.stringify(FormInit.style)),
           ...item.style,
         };
-        // *2.再删掉config
-        delete item.config;
-        delete item.style;
 
         this.form = {
           ...this.form,

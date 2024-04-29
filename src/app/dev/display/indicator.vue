@@ -211,6 +211,7 @@ export default {
         this.loadSettings(data.name);
       }
     },
+
     loadSettings(name) {
       this.loading = true;
       this.currentTypeName = name;

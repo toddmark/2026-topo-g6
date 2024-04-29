@@ -303,6 +303,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph) => {
 
       if (isAll || start) {
         const fromNode = graph?.findById(edge.source.toString());
+        console.log("🚀 ~ edgesToG6 ~ fromNode:", fromNode)
         let width = 50;
         if (fromNode) {
           const model = fromNode.getModel();
@@ -313,17 +314,23 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph) => {
             width = Math.round(width / 2);
           }
 
-            console.log("🚀 ~ edgesToG6 ~ width:", width)
           edge.style.startArrow = {
             path: G6.Arrow.vee(10, 10, width),
             fill: result.stroke,
             stroke: result.stroke,
             d: width,
           };
+
         }
 
       } else {
-        edge.style.startArrow = false;
+        edge.style.startArrow = {
+          path: G6.Arrow.vee(10, 10, 25),
+          fill: result.stroke,
+          stroke: result.stroke,
+          d: 25,
+          opacity: 0,
+        };
       }
 
       if (isAll || end) {
@@ -347,8 +354,20 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph) => {
         }
 
       } else {
-        edge.style.endArrow = false;
+        // edge.style.endArrow = false;
+        edge.style.endArrow = {
+          path: G6.Arrow.vee(10, 10, 25),
+          fill: result.stroke,
+          stroke: result.stroke,
+          d: 25,
+          opacity: 0,
+        };
       }
+    }
+
+    if (edge.type === 'topo-polyline') {
+      edge.style.startArrow = false;
+      edge.style.endArrow = false;
     }
 
 
