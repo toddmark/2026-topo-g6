@@ -100,8 +100,9 @@ const actions = {
   userLogout({ dispatch }) {
     return new Promise((resolve, reject) => {
       userService.logout().then(() => {
-        dispatch('user/clearOnLogout')
-        resolve()
+        dispatch('clearOnLogout').then(() => {
+          resolve()
+        })
       }).catch(error => {
         reject(error)
       })
