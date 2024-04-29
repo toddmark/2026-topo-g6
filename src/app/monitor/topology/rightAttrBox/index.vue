@@ -166,6 +166,11 @@ export default {
   }
   .el-input-number--mini {
     width: 85px;
+    .el-input--mini {
+      input {
+        padding-left: 30px;
+      }
+    }
   }
 
   // .el-input-number.is-without-controls .el-input__inner {
@@ -295,7 +300,6 @@ export default {
       width: 180px;
       line-height: 32px;
     }
-
   }
 
   .el-tree-node {

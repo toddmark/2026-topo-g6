@@ -419,6 +419,7 @@ const FormInit = {
     contextMenuInfo: [],
     contextMenuInfoDisabled: true,
     fontSize: 12,
+    resourceInfo: {},
   },
   style: {
     text: {
@@ -503,19 +504,19 @@ export default {
 
   methods: {
     updateForm(item) {
+      console.log("🚀 ~ updateForm ~ item:", item.config.isVirtualNode);
       if (item) {
         // this.nodeInfo = item;
         // *1.先组合config
-        this.form.config = {
+        const tempConfig = {
           ...JSON.parse(JSON.stringify(FormInit.config)),
           ...item.config,
         };
-        // *2.再删掉config
-        delete item.config;
 
         this.form = {
           ...this.form,
           ...item,
+          config: tempConfig,
           x: parseInt(item.x),
           y: parseInt(item.y),
         };

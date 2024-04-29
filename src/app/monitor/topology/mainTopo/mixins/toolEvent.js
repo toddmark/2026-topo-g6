@@ -276,12 +276,12 @@ export default {
 
             const subgraphLayout = new G6.Layout[layoutConfig[topoToolVue.layoutType].type](layoutConfig[topoToolVue.layoutType]);
             const lockedCombos = renderData.combos.filter(item => item.config.isLock).map(item => item.id);
-            console.log("🚀 ~ emitToolsClick ~ lockedCombos:", lockedCombos)
 
             const renderDataNodes = renderData.nodes.filter(item =>
               !item.config.isLock &&
-              (item.comboId && !lockedCombos.includes(item.comboId))
+              (item.comboId ? !lockedCombos.includes(item.comboId) : true)
             );
+            console.log("🚀 ~ emitToolsClick ~ renderDataNodes:", renderDataNodes)
 
             subgraphLayout.init({
               nodes: renderDataNodes,
