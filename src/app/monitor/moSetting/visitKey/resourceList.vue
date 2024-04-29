@@ -26,7 +26,15 @@
       </hite-main-table>
     </el-tab-pane>
     <el-tab-pane :label="usedTitle" name="used">
-      <hite-static-table ref="usedTable" :config="usedConfig" :value="used">
+      <hite-main-table
+        ref="usedTable"
+        :config="usedConfig"
+        :page="used"
+        :searchBar="false"
+        :immediate="false"
+        sortable
+        @load="pagingUsed"
+      >
         <template v-slot:row="scope">
           <template v-if="scope.column.name === 'crdt'">
             <template v-if="map[scope.row.id]">
@@ -37,7 +45,7 @@
             <span v-else>未设置</span>
           </template>
         </template>
-      </hite-static-table>
+      </hite-main-table>
     </el-tab-pane>
     <hite-dialog
       title="测试连接"
@@ -61,7 +69,7 @@
           type="error"
           v-if="test.result === -1"
           :closable="false"
-          >失败{{ test.message ? `: ${test.message}` : '' }}</el-alert
+          >失败{{ test.message ? `: ${test.message}` : "" }}</el-alert
         >
         <el-alert
           effect="dark"
@@ -82,15 +90,14 @@
   </el-tabs>
 </template>
 
-<script src="./resourceList.js">
-</script>
+<script src="./resourceList.js"></script>
 
 <style lang="scss" scoped>
 .success {
   color: #67c23a;
 }
 .error {
-  color: #F56C6C;
+  color: #f56c6c;
 }
 .info {
   color: #909399;

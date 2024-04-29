@@ -1,6 +1,7 @@
 import resourceService from '@/api/cmdb/resourceService.js';
 import credentialService from '@/api/monitor/credentialService.js';
 import toolService from '@/api/operation/toolService.js';
+import Pagination from "@/utils/pagination";
 
 export default {
   components: {},
@@ -62,6 +63,7 @@ export default {
       },
       used: [],
       usedConfig: {
+        selectMode: false,
         columns: [{name: "label", label: "资源名称", width: 200},
           {name: "metaClass", label: "资源类型", width: 100, type: "meta"},
           {name: "ip", label: "IP地址", width: 100, type: "IP"},
@@ -84,7 +86,8 @@ export default {
               }
             }]
         },
-        maxHeight: 500
+        maxHeight: 500,
+        total: 0,
       },
       map: {},
       test: {
@@ -93,13 +96,15 @@ export default {
         resourceId: null,
         message: ""
       },
-      loading:false
+      loading:false,
+      usedPager: new Pagination(),
     }
   },
   created() {
   },
   watch: {},
   mounted() {
+    this.loadUsed();
   },
   methods: {
     loadPage(config) {
@@ -128,7 +133,6 @@ export default {
       }).catch(err => {
         console.log(err);
       });
-      this.loadUsed();
     },
     refreshStatus(ids) {
       credentialService.listResources(ids).then(res => {
@@ -150,8 +154,12 @@ export default {
         console.log(err);
       })
     },
-    loadUsed() {
-      credentialService.listResourcesById(this.credential.id).then(res => {
+    async loadUsed() {
+      await this.queryUsed();
+      this.$refs.usedTable.reloadData();
+    },
+    queryUsed() {
+      return credentialService.listResourcesById(this.credential.id).then(res => {
         if (res.status == 200) {
           if (res.data != null && res.data.length > 0) {
             let ids = [];
@@ -165,9 +173,9 @@ export default {
               pageSize: ids.length,
               filters: [this.__newFilter("id", "IN", ids)]
             };
-            resourceService.page(model).then(re => {
+            return resourceService.page(model).then(re => {
               if (re.status == 200) {
-                this.used = re.data.rows;
+                this.usedPager.setList({ list: re.data.rows });
               } else {
                 this.$errorTip("读取资源失败：" + res.message);
               }
@@ -181,6 +189,12 @@ export default {
       }).catch(err => {
         console.log(err);
       })
+    },
+    pagingUsed(config) {
+      const { list, total } = this.usedPager.getPageList(config);
+
+      this.used = list;
+      this.usedConfig.total = total;
     },
     setCredential(resourceId) {
       return credentialService.setCredential(this.credential.id, this.credential.protocol, resourceId).then(res => {
@@ -269,6 +283,7 @@ export default {
     },
     refresh() {
       this.$refs.table.reloadData();
+      this.loadUsed();
     },
     canSetCredential(row) {
       let cre = this.map[row.id];
@@ -308,7 +323,7 @@ export default {
   },
   computed: {
     usedTitle() {
-      return "绑定资源(" + this.used.length + ")";
+      return "绑定资源(" + this.usedConfig.total + ")";
     }
   }
 };

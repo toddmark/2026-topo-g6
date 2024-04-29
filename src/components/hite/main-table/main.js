@@ -27,6 +27,10 @@ export default {
         return false;
       }
     },
+    sortable: {
+      type: [Boolean, String],
+      default: "custom",
+    },
     searchBar: {
       type: Boolean,
       default() {

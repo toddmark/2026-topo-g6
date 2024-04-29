@@ -42,7 +42,8 @@ export default class Pagination {
     this.pageSize = pageSize;
   }
 
-  getPageList({ pageNum = this.pageNum, pageSize = this.pageSize } = {}) {
+  getPageList(config = {}) {
+    const { pageNum = this.pageNum, pageSize = this.pageSize } = config;
     const { list } = this;
     const total = list.length;
     const startIndex = (pageNum - 1) * pageSize;
