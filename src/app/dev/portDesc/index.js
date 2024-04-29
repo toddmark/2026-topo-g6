@@ -52,6 +52,23 @@ export default {
       matchResult: ''
     }
   },
+  watch: {
+    'form.originalPort': {
+      handler() {
+        this.matchResult = ''
+      }
+    },
+    'form.matchStrategy': {
+      handler() {
+        this.matchResult = ''
+      }
+    },
+    'form.showStrategy': {
+      handler() {
+        this.matchResult = ''
+      }
+    },
+  },
   created() {
   },
   methods: {
