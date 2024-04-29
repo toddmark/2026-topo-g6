@@ -513,10 +513,16 @@ export default {
           ...item.config,
         };
 
+        const tempStyle = {
+          ...JSON.parse(JSON.stringify(FormInit.style)),
+          ...item.style,
+        };
+
         this.form = {
           ...this.form,
           ...item,
           config: tempConfig,
+          style: tempStyle,
           x: parseInt(item.x),
           y: parseInt(item.y),
         };

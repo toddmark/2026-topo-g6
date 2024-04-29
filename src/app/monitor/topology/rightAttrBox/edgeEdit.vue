@@ -421,7 +421,7 @@ export default {
           ...item.config,
         };
 
-        this.form.style = {
+        const tempStyle = {
           ...JSON.parse(JSON.stringify(FormInit.style)),
           ...item.style,
         };
@@ -429,8 +429,9 @@ export default {
         this.form = {
           ...this.form,
           ...item,
+          config: tempConfig,
+          style: tempStyle,
         };
-        console.log("🚀 ~ updateForm ~ form:", this.form);
 
         if (this.form.type !== "topo-quadratic") {
           this.form.config.disableLineShape = false;
