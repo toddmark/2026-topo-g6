@@ -94,24 +94,14 @@ export default {
       fontColorOptions: [{label: '白色', value: '#FFFFFF'}, {label: '黑色', value: '#000000'}],
       alignOptions: [
         {
-          value: "left",
-          label: "左对齐",
-          icon: {dark: '#icon-duiqifangshi-zuoduiqi2', light: '#icon-duiqifangshi-zuoduiqi1'},
+          value: "centerHorizontal",
+          label: "水平居中",
+          icon: '#icon-duiqifangshi-shuipingjuzhong1',
         },
         {
-          value: "right",
-          label: "右对齐",
-          icon: {dark: '#icon-duiqifangshi-youduiqi2', light: '#icon-duiqifangshi-youduiqi1'},
-        },
-        {
-          value: "top",
-          label: "顶部对齐",
-          icon: {dark: '#icon-duiqifangshi-dingbuduiqi2', light: '#icon-duiqifangshi-dingbuduiqi1'},
-        },
-        {
-          value: "bottom",
-          label: "底部对齐",
-          icon: {dark: '#icon-duiqifangshi-dibuduiqi2', light: '#icon-duiqifangshi-dibuduiqi1'},
+          value: "verticalCenter",
+          label: "垂直居中",
+          icon: '#icon-duiqifangshi-chuizhijuzhong1',
         },
       ],
       hybridElectricLink: "", // 光电混合的电口连接
@@ -526,7 +516,7 @@ export default {
       selectNodes.forEach((item) => {
         item.clearStates("selected");
       });
-
+      console.log('updateNodes:', updateNodes);
       updateNodes.map(item => {
         this.graph.updateItem(item.node, item.model);
       });
