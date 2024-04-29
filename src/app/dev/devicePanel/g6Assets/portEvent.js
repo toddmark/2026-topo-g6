@@ -466,12 +466,12 @@ export default {
       let sortableY = []
       if (yAxis.includes(type)) {
         if(type === 'centerHorizontal') {
-          sortableX = nodeItems.sort((a, b) => {
-            return a.getModel().x - b.getModel().x;
-          });
-        } else {
           sortableY = nodeItems.sort((a, b) => {
             return a.getModel().y - b.getModel().y;
+          });
+        } else {
+          sortableX = nodeItems.sort((a, b) => {
+            return a.getModel().x - b.getModel().x;
           });
         }
       }
@@ -486,21 +486,21 @@ export default {
       const result = [];
       switch (type) {
         case "centerHorizontal":
+          const targetX = (maxX + minX) / 2;
+          const avgY = (maxY - minY) / (nodes.length - 1);
+  
+          sortableY.forEach((item, index) => {
+            const offY = sortableY[0].getModel().y + index * avgY;
+            result.push({ node: item, model: { ...item.getModel(), x: targetX, y: offY } })
+          })
+        break;
+        case "verticalCenter":
           const targetY = (maxY + minY) / 2;
           const avgX = (maxX - minX) / (nodes.length - 1);
           
           sortableX.forEach((item, index) => {
             const offX = sortableX[0].getModel().x + index * avgX;
             result.push({ node: item, model: { ...item.getModel(), x: offX, y: targetY } })
-          })
-        break;
-        case "verticalCenter":
-          const targetX = (maxX + minX) / 2;
-          const avgY = (maxY - minY) / (nodes.length - 1);
-
-          sortableY.forEach((item, index) => {
-            const offY = sortableY[0].getModel().y + index * avgY;
-            result.push({ node: item, model: { ...item.getModel(), x: targetX, y: offY } })
           })
         break;
     
