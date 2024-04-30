@@ -492,10 +492,12 @@ export default {
         this.topoConfig,
         this.$attrs.graph
       )[0];
+
       if (type === "radian") {
         // 弧度被调整过了！
         result.config.hasParallelEdges = true;
       }
+
       this.$emit("updateNodeInfo", result);
     },
 

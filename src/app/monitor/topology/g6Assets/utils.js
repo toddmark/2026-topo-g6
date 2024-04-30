@@ -266,7 +266,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph) => {
       edge.controlPoints = edge.config.controlPoints;
     }
 
-    if (edge.type === 'topo-quadratic') {
+    if (edge.type !== "topo-polyline") {
       edge.controlPoints = [];
       if (edge.config) {
         edge.config.controlPoints = [];
@@ -303,7 +303,6 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph) => {
 
       if (isAll || start) {
         const fromNode = graph?.findById(edge.source.toString());
-        console.log("🚀 ~ edgesToG6 ~ fromNode:", fromNode)
         let width = 50;
         if (fromNode) {
           const model = fromNode.getModel();

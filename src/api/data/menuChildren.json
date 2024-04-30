@@ -588,19 +588,19 @@
       "name": "stormSettingAdd",
       "path": "stormSettingAdd",
       "url": "monitor/moSetting/netStorm/netStormAddOrEdit.vue",
-      "title": "新增风暴监测规则"
+      "title": "新增网络风暴规则"
     },
     {
       "name": "stormSettingEdit",
       "path": "stormSettingEdit/:id",
       "url": "monitor/moSetting/netStorm/netStormAddOrEdit.vue",
-      "title": "编辑风暴监测规则"
+      "title": "编辑网络风暴规则"
     },
     {
       "name": "stormSettingPreview",
       "path": "stormSettingPreview/:id",
       "url": "monitor/moSetting/netStorm/netStormAddOrEdit.vue",
-      "title": "风暴监测规则详情"
+      "title": "网络风暴规则详情"
     }
   ],
   "netStorm": [
@@ -608,7 +608,7 @@
       "name": "netStormDetail",
       "path": "netStormDetail/:id",
       "url": "monitor/netStorm/detail.vue",
-      "title": "风暴检测详情"
+      "title": "网络风暴详情"
     }
   ],
   "healthReports": [
