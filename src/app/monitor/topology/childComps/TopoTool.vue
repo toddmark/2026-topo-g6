@@ -88,6 +88,21 @@
           <hite-svg-theme icon="#icon-yingyan-guan" />
         </span>
       </el-tooltip>
+
+      <!-- 拓扑告警 -->
+      <el-tooltip key="topoAlarm" content="拓扑告警" placement="bottom">
+        <span
+          v-if="toolConfig.topoAlarm"
+          @click="clickToolItem('topoAlarm')"
+          class="tools-item"
+        >
+          <hite-svg-theme icon="#icon-gaojingliebiaokaiqizhuangtai" />
+        </span>
+        <span v-else @click="clickToolItem('topoAlarm')" class="tools-item">
+          <hite-svg-theme icon="#icon-gaojingliebiaoguanbizhuangtai" />
+        </span>
+      </el-tooltip>
+
       <!-- 快照 -->
       <el-tooltip key="snapshot" content="快照" placement="bottom">
         <span @click="clickToolItem('snapshot')" class="tools-item">
@@ -163,6 +178,13 @@
         >
           <span @click="clickToolItem('sizeSet')" class="tools-item">
             <hite-svg-theme :icon="'#icon-beijingshezhi'" />
+          </span>
+        </el-tooltip>
+
+        <!-- 拓扑告警设置 -->
+        <el-tooltip key="topoAlarmConfig" content="拓扑告警设置" placement="bottom">
+          <span @click="clickToolItem('topoAlarmConfig')" class="tools-item">
+            <hite-svg-theme :icon="'#icon-gaojingliebiaopeizhi'" />
           </span>
         </el-tooltip>
 

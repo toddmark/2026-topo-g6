@@ -126,11 +126,19 @@ export default {
 
           if (topoToolVue.toolConfig.eagleEye) {
             domEagleEye.style.display = "none";
-            topoToolVue.toolConfig.eagleEye = false;
           } else {
             domEagleEye.style.display = "block";
-            topoToolVue.toolConfig.eagleEye = true;
           }
+          topoToolVue.toolConfig.eagleEye = !topoToolVue.toolConfig.eagleEye;
+          break;
+
+        case "topoAlarm":
+          topoToolVue.toolConfig.topoAlarm = !topoToolVue.toolConfig.topoAlarm;
+
+          break;
+
+        case "topoAlarmConfig":
+          this.$refs["topoAlarmConfig"].dialogVisible = true;
           break;
 
         case "snapshot":

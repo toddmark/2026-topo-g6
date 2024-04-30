@@ -24,6 +24,9 @@
         }"
       >
         <div ref="mountNode" class="mount-node" :id="mountNodeId"></div>
+        <div v-if="config.topoAlarm" class="topo-alarm">
+          <TopoAlarm />
+        </div>
       </div>
     </vue-ruler-tool>
     <RightAttrBox
@@ -63,6 +66,8 @@
       :graph="graph"
     />
     <AddPhyLink ref="addPhyLink" @createLink="createLink" />
+
+    <TopoAlarmConfigVue ref="topoAlarmConfig" />
 
     <!-- ↓ 右键菜单组件 ↓ -->
     <PingVue v-if="pingConfig && pingConfig.visible" :config="pingConfig" />
@@ -128,11 +133,14 @@
 import G6 from "@antv/g6";
 
 //组件
+import VueRulerTool from "vue-ruler-tool";
+
 import AddPhyNode from "../childComps/AddPhyNode.vue";
 import AddPhyLink from "../childComps/AddPhyLink.vue";
 import TopoTool from "../childComps/TopoTool.vue";
 import RightAttrBox from "../rightAttrBox/index.vue";
-import VueRulerTool from "vue-ruler-tool";
+import TopoAlarm from "../childComps/TopoAlarm.vue";
+import TopoAlarmConfigVue from "../childComps/TopoAlarmConfig.vue";
 
 // !abandon
 // import SyncSetVue from "../childComps/sync/config.vue";
@@ -202,6 +210,7 @@ const originConfigInit = {
   labelColor:
     window.localStorage.getItem("theme") === "dark" ? "#FFFFFF" : "#263238",
   eagleEye: true,
+  topoAlarm: false,
   name: "",
   nodeStyle: "normal" || "card",
 };
@@ -222,6 +231,8 @@ export default {
   components: {
     TopoTool,
     RightAttrBox,
+    TopoAlarm,
+    TopoAlarmConfigVue,
     // SyncSetVue,
     // SyncVue,
     BackgroundSetVue,
@@ -1646,6 +1657,7 @@ export default {
   height: 100%;
   overflow: hidden;
   .topo-graph {
+    position: relative;
     width: 100%;
     height: calc(100vh - 160px);
   }
@@ -1658,6 +1670,11 @@ export default {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+  }
+  .topo-alarm {
+    position: absolute;
+    bottom: 6px;
+    width: 100%;
   }
 }
 </style>
