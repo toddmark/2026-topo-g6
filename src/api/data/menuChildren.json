@@ -240,19 +240,19 @@
       "name": "alarmRuleAdd",
       "path": "alarmRuleAdd/:resourceClass",
       "url": "monitor/moSetting/alarmRule/alarmRuleAdd.vue",
-      "title": "新增告警规则"
+      "title": "新增性能告警规则"
     },
     {
       "name": "alarmRuleEdit",
       "path": "alarmRuleEdit/:id",
       "url": "monitor/moSetting/alarmRule/alarmRuleEdit.vue",
-      "title": "编辑告警规则"
+      "title": "编辑性能告警规则"
     },
     {
       "name": "alarmRuleDetail",
       "path": "alarmRuleDetail/:id",
       "url": "monitor/moSetting/alarmRule/alarmRuleDetail.vue",
-      "title": "告警规则详情"
+      "title": "性能告警规则详情"
     }
   ],
   "componentType": [
