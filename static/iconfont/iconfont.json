@@ -6,6 +6,34 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "40177397",
+      "name": "告警列表开启状态",
+      "font_class": "gaojingliebiaokaiqizhuangtai",
+      "unicode": "e6b0",
+      "unicode_decimal": 59056
+    },
+    {
+      "icon_id": "40177394",
+      "name": "告警列表配置",
+      "font_class": "gaojingliebiaopeizhi",
+      "unicode": "e6ae",
+      "unicode_decimal": 59054
+    },
+    {
+      "icon_id": "40177393",
+      "name": "告警列表关闭状态",
+      "font_class": "gaojingliebiaoguanbizhuangtai",
+      "unicode": "e6af",
+      "unicode_decimal": 59055
+    },
+    {
+      "icon_id": "39794216",
+      "name": "离线 ",
+      "font_class": "a-lixian3",
+      "unicode": "e6ad",
+      "unicode_decimal": 59053
+    },
+    {
       "icon_id": "39584894",
       "name": "全屏",
       "font_class": "quanping2",
