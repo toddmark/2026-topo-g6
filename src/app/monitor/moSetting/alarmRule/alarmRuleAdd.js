@@ -31,6 +31,7 @@ export default {
         level: 3,
         alarmDelay: 3,
         recoverDelay: 3,
+        templates: null,
         // interval: 300,
         // catInterval: 0,
         manualRecover: false,
@@ -84,11 +85,12 @@ export default {
   },
   created() {
     this.form.resourceClass = this.$route.params.resourceClass
-    this.queryNoticeMethodOptions()
     this.getNodeTemplateList()
   },
   mounted() {
-    this.initialData = JSON.stringify(this.form)
+    this.queryNoticeMethodOptions().then(() => {
+      this.initialData = JSON.stringify(this.form)
+    })
   },
   methods: {
     getIndicatorList(config) {
