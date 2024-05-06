@@ -253,6 +253,7 @@ export default {
           if(min == 0 && max == 0) {
             max = 1
           }
+          const targetUnit = this.__getTargetUnit(max, min, this.form[leftYAxisIndexs[0]].unit)
           yAxisOptions.push({
             type: 'value',
             interval: (max - min) / 5,
@@ -284,7 +285,11 @@ export default {
                 if (parseFloat(value).toString() === "NaN") {
                   return value
                 }
-                return this.__tFormatUnit(value, this.form[leftYAxisIndexs[0]].unit)
+                if(targetUnit) {
+                  return this.__tFormatTargetUnit(value, this.form[leftYAxisIndexs[0]].unit, targetUnit)
+                } else {
+                  return this.__tFormatUnit(value, this.form[leftYAxisIndexs[0]].unit)
+                }
               }
             }
           })
@@ -360,40 +365,45 @@ export default {
             this.form.forEach((item, index) => {
               if (!leftYAxisIndexs.includes(index)) {
                 if ((item.unit == null || item.unit == '')) {
+                  unitMaxObj['no-unit'] = {value: 0}
+                  unitMinObj['no-unit'] = {value: 0}
                   item.data.forEach(d => {
                     if (unitMaxObj['no-unit'] == null) {
-                      unitMaxObj['no-unit'] = d.value
-                      unitMinObj['no-unit'] = d.value
+                      unitMaxObj['no-unit'] = {value: d.value}
+                      unitMinObj['no-unit'] = {value: d.value}
                     } else {
-                      if (unitMaxObj['no-unit'] < d.value) {
-                        unitMaxObj['no-unit'] = d.value
+                      if (unitMaxObj['no-unit'].value < d.value) {
+                        unitMaxObj['no-unit'] = {value: d.value}
                       }
-                      if (unitMinObj['no-unit'] > d.value) {
-                        unitMinObj['no-unit'] = d.value
+                      if (unitMinObj['no-unit'].value > d.value) {
+                        unitMinObj['no-unit'] = {value: d.value}
                       }
                     }
                   })
                 } else {
+                  unitMaxObj[item.unit] = {value: 0}
+                  unitMinObj[item.unit] = {value: 0}
                   item.data.forEach(d => {
                     if (unitMaxObj[item.unit] == null) {
-                      unitMaxObj[item.unit] = d.value
-                      unitMinObj[item.unit] = d.value
+                      unitMaxObj[item.unit] = {value: d.value}
+                      unitMinObj[item.unit] = {value: d.value}
                     } else {
-                      if (unitMaxObj[item.unit] < d.value) {
-                        unitMaxObj[item.unit] = d.value
+                      if (unitMaxObj[item.unit].value < d.value) {
+                        unitMaxObj[item.unit] = {value: d.value}
                       }
-                      if (unitMinObj[item.unit] > d.value) {
-                        unitMinObj[item.unit] = d.value
+                      if (unitMinObj[item.unit].value > d.value) {
+                        unitMinObj[item.unit] = {value: d.value}
                       }
                     }
                   })
                 }
               }
             })
-            for(let [key, value] of Object.entries(unitMaxObj)) {
-              if(value === 0 && unitMinObj[key] === 0) {
-                unitMaxObj[key] = 1
+            for(let [key, valObj] of Object.entries(unitMaxObj)) {
+              if(valObj.value === 0 && unitMinObj[key].value === 0) {
+                unitMaxObj[key].value = 1
               }
+              unitMaxObj[key].targetUnit = this.__getTargetUnit(unitMaxObj[key].value, unitMinObj[key].value, key)
             }
             this.form.forEach((item, index) => {
               if (!leftYAxisIndexs.includes(index)) {
@@ -402,10 +412,10 @@ export default {
                     unitIndxObj['no-unit'] = unitIndx
                     yAxisOptions.push({
                       type: 'value',
-                      interval: (unitMaxObj['no-unit'] - unitMinObj['no-unit']) / 5,
+                      interval: (unitMaxObj['no-unit'].value - unitMinObj['no-unit'].value) / 5,
                       splitNumber: 5,
-                      min: unitMinObj['no-unit'],
-                      max: unitMaxObj['no-unit'],
+                      min: unitMinObj['no-unit'].value,
+                      max: unitMaxObj['no-unit'].value,
                       position: 'right',
                       offset: 70 * (unitIndx - 1),
                       axisLine: {
@@ -443,10 +453,10 @@ export default {
                     unitIndxObj[item.unit] = unitIndx
                     yAxisOptions.push({
                       type: 'value',
-                      interval: (unitMaxObj[item.unit] - unitMinObj[item.unit]) / 5,
+                      interval: (unitMaxObj[item.unit].value - unitMinObj[item.unit].value) / 5,
                       splitNumber: 5,
-                      min: unitMinObj[item.unit],
-                      max: unitMaxObj[item.unit],
+                      min: unitMinObj[item.unit].value,
+                      max: unitMaxObj[item.unit].value,
                       position: 'right',
                       offset: 70 * (unitIndx - 1),
                       axisLine: {
@@ -473,7 +483,12 @@ export default {
                           if (parseFloat(value).toString() === "NaN") {
                             return value
                           }
-                          return this.__tFormatUnit(value, item.unit)
+                          const targetUnit = unitMaxObj[item.unit].targetUnit
+                          if(targetUnit) {
+                            return this.__tFormatTargetUnit(value, item.unit, targetUnit)
+                          } else {
+                            return this.__tFormatUnit(value, item.unit)
+                          }
                         }
                       }
                     })
@@ -822,6 +837,7 @@ export default {
           if(min == 0 && max == 0) {
             max = 1
           }
+          const targetUnit = this.__getTargetUnit(max, min, this.form[leftYAxisIndexs[0]].unit)
           yAxisOptions.push({
             type: 'value',
             interval: (max - min) / 5,
@@ -853,7 +869,11 @@ export default {
                 if (parseFloat(value).toString() === "NaN") {
                   return value
                 }
-                return this.__tFormatUnit(value, this.form[leftYAxisIndexs[0]].unit)
+                if(targetUnit) {
+                  return this.__tFormatTargetUnit(value, this.form[leftYAxisIndexs[0]].unit, targetUnit)
+                } else {
+                  return this.__tFormatUnit(value, this.form[leftYAxisIndexs[0]].unit)
+                }
               }
             }
           })
@@ -929,40 +949,45 @@ export default {
             this.form.forEach((item, index) => {
               if (!leftYAxisIndexs.includes(index)) {
                 if ((item.unit == null || item.unit == '')) {
+                  unitMaxObj['no-unit'] = {value: 0}
+                  unitMinObj['no-unit'] = {value: 0}
                   item.data.forEach(d => {
                     if (unitMaxObj['no-unit'] == null) {
-                      unitMaxObj['no-unit'] = d.value
-                      unitMinObj['no-unit'] = d.value
+                      unitMaxObj['no-unit'] = {value: d.value}
+                      unitMinObj['no-unit'] = {value: d.value}
                     } else {
-                      if (unitMaxObj['no-unit'] < d.value) {
-                        unitMaxObj['no-unit'] = d.value
+                      if (unitMaxObj['no-unit'].value < d.value) {
+                        unitMaxObj['no-unit'] = {value: d.value}
                       }
-                      if (unitMinObj['no-unit'] > d.value) {
-                        unitMinObj['no-unit'] = d.value
+                      if (unitMinObj['no-unit'].value > d.value) {
+                        unitMinObj['no-unit'] = {value: d.value}
                       }
                     }
                   })
                 } else {
+                  unitMaxObj[item.unit] = {value: 0}
+                  unitMinObj[item.unit] = {value: 0}
                   item.data.forEach(d => {
                     if (unitMaxObj[item.unit] == null) {
-                      unitMaxObj[item.unit] = d.value
-                      unitMinObj[item.unit] = d.value
+                      unitMaxObj[item.unit] = {value: d.value}
+                      unitMinObj[item.unit] = {value: d.value}
                     } else {
-                      if (unitMaxObj[item.unit] < d.value) {
-                        unitMaxObj[item.unit] = d.value
+                      if (unitMaxObj[item.unit].value < d.value) {
+                        unitMaxObj[item.unit] = {value: d.value}
                       }
-                      if (unitMinObj[item.unit] > d.value) {
-                        unitMinObj[item.unit] = d.value
+                      if (unitMinObj[item.unit].value > d.value) {
+                        unitMinObj[item.unit] = {value: d.value}
                       }
                     }
                   })
                 }
               }
             })
-            for(let [key, value] of Object.entries(unitMaxObj)) {
-              if(value === 0 && unitMinObj[key] === 0) {
-                unitMaxObj[key] = 1
+            for(let [key, valObj] of Object.entries(unitMaxObj)) {
+              if(valObj.value === 0 && unitMinObj[key].value === 0) {
+                unitMaxObj[key].value = 1
               }
+              unitMaxObj[key].targetUnit = this.__getTargetUnit(unitMaxObj[key].value, unitMinObj[key].value, key)
             }
             this.form.forEach((item, index) => {
               if (!leftYAxisIndexs.includes(index)) {
@@ -971,10 +996,10 @@ export default {
                     unitIndxObj['no-unit'] = unitIndx
                     yAxisOptions.push({
                       type: 'value',
-                      interval: (unitMaxObj['no-unit'] - unitMinObj['no-unit']) / 5,
+                      interval: (unitMaxObj['no-unit'].value - unitMinObj['no-unit'].value) / 5,
                       splitNumber: 5,
-                      min: unitMinObj['no-unit'],
-                      max: unitMaxObj['no-unit'],
+                      min: unitMinObj['no-unit'].value,
+                      max: unitMaxObj['no-unit'].value,
                       position: 'right',
                       offset: 70 * (unitIndx - 1),
                       axisLine: {
@@ -1012,10 +1037,10 @@ export default {
                     unitIndxObj[item.unit] = unitIndx
                     yAxisOptions.push({
                       type: 'value',
-                      interval: (unitMaxObj[item.unit] - unitMinObj[item.unit]) / 5,
+                      interval: (unitMaxObj[item.unit].value - unitMinObj[item.unit].value) / 5,
                       splitNumber: 5,
-                      min: unitMinObj[item.unit],
-                      max: unitMaxObj[item.unit],
+                      min: unitMinObj[item.unit].value,
+                      max: unitMaxObj[item.unit].value,
                       position: 'right',
                       offset: 70 * (unitIndx - 1),
                       axisLine: {
@@ -1042,7 +1067,12 @@ export default {
                           if (parseFloat(value).toString() === "NaN") {
                             return value
                           }
-                          return this.__tFormatUnit(value, item.unit)
+                          const targetUnit = unitMaxObj[item.unit].targetUnit
+                          if(targetUnit) {
+                            return this.__tFormatTargetUnit(value, item.unit, targetUnit)
+                          } else {
+                            return this.__tFormatUnit(value, item.unit)
+                          }
                         }
                       }
                     })
