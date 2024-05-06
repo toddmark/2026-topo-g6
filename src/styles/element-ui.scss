@@ -1199,6 +1199,10 @@ button.el-picker-panel__icon-btn {
           color: #39ADFF;
           font-weight: 600;
         }
+        &:focus.is-active.is-focus:not(:active) {
+          box-shadow: none;
+          border-radius: 0;
+        }
       }
 
     }
