@@ -381,7 +381,7 @@ export default {
                 this.getOfflineRuleDetail(this.offlineRuleOptions[0].value).then(res => {
                   this.$nextTick(() => {
                     this.unsave = false
-                    this.$refs.resourceTree.setCurrentKey(data.name)
+                    this.$refs.resourceTree.setCurrentKey(this.form.resourceClass)
                   })
                 })
               }
