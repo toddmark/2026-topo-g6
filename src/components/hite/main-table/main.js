@@ -339,6 +339,7 @@ export default {
               this.search.filters[index].meta = true
             }
             filter.type = col.type;
+            filter.comparison = 'EQ'
             break
           }
         }
