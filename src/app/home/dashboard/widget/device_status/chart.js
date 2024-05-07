@@ -1,5 +1,5 @@
 import ScatterChart from './scatter/index.vue'
-import onSizeChanged from "@/app/home/dashboard/onSizeChanged.js"
+import onSizeChanged from "@/app/home/mixins/onSizeChanged.js"
 
 export default {
   name: 'widgetChart',

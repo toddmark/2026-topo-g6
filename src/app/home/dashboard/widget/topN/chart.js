@@ -1,7 +1,7 @@
 import TableChart from './table/index.vue'
 import BarChart from './bar/index.vue'
 import Horizon_barChart from './horizon_bar/index.vue'
-import onSizeChanged from "@/app/home/dashboard/onSizeChanged.js"
+import onSizeChanged from "@/app/home/mixins/onSizeChanged.js"
 
 export default {
   name: 'widgetChart',

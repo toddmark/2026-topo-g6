@@ -2,7 +2,7 @@ import BarChart from './bar/index.vue'
 import LineChart from './line/index.vue'
 import PieChart from './pie/index.vue'
 import resourceMeta from '@/app/components/meta/resource/index.vue'
-import onSizeChanged from "@/app/home/dashboard/onSizeChanged.js"
+import onSizeChanged from "@/app/home/mixins/onSizeChanged.js"
 
 export default {
   name: 'widgetChart',

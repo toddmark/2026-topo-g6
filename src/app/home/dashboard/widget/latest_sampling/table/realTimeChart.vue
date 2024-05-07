@@ -16,9 +16,11 @@ import * as echarts from 'echarts';
 import jsonData from "@/app/monitor/topology/g6Assets/loading.json";
 import utils from '@/utils/utils.js'
 import WidgetExecutor from '@/api/home/widget/widgetExecutor.js';
+import formatTargetUnit from "@/app/home/mixins/formatTargetUnit.js"
 
 export default {
   name: 'realTimeChart',
+  mixins: [formatTargetUnit],
   components: {},
   props: {
     data: {

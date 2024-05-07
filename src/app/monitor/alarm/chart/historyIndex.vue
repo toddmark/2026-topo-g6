@@ -31,9 +31,11 @@
 import * as echarts from 'echarts';
 import widgetService from '@/api/home/widget/widgetService.js';
 import utils from '@/utils/utils.js'
+import formatTargetUnit from "@/app/home/mixins/formatTargetUnit.js"
 
 export default {
   name: 'historyChart',
+  mixins: [formatTargetUnit],
   props: {
     data: {
       type: Object

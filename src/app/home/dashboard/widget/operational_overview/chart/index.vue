@@ -58,7 +58,7 @@
 <script>
 import widgetService from '@/api/home/widget/widgetService.js';
 import errNotice from "@/app/home/components/err-notice/index.vue";
-import onSizeChanged from "@/app/home/dashboard/onSizeChanged.js"
+import onSizeChanged from "@/app/home/mixins/onSizeChanged.js"
 import jsonData from "@/app/home/dashboard/widget/operational_overview/imgs/wd_run_overview_ellipse.json";
 
 

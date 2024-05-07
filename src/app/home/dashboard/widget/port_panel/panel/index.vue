@@ -405,7 +405,7 @@ import portEvent from "./g6Assets/portEvent";
 import {randomName} from "@/utils";
 import errNotice from "@/app/home/components/err-notice/index.vue"
 import devicePanelService from "@/api/dev/devicePanelService.js";
-import onThemeChanged from "@/app/home/dashboard/onThemeChanged.js"
+import onThemeChanged from "@/app/home/mixins/onThemeChanged.js"
 
 export default {
   name: 'panelChart',
