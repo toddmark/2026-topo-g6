@@ -24,6 +24,7 @@ export default {
       src: null,
       boardCategory: null,
       wh: null,
+      isBeeper: false,
     }
   },
   created() {
@@ -32,14 +33,24 @@ export default {
         this.settingData.resourceId = this.params.resourceId
       }
     }
-    this.load()
+    this.init()
   },
   mounted() {
     this.$watchSizeChanged(this.$refs.container, this.refreshSize, 200);
   },
   methods: {
     refreshChart() {
-      this.load();
+      this.load()
+    },
+    init() {
+      this.load().then(() => {
+        this.isBeeper = true
+      })
+    },
+    init() {
+      this.load().then(() => {
+        this.isBeeper = true
+      })
     },
     refreshSize() {
       const containerWidth = this.$refs.container.offsetWidth;
@@ -47,19 +58,25 @@ export default {
       this.wh = Math.min(containerWidth, containerHeight) * 0.8;
     },
     load() {
-      if (this.settingData.resourceId && this.settingData.resourceId > 0) {
-        widgetService.queryWidgetByName("device_backplate", {resourceId: this.settingData.resourceId}).then(res => {
-          if (res.status === 200) {
-            if (res.data && res.data.length) {
-              let form = res.data[0];
-              this.src = form.backplaneIcon;
-              this.boardCategory = 'board.' + form.type + '.' + form.name;
+      return new Promise((resolve, reject) => {
+        if (this.settingData.resourceId && this.settingData.resourceId > 0) {
+          widgetService.queryWidgetByName("device_backplate", {resourceId: this.settingData.resourceId}).then(res => {
+            if (res.status === 200) {
+              if (res.data && res.data.length) {
+                let form = res.data[0];
+                this.src = form.backplaneIcon;
+                this.boardCategory = 'board.' + form.type + '.' + form.name;
+              }
+              resolve()
+            } else {
+              this.$errorTip(res.message);
+              reject(res.message)
             }
-          } else {
-            this.$errorTip(res.message);
-          }
-        });
-      }
+          });
+        } else {
+          resolve()
+        }
+      })
     },
   },
 };

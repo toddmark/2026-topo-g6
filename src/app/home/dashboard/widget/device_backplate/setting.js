@@ -54,6 +54,7 @@ export default {
         this.form.id = this.localData.config.id
         this.form.label = this.localData.label
         this.form.showLabel = this.localData.showLabel
+        this.form.frequency = this.localData.frequency
         this.form.resourceId = this.localData.config.resourceId
       } else {
         this.form.id = this.localData.config.id

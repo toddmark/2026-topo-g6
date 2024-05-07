@@ -11,6 +11,7 @@
       />
       <no-data v-else text="暂无该设备对应型号的背板数据" class="device-backplate-empty"></no-data>
     </div>
+    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="load"></hite-beeper>
   </div>
 </template>
 
