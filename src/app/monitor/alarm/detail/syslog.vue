@@ -31,7 +31,7 @@
             <!-- second row -->
             <hite-row>
               <hite-col :span="12">
-                <hite-form-item v-if="['trap', 'syslog'].includes(this.form.alarmType) && form.resourceId == null || ['ip'].includes(this.form.alarmType)" label="IP地址">
+                <hite-form-item v-if="form.resourceId == null" label="IP地址">
                   <hite-input v-model="form.resourceIp" :readonly="true"></hite-input>
                 </hite-form-item>
                 <hite-form-item v-else label="资源名称" prop="resourceId">
@@ -305,6 +305,7 @@
   import AlarmLabel from '@/app/components/alarm/label';
   import conditionTableVue from "@/app/monitor/moSetting/syslogSetting/conditionTable.vue";
   import FishboneChart from "@/app/monitor/alarm/detail/fishbone-chart.vue";
+  import { ensureLineLeftPosition, initFishboneData } from "@/app/monitor/alarm/detail/common.js"
 
   export default {
     components: {
@@ -343,152 +344,12 @@
     },
     methods: {
       init() {
-        this.fishboneData = []
-        if (this.form.historyAlarmList && this.form.historyAlarmList.length > 0) {
-          //如果查询到的历史告警条数超过8条，显示更多按钮(无论当前告警在不在里面，因为如果不在则说明实际历史告警条数比查询到的更多)
-          if (this.form.historyAlarmList.length > 8) {
-            this.showMore = true;
-          }
-          const index = this.form.historyAlarmList.findIndex(h => h.id == this.form.id)
-          if (index < 0 || index > 7) { // 当前告警不在最新8条告警中时，需要显示为：当前告警(鱼尾) ... 最新7条告警(鱼头)
-            this.showEllipsis = true
-            for (let i = 0; i < 7; i++) {
-              const item = this.form.historyAlarmList[i]
-              this.fishboneData.push({
-                id: item.id,
-                isCurrent: false,
-                alarmTime: item.alarmTime,
-                alarmStatus: item.alarmStatus,
-                left: 0
-              })
-            }
-            this.fishboneData.push({
-              id: this.form.id,
-              isCurrent: true,
-              alarmTime: this.form.alarmTime,
-              alarmStatus: this.form.alarmStatus,
-              left: 0
-            })
-          } else { // 当前告警在最新8条告警中时，仅需要显示最新8条告警
-            this.showEllipsis = false
-            let len = Math.min(this.form.historyAlarmList.length, 8)
-            for (let i = 0; i < len; i++) {
-              const item = this.form.historyAlarmList[i]
-              this.fishboneData.push({
-                id: item.id,
-                isCurrent: i === index,
-                alarmTime: item.alarmTime,
-                alarmStatus: item.alarmStatus,
-                left: 0
-              })
-            }
-          }
-        } else {
-          this.showMore = false
-          this.showEllipsis = false
-          this.fishboneData.push({
-            id: this.form.id,
-            isCurrent: true,
-            alarmTime: this.form.alarmTime,
-            alarmStatus: this.form.alarmStatus,
-            left: 0
-          })
-        }
-        this.ensureLineLeftPosition()
+        const { showMore, showEllipsis } = initFishboneData(this.fishboneData, this.form)
+        this.showMore = showMore
+        this.showEllipsis = showEllipsis
+        
+        ensureLineLeftPosition(this.fishboneData)
         this.getNodeTemplateList()
-      },
-      ensureLineLeftPosition() {
-        const fishboneLen = this.fishboneData.length
-        for (let i = 0; i < fishboneLen; i++) {
-          const item = this.fishboneData[i]
-          if (fishboneLen == 1) {
-            item.left = 542 - 60
-          } else if (fishboneLen == 2) {
-            if (i == 0) {
-              item.left = 640 - 60
-            } else if (i == 1) {
-              item.left = 444 - 60
-            }
-          } else if (fishboneLen == 3) {
-            if (i == 0) {
-              item.left = 798 - 60
-            } else if (i == 1) {
-              item.left = 602 - 60
-            } else if (i == 2) {
-              item.left = 406 - 60
-            }
-          } else if (fishboneLen == 4) {
-            if (i == 0) {
-              item.left = 836 - 60
-            } else if (i == 1) {
-              item.left = 640 - 60
-            } else if (i == 2) {
-              item.left = 444 - 60
-            } else if (i == 3) {
-              item.left = 248 - 60
-            }
-          } else if (fishboneLen == 5) {
-            if (i == 0) {
-              item.left = 1029 - 60
-            } else if (i == 1) {
-              item.left = 820 - 60
-            } else if (i == 2) {
-              item.left = 612 - 60
-            } else if (i == 3) {
-              item.left = 405 - 60
-            } else if (i == 4) {
-              item.left = 197 - 60
-            }
-          } else if (fishboneLen == 6) {
-            if (i == 0) {
-              item.left = 1028 - 60
-            } else if (i == 1) {
-              item.left = 857 - 60
-            } else if (i == 2) {
-              item.left = 685 - 60
-            } else if (i == 3) {
-              item.left = 515 - 60
-            } else if (i == 4) {
-              item.left = 343 - 60
-            } else if (i == 5) {
-              item.left = 172 - 60
-            }
-          } else if (fishboneLen == 7) {
-            if (i == 0) {
-              item.left = 1031 - 60
-            } else if (i == 1) {
-              item.left = 887 - 60
-            } else if (i == 2) {
-              item.left = 745 - 60
-            } else if (i == 3) {
-              item.left = 601 - 60
-            } else if (i == 4) {
-              item.left = 459 - 60
-            } else if (i == 5) {
-              item.left = 316 - 60
-            } else if (i == 6) {
-              item.left = 172 - 60
-            }
-          } else if (fishboneLen == 8) {
-            if (i == 0) {
-              item.left = 1032 - 60
-            } else if (i == 1) {
-              item.left = 908 - 60
-            } else if (i == 2) {
-              item.left = 792 - 60
-            } else if (i == 3) {
-              item.left = 664 - 60
-            } else if (i == 4) {
-              item.left = 541 - 60
-            } else if (i == 5) {
-              item.left = 416 - 60
-            } else if (i == 6) {
-              item.left = 296 - 60
-            } else if (i == 7) {
-              item.left = 170 - 60
-            }
-          }
-        }
       },
       getNodeTemplateList() {
         if (!this.form.detectorExpression.resourceClass) {
@@ -538,114 +399,3 @@
     }
   }
 </script>
-
-<style lang="scss" scoped>
-.msg-container {
-  padding: 24px 92px;
-  .side-msg-container {
-    .msg-head {
-      display: flex;
-      align-items: center;
-      .confirm-file,
-      .confirm-name {
-        overflow: hidden;
-        white-space: nowrap;
-        text-overflow: ellipsis;
-        max-width: 150px;
-      }
-      .confirm-file {
-        color: rgb(57, 173, 255);
-        .confirm-file-title {
-          color: var(--basic-font-color);
-        }
-      }
-    }
-    .msg-body .confirm-msg {
-      word-break: break-all;
-    }
-  }
-
-  .left-msg-container {
-    width: 57%;
-    margin-right: auto;
-    .msg-head {
-      padding-left: 56px;
-      text-align: left;
-      height: 22px;
-      font-size: 14px;
-      font-weight: 400;
-      color: var(--basic-font-color);
-      line-height: 22px;
-      margin-bottom: 4px;
-      justify-content: start;
-      > span:nth-child(n + 2) {
-        margin-left: 24px;
-      }
-    }
-    .msg-body {
-      display: flex;
-      justify-content: flex-start;
-      align-items: flex-start;
-      .confirm-avatar {
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        margin-right: 16px;
-      }
-      .confirm-msg {
-        flex: 1;
-        padding: 10px;
-        font-size: 14px;
-        font-weight: 400;
-        color: var(--basic-font-color);
-        line-height: 22px;
-        word-wrap: break-word;
-        text-align: left;
-        background: rgba(173, 211, 255, 0.4);
-        border-radius: 4px 4px 4px 4px;
-      }
-    }
-  }
-  .right-msg-container {
-    width: 57%;
-    margin-left: auto;
-    .msg-head {
-      padding-right: 56px;
-      text-align: right;
-      height: 22px;
-      font-size: 14px;
-      font-weight: 400;
-      color: var(--basic-font-color);
-      line-height: 22px;
-      margin-bottom: 4px;
-      justify-content: end;
-      > span:not(:last-child) {
-        margin-right: 24px;
-      }
-    }
-    .msg-body {
-      display: flex;
-      justify-content: flex-end;
-      align-items: flex-start;
-      .confirm-avatar {
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        margin-left: 16px;
-      }
-      .confirm-msg {
-        flex: 1;
-        padding: 10px;
-        font-size: 14px;
-        font-weight: 400;
-        color: var(--basic-font-color);
-        line-height: 22px;
-        word-wrap: break-word;
-        text-align: left;
-        background: rgba(166, 166, 166, 0.2);
-        border-radius: 4px 4px 4px 4px;
-      }
-    }
-  }
-}
-</style>
