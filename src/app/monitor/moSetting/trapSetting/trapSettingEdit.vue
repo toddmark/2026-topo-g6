@@ -106,7 +106,7 @@
                       <hite-checkbox :value="true" disabled>人工恢复</hite-checkbox>
                       <hite-checkbox v-model="form.restoreCustom">自定义</hite-checkbox>
                     </hite-form-item>
-                  </hite-col>               
+                  </hite-col>
                 </hite-row>
                 <hite-row v-if="form.version == 'V1' && form.restoreCustom">
                   <hite-col :span="12">
@@ -148,8 +148,11 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <hite-row>
-                  <hite-col :span="12" v-if="form.restoreCustom">
+                <hite-row v-if="form.restoreCustom">
+                  <hite-col :span="12">
+                    <div style="height: 1px;"></div>
+                  </hite-col>
+                  <hite-col :span="12">
                     <hite-form-item label="恢复驱动">
                       <hite-select v-model="form.restoreEvent" enum="monitor_trap_handler" placeholder="请选择"></hite-select>
                     </hite-form-item>
