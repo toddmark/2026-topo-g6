@@ -86,6 +86,12 @@ export default {
     parent: {
       type: Object,
     },
+    alarmConf: {
+      type: Array,
+    },
+    updateTopoConfig: {
+      type: Function,
+    },
   },
 
   data() {
@@ -96,9 +102,15 @@ export default {
         value: Number(item),
       });
     }
+
+    const alarmConf = this.alarmConf.map((item) => ({
+      ...item,
+      alarmType: item.alarmType[0],
+    }));
+
     return {
       dialogVisible: false,
-      forms: [{ title: "", alarmLevel: [], alarmType: null, alarmTime: "" }],
+      forms: JSON.parse(JSON.stringify(alarmConf)),
       alarmLevelOptions: options,
     };
   },
@@ -106,13 +118,23 @@ export default {
   watch: {
     topologyId(newVal) {
       if (newVal) {
-        this.getConfig();
+        // this.getConfig();
       }
     },
 
     dialogVisible(newVal, oldVal) {
       if (newVal) {
-        this.getConfig();
+        // this.getConfig();
+      }
+    },
+
+    alarmConf(newVal) {
+      if (newVal) {
+        const alarmConf = this.alarmConf.map((item) => ({
+          ...item,
+          alarmType: item.alarmType[0],
+        }));
+        this.forms = JSON.parse(JSON.stringify(alarmConf));
       }
     },
   },
@@ -123,38 +145,31 @@ export default {
     confirm() {
       const params = JSON.parse(JSON.stringify(this.forms));
       params.map((item) => {
-        if (item.alarmType) {
-          item.alarmType = [item.alarmType];
-        }
+        item.alarmType = item.alarmType ? [item.alarmType] : [];
         item.topologyId = this.topologyId;
       });
-      setTopologyAlarmConf(this.topologyId, params).then((res) => {
-        this.dialogVisible = false;
-        if (this.parent.$refs.topoAlarm) {
-          this.parent.config.topoAlarm = false;
-          this.$nextTick(() => {
-            this.parent.config.topoAlarm = true;
-          });
-        }
-      });
+
+      this.$emit("updateTopoConfig", params);
+      this.dialogVisible = false;
+      // setTopologyAlarmConf(this.topologyId, params).then((res) => {
+      //   this.dialogVisible = false;
+      //   if (this.parent.$refs.topoAlarm) {
+      //     this.parent.config.topoAlarm = false;
+      //     this.$nextTick(() => {
+      //       this.parent.config.topoAlarm = true;
+      //     });
+      //   }
+      // });
     },
 
     getConfig() {
       getTopologyAlarmConf(this.topologyId).then((res) => {
         if (res.status === 200) {
           if (res.data.length === 0) {
-            this.forms = [
-              {
-                title: "性能告警",
-                alarmLevel: [],
-                alarmStatus: "",
-                alarmType: null,
-              },
-            ];
           } else {
             const forms = [];
             res.data.map((item) => {
-              item.alarmType = item.alarmType[0] || "";
+              item.alarmType = item.alarmType || "";
               forms.push(item);
             });
             this.forms = forms;
@@ -166,6 +181,7 @@ export default {
     clickRow(type, index) {
       if (type === "+") {
         this.forms.push({
+          index: index + 1,
           title: "",
           alarmLevel: [],
           alarmType: null,

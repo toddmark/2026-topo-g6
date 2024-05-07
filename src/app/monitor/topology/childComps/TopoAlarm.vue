@@ -80,21 +80,50 @@
       </hite-main-table>
     </el-tabs>
 
-    <hite-dialog title="留言" :visible.sync="dialogConfirmVisible" width="30%" @close="dialogConfirmVisible = false">
-      <hite-form :model="confirmForm" :rules="confirmRules" label-position="right" label-width="80px" ref="confirmForm"
-        class="dialog-form leave-message-entry-form">
+    <hite-dialog
+      title="留言"
+      :visible.sync="dialogConfirmVisible"
+      width="30%"
+      @close="dialogConfirmVisible = false"
+    >
+      <hite-form
+        :model="confirmForm"
+        :rules="confirmRules"
+        label-position="right"
+        label-width="80px"
+        ref="confirmForm"
+        class="dialog-form leave-message-entry-form"
+      >
         <hite-form-item label="留言" prop="confirmInfo">
-          <hite-input v-model="confirmForm.confirmInfo" placeholder="请输入" type="textarea" maxlength="1000" :rows="4"></hite-input>
+          <hite-input
+            v-model="confirmForm.confirmInfo"
+            placeholder="请输入"
+            type="textarea"
+            maxlength="1000"
+            :rows="4"
+          ></hite-input>
         </hite-form-item>
-        <hite-form-item label="文件" prop="fileCode" style="margin-bottom: 3px;">
-          <a class="upload-file" style="color:#46A0FC; line-height: 32px;" @click="uploadFile">点击上传</a>
-          <form ref="fileform" style="display: none;">
+        <hite-form-item label="文件" prop="fileCode" style="margin-bottom: 3px">
+          <a
+            class="upload-file"
+            style="color: #46a0fc; line-height: 32px"
+            @click="uploadFile"
+            >点击上传</a
+          >
+          <form ref="fileform" style="display: none">
             <input type="file" ref="fileInput" @change="fileChange" />
           </form>
           <div class="file-list-container">
-            <div class="file-list" v-if="confirmForm.fileCode != null && confirmForm.fileCode != ''">
+            <div
+              class="file-list"
+              v-if="confirmForm.fileCode != null && confirmForm.fileCode != ''"
+            >
               <i class="el-icon-document"></i>
-              <hite-tooltip :content="confirmForm.fileName" effect="dark" placement="top">
+              <hite-tooltip
+                :content="confirmForm.fileName"
+                effect="dark"
+                placement="top"
+              >
                 <span class="file-name">{{ confirmForm.fileName }}</span>
               </hite-tooltip>
               <i class="file-success iconfont">&#xe63a;</i>
@@ -104,7 +133,9 @@
         </hite-form-item>
       </hite-form>
       <div slot="footer" class="dialog-footer">
-        <hite-button type="default" @click="dialogConfirmVisible = false">取消</hite-button>
+        <hite-button type="default" @click="dialogConfirmVisible = false"
+          >取消</hite-button
+        >
         <hite-button @click="confirmAlarm">确定</hite-button>
       </div>
     </hite-dialog>
@@ -120,7 +151,7 @@
 
 <script>
 import AlarmLabel from "@/app/components/alarm/label";
-import alarmService from '@/api/monitor/alarmService.js'
+import alarmService from "@/api/monitor/alarmService.js";
 import fileService from "@/api/file/fileService.js";
 
 import {
@@ -277,13 +308,11 @@ export default {
         alarmId: null,
         confirmInfo: "",
         fileCode: "",
-        fileName: ""
+        fileName: "",
       },
       dialogConfirmVisible: false,
       confirmRules: {
-        confirmInfo: [
-          { required: true, message: '不能为空', trigger: 'blur' }
-        ],
+        confirmInfo: [{ required: true, message: "不能为空", trigger: "blur" }],
       },
 
       isBeeper: false,
@@ -293,6 +322,9 @@ export default {
   props: {
     topologyId: {
       type: Number,
+    },
+    alarmConf: {
+      type: Array,
     },
   },
 
@@ -317,6 +349,22 @@ export default {
     },
 
     getConfig() {
+      this.tabs = this.alarmConf;
+
+      topologyAlarmCount(this.topologyId).then((res) => {
+        if (res.status === 200) {
+          const newTabs = [];
+          res.data.map((item, index) => {
+            newTabs.push({
+              ...this.tabs[index],
+              count: item.count,
+            });
+          });
+          this.tabs = newTabs;
+        }
+      });
+
+      return;
       getTopologyAlarmConf(this.topologyId).then((res) => {
         if (res.data.length > 0) {
           const tempTabs = [];
@@ -336,7 +384,7 @@ export default {
             if (index === res.data.length - 1) {
               this.activeName = this.tabs[0]?.id;
               this.current = {
-                alarmType: this.tabs[0]?.alarmType[0],
+                alarmType: this.tabs[0]?.alarmType,
                 alarmStatus: this.tabs[0]?.alarmStatus,
               };
               this.getTable(this.activeName);
@@ -347,14 +395,18 @@ export default {
     },
 
     handleClick(item, event) {
-      const current = this.tabs.filter(tab => tab.id === item.name)[0];
+      const current = this.tabs.filter((tab) => tab.index == item.index)[0];
       this.isBeeper = false;
       this.tableLoaded = false;
       this.current = {
-        alarmType: current.alarmType[0],
+        alarmType: current.alarmType,
         alarmStatus: current.alarmStatus,
-      }
-      this.getTable(item.name);
+      };
+      this.$nextTick(() => {
+        this.tableLoaded = true;
+        this.isBeeper = true;
+      });
+      // this.getTable(current.index);
     },
 
     getTable(id, config) {
@@ -413,95 +465,98 @@ export default {
     },
 
     recoverAlarm({ id }) {
-      this.doRecoverAlarm(id)
+      this.doRecoverAlarm(id);
     },
 
     doRecoverAlarm(ids) {
-      this.$hiteConfirm('确认恢复吗?', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'warning'
-      }).then(() => {
-        alarmService.recoverAlarm(ids).then(res => {
-          if (res.status === 200) {
-            this.$message({
-              message: '恢复成功',
-              type: 'success',
-            });
-          } else {
-            // this.$message.error(res.message);
-            this.$errorTip(res.message)
-          }
-        })
-      }).catch(() => {
-        this.$message({
-          type: 'info',
-          message: '已取消操作'
-        })
+      this.$hiteConfirm("确认恢复吗?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
       })
+        .then(() => {
+          alarmService.recoverAlarm(ids).then((res) => {
+            if (res.status === 200) {
+              this.$message({
+                message: "恢复成功",
+                type: "success",
+              });
+            } else {
+              // this.$message.error(res.message);
+              this.$errorTip(res.message);
+            }
+          });
+        })
+        .catch(() => {
+          this.$message({
+            type: "info",
+            message: "已取消操作",
+          });
+        });
     },
 
     popConfirmAlarm({ id }) {
-      this.confirmForm.alarmId = id
-      this.confirmForm.confirmInfo = ""
-      this.confirmForm.fileCode = ""
-      this.confirmForm.fileName = ""
-      this.dialogConfirmVisible = true
+      this.confirmForm.alarmId = id;
+      this.confirmForm.confirmInfo = "";
+      this.confirmForm.fileCode = "";
+      this.confirmForm.fileName = "";
+      this.dialogConfirmVisible = true;
     },
     confirmAlarm() {
       this.$refs.confirmForm.validate(async (valid) => {
         if (valid) {
           if (this.confirmForm.fileCode) {
-            await fileService.confirmUpload(this.confirmForm.fileCode)
+            await fileService.confirmUpload(this.confirmForm.fileCode);
           }
-          alarmService.confirmAlarm(this.confirmForm).then(res => {
+          alarmService.confirmAlarm(this.confirmForm).then((res) => {
             if (res.status === 200) {
               this.$message({
-                message: '留言成功',
-                type: 'success',
+                message: "留言成功",
+                type: "success",
               });
-              this.dialogConfirmVisible = false
+              this.dialogConfirmVisible = false;
             } else {
               // this.$message.error(res.message);
-              this.$errorTip(res.message)
+              this.$errorTip(res.message);
             }
-          })
+          });
         } else {
-          return false
+          return false;
         }
-      })
+      });
     },
 
     uploadFile() {
-      this.$refs.fileInput.click()
+      this.$refs.fileInput.click();
     },
 
     fileChange(e) {
-      const file = e.target.files[0]
+      const file = e.target.files[0];
       if (file) {
-        const mb = file.size / (1024 * 1024)
+        const mb = file.size / (1024 * 1024);
         if (mb > 5) {
           this.$message({
-            message: '文件不能超过5M，请重新上传！',
-            type: 'warning'
+            message: "文件不能超过5M，请重新上传！",
+            type: "warning",
           });
-          return
+          return;
         }
-        const formData = new FormData()
-        formData.append('file', file)
-        fileService.upload(formData, this.fileCategory).then(res => {
+        const formData = new FormData();
+        formData.append("file", file);
+        fileService.upload(formData, this.fileCategory).then((res) => {
           if (res.status == 200) {
-            this.confirmForm.fileCode = res.data
-            const pos = this.$refs.fileInput.value.lastIndexOf("\\")
-            this.confirmForm.fileName = this.$refs.fileInput.value.substring(pos + 1)
+            this.confirmForm.fileCode = res.data;
+            const pos = this.$refs.fileInput.value.lastIndexOf("\\");
+            this.confirmForm.fileName = this.$refs.fileInput.value.substring(
+              pos + 1
+            );
           } else {
             // this.$message.error(res.message);
-            this.$errorTip(res.message)
+            this.$errorTip(res.message);
           }
-        })
+        });
       }
     },
-
   },
 };
 </script>

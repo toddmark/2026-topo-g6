@@ -150,9 +150,9 @@ export const setTopologyAlarmConf = (topologyId, params) => {
 }
 
 //拓扑告警 - 获取配置
-export const topologyAlarmCount = (topologyId, confId) => {
+export const topologyAlarmCount = (topologyId) => {
   return monitorRequest({
-    url: `/api/v1/monitor/topology/alarm/count/${topologyId}/${confId}`,
+    url: `/api/v1/monitor/topology/alarm/count/${topologyId}`,
     method: 'GET',
   })
 }

@@ -24,8 +24,12 @@
         }"
       >
         <div ref="mountNode" class="mount-node" :id="mountNodeId"></div>
-        <div v-if="config.topoAlarm && !isEdit" class="topo-alarm">
-          <TopoAlarm ref="topoAlarm" :topologyId="currentTopoId" />
+        <div v-if="!loadTopo && config.topoAlarm && !isEdit" class="topo-alarm">
+          <TopoAlarm
+            ref="topoAlarm"
+            :topologyId="currentTopoId"
+            :alarmConf="config.alarmConf"
+          />
         </div>
       </div>
     </vue-ruler-tool>
@@ -71,6 +75,8 @@
       ref="topoAlarmConfig"
       :topologyId="currentTopoId"
       :parent="this"
+      :alarmConf="config.alarmConf"
+      @updateTopoConfig="updateTopoConfig"
     />
 
     <!-- ↓ 右键菜单组件 ↓ -->
@@ -217,6 +223,29 @@ const originConfigInit = {
   topoAlarm: false,
   name: "",
   nodeStyle: "normal" || "card",
+  alarmConf: [
+    {
+      index: 0,
+      title: "当前告警",
+      alarmLevel: [],
+      alarmStatus: "ALARM",
+      alarmType: ["perf"],
+    },
+    {
+      index: 1,
+      title: "历史告警",
+      alarmLevel: [],
+      alarmStatus: "RECOVER",
+      alarmType: ["perf"],
+    },
+    {
+      index: 2,
+      title: "Trap告警",
+      alarmLevel: [],
+      alarmStatus: "ALARM",
+      alarmType: ["trap"],
+    },
+  ],
 };
 
 export default {
@@ -291,6 +320,7 @@ export default {
       telnetConfig: getTelnetConfig(),
       onvifConfig: getOnvifConfig(),
       isSaving: false,
+      loadTopo: false,
     };
   },
 
@@ -381,6 +411,7 @@ export default {
       }
     },
     async getTopologyData(id, fn) {
+      this.loadTopo = true;
       this.graphTitle = "_拓扑图_" + new Date().toLocaleString();
       const { data, status, message } = await getTopology(id);
 
@@ -520,6 +551,7 @@ export default {
           if (typeof fn === "function") {
             fn();
           }
+          this.loadTopo = false;
         });
     },
 
@@ -1647,6 +1679,11 @@ export default {
 
     createLink() {
       this.getTopologyData(this.currentTopoId);
+    },
+
+    updateTopoConfig(newVal) {
+      console.log("🚀 ~ updateTopoConfig ~ newVal:", newVal);
+      this.config.alarmConf = newVal;
     },
   },
 
