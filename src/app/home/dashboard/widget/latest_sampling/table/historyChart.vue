@@ -32,9 +32,11 @@
 import * as echarts from 'echarts';
 import widgetService from '@/api/home/widget/widgetService.js';
 import utils from '@/utils/utils.js'
+import formatTargetUnit from "@/app/home/mixins/formatTargetUnit.js"
 
 export default {
   name: 'historyChart',
+  mixins: [formatTargetUnit],
   props: {
     data: {
       type: Object
@@ -131,6 +133,7 @@ export default {
           if(min == 0 && max == 0) {
             max = 1
           }
+          const targetUnit = this.__getTargetUnit(max, min, this.chartData.unit)
           yAxisOptions.push({
             type: 'value',
             interval: (max - min) / 5,
@@ -162,7 +165,11 @@ export default {
                 if (parseFloat(value).toString() === "NaN") {
                   return value
                 }
-                return this.__tFormatUnit(value, this.chartData.unit)
+                if(targetUnit) {
+                  return this.__tFormatTargetUnit(value, this.chartData.unit, targetUnit)
+                } else {
+                  return this.__tFormatUnit(value, this.chartData.unit)
+                }
               }
             }
           })
@@ -357,6 +364,7 @@ export default {
           if(min == 0 && max == 0) {
             max = 1
           }
+          const targetUnit = this.__getTargetUnit(max, min, this.chartData.unit)
           yAxisOptions.push({
             type: 'value',
             interval: (max - min) / 5,
@@ -388,7 +396,11 @@ export default {
                 if (parseFloat(value).toString() === "NaN") {
                   return value
                 }
-                return this.__tFormatUnit(value, this.chartData.unit)
+                if(targetUnit) {
+                  return this.__tFormatTargetUnit(value, this.chartData.unit, targetUnit)
+                } else {
+                  return this.__tFormatUnit(value, this.chartData.unit)
+                }
               }
             }
           })

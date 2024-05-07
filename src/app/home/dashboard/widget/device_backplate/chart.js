@@ -1,7 +1,7 @@
 import widgetService from "@/api/home/widget/widgetService";
 import ImgSetting from "@/app/components/imgSetting";
 import noData from "@/app/home/components/no-data"
-import onSizeChanged from "@/app/home/dashboard/onSizeChanged.js"
+import onSizeChanged from "@/app/home/mixins/onSizeChanged.js"
 
 export default {
   name: 'widgetChart',

@@ -298,7 +298,7 @@ export default {
 
     &-text-size {
       width: 180px;
-      line-height: 32px;
+      line-height: 1;
     }
   }
 

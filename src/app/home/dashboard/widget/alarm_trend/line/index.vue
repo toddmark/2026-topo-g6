@@ -13,7 +13,7 @@ import widgetService from '@/api/home/widget/widgetService.js';
 import utils from '@/utils/utils.js'
 import errNotice from "@/app/home/components/err-notice/index.vue"
 import noData from "@/app/home/components/no-data"
-import onThemeChanged from "@/app/home/dashboard/onThemeChanged.js"
+import onThemeChanged from "@/app/home/mixins/onThemeChanged.js"
 
 export default {
   name: 'lineChart',
@@ -75,6 +75,7 @@ export default {
             return
           }
           const series = []
+          let xAxisArr = []
           const legendData = []
           const levelArr = JSON.parse(JSON.stringify(this.settingData.alarmLevel)).sort((a, b) => {
             return b - a
@@ -97,6 +98,7 @@ export default {
               if (maxValue < d.value) {
                 maxValue = d.value
               }
+              xAxisArr.push(d.time)
               return {
                 value: [d.time, d.value],
                 label: {
@@ -105,6 +107,19 @@ export default {
                 },
               }
             })
+            // 此处填充查询起点的x轴，并填充一个null点，为了让tooltip能不会自动捕捉到后面较远处的第一个值不为0的点
+            if(!xAxisArr.includes(this.beginTime)) {
+              xAxisArr.unshift(this.beginTime)
+              seriesData.unshift({
+                value: [this.beginTime, null],
+                label: {
+                  color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+                  show: false,
+                },
+              })
+            }
+            xAxisArr = Array.from(new Set(xAxisArr))
+            xAxisArr.sort()
             series.push({
               type: 'line',
               name: this.levelEnumOptions[l],
@@ -140,6 +155,7 @@ export default {
                 return 0
               },
               smooth: true,
+              connectNulls: false,
               data: seriesData,
               itemStyle: {
                 color: this.__getAlarmLevelColorValue(l)
@@ -159,15 +175,19 @@ export default {
               show: true,
               trigger: 'axis',
               className: 'port-detail-tooltip',
-              formatter: function (params) {
+              formatter: params => {
                 if (params == null || params.length == 0) {
                   return ''
                 }
                 let str = ''
-                str += utils.timestampToString(params[0].value[0], 'MM-dd HH:mm') + "<br />";
                 params.forEach(param => {
-                  str += param.marker + param.seriesName + " : " + param.value[1] + (param.value[2] != null ? param.value[2] : '') + "<br />";
+                  if(param.value[1] != null) {
+                    str += param.marker + param.seriesName + " : " + param.value[1] + "<br />";
+                  }
                 })
+                if(str) {
+                  str = utils.timestampToString(params[0].value[0], 'MM-dd HH:mm') + "<br />" + str;
+                }
                 return str;
               }
             },
@@ -185,7 +205,7 @@ export default {
                 color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626"
               },
             },
-            "grid": {
+            grid: {
               top: 45,
               left: 20,
               right: 20,
@@ -206,6 +226,7 @@ export default {
             xAxis: {
               type: 'time',
               boundaryGap: false,
+              data: xAxisArr,
               min: this.beginTime,
               max: this.endTime,
               axisLine: {

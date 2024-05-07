@@ -11,7 +11,7 @@
    import widgetService from '@/api/home/widget/widgetService.js';
    import errNotice from "@/app/home/components/err-notice/index.vue"
    import noData from "@/app/home/components/no-data"
-   import onThemeChanged from "@/app/home/dashboard/onThemeChanged.js"
+   import onThemeChanged from "@/app/home/mixins/onThemeChanged.js"
 
    export default {
     name: 'pieChart',

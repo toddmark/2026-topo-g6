@@ -132,7 +132,7 @@
             :wh="32"
             :category="imgCategory"
             :popoverWidth="290"
-            @select="updateNodeInfo('img')"
+            @select="updateNodeInfo('imgSelect')"
           >
           </img-setting>
         </hite-form-item>
@@ -603,12 +603,13 @@ export default {
         }
       }
 
-      if (type === "img") {
+      if (type === "imgSelect") {
         // 用户触发select 视为自定义
         this.form.config.hasImged = true;
       } else if (this.form.img === "") {
         this.form.config.hasImged = false;
       }
+
 
       this.$emit("updateNodeInfo", this.form);
     },

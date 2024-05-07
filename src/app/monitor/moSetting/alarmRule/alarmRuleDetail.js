@@ -33,6 +33,7 @@ export default {
         level: 0,
         alarmDelay: 3,
         recoverDelay: 3,
+        templates: null,
         // interval: 0,
         // catInterval: 0,
         manualRecover: false,

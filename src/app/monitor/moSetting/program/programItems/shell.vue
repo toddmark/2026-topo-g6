@@ -61,6 +61,7 @@
               v-model="form.programScript"
               type="textarea"
               rows="9"
+              :maxlength="4000"
               placeholder="请输入"
               @input="changeHandle"
             ></hite-input>
@@ -70,6 +71,7 @@
               v-model="form.programScript"
               type="textarea"
               rows="9"
+              :maxlength="4000"
               readonly
             ></hite-input>
           </hite-form-item>

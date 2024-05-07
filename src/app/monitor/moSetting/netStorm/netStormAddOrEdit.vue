@@ -978,7 +978,6 @@ export default {
                 this.renderLinkTable(nodeData, true);
               }
             });
-          reject();
         }
       });
     },
@@ -1337,7 +1336,7 @@ export default {
       this.linksTable = this.linksTable.concat(needConcat);
       this.switchAll = false;
       this.portsTable = [];
-      this.sortChange({column: 'resourceIp', order: 'asc'})
+      this.sortChange({ column: "resourceIp", order: "asc" });
     },
 
     addNewRule() {

@@ -45,7 +45,7 @@
           :class="[imgCoverBoxCls]"
           :style="{ width: wh + 'px', height: wh + 'px' }"
         >
-          <template v-if="icon != ''">
+          <template v-if="!!icon">
             <div class="img-container" style="height: 100%; width: 100%">
               <hite-img :code="icon" class="main-icon" />
             </div>
