@@ -1,12 +1,14 @@
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 import resourcePicker from "@/app/components/resource/picker/index.vue";
+import Setting from "@/app/home/components/setting/index.vue"
 import metaService from "@/api/cmdb/metaService";
 
 export default {
   name: 'widgetSetting',
   components: {
     resourceMeta,
-    resourcePicker
+    resourcePicker,
+    Setting
   },
   props: {
     data: {

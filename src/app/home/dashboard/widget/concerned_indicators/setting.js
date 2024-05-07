@@ -1,6 +1,7 @@
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 import resourcePicker from "@/app/components/resource/picker/index.vue";
 import indicatorSelect from "@/app/components/indicator/select/index.vue";
+import Setting from "@/app/home/components/setting/index.vue"
 import { randomName } from '@/utils/index.js'
 
 export default {
@@ -8,7 +9,8 @@ export default {
   components: {
     resourceMeta,
     resourcePicker,
-    indicatorSelect
+    indicatorSelect,
+    Setting
   },
   props: {
     data: {

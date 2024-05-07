@@ -1,10 +1,11 @@
-import widgetService from '@/api/home/widget/widgetService.js';
 import resourceMeta from '@/app/components/meta/resource/index.vue'
+import Setting from "@/app/home/components/setting/index.vue"
 
 export default {
   name: 'widgetSetting',
   components: {
     resourceMeta,
+    Setting
   },
   props: {
     data: {

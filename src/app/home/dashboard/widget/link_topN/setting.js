@@ -2,11 +2,13 @@ import metricsService from '@/api/monitor/metricsService.js';
 import formService from '@/api/form/formService.js';
 import formDataService from "@/api/form/formDataService.js";
 import IndicatorItemCascader from '@/app/components/indicator/cascader/index.vue'
+import Setting from "@/app/home/components/setting/index.vue"
 
 export default {
   name: 'widgetSetting',
   components: {
-    IndicatorItemCascader
+    IndicatorItemCascader,
+    Setting
   },
   props: {
     data: {

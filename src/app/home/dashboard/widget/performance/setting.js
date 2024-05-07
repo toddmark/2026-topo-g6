@@ -1,9 +1,9 @@
-import widgetService from '@/api/home/widget/widgetService.js';
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 import resourcePicker from "@/app/components/resource/picker/index.vue";
 import resourceService from "@/api/cmdb/resourceService.js";
 import enumSelect from '@/app/components/enum/select';
 import indicatorItemCascader from '@/app/components/indicator/cascader/index.vue'
+import Setting from "@/app/home/components/setting/index.vue"
 
 export default {
   name: 'widgetSetting',
@@ -11,7 +11,8 @@ export default {
     resourceMeta,
     resourcePicker,
     enumSelect,
-    indicatorItemCascader
+    indicatorItemCascader,
+    Setting
   },
   props: {
     data: {
