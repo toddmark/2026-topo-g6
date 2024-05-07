@@ -577,6 +577,9 @@ export default {
       } else if(this.source == 'alarmDetail') {
         if(this.$route.params.resourceId != null && this.$route.params.resourceId != -1) {
           this.alarmTimeLineConfig.filters.push(this.__newFilter('resourceId', 'EQ', this.$route.params.resourceId, 'AND'))
+        } 
+        if(this.$route.query.resourceIp != null && this.$route.query.resourceIp !== '') {
+          this.alarmTimeLineConfig.filters.push(this.__newFilter('resourceIp', 'EQ', this.$route.query.resourceIp, 'AND'))
         }
         if(this.$route.params.detectorId != null && this.$route.params.detectorId != -1) {
           this.alarmTimeLineConfig.filters.push(this.__newFilter('detectorId', 'EQ', this.$route.params.detectorId, 'AND'))
@@ -585,7 +588,7 @@ export default {
           this.alarmTimeLineConfig.filters.push(this.__newFilter('alarmType', 'EQ', this.$route.query.alarmType, 'AND'))
           this.targetTypes = [this.$route.query.alarmType];
         }
-        if(this.$route.query.isOffAlarm != null && this.$route.query.isOffAlarm !== '') {
+        if(this.$route.query.isOffAlarm != null && this.$route.query.isOffAlarm !== '' && this.$route.query.alarmType != null && this.$route.query.alarmType == 'perf') {
           const isOffAlarm = this.$route.query.isOffAlarm == 'true'? true: this.$route.query.isOffAlarm == 'false'? false: Boolean(this.$route.query.isOffAlarm)
           if(isOffAlarm) {
             this.alarmTimeLineConfig.filters.push(this.__newFilter('indicatorId', 'EQ', -1, 'AND'))

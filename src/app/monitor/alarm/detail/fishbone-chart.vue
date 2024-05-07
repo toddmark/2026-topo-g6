@@ -38,10 +38,15 @@
           $toPage({
             name: 'alarmHistoryPage',
             params: {
-              resourceId: form.resourceId,
+              resourceId: form.resourceId != null? form.resourceId: -1,
               detectorId: form.detectorId,
             },
-            query: { alarmType: form.alarmType, source: 'alarmDetail', isOffAlarm: form.detectorExpression && form.detectorExpression.isOffAlarm? true: false },
+            query: { 
+              alarmType: form.alarmType, 
+              source: 'alarmDetail', 
+              isOffAlarm: form.detectorExpression && form.detectorExpression.isOffAlarm? true: false,
+              resourceIp: form.resourceIp
+             },
           })
         "
         style="color: #39adff"
