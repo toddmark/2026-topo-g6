@@ -50,16 +50,6 @@
           this.selValue.push(enumValue)
         }
       },
-      changeType(val,enumValue) {
-        if (val.dataType === "number"){
-          enumValue = +enumValue;
-        } else if (val.dataType === "boolean" && enumValue === "true"){
-          enumValue = true;
-        }else if (val.dataType === "boolean" && enumValue === "false"){
-          enumValue = false;
-        }
-        return enumValue
-      },
       change(model) {
         this.$emit('change', model);
         this.$parent.$emit('el.form.change')

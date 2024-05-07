@@ -150,19 +150,6 @@ export default {
         });
       }
     },
-
-    changeType(val,enumValue) {
-      if (val.dataType === "number"){
-        enumValue = +enumValue;
-      }
-      if (val.dataType === "boolean" && enumValue === "true"){
-        enumValue = true;
-      }
-      if (val.dataType === "boolean" && enumValue === "false"){
-        enumValue = false;
-      }
-      return enumValue
-    },
   },
 };
 </script>

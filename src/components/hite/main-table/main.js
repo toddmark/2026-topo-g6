@@ -314,16 +314,6 @@ export default {
       }
       this.$emit("load", config);
     },
-    changeType(val, enumValue) {
-      if (val.dataType === "number") {
-        enumValue = +enumValue;
-      } else if (val.dataType === "boolean" && enumValue === "true") {
-        enumValue = true;
-      } else if (val.dataType === "boolean" && enumValue === "false") {
-        enumValue = false;
-      }
-      return enumValue
-    },
     changeHandle(index, val, filter) {
       //介于和在列表中的paramsFR等暂时不清空
       this.search.filters[index].params = ""

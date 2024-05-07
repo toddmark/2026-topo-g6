@@ -297,16 +297,6 @@ export default {
       this.indicatorItemsChartForm.lastTime = row.lastTime
       this.showRealTimeChartVisible = true
     },
-    changeType(val, enumValue) {
-      if (val.dataType === "number") {
-        enumValue = +enumValue;
-      } else if (val.dataType === "boolean" && enumValue === "true") {
-        enumValue = true;
-      } else if (val.dataType === "boolean" && enumValue === "false") {
-        enumValue = false;
-      }
-      return enumValue
-    },
     loadExpandData(row) { //加载row行的展开数据
       this.$emit('isBusy', true)
       metricsService.getLatestSamplingValue(this.settingData.resourceId, row.name).then(res => {
