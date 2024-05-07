@@ -24,7 +24,6 @@ export const getTableConfig = function () {
       {
         name: "lastTime",
         label: "上次发送时间",
-        type: "Date",
         width: 170,
       },
       {
