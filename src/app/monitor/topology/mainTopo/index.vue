@@ -225,21 +225,21 @@ const originConfigInit = {
   nodeStyle: "normal" || "card",
   alarmConf: [
     {
-      index: 0,
+      index: '0',
       title: "当前告警",
       alarmLevel: [],
       alarmStatus: "ALARM",
       alarmType: ["perf"],
     },
     {
-      index: 1,
+      index: '1',
       title: "历史告警",
       alarmLevel: [],
       alarmStatus: "RECOVER",
       alarmType: ["perf"],
     },
     {
-      index: 2,
+      index: '2',
       title: "Trap告警",
       alarmLevel: [],
       alarmStatus: "ALARM",

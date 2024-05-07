@@ -168,8 +168,8 @@ export default {
   },
   data() {
     return {
-      tabs: [{ id: "" }],
-      activeName: "",
+      tabs: [],
+      activeName: "0",
       tableConfig: {
         selectMode: false,
         refresh: {
@@ -349,20 +349,27 @@ export default {
     },
 
     getConfig() {
-      this.tabs = this.alarmConf;
+      this.tabs = this.alarmConf.map((item) => ({
+        ...item,
+        index: item.index.toString(),
+      }));
 
       topologyAlarmCount(this.topologyId).then((res) => {
         if (res.status === 200) {
           const newTabs = [];
-          res.data.map((item, index) => {
-            newTabs.push({
-              ...this.tabs[index],
-              count: item.count,
+          if (res.data.length > 0) {
+            res.data.map((item, index) => {
+              newTabs.push({
+                ...this.tabs[index],
+                count: item.count,
+              });
             });
-          });
-          this.tabs = newTabs;
-          this.activeName = this.tabs[0]?.index.toString();
-          this.getTable(this.activeName);
+            this.tabs = newTabs;
+            this.activeName = this.tabs[0]?.index.toString();
+          }
+          this.tableLoaded = true;
+          this.isBeeper = true;
+          // this.getTable(this.activeName);
         }
       });
 
