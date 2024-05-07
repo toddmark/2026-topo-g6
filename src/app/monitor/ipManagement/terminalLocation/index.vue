@@ -1,39 +1,76 @@
 <template>
   <div class="container">
-    <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="queryIpList">
+    <hite-main-table
+      ref="table"
+      v-model="tableConfig"
+      :page="page"
+      @load="queryIpList"
+    >
       <template #headers>
-        <hite-button type="primary" @click="addSelectionToWhiteList" permission="monitor:terminalLocation:allow">准入授权</hite-button>
-        <hite-button type="primary" :loading="downloading" @click="download">导出</hite-button>
+        <hite-button
+          type="primary"
+          @click="addSelectionToWhiteList"
+          permission="monitor:terminalLocation:allow"
+          >准入授权</hite-button
+        >
+        <hite-button type="primary" :loading="downloading" @click="download"
+          >导出</hite-button
+        >
       </template>
       <template v-slot:row="data">
         <template v-if="data.column.name == 'ipStatus'">
-          <div :class="data.row.ipStatus === '1' ? 'green-column' : 'red-column'
-            ">
-            <hite-enum :value="data.row.ipStatus" enum="ip_monitor_status"></hite-enum>
+          <div
+            :class="data.row.ipStatus === '1' ? 'green-column' : 'red-column'"
+          >
+            <hite-enum
+              :value="data.row.ipStatus"
+              enum="ip_monitor_status"
+            ></hite-enum>
           </div>
         </template>
         <template v-else-if="data.column.name == 'whitelisted'">
-          <div :class="data.row.whitelisted ? 'green-column' : 'red-column'
-            ">
+          <div :class="data.row.whitelisted ? 'green-column' : 'red-column'">
             {{ data.row.whitelisted ? "是" : "否" }}
           </div>
         </template>
         <template v-if="data.column.name == 'resourceLabel'">
           <a
-            v-if="data.row.metaClass && !['ipDevice', 'unknownSwitch'].includes(data.row.metaClass)"
-            @click="$toPage({name: 'performanceDetail', params:{id: data.row.resourceId, meta: data.row.metaClass}})"
-            style="color:#18AFFF"
+            v-if="
+              data.row.metaClass &&
+              !['ipDevice', 'unknownSwitch'].includes(data.row.metaClass)
+            "
+            @click="
+              $toPage({
+                name: 'performanceDetail',
+                params: { id: data.row.resourceId, meta: data.row.metaClass },
+              })
+            "
+            style="color: #18afff"
           >
             {{ data.row.resourceLabel }}
           </a>
-          <span v-else style="color: var(--basic-font-color);">{{ data.row.resourceLabel || "--" }}</span>
+          <span v-else style="color: var(--basic-font-color)">{{
+            data.row.resourceLabel || "--"
+          }}</span>
         </template>
       </template>
     </hite-main-table>
-    <hite-dialog class="common-dialog ip-management-history-dialog" :visible.sync="ipHistoryDialog.visible" title="变更记录"
-      width="1000px" height="80%" top="7vh" :show-close="true" @close="historyDialogClose">
+    <hite-dialog
+      class="common-dialog ip-management-history-dialog"
+      :visible.sync="ipHistoryDialog.visible"
+      title="变更记录"
+      width="1000px"
+      height="80%"
+      top="7vh"
+      :show-close="true"
+      @close="historyDialogClose"
+    >
       <div class="dialog-wrapper" v-loading="ipHistoryDialog.loading">
-        <hite-form :model="ipHistoryDialog.form" label-position="right" label-width="21px">
+        <hite-form
+          :model="ipHistoryDialog.form"
+          label-position="right"
+          label-width="21px"
+        >
           <hite-row>
             <hite-col :span="15">
               <hite-form-item label="IP" prop="ip" key="ip">
@@ -42,20 +79,35 @@
             </hite-col>
           </hite-row>
         </hite-form>
-        <hite-main-table v-if="ipHistoryDialog.visible" ref="ipHistoryTable" v-model="ipHistoryDialog.tableConfig"
-          :page="ipHistoryDialog.page" @load="queryHistoryList">
+        <hite-main-table
+          v-if="ipHistoryDialog.visible"
+          ref="ipHistoryTable"
+          v-model="ipHistoryDialog.tableConfig"
+          :page="ipHistoryDialog.page"
+          @load="queryHistoryList"
+        >
           <template v-slot:row="data">
             <template v-if="data.column.name == 'status'">
-              <div :class="data.row.status === 'normal' ? 'green-column' : 'red-column'
-                ">
-                <hite-enum :value="data.row.status" :enum="'ip_manager_status'"></hite-enum>
+              <div
+                :class="
+                  data.row.status === 'normal' ? 'green-column' : 'red-column'
+                "
+              >
+                <hite-enum
+                  :value="data.row.status"
+                  :enum="'ip_manager_status'"
+                ></hite-enum>
               </div>
             </template>
           </template>
         </hite-main-table>
       </div>
     </hite-dialog>
-    <hite-beeper type="websocket" topics="ip_scan" @beep="refresh"></hite-beeper>
+    <hite-beeper
+      type="websocket"
+      topics="ip_scan"
+      @beep="refresh"
+    ></hite-beeper>
   </div>
 </template>
 
@@ -63,7 +115,6 @@
 
 <style lang="scss" scoped>
 ::v-deep {
-
   .el-dialog {
     border-radius: 8px;
 
