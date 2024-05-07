@@ -134,7 +134,6 @@ export default {
 
         case "topoAlarm":
           topoToolVue.toolConfig.topoAlarm = !topoToolVue.toolConfig.topoAlarm;
-
           break;
 
         case "topoAlarmConfig":

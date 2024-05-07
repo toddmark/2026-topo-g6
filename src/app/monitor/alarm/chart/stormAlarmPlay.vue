@@ -341,9 +341,9 @@ export default {
 
     stepClick(type) {
       if (type === "left") {
-        this.sliderValue -= 10;
+        this.sliderValue -= 1;
       } else {
-        this.sliderValue += 10;
+        this.sliderValue += 1;
       }
       if (this.sliderValue < 0) {
         this.sliderValue = 0;

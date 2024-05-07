@@ -24,8 +24,8 @@
         }"
       >
         <div ref="mountNode" class="mount-node" :id="mountNodeId"></div>
-        <div v-if="config.topoAlarm" class="topo-alarm">
-          <TopoAlarm />
+        <div v-if="config.topoAlarm && !isEdit" class="topo-alarm">
+          <TopoAlarm ref="topoAlarm" :topologyId="currentTopoId" />
         </div>
       </div>
     </vue-ruler-tool>
@@ -67,7 +67,11 @@
     />
     <AddPhyLink ref="addPhyLink" @createLink="createLink" />
 
-    <TopoAlarmConfigVue ref="topoAlarmConfig" />
+    <TopoAlarmConfigVue
+      ref="topoAlarmConfig"
+      :topologyId="currentTopoId"
+      :parent="this"
+    />
 
     <!-- ↓ 右键菜单组件 ↓ -->
     <PingVue v-if="pingConfig && pingConfig.visible" :config="pingConfig" />
@@ -1674,7 +1678,7 @@ export default {
   .topo-alarm {
     position: absolute;
     bottom: 6px;
-    width: 100%;
+    width: calc(100% - 500px);
   }
 }
 </style>

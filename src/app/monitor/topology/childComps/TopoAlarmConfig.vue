@@ -4,32 +4,65 @@
     <hite-dialog
       title="拓扑告警设置"
       :visible.sync="dialogVisible"
-      width="50%"
+      width="60%"
       @close="dialogVisible = false"
     >
-      <hite-form inline>
-        <el-row>
-          <el-col :span="12">
-            <hite-form-item label="标题">
-              <hite-input />
+      <hite-form
+        class="topo-alarm-set"
+        label-position="right"
+        label-width="140px"
+      >
+        <hite-row
+          class="topo-alarm-set-row"
+          v-for="(form, index) in forms"
+          :key="index"
+        >
+          <hite-col :span="12">
+            <hite-form-item :label="`${index + 1}. 标       题`">
+              <hite-input v-model="form.title" />
             </hite-form-item>
-          </el-col>
-          <el-col :span="12">
             <hite-form-item label="告警等级">
-              <hite-input />
+              <hite-select
+                v-model="form.alarmLevel"
+                :options="alarmLevelOptions"
+                multiple
+              />
             </hite-form-item>
-          </el-col>
-          <el-col :span="12">
+          </hite-col>
+          <hite-col :span="12">
             <hite-form-item label="告警类型">
-              <hite-input />
+              <hite-radio-group
+                v-model="form.alarmType"
+                :options="[
+                  { label: '性能告警', value: 'perf' },
+                  { label: 'Syslog告警', value: 'syslog' },
+                  { label: 'Trap告警', value: 'trap' },
+                ]"
+              />
             </hite-form-item>
-          </el-col>
-          <el-col :span="12">
-            <hite-form-item label="告警时间">
-              当前/历史
+            <hite-form-item label="告警状态">
+              <hite-radio-group
+                v-model="form.alarmStatus"
+                :options="[
+                  { label: '当前告警', value: 'ALARM' },
+                  { label: '历史告警', value: 'RECOVER' },
+                ]"
+              />
             </hite-form-item>
-          </el-col>
-        </el-row>
+          </hite-col>
+          <div class="operate-btn">
+            <i
+              v-if="index === forms.length - 1 && forms.length < 4"
+              class="add-row el-icon-plus"
+              @click="clickRow('+', index)"
+            ></i>
+            <i
+              v-if="forms.length !== 1"
+              class="add-row el-icon-minus"
+              @click="clickRow('-', index)"
+            ></i>
+          </div>
+        </hite-row>
       </hite-form>
       <span slot="footer" class="dialog-footer">
         <hite-button @click="dialogVisible = false" type="plain"
@@ -42,20 +75,140 @@
 </template>
 
 <script>
+import { getTopologyAlarmConf, setTopologyAlarmConf } from "@/api/topology";
+import { AlarmLevel } from "../g6Assets/utils";
 export default {
   name: "TopoAlarmConfig",
+  props: {
+    topologyId: {
+      type: Number,
+    },
+    parent: {
+      type: Object,
+    },
+  },
 
   data() {
+    const options = [];
+    for (let item in AlarmLevel) {
+      options.push({
+        label: AlarmLevel[item].label,
+        value: Number(item),
+      });
+    }
     return {
       dialogVisible: false,
-      forms: [],
+      forms: [{ title: "", alarmLevel: [], alarmType: null, alarmTime: "" }],
+      alarmLevelOptions: options,
     };
+  },
+
+  watch: {
+    topologyId(newVal) {
+      if (newVal) {
+        this.getConfig();
+      }
+    },
+
+    dialogVisible(newVal, oldVal) {
+      if (newVal) {
+        this.getConfig();
+      }
+    },
   },
 
   mounted() {},
 
   methods: {
-    confirm() {},
+    confirm() {
+      const params = JSON.parse(JSON.stringify(this.forms));
+      params.map((item) => {
+        if (item.alarmType) {
+          item.alarmType = [item.alarmType];
+        }
+        item.topologyId = this.topologyId;
+      });
+      setTopologyAlarmConf(this.topologyId, params).then((res) => {
+        this.dialogVisible = false;
+        if (this.parent.$refs.topoAlarm) {
+          this.parent.config.topoAlarm = false;
+          this.$nextTick(() => {
+            this.parent.config.topoAlarm = true;
+          });
+        }
+      });
+    },
+
+    getConfig() {
+      getTopologyAlarmConf(this.topologyId).then((res) => {
+        if (res.status === 200) {
+          if (res.data.length === 0) {
+            this.forms = [
+              {
+                title: "性能告警",
+                alarmLevel: [],
+                alarmStatus: "",
+                alarmType: null,
+              },
+            ];
+          } else {
+            const forms = [];
+            res.data.map((item) => {
+              item.alarmType = item.alarmType[0] || "";
+              forms.push(item);
+            });
+            this.forms = forms;
+          }
+        }
+      });
+    },
+
+    clickRow(type, index) {
+      if (type === "+") {
+        this.forms.push({
+          title: "",
+          alarmLevel: [],
+          alarmType: null,
+          alarmStatus: "",
+        });
+      }
+
+      if (type === "-") {
+        this.forms.splice(index, 1);
+      }
+    },
   },
 };
 </script>
+
+<style lang="scss" scoped>
+.topo-alarm-set {
+  padding: 15px;
+  position: relative;
+  &-row {
+    &:last-child {
+      border: none;
+    }
+    border-bottom: 1px solid var(--basic-border-color);
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+  }
+  .operate-btn {
+    position: absolute;
+    right: 20px;
+    bottom: 10px;
+    .add-row {
+      height: 32px;
+      width: 32px;
+      line-height: 32px;
+      color: var(--basic-font-color);
+      font-weight: 600;
+      text-align: center;
+      font-size: 14px;
+      border-radius: 4px 4px 4px 4px;
+      border: 1px solid var(--basic-border-color);
+      cursor: pointer;
+    }
+  }
+}
+</style>

@@ -303,7 +303,6 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph) => {
 
       if (isAll || start) {
         const fromNode = graph?.findById(edge.source.toString());
-        console.log("🚀 ~ edgesToG6 ~ fromNode:", fromNode)
         let width = 50;
         if (fromNode) {
           const model = fromNode.getModel();
