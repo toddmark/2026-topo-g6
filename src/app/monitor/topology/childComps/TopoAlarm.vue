@@ -7,7 +7,7 @@
       style="height: 300px; overflow: auto"
       @tab-click="handleClick"
     >
-      <el-tab-pane v-for="tab in tabs" :name="tab.id">
+      <el-tab-pane v-for="tab in tabs" :name="tab.index">
         <span slot="label">
           <el-badge :value="tab.count" class="item">
             {{ tab.title }}
@@ -361,6 +361,8 @@ export default {
             });
           });
           this.tabs = newTabs;
+          this.activeName = this.tabs[0]?.index.toString();
+          this.getTable(this.activeName);
         }
       });
 
