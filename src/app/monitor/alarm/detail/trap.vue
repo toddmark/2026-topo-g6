@@ -357,7 +357,6 @@
           columns: [
             { name: "key", label: "OID", width: 120, sortable: false },
             { name: "value", label: "当前值", width: 120, sortable: false },
-            { name: "description", label: "描述", width: 180, sortable: false }
           ],
           sort: {},
         },
