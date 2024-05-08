@@ -7,7 +7,7 @@
       style="height: 300px; overflow: auto"
       @tab-click="handleClick"
     >
-      <el-tab-pane v-for="tab in tabs" :name="tab.index">
+      <el-tab-pane v-for="tab in tabs" :name="tab.index" :key="tab.index">
         <span slot="label">
           <el-badge :value="tab.count" class="item">
             {{ tab.title }}
