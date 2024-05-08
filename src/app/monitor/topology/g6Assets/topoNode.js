@@ -240,7 +240,7 @@ const TopoNode = (options, unregister) => {
             name: 'delete-node-image-shape',
             draggable: true,
           });
-        } else if (true ||config.resourceInfo?.workingState?.toUpperCase() === 'OFFLINE') {
+        } else if (config.resourceInfo?.workingState?.toUpperCase() === 'OFFLINE') {
           // offline icon
           group.addShape('rect', {
             attrs: {
