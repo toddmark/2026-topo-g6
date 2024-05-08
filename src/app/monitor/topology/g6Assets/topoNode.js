@@ -231,16 +231,16 @@ const TopoNode = (options, unregister) => {
 
           group.addShape('image', {
             attrs: {
-              x: (width - width / 50 * 40) / 2,
-              y: (height - width / 50 * 40) / 2,
-              width: width / 50 * 40,
-              height: width / 50 * 40,
+              x: (width - width / 50 * 25) / 2,
+              y: (height - width / 50 * 25) / 2,
+              width: width / 50 * 25,
+              height: width / 50 * 25,
               img: '/static/images/topo/hasDelete.svg',
             },
             name: 'delete-node-image-shape',
             draggable: true,
           });
-        } else if (config.resourceInfo?.workingState?.toUpperCase() === 'OFFLINE') {
+        } else if (true ||config.resourceInfo?.workingState?.toUpperCase() === 'OFFLINE') {
           // offline icon
           group.addShape('rect', {
             attrs: {
@@ -258,10 +258,10 @@ const TopoNode = (options, unregister) => {
 
           group.addShape('image', {
             attrs: {
-              x: (width - width / 50 * 40) / 2,
-              y: (height - width / 50 * 40) / 2,
-              width: width / 50 * 40,
-              height: width / 50 * 40,
+              x: (width - width / 50 * 25) / 2,
+              y: (height - width / 50 * 25) / 2,
+              width: width / 50 * 25,
+              height: width / 50 * 25,
               img: '/static/images/topo/offline.svg',
             },
             name: 'offline-node-image-shape',

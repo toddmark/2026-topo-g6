@@ -192,9 +192,10 @@ export default {
           {
             name: "alarmLabel",
             label: "告警名称",
-            width: 100,
+            width: 300,
             type: "router",
             router: { name: "alarmDetail", params: "id" },
+            widthFixed: true,
           },
           {
             name: "alarmLevel",
@@ -202,6 +203,7 @@ export default {
             type: "template",
             enum: "monitor_detector_level",
             width: 100,
+            widthFixed: true,
           },
           {
             name: "indicatorLabel",

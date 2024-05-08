@@ -182,7 +182,11 @@
         </el-tooltip>
 
         <!-- 拓扑告警设置 -->
-        <el-tooltip key="topoAlarmConfig" content="拓扑告警设置" placement="bottom">
+        <el-tooltip
+          key="topoAlarmConfig"
+          content="拓扑告警设置"
+          placement="bottom"
+        >
           <span @click="clickToolItem('topoAlarmConfig')" class="tools-item">
             <hite-svg-theme :icon="'#icon-gaojingliebiaopeizhi'" />
           </span>
@@ -438,6 +442,163 @@
           </span>
         </el-tooltip>
       </div>
+
+      <!-- 网段同步 -->
+      <div v-if="isEdit && graph" v-permission="handlePermission()">
+        <el-tooltip key="sync-network" content="网段同步" placement="bottom">
+          <span class="tools-item">
+            <el-popover
+              placement="bottom-start"
+              trigger="click"
+              :visible-arrow="false"
+            >
+              <hite-ip-range
+                v-model="toolConfig.syncIp"
+                :multiple="true"
+              ></hite-ip-range>
+              <hite-svg-theme
+                slot="reference"
+                :icon="{
+                  dark: '#icon-a-Group8315',
+                  light: '#icon-a-Group8315',
+                }"
+              />
+            </el-popover>
+          </span>
+        </el-tooltip>
+      </div>
+
+      <!-- 快捷帮助 -->
+      <el-tooltip key="help-topo" content="快捷帮助" placement="bottom">
+        <span class="tools-item">
+          <el-popover placement="bottom-start" :visible="true" trigger="click">
+            <div class="help-topo">
+              <div class="two-columns">
+                <div class="card-panel">
+                  <div class="title">图元风格</div>
+                  <div class="item">
+                    <img src="/static/images/topo/help/normal.svg" alt="" />
+                    <span>经典风格</span>
+                  </div>
+                  <div class="item">
+                    <img src="/static/images/topo/help/card.svg" alt="" />
+                    <span>卡片风格</span>
+                  </div>
+                </div>
+
+                <div class="card-panel">
+                  <div class="title">告警效果</div>
+                  <div class="item">
+                    <img src="/static/images/topo/help/bubble.svg" alt="" />
+                    <span>气泡效果</span>
+                  </div>
+                  <div class="item">
+                    <img src="/static/images/topo/help/animation.svg" alt="" />
+                    <span>动画闪烁</span>
+                  </div>
+                </div>
+
+                <div class="card-panel">
+                  <div class="title">特殊标识</div>
+                  <div class="item">
+                    <img src="/static/images/topo/help/offline.svg" alt="" />
+                    <span>资源离线状态</span>
+                  </div>
+                  <div class="item">
+                    <img src="/static/images/topo/help/hasDeleted.svg" alt="" />
+                    <span>资源已被删除</span>
+                  </div>
+                </div>
+
+                <div class="card-panel">
+                  <div class="title">性能光圈</div>
+                  <div class="item">
+                    <img
+                      src="/static/images/topo/help/performance.svg"
+                      alt=""
+                    />
+                    <span>性能光圈</span>
+                  </div>
+                </div>
+
+                <div class="card-panel">
+                  <div class="title">链路状态</div>
+                  <div class="item">
+                    <img src="/static/images/topo/help/normalLink.svg" alt="" />
+                    <span>正常链路</span>
+                  </div>
+                  <div class="item">
+                    <img src="/static/images/topo/help/errorLink.svg" alt="" />
+                    <span>故障链路</span>
+                  </div>
+                </div>
+
+                <div class="card-panel">
+                  <div class="title">环网标识</div>
+                  <div class="item">
+                    <img src="/static/images/topo/help/rm.svg" alt="" />
+                    <span>环网管理设备</span>
+                  </div>
+                  <div class="item">
+                    <img src="/static/images/topo/help/rBlockLink.svg" alt="" />
+                    <span>环网阻塞链路</span>
+                  </div>
+                  <div class="item">
+                    <img src="/static/images/topo/help/rBlockPort.svg" alt="" />
+                    <span>环网阻塞端口</span>
+                  </div>
+                </div>
+              </div>
+              <div class="full-columns">
+                <div class="card-panel">
+                  <div class="title">告警等级颜色</div>
+                  <div class="item">
+                    <img
+                      src="/static/images/topo/help/alarmLevel5.svg"
+                      alt=""
+                    />
+                    <span>紧急</span>
+                    <img
+                      src="/static/images/topo/help/alarmLevel4.svg"
+                      alt=""
+                    />
+                    <span>高级</span>
+                    <img
+                      src="/static/images/topo/help/alarmLevel3.svg"
+                      alt=""
+                    />
+                    <span>普通</span>
+                    <img
+                      src="/static/images/topo/help/alarmLevel2.svg"
+                      alt=""
+                    />
+                    <span>警告</span>
+                    <img
+                      src="/static/images/topo/help/alarmLevel1.svg"
+                      alt=""
+                    />
+                    <span>提示</span>
+                  </div>
+                </div>
+
+                <div class="card-panel">
+                  <div class="title">告警角标说明</div>
+                  <img
+                    class="special-num"
+                    src="/static/images/topo/help/alarmLevel5.svg"
+                    alt=""
+                  />
+                  <div class="offset-left item">数字：资源实时告警数量</div>
+                  <div class="offset-left item">
+                    颜色：资源实时告警的最高异常等级颜色
+                  </div>
+                </div>
+              </div>
+            </div>
+            <hite-svg-theme slot="reference" icon="#icon-a-ziyuan1" />
+          </el-popover>
+        </span>
+      </el-tooltip>
 
       <!-- 下标（文字）颜色 -->
       <el-tooltip key="label-color" content="下标颜色" placement="bottom">
@@ -1379,5 +1540,54 @@ export default {
 }
 .topo-tool-check {
   width: 100%;
+}
+.help-topo {
+  padding: 4px 8px;
+  display: flex;
+  flex-direction: column;
+  .card-panel {
+    position: relative;
+    padding: 4px 12px;
+    background: var(--dashboard-bg);
+    border-radius: 4px;
+    margin-bottom: 4px;
+    .title {
+      color: #8c8c8c;
+    }
+    img {
+      width: 60px;
+      height: 40px;
+    }
+    span {
+      vertical-align: 15px;
+      color: var(--basic-font-color);
+    }
+    .special-num {
+      position: absolute;
+      bottom: 15px;
+    }
+    .offset-left {
+      margin-left: 16px;
+    }
+  }
+  .two-columns {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    height: 372px;
+    gap: 4px;
+  }
+  .full-columns {
+    margin-right: -4px;
+    .card-panel {
+      img {
+        width: 14px;
+        height: 14px;
+      }
+      span {
+        vertical-align: 2px;
+      }
+    }
+  }
 }
 </style>

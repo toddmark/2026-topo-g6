@@ -6,6 +6,20 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "40235697",
+      "name": "网段过滤",
+      "font_class": "a-Group8315",
+      "unicode": "e6b2",
+      "unicode_decimal": 59058
+    },
+    {
+      "icon_id": "40229777",
+      "name": "快捷帮助",
+      "font_class": "a-ziyuan1",
+      "unicode": "e6b1",
+      "unicode_decimal": 59057
+    },
+    {
       "icon_id": "40177397",
       "name": "告警列表开启状态",
       "font_class": "gaojingliebiaokaiqizhuangtai",

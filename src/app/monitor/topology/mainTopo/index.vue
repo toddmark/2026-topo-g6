@@ -447,6 +447,9 @@ export default {
       }
 
       this.config.syncResourceClass = data.syncResourceClass.split(",") || [];
+      if (data.syncIp) {
+        this.config.syncIp = data.syncIp.split(",") || [];
+      }
       // }
 
       const { syncAll, syncElement, syncLine, syncRule, name } = data;
@@ -1010,6 +1013,10 @@ export default {
       if (topologySaveData.config.syncResourceClass) {
         topologySaveData.syncResourceClass =
           topologySaveData.config.syncResourceClass.join();
+      }
+
+      if (topologySaveData.config.syncIp.length > 0) {
+        topologySaveData.syncIp = topologySaveData.config.syncIp.join();
       }
 
       let validate = true;
