@@ -37,7 +37,12 @@ const editAlarmRule = (params) => {
   })
 }
 
-
+const enDisableAlarmRule = (id) => {
+  return monitorRequest({
+    url: 'api/v1/monitor/detector/enable/' + id,
+    method: 'put',
+  })
+}
 
 export default {
   queryAlarmRuleList,
@@ -45,4 +50,5 @@ export default {
   getAlarmRule,
   saveAlarmRule,
   editAlarmRule,
+  enDisableAlarmRule
 }

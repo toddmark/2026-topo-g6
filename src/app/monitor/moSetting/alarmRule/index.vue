@@ -18,6 +18,12 @@
             </template>
             <template v-slot:row="data">
               <alarm-label v-if="data.column.name === 'level'" :value="data.row.level"></alarm-label>
+              <span
+                v-if="data.column.name === 'enable'"
+                :class="getTramAlarmStatusColor(data.row.enable)"
+              >
+                {{ data.row.enable? '启用': '停用' }}
+              </span>
               <hite-checkbox v-if="data.column.name =='manualRecover'" v-model="data.row.manualRecover" disabled></hite-checkbox>
               <template v-if="data.column.name =='indicator'">
                 <a

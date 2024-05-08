@@ -31,6 +31,7 @@ export default {
         resourceClass: "",
         type: "",
         level: 0,
+        enable: true,
         alarmDelay: 3,
         recoverDelay: 3,
         templates: null,

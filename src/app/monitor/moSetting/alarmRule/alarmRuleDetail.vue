@@ -69,6 +69,18 @@
                   </hite-col>
                 </hite-row>
                 <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="规则状态">
+                      <hite-switch v-model="form.enable"
+                        active-text="启用"
+                        inactive-text="停用"
+                        disabled
+                        >
+                      </hite-switch>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
                   <hite-col>
                     <hite-form-item label="描述" prop="description">
                       <hite-input v-model="form.description" type="textarea" readonly="readonly"></hite-input>

@@ -65,6 +65,12 @@ export default {
             }
           } else if (column.property == 'indicator') {
             return {color: "#18AFFF"}
+          } else if(column.property == 'enable') {
+            if (row.enable) {
+              return { color: "#59E443"}
+            } else {
+              return { color: "#E46043"}
+            }
           }
         },
         columns: [
@@ -83,6 +89,7 @@ export default {
             width: 100,
             widthFixed: true
           },
+          { name: "enable", label: "规则状态", type:"template", options:[{value: 1, label: "启用"}, {value: 0, label: "停用"}], width:100, widthFixed: true }, 
           {name: "indicator", label: "指标名称", width: 120, type: "template", search: false},
           {name: "type", label: "告警类型", type: "enum", enum: "monitor_detector_type", width: 80},
           {name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true},
@@ -90,8 +97,18 @@ export default {
         operation: {
           width: 100,
           actions: [
-            {name: "edit", label: "编辑", icon: "edit", permission: "monitor:alarmRule:edit", act: this.alarmRuleEdit},
-            {name: "del", label: "删除", icon: "delete", permission: "monitor:alarmRule:del", act: this.delAlarmRule}
+            {label: "启用", icon: "start", act: this.enDisableAlarmRule, hide: true, validate:(row, index)=>{
+              return row.enable == false;
+            }},
+            {label: "停用", icon: "stop", act: this.enDisableAlarmRule, hide: true, validate:(row, index)=>{
+              return row.enable == true;
+            }},
+            {name: "edit", label: "编辑", icon: "edit", permission: "monitor:alarmRule:edit", act: this.alarmRuleEdit, validate:(row, index)=>{
+              return row.enable == false;
+            }},
+            {name: "del", label: "删除", icon: "delete", permission: "monitor:alarmRule:del", act: this.delAlarmRule, validate:(row, index)=>{
+              return row.enable == false;
+            }}
           ]
         },
         sort: {column: 'updatedTime', order: 'desc'},
@@ -201,7 +218,14 @@ export default {
         }
       })
     },
-    delAlarmRule({id}) {
+    delAlarmRule({id, enable}) {
+      if (enable) {
+        this.$message({
+          message: '告警规则启用状态，不能删除',
+          type: 'warning'
+        });
+        return
+      }
       this.$hiteConfirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
@@ -226,8 +250,28 @@ export default {
         })
       })
     },
+    enDisableAlarmRule(row) {
+      alarmRuleService.enDisableAlarmRule(row.id).then(res => {
+        if(res.status === 200) {
+          this.$message({
+            message: row.enable == 1? '停用成功': '启用成功',
+            type: 'success'
+          });
+          this.$refs.table.reloadData();
+        } else {
+          this.$errorTip((row.enable == 1? '停用失败：': '启用失败：') + res.message);
+        }
+      })
+    },
     getResourceTreeData() {
       this.$refs.resourceTree.reload()
-    }
+    },
+    getTramAlarmStatusColor(status) {
+      if (status) {
+        return "green-column"
+      } else {
+        return "red-column"
+      }
+    },
   },
 };

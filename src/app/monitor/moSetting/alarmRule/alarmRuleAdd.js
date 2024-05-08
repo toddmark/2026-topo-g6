@@ -29,6 +29,7 @@ export default {
         resourceClass: "",
         type: "perf",
         level: 3,
+        enable: true,
         alarmDelay: 3,
         recoverDelay: 3,
         templates: null,
