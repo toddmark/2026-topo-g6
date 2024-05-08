@@ -27,6 +27,8 @@ const state = {
   systemAuthorization: "",
   // 是否支持音频自动播放
   supportAutoplayAudio: false,
+  // 端口面板的Node是否注册过，用来防止重复注册
+  portNodeRegisted: false
 }
 
 const mutations = {
@@ -93,6 +95,9 @@ const mutations = {
   },
   SET_KEYWORD_IN_USERBAR: (state, keywordInUserbar) => {
     state.keywordInUserbar = keywordInUserbar;
+  },
+  SET_PORT_NODE_REGISTED: (state, portNodeRegisted) => {
+    state.portNodeRegisted = portNodeRegisted;
   },
 }
 
@@ -166,6 +171,9 @@ const actions = {
   clearKeywordInUserbar({ commit }) {
     commit('SET_KEYWORD_IN_USERBAR', "");
   },
+  setPortNodeRegisted({ commit }) {
+    commit('SET_PORT_NODE_REGISTED', true)
+  }
 }
 
 export default {

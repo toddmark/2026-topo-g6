@@ -503,9 +503,9 @@ export default {
   beforeDestroy() {
     if (this.timer) {
       clearTimeout(this.timer);
+      this.timer = null;
     }
     if (this.graph) {
-      this.graph.destroy();
       this.graph = null;
     }
   },
@@ -602,7 +602,7 @@ export default {
           this.graphData.nodes.push({
             id: dm.id + '',
             label: dm.num,
-            type: "port-node" + this.mountNodeId,
+            type: "port-node",
             direction: dm.direction,
             x: dm.x,
             y: dm.y,
@@ -617,7 +617,7 @@ export default {
           this.graphData.nodes.push({
             id: dm.id + '',
             label: dm.num,
-            type: "port-node" + this.mountNodeId,
+            type: "port-node",
             direction: dm.direction,
             x: dm.x,
             y: dm.y,
@@ -632,7 +632,7 @@ export default {
           this.graphData.nodes.push({
             id: dm.id + '',
             label: dm.num,
-            type: "port-node" + this.mountNodeId,
+            type: "port-node",
             direction: dm.direction,
             x: dm.x,
             y: dm.y,
@@ -653,7 +653,7 @@ export default {
           this.graphData.nodes.push({
             id: dm.id + '',
             label: dm.num,
-            type: "port-node" + this.mountNodeId,
+            type: "port-node",
             direction: dm.direction,
             x: dm.x,
             y: dm.y,
@@ -722,7 +722,7 @@ export default {
                   this.graphData.nodes.push({
                     id: dm.id + '_' + portInfo.id,
                     label: pcbIndex + 1,
-                    type: "port-node" + this.mountNodeId,
+                    type: "port-node",
                     direction: portInfo.direction,
                     x: portX,
                     y: portY,
@@ -742,7 +742,7 @@ export default {
             this.graphData.nodes.push({
               id: dm.id + '',
               label: index + 1,
-              type: "port-node" + this.mountNodeId,
+              type: "port-node",
               direction: dm.direction,
               x: dm.x,
               y: dm.y,

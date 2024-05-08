@@ -10,234 +10,238 @@ export default {
     }
   },
   mounted() {
-    const _this = this
-    G6.registerNode(
-      'port-node' + _this.mountNodeId,
-      {
-        /**
-         * 绘制节点，包含文本
-         * @param  {Object} cfg 节点的配置项
-         * @param  {G.Group} group 图形分组，节点中图形对象的容器
-         * @return {G.Shape} 返回一个绘制的图形作为 keyShape，通过 node.get('keyShape') 可以获取。
-         * 关于 keyShape 可参考文档 核心概念-节点/边/Combo-图形 Shape 与 keyShape
-         */
-        draw(cfg, group) {
-          let {label, portType, blankNode, direction, portData, pcbSlotWidth, pcbSlotHeight, pcbSlotImg, pcb, slotData} = cfg;
-          let nodeWidth = 0
-          let nodeHeight = 0
-          let img = ''
-          if(portType === 4) {
-            nodeWidth = pcbSlotWidth || 340
-            nodeHeight = pcbSlotHeight || 50
-            img = pcbSlotImg
-          } else {
-            if(pcb) { // pcb不为空，说明是板卡中的端口
-              nodeWidth = portType == 1 ? pcb.portIcon['electric'].width : portType == 2 ? pcb.portIcon['optical'].width : pcb.portIcon['hybrid'].width
-              nodeHeight = portType == 1 ? pcb.portIcon['electric'].height : portType == 2 ? pcb.portIcon['optical'].height : pcb.portIcon['hybrid'].height
-              img = portType == 1 ? pcb.portIcon['electric'].working : portType == 2 ? pcb.portIcon['optical'].working : pcb.portIcon['hybrid'].working?.split(",")[0]
-              if (portData != null) {
-                if (portData.ifAdminStatus == 1) { // 启用
-                  if (portData.ifOperStatus == 1) { // 连接
-                    img = portType == 1 ? pcb.portIcon['electric'].working : portType == 2 ? pcb.portIcon['optical'].working : portData.type == '电口' ? pcb.portIcon['hybrid'].working?.split(",")[0] : pcb.portIcon['hybrid'].working?.split(",")[1]
-                  } else if (portData.ifOperStatus == 2) { // 未连接
-                    img = portType == 1 ? pcb.portIcon['electric'].notWorking : portType == 2 ? pcb.portIcon['optical'].notWorking : pcb.portIcon['hybrid'].notWorking
-                  }
-                } else if (portData.ifAdminStatus == 2) { // 禁用
-                  img = portType == 1 ? pcb.portIcon['electric'].shutDown : portType == 2 ? pcb.portIcon['optical'].shutDown : pcb.portIcon['hybrid'].shutDown
-                }
-              }
+    if(!this.$store.getters.portNodeRegisted) {
+      this.$store.dispatch("app/setPortNodeRegisted")
+      const _this = this
+      G6.registerNode(
+        'port-node',
+        {
+          /**
+           * 绘制节点，包含文本
+           * @param  {Object} cfg 节点的配置项
+           * @param  {G.Group} group 图形分组，节点中图形对象的容器
+           * @return {G.Shape} 返回一个绘制的图形作为 keyShape，通过 node.get('keyShape') 可以获取。
+           * 关于 keyShape 可参考文档 核心概念-节点/边/Combo-图形 Shape 与 keyShape
+           */
+          draw(cfg, group) {
+            let {label, portType, blankNode, direction, portData, pcbSlotWidth, pcbSlotHeight, pcbSlotImg, pcb, slotData} = cfg;
+            let nodeWidth = 0
+            let nodeHeight = 0
+            let img = ''
+            if(portType === 4) {
+              nodeWidth = pcbSlotWidth || 340
+              nodeHeight = pcbSlotHeight || 50
+              img = pcbSlotImg
             } else {
-              nodeWidth = portType == 1 ? _this.form.panel.portIcon['electric'].width : portType == 2 ? _this.form.panel.portIcon['optical'].width : _this.form.panel.portIcon['hybrid'].width
-              nodeHeight = portType == 1 ? _this.form.panel.portIcon['electric'].height : portType == 2 ? _this.form.panel.portIcon['optical'].height : _this.form.panel.portIcon['hybrid'].height
-              if (blankNode) { // 空白
-                img = portType == 1 ? _this.form.panel.portIcon['electric'].blank : portType == 2 ? _this.form.panel.portIcon['optical'].blank : _this.form.panel.portIcon['hybrid'].blank
-              } else {
-                img = portType == 1 ? _this.form.panel.portIcon['electric'].working : portType == 2 ? _this.form.panel.portIcon['optical'].working : _this.form.panel.portIcon['hybrid'].working?.split(",")[0]
+              if(pcb) { // pcb不为空，说明是板卡中的端口
+                nodeWidth = portType == 1 ? pcb.portIcon['electric'].width : portType == 2 ? pcb.portIcon['optical'].width : pcb.portIcon['hybrid'].width
+                nodeHeight = portType == 1 ? pcb.portIcon['electric'].height : portType == 2 ? pcb.portIcon['optical'].height : pcb.portIcon['hybrid'].height
+                img = portType == 1 ? pcb.portIcon['electric'].working : portType == 2 ? pcb.portIcon['optical'].working : pcb.portIcon['hybrid'].working?.split(",")[0]
                 if (portData != null) {
                   if (portData.ifAdminStatus == 1) { // 启用
                     if (portData.ifOperStatus == 1) { // 连接
-                      img = portType == 1 ? _this.form.panel.portIcon['electric'].working : portType == 2 ? _this.form.panel.portIcon['optical'].working : portData.type == '电口' ? _this.form.panel.portIcon['hybrid'].working?.split(",")[0] : _this.form.panel.portIcon['hybrid'].working?.split(",")[1]
+                      img = portType == 1 ? pcb.portIcon['electric'].working : portType == 2 ? pcb.portIcon['optical'].working : portData.type == '电口' ? pcb.portIcon['hybrid'].working?.split(",")[0] : pcb.portIcon['hybrid'].working?.split(",")[1]
                     } else if (portData.ifOperStatus == 2) { // 未连接
-                      img = portType == 1 ? _this.form.panel.portIcon['electric'].notWorking : portType == 2 ? _this.form.panel.portIcon['optical'].notWorking : _this.form.panel.portIcon['hybrid'].notWorking
+                      img = portType == 1 ? pcb.portIcon['electric'].notWorking : portType == 2 ? pcb.portIcon['optical'].notWorking : pcb.portIcon['hybrid'].notWorking
                     }
                   } else if (portData.ifAdminStatus == 2) { // 禁用
-                    img = portType == 1 ? _this.form.panel.portIcon['electric'].shutDown : portType == 2 ? _this.form.panel.portIcon['optical'].shutDown : _this.form.panel.portIcon['hybrid'].shutDown
+                    img = portType == 1 ? pcb.portIcon['electric'].shutDown : portType == 2 ? pcb.portIcon['optical'].shutDown : pcb.portIcon['hybrid'].shutDown
+                  }
+                }
+              } else {
+                nodeWidth = portType == 1 ? _this.form.panel.portIcon['electric'].width : portType == 2 ? _this.form.panel.portIcon['optical'].width : _this.form.panel.portIcon['hybrid'].width
+                nodeHeight = portType == 1 ? _this.form.panel.portIcon['electric'].height : portType == 2 ? _this.form.panel.portIcon['optical'].height : _this.form.panel.portIcon['hybrid'].height
+                if (blankNode) { // 空白
+                  img = portType == 1 ? _this.form.panel.portIcon['electric'].blank : portType == 2 ? _this.form.panel.portIcon['optical'].blank : _this.form.panel.portIcon['hybrid'].blank
+                } else {
+                  img = portType == 1 ? _this.form.panel.portIcon['electric'].working : portType == 2 ? _this.form.panel.portIcon['optical'].working : _this.form.panel.portIcon['hybrid'].working?.split(",")[0]
+                  if (portData != null) {
+                    if (portData.ifAdminStatus == 1) { // 启用
+                      if (portData.ifOperStatus == 1) { // 连接
+                        img = portType == 1 ? _this.form.panel.portIcon['electric'].working : portType == 2 ? _this.form.panel.portIcon['optical'].working : portData.type == '电口' ? _this.form.panel.portIcon['hybrid'].working?.split(",")[0] : _this.form.panel.portIcon['hybrid'].working?.split(",")[1]
+                      } else if (portData.ifOperStatus == 2) { // 未连接
+                        img = portType == 1 ? _this.form.panel.portIcon['electric'].notWorking : portType == 2 ? _this.form.panel.portIcon['optical'].notWorking : _this.form.panel.portIcon['hybrid'].notWorking
+                      }
+                    } else if (portData.ifAdminStatus == 2) { // 禁用
+                      img = portType == 1 ? _this.form.panel.portIcon['electric'].shutDown : portType == 2 ? _this.form.panel.portIcon['optical'].shutDown : _this.form.panel.portIcon['hybrid'].shutDown
+                    }
                   }
                 }
               }
             }
-          }
-
-          const transform = ext.transform;
-          const keyShape = group.addShape('rect', {
-            attrs: {
-              x: -nodeWidth / 2,
-              y: -nodeHeight / 2,
-              width: nodeWidth,
-              height: nodeHeight,
-              portType: portType,
-            },
-            name: 'port-rect-shape',
-            draggable: true,
-          });
-          let keyShapeMatrix = keyShape.getMatrix();
-          if (!keyShapeMatrix) keyShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
-          let newKeyShapeMatrix = null
-          if(pcb) { 
-            newKeyShapeMatrix = transform(keyShapeMatrix, [
-             ['r', Math.PI / 2 * (slotData.direction - 1 + direction - 1)]
-           ])
-          } else {
-            newKeyShapeMatrix = transform(keyShapeMatrix, [
-              ['r', Math.PI / 2 * (direction - 1)]
-            ])
-          }
-          keyShape.setMatrix(newKeyShapeMatrix)
-          
-          if(img) {
-            let imgShape = null
-            if(portType === 4) {
-              let image = new Image();
-              image.onload = () => {
+  
+            const transform = ext.transform;
+            const keyShape = group.addShape('rect', {
+              attrs: {
+                x: -nodeWidth / 2,
+                y: -nodeHeight / 2,
+                width: nodeWidth,
+                height: nodeHeight,
+                portType: portType,
+              },
+              name: 'port-rect-shape',
+              draggable: true,
+            });
+            let keyShapeMatrix = keyShape.getMatrix();
+            if (!keyShapeMatrix) keyShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+            let newKeyShapeMatrix = null
+            if(pcb) { 
+              newKeyShapeMatrix = transform(keyShapeMatrix, [
+               ['r', Math.PI / 2 * (slotData.direction - 1 + direction - 1)]
+             ])
+            } else {
+              newKeyShapeMatrix = transform(keyShapeMatrix, [
+                ['r', Math.PI / 2 * (direction - 1)]
+              ])
+            }
+            keyShape.setMatrix(newKeyShapeMatrix)
+            
+            if(img) {
+              let imgShape = null
+              if(portType === 4) {
+                let image = new Image();
+                image.onload = () => {
+                  imgShape = group.addShape('image', {
+                    attrs: {
+                      x: -image.width / 2,
+                      y: -image.height / 2,
+                      width: image.width,
+                      height: image.height,
+                      img: image,
+                    },
+                    name: 'port-image-shape',
+                    draggable: false,
+                  });
+                  let imgShapeMatrix = imgShape.getMatrix();
+                  if (!imgShapeMatrix) imgShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+                  const newImgShapeMatrix = transform(imgShapeMatrix, [
+                    ['r', Math.PI / 2 * (direction - 1) ]
+                  ])
+                  imgShape.setMatrix(newImgShapeMatrix)
+                };
+                image.src = 'ops/api/v1/icon/download/' + img;
+              } else {
                 imgShape = group.addShape('image', {
                   attrs: {
-                    x: -image.width / 2,
-                    y: -image.height / 2,
-                    width: image.width,
-                    height: image.height,
-                    img: image,
+                    x: -nodeWidth / 2,
+                    y: -nodeHeight / 2,
+                    width: nodeWidth,
+                    height: nodeHeight,
+                    img: 'ops/api/v1/icon/download/' + img,
                   },
                   name: 'port-image-shape',
                   draggable: false,
                 });
                 let imgShapeMatrix = imgShape.getMatrix();
                 if (!imgShapeMatrix) imgShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
-                const newImgShapeMatrix = transform(imgShapeMatrix, [
-                  ['r', Math.PI / 2 * (direction - 1) ]
-                ])
+                let newImgShapeMatrix = null
+                if(pcb) {
+                  newImgShapeMatrix = transform(imgShapeMatrix, [
+                    ['r', Math.PI / 2 * (slotData.direction - 1 + direction - 1) ]
+                  ])
+                } else {
+                  newImgShapeMatrix = transform(imgShapeMatrix, [
+                    ['r', Math.PI / 2 * (direction - 1) ]
+                  ])
+                }
                 imgShape.setMatrix(newImgShapeMatrix)
-              };
-              image.src = 'ops/api/v1/icon/download/' + img;
-            } else {
-              imgShape = group.addShape('image', {
-                attrs: {
-                  x: -nodeWidth / 2,
-                  y: -nodeHeight / 2,
-                  width: nodeWidth,
-                  height: nodeHeight,
-                  img: 'ops/api/v1/icon/download/' + img,
-                },
-                name: 'port-image-shape',
-                draggable: false,
-              });
-              let imgShapeMatrix = imgShape.getMatrix();
-              if (!imgShapeMatrix) imgShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
-              let newImgShapeMatrix = null
-              if(pcb) {
-                newImgShapeMatrix = transform(imgShapeMatrix, [
-                  ['r', Math.PI / 2 * (slotData.direction - 1 + direction - 1) ]
-                ])
-              } else {
-                newImgShapeMatrix = transform(imgShapeMatrix, [
-                  ['r', Math.PI / 2 * (direction - 1) ]
-                ])
               }
-              imgShape.setMatrix(newImgShapeMatrix)
             }
-          }
-
-          if (_this.form.panel.showType != 3 && portType !== 4) {
-            if(pcb) {
-              const textShape = group.addShape('text', {
-                attrs: {
-                  x: 0,
-                  y: 0,
-                  textAlign: ((slotData.direction + direction) % 4 == 2 || (slotData.direction + direction) % 4 == 0)? 'center': (slotData.direction + direction) % 4 == 3? 'left': 'right',
-                  textBaseline: 'middle',
-                  text: label,
-                  fontSize: 14,
-                  fill: pcb.fontColor ? pcb.fontColor : '#FFFFFF'
-                },
-                name: 'port-text-shape',
-              });
-              let textShapeMatrix = textShape.getMatrix();
-              if (!textShapeMatrix) textShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
-              const offsetX = ((slotData.direction + direction) % 4 == 2 || (slotData.direction + direction) % 4 == 0) ? 0 : (slotData.direction + direction) % 4 == 3 ? (nodeHeight / 2) : (-nodeHeight / 2)
-              const offsetY = ((slotData.direction + direction) % 4 == 3 || (slotData.direction + direction) % 4 == 1) ? 0 : (slotData.direction + direction) % 4 == 2 ? (-nodeHeight / 2 - 6) : (nodeHeight / 2 + 9)
-              const newTextShapeMatrix = transform(textShapeMatrix, [
-                // ['r', Math.PI / 2 * (direction - 1) ],
-                ['t', offsetX, offsetY]
-              ])
-              textShape.setMatrix(newTextShapeMatrix)
-            } else {
-              const textShape = group.addShape('text', {
-                attrs: {
-                  x: 0,
-                  y: 0,
-                  textAlign: (direction == 1 || direction == 3)? 'center': direction == 2? 'left': 'right',
-                  textBaseline: 'middle',
-                  text: label,
-                  fontSize: 14,
-                  fill: _this.form.panel.fontColor ? _this.form.panel.fontColor : '#FFFFFF'
-                },
-                name: 'port-text-shape',
-              });
-              let textShapeMatrix = textShape.getMatrix();
-              if (!textShapeMatrix) textShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
   
-              const offsetX = (direction == 1 || direction == 3) ? 0 : direction == 2 ? (nodeHeight / 2) : (-nodeHeight / 2)
-              const offsetY = (direction == 2 || direction == 4) ? 0 : direction == 1 ? (-nodeHeight / 2 - 6) : (nodeHeight / 2 + 9)
-  
-              const newTextShapeMatrix = transform(textShapeMatrix, [
-                // ['r', Math.PI / 2 * (direction - 1) ],
-                ['t', offsetX, offsetY]
-              ])
-              textShape.setMatrix(newTextShapeMatrix)
+            if (_this.form.panel.showType != 3 && portType !== 4) {
+              if(pcb) {
+                const textShape = group.addShape('text', {
+                  attrs: {
+                    x: 0,
+                    y: 0,
+                    textAlign: ((slotData.direction + direction) % 4 == 2 || (slotData.direction + direction) % 4 == 0)? 'center': (slotData.direction + direction) % 4 == 3? 'left': 'right',
+                    textBaseline: 'middle',
+                    text: label,
+                    fontSize: 14,
+                    fill: pcb.fontColor ? pcb.fontColor : '#FFFFFF'
+                  },
+                  name: 'port-text-shape',
+                });
+                let textShapeMatrix = textShape.getMatrix();
+                if (!textShapeMatrix) textShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+                const offsetX = ((slotData.direction + direction) % 4 == 2 || (slotData.direction + direction) % 4 == 0) ? 0 : (slotData.direction + direction) % 4 == 3 ? (nodeHeight / 2) : (-nodeHeight / 2)
+                const offsetY = ((slotData.direction + direction) % 4 == 3 || (slotData.direction + direction) % 4 == 1) ? 0 : (slotData.direction + direction) % 4 == 2 ? (-nodeHeight / 2 - 6) : (nodeHeight / 2 + 9)
+                const newTextShapeMatrix = transform(textShapeMatrix, [
+                  // ['r', Math.PI / 2 * (direction - 1) ],
+                  ['t', offsetX, offsetY]
+                ])
+                textShape.setMatrix(newTextShapeMatrix)
+              } else {
+                const textShape = group.addShape('text', {
+                  attrs: {
+                    x: 0,
+                    y: 0,
+                    textAlign: (direction == 1 || direction == 3)? 'center': direction == 2? 'left': 'right',
+                    textBaseline: 'middle',
+                    text: label,
+                    fontSize: 14,
+                    fill: _this.form.panel.fontColor ? _this.form.panel.fontColor : '#FFFFFF'
+                  },
+                  name: 'port-text-shape',
+                });
+                let textShapeMatrix = textShape.getMatrix();
+                if (!textShapeMatrix) textShapeMatrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+    
+                const offsetX = (direction == 1 || direction == 3) ? 0 : direction == 2 ? (nodeHeight / 2) : (-nodeHeight / 2)
+                const offsetY = (direction == 2 || direction == 4) ? 0 : direction == 1 ? (-nodeHeight / 2 - 6) : (nodeHeight / 2 + 9)
+    
+                const newTextShapeMatrix = transform(textShapeMatrix, [
+                  // ['r', Math.PI / 2 * (direction - 1) ],
+                  ['t', offsetX, offsetY]
+                ])
+                textShape.setMatrix(newTextShapeMatrix)
+              }
             }
-          }
-          return keyShape;
+            return keyShape;
+          },
+          /**
+           * 绘制后的附加操作，默认没有任何操作
+           * @param  {Object} cfg 节点的配置项
+           * @param  {G.Group} group 图形分组，节点中图形对象的容器
+           */
+          // afterDraw(cfg, group) { },
+          /**
+           * 更新节点，包含文本
+           * @override
+           * @param  {Object} cfg 节点的配置项
+           * @param  {Node} node 节点
+           */
+          // https://github.com/antvis/G6/issues/2082 百度搜索少见的有用
+          update: undefined,
+          /**
+           * 更新节点后的操作，一般同 afterDraw 配合使用
+           * @override
+           * @param  {Object} cfg 节点的配置项
+           * @param  {Node} node 节点
+           */
+          // afterUpdate(cfg, node) { },
+          /**
+           * 响应节点的状态变化。
+           * 在需要使用动画来响应状态变化时需要被复写，其他样式的响应参见下文提及的 [配置状态样式] 文档
+           * @param  {String} name 状态名称
+           * @param  {Object} value 状态值
+           * @param  {Node} node 节点
+           */
+          // setState(name, value, node) {
+          // },
+          /**
+           * 获取锚点（相关边的连入点）
+           * @param  {Object} cfg 节点的配置项
+           * @return {Array|null} 锚点（相关边的连入点）的数组,如果为 null，则没有控制点
+           */
+          // getAnchorPoints(cfg) { },
         },
-        /**
-         * 绘制后的附加操作，默认没有任何操作
-         * @param  {Object} cfg 节点的配置项
-         * @param  {G.Group} group 图形分组，节点中图形对象的容器
-         */
-        // afterDraw(cfg, group) { },
-        /**
-         * 更新节点，包含文本
-         * @override
-         * @param  {Object} cfg 节点的配置项
-         * @param  {Node} node 节点
-         */
-        // https://github.com/antvis/G6/issues/2082 百度搜索少见的有用
-        update: undefined,
-        /**
-         * 更新节点后的操作，一般同 afterDraw 配合使用
-         * @override
-         * @param  {Object} cfg 节点的配置项
-         * @param  {Node} node 节点
-         */
-        // afterUpdate(cfg, node) { },
-        /**
-         * 响应节点的状态变化。
-         * 在需要使用动画来响应状态变化时需要被复写，其他样式的响应参见下文提及的 [配置状态样式] 文档
-         * @param  {String} name 状态名称
-         * @param  {Object} value 状态值
-         * @param  {Node} node 节点
-         */
-        // setState(name, value, node) {
-        // },
-        /**
-         * 获取锚点（相关边的连入点）
-         * @param  {Object} cfg 节点的配置项
-         * @return {Array|null} 锚点（相关边的连入点）的数组,如果为 null，则没有控制点
-         */
-        // getAnchorPoints(cfg) { },
-      },
-      // 继承内置节点类型的名字，例如基类 'single-node'，或 'circle', 'rect' 等
-      // 当不指定该参数则代表不继承任何内置节点类型
-      'image',
-    );
+        // 继承内置节点类型的名字，例如基类 'single-node'，或 'circle', 'rect' 等
+        // 当不指定该参数则代表不继承任何内置节点类型
+        'image',
+      );
+
+    }
 
   },
   methods: {
