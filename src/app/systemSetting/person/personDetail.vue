@@ -29,7 +29,7 @@
                         <div class="avater">
                           <div class="avater-img">
                             <hite-img :code="form.avatar" v-if="form.avatar" style="height: 100%; width: 100%; border-radius: 8px;" />
-                            <img src="@/icons/img/avatar.png" v-else alt="默认头像" style="height: 100%; width: 100%; border-radius: 8px;" />
+                            <img src="@/icons/img/avatar-man.png" v-else alt="默认头像" style="height: 100%; width: 100%; border-radius: 8px;" />
                           </div>
                           <div class="avater-sex">
                             <div class="sex-div" :style="form.gender == '1'? 'background: #147BF4': 'color:'+ $$theme == 'dark'? '#FFFFFF': '#d9d9d9'">
@@ -69,11 +69,11 @@
                     </hite-form-item>
                   </el-col>
                 </el-row>
-              </main> 
+              </main>
             </hite-collapse-item>
           </hite-collapse>
         </hite-form>
-      </section>  
+      </section>
     </section>
 </div>
 
@@ -115,8 +115,8 @@
           // cursor: pointer;
           display: flex;
           .sex-div {
-            width: 20px; 
-            height: 20px; 
+            width: 20px;
+            height: 20px;
             vertical-align: middle;
             text-align: center;
             border-radius: 2px 2px 2px 2px;
@@ -132,4 +132,9 @@
     flex-direction: column;
   }
 
+  ::v-deep {
+    .img-noImg {
+      border: none;
+    }
+  }
 </style>

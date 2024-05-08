@@ -9,7 +9,7 @@
       <div class="avatar-wraper" @click="openUserInfoDialog">
         <div class="avater-img">
           <hite-img :code="personForm.avatar" v-if="personForm.avatar" style="height: 100%; width: 100%;"/>
-          <img referrerpolicy="no-referrer" src="@/icons/img/avatar.png" v-else style="width: 100%; height: 100%;"/>
+          <img referrerpolicy="no-referrer" src="@/icons/img/avatar-man.png" v-else style="width: 100%; height: 100%;"/>
         </div>
       </div>
       <el-dropdown>
@@ -33,7 +33,7 @@
         <div class="tip-avatar">
           <div class="user-avatar">
             <hite-img :code="personForm.avatar" v-if="personForm.avatar" style="height: 100%; width: 100%;"/>
-            <img referrerpolicy="no-referrer" src="@/icons/img/avatar.png" v-else style="width: 100%; height: 100%;"/>
+            <img referrerpolicy="no-referrer" src="@/icons/img/avatar-man.png" v-else style="width: 100%; height: 100%;"/>
           </div>
           <div class="user-sub-avatar">
             <svg-icon icon-class="female-logo" style="width: 100%; height: 100%;"

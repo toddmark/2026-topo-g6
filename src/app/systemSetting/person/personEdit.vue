@@ -34,7 +34,7 @@
                         <div class="avater">
                           <img-setting ref="imgSetting" v-model="form.avatar" :category="'avatar.default'" :system="true">
                             <template #blank>
-                              <img src="@/icons/img/avatar.png" alt="默认头像" style="height: 100%; width: 100%; border-radius: 8px;" />
+                              <img src="@/icons/img/avatar-man.png" alt="默认头像" style="height: 100%; width: 100%; border-radius: 8px;" />
                             </template>
                           </img-setting>
                           <div class="avater-sex">
@@ -232,5 +232,11 @@
     height: 100%;
     display: flex;
     flex-direction: column;
+  }
+
+  ::v-deep {
+    .img-noImg {
+      border: none;
+    }
   }
 </style>

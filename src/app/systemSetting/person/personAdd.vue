@@ -33,7 +33,7 @@
                         <div class="avater">
                           <img-setting ref="imgSetting" v-model="form.avatar" :category="'avatar.default'" :system="true">
                             <template #blank>
-                              <img src="@/icons/img/avatar.png" alt="默认头像" style="height: 100%; width: 100%; border-radius: 8px;" />
+                              <img src="@/icons/img/avatar-man.png" alt="默认头像" style="height: 100%; width: 100%; border-radius: 8px;" />
                             </template>
                           </img-setting>
                           <div class="avater-sex">
@@ -81,7 +81,7 @@
                     </hite-form-item>
                   </el-col>
                 </el-row>
-              </main> 
+              </main>
             </hite-collapse-item>
           </hite-collapse>
         </hite-form>
@@ -140,7 +140,7 @@
     </hite-dialog>
     <hite-dialog title="部门" :visible.sync="dialogDepartmentVisible" width="40%" height="80%" @close="dialogDepartmentVisible = false">
       <div class="dialog-wrapper dialog-form">
-        <org-tree 
+        <org-tree
           :nodeClick="getOrgS"
           :nodeId="form.departmentId"
           trigger-click-on-load
@@ -215,8 +215,8 @@
           cursor: pointer;
           display: flex;
           .sex-div {
-            width: 20px; 
-            height: 20px; 
+            width: 20px;
+            height: 20px;
             vertical-align: middle;
             text-align: center;
             border-radius: 2px 2px 2px 2px;
@@ -235,5 +235,11 @@
     height: 100%;
     display: flex;
     flex-direction: column;
+  }
+
+  ::v-deep {
+    .img-noImg {
+      border: none;
+    }
   }
 </style>
