@@ -24,7 +24,7 @@
         }"
       >
         <div ref="mountNode" class="mount-node" :id="mountNodeId"></div>
-        <div v-if="!loadTopo && config.topoAlarm && !isEdit" class="topo-alarm">
+        <div v-if="!loadTopo && config.topoAlarm" class="topo-alarm">
           <TopoAlarm
             ref="topoAlarm"
             :topologyId="currentTopoId"
@@ -225,24 +225,24 @@ const originConfigInit = {
   nodeStyle: "normal" || "card",
   alarmConf: [
     {
-      index: '0',
+      index: "0",
       title: "当前告警",
       alarmLevel: [],
       alarmStatus: "ALARM",
       alarmType: ["perf"],
     },
     {
-      index: '1',
+      index: "1",
       title: "历史告警",
       alarmLevel: [],
       alarmStatus: "RECOVER",
       alarmType: ["perf"],
     },
     {
-      index: '2',
+      index: "2",
       title: "Trap告警",
       alarmLevel: [],
-      alarmStatus: "ALARM",
+      alarmStatus: "",
       alarmType: ["trap"],
     },
   ],
@@ -321,6 +321,7 @@ export default {
       onvifConfig: getOnvifConfig(),
       isSaving: false,
       loadTopo: false,
+      resizeObserver: null,
     };
   },
 
@@ -372,6 +373,15 @@ export default {
     //   // this.listenLineColorStyle(mock);
     //   this.listenLineDashStyle(mock);
     // }, 4000);
+    this.resizeObserver = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        const width = entry.target.getBoundingClientRect().width;
+        if (this.$refs.topoAlarm) {
+          this.$refs.topoAlarm.$el.style.width = width + "px";
+        }
+      }
+    });
+    this.resizeObserver.observe(this.$refs.topoTool.$el);
   },
 
   activated() {
@@ -393,6 +403,8 @@ export default {
       this.graph.destroy();
       this.graph = null;
     }
+    this.resizeObserver.disconnect();
+    this.resizeObserver = null;
   },
 
   updated() {},
@@ -533,10 +545,10 @@ export default {
               if (!existedResourceIds.includes(element.resourceId)) {
                 if (!element.config) {
                   element.config = {
-                    hasDeleted: true,
+                    // hasDeleted: true,
                   };
                 } else {
-                  element.config.hasDeleted = true;
+                  // element.config.hasDeleted = true;
                 }
               }
             }
@@ -1715,7 +1727,7 @@ export default {
   .topo-alarm {
     position: absolute;
     bottom: 6px;
-    width: calc(100% - 500px);
+    width: 1420px;
   }
 }
 </style>

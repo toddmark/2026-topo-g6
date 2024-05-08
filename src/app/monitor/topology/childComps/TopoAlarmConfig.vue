@@ -44,6 +44,7 @@
               <hite-radio-group
                 v-model="form.alarmStatus"
                 :options="[
+                  { label: '不限', value: '' },
                   { label: '当前告警', value: 'ALARM' },
                   { label: '历史告警', value: 'RECOVER' },
                 ]"

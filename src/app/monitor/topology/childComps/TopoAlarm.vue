@@ -9,7 +9,7 @@
     >
       <el-tab-pane v-for="tab in tabs" :name="tab.index" :key="tab.index">
         <span slot="label">
-          <el-badge :value="tab.count" class="item">
+          <el-badge :hidden="tab.count < 1" :value="tab.count" class="item" :max="99">
             {{ tab.title }}
           </el-badge>
         </span>
