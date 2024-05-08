@@ -141,6 +141,11 @@
     </hite-dialog>
 
     <hite-beeper
+      type="websocket"
+      topics="alarm_change"
+      @beep="initAlarmCount"
+    ></hite-beeper>
+    <hite-beeper
       v-if="isBeeper"
       type="timer"
       :timeout="1"
@@ -173,7 +178,7 @@ export default {
       tableConfig: {
         selectMode: false,
         refresh: {
-          // topics: "alarm_change",
+          topics: "alarm_change",
         },
         cellStyleFun: ({ row, column, rowIndex, columnIndex }) => {
           if (
@@ -369,7 +374,6 @@ export default {
           }
           this.tableLoaded = true;
           this.isBeeper = true;
-          // this.getTable(this.activeName);
         }
       });
 
@@ -565,6 +569,9 @@ export default {
           }
         });
       }
+    },
+    initAlarmCount() {
+      this.getConfig();
     },
   },
 };
