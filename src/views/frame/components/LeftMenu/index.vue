@@ -3,7 +3,7 @@
     <el-menu class="left_menu" :show-timeout="200"
       :default-active="activeName" :collapse="false" ref="leftMenu">
       <template v-for="item in items">
-        <left-item :key="item.name" :base-path="basePath" :activeName="activeName" :item="item" v-if="isShow" :level="2" :openSubMenu="openSubMenu"/>
+        <left-item :key="item.name" :activeName="activeName" :item="item" v-if="isShow" :level="2" :openSubMenu="openSubMenu"/>
       </template>
     </el-menu>
   </div>
@@ -24,7 +24,6 @@ export default {
   data() {
     return {
       isShow: false,
-      basePath: ""
     };
   },
   created() {
@@ -34,7 +33,6 @@ export default {
     init(){
       this.isShow = false;
       this.$nextTick(() => {
-        this.basePath = this.$store.state.menus.childrenMenus && this.$store.state.menus.childrenMenus.name || [];
         this.isShow = true;
         if (this.$route.meta.isLeaf) { // 是叶子节点
           this.$toPage({ name: this.$route.name, query: this.getOtherQuery(this.$route.query) })

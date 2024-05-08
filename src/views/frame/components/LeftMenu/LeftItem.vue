@@ -13,7 +13,7 @@
           v-else-if="level === 2" />
         <span class="menu-text text-title">{{ item.title }}</span>
       </div>
-      <left-item v-for="(child, index) in item.children" :index="child.name" :key="index" :item="child" :base-path="resolvePath(item.name)" :level="level + 1"></left-item>
+      <left-item v-for="(child, index) in item.children" :index="child.name" :key="index" :item="child" :level="level + 1"></left-item>
     </el-submenu>
   </div>
   <div style="display: contents;" v-else>
@@ -60,9 +60,6 @@ export default {
       type: Object,
       required: true
     },
-    basePath: {
-      type: String
-    },
     level: {
       type: Number,
       default: 2
@@ -88,10 +85,6 @@ export default {
     }
   },
   methods: {
-    resolvePath(routePath) {
-      var res = path.resolve(this.basePath, routePath);
-      return res;
-    },
     toPage(data) {
       this.$toPage({name: data.name})
     },
