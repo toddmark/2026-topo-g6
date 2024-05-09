@@ -59,7 +59,7 @@ export default {
         id: null,
         name: "",
         parameters: {},
-        protocol: "",
+        protocol: "snmp",
         resourceClass: ""
       },
       hasUsernameProtocols,
