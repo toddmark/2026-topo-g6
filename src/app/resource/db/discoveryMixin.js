@@ -100,7 +100,7 @@ export default {
       this.discovery.plan.metaClasses = [metaName];
 
       //增加特殊参数，用于对未知设备和未知交换机进行识别
-      if (metaName === "ipDevice" || metaName === "unknownSwitch" || data.name === "etherSwitch") {
+      if (metaName === "ipDevice" || metaName === "unknownSwitch" || metaName === "etherSwitch") {
         this.discovery.plan.flushMetaClass = true;
       }
 
@@ -115,7 +115,7 @@ export default {
       this.discovery.plan.metaClasses = [row.metaClass];
 
       //增加特殊参数，用于对未知设备和未知交换机进行识别
-      if (row.metaClass === "ipDevice" || row.metaClass === "unknownSwitch" || data.name === "etherSwitch") {
+      if (row.metaClass === "ipDevice" || row.metaClass === "unknownSwitch" || row.metaClass === "etherSwitch") {
         this.discovery.plan.flushMetaClass = true;
       }
 
