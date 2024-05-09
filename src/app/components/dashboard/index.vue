@@ -79,6 +79,7 @@
 <style lang="scss">
 .dashboardMeta-container {
   height: 100%;
+  background: var(--dashboard-bg);
   .dashboardMeta-main {
     height: 100%;
     overflow: auto;

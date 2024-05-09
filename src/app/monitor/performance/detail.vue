@@ -11,7 +11,6 @@
 <style lang="scss" scoped>
   .performance-detail {
     overflow: auto;
-    background: var(--dashboard-bg);
     .main-content {
       height: 100%;
       ::v-deep .header-center {
