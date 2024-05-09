@@ -310,7 +310,7 @@
                   ></hite-filter-panel>
                 </hite-form-item> -->
                 <hite-form-item label="IP范围">
-                  <hite-ip-range v-model="form.conditions" :multiple="true"></hite-ip-range>
+                  <hite-ip-range v-model="form.conditions" :multiple="true" :disabled="true"></hite-ip-range>
                 </hite-form-item>
               </main>
             </hite-collapse-item>
