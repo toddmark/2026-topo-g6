@@ -404,9 +404,10 @@ export default {
         })
       } else {
         if (this.recheck) {
+          let id = this.select.item.id
           let formName = this.__getMetaForm(this.select.item.metaClass, "RESOURCE", "config");
-          formDataService.get(formName, this.select.item.id).then(res => {
-            this.setData(res, this.select.item.id);
+          formDataService.get(formName, id).then(res => {
+            this.setData(res, id);
             this.$emit("load", this.data)
           }).catch(err => { })
         } else {
