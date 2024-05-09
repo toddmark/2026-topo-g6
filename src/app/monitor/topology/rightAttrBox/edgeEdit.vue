@@ -572,7 +572,8 @@ export default {
     tipInfoEdit() {
       this.tipInfoBtnEdit = true;
       this.form.config.tipInfoDisabled = true;
-      this.$emit("updateNodeInfo", this.form);
+      this.emitUpdateNodeInfo()
+      // this.$emit("updateNodeInfo", this.form);
     },
 
     tipInfoReset() {
@@ -582,7 +583,9 @@ export default {
       this.form.config.tipInfo = [];
       this.tipInfoTreeData = JSON.parse(JSON.stringify(this.origin.tipInfo));
       this.$refs.tipInfoList?.setCheckedKeys(this.origin.tipInfo);
-      this.$emit("updateNodeInfo", this.form);
+
+      this.emitUpdateNodeInfo()
+      // this.$emit("updateNodeInfo", this.form);
     },
 
     contextMenuEdit() {
@@ -591,7 +594,8 @@ export default {
       // this.form.config.contextMenuInfo = [];
       this.contextMenuTreeData = JSON.parse(JSON.stringify(RIGHT_MENU));
       this.$refs.contextMenuList?.setCheckedKeys(RIGHT_MENU);
-      this.$emit("updateNodeInfo", this.form);
+      this.emitUpdateNodeInfo()
+      // this.$emit("updateNodeInfo", this.form);
     },
 
     contextMenuReset() {
@@ -600,7 +604,8 @@ export default {
       this.form.config.contextMenuInfo = [];
       this.contextMenuTreeData = JSON.parse(JSON.stringify(RIGHT_MENU));
       this.$refs.contextMenuList?.setCheckedKeys(RIGHT_MENU);
-      this.$emit("updateNodeInfo", this.form);
+      this.emitUpdateNodeInfo()
+      // this.$emit("updateNodeInfo", this.form);
     },
 
     getContextMenuInfo(metaClass) {
@@ -626,6 +631,15 @@ export default {
         this.form.config.linkLabelType.push(type);
       }
       this.updateNodeInfo();
+    },
+
+    emitUpdateNodeInfo() {
+      const result = edgesToG6(
+        [this.form],
+        this.topoConfig,
+        this.$attrs.graph
+      )[0];
+      this.$emit("updateNodeInfo", result);
     },
   },
 };

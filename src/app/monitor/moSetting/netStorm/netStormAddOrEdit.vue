@@ -747,10 +747,12 @@ export default {
           ],
         },
         spanMethod: ({ row, column, rowIndex, columnIndex }) => {
-          // return {
-          //   rowspan: 1,
-          //   colspan: 1,
-          // };
+          if (this.linkLabelSort) {
+            return {
+              rowspan: 1,
+              colspan: 1,
+            };
+          }
           if (columnIndex === 1) {
             const _row = this.spanArr1[rowIndex];
             const _col = _row > 0 ? 1 : 0;
@@ -771,6 +773,7 @@ export default {
       },
       noticeMethodOptions: [],
       selectedLabel: "",
+      linkLabelSort: false,
     };
   },
 
@@ -1404,6 +1407,7 @@ export default {
     },
 
     sortChange(a) {
+      this.linkLabelSort = a.column === "linkLabel";
       this.linksTable.sort((a, b) => {
         const num1 = Number(
           a.resourceIp
