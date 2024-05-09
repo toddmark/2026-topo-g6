@@ -111,8 +111,16 @@ export default {
       let params = JSON.parse(JSON.stringify(config));
       params.metaClass = this.meta;
       let filters = [];
-      if (this.conditions != null) {
-        filters = this.conditions.filters;
+      if (this.conditions != null && this.conditions.length > 0) {
+        this.conditions.forEach(con => {
+          filters.push({
+            column: "ip",
+            type: "IP",
+            comparison: "EQ",
+            params: con,
+            condition: "OR"
+          })
+        })
       }
       params.filters = this.__andFilters(config.filters, filters);
       const newFilters = [this.__newFilter("metaClass", "N_I", "Subnet,Link,Device,ipDevice,hubDevice,macDevice,unknownSwitch")];
