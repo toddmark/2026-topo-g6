@@ -15,7 +15,7 @@
             </el-option>
           </el-select>
           <!-- </div> -->
-          <div class="btns-wrapper">
+          <div class="btns-wrapper" style="margin-bottom: 0px;">
             <hite-button key="button1" v-show="mode == 'add' || mode == 'edit'" @click="goBack">返回</hite-button>
             <hite-button key="button2" v-show="mode == 'add' || mode == 'edit'"
               @click="saveOfflineRule" :disabled="mode == 'edit' && !unsave">保存</hite-button>
@@ -163,6 +163,7 @@
   .right-top {
     display: flex;
     justify-content: flex-start;
+    margin-bottom: 6px;
 
     .select-template {
       display: flex;
