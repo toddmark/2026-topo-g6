@@ -1,0 +1,599 @@
+<template>
+  <div class="topo-alarm-container">
+    <!-- -->
+    <el-tabs
+      v-model="activeName"
+      tab-position="left"
+      style="height: 300px; overflow: auto"
+      @tab-click="handleClick"
+    >
+      <el-tab-pane v-for="tab in tabs" :name="tab.index" :key="tab.index">
+        <span slot="label">
+          <el-badge :hidden="tab.count < 1" :value="tab.count" class="item" :max="99">
+            {{ tab.title }}
+          </el-badge>
+        </span>
+      </el-tab-pane>
+      <hite-main-table
+        v-if="tableLoaded"
+        ref="table"
+        v-model="tableConfig"
+        :page="page"
+        @load="loadPage"
+        :searchBar="false"
+        style="height: 280px"
+      >
+        <template v-slot:row="data">
+          <alarm-label
+            v-if="data.column.name === 'alarmLevel'"
+            :value="data.row.alarmLevel"
+          ></alarm-label>
+          <template v-if="data.column.name === 'theme'">
+            {{
+              data.row.alarmValue != null &&
+              data.row.alarmValue != "" &&
+              JSON.parse(data.row.alarmValue).label
+            }}
+          </template>
+          <template v-if="data.column.name === 'indicatorLabel'">
+            {{
+              (data.row.indicatorKey != null && data.row.indicatorKey !== ""
+                ? data.row.indicatorKey.split(":")[1]
+                : "") + data.row.indicatorLabel
+            }}
+          </template>
+          <template v-if="data.column.name == 'resourceLabel'">
+            <a
+              v-if="data.row.alarmType === 'trap'"
+              style="color: #18afff"
+              @click="() => handleTrapResourceClick(data)"
+            >
+              {{ data.row.resourceLabel }}
+            </a>
+            <a
+              v-else
+              @click="
+                data.row.recoverReason != 'RESOURCE_DELETED'
+                  ? $toPage({
+                      name: 'performanceDetail',
+                      params: {
+                        meta: data.row.resourceClass,
+                        template: 'resource',
+                        id: data.row.resourceId,
+                      },
+                    })
+                  : clickTip('资源已删除')
+              "
+              style="color: #18afff"
+            >
+              {{ data.row.resourceLabel }}
+            </a>
+          </template>
+
+          <hite-enum
+            v-if="data.column.name === 'confirmStatus'"
+            :style="'color: ' + getConfirmStatusColor(data.row.confirmStatus)"
+            :value="data.row.confirmStatus"
+            enum="alarm_confirm_status"
+          ></hite-enum>
+        </template>
+      </hite-main-table>
+    </el-tabs>
+
+    <hite-dialog
+      title="留言"
+      :visible.sync="dialogConfirmVisible"
+      width="30%"
+      @close="dialogConfirmVisible = false"
+    >
+      <hite-form
+        :model="confirmForm"
+        :rules="confirmRules"
+        label-position="right"
+        label-width="80px"
+        ref="confirmForm"
+        class="dialog-form leave-message-entry-form"
+      >
+        <hite-form-item label="留言" prop="confirmInfo">
+          <hite-input
+            v-model="confirmForm.confirmInfo"
+            placeholder="请输入"
+            type="textarea"
+            maxlength="1000"
+            :rows="4"
+          ></hite-input>
+        </hite-form-item>
+        <hite-form-item label="文件" prop="fileCode" style="margin-bottom: 3px">
+          <a
+            class="upload-file"
+            style="color: #46a0fc; line-height: 32px"
+            @click="uploadFile"
+            >点击上传</a
+          >
+          <form ref="fileform" style="display: none">
+            <input type="file" ref="fileInput" @change="fileChange" />
+          </form>
+          <div class="file-list-container">
+            <div
+              class="file-list"
+              v-if="confirmForm.fileCode != null && confirmForm.fileCode != ''"
+            >
+              <i class="el-icon-document"></i>
+              <hite-tooltip
+                :content="confirmForm.fileName"
+                effect="dark"
+                placement="top"
+              >
+                <span class="file-name">{{ confirmForm.fileName }}</span>
+              </hite-tooltip>
+              <i class="file-success iconfont">&#xe63a;</i>
+              <i class="file-remove iconfont" @click="removeFile">&#xe62f;</i>
+            </div>
+          </div>
+        </hite-form-item>
+      </hite-form>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="default" @click="dialogConfirmVisible = false"
+          >取消</hite-button
+        >
+        <hite-button @click="confirmAlarm">确定</hite-button>
+      </div>
+    </hite-dialog>
+
+    <hite-beeper
+      type="websocket"
+      topics="alarm_change"
+      @beep="initAlarmCount"
+    ></hite-beeper>
+    <hite-beeper
+      v-if="isBeeper"
+      type="timer"
+      :timeout="1"
+      @beep="refreshDuration"
+    ></hite-beeper>
+  </div>
+</template>
+
+<script>
+import AlarmLabel from "@/app/components/alarm/label";
+import alarmService from "@/api/monitor/alarmService.js";
+import fileService from "@/api/file/fileService.js";
+
+import {
+  getTopologyAlarmConf,
+  topologyAlarmCount,
+  topologyAlarmPage,
+} from "@/api/topology";
+
+export default {
+  name: "TopoAlarm",
+
+  components: {
+    AlarmLabel,
+  },
+  data() {
+    return {
+      tabs: [],
+      activeName: "0",
+      tableConfig: {
+        selectMode: false,
+        refresh: {
+          topics: "alarm_change",
+        },
+        cellStyleFun: ({ row, column, rowIndex, columnIndex }) => {
+          if (
+            column.property == "resourceLabel" ||
+            column.property == "detectorLabel"
+          ) {
+            return { color: "#18AFFF" };
+          }
+        },
+        columns: [
+          {
+            name: "alarmLabel",
+            label: "告警名称",
+            width: 300,
+            type: "router",
+            router: { name: "alarmDetail", params: "id" },
+            widthFixed: true,
+          },
+          {
+            name: "alarmLevel",
+            label: "告警等级",
+            type: "template",
+            enum: "monitor_detector_level",
+            width: 100,
+            widthFixed: true,
+          },
+          {
+            name: "indicatorLabel",
+            label: "指标名称",
+            type: "template",
+            width: 100,
+            hidden: () => {
+              return this.current.alarmType !== "perf";
+            },
+          },
+          {
+            name: "_content",
+            label: "日志内容",
+            search: false,
+            hidden: () => {
+              return this.current.alarmType !== "syslog";
+            },
+          },
+          {
+            name: "resourceLabel",
+            label: "资源名称",
+            width: 120,
+            type: "router",
+            router: {
+              name: "resourceShow",
+              params: [
+                { paramKey: "meta", key: "resourceClass" },
+                { template: "resource" },
+                { paramKey: "id", key: "resourceId" },
+              ],
+            },
+            hidden: () => {
+              return this.current.alarmType !== "trap";
+            },
+          },
+          {
+            name: "theme",
+            label: "主题",
+            type: "template",
+            width: 180,
+            search: false,
+            sortable: false,
+            hidden: () => {
+              return this.current.alarmType !== "trap";
+            },
+          },
+          {
+            name: "alarmTime",
+            label: "告警时间",
+            type: Date,
+            width: 180,
+          },
+          {
+            name: "duration",
+            label: "持续时长",
+            width: 150,
+            search: false,
+            sortable: false,
+          },
+          {
+            name: "recoverTime",
+            label: "恢复时间",
+            type: Date,
+            width: 180,
+            hidden: () => {
+              return this.current.alarmStatus == "ALARM";
+            },
+          },
+          {
+            name: "recoverReason",
+            label: "恢复原因",
+            type: "enum",
+            enum: "alarm_recover_reason",
+            width: 100,
+            hidden: () => {
+              return this.current.alarmStatus == "ALARM";
+            },
+          },
+        ],
+        operation: {
+          width: 70,
+          actions: [
+            {
+              label: "恢复",
+              icon: "&#xe630;",
+              act: this.recoverAlarm,
+              permission: "monitor:alarm:recover",
+              validate: (row, index) => {
+                return row.alarmStatus == "ALARM";
+              },
+            },
+            {
+              label: "留言",
+              icon: "&#xe6a4;",
+              act: this.popConfirmAlarm,
+              permission: "monitor:alarm:message",
+            },
+          ],
+        },
+        sort: { column: "alarmTime", order: "desc" },
+      },
+      page: [],
+      tableLoaded: false,
+      current: {
+        alarmType: "",
+        alarmStatus: "",
+      },
+      confirmForm: {
+        alarmId: null,
+        confirmInfo: "",
+        fileCode: "",
+        fileName: "",
+      },
+      dialogConfirmVisible: false,
+      confirmRules: {
+        confirmInfo: [{ required: true, message: "不能为空", trigger: "blur" }],
+      },
+
+      isBeeper: false,
+    };
+  },
+
+  props: {
+    topologyId: {
+      type: Number,
+    },
+    alarmConf: {
+      type: Array,
+    },
+  },
+
+  watch: {
+    topologyId(newVal) {
+      if (newVal) {
+        this.getConfig();
+      }
+    },
+  },
+
+  mounted() {
+    this.getConfig();
+  },
+
+  methods: {
+    loadPage(config) {
+      if (this.activeName) {
+        config.filters = [...config.filters];
+        this.getTable(this.activeName, config);
+      }
+    },
+
+    getConfig() {
+      this.tabs = this.alarmConf.map((item) => ({
+        ...item,
+        index: item.index.toString(),
+      }));
+
+      topologyAlarmCount(this.topologyId).then((res) => {
+        if (res.status === 200) {
+          const newTabs = [];
+          if (res.data.length > 0) {
+            res.data.map((item, index) => {
+              newTabs.push({
+                ...this.tabs[index],
+                count: item.count,
+              });
+            });
+            this.tabs = newTabs;
+            this.activeName = this.tabs[0]?.index.toString();
+          }
+          this.tableLoaded = true;
+          this.isBeeper = true;
+        }
+      });
+
+      return;
+      getTopologyAlarmConf(this.topologyId).then((res) => {
+        if (res.data.length > 0) {
+          const tempTabs = [];
+          res.data.forEach(async (item, index) => {
+            const countRes = await topologyAlarmCount(this.topologyId, item.id);
+            tempTabs.push({
+              ...item,
+              id: item.id.toString(),
+              count: countRes.data,
+            });
+
+            this.tabs = tempTabs.sort((a, b) => {
+              // asc by id
+              return Number(a.id) - Number(b.id);
+            });
+
+            if (index === res.data.length - 1) {
+              this.activeName = this.tabs[0]?.id;
+              this.current = {
+                alarmType: this.tabs[0]?.alarmType,
+                alarmStatus: this.tabs[0]?.alarmStatus,
+              };
+              this.getTable(this.activeName);
+            }
+          });
+        }
+      });
+    },
+
+    handleClick(item, event) {
+      const current = this.tabs.filter((tab) => tab.index == item.index)[0];
+      this.isBeeper = false;
+      this.tableLoaded = false;
+      this.current = {
+        alarmType: current.alarmType,
+        alarmStatus: current.alarmStatus,
+      };
+      this.$nextTick(() => {
+        this.tableLoaded = true;
+        this.isBeeper = true;
+      });
+      // this.getTable(current.index);
+    },
+
+    getTable(id, config) {
+      if (!config) {
+        config = {
+          pageNum: 1,
+          pageSize: 15,
+          filters: [],
+          order: "",
+          sort: {
+            column: "alarmTime",
+            order: "desc",
+          },
+        };
+      }
+      topologyAlarmPage(this.topologyId, id, config).then((res) => {
+        if (res.status == 200) {
+          if (res.data.rows && res.data.rows.length > 0) {
+            res.data.rows = res.data.rows.map((item) => {
+              this.$set(
+                item,
+                "duration",
+                this.__formatDuration(item.alarmTime, item.recoverTime)
+              );
+              return item;
+            });
+          }
+          this.page = res.data.rows;
+          this.tableConfig.total = res.data.total;
+          this.tableLoaded = true;
+          this.isBeeper = true;
+        } else {
+          // this.$message.error(res.message);
+          this.$errorTip(res.message);
+        }
+      });
+    },
+
+    refreshDuration() {
+      if (this.page && this.page.length > 0) {
+        this.page.forEach((item) => {
+          item.duration = this.__formatDuration(
+            item.alarmTime,
+            item.recoverTime
+          );
+        });
+      }
+    },
+
+    getConfirmStatusColor(status) {
+      if (status == "2") {
+        return "";
+      } else {
+        return "#339F28";
+      }
+    },
+
+    recoverAlarm({ id }) {
+      this.doRecoverAlarm(id);
+    },
+
+    doRecoverAlarm(ids) {
+      this.$hiteConfirm("确认恢复吗?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          alarmService.recoverAlarm(ids).then((res) => {
+            if (res.status === 200) {
+              this.$message({
+                message: "恢复成功",
+                type: "success",
+              });
+            } else {
+              // this.$message.error(res.message);
+              this.$errorTip(res.message);
+            }
+          });
+        })
+        .catch(() => {
+          this.$message({
+            type: "info",
+            message: "已取消操作",
+          });
+        });
+    },
+
+    popConfirmAlarm({ id }) {
+      this.confirmForm.alarmId = id;
+      this.confirmForm.confirmInfo = "";
+      this.confirmForm.fileCode = "";
+      this.confirmForm.fileName = "";
+      this.dialogConfirmVisible = true;
+    },
+    confirmAlarm() {
+      this.$refs.confirmForm.validate(async (valid) => {
+        if (valid) {
+          if (this.confirmForm.fileCode) {
+            await fileService.confirmUpload(this.confirmForm.fileCode);
+          }
+          alarmService.confirmAlarm(this.confirmForm).then((res) => {
+            if (res.status === 200) {
+              this.$message({
+                message: "留言成功",
+                type: "success",
+              });
+              this.dialogConfirmVisible = false;
+            } else {
+              // this.$message.error(res.message);
+              this.$errorTip(res.message);
+            }
+          });
+        } else {
+          return false;
+        }
+      });
+    },
+
+    uploadFile() {
+      this.$refs.fileInput.click();
+    },
+
+    fileChange(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const mb = file.size / (1024 * 1024);
+        if (mb > 5) {
+          this.$message({
+            message: "文件不能超过5M，请重新上传！",
+            type: "warning",
+          });
+          return;
+        }
+        const formData = new FormData();
+        formData.append("file", file);
+        fileService.upload(formData, this.fileCategory).then((res) => {
+          if (res.status == 200) {
+            this.confirmForm.fileCode = res.data;
+            const pos = this.$refs.fileInput.value.lastIndexOf("\\");
+            this.confirmForm.fileName = this.$refs.fileInput.value.substring(
+              pos + 1
+            );
+          } else {
+            // this.$message.error(res.message);
+            this.$errorTip(res.message);
+          }
+        });
+      }
+    },
+    initAlarmCount() {
+      this.getConfig();
+    },
+  },
+};
+</script>
+
+<style lang="scss" scoped>
+.topo-alarm-container {
+  position: relative;
+  background: var(--basic-bg-color);
+  z-index: 1;
+  border-top: 1px solid var(--leftside-body-border-color);
+  width: 100%;
+  ::v-deep {
+    .el-badge__content.is-fixed {
+      top: 7px;
+      right: 4px;
+    }
+    .el-tabs.el-tabs--left .el-tabs__header .el-tabs__item {
+      padding: 0 24px;
+    }
+  }
+}
+</style>

@@ -24,6 +24,13 @@
         }"
       >
         <div ref="mountNode" class="mount-node" :id="mountNodeId"></div>
+        <div v-if="!loadTopo && config.topoAlarm" class="topo-alarm">
+          <TopoAlarm
+            ref="topoAlarm"
+            :topologyId="currentTopoId"
+            :alarmConf="config.alarmConf"
+          />
+        </div>
       </div>
     </vue-ruler-tool>
     <RightAttrBox
@@ -63,6 +70,14 @@
       :graph="graph"
     />
     <AddPhyLink ref="addPhyLink" @createLink="createLink" />
+
+    <TopoAlarmConfigVue
+      ref="topoAlarmConfig"
+      :topologyId="currentTopoId"
+      :parent="this"
+      :alarmConf="config.alarmConf"
+      @updateTopoConfig="updateTopoConfig"
+    />
 
     <!-- ↓ 右键菜单组件 ↓ -->
     <PingVue v-if="pingConfig && pingConfig.visible" :config="pingConfig" />
@@ -128,11 +143,14 @@
 import G6 from "@antv/g6";
 
 //组件
+import VueRulerTool from "vue-ruler-tool";
+
 import AddPhyNode from "../childComps/AddPhyNode.vue";
 import AddPhyLink from "../childComps/AddPhyLink.vue";
 import TopoTool from "../childComps/TopoTool.vue";
 import RightAttrBox from "../rightAttrBox/index.vue";
-import VueRulerTool from "vue-ruler-tool";
+import TopoAlarm from "../childComps/TopoAlarm.vue";
+import TopoAlarmConfigVue from "../childComps/TopoAlarmConfig.vue";
 
 // !abandon
 // import SyncSetVue from "../childComps/sync/config.vue";
@@ -202,8 +220,32 @@ const originConfigInit = {
   labelColor:
     window.localStorage.getItem("theme") === "dark" ? "#FFFFFF" : "#263238",
   eagleEye: true,
+  topoAlarm: false,
   name: "",
   nodeStyle: "normal" || "card",
+  alarmConf: [
+    {
+      index: "0",
+      title: "当前告警",
+      alarmLevel: [],
+      alarmStatus: "ALARM",
+      alarmType: ["perf"],
+    },
+    {
+      index: "1",
+      title: "历史告警",
+      alarmLevel: [],
+      alarmStatus: "RECOVER",
+      alarmType: ["perf"],
+    },
+    {
+      index: "2",
+      title: "Trap告警",
+      alarmLevel: [],
+      alarmStatus: "",
+      alarmType: ["trap"],
+    },
+  ],
 };
 
 export default {
@@ -222,6 +264,8 @@ export default {
   components: {
     TopoTool,
     RightAttrBox,
+    TopoAlarm,
+    TopoAlarmConfigVue,
     // SyncSetVue,
     // SyncVue,
     BackgroundSetVue,
@@ -276,6 +320,8 @@ export default {
       telnetConfig: getTelnetConfig(),
       onvifConfig: getOnvifConfig(),
       isSaving: false,
+      loadTopo: false,
+      resizeObserver: null,
     };
   },
 
@@ -327,6 +373,15 @@ export default {
     //   // this.listenLineColorStyle(mock);
     //   this.listenLineDashStyle(mock);
     // }, 4000);
+    this.resizeObserver = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        const width = entry.target.getBoundingClientRect().width;
+        if (this.$refs.topoAlarm) {
+          this.$refs.topoAlarm.$el.style.width = width + "px";
+        }
+      }
+    });
+    this.resizeObserver.observe(this.$refs.topoTool.$el);
   },
 
   activated() {
@@ -348,6 +403,8 @@ export default {
       this.graph.destroy();
       this.graph = null;
     }
+    this.resizeObserver.disconnect();
+    this.resizeObserver = null;
   },
 
   updated() {},
@@ -366,6 +423,7 @@ export default {
       }
     },
     async getTopologyData(id, fn) {
+      this.loadTopo = true;
       this.graphTitle = "_拓扑图_" + new Date().toLocaleString();
       const { data, status, message } = await getTopology(id);
 
@@ -389,6 +447,9 @@ export default {
       }
 
       this.config.syncResourceClass = data.syncResourceClass.split(",") || [];
+      if (data.syncIp) {
+        this.config.syncIp = data.syncIp.split(",") || [];
+      }
       // }
 
       const { syncAll, syncElement, syncLine, syncRule, name } = data;
@@ -487,10 +548,10 @@ export default {
               if (!existedResourceIds.includes(element.resourceId)) {
                 if (!element.config) {
                   element.config = {
-                    hasDeleted: true,
+                    // hasDeleted: true,
                   };
                 } else {
-                  element.config.hasDeleted = true;
+                  // element.config.hasDeleted = true;
                 }
               }
             }
@@ -505,6 +566,7 @@ export default {
           if (typeof fn === "function") {
             fn();
           }
+          this.loadTopo = false;
         });
     },
 
@@ -951,6 +1013,10 @@ export default {
       if (topologySaveData.config.syncResourceClass) {
         topologySaveData.syncResourceClass =
           topologySaveData.config.syncResourceClass.join();
+      }
+
+      if (topologySaveData.config.syncIp.length > 0) {
+        topologySaveData.syncIp = topologySaveData.config.syncIp.join();
       }
 
       let validate = true;
@@ -1633,6 +1699,11 @@ export default {
     createLink() {
       this.getTopologyData(this.currentTopoId);
     },
+
+    updateTopoConfig(newVal) {
+      console.log("🚀 ~ updateTopoConfig ~ newVal:", newVal);
+      this.config.alarmConf = newVal;
+    },
   },
 
   watch: {},
@@ -1646,6 +1717,7 @@ export default {
   height: 100%;
   overflow: hidden;
   .topo-graph {
+    position: relative;
     width: 100%;
     height: calc(100vh - 160px);
   }
@@ -1658,6 +1730,11 @@ export default {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+  }
+  .topo-alarm {
+    position: absolute;
+    bottom: 6px;
+    width: 1420px;
   }
 }
 </style>

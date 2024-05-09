@@ -131,3 +131,37 @@ export const getLineListByResourceId = (params) => {
     data: params
   })
 }
+
+//拓扑告警 - 获取配置
+export const getTopologyAlarmConf = (topologyId) => {
+  return monitorRequest({
+    url: `/api/v1/monitor/topology/alarm/conf/${topologyId}`,
+    method: 'GET',
+  })
+}
+
+//拓扑告警 - 设置配置
+export const setTopologyAlarmConf = (topologyId, params) => {
+  return monitorRequest({
+    url: `/api/v1/monitor/topology/alarm/conf/${topologyId}`,
+    method: 'PUT',
+    data: params
+  })
+}
+
+//拓扑告警 - 获取配置
+export const topologyAlarmCount = (topologyId) => {
+  return monitorRequest({
+    url: `/api/v1/monitor/topology/alarm/count/${topologyId}`,
+    method: 'GET',
+  })
+}
+
+//拓扑告警 - 列表
+export const topologyAlarmPage = (topologyId, confId, params) => {
+  return monitorRequest({
+    url: `/api/v1/monitor/topology/alarm/page/${topologyId}/${confId}`,
+    method: 'POST',
+    data: params
+  })
+}
