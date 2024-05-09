@@ -575,6 +575,10 @@ export default {
     initAlarmCount() {
       this.getConfig();
     },
+    removeFile() {
+      this.confirmForm.fileCode = ""
+      this.confirmForm.fileName = ""
+    },
   },
 };
 </script>
