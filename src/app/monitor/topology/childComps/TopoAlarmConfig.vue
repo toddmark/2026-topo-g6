@@ -182,7 +182,7 @@ export default {
     clickRow(type, index) {
       if (type === "+") {
         this.forms.push({
-          index: index + 1,
+          index: this.forms.length.toString(),
           title: "",
           alarmLevel: [],
           alarmType: null,
@@ -192,6 +192,11 @@ export default {
 
       if (type === "-") {
         this.forms.splice(index, 1);
+        // regen index
+        this.forms = this.forms.map((item, index) => ({
+          ...item,
+          index: index.toString(),
+        }));
       }
     },
   },

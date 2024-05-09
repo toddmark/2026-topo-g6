@@ -1015,7 +1015,7 @@ export default {
           topologySaveData.config.syncResourceClass.join();
       }
 
-      if (topologySaveData.config.syncIp.length > 0) {
+      if (topologySaveData.config.syncIp?.length > 0) {
         topologySaveData.syncIp = topologySaveData.config.syncIp.join();
       }
 

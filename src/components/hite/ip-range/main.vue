@@ -1,7 +1,11 @@
 <template>
   <div class="ip-range">
-    <div class="el-select__tags" ref="tags" v-if="showText"
-         :style="{ 'max-width': inputWidth - 40 + 'px', width: '100%' }">
+    <div
+      class="el-select__tags"
+      ref="tags"
+      v-if="showText"
+      :style="{ 'max-width': (inputWidth || inputMaxWidth) - 40 + 'px', width: '100%' }"
+    >
       <template v-if="data.length > 0">
         <div class="tag-item" v-for="(range, index) in data" :key="index">
           <span :title="range" class="tag-item-text">{{ range }}</span>
@@ -11,8 +15,13 @@
         </div>
       </template>
     </div>
-    <el-input ref="reference" type="text" :class="{ 'input-box':true, 'input-box-not-readonly': !disabled }" readonly
-              v-if="showText">
+    <el-input
+      ref="reference"
+      type="text"
+      :class="{ 'input-box': true, 'input-box-not-readonly': !disabled }"
+      readonly
+      v-if="showText"
+    >
       <template v-slot:append>
         <!-- <div class="append-icon" v-if="!disabled"> -->
         <ip-range-dropdown
@@ -46,46 +55,51 @@
 
 <script>
 export default {
-  name: 'HiteIpRange',
+  name: "HiteIpRange",
   model: {
-    prop: 'value',
-    event: 'change'
+    prop: "value",
+    event: "change",
   },
   props: {
     value: {
       type: [String, Array],
-      default: ""
+      default: "",
     },
     multiple: {
       type: Boolean,
-      default: false
+      default: false,
     },
     modes: {
       type: [String, Array],
       default() {
-        return ['ip', 'subnet', 'range']
-      }
+        return ["ip", "subnet", "range"];
+      },
     },
     defaultMode: {
       type: String,
-      default: "range"
+      default: "range",
     },
     icon: {
       type: String,
-      default: "add"
+      default: "add",
     },
     disabled: {
       type: Boolean,
-      default: false
+      default: false,
     },
-    showText: { // 是否显示左侧选择项输入框
+    showText: {
+      // 是否显示左侧选择项输入框
       type: Boolean,
-      default: true
+      default: true,
     },
     ifValidateOnChange: {
       type: Boolean,
       default: true,
-    }
+    },
+    inputMaxWidth: {
+      type: Number,
+      default: 0,
+    },
   },
   data() {
     let modes = this.modes;
@@ -113,23 +127,24 @@ export default {
       // tabs是否展示过
       ifHasBeenShown: false,
       resizeHandler: () => {
-        this.resetInputHeight()
-      }
-    }
+        this.resetInputHeight();
+      },
+    };
   },
-  created() {
-  },
+  created() {},
   mounted() {
     if (this.showText) {
       const input = this.$refs.reference.$el.querySelector("input");
       this.initialInputHeight = input.getBoundingClientRect().height;
       this.$nextTick(() => {
-        this.inputWidth = this.$refs.reference.$el.getBoundingClientRect().width;
+        this.inputWidth =
+          this.$refs.reference.$el.getBoundingClientRect().width;
         this.resetInputHeight();
       });
       window.addEventListener("resize", this.resizeHandler);
     }
   },
+
   beforeDestroy() {
     window.removeEventListener("resize", this.resizeHandler);
   },
@@ -138,7 +153,7 @@ export default {
       handler(val) {
         this.setData(val);
       },
-      deep: true
+      deep: true,
     },
     data: {
       handler(val) {
@@ -155,8 +170,8 @@ export default {
           }
         }
         this.resetInputHeight();
-      }
-    }
+      },
+    },
   },
   methods: {
     setData(val) {
@@ -188,30 +203,33 @@ export default {
           (item) => item.tagName === "INPUT"
         )[0];
         const sizeInMap = this.initialInputHeight || 32;
-        let height = null
+        let height = null;
         if (this.showText) {
           const tags = this.$refs.tags;
           if (tags && tags.getBoundingClientRect().height == 0) {
-            return
+            return;
           }
           const tagsHeight = tags
             ? Math.round(tags.getBoundingClientRect().height)
             : 0;
           if (this.data == null || this.data.length == 0) {
-            height = sizeInMap + "px"
+            height = sizeInMap + "px";
           } else {
-            height = Math.max(
-              tags ? tagsHeight + (tagsHeight > sizeInMap ? 6 : 0) : 0, sizeInMap) + "px";
+            height =
+              Math.max(
+                tags ? tagsHeight + (tagsHeight > sizeInMap ? 6 : 0) : 0,
+                sizeInMap
+              ) + "px";
           }
         } else {
-          height = sizeInMap + "px"
+          height = sizeInMap + "px";
         }
-        input.style.height = height
+        input.style.height = height;
       });
     },
     validateOnChange(val) {
       if (this.ifValidateOnChange) {
-        this.dispatch('ElFormItem', 'el.form.change', [val]);
+        this.dispatch("ElFormItem", "el.form.change", [val]);
       }
     },
     handleIpRangeDropdownConfirm(r) {
@@ -220,12 +238,12 @@ export default {
       } else {
         this.$set(this.data, 0, r);
       }
-      
+
       this.$nextTick(() => {
-        this.$emit('confirm')
-      })
+        this.$emit("confirm");
+      });
     },
-  }
+  },
 };
 </script>
 
@@ -294,11 +312,11 @@ export default {
     cursor: pointer;
   }
 }
-
 </style>
 <style lang="scss">
 .ip-range-dropdown-menu {
-  &.el-popper[x-placement^=bottom], &.el-popper[x-placement^=top] {
+  &.el-popper[x-placement^="bottom"],
+  &.el-popper[x-placement^="top"] {
     .popper__arrow {
       border-bottom-color: var(--basic-border-color);
       border-top-color: var(--basic-border-color);

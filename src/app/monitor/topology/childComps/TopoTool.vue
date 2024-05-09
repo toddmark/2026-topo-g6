@@ -455,6 +455,7 @@
               <hite-ip-range
                 v-model="toolConfig.syncIp"
                 :multiple="true"
+                :inputMaxWidth="222"
               ></hite-ip-range>
               <hite-svg-theme
                 slot="reference"
