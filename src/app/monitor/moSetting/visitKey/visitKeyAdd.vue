@@ -26,11 +26,6 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="资源类型" prop="resourceClass" key="resourceClass">
-                      <resource-meta v-model="form.resourceClass" :root="root" :disabled="form.protocol == 'wmi'" ignore="Link,Subnet,device"></resource-meta>
-                    </hite-form-item>
-                  </hite-col>
-                  <hite-col :span="12">
                     <hite-form-item label="协议类型" prop="protocol" key="protocol">
                       <hite-select v-model="form.protocol" enum="monitor_credential_protocol" @change="protocolChange"></hite-select>
                     </hite-form-item>
@@ -159,9 +154,16 @@
                   <hite-filter-panel v-model="form.conditions" :level-limit="3" :columns="properties"
                     :headerTitles="['参数', '属性名称', '比较符', '阈值', '关联条件']"></hite-filter-panel>
                 </hite-form-item> -->
-                <hite-form-item label="IP范围">
-                  <hite-ip-range v-model="form.conditions" :multiple="true"></hite-ip-range>
-                </hite-form-item>
+                <hite-col :span="12" v-if="form.protocol != 'snmp'">
+                  <hite-form-item label="资源类型" prop="resourceClass" key="resourceClass">
+                    <resource-meta v-model="form.resourceClass" :root="root" :disabled="form.protocol == 'wmi'" ignore="Link,Subnet,device"></resource-meta>
+                  </hite-form-item>
+                </hite-col>
+                <hite-col :span="24">
+                  <hite-form-item label="IP范围">
+                    <hite-ip-range v-model="form.conditions" :multiple="true"></hite-ip-range>
+                  </hite-form-item>
+                </hite-col>
               </main>
             </hite-collapse-item>
           </hite-collapse>
