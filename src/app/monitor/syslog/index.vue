@@ -22,6 +22,16 @@
             <template #headers>
               <hite-button @click="batchDelTrap" permission="monitor:syslog:del">删除</hite-button>
             </template>
+            <template v-slot:row="data">
+              <template v-if="data.column.name =='manageIp'">
+                <a
+                  @click="$toPage({name: 'resourceView', params:{meta: data.row.resourceClass, template: 'resource', id: data.row.resourceId}})"
+                  style="color:#18AFFF" v-if="data.row.manageIp != null && data.row.manageIp !== '' ">
+                  {{ data.row.manageIp}}
+                </a>
+                <span v-else>{{ data.row.ip }}</span>
+              </template>
+            </template>
           </hite-main-table>
         </div>
       </div>
@@ -73,15 +83,8 @@ export default {
           {
             name: "manageIp",
             label: "管理IP",
-            type: "router",
+            type: "template",
             width: 120,
-            router: {
-              name: "resourceView",
-              params: [{paramKey: 'meta', key: "resourceClass"}, {template: "resource"}, {
-                paramKey: 'id',
-                key: "resourceId"
-              }]
-            }
           },
           {
             name: "resourceClass",

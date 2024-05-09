@@ -39,8 +39,8 @@
                 </hite-row>
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="管理IP" prop="ip">
-                      <hite-input v-model="form.ip" readonly></hite-input>
+                    <hite-form-item label="管理IP" prop="manageIp">
+                      <hite-input :value="form.manageIp != null && form.manageIp !== ''? form.manageIp: form.ip" readonly></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
