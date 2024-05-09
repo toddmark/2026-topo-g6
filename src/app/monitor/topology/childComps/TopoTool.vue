@@ -456,6 +456,7 @@
                 v-model="toolConfig.syncIp"
                 :multiple="true"
                 :inputMaxWidth="222"
+                :modes="['subnet', 'range']"
               ></hite-ip-range>
               <hite-svg-theme
                 slot="reference"
