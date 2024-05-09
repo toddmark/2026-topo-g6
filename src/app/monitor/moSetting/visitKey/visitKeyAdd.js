@@ -51,7 +51,7 @@ export default {
       root: "",
       properties: [],
       form: {
-        conditions: {},
+        conditions: [],
         description: "",
         flag: "1",
         name: "",

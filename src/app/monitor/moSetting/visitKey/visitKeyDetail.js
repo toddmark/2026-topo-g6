@@ -20,7 +20,7 @@ export default {
       properties: [],
       name: "",
       form: {
-        conditions: {},
+        conditions: [],
         description: "",
         flag: "",
         id: null,
@@ -77,7 +77,6 @@ export default {
       credentialService.get(this.name).then(res => {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
-          this.form.resourceClass = "Resource";
           let sto = this.__getMetaClass(this.form.resourceClass)
           this.properties.splice(0, this.properties.length)
           for (var key in sto.properties) {
