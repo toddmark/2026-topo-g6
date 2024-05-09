@@ -1147,6 +1147,7 @@
         font-size: 14px;
         font-weight: 400;
         text-align: center;
+        cursor: pointer;
         &:hover {
           background: rgba(20,123,244,0.2);
           color: #39ADFF;
