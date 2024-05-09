@@ -276,7 +276,11 @@ export default {
                 if (node.direction >= 5) {
                   node.direction = 1
                 }
+                _this.graph.get('canvas').set('localRefresh', false)
                 item.update(node)
+                setTimeout(() => {
+                  _this.graph.get('canvas').set('localRefresh', true)
+                }, 0)
               }
             }
           },
