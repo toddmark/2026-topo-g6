@@ -11,6 +11,7 @@
         class="topo-alarm-set"
         label-position="right"
         label-width="140px"
+        ref="form"
       >
         <hite-row
           class="topo-alarm-set-row"
@@ -18,8 +19,12 @@
           :key="index"
         >
           <hite-col :span="12">
-            <hite-form-item :label="`${index + 1}. 标       题`">
-              <hite-input v-model="form.title" />
+            <hite-form-item
+              :label="`${index + 1}. 标       题`"
+              prop="title"
+              :rules="rules.title"
+            >
+              <hite-input :ref="`input${index}`" v-model="form.title" :maxlength="8" />
             </hite-form-item>
             <hite-form-item label="告警等级">
               <hite-select
@@ -113,6 +118,9 @@ export default {
       dialogVisible: false,
       forms: JSON.parse(JSON.stringify(alarmConf)),
       alarmLevelOptions: options,
+      rules: {
+        title: [{ required: true, message: "不能为空", trigger: "blur" }],
+      },
     };
   },
 
@@ -144,6 +152,9 @@ export default {
 
   methods: {
     confirm() {
+      const ref = this.$refs['input0'];
+      console.log("🚀 ~ confirm ~ ref:", ref)
+      return;
       const params = JSON.parse(JSON.stringify(this.forms));
       params.map((item) => {
         item.alarmType = item.alarmType ? [item.alarmType] : [];
@@ -152,15 +163,6 @@ export default {
 
       this.$emit("updateTopoConfig", params);
       this.dialogVisible = false;
-      // setTopologyAlarmConf(this.topologyId, params).then((res) => {
-      //   this.dialogVisible = false;
-      //   if (this.parent.$refs.topoAlarm) {
-      //     this.parent.config.topoAlarm = false;
-      //     this.$nextTick(() => {
-      //       this.parent.config.topoAlarm = true;
-      //     });
-      //   }
-      // });
     },
 
     getConfig() {

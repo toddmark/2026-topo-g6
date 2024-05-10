@@ -456,6 +456,7 @@
                 v-model="toolConfig.syncIp"
                 :multiple="true"
                 :inputMaxWidth="222"
+                :modes="['subnet', 'range']"
               ></hite-ip-range>
               <hite-svg-theme
                 slot="reference"
@@ -828,6 +829,7 @@ export default {
       nodeLabelType: [],
       linkLabelType: [],
       searchResult: [],
+      lastSearchItem: null,
     };
   },
 
@@ -1203,9 +1205,14 @@ export default {
         val = val.replace(SPECIAL, "");
         const trueId = val.substring(4);
         const target = this.graph.findById(trueId);
+        if (this.lastSearchItem) {
+          this.lastSearchItem.setState("selected", false);
+        }
         if (target) {
           // 精确点击
           target.setState("selected", true);
+          this.lastSearchItem = target;
+
           const model = target.getModel();
           const combo = this.graph.findById(model.parentId.toString());
           if (combo) {
