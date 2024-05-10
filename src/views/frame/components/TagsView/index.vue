@@ -146,7 +146,7 @@ export default {
           if (gridDom) {
             const { width, height } = gridDom.getBoundingClientRect();
             if (width && height) {
-              appMain.style.background = "none";
+              // appMain.style.background = "none";
             } else {
               appMain.style = "";
             }

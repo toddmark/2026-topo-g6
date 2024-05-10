@@ -257,7 +257,7 @@ export default {
       default: "",
     },
     topologyId: {
-      type: String,
+      type: Number,
     },
     changeLoading: Function,
   },
@@ -428,7 +428,9 @@ export default {
       const { data, status, message } = await getTopology(id);
 
       if (!data) {
-        this.changeLoading(false);
+        if (this.changeLoading) {
+          this.changeLoading(false);
+        }
         console.info(message);
         return;
       }
@@ -548,10 +550,10 @@ export default {
               if (!existedResourceIds.includes(element.resourceId)) {
                 if (!element.config) {
                   element.config = {
-                    // hasDeleted: true,
+                    hasDeleted: true,
                   };
                 } else {
-                  // element.config.hasDeleted = true;
+                  element.config.hasDeleted = true;
                 }
               }
             }

@@ -292,14 +292,16 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph) => {
       }
     }
 
-    if (edge.config?.arrow) {
+    if (edge.config?.arrow && edge.config.arrow !== 'topo-line') {
       // console.log("🚀 ~ edgesToG6 ~ edge.config?.arrow:", edge.config?.arrow)
+      // 箭头类型
       const arrowType = ["topo-line", "left-right", "left", "right"];
       const isAll = edge.config.arrow === "left-right";
       const start = edge.config.arrow === "left";
       const end = edge.config.arrow === "right";
 
       const result = formatEdgeColor(edge);
+      console.log('aal',edge.config.arrow);
 
       if (isAll || start) {
         const fromNode = graph?.findById(edge.source.toString());
@@ -733,7 +735,7 @@ const Grid = {
     const gridDiv = document.getElementsByClassName("g6-grid-container")[0];
     const templateDiv = document.getElementsByClassName("template_resize_container")[0];
     if (appMain) {
-      appMain.style.background = "none";
+      // appMain.style.background = "none";
     }
     if (templateDiv) {
       templateDiv.style.background = "none";

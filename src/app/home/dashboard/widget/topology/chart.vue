@@ -24,14 +24,14 @@ export default {
     return {
       showChart: false,
       busy: false,
-      topologyId: "",
+      topologyId: 0,
     };
   },
 
   created() {
     if (this.settingData.treeCheck.length > 0) {
       const treeCheck = this.settingData.treeCheck.at(-1);
-      this.topologyId = treeCheck.split('-').at(0);
+      this.topologyId = Number(treeCheck.split('-').at(0));
     }
   },
   mounted() {

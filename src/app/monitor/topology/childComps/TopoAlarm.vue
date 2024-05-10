@@ -9,7 +9,12 @@
     >
       <el-tab-pane v-for="tab in tabs" :name="tab.index" :key="tab.index">
         <span slot="label">
-          <el-badge :hidden="tab.count < 1" :value="tab.count" class="item" :max="99">
+          <el-badge
+            :hidden="tab.count < 1"
+            :value="tab.count"
+            class="item"
+            :max="99"
+          >
             {{ tab.title }}
           </el-badge>
         </span>
@@ -113,7 +118,7 @@
           <form ref="fileform" style="display: none">
             <input type="file" ref="fileInput" @change="fileChange" />
           </form>
-          <div class="file-list-container">
+          <div class="file-list-container leave-message-entry-form">
             <div
               class="file-list"
               v-if="confirmForm.fileCode != null && confirmForm.fileCode != ''"
@@ -576,8 +581,8 @@ export default {
       this.getConfig();
     },
     removeFile() {
-      this.confirmForm.fileCode = ""
-      this.confirmForm.fileName = ""
+      this.confirmForm.fileCode = "";
+      this.confirmForm.fileName = "";
     },
   },
 };
@@ -592,11 +597,65 @@ export default {
   width: 100%;
   ::v-deep {
     .el-badge__content.is-fixed {
-      top: 7px;
-      right: 4px;
+      top: -2px;
+      right: -30px;
+      transform: scale(0.8);
     }
     .el-tabs.el-tabs--left .el-tabs__header .el-tabs__item {
       padding: 0 24px;
+    }
+  }
+}
+
+.leave-message-entry-form {
+  ::v-deep {
+    .el-form-item__content {
+      display: flex;
+      .upload-file {
+        white-space: nowrap;
+      }
+    }
+  }
+  &.file-list-container {
+    flex: 1;
+    overflow: hidden;
+    margin-left: 20px;
+    .file-list {
+      max-width: 100%;
+      display: inline-flex;
+      float: right;
+      height: 32px;
+      line-height: 32px;
+      .el-icon-document {
+        line-height: 32px;
+      }
+      .file-name {
+        flex: 1;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      .file-success,
+      .file-remove {
+        font-size: 12px;
+      }
+      .file-success {
+        display: inline-block;
+        color: #52bc47;
+      }
+      .file-remove {
+        display: none;
+        color: #606266;
+        cursor: pointer;
+      }
+      &:hover {
+        .file-success {
+          display: none;
+        }
+        .file-remove {
+          display: inline-block;
+        }
+      }
     }
   }
 }
