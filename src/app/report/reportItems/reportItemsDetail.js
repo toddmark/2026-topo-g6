@@ -252,19 +252,48 @@ export default {
                   }
                   if (!seriesObj[seriesName][xAxisValue]) {
                     seriesObj[seriesName][xAxisValue] = 1
-                    obj[seriesName].unshift([xAxisValue, dataValue])
+                    obj[seriesName].unshift([xAxisValue, dataValue != null && dataValue !== ''? dataValue: null])
                   }
 
                   if (!xAxis.includes(xAxisValue)) {
                     xAxis.unshift(xAxisValue)
                   }
                 }
-                const dataLen = Object.keys(obj).length
                 for (let key in obj) {
                   series.push({
                     name: key,
                     type: 'line',
-                    symbolSize: obj[key] && obj[key].length == 1 ? 5 : 0,
+                    symbolSize: (params, data) => {
+                      if(params[1] != null && params[1] !== '') {
+                        const dataIndex = data.dataIndex
+                        if(dataIndex == 0) { //第一个点
+                          if(dataIndex + 1 < obj[key].length) {
+                            if(obj[key][dataIndex + 1][1]  == null || obj[key][dataIndex + 1][1]  === '') {
+                              return 5
+                            }
+                            return 0
+                          } else { // 只有一个点
+                            return 5
+                          }
+                        } else if(dataIndex == obj[key].length - 1) { // 最后一个点
+                          if(dataIndex - 1 >= 0) {
+                            if(obj[key][dataIndex - 1][1]  == null || obj[key][dataIndex - 1][1]  === '') {
+                              return 5
+                            }
+                            return 0
+                          } else { // 只有一个点
+                            return 0
+                          }
+                        } else {
+                          if((obj[key][dataIndex - 1][1]  != null && obj[key][dataIndex - 1][1]  !== '') || (obj[key][dataIndex + 1][1]  != null && obj[key][dataIndex + 1][1]  !== '')) {
+                            return 0
+                          } else {
+                            return 5
+                          }
+                        }
+                      }
+                      return 0
+                    },
                     data: obj[key]
                   })
                 }
