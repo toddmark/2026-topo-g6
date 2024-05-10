@@ -1,7 +1,7 @@
 import ipManagementService from "@/api/monitor/ipManagementService.js";
 import { getObject, getArray } from "@/utils/index";
-import TopoBox from "./components/topoBox/index.vue";
-import { executeAnimation } from "./components/utils/index";
+import TopoBox from "@/app/components/topoBox/index.vue";
+import { executeAnimation } from "@/app/components/topoBox/utils/index";
 import {
   getDefaultIpHistoryDialog,
   getDefaultLocationDialog,
