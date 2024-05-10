@@ -79,5 +79,13 @@ export default {
 
       this.loading = loading;
     },
+    beforeFirstLayout() {
+      this.changeLoading({ loading: true, text: "拓扑图渲染中..." });
+      this.$emit("beforeFirstLayout");
+    },
+    afterFirstLayout() {
+      this.changeLoading({ loading: false });
+      this.$emit("afterFirstLayout");
+    },
   },
 };

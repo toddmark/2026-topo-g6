@@ -92,6 +92,17 @@ export const queryTopoPeek = (params, vDom) => {
           }
         });
 
+        // node补充信息
+        nodeList.forEach((node) => {
+          if (!node.config) {
+            node.config = {
+              resourceInfo: {
+                ...node,
+              },
+            };
+          }
+        });
+
         return { nodeList, linkList };
       } else {
         throw new Error("queryTopoPeek status is not 200");

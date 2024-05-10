@@ -58,6 +58,19 @@ export default {
         height,
         ...this.initParams,
       });
+
+      const beforeLayoutHandler = () => {
+        this.G6UtilIns.graph.off("beforelayout");
+        this.$emit("beforeFirstLayout");
+      };
+      const afterLayoutHanlder = () => {
+        this.G6UtilIns.graph.off("afterlayout");
+        this.$emit("afterFirstLayout");
+      };
+
+      this.G6UtilIns.graph.on("beforelayout", beforeLayoutHandler);
+      this.G6UtilIns.graph.on("afterlayout", afterLayoutHanlder);
+
       this.G6UtilIns.graph.data(this.data);
       this.G6UtilIns.graph.render();
     },

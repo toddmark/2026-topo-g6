@@ -30,6 +30,14 @@ export default class G6Util {
       modes: {
         default: ["drag-canvas", "zoom-canvas", "drag-node", "topo-node"],
       },
+      nodeStateStyles: {
+        selected: {
+          fill: "rgba(0,179,254,0.6)",
+          lineWidth: 2,
+          radius: 3,
+          stroke: "#00B5FF",
+        },
+      },
       plugins,
       linkCenter: true,
       animate: true,

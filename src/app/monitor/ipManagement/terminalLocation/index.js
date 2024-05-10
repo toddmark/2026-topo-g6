@@ -1,6 +1,7 @@
 import ipManagementService from "@/api/monitor/ipManagementService.js";
 import { getObject, getArray } from "@/utils/index";
 import TopoBox from "./components/topoBox/index.vue";
+import { executeAnimation } from "./components/utils/index";
 import {
   getDefaultIpHistoryDialog,
   getDefaultLocationDialog,
@@ -230,8 +231,16 @@ export default {
       this.locationDialog.visible = true;
       this.locationDialog.loading = true;
 
-      const { ip, resourceId, linkIp, linkPort, linkPortIndex } = row;
-      const data = { ip, resourceId, linkIp, linkPort, linkPortIndex };
+      const { ip, resourceId, metaClass, linkIp, linkPort, linkPortIndex } =
+        row;
+      const data = {
+        ip,
+        resourceId,
+        metaClass,
+        linkIp,
+        linkPort,
+        linkPortIndex,
+      };
 
       const timeStamp = Date.now();
       this.locationDialog.timeStamp = timeStamp;
@@ -246,10 +255,25 @@ export default {
       };
 
       this.locationDialog.topoData = topoData;
+      this.locationDialog.row = row;
       this.locationDialog.loading = false;
     },
     locationDialogClose() {
       this.locationDialog = getDefaultLocationDialog();
+    },
+    afterLocationFirstLayout() {
+      const { topoBox } = this.$refs;
+      const { topo } = topoBox.$refs;
+      const { graph } = topo.G6UtilIns;
+
+      const { ip } = this.locationDialog.row;
+      const target = graph.findById(ip);
+
+      if (target) {
+        // 精确点击
+        target.setState("selected", true);
+        executeAnimation({ node: target, graph });
+      }
     },
     addSelectionToWhiteList() {
       const selection = this.$refs.table.getSelection();
