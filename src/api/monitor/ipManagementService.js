@@ -117,6 +117,15 @@ const queryWhiteList = (data) => {
   });
 };
 
+// 上联拓扑图
+const upLinkTopology = (data) => {
+  return cmdbRequest({
+    url: "api/v1/ip/manager/upLink/topology",
+    method: "post",
+    data,
+  });
+};
+
 const downloadIpManager = (params) => {
   const href = server.getServer().cmdb + '/api/v1/ip/manager/export'
   let xhr = new XMLHttpRequest()
@@ -161,5 +170,6 @@ export default {
   addWhiteList,
   deleteWhiteList,
   queryWhiteList,
-  downloadIpManager
+  downloadIpManager,
+  upLinkTopology,
 };

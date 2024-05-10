@@ -1,11 +1,17 @@
 import ipManagementService from "@/api/monitor/ipManagementService.js";
-import { export_table_to_excel } from "@/utils/Export2Excel";
 import { getObject, getArray } from "@/utils/index";
-import { getDefaultIpHistoryDialog } from "./utils";
+import TopoBox from "./components/topoBox/index.vue";
+import {
+  getDefaultIpHistoryDialog,
+  getDefaultLocationDialog,
+  edgesToG6,
+  nodesToG6,
+} from "./utils";
+import { queryUpLinkTopology } from "./utils/request";
 
 export default {
   name: "terminalLocation",
-  components: {},
+  components: { TopoBox },
   data() {
     return {
       config: {
@@ -105,6 +111,12 @@ export default {
                 return !row.whitelisted;
               },
             },
+            {
+              name: "location",
+              label: "定位",
+              icon: "&#xe672",
+              act: this.handleLocationClick,
+            },
           ],
         },
         sort: { column: "updatedTime", order: "desc" },
@@ -112,8 +124,9 @@ export default {
       page: [],
       // IP历史相关属性
       ipHistoryDialog: getDefaultIpHistoryDialog(),
+      locationDialog: getDefaultLocationDialog(),
       downloading: false,
-      isExport: false
+      isExport: false,
     };
   },
   computed: {
@@ -143,11 +156,10 @@ export default {
       this.$refs.tree.filter(val);
     },
   },
-  created() {},
   methods: {
     queryIpList(config) {
       config = { ...this.config, ...config };
-      if(!this.isExport) {
+      if (!this.isExport) {
         ipManagementService.queryPage(config).then((res) => {
           if (res.status == 200) {
             const data = getObject(res.data);
@@ -158,10 +170,10 @@ export default {
           } else {
             this.$errorTip(res.message);
           }
-        })
+        });
       } else {
-        this.isExport = false
-        ipManagementService.downloadIpManager(config)
+        this.isExport = false;
+        ipManagementService.downloadIpManager(config);
       }
     },
     queryHistoryList(config) {
@@ -213,6 +225,31 @@ export default {
           this.moveIn([row]);
         })
         .catch(() => {});
+    },
+    async handleLocationClick(row) {
+      this.locationDialog.visible = true;
+      this.locationDialog.loading = true;
+
+      const { ip, resourceId, linkIp, linkPort, linkPortIndex } = row;
+      const data = { ip, resourceId, linkIp, linkPort, linkPortIndex };
+
+      const timeStamp = Date.now();
+      this.locationDialog.timeStamp = timeStamp;
+
+      const { nodeList, linkList } = await queryUpLinkTopology(data, this);
+
+      if (timeStamp !== this.locationDialog.timeStamp) return; // 防止接口过慢时，重复打开dialog，回显上次请求的数据
+
+      const topoData = {
+        edges: edgesToG6(linkList),
+        nodes: nodesToG6(nodeList),
+      };
+
+      this.locationDialog.topoData = topoData;
+      this.locationDialog.loading = false;
+    },
+    locationDialogClose() {
+      this.locationDialog = getDefaultLocationDialog();
     },
     addSelectionToWhiteList() {
       const selection = this.$refs.table.getSelection();
@@ -274,8 +311,8 @@ export default {
       //     // });
       //   })
       //   .catch(() => {});
-      this.isExport = true
-      this.$refs.table.reloadData()
+      this.isExport = true;
+      this.$refs.table.reloadData();
     },
     refresh() {
       this.$refs.table.reloadData();
