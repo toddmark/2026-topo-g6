@@ -358,7 +358,7 @@ Vue.mixin({
       console.log(data);
       if (data.success == 0) {
         if (data.fail > 0) {
-          this.$error("删除失败 " + data.fail + " 条 。失败原因: [" + data.message + "]");
+          this.$errorTip("删除失败 " + data.fail + " 条 。失败原因: [" + data.message + "]");
         } else {
           this.$success("删除成功");
         }
@@ -366,7 +366,7 @@ Vue.mixin({
         if (data.fail == 0) {
           this.$success("成功删除 " + data.success + " 条");
         } else {
-          this.$warn("删除完成, 成功 " + data.success + " 条, 失败 " + data.fail + " 条。失败原因: [" + data.message + "]");
+          this.$errorTip("删除完成, 成功 " + data.success + " 条, 失败 " + data.fail + " 条。失败原因: [" + data.message + "]");
         }
       }
     },
