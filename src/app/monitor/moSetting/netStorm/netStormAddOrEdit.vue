@@ -1103,12 +1103,15 @@ export default {
     testEvent() {
       this.testLoading = true;
       this.testResult = true;
-      this.form.stormNodeConfigList = this.linksTable;
-
       this.testBeeperResult = Date.now();
-      this.form.topic = `storm_test_result`;
 
-      stormService.test(this.form).then((res) => {
+      const newForm = {
+        ...this.form,
+        topic: "storm_test_result",
+        stormNodeConfigList: this.linksTable,
+      };
+
+      stormService.test(newForm).then((res) => {
         if (res.status === 200) {
           // this.testBeeperResult = res.data;
         } else {
@@ -1337,7 +1340,7 @@ export default {
       this.linksTable = this.linksTable.concat(needConcat);
       this.switchAll = false;
       this.portsTable = [];
-      this.sortChange({column: 'resourceIp', order: 'asc'})
+      this.sortChange({ column: "resourceIp", order: "asc" });
     },
 
     addNewRule() {

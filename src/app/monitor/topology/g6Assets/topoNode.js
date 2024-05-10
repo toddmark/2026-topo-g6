@@ -39,8 +39,7 @@ const TopoNode = (options, unregister) => {
         height = height || 50;
         img = img || 'topology_node_default';
 
-        const mode = ref.graph.getCurrentMode();
-        // console.log("🚀 ~ draw ~ mode:", mode)
+        const mode = ref.graph?.getCurrentMode();
 
 
         this.renderHaloCircie(cfg, group);
@@ -358,7 +357,7 @@ const TopoNode = (options, unregister) => {
           showLabel, showHalo, style, resourceId, x, y,
           alarmCount, performanceValue, config, maxLevel, originImg
         } = cfg;
-        const mode = ref.graph.getCurrentMode();
+        const mode = ref.graph?.getCurrentMode();
 
 
         if (showHalo && resourceId && mode === 'default') {
@@ -451,7 +450,7 @@ const TopoNode = (options, unregister) => {
           alarmCount, performanceValue, config, maxLevel
         } = cfg;
 
-        const mode = ref.graph.getCurrentMode();
+        const mode = ref.graph?.getCurrentMode();
 
         if (
           alarmCount > 0 &&

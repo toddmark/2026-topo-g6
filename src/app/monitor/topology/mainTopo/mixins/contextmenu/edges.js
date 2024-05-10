@@ -1,5 +1,6 @@
 export const getNodes = (mainTopo, item) => {
   const model = item.getModel();
+  console.log("🚀 ~ getNodes ~ model:", model)
   let { config } = model;
 
   let result = [];
@@ -9,7 +10,7 @@ export const getNodes = (mainTopo, item) => {
     { id: 3, label: "配置详情", checked: true },
   ];
 
-  if (!config.contextMenuInfo) {
+  if (!config.contextMenuInfo || config?.contextMenuInfo.length === 0) {
     config.contextMenuInfo = RIGHT_MENU;
   }
 
