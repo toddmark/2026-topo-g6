@@ -17,9 +17,9 @@ export default {
     initParams: {
       type: Object,
       default() {
-        const concentricLayout = getLayoutMap({ nodes: this.data }).concentric;
+        const dagreLayout = getLayoutMap({ nodes: this.data }).dagre;
 
-        return { layout: concentricLayout };
+        return { layout: dagreLayout };
       },
     },
   },
