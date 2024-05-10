@@ -48,6 +48,11 @@ export const getLayoutMap = (params = {}) => {
     dagre: {
       type: "dagre",
       rankdir: "TB",
+      nodesep: 25,
+      ranksep: 30,
+      nodeSize: 50,
+      workerEnabled: true,
+      workerScriptURL: `${location.origin}/static/js/antv.layout.min.js`,
     },
     // label: "网格",
     grid: {
