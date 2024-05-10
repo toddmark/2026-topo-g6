@@ -34,6 +34,7 @@ export const getLayoutMap = (params = {}) => {
       rankdir: "TB",
       nodesep: 25,
       ranksep: 30,
+      nodeSize: 50,
       workerEnabled: true,
       workerScriptURL: `${location.origin}/static/js/antv.layout.min.js`,
     },
