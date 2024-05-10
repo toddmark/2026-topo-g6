@@ -126,6 +126,17 @@ const upLinkTopology = (data) => {
   });
 };
 
+// 下挂设备拓扑图
+const downLinkTopology = (data) => {
+  const { id, ...restData } = data;
+
+  return cmdbRequest({
+    url: `api/v1/ip/manager/downLink/topology?id=${id}`,
+    method: "post",
+    data: restData,
+  });
+};
+
 const downloadIpManager = (params) => {
   const href = server.getServer().cmdb + '/api/v1/ip/manager/export'
   let xhr = new XMLHttpRequest()
@@ -172,4 +183,5 @@ export default {
   queryWhiteList,
   downloadIpManager,
   upLinkTopology,
+  downLinkTopology,
 };

@@ -1,6 +1,3 @@
-import G6 from "@antv/g6";
-import { getLayoutMap } from "./constant";
-
 // 拓扑截图
 export const snapshot = ({ topoBox }) => {
   const { topo } = topoBox.$refs;
@@ -26,9 +23,8 @@ export const snapshot = ({ topoBox }) => {
 export const changeArrangementMode = ({ topoBox, params }) => {
   const { topo } = topoBox.$refs;
   const { graph } = topo.G6UtilIns;
-  const { nodes } = topoBox.data;
+  const { layoutMap } = topoBox;
   const { layoutType } = params;
-  const layoutMap = getLayoutMap({ nodes });
   const layoutConfig = layoutMap[layoutType];
 
   graph.updateLayout(layoutConfig);

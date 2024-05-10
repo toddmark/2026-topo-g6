@@ -1,6 +1,10 @@
 import resourceService from "@/api/cmdb/resourceService";
 import toolService from "@/api/operation/toolService";
 import { name2Config } from "@/app/components/protocols/utils/config.js"
+import { nodesToG6, edgesToG6 } from "../../utils/index";
+import { queryDownLinkTopology } from "../../utils/request";
+import { getLayoutMap } from "../../utils/config";
+
 import credentialService from '@/api/monitor/credentialService.js';
 
 // this: mainTopo
@@ -35,7 +39,7 @@ function fetchCredential(id, type, fn) {
   })
 }
 
-function contextEvent(mainTopo, type, model) {
+async function contextEvent(mainTopo, type, model) {
   switch (type) {
     case "real_time_alarm":
       // 实时告警
@@ -154,6 +158,36 @@ function contextEvent(mainTopo, type, model) {
       onvifNewConfig.params.ipAddress = model.config.resourceInfo.ip;
       onvifNewConfig.visible = true;
       mainTopo.onvifConfig = onvifNewConfig;
+      break;
+
+    case "downLinkNode":
+      const timeStamp = Date.now();
+      mainTopo.downLinkConfig.visible = true;
+      mainTopo.downLinkConfig.loading = true;
+      mainTopo.downLinkConfig.timeStamp = timeStamp;
+
+      const { resourceId: id } = model;
+      const data = { id };
+
+      const { nodeList, linkList } = await queryDownLinkTopology(
+        data,
+        mainTopo
+      );
+
+      if (timeStamp !== mainTopo.downLinkConfig.timeStamp) return; // 防止接口过慢时，重复打开dialog，回显上次请求的数据
+
+      const topoData = {
+        edges: edgesToG6(linkList),
+        nodes: nodesToG6(nodeList),
+      };
+
+      mainTopo.downLinkConfig.topoData = topoData;
+      mainTopo.downLinkConfig.model = model;
+      mainTopo.downLinkConfig.layoutMap = getLayoutMap(topoData);
+      mainTopo.downLinkConfig.initParams = {
+        layout: mainTopo.downLinkConfig.layoutMap.radial,
+      };
+      mainTopo.downLinkConfig.loading = false;
       break;
 
     default:

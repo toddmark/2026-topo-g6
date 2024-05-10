@@ -17,7 +17,7 @@ export default {
     initParams: {
       type: Object,
       default() {
-        const dagreLayout = getLayoutMap({ nodes: this.data }).dagre;
+        const dagreLayout = getLayoutMap({ nodes: this.data.nodes }).dagre;
 
         return { layout: dagreLayout };
       },

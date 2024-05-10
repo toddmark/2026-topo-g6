@@ -1,4 +1,5 @@
 import loadingJSON from "@/app/monitor/topology/g6Assets/loading.json";
+import { getLayoutMap } from "./utils/constant";
 import { timeoutPromise } from "@/utils/index";
 import { snapshot, changeArrangementMode } from "./utils/index";
 import Tool from "./tool/index.vue";
@@ -10,6 +11,12 @@ export default {
     data: {
       type: Object,
       default: () => ({}),
+    },
+    layoutMap: {
+      type: Object,
+      default() {
+        return getLayoutMap({ nodes: this.data.nodes });
+      },
     },
     downloadImageName: {
       type: String,
