@@ -20,7 +20,16 @@ export default function registryNode(options = {}, unregister) {
        * 关于 keyShape 可参考文档 核心概念-节点/边/Combo-图形 Shape 与 keyShape
        */
       draw(cfg, group) {
-        let { width, height, img, label, showLabel, style, config, ip } = cfg;
+        let {
+          width,
+          height,
+          img,
+          label,
+          showLabel,
+          style,
+          config = {},
+          ip,
+        } = cfg;
         width = width || 50;
         height = height || 50;
         img = img || "topology_node_default";
@@ -105,26 +114,6 @@ export default function registryNode(options = {}, unregister) {
             } = config?.resourceInfo || {};
             let indexHeight = 0;
             for (let i = 0; i < config.nodeLabelType.length; i++) {
-              const whichLabel = config.nodeLabelType[i];
-
-              switch (whichLabel) {
-                case nodeLabelOptions[0].value:
-                  label = cfg.label || customLabel || "";
-                  break;
-                case nodeLabelOptions[1].value:
-                  // resourceName
-                  label = config.resourceInfo?.label || "";
-                  break;
-                case nodeLabelOptions[2].value:
-                  // ip
-                  label = ip || "";
-                  break;
-                case nodeLabelOptions[3].value:
-                  // mac
-                  label = mac || cfg.mac || "";
-                  break;
-              }
-
               if (label) {
                 indexHeight += (16 * (config.fontSize || 12)) / 16;
               }

@@ -67,7 +67,9 @@
       <div class="dialog-wrapper" v-loading="locationDialog.loading">
         <TopoBox
           v-if="locationDialog.visible && !locationDialog.loading"
+          ref="topoBox"
           :data="locationDialog.topoData"
+          @afterFirstLayout="afterLocationFirstLayout"
         />
       </div>
     </hite-dialog>

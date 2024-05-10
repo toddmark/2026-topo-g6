@@ -38,6 +38,7 @@ export const getDefaultLocationDialog = () => {
     visible: false,
     loading: false,
     topoData: null,
+    row: null,
   };
 
   return defaultLocationDialog;
@@ -63,7 +64,7 @@ export const nodesToG6 = (nodes) => {
     node.id = node.ip == null ? `${node.id}` : node.ip; // G6使用id作为target和source的值，而link的source和target的值为ip值
 
     node._label = node.label; // 保存原始label
-    node.label = node.ip; // 使用ip作为label
+    node.label = node.ip || node._label; // 使用ip作为label
 
     return node;
   });

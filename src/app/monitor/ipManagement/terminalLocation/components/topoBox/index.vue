@@ -4,7 +4,14 @@
       <Tool ref="tool" @toolClick="handleToolClick" />
     </div>
     <div class="topo-container">
-      <Topo ref="topo" :data="data" v-bind="$attrs" />
+      <Topo
+        ref="topo"
+        :data="data"
+        v-bind="$attrs"
+        v-on="$listeners"
+        @beforeFirstLayout="beforeFirstLayout"
+        @afterFirstLayout="afterFirstLayout"
+      />
     </div>
 
     <div class="loading" v-show="loading">
