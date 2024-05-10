@@ -91,15 +91,9 @@ export default {
           filters.push(f)
         })
       }
-      if(this.config.filters && this.config.filters.length > 0) {
-        this.config.filters.forEach(f => {
-          if(filters.findIndex(i => i.column == f.column) < 0) {
-            filters.push(f)
-          }
-        })
-      }
-      config = {...this.config, ...config, filters: filters}
-      reportItemsService.queryReportItemsList(config).then(res => {
+      let queryConfig = {...config, ...this.config}
+      queryConfig.filters = this.__andFilters(queryConfig.filters, filters)
+      reportItemsService.queryReportItemsList(queryConfig).then(res => {
         if(res.status == 200) {
           this.page = res.data.rows
           this.tableConfig.total = res.data.total
