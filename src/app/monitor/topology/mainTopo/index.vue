@@ -257,7 +257,7 @@ export default {
       default: "",
     },
     topologyId: {
-      type: String,
+      type: Number,
     },
     changeLoading: Function,
   },
@@ -428,7 +428,9 @@ export default {
       const { data, status, message } = await getTopology(id);
 
       if (!data) {
-        this.changeLoading(false);
+        if (this.changeLoading) {
+          this.changeLoading(false);
+        }
         console.info(message);
         return;
       }
@@ -548,10 +550,10 @@ export default {
               if (!existedResourceIds.includes(element.resourceId)) {
                 if (!element.config) {
                   element.config = {
-                    // hasDeleted: true,
+                    hasDeleted: true,
                   };
                 } else {
-                  // element.config.hasDeleted = true;
+                  element.config.hasDeleted = true;
                 }
               }
             }
@@ -1696,8 +1698,39 @@ export default {
       }
     },
 
-    createLink() {
-      this.getTopologyData(this.currentTopoId);
+    createLink(item) {
+      console.log("🚀 ~ createLink ~ item:", item);
+      let edge = {
+        ...item,
+        id: `temp_${item.id}`,
+        config: { resourceInfo: null },
+        source: "",
+        target: "",
+        label: item.label,
+        resourceClass: item.metaClass,
+        resourceId: item.id,
+        style: {},
+        labelCfg: {
+          style: {
+            fill: this.config.labelColor,
+          },
+        },
+        fromResourceId: item.fromId,
+        toResourceId: item.toId,
+      };
+      const allNodes = this.graph.getNodes();
+      const source = allNodes.filter(
+        (node) => node.getModel().resourceId === item.fromId
+      )[0];
+      const target = allNodes.filter(
+        (node) => node.getModel().resourceId === item.toId
+      )[0];
+      edge.source = source.getModel().id;
+      edge.target = target.getModel().id;
+      this.graph.addItem("edge", edge);
+      this.save(() => {
+        // this.getTopologyData(this.currentTopoId);
+      });
     },
 
     updateTopoConfig(newVal) {

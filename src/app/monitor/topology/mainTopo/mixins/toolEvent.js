@@ -150,6 +150,7 @@ export default {
           } else {
             finalBgcolor = bgColor;
           }
+            console.log("🚀 ~ emitToolsClick ~ finalBgcolor:", finalBgcolor)
           const currentZoom = this.graph.getZoom();
           this.changeLoading(true, "拓扑图导出中...");
           this.graph.zoomTo(1);

@@ -255,7 +255,7 @@ const TopoEdge = (options, unregister) => {
     }
 
     if (cfg?.config?.resourceInfo) {
-      const { fromPortName, toPortName, } = config.resourceInfo;
+      const { fromPortName, toPortName, fromPortAbbr, toPortAbbr } = config.resourceInfo;
       const result = formatEdgeColor(cfg);
 
       let pointValue = 0.3;
@@ -275,7 +275,7 @@ const TopoEdge = (options, unregister) => {
       const fromPoint = shape.getPoint(pointValue);
       let showPort = config.linkLabelType?.includes("port") || false;
 
-      if (fromPortName && showPort) {
+      if (fromPortAbbr && showPort) {
 
         const fromPortText = group.addShape('text', {
           zIndex: 99,
@@ -284,7 +284,7 @@ const TopoEdge = (options, unregister) => {
             y: fromPoint.y,
             textAlign: 'center',
             textBaseline: 'middle',
-            text: fromPortName,
+            text: fromPortAbbr,
             fill: style?.text?.color || labelColor,
             fontSize: config?.fontSize || 12,
           },
@@ -306,7 +306,7 @@ const TopoEdge = (options, unregister) => {
         })
       }
 
-      if (toPortName && showPort) {
+      if (toPortAbbr && showPort) {
 
         const toPoint = shape.getPoint(1 - pointValue);
 
@@ -317,12 +317,12 @@ const TopoEdge = (options, unregister) => {
             y: toPoint.y,
             textAlign: 'center',
             textBaseline: 'middle',
-            text: toPortName,
+            text: toPortAbbr,
             fill: style?.text?.color || labelColor,
             fontSize: config?.fontSize || 12,
           },
           // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
-          name: 'fromPortName-text-shape',
+          name: 'toPortName-text-shape',
         });
 
         const toPointTextSize = toPointText.getBBox();
@@ -335,7 +335,7 @@ const TopoEdge = (options, unregister) => {
             fill: "#f8f8f8",
             stroke: result.stroke || '#66bc57',
           },
-          name: "fromPortName-text-rect"
+          name: "toPortName-text-rect"
         })
       }
     }

@@ -413,6 +413,7 @@ export default {
     async logout() {
       console.log('Userbar logout');
       await this.$store.dispatch('user/userLogout')
+      window.localStorage.removeItem("currentTopoNode");
       this.$toPage(`/login`)
     },
     popLogout() {
