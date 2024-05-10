@@ -207,24 +207,6 @@ export default {
       this.form.parameters = {}
       this.form.parameters.snmpVersion = val
     },
-    protocolChange(val) {
-      this.form.parameters = {}
-      this.$set(this.form.parameters, 'snmpVersion', void 0)
-      if(val === 'ssh') {
-        this.form.parameters.port = '22'
-        this.form.parameters.protocol = '-1'
-      } else if(val === 'snmp') {
-        this.form.parameters.port = '161'
-        // const snmpVersion = snmp2SnmpVersion[val];
-        this.form.parameters.snmpVersion = '2c';
-      } else if (val === 'jdbc') {
-        this.form.parameters.port = '3306'
-      } else if (val === 'winrm') {
-        this.form.parameters.port = '5985'
-      } else {
-        this.form.parameters.port = null
-      }
-    },
     openTest() {
       const name = protocol2Name[this.form.protocol];
       const config = name2Config(name);
