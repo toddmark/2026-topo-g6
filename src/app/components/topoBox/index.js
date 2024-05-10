@@ -1,8 +1,8 @@
 import loadingJSON from "@/app/monitor/topology/g6Assets/loading.json";
 import { timeoutPromise } from "@/utils/index";
-import { snapshot, changeArrangementMode } from "../utils/index";
-import Tool from "../tool/index.vue";
-import Topo from "../topo/index.vue";
+import { snapshot, changeArrangementMode } from "./utils/index";
+import Tool from "./tool/index.vue";
+import Topo from "./topo/index.vue";
 
 export default {
   name: "TopoBox",
