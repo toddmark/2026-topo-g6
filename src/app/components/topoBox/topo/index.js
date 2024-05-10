@@ -5,7 +5,6 @@ import utils from "@/utils/utils";
 const { uuid } = utils;
 
 import G6Util from "../utils/G6Util.js";
-import { getLayoutMap } from "../utils/constant.js";
 
 export default {
   name: "Topo",
@@ -16,11 +15,7 @@ export default {
     },
     initParams: {
       type: Object,
-      default() {
-        const dagreLayout = getLayoutMap({ nodes: this.data.nodes }).dagre;
-
-        return { layout: dagreLayout };
-      },
+      default: () => ({}),
     },
   },
   data() {

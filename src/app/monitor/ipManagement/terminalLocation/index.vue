@@ -69,6 +69,8 @@
           v-if="locationDialog.visible && !locationDialog.loading"
           ref="topoBox"
           :data="locationDialog.topoData"
+          :layoutMap="locationDialog.layoutMap"
+          :initParams="locationDialog.initParams"
           @afterFirstLayout="afterLocationFirstLayout"
         />
       </div>
