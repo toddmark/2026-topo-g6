@@ -22,7 +22,7 @@ export default {
     showContent() {
       const editForm = getObject(this.editForm);
       const showContent = editForm.id != null && editForm.id !== "";
-      
+
       return showContent;
     },
   },
@@ -107,8 +107,8 @@ export default {
     save() {
       if (!this.unsave) return;
       if (this.editLoading) return;
-      
-      this.$refs.editForm.validate((valid) => {
+
+      this.$refs.editForm?.validate((valid) => {
         // 验证通过
         if (valid) {
           this.editLoading = true;
@@ -190,8 +190,12 @@ export default {
               this.addLoading = false;
               // 新增成功关闭弹窗
               this.cancelDialogAdd();
+              const ifFirstCreatedNode = this.treeData.length === 0;
               // 刷新左侧树
               return this.init({ selectedId: addId }).then(() => {
+                if (ifFirstCreatedNode) {
+                  this.$watchPropsChange(['editForm'] )
+                }
                 this.unsave = false
               });;
             })
@@ -245,7 +249,7 @@ export default {
             const data = { id, label, flag, description };
             // 如果是编辑态，且选中的节点与当前节点是同一个，那么需要保留当前的编辑内容
             const ifQuerySameEditedNode = this.editable && this.editForm.id === nodeId;
-            
+
             if (!ifQuerySameEditedNode) {
               this.editForm = { ...data };
             }
@@ -311,15 +315,15 @@ export default {
       return new Promise((resolve, reject) => {
         // id在树中是否存在
         let ifIdOnTheTree = false;
-        
+
         levelOrderTraversal({
           root: this.treeData,
           cb: ({ node }) => {
             const { id } = node;
             const ifFinded = id === selectedId;
-            
+
             ifIdOnTheTree = ifFinded;
-            
+
             return ifFinded;
           }
         });
