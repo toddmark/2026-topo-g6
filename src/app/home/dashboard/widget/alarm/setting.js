@@ -32,8 +32,8 @@ export default {
         frequency: -1,
         resourceClass: null,
         resourceId: null,
-        alarmLevel: [],
-        alarmType: [],
+        alarmLevel: this.$store.getters.dictionaryInfo['monitor_detector_level'].options.map(option => parseInt(option.value)),
+        alarmType: this.$store.getters.dictionaryInfo['monitor_detector_type'].options.map(option => option.value),
         recentRecoverInterval: null,
         showRecentRecoverInterval: false
       },
@@ -78,6 +78,7 @@ export default {
         this.form.recentRecoverInterval = this.localData.config.recentRecoverInterval
         this.form.showRecentRecoverInterval = this.localData.config.showRecentRecoverInterval
       } else {
+        console.log('this.form:', this.form);
         this.form.id = this.localData.config.id
         this.form.label = this.localData.label
       }

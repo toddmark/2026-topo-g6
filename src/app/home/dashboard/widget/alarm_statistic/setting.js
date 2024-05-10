@@ -28,7 +28,7 @@ export default {
         label: "",
         showLabel: '1',
         frequency: -1,
-        alarmLevel: [1, 2, 3, 4, 5],
+        alarmLevel: this.$store.getters.dictionaryInfo['monitor_detector_level'].options.map(option => parseInt(option.value)),
         chartType: "bar",
         graphProps: [],
       },
