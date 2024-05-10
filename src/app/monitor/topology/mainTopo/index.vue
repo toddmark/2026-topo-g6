@@ -89,6 +89,7 @@
     <SnmpVue v-if="snmpConfig && snmpConfig.visible" :config="snmpConfig" />
     <TelnetVue v-show="telnetConfig" :config="telnetConfig" />
     <OnvifVue v-if="onvifConfig && onvifConfig.visible" :config="onvifConfig" />
+    <DownLinkDialog v-if="downLinkConfig && downLinkConfig.visible" :config="downLinkConfig" />
     <!-- ↑ 右键菜单组件 ↑ -->
 
     <hite-beeper
@@ -157,6 +158,7 @@ import TopoAlarmConfigVue from "../childComps/TopoAlarmConfig.vue";
 // import SyncVue from "../childComps/sync/sync.vue";
 import BackgroundSetVue from "../childComps/backgroundSet/index.vue";
 import SizeSetVue from "../childComps/setSize.vue";
+import DownLinkDialog from "../childComps/DownLinkDialog/index.vue";
 import PingVue from "@/app/components/protocols/ping/index.vue";
 import SnmpConnVue from "@/app/components/protocols/snmpConn/index.vue";
 import SshVue from "@/app/components/protocols/ssh/index.vue";
@@ -189,6 +191,7 @@ import {
 import emitToolsClick from "./mixins/toolEvent";
 import topoEvent from "./mixins/topoEvent";
 import contextmenu from "./mixins/contextmenu/index";
+import { getDownLinkConfig } from "./utils/config";
 import {
   getTopology,
   topologySave,
@@ -279,6 +282,7 @@ export default {
     SnmpVue,
     TelnetVue,
     OnvifVue,
+    DownLinkDialog,
   },
   computed: {
     isEdit() {
@@ -319,6 +323,7 @@ export default {
       snmpConfig: getSnmpConfig(),
       telnetConfig: getTelnetConfig(),
       onvifConfig: getOnvifConfig(),
+      downLinkConfig: getDownLinkConfig(),
       isSaving: false,
       loadTopo: false,
       resizeObserver: null,

@@ -26,7 +26,7 @@ export const layoutOptions = [
   },
 ];
 
-export const getLayoutMap = (params) => {
+export const getLayoutMap = (params = {}) => {
   const { nodes = [] } = params;
 
   const layoutMap = {

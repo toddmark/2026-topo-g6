@@ -1,0 +1,25 @@
+export const edgesToG6 = (edges) => {
+  return edges.map((edge) => {
+    edge.source = edge.fromIp == null ? `${edge.fromId}` : edge.fromIp; // 优先使用fromIp，fromId兜底
+    edge.target = edge.toIp == null ? `${edge.toId}` : edge.toIp; // 优先使用toIp，toId兜底
+
+    edge._label = edge.label;
+    edge.label = "";
+
+    return edge;
+  });
+};
+
+export const nodesToG6 = (nodes) => {
+  return nodes.map((node) => {
+    node.type = "topo-node";
+    node._id = node.id; // 保存原始id
+
+    node.id = node.ip == null ? `${node.id}` : node.ip; // G6使用id作为target和source的值，而link的source和target的值为ip值
+
+    node._label = node.label; // 保存原始label
+    node.label = node.ip || node._label; // 使用ip作为label
+
+    return node;
+  });
+};
