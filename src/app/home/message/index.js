@@ -291,6 +291,20 @@ export default {
         console.log(err);
       })
     },
+    clickReportTitle(row) {
+      userService.readMessage(row.id).then(res => {
+        if (res.status == 200) {
+          this.show = false;
+          this.$toPage({name: 'reportItemsDetail', params:{id: row.messageId}})
+        } else {
+          // this.$message.error("已读消息失败：" + res.message);
+          this.$errorTip("已读消息失败：" + res.message);
+          console.log(res);
+        }
+      }).catch(err => {
+        console.log(err);
+      })
+    },
     getStatusColor(status) {
       if (status == "2") {
         return "#F84040"
