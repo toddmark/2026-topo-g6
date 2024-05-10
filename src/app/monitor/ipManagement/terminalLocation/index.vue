@@ -103,6 +103,22 @@
         </hite-main-table>
       </div>
     </hite-dialog>
+    <hite-dialog
+      class="common-dialog location-dialog"
+      :visible.sync="locationDialog.visible"
+      title="定位"
+      width="80%"
+      top="7vh"
+      :show-close="true"
+      @close="locationDialogClose"
+    >
+      <div class="dialog-wrapper" v-loading="locationDialog.loading">
+        <TopoBox
+          v-if="locationDialog.visible && !locationDialog.loading"
+          :data="locationDialog.topoData"
+        />
+      </div>
+    </hite-dialog>
     <hite-beeper
       type="websocket"
       topics="ip_scan"
@@ -151,6 +167,26 @@
 
       .table-content {
         border-bottom: none;
+      }
+    }
+  }
+}
+
+.location-dialog {
+  ::v-deep {
+    .el-dialog {
+      height: 86vh;
+      display: flex;
+      flex-direction: column;
+      .el-dialog__header {
+        min-height: 36px;
+      }
+      .el-dialog__body {
+        flex: 1;
+        .dialog-wrapper {
+          height: 100%;
+          padding: 0;
+        }
       }
     }
   }
