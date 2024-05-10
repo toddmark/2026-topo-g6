@@ -9,6 +9,7 @@ import {
   nodesToG6,
 } from "./utils";
 import { queryUpLinkTopology } from "./utils/request";
+import { getLayoutMap } from "./utils/constant";
 
 export default {
   name: "terminalLocation",
@@ -252,6 +253,11 @@ export default {
       const topoData = {
         edges: edgesToG6(linkList),
         nodes: nodesToG6(nodeList),
+      };
+
+      this.locationDialog.layoutMap = getLayoutMap(topoData);
+      this.locationDialog.initParams = {
+        layout: this.locationDialog.layoutMap.dagre,
       };
 
       this.locationDialog.topoData = topoData;
