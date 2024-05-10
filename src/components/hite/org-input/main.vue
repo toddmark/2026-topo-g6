@@ -76,6 +76,7 @@
         }
       },
       initNodeParent(p, datas) {
+        datas = datas || [];
         datas.forEach(data => {
           data.parent = p
           if(data.children && data.children.length > 0) {
