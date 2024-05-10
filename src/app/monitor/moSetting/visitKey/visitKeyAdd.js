@@ -185,6 +185,7 @@ export default {
         this.form.parameters.port = '161'
         // const snmpVersion = snmp2SnmpVersion[val];
         this.form.parameters.snmpVersion = '2c';
+        this.form.resourceClass = 'Resource'
       } else if (val === 'jdbc') {
         root = "database";
         // this.form.resourceClass = "";
