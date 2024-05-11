@@ -295,9 +295,7 @@ export default {
 
       model.filters = this.__andFilter(
         model.filters,
-        "type",
-        "EQ",
-        this.selectedData.name
+        {column: "type", comparison: "EQ", params: this.selectedData.name}
       );
 
       service

@@ -128,7 +128,7 @@ export default {
       let id = this.template.id;
       let hits = 0;
       let other = 0;
-      resourceService.group({ filters: [this.__newFilter("metaClass", "IN", this.template.resourceClass)] }, "monitorTemplate").then(res => {
+      resourceService.group({ filters: [this.__newFilter({column: "metaClass", comparison: "IN", params: this.template.resourceClass})] }, "monitorTemplate").then(res => {
         if (res.status == 200) {
           if (res.data != null && Object.keys(res.data)) {
             for (let k of Object.keys(res.data)) {
@@ -178,11 +178,11 @@ export default {
       let model = JSON.parse(JSON.stringify(config));
       let filters = [];
       if (this.template.isDefault == true) {
-        filters = [this.__newFilter("monitorTemplate", "EQ", this.template.id, "OR"),
-        this.__newFilter("monitorTemplate", "IS_N", null, "OR")];
+        filters = [this.__newFilter({column: "monitorTemplate", comparison: "EQ", params: this.template.id, condition: "OR"}),
+        this.__newFilter({column: "monitorTemplate", comparison: "IS_N", params: null, condition: "OR"})];
 
       } else {
-        filters = [this.__newFilter("monitorTemplate", "EQ", this.template.id)]
+        filters = [this.__newFilter({column: "monitorTemplate", comparison: "EQ", params: this.template.id})]
       }
 
       model.filters = this.__andFilters(model.filters, filters);
@@ -202,11 +202,11 @@ export default {
       let model = JSON.parse(JSON.stringify(config));
       let filters = [];
       if (this.template.isDefault == true) {
-        filters = [this.__newFilter("monitorTemplate", "IS_NN", null),
-        this.__newFilter("monitorTemplate", "NE", this.template.id)];
+        filters = [this.__newFilter({column: "monitorTemplate", comparison: "IS_NN", params: null}),
+        this.__newFilter({column: "monitorTemplate", comparison: "NE", params: this.template.id})];
       } else {
-        filters = [this.__newFilter("monitorTemplate", "NE", this.template.id, "OR"),
-        this.__newFilter("monitorTemplate", "IS_N")];
+        filters = [this.__newFilter({column: "monitorTemplate", comparison: "NE", params: this.template.id, condition: "OR"}),
+        this.__newFilter({column: "monitorTemplate", comparison: "IS_N"})];
       }
 
       model.filters = this.__andFilters(model.filters, filters);

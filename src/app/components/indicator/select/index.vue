@@ -63,7 +63,7 @@ export default {
       if (meta != null && meta != "") {
         const config = { pageNum: 1, pageSize: 10000, selectClass: meta }
         if (this.type == "collection" || this.type == "struct") {
-          config.filters = [this.__newFilter("type", "EQ", this.type)];
+          config.filters = [this.__newFilter({column: "type", comparison: "EQ", params: this.type})];
         }
         metricsService.queryMetricsList(config, true).then(res => {
           if (res.status == 200) {

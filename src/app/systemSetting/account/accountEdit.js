@@ -182,7 +182,7 @@ export default {
       }
 
       if (this.selectionPerson?.id != null) {
-        filters = this.__andFilter(filters, "id", "N_I", [this.form.userId]);
+        filters = this.__andFilter(filters, {column: "id", comparison: "N_I", params: [this.form.userId]});
       }
 
       config.filters = filters;

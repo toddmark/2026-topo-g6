@@ -183,9 +183,7 @@ export default {
       const model = JSON.parse(JSON.stringify(config));
       model.filters = this.__andFilter(
         model.filters,
-        "ip",
-        "EQ",
-        this.ipHistoryDialog.form.ip
+        {column: "ip", comparison: "EQ", params: this.ipHistoryDialog.form.ip}
       );
 
       this.ipHistoryDialog.loading = true;

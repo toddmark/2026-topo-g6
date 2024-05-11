@@ -122,9 +122,7 @@ export default {
       const model = JSON.parse(JSON.stringify(config));
       model.filters = this.__andFilter(
         model.filters,
-        "outboundId",
-        "EQ",
-        this.historyDialog.form.outboundId
+        {column: "outboundId", comparison: "EQ", params: this.historyDialog.form.outboundId}
       );
 
       this.historyDialog.loading = true;

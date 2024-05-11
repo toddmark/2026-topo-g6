@@ -442,11 +442,11 @@ Vue.mixin({
       });
       return hasAdminRole;
     },
-    __newFilter(column, comparison, params, condition) {
-      return filterUtils.newFilter(column, comparison, params, condition)
+    __newFilter({column, comparison, params, condition, type}) {
+      return filterUtils.newFilter({column, comparison, params, condition, type})
     },
-    __andFilter(source, column, comparison, params) {
-      return filterUtils.andFilter(source, column, comparison, params);
+    __andFilter(source, {column, comparison, params, type}) {
+      return filterUtils.andFilter(source, {column, comparison, params, type});
     },
     __andFilters(source, target, condition) {
       return filterUtils.andFilters(source, target, condition);

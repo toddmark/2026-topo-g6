@@ -352,19 +352,19 @@ export default {
       if (this.value != null) {
         if (Array.isArray(this.value)) {
           if (this.value.length > 0) {
-            filters.push(this.__newFilter("id", "N_I", this.value));
+            filters.push(this.__newFilter({column: "id", comparison: "N_I", params: this.value}));
           }
         } else {
-          filters.push(this.__newFilter("id", "N_I", [this.value]));
+          filters.push(this.__newFilter({column: "id", comparison: "N_I", params: [this.value]}));
         }
       }
 
       if (this.ignore != null && this.ignore.length > 0) {
-        filters.push(this.__newFilter("metaClass", "N_I", this.ignore));
+        filters.push(this.__newFilter({column: "metaClass", comparison: "N_I", params: this.ignore}));
       }
 
       if (this.limited != null && this.limited.length > 0) {
-        filters.push(this.__newFilter("metaClass", "IN", this.limited));
+        filters.push(this.__newFilter({column: "metaClass", comparison: "IN", params: this.limited}));
       }
 
       if (this.filters != null) {

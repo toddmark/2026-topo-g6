@@ -143,7 +143,7 @@ export default {
           this.addMetaClass(firstName, this.config.resourceClass)
         } else if(firstName == "-1") {
           this.config.resourceClass = null
-          this.config.filters = [filterUtils.newFilter("resourceClass", "IS_N")]
+          this.config.filters = [filterUtils.newFilter({column: "resourceClass", comparison: "IS_N"})]
         }
         this.showTable = true
         this.$nextTick(() => {
@@ -314,7 +314,7 @@ export default {
         this.$refs.table.reloadData();
       } else if(data.name == "-1") {
         this.config.resourceClass = null
-        this.config.filters = [filterUtils.newFilter("resourceClass", "IS_N")]
+        this.config.filters = [filterUtils.newFilter({column: "resourceClass", comparison: "IS_N"})]
         this.$refs.table.reloadData();
       }
     },

@@ -113,17 +113,17 @@ export default {
       let filters = [];
       if (this.conditions != null && this.conditions.length > 0) {
         this.conditions.forEach(con => {
-          filters.push({
+          filters.push(this.__newFilter({
             column: "ip",
             type: "IP",
             comparison: "EQ",
             params: con,
             condition: "OR"
-          })
+          }))
         })
       }
       params.filters = this.__andFilters(config.filters, filters);
-      const newFilters = [this.__newFilter("metaClass", "N_I", "Subnet,Link,Device,ipDevice,hubDevice,macDevice,unknownSwitch")];
+      const newFilters = [this.__newFilter({column: "metaClass", comparison: "N_I", params: "Subnet,Link,Device,ipDevice,hubDevice,macDevice,unknownSwitch"})];
       params.filters = this.__andFilters(params.filters, newFilters);
 
       resourceService.page(params).then(res => {
@@ -179,7 +179,7 @@ export default {
               metaClass: "Resource",
               pageNum: 1,
               pageSize: ids.length,
-              filters: [this.__newFilter("id", "IN", ids)]
+              filters: [this.__newFilter({column: "id", comparison: "IN", params: ids})]
             };
             return resourceService.page(model).then(re => {
               if (re.status == 200) {

@@ -137,7 +137,7 @@ export default {
         for(let res of this.selResourcePage){
           ids.push(res.id);
         }
-        model.filters = this.__andFilter( model.filters, "id", "N_I", ids);
+        model.filters = this.__andFilter( model.filters, {column: "id", comparison: "N_I", params: ids});
       }
 
       assetService.querySyncResourceList(this.syncId, model).then(res => {

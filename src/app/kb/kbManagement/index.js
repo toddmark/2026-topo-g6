@@ -82,7 +82,7 @@ export default {
     },
     getPersonList(config) {
       const model = JSON.parse(JSON.stringify(config));
-      model.filters = this.__andFilter( model.filters, "categoryId", "IN", this.categoryIds);
+      model.filters = this.__andFilter( model.filters, {column: "categoryId", comparison: "IN", params: this.categoryIds});
 
       service.queryList(model).then(res => {
         if (res.status == 200) {

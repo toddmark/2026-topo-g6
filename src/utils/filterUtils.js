@@ -1,12 +1,15 @@
-function newFilter(column, comparison, params, condition) {
+function newFilter({column, comparison, params, condition= "AND", type}) {
   if (condition == null) {
     condition = "AND";
   }
-  return { column: column, comparison: comparison, params: params, condition: condition };
+  return { column: column, comparison: comparison, params: params, condition: condition, type: type };
 }
 
-function andFilter(source, column, comparison, params){
-  let target = [newFilter(column, comparison, params)]
+function andFilter(source, {column, comparison, params, condition= "AND", type}){
+  if (condition == null) {
+    condition = "AND";
+  }
+  let target = [newFilter({column, comparison, params, condition, type})]
   return andFilters(target, source);
 }
 

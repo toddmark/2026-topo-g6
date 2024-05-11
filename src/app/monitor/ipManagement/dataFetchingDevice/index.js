@@ -177,7 +177,7 @@ export default {
         for (let res of currentSelectedPage) {
           ids.push(res.id);
         }
-        model.filters = this.__andFilter(model.filters, "id", "N_I", ids);
+        model.filters = this.__andFilter(model.filters, {column: "id", comparison: "N_I", params: ids});
       }
 
       const meta = "network";

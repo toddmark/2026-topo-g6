@@ -68,9 +68,9 @@ const updateStatus = (status, instances) => {
 
 const pageResource = (config, ignore) => {
   let model = JSON.parse(JSON.stringify(config));
-  let filters = [filterUtils.newFilter("metaClass", "N_I", "Link,SubNet")];
+  let filters = [filterUtils.newFilter({column: "metaClass", comparison: "N_I", params: "Link,SubNet"})];
   if (ignore != null && ignore.length > 0) {
-    filters.push(filterUtils.newFilter("id", "N_I", ignore));
+    filters.push(filterUtils.newFilter({column: "id", comparison: "N_I", params: ignore}));
   }
   model.filters = filterUtils.andFilters(model.filters, filters);
   model.metaClass = "Resource"
@@ -100,10 +100,10 @@ const listResourceLinks = (resources, limit) => {
   }
 
   if(limit != null){
-    model.filters.push(filterUtils.newFilter(limit, "IN", ids));
+    model.filters.push(filterUtils.newFilter({column: limit, comparison: "IN", params: ids}));
   }else{
-    model.filters.push(filterUtils.newFilter("fromId", "IN", ids, "OR"));
-    model.filters.push(filterUtils.newFilter("toId", "IN", ids, "OR"));
+    model.filters.push(filterUtils.newFilter({column: "fromId", comparison: "IN", params: ids, condition: "OR"}));
+    model.filters.push(filterUtils.newFilter({column: "toId", comparison: "IN", params: ids, condition: "OR"}));
   }
 
   return cmdbRequest({

@@ -184,7 +184,7 @@ export default {
       let model = JSON.parse(JSON.stringify(config));
       const roleIds = this.currentValue.map(item => item.roleId).filter(roleId => roleId != null && roleId !== "");
       if (roleIds.length > 0) {
-        model.filters = this.__andFilter(model.filters, "id", "N_I", roleIds);
+        model.filters = this.__andFilter(model.filters, {column: "id", comparison: "N_I", params: roleIds});
       }
       roleService.queryRole(model).then(res => {
         if (res.status == 200) {
