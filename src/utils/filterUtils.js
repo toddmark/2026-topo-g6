@@ -10,7 +10,7 @@ function andFilter(source, {column, comparison, params, condition= "AND", type})
     condition = "AND";
   }
   let target = [newFilter({column, comparison, params, condition, type})]
-  return andFilters(target, source);
+  return andFilters(source, target);
 }
 
 function andFilters(source, target, condition = "AND") {
