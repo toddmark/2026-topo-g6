@@ -62,12 +62,12 @@
           </hite-col>
           <div class="operate-btn">
             <i
-              v-if="index === forms.length - 1 && forms.length < 4"
+              v-if="index === forms.dataArray.length - 1 && forms.dataArray.length < 4"
               class="add-row el-icon-plus"
               @click="clickRow('+', index)"
             ></i>
             <i
-              v-if="forms.length !== 1"
+              v-if="forms.dataArray.length !== 1"
               class="add-row el-icon-minus"
               @click="clickRow('-', index)"
             ></i>
@@ -190,8 +190,8 @@ export default {
 
     clickRow(type, index) {
       if (type === "+") {
-        this.forms.push({
-          index: this.forms.length.toString(),
+        this.forms.dataArray.push({
+          index: this.forms.dataArray.length.toString(),
           title: "",
           alarmLevel: [],
           alarmType: null,
@@ -200,9 +200,9 @@ export default {
       }
 
       if (type === "-") {
-        this.forms.splice(index, 1);
+        this.forms.dataArray.splice(index, 1);
         // regen index
-        this.forms = this.forms.map((item, index) => ({
+        this.forms.dataArray = this.forms.dataArray.map((item, index) => ({
           ...item,
           index: index.toString(),
         }));
