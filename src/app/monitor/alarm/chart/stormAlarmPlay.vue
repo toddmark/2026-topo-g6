@@ -113,6 +113,9 @@ export default {
             label: "CPU使用率(%)",
             width: 120,
             sortable: true,
+            sortMethod: (a,b) => {
+              return Number(a.cpu) - Number(b.cpu);
+            }
           },
           { name: "portName", label: "端口", width: 180, sortable: true },
           {
@@ -120,18 +123,27 @@ export default {
             type: "template",
             label: "进广播包(pps)",
             sortable: true,
+            sortMethod: (a,b) => {
+              return Number(a.inPkt) - Number(b.inPkt);
+            }
           },
           {
             name: "outPkt",
             type: "template",
             label: "出广播包(pps)",
             sortable: true,
+            sortMethod: (a,b) => {
+              return Number(a.outPkt) - Number(b.outPkt);
+            }
           },
           {
             name: "outDiscard",
             type: "template",
             label: "出丢包数(pps)",
             sortable: true,
+            sortMethod: (a,b) => {
+              return Number(a.outDiscard) - Number(b.outDiscard);
+            }
           },
           { name: "vlan", label: "vlan", sortable: true },
         ],
@@ -192,28 +204,27 @@ export default {
 
       setTimeout(() => {
         const data = {
-          nodes: serverData.deviceList
-            .map((item) => {
-              allResourceId.push(item.id);
+          nodes: serverData.deviceList.map((item) => {
+            allResourceId.push(item.id);
 
-              return {
-                id: item.id.toString(),
-                label: item.ip || item.label,
-                ip: item.ip || item.label,
-                img: this.__getMetaIcon(item.metaClass),
-                width: 50,
-                config: {
-                  nodeLabelType: ["labelName"],
-                  hasDeleted: !item.existResource,
+            return {
+              id: item.id.toString(),
+              label: item.ip || item.label,
+              ip: item.ip || item.label,
+              img: this.__getMetaIcon(item.metaClass),
+              width: 50,
+              config: {
+                nodeLabelType: ["labelName"],
+                hasDeleted: !item.existResource,
+              },
+              alarmCount: 0,
+              style: {
+                text: {
+                  color: this.$$theme === "dark" ? "#fff" : "#000",
                 },
-                alarmCount: 0,
-                style: {
-                  text: {
-                    color: this.$$theme === "dark" ? "#fff" : "#000",
-                  },
-                },
-              };
-            }),
+              },
+            };
+          }),
 
           edges: serverData.linkInstanceList
             .filter(
@@ -389,36 +400,38 @@ export default {
     },
 
     sortChange(prop) {
-      if (prop) {
-        this.tableList.sort((a, b) => {
-          console.log("aaa", prop.column);
-          if (prop.column === "resourceLabel") {
-            const num1 = Number(
-              a.ip
-                .split(".")
-                .map((num) => `000${num}`.slice(-3))
-                .join("")
-            );
-            const num2 = Number(
-              b.ip
-                .split(".")
-                .map((num) => `000${num}`.slice(-3))
-                .join("")
-            );
-            if (prop.order === "asc") {
-              return num1 - num2;
-            } else {
-              return num2 - num1;
-            }
-          }
+      return false;
+      // if (prop) {
+      //   this.tableList.sort((a, b) => {
+      //     if (prop.column === "resourceLabel") {
+      //       const num1 = Number(
+      //         a.ip
+      //           .split(".")
+      //           .map((num) => `000${num}`.slice(-3))
+      //           .join("")
+      //       );
+      //       const num2 = Number(
+      //         b.ip
+      //           .split(".")
+      //           .map((num) => `000${num}`.slice(-3))
+      //           .join("")
+      //       );
+      //       if (prop.order === "asc") {
+      //         return num1 - num2;
+      //       } else {
+      //         return num2 - num1;
+      //       }
+      //     }
 
-          if (prop.order === "asc") {
-            return a[prop.column] - b[prop.column];
-          } else {
-            return b[prop.column] - a[prop.column];
-          }
-        });
-      }
+      //     if (prop.order === "asc") {
+      //       console.log('asc',);
+      //       return Number(a[prop.column]) - Number(b[prop.column]);
+      //     } else {
+      //       console.log('not asc',);
+      //       return Number(b[prop.column]) - Number(a[prop.column]);
+      //     }
+      //   });
+      // }
     },
   },
 };
