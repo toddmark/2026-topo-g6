@@ -50,6 +50,14 @@ const getResult = (params) => {
   })
 }
 
+const flushPort = (params) => {
+  return opsRequest({
+    url: 'api/v1/monitor/port/match/abbreviate/flush/port',
+    method: 'post',
+    data: params
+  })
+}
+
 export default {
   page,
   deletePortDesc,
@@ -57,4 +65,5 @@ export default {
   updatePortDesc,
   getPortDesc,
   getResult,
+  flushPort,
 }

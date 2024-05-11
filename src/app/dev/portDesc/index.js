@@ -1,13 +1,18 @@
 import portDescService from '@/api/dev/portDescService.js';
+import resourceMeta from '@/app/components/meta/resource/index.vue'
+import resourcePicker from "@/app/components/resource/picker/index.vue";
 
 export default {
   name: 'portDesc',
   components: {
+    resourceMeta,
+    resourcePicker,
   },
   computed: {
   },
   data(){
     return {
+      root: 'switch',
       tableConfig: {
         selectMode: "multi",
         refresh: {
@@ -23,6 +28,7 @@ export default {
         operation:{
           width: 150,
           actions: [
+            {name: "refresh", label: "刷新", icon: "refresh", act: this.portRefresh},
             {name: "edit", label: "编辑", icon: "edit", act: this.portDescEdit},
             {name: "del", label: "删除", icon: "delete", act: this.delPortDesc}
           ]
@@ -33,12 +39,19 @@ export default {
       multipleSelection: [],
       mode: '',
       portDescVisible: false,
+      refreshVisible: false,
       form: {
         id: null,
         originalPort: '',
         matchStrategy: '',
         showStrategy: '',
         order: null,
+      },
+      refreshForm: {
+        matchStrategy: "",
+        resourceClasses: "",
+        resourceIds: "",
+        showStrategy: ""
       },
       rules: {
         originalPort: [
@@ -190,6 +203,45 @@ export default {
           this.matchResult = res.data
         } else {
           this.$errorTip('删除失败:'+res.message);
+        }
+      })
+    },
+    portRefresh(row) {
+      this.refreshForm = {
+        matchStrategy: row.matchStrategy,
+        resourceClasses: row.resourceClasses,
+        resourceIds: row.resourceIds,
+        showStrategy: row.showStrategy
+      }
+      this.refreshVisible = true
+    },
+    dialogRefreshCancel() {
+      this.refreshVisible = false
+      this.refreshForm = {
+        matchStrategy: "",
+        resourceClasses: "",
+        resourceIds: "",
+        showStrategy: ""
+      }
+    },
+    dialogRefreshConfirm() {
+      const params = {
+        matchStrategy: this.refreshForm.matchStrategy,
+        resourceClasses: this.refreshForm.resourceClasses != null && this.refreshForm.resourceClasses.length > 0? this.refreshForm.resourceClasses.join(','): "",
+        resourceIds: this.refreshForm.resourceIds != null && this.refreshForm.resourceIds.length > 0? this.refreshForm.resourceIds.join(','): "",
+        showStrategy: this.refreshForm.showStrategy
+      }
+      portDescService.flushPort(params).then(res => {
+        if (res.status === 200) {
+          this.$message({
+            message: "刷新成功",
+            type: 'success'
+          });
+          this.refreshVisible = false
+          this.dialogRefreshCancel()
+        } else {
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
       })
     },
