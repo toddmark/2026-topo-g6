@@ -1,3 +1,6 @@
+import utils from "@/utils/utils";
+const { isEndIPGreaterThanStartIP } = utils;
+
 export default {
   name: "ipRangeDropdown",
   props: {
@@ -137,6 +140,10 @@ export default {
 
         if (patternEndWith255.test(this._end)) {
           return this.$error("结束地址不能以255结尾");
+        }
+
+        if (!isEndIPGreaterThanStartIP({ startIP: this._begin, endIP: this._end })) {
+          return this.$error("结束地址要大于起始地址");
         }
 
         r = r + "-" + this._end;

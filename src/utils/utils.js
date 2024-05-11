@@ -956,7 +956,22 @@ function parseIp(ipString) {
   return null;
 }
 
+function isEndIPGreaterThanStartIP({ startIP, endIP }) {
+  // 将 IP 地址转换为数字
+  const ipToNumber = (ip) =>
+    ip
+      .split(".")
+      .reduce(
+        (acc, octet, i) => acc + parseInt(octet) * Math.pow(256, 3 - i),
+        0
+      );
 
+  const startIPNumber = ipToNumber(startIP);
+  const endIPNumber = ipToNumber(endIP);
+
+  // 检查结束 IP 是否大于起始 IP
+  return endIPNumber > startIPNumber;
+}
 
 /**
  * 拼接filter的hql语句
@@ -2016,6 +2031,7 @@ export  default {
   ipLike,
   isIpAddress,
   parseIp,
+  isEndIPGreaterThanStartIP,
   trimInstanceSystemProperties,
   base64,
   copy,
