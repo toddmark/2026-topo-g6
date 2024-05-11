@@ -24,7 +24,10 @@
         }"
       >
         <div ref="mountNode" class="mount-node" :id="mountNodeId"></div>
-        <div v-if="!loadTopo && config.topoAlarm" class="topo-alarm">
+        <div
+          v-if="!loadTopo && config.topoAlarm && mode !== 'widget'"
+          class="topo-alarm"
+        >
           <TopoAlarm
             ref="topoAlarm"
             :topologyId="currentTopoId"
@@ -811,6 +814,11 @@ export default {
               },
             },
           ],
+          layout: {
+            type: "Grid",
+            unitRadius: 50,
+            center: [500, 300],
+          },
         },
         defaultNode: {
           type: "topo-node",
@@ -992,7 +1000,7 @@ export default {
       }
     },
 
-    save() {
+    save(fn) {
       const topologySaveData = {
         id: this.currentTopoId,
         config: this.config,
@@ -1074,7 +1082,11 @@ export default {
           this.unSaveChange = false;
           this.getTopologyData(this.currentTopoId, () => {
             this.isSaving = false;
-            this.$message.success("保存成功");
+            if (fn) {
+              fn();
+            } else {
+              this.$message.success("保存成功");
+            }
           });
         } else {
           // this.$message.error(res.message);
@@ -1704,14 +1716,13 @@ export default {
     },
 
     createLink(item) {
-      console.log("🚀 ~ createLink ~ item:", item);
       let edge = {
         ...item,
         id: `temp_${item.id}`,
-        config: { resourceInfo: null },
+        config: { resourceInfo: null, isVirtualEdge: false },
         source: "",
         target: "",
-        label: item.label,
+        label: "",
         resourceClass: item.metaClass,
         resourceId: item.id,
         style: {},
@@ -1739,7 +1750,6 @@ export default {
     },
 
     updateTopoConfig(newVal) {
-      console.log("🚀 ~ updateTopoConfig ~ newVal:", newVal);
       this.config.alarmConf = newVal;
     },
   },

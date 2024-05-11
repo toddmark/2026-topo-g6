@@ -134,6 +134,12 @@ export default {
 
         case "topoAlarm":
           topoToolVue.toolConfig.topoAlarm = !topoToolVue.toolConfig.topoAlarm;
+          if (topoToolVue.toolConfig.topoAlarm) {
+            const width = topoToolVue.$el.getBoundingClientRect().width
+            this.$nextTick(() => {
+              this.$refs.topoAlarm.$el.style.width = width + "px";
+            })
+          }
           break;
 
         case "topoAlarmConfig":
@@ -150,7 +156,7 @@ export default {
           } else {
             finalBgcolor = bgColor;
           }
-            console.log("🚀 ~ emitToolsClick ~ finalBgcolor:", finalBgcolor)
+          console.log("🚀 ~ emitToolsClick ~ finalBgcolor:", finalBgcolor)
           const currentZoom = this.graph.getZoom();
           this.changeLoading(true, "拓扑图导出中...");
           this.graph.zoomTo(1);

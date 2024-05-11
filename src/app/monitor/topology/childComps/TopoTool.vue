@@ -451,8 +451,10 @@
               placement="bottom-start"
               trigger="click"
               :visible-arrow="false"
+              @show="showNetwork"
             >
               <hite-ip-range
+                ref="syncIpNetwork"
                 v-model="toolConfig.syncIp"
                 :multiple="true"
                 :inputMaxWidth="222"
@@ -1252,6 +1254,9 @@ export default {
     },
     isWholeNetTopo(name) {
       return isWholeNetTopo(name);
+    },
+    showNetwork() {
+      this.$refs.syncIpNetwork.resetInputHeight();
     },
   },
 };
