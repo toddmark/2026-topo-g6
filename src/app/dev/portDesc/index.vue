@@ -71,6 +71,61 @@
         <hite-button @click="dialogPortDescConfirm">确定</hite-button>
       </div>
     </hite-dialog>
+    <hite-dialog
+      title="刷新端口"
+      :visible.sync="refreshVisible"
+      width="650"
+      :close-on-click-modal="false"
+      @close="dialogRefreshCancel"
+      :close-on-press-escape="false"
+      destroy-on-close
+    >
+      <hite-form
+        :model="refreshForm"
+        :rules="rules"
+        label-position="right"
+        label-width="130px"
+        ref="refreshForm"
+        class="dialog-form"
+      >
+        <hite-row>
+          <hite-col :span="24">
+            <hite-form-item label="匹配策略" prop="matchStrategy">
+              <hite-input v-model="refreshForm.matchStrategy" readonly></hite-input>
+            </hite-form-item>
+          </hite-col>
+        </hite-row>
+        <hite-row>
+          <hite-col :span="24">
+            <hite-form-item label="显示策略" prop="showStrategy">
+              <hite-input v-model="refreshForm.showStrategy" readonly></hite-input>
+            </hite-form-item>
+          </hite-col>
+        </hite-row>
+        <hite-row>
+          <hite-col :span="24">
+            <hite-form-item label="资源类型" prop="resourceClasses">
+              <resource-meta
+                v-model="refreshForm.resourceClasses"
+                :root="root"
+                multiple
+              ></resource-meta>
+            </hite-form-item>
+          </hite-col>
+        </hite-row>
+        <hite-row>
+          <hite-col :span="24">
+            <hite-form-item label="资源" prop="resourceIds">
+              <resource-picker v-model="refreshForm.resourceIds" :meta="root" multiple></resource-picker>
+            </hite-form-item>
+          </hite-col>
+        </hite-row>
+      </hite-form>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="default" @click="dialogRefreshCancel()">取消</hite-button>
+        <hite-button @click="dialogRefreshConfirm">确定</hite-button>
+      </div>
+    </hite-dialog>
   </div>
 </template>
 
