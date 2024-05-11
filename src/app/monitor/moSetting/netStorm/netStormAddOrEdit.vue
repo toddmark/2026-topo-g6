@@ -1447,6 +1447,7 @@ export default {
         this.selectedLabel = item.label;
       }
     },
+
     closeCustomPointDialog() {
       this.customPointDialog = false;
       this.portsTable = [];

@@ -92,7 +92,10 @@
     <SnmpVue v-if="snmpConfig && snmpConfig.visible" :config="snmpConfig" />
     <TelnetVue v-show="telnetConfig" :config="telnetConfig" />
     <OnvifVue v-if="onvifConfig && onvifConfig.visible" :config="onvifConfig" />
-    <DownLinkDialog v-if="downLinkConfig && downLinkConfig.visible" :config="downLinkConfig" />
+    <DownLinkDialog
+      v-if="downLinkConfig && downLinkConfig.visible"
+      :config="downLinkConfig"
+    />
     <!-- ↑ 右键菜单组件 ↑ -->
 
     <hite-beeper
@@ -443,51 +446,6 @@ export default {
         return;
       }
 
-      // if (data.config) {
-      this.config = Object.assign(
-        { ...originConfigInit },
-        // this.config,
-        data.config
-      );
-
-      if (!data.config) {
-        // 初始化颜色
-        this.config.labelColor =
-          this.$$theme === "dark" ? "#ffffff" : "#000000";
-      }
-
-      this.config.syncResourceClass = data.syncResourceClass.split(",") || [];
-      if (data.syncIp) {
-        this.config.syncIp = data.syncIp.split(",") || [];
-      }
-      // }
-
-      const { syncAll, syncElement, syncLine, syncRule, name } = data;
-      this.config.name = name;
-      if (
-        !this.config.nodeLabelType ||
-        typeof this.config.nodeLabelType === "string"
-      ) {
-        this.config.nodeLabelType = [nodeLabelOptions[1].value];
-      }
-      if (!this.config.linkLabelType) {
-        // none port
-        this.config.linkLabelType = [];
-      }
-
-      if (isWholeNetTopo(this.config.name)) {
-        if (
-          !this.config.syncResourceClass ||
-          this.config.syncResourceClass.length === 0
-        ) {
-          this.config.syncResourceClass = [
-            "network",
-            "host",
-            "terminal",
-            "Link",
-          ];
-        }
-      }
       // this.syncSet = {
       //   syncAll,
       //   syncElement,
@@ -571,6 +529,52 @@ export default {
           this.topoData.edges = edgesToG6(data.lines, this.config);
           this.topoData.combos = combosToG6(data.elements, this.config);
           this.topoData.nodes = nodesToG6(data.elements);
+
+          this.config = Object.assign(
+            { ...originConfigInit },
+            // this.config,
+            data.config
+          );
+
+          if (!data.config) {
+            // 初始化颜色
+            this.config.labelColor =
+              this.$$theme === "dark" ? "#ffffff" : "#000000";
+          }
+
+          this.config.syncResourceClass =
+            data.syncResourceClass.split(",") || [];
+          if (data.syncIp) {
+            this.config.syncIp = data.syncIp.split(",") || [];
+          }
+          // }
+
+          const { syncAll, syncElement, syncLine, syncRule, name } = data;
+          this.config.name = name;
+          if (
+            !this.config.nodeLabelType ||
+            typeof this.config.nodeLabelType === "string"
+          ) {
+            this.config.nodeLabelType = [nodeLabelOptions[1].value];
+          }
+          if (!this.config.linkLabelType) {
+            // none port
+            this.config.linkLabelType = [];
+          }
+
+          if (isWholeNetTopo(this.config.name)) {
+            if (
+              !this.config.syncResourceClass ||
+              this.config.syncResourceClass.length === 0
+            ) {
+              this.config.syncResourceClass = [
+                "network",
+                "host",
+                "terminal",
+                "Link",
+              ];
+            }
+          }
 
           this.initG6();
           if (typeof fn === "function") {
