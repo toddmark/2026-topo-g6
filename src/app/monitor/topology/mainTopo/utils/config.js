@@ -17,7 +17,7 @@ export const getLayoutMap = (params = {}) => {
     // label: "同心圆",
     concentric: {
       type: "concentric",
-      nodeSize: 100, // 可选
+      nodeSize: 200, // 可选
       sortBy: "x",
       preventOverlap: true, // 可选，必须配合 nodeSize
       strictRadial: false, // 可选
