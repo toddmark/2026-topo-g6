@@ -3,6 +3,8 @@ import G6 from "@antv/g6";
 import registNode from "./regist/node";
 
 export default class G6Util {
+  graph = null;
+
   constructor() {}
 
   regist = () => {
@@ -45,5 +47,11 @@ export default class G6Util {
       fitViewPadding: 20,
       ...restParams,
     });
+  };
+
+  cleanUp = () => {
+    this.graph.off();
+    this.graph.destroy();
+    this.graph = null;
   };
 }

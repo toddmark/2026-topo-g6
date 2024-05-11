@@ -2,6 +2,7 @@ import { debounce } from "lodash";
 
 import { timeoutPromise } from "@/utils/index.js";
 import utils from "@/utils/utils";
+import ResizeObserverUtil from "@/utils/resizeObserverUtil.js";
 const { uuid } = utils;
 
 import G6Util from "../utils/G6Util.js";
@@ -22,8 +23,8 @@ export default {
     return {
       id: `topo-${uuid()}`,
       G6UtilIns: new G6Util(),
-      resizeObserver: null,
       ifShowMinimap: false,
+      topoResizeObserverUtil: new ResizeObserverUtil(),
     };
   },
   watch: {
@@ -35,10 +36,14 @@ export default {
   },
   mounted() {
     this.initG6();
-    this.addResizeObserver();
+    this.topoResizeObserverUtil.addResizeListener({
+      dom: this.$refs.rootDom,
+      handler: this.changeSize,
+    });
   },
   beforeDestroy() {
-    this.removeResizeObserver();
+    this.G6UtilIns.cleanUp();
+    this.topoResizeObserverUtil.removeResizeListener();
   },
   methods: {
     initG6() {
@@ -68,17 +73,6 @@ export default {
 
       this.G6UtilIns.graph.data(this.data);
       this.G6UtilIns.graph.render();
-    },
-    addResizeObserver() {
-      const resizeHandler = debounce(this.changeSize, 100);
-      this.resizeObserver = new ResizeObserver(resizeHandler);
-      this.resizeObserver.observe(this.$refs.rootDom);
-    },
-    removeResizeObserver() {
-      if (this.resizeObserver) {
-        this.resizeObserver.unobserve(this.$refs.rootDom);
-        this.resizeObserver = null;
-      }
     },
     async changeSize() {
       const { rootDom, topoDom } = this.$refs;
