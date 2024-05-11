@@ -66,6 +66,7 @@ export default {
             name: "enable",
             label: "规则状态",
             type: "template",
+            options: [{label: '启用', value: true}, {label: '停用', value: false}],
             width: 100,
           },
           {

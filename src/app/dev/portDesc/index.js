@@ -18,6 +18,7 @@ export default {
           { name: "matchStrategy", label: "匹配策略", width:120, sortable:false}, 
           { name: "showStrategy", label: "显示策略", width:100}, 
           { name: "matchResult", label: "显示样例", width:100}, 
+          { name: "order", label: "优先级", width:80}, 
         ],
         operation:{
           width: 150,
@@ -26,7 +27,7 @@ export default {
             {name: "del", label: "删除", icon: "delete", act: this.delPortDesc}
           ]
         },
-        sort: { column: 'updatedTime',order: 'desc'},
+        sort: { column: 'order',order: 'desc'},
       },
       page: [],
       multipleSelection: [],
@@ -37,16 +38,20 @@ export default {
         originalPort: '',
         matchStrategy: '',
         showStrategy: '',
+        order: null,
       },
       rules: {
-        name: [
-          { originalPort: true, message: '不能为空', trigger: 'blur' }
+        originalPort: [
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         matchStrategy: [
-          { originalPort: true, message: '不能为空', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
         showStrategy: [
-          { originalPort: true, message: '不能为空', trigger: 'blur' }
+          { required: true, message: '不能为空', trigger: 'blur' }
+        ],
+        order: [
+          { required: true, message: '不能为空', trigger: 'blur' }
         ],
       },
       matchResult: ''
@@ -90,6 +95,7 @@ export default {
         originalPort: '',
         matchStrategy: '',
         showStrategy: '',
+        order: null,
       }
       this.portDescVisible = true
     },
@@ -100,6 +106,7 @@ export default {
         originalPort: row.originalPort,
         matchStrategy: row.matchStrategy,
         showStrategy: row.showStrategy,
+        order: row.order,
       }
       this.matchResult = row.matchResult
       this.portDescVisible = true
@@ -111,6 +118,7 @@ export default {
         originalPort: '',
         matchStrategy: '',
         showStrategy: '',
+        order: null,
       }
       this.matchResult = ''
     },

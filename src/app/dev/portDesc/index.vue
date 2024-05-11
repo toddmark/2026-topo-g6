@@ -58,6 +58,13 @@
             </hite-form-item>
           </hite-col>
         </hite-row>
+        <hite-row>
+          <hite-col :span="24">
+            <hite-form-item label="优先级" prop="order">
+              <hite-input-number v-model="form.order" controls-position="right" placeholder="请输入"></hite-input-number>
+            </hite-form-item>
+          </hite-col>
+        </hite-row>
       </hite-form>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="dialogPortDescCancel()">取消</hite-button>
