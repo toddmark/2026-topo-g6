@@ -12,19 +12,23 @@
         label-position="right"
         label-width="140px"
         ref="form"
+        :model="forms"
       >
         <hite-row
           class="topo-alarm-set-row"
-          v-for="(form, index) in forms"
+          v-for="(form, index) in forms.dataArray"
           :key="index"
         >
           <hite-col :span="12">
             <hite-form-item
               :label="`${index + 1}. 标       题`"
-              prop="title"
+              :prop="`dataArray.${index}.title`"
               :rules="rules.title"
             >
-              <hite-input :ref="`input${index}`" v-model="form.title" :maxlength="8" />
+              <hite-input
+                v-model="form.title"
+                :maxlength="8"
+              />
             </hite-form-item>
             <hite-form-item label="告警等级">
               <hite-select
@@ -116,7 +120,7 @@ export default {
 
     return {
       dialogVisible: false,
-      forms: JSON.parse(JSON.stringify(alarmConf)),
+      forms: { dataArray: JSON.parse(JSON.stringify(alarmConf)) },
       alarmLevelOptions: options,
       rules: {
         title: [{ required: true, message: "不能为空", trigger: "blur" }],
@@ -143,7 +147,7 @@ export default {
           ...item,
           alarmType: item.alarmType[0],
         }));
-        this.forms = JSON.parse(JSON.stringify(alarmConf));
+        this.forms = { dataArray: JSON.parse(JSON.stringify(alarmConf)) };
       }
     },
   },
@@ -152,17 +156,20 @@ export default {
 
   methods: {
     confirm() {
-      const ref = this.$refs['input0'];
-      console.log("🚀 ~ confirm ~ ref:", ref)
-      return;
-      const params = JSON.parse(JSON.stringify(this.forms));
-      params.map((item) => {
-        item.alarmType = item.alarmType ? [item.alarmType] : [];
-        item.topologyId = this.topologyId;
-      });
+      this.$refs.form.validate(async (valid) => {
+        if (valid) {
+          const params = JSON.parse(JSON.stringify(this.forms.dataArray));
+          params.map((item) => {
+            item.alarmType = item.alarmType ? [item.alarmType] : [];
+            item.topologyId = this.topologyId;
+          });
 
-      this.$emit("updateTopoConfig", params);
-      this.dialogVisible = false;
+          this.$emit("updateTopoConfig", params);
+          this.dialogVisible = false;
+        } else {
+          return false;
+        }
+      });
     },
 
     getConfig() {

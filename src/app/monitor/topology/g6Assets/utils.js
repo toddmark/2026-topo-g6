@@ -301,7 +301,6 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph) => {
       const end = edge.config.arrow === "right";
 
       const result = formatEdgeColor(edge);
-      console.log('aal',edge.config.arrow);
 
       if (isAll || start) {
         const fromNode = graph?.findById(edge.source.toString());

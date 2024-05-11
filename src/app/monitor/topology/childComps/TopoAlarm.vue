@@ -377,7 +377,9 @@ export default {
               });
             });
             this.tabs = newTabs;
-            this.activeName = this.tabs[0]?.index.toString();
+            if(!this.activeName) {
+              this.activeName = this.tabs[0]?.index.toString();
+            }
           }
           this.tableLoaded = true;
           this.isBeeper = true;
@@ -598,7 +600,7 @@ export default {
   ::v-deep {
     .el-badge__content.is-fixed {
       top: -2px;
-      right: -30px;
+      right: -24px;
       transform: scale(0.8);
     }
     .el-tabs.el-tabs--left .el-tabs__header .el-tabs__item {

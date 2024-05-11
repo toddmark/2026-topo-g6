@@ -14,7 +14,7 @@ export default {
         const model = event.item.getModel();
 
         const { config } = model;
-        if (config.isVirtualNode || config.hasDeleted) {
+        if (config.isVirtualNode || config.isVirtualEdge || config.hasDeleted) {
           return false;
         }
 

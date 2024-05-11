@@ -466,7 +466,7 @@
                   result.push({
                     ...originData,
                     indicator: "端口出丢包数",
-                    value: `${item.inDiscard ? item.inDiscard + 'pps' : ''}`
+                    value: `${item.outDiscard ? item.outDiscard + 'pps' : ''}`
                   })
                 }
                 if (item.inDiscard && item.inDiscardException) {
