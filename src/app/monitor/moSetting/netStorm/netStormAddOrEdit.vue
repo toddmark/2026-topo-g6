@@ -1443,7 +1443,9 @@ export default {
     },
 
     samplingSelectChange(id, item) {
-      this.selectedLabel = item.label;
+      if (item) {
+        this.selectedLabel = item.label;
+      }
     },
     closeCustomPointDialog() {
       this.customPointDialog = false;
