@@ -26,7 +26,6 @@ export default {
           { name: "order", label: "优先级", width:80}, 
         ],
         operation:{
-          width: 150,
           actions: [
             {name: "refresh", label: "刷新", icon: "refresh", act: this.portRefresh},
             {name: "edit", label: "编辑", icon: "edit", act: this.portDescEdit},
