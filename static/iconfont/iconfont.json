@@ -6,6 +6,13 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "40302209",
+      "name": "IP定位",
+      "font_class": "IPdingwei",
+      "unicode": "e6b3",
+      "unicode_decimal": 59059
+    },
+    {
       "icon_id": "40235697",
       "name": "网段过滤",
       "font_class": "a-Group8315",
