@@ -639,6 +639,26 @@
       "title": "编辑健康规则"
     }
   ],
+  "videoRules": [
+    {
+      "name": "videoRuleDetail",
+      "path": "detail/:id",
+      "url": "operation/video/detail.vue",
+      "title": "视频诊断规则详情"
+    },
+    {
+      "name": "videoRuleAdd",
+      "path": "add",
+      "url": "operation/video/detail.vue",
+      "title": "新增视频诊断规则"
+    },
+    {
+      "name": "videoRuleEdit",
+      "path": "edit/:id",
+      "url": "operation/video/detail.vue",
+      "title": "编辑视频诊断规则"
+    }
+  ],
   "northInterface": [
     {
       "name": "northInterfaceDetail",

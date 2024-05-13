@@ -370,6 +370,30 @@ Vue.mixin({
         }
       }
     },
+    $commonHiteConfirm(params = {}) {
+      const {
+        text = "确认吗",
+        title = "提示",
+        confirmButtonText = "确定",
+        cancelButtonText = "取消",
+      } = params;
+
+      return this.$hiteConfirm(text, title, {
+        confirmButtonText,
+        cancelButtonText,
+        type: "warning",
+      })
+        .then(() => {
+          return { action: "confirm" };
+        })
+        .catch(() => {
+          this.$message({
+            type: "info",
+            message: "已取消操作",
+          });
+          return { action: "cancel" };
+        });
+    },
     $errorTip(msg) {
       const h = this.$createElement;
       this.$msgbox({
