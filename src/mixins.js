@@ -618,29 +618,6 @@ Vue.mixin({
       }
       return
     },
-    /**
-     * 时间戳转化成时长  用于持续时长
-     * @param {*} time // 毫秒
-     */
-    setTime(time) {
-      const dateTime = Math.floor(time / 1000);
-      let str = "";
-      const day = dateTime / 86400 >= 1 ? `${parseInt(dateTime / 86400)}天` : ''
-      const hour = dateTime / 3600 >= 1 ? `${parseInt((dateTime % 86400) / 3600)}时` : ''
-      const minites = dateTime / 60 >= 1 ? `${parseInt((dateTime % 3600) / 60)}分` : ''
-      const seconds = `${dateTime % 60}秒`
-
-      str = day + hour + minites + seconds;
-
-      if (minites != '') {
-        str = day + hour + minites;
-        return str;
-      } else {
-        str = seconds;
-        return str;
-      }
-
-    },
     __formatTime(time, format) {
       if (time == null || time == "") {
         return "";
@@ -715,6 +692,9 @@ Vue.mixin({
     },
     //时间戳格式化，diff单位：毫秒
     __formatDiff(diff) {
+      if(diff == null || diff === '') {
+        return ''
+      }
       diff = Math.floor(Number(diff) / 1000)
       let d = 0;
       let h = -1;
@@ -735,23 +715,22 @@ Vue.mixin({
         m = Math.floor((diff - d * 86400 - h * 3600) / 60)
         s = diff - d * 86400 - h * 3600 - m * 60
       }
-      let res = "";
-      if (s > 0) {
-        res = s + "秒";
+      if(d > 0) {
+        return d + "天" + h + "时" + m + "分" + s + "秒"
+      } else if(h > 0) {
+        return h + "时" + m + "分" + s + "秒"
+      } else if(m > 0) {
+        return m + "分" + s + "秒"
+      } else  if(s > 0) {
+        return s + "秒"
+      } else {
+        return ''
       }
-      if (m > 0) {
-        res = m + "分" + res;
-      }
-      if (h > 0) {
-        res = h + "时" + res;
-      }
-      if (d > 0) {
-        res = d + "天" + res;
-      }
-      return res;
-
     },
     __formatDuration(time1, time2) {
+      if(time1 == null || time1 === '') {
+        return ''
+      }
       if (time2 == null) {
         time2 = parseInt(new Date().getTime());
       }
@@ -775,20 +754,17 @@ Vue.mixin({
         m = Math.floor((now - d * 86400 - h * 3600) / 60)
         s = now - d * 86400 - h * 3600 - m * 60
       }
-      let res = "";
-      if (s > 0) {
-        res = s + "秒";
+      if(d > 0) {
+        return d + "天" + h + "时" + m + "分" + s + "秒"
+      } else if(h > 0) {
+        return h + "时" + m + "分" + s + "秒"
+      } else if(m > 0) {
+        return m + "分" + s + "秒"
+      } else  if(s > 0) {
+        return s + "秒"
+      } else {
+        return ''
       }
-      if (m > 0) {
-        res = m + "分" + res;
-      }
-      if (h > 0) {
-        res = h + "时" + res;
-      }
-      if (d > 0) {
-        res = d + "天" + res;
-      }
-      return res;
     },
     __formatDurationTime(time1, time2) {
       if (time2 == null) {
