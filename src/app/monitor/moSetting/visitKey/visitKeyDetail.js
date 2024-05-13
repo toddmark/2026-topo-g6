@@ -10,7 +10,9 @@ import {
   snmp2SnmpVersion,
   hasUsernameProtocols,
   hasPasswordProtocols,
-  opcuaAuthModes
+  opcuaAuthTypes,
+  opcuaSecurityPolicies,
+  opcuaMessageSecurityModes
 } from "./utils/config";
 import {debounce} from "lodash";
 
@@ -42,7 +44,9 @@ export default {
       protocolOptions,
       snmp2SnmpVersion,
       // showResource: false,
-      opcuaAuthModes,
+      opcuaAuthTypes,
+      opcuaSecurityPolicies,
+      opcuaMessageSecurityModes
     }
   },
   computed: {
@@ -158,12 +162,14 @@ export default {
         config.visible = true;
         this.act = config;
       } else if (name === "opcua") {
-        const {username, password, port, protocol,opcuaAuthMode} = this.form.parameters;
+        const {username, password, port, protocol,opcuaAuthType,opcuaSecurityPolicy,opcuaMessageSecurityMode} = this.form.parameters;
         config.params.username = username;
         config.params.password = password;
         config.params.port = port;
         config.params.protocol = protocol;
-        config.params.opcuaAuthMode = opcuaAuthMode;
+        config.params.opcuaAuthType = opcuaAuthType;
+        config.params.opcuaSecurityPolicy = opcuaSecurityPolicy;
+        config.params.opcuaMessageSecurityMode = opcuaMessageSecurityMode;
 
         config.visible = true;
         this.act = config;

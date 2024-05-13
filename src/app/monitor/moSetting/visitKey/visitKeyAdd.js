@@ -10,7 +10,9 @@ import {
   snmp2SnmpVersion,
   hasUsernameProtocols,
   hasPasswordProtocols,
-  opcuaAuthModes
+  opcuaAuthTypes,
+  opcuaSecurityPolicies,
+  opcuaMessageSecurityModes,
 } from "./utils/config";
 
 export default {
@@ -33,7 +35,7 @@ export default {
       }
     }
     const checkParamsUsername = (rule, value, callback) => {
-      if (hasUsernameProtocols.includes(this.form.protocol) || (this.form.protocol === 'snmp' && this.form.parameters.snmpVersion == '3') || (this.form.protocol === 'opcua' && this.form.parameters.opcuaAuthMode === 'user')) {
+      if (hasUsernameProtocols.includes(this.form.protocol) || (this.form.protocol === 'snmp' && this.form.parameters.snmpVersion == '3') || (this.form.protocol === 'opcua' && this.form.parameters.opcuaAuthType == 2)) {
         if (value == null || value == '') {
           callback(new Error('请输入用户名'));
         } else {
@@ -96,7 +98,13 @@ export default {
         'parameters.communityRead': [
           {required: true, validator: checkParamsCommunity, trigger: 'blur'}
         ],
-        'parameters.opcuaAuthMode': [
+        'parameters.opcuaAuthType': [
+          {required: true, message: '不能为空', trigger: 'change'}
+        ],
+        'parameters.opcuaSecurityPolicy': [
+          {required: true, message: '不能为空', trigger: 'change'}
+        ],
+        'parameters.opcuaMessageSecurityMode': [
           {required: true, message: '不能为空', trigger: 'change'}
         ],
       },
@@ -105,7 +113,9 @@ export default {
       protocolOptions,
       snmp2SnmpVersion,
       // showResource: false,
-      opcuaAuthModes,
+      opcuaAuthTypes,
+      opcuaSecurityPolicies,
+      opcuaMessageSecurityModes
     }
   },
   computed: {
@@ -186,19 +196,37 @@ export default {
         }
       });
     },
-    opcuaAuthModeChange(val) {
-      console.info(this.form)
-      const port = this.form.parameters.port;
-      this.form.parameters = {port: port}
-      this.form.parameters.opcuaAuthMode = val
+    opcuaAuthTypeChange(val) {
+      if (val !== 2) { //不是用户密码模式，则删除用户密码
+        this.form.parameters.username = null;
+        this.form.parameters.password = null;
+      }
+    },
+    opcuaSecurityPolicyChange(val) {
+      if (val === 'None') {
+        this.opcuaMessageSecurityModes = [
+          {value: 1, label: "无"}
+        ];
+        this.form.parameters.opcuaMessageSecurityMode = 1;
+      } else {
+        this.opcuaMessageSecurityModes = [
+          {value: 2, label: "仅签名"},
+          {value: 3, label: "签名且加密"},
+        ];
+        this.form.parameters.opcuaMessageSecurityMode = 3;
+      }
     },
     snmpVersionChange(val) {
-      this.form.parameters = {}
+      this.clearParameters();
       this.form.parameters.snmpVersion = val
     },
-    protocolChange(val) {
+    clearParameters(){
       this.form.parameters = {}
+    },
+    protocolChange(val) {
+      this.clearParameters();
       this.$set(this.form.parameters, 'snmpVersion', void 0)
+      this.$set(this.form.parameters, 'opcuaAuthType', void 0)
       let root = "Resource";
       if (val === 'ssh') {
         this.form.parameters.port = '22'
@@ -219,7 +247,9 @@ export default {
         this.form.parameters.port = '5985'
       } else if (val === 'opcua') {
         this.form.parameters.port = '4840'
-        this.form.parameters.opcuaAuthMode = 'anonymous'
+        this.form.parameters.opcuaAuthType = 2
+        this.form.parameters.opcuaSecurityPolicy = 'None'
+        this.form.parameters.opcuaMessageSecurityMode = 1
       } else {
         this.form.parameters.port = null
       }
@@ -275,12 +305,14 @@ export default {
         config.visible = true;
         this.act = config;
       } else if (name === "opcua") {
-        const {username, password, port, protocol,opcuaAuthMode} = this.form.parameters;
+        const {username, password, port, protocol, opcuaAuthType,opcuaSecurityPolicy,opcuaMessageSecurityMode} = this.form.parameters;
         config.params.username = username;
         config.params.password = password;
         config.params.port = port;
         config.params.protocol = protocol;
-        config.params.opcuaAuthMode = opcuaAuthMode;
+        config.params.opcuaAuthType = opcuaAuthType;
+        config.params.opcuaSecurityPolicy = opcuaSecurityPolicy;
+        config.params.opcuaMessageSecurityMode = opcuaMessageSecurityMode;
 
         config.visible = true;
         this.act = config;

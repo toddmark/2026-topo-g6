@@ -104,7 +104,9 @@ export const getOpcUaConfig = () => {
       username: "",
       password: "",
       port: 4840,
-      opcuaAuthMode: "anonymous",
+      opcuaAuthType: 1,
+      opcuaSecurityPolicy:'None',
+      opcuaMessageSecurityMode:1,
       samplingId: null
     },
     props: {

@@ -264,17 +264,29 @@
                     </hite-col>
 
                     <hite-col :span="12">
-                      <hite-form-item label="认证方式" prop="parameters.opcuaAuthMode" key="parameters.opcuaAuthMode">
-                        <hite-select v-model="form.parameters.opcuaAuthMode" :options="opcuaAuthModes" disabled></hite-select>
+                      <hite-form-item label="安全策略" prop="parameters.opcuaSecurityPolicy" key="parameters.opcuaSecurityPolicy">
+                        <hite-select v-model="form.parameters.opcuaSecurityPolicy" :options="opcuaSecurityPolicies" disabled></hite-select>
                       </hite-form-item>
                     </hite-col>
 
-                    <hite-col :span="12" v-if="form.parameters.opcuaAuthMode==='user'">
+                    <hite-col :span="12">
+                      <hite-form-item label="消息安全模式" prop="parameters.opcuaMessageSecurityMode" key="parameters.opcuaMessageSecurityMode">
+                        <hite-select v-model="form.parameters.opcuaMessageSecurityMode" :options="opcuaMessageSecurityModes" disabled></hite-select>
+                      </hite-form-item>
+                    </hite-col>
+
+                    <hite-col :span="12">
+                      <hite-form-item label="认证方式" prop="parameters.opcuaAuthType" key="parameters.opcuaAuthType">
+                        <hite-select v-model="form.parameters.opcuaAuthType" :options="opcuaAuthTypes" disabled></hite-select>
+                      </hite-form-item>
+                    </hite-col>
+
+                    <hite-col :span="12" v-if="form.parameters.opcuaAuthType==2">
                       <hite-form-item label="用户名" prop="parameters.username" key="parameters.username">
                         <hite-input v-model="form.parameters.username" placeholder="请输入" maxlength="50" readonly></hite-input>
                       </hite-form-item>
                     </hite-col>
-                    <hite-col :span="12" v-if="form.parameters.opcuaAuthMode==='user'">
+                    <hite-col :span="12" v-if="form.parameters.opcuaAuthType==2">
                       <hite-form-item label="密码" prop="parameters.password" key="parameters.password">
                         <hite-input v-model="form.parameters.password" placeholder="请输入" maxlength="255" readonly></hite-input>
                       </hite-form-item>

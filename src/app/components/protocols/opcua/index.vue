@@ -38,12 +38,25 @@
                 />
               </hite-form-item>
             </hite-col>
+
             <hite-col :span="12">
-              <hite-form-item label="认证方式" prop="opcuaAuthMode" key="opcuaAuthMode">
-                <hite-select v-model="config.params.opcuaAuthMode" :options="opcuaAuthModes"></hite-select>
+              <hite-form-item label="安全策略" prop="opcuaSecurityPolicy" key="opcuaSecurityPolicy">
+                <hite-select v-model="config.params.opcuaSecurityPolicy" :options="opcuaSecurityPolicies" @change="opcuaSecurityPolicyChange"></hite-select>
               </hite-form-item>
             </hite-col>
-            <hite-col :span="12" v-if="config.params.opcuaAuthMode==='user'">
+
+            <hite-col :span="12">
+              <hite-form-item label="消息安全模式" prop="opcuaMessageSecurityMode" key="opcuaMessageSecurityMode">
+                <hite-select v-model="config.params.opcuaMessageSecurityMode" :options="opcuaMessageSecurityModes"></hite-select>
+              </hite-form-item>
+            </hite-col>
+
+            <hite-col :span="12">
+              <hite-form-item label="认证方式" prop="opcuaAuthType" key="opcuaAuthType">
+                <hite-select v-model="config.params.opcuaAuthType" :options="opcuaAuthTypes" @change="opcuaAuthTypeChange"></hite-select>
+              </hite-form-item>
+            </hite-col>
+            <hite-col :span="12" v-if="config.params.opcuaAuthType==2">
               <hite-form-item label="用户名" prop="userName" key="userName">
                 <hite-input
                   v-model="config.params.username"
@@ -52,7 +65,7 @@
                 ></hite-input>
               </hite-form-item>
             </hite-col>
-            <hite-col :span="12" v-if="config.params.opcuaAuthMode==='user'">
+            <hite-col :span="12" v-if="config.params.opcuaAuthType==2">
               <hite-form-item label="密码" prop="password" key="password">
                 <hite-input
                   v-model="config.params.password"
@@ -119,7 +132,7 @@ import ipPicker from "@/app/components/ip-picker/index.vue";
 import { validateIp } from "@/components/hite/ip/rule";
 import { fetchCredential } from "../utils/requestWrapper";
 import { getDefaultConfig } from "../utils/config";
-import { protocolOptions,opcuaAuthModes } from "../utils/constant";
+import { protocolOptions,opcuaAuthTypes,opcuaSecurityPolicies,opcuaMessageSecurityModes } from "../utils/constant";
 import vXterm from "../xterm/index.vue";
 
 export default {
@@ -147,17 +160,41 @@ export default {
         ],
         port: [{ required: true, message: "不能为空", trigger: "change" }],
         username: [{ required: true, message: "不能为空", trigger: "change" }],
-        password: [{ required: true, message: "不能为空", trigger: "change" }],
+        opcuaAuthType: [{required: true, message: '不能为空', trigger: 'change'}],
+        opcuaSecurityPolicy: [{required: true, message: '不能为空', trigger: 'change'}],
+        opcuaMessageSecurityMode: [{required: true, message: '不能为空', trigger: 'change'}],
       },
       result: false,
       started: false,
       messages: [],
       xtermVisiable: false,
       protocolOptions,
-      opcuaAuthModes
+      opcuaAuthTypes,
+      opcuaSecurityPolicies,
+      opcuaMessageSecurityModes
     };
   },
   methods: {
+    opcuaAuthTypeChange(val) {
+      if (val !== 2) { //不是用户密码模式，则删除用户密码
+        this.config.params.username = null;
+        this.config.params.password = null;
+      }
+    },
+    opcuaSecurityPolicyChange(val) {
+      if (val === 'None') {
+        this.opcuaMessageSecurityModes = [
+          {value: 1, label: "无"}
+        ];
+        this.config.params.opcuaMessageSecurityMode = 1;
+      } else {
+        this.opcuaMessageSecurityModes = [
+          {value: 2, label: "仅签名"},
+          {value: 3, label: "签名且加密"},
+        ];
+        this.config.params.opcuaMessageSecurityMode = 3;
+      }
+    },
     validate() {
       return new Promise((resolve, reject) => {
         let v = this.$refs.form;
