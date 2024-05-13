@@ -270,6 +270,16 @@ export default {
 
         config.visible = true;
         this.act = config;
+      } else if (name === "opcua") {
+        const {username, password, port, protocol,opcuaAuthMode} = row.parameters;
+        config.params.username = username;
+        config.params.password = password;
+        config.params.port = port;
+        config.params.protocol = protocol;
+        config.params.opcuaAuthMode = opcuaAuthMode;
+
+        config.visible = true;
+        this.act = config;
       }
     },
   },
