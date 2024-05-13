@@ -116,7 +116,7 @@ export default {
             {
               name: "location",
               label: "定位",
-              icon: "&#xe672",
+              icon: "&#xe6b3",
               act: this.handleLocationClick,
             },
           ],
