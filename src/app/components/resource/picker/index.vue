@@ -1,7 +1,7 @@
 <template>
   <div class="resource-picker">
     <hite-reference :items="data" paramKey="id" paramLabel="label" @closeItem="deleteData" @clickItem="toDetail"
-      :placeholder="!readonly? '请选择': ''" :readonly="readonly || para" :multiple="multiple" :validate="validate" ref="reference">    
+      :placeholder="!readonly? '请选择': ''" :readonly="readonly || para" :multiple="multiple" :validate="validate" ref="reference">
       <span class="append-icon" v-if="!readonly">
         <i v-if="para == false" class="iconfont open-icon" style="font-size: 16px; color: #39ADFF;" @click="openSelect">&#xe693;</i>
         <hite-checkbox v-if="showPara" v-model="para" :readonly="readonly" :style="para == false? 'margin-left: 20px;': ''"></hite-checkbox>
@@ -10,9 +10,11 @@
     <hite-dialog :visible.sync="select.visible" title="资源" width="75%" top="9vh" @close="closeSelect">
       <div class="dialog-wrapper">
         <div class="dialog-table">
-          <hite-main-table ref="table" v-if="select.visible" v-model="select.config" :page="select.page" @load="loadPage"
-            @selectionChange="selectChange">
-          </hite-main-table>
+          <hite-form-item class="empty-form-item" label="" prop="">
+            <hite-main-table ref="table" v-if="select.visible" v-model="select.config" :page="select.page" @load="loadPage"
+              @selectionChange="selectChange">
+            </hite-main-table>
+          </hite-form-item>
         </div>
       </div>
       <span slot="footer" class="dialog-footer">
@@ -51,6 +53,11 @@
       }
     }
   }
+}
+
+.empty-form-item {
+  padding-right: 0 !important;
+  margin-bottom: 0 !important;
 }
 
 .dialog-body-wrapper {
