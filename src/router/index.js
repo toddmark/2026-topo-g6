@@ -5,7 +5,6 @@ import { getToken } from '@/utils/auth'
 Vue.use(Router)
 
 import frame from '@/views/frame/index.vue'
-import industrialScreen from '@/app/home/industrialScreen/index.vue'
 
 /**
  * asyncRoutes
@@ -44,7 +43,7 @@ const createRouter = () => {
     },
     {
       path: '/industrial-screen',
-      component: industrialScreen,
+      component: () => import('@/app/home/industrialScreen/index.vue'),
       hidden: true
     }
   ]
