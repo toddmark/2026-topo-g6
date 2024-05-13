@@ -4,7 +4,6 @@ const getters = {
   device: state => state.app.device,
   theme: state => state.app.theme,
   dialog: state => state.app.dialog,
-  portNodeRegisted: state => state.app.portNodeRegisted,
   visitedViews: state => state.tagsView.visitedViews,
   cachedViews: state => state.tagsView.cachedViews,
   token: state => state.user.token,
