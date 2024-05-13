@@ -1,0 +1,166 @@
+export const getTableConfig = (config = {}) => {
+  const { vueComp } = config;
+
+  const tableConfig = {
+    selectMode: "multi",
+    columns: [
+      {
+        name: "label",
+        label: "规则名称",
+        type: "router",
+        router: { name: "videoRuleDetail", params: "id" },
+      },
+      {
+        name: "status",
+        label: "执行状态",
+        type: "template",
+        options: [
+          { value: "0", label: "执行失败" },
+          { value: "1", label: "未执行" },
+          { value: "2", label: "进行中" },
+        ],
+      },
+      { name: "flag", label: "标记", type: "enum", enum: "system_flag" },
+      { name: "description", label: "描述" },
+    ],
+    operation: {
+      width: 120,
+      actions: [
+        {
+          name: "execute",
+          label: "执行",
+          icon: "&#xe630;",
+          permission: "health:rule:exec",
+          act: vueComp.executeRule,
+          validate: (row) => {
+            return row.status !== "2"; //非执行中
+          },
+        },
+        {
+          name: "edit",
+          label: "编辑",
+          icon: "edit",
+          permission: "health:rule:edit",
+          act: vueComp.editRule,
+          validate: (row) => {
+            return row.status !== "2" && row.flag === "1"; //非执行中 且 自定义
+          },
+        },
+        {
+          name: "del",
+          label: "删除",
+          icon: "delete",
+          permission: "health:rule:del",
+          act: vueComp.delRule,
+          validate: (row) => {
+            return row.status !== "2" && row.flag === "1"; //非执行中 且 自定义
+          },
+        },
+      ],
+    },
+    sort: { column: "updatedTime", order: "desc" },
+  };
+
+  return tableConfig;
+};
+
+export const getVideoReportStyle = () => {
+  return [
+    {
+      label: "标题",
+      value: "海得工业智能网管软件视频质量诊断报告",
+      enable: true,
+      sort: 0,
+    },
+    {
+      label: "单位",
+      value: "",
+      enable: false,
+      sort: 1,
+    },
+    {
+      label: "水印",
+      value: "上海海得控制系统股份有限公司",
+      enable: true,
+      sort: 2,
+    },
+    {
+      label: "技术支持",
+      value: "400-996-7557转4",
+      enable: true,
+      sort: 3,
+    },
+    {
+      label: "报告出品",
+      value: "上海海得控制系统股份有限公司",
+      enable: true,
+      sort: 4,
+    },
+    {
+      label: "二维码",
+      value: "health_hite_qrcode",
+      enable: true,
+      sort: 5,
+    },
+  ]
+};
+
+export const getDefaultForm = ({ vueIns }) => {
+  return {
+    label: "",
+    description: "",
+    resourceType: "all",
+    categoryList: vueIns.$store.getters.dictionaryInfo[
+      "health_category"
+    ].options.map((item) => item.value),
+    resourceIdList: [],
+    ipList: [],
+    flag: "1",
+    videoReportStyle: getVideoReportStyle(),
+  };
+};
+
+const hasResource = ({ form }) => {
+  return (
+    form.resourceType !== "custom" ||
+    (form.resourceIdList && form.resourceIdList.length) ||
+    (form.ipList && form.ipList.length)
+  );
+};
+
+const checkResource = ({ vueIns, callback }) => {
+  return new Promise((resolve) => {
+    const { form } = vueIns;
+
+    if (!hasResource({ form })) {
+      callback(new Error("资源名称与管理IP不能同时为空"));
+    } else {
+      callback();
+      resolve();
+    }
+  });
+};
+
+export const getRules = ({ vueIns }) => {
+  return {
+    label: [{ required: true, message: "不能为空", trigger: "blur" }],
+    resourceIdList: [
+      {
+        validator: (rule, value, callback) =>
+          checkResource({ vueIns, callback }).then(() =>
+            vueIns.$refs.form.clearValidate("ipList")
+          ),
+        trigger: "change",
+      },
+    ],
+    ipList: [
+      {
+        validator: (rule, value, callback) =>
+          checkResource({ vueIns, callback }).then(() =>
+            vueIns.$refs.form.clearValidate("resourceIdList")
+          ),
+        trigger: "change",
+      },
+    ],
+  };
+};
