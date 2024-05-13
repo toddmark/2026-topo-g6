@@ -1,11 +1,18 @@
 import credentialService from '@/api/monitor/credentialService'
 import resourceMeta from '@/app/components/meta/resource/index.vue'
 import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
-import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
-import { protocolOptions } from "@/app/components/protocols/utils/constant";
+import {getDefaultConfig, name2Config} from "@/app/components/protocols/utils/config";
+import {protocolOptions} from "@/app/components/protocols/utils/constant";
 import adaptList from './adaptList.vue';
-import { protocol2Name, isShowTestBtn, snmp2SnmpVersion, hasUsernameProtocols, hasPasswordProtocols } from "./utils/config";
-import { debounce } from "lodash";
+import {
+  protocol2Name,
+  isShowTestBtn,
+  snmp2SnmpVersion,
+  hasUsernameProtocols,
+  hasPasswordProtocols,
+  opcuaAuthModes
+} from "./utils/config";
+import {debounce} from "lodash";
 
 export default {
   name: 'visitKeyDetail',
@@ -35,6 +42,7 @@ export default {
       protocolOptions,
       snmp2SnmpVersion,
       // showResource: false,
+      opcuaAuthModes,
     }
   },
   computed: {
@@ -53,17 +61,16 @@ export default {
         this.properties.splice(0, this.properties.length);
         if (JSON.stringify(res.properties) == "{}") {
           this.$message.error(val + "里没有field值")
-        }
-        else {
+        } else {
           for (var key in res.properties) {
-            this.properties.push({ label: res.properties[key].label, value: res.properties[key].name });
+            this.properties.push({label: res.properties[key].label, value: res.properties[key].name});
           }
         }
       }
     },
     "form.name": {
       handler: debounce(function (val) {
-        const { path } = this.$route;
+        const {path} = this.$route;
         this.$updateVisitedView({
           path,
           subTitle: val,
@@ -80,7 +87,7 @@ export default {
           let sto = this.__getMetaClass(this.form.resourceClass)
           this.properties.splice(0, this.properties.length)
           for (var key in sto.properties) {
-            this.properties.push({ label: sto.properties[key].label, value: sto.properties[key].name });
+            this.properties.push({label: sto.properties[key].label, value: sto.properties[key].name});
           }
         } else {
           // this.$message.error(res.message);
@@ -117,7 +124,7 @@ export default {
         config.visible = true;
         this.act = config;
       } else if (name === "ssh") {
-        const { username: userName, password, port, protocol } = this.form.parameters;
+        const {username: userName, password, port, protocol} = this.form.parameters;
         config.params.userName = userName;
         config.params.password = password;
         config.params.port = port;
@@ -126,7 +133,7 @@ export default {
         config.visible = true;
         this.act = config;
       } else if (name === "winrm") {
-        const { username: userName, password, port } = this.form.parameters;
+        const {username: userName, password, port} = this.form.parameters;
         config.params.userName = userName;
         config.params.password = password;
         config.params.port = port;
@@ -134,19 +141,29 @@ export default {
         config.visible = true;
         this.act = config;
       } else if (name === "wmic") {
-        const { username: userName, password } = this.form.parameters;
+        const {username: userName, password} = this.form.parameters;
         config.params.userName = userName;
         config.params.password = password;
 
         config.visible = true;
         this.act = config;
       } else if (name === "onvif") {
-        const { username, password } = this.form.parameters;
+        const {username, password} = this.form.parameters;
         config.params.username = username;
         config.params.password = password;
 
         config.props.showVideo = false;
         config.props.showExcuteResult = true;
+
+        config.visible = true;
+        this.act = config;
+      } else if (name === "opcua") {
+        const {username, password, port, protocol,opcuaAuthMode} = this.form.parameters;
+        config.params.username = username;
+        config.params.password = password;
+        config.params.port = port;
+        config.params.protocol = protocol;
+        config.params.opcuaAuthMode = opcuaAuthMode;
 
         config.visible = true;
         this.act = config;

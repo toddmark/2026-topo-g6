@@ -41,3 +41,9 @@ export const versionOpts = [
 export const fangwenxieyiOpts = [
   { value: "onvif", label: "onvif" }
 ];
+
+export const opcuaAuthModes = [
+  { value: "anonymous", label: "匿名" },
+  { value: "user", label: "用户认证" },
+  // { value: "certificate", label: "证书认证" },
+];

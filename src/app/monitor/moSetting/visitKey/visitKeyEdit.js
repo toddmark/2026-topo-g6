@@ -4,7 +4,7 @@ import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
 import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
 import { protocolOptions } from "@/app/components/protocols/utils/constant";
 import resourceList from './resourceList.vue';
-import { protocol2Name, isShowTestBtn, snmp2SnmpVersion, hasUsernameProtocols, hasPasswordProtocols } from "./utils/config";
+import { protocol2Name, isShowTestBtn, snmp2SnmpVersion, hasUsernameProtocols, hasPasswordProtocols, opcuaAuthModes } from "./utils/config";
 import { debounce } from "lodash";
 
 export default {
@@ -16,7 +16,7 @@ export default {
   },
   data() {
     const checkParamsPort = (rule, value, callback) => {
-      if(this.form.protocol === 'ssh' || this.form.protocol === 'snmp' || this.form.protocol === 'jdbc') {
+      if(this.form.protocol === 'ssh' || this.form.protocol === 'snmp' || this.form.protocol === 'jdbc' || this.form.protocol === 'opcua') {
         if (value == null || value == '') {
           callback(new Error('请输入端口'));
         } else {
@@ -27,7 +27,7 @@ export default {
       }
     }
     const checkParamsUsername = (rule, value, callback) => {
-      if(hasUsernameProtocols.includes(this.form.protocol) || (this.form.protocol === 'snmp' && this.form.parameters.snmpVersion == '3')) {
+      if(hasUsernameProtocols.includes(this.form.protocol) || (this.form.protocol === 'snmp' && this.form.parameters.snmpVersion == '3') || (this.form.protocol === 'opcua' && this.form.parameters.opcuaAuthMode === 'user')) {
         if (value == null || value == '') {
           callback(new Error('请输入用户名'));
         } else {
@@ -87,11 +87,15 @@ export default {
         'parameters.communityRead': [
           { required: true, validator: checkParamsCommunity, trigger: 'blur' }
         ],
+        'parameters.opcuaAuthMode': [
+          {required: true, message: '不能为空', trigger: 'change'}
+        ],
       },
       act: getDefaultConfig(),
       protocolOptions,
       snmp2SnmpVersion,
       showResource: false,
+      opcuaAuthModes
     }
   },
   computed: {
@@ -136,6 +140,12 @@ export default {
     },
   },
   methods: {
+    opcuaAuthModeChange(val) {
+      console.info(this.form)
+      const port = this.form.parameters.port;
+      this.form.parameters = {port: port}
+      this.form.parameters.opcuaAuthMode = val
+    },
     getData() {
       return credentialService.get(this.name).then(res => {
         if (res.status === 200) {
@@ -253,6 +263,16 @@ export default {
 
         config.props.showVideo = false;
         config.props.showExcuteResult = true;
+
+        config.visible = true;
+        this.act = config;
+      } else if (name === "opcua") {
+        const {username, password, port, protocol,opcuaAuthMode} = this.form.parameters;
+        config.params.username = username;
+        config.params.password = password;
+        config.params.port = port;
+        config.params.protocol = protocol;
+        config.params.opcuaAuthMode = opcuaAuthMode;
 
         config.visible = true;
         this.act = config;

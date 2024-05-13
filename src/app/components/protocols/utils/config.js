@@ -92,6 +92,27 @@ export const getSSHConfig = () => {
   };
 };
 
+export const getOpcUaConfig = () => {
+  return {
+    tool: {
+      name: "opcua",
+      type: "opcua",
+      label: "OPC-UA",
+    },
+    params: {
+      ipAddress: "",
+      username: "",
+      password: "",
+      port: 4840,
+      opcuaAuthMode: "anonymous",
+      samplingId: null
+    },
+    props: {
+      metaClass: void 0,
+    },
+  };
+};
+
 export const getTelnetConfig = () => {
   return {
     tool: {
@@ -248,6 +269,7 @@ export const getConfigMap = () => {
     web: getWebConfig(),
     winrm: getWinrmConfig(),
     wmic: getWmicConfig(),
+    opcua: getOpcUaConfig()
   };
 
   return configMap;

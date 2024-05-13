@@ -7,6 +7,7 @@ import snmpConnTool from "../snmpConn/index.vue";
 import webTool from "../web/index.vue";
 import winrmTool from "../winrm/index.vue";
 import wmicTool from "../wmic/index.vue";
+import opcuaTool from "../opcua/index.vue";
 
 export default {
   name: "ToolsDialog",
@@ -20,6 +21,7 @@ export default {
     webTool,
     winrmTool,
     wmicTool,
+    opcuaTool
   },
   props: {
     config: {

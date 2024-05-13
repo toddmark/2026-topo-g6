@@ -1,10 +1,17 @@
 import credentialService from '@/api/monitor/credentialService';
 import resourceMeta from '@/app/components/meta/resource/index.vue';
 import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
-import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
-import { protocolOptions } from "@/app/components/protocols/utils/constant";
+import {getDefaultConfig, name2Config} from "@/app/components/protocols/utils/config";
+import {protocolOptions} from "@/app/components/protocols/utils/constant";
 import resourceList from './resourceList.vue';
-import { protocol2Name, isShowTestBtn, snmp2SnmpVersion, hasUsernameProtocols, hasPasswordProtocols } from "./utils/config";
+import {
+  protocol2Name,
+  isShowTestBtn,
+  snmp2SnmpVersion,
+  hasUsernameProtocols,
+  hasPasswordProtocols,
+  opcuaAuthModes
+} from "./utils/config";
 
 export default {
   name: 'visitKeyAdd',
@@ -15,7 +22,7 @@ export default {
   },
   data() {
     const checkParamsPort = (rule, value, callback) => {
-      if(this.form.protocol === 'ssh' || this.form.protocol === 'snmp' || this.form.protocol === 'jdbc') {
+      if (this.form.protocol === 'ssh' || this.form.protocol === 'snmp' || this.form.protocol === 'jdbc' || this.form.protocol === 'opcua') {
         if (value == null || value == '') {
           callback(new Error('请输入端口'));
         } else {
@@ -26,7 +33,7 @@ export default {
       }
     }
     const checkParamsUsername = (rule, value, callback) => {
-      if(hasUsernameProtocols.includes(this.form.protocol) || (this.form.protocol === 'snmp' && this.form.parameters.snmpVersion == '3')) {
+      if (hasUsernameProtocols.includes(this.form.protocol) || (this.form.protocol === 'snmp' && this.form.parameters.snmpVersion == '3') || (this.form.protocol === 'opcua' && this.form.parameters.opcuaAuthMode === 'user')) {
         if (value == null || value == '') {
           callback(new Error('请输入用户名'));
         } else {
@@ -37,7 +44,7 @@ export default {
       }
     }
     const checkParamsCommunity = (rule, value, callback) => {
-      if(this.form.protocol === 'snmp' && this.form.parameters.snmpVersion == '2c') {
+      if (this.form.protocol === 'snmp' && this.form.parameters.snmpVersion == '2c') {
         if (value == null || value == '') {
           callback(new Error('请输入共同体名'));
         } else {
@@ -64,25 +71,33 @@ export default {
       back: {},
       rules: {
         name: [
-          { required: true, message: '标识不能为空，要求以字母开头，仅可以包含字母、数字、下划线，长度限制3-20个字符', trigger: 'blur', pattern:'^[a-zA-Z][a-zA-Z0-9_]{2,19}$' },
+          {
+            required: true,
+            message: '标识不能为空，要求以字母开头，仅可以包含字母、数字、下划线，长度限制3-20个字符',
+            trigger: 'blur',
+            pattern: '^[a-zA-Z][a-zA-Z0-9_]{2,19}$'
+          },
         ],
         protocol: [
-          { required: true, message: '不能为空', trigger: 'blur' }
+          {required: true, message: '不能为空', trigger: 'blur'}
         ],
         'parameters.snmpVersion': [
-          { required: true, message: '不能为空', trigger: 'change' }
+          {required: true, message: '不能为空', trigger: 'change'}
         ],
         // resourceClass: [
         //   { required: true, message: '不能为空', trigger: 'blur' }
         // ],
         'parameters.username': [
-          { required: true, validator: checkParamsUsername,trigger: 'blur' }
+          {required: true, validator: checkParamsUsername, trigger: 'blur'}
         ],
         'parameters.port': [
-          { required: true, validator: checkParamsPort, trigger: 'blur' }
+          {required: true, validator: checkParamsPort, trigger: 'blur'}
         ],
         'parameters.communityRead': [
-          { required: true, validator: checkParamsCommunity, trigger: 'blur' }
+          {required: true, validator: checkParamsCommunity, trigger: 'blur'}
+        ],
+        'parameters.opcuaAuthMode': [
+          {required: true, message: '不能为空', trigger: 'change'}
         ],
       },
       initialData: null,
@@ -90,6 +105,7 @@ export default {
       protocolOptions,
       snmp2SnmpVersion,
       // showResource: false,
+      opcuaAuthModes,
     }
   },
   computed: {
@@ -113,8 +129,8 @@ export default {
           this.$message.error(val + "里没有field值")
         } else {
           for (var key in res.properties) {
-            if(key != "id" && key != "monitorTemplate" && key != "credential"){
-              this.properties.push({ label: res.properties[key].label, value: res.properties[key].name });
+            if (key != "id" && key != "monitorTemplate" && key != "credential") {
+              this.properties.push({label: res.properties[key].label, value: res.properties[key].name});
             }
           }
         }
@@ -124,7 +140,7 @@ export default {
   },
   methods: {
     goback() {
-      if(JSON.stringify(this.form) !== this.initialData) {
+      if (JSON.stringify(this.form) !== this.initialData) {
         this.$hiteConfirm('有数据未保存，要返回吗?', '提示', {
           confirmButtonText: '继续',
           cancelButtonText: '取消',
@@ -170,6 +186,12 @@ export default {
         }
       });
     },
+    opcuaAuthModeChange(val) {
+      console.info(this.form)
+      const port = this.form.parameters.port;
+      this.form.parameters = {port: port}
+      this.form.parameters.opcuaAuthMode = val
+    },
     snmpVersionChange(val) {
       this.form.parameters = {}
       this.form.parameters.snmpVersion = val
@@ -178,10 +200,10 @@ export default {
       this.form.parameters = {}
       this.$set(this.form.parameters, 'snmpVersion', void 0)
       let root = "Resource";
-      if(val === 'ssh') {
+      if (val === 'ssh') {
         this.form.parameters.port = '22'
         this.form.parameters.protocol = '-1'
-      } else if(val === 'snmp') {
+      } else if (val === 'snmp') {
         this.form.parameters.port = '161'
         // const snmpVersion = snmp2SnmpVersion[val];
         this.form.parameters.snmpVersion = '2c';
@@ -195,6 +217,9 @@ export default {
         this.form.parameters.port = '3306'
       } else if (val === 'winrm') {
         this.form.parameters.port = '5985'
+      } else if (val === 'opcua') {
+        this.form.parameters.port = '4840'
+        this.form.parameters.opcuaAuthMode = 'anonymous'
       } else {
         this.form.parameters.port = null
       }
@@ -216,7 +241,7 @@ export default {
         config.visible = true;
         this.act = config;
       } else if (name === "ssh") {
-        const { username: userName, password, port, protocol } = this.form.parameters;
+        const {username: userName, password, port, protocol} = this.form.parameters;
         config.params.userName = userName;
         config.params.password = password;
         config.params.port = port;
@@ -225,7 +250,7 @@ export default {
         config.visible = true;
         this.act = config;
       } else if (name === "winrm") {
-        const { username: userName, password, port } = this.form.parameters;
+        const {username: userName, password, port} = this.form.parameters;
         config.params.userName = userName;
         config.params.password = password;
         config.params.port = port;
@@ -233,19 +258,29 @@ export default {
         config.visible = true;
         this.act = config;
       } else if (name === "wmic") {
-        const { username: userName, password } = this.form.parameters;
+        const {username: userName, password} = this.form.parameters;
         config.params.userName = userName;
         config.params.password = password;
 
         config.visible = true;
         this.act = config;
       } else if (name === "onvif") {
-        const { username, password } = this.form.parameters;
+        const {username, password} = this.form.parameters;
         config.params.username = username;
         config.params.password = password;
 
         config.props.showVideo = false;
         config.props.showExcuteResult = true;
+
+        config.visible = true;
+        this.act = config;
+      } else if (name === "opcua") {
+        const {username, password, port, protocol,opcuaAuthMode} = this.form.parameters;
+        config.params.username = username;
+        config.params.password = password;
+        config.params.port = port;
+        config.params.protocol = protocol;
+        config.params.opcuaAuthMode = opcuaAuthMode;
 
         config.visible = true;
         this.act = config;

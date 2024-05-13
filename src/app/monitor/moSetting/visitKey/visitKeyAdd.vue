@@ -138,6 +138,31 @@
                       </hite-form-item>
                     </hite-col>
                   </template>
+                  <template v-if="form.protocol==='opcua'">
+                    <hite-col :span="12">
+                      <hite-form-item label="端口" prop="parameters.port" key="parameters.port">
+                        <el-input-number v-model="form.parameters.port" :min="1" :max="8000" :controls="false" placeholder="请输入" style="width:100%;" />
+                      </hite-form-item>
+                    </hite-col>
+
+                    <hite-col :span="12">
+                      <hite-form-item label="认证方式" prop="parameters.opcuaAuthMode" key="parameters.opcuaAuthMode">
+                        <hite-select v-model="form.parameters.opcuaAuthMode" :options="opcuaAuthModes" @change="opcuaAuthModeChange"></hite-select>
+                      </hite-form-item>
+                    </hite-col>
+
+                    <hite-col :span="12" v-if="form.parameters.opcuaAuthMode==='user'">
+                      <hite-form-item label="用户名" prop="parameters.username" key="parameters.username">
+                        <hite-input v-model="form.parameters.username" placeholder="请输入" maxlength="50"></hite-input>
+                      </hite-form-item>
+                    </hite-col>
+                    <hite-col :span="12" v-if="form.parameters.opcuaAuthMode==='user'">
+                      <hite-form-item label="密码" prop="parameters.password" key="parameters.password">
+                        <hite-input v-model="form.parameters.password" type="password" :show-password="false" placeholder="请输入" :maxlength="255" show-password></hite-input>
+                      </hite-form-item>
+                    </hite-col>
+
+                  </template>
                   <hite-col :span="24">
                     <hite-form-item label="描述" prop="description" key="description">
                       <hite-input v-model="form.description" type="textarea" :rows="3" placeholder="请输入"
