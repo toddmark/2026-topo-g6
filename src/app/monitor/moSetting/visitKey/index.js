@@ -271,12 +271,14 @@ export default {
         config.visible = true;
         this.act = config;
       } else if (name === "opcua") {
-        const {username, password, port, protocol,opcuaAuthType} = row.parameters;
+        const {username, password, port, protocol,opcuaAuthType,opcuaSecurityPolicy,opcuaMessageSecurityMode} = row.parameters;
         config.params.username = username;
         config.params.password = password;
         config.params.port = port;
         config.params.protocol = protocol;
         config.params.opcuaAuthType = opcuaAuthType;
+        config.params.opcuaSecurityPolicy = opcuaSecurityPolicy;
+        config.params.opcuaMessageSecurityMode = opcuaMessageSecurityMode;
 
         config.visible = true;
         this.act = config;
