@@ -1,7 +1,7 @@
 import G6 from "@antv/g6";
-import {createUniqueString} from "@/utils/index.js";
 import {ext} from '@antv/matrix-util';
 import devicePanelService from "@/api/dev/devicePanelService.js";
+let portNodeRegisted = false // 端口面板的Node是否注册过，用来防止重复注册
 
 export default {
   data() {
@@ -10,8 +10,8 @@ export default {
     }
   },
   mounted() {
-    if(!this.$store.getters.portNodeRegisted) {
-      this.$store.dispatch("app/setPortNodeRegisted")
+    if(!portNodeRegisted) {
+      portNodeRegisted = true;
       const _this = this
       G6.registerNode(
         'port-node',
