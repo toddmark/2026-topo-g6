@@ -1,36 +1,36 @@
-import { cloneDeep } from "lodash";
-
-const defaultIpHistoryDialog = {
-  visible: false,
-  loading: false,
-  form: {
-    ip: "",
-  },
-  tableConfig: {
-    selectMode: false,
-    refresh: {
-      topics: "ip_data_change",
-    },
-    columns: [
-      { name: "mac", label: "MAC地址", width: 120 },
-      { name: "linkIp", label: "接入设备", width: 120 },
-      { name: "linkPortName", label: "接入端口", width: 120 },
-      { name: "linkVlan", label: "接入VLAN", width: 120 },
-      {
-        name: "createdTime",
-        label: "更新时间",
-        type: Date,
-        width: 180,
-        widthFixed: true,
-      },
-    ],
-    sort: { column: "id", order: "desc" },
-  },
-  page: [],
-};
+import { TOPO_NODE } from "@/app/components/topoBox/utils/constant";
 
 export const getDefaultIpHistoryDialog = () => {
-  return cloneDeep(defaultIpHistoryDialog);
+  const defaultIpHistoryDialog = {
+    visible: false,
+    loading: false,
+    form: {
+      ip: "",
+    },
+    tableConfig: {
+      selectMode: false,
+      refresh: {
+        topics: "ip_data_change",
+      },
+      columns: [
+        { name: "mac", label: "MAC地址", width: 120 },
+        { name: "linkIp", label: "接入设备", width: 120 },
+        { name: "linkPortName", label: "接入端口", width: 120 },
+        { name: "linkVlan", label: "接入VLAN", width: 120 },
+        {
+          name: "createdTime",
+          label: "更新时间",
+          type: Date,
+          width: 180,
+          widthFixed: true,
+        },
+      ],
+      sort: { column: "id", order: "desc" },
+    },
+    page: [],
+  };
+
+  return defaultIpHistoryDialog;
 };
 
 export const getDefaultLocationDialog = () => {
@@ -58,7 +58,7 @@ export const edgesToG6 = (edges) => {
 
 export const nodesToG6 = (nodes) => {
   return nodes.map((node) => {
-    node.type = "topo-node";
+    node.type = TOPO_NODE;
     node._id = node.id; // 保存原始id
 
     node.id = node.ip == null ? `${node.id}` : node.ip; // G6使用id作为target和source的值，而link的source和target的值为ip值

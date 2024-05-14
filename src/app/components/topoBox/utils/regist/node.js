@@ -1,16 +1,16 @@
 import G6 from "@antv/g6";
-import { nodeLabelOptions } from "../constant";
+import { nodeLabelOptions, TOPO_NODE } from "../constant";
 
 export default function registryNode(options = {}, unregister) {
   if (unregister) {
-    G6.registerNode("topo-node", {}, "image");
+    G6.registerNode(TOPO_NODE, {}, "image");
     return;
   }
 
   const { labelColor } = options;
 
   G6.registerNode(
-    "topo-node",
+    TOPO_NODE,
     {
       /**
        * 绘制节点，包含文本
