@@ -147,6 +147,14 @@ export default {
         }
       }, true)
     },
+    metricsAdd() {
+      this.$toPage({
+        name: 'metricsAdd',
+        query: {
+          selectClass: this.queryResourceClass
+        }
+      });
+    },
     showFilterExpressDialog(row, index) {
       if(row.condition) {
         this.filterConditions = JSON.parse(row.condition)

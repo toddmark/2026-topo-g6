@@ -4,6 +4,7 @@
       <div class="btns-wrapper">
         <hite-button @click="goback">返回</hite-button>
         <hite-button permission="monitor:metrics:edit" @click="goEdit">编辑</hite-button>
+        <hite-button permission="monitor:metrics:edit" @click="metricsAdd">新增</hite-button>
       </div>
       <section class="main-content">
         <hite-form
