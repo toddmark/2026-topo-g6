@@ -619,6 +619,14 @@
       "title": "报告详情"
     }
   ],
+  "videoReports": [
+    {
+      "name": "videoReportView",
+      "path": "videoReportView/:id",
+      "url": "operation/video/reportView.vue",
+      "title": "报告详情"
+    }
+  ],
   "healthRules": [
     {
       "name": "healthRuleView",
