@@ -199,6 +199,7 @@ export default {
     },
     clearForm(resourceClass) {
       this.noRule = true
+      this.showOffAlarmConfig = false
       this.form = {
         id: null,
         label: "",
@@ -210,6 +211,9 @@ export default {
         expressions: {},
         noticeMethodId: null
       }
+      this.$nextTick(() => {
+        this.showOffAlarmConfig = true
+      })
     },
     offlineRuleChange(id) {
       return this.getOfflineRuleDetail(id).then(() => {
