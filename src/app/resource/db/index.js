@@ -2,6 +2,7 @@ import resourceService from '@/api/cmdb/resourceService.js';
 import formService from '@/api/form/formService.js';
 import formDataService from "@/api/form/formDataService.js";
 import discoveryMixin from "@/app/resource/db/discoveryMixin.js"
+import { getArray } from "@/utils/index";
 
 export default {
   props: {},
@@ -106,7 +107,7 @@ export default {
       if (!this.isExport) {
         formDataService.page(this.formName, model, this.current.name).then(res => {
           if (res.status == 200) {
-            this.page = res.data.rows;
+            this.page = getArray(res.data?.rows);
             this.tableConfig.total = res.data.total;
           } else {
             // this.$message.error("数据读取失败:" + res.message);

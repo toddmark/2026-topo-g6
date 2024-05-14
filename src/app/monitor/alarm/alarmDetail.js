@@ -341,6 +341,17 @@ export default {
           const data = { ...this.addKbData.addkbForm };
           data.tags = data.tags.join(",");
 
+          let content = "";
+
+          if (typeof data.originalContent === "string" && data.originalContent.length) {
+            let divDom = document.createElement("div");
+            divDom.innerHTML = data.originalContent;
+            content = divDom.innerText.trim().replaceAll("\n", "");
+            divDom = null;
+          }
+
+          data.content = content;
+
           this.addKbData.btnLoading = true;
 
           kbKnowledgeService.add(data).then(res => {

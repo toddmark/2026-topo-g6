@@ -214,6 +214,11 @@ export default {
       this.$refs.form.validate((valid) => {
         if (valid) {
           this.back = this.form
+
+          if (!this.back.resourceClass) {
+            this.back.resourceClass = "Resource";
+          }
+
           credentialService.update(this.name, this.back).then(res => {
             if (res.status === 200) {
               this.$message({
