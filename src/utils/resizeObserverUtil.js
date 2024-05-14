@@ -13,7 +13,7 @@ export default class ResizeObserverUtil {
 
   removeResizeListener = () => {
     if (!this.resizeHandler) return;
-    this.resizeObserver.unobserve(dom);
+    this.resizeObserver.unobserve(this.dom);
     this.reset();
   };
 
