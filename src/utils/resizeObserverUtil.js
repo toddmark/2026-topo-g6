@@ -6,6 +6,7 @@ export default class ResizeObserverUtil {
 
   addResizeListener = (params = {}) => {
     const { dom, handler, timeout = 100 } = params;
+    this.dom = dom;
     this.resizeHandler = debounce(handler, timeout);
     this.resizeObserver = new ResizeObserver(this.resizeHandler);
     this.resizeObserver.observe(dom);
