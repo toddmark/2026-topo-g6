@@ -1,3 +1,5 @@
+import { TOPO_NODE } from "./constant";
+
 // 拓扑截图
 export const snapshot = ({ topoBox }) => {
   const { topo } = topoBox.$refs;
@@ -45,7 +47,7 @@ export const executeAnimation = (params = {}) => {
   let targetImg = node.get("group").findAll(() => true);
   const { type } = node.getModel();
   // normal style
-  if (type === "topo-node") {
+  if (type === TOPO_NODE) {
     const hideItems = [];
     targetImg.forEach((item) => {
       const { width, height, r, x, y, fontSize } = item.attrs;

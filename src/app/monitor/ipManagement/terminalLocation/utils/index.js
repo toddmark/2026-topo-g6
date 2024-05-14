@@ -1,3 +1,5 @@
+import { TOPO_NODE } from "@/app/components/topoBox/utils/constant";
+
 export const getDefaultIpHistoryDialog = () => {
   const defaultIpHistoryDialog = {
     visible: false,
@@ -56,7 +58,7 @@ export const edgesToG6 = (edges) => {
 
 export const nodesToG6 = (nodes) => {
   return nodes.map((node) => {
-    node.type = "topo-node";
+    node.type = TOPO_NODE;
     node._id = node.id; // 保存原始id
 
     node.id = node.ip == null ? `${node.id}` : node.ip; // G6使用id作为target和source的值，而link的source和target的值为ip值

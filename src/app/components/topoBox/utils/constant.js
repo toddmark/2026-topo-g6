@@ -1,3 +1,7 @@
+import utils from "@/utils/utils";
+const { uuid } = utils;
+export const TOPO_NODE = `topo-node-${uuid()}`;
+
 export const layoutOptions = [
   {
     value: "dagre",

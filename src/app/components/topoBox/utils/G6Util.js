@@ -1,6 +1,7 @@
 import G6 from "@antv/g6";
 
 import registNode from "./regist/node";
+import { TOPO_NODE } from "./constant";
 
 export default class G6Util {
   graph = null;
@@ -30,7 +31,7 @@ export default class G6Util {
     // 在组件挂载时创建图实例
     this.graph = new G6.Graph({
       modes: {
-        default: ["drag-canvas", "zoom-canvas", "drag-node", "topo-node"],
+        default: ["drag-canvas", "zoom-canvas", "drag-node", TOPO_NODE],
       },
       nodeStateStyles: {
         selected: {

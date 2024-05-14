@@ -1,3 +1,5 @@
+import { TOPO_NODE } from "@/app/components/topoBox/utils/constant";
+
 export const edgesToG6 = (edges) => {
   return edges.map((edge) => {
     edge.source = edge.fromIp == null ? `${edge.fromId}` : edge.fromIp; // 优先使用fromIp，fromId兜底
@@ -12,7 +14,7 @@ export const edgesToG6 = (edges) => {
 
 export const nodesToG6 = (nodes) => {
   return nodes.map((node) => {
-    node.type = "topo-node";
+    node.type = TOPO_NODE;
     node._id = node.id; // 保存原始id
 
     node.id = node.ip == null ? `${node.id}` : node.ip; // G6使用id作为target和source的值，而link的source和target的值为ip值
