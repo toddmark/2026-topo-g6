@@ -316,7 +316,8 @@ export default {
     },
     changeHandle(index, val, filter) {
       //介于和在列表中的paramsFR等暂时不清空
-      this.search.filters[index].params = ""
+      this.changeCom({ index, filter })
+      // this.search.filters[index].params = ""
       // this.search.filters[index].comparison = ""
       if (this.search.columns && this.search.columns.length > 0) {
         for (let col of this.search.columns) {
@@ -336,8 +337,37 @@ export default {
       }
     },
     changeCom({ index, filter }) {
-      this.search.filters[index].params = ""
-
+      if(filter.comparison == 'IN' || filter.comparison == 'N_I') {
+        this.search.filters[index].params = []
+        if(this.enumMap[filter.column] != undefined && this.enumMap[filter.column] != '') {
+          const dictionary = this.$store.getters.dictionaryInfo[this.enumMap[filter.column]]
+          const option = dictionary.options?.[0]
+          if(option) {
+            let enumValue = this.changeType(
+              dictionary,
+              option.value
+            )
+            this.search.filters[index].params = [enumValue]
+          }
+        } else if(this.optionMap[filter.column] != undefined && this.optionMap[filter.column] != '') {
+          this.search.filters[index].params = [this.optionMap[filter.column][0].value]
+        }
+      } else {
+        this.search.filters[index].params = ""
+        if(this.enumMap[filter.column] != undefined && this.enumMap[filter.column] != '') {
+          const dictionary = this.$store.getters.dictionaryInfo[this.enumMap[filter.column]]
+          const option = dictionary.options?.[0]
+          if(option) {
+            let enumValue = this.changeType(
+              dictionary,
+              option.value
+            )
+            this.search.filters[index].params = enumValue
+          }
+        } else if(this.optionMap[filter.column] != undefined && this.optionMap[filter.column] != '') {
+          this.search.filters[index].params = this.optionMap[filter.column][0].value
+        }
+      }
       if (this.IfTypeIsDate(filter.type) && filter.comparison.toUpperCase() === "BT") {
         filter.paramsFR = "";
         filter.paramsBC = "";
