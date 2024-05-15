@@ -1234,6 +1234,7 @@ export default {
       this.lineTable = 'line'
       this.repaintChart().then(() => {
         this.lineTableLock = false
+        this.refreshSize()
       }).catch(err => {
         this.lineTableLock = false
       })
