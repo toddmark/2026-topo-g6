@@ -70,6 +70,8 @@
                       />
                     </hite-form-item>
                   </hite-col>
+                </hite-row>
+                <hite-row>
                   <hite-col :span="12" class="category-list">
                     <hite-form-item label="诊断策略" prop="categoryList">
                       <hite-checkbox-group v-model="form.categoryList">
