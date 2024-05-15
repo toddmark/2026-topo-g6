@@ -27,6 +27,7 @@
         <div
           v-if="!loadTopo && config.topoAlarm && mode !== 'widget'"
           class="topo-alarm"
+          :style="{width: topoAlarmWidth + 'px'}"
         >
           <TopoAlarm
             ref="topoAlarm"
@@ -333,6 +334,7 @@ export default {
       isSaving: false,
       loadTopo: false,
       resizeObserver: null,
+      topoAlarmWidth: 1420,
     };
   },
 
@@ -387,6 +389,7 @@ export default {
     this.resizeObserver = new ResizeObserver((entries) => {
       for (const entry of entries) {
         const width = entry.target.getBoundingClientRect().width;
+        this.topoAlarmWidth = width
         if (this.$refs.topoAlarm) {
           this.$refs.topoAlarm.$el.style.width = width + "px";
         }
@@ -1786,7 +1789,6 @@ export default {
   .topo-alarm {
     position: absolute;
     bottom: 6px;
-    width: 1420px;
   }
 }
 </style>
