@@ -5,7 +5,7 @@
         <hite-button @click="goBack">返回</hite-button>
         <hite-button @click="exportPdfWithPagingGood">下载PDF</hite-button>
       </div>
-      <div class="main-content" style="display: flex;flex-direction: column;align-content: center;flex-wrap: wrap">
+      <div class="main-content" style="display: flex;flex-direction: column;align-items: center;">
         <div class="outer-line" ref="healthViewReportContent" style="display: flex;flex-direction: column;">
         <watermark ref="watermark" :input-text="report.healthReportStyle[2].value" v-if="report.healthReportStyle && report.healthReportStyle.length && report.healthReportStyle[2].enable && report.healthReportStyle[2].value" />
         <div class="health-view-report-content" style="display: flex;flex-direction: column;position: relative;margin-left: 0;padding: 5px 50px 5px 50px;min-width: 1300px;max-width: 1300px;height: fit-content;border-radius: 5px;background: #FFFFFF;color: #2C3140;">
@@ -85,11 +85,13 @@
 </script>
 
 <style lang="scss" scoped>
-.outer-line{
-  position: relative;
-  border-radius: 5px;
-  min-width: 1302px;
-  max-width: 1302px;
-  height: fit-content;
+.main-content {
+  .outer-line {
+    position: relative;
+    border-radius: 5px;
+    min-width: 1302px;
+    max-width: 1302px;
+    height: fit-content;
+  }
 }
 </style>
