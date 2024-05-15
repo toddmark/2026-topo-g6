@@ -79,74 +79,71 @@ export default {
       this.scoreChart = echarts.init(element, "hiteTheme");
       const series = [
         {
-          type: "radar",
+          name: "Direct",
+          type: "bar",
+          barWidth: "50%",
           itemStyle: {
-            color: "#FFFFFF",
-            borderColor: "#1DBBFF",
-            borderWidth: 1,
-          },
-          lineStyle: {
-            color: "#1DBBFF",
-          },
-          areaStyle: {
-            shadowColor: "#1DBBFF",
-            shadowBlur: 10,
-            opacity: 0.1,
-          },
-          label: {
-            show: true,
-            color: "#26262699",
-          },
-          silent: true,
-          labelLayout: function (params) {
-            //获取图片中心点坐标
-            let dot = [element.offsetWidth / 2, element.offsetHeight / 2];
-            //获取数据点的中心坐标
-            let p = [
-              params.rect.x + params.rect.width / 2,
-              params.rect.y + params.rect.height / 2,
-            ];
-            //将数据点的中心坐标向图片中心点推近20px
-            let diff = 20;
-            let width = Math.abs(dot[0] - p[0]);
-            let height = Math.abs(dot[1] - p[1]);
-            let hypot = Math.sqrt(width * width + height * height);
-            let multi = diff / hypot;
-            if (p[0] > dot[0]) {
-              //数据点在中心右侧
-              p[0] = p[0] - width * multi;
-            } else if (p[0] < dot[0]) {
-              //数据点在中心左侧
-              p[0] = p[0] + width * multi;
-            }
-            if (p[1] > dot[1]) {
-              //数据点在中心上侧
-              p[1] = p[1] - height * multi;
-            } else if (p[1] < dot[1]) {
-              //数据点在中心下侧
-              p[1] = p[1] + height * multi;
-            }
-            //返回坐标
-            return {
-              x: p[0],
-              y: p[1],
-              verticalAlign: "middle",
-              align: "center",
-            };
-          },
-          data: [
-            {
-              value: this.reportComputed.chartValue,
+            normal: {
+              label: {
+                formatter: "{c}",
+                show: true,
+                position: "top",
+                textStyle: {
+                  fontWeight: "bolder",
+                  fontSize: "14",
+                  color: this.$$theme == "dark" ? "#FFFFFF" : "#262626",
+                },
+              },
+              color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                {
+                  offset: 1,
+                  color: "#3db0fe",
+                },
+                {
+                  offset: 0,
+                  color: "#0a81d4",
+                },
+              ]),
+              opacity: 1,
             },
-          ],
+          },
+          data: this.reportComputed.chartValue,
         },
       ];
       this.scoreChartOption = {
-        radar: {
-          shape: "circle",
-          indicator: this.reportComputed.chartIndicator,
+        grid: {
+          left: "3%",
+          right: "4%",
+          bottom: "3%",
+          containLabel: true,
         },
-        series: series,
+        xAxis: [
+          {
+            type: "category",
+            data: this.reportComputed.chartIndicator.map((item) => item.name),
+            axisTick: {
+              alignWithLabel: true,
+            },
+            axisLabel: {
+              margin: 15,
+              textStyle: {
+                fontSize: 14,
+              },
+            },
+          },
+        ],
+        yAxis: [
+          {
+            type: "value",
+            axisLabel: {
+              margin: 15,
+              textStyle: {
+                fontSize: 14,
+              },
+            },
+          },
+        ],
+        series,
       };
       this.scoreChart.setOption(this.scoreChartOption, true);
     },
@@ -156,12 +153,10 @@ export default {
         this.scoreChart.setOption({
           series: [
             {
-              type: "radar",
-              data: [
-                {
-                  value: this.reportComputed.chartValue,
-                },
-              ],
+              name: "Direct",
+              type: "bar",
+              barWidth: "60%",
+              data: this.reportComputed.chartValue,
             },
           ],
         });

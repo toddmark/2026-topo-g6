@@ -80,12 +80,12 @@
               v-if="reportComputed.issueCount > 0"
               style="display: flex; flex-direction: column"
             >
-              <div
-                v-for="category in report.categoryList"
-                :key="category.name"
-                class="report-detail"
-              >
-                <template v-if="category.itemList && category.itemList.length">
+              <template v-for="category in report.categoryList">
+                <div
+                  v-if="category.itemList && category.itemList.length"
+                  :key="category.name"
+                  class="report-detail"
+                >
                   <div
                     class="category"
                     style="
@@ -105,20 +105,20 @@
                       style="
                         font-size: 14px;
                         font-weight: 600;
-                        color: #262626;
+                        color: var(--basic-font-color);
                         line-height: 22px;
                         padding-left: 8px;
                       "
                       >{{ category.description }}</span
                     >
                   </div>
-                  <div
-                    v-for="item in category.itemList"
-                    :key="item.name"
-                    class="item"
-                    style="display: flex; padding-bottom: 10px"
-                  >
-                    <template v-if="item.ipList && item.ipList.length">
+                  <template v-for="item in category.itemList">
+                    <div
+                      v-if="item.ipList && item.ipList.length"
+                      :key="item.name"
+                      class="item"
+                      style="display: flex; padding-bottom: 10px"
+                    >
                       <img
                         :src="'/static/images/health/health_point.svg'"
                         style="
@@ -140,7 +140,7 @@
                             display: flex;
                             font-size: 14px;
                             font-weight: 400;
-                            color: #262626;
+                            color: var(--basic-font-color);
                             line-height: 22px;
                           "
                           >{{ item.label }}：</span
@@ -149,10 +149,10 @@
                           ip
                         }}</span>
                       </span>
-                    </template>
-                  </div>
-                </template>
-              </div>
+                    </div>
+                  </template>
+                </div>
+              </template>
             </div>
             <div
               class="report-details"
@@ -225,7 +225,6 @@
   padding: 5px 8px;
   background-color: var(--tags-view-bg);
   border-bottom: 1px solid var(--basic-border-color);
-  margin-bottom: 0;
 }
 .exportPDF {
   min-width: 87px !important;
@@ -247,10 +246,11 @@
   position: relative;
   margin-left: 0;
   border-radius: 5px;
-  background: #ffffff;
+  background: var(--basic-bg-color);
   color: #2c3140;
   width: 1200px;
   margin: 0 auto;
+  padding: 0 50px;
 }
 .report-header {
   margin-top: 70px;
@@ -278,7 +278,7 @@
   height: 40px;
   font-size: 24px;
   font-weight: 600;
-  color: #262626;
+  color: var(--basic-font-color);
   line-height: 40px;
 }
 .report-company {
@@ -286,7 +286,7 @@
   height: 24px;
   font-size: 16px;
   font-weight: 400;
-  color: #262626;
+  color: var(--basic-font-color);
   line-height: 24px;
   margin-top: 5px;
 }
@@ -295,7 +295,7 @@
   height: 24px;
   font-size: 16px;
   font-weight: 400;
-  color: #262626;
+  color: var(--basic-font-color);
   line-height: 24px;
   margin-top: 8px;
 }
@@ -306,7 +306,7 @@
   padding-top: 4px;
   padding-left: 30px;
   height: 112px;
-  background: #fbfbfb;
+  background: var(--left-menu-bg);
   border-radius: 4px 4px 4px 4px;
   opacity: 1;
 }
@@ -316,7 +316,7 @@
   height: 24px;
   font-size: 24px;
   font-weight: 600;
-  color: #262626;
+  color: var(--basic-font-color);
   line-height: 24px;
 }
 .report-score-big {
@@ -332,7 +332,7 @@
   height: 24px;
   font-size: 16px;
   font-weight: 400;
-  color: #262626;
+  color: var(--basic-font-color);
   line-height: 24px;
   margin-top: 4px;
 }
@@ -346,19 +346,19 @@
   height: 24px;
   font-size: 20px;
   font-weight: 600;
-  color: #262626;
+  color: var(--basic-font-color);
   line-height: 24px;
 }
 .report-summary-line {
   flex-grow: 9999;
-  background-color: rgba(217, 217, 217, 1);
+  background-color: var(--basic-border-color);
   height: 1px;
   margin: 32px 0 28px 0;
 }
 .report-detail {
   display: flex;
   flex-direction: column;
-  background: #fbfbfb;
+  background: var(--left-menu-bg);
   border-radius: 4px 4px 4px 4px;
   margin-top: 5px;
   padding: 16px 45px 1px 45px;
@@ -367,21 +367,21 @@
   display: flex;
   height: 24px;
   font-size: 16px;
-  color: #262626;
+  color: var(--basic-font-color);
   line-height: 24px;
 }
 .report-end {
-  min-height: 200px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  padding-bottom: 21px;
 }
 .hotline {
   display: flex;
   height: 22px;
   font-size: 14px;
   font-weight: 400;
-  color: #262626;
+  color: var(--basic-font-color);
   line-height: 22px;
 }
 .distributor {
@@ -389,22 +389,27 @@
   height: 22px;
   font-size: 14px;
   font-weight: 400;
-  color: #262626;
+  color: var(--basic-font-color);
   line-height: 22px;
 }
 .ip {
   display: flex;
   font-size: 14px;
   font-weight: 400;
-  color: #262626;
+  color: var(--basic-font-color);
   line-height: 22px;
   height: 24px;
-  background: #f4f4f5;
+  background: var(--select-el-tag_bg);
   border-radius: 4px 4px 4px 4px;
   opacity: 1;
-  border: 1px solid #e9e9eb;
+  border: 1px solid var(--select-el-tag_border);
   margin-right: 4px;
   margin-bottom: 10px;
   padding: 1px 8px 1px 8px;
+}
+::v-deep {
+  .main-icon {
+    border-radius: 0;
+  }
 }
 </style>
