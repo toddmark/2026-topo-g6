@@ -138,9 +138,13 @@ export default {
         }
         if (
           this.first == true &&
-          (this.selValue == null || this.selValue === "")
+          (this.selValue == null || this.selValue === "" || (this.multiple && this.selValue.length == 0))
         ) {
-          this.selValue = this.finalOptions[0].value;
+          if(this.multiple) {
+            this.selValue = [this.finalOptions[0].value];
+          } else {
+            this.selValue = this.finalOptions[0].value;
+          }
         }
         //读不到option属性
       } else if (
@@ -170,13 +174,17 @@ export default {
         }
         if (
           this.first == true &&
-          (this.selValue == null || this.selValue === "")
+          (this.selValue == null || this.selValue === "" || (this.multiple && this.selValue.length == 0))
         ) {
           let enumValue = this.changeType(
             dictionaryCache[this.enum],
             temp[0].value
           );
-          this.selValue = enumValue;
+          if(this.multiple) {
+            this.selValue = [enumValue];
+          } else {
+            this.selValue = enumValue;
+          }
         }
       } else if (
         (this.enum == "failed" || this.enum == "") &&
