@@ -17,6 +17,7 @@ export default {
   computed: {},
   data() {
     return {
+      containerMargin: 10,
       loading: false,
       report: {},
       scoreChart: null,
@@ -40,12 +41,36 @@ export default {
       immediate: true,
     },
   },
-  created() {
-    this.getData(this.$route.params.id)
+  mounted() {
+    this.getData(this.$route.params.id).then(() => {
+      this.$nextTick(() => {
+        this.handleResize();
+        this.resizeObserver = new ResizeObserver(items => {
+          items.forEach(() => {
+            this.handleResize()
+          })
+        })
+        this.resizeObserver.observe(this.$refs.healthViewReportMainContent);
+      })
+    })
+  },
+  beforeDestroy() {
+    if (this.resizeObserver) {
+      this.resizeObserver.disconnect();
+      this.resizeObserver = null;
+    }
   },
   methods: {
+    handleResize: debounce(function () {
+      let nowWidth = this.$refs.healthViewReportMainContent.offsetWidth;
+      if (nowWidth > 1302 + 20) {
+        this.containerMargin = (nowWidth - 1302) / 2;
+      }else{
+        this.containerMargin = 10;
+      }
+    }, 200),
     getData(id) {
-      healthReportService.getReport(id).then(res => {
+      return healthReportService.getReport(id).then(res => {
         if (res.status === 200) {
           this.report = {...this.report, ...res.data};
           if (this.report.healthReportStyle && this.report.healthReportStyle.length) {
@@ -60,7 +85,7 @@ export default {
         } else {
           this.$errorTip(res.message)
         }
-      })
+      });
     },
     initChart(element) {
       this.scoreChart = echarts.init(element, 'hiteTheme')
