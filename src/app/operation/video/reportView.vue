@@ -3,7 +3,9 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button @click="goBack">返回</hite-button>
-        <hite-button @click="exportPdfWithPagingGood">下载PDF</hite-button>
+        <hite-button class="exportPDF" @click="exportPdfWithPagingGood"
+          >导出PDF</hite-button
+        >
       </div>
       <div class="main-content">
         <div class="outer-line" ref="healthViewReportContent">
@@ -216,6 +218,18 @@
 <script src="./reportView.js"></script>
 
 <style lang="scss" scoped>
+.main-collapse-wrapper {
+  padding: 0;
+}
+.btns-wrapper {
+  padding: 5px 8px;
+  background-color: var(--tags-view-bg);
+  border-bottom: 1px solid var(--basic-border-color);
+  margin-bottom: 0;
+}
+.exportPDF {
+  min-width: 87px !important;
+}
 .outer-line {
   position: relative;
   display: flex;
@@ -232,32 +246,30 @@
   flex-direction: column;
   position: relative;
   margin-left: 0;
-  padding: 5px 50px 5px 50px;
-  min-width: 1300px;
-  max-width: 1300px;
-  height: fit-content;
   border-radius: 5px;
   background: #ffffff;
   color: #2c3140;
+  width: 1200px;
+  margin: 0 auto;
 }
 .report-header {
+  margin-top: 70px;
   display: flex;
   flex-direction: row;
 }
 .report-score-chart {
+  flex: 1;
   display: flex;
-  width: 412px;
-  height: 350px;
 }
 .report-title-container {
+  width: 511px;
   display: flex;
   flex-direction: column;
-  flex-grow: 1;
+  margin-left: 19px;
 }
 .report-title-up {
   display: flex;
   flex-direction: column;
-  margin-top: 70px;
   padding-left: 30px;
   padding-top: 4px;
 }
@@ -276,6 +288,7 @@
   font-weight: 400;
   color: #262626;
   line-height: 24px;
+  margin-top: 5px;
 }
 .report-time {
   display: flex;
@@ -284,11 +297,12 @@
   font-weight: 400;
   color: #262626;
   line-height: 24px;
+  margin-top: 8px;
 }
 .report-title-down {
   display: flex;
   flex-direction: column;
-  margin-top: 30px;
+  margin-top: 16px;
   padding-top: 4px;
   padding-left: 30px;
   height: 112px;
@@ -320,6 +334,7 @@
   font-weight: 400;
   color: #262626;
   line-height: 24px;
+  margin-top: 4px;
 }
 .report-summary {
   display: flex;
