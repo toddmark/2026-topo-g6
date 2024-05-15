@@ -118,44 +118,17 @@
                    class="passwd-content-form">
           <hite-row>
             <hite-form-item label="原始密码" prop="old">
-              <hite-input v-model="form.old" :type="showPwd? 'text': 'password'" placeholder="请输入">
-                <svg-icon
-                  :icon-class="!showPwd? 'eye-see': 'eye-hidden'"
-                  :title="!showPwd ? '显示密码' : '隐藏密码'"
-                  slot="suffix"
-                  style="width: 16px; height: 16px"
-                  :class-name="!showPwd? 'eye-see': 'eye-hidden'"
-                  @click="showPwd = !showPwd"
-                />
-              </hite-input>
+              <hite-input v-model="form.old" placeholder="请输入" show-password />
             </hite-form-item>
           </hite-row>
           <hite-row>
             <hite-form-item label="更改密码" prop="password">
-              <hite-input v-model="form.password" :type="showUpdatePwd? 'text': 'password'" placeholder="请输入">
-                <svg-icon
-                  :icon-class="!showUpdatePwd? 'eye-see': 'eye-hidden'"
-                  :title="!showPwd ? '显示密码' : '隐藏密码'"
-                  slot="suffix"
-                  style="width: 16px; height: 16px"
-                  :class-name="!showUpdatePwd? 'eye-see': 'eye-hidden'"
-                  @click="showUpdatePwd = !showUpdatePwd"
-                />
-              </hite-input>
+              <hite-input v-model="form.password" placeholder="请输入" show-password />
             </hite-form-item>
           </hite-row>
           <hite-row>
             <hite-form-item label="重复密码" prop="confirmPwd">
-              <hite-input v-model="form.confirmPwd" :type="showConfirmPwd? 'text': 'password'" placeholder="请输入">
-                <svg-icon
-                  :icon-class="!showConfirmPwd? 'eye-see': 'eye-hidden'"
-                  :title="!showPwd ? '显示密码' : '隐藏密码'"
-                  slot="suffix"
-                  style="width: 16px; height: 16px"
-                  :class-name="!showConfirmPwd? 'eye-see': 'eye-hidden'"
-                  @click="showConfirmPwd = !showConfirmPwd"
-                />
-              </hite-input>
+              <hite-input v-model="form.confirmPwd" placeholder="请输入" show-password />
             </hite-form-item>
           </hite-row>
         </hite-form>
