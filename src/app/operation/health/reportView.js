@@ -61,14 +61,14 @@ export default {
     }
   },
   methods: {
-    handleResize: debounce(function () {
+    handleResize: function () {
       let nowWidth = this.$refs.healthViewReportMainContent.offsetWidth;
       if (nowWidth > 1302 + 20) {
         this.containerMargin = (nowWidth - 1302) / 2;
       }else{
         this.containerMargin = 10;
       }
-    }, 200),
+    },
     getData(id) {
       return healthReportService.getReport(id).then(res => {
         if (res.status === 200) {
