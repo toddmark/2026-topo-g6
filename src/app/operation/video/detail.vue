@@ -66,19 +66,19 @@
                     <hite-form-item label="资源范围" prop="resourceType">
                       <hite-radio-group
                         v-model="form.resourceType"
-                        enum="health_rule_resource_type"
+                        enum="video_rule_resource_type"
                       />
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
                 <hite-row>
-                  <hite-col :span="12" class="category-list">
+                  <hite-col :span="24" class="category-list">
                     <hite-form-item label="诊断策略" prop="categoryList">
                       <hite-checkbox-group v-model="form.categoryList">
                         <hite-checkbox
                           :label="item.value"
                           v-for="item in $store.getters.dictionaryInfo[
-                            'health_category'
+                            'video_category'
                           ].options"
                           :key="item.id"
                           >{{ item.label }}
