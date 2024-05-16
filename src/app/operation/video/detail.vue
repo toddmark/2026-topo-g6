@@ -78,7 +78,7 @@
                         <hite-checkbox
                           :label="item.value"
                           v-for="item in $store.getters.dictionaryInfo[
-                            'video_category'
+                            'video_inspect_strategy'
                           ].options"
                           :key="item.id"
                           >{{ item.label }}

@@ -111,7 +111,7 @@ export const getDefaultForm = ({ vueIns }) => {
     description: "",
     resourceType: "all",
     categoryList: vueIns.$store.getters.dictionaryInfo[
-      "video_category"
+      "video_inspect_strategy"
     ].options.map((item) => item.value),
     resourceIdList: [],
     ipList: [],
