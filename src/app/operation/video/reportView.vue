@@ -45,7 +45,7 @@
                 </div>
                 <div class="report-title-down">
                   <div style="display: flex; flex-direction: row">
-                    <div class="report-score">当前网络环境体检得分：</div>
+                    <div class="report-score">当前摄像头质量得分：</div>
                     <div class="report-score-big" :style="scoreColor()">
                       {{ report.score }}
                     </div>
@@ -163,7 +163,7 @@
                 src="/static/images/health_100.svg"
                 style="width: 800px; height: 320px; display: flex"
               />
-              <div class="score_100_font">当前网络环境健康</div>
+              <div class="score_100_font">当前摄像头质量健康</div>
             </div>
             <div class="report-end">
               <div

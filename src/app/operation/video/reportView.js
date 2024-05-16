@@ -68,7 +68,7 @@ export default {
             this.report.healthReportStyle[0].enable &&
             this.report.healthReportStyle[0].value
               ? this.report.healthReportStyle[0].value
-              : "海得工业智能网管软件网络健康检测报告";
+              : "海得工业智能网管软件摄像头健康检测报告";
           this.updateChart();
         } else {
           this.$errorTip(res.message);
@@ -148,7 +148,7 @@ export default {
       this.scoreChart.setOption(this.scoreChartOption, true);
     },
     updateChart() {
-      this.initReportComputed();
+      // this.initReportComputed();
       if (this.scoreChart) {
         this.scoreChart.setOption({
           series: [
