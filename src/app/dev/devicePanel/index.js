@@ -22,13 +22,6 @@ export default {
         },
         selectMode: "multi",
         columns: [
-          { name: "name", label: "背板标识", width: 100 },
-          { name: "label", label: "背板名称", width: 100, type: "router", router: { name: "devicePanelDetail", params: "id" } },
-          { name: "panelType", label: "背板类型", type: "enum", options: [{label: '网络设备', value: 1}, {label: '服务器', value: 2}], width: 100 },
-          { name: "resourceClass", label: "资源类型", type: "enum", options: this.resourceClassOptions, width: 100 },
-          { name: "model", label: "型号", width: 100 },
-          { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
-          { name: "remark", label: "备注", width: 130 }
         ],
         operation: {
           actions: [
@@ -66,6 +59,7 @@ export default {
       devicePanelService.page(config).then(res => {
         if (res.status == 200) {
           this.page = res.data.rows;
+          
           this.tableConfig.total = res.data.total;
         } else {
           // this.$message.error(res.message);
@@ -235,6 +229,15 @@ export default {
             label: item.label,
             value: item.name
           }))
+          this.tableConfig.columns = [
+            { name: "name", label: "背板标识", width: 100 },
+            { name: "label", label: "背板名称", width: 100, type: "router", router: { name: "devicePanelDetail", params: "id" } },
+            { name: "panelType", label: "背板类型", type: "enum", options: [{label: '网络设备', value: 1}, {label: '服务器', value: 2}], width: 100 },
+            { name: "resourceClass", label: "资源类型", type: "enum", options: this.resourceClassOptions, width: 100 },
+            { name: "model", label: "型号", width: 100 },
+            { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
+            { name: "remark", label: "备注", width: 130 }
+          ]
         }
       });
     },
