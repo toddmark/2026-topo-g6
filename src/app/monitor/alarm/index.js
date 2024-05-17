@@ -507,23 +507,23 @@ export default {
       });
       return
     },
-    handleTrapResourceClick(rowData) {
+    async handleTrapResourceClick(rowData) {
       const meta = "Resource";
       const formName = this.__getMetaForm(meta, "RESOURCE", "config");
+      const { resourceId } = rowData.row;
 
-      formDataService.get(formName, rowData.row.resourceId).then(res => {
-        const data = getObject(res.data);
-        const ifHasResource = res.status == 200 && data.label;
-        const ifResourceDeleted = res.status == 404 || !data.label;
+      const { resourceStatus, res } = await this.$isResourceDeleted({
+        form: formName,
+        id: resourceId,
+      });
 
-        if (ifHasResource) {
-          this.$toPage({name: 'resourceView', params:{meta: rowData.row.resourceClass, template: 'resource', id: rowData.row.resourceId}});
-        } else if (ifResourceDeleted) {
-          this.$message.warning("该资源已删除");
-        } else {
-          this.$error("读取资源失败", res);
-        }
-      })
+      if (resourceStatus === "exist") {
+        this.$toPage({name: 'resourceView', params:{meta: rowData.row.resourceClass, template: 'resource', id: rowData.row.resourceId}});
+      } else if (resourceStatus === "deleted") {
+        this.$message.warning("该资源已删除");
+      } else if (resourceStatus === "requestFailed") {
+        this.$error("读取资源失败", res);
+      }
     },
     exportAlarm() {
       this.isExport = true

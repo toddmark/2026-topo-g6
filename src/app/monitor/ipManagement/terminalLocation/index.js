@@ -181,10 +181,11 @@ export default {
     queryHistoryList(config) {
       console.log("queryHistoryList");
       const model = JSON.parse(JSON.stringify(config));
-      model.filters = this.__andFilter(
-        model.filters,
-        {column: "ip", comparison: "EQ", params: this.ipHistoryDialog.form.ip}
-      );
+      model.filters = this.__andFilter(model.filters, {
+        column: "ip",
+        comparison: "EQ",
+        params: this.ipHistoryDialog.form.ip,
+      });
 
       this.ipHistoryDialog.loading = true;
 
@@ -201,6 +202,27 @@ export default {
         .finally(() => {
           this.ipHistoryDialog.loading = false;
         });
+    },
+    async handleResourceLabelClick(data) {
+      const meta = "Resource";
+      const formName = this.__getMetaForm(meta, "RESOURCE", "config");
+      const { resourceId } = data.row;
+
+      const { resourceStatus, res } = await this.$isResourceDeleted({
+        form: formName,
+        id: resourceId,
+      });
+
+      if (resourceStatus === "exist") {
+        this.$toPage({
+          name: "performanceDetail",
+          params: { id: data.row.resourceId, meta: data.row.metaClass },
+        });
+      } else if (resourceStatus === "deleted") {
+        this.$message.warning("该资源已删除");
+      } else if (resourceStatus === "requestFailed") {
+        this.$error("读取资源失败", res);
+      }
     },
     handleHistoryIconClick(row) {
       const { id, ip } = row;

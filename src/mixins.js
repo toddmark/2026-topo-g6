@@ -3,8 +3,9 @@ import JSONUtils from '@/utils/JSONUtils';
 import utils from '@/utils/utils';
 import filterUtils from "@/utils/filterUtils";
 import server from '@/api/server.js';
+import formDataService from "@/api/form/formDataService.js";
 import meta from "@/utils/meta.js";
-import { getArray } from "@/utils/index";
+import { getObject, getArray } from "@/utils/index";
 import formUtils from "@/app/form/service/formUtils";
 import axios from 'axios';
 import moment from 'moment';
@@ -212,6 +213,24 @@ Vue.mixin({
     },
     $updateVisitedView(view) {
       this.$store.dispatch("tagsView/updateVisitedView", view);
+    },
+    $isResourceDeleted({ form, id }) {
+      return formDataService.get(form, id).then((res) => {
+        const data = getObject(res.data);
+        const hasResource = res.status == 200 && data.label;
+        const resourceDeleted = res.status == 404 || !data.label;
+        const result = { resourceStatus: "", res };
+
+        if (hasResource) {
+          result.resourceStatus = "exist";
+        } else if (resourceDeleted) {
+          result.resourceStatus = "deleted";
+        } else {
+          result.resourceStatus = "requestFailed";
+        }
+
+        return result;
+      });
     },
     $refreshPage(view) {
       let to = this.$route;

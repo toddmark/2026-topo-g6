@@ -306,14 +306,14 @@ export default {
                   "duration",
                   this.__formatDuration(item.alarmTime, item.recoverTime)
                 );
-  
+
                 if (this.currTreeType === "syslog") {
                   const alarmValue = tryParse(item.alarmValue);
                   const _content = getString(alarmValue.content);
-  
+
                   item._content = _content;
                 }
-  
+
                 return item;
               });
             }
@@ -473,23 +473,23 @@ export default {
       });
       return;
     },
-    handleTrapResourceClick(data) {
+    async handleTrapResourceClick(data) {
       const meta = "Resource";
       const formName = this.__getMetaForm(meta, "RESOURCE", "config");
+      const { resourceId } = data.row;
 
-      formDataService.get(formName, data.row.resourceId).then(res => {
-        const data = getObject(res.data);
-        const ifHasResource = res.status == 200 && data.label;
-        const ifResourceDeleted = res.status == 404 || !data.label;
+      const { resourceStatus, res } = await this.$isResourceDeleted({
+        form: formName,
+        id: resourceId,
+      });
 
-        if (ifHasResource) {
-          this.$toPage({name: 'resourceShow', params:{meta: data.row.resourceClass, template: 'resource', id: data.row.resourceId}});
-        } else if (ifResourceDeleted) {
-          this.$message.warning("该资源已删除");
-        } else {
-          this.$error("读取资源失败", res);
-        }
-      })
+      if (resourceStatus === "exist") {
+        this.$toPage({name: 'resourceShow', params:{meta: data.row.resourceClass, template: 'resource', id: data.row.resourceId}});
+      } else if (resourceStatus === "deleted") {
+        this.$message.warning("该资源已删除");
+      } else if (resourceStatus === "requestFailed") {
+        this.$error("读取资源失败", res);
+      }
     },
     exportAlarm() {
       this.isExport = true
@@ -528,7 +528,7 @@ export default {
             alarmLevelFilter.push(this.__newFilter({column: 'alarmType', comparison: 'IN', params: this.$route.query.alarmType.split(','), condition: 'AND'}))
           }
           if(this.$route.query.alarmLevel != null && this.$route.query.alarmLevel !== '') {
-            alarmLevelFilter.push(this.__newFilter({column: 'alarmLevel', comparison: 'IN', params: this.$route.query.alarmLevel.split(','), condition: 'AND'}))         
+            alarmLevelFilter.push(this.__newFilter({column: 'alarmLevel', comparison: 'IN', params: this.$route.query.alarmLevel.split(','), condition: 'AND'}))
           }
           this.alarmTimeLineConfig.filters = this.__andFilters(alarmLevelFilter, this.alarmTimeLineConfig.filters, 'OR')
         }
@@ -577,7 +577,7 @@ export default {
       } else if(this.source == 'alarmDetail') {
         if(this.$route.params.resourceId != null && this.$route.params.resourceId != -1) {
           this.alarmTimeLineConfig.filters.push(this.__newFilter({column: 'resourceId', comparison: 'EQ', params: this.$route.params.resourceId, condition: 'AND'}))
-        } 
+        }
         if(this.$route.query.resourceIp != null && this.$route.query.resourceIp !== '') {
           this.alarmTimeLineConfig.filters.push(this.__newFilter({column: 'resourceIp', comparison: 'EQ', params: this.$route.query.resourceIp, condition: 'AND'}))
         }

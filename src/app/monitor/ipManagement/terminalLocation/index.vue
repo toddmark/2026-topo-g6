@@ -39,12 +39,7 @@
               data.row.metaClass &&
               !['ipDevice', 'unknownSwitch'].includes(data.row.metaClass)
             "
-            @click="
-              $toPage({
-                name: 'performanceDetail',
-                params: { id: data.row.resourceId, meta: data.row.metaClass },
-              })
-            "
+            @click="() => handleResourceLabelClick(data)"
             style="color: #18afff"
           >
             {{ data.row.resourceLabel }}
