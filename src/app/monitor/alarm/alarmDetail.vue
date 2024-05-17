@@ -409,7 +409,7 @@
     }
   }
 
-  .msg-container {
+  ::v-deep .msg-container {
     padding: 24px 92px;
     .side-msg-container {
       .msg-head {
