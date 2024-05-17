@@ -588,6 +588,12 @@ export default {
     },
 
     initG6() {
+      const container = document.getElementById(this.mountNodeId);
+
+      if (!container) {
+        return;
+      }
+
       registryTopoNode({
         labelColor: this.config.labelColor,
         alarmLevel: this.config.alarmLevel,
@@ -706,7 +712,7 @@ export default {
       }
 
       this.graph = new G6.Graph({
-        container: this.mountNodeId, // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
+        container, // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
         width: adjustSize.width, // Number，必须，图的宽度
         height: adjustSize.height, // Number，必须，图的高度
 
