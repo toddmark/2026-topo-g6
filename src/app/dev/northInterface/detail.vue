@@ -317,6 +317,7 @@
                                     <hite-select
                                       v-model="form._alarmStatus"
                                       enum="alarm_event_type"
+                                      :diabledEnumValues="['ALARM']"
                                       placeholder="请选择"
                                       multiple
                                     ></hite-select>

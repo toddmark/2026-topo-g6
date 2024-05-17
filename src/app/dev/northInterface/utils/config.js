@@ -188,7 +188,7 @@ export const getDefaultForm = () => {
     alarmFrequency: null,
     alarmNext: "",
     _alarmType: [],
-    _alarmStatus: [],
+    _alarmStatus: ['ALARM'],
   };
 };
 

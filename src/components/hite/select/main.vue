@@ -81,6 +81,10 @@ export default {
       type: String,
       default: "",
     },
+    diabledEnumValues: { // 不可选的枚举值
+      type: Array,
+      default: () => [],
+    }
   },
 
   data() {
@@ -115,6 +119,7 @@ export default {
   },
   mounted() {
     this.listDict();
+    this.disabledEnumTags()
   },
   methods: {
     onChange(val) {
@@ -168,7 +173,7 @@ export default {
             this.finalOptions.push({
               label: val.label,
               value: enumValue,
-              disabled: val.disabled 
+              disabled: this.diabledEnumValues && this.diabledEnumValues.length > 0 && this.diabledEnumValues.includes(enumValue)? true: false
             });
           }
         }
@@ -199,6 +204,18 @@ export default {
         });
       }
     },
+    disabledEnumTags() {
+      if(this.multiple && this.diabledEnumValues && this.diabledEnumValues.length > 0 && this.selValue && this.selValue.length > 0) {
+        this.$nextTick(() => {
+          const tags = this.$refs.selectEnum.$el.querySelectorAll('.el-select__tags .el-tag')
+          this.selValue.forEach((v, index) => {
+            if(this.diabledEnumValues.includes(v)) {
+              tags[index].querySelector('.el-tag__close').style.display = 'none'
+            }
+          })
+        })
+      }
+    }
   },
 };
 </script>
