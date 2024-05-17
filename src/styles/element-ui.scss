@@ -1224,11 +1224,17 @@ button.el-picker-panel__icon-btn {
       }
     }
 
-    &.el-tabs--card>.el-tabs__header .el-tabs__item:nth-child(2){
-      padding-left: 16px;
-    }
-    &.el-tabs--card>.el-tabs__header .el-tabs__item:last-child {
-      padding-right: 16px;
+    &.el-tabs--card > .el-tabs__header .el-tabs__item {
+      min-width: 100px;
+      text-align: center;
+      padding: 0 12px;
+
+      &:nth-child(2){
+        padding-left: 12px;
+      }
+      &:last-child {
+        padding-right: 12px;
+      }
     }
   }
 }
