@@ -249,8 +249,29 @@ export default {
         .catch(() => {});
     },
     async handleLocationClick(row) {
-      this.locationDialog.visible = true;
+      if (this.locationDialog.loading) {
+        return;
+      }
+
       this.locationDialog.loading = true;
+
+      if (row.linkIp && row.linkIp.length) {
+        const { status, res } = await this.$isIpDeleted({
+          ips: JSON.stringify(row.linkIp.split(";")),
+        });
+
+        if (status === "deleted") {
+          this.locationDialog.loading = false;
+          this.$message.warning("接入设备已删除");
+          return;
+        } else if (status === "requestFailed") {
+          this.locationDialog.loading = false;
+          this.$error("读取资源失败", res);
+          return;
+        }
+      }
+
+      this.locationDialog.visible = true;
 
       const { ip, resourceId, metaClass, linkIp, linkPort, linkPortIndex } =
         row;

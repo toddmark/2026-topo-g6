@@ -232,6 +232,52 @@ Vue.mixin({
         return result;
       });
     },
+    $isIpDeleted(params = {}) {
+      const defaultModel = {
+        pageNum: 1,
+        pageSize: 12,
+        filters: [],
+        order: "",
+        sort: { column: "updatedTime", order: "desc" },
+      };
+      let { ips, meta = "Resource", model = defaultModel } = params;
+      const formName = this.__getMetaForm(meta, "RESOURCE", "config");
+
+      if (formName == null || formName == "") {
+        return;
+      }
+
+      model = JSON.parse(JSON.stringify(model));
+
+      if (ips) {
+        model.filters.push({
+          column: "ip",
+          comparison: "IN",
+          params: ips,
+          condition: "AND",
+          meta: false,
+          type: "ip",
+        });
+      }
+
+      return formDataService.page(formName, model, meta).then((res) => {
+        let result = { res, status: "" };
+
+        if (res.status === 200) {
+          if (res.data && typeof res.data.total === "number") {
+            if (res.data.total > 0) {
+              result.status = "exist";
+            } else {
+              result.status = "deleted";
+            }
+          }
+        } else {
+          result.status = "requestFailed";
+        }
+
+        return result;
+      });
+    },
     $refreshPage(view) {
       let to = this.$route;
       let root = this.$root;
