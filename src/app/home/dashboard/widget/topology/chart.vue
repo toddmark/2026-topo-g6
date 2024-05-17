@@ -36,7 +36,6 @@ export default {
   },
   mounted() {
     this.$watchSizeChanged(this.$refs.widgetChart, this.refreshSize, 1000);
-    this.refreshChart();
   },
   methods: {
     refreshChart() {

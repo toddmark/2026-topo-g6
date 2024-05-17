@@ -849,6 +849,9 @@ export default {
         // this.graph.getCombos()?.forEach(item => {
         //   item.toBack();
         // })
+        if(!this.graph) {
+          return
+        }
         const combosCount = this.graph.getCombos()?.length;
         if (!this.isDraging && combosCount > 0) {
           this.graph.updateCombos();
