@@ -1,4 +1,4 @@
-import healthReportService from "@/api/operation/healthReportService.js";
+import videoReportService from "@/api/operation/videoReportService.js";
 import * as echarts from "echarts";
 import htmlDocx from "html-docx-js/dist/html-docx";
 import { saveAs } from "file-saver";
@@ -45,7 +45,7 @@ export default {
   },
   methods: {
     getData(id) {
-      healthReportService.getReport(id).then((res) => {
+      videoReportService.getReport(id).then((res) => {
         if (res.status === 200) {
           this.report = { ...this.report, ...res.data };
           if (
@@ -68,7 +68,7 @@ export default {
             this.report.healthReportStyle[0].enable &&
             this.report.healthReportStyle[0].value
               ? this.report.healthReportStyle[0].value
-              : "海得工业智能网管软件摄像头健康检测报告";
+              : "海得工业智能网管软件视频质量检测报告";
           this.updateChart();
         } else {
           this.$errorTip(res.message);
@@ -81,7 +81,7 @@ export default {
         {
           name: "Direct",
           type: "bar",
-          barWidth: "50%",
+          barWidth: "30%",
           itemStyle: {
             normal: {
               label: {
@@ -148,7 +148,7 @@ export default {
       this.scoreChart.setOption(this.scoreChartOption, true);
     },
     updateChart() {
-      // this.initReportComputed();
+      this.initReportComputed();
       if (this.scoreChart) {
         this.scoreChart.setOption({
           series: [
@@ -167,7 +167,9 @@ export default {
     initReportComputed() {
       //雷达图上顺序为从顶点逆时针一圈，但中国习惯按顺时针排列，所以换下顺序
       let categories =
-        this.$store.getters.dictionaryInfo["video_inspect_strategy"].options.slice();
+        this.$store.getters.dictionaryInfo[
+          "video_inspect_strategy"
+        ].options.slice();
       let last = categories.pop();
       categories.unshift(last);
 

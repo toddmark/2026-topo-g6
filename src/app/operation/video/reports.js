@@ -1,4 +1,4 @@
-import healthReportService from "@/api/operation/healthReportService.js";
+import videoReportService from "@/api/operation/videoReportService.js";
 
 export default {
   name: "healthReports",
@@ -51,8 +51,8 @@ export default {
   created() {},
   methods: {
     queryReports(config) {
-      healthReportService.queryReports(config).then((res) => {
-        console.log("🚀 ~ healthReportService.queryReports ~ config:", config);
+      videoReportService.queryReports(config).then((res) => {
+        console.log("🚀 ~ videoReportService.queryReports ~ config:", config);
         if (res.status === 200) {
           res.data.rows.forEach((row) => {
             if (row.duration <= 0) {
@@ -73,7 +73,7 @@ export default {
         type: "warning",
       })
         .then(() => {
-          healthReportService.delReport(ids).then((res) => {
+          videoReportService.delReport(ids).then((res) => {
             if (res.status === 200) {
               this.$deleteInfo(res.data);
               this.$refs.table.reloadData();

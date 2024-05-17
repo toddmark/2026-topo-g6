@@ -1,4 +1,4 @@
-import healthDevSettingService from "@/api/operation/healthDevSettingService";
+import videoDevSettingService from "@/api/operation/videoDevSettingService";
 import healthRuleService from "@/api/operation/healthRuleService.js";
 import { getVideoReportStyle } from "./constant";
 
@@ -77,10 +77,10 @@ export const editRule = (data) => {
       this.$errorTip(res.message);
     }
   });
-}
+};
 
 export const queryCategoryList = () => {
-  return healthDevSettingService.getSettings().then((res) => {
+  return videoDevSettingService.getSettings().then((res) => {
     const { status, message } = res;
     const result = { status, message, categoryList: [] };
 
@@ -102,10 +102,7 @@ export const queryDetail = (id) => {
     const result = { status, message, form: res.data };
 
     if (status === 200) {
-      if (
-        result.form.videoReportStyle &&
-        result.form.videoReportStyle.length
-      ) {
+      if (result.form.videoReportStyle && result.form.videoReportStyle.length) {
         result.form.videoReportStyle.sort((a, b) => a.sort - b.sort);
       } else {
         result.form.videoReportStyle = getVideoReportStyle();

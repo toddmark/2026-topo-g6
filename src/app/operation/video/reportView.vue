@@ -42,14 +42,6 @@
                     生成时间:
                     {{ __formatTime(report.reportTime, "YYYY-MM-DD HH:mm:ss") }}
                   </div>
-                </div>
-                <div class="report-title-down">
-                  <div style="display: flex; flex-direction: row">
-                    <div class="report-score">当前摄像头质量得分：</div>
-                    <div class="report-score-big" :style="scoreColor()">
-                      {{ report.score }}
-                    </div>
-                  </div>
                   <div class="report-count">
                     共扫描了 {{ report.deviceCount }} 台设备，有&nbsp;<span
                       class="low-score"
@@ -256,6 +248,7 @@
   margin-top: 70px;
   display: flex;
   flex-direction: row;
+  min-height: 201px;
 }
 .report-score-chart {
   flex: 1;
@@ -271,7 +264,7 @@
   display: flex;
   flex-direction: column;
   padding-left: 30px;
-  padding-top: 4px;
+  padding-top: 27px;
 }
 .report-title {
   display: flex;
@@ -310,23 +303,6 @@
   border-radius: 4px 4px 4px 4px;
   opacity: 1;
 }
-.report-score {
-  display: flex;
-  margin-top: 29px;
-  height: 24px;
-  font-size: 24px;
-  font-weight: 600;
-  color: var(--basic-font-color);
-  line-height: 24px;
-}
-.report-score-big {
-  display: flex;
-  width: 65px;
-  height: 64px;
-  font-size: 56px;
-  font-weight: 600;
-  line-height: 64px;
-}
 .report-count {
   display: flex;
   height: 24px;
@@ -334,7 +310,7 @@
   font-weight: 400;
   color: var(--basic-font-color);
   line-height: 24px;
-  margin-top: 4px;
+  margin-top: 8px;
 }
 .report-summary {
   display: flex;
