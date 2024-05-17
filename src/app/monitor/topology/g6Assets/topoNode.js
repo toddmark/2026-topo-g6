@@ -361,7 +361,7 @@ const TopoNode = (options, unregister) => {
 
 
         if (showHalo && resourceId && mode === 'default') {
-          if (alarmCount > 0 || config.resourceInfo?.workingState.toUpperCase() === "OFFLINE") {
+          if (alarmCount > 0 || config.resourceInfo?.workingState?.toUpperCase() === "OFFLINE") {
             return;
           }
 
@@ -456,7 +456,7 @@ const TopoNode = (options, unregister) => {
           alarmCount > 0 &&
           !config.hasDeleted &&
           mode === 'default' &&
-          config.resourceInfo?.workingState.toUpperCase() !== 'OFFLINE'
+          config.resourceInfo?.workingState?.toUpperCase() !== 'OFFLINE'
         ) {
 
           if (alarmLevel) {

@@ -137,6 +137,8 @@
                   center: ['50%', '50%'],
                   radius: this.settingData.graphProps.findIndex(p => p === 'showLegend') > -1? ['48%', '70%']:['48%', '80%'],
                   data: this.form.map(item => ({value: item.count, name: item.label, data: item})),
+                  top: 15,
+                  bottom: 15,
                   label: {
                     show: this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
                     color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",

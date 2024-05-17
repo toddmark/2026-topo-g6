@@ -194,7 +194,7 @@ const TopoNode = (options, unregister) => {
         if (alarmCount > 0 &&
           !config.hasDeleted &&
           mode === 'default' &&
-          config.resourceInfo?.workingState.toUpperCase() !== 'OFFLINE'
+          config.resourceInfo?.workingState?.toUpperCase() !== 'OFFLINE'
         ) {
 
           if (alarmLevel) {
@@ -270,7 +270,7 @@ const TopoNode = (options, unregister) => {
             name: 'card-delete-node-image-shape',
             draggable: true,
           });
-        } else if (config.resourceInfo?.workingState.toUpperCase() === 'OFFLINE') {
+        } else if (config.resourceInfo?.workingState?.toUpperCase() === 'OFFLINE') {
           // offline icon
           group.addShape('rect', {
             attrs: {
@@ -389,7 +389,7 @@ const TopoNode = (options, unregister) => {
         let color = "#66bc57";
 
         if (showHalo && resourceId) {
-          if (alarmCount > 0 || config.resourceInfo?.workingState.toUpperCase() === "OFFLINE") {
+          if (alarmCount > 0 || config.resourceInfo?.workingState?.toUpperCase() === "OFFLINE") {
             return color;
           }
           const defaultColors = ['#66bc57', '#f1cc3d', '#ec343e'];
