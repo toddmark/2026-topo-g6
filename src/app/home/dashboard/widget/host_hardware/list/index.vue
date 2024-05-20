@@ -56,6 +56,7 @@ export default {
   overflow-x: visible;
   margin: 0 auto;
   background: var(--dashboard-chart-bg);
+  position: relative;
   .hardware-body {
     .hardware-list {
       min-width: 440px;

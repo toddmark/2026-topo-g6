@@ -187,6 +187,7 @@
     height: 100%;
     margin: 0 auto;
     background: var(--dashboard-chart-bg);
+    position: relative;
     .chart-wrapper {
       display: flex;
       flex-direction: column;

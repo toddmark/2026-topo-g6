@@ -47,6 +47,7 @@ export default {
   overflow-y: auto;
   overflow-x: visible;
   background: var(--dashboard-chart-bg);
+  position: relative;
   .hardware-body {
     .hardware-list {
       .hardware-row {
