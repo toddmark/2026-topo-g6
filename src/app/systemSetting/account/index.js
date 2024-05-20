@@ -188,11 +188,7 @@ export default {
           messageList.push('当前账户');
         }
 
-
-        this.$message({
-          message: `${messageList.join("或")}，不能进行删除`,
-          type: 'warning'
-        });
+        this.$errorTip(`${messageList.join("或")}，不能进行删除`);
         return
       }
 
