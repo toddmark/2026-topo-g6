@@ -185,7 +185,7 @@ async function contextEvent(mainTopo, type, model) {
       mainTopo.downLinkConfig.model = model;
       mainTopo.downLinkConfig.layoutMap = getLayoutMap(topoData);
       mainTopo.downLinkConfig.initParams = {
-        layout: mainTopo.downLinkConfig.layoutMap.concentric,
+        layout: mainTopo.downLinkConfig.layoutMap.dagre,
       };
       mainTopo.downLinkConfig.loading = false;
       break;
