@@ -83,23 +83,28 @@
                     </el-form-item>
                   </el-row>
                   <el-row>
-                    <el-form-item label="eval" :prop="'tableConfig.columns.'+index+'.parameters'" v-if="column.type === 'eval'">
+                    <el-form-item label="eval" :prop="'tableConfig.columns.'+index+'.parameters.eval'" v-if="column.type === 'eval'">
                       <el-input type="textarea" :rows="3" :value="column.parameters.eval" readonly resize="none" class="params-text"></el-input>
                     </el-form-item>
                   </el-row>
                   <el-row>
-                    <el-form-item label="html" :prop="'tableConfig.columns.'+index+'.parameters'" v-if="column.type === 'html'">
+                    <el-form-item label="html" :prop="'tableConfig.columns.'+index+'.parameters.html'" v-if="column.type === 'html'">
                       <el-input type="textarea" :rows="3" v-model="column.parameters.html" readonly resize="none" class="params-text"></el-input>
                     </el-form-item>
                   </el-row>
                   <el-row>
-                    <el-form-item label="vue" :prop="'tableConfig.columns.'+index+'.parameters'" v-if="column.type === 'vue'">
+                    <el-form-item label="vue" :prop="'tableConfig.columns.'+index+'.parameters.vue'" v-if="column.type === 'vue'">
                       <el-input type="textarea" :rows="3" v-model="column.parameters.vue" readonly resize="none" class="params-text"></el-input>
                     </el-form-item>
                   </el-row>
                   <el-row>
                     <el-form-item label="单位" v-if="column.type === 'perf' || column.type === 'text'">
                       <el-input v-model="column.parameters.unit"></el-input>
+                    </el-form-item>
+                  </el-row>
+                  <el-row>
+                    <el-form-item label="进度条" v-if="column.type === 'perf'">
+                      <hite-switch v-model="column.parameters.progress"></hite-switch>
                     </el-form-item>
                   </el-row>
                 </div>

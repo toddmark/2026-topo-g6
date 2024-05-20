@@ -100,7 +100,8 @@
               </template>
               <template v-else-if="column.type === 'perf'">
                 <template v-if="__isNotEmpty(getPerfCellValue(scope.row, column))">
-                  <span>{{ getPerfCellValue(scope.row, column) }}</span>
+                  <hite-progress v-if="column.progress" :stroke-width="14" :percentage="getPerfCellValue(scope.row, column)"></hite-progress>
+                  <span v-else>{{ getPerfCellValue(scope.row, column) }}</span>
                 </template>
                 <template v-else>
                   <span class="column-placeholder">--</span>
@@ -211,6 +212,15 @@
                         <span class="column-placeholder">--</span>
                       </template>
                     </span>
+                    <template v-else-if="nestColumn.type === 'perf'">
+                      <template v-if="__isNotEmpty(getPerfCellValue(nestScope.row, nestColumn))">
+                        <hite-progress v-if="nestColumn.progress" :stroke-width="14" :percentage="getPerfCellValue(nestScope.row, nestColumn)"></hite-progress>
+                        <span v-else>{{ getPerfCellValue(nestScope.row, nestColumn) }}</span>
+                      </template>
+                      <template v-else>
+                        <span class="column-placeholder">--</span>
+                      </template>
+                    </template>
                     <span v-else-if="nestColumn.type === 'input'">
                       <el-input :readonly="readonly" v-model="nestScope.row[nestColumn.name]" :maxlength="nestColumn.maxlength || 255"></el-input>
                     </span>

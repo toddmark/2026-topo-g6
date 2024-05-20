@@ -101,6 +101,8 @@ export default {
         this.$set(column.parameters, 'html', '')
       } else if(v === 'vue' && !Reflect.has(column.parameters, 'vue')) {
         this.$set(column.parameters, 'vue', '')
+      } else if(v === 'perf' && !Reflect.has(column.parameters, 'progress')) {
+        this.$set(column.parameters, 'progress', false)
       }
     },
     createItems(column) {
