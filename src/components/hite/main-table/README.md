@@ -26,7 +26,7 @@
                                             isRequired: false -- 表头项是否有红色的*号，默认没有。如果为true，则该表头有红色的*号
                                             isBoolean: true -- 为true, 此项高级搜索，值会显示下拉框：是/否
                                             hidden: boolean或者function。是否隐藏，默认不隐藏。当值为true或者返回true，则隐藏
-                                                                    
+                                            enumMultiple: false -- 是否是多个枚举拼接，每个枚举名以','分隔。默认false                        
                                         }, 
         refresh:                --自动刷新方式 参数同hite-beeper如下
                                 {

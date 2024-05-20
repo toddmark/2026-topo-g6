@@ -41,7 +41,13 @@
               <!-- select column end -->
 
               <!-- comparison start -->
-              <div v-if="(enumMap[filter.column] != undefined && enumMap[filter.column] != '') || filter.meta" >
+              <div v-if="filter.column && filter.enumMultiple" >
+                <el-col :span="4">
+                  <hite-select v-model="filter.comparison" :options="[{value: 'LIKE', label: '包含'}, {value: 'NOT_LIKE', label: '不包含'}]"  @change="changeCom({ index, filter })" first>
+                  </hite-select>
+                </el-col>
+              </div>
+              <div v-else-if="(enumMap[filter.column] != undefined && enumMap[filter.column] != '') || filter.meta" >
                 <el-col :span="4">
                   <hite-select v-model="filter.comparison" :enum="'meta_comparison'" @change="changeCom({ index, filter })" first>
                   </hite-select>

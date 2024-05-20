@@ -135,7 +135,8 @@ export default {
               isBoolean: column.isBoolean ? true : false,
               enumName: column.enum,
               options: column.options,
-              meta: column.type === 'meta' ? true : false
+              meta: column.type === 'meta' ? true : false,
+              enumMultiple: column.enumMultiple
             });
           }
         }
@@ -234,19 +235,40 @@ export default {
                 const dictionaryCache = this.$store.getters.dictionaryInfo;
                 const options = dictionaryCache[col.enumName].options;
                 const ks = []
-                for (let option of options) {
-                  if (option.label.toLowerCase().includes(this.search.keywords.toLowerCase())) {
-                    const enumValue = this.changeType(dictionaryCache[col.enumName], option.value)
-                    ks.push(enumValue)
+                
+                if(col.enumMultiple) {
+                  const keywordsArr = this.search.keywords.split(',')
+                  keywordsArr.forEach(keywords => {
+                    for (let option of options) {
+                      if (option.label.toLowerCase().includes(keywords.toLowerCase())) {
+                        const enumValue = this.changeType(dictionaryCache[col.enumName], option.value)
+                        ks.push(enumValue)
+                      }
+                    }
+
+                  })
+                  ks && ks.length > 0 && config.filters.push({
+                      column: col.value,
+                      type: col.type,
+                      comparison: "LIKE",
+                      params: ks.join(','),
+                      condition: "or"
+                    })
+                } else {
+                  for (let option of options) {
+                    if (option.label.toLowerCase().includes(this.search.keywords.toLowerCase())) {
+                      const enumValue = this.changeType(dictionaryCache[col.enumName], option.value)
+                      ks.push(enumValue)
+                    }
                   }
+                  ks && ks.length > 0 && config.filters.push({
+                    column: col.value,
+                    type: col.type,
+                    comparison: "IN",
+                    params: ks,
+                    condition: "or"
+                  })
                 }
-                ks && ks.length > 0 && config.filters.push({
-                  column: col.value,
-                  type: col.type,
-                  comparison: "IN",
-                  params: ks,
-                  condition: "or"
-                })
               } else if (col.options != undefined && col.options.length > 0) {
                 let arr = [];
                 for (let option of col.options) {
@@ -254,13 +276,25 @@ export default {
                     arr.push(option.value)
                   }
                 }
-                arr && arr.length > 0 && config.filters.push({
-                  column: col.value,
-                  type: col.type,
-                  comparison: "IN",
-                  params: arr,
-                  condition: "or"
-                })
+                if(col.enumMultiple) {
+                  arr && arr.length > 0 && arr.forEach(k => {
+                    config.filters.push({
+                      column: col.value,
+                      type: col.type,
+                      comparison: "LIKE",
+                      params: k,
+                      condition: "or"
+                    })
+                  })
+                } else {
+                  arr && arr.length > 0 && config.filters.push({
+                    column: col.value,
+                    type: col.type,
+                    comparison: "IN",
+                    params: arr,
+                    condition: "or"
+                  })
+                }
               } else if (col.meta) {
                 const ks = []
                 for (let entry of Object.entries(this.resourceNameLabelMap)) {
@@ -323,14 +357,21 @@ export default {
         for (let col of this.search.columns) {
           if (col.value == val) {
             this.search.filters[index].isBoolean = false
+            this.search.filters[index].enumMultiple = false
             this.search.filters[index].meta = false
             if (col.isBoolean) {
               this.search.filters[index].isBoolean = true
             } else if (col.meta) {
               this.search.filters[index].meta = true
+            } else if (col.enumMultiple) {
+              this.search.filters[index].enumMultiple = true
             }
             filter.type = col.type;
-            filter.comparison = 'EQ'
+            if(col.enumMultiple) {
+              filter.comparison = 'LIKE'
+            } else {
+              filter.comparison = 'EQ'
+            }
             break
           }
         }

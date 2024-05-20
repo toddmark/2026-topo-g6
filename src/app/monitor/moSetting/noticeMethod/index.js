@@ -26,6 +26,7 @@ export default {
             label: "通讯方式",
             type: "template",
             enum: "notice_method",
+            enumMultiple: true,
             width: 270,
           },
           {
