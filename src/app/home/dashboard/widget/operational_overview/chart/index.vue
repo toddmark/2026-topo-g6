@@ -154,6 +154,7 @@ export default {
   overflow-x: auto;
   margin: 0 auto;
   background: var(--dashboard-chart-bg);
+  position: relative;
   
   .operational_overview-wrapper {
     padding-left: 50px;

@@ -329,6 +329,7 @@
     background: var(--dashboard-chart-bg);
     display: flex;
     flex-direction: column;
+    position: relative;
     .resouce-name {
       display: flex;
       align-items: center;

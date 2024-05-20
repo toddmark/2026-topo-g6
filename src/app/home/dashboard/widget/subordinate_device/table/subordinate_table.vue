@@ -146,6 +146,8 @@ export default {
     background: var(--dashboard-chart-bg);
     display: flex;
     flex-direction: column;
+    position: relative;
+    
     .wd-table-wrapper {
       height: 100%;
       border: 1px solid transparent;
