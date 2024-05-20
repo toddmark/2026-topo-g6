@@ -46,6 +46,7 @@ export default {
   overflow-y: auto;
   margin: 0 auto;
   background: var(--dashboard-chart-bg);
+  position: relative;
   .content-form {
     min-width: 530px;
     height: 100%;

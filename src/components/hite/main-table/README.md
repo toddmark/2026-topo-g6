@@ -23,6 +23,7 @@
                                             options:[],     -- 选项，非必填，type为 "enum" 时使用
                                             router:         -- 路由信息，当type为 "router"时使用
                                                                     -- 格式如下： {name: "dictionaryDetail", params: "name"}  还有其他格式，回头补充
+                                            progress:       -- 是否进度条展示，默认false。type为 "perf" 时使用
                                             isRequired: false -- 表头项是否有红色的*号，默认没有。如果为true，则该表头有红色的*号
                                             isBoolean: true -- 为true, 此项高级搜索，值会显示下拉框：是/否
                                             hidden: boolean或者function。是否隐藏，默认不隐藏。当值为true或者返回true，则隐藏

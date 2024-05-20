@@ -13,7 +13,7 @@
           :disabled="ifEditMode && !unsave"
           >保存</hite-button
         >
-        <hite-button v-if="ifEditMode" key="add" @click="goAdd" permission="monitor:noticeMethod:add"
+        <hite-button v-if="ifEditMode || ifDetailMode" key="add" @click="goAdd" permission="monitor:noticeMethod:add"
           >新增</hite-button
         >
       </div>

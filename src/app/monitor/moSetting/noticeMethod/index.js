@@ -136,13 +136,10 @@ export default {
         return;
       }
 
-      selection = selection.filter((sel) => sel.flag == "1");
+      const ifHasSystemItem = selection.find((sel) => sel.flag == "0");
 
-      if (selection.length === 0) {
-        this.$message({
-          message: "没有自定义的通知方式，不能进行删除",
-          type: "warning",
-        });
+      if (ifHasSystemItem) {
+        this.$errorTip("系统数据不可删除");
         return;
       }
 
