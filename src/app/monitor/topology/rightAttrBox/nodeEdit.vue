@@ -410,9 +410,9 @@ const FormInit = {
     virtualNode: {},
     performance: {},
     tipInfo: [],
-    tipInfoDisabled: true,
+    tipInfoBtnEdit: true,
     contextMenuInfo: [],
-    contextMenuInfoDisabled: true,
+    contextMenuBtnEdit: true,
     fontSize: 12,
     resourceInfo: {},
   },
@@ -557,17 +557,15 @@ export default {
           }
         }
 
-        if (config.tipInfoDisabled === undefined) {
-          config.tipInfoDisabled = true;
-        } else {
-          this.tipInfoBtnEdit = config.tipInfoDisabled;
+        if (config.tipInfoBtnEdit === undefined) {
+          config.tipInfoBtnEdit = true;
         }
+        this.tipInfoBtnEdit = config.tipInfoBtnEdit;
 
-        if (config.contextMenuInfoDisabled === undefined) {
-          config.contextMenuInfoDisabled = true;
-        } else {
-          this.contextMenuBtnEdit = config.contextMenuInfoDisabled;
+        if (config.contextMenuBtnEdit === undefined) {
+          config.contextMenuBtnEdit = true;
         }
+        this.contextMenuBtnEdit = config.contextMenuBtnEdit;
 
         this.origin = {
           label: this.form.config?.resourceInfo?.ip || this.form.label,
@@ -604,7 +602,6 @@ export default {
       } else if (this.form.img === "") {
         this.form.config.hasImged = false;
       }
-
 
       this.$emit("updateNodeInfo", this.form);
     },
@@ -764,13 +761,13 @@ export default {
 
     tipInfoEdit() {
       this.tipInfoBtnEdit = true;
-      this.form.config.tipInfoDisabled = true;
+      this.form.config.tipInfoBtnEdit = true;
       this.$emit("updateNodeInfo", this.form);
     },
 
     tipInfoReset() {
       this.tipInfoBtnEdit = false;
-      this.form.config.tipInfoDisabled = false;
+      this.form.config.tipInfoBtnEdit = false;
       this.form.config.tipInfo = [];
       this.tipInfoTreeData = JSON.parse(JSON.stringify(this.origin.tipInfo));
       this.$refs.tipInfoList?.setCheckedKeys(this.origin.tipInfo);
@@ -779,13 +776,13 @@ export default {
 
     contextMenuEdit() {
       this.contextMenuBtnEdit = true;
-      this.form.config.contextMenuInfoDisabled = true;
+      this.form.config.contextMenuBtnEdit = true;
       this.$emit("updateNodeInfo", this.form);
     },
 
     contextMenuReset() {
       this.contextMenuBtnEdit = false;
-      this.form.config.contextMenuInfoDisabled = false;
+      this.form.config.contextMenuBtnEdit = false;
       this.form.config.contextMenuInfo = [];
       this.contextMenuTreeData = this.origin.contextMenuTreeData;
       this.$refs.contextMenuList?.setCheckedKeys(
