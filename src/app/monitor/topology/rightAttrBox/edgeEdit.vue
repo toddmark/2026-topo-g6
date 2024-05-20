@@ -305,9 +305,9 @@ const FormInit = {
   config: {
     arrow: "topo-line",
     tipInfo: [],
-    tipInfoDisabled: true,
+    tipInfoBtnEdit: true,
     contextMenuInfo: [],
-    contextMenuInfoDisabled: true,
+    contextMenuBtnEdit: true,
     performance: {},
     resourceInfo: {},
     labelName: "",
@@ -459,17 +459,15 @@ export default {
           });
         }
 
-        if (config.tipInfoDisabled === undefined) {
-          config.tipInfoDisabled = true;
-        } else {
-          this.tipInfoBtnEdit = config.tipInfoDisabled;
+        if (config.tipInfoBtnEdit === undefined) {
+          config.tipInfoBtnEdit = true;
         }
+        this.tipInfoBtnEdit = config.tipInfoBtnEdit;
 
-        if (config.contextMenuInfoDisabled === undefined) {
-          config.contextMenuInfoDisabled = true;
-        } else {
-          this.contextMenuBtnEdit = config.contextMenuInfoDisabled;
+        if (config.contextMenuBtnEdit === undefined) {
+          config.contextMenuBtnEdit = true;
         }
+        this.contextMenuBtnEdit = config.contextMenuBtnEdit;
 
         if (this.form.label) {
           this.origin.label = this.form.label;
@@ -571,14 +569,14 @@ export default {
 
     tipInfoEdit() {
       this.tipInfoBtnEdit = true;
-      this.form.config.tipInfoDisabled = true;
+      this.form.config.tipInfoBtnEdit = true;
       this.emitUpdateNodeInfo()
       // this.$emit("updateNodeInfo", this.form);
     },
 
     tipInfoReset() {
       this.tipInfoBtnEdit = false;
-      this.form.config.tipInfoDisabled = false;
+      this.form.config.tipInfoBtnEdit = false;
 
       this.form.config.tipInfo = [];
       this.tipInfoTreeData = JSON.parse(JSON.stringify(this.origin.tipInfo));
@@ -590,7 +588,7 @@ export default {
 
     contextMenuEdit() {
       this.contextMenuBtnEdit = true;
-      this.form.config.contextMenuInfoDisabled = true;
+      this.form.config.contextMenuBtnEdit = true;
       // this.form.config.contextMenuInfo = [];
       this.contextMenuTreeData = JSON.parse(JSON.stringify(RIGHT_MENU));
       this.$refs.contextMenuList?.setCheckedKeys(RIGHT_MENU);
@@ -600,7 +598,7 @@ export default {
 
     contextMenuReset() {
       this.contextMenuBtnEdit = false;
-      this.form.config.contextMenuInfoDisabled = false;
+      this.form.config.contextMenuBtnEdit = false;
       this.form.config.contextMenuInfo = [];
       this.contextMenuTreeData = JSON.parse(JSON.stringify(RIGHT_MENU));
       this.$refs.contextMenuList?.setCheckedKeys(RIGHT_MENU);

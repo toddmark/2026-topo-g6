@@ -10,11 +10,13 @@
     <hite-dialog :visible.sync="select.visible" title="资源" width="75%" top="9vh" @close="closeSelect">
       <div class="dialog-wrapper">
         <div class="dialog-table">
-          <hite-form-item class="empty-form-item" label="" prop="">
-            <hite-main-table ref="table" v-if="select.visible" v-model="select.config" :page="select.page" @load="loadPage"
-              @selectionChange="selectChange">
-            </hite-main-table>
-          </hite-form-item>
+          <hite-form>
+            <hite-form-item class="empty-form-item" label="" prop="">
+              <hite-main-table ref="table" v-if="select.visible" v-model="select.config" :page="select.page" @load="loadPage"
+                @selectionChange="selectChange">
+              </hite-main-table>
+            </hite-form-item>
+          </hite-form>
         </div>
       </div>
       <span slot="footer" class="dialog-footer">

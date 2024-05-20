@@ -371,13 +371,15 @@ export default {
           const newTabs = [];
           if (res.data.length > 0) {
             res.data.map((item, index) => {
-              newTabs.push({
-                ...this.tabs[index],
-                count: item.count,
-              });
+              if (this.tabs[index]) {
+                newTabs.push({
+                  ...this.tabs[index],
+                  count: item.count,
+                });
+              }
             });
             this.tabs = newTabs;
-            if(!this.activeName) {
+            if (!this.activeName) {
               this.activeName = this.tabs[0]?.index.toString();
             }
           }
