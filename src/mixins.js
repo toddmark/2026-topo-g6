@@ -6,6 +6,11 @@ import server from '@/api/server.js';
 import formDataService from "@/api/form/formDataService.js";
 import meta from "@/utils/meta.js";
 import { getObject, getArray } from "@/utils/index";
+import {
+  getOpenPageParams,
+  bindFromRouteToNextPageVnode,
+  getBackPageParams,
+} from "@/utils/fromRoute";
 import formUtils from "@/app/form/service/formUtils";
 import axios from 'axios';
 import moment from 'moment';
@@ -30,7 +35,9 @@ Vue.mixin({
   },
   beforeRouteEnter(to, from, next) {
     //console.log("enter to", to);
-    next();
+    next(vm => {
+      bindFromRouteToNextPageVnode({ to, from, vm });
+    });
   },
   data() {
     return {
@@ -89,13 +96,19 @@ Vue.mixin({
     }
   },
   methods: {
+    $backPage(params = {}) {
+      const toPageParams = getBackPageParams({ vm: this, ...params });
+      this.__toPage(toPageParams);
+    },
     $toPage(to, close) {
       console.log(to)
       this.$nextTick(() => {
-        this.__toPage(to, close);
+        const openParams = getOpenPageParams({ vm: this, to, close })
+        this.__toPage(openParams);
       })
     },
-    __toPage(to, close) {
+    __toPage(params = {}) {
+      const { to, close } = params;
       if (this.$$dialogOpen) {
         // this.$warn("请先关闭当前弹窗!");
         console.log("当前还有页面未关闭!");
@@ -110,6 +123,15 @@ Vue.mixin({
       if (to.params == null) {
         this.$set(to, "params", {});
       }
+
+      const toNextPage = () => {
+        if (close) {
+          this.__switchPage({ to });
+        } else {
+          this.$router.push(to);
+        }
+      };
+
       if (close) {
         if (this.$pageDirty == true) {
           this.$hiteConfirm(this.unsaveCloseInfo, "提示", {
@@ -119,17 +141,18 @@ Vue.mixin({
             confirmButtonText: "确定",
             type: "warning"
           }).then(() => {
-            this.__switchPage(to);
+            toNextPage();
           }).catch(err => {
           });
         } else {
-          this.__switchPage(to);
+          toNextPage();
         }
       } else {
-        this.$router.push(to);
+        toNextPage();
       }
     },
-    __switchPage(to) {
+    __switchPage(params = {}) {
+      const { to } = params;
       this.__deleteCache();
       this.$router.push(to);
     },

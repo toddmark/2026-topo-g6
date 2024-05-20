@@ -182,9 +182,7 @@ export default {
       })
     },
     goback() {
-      this.$toPage({
-        name: 'alarm'
-      }, true)
+      this.$backPage({ to: { name: "alarm" }, close: true });
     },
     alarmClick(item) {
       if (item.id === this.form.id) { // 该条历史数据就是本详情页的数据，就不用跳转了
