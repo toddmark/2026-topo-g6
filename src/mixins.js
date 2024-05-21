@@ -934,7 +934,7 @@ Vue.mixin({
       return utils.endsWith(str, suffix);
     },
     //数据千进制，最多保留2位小数
-    __tFormatUnitNumber(value, unit, defalutValue=0) {
+    __tFormatUnitNumber({value, unit, defalutValue=0, divisor=1000}) {
       if (unit == null || unit == "") {
         value = parseInt(value * 100) / 100
         return value;
@@ -959,14 +959,14 @@ Vue.mixin({
           }
         } else {
           value = Number(value)
-          str = this.__tFormatNumber(value, unit);
+          str = this.__tFormatNumber({value, unit, divisor});
         }
         return str;
       }
     },
     // 最多保留2位小数
-    __tFormatNumber(value=0, unit) {
-      if (value > 1000) {
+    __tFormatNumber({value=0, unit, divisor=1000}) {
+      if (value > divisor) {
         let u = "";
         let v = value;
         let s = unit[0];
@@ -992,8 +992,8 @@ Vue.mixin({
         }
         if (u != "") {
           u = u + unit.slice(1);
-          v = (v / 1000);
-          return this.__tFormatNumber(v, u);
+          v = (v / divisor);
+          return this.__tFormatNumber({value: v, unit: u, divisor});
         }
       }
       let str = parseInt(value * 100) / 100;
@@ -1023,7 +1023,7 @@ Vue.mixin({
       return result;
     },
     //数据千进制
-    __tFormatUnit(value, unit, defalutValue=0, fixed=2) {
+    __tFormatUnit({value, unit, defalutValue=0, fixed=2, divisor=1000}) {
       if (unit == null || unit == "") {
         value = Number(value)
         return value !== 0? this.__toFixed({ value, fixed }): 0;
@@ -1048,13 +1048,13 @@ Vue.mixin({
           }
         } else {
           value = Number(value)
-          str = this.__tFormat(value, unit, fixed);
+          str = this.__tFormat({value, unit, fixed, divisor});
         }
         return str;
       }
     },
-    __tFormat(value=0, unit, fixed=2) {
-      if (value > 1000) {
+    __tFormat({value=0, unit, fixed=2, divisor=1000}) {
+      if (value > divisor) {
         let u = "";
         let v = value;
         let s = unit[0];
@@ -1080,9 +1080,9 @@ Vue.mixin({
         }
         if (u != "") {
           u = u + unit.slice(1);
-          v = this.__toFixed({ value: v / 1000, fixed })
+          v = this.__toFixed({ value: v / divisor, fixed })
           v = Number(v)
-          return this.__tFormat(v, u, fixed);
+          return this.__tFormat({value: v, unit: u, fixed, divisor});
         }
       }
       let str = (value !== 0? this.__toFixed({ value, fixed }): 0) + "";
