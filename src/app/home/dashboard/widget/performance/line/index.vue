@@ -677,7 +677,8 @@ export default {
             dataZoom: [{
               type: 'slider',
               orient: 'horizontal',
-              bottom: 20,
+              bottom: 15,
+              height: 20,
               xAxisIndex: 0,
               // showDetail: false,
               labelFormatter: params => {
@@ -689,7 +690,7 @@ export default {
               left: 20,
               right: 50,
               top: 60,
-              bottom: 60,
+              bottom: 40,
             },
             xAxis: {
               type: 'time',

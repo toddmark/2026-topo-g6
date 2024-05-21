@@ -100,6 +100,7 @@ export default {
       if (!this.chartData) {
         return
       }
+      let xAxisArr = []
       const yAxisOptions = []
       const legendData = []
       const seriesData = []
@@ -109,6 +110,11 @@ export default {
         // 强制设置图形为圆。
         icon: 'circle',
       })
+      this.chartData.data && this.chartData.data.length > 0 && this.chartData.data.forEach(im => {
+        xAxisArr.push(im.time)
+      })
+      xAxisArr = Array.from(new Set(xAxisArr))
+      xAxisArr.sort()
       let max = 0
       let min = 0
       this.chartData.data.forEach(d => {
@@ -264,10 +270,11 @@ export default {
         dataZoom: [{
           type: 'slider',
           orient: 'horizontal',
-          bottom: 20,
+          bottom: 15,
+          height: 20,
           xAxisIndex: 0,
           labelFormatter: params => {
-            let str = utils.timestampToString(params, 'MM-dd HH:mm:ss').replace(' ', '\n')
+            let str = utils.timestampToString(xAxisArr[params], 'MM-dd HH:mm:ss').replace(' ', '\n')
             return str
           }
         }],
@@ -275,7 +282,7 @@ export default {
           left: 20,
           right: 60,
           top: 60,
-          bottom: 60,
+          bottom: 40,
         },
         xAxis: {
           type: 'category',
