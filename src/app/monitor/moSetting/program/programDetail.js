@@ -116,6 +116,11 @@ export default {
         }
       }, true)
     },
+    goAdd() {
+      this.$toPage({
+        name: 'programAdd'
+      });
+    },
     switchIndicator(item) {
       if(!Object.hasOwn(this.switchStatus, item.resourceClass+'#'+item.indicator)) {
         this.$set(this.switchStatus, item.resourceClass+'#'+item.indicator, false)
