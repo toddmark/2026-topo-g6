@@ -98,7 +98,7 @@ Vue.mixin({
       })
     },
     __toPage(params = {}) {
-      const { to, close } = params;
+      let { to, close } = params;
       if (this.$$dialogOpen) {
         // this.$warn("请先关闭当前弹窗!");
         console.log("当前还有页面未关闭!");
@@ -289,7 +289,7 @@ Vue.mixin({
         console.log("cache deleted" + key)
       }
     },
-    
+
     $success(msg) {
       if (this.$$banMessage == true) {
         return;
@@ -352,7 +352,7 @@ Vue.mixin({
         }
       }
     },
-    
+
     $watchPropsChange(props, callback) {
       if (Array.isArray(props)) {
         if (props && props.length > 0) {
