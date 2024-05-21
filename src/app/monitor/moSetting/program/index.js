@@ -75,10 +75,7 @@ export default {
       }
       selection = selection.filter(sel => sel.flag == "1")
       if(selection.length === 0) {
-        this.$message({
-          message: '没有自定义程序，不能进行删除',
-          type: 'warning'
-        });
+        this.$errorTip(`没有自定义程序，不能进行删除`);
         return
       }
       this.$hiteConfirm('确认删除吗?', '提示', {
