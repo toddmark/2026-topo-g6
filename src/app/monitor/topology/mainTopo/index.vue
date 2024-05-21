@@ -27,7 +27,7 @@
         <div
           v-if="!loadTopo && config.topoAlarm && mode !== 'widget'"
           class="topo-alarm"
-          :style="{width: topoAlarmWidth + 'px'}"
+          :style="{ width: topoAlarmWidth + 'px' }"
         >
           <TopoAlarm
             ref="topoAlarm"
@@ -389,7 +389,7 @@ export default {
     this.resizeObserver = new ResizeObserver((entries) => {
       for (const entry of entries) {
         const width = entry.target.getBoundingClientRect().width;
-        this.topoAlarmWidth = width
+        this.topoAlarmWidth = width;
         if (this.$refs.topoAlarm) {
           this.$refs.topoAlarm.$el.style.width = width + "px";
         }
@@ -1219,6 +1219,7 @@ export default {
       // }
       this.$refs["topoTool"].isEdit = false;
       this.$refs["topoTool"].showAddList = false;
+      this.$refs["topoTool"].helpVisible = false;
       this.$refs["rightAttrBox"].drawer = false;
       if (id) {
         this.getTopologyData(id, () => {});
@@ -1568,7 +1569,7 @@ export default {
           (item) => item.resourceId
         );
 
-        this.graph.getEdges()?.forEach((item) => {
+        this.graph?.getEdges()?.forEach((item) => {
           const model = item.getModel();
           if (linesChangeResourceIds.includes(model.resourceId)) {
             // 画布更新
@@ -1592,7 +1593,7 @@ export default {
         const linesChangeResourceIds =
           val.topology_line_working_state_change.map((item) => item.resourceId);
 
-        this.graph.getEdges()?.forEach((item) => {
+        this.graph?.getEdges()?.forEach((item) => {
           const model = item.getModel();
           if (linesChangeResourceIds.includes(model.resourceId)) {
             // 画布更新

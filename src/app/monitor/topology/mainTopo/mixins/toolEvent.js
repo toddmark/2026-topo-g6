@@ -28,8 +28,11 @@ export default {
       this.$refs["rightAttrBox"].toggleVisible(false);
 
       if (!["addEdge"].includes(type)) {
-        //immature
-        // this.graph.setMode("editNode");
+        if (topoToolVue.isEdit) {
+          this.graph.setMode("editNode");
+        } else {
+          this.graph.setMode("default");
+        }
       }
 
       switch (type) {
@@ -156,7 +159,6 @@ export default {
           } else {
             finalBgcolor = bgColor;
           }
-          console.log("🚀 ~ emitToolsClick ~ finalBgcolor:", finalBgcolor)
           const currentZoom = this.graph.getZoom();
           this.changeLoading(true, "拓扑图导出中...");
           this.graph.zoomTo(1);
@@ -431,7 +433,7 @@ export default {
 
             let showLabel = false;
             if (config.isVirtualEdge) {
-              if (this.config.linkLabelType.includes(linkLabelOptions[0].value)) {
+              if (this.config?.linkLabelType?.includes(linkLabelOptions[0].value)) {
                 showLabel = true;
               } else {
                 showLabel = false;

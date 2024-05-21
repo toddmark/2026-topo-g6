@@ -141,7 +141,7 @@
             controls-position="right"
             class="topo-edit-slider"
             v-model="form.width"
-            @change="updateNodeInfo"
+            @change="updateNodeInfo('width')"
             :min="50"
             :max="200"
           />
@@ -192,9 +192,10 @@
         <hite-form-item label="文本大小" iStyle=".">
           <el-input-number
             controls-position="right"
-            @change="updateNodeInfo"
+            @change="updateNodeInfo('fontSize')"
             v-model="form.config.fontSize"
             :min="12"
+            :max="50"
             class="node-edit-form-text-size"
           />
         </hite-form-item>
@@ -601,6 +602,16 @@ export default {
         this.form.config.hasImged = true;
       } else if (this.form.img === "") {
         this.form.config.hasImged = false;
+      }
+
+      if (this.form.type === "topo-node-card") {
+        if (type === "fontSize") {
+          this.form.width = Math.round((50 / 12) * this.form.config.fontSize);
+          this.form.height = this.form.width;
+        }
+        if (type === "width") {
+          this.form.config.fontSize = Math.round((12 / 50) * this.form.width);
+        }
       }
 
       this.$emit("updateNodeInfo", this.form);

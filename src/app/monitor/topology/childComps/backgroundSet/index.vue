@@ -34,6 +34,7 @@
             ref="fileInput"
             style="display: none"
             @change="uploaded"
+            accept=".png,.jpg,.svg"
           />
           <span class="uploadBg-text-info"
             >(支持png、jpg、svg格式，建议分辨率：1920*1080)</span
@@ -232,6 +233,17 @@ export default {
           });
           return;
         }
+
+        const fileTypes = ["image/jpeg", "image/png", "image/svg+xml"];
+        if (!fileTypes.includes(file.type)) {
+          this.$message({
+            message: "文件格式不正确，请重新上传！",
+            type: "warning",
+          });
+
+          return;
+        }
+
         const formData = new FormData();
         formData.append("file", file);
         iconService.upload(formData, this.uploadCategory, true).then((res) => {

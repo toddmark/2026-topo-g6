@@ -386,7 +386,10 @@
       <!-- 链路下标 -->
       <el-tooltip key="link-label" content="链路下标" placement="bottom">
         <span class="tools-item">
-          <el-popover placement="bottom-start" trigger="click">
+          <el-popover
+            placement="bottom-start"
+            trigger="click"
+          >
             <!-- <div class="topo-tools-align-type-style">
               <p
                 v-for="item in linkLabelOptions"
@@ -475,18 +478,23 @@
       <!-- 快捷帮助 -->
       <el-tooltip key="help-topo" content="快捷帮助" placement="bottom">
         <span class="tools-item">
-          <el-popover placement="bottom-start" :visible="true" trigger="click">
+          <el-popover
+            v-model="helpVisible"
+            placement="bottom-start"
+            :visible="true"
+            trigger="click"
+          >
             <div class="help-topo">
               <div class="two-columns">
                 <div class="card-panel">
                   <div class="title">图元风格</div>
                   <div class="item">
                     <img src="/static/images/topo/help/normal.svg" alt="" />
-                    <span>经典风格</span>
+                    <span>无边框</span>
                   </div>
                   <div class="item">
                     <img src="/static/images/topo/help/card.svg" alt="" />
-                    <span>卡片风格</span>
+                    <span>有边框</span>
                   </div>
                 </div>
 
@@ -832,6 +840,7 @@ export default {
       linkLabelType: [],
       searchResult: [],
       lastSearchItem: null,
+      helpVisible: false,
     };
   },
 

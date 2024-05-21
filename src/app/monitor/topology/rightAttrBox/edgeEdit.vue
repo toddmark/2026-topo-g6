@@ -67,7 +67,13 @@
             <hite-input
               :maxlength="50"
               @blur="updateNodeInfo"
-              :value="`${form.config.resourceInfo.fromPortName}-${form.config.resourceInfo.fromPortName}`"
+              :value="`${
+                form.config.resourceInfo.fromPortAbbr ||
+                form.config.resourceInfo.fromPortName
+              }-${
+                form.config.resourceInfo.toPortAbbr ||
+                form.config.resourceInfo.toPortName
+              }`"
               :class="form.resourceId && 'multi-label-input'"
               readonly
             ></hite-input>
@@ -570,7 +576,7 @@ export default {
     tipInfoEdit() {
       this.tipInfoBtnEdit = true;
       this.form.config.tipInfoBtnEdit = true;
-      this.emitUpdateNodeInfo()
+      this.emitUpdateNodeInfo();
       // this.$emit("updateNodeInfo", this.form);
     },
 
@@ -582,7 +588,7 @@ export default {
       this.tipInfoTreeData = JSON.parse(JSON.stringify(this.origin.tipInfo));
       this.$refs.tipInfoList?.setCheckedKeys(this.origin.tipInfo);
 
-      this.emitUpdateNodeInfo()
+      this.emitUpdateNodeInfo();
       // this.$emit("updateNodeInfo", this.form);
     },
 
@@ -592,7 +598,7 @@ export default {
       // this.form.config.contextMenuInfo = [];
       this.contextMenuTreeData = JSON.parse(JSON.stringify(RIGHT_MENU));
       this.$refs.contextMenuList?.setCheckedKeys(RIGHT_MENU);
-      this.emitUpdateNodeInfo()
+      this.emitUpdateNodeInfo();
       // this.$emit("updateNodeInfo", this.form);
     },
 
@@ -602,7 +608,7 @@ export default {
       this.form.config.contextMenuInfo = [];
       this.contextMenuTreeData = JSON.parse(JSON.stringify(RIGHT_MENU));
       this.$refs.contextMenuList?.setCheckedKeys(RIGHT_MENU);
-      this.emitUpdateNodeInfo()
+      this.emitUpdateNodeInfo();
       // this.$emit("updateNodeInfo", this.form);
     },
 

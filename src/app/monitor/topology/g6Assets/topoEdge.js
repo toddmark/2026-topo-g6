@@ -275,7 +275,7 @@ const TopoEdge = (options, unregister) => {
       const fromPoint = shape.getPoint(pointValue);
       let showPort = config.linkLabelType?.includes("port") || false;
 
-      if (fromPortAbbr && showPort) {
+      if ((fromPortAbbr || fromPortName) && showPort) {
 
         const fromPortText = group.addShape('text', {
           zIndex: 99,
@@ -284,7 +284,7 @@ const TopoEdge = (options, unregister) => {
             y: fromPoint.y,
             textAlign: 'center',
             textBaseline: 'middle',
-            text: fromPortAbbr,
+            text: fromPortAbbr || fromPortName,
             fill: style?.text?.color || labelColor,
             fontSize: config?.fontSize || 12,
           },
@@ -306,7 +306,7 @@ const TopoEdge = (options, unregister) => {
         })
       }
 
-      if (toPortAbbr && showPort) {
+      if ((toPortAbbr || toPortName) && showPort) {
 
         const toPoint = shape.getPoint(1 - pointValue);
 
@@ -317,7 +317,7 @@ const TopoEdge = (options, unregister) => {
             y: toPoint.y,
             textAlign: 'center',
             textBaseline: 'middle',
-            text: toPortAbbr,
+            text: toPortAbbr || toPortName,
             fill: style?.text?.color || labelColor,
             fontSize: config?.fontSize || 12,
           },

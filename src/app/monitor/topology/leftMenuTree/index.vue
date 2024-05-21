@@ -74,7 +74,7 @@
             v-permission="[`monitor:topology:add`]"
           >
             <span
-              @click.stop="openNameDialog('拓扑图', data, false)"
+              @click="openNameDialog('拓扑图', data, false)"
               class="item-ope"
             >
               <svg class="hite-iconfont">
@@ -89,7 +89,7 @@
             v-permission="[`monitor:topology:add`]"
           >
             <span
-              @click.stop="openNameDialog('文件夹', data, false)"
+              @click="openNameDialog('文件夹', data, false)"
               class="item-ope"
             >
               <svg class="hite-iconfont">

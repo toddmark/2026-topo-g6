@@ -10,10 +10,39 @@ export default {
   beforeDestroy() {
     window.onresize = null
   },
+  data() {
+    return {
+      tipObserver: null,
+    }
+  },
   methods: {
     mouseLeaveForTip(dom) {
       dom.innerHTML = '';
       dom.style.opacity = 0;
+    },
+
+    tipObser(tipDom, finalTop) {
+      if (this.tipObserver) {
+        return;
+      }
+      // Options for the observer (which mutations to observe)
+      const config = { attributes: true, childList: false, subtree: false };
+
+      // Callback function to execute when mutations are observed
+      const callback = (mutationList, observer) => {
+        for (const mutation of mutationList) {
+          if (mutation.type === "attributes") {
+            tipDom.style.top = finalTop;
+          }
+        }
+      };
+
+      // Create an observer instance linked to the callback function
+      this.tipObserver = new MutationObserver(callback);
+
+      // Start observing the target node for configured mutations
+      this.tipObserver.observe(tipDom, config);
+
     },
 
     getTipInfo(evt) {
@@ -83,16 +112,25 @@ export default {
            * g6 tooltip的生命周期：先有src\app\monitor\topology\g6Assets\tooltip.js
            * 生成html字符，等待mouseover触发后，根据字段返回处理html节点更新
           */
+          const showTipDom = (tipDom) => {
+            const { top, height } = tipDom.getBoundingClientRect();
+            if (top + height > 900) {
+              const finalTop = top - height * 2 + 'px'
+              tipDom.style.top = finalTop;
+              this.tipObser(tipDom, finalTop);
+            }
+            tipDom.style.opacity = 1;
+          }
+
           const self = outerSelf;
           const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
-          tooltipDom.style.opacity = 1;
+          showTipDom(tooltipDom);
           service.getData(resourceId, params).then((res) => {
             const liItems = tooltipDom.children[0]?.children;
             if (res.data) {
               liItems && liItems.forEach(item => {
                 const name = item.getAttribute('data-attr');
                 const valueDom = item.getElementsByClassName('value')[0];
-                // if (name.includes('usage')) {
                 if (tipObj[name]) {
                   if (tipObj[name].element === 'ratio') {
                     // render progressbar
@@ -164,8 +202,8 @@ export default {
               self.mouseLeaveForTip(tooltipDom);
             }
           });
-
         }
+
 
       }
     },
@@ -341,6 +379,11 @@ export default {
         this.isHover = false;
         clearInterval(hoverTimer);
         hoverTimer = null;
+        // Later, you can stop observing
+        if (this.tipObserver) {
+          this.tipObserver.disconnect();
+          this.tipObserver = null;
+        }
       }
 
       graph.on("mousedown", (evt) => {
@@ -849,10 +892,10 @@ export default {
         // this.graph.getCombos()?.forEach(item => {
         //   item.toBack();
         // })
-        if(!this.graph) {
+        if (!this.graph) {
           return
         }
-        const combosCount = this.graph.getCombos()?.length;
+        const combosCount = this.graph?.getCombos()?.length;
         if (!this.isDraging && combosCount > 0) {
           this.graph.updateCombos();
         }

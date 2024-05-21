@@ -99,11 +99,14 @@ const nodesToG6 = (serverNodesData) => {
   if (nodesWithoutPos.length > 0) {
     const minX = Math.min(...allX);
     const maxY = Math.max(...allY);
+    const rectSize = Math.ceil(Math.sqrt(result.length));
 
     result.forEach((item, index) => {
+      const row = Math.floor(index / rectSize);
+      const col = (index % rectSize) + 1;
       if (item.x === null || item.y === null) {
-        item.x = index * 100 + minX;
-        item.y = maxY + 200;
+        item.x = 125 * col + minX;
+        item.y = 100 * row + maxY;
       }
       // item.width = item.width === null ? 50 : item.width;
       // item.height = item.height === null ? 50 : item.height;
@@ -318,6 +321,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph) => {
             path: G6.Arrow.vee(10, 10, width),
             fill: result.stroke,
             stroke: result.stroke,
+            lineDash: [0],
             d: width,
           };
 
@@ -349,6 +353,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph) => {
             path: G6.Arrow.vee(10, 10, width),
             fill: result.stroke,
             stroke: result.stroke,
+            lineDash: [0],
             d: width,
           };
         }
