@@ -49,7 +49,6 @@ export default {
       });
   },
   $isResourceDeleted({ form, id }) {
-    console.log('$isResourceDeleted');
     return formDataService.get(form, id).then((res) => {
       const data = getObject(res.data);
       const hasResource = res.status == 200 && data.label;
