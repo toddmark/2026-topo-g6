@@ -59,12 +59,16 @@ import moment from "moment";
 import tools from '@/utils/tools'
 import Fragment from 'vue-fragment'
 import Contextmenu from "vue-contextmenujs"
+import vueProtoFuns from "@/utils/vueProtoFuns"
 
 Vue.use(Fragment.Plugin)
 Vue.use(Contextmenu);
 Vue.use(tools)
 Vue.prototype.$moment = moment;
 Vue.prototype.$hiteConfirm = MessageBox.confirm;
+for(const [name, func] of Object.entries(vueProtoFuns)) {
+  Vue.prototype[name] = func
+}
 
 Object.keys(filters).forEach((key) => {
   Vue.filter(key, filters[key]);
