@@ -554,7 +554,7 @@ export default {
       } else if (unit == '%') {
         return value + unit
       } else {
-        return this.__tFormatUnit(value, unit, null, fixed)
+        return this.__tFormatUnit({value: value, unit: unit, fixed: fixed})
       }
     }
   },

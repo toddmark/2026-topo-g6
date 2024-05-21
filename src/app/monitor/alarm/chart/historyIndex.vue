@@ -158,7 +158,7 @@ export default {
                 if(targetUnit) {
                   return this.__tFormatTargetUnit(value, this.chartData.unit, targetUnit)
                 } else {
-                  return this.__tFormatUnit(value, this.chartData.unit)
+                  return this.__tFormatUnit({value: value, unit: this.chartData.unit})
                 }
               }
             }
@@ -242,7 +242,7 @@ export default {
                 let str = ''
                 params.forEach(param => {
                   if(param.value[1] != null) {
-                    str += param.marker + this.__tFormatUnit(param.value[1], param.value[2]) + "<br />";
+                    str += param.marker + this.__tFormatUnit({value: param.value[1], unit: param.value[2]}) + "<br />";
                   }
                 })
                 if(str) {
@@ -266,7 +266,8 @@ export default {
             dataZoom: [{
               type: 'slider',
               orient: 'horizontal',
-              bottom: 20,
+              bottom: 15,
+              height: 20,
               xAxisIndex: 0,
               labelFormatter: params => {
                 let str = utils.timestampToString(params, 'MM-dd HH:mm').replace(' ', '\n')
@@ -277,7 +278,7 @@ export default {
               left: 20,
               right: 50,
               top: 60,
-              bottom: 60,
+              bottom: 40,
             },
             xAxis: {
               type: 'time',
@@ -390,7 +391,7 @@ export default {
                 if(targetUnit) {
                   return this.__tFormatTargetUnit(value, this.chartData.unit, targetUnit)
                 } else {
-                  return this.__tFormatUnit(value, this.chartData.unit)
+                  return this.__tFormatUnit({value: value, unit: this.chartData.unit})
                 }
               }
             }

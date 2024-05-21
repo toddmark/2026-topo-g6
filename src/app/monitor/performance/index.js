@@ -14,21 +14,7 @@ export default {
   created() {
   },
   mounted() {
-    resourceService.tree("Resource","device,Subnet").then(res => {
-      if (res.status == 200) {
-        if (res.data != null && res.data.length > 0) {
-          this.paintTree(res.data);
-          this.current = this.metaTree[0].name;
-          this.$nextTick(() => {
-            this.$refs.tree.setCurrentKey(this.current);
-          });
-        }
-      } else {
-        // this.$message.error(res.message);
-        this.$errorTip(res.message)
-      }
-    }).catch(err => {
-    })
+    this.refreshTree()
   },
   data() {
     return {
@@ -43,6 +29,25 @@ export default {
     }
   },
   methods: {
+    refreshTree() {
+      resourceService.tree("Resource","device,Subnet").then(res => {
+        if (res.status == 200) {
+          if (res.data != null && res.data.length > 0) {
+            this.paintTree(res.data);
+            if (this.current == null || this.current === '') {
+              this.current = this.metaTree[0].name;
+            }
+            this.$nextTick(() => {
+              this.$refs.tree.setCurrentKey(this.current);
+            });
+          }
+        } else {
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
+        }
+      }).catch(err => {
+      })
+    },
     paintTree(data){
       let arr = data[0].children;
       let ps = this.$store.getters.permissions;

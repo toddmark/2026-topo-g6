@@ -1,0 +1,32 @@
+// 打开页面时，添加fromRoute参数
+export const getOpenPageParams = (params = {}) => {
+  const { vm: currentVm, to, close } = params;
+
+  if (!to.params) {
+    to.params = {};
+  }
+
+  to.params.__fromRoute = currentVm.$route;
+
+  return { to, close };
+};
+// 在当前页面的实例中记录来源参数，__fromRoute
+export const bindFromRouteToNextPageVnode = (params = {}) => {
+  const { to, vm: currentVm } = params;
+  const { __fromRoute } = to.params;
+  if (__fromRoute) {
+    currentVm.__fromRoute = __fromRoute;
+  }
+};
+// 返回上个页面时，判断是否存在__fromRoute，有则使用该参数跳转
+export const getBackPageParams = (params = {}) => {
+  const { vm: currentVm, to, close, backToFrom = true } = params;
+  const { __fromRoute } = currentVm;
+
+  if (__fromRoute && backToFrom) {
+    const { name } = __fromRoute;
+    return { to: { name }, close };
+  } else {
+    return { to, close };
+  }
+};

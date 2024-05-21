@@ -6,6 +6,11 @@ import server from '@/api/server.js';
 import formDataService from "@/api/form/formDataService.js";
 import meta from "@/utils/meta.js";
 import { getObject, getArray } from "@/utils/index";
+import {
+  getOpenPageParams,
+  bindFromRouteToNextPageVnode,
+  getBackPageParams,
+} from "@/utils/fromRoute";
 import formUtils from "@/app/form/service/formUtils";
 import axios from 'axios';
 import moment from 'moment';
@@ -30,7 +35,9 @@ Vue.mixin({
   },
   beforeRouteEnter(to, from, next) {
     //console.log("enter to", to);
-    next();
+    next(vm => {
+      bindFromRouteToNextPageVnode({ to, from, vm });
+    });
   },
   data() {
     return {
@@ -89,13 +96,19 @@ Vue.mixin({
     }
   },
   methods: {
+    $backPage(params = {}) {
+      const toPageParams = getBackPageParams({ vm: this, ...params });
+      this.__toPage(toPageParams);
+    },
     $toPage(to, close) {
       console.log(to)
       this.$nextTick(() => {
-        this.__toPage(to, close);
+        const openParams = getOpenPageParams({ vm: this, to, close })
+        this.__toPage(openParams);
       })
     },
-    __toPage(to, close) {
+    __toPage(params = {}) {
+      const { to, close } = params;
       if (this.$$dialogOpen) {
         // this.$warn("请先关闭当前弹窗!");
         console.log("当前还有页面未关闭!");
@@ -110,6 +123,15 @@ Vue.mixin({
       if (to.params == null) {
         this.$set(to, "params", {});
       }
+
+      const toNextPage = () => {
+        if (close) {
+          this.__switchPage({ to });
+        } else {
+          this.$router.push(to);
+        }
+      };
+
       if (close) {
         if (this.$pageDirty == true) {
           this.$hiteConfirm(this.unsaveCloseInfo, "提示", {
@@ -119,17 +141,18 @@ Vue.mixin({
             confirmButtonText: "确定",
             type: "warning"
           }).then(() => {
-            this.__switchPage(to);
+            toNextPage();
           }).catch(err => {
           });
         } else {
-          this.__switchPage(to);
+          toNextPage();
         }
       } else {
-        this.$router.push(to);
+        toNextPage();
       }
     },
-    __switchPage(to) {
+    __switchPage(params = {}) {
+      const { to } = params;
       this.__deleteCache();
       this.$router.push(to);
     },
@@ -911,7 +934,7 @@ Vue.mixin({
       return utils.endsWith(str, suffix);
     },
     //数据千进制，最多保留2位小数
-    __tFormatUnitNumber(value, unit, defalutValue=0) {
+    __tFormatUnitNumber({value, unit, defalutValue=0, divisor=1000}) {
       if (unit == null || unit == "") {
         value = parseInt(value * 100) / 100
         return value;
@@ -936,14 +959,14 @@ Vue.mixin({
           }
         } else {
           value = Number(value)
-          str = this.__tFormatNumber(value, unit);
+          str = this.__tFormatNumber({value, unit, divisor});
         }
         return str;
       }
     },
     // 最多保留2位小数
-    __tFormatNumber(value=0, unit) {
-      if (value > 1000) {
+    __tFormatNumber({value=0, unit, divisor=1000}) {
+      if (value > divisor) {
         let u = "";
         let v = value;
         let s = unit[0];
@@ -969,8 +992,8 @@ Vue.mixin({
         }
         if (u != "") {
           u = u + unit.slice(1);
-          v = (v / 1000);
-          return this.__tFormatNumber(v, u);
+          v = (v / divisor);
+          return this.__tFormatNumber({value: v, unit: u, divisor});
         }
       }
       let str = parseInt(value * 100) / 100;
@@ -1000,7 +1023,7 @@ Vue.mixin({
       return result;
     },
     //数据千进制
-    __tFormatUnit(value, unit, defalutValue=0, fixed=2) {
+    __tFormatUnit({value, unit, defalutValue=0, fixed=2, divisor=1000}) {
       if (unit == null || unit == "") {
         value = Number(value)
         return value !== 0? this.__toFixed({ value, fixed }): 0;
@@ -1025,13 +1048,13 @@ Vue.mixin({
           }
         } else {
           value = Number(value)
-          str = this.__tFormat(value, unit, fixed);
+          str = this.__tFormat({value, unit, fixed, divisor});
         }
         return str;
       }
     },
-    __tFormat(value=0, unit, fixed=2) {
-      if (value > 1000) {
+    __tFormat({value=0, unit, fixed=2, divisor=1000}) {
+      if (value > divisor) {
         let u = "";
         let v = value;
         let s = unit[0];
@@ -1057,9 +1080,9 @@ Vue.mixin({
         }
         if (u != "") {
           u = u + unit.slice(1);
-          v = this.__toFixed({ value: v / 1000, fixed })
+          v = this.__toFixed({ value: v / divisor, fixed })
           v = Number(v)
-          return this.__tFormat(v, u, fixed);
+          return this.__tFormat({value: v, unit: u, fixed, divisor});
         }
       }
       let str = (value !== 0? this.__toFixed({ value, fixed }): 0) + "";

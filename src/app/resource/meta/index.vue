@@ -94,8 +94,8 @@
                       <div class="right-tab-content">
                         <hite-collapse>
                           <template v-for="(source, index) in __getMetaBloods(meta.name)">
-                            <hite-collapse-item :title="resourceList[source].label" :name="index + ''" :key="source"
-                              v-if="source == meta.name || propertiesValues[source].length > 0">
+                            <hite-collapse-item :title="resourceList[source] && resourceList[source].label" :name="index + ''" :key="source"
+                              v-if="source == meta.name || (propertiesValues[source] && propertiesValues[source].length > 0)">
                               <main class="content">
                                 <hite-form-item label="属性">
                                   <div>

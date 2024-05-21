@@ -11,7 +11,7 @@ export default {
       let maxAbsValue = Math.max(Math.abs(max), Math.abs(min))
       let targetUnit = null
       if(unit) {
-        const valueUnit = this.__tFormatUnit(maxAbsValue, unit)
+        const valueUnit = this.__tFormatUnit({value: maxAbsValue, unit: unit})
         const reg = /([\d.]+)/
         const valueSeg = reg.exec(valueUnit)[1]
         targetUnit = valueUnit.replace(valueSeg, '')
@@ -21,7 +21,7 @@ export default {
       //数据千进制(格式化到某一单位)
     __tFormatTargetUnit(value, unit, targetUnit, defalutValue=0, fixed=2) {
       if(!targetUnit) {
-        return this.__tFormatUnit(value, unit, defalutValue, fixed)
+        return this.__tFormatUnit({value, unit, defalutValue, fixed})
       }
       if (unit == null || unit == "") {
         value = Number(value)
