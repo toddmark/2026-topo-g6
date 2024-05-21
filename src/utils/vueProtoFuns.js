@@ -7,8 +7,12 @@ import server from '@/api/server.js';
 import { getArray, getObject } from "@/utils/index";
 import moment from 'moment';
 import formDataService from "@/api/form/formDataService.js";
+import MessageBox from '@/components/packages/message-box/index.js';
 
 export default {
+  $hiteConfirm(message, title, options) {
+    return MessageBox.confirm(message, title, options)
+  },
   $errorTip(msg) {
     const h = this.$createElement;
     this.$msgbox({

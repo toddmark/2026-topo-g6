@@ -1,7 +1,6 @@
 import dashboardService from '@/api/home/dashboard/dashboardService.js';
 import widgetService from '@/api/home/widget/widgetService.js';
 import Vue from "vue";
-import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
 const files = require.context('@/app/home/dashboard/widget/', true, /setting.vue|chart.vue/);
 
@@ -146,7 +145,7 @@ export default {
           if (this.currItem && this.currItem.widgets) {
             this.widgets = this.currItem.widgets
             for (let w of this.widgets) {
-              this.$set(w, 'i', w.name + randomName(16))
+              this.$set(w, 'i', w.name + this.randomName(16))
               this.$set(w, 'w', w.width)
               this.$set(w, 'h', w.height)
             }
@@ -230,7 +229,7 @@ export default {
         w: 12,
         height: 50,
         h: 50,
-        i: item.name + randomName(16),
+        i: item.name + this.randomName(16),
         name: item.name,
         showLabel: item.showLabel,
         label: item.label,
@@ -264,7 +263,7 @@ export default {
         w: 12,
         height: 50,
         h: 50,
-        i: this.selectedWidget.name + randomName(16),
+        i: this.selectedWidget.name + this.randomName(16),
         name: this.selectedWidget.name,
         showLabel: '1',
         label: this.selectedWidget.label,
@@ -418,7 +417,7 @@ export default {
         this.currWidget.showLabel = data.showLabel
         this.currWidget.label = data.label
         this.currWidget.frequency = data.frequency
-        this.currWidget.i = data.name + randomName(16),
+        this.currWidget.i = data.name + this.randomName(16),
           this.currWidget.config = data
         this.currWidget.config.hasSetting = true
         if (!nopush) {

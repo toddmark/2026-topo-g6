@@ -13,9 +13,6 @@ import "normalize.css/normalize.css";
 import Hite from "@/components/hite";
 import Template from "@/components/template";
 import keepAlive from "@/components/element-admin/KeepAlive";
-import warehouseLoader from "@/app/form/material/loader.js";
-
-import MessageBox from '@/components/packages/message-box/index.js';
 
 /** dirctive start **/
 import elDragDialog from "@/directive/el-drag-dialog";
@@ -55,7 +52,6 @@ import accountService from "@/api/systemSetting/account/accountService";
 
 import store from "@/store/index.js";
 import userService from "@/api/userService";
-import moment from "moment";
 import tools from '@/utils/tools'
 import Fragment from 'vue-fragment'
 import Contextmenu from "vue-contextmenujs"
@@ -64,8 +60,7 @@ import vueProtoFuns from "@/utils/vueProtoFuns"
 Vue.use(Fragment.Plugin)
 Vue.use(Contextmenu);
 Vue.use(tools)
-Vue.prototype.$moment = moment;
-Vue.prototype.$hiteConfirm = MessageBox.confirm;
+
 for(const [name, func] of Object.entries(vueProtoFuns)) {
   Vue.prototype[name] = func
 }

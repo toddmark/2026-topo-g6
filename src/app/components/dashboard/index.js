@@ -1,6 +1,5 @@
 import dashboardService from '@/api/home/dashboard/dashboardService.js';
 import Vue from "vue";
-import { randomName } from '@/utils/index.js'
 import { GridLayout, GridItem } from "vue-grid-layout"
 const files = require.context('@/app/home/dashboard/widget/', true, /chart.vue/);
 
@@ -31,7 +30,7 @@ export default {
       rowHeight: 4,
       widgets: [],
       boardName: this.dashboardName,
-      dashboardMetaId: randomName(12),
+      dashboardMetaId: this.randomName(12),
       showWdList: true,
     }
   },
@@ -97,7 +96,7 @@ export default {
               for (let w of this.widgets) {
                 Object.assign(w.config, this.config)
                 this.$set(w, 'zoom', false)
-                w.i = w.name + randomName(16);
+                w.i = w.name + this.randomName(16);
                 this.$set(w, 'w', w.width)
                 this.$set(w, 'h', w.height)
               }
