@@ -25,6 +25,7 @@ export default {
     },
   },
   created() {
+    this.loadPage();
   },
   data() {
     return {
@@ -146,7 +147,11 @@ export default {
 
   },
   methods: {
-    loadPage(config) {
+    loadPage() {
+      const config = {
+        pageNum: 1,
+        pageSize: 1000000,
+      };
       // config.type = "sampling";
       appAccoutService.page(config).then(res => {
         if (res.status == 200) {
@@ -166,7 +171,7 @@ export default {
           const data = {...this.add.data};
           appAccoutService.create(data).then(res => {
             if (res.status == 200) {
-              this.$refs.samplingTable.reloadData();
+              this.loadPage();
               this.$success("保存成功");
               this.closeAdd();
             } else {
@@ -204,7 +209,7 @@ export default {
             if (res.status == 200) {
               this.$success("更新成功");
               this.closeEdit();
-              this.$refs.samplingTable.reloadData();
+              this.loadPage();
             } else {
               this.$error("更新失败", res);
             }
@@ -228,7 +233,7 @@ export default {
       }).then(() => {
         appAccoutService.deletes(row.id).then(res => {
           if (res.status == 200) {
-            this.$refs.samplingTable.reloadData();
+            this.loadPage();
             this.$success("删除成功");
           } else {
             this.$error("删除失败", res);
@@ -354,7 +359,7 @@ export default {
               message: '保存成功',
               type: 'success'
             });
-            this.$refs.samplingTable.reloadData();
+            this.loadPage();
             this.cancelSamplingReceive();
           } else {
             this.$errorTip(res.message)
@@ -419,7 +424,7 @@ export default {
               message: '保存成功',
               type: 'success'
             });
-            this.$refs.samplingTable.reloadData();
+            this.loadPage();
             this.cancelTrapReceive();
           } else {
             this.$errorTip(res.message)
@@ -490,7 +495,7 @@ export default {
               message: '保存成功',
               type: 'success'
             });
-            this.$refs.samplingTable.reloadData();
+            this.loadPage();
             this.cancelSyslogReceive();
           } else {
             this.$errorTip(res.message)

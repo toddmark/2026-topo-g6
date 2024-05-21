@@ -2,10 +2,8 @@
   <div class="container">
     <div class="main-wrapper">
       <div class="main-content">
-        <hite-main-table ref="samplingTable" default-expand-all :config="tableConfig" :page="page" @load="loadPage">
-          <template #headers>
-            <hite-button v-permission="['monitor:sampling:add']" @click="addClick">新增</hite-button>
-          </template>
+        <hite-button class="btn" v-permission="['monitor:sampling:add']" @click="addClick">新增</hite-button>
+        <hite-static-table ref="samplingTable" default-expand-all :config="tableConfig" :value="page">
           <template v-slot:row="data">
             <span
               v-if="data.column.name === 'status'"
@@ -37,7 +35,7 @@
               </template>
             </hite-static-table>
           </template>
-        </hite-main-table>
+        </hite-static-table>
       </div>
     </div>
     <hite-dialog class="common-dialog" :visible.sync="add.visible" title="新增采集器" width="65%" top="9vh" :show-close="true" @close="closeAdd">
@@ -294,4 +292,12 @@
 </script>
 
 <style lang="scss" scoped>
+.main-content {
+  .btn {
+    height: 32px;
+  }
+}
+.static-table-container {
+  margin-top: 10px;
+}
 </style>
