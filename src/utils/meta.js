@@ -48,6 +48,9 @@ function getBloods(name, template, arr) {
   if(name != null && name != ""){
     arr.push(name);
     let meta = getMetaClass(name, template);
+    if(!meta) {
+      return arr;
+    }
     arr = getBloods(meta.parent, template, arr);
   }
   return arr;
