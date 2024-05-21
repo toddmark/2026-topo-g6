@@ -34,7 +34,7 @@ export default {
         if (res.status == 200) {
           if (res.data != null && res.data.length > 0) {
             this.paintTree(res.data);
-            if (this.current == null) {
+            if (this.current == null || this.current === '') {
               this.current = this.metaTree[0].name;
             }
             this.$nextTick(() => {
