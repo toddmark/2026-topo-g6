@@ -386,19 +386,6 @@ button.el-picker-panel__icon-btn {
 
 // ####### element card组件样式结束 ##########
 
-// ####### element table组件样式开始 ##########
-//表头
-thead th:not(.is-hidden):last-child {
-  border-left: 1px solid #EBEEF5;
-}
-//表单
-.el-table__row {
-  td:not(.is-hidden):last-child {
-    border-left: 1px solid #e4e7ec;
-  }
-}
-// ####### element table组件样式结束 ##########
-
 // ####### element tree组件样式开始 ##########
 .el-tree {
   background: transparent;
