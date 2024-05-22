@@ -33,7 +33,7 @@ export const getBackPageParams = (params = {}) => {
 
   if (__fromRoute && backToFrom) {
     const { name } = __fromRoute;
-    return { to: { name }, close };
+    return { to: { ...to, name }, close };
   } else {
     return { to, close };
   }
