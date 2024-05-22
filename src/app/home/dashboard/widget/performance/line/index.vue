@@ -254,7 +254,7 @@ export default {
           if(min == 0 && max == 0) {
             max = 1
           }
-          const targetUnit = this.__getTargetUnit(max, min, this.form[leftYAxisIndexs[0]].unit)
+          const targetUnit = this.__getTargetUnit(max, min, this.form[leftYAxisIndexs[0]].unit, this.form[leftYAxisIndexs[0]].indicatorName, this.form[leftYAxisIndexs[0]].indicatorItemName)
           yAxisOptions.push({
             type: 'value',
             interval: (max - min) / 5,
@@ -287,16 +287,16 @@ export default {
                   return value
                 }
                 if(targetUnit) {
-                  return this.__tFormatTargetUnit(value, this.form[leftYAxisIndexs[0]].unit, targetUnit)
+                  return this.__tFormatTargetUnit({value: value, unit: this.form[leftYAxisIndexs[0]].unit, targetUnit: targetUnit, indicatorName: this.form[leftYAxisIndexs[0]].indicatorName, itemName: this.form[leftYAxisIndexs[0]].indicatorItemName })
                 } else {
-                  return this.__tFormatUnit({value: value, unit: this.form[leftYAxisIndexs[0]].unit})
+                  return this.__indicatoItemFormatUnit({value: value, unit: this.form[leftYAxisIndexs[0]].unit, indicatorName: this.form[leftYAxisIndexs[0]].indicatorName, itemName: this.form[leftYAxisIndexs[0]].indicatorItemName})
                 }
               }
             }
           })
           leftYAxisIndexs.forEach(i => {
             const lineData = this.form[i].data.map(item => ({
-              value: [item.time, item.value, this.form[i].unit],
+              value: [item.time, item.value, this.form[i].unit, this.form[i].indicatorName, this.form[i].indicatorItemName],
             }))
             let linearY = -1
             if(lineData.find(ld => ld.value[1] > 0)) {
@@ -382,8 +382,16 @@ export default {
                     }
                   })
                 } else {
-                  unitMaxObj[item.unit] = {value: 0}
-                  unitMinObj[item.unit] = {value: 0}
+                  unitMaxObj[item.unit] = {
+                    value: 0,
+                    indicatorName: item.indicatorName,
+                    indicatorItemName: item.indicatorItemName
+                  }
+                  unitMinObj[item.unit] = {
+                    value: 0,
+                    indicatorName: item.indicatorName,
+                    indicatorItemName: item.indicatorItemName
+                  }
                   item.data.forEach(d => {
                     if (unitMaxObj[item.unit] == null) {
                       unitMaxObj[item.unit] = {value: d.value}
@@ -404,7 +412,7 @@ export default {
               if(valObj.value === 0 && unitMinObj[key].value === 0) {
                 unitMaxObj[key].value = 1
               }
-              unitMaxObj[key].targetUnit = this.__getTargetUnit(unitMaxObj[key].value, unitMinObj[key].value, key)
+              unitMaxObj[key].targetUnit = this.__getTargetUnit(unitMaxObj[key].value, unitMinObj[key].value, key, unitMaxObj[key].indicatorName, unitMaxObj[key].indicatorItemName)
             }
             this.form.forEach((item, index) => {
               if (!leftYAxisIndexs.includes(index)) {
@@ -486,9 +494,9 @@ export default {
                           }
                           const targetUnit = unitMaxObj[item.unit].targetUnit
                           if(targetUnit) {
-                            return this.__tFormatTargetUnit(value, item.unit, targetUnit)
+                            return this.__tFormatTargetUnit({value: value, unit: item.unit, targetUnit: targetUnit, indicatorName: unitMaxObj[item.unit].indicatorName, itemName: unitMaxObj[item.unit].indicatorItemName})
                           } else {
-                            return this.__tFormatUnit({value: value, unit: item.unit})
+                            return this.__indicatoItemFormatUnit({value: value, unit: item.unit, indicatorName: unitMaxObj[item.unit].indicatorName, itemName: unitMaxObj[item.unit].indicatorItemName})
                           }
                         }
                       }
@@ -497,7 +505,7 @@ export default {
                   }
                 }
                 const lineData = item.data.map(im => ({
-                  value: [im.time, im.value, item.unit],
+                  value: [im.time, im.value, item.unit, item.indicatorName, item.indicatorItemName],
                 }))
                 let linearY = -1
                 if(lineData.find(ld => ld.value[1] > 0)) {
@@ -646,7 +654,7 @@ export default {
                 let str = ''
                 params.forEach(param => {
                   if(param.value[1] != null) {
-                    str += param.marker + this.__tFormatUnit({value: param.value[1], unit: param.value[2]}) + "<br />";
+                    str += param.marker + this.__tFormatTargetUnit({value: param.value[1], unit: param.value[2], indicatorName: param.value[3], itemName: param.value[4]}) + "<br />";
                   }
                 })
                 if(str) {
@@ -872,16 +880,16 @@ export default {
                   return value
                 }
                 if(targetUnit) {
-                  return this.__tFormatTargetUnit(value, this.form[leftYAxisIndexs[0]].unit, targetUnit)
+                  return this.__tFormatTargetUnit({value: value, unit: this.form[leftYAxisIndexs[0]].unit, targetUnit: targetUnit, indicatorName: this.form[leftYAxisIndexs[0]].indicatorName, itemName: this.form[leftYAxisIndexs[0]].indicatorItemName})
                 } else {
-                  return this.__tFormatUnit({value: value, unit: this.form[leftYAxisIndexs[0]].unit})
+                  return this.__indicatoItemFormatUnit({value: value, unit: this.form[leftYAxisIndexs[0]].unit, indicatorName: this.form[leftYAxisIndexs[0]].indicatorName, itemName: this.form[leftYAxisIndexs[0]].indicatorItemName})
                 }
               }
             }
           })
           leftYAxisIndexs.forEach(i => {
             const lineData = this.form[i].data.map(im => ({
-              value: [im.time, im.value, im.unit],
+              value: [im.time, im.value, im.unit, this.form[i].indicatorName, this.form[i].indicatorItemName],
             }))
             let linearY = -1
             if(lineData.find(ld => ld.value[1] > 0)) {
@@ -967,8 +975,16 @@ export default {
                     }
                   })
                 } else {
-                  unitMaxObj[item.unit] = {value: 0}
-                  unitMinObj[item.unit] = {value: 0}
+                  unitMaxObj[item.unit] = {
+                    value: 0,
+                    indicatorName: item.indicatorName,
+                    indicatorItemName: item.indicatorItemName
+                  }
+                  unitMinObj[item.unit] = {
+                    value: 0,
+                    indicatorName: item.indicatorName,
+                    indicatorItemName: item.indicatorItemName
+                  }
                   item.data.forEach(d => {
                     if (unitMaxObj[item.unit] == null) {
                       unitMaxObj[item.unit] = {value: d.value}
@@ -989,7 +1005,7 @@ export default {
               if(valObj.value === 0 && unitMinObj[key].value === 0) {
                 unitMaxObj[key].value = 1
               }
-              unitMaxObj[key].targetUnit = this.__getTargetUnit(unitMaxObj[key].value, unitMinObj[key].value, key)
+              unitMaxObj[key].targetUnit = this.__getTargetUnit(unitMaxObj[key].value, unitMinObj[key].value, key, unitMaxObj[key].indicatorName, unitMaxObj[key].indicatorItemName)
             }
             this.form.forEach((item, index) => {
               if (!leftYAxisIndexs.includes(index)) {
@@ -1071,9 +1087,9 @@ export default {
                           }
                           const targetUnit = unitMaxObj[item.unit].targetUnit
                           if(targetUnit) {
-                            return this.__tFormatTargetUnit(value, item.unit, targetUnit)
+                            return this.__tFormatTargetUnit({value: value, unit: item.unit, targetUnit: targetUnit, indicatorName: unitMaxObj[item.unit].indicatorName, itemName: unitMaxObj[item.unit].indicatorItemName})
                           } else {
-                            return this.__tFormatUnit({value: value, unit: item.unit})
+                            return this.__indicatoItemFormatUnit({value: value, unit: item.unit, indicatorName: unitMaxObj[item.unit].indicatorName, itemName: unitMaxObj[item.unit].indicatorItemName})
                           }
                         }
                       }
@@ -1082,7 +1098,7 @@ export default {
                   }
                 }
                 const lineData = item.data.map(im => ({
-                  value: [im.time, im.value, item.unit],
+                  value: [im.time, im.value, item.unit, item.indicatorName, item.indicatorItemName],
                 }))
                 let linearY = -1
                 if(lineData.find(ld => ld.value[1] > 0)) {

@@ -123,7 +123,7 @@ export default {
           if(min == 0 && max == 0) {
             max = 1
           }
-          const targetUnit = this.__getTargetUnit(max, min, this.chartData.unit)
+          const targetUnit = this.__getTargetUnit(max, min, this.chartData.unit, this.chartData.indicatorName, this.chartData.indicatorItemName)
           yAxisOptions.push({
             type: 'value',
             interval: (max - min) / 5,
@@ -156,9 +156,9 @@ export default {
                   return value
                 }
                 if(targetUnit) {
-                  return this.__tFormatTargetUnit(value, this.chartData.unit, targetUnit)
+                  return this.__tFormatTargetUnit({value, unit: this.chartData.unit, targetUnit, indicatorName: this.chartData.indicatorName, itemName: this.chartData.indicatorItemName})
                 } else {
-                  return this.__tFormatUnit({value: value, unit: this.chartData.unit})
+                  return this.__indicatoItemFormatUnit({value: value, unit: this.chartData.unit, indicatorName: this.chartData.indicatorName, itemName: this.chartData.indicatorItemName})
                 }
               }
             }
@@ -242,7 +242,7 @@ export default {
                 let str = ''
                 params.forEach(param => {
                   if(param.value[1] != null) {
-                    str += param.marker + this.__tFormatUnit({value: param.value[1], unit: param.value[2]}) + "<br />";
+                    str += param.marker + this.__indicatoItemFormatUnit({value: param.value[1], unit: param.value[2], indicatorName: this.chartData.indicatorName, itemName: this.chartData.indicatorItemName}) + "<br />";
                   }
                 })
                 if(str) {
@@ -356,7 +356,7 @@ export default {
           if(min == 0 && max == 0) {
             max = 1
           }
-          const targetUnit = this.__getTargetUnit(max, min, this.chartData.unit)
+          const targetUnit = this.__getTargetUnit(max, min, this.chartData.unit, this.chartData.indicatorName, this.chartData.indicatorItemName)
           yAxisOptions.push({
             type: 'value',
             interval: (max - min) / 5,
@@ -389,9 +389,9 @@ export default {
                   return value
                 }
                 if(targetUnit) {
-                  return this.__tFormatTargetUnit(value, this.chartData.unit, targetUnit)
+                  return this.__tFormatTargetUnit({value, unit: this.chartData.unit, targetUnit, indicatorName: this.chartData.indicatorName, itemName: this.chartData.indicatorItemName})
                 } else {
-                  return this.__tFormatUnit({value: value, unit: this.chartData.unit})
+                  return this.__indicatoItemFormatUnit({value: value, unit: this.chartData.unit, indicatorName: this.chartData.indicatorName, itemName: this.chartData.indicatorItemName})
                 }
               }
             }

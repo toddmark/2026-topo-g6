@@ -1,0 +1,16 @@
+{
+  "sfpDiag": ["bitRate", "txPowerBm", "rxPowerBm", "rxPowerLowAlarm", "rxPowerHighAlarm", "txPowerLowAlarm", "txPowerHighAlarm"],
+  "switch_ps": ["power"],
+  "switch_process": ["memAllocated", "memFreed"],
+  "ifstream": ["ifSpeed", "ifHCInOctets", "ifHCOutOctets", "octets"],
+  "iftable": ["ifSpeed"],
+  "host_memory": ["total", "used", "swapTotal", "swapUsed"],
+  "host_netio": ["ifSpeed", "inBytes", "outBytes"],
+  "host_diskio": ["total", "used", "rbps", "wbps"],
+  "cs_fs_summary": ["total", "used", "free"],
+  "cs_fs": ["total", "used", "free"],
+  "cs_process": ["size", "vsize"],
+  "host_ps": ["power"],
+  "hikPerf": ["diskSize", "memSize"],
+  "link_status": ["ifHCInOctets", "ifHCOutOctets", "octets"]
+}

@@ -1,3 +1,5 @@
+import factorJson from "@/app/monitor/moSetting/metrics/factor_1024.json"
+
 export default {
   data() {
     return {
@@ -7,11 +9,11 @@ export default {
   },
   methods: {
     // 获取格式化后的单位
-    __getTargetUnit(max, min, unit) {
+    __getTargetUnit(max, min, unit, indicatorName, itemName) {
       let maxAbsValue = Math.max(Math.abs(max), Math.abs(min))
       let targetUnit = null
       if(unit) {
-        const valueUnit = this.__tFormatUnit({value: maxAbsValue, unit: unit})
+        const valueUnit = this.__indicatoItemFormatUnit({indicatorName: indicatorName, itemName: itemName, value: maxAbsValue, unit: unit})
         const reg = /([\d.]+)/
         const valueSeg = reg.exec(valueUnit)[1]
         targetUnit = valueUnit.replace(valueSeg, '')
@@ -19,9 +21,13 @@ export default {
       return targetUnit
     },
       //数据千进制(格式化到某一单位)
-    __tFormatTargetUnit(value, unit, targetUnit, defalutValue=0, fixed=2) {
+    __tFormatTargetUnit({value, unit, targetUnit, defalutValue=0, fixed=2, indicatorName, itemName}) {
+      let divisor = 1000
+      if(factorJson[indicatorName] && factorJson[indicatorName].includes(itemName)) {
+        divisor = 1024
+      }
       if(!targetUnit) {
-        return this.__tFormatUnit({value, unit, defalutValue, fixed})
+        return this.__tFormatUnit({value, unit, defalutValue, fixed, divisor})
       }
       if (unit == null || unit == "") {
         value = Number(value)
@@ -47,13 +53,13 @@ export default {
           }
         } else {
           value = Number(value)
-          str = this.__tFormatTarget(value, unit, fixed, targetUnit);
+          str = this.__tFormatTarget(value, unit, fixed, targetUnit, divisor);
         }
         return str;
       }
     },
     //数据千进制(格式化到某一单位)
-    __tFormatTarget(value=0, unit, fixed=2, targetUnit) {
+    __tFormatTarget(value=0, unit, fixed=2, targetUnit, divisor) {
       const reg = /([kmgtp]?)(bytes?)/i
       let magnitudeStr = ''
       let unitStr = ''
@@ -94,9 +100,9 @@ export default {
         }
         if (u != "") {
           u = u + unit.slice(1);
-          v = this.__toFixed({ value: v / 1000, fixed })
+          v = this.__toFixed({ value: v / divisor, fixed })
           v = Number(v)
-          return this.__tFormatTarget(v, u, fixed, targetUnit);
+          return this.__tFormatTarget(v, u, fixed, targetUnit, divisor);
         }
       }
       let str = (value !== 0? this.__toFixed({ value, fixed }): 0) + "";
