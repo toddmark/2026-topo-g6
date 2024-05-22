@@ -6,7 +6,6 @@ import ImgSetting from "@/app/components/imgSetting";
 import G6 from "@antv/g6";
 import pcbEvent from "@/app/dev/pcb/g6Assets/pcbEvent";
 import ResourceModel from "@/app/components/resource-model/index.vue";
-import {randomName} from "@/utils";
 import {debounce} from "lodash";
 
 export default {
@@ -92,7 +91,7 @@ export default {
       category: '',
       uploadCategory: '',
       hybridCode: '',
-      mountNodeId: randomName(12),
+      mountNodeId: this.randomName(12),
       resourceClassOptions: [],
       showBackground: false,
       selectedItems: []

@@ -20,6 +20,7 @@
 * first:boolean型，与ignore属性不能同时存在
 
 * enum: 当使用常数字典时，enum属性里存放常数字典的name属性的值
+* diabledEnumValues：不可选择的枚举值，是数组，当enum时有效
 
 ## events
 * change

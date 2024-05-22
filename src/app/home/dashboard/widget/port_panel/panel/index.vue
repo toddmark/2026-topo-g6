@@ -402,7 +402,6 @@
 import widgetService from '@/api/home/widget/widgetService.js';
 import G6 from "@antv/g6";
 import portEvent from "./g6Assets/portEvent";
-import {randomName} from "@/utils";
 import errNotice from "@/app/home/components/err-notice/index.vue"
 import devicePanelService from "@/api/dev/devicePanelService.js";
 import onThemeChanged from "@/app/home/mixins/onThemeChanged.js"
@@ -460,7 +459,7 @@ export default {
         data: {}
       },
       backgroundImg: '',
-      mountNodeId: randomName(12),
+      mountNodeId: this.randomName(12),
       isBeeper: false,
       zoom: 1,
       showMore: false,
@@ -597,7 +596,7 @@ export default {
         let portData = null
         if (dm.type == 1 && pureElectricData && pureElectricData.length >= electricIndex + 1) {
           portData = pureElectricData[electricIndex]
-          portData.key = portData.id + randomName(6)
+          portData.key = portData.id + this.randomName(6)
           this.ifIndexList.push(portData.ifIndex)
           this.graphData.nodes.push({
             id: dm.id + '',
@@ -612,7 +611,7 @@ export default {
           electricIndex++
         } else if (dm.type == 2 && pureOpticalData && pureOpticalData.length >= opticalIndex + 1) {
           portData = pureOpticalData[opticalIndex]
-          portData.key = portData.id + randomName(6)
+          portData.key = portData.id + this.randomName(6)
           this.ifIndexList.push(portData.ifIndex)
           this.graphData.nodes.push({
             id: dm.id + '',
@@ -627,7 +626,7 @@ export default {
           opticalIndex++
         } else if (dm.type == 3 && pureHybridData && pureHybridData.length >= hybridIndex + 1) {
           portData = pureHybridData[hybridIndex]
-          portData.key = portData.id + randomName(6)
+          portData.key = portData.id + this.randomName(6)
           this.ifIndexList.push(portData.ifIndex)
           this.graphData.nodes.push({
             id: dm.id + '',
@@ -671,7 +670,7 @@ export default {
               const pcbData = this.findPcbDataByIfIndex(port, pcbElectricData, pcbOpticalData, pcbHybridData)
               if(pcbData) {
                 let portData = pcbData
-                portData.key = portData.id + randomName(6)
+                portData.key = portData.id + this.randomName(6)
                 let portInfo = null
                 if(portData.portType == 1) {
                   portInfo = pcb.detailModelList.find((model, index) => {
@@ -836,7 +835,7 @@ export default {
         } else if (electricItem.ifAdminStatus == 2) { // 禁用
           img = 'wd-port-panel-electric-shutDown'
         }
-        this.htmlData.push({...electricItem, img: img, key: electricItem.id + randomName(6), typeKey: 1})
+        this.htmlData.push({...electricItem, img: img, key: electricItem.id + this.randomName(6), typeKey: 1})
       }
       for (let i = 0; i < opticalDataLen; i++) {
         const opticalItem = opticalData[i]
@@ -850,7 +849,7 @@ export default {
         } else if (opticalItem.ifAdminStatus == 2) { // 禁用
           img = 'wd-port-panel-optical-shutDown'
         }
-        this.htmlData.push({...opticalItem, img: img, key: opticalItem.id + randomName(6), typeKey: 2})
+        this.htmlData.push({...opticalItem, img: img, key: opticalItem.id + this.randomName(6), typeKey: 2})
       }
       for (let i = 0; i < hybridDataLen; i++) {
         const hybridItem = hybridData[i]
@@ -864,7 +863,7 @@ export default {
         } else if (hybridItem.ifAdminStatus == 2) { // 禁用
           img = 'wd-port-panel-hybrid-shutDown'
         }
-        this.htmlData.push({...hybridItem, img: img, key: hybridItem.id + randomName(6), typeKey: 3})
+        this.htmlData.push({...hybridItem, img: img, key: hybridItem.id + this.randomName(6), typeKey: 3})
       }
 
       if (electricData.length > 0) {

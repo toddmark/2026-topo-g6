@@ -1248,18 +1248,6 @@ function uuid2(len, radix) {
   return uuid.join('');
 }
 
-function randomName(length) {
-  if (!length) {
-    length = 8;
-  }
-  var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.split('');
-  var uuid = new Array(length);
-  for (var i = 0; i < length; i++) {
-    uuid.push(chars[Math.floor(Math.random() * chars.length)]);
-  }
-  return uuid.join('');
-}
-
 function Events() {
   this.events = {};
 }
@@ -2001,7 +1989,6 @@ export  default {
   copyForm,
   uuid,
   uuid2,
-  randomName,
   checkInputByReg,
   createNextLabel,
   getNextSequence,

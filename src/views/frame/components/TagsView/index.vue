@@ -90,7 +90,7 @@
 <script>
 import { debounce } from "lodash";
 import vuedraggable from "vuedraggable";
-import { requestFullScreen, randomName } from "@/utils";
+import { requestFullScreen } from "@/utils";
 import { getString } from "@/utils/index";
 import { getTabDomInfo } from "./utils";
 
@@ -112,7 +112,7 @@ export default {
       posIndex: 0,
       scrollStep: 10,
       moveStep: 40,
-      customMenuId: randomName(12),
+      customMenuId: this.randomName(12),
     };
   },
   computed: {

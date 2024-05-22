@@ -6,7 +6,6 @@ import ImgSetting from "@/app/components/imgSetting";
 import G6 from "@antv/g6";
 import pcbEvent from "@/app/dev/pcb/g6Assets/pcbEvent";
 import ResourceModel from "@/app/components/resource-model/index.vue";
-import { randomName } from "@/utils";
 import { debounce } from "lodash";
 
 export default {
@@ -74,7 +73,7 @@ export default {
       portSettingVisible: false,
       showTypeOptions: [{label: '序号', value: 1}, {label: '不显示', value: 3}],
       fontColorOptions: [{label: '白色', value: '#FFFFFF'}, {label: '黑色', value: '#000000'}],
-      mountNodeId: randomName(12),
+      mountNodeId: this.randomName(12),
       resourceClassOptions: [],
     }
   },

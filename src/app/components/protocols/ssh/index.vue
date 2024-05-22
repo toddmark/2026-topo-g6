@@ -224,7 +224,8 @@ export default {
           .finally(() => {
             this.started = false;
           });
-      });
+      })
+      .catch(() => {});
     },
     handleVxtermClose() {
       this.xtermVisiable = false;
@@ -236,7 +237,7 @@ export default {
       const res = await fetchCredential({ resourceId, type: "ssh" });
 
       if (!res) return;
-      
+
       this.config.params.userName = res.data.parameters.username;
       this.config.params.password = res.data.parameters.password;
       this.config.params.port = res.data.parameters.port;

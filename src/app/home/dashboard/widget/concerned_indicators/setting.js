@@ -2,7 +2,6 @@ import resourceMeta from '@/app/components/meta/resource/index.vue'
 import resourcePicker from "@/app/components/resource/picker/index.vue";
 import indicatorSelect from "@/app/components/indicator/select/index.vue";
 import Setting from "@/app/home/components/setting/index.vue"
-import { randomName } from '@/utils/index.js'
 
 export default {
   name: 'widgetSetting',
@@ -144,7 +143,7 @@ export default {
         this.form.layout = this.localData.config.layout
         this.form.uuid = this.localData.config.uuid
         if(this.form.uuid == null) {
-          this.form.uuid = randomName(12)
+          this.form.uuid = this.randomName(12)
         }
         this.$nextTick(() => {
           this.form.metricsItemsPage.forEach(item => {
@@ -159,7 +158,7 @@ export default {
         this.form.id = this.localData.config.id
         this.form.label = this.localData.label
         if(this.form.uuid == null) {
-          this.form.uuid = randomName(12)
+          this.form.uuid = this.randomName(12)
         }
       }
     },
