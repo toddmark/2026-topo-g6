@@ -283,7 +283,6 @@
           key="addPhyNode"
           content="点击添加物理图元"
           placement="bottom"
-          v-if="!isWholeNetTopo(toolConfig.name)"
         >
           <span @click="clickToolItem('addPhyNode')" class="tools-item">
             <hite-svg-theme icon="#icon-tianjiajiedian" />

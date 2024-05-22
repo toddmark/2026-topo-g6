@@ -27,7 +27,7 @@
                       {{ __formatDiff(scope.row.preValue * 10) }}
                     </template>
                     <template v-else>
-                      {{ scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.preValue != null && scope.row.preValue !== ''? __tFormatNumber({value: scope.row.preValue, unit: scope.row.unit}): scope.row.preValue || '--' }}
+                      {{ scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.preValue != null && scope.row.preValue !== ''? changeUnit(scope.row.preValue, scope.row): scope.row.preValue || '--' }}
                     </template>
                   </template>
                   <template v-if="scope.column.name == 'lastValue'">
@@ -35,7 +35,7 @@
                       {{ __formatDiff(scope.row.lastValue * 10) }}
                     </template>
                     <template v-else>
-                      {{ scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.lastValue != null && scope.row.lastValue !== ''? __tFormatNumber({value: scope.row.lastValue, unit: scope.row.unit}): scope.row.lastValue || '--' }}
+                      {{ scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.lastValue != null && scope.row.lastValue !== ''? changeUnit(scope.row.lastValue, scope.row): scope.row.lastValue || '--' }}
                     </template>
                   </template>
                 </template>
@@ -437,6 +437,9 @@ export default {
         }
       })
     },
+    changeUnit(value, row) {
+      return this.__indicatoItemFormatUnitNumber({indicatorName: row.indicatorName, itemName: row.itemName, value: value, unit: row.unit})
+    }
   },
 }
 </script>

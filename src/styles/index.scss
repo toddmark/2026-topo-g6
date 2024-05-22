@@ -30,7 +30,8 @@ html {
   box-sizing: inherit;
 }
 
-ul, li {
+ul,
+li {
   list-style: none;
   outline: none;
 }
@@ -92,8 +93,10 @@ aside {
   margin-top: 30px;
 }
 
-.leaf-item, .el-submenu__title {
+.leaf-item,
+.el-submenu__title {
   font-size: 0;
+
   .text-svg {
     vertical-align: middle !important;
   }
@@ -102,9 +105,11 @@ aside {
 .dialog-table {
   padding: 10px 26px 0px 26px;
 }
+
 .dialog-form {
   padding: 20px 24px 10px;
 }
+
 .dialog-tabs {
   padding: 5px 16px 10px 16px;
 }
@@ -114,14 +119,17 @@ aside {
   display: flex;
   justify-content: flex-start;
   align-items: center;
+
   .el-button {
     height: 32px;
   }
-  .el-button + .el-button {
+
+  .el-button+.el-button {
     margin-left: 8px;
   }
 }
- //决定字体颜色
+
+//决定字体颜色
 .blue-column {
   color: #67C8FF !important;
 }
@@ -154,7 +162,11 @@ aside {
   color: #D5D5D5 !important;
 }
 
-.alarm-level-urgency-color, .alarm-level-senior-color, .alarm-level-lurgency-color, .alarm-level-general-color, .alarm-level-hint-color{
+.alarm-level-urgency-color,
+.alarm-level-senior-color,
+.alarm-level-lurgency-color,
+.alarm-level-general-color,
+.alarm-level-hint-color {
   color: rgb(255, 255, 255);
   height: 24px;
   // width: 60px;
@@ -169,7 +181,12 @@ aside {
 }
 
 .level-radios {
-  .alarm-level-urgency-color, .alarm-level-senior-color, .alarm-level-lurgency-color, .alarm-level-general-color, .alarm-level-hint-color{
+
+  .alarm-level-urgency-color,
+  .alarm-level-senior-color,
+  .alarm-level-lurgency-color,
+  .alarm-level-general-color,
+  .alarm-level-hint-color {
     padding: 0 4px 0 4px;
     width: 100%;
   }
@@ -191,6 +208,7 @@ aside {
   background-color: #F2EB40;
   color: #AB8500;
 }
+
 .alarm-level-hint-color {
   background-color: #44B2FF;
 }
@@ -214,7 +232,8 @@ aside {
   padding: 0;
   margin: 0;
   overflow-y: auto;
-  .tooltip-li  {
+
+  .tooltip-li {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -223,6 +242,7 @@ aside {
     padding-left: 0px;
     padding-right: 8px;
     position: relative;
+
     .label {
       flex: 1;
       padding-left: 22px;
@@ -234,16 +254,20 @@ aside {
       text-overflow: ellipsis;
       overflow: hidden;
     }
+
     &.active {
       background: var(--el-tree-node__content-active-bg);
+
       .label {
         color: var(--el-tree-node__content-active-color);
       }
     }
+
     &:hover {
       background: var(--el-tree-node__content-active-bg);
     }
   }
+
   .usual-li {
     height: 32px;
     line-height: 32px;
@@ -253,10 +277,12 @@ aside {
     font-weight: 400;
     color: var(--basic-font-color);
     cursor: pointer;
+
     &.active {
       background: var(--el-tree-node__content-active-bg);
       color: var(--el-tree-node__content-active-color);
     }
+
     &:hover {
       background: var(--el-tree-node__content-active-bg);
     }
@@ -281,10 +307,12 @@ aside {
   >.el-input__inner {
     padding: 0 30px 0 12px;
   }
+
   >.el-input__suffix {
     // padding: 0 8px;
     right: 0;
   }
+
   .search-suffix {
     cursor: pointer;
     height: 100%;
@@ -296,16 +324,19 @@ aside {
   .static-table-wrapper {
     height: 100%;
     background: transparent;
+
     &::before,
     &::after {
       background: var(--static-table-wrapper-border-color);
     }
+
     border-color: var(--static-table-wrapper-border-color);
 
     .el-table__empty-block {
       background: var(--basic-bg-color);
       height: 40px !important;
       min-height: 40px;
+
       .el-table__empty-text {
         line-height: 40px;
       }
@@ -315,6 +346,7 @@ aside {
       .el-table__body tr:not(.current-row):hover>td {
         background-color: var(--el-table__body-tr-hover-td-bg);
       }
+
       .el-table__body tr.hover-row>td,
       .el-table__body tr.hover-row.current-row>td,
       .el-table__body tr.hover-row.el-table__row--striped>td,
@@ -322,10 +354,12 @@ aside {
         background-color: var(--el-table__body-tr-hover-td-bg);
       }
     }
+
     &.no-hover {
       .el-table__body tr:hover>td {
         background: var(--basic-bg-color);
       }
+
       .el-table__body tr.el-table__row--striped:hover>td {
         background: #FAFAFA;
       }
@@ -356,10 +390,12 @@ aside {
       border-color: var(--static-table-wrapper-border-color);
     }
 
-    .headerRowClassName, thead.is-group .headerRowClassName {
+    .headerRowClassName,
+    thead.is-group .headerRowClassName {
       background: var(--header-row-class-name-bg);
       color: var(--basic-font-color);
       font-size: 14px;
+
       th {
         background: var(--header-row-class-name-bg);
         border-color: var(--header-row-class-name-border-color);
@@ -368,14 +404,17 @@ aside {
 
     .headerCellClassName {
       padding: 0;
+
       .cell {
         height: 36px;
         line-height: 36px;
         padding-left: 12px;
         padding-right: 12px;
+
         .table-header-title {
           white-space: nowrap;
         }
+
         .caret-wrapper {
           position: absolute;
           right: 2px;
@@ -383,6 +422,7 @@ aside {
           transform: translateY(-50%);
         }
       }
+
       &.is-sortable {
         .cell {
           padding-right: 26px;
@@ -391,8 +431,14 @@ aside {
     }
 
     .headerCellClassNameDis {
+      cursor: not-allowed;
       .cell {
-        visibility: hidden;
+        pointer-events: none;
+        .el-checkbox__input {
+          .el-checkbox__inner {
+            cursor: not-allowed;
+          }
+        }
       }
     }
 
@@ -410,8 +456,10 @@ aside {
       color: var(--basic-font-color);
       font-size: 14px;
       cursor: pointer;
+
       &.current-row {
         background: var(--el-table__body-tr-current-row-bg);
+
         td {
           background-color: transparent !important;
         }
@@ -423,38 +471,47 @@ aside {
       padding: 0;
       height: 37px;
       line-height: 36px;
+
       .cell {
         padding-left: 12px;
         padding-right: 12px;
+
         &.el-tooltip {
           width: 100% !important;
           min-width: 0;
         }
+
         .col-template {
-          > div:not([class]) {
+          >div:not([class]) {
             display: inline;
           }
         }
       }
+
       .table-action-button {
-        i.el-icon, i.iconfont {
+
+        i.el-icon,
+        i.iconfont {
           color: #39ADFF;
         }
       }
     }
 
-    .headerCellClassName, .cellClassName {
-      .el-checkbox__input{
+    .headerCellClassName,
+    .cellClassName {
+      .el-checkbox__input {
         .el-checkbox__inner {
           background: var(--headerCellClassName-checkbox__inner-bg);
           border: 1px solid var(--basic-border-color);
         }
+
         &.is-checked {
           .el-checkbox__inner {
             background: var(--headerCellClassName-is-checked-checkbox__inner-bg);
             border: 1px solid var(--headerCellClassName-is-checked-checkbox__inner-border);
           }
         }
+
         &.is-indeterminate {
           .el-checkbox__inner {
             background: var(--headerCellClassName-is-checked-checkbox__inner-bg);
@@ -467,6 +524,7 @@ aside {
     .el-table__expanded-cell[class*=cell] {
       padding: 8px 8px 8px 47px;
       background: var(--basic-bg-color);
+
       &:hover {
         background-color: var(--basic-bg-color) !important;
       }
@@ -485,6 +543,7 @@ aside {
     flex-direction: column;
     justify-content: flex-start;
     align-items: center;
+
     .no-data-text {
       font-size: 14px;
       height: 24px;
@@ -492,6 +551,7 @@ aside {
       color: var(--basic-font-color);
     }
   }
+
   .no-column {
     height: 37px;
     background: var(--header-row-class-name-bg);
@@ -508,15 +568,19 @@ aside {
   flex-direction: column;
   border: 1px solid transparent;
   position: relative;
+
   .btn-group {
     margin-bottom: 10px;
     font-size: 0;
-    > div {
+
+    >div {
       vertical-align: middle;
     }
+
     .input-with-select {
       width: 400px;
     }
+
     .el-radio-group {
       .el-radio-button {
         .el-radio-button__inner {
@@ -532,9 +596,11 @@ aside {
         &:nth-child(n) {
           margin-left: 4px;
         }
+
         &:first-child {
           margin-left: 0;
         }
+
         &.is-active {
           .el-radio-button__inner {
             border: 0 none;
@@ -544,6 +610,7 @@ aside {
         }
       }
     }
+
     .split-line {
       display: inline-block;
       width: 1px;
@@ -552,26 +619,33 @@ aside {
       margin-right: 8px;
       background: var(--leftside-body-border-color);
     }
+
     .header-wrapper {
       display: inline-block;
+
       .el-button {
         float: left;
         height: 32px;
       }
-      .el-button + .el-button {
+
+      .el-button+.el-button {
         margin-left: 8px;
       }
     }
   }
+
   .search-group {
     margin: 10px 0;
+
     .el-button {
       height: 32px;
     }
   }
+
   .filter-group {
     .el-row {
       margin-top: 8px;
+
       .add-row {
         height: 32px;
         width: 32px;
@@ -586,17 +660,21 @@ aside {
       }
     }
   }
+
   .table-content {
     flex: 1;
     overflow: auto;
+
     // border-bottom: 1px solid var(--static-table-wrapper-border-color);
     &.hide-bottom-border {
       border-bottom: 0 none;
     }
+
     .content {
       padding: 24px 79px 0px 20px;
     }
   }
+
   .pagination {
     height: 41px;
     padding-top: 1px;
@@ -604,6 +682,7 @@ aside {
     display: flex;
     align-items: center;
     justify-content: flex-end;
+
     &::before {
       content: '';
       height: 1px;
@@ -615,6 +694,7 @@ aside {
     }
   }
 }
+
 .wd-table-wrapper {
   .pagination {
     height: 41px;
@@ -623,6 +703,7 @@ aside {
     display: flex;
     align-items: center;
     justify-content: flex-end;
+
     &::before {
       content: '';
       height: 1px;
@@ -643,10 +724,13 @@ aside {
     display: flex;
     flex-direction: column;
   }
+
   .el-dialog__body {
     flex: 1;
+
     .dialog-wrapper {
       height: 100%;
+
       .dialog-table {
         height: 100%;
       }
@@ -659,6 +743,7 @@ aside {
   .el-dialog {
     border-radius: 8px;
   }
+
   .el-dialog__body {
     border-radius: 0 0 8px 8px;
   }
@@ -669,6 +754,7 @@ aside {
     height: 36px;
     display: flex;
     align-items: center;
+
     .el-dialog__title {
       font-size: 14px;
       font-weight: 600;
@@ -676,15 +762,19 @@ aside {
       line-height: 22px;
       display: inline-block;
     }
+
     .el-dialog__headerbtn {
       top: 18px;
     }
   }
+
   .el-dialog__footer {
     height: 37px;
     list-style: 36px;
+
     .dialog-footer {
       height: 36px;
+
       .el-button {
         height: 30px;
         min-width: 60px !important;
@@ -699,9 +789,11 @@ div.common-tooltip {
     background-color: var(--basic-bg-color);
     color: var(--basic-font-color);
     border: 1px solid var(--basic-border-color);
-    box-shadow: 0px 0px 16px 0px rgba(0,0,0,0.25);
+    box-shadow: 0px 0px 16px 0px rgba(0, 0, 0, 0.25);
+
     &[x-placement^=bottom] .popper__arrow {
       border-bottom-color: var(--basic-bg-color);
+
       &::after {
         border-bottom-color: var(--basic-bg-color);
       }
@@ -720,11 +812,13 @@ div.tox-tinymce {
   justify-content: space-between;
   flex-wrap: wrap;
 
-  & > .el-radio {
+  &>.el-radio {
     margin-right: 4px;
+
     &:last-child {
       margin-right: 0;
     }
+
     .el-radio__label {
       padding-left: 8px;
     }

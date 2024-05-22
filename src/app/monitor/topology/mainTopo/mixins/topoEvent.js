@@ -170,8 +170,7 @@ export default {
                   } else {
                     if (res.data[name]?.toString()?.includes('bit/s')) {
                       // unit convert
-                      const number = parseInt(res.data[name]);
-                      const size = formatBytes(number / 8);
+                      const size = formatBytes(res.data[name]);
                       valueDom.innerHTML = size + '/s';
                     } else {
                       valueDom.innerHTML = res.data[name];

@@ -209,7 +209,7 @@
                       } else {
                         val = vs[key]
                         if(val != null && val !== '' && metricsItem.unitConverter && metricsItem.unit) {
-                          val = this.__tFormatUnit({value: val, unit: metricsItem.unit})
+                          val = this.__indicatoItemFormatUnit({indicatorName: this.settingData.indicator, itemName: key, value: val, unit: metricsItem.unit})
                         }
                       }
                     }

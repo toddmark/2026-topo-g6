@@ -264,25 +264,25 @@
                       <el-button
                         type="text"
                         @click="customPointDialog = true"
-                        :disabled="ifDetailMode"
+                        v-if="!ifDetailMode"
                         >增加</el-button
                       >
                       <el-button
                         @click="headerOperate('delete')"
                         type="text"
-                        :disabled="ifDetailMode"
+                        v-if="!ifDetailMode"
                         >删除</el-button
                       >
                       <el-button
                         @click="headerOperate('start')"
                         type="text"
-                        :disabled="ifDetailMode"
+                        v-if="!ifDetailMode"
                         >启用</el-button
                       >
                       <el-button
                         @click="headerOperate('stop')"
                         type="text"
-                        :disabled="ifDetailMode"
+                        v-if="!ifDetailMode"
                         >停用</el-button
                       >
                       <div class="header-show">
@@ -574,6 +574,9 @@ export default {
         inDiscard: "",
         outDiscard: "",
       };
+    }
+    if (this.ifDetailMode) {
+      this.linksTableConfig.selectMode = false;
     }
   },
   data() {
