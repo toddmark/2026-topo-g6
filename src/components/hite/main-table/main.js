@@ -177,10 +177,12 @@ export default {
     },
     onSortChange(sort, type) {
       this.sort = sort;
-      if (type == "IP" || type == "ip") {
-        this.sort.type = "IP";
-      } else {
-        this.sort.type = "";
+      if(this.sort != null) {
+        if (type == "IP" || type == "ip") {
+          this.sort.type = "IP";
+        } else {
+          this.sort.type = "";
+        }
       }
       this.loadPage();
     },
