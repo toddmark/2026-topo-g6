@@ -340,7 +340,7 @@ export default {
 
   mounted() {
     this.initTopo();
-    // setInterval(() => {
+    // const testMock = setTimeout(() => {
     //   const mock = {
     //     topology_alarm: [
     //       {
@@ -377,14 +377,14 @@ export default {
     //     ],
     //     topology_line_working_state_change: [
     //       {
-    //         resourceId: 2986,
+    //         resourceId: 2135,
     //         workingState: "offline",
     //       },
     //     ],
     //   };
     //   // this.listenWebsocket(mock);
-    //   // this.listenLineColorStyle(mock);
-    //   this.listenLineDashStyle(mock);
+    //   this.listenLineColorStyle(mock);
+    //   // this.listenLineDashStyle(mock);
     // }, 4000);
     this.resizeObserver = new ResizeObserver((entries) => {
       for (const entry of entries) {
@@ -1091,8 +1091,8 @@ export default {
         this.deleteElementIds = [];
         this.deleteLineIds = [];
 
+        this.unSaveChange = false;
         if (res.status === 200) {
-          this.unSaveChange = false;
           this.getTopologyData(this.currentTopoId, () => {
             this.isSaving = false;
             if (fn) {
@@ -1120,7 +1120,7 @@ export default {
     async delete() {
       // 查询所有选中的元素
       const nodes = this.graph.findAllByState("node", "selected");
-      const edges = this.graph.findAllByState("edge", "selected");
+      let edges = this.graph.findAllByState("edge", "selected");
       const combos = this.graph
         .getCombos()
         .filter((item) => item.hasState("selected"));
@@ -1187,6 +1187,8 @@ export default {
         this.graph.removeItem(item);
       });
 
+      // 因为节点删除有可能链路已经删除，所以需要重新找线
+      edges = this.graph.findAllByState("edge", "selected");
       edges.forEach((item) => {
         const model = item.getModel();
         isDelete = true;
@@ -1597,9 +1599,10 @@ export default {
           const model = item.getModel();
           if (linesChangeResourceIds.includes(model.resourceId)) {
             // 画布更新
-            item.update({
-              workingState: linesChange[model.resourceId].workingState,
-            });
+            const model = item.getModel();
+            model.workingState = linesChange[model.resourceId].workingState;
+            const newModel = edgesToG6([model], this.config, this.graph)[0];
+            item.update(newModel);
           }
         });
       }

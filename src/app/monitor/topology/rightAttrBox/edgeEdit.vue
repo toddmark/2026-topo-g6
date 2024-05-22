@@ -8,27 +8,23 @@
   >
     <el-collapse class="collapse" @change="handleChange" v-model="name">
       <el-collapse-item title="基本信息" name="1">
-        <!-- 示意链路 -->
-        <hite-form-item v-if="!form.resourceId" label="链路名称" iStyle=".">
-          <hite-input
-            :maxlength="50"
-            @blur="updateNodeInfo"
-            v-model="form.config.labelName"
-            :class="form.resourceId && 'short-width-for-reset'"
-          ></hite-input>
-          <!-- <span v-if="form.resourceId" class="label-reset" @click="labelReset">
-            <hite-svg-theme class="icon" :icon="'#icon-zhongzhi'" />
-          </span> -->
-        </hite-form-item>
-        <hite-form-item v-if="!form.resourceId" label="链路下标" iStyle=".">
-          <hite-switch
-            v-model="form.showLabel"
-            :active-value="true"
-            :inactive-value="false"
-            @change="updateNodeInfo"
-          >
-          </hite-switch>
-        </hite-form-item>
+        <div v-if="!form.resourceId" class="multi-label-container">
+          <span class="iconfont icon-cuowutishi multi-label-icon"></span>
+          <span class="multi-label-tip">勾选链路下标显示内容</span>
+          <hite-form-item :label="linkLabelOptions[0].label" iStyle=".">
+            <hite-input
+              :maxlength="50"
+              @blur="updateNodeInfo"
+              v-model="form.config.labelName"
+              class="multi-label-input"
+            ></hite-input>
+            <hite-checkbox
+              class="multi-label-checkbox"
+              :value="form.showLabel"
+              @change="virtualEdgeLabel"
+            />
+          </hite-form-item>
+        </div>
 
         <!-- 物理链路 -->
         <div v-if="form.resourceId" class="multi-label-container">
@@ -644,6 +640,11 @@ export default {
         this.$attrs.graph
       )[0];
       this.$emit("updateNodeInfo", result);
+    },
+
+    virtualEdgeLabel() {
+      this.form.showLabel = !this.form.showLabel;
+      this.emitUpdateNodeInfo();
     },
   },
 };

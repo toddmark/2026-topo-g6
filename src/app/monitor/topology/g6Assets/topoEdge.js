@@ -155,11 +155,13 @@ const TopoEdge = (options, unregister) => {
       let pointValue = 0.2;
       if (totalLength <= 200) {
         pointValue = 0.4
-      } else if (totalLength < 300 && totalLength > 200) {
+      } else if (totalLength <= 250 && totalLength > 200) {
+        pointValue = 0.35
+      } else if (totalLength <= 300 && totalLength > 250) {
         pointValue = 0.3
-      } else if (totalLength <= 300) {
-        pointValue = 0.2
-      } else if (totalLength > 300 && totalLength <= 1200) {
+      } else if (totalLength <= 350 && totalLength > 300) {
+        pointValue = 0.25
+      } else if (totalLength > 350 && totalLength <= 1200) {
         const ratio = Math.round((totalLength - 200) / 100);
         pointValue = 0.2 - ratio * 0.01
       } else {
