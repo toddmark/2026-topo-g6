@@ -104,9 +104,12 @@ export default {
       })
     },
     goback() {
-      this.$toPage({
-        name: 'program'
-      }, true)
+      this.$backPage({
+        to: {
+          name: "program",
+        },
+        close: true,
+      });
     },
     goEdit() {
       this.$toPage({

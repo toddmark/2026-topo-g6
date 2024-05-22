@@ -85,9 +85,9 @@ export default {
           topics: "report_template_change"
         },
         columns:[
-          { name: "name", label: "模板名称", width:120}, 
-          { name: "version", label: "模板版本", width:80}, 
-          { name: "description", label: "描述", width:150, sortable:false}, 
+          { name: "name", label: "模板名称", width:120},
+          { name: "version", label: "模板版本", width:80},
+          { name: "description", label: "描述", width:150, sortable:false},
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
           { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true},
         ],
@@ -182,7 +182,7 @@ export default {
                           value = []
                         }
                       }
-                    }        
+                    }
                     this.$set(this.form.params, p.name, value)
                     if(p.meta && p.meta.split(',').length > 0) {
                       this.$set(this.childFilter, p.name, p.meta)
@@ -282,9 +282,12 @@ export default {
           cancelButtonText: '取消',
           type: 'warning'
         }).then(() => {
-          this.$toPage({
-            name: 'reportRule'
-          }, true)
+          this.$backPage({
+            to: {
+              name: "reportRule",
+            },
+            close: true,
+          });
         }).catch(() => {
           this.$message({
             type: 'info',
@@ -292,9 +295,12 @@ export default {
           })
         })
       } else {
-        this.$toPage({
-          name: 'reportRule'
-        }, true)
+        this.$backPage({
+          to: {
+            name: "reportRule",
+          },
+          close: true,
+        });
       }
     },
     reportRuleAdd() {
@@ -421,7 +427,7 @@ export default {
             { validator: (rule, value, callback) => this.checkParamRelation(callback, p.relation), trigger: 'change' }
           ]
         }
-        if(p.type == 'ResourceClass') {        
+        if(p.type == 'ResourceClass') {
           this.$set(this.form.params, p.name, '')
           if(p.meta && p.meta.split(',').length > 0) {
             this.$set(this.childFilter, p.name, p.meta)

@@ -122,7 +122,7 @@ export default {
               this.form.items.forEach(item => {
                 item.flag = '1'
               })
-            }     
+            }
           }
           programService.getProgramByResourceClassAndName(this.queryResourceClass, this.form.name).then(res => {
             this.programData = res.data
@@ -134,9 +134,12 @@ export default {
       })
     },
     goback() {
-      this.$toPage({
-        name: 'metrics'
-      }, true)
+      this.$backPage({
+        to: {
+          name: "metrics",
+        },
+        close: true,
+      });
     },
     goEdit() {
       this.$toPage({

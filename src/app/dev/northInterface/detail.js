@@ -149,12 +149,7 @@ export default {
       });
     },
     goback() {
-      this.$toPage(
-        {
-          name: "northInterface",
-        },
-        true
-      );
+      this.$backPage({ to: { name: "northInterface" }, close: true });
     },
     goEdit() {
       this.$toPage(

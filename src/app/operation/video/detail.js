@@ -76,12 +76,12 @@ export default {
         if (action !== "confirm") return;
       }
 
-      this.$toPage(
-        {
+      this.$backPage({
+        to: {
           name: "videoRules",
         },
-        true
-      );
+        close: true,
+      });
     },
     goEdit() {
       this.$toPage(

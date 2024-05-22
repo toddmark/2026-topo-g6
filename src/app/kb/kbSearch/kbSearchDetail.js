@@ -41,7 +41,7 @@ export default {
             const { label, originalContent } = data;
             // tags为string，逗号拼接tag name
             const tags = typeof data.tags === "string" && data.tags.length ? data.tags.split(",") : [];
-            
+
             this.label = label;
             this.originalContent = originalContent || "";
             this.tags = tags;
@@ -53,9 +53,7 @@ export default {
     },
     // 返回
     goback() {
-      this.$toPage({
-        name: 'knowledge'
-      }, true)
+      this.$backPage({ to: { name: "knowledge" }, close: true });
     },
   },
 };

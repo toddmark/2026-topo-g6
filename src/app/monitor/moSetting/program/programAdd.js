@@ -84,10 +84,10 @@ export default {
         selectMode: "single",
         columns: [
           { name: "name", label: "指标标识", width:100},
-          { name: "label", label: "指标名称", width:120, type:"template" }, 
-          { name: "type", label: "指标分类", type:"enum", enum: "monitor_indicator_type", width:80}, 
-          { name: "resourceClass", label: "来源", type: 'meta', search: false, width:80}, 
-          { name: "description", label: "描述", width:150, sortable:false }, 
+          { name: "label", label: "指标名称", width:120, type:"template" },
+          { name: "type", label: "指标分类", type:"enum", enum: "monitor_indicator_type", width:80},
+          { name: "resourceClass", label: "来源", type: 'meta', search: false, width:80},
+          { name: "description", label: "描述", width:150, sortable:false },
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
           { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true}
         ],
@@ -111,9 +111,12 @@ export default {
       this.form.script = val
     },
     goback() {
-      this.$toPage({
-        name: 'program'
-      }, true)
+      this.$backPage({
+        to: {
+          name: "program",
+        },
+        close: true,
+      });
     },
     save() {
       if(this.form.type == 'snmp') {
@@ -146,7 +149,7 @@ export default {
               return false
             }
           }
-  
+
           let new_optionName = Array.from(new Set(optionName))
           let new_optionLabel = Array.from(new Set(optionLabel))
           if (new_optionName.length != this.form.parameters.params.length
@@ -157,7 +160,7 @@ export default {
             });
             return false;
           }
-  
+
           if (this.form.script == '') {
             this.$message({
               message: '请输入脚本',
@@ -165,18 +168,18 @@ export default {
             });
             return false;
           }
-  
+
           if (this.form.label == '')
             this.form.label = this.form.name
           this.back = this.form
-  
+
           programService.addProgram(this.back).then(res => {
             if (res.status === 200) {
               this.$message({
                 message: "保存成功",
                 type: 'success'
               });
-  
+
               this.$toPage({
                 name: 'programEdit',
                 params: {

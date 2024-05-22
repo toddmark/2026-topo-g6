@@ -107,9 +107,12 @@ export default {
       })
     },
     goback() {
-      this.$toPage({
-        name: 'trap'
-      }, true)
+      this.$backPage({
+        to: {
+          name: "trap",
+        },
+        close: true,
+      });
     },
     formatterTime(time) {
       if(!time) {

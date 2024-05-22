@@ -41,9 +41,7 @@ export default {
           cancelButtonText: '取消',
           type: 'warning'
         }).then(() => {
-          this.$toPage({
-            name: 'pcb'
-          }, true)
+          this.$backPage({ to: { name: "pcb" }, close: true });
         }).catch(() => {
           this.$message({
             type: 'info',
@@ -51,9 +49,7 @@ export default {
           })
         })
       } else {
-        this.$toPage({
-          name: 'pcb'
-        }, true)
+        this.$backPage({ to: { name: "pcb" }, close: true });
       }
     },
     save() {

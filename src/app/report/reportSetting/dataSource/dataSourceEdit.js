@@ -68,7 +68,7 @@ export default {
           if(this.form.dsType === 'JDBC') {
             this.dsForm = {
               dbType: data.dbType,
-              description: data.description, 
+              description: data.description,
               url: data.url,
               username: data.username,
               password: data.password,
@@ -76,7 +76,7 @@ export default {
           } else if(this.form.dsType === 'PERFORMANCE') {
             this.dsForm = {
               dbType: data.dbType,
-              description: data.description, 
+              description: data.description,
             }
           }
         } else {
@@ -98,9 +98,12 @@ export default {
           cancelButtonText: '取消',
           type: 'warning'
         }).then(() => {
-          this.$toPage({
-            name: 'dataSource'
-          }, true)
+          this.$backPage({
+            to: {
+              name: "dataSource",
+            },
+            close: true,
+          });
         }).catch(() => {
           this.$message({
             type: 'info',
@@ -108,9 +111,12 @@ export default {
           })
         })
       } else {
-        this.$toPage({
-          name: 'dataSource'
-        }, true)
+        this.$backPage({
+          to: {
+            name: "dataSource",
+          },
+          close: true,
+        });
       }
     },
     dataSourceAdd() {

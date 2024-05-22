@@ -89,13 +89,13 @@ export default {
           const p1 = this.getCategoryInfo(this.form.categoryId);
           ps.push(p1)
         }
-    
+
         // 如果params中存在知识id，那么回显
         if (this.form.id) {
           const p2 = this.queryDetail(this.form.id);
           ps.push(p2)
         }
-    
+
         // 查询标签选项
         const p3 = this.queryTags();
         ps.push(p3)
@@ -166,9 +166,7 @@ export default {
           cancelButtonText: '取消',
           type: 'warning'
         }).then(() => {
-          this.$toPage({
-            name: 'kbManagement'
-          }, true)
+          this.$backPage({ to: { name: "kbManagement" }, close: true });
         }).catch(() => {
           this.$message({
             type: 'info',
@@ -176,9 +174,7 @@ export default {
           })
         })
       } else {
-        this.$toPage({
-          name: 'kbManagement'
-        }, true)
+        this.$backPage({ to: { name: "kbManagement" }, close: true });
       }
     },
     // 跳转到编辑页
@@ -211,7 +207,7 @@ export default {
           form.tags = form.tags.join(",");
 
           let content = "";
-          
+
           if (typeof form.originalContent === "string" && form.originalContent.length) {
             let divDom = document.createElement("div");
             divDom.innerHTML = form.originalContent;
@@ -220,7 +216,7 @@ export default {
           }
 
           form.content = content;
-          
+
           request(form).then(res => {
             if (res.status === 200) {
               this.$message({

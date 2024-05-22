@@ -66,9 +66,12 @@ export default {
       })
     },
     goback() {
-      this.$toPage({
-        name: 'ipManagement'
-      }, true)
+      this.$backPage({
+        to: {
+          name: "ipManagement",
+        },
+        close: true,
+      });
     },
   },
 };

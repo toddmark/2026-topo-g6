@@ -46,7 +46,7 @@ export default {
     const defaultForm = getDefaultForm();
     defaultForm.enable = this.ifAddMode;
     defaultForm.id = parseParam(this.$route.params.id);
-    
+
     this.form = defaultForm;
 
     this.initNoticeMethodOpts();
@@ -215,12 +215,12 @@ export default {
           type: "warning",
         })
           .then(() => {
-            this.$toPage(
-              {
+            this.$backPage({
+              to: {
                 name: "noticeMethod",
               },
-              true
-            );
+              close: true,
+            });
           })
           .catch(() => {
             this.$message({
@@ -229,12 +229,12 @@ export default {
             });
           });
       } else {
-        this.$toPage(
-          {
+        this.$backPage({
+          to: {
             name: "noticeMethod",
           },
-          true
-        );
+          close: true,
+        });
       }
     },
     // 跳转到编辑页

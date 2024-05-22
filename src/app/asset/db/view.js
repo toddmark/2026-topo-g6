@@ -29,7 +29,7 @@ export default {
       formName = this.__getMetaForm(this.meta, "ASSET", "config");
     }
     this.formName = formName;
-    
+
     let res = await formService.get(this.formName);
     if (res.status == 200) {
       this.form = res.data;
@@ -48,7 +48,7 @@ export default {
   },
   methods: {
     goback() {
-      this.$toPage("assetDB", true);
+      this.$backPage({ to: { name: "assetDB" }, close: true });
     },
     toAdd(){
     },

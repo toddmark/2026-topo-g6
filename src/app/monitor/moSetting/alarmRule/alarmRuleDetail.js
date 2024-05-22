@@ -155,12 +155,15 @@ export default {
       })
     },
     goback() {
-      this.$toPage({
-        name: 'alarmRule',
-        query: {
-          resourceClass: this.form.resourceClass
-        }
-      }, true)
+      this.$backPage({
+        to: {
+          name: "alarmRule",
+          query: {
+            resourceClass: this.form.resourceClass,
+          },
+        },
+        close: true,
+      });
     },
     goEdit() {
       this.$toPage({

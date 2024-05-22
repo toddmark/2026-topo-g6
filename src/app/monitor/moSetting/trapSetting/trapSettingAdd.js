@@ -142,9 +142,12 @@ export default {
           cancelButtonText: '取消',
           type: 'warning'
         }).then(() => {
-          this.$toPage({
-            name: 'logRule'
-          }, true)
+          this.$backPage({
+            to: {
+              name: "logRule",
+            },
+            close: true,
+          });
         }).catch(() => {
           this.$message({
             type: 'info',
@@ -152,9 +155,12 @@ export default {
           })
         })
       } else {
-        this.$toPage({
-          name: 'logRule'
-        }, true)
+        this.$backPage({
+          to: {
+            name: "logRule",
+          },
+          close: true,
+        });
       }
     },
     queryNoticeMethodOptions() {

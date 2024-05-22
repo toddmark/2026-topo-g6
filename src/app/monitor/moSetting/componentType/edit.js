@@ -43,7 +43,7 @@ export default {
         dataType: [
           { required: true, message: '不能为空', trigger: 'change' }
         ],
-      },      
+      },
       tableConfig: {
         selectMode: false,
         cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
@@ -69,7 +69,7 @@ export default {
             { label: "修改", icon: "edit", act: this.editProp },
             { label: "删除", icon: "delete", act: this.delProp, validate: (row, index) => {
               return row.flag == "1";
-            } 
+            }
           }]
         },
         sort: {},
@@ -130,9 +130,12 @@ export default {
           cancelButtonText: '取消',
           type: 'warning'
         }).then(() => {
-          this.$toPage({
-            name: 'componentType'
-          }, true)
+          this.$backPage({
+            to: {
+              name: "componentType",
+            },
+            close: true,
+          });
         }).catch(() => {
           this.$message({
             type: 'info',
@@ -140,9 +143,12 @@ export default {
           })
         })
       } else {
-        this.$toPage({
-          name: 'componentType'
-        }, true)
+        this.$backPage({
+          to: {
+            name: "componentType",
+          },
+          close: true,
+        });
       }
     },
     goAdd() {
@@ -163,7 +169,7 @@ export default {
             return false
           }
           if (this.form.label == '') {
-            this.form.label = this.form.name 
+            this.form.label = this.form.name
           }
           if (Object.keys(this.form.properties).length === 0) {
             this.$message({
@@ -176,7 +182,7 @@ export default {
             if (res.status === 200) {
               this.$message({
                 message: "保存成功",
-                type: 'success'                                
+                type: 'success'
               });
               // this.$toPage({ name: 'componentType' }, true)
               this.getComponentType().then(() => {
@@ -208,7 +214,7 @@ export default {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
-      }).then(() => { 
+      }).then(() => {
         this.propertiesArray.splice(this.propertiesArray.findIndex(item => item.name == name), 1)
         Reflect.deleteProperty(this.form.properties, name)
       })

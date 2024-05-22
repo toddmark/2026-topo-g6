@@ -165,7 +165,7 @@ export default {
                   let value = ''
                   if(paramValues != null) {
                     value = paramValues.value != null && typeof paramValues.value == 'string' && paramValues.value.split(',').length > 0? paramValues.value.split(','): paramValues.value
-                  } 
+                  }
                   this.$set(this.form.params, p.name, value)
                   if(p.meta && p.meta.split(',').length > 0) {
                     // this.childFilter[p.name] = p.meta
@@ -245,9 +245,12 @@ export default {
       })
     },
     goback() {
-      this.$toPage({
-        name: 'reportRule'
-      }, true)
+      this.$backPage({
+        to: {
+          name: "reportRule",
+        },
+        close: true,
+      });
     },
     goEdit() {
       this.$toPage({

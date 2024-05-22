@@ -181,12 +181,7 @@ export default {
 
   methods: {
     goback() {
-      this.$toPage(
-        {
-          name: "syslog",
-        },
-        true
-      );
+      this.$backPage({ to: { name: "syslog" }, close: true });
     },
     getSyslog() {
       syslogSettingService.syslogId(this.form.id).then((res) => {

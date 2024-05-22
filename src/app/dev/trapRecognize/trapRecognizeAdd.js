@@ -47,9 +47,7 @@ export default {
           cancelButtonText: '取消',
           type: 'warning'
         }).then(() => {
-          this.$toPage({
-            name: 'trapRecognize'
-          }, true)
+          this.$backPage({ to: { name: "trapRecognize" }, close: true });
         }).catch(() => {
           this.$message({
             type: 'info',
@@ -57,9 +55,7 @@ export default {
           })
         })
       } else {
-        this.$toPage({
-          name: 'trapRecognize'
-        }, true)
+        this.$backPage({ to: { name: "trapRecognize" }, close: true });
       }
     },
     save() {
