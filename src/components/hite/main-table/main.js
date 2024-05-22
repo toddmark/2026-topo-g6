@@ -248,12 +248,12 @@ export default {
 
                   })
                   ks && ks.length > 0 && config.filters.push({
-                      column: col.value,
-                      type: col.type,
-                      comparison: "LIKE",
-                      params: ks.join(','),
-                      condition: "or"
-                    })
+                    column: col.value,
+                    type: col.type,
+                    comparison: "LIKE",
+                    params: ks.join(','),
+                    condition: "or"
+                  })
                 } else {
                   for (let option of options) {
                     if (option.label.toLowerCase().includes(this.search.keywords.toLowerCase())) {
@@ -271,22 +271,29 @@ export default {
                 }
               } else if (col.options != undefined && col.options.length > 0) {
                 let arr = [];
-                for (let option of col.options) {
-                  if (option.label.toLowerCase().includes(this.search.keywords.toLowerCase())) {
-                    arr.push(option.value)
-                  }
-                }
                 if(col.enumMultiple) {
-                  arr && arr.length > 0 && arr.forEach(k => {
-                    config.filters.push({
-                      column: col.value,
-                      type: col.type,
-                      comparison: "LIKE",
-                      params: k,
-                      condition: "or"
-                    })
+                  const keywordsArr = this.search.keywords.split(',')
+                  keywordsArr.forEach(keywords => {
+                    for (let option of col.options) {
+                      if (option.label.toLowerCase().includes(keywords.toLowerCase())) {
+                        arr.push(option.value)
+                      }
+                    }
+
+                  })
+                  arr && arr.length > 0 && config.filters.push({
+                    column: col.value,
+                    type: col.type,
+                    comparison: "LIKE",
+                    params: arr.join(','),
+                    condition: "or"
                   })
                 } else {
+                  for (let option of col.options) {
+                    if (option.label.toLowerCase().includes(this.search.keywords.toLowerCase())) {
+                      arr.push(option.value)
+                    }
+                  }
                   arr && arr.length > 0 && config.filters.push({
                     column: col.value,
                     type: col.type,
