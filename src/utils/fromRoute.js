@@ -29,9 +29,10 @@ export const bindFromRouteToNextPageVnode = (params = {}) => {
 // 返回上个页面时，判断是否存在__fromRoute，有则使用该参数跳转
 export const getBackPageParams = (params = {}) => {
   const { vm: currentVm, to, close, backToFrom = true } = params;
+  const toIsObject = isObject(to);
   const { __fromRoute } = currentVm;
 
-  if (__fromRoute && backToFrom) {
+  if (toIsObject && __fromRoute && backToFrom) {
     const { name } = __fromRoute;
     return { to: { ...to, name }, close };
   } else {
