@@ -879,14 +879,25 @@ const isWholeNetTopo = (name) => {
 }
 
 const formatBytes = (bytes, decimals = 2) => {
-  if (!+bytes) return '0 Bytes'
+  // if (!+bytes) return '0 Bytes'
+  if (bytes.toString().includes('bit/s')) {
+    if (bytes.toString().includes('E')) {
+      bytes = bytes.replace('bit/s', '');
+      const [value, unit] = bytes.split('E');
+      bytes = parseFloat(value / 8) * Math.pow(10, unit);
+    } else {
+      bytes = parseFloat(bytes) / 8;
+    }
+  }
 
   const k = 1024
   const dm = decimals < 0 ? 0 : decimals
   const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB']
 
   const i = Math.floor(Math.log(bytes) / Math.log(k))
-
+  if (isNaN(i) || !isFinite(i)) {
+    return '0 bit'
+  }
   return `${parseFloat((bytes / Math.pow(k, i)).toFixed(dm))} ${sizes[i]}`
 }
 
