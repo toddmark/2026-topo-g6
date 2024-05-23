@@ -221,3 +221,13 @@ export default {
   },
 };
 </script>
+<style lang="scss" scoped>
+.static-table-container .static-table-wrapper {
+  ::v-deep {
+    .cell {
+      padding-left: 10px;
+      padding-right: 10px;
+    }
+  }
+}
+</style>
