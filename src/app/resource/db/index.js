@@ -25,6 +25,7 @@ export default {
     }
   },
   created() {
+    this.getWebcamMetas()
   },
   mounted() {
     this.refreshTree();
@@ -48,7 +49,18 @@ export default {
         visible: false,
         meta: ""
       },
-      isExport: false
+      isExport: false,
+      metaClassForm: {
+        metaClass: ''
+      },
+      metaClassRules: {
+        metaClass: [
+          { required: true, message: '不能为空', trigger: 'change' }
+        ],
+      },
+      metaClassOptions: [],
+      selectedMetaClassList: [],
+      dialogUpdateMetaClassVisible: false
     }
   },
   methods: {
@@ -187,6 +199,115 @@ export default {
       this.$nextTick(() => {
         this.isExport = false
       })
+    },
+    getWebcamMetas() {
+      const metas = this.__getMetaClass('webcam')
+      console.log('metas:', metas);
+      this.metaClassOptions = []
+      if(metas && metas.children && metas.children.length > 0) {
+        this.metaClassOptions = metas.children.map(child => ({ label: child.label, value: child.name }))
+      }
+    },
+    openUpdateMetaClass() {
+      let selection = this.$refs.table.getSelection();
+      if (selection.length === 0) {
+        this.$message({
+          message: '请至少选择一条记录，再批量修改类型',
+          type: 'warning'
+        });
+        return;
+      }
+      this.selectedMetaClassList = selection
+      this.dialogUpdateMetaClassVisible = true
+    },
+    updateMetaClass(row) {
+      this.selectedMetaClassList = [row]
+      this.dialogUpdateMetaClassVisible = true
+    },
+    dialogUpdateMetaClassClose() {
+      this.metaClassForm.metaClass = ''
+      this.dialogUpdateMetaClassVisible = false
+      this.selectedMetaClassList = []
+    },
+    confirmUpdateMetaClass() {
+      this.$refs.metaClassForm.validate(async (valid) => {
+        if (valid) {
+          const selectedMetaClassListCopy = JSON.parse(JSON.stringify(this.selectedMetaClassList))
+          // 要删除的IP设备数据列表循环
+            selectedMetaClassListCopy.forEach(select => {
+              select.metaClass = this.metaClassForm.metaClass
+              const id = select.id
+              const config = { filters: [], pageNum: 1, pageSize: 10000 };
+              // 查询物理链路的fromId或者toId等于该循环的ID。删除它们，然后再创建物理链路(fromId或者toId更新为创建后的ip设备的id)
+              const fromIdFilters = this.__newFilter({column: 'fromId', comparison: 'EQ', params: id, condition: 'OR'})
+              const toIdFilters = this.__newFilter({column: 'toId', comparison: 'EQ', params: id, condition: 'OR'})
+              config.filters.push(fromIdFilters)
+              config.filters.push(toIdFilters)
+              const formName = this.__getMetaForm('PhysicalLink', "RESOURCE", "config");
+              formDataService.page(formName, config, 'PhysicalLink').then(res => {
+                  if (res.status == 200) {
+                      const linkList = getArray(res.data?.rows);
+                      //先删除IP设备数据
+                      formDataService.deletes(this.formName, id).then(res => {
+                          if (res.status == 200) {
+                              
+                              Reflect.deleteProperty(select, 'id');
+                              //新增IP设备数据
+                              formDataService.save(this.formName, select).then(res => {
+                                  if (res.status == 200) {
+                                    const newId = res.data.id
+                                    if(linkList && linkList.length > 0) {
+                                      for(const link of linkList) {
+                                        if(link.fromId === id) {
+                                          link.fromId = newId
+                                        }
+                                        if(link.toId === id) {
+                                          link.toId = newId
+                                        }
+                                        //删除物理链路
+                                        formDataService.deletes(formName, link.id).then(res => {
+                                          if (res.status == 200) {
+                                            Reflect.deleteProperty(link, 'id');
+                                            formDataService.save(formName, link).then(res => {
+                                              if (res.status == 200) {
+                                                this.metaClassForm.metaClass = ''
+                                                this.dialogUpdateMetaClassVisible = false
+                                                this.$success("修改类型成功");
+                                              }else{
+                                                this.$errorTip("保存失败:" +res.message);
+                                                }
+                                            })
+                                          } else {
+                                            this.$error("删除失败", res);
+                                          }
+
+                                        })
+                                      }
+                                    }
+                                  }else{
+                                  this.$errorTip("保存失败:" +res.message);
+                                  }
+                              }).catch(err => {
+                                  this.$errorTip("保存失败");
+                              })
+                          } else {
+                              this.$error("删除失败", res);
+                          }
+                      })
+                  } else {
+                  // this.$message.error("数据读取失败:" + res.message);
+                  this.$errorTip("数据读取失败:" + res.message);
+                  }
+              }).catch(err => {
+                  // this.$message.error("数据读取失败:" + err);
+                  this.$errorTip("数据读取失败:" + err);
+              });
+        
+          })
+        } else {
+          return false
+        }
+      })
     }
   },
   watch: {
@@ -224,6 +345,14 @@ export default {
                     act: this.rowAction
                   }]
               };
+              if(node.data.name === 'ipDevice') {
+                operation.actions.splice(1, 0, {
+                  name: "updateMetaClass",
+                  label: "修改类型",
+                  icon: "&#xe62a;",
+                  act: this.updateMetaClass
+                })
+              }
               let tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);
               tableConfig.refresh = {topics: "meta_object_resource_change"};
               this.tableConfig = tableConfig;
