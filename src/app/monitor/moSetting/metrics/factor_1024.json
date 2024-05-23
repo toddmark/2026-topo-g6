@@ -1,6 +1,5 @@
 {
-  "sfpDiag": ["bitRate", "txPowerBm", "rxPowerBm", "rxPowerLowAlarm", "rxPowerHighAlarm", "txPowerLowAlarm", "txPowerHighAlarm"],
-  "switch_ps": ["power"],
+  "sfpDiag": ["bitRate"],
   "switch_process": ["memAllocated", "memFreed"],
   "ifstream": ["ifSpeed", "ifHCInOctets", "ifHCOutOctets", "octets"],
   "iftable": ["ifSpeed"],
@@ -10,7 +9,6 @@
   "cs_fs_summary": ["total", "used", "free"],
   "cs_fs": ["total", "used", "free"],
   "cs_process": ["size", "vsize"],
-  "host_ps": ["power"],
   "hikPerf": ["diskSize", "memSize"],
   "link_status": ["ifHCInOctets", "ifHCOutOctets", "octets"]
 }
