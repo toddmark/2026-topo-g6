@@ -144,7 +144,7 @@ const TopoNode = (options, unregister) => {
 
               switch (whichLabel) {
                 case nodeLabelOptions[0].value:
-                  label = cfg.label || customLabel || "";
+                  label = cfg.config.customLabel || customLabel || "";
                   break;
                 case nodeLabelOptions[1].value:
                   // resourceName

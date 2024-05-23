@@ -6,6 +6,90 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "40453624",
+      "name": "清空已删除",
+      "font_class": "qingkongyishanchu",
+      "unicode": "e6be",
+      "unicode_decimal": 59070
+    },
+    {
+      "icon_id": "40307916",
+      "name": "健康报告-画面遮挡",
+      "font_class": "jiankangbaogao-huamianzhedang",
+      "unicode": "e6bd",
+      "unicode_decimal": 59069
+    },
+    {
+      "icon_id": "40307880",
+      "name": "健康报告-雪花噪声",
+      "font_class": "jiankangbaogao-xuehuazaosheng",
+      "unicode": "e6b6",
+      "unicode_decimal": 59062
+    },
+    {
+      "icon_id": "40307877",
+      "name": "健康报告-色度异常",
+      "font_class": "jiankangbaogao-seduyichang",
+      "unicode": "e6b7",
+      "unicode_decimal": 59063
+    },
+    {
+      "icon_id": "40307878",
+      "name": "健康报告-图像模糊",
+      "font_class": "jiankangbaogao-tuxiangmohu",
+      "unicode": "e6b8",
+      "unicode_decimal": 59064
+    },
+    {
+      "icon_id": "40307874",
+      "name": "健康报告-条纹噪声",
+      "font_class": "jiankangbaogao-tiaowenzaosheng",
+      "unicode": "e6b9",
+      "unicode_decimal": 59065
+    },
+    {
+      "icon_id": "40307876",
+      "name": "健康报告-画面抖动",
+      "font_class": "jiankangbaogao-huamiandoudong",
+      "unicode": "e6ba",
+      "unicode_decimal": 59066
+    },
+    {
+      "icon_id": "40307875",
+      "name": "健康报告-亮度异常",
+      "font_class": "jiankangbaogao-liangduyichang",
+      "unicode": "e6bb",
+      "unicode_decimal": 59067
+    },
+    {
+      "icon_id": "40307873",
+      "name": "健康报告-画面冻结",
+      "font_class": "jiankangbaogao-huamiandongjie",
+      "unicode": "e6bc",
+      "unicode_decimal": 59068
+    },
+    {
+      "icon_id": "40307881",
+      "name": "健康报告-信号丢失",
+      "font_class": "jiankangbaogao-xinhaodiushi",
+      "unicode": "e6b4",
+      "unicode_decimal": 59060
+    },
+    {
+      "icon_id": "40307879",
+      "name": "健康报告-位置偏差",
+      "font_class": "jiankangbaogao-weizhipiancha",
+      "unicode": "e6b5",
+      "unicode_decimal": 59061
+    },
+    {
+      "icon_id": "40302209",
+      "name": "IP定位",
+      "font_class": "IPdingwei",
+      "unicode": "e6b3",
+      "unicode_decimal": 59059
+    },
+    {
       "icon_id": "40235697",
       "name": "网段过滤",
       "font_class": "a-Group8315",
