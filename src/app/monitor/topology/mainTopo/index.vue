@@ -83,6 +83,12 @@
       @updateTopoConfig="updateTopoConfig"
     />
 
+    <CleanDeletedVue
+      ref="cleanDeleted"
+      :deletedNodes="deletedNodes"
+      @batchDelete="batchDelete"
+    />
+
     <!-- ↓ 右键菜单组件 ↓ -->
     <PingVue v-if="pingConfig && pingConfig.visible" :config="pingConfig" />
     <SnmpConnVue
@@ -172,6 +178,7 @@ import SshVue from "@/app/components/protocols/ssh/index.vue";
 import SnmpVue from "@/app/components/protocols/snmp/index.vue";
 import TelnetVue from "@/app/components/protocols/telnet/index.vue";
 import OnvifVue from "@/app/components/protocols/onvif/index.vue";
+import CleanDeletedVue from "../childComps/CleanDeleted.vue";
 
 // 工具
 import registryTopoNode from "../g6Assets/topoNode";
@@ -290,6 +297,7 @@ export default {
     TelnetVue,
     OnvifVue,
     DownLinkDialog,
+    CleanDeletedVue,
   },
   computed: {
     isEdit() {
@@ -335,6 +343,7 @@ export default {
       loadTopo: false,
       resizeObserver: null,
       topoAlarmWidth: 1420,
+      deletedNodes: [],
     };
   },
 
@@ -517,6 +526,30 @@ export default {
             let deleted = false;
             if (!isVirtualNode(element)) {
               if (!existedResourceIds.includes(element.resourceId)) {
+                // 资源被删除
+                if (!element.ip) {
+                  console.log("elem", element);
+                }
+                this.deletedNodes.push({
+                  id: element.id,
+                  ip: element.ip,
+                  resourceClass: element.resourceClass,
+                });
+                this.deletedNodes.sort((a, b) => {
+                  const num1 = Number(
+                    a.ip
+                      .split(".")
+                      .map((num) => `000${num}`.slice(-3))
+                      .join("")
+                  );
+                  const num2 = Number(
+                    b.ip
+                      .split(".")
+                      .map((num) => `000${num}`.slice(-3))
+                      .join("")
+                  );
+                  return num1 - num2;
+                });
                 if (!element.config) {
                   element.config = {
                     hasDeleted: true,
@@ -1214,6 +1247,20 @@ export default {
       }
     },
 
+    batchDelete(val) {
+      val.forEach((item) => {
+        const node = this.graph.findById(item);
+        if (node) {
+          console.log("🚀 ~ val.forEach ~ node:", node)
+          this.graph.removeItem(node);
+        }
+      });
+    },
+
+    cleanDelete() {
+      this.$refs["cleanDeleted"].dialogVisible = true;
+    },
+
     changeCurrentTopo(id) {
       this.currentTopoId = id;
       // if (this.graph) {
@@ -1223,6 +1270,7 @@ export default {
       this.$refs["topoTool"].showAddList = false;
       this.$refs["topoTool"].helpVisible = false;
       this.$refs["rightAttrBox"].drawer = false;
+      this.deletedNodes = [];
       if (id) {
         this.getTopologyData(id, () => {});
       }

@@ -331,6 +331,13 @@
           </span>
         </el-tooltip>
 
+        <!-- 清空已删除 -->
+        <el-tooltip key="cleanDelete" content="清空已删除" placement="bottom">
+          <span @click="clickToolItem('cleanDelete')" class="tools-item">
+            <hite-svg-theme :icon="'#icon-qingkongyishanchu'" />
+          </span>
+        </el-tooltip>
+
         <!-- <el-tooltip content="同步" placement="bottom" v-show="diffs > 0">
           <el-badge
             :value="diffs"

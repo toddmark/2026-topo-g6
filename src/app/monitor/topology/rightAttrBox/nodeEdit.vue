@@ -12,7 +12,7 @@
           <hite-input
             :maxlength="50"
             @blur="updateNodeInfo"
-            v-model="form.label"
+            v-model="form.config.customLabel"
             :class="'multi-label-input'"
           ></hite-input>
 
@@ -40,7 +40,7 @@
             <hite-input
               :maxlength="50"
               @blur="updateNodeInfo"
-              v-model="form.label"
+              v-model="form.config.customLabel"
               :class="form.resourceId && 'multi-label-input'"
             ></hite-input>
             <hite-checkbox
@@ -416,6 +416,7 @@ const FormInit = {
     contextMenuBtnEdit: true,
     fontSize: 12,
     resourceInfo: {},
+    customLabel: "",
   },
   style: {
     text: {
