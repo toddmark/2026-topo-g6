@@ -174,13 +174,14 @@ export default {
     setItemCheck({ row, property, value }) {
       row._check[property] = value;
 
-      const checkedCount = this.filteredData.filter((row) => {
+      const list = property === "delete" ? this.filteredData : this.data;
+      const checkedCount = list.filter((row) => {
         return row._check[property];
       }).length;
 
-      const ifCheckAll = checkedCount > 0 && checkedCount === this.filteredData.length;
+      const ifCheckAll = checkedCount > 0 && checkedCount === list.length;
       const ifIndeterminate =
-        checkedCount > 0 && checkedCount < this.filteredData.length;
+        checkedCount > 0 && checkedCount < list.length;
 
       this.checkAll[property] = ifCheckAll;
       this.indeterminate[property] = ifIndeterminate;
