@@ -41,7 +41,7 @@ export default {
         dataType: [
           { required: true, message: '不能为空', trigger: 'change' }
         ],
-      },      
+      },
       tableConfig: {
         selectMode: false,
         cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
@@ -104,9 +104,12 @@ export default {
           cancelButtonText: '取消',
           type: 'warning'
         }).then(() => {
-          this.$toPage({
-            name: 'componentType'
-          }, true)
+          this.$backPage({
+            to: {
+              name: "componentType",
+            },
+            close: true,
+          });
         }).catch(() => {
           this.$message({
             type: 'info',
@@ -114,9 +117,12 @@ export default {
           })
         })
       } else {
-        this.$toPage({
-          name: 'componentType'
-        }, true)
+        this.$backPage({
+          to: {
+            name: "componentType",
+          },
+          close: true,
+        });
       }
     },
     save() {
@@ -132,7 +138,7 @@ export default {
             return false
           }
           if (this.form.label == '') {
-            this.form.label = this.form.name 
+            this.form.label = this.form.name
           }
           if (Object.keys(this.form.properties).length === 0) {
             this.$message({
@@ -146,7 +152,7 @@ export default {
             if (res.status === 200) {
               this.$message({
                 message: "保存成功",
-                type: 'success'                                
+                type: 'success'
               });
 
               this.$toPage({
@@ -179,7 +185,7 @@ export default {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
-      }).then(() => { 
+      }).then(() => {
         this.propertiesArray.splice(this.propertiesArray.findIndex(item => item.name == name), 1)
         Reflect.deleteProperty(this.form.properties, name)
       })

@@ -39,9 +39,12 @@ export default {
       })
     },
     goback() {
-      this.$toPage({
-        name: 'person'
-      }, true)
+      this.$backPage({
+        to: {
+          name: "person",
+        },
+        close: true,
+      });
     },
     goEdit() {
       this.$toPage({

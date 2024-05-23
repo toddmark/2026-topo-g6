@@ -8,6 +8,7 @@ import { getArray, getObject } from "@/utils/index";
 import moment from 'moment';
 import formDataService from "@/api/form/formDataService.js";
 import MessageBox from '@/components/packages/message-box/index.js';
+import factorJson from "@/app/monitor/moSetting/metrics/factor_1024.json"
 
 export default {
   $hiteConfirm(message, title, options) {
@@ -539,6 +540,14 @@ export default {
   __ends(str, suffix) {
     return utils.endsWith(str, suffix);
   },
+  // 根据指标项是否在factor_1024.json配置文件中，判断 divisor，最多保留2位小数
+  __indicatoItemFormatUnitNumber({indicatorName, itemName, value, unit, defalutValue}) {
+    let divisor = 1000
+    if(factorJson[indicatorName] && factorJson[indicatorName].includes(itemName)) {
+      divisor = 1024
+    }
+    return this.__tFormatUnitNumber({value: value, unit: unit, defalutValue: defalutValue, divisor: divisor})
+  },
   //数据千进制，最多保留2位小数
   __tFormatUnitNumber({value, unit, defalutValue=0, divisor=1000}) {
     if (unit == null || unit == "") {
@@ -627,6 +636,14 @@ export default {
     }
 
     return result;
+  },
+   // 根据指标项是否在factor_1024.json配置文件中，判断 divisor，数据千进制
+   __indicatoItemFormatUnit({indicatorName, itemName, value, unit, defalutValue, fixed=2}) {
+    let divisor = 1000
+    if(factorJson[indicatorName] && factorJson[indicatorName].includes(itemName)) {
+      divisor = 1024
+    }
+    return this.__tFormatUnit({value: value, unit: unit, defalutValue: defalutValue, fixed: fixed, divisor: divisor})
   },
   //数据千进制
   __tFormatUnit({value, unit, defalutValue=0, fixed=2, divisor=1000}) {

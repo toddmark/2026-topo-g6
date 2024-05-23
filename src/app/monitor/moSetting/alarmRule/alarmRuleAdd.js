@@ -173,12 +173,15 @@ export default {
           cancelButtonText: '取消',
           type: 'warning'
         }).then(() => {
-          this.$toPage({
-            name: 'alarmRule',
-            query: {
-              resourceClass: this.form.resourceClass
-            }
-          }, true)
+          this.$backPage({
+            to: {
+              name: "alarmRule",
+              query: {
+                resourceClass: this.form.resourceClass,
+              },
+            },
+            close: true,
+          });
         }).catch(() => {
           this.$message({
             type: 'info',
@@ -186,12 +189,15 @@ export default {
           })
         })
       } else {
-        this.$toPage({
-          name: 'alarmRule',
-          query: {
-            resourceClass: this.form.resourceClass
-          }
-        }, true)
+        this.$backPage({
+          to: {
+            name: "alarmRule",
+            query: {
+              resourceClass: this.form.resourceClass,
+            },
+          },
+          close: true,
+        });
       }
     },
     closeIndicator() {

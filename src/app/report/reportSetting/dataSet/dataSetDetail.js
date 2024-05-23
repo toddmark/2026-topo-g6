@@ -74,9 +74,12 @@ export default {
       })
     },
     goback() {
-      this.$toPage({
-        name: 'dataSet'
-      }, true)
+      this.$backPage({
+        to: {
+          name: "dataSet",
+        },
+        close: true,
+      });
     },
     goEdit() {
       this.$toPage({

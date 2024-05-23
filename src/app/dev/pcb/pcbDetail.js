@@ -158,9 +158,7 @@ export default {
       this.graph.changeSize(this.form.width, this.form.height)
     },
     goback() {
-      this.$toPage({
-        name: 'pcb'
-      }, true)
+      this.$backPage({ to: { name: "pcb" }, close: true });
     },
     goAdd() {
       this.$toPage({

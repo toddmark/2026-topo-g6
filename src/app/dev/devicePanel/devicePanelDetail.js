@@ -194,9 +194,7 @@ export default {
       this.graph.changeSize(this.panelWidth, this.panelHeight)
     },
     goback() {
-      this.$toPage({
-        name: 'devicePanel'
-      }, true)
+      this.$backPage({ to: { name: "devicePanel" }, close: true });
     },
     goAdd() {
       this.$toPage({

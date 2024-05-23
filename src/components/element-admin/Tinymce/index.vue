@@ -182,6 +182,11 @@ export default {
         nonbreaking_force_tab: true, // inserting nonbreaking space &nbsp; need Nonbreaking Space Plugin
         images_upload_handler: async (blobInfo, succFun, failFun) => {
           const file = blobInfo.blob();
+          const ifFileType = file instanceof File;
+
+          if (!ifFileType) {
+            return;
+          }
 
           try {
             const location = await upload({ file, category: this.category });

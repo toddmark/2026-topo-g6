@@ -373,9 +373,12 @@ export default {
       })
     },
     goback() {
-      this.$toPage({
-        name: 'reportItems'
-      }, true)
+      this.$backPage({
+        to: {
+          name: "reportItems",
+        },
+        close: true,
+      });
     },
     getImg(img, item) {
       item.imgUrl = img

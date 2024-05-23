@@ -63,9 +63,12 @@ export default {
       })
     },
     goback() {
-      this.$toPage({
-        name: 'dictionary'
-      }, true)
+      this.$backPage({
+        to: {
+          name: "dictionary",
+        },
+        close: true,
+      });
     },
     dictionaryAdd() {
       this.$toPage({

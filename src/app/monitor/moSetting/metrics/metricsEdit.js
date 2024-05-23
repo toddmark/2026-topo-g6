@@ -163,9 +163,12 @@ export default {
           cancelButtonText: '取消',
           type: 'warning'
         }).then(() => {
-          this.$toPage({
-            name: 'metrics'
-          }, true)
+          this.$backPage({
+            to: {
+              name: "metrics",
+            },
+            close: true,
+          });
         }).catch(() => {
           this.$message({
             type: 'info',
@@ -173,9 +176,12 @@ export default {
           })
         })
       } else {
-        this.$toPage({
-          name: 'metrics'
-        }, true)
+        this.$backPage({
+          to: {
+            name: "metrics",
+          },
+          close: true,
+        });
       }
     },
     metricsAdd() {

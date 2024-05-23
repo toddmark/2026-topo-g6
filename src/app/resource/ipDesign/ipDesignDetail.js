@@ -38,7 +38,7 @@ export default {
         name: [
           { required: true, message: '不能为空', trigger: 'blur' }
         ],
-      },      
+      },
       tableConfig: {
         selectMode: false,
         columns: [
@@ -102,9 +102,7 @@ export default {
       })
     },
     goback() {
-      this.$toPage({
-        name: 'ipDesign'
-      }, true)
+      this.$backPage({ to: { name: "ipDesign" }, close: true });
     },
     createIP() {
       // this.ipDesignForm.ipRangeStart = this.form.ip
@@ -182,7 +180,7 @@ export default {
       }
     },
     confirmIpDesign() {
-      // if(this.ip1 == null || this.ip1 == '' || this.ip2 == null || this.ip2 == '' || this.ip3 == null || this.ip3 == '' 
+      // if(this.ip1 == null || this.ip1 == '' || this.ip2 == null || this.ip2 == '' || this.ip3 == null || this.ip3 == ''
       //   || this.ip4 == null || this.ip4 == '' || this.ip5 == null || this.ip5 == ''
       // ) {
       //   this.$message({

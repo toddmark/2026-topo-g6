@@ -1022,12 +1022,7 @@ export default {
           type: "warning",
         })
           .then(() => {
-            this.$toPage(
-              {
-                name: "stormSetting",
-              },
-              true
-            );
+            this.$backPage({ to: { name: "stormSetting" }, close: true });
           })
           .catch(() => {
             this.$message({
@@ -1036,12 +1031,7 @@ export default {
             });
           });
       } else {
-        this.$toPage(
-          {
-            name: "stormSetting",
-          },
-          true
-        );
+        this.$backPage({ to: { name: "stormSetting" }, close: true });
       }
     },
 

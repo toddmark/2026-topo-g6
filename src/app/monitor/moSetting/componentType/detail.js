@@ -32,7 +32,7 @@ export default {
         dataType: [
           { required: true, message: '不能为空', trigger: 'change' }
         ],
-      },      
+      },
       tableConfig: {
         selectMode: false,
         cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
@@ -89,9 +89,12 @@ export default {
       })
     },
     goback() {
-      this.$toPage({
-        name: 'componentType'
-      }, true)
+      this.$backPage({
+        to: {
+          name: "componentType",
+        },
+        close: true,
+      });
     },
     goAdd() {
       this.$toPage({
@@ -110,7 +113,7 @@ export default {
       this.$refs.form.validate(async (valid) => {
         if (valid) {
           if (this.form.label == '')
-            this.form.label = this.form.name 
+            this.form.label = this.form.name
 
           if (Object.keys(this.form.properties).length === 0) {
             this.$message({
@@ -124,7 +127,7 @@ export default {
             if (res.status === 200) {
               this.$message({
                 message: "保存成功",
-                type: 'success'                                
+                type: 'success'
               });
               this.$toPage({ name: 'componentType' }, true)
             } else {

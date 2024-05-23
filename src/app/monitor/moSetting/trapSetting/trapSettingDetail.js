@@ -14,7 +14,7 @@ export default {
             return callback(new Error('请填写OID'));
           } else if(filter.params == null || filter.params == '') {
             return callback(new Error('请填写阈值'));
-          } 
+          }
         }
       }
       callback();
@@ -26,7 +26,7 @@ export default {
             return callback(new Error('请填写OID'));
           } else if(filter.params == null || filter.params == '') {
             return callback(new Error('请填写阈值'));
-          } 
+          }
         }
       }
       callback();
@@ -157,9 +157,12 @@ export default {
       });
     },
     goback() {
-      this.$toPage({
-        name: 'logRule'
-      }, true)
+      this.$backPage({
+        to: {
+          name: "logRule",
+        },
+        close: true,
+      });
     },
     goEdit() {
       this.$toPage({

@@ -77,6 +77,7 @@
    import errNotice from "@/app/home/components/err-notice/index.vue"
    import noData from "@/app/home/components/no-data"
    import { pageSizes } from '@/app/home/common/index.js'
+   import factorJson from "@/app/monitor/moSetting/metrics/factor_1024.json"
 
    export default {
     name: 'tableChart',
@@ -159,6 +160,10 @@
                     label += '('+ metricsItem.unit +')'              
                   }
                 }
+                let divisor
+                if(factorJson[this.settingData.indicator] && factorJson[this.settingData.indicator].includes(metricsItem.name)) {
+                  divisor = 1024
+                }
                 return {
                   name: metricsItem.name,
                   // label: metricsItem && metricsItem.unit? metricsItem.label + '('+ metricsItem.unit +')': metricsItem.label,
@@ -167,6 +172,7 @@
                   unit: metricsItem.unitConverter? metricsItem.unit: null,
                   type: colInfo && colInfo.dataType === 'enum'? 'enum': 'String',
                   enum: colInfo && colInfo.dict? colInfo.dict: '',
+                  divisor: divisor
                 }
 
               })
@@ -209,7 +215,7 @@
                       } else {
                         val = vs[key]
                         if(val != null && val !== '' && metricsItem.unitConverter && metricsItem.unit) {
-                          val = this.__tFormatUnit({value: val, unit: metricsItem.unit})
+                          val = this.__indicatoItemFormatUnit({indicatorName: this.settingData.indicator, itemName: key, value: val, unit: metricsItem.unit})
                         }
                       }
                     }

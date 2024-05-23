@@ -66,9 +66,7 @@ export default {
       })
     },
     goback() {
-      this.$toPage({
-        name: 'terminalLocation'
-      }, true)
+      this.$backPage({ to: { name: "terminalLocation" }, close: true });
     },
   },
 };

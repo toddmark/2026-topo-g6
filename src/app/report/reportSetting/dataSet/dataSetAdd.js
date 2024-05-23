@@ -46,9 +46,9 @@ export default {
           topics: "report_data_source_change"
         },
         columns:[
-          { name: "name", label: "数据源名称", width:120}, 
-          { name: "dsType", label: "数据源类型", type:"enum", enum: "report_ds_type", width:80}, 
-          { name: "description", label: "描述", width:150, sortable:false}, 
+          { name: "name", label: "数据源名称", width:120},
+          { name: "dsType", label: "数据源类型", type:"enum", enum: "report_ds_type", width:80},
+          { name: "description", label: "描述", width:150, sortable:false},
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
           { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true},
         ],
@@ -81,9 +81,12 @@ export default {
           cancelButtonText: '取消',
           type: 'warning'
         }).then(() => {
-          this.$toPage({
-            name: 'dataSet'
-          }, true)
+          this.$backPage({
+            to: {
+              name: "dataSet",
+            },
+            close: true,
+          });
         }).catch(() => {
           this.$message({
             type: 'info',
@@ -91,9 +94,12 @@ export default {
           })
         })
       } else {
-        this.$toPage({
-          name: 'dataSet'
-        }, true)
+        this.$backPage({
+          to: {
+            name: "dataSet",
+          },
+          close: true,
+        });
       }
     },
     testDataSet() {

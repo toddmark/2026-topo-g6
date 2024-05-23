@@ -250,9 +250,12 @@ export default {
       });
     },
     goBack() {
-      this.$toPage({
-        name: 'healthReports'
-      })
+      this.$backPage({
+        to: {
+          name: "healthReports",
+        },
+        close: true,
+      });
     },
     exportPdfWithoutPaging() {
       this.loading = true;

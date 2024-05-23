@@ -100,9 +100,12 @@ export default {
       })
     },
     goback() {
-      this.$toPage({
-        name: 'visitKey'
-      }, true)
+      this.$backPage({
+        to: {
+          name: "visitKey",
+        },
+        close: true,
+      });
     },
     goEdit() {
       this.$toPage({

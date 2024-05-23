@@ -319,12 +319,7 @@ export default {
 
   methods: {
     goback() {
-      this.$toPage(
-        {
-          name: "netStorm",
-        },
-        true
-      );
+      this.$backPage({ to: { name: "netStorm" }, close: true });
     },
 
     objectSpanMethod({ row, column, rowIndex, columnIndex }) {
