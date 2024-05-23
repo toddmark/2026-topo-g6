@@ -336,7 +336,7 @@ export default {
         let result = eval("row." + name);
         if (result != null) {
           if(column.unit != null && column.unit != ""){
-            return this.__tFormatUnit({value: result, unit: column.unit});
+            return this.__tFormatUnit({value: result, unit: column.unit, divisor: column.divisor});
           }else{
             return result;
           }
@@ -351,7 +351,7 @@ export default {
       const {resourceId2Indicator} = this;
       let result = resourceId2Indicator[row.id] && resourceId2Indicator[row.id][name];
       if(result != null && column.unit != null && column.unit != ""){
-        return this.__tFormatUnit({value: result, unit: column.unit});
+        return this.__tFormatUnit({value: result, unit: column.unit, divisor: column.divisor});
       }
       return result;
     },
