@@ -113,6 +113,7 @@ export default {
   data() {
     return {
       casValue: "",
+      lastCasValue: "",
       options: [],
     };
   },
@@ -134,11 +135,14 @@ export default {
   mounted() {},
   methods: {
     checkChildren(nodeList) {
+
       nodeList.map((checkedNode) => {
+        console.log("🚀 ~ nodeList.map ~ checkedNode:", checkedNode.label, checkedNode.checked, checkedNode)
         if (checkedNode.children.length > 0) {
           this.checkChildren(checkedNode.children);
         }
         checkedNode.children.map((child) => {
+          // console.log('ccc',child.label, child.path.length, child.parent.label, ':',child.parent.checked);
           child.checked = true;
         });
       });
@@ -169,8 +173,8 @@ export default {
     },
 
     changeHandle(val) {
+      console.log('val',val);
       const getCheckedNodes = this.$refs["casc"].getCheckedNodes();
-      console.log("🚀 ~ changeHandle ~ getCheckedNodes:", getCheckedNodes.length)
 
       this.multiple && this.checkedChildren && this.checkChildren(getCheckedNodes);
 

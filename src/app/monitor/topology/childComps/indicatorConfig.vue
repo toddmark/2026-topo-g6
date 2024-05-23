@@ -17,6 +17,7 @@
           range
           :min="config.rangeMin"
           :max="config.rangeMax"
+          :format-tooltip="formatTooltip"
         >
         </el-slider>
       </hite-col>
@@ -213,6 +214,16 @@ export default {
     sliderChange(val) {
       this.currentValue.range = val;
       this.$emit("change", this.currentValue, this.config);
+    },
+
+    formatTooltip(value) {
+      let res = value;
+      if(this.currentValue.name ==='system.upTime') {
+        res += 'h';
+      } else {
+        res += '%';
+      }
+      return res;
     },
   },
 };

@@ -500,7 +500,6 @@ export default {
 
   methods: {
     updateForm(item) {
-      console.log("🚀 ~ updateForm ~ item:", item.config.isVirtualNode);
       if (item) {
         // this.nodeInfo = item;
         // *1.先组合config

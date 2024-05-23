@@ -589,7 +589,9 @@ export default {
         protocolInputType[`${option.value}Write`] = "password";
         protocolInputType[`${option.value}PrivPass`] = "password";
         protocolInputType[`${option.value}AuthPass`] = "password";
-      } else if (["ssh", "jdbc", "wmic", "winrm", "onvif"].includes(option.value)) {
+      } else if (
+        ["ssh", "jdbc", "wmic", "winrm", "onvif"].includes(option.value)
+      ) {
         protocolInputType[`${option.value}User`] = "password";
         protocolInputType[`${option.value}Pwd`] = "password";
       } else {
@@ -681,7 +683,7 @@ export default {
 
     reconnect({ id, credentialId, type }) {
       this.data[type].status = 0;
-
+      console.log("ddd", this.data[type]);
       toolService
         .testConnection(id, credentialId)
         .then((res) => {
@@ -697,10 +699,15 @@ export default {
             let message = res.message;
 
             if (this.isSnmpV1OrV2({ value: type })) {
-              message = "SNMP读测试：成功";
+              if (this.data[type]?.parameters?.communityRead) {
+                message = "SNMP读测试：成功";
+              }
+              if (this.data[type]?.parameters?.communityWrite) {
+                message += "<br/> SNMP写测试：成功";
+              }
             }
 
-            this.$success(message);
+            this.$success({ dangerouslyUseHTMLString: true, message });
             this.data[type].status = 1;
           } else {
             // this.test.message = "测试失败:" + res.message;

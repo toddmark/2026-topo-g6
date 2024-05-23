@@ -19,9 +19,10 @@ export default {
     mouseLeaveForTip(dom) {
       dom.innerHTML = '';
       dom.style.opacity = 0;
+      dom.style.bottom = 'unset';
     },
 
-    tipObser(tipDom, finalTop) {
+    tipObser(tipDom) {
       if (this.tipObserver) {
         return;
       }
@@ -32,7 +33,8 @@ export default {
       const callback = (mutationList, observer) => {
         for (const mutation of mutationList) {
           if (mutation.type === "attributes") {
-            tipDom.style.top = finalTop;
+            tipDom.style.bottom = '10px';
+            tipDom.style.top = 'unset';
           }
         }
       };
@@ -107,20 +109,22 @@ export default {
           })
         }
 
+        const showTipDom = (tipDom) => {
+          const { top, height } = tipDom.getBoundingClientRect();
+          if (top + height > 940) {
+            let finalTop = 900 - height + 'px'
+            tipDom.style.bottom = '10px';
+            tipDom.style.top = 'unset';
+            this.tipObser(tipDom);
+          }
+          tipDom.style.opacity = 1;
+        }
+
         function getTipValue(outerSelf) {
           /**
            * g6 tooltip的生命周期：先有src\app\monitor\topology\g6Assets\tooltip.js
            * 生成html字符，等待mouseover触发后，根据字段返回处理html节点更新
           */
-          const showTipDom = (tipDom) => {
-            const { top, height } = tipDom.getBoundingClientRect();
-            if (top + height > 900) {
-              const finalTop = top - height * 2 + 'px'
-              tipDom.style.top = finalTop;
-              this.tipObser(tipDom, finalTop);
-            }
-            tipDom.style.opacity = 1;
-          }
 
           const self = outerSelf;
           const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
