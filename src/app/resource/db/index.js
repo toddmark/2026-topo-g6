@@ -202,7 +202,6 @@ export default {
     },
     getWebcamMetas() {
       const metas = this.__getMetaClass('webcam')
-      console.log('metas:', metas);
       this.metaClassOptions = []
       if(metas && metas.children && metas.children.length > 0) {
         this.metaClassOptions = metas.children.map(child => ({ label: child.label, value: child.name }))
@@ -234,7 +233,7 @@ export default {
         if (valid) {
           const selectedMetaClassListCopy = JSON.parse(JSON.stringify(this.selectedMetaClassList))
           // 要删除的IP设备数据列表循环
-            selectedMetaClassListCopy.forEach(select => {
+            selectedMetaClassListCopy.forEach((select, selectIndex) => {
               select.metaClass = this.metaClassForm.metaClass
               const id = select.id
               const config = { filters: [], pageNum: 1, pageSize: 10000 };
@@ -257,7 +256,8 @@ export default {
                                   if (res.status == 200) {
                                     const newId = res.data.id
                                     if(linkList && linkList.length > 0) {
-                                      for(const link of linkList) {
+                                      for(let i = 0; i< linkList.length; i++) {
+                                        const link = linkList[i]
                                         if(link.fromId === id) {
                                           link.fromId = newId
                                         }
@@ -272,7 +272,9 @@ export default {
                                               if (res.status == 200) {
                                                 this.metaClassForm.metaClass = ''
                                                 this.dialogUpdateMetaClassVisible = false
-                                                this.$success("修改类型成功");
+                                                if(selectIndex === selectedMetaClassListCopy.length - 1 && i === linkList.length - 1) {
+                                                  this.$success("修改类型成功"); 
+                                                }
                                               }else{
                                                 this.$errorTip("保存失败:" +res.message);
                                                 }
@@ -283,6 +285,8 @@ export default {
 
                                         })
                                       }
+                                    } else if(selectIndex === selectedMetaClassListCopy.length - 1) {
+                                      this.$success("修改类型成功"); 
                                     }
                                   }else{
                                   this.$errorTip("保存失败:" +res.message);
