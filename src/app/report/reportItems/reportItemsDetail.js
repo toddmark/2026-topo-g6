@@ -333,6 +333,7 @@ export default {
                   propLabel.push({
                     name: colName,
                     label: col.text,
+                    width: col.width || 100,
                     sortable: false
                   })
                 })
