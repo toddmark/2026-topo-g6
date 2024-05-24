@@ -46,8 +46,8 @@ export default {
     return {
       dialogVisible: false,
       checkAll: true,
-      checkedNodes: ["上海", "北京"],
-      nodes: ["上海", "北京", "广州", "深圳"],
+      checkedNodes: [""],
+      nodes: [""],
     };
   },
 
@@ -56,13 +56,21 @@ export default {
       this.nodes = newVal;
       this.checkedNodes = newVal.map((item) => item.id);
     },
+
+    checkedNodes(newVal) {
+      if (newVal.length < this.nodes.length) {
+        this.checkAll = false;
+      }
+      if (newVal.length === this.nodes.length) {
+        this.checkAll = true;
+      }
+    },
   },
 
   mounted() {},
 
   methods: {
     handleCheckAllChange(val) {
-      console.log("🚀 ~ val:", val);
       if (val) {
         this.checkedNodes = this.deletedNodes.map((item) => item.id);
       } else {
@@ -72,7 +80,7 @@ export default {
     handleCheckedChange() {},
     confirm() {
       this.dialogVisible = false;
-      this.$emit('batchDelete', this.checkedNodes);
+      this.$emit("batchDelete", this.checkedNodes);
     },
   },
 };
