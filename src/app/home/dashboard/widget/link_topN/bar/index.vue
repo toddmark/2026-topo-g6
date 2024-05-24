@@ -140,10 +140,10 @@ export default {
               show: false
             },
             grid: {
-              top: 15,
+              top: 20,
               left: 20,
               right: 20,
-              bottom: 10,
+              bottom: 5,
             },
             xAxis: {
               type: 'category',
