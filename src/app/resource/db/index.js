@@ -2,11 +2,13 @@ import resourceService from '@/api/cmdb/resourceService.js';
 import formService from '@/api/form/formService.js';
 import formDataService from "@/api/form/formDataService.js";
 import discoveryMixin from "@/app/resource/db/discoveryMixin.js"
+import metaResource from "@/app/components/meta/resource/index.vue";
 
 export default {
   props: {},
-  mixins:[discoveryMixin],
+  mixins: [discoveryMixin],
   components: {
+    metaResource
   },
   computed: {
     notAbstract() {
@@ -46,6 +48,12 @@ export default {
       add: {
         visible: false,
         meta: ""
+      },
+      changeMeta: {
+        visible: false,
+        id: null,
+        ip: {},
+        links: []
       },
       isExport: false
     }
@@ -118,12 +126,12 @@ export default {
         });
       } else {
         this.isExport = false
-        const config = {metaClass: this.current.name, ...model}
+        const config = { metaClass: this.current.name, ...model }
         resourceService.downloadResource(config)
       }
     },
     addClick() {
-      this.$toPage({name: "resourceAdd", params: {meta: this.current.name}, query: {form: this.formName}});
+      this.$toPage({ name: "resourceAdd", params: { meta: this.current.name }, query: { form: this.formName } });
     },
     batchDelete() {
       let selection = this.$refs.table.getSelection();
@@ -153,6 +161,8 @@ export default {
         this.openResourceDiscovery(row);
       } else if (action === "edit") {
         this.editAction(row);
+      } else if (action === "changeMeta") {
+        this.changeMetaAction(row);
       } else if (action === "delete") {
         this.$hiteConfirm('确认删除吗?', '提示', {
           confirmButtonText: '确定',
@@ -165,7 +175,26 @@ export default {
       }
     },
     editAction(row) {
-      this.$toPage({name: "resourceEdit", params: {id: row.id, meta: row.metaClass}});
+      this.$toPage({ name: "resourceEdit", params: { id: row.id, meta: row.metaClass } });
+    },
+    changeMetaAction(row) {
+      this.changeMeta.id = row.id;
+      this.changeMeta.ip = JSON.parse(JSON.stringify(row));
+      this.changeMeta.ip.metaClass = "hikcam";
+      let model = { metaClass: "Link", pageSize: 100 };
+      model.filters = [this.__newFilter("fromId", "EQ", this.changeMeta.id, "OR"),
+      this.__newFilter("toId", "EQ", this.changeMeta.id)];
+
+      resourceService.page(model).then(res => {
+        if (res.status == 200) {
+          this.changeMeta.links = res.data.rows;
+        } else {
+          this.$errorTip("链路读取失败:" + res.message);
+        }
+      }).catch(err => {
+        this.$errorTip("链路读取失败:" + err);
+      });
+      this.changeMeta.visible = true;
     },
     deleteAction(row) {
       formDataService.deletes(this.formName, row.id).then(res => {
@@ -179,6 +208,45 @@ export default {
         // this.$message.error("删除失败:" + err);
         this.$errorTip("删除失败:" + err);
       })
+    },
+    closeChange() {
+      this.changeMeta.visible = false;
+      this.changeMeta.id = null;
+      this.changeMeta.ip = {};
+      this.changeMeta.links = [];
+    },
+    async confirmChange() {
+      let dRes = await resourceService.deletes(this.changeMeta.id);
+      if (dRes.status == 200) {
+        this.changeMeta.ip.id = null;
+        let cRes = await resourceService.create(this.changeMeta.ip);
+        if (cRes.status == 200) {
+          let id = cRes.data.id;
+          for (let link of this.changeMeta.links) {
+            let data = JSON.parse(JSON.stringify(link));
+            data.id = null;
+            if (data.fromId == this.changeMeta.id) {
+              data.fromId = id;
+              data.fromClass = cRes.metaClass;
+            }
+            if (data.toId == this.changeMeta.id) {
+              data.toId = id;
+              data.toClass = cRes.metaClass;
+            }
+            let x = await resourceService.create(data);
+            console.log(x);
+            if(x.status != 200){
+              this.$errorTip("创建链路失败:" + x.message);
+            }
+          }
+          this.$success("修改成功！");
+          this.closeChange();
+        } else {
+          this.$errorTip("创建失败:" + cRes.message);
+        }
+      } else {
+        this.$errorTip("删除失败:" + dRes.message);
+      }
     },
     exportResource() {
       this.isExport = true
@@ -216,6 +284,17 @@ export default {
                     act: this.rowAction
                   },
                   {
+                    name: "changeMeta",
+                    label: "切换类型",
+                    icon: "session-exit",
+                    hide: true,
+                    permission: ({ row }) => this.$ifLikeAdministrator() || `cmdb:resource:${row.metaClass}:edit`,
+                    validate: (row, index) => {
+                      return row.metaClass == "ipDevice";
+                    },
+                    act: this.rowAction
+                  },
+                  {
                     name: "delete",
                     label: "删除",
                     icon: "delete",
@@ -224,7 +303,7 @@ export default {
                   }]
               };
               let tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);
-              tableConfig.refresh = {topics: "meta_object_resource_change"};
+              tableConfig.refresh = { topics: "meta_object_resource_change" };
               this.tableConfig = tableConfig;
               this.tableLoaded = true;
             }

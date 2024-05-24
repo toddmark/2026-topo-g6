@@ -26,11 +26,26 @@ const page = (config) => {
   })
 }
 
+const create = (data) => {
+  return cmdbRequest({
+    url: '/api/v1/resource/object',
+    method: 'post',
+    data: data
+  })
+}
+
 const update = (data) => {
   return cmdbRequest({
     url: '/api/v1/resource/object/' + data.id,
     method: 'put',
     data: data
+  })
+}
+
+const deletes = (ids) => {
+  return cmdbRequest({
+    url: '/api/v1/resource/object/' + ids,
+    method: 'delete',
   })
 }
 
@@ -191,7 +206,9 @@ const downloadResource = (params) => {
 export default {
   tree,
   page,
+  create,
   update,
+  deletes,
   pageResource,
   listResourceLinks,
   updateTemplate,

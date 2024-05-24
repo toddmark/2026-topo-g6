@@ -32,6 +32,36 @@
       </div>
     </left-right-template>
     <discovery-dialog :plan="discovery.plan" :mode="discovery.mode" v-if="discovery.visible" @done="closeDiscovery" :disableItems="discovery.disableItems"></discovery-dialog>
+    
+    <hite-dialog :title="'修改类型'" :visible.sync="changeMeta.visible" width="700px" height="50%" :append-to-body="false" @close="closeChange">
+      <div class="dialog-content" :v-if="changeMeta.visible">
+      <hite-form label-width="120px">
+        <hite-row>
+          <hite-col :span="12">
+            <hite-form-item label="资源名称">
+              <hite-input v-model="changeMeta.ip.label"></hite-input>
+            </hite-form-item>
+          </hite-col>
+        </hite-row>
+        <hite-row>
+          <hite-col :span="12">
+            <hite-form-item label="转换类型">
+              <meta-resource v-model="changeMeta.ip.metaClass" :root="'webcam'"></meta-resource>
+            </hite-form-item>
+          </hite-col>
+          <hite-col :span="12">
+            <hite-form-item label="关联链路">
+              <hite-input v-model="changeMeta.links.length" :readonly="true"></hite-input>
+            </hite-form-item>
+          </hite-col>
+        </hite-row>
+      </hite-form>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button  type="default" @click="closeChange">取消</hite-button>
+        <hite-button @click="confirmChange">确认</hite-button>
+      </div>
+    </hite-dialog>
     <hite-beeper type="websocket" :topics="['meta_object_resource_create','meta_object_resource_delete']" @beep="refreshTree"></hite-beeper>
   </div>
 </template>
