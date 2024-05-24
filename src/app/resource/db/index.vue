@@ -25,7 +25,6 @@
                 <hite-button v-permission="$ifLikeAdministrator() || [`cmdb:resource:${current.name}:del`]" @click="batchDelete">删除</hite-button>
                 <hite-button v-if="hasDiscovery(current.name,true)" @click="openBatchResourceDiscovery(current.name)">刷新</hite-button>
                 <hite-button @click="exportResource" v-if="showExport">导出</hite-button>
-                <hite-button v-if="current.name === 'ipDevice'" @click="openUpdateMetaClass(current.name)">修改类型</hite-button>
               </template>
             </hite-main-table>
           </div>
@@ -33,18 +32,6 @@
       </div>
     </left-right-template>
     <discovery-dialog :plan="discovery.plan" :mode="discovery.mode" v-if="discovery.visible" @done="closeDiscovery" :disableItems="discovery.disableItems"></discovery-dialog>
-    <hite-dialog title="修改类型" :visible.sync="dialogUpdateMetaClassVisible" width="400px" @close="dialogUpdateMetaClassClose">
-      <hite-form :model="metaClassForm" :rules="metaClassRules" label-position="right" label-width="80px" ref="metaClassForm"
-        class="dialog-form">
-        <hite-form-item label="类型" prop="metaClass">
-          <hite-select v-model="metaClassForm.metaClass" :options="metaClassOptions"></hite-select>
-        </hite-form-item>
-      </hite-form>
-      <div slot="footer" class="dialog-footer">
-        <hite-button type="default" @click="dialogUpdateMetaClassClose">取消</hite-button>
-        <hite-button @click="confirmUpdateMetaClass">保存</hite-button>
-      </div>
-    </hite-dialog>
     <hite-beeper type="websocket" :topics="['meta_object_resource_create','meta_object_resource_delete']" @beep="refreshTree"></hite-beeper>
   </div>
 </template>
