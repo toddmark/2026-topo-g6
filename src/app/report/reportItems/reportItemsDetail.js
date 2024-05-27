@@ -2,8 +2,41 @@ import reportItemsService from '@/api/report/reportItems/reportItemsService.js';
 import BarChart from './chartItems/barChart.vue'
 import LineChart from './chartItems/lineChart.vue'
 import PieChart from './chartItems/pieChart.vue'
-import domtoimage from 'dom-to-image';
 import {debounce} from "lodash";
+
+function adjustColumnWidth(table) {
+  const colgroup = table.querySelector("colgroup");
+  const colDefs = [...colgroup.querySelectorAll("col[name^='el-table']")];
+  const colWidth = {}
+  colDefs.forEach((col) => {
+    const clsName = col.getAttribute("name");
+    const cells = [
+      ...table.querySelectorAll(`td.${clsName}`),
+      ...table.querySelectorAll(`th.${clsName}`),
+    ];
+    // 忽略加了"leave-alone"类的列
+    if (cells[0]?.classList?.contains?.("leave-alone")) {
+      return;
+    }
+    const widthList = cells.map((el) => {
+      return el.querySelector(".cell")?.offsetWidth || 0;
+    });
+    const max = Math.max(...widthList);
+    colWidth[clsName] = max
+  });
+  const tableWidth =  table.offsetWidth
+  const wholeMax = Object.values(colWidth).reduce((total, val) => {
+    return total + val
+  }, 0)
+  const len = Object.keys(colWidth).length
+  for(let [clsName, max] of Object.entries(colWidth)) {
+    let dis = (tableWidth - wholeMax) / len + max
+    console.log('dis:', dis);
+    table.querySelectorAll(`col[name=${clsName}]`).forEach((el) => {
+      el.setAttribute("width", dis);
+    });
+  }
+}
 
 export default {
   name: 'reportItemsDetail',
@@ -49,6 +82,20 @@ export default {
   },
   beforeDestroy() {
     window.removeEventListener('resize', this.resize)
+  },
+  directives: {
+    fitColWidth: {
+      inserted(el) {
+        setTimeout(() => {
+          adjustColumnWidth(el);
+        }, 100);
+      },
+      update(el) {
+        setTimeout(() => {
+          adjustColumnWidth(el);
+        }, 100);
+      },
+    }
   },
   methods: {
     init() {
@@ -363,8 +410,8 @@ export default {
               h,
               i: index
             })
-            if (item.type == 'table') {
-              item.tableConfig.height = h
+            if (item.type == 'table' && item.tableConfig) {
+              item.tableConfig.tableHeight = h
             }
           })
         } else {
