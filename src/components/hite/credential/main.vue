@@ -409,6 +409,45 @@
                   </hite-form-item>
                 </hite-col>
               </template>
+
+
+              <template v-if="data[item.value].protocol === 'opcua'">
+                <hite-col :span="12">
+                  <hite-form-item label="端口" prop="parameters.port" key="parameters.port">
+                    <el-input-number v-model="data[item.value].parameters.port" :min="1" :max="8000" :controls="false" placeholder="请输入" disabled style="width:100%;" />
+                  </hite-form-item>
+                </hite-col>
+
+                <hite-col :span="12">
+                  <hite-form-item label="安全策略" prop="parameters.opcuaSecurityPolicy" key="parameters.opcuaSecurityPolicy">
+                    <hite-select v-model="data[item.value].parameters.opcuaSecurityPolicy" :options="opcuaSecurityPolicies" disabled></hite-select>
+                  </hite-form-item>
+                </hite-col>
+
+                <hite-col :span="12">
+                  <hite-form-item label="消息安全模式" prop="parameters.opcuaMessageSecurityMode" key="parameters.opcuaMessageSecurityMode">
+                    <hite-select v-model="data[item.value].parameters.opcuaMessageSecurityMode" :options="opcuaMessageSecurityModes" disabled></hite-select>
+                  </hite-form-item>
+                </hite-col>
+
+                <hite-col :span="12">
+                  <hite-form-item label="认证方式" prop="parameters.opcuaAuthType" key="parameters.opcuaAuthType">
+                    <hite-select v-model="data[item.value].parameters.opcuaAuthType" :options="opcuaAuthTypes" disabled></hite-select>
+                  </hite-form-item>
+                </hite-col>
+
+                <hite-col :span="12" v-if="data[item.value].parameters.opcuaAuthType==2">
+                  <hite-form-item label="用户名" prop="parameters.username" key="parameters.username">
+                    <hite-input v-model="data[item.value].parameters.username" placeholder="请输入" maxlength="50" readonly></hite-input>
+                  </hite-form-item>
+                </hite-col>
+                <hite-col :span="12" v-if="data[item.value].parameters.opcuaAuthType==2">
+                  <hite-form-item label="密码" prop="parameters.password" key="parameters.password">
+                    <hite-input-password v-model="data[item.value].parameters.password" placeholder="请输入" maxlength="255" readonly></hite-input-password>
+                  </hite-form-item>
+                </hite-col>
+
+              </template>
               <hite-col :span="24" v-if="data[item.value].id">
                 <hite-form-item
                   label="描述"
@@ -446,7 +485,7 @@ import credentialSelect from "@/app/components/credential/select/index.vue";
 import resourceMeta from "@/app/components/meta/resource/index.vue";
 import toolService from "@/api/operation/toolService.js";
 
-import { snmp2SnmpVersion } from "./utils/config";
+import { snmp2SnmpVersion, opcuaSecurityPolicies, opcuaMessageSecurityModes, opcuaAuthTypes } from "./utils/config";
 
 export default {
   name: "HiteCredential",
@@ -483,6 +522,9 @@ export default {
     return {
       options,
       snmp2SnmpVersion,
+      opcuaSecurityPolicies,
+      opcuaMessageSecurityModes,
+      opcuaAuthTypes,
       mode: this.$attrs.mode,
       set: set,
       data: data,
