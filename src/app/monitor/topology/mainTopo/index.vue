@@ -1221,6 +1221,8 @@ export default {
       val.forEach((item) => {
         const node = this.graph.findById(item);
         if (node) {
+          const model = node.getModel();
+          this.deleteElementIds.push(model.id);
           this.graph.removeItem(node);
         }
       });
