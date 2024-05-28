@@ -19,6 +19,10 @@ export default {
       type: String,
       default: "拓扑图",
     },
+    showCreateLinkBtn: {
+      type: Boolean,
+      default: false,
+    },
   },
   components: { Tool, Topo },
   data() {
@@ -63,6 +67,8 @@ export default {
         default:
           break;
       }
+
+      this.$emit("toolClick", { type });
     },
     async changeLoading({ loading, text = "" }) {
       if (text) {

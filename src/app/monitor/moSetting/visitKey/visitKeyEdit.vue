@@ -5,7 +5,7 @@
         <hite-button key="back" @click="goback">返回</hite-button>
         <hite-button key="save" :disabled="!unsave" @click="save">保存</hite-button>
         <!-- <hite-button @click="showResource = true">命中清单</hite-button> -->
-        <hite-button v-if="ifShowTestBtn" key="test" @click="openTest">测试</hite-button>
+        <hite-button permission="resource:credential:test" v-if="ifShowTestBtn" key="test" @click="openTest">测试</hite-button>
       </div>
       <section class="main-content">
         <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form"
@@ -46,7 +46,7 @@
                     <hite-col :span="12"
                       v-if="hasPasswordProtocols.includes(form.protocol)">
                       <hite-form-item label="密码" prop="parameters.password" key="parameters.password">
-                        <hite-input v-model="form.parameters.password" placeholder="请输入" maxlength="255"></hite-input>
+                        <hite-input-password v-model="form.parameters.password" placeholder="请输入" maxlength="255"></hite-input-password>
                       </hite-form-item>
                     </hite-col>
                     <hite-col :span="12" v-else>
@@ -78,7 +78,7 @@
                     </hite-col>
                     <hite-col :span="12">
                       <hite-form-item label="认证密码" prop="parameters.authPass" key="parameters.authPass">
-                        <hite-input v-model="form.parameters.authPass" placeholder="请输入" maxlength="255"></hite-input>
+                        <hite-input-password v-model="form.parameters.authPass" placeholder="请输入" maxlength="255"></hite-input-password>
                       </hite-form-item>
                     </hite-col>
                   </template>
@@ -105,7 +105,7 @@
                     </hite-col>
                     <hite-col :span="12">
                       <hite-form-item label="加密密码" prop="parameters.privPass" key="parameters.privPass">
-                        <hite-input v-model="form.parameters.privPass" placeholder="请输入" maxlength="255"></hite-input>
+                        <hite-input-password v-model="form.parameters.privPass" placeholder="请输入" maxlength="255"></hite-input-password>
                       </hite-form-item>
                     </hite-col>
                   </template>
@@ -113,7 +113,7 @@
                     v-if="['ssh', 'snmp', 'jdbc', 'winrm'].includes(form.protocol)">
                     <hite-col :span="12" v-if="form.protocol === 'snmp' && form.parameters.snmpVersion == '2c'">
                       <hite-form-item label="读共同体名" prop="parameters.communityRead" key="parameters.communityRead">
-                        <hite-input v-model="form.parameters.communityRead" placeholder="请输入" maxlength="50"></hite-input>
+                        <hite-input-password v-model="form.parameters.communityRead" placeholder="请输入" maxlength="50"></hite-input-password>
                       </hite-form-item>
                     </hite-col>
                     <hite-col :span="12">
@@ -137,8 +137,7 @@
                     </hite-col>
                     <hite-col :span="12" v-if="form.protocol === 'snmp' && form.parameters.snmpVersion == '2c'">
                       <hite-form-item label="写共同体名" prop="parameters.communityWrite" key="parameters.communityWrite">
-                        <hite-input v-model="form.parameters.communityWrite" placeholder="请输入"
-                          maxlength="50"></hite-input>
+                        <hite-input-password v-model="form.parameters.communityWrite" placeholder="请输入" maxlength="50"></hite-input-password>
                       </hite-form-item>
                     </hite-col>
                   </template>
@@ -174,7 +173,7 @@
                     </hite-col>
                     <hite-col :span="12" v-if="form.parameters.opcuaAuthType==2">
                       <hite-form-item label="密码" prop="parameters.password" key="parameters.password">
-                        <hite-input v-model="form.parameters.password" placeholder="请输入" maxlength="255"></hite-input>
+                        <hite-input-password v-model="form.parameters.password" placeholder="请输入" maxlength="255"></hite-input-password>
                       </hite-form-item>
                     </hite-col>
 

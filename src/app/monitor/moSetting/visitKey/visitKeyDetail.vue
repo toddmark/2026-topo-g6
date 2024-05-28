@@ -6,10 +6,10 @@
         <hite-button permission="resource:credential:edit" @click="goEdit"
           >编辑</hite-button
         >
-        <hite-button @click="showAdaptList"
+        <hite-button permission="resource:credential:adapter" @click="showAdaptList"
           >适配</hite-button
         >
-        <hite-button v-if="ifShowTestBtn" key="test" @click="openTest"
+        <hite-button permission="resource:credential:test" v-if="ifShowTestBtn" key="test" @click="openTest"
           >测试</hite-button
         >
       </div>
@@ -84,10 +84,7 @@
                         prop="parameters.password"
                         key="parameters.password"
                       >
-                        <hite-input
-                          v-model="form.parameters.password"
-                          readonly="readonly"
-                        ></hite-input>
+                        <hite-input-password v-model="form.parameters.password" readonly="readonly"></hite-input-password>
                       </hite-form-item>
                     </hite-col>
                     <hite-col :span="12" v-else>
@@ -146,11 +143,7 @@
                         prop="parameters.authPass"
                         key="parameters.authPass"
                       >
-                        <hite-input
-                          v-model="form.parameters.authPass"
-                          maxlength="255"
-                          readonly="readonly"
-                        ></hite-input>
+                        <hite-input-password v-model="form.parameters.authPass" maxlength="255" readonly="readonly"></hite-input-password>
                       </hite-form-item>
                     </hite-col>
                   </template>
@@ -199,11 +192,7 @@
                         prop="parameters.privPass"
                         key="parameters.privPass"
                       >
-                        <hite-input
-                          v-model="form.parameters.privPass"
-                          maxlength="255"
-                          readonly="readonly"
-                        ></hite-input>
+                        <hite-input-password v-model="form.parameters.privPass" maxlength="255" readonly="readonly"></hite-input-password>
                       </hite-form-item>
                     </hite-col>
                   </template>
@@ -214,11 +203,7 @@
                         prop="parameters.communityRead"
                         key="parameters.communityRead"
                       >
-                        <hite-input
-                          v-model="form.parameters.communityRead"
-                          maxlength="50"
-                          readonly="readonly"
-                        ></hite-input>
+                        <hite-input-password v-model="form.parameters.communityRead" maxlength="50" readonly="readonly"></hite-input-password>
                       </hite-form-item>
                     </hite-col>
                     <hite-col :span="12">
@@ -242,17 +227,18 @@
                         ></hite-select>
                       </hite-form-item>
                     </hite-col>
+                    <hite-col :span="12" v-if="form.protocol === 'jdbc'">
+                      <hite-form-item label="数据库" prop="parameters.database" key="parameters.database">
+                        <hite-input v-model="form.parameters.database" maxlength="50" readonly="readonly" />
+                      </hite-form-item>
+                    </hite-col>
                     <hite-col :span="12" v-if="form.protocol === 'snmp' && form.parameters.snmpVersion == '2c'">
                       <hite-form-item
                         label="写共同体名"
                         prop="parameters.communityWrite"
                         key="parameters.communityWrite"
                       >
-                        <hite-input
-                          v-model="form.parameters.communityWrite"
-                          maxlength="50"
-                          readonly="readonly"
-                        ></hite-input>
+                        <hite-input-password v-model="form.parameters.communityWrite" maxlength="50" readonly="readonly"></hite-input-password>
                       </hite-form-item>
                     </hite-col>
                   </template>
@@ -288,7 +274,7 @@
                     </hite-col>
                     <hite-col :span="12" v-if="form.parameters.opcuaAuthType==2">
                       <hite-form-item label="密码" prop="parameters.password" key="parameters.password">
-                        <hite-input v-model="form.parameters.password" placeholder="请输入" maxlength="255" readonly></hite-input>
+                        <hite-input-password v-model="form.parameters.password" placeholder="请输入" maxlength="255" readonly></hite-input-password>
                       </hite-form-item>
                     </hite-col>
 

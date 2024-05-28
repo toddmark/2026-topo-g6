@@ -182,10 +182,7 @@
               <hite-checkbox v-if="data.column.name == 'manualRecover'" v-model="data.row.manualRecover"
                 disabled></hite-checkbox>
               <template v-if="data.column.name == 'indicator'">
-                <a @click="$toPage({ name: 'metricsDetail', params: { selectClass: form.resourceClass, id: data.row.indicator.id } })"
-                  style="color:#18AFFF" v-if="data.row.indicator">
-                  {{ data.row.indicator.label }}
-                </a>
+                <span v-if="data.row.indicator">{{ data.row.indicator.label }}</span>
               </template>
             </template>
           </hite-main-table>
