@@ -77,7 +77,7 @@
     }
     .echarts-wrapper {
       background: var(--dashboard-chart-bg);;
-      padding: 20px 40px 0;
+      padding: 10px 40px 0;
       height: 100%;
       overflow: auto;
     }
