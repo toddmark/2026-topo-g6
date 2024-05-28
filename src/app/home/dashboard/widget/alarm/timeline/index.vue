@@ -5,9 +5,7 @@
         <div class="alarm-level" :class="{active: currLevelArr.includes(5)}" v-if="settingData.alarmLevel.includes(5)"
              @click="filterAlarm(5)">
           <div class="alarm-level-count">
-            <turn-page :left-num="urgencyCountTip < 10? 0: Math.floor(urgencyCountTip / 10)"
-                       :right-num="urgencyCountTip % 10" color="#EC3F3F"/>
-            <i class="iconfont more" :style="'color:'+__getAlarmLevelColorValue(5)+';'" v-if="urgencyCount > 99">&#xe623;</i>
+            <turn-page :value="urgencyCount" color="#EC3F3F" :moreColor="__getAlarmLevelColorValue(5)"/>
           </div>
           <div class="alarm-level-label">
             <span>紧急</span>
@@ -17,10 +15,7 @@
         <div class="alarm-level" :class="{active: currLevelArr.includes(4)}" v-if="settingData.alarmLevel.includes(4)"
              @click="filterAlarm(4)">
           <div class="alarm-level-count">
-            <turn-page :left-num="seniorCountTip < 10? 0: Math.floor(seniorCountTip / 10)"
-                       :right-num="seniorCountTip % 10" color="#C23AB5"/>
-            <i class="iconfont more" :style="'color:'+__getAlarmLevelColorValue(4)+';'"
-               v-if="seniorCount > 99">&#xe623;</i>
+            <turn-page :value="seniorCount" color="#C23AB5" :moreColor="__getAlarmLevelColorValue(4)"/>
           </div>
           <div class="alarm-level-label">
             <span>高级</span>
@@ -30,9 +25,7 @@
         <div class="alarm-level" :class="{active: currLevelArr.includes(3)}" v-if="settingData.alarmLevel.includes(3)"
              @click="filterAlarm(3)">
           <div class="alarm-level-count">
-            <turn-page :left-num="lurgencyCountTip < 10? 0: Math.floor(lurgencyCountTip / 10)"
-                       :right-num="lurgencyCountTip % 10" color="#E77913"/>
-            <i class="iconfont more" :style="'color:'+__getAlarmLevelColorValue(3)+';'" v-if="lurgencyCount > 99">&#xe623;</i>
+            <turn-page :value="lurgencyCount" color="#E77913" :moreColor="__getAlarmLevelColorValue(3)"/>
           </div>
           <div class="alarm-level-label">
             <span>普通</span>
@@ -42,9 +35,7 @@
         <div class="alarm-level" :class="{active: currLevelArr.includes(2)}" v-if="settingData.alarmLevel.includes(2)"
              @click="filterAlarm(2)">
           <div class="alarm-level-count">
-            <turn-page :left-num="generalCountTip < 10? 0: Math.floor(generalCountTip / 10)"
-                       :right-num="generalCountTip % 10" color="#D9C300"/>
-            <i class="iconfont more" :style="'color:'+__getAlarmLevelColorValue(2)+';'" v-if="generalCount > 99">&#xe623;</i>
+            <turn-page :value="generalCount" color="#D9C300" :moreColor="__getAlarmLevelColorValue(2)"/>
           </div>
           <div class="alarm-level-label">
             <span>警告</span>
@@ -54,10 +45,7 @@
         <div class="alarm-level" :class="{active: currLevelArr.includes(1)}" v-if="settingData.alarmLevel.includes(1)"
              @click="filterAlarm(1)">
           <div class="alarm-level-count">
-            <turn-page :left-num="hintCountTip < 10? 0: Math.floor(hintCountTip / 10)" :right-num="hintCountTip % 10"
-                       color="#2D9EED"/>
-            <i class="iconfont more" :style="'color:'+__getAlarmLevelColorValue(1)+';'"
-               v-if="hintCount > 99">&#xe623;</i>
+            <turn-page :value="hintCount" color="#2D9EED" :moreColor="__getAlarmLevelColorValue(1)"/>
           </div>
           <div class="alarm-level-label">
             <span>提示</span>
@@ -67,9 +55,7 @@
         <div class="alarm-level" :class="{active: currLevelArr.includes(0)}"
              v-if="settingData.showRecentRecoverInterval" @click="filterAlarm(0)">
           <div class="alarm-level-count">
-            <turn-page :left-num="normalCountTip < 10? 0: Math.floor(normalCountTip / 10)"
-                       :right-num="normalCountTip % 10" color="#52BC47"/>
-            <i class="iconfont more" style="color: #52BC47;" v-if="normalCount > 99">&#xe623;</i>
+            <turn-page :value="normalCount" color="#52BC47" moreColor="#52BC47"/>
           </div>
           <div class="alarm-level-label">
             <span>近{{ settingData.recentRecoverInterval }}h恢复</span>
@@ -360,24 +346,6 @@ export default {
     this.tempForm = null;
   },
   computed: {
-    urgencyCountTip() {
-      return this.urgencyCount < 99 ? this.urgencyCount : 99
-    },
-    seniorCountTip() {
-      return this.seniorCount < 99 ? this.seniorCount : 99
-    },
-    lurgencyCountTip() {
-      return this.lurgencyCount < 99 ? this.lurgencyCount : 99
-    },
-    generalCountTip() {
-      return this.generalCount < 99 ? this.generalCount : 99
-    },
-    hintCountTip() {
-      return this.hintCount < 99 ? this.hintCount : 99
-    },
-    normalCountTip() {
-      return this.normalCount < 99 ? this.normalCount : 99
-    },
     adaptive() {
       if (this.$$dialogOpen) {
         return false

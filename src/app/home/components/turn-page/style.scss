@@ -6,6 +6,7 @@
   display: flex;
   justify-content: flex-start;
   align-items: center;
+  position: relative;
   @keyframes flipTop {
     0% {
       transform: perspective(100px) rotateX(0deg);
@@ -139,5 +140,18 @@
       }
     }
   }
+  .more {
+    line-height: 10px;
+    font-size: 8px;
+    color: var(--basic-font-color);
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    z-index: 99;
 
+    &.normal {
+      color: #52BC47;
+    }
+
+  }
 }

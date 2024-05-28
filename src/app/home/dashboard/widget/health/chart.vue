@@ -31,10 +31,7 @@
         <div class="health-left-bottom">
           <div class="health-alarm" v-for="op in alarmList" :key="op.value">
             <div class="alarm-level-count">
-              <turn-page :left-num="form.alarmMap[op.value] < 10? 0: Math.floor(form.alarmMap[op.value] / 10)"
-                         :right-num="form.alarmMap[op.value] % 10" :color="op.color"/>
-              <i class="iconfont more" :style="{color: __getAlarmLevelColorValue(op.value)}"
-                 v-if="form.alarmMap[op.value] > 99">&#xe623;</i>
+              <turn-page :value="form.alarmMap[op.value]" :color="op.color" :moreColor="__getAlarmLevelColorValue(op.value)"/>
             </div>
             <div class="alarm-level-label">
               <span>{{ op.label }}</span>
