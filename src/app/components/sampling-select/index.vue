@@ -43,7 +43,10 @@ export default {
             });
           }
         }
-        this.currentValue = this.items[0].value;
+
+        if(!this.currentValue) {
+          this.currentValue = this.items[0].value;
+        }
         if (this.items.length == 1) {
           // this.stateDisabled = true;
         }

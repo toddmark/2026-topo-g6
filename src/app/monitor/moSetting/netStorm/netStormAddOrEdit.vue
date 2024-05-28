@@ -969,6 +969,7 @@ export default {
           stormService.getInfo(id).then((res) => {
             if (res.status === 200) {
               this.form = res.data;
+              console.log('wowoowowo',this.form.collectorId);
               this.renderLinkTable(res.data.stormNodeConfigList);
               resolve();
             } else {
