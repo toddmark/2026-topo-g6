@@ -83,7 +83,7 @@ export default {
         selectable: (row) => {
           const ifSelected = this.selectedAccountMap[row.id];
           const selectable = !ifSelected;
-          
+
           return selectable;
         },
         refresh: {
@@ -260,7 +260,7 @@ export default {
       return new Promise((resolve, reject) => {
         const checkedKeys = [];
         const resourceTreeData = this.__getMetaClass("Resource").children;
-        
+
         this.addPermissionId(resourceTreeData, 'resource', 1);
 
         this.resourceTreeData = postOrderTraversal({
@@ -268,11 +268,11 @@ export default {
           cb({ node, level, parent }) {
             const children = getArray(node.children);
             const ifLeafNode = children.length === 0;
-  
+
             if (ifLeafNode) {
               checkedKeys.push(node.id);
             }
-            
+
             node.disabled = true;
           },
         });
@@ -300,14 +300,14 @@ export default {
                 const children = getArray(node.children);
                 const ifDefaultChecked = checkedKeysSet.has(node.name);
                 const ifCustomFlagMenu = node.flag === "1";
-  
+
                 if (ifDefaultChecked || ifCustomFlagMenu) {
                   node.disabled = true;
                   checkedKeys.push(node.id);
                 } else if (this.tableDataBackToRole.permissionIdList.includes(node.viewId)) {
                   checkedKeys.push(node.id);
                 }
-  
+
                 if (children.length > 0) {
                   node.disabled = children.every((child) => child.disabled);
                 }
@@ -340,13 +340,13 @@ export default {
     getTopoCategoryTree(data) {
       const tableData = [];
       let resourceIdMap = {};
-      
+
       data.forEach((node) => {
         const { resourceId } = node;
 
         if (!resourceIdMap[resourceId]) {
           resourceIdMap[resourceId] = true;
-          
+
           const permissionList = [
             {
               label: '查看', permission: `${topo}:id:${resourceId}:view`, key: _viewId,
@@ -447,7 +447,7 @@ export default {
             {label: '新增', type: "add", permission: 'cmdb:resource:'+data.name+':add'},
             {label: '编辑', type: "edit", permission: 'cmdb:resource:'+data.name+':edit'},
             {label: '删除', type: "del", permission: 'cmdb:resource:'+data.name+':del'},
-            {label: '发现', type: "del", permission: 'cmdb:resource:'+data.name+':discover'},
+            {label: '发现', type: "discover", permission: 'cmdb:resource:'+data.name+':discover'},
           ]
           if(this.allResourcePermissions['cmdb:resource:'+data.name+':view']) {
             data.viewId = this.allResourcePermissions['cmdb:resource:'+data.name+':view'].id
@@ -522,7 +522,7 @@ export default {
             <span class="node-label" style={'width:' + (114 + (this.resourceLevel - node.level)*24) + 'px'}>{node.label}</span>
           {/* </hite-tooltip> */}
           {
-            isCheck && data.actions && data.actions.length > 0 && 
+            isCheck && data.actions && data.actions.length > 0 &&
             <span class="node-btns">
               <hite-checkbox-group class="check-group" value={this.tableDataBackToRole.permissionIdList} onInput={vs => this.handleResourceCheckboxGroupChange({ vs, node, data })}>
                 {
@@ -552,7 +552,7 @@ export default {
     handleResourceCheckboxChange({ checked, action, node, data }) {
       const { type: changeActionType } = action;
       const actionIds = [];
-      
+
       preorderTraversal({
         root: data.children,
         cb: ({ node }) => {
@@ -569,7 +569,7 @@ export default {
 
       if (actionIds.length > 0) {
         const permissionIdSet = new Set(this.tableDataBackToRole.permissionIdList);
-        
+
         actionIds.forEach((actionId) => {
           if (checked) {
             permissionIdSet.add(actionId);
@@ -636,7 +636,7 @@ export default {
       this.dialogRowPermissonVisible = false
       if(this.vmodel) {
         const code = this.rowPermissionType === 'resource'? ('cmdb:resource:'+this.rowPermission.name+':view'): this.rowPermission.name
-        
+
         const findPermisson = this.tableDataBackToRole.dataPermissionList.find(item => item.name === code)
         const dataObj = {
           dataExpression: JSON.parse(JSON.stringify(this.vmodel)),
@@ -669,7 +669,7 @@ export default {
 
       if(checks) {
         selectedDataList.forEach((nodeData) => {
-          if(nodeData.viewId && !this.tableDataBackToRole.permissionIdList.includes(nodeData.viewId)) 
+          if(nodeData.viewId && !this.tableDataBackToRole.permissionIdList.includes(nodeData.viewId))
             this.tableDataBackToRole.permissionIdList.push(nodeData.viewId)
         });
       } else {
@@ -754,7 +754,7 @@ export default {
     accountDel(row) {
       let id = row["id"];
       this.tableAccountSelected = this.tableAccountSelected.filter((item) => item.id != id);
-      this.totalCountSelected = this.totalCountSelected - 1;    
+      this.totalCountSelected = this.totalCountSelected - 1;
       let totalPage = Math.ceil((this.totalCountSelected) / this.pageSizeSelected)
       let currentPage = this.currentPageSelected > totalPage ? totalPage : this.currentPageSelected
       this.currentPageSelected = currentPage < 1 ? 1 : currentPage
@@ -797,7 +797,7 @@ export default {
       for (let i = 0; i < this.tableAccountSelected.length; i++) {
         this.tableDataBackToRole["accountIdList"].push(this.tableAccountSelected[i].id)
       }
-      //this.tableDataBackToRole["permission"] = [];      
+      //this.tableDataBackToRole["permission"] = [];
 
       roleService.editRole(this.tableDataBackToRole).then(res => {
         if (res.status === 200) {
@@ -844,7 +844,7 @@ export default {
 
       if (permissionId != null) {
         const index = this.tableDataBackToRole.permissionIdList.indexOf(permissionId);
-        
+
         if (!value && index > -1) {
           this.tableDataBackToRole.permissionIdList.splice(index, 1);
         } else if (value && index === -1) {
@@ -883,7 +883,7 @@ export default {
       const meta = this.rowPermission.name || "Resource";
       const formName = this.__getMetaForm(meta, "RESOURCE", "config");
       let model = JSON.parse(JSON.stringify(config));
-      
+
       if (this.vmodel?.filters.length > 0) {
         model.filters = this.__andFilters(model.filters, this.vmodel?.filters);
       }
