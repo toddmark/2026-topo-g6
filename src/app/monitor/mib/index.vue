@@ -292,11 +292,11 @@
             </hite-col>
             <hite-col :span="12">
               <hite-form-item label="认证密码" prop="snmpV3Param.authPass">
-                <hite-input
+                <hite-input-password
                   v-model="testForm.snmpV3Param.authPass"
                   placeholder="请输入"
                   maxlength="255"
-                ></hite-input>
+                ></hite-input-password>
               </hite-form-item>
             </hite-col>
           </hite-row>
@@ -326,11 +326,11 @@
             </hite-col>
             <hite-col :span="12">
               <hite-form-item label="加密密码" prop="snmpV3Param.privPass">
-                <hite-input
+                <hite-input-password
                   v-model="testForm.snmpV3Param.privPass"
                   placeholder="请输入"
                   maxlength="255"
-                ></hite-input>
+                ></hite-input-password>
               </hite-form-item>
             </hite-col>
           </hite-row>
@@ -349,20 +349,20 @@
           <hite-row>
             <el-col :span="12" v-if="testForm.version == 2 && testForm.handlerType != 4">
               <hite-form-item label="共同体名" prop="readCommunity">
-                <hite-input
+                <hite-input-password
                   v-model="testForm.readCommunity"
                   placeholder="请输入"
                   maxlength="50"
-                ></hite-input>
+                ></hite-input-password>
               </hite-form-item>
             </el-col>
             <el-col :span="12" v-else-if="testForm.version == 2">
               <hite-form-item label="共同体名" prop="writeCommunity">
-                <hite-input
+                <hite-input-password
                   v-model="testForm.writeCommunity"
                   placeholder="请输入"
                   maxlength="50"
-                ></hite-input>
+                ></hite-input-password>
               </hite-form-item>
             </el-col>
           </hite-row>

@@ -103,6 +103,10 @@ export default {
           this.delete();
           break;
 
+        case "cleanDelete":
+          this.cleanDelete();
+          break;
+
         case "zoomOut":
           this.graph.zoom(1.1);
           break;

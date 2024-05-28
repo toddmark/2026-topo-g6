@@ -73,6 +73,7 @@
                         :disabled="ifDetailMode"
                         v-model="form.interval"
                         :min="1"
+                        :max="86400"
                       />
                     </hite-form-item>
                   </hite-col>

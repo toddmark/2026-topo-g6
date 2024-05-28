@@ -105,10 +105,11 @@ export default {
       type: Boolean,
       default: false,
     },
-    checkedChildren: { // 选择节点，是否自动选择子孙节点
+    checkedChildren: {
+      // 选择节点，是否自动选择子孙节点
       type: Boolean,
       default: false,
-    }
+    },
   },
   data() {
     return {
@@ -134,54 +135,126 @@ export default {
   created() {},
   mounted() {},
   methods: {
-    checkChildren(nodeList) {
+    checkChildren(val) {
+      const addOrMinus =
+        val.length > this.lastCasValue.length ? "add" : "minus";
+      let value = "";
+      if (val.length > this.lastCasValue.length) {
+        // add
+        value = val.filter((item) => !this.lastCasValue.includes(item))[0];
+      } else {
+        // minus
+        value = this.lastCasValue.filter((item) => !val.includes(item))[0];
+      }
 
-      nodeList.map((checkedNode) => {
-        console.log("🚀 ~ nodeList.map ~ checkedNode:", checkedNode.label, checkedNode.checked, checkedNode)
-        if (checkedNode.children.length > 0) {
-          this.checkChildren(checkedNode.children);
+      // 找到单击的节点树
+
+      const findCurrentNode = (list) => {
+        let node = null;
+        if (list && list.length > 0) {
+          list.forEach((item) => {
+            if (item.value === value) {
+              node = item;
+            }
+            if (!node) {
+              if (item.children) {
+                node = findCurrentNode(item.children);
+              }
+            }
+          });
         }
-        checkedNode.children.map((child) => {
-          // console.log('ccc',child.label, child.path.length, child.parent.label, ':',child.parent.checked);
-          child.checked = true;
+
+        return node;
+      };
+
+      const vueCas = this.$refs["casc"];
+      const clickNode = findCurrentNode(vueCas.store.nodes);
+
+      const getCheckedNodes = this.$refs["casc"].getCheckedNodes();
+      let checkedValue = getCheckedNodes.map((item) => item.value);
+      if (clickNode && clickNode.value && clickNode.hasChildren) {
+        const getAllChildName = clickNode.children.map((item) => item.name);
+        const dom = this.$refs["casc"].$el;
+        const nextMenu =
+          dom.getElementsByClassName("el-cascader-menu")[clickNode.level];
+        const nodes = nextMenu.getElementsByClassName("el-cascader-node");
+
+        const getAllChild = (node, acc) => {
+          const result = acc;
+          result.push(node.value);
+          if (node.hasChildren) {
+            node.children.forEach((item) => {
+              getAllChild(item, result);
+            });
+          }
+          return result;
+        };
+
+        const allChildValue = getAllChild(clickNode, []);
+        if (addOrMinus === "add") {
+          // !not must handle because disabled
+        } else {
+          checkedValue = checkedValue.filter((item) => {
+            return !allChildValue.includes(item);
+          });
+        }
+
+        Array.from(nodes).map((item) => {
+          const labelDom = item.getElementsByClassName("el-checkbox")[0];
+          const spanDom = item.getElementsByClassName("el-checkbox__input")[0];
+          if (addOrMinus === "add") {
+            labelDom.classList.add("is-checked");
+            labelDom.style.pointerEvents = "none";
+            spanDom.classList.add("is-checked", "is-disabled");
+          } else {
+            labelDom.classList.remove("is-checked");
+            labelDom.style.pointerEvents = "unset";
+            spanDom.classList.remove("is-checked", "is-disabled");
+          }
         });
-      });
+      }
+
+      return checkedValue;
     },
 
     expandChange(node) {
       const dom = this.$refs["casc"].$el;
       const getCheckedNodes = this.$refs["casc"].getCheckedNodes();
-      const lastChoice = node.at(-1);
+      const rootChecked = node.at(0);
       const checkedValue = getCheckedNodes.map((item) => item.value);
-      if (checkedValue.includes(lastChoice)) {
+
+      if (
+        checkedValue.includes(rootChecked) ||
+        checkedValue.includes(node.at(-1))
+      ) {
         this.$nextTick(() => {
           const menulist = dom.getElementsByClassName("el-cascader-menu");
           let choiceLength = checkedValue.includes(node.at(0)) ? 2 : 1;
           Array.from(menulist).map((item, index) => {
-            const menuItem = item.getElementsByClassName('el-checkbox__input');
-            if(index >= menulist.length - choiceLength && index !== 0) {
+            const menuItem = item.getElementsByClassName("el-checkbox__input");
+            if (index >= menulist.length - choiceLength && index !== 0) {
               Array.from(menuItem).map((itemCheck, index) => {
-                itemCheck.classList.add("is-disabled");
-                itemCheck.parentElement.style.pointerEvents="none";
-              })
+                itemCheck.classList.add("is-disabled", "is-checked");
+                itemCheck.parentElement.style.pointerEvents = "none";
+              });
             }
-          })
+          });
         });
-      } else {
-        // console.log("out");
       }
     },
 
     changeHandle(val) {
-      console.log('val',val);
-      const getCheckedNodes = this.$refs["casc"].getCheckedNodes();
-
-      this.multiple && this.checkedChildren && this.checkChildren(getCheckedNodes);
+      if (this.multiple && this.checkedChildren) {
+        val = this.checkChildren(val);
+      }
 
       if (!this.multiple) this.$refs.casc.dropDownVisible = false;
       this.$emit("input", val);
       let meta = this.__getMetaClass(val);
       this.$emit("change", val);
+      this.lastCasValue = this.$refs["casc"]
+        .getCheckedNodes()
+        .map((item) => item.value);
     },
 
     getData() {

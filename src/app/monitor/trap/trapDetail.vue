@@ -64,7 +64,7 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="共同体名" prop="community">
-                      <hite-input v-model="form.community" readonly></hite-input>
+                      <hite-input-password v-model="form.community" readonly></hite-input-password>
                     </hite-form-item>
                   </hite-col>               
                 </hite-row>

@@ -77,7 +77,7 @@
     }
     .echarts-wrapper {
       background: var(--dashboard-chart-bg);;
-      padding: 20px 40px 0;
+      padding: 10px 40px 0;
       height: 100%;
       overflow: auto;
     }
@@ -92,8 +92,7 @@
       &.static-table-container {
         height: auto;
         .static-table-wrapper {
-          border: 1px solid var(--static-table-wrapper-border-color);
-          border-bottom: none;
+          border-color: var(--static-table-wrapper-border-color);
           .headerRowClassName .cell .table-header-title {
               white-space: nowrap;
           }
