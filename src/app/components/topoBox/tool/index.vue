@@ -74,6 +74,13 @@
         </el-popover>
       </span>
     </el-tooltip>
+
+    <!-- 生成链路 -->
+    <el-tooltip v-if="showCreateLinkBtn" key="createLink" content="生成链路" placement="bottom">
+      <span @click="clickToolItem({ type: 'createLink' })" class="tools-item">
+        <hite-svg-theme :icon="'#icon-lianluxiabiao'" />
+      </span>
+    </el-tooltip>
   </div>
 </template>
 <script src="./index.js"></script>

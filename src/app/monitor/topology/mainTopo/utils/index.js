@@ -1,14 +1,24 @@
 import { TOPO_NODE } from "@/app/components/topoBox/utils/constant";
+import utils from "@/utils/utils";
+const { uuid } = utils;
 
 export const edgesToG6 = (edges) => {
   return edges.map((edge) => {
+    edge._data = { ...edge };
     edge.source = edge.fromIp == null ? `${edge.fromId}` : edge.fromIp; // 优先使用fromIp，fromId兜底
     edge.target = edge.toIp == null ? `${edge.toId}` : edge.toIp; // 优先使用toIp，toId兜底
+
+    edge._uuId = uuid();
+    edge._id = edge.id;
+
+    edge.style = {
+      lineWidth: edge.id == null ? 2 : 1,
+    };
 
     edge._label = edge.label;
     edge.label = "";
 
-    return edge;
+    return { ...edge };
   });
 };
 

@@ -172,6 +172,17 @@ const getResourceById = (id, comp) => {
   })
 }
 
+// 快速创建终端链路
+const fastLink = (params = {}) => {
+  const { fromId, data } = params;
+
+  return cmdbRequest({
+    url: `/api/v1/resource/object/fastLink/${fromId}`,
+    method: 'post',
+    data,
+  })
+};
+
 const downloadResource = (params) => {
   const href = server.getServer().cmdb + '/api/v1/resource/object/export?meta=' + params.metaClass
   let xhr = new XMLHttpRequest()
@@ -217,5 +228,6 @@ export default {
   getComponentsByIndicator,
   group,
   getResourceById,
+  fastLink,
   downloadResource
 }
