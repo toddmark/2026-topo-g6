@@ -16,7 +16,7 @@
     class="hite-input-password"
     >
     <span slot="suffix" class="show-pwd" @click="showPwd">
-      <svg-icon :icon-class="passwordType === 'password' ? 'eye' : 'eye-open'" />
+      <svg-icon :title="passwordType === 'password'? '显示密码': '隐藏密码'" :icon-class="passwordType === 'password' ? 'eye' : 'eye-open'" />
     </span>
   </hite-input>
 </template>
