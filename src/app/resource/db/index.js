@@ -287,7 +287,7 @@ export default {
                   {
                     name: "changeMeta",
                     label: "切换类型",
-                    icon: "session-exit",
+                    icon: "&#xe6bf;",
                     hide: true,
                     permission: ({ row }) => this.$ifLikeAdministrator() || `cmdb:resource:${row.metaClass}:edit`,
                     validate: (row, index) => {

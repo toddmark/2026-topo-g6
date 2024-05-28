@@ -6,6 +6,13 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "40515897",
+      "name": "修改类型",
+      "font_class": "a-ziyuan11",
+      "unicode": "e6bf",
+      "unicode_decimal": 59071
+    },
+    {
       "icon_id": "40453624",
       "name": "清空已删除",
       "font_class": "qingkongyishanchu",
