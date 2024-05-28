@@ -11,15 +11,12 @@ export default {
     AlarmInput
   },
   data() {
-    var validateExpressions = (rule, value, callback) => {
-      if(!this.form.expressions.filters || this.form.expressions.filters.length === 0) {
-        callback(new Error('请添加指标项'));
-      }
-      callback();
+    const validateExpressions = (rule, value, callback) => {
+      this._filterPanelValidator({expressions: this.form.expressions, columnName: '指标项名称', comparisonName: '比较符', paramsName: '阈值' } )(rule, value, callback)
     };
-    var validateRecoverExpressions = (rule, value, callback) => {
-      if(this.form.customRecover && (!this.form.recoverExpressions.filters || this.form.recoverExpressions.filters.length === 0)) {
-        callback(new Error('请添加指标项'));
+    const validateRecoverExpressions = (rule, value, callback) => {
+      if(this.form.customRecover) {
+        this._filterPanelValidator({expressions: this.form.recoverExpressions, columnName: '指标项名称', comparisonName: '比较符', paramsName: '阈值' } )(rule, value, callback)
       }
       callback();
     };

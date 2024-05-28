@@ -765,7 +765,28 @@ export default {
       return em.options;
     }
   },
-
+  //filterPanel表达式验证
+  _filterPanelValidator({expressions, columnName="属性名称", comparisonName="比较符", paramsName="参数"}) {
+     return (rule, value, callback) => {
+      if(!expressions.filters || expressions.filters.length === 0) {
+        callback(new Error('请添加数据'));
+      } else {
+        for(const filter of expressions.filters) {
+          if(!filter.column) {
+            callback(new Error('有'+columnName+'漏选'));
+            return
+          } else if(!filter.comparison) {
+            callback(new Error('有'+comparisonName+'漏选'));
+            return
+          } else if(filter.comparison != 'IS_N' && filter.comparison != 'IS_NN' && (filter.params == null || filter.params === '' || filter.params.length === 0)) {
+            callback(new Error('有'+paramsName+'未填'));
+            return
+          }
+        }
+        callback();
+      }
+    }
+  },
   randomName(length, chars) {
     if (!length) {
       length = 8;

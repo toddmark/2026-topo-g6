@@ -21,27 +21,12 @@ export default {
     AlarmInput
   },
   data() {
-    var validateIndicators = (rule, value, callback) => {
-      if((!this.form.indicators || this.form.indicators.length === 0) && (!this.form.detectors || this.form.detectors.length === 0)) {
-        callback(new Error('请添加指标或者指标项'));
-      }
-      callback();
-    };
     var validateExpressions = (rule, value, callback) => {
-      if(!this.newAlarmRuleForm.expressions.filters || this.newAlarmRuleForm.expressions.filters.length === 0) {
-        callback(new Error('请添加指标项'));
-      }
-      callback();
+      this._filterPanelValidator({expressions: this.newAlarmRuleForm.expressions, columnName: '指标项名称', comparisonName: '比较符', paramsName: '阈值' } )(rule, value, callback)
     };
     var validateRecoverExpressions = (rule, value, callback) => {
-      if(this.newAlarmRuleForm.customRecover && (!this.newAlarmRuleForm.recoverExpressions.filters || this.newAlarmRuleForm.recoverExpressions.filters.length === 0)) {
-        callback(new Error('请添加指标项'));
-      }
-      callback();
-    };
-    var validateOffAlarmConfig = (rule, value, callback) => {
-      if(!this.form.offAlarmConfig.filters || this.form.offAlarmConfig.filters.length === 0) {
-        callback(new Error('请添加离线参数'));
+      if(this.newAlarmRuleForm.customRecover) {
+        this._filterPanelValidator({expressions: this.newAlarmRuleForm.recoverExpressions, columnName: '指标项名称', comparisonName: '比较符', paramsName: '阈值' } )(rule, value, callback)
       }
       callback();
     };
@@ -59,7 +44,6 @@ export default {
         indicators: [],
         detectors: [],
         alarmLevel: 5,
-        offAlarmConfig: {},
         offlineRuleId: null
       },
       offlineRuleList: [],
@@ -127,12 +111,6 @@ export default {
         offlineRuleId: [
           { required: true, message: '请选择离线规则', trigger: 'change'  }
         ]
-        // offAlarmConfig: [
-        //   { required: true, validator: validateOffAlarmConfig, trigger: 'change'  }
-        // ],
-        // indicators: [
-        //   { required: true, validator: validateIndicators, trigger: 'none' }
-        // ],
       },
       indicatorRules: {
         interval: [
@@ -833,7 +811,6 @@ export default {
         indicators: [],
         detectors: [],
         alarmLevel: 5,
-        offAlarmConfig: {},
       }
       this.alarmRulePage = {}
       this.$nextTick(() => {
