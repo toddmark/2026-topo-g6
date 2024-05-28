@@ -214,6 +214,9 @@ export default {
       handlerTypeOpts,
       versionOpts,
       rules: {
+        oid: [
+          { required: true, message: '不能为空', trigger: ['blur', 'change'] }
+        ],
         port: [
           { required: true, message: '不能为空', trigger: ['blur', 'change'] }
         ],
