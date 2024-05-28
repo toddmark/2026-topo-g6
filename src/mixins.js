@@ -35,7 +35,8 @@ Vue.mixin({
       $$banMessage: false,
       $$dirtyInfo: "页面有未保存的更改，确定要离开么?",
       unsave: false,
-      unsaveCloseInfo: "页面有未保存的更改，确定要离开么?"
+      unsaveCloseInfo: "页面有未保存的更改，确定要离开么?",
+      unwatchList: [],
     }
   },
   computed: {
@@ -357,24 +358,31 @@ Vue.mixin({
       if (Array.isArray(props)) {
         if (props && props.length > 0) {
           props.forEach(prop => {
-            this.$watch(prop, (newVal, oldVal) => {
+            const unwatch = this.$watch(prop, (newVal, oldVal) => {
               callback && callback(newVal, oldVal)
               this.unsave = true
             }, {
               deep: true
             })
+            this.unwatchList.push(unwatch)
           })
         }
       } else {
         if (props != null && props != '') {
-          this.$watch([props], (newVal, oldVal) => {
+          const unwatch = this.$watch([props], (newVal, oldVal) => {
             callback && callback(newVal, oldVal)
             this.unsave = true
           }, {
             deep: true
           })
+          this.unwatchList.push(unwatch)
         }
       }
     },
   },
+  beforeDestroy() {
+    if(this.unwatchList && this.unwatchList.length > 0) {
+      this.unwatchList.forEach(unwatch => unwatch())
+    }
+  }
 })

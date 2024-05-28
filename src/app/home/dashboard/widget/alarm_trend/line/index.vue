@@ -208,7 +208,7 @@ export default {
             grid: {
               top: 45,
               left: 20,
-              right: 20,
+              right: 50,
               bottom: 40,
               containLabel: true
             },

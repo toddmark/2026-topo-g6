@@ -62,6 +62,9 @@ export default {
     this.current = this.treeData[0]?.name || this.current;
     this.selectedData = this.treeData[0] || this.selectedData;
   },
+  mounted() {
+    this.$refs.tree.setCurrentKey(this.selectedData.name);
+  },
   methods: {
     metaChange(data) {
       this.current = data.name;

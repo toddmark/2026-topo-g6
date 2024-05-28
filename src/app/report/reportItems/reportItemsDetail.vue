@@ -24,9 +24,34 @@
               <pie-chart :data="elements[index]" :chartHeight="item.h" :chartWidth="item.w" v-else-if="elements[index].type=='pieChart'" :key="item.i +'p'"  :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'"/>
               <bar-chart :data="elements[index]" :chartHeight="item.h" :chartWidth="item.w" v-else-if="elements[index].type=='barChart'" :key="item.i +'b'"  :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'"/>
               <line-chart :data="elements[index]" :chartHeight="item.h" :chartWidth="item.w" v-else-if="elements[index].type=='lineChart'" :key="item.i +'l'" :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'"/>
-              <div v-if="elements[index].type=='table'" class="wd-table-wrapper" :key="item.i +'t'" :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'">
-                <hite-static-table v-model="elements[index].dataSource" :config="elements[index].tableConfig">
-                </hite-static-table>
+              <div v-if="elements[index].type=='table'" class="wd-table-wrapper static-table-container" :key="item.i +'t'" :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'">
+                <el-table v-fit-col-width 
+                  class="report-table static-table-wrapper" 
+                  :data="elements[index].dataSource" 
+                  :max-height="elements[index].tableConfig.tableHeight && elements[index].tableConfig.tableHeight > 0 ? elements[index].tableConfig.tableHeight : undefined"
+                  :stripe="$$theme == 'light' ? true : false" border
+                  header-row-class-name="headerRowClassName"
+                  row-class-name="rowClassName"
+                  cell-class-name="cellClassName"
+                  fit>
+                  <el-table-column
+                    :prop="col.name"
+                    :label="col.label"
+                    show-overflow-tooltip
+                    min-width="100"
+                    v-for="col in elements[index].tableConfig.columns"
+                    :key="col.name"
+                    >
+                    <template slot="header">
+                      <hite-tooltip effect="dark" type="table-header" :content="col.label" :disabled="col.label == null || col.label == ''" placement="top-start">
+                        <span class="table-header-title">{{ col.label }}</span>
+                      </hite-tooltip>
+                    </template>
+                    <template slot-scope="scope">
+                      <span>{{ scope.row[col.name] }}</span>
+                    </template>
+                  </el-table-column>
+                </el-table>
               </div>
             </template>
           </div>
@@ -52,7 +77,7 @@
     }
     .echarts-wrapper {
       background: var(--dashboard-chart-bg);;
-      padding: 20px 40px 0;
+      padding: 10px 40px 0;
       height: 100%;
       overflow: auto;
     }
@@ -64,8 +89,24 @@
     .wd-table-wrapper {
       height: 100%;
       overflow: auto;
-      .static-table-container {
+      &.static-table-container {
         height: auto;
+        .static-table-wrapper {
+          border-color: var(--static-table-wrapper-border-color);
+          .headerRowClassName .cell .table-header-title {
+              white-space: nowrap;
+          }
+        }
+      }
+      .report-table {
+        ::v-deep .cell {
+          display: inline-block;
+          vertical-align: middle;
+          white-space: nowrap;
+          overflow: hidden;
+          width: auto !important;
+          max-width: 100%;
+        }
       }
     }
   }
