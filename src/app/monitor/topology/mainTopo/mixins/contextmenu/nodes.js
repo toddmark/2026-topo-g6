@@ -1,9 +1,6 @@
 import resourceService from "@/api/cmdb/resourceService";
 import toolService from "@/api/operation/toolService";
 import { name2Config } from "@/app/components/protocols/utils/config.js"
-import { nodesToG6, edgesToG6 } from "../../utils/index";
-import { queryDownLinkTopology } from "../../utils/request";
-import { getLayoutMap } from "../../utils/config";
 
 import credentialService from '@/api/monitor/credentialService.js';
 
@@ -161,33 +158,10 @@ async function contextEvent(mainTopo, type, model) {
       break;
 
     case "downLinkNode":
-      const timeStamp = Date.now();
-      mainTopo.downLinkConfig.visible = true;
-      mainTopo.downLinkConfig.loading = true;
-      mainTopo.downLinkConfig.timeStamp = timeStamp;
-
       const { resourceId: id } = model;
-      const data = { id };
-
-      const { nodeList, linkList } = await queryDownLinkTopology(
-        data,
-        mainTopo
-      );
-
-      if (timeStamp !== mainTopo.downLinkConfig.timeStamp) return; // 防止接口过慢时，重复打开dialog，回显上次请求的数据
-
-      const topoData = {
-        edges: edgesToG6(linkList),
-        nodes: nodesToG6(nodeList),
-      };
-
-      mainTopo.downLinkConfig.topoData = topoData;
+      mainTopo.downLinkConfig.id = id;
+      mainTopo.downLinkConfig.visible = true;
       mainTopo.downLinkConfig.model = model;
-      mainTopo.downLinkConfig.layoutMap = getLayoutMap(topoData);
-      mainTopo.downLinkConfig.initParams = {
-        layout: mainTopo.downLinkConfig.layoutMap.dagre,
-      };
-      mainTopo.downLinkConfig.loading = false;
       break;
 
     default:

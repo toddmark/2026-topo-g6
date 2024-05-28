@@ -1,7 +1,11 @@
 <template>
   <div class="topo-box">
     <div class="topo-tool-container">
-      <Tool ref="tool" @toolClick="handleToolClick" />
+      <Tool
+        ref="tool"
+        :showCreateLinkBtn="showCreateLinkBtn"
+        @toolClick="handleToolClick"
+      />
     </div>
     <div class="topo-container">
       <Topo

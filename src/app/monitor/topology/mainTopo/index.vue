@@ -94,9 +94,11 @@
     <TelnetVue v-show="telnetConfig" :config="telnetConfig" />
     <OnvifVue v-if="onvifConfig && onvifConfig.visible" :config="onvifConfig" />
     <DownLinkDialog
-      v-if="downLinkConfig && downLinkConfig.visible"
-      :config="downLinkConfig"
-    />
+      v-if="downLinkConfig.visible"
+      :id="downLinkConfig.id"
+      :model="downLinkConfig.model"
+      @close="handleDownLinkDialogClose"
+    ></DownLinkDialog>
     <!-- ↑ 右键菜单组件 ↑ -->
 
     <hite-beeper
@@ -198,7 +200,6 @@ import {
 import emitToolsClick from "./mixins/toolEvent";
 import topoEvent from "./mixins/topoEvent";
 import contextmenu from "./mixins/contextmenu/index";
-import { getDownLinkConfig } from "./utils/config";
 import {
   getTopology,
   topologySave,
@@ -330,7 +331,11 @@ export default {
       snmpConfig: getSnmpConfig(),
       telnetConfig: getTelnetConfig(),
       onvifConfig: getOnvifConfig(),
-      downLinkConfig: getDownLinkConfig(),
+      downLinkConfig: {
+        visible: false,
+        id: null,
+        model: null,
+      },
       isSaving: false,
       loadTopo: false,
       resizeObserver: null,
@@ -1768,6 +1773,14 @@ export default {
 
     updateTopoConfig(newVal) {
       this.config.alarmConf = newVal;
+    },
+
+    handleDownLinkDialogClose() {
+      this.downLinkConfig = {
+        visible: false,
+        id: null,
+        model: null,
+      };
     },
   },
 

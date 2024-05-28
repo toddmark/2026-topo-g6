@@ -10,6 +10,31 @@ export const getDownLinkConfig = () => {
   return defaultDownLinkConfig;
 };
 
+export const getDefaultLinkDialog = (self) => {
+  const defaultLinkDialog = {
+    visible: false,
+    list: [],
+  };
+
+  return defaultLinkDialog;
+};
+
+export const getLinkTableConfig = () => {
+  const linkTableConfig = {
+    selectMode: "multi",
+    columns: [
+      { name: "fromIp", label: "起始IP", width: 120 },
+      {
+        name: "fromPortName",
+        label: "起始端口名称",
+        width: 270,
+      },
+      { name: "toIp", label: "终点IP", width: 120 },
+    ],
+  };
+  return linkTableConfig;
+};
+
 export const getLayoutMap = (params = {}) => {
   const { nodes = [] } = params;
 
@@ -79,4 +104,8 @@ export const getLayoutMap = (params = {}) => {
   };
 
   return layoutMap;
+};
+
+export const getDefaultCreateLinkDialog = (params = {}) => {
+  return { visible: false };
 };

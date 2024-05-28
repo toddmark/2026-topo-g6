@@ -2,6 +2,12 @@ import { layoutOptions } from "../utils/constant";
 
 export default {
   name: "Tool",
+  props: {
+    showCreateLinkBtn: {
+      type: Boolean,
+      default: false,
+    },
+  },
   data() {
     return {
       layoutOptions,
