@@ -22,8 +22,8 @@
             </hite-col>
             <hite-col :span="12">
               <hite-form-item label="密码" prop="parameters.password" key="parameters.password">
-                <hite-input v-model="config.params.parameters.password" type="parameters.password" :show-password="false"
-                  placeholder="请输入" :maxlength="255"></hite-input>
+                <hite-input-password v-model="config.params.parameters.password" type="parameters.password"
+                  placeholder="请输入" :maxlength="255"></hite-input-password>
               </hite-form-item>
             </hite-col>
           </hite-row>

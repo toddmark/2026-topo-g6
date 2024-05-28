@@ -146,7 +146,12 @@
                     prop="parameters.password"
                     key="parameters.password"
                   >
+                    <hite-input-password v-if="protocolInputType[`${data[item.value].protocol}Pwd`] === 'password'" 
+                        v-model="data[item.value].parameters.password"
+                        readonly="readonly"
+                        :ref="`${data[item.value].protocol}-pwd`"></hite-input-password>
                     <hite-input
+                      v-else
                       :type="
                         protocolInputType[`${data[item.value].protocol}Pwd`]
                       "
@@ -154,33 +159,6 @@
                       readonly="readonly"
                       :ref="`${data[item.value].protocol}-pwd`"
                     ></hite-input>
-                    <div class="show-button">
-                      <el-tooltip
-                        :content="
-                          protocolInputType[
-                            `${data[item.value].protocol}Pwd`
-                          ] === 'text'
-                            ? '隐藏密码'
-                            : '显示密码'
-                        "
-                      >
-                        <svg-icon
-                          @click.native="
-                            changeInputType(
-                              $refs[`${data[item.value].protocol}-pwd`],
-                              `${data[item.value].protocol}Pwd`
-                            )
-                          "
-                          :icon-class="
-                            protocolInputType[
-                              `${data[item.value].protocol}Pwd`
-                            ] === 'text'
-                              ? 'eye-see'
-                              : 'eye-hidden'
-                          "
-                        />
-                      </el-tooltip>
-                    </div>
                   </hite-form-item>
                 </hite-col>
 
@@ -256,7 +234,13 @@
                     prop="parameters.authPass"
                     key="parameters.authPass"
                   >
+                    <hite-input-password v-if="protocolInputType[`${data[item.value].protocol}AuthPass`] === 'password'" 
+                      v-model="data[item.value].parameters.authPass"
+                      maxlength="255"
+                      readonly="readonly"
+                      :ref="`${data[item.value].protocol}-authPass`"></hite-input-password>
                     <hite-input
+                      v-else
                       v-model="data[item.value].parameters.authPass"
                       maxlength="255"
                       readonly="readonly"
@@ -267,36 +251,6 @@
                       "
                       :ref="`${data[item.value].protocol}-authPass`"
                     ></hite-input>
-                    <div
-                      class="show-button"
-                      v-if="data[item.value].parameters.authPass"
-                    >
-                      <el-tooltip
-                        :content="
-                          protocolInputType[
-                            `${data[item.value].protocol}AuthPass`
-                          ] === 'text'
-                            ? '隐藏密码'
-                            : '显示密码'
-                        "
-                      >
-                        <svg-icon
-                          @click.native="
-                            changeInputType(
-                              $refs[`${data[item.value].protocol}-authPass`],
-                              `${data[item.value].protocol}AuthPass`
-                            )
-                          "
-                          :icon-class="
-                            protocolInputType[
-                              `${data[item.value].protocol}AuthPass`
-                            ] === 'text'
-                              ? 'eye-see'
-                              : 'eye-hidden'
-                          "
-                        />
-                      </el-tooltip>
-                    </div>
                   </hite-form-item>
                 </hite-col>
               </template>
@@ -345,7 +299,13 @@
                     prop="parameters.privPass"
                     key="parameters.privPass"
                   >
+                    <hite-input-password v-if="protocolInputType[`${data[item.value].protocol}PrivPass`] === 'password'" 
+                      v-model="data[item.value].parameters.privPass"
+                      maxlength="255"
+                      readonly="readonly"
+                      :ref="`${data[item.value].protocol}-privPass`"></hite-input-password>
                     <hite-input
+                      v-else
                       v-model="data[item.value].parameters.privPass"
                       maxlength="255"
                       readonly="readonly"
@@ -356,36 +316,6 @@
                       "
                       :ref="`${data[item.value].protocol}-privPass`"
                     ></hite-input>
-                    <div
-                      class="show-button"
-                      v-if="data[item.value].parameters.privPass"
-                    >
-                      <el-tooltip
-                        :content="
-                          protocolInputType[
-                            `${data[item.value].protocol}PrivPass`
-                          ] === 'text'
-                            ? '隐藏密码'
-                            : '显示密码'
-                        "
-                      >
-                        <svg-icon
-                          @click.native="
-                            changeInputType(
-                              $refs[`${data[item.value].protocol}-privPass`],
-                              `${data[item.value].protocol}PrivPass`
-                            )
-                          "
-                          :icon-class="
-                            protocolInputType[
-                              `${data[item.value].protocol}PrivPass`
-                            ] === 'text'
-                              ? 'eye-see'
-                              : 'eye-hidden'
-                          "
-                        />
-                      </el-tooltip>
-                    </div>
                   </hite-form-item>
                 </hite-col>
               </template>
@@ -410,7 +340,13 @@
                     prop="parameters.communityRead"
                     key="parameters.communityRead"
                   >
+                    <hite-input-password v-if="protocolInputType[`${data[item.value].protocol}Read`] === 'password'" 
+                      v-model="data[item.value].parameters.communityRead"
+                      maxlength="50"
+                      readonly="readonly"
+                      ref="snmpRef"></hite-input-password>
                     <hite-input
+                      v-else
                       :type="
                         protocolInputType[`${data[item.value].protocol}Read`]
                       "
@@ -419,36 +355,6 @@
                       readonly="readonly"
                       ref="snmpRef"
                     ></hite-input>
-                    <div
-                      class="show-button"
-                      v-if="data[item.value].parameters.communityRead"
-                    >
-                      <el-tooltip
-                        :content="
-                          protocolInputType[
-                            `${data[item.value].protocol}Read`
-                          ] === 'text'
-                            ? '隐藏密码'
-                            : '显示密码'
-                        "
-                      >
-                        <svg-icon
-                          @click.native="
-                            changeInputType(
-                              $refs.snmpRef,
-                              `${data[item.value].protocol}Read`
-                            )
-                          "
-                          :icon-class="
-                            protocolInputType[
-                              `${data[item.value].protocol}Read`
-                            ] === 'text'
-                              ? 'eye-see'
-                              : 'eye-hidden'
-                          "
-                        />
-                      </el-tooltip>
-                    </div>
                   </hite-form-item>
                 </hite-col>
                 <hite-col
@@ -473,7 +379,13 @@
                     prop="parameters.communityWrite"
                     key="parameters.communityWrite"
                   >
+                    <hite-input-password v-if="protocolInputType[`${data[item.value].protocol}Write`] === 'password'" 
+                      v-model="data[item.value].parameters.communityWrite"
+                      maxlength="50"
+                      readonly="readonly"
+                      ref="snmpWriteRef"></hite-input-password>
                     <hite-input
+                      v-else
                       v-model="data[item.value].parameters.communityWrite"
                       maxlength="50"
                       readonly="readonly"
@@ -482,36 +394,6 @@
                         protocolInputType[`${data[item.value].protocol}Write`]
                       "
                     ></hite-input>
-                    <div
-                      class="show-button"
-                      v-if="data[item.value].parameters.communityWrite"
-                    >
-                      <el-tooltip
-                        :content="
-                          protocolInputType[
-                            `${data[item.value].protocol}Write`
-                          ] === 'text'
-                            ? '隐藏密码'
-                            : '显示密码'
-                        "
-                      >
-                        <svg-icon
-                          @click.native="
-                            changeInputType(
-                              $refs.snmpRef,
-                              `${data[item.value].protocol}Write`
-                            )
-                          "
-                          :icon-class="
-                            protocolInputType[
-                              `${data[item.value].protocol}Write`
-                            ] === 'text'
-                              ? 'eye-see'
-                              : 'eye-hidden'
-                          "
-                        />
-                      </el-tooltip>
-                    </div>
                   </hite-form-item>
                 </hite-col>
                 <hite-col :span="12">
@@ -673,13 +555,13 @@ export default {
       return "info";
     },
 
-    changeInputType(ref, type) {
-      if (this.protocolInputType[type] === "text") {
-        this.protocolInputType[type] = "password";
-      } else {
-        this.protocolInputType[type] = "text";
-      }
-    },
+    // changeInputType(ref, type) {
+    //   if (this.protocolInputType[type] === "text") {
+    //     this.protocolInputType[type] = "password";
+    //   } else {
+    //     this.protocolInputType[type] = "text";
+    //   }
+    // },
 
     reconnect({ id, credentialId, type }) {
       this.data[type].status = 0;
