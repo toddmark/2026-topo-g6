@@ -116,7 +116,7 @@
               <template
                 v-if="
                   isSnmpV3(item) ||
-                  ['ssh', 'jdbc', 'winrm', 'wmi', 'onvif'].includes(
+                  ['ssh', 'jdbc', 'winrm', 'wmic', 'onvif'].includes(
                     data[item.value].protocol
                   )
                 "
@@ -136,7 +136,7 @@
                 <hite-col
                   :span="12"
                   v-if="
-                    ['ssh', 'jdbc', 'winrm', 'wmi', 'onvif'].includes(
+                    ['ssh', 'jdbc', 'winrm', 'wmic', 'onvif'].includes(
                       data[item.value].protocol
                     )
                   "
@@ -146,7 +146,7 @@
                     prop="parameters.password"
                     key="parameters.password"
                   >
-                    <hite-input-password v-if="protocolInputType[`${data[item.value].protocol}Pwd`] === 'password'" 
+                    <hite-input-password v-if="protocolInputType[`${data[item.value].protocol}Pwd`] === 'password'"
                         v-model="data[item.value].parameters.password"
                         readonly="readonly"
                         :ref="`${data[item.value].protocol}-pwd`"></hite-input-password>
@@ -234,7 +234,7 @@
                     prop="parameters.authPass"
                     key="parameters.authPass"
                   >
-                    <hite-input-password v-if="protocolInputType[`${data[item.value].protocol}AuthPass`] === 'password'" 
+                    <hite-input-password v-if="protocolInputType[`${data[item.value].protocol}AuthPass`] === 'password'"
                       v-model="data[item.value].parameters.authPass"
                       maxlength="255"
                       readonly="readonly"
@@ -299,7 +299,7 @@
                     prop="parameters.privPass"
                     key="parameters.privPass"
                   >
-                    <hite-input-password v-if="protocolInputType[`${data[item.value].protocol}PrivPass`] === 'password'" 
+                    <hite-input-password v-if="protocolInputType[`${data[item.value].protocol}PrivPass`] === 'password'"
                       v-model="data[item.value].parameters.privPass"
                       maxlength="255"
                       readonly="readonly"
@@ -340,7 +340,7 @@
                     prop="parameters.communityRead"
                     key="parameters.communityRead"
                   >
-                    <hite-input-password v-if="protocolInputType[`${data[item.value].protocol}Read`] === 'password'" 
+                    <hite-input-password v-if="protocolInputType[`${data[item.value].protocol}Read`] === 'password'"
                       v-model="data[item.value].parameters.communityRead"
                       maxlength="50"
                       readonly="readonly"
@@ -379,7 +379,7 @@
                     prop="parameters.communityWrite"
                     key="parameters.communityWrite"
                   >
-                    <hite-input-password v-if="protocolInputType[`${data[item.value].protocol}Write`] === 'password'" 
+                    <hite-input-password v-if="protocolInputType[`${data[item.value].protocol}Write`] === 'password'"
                       v-model="data[item.value].parameters.communityWrite"
                       maxlength="50"
                       readonly="readonly"
