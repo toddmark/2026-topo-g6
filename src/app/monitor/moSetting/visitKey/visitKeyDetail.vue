@@ -6,10 +6,10 @@
         <hite-button permission="resource:credential:edit" @click="goEdit"
           >编辑</hite-button
         >
-        <hite-button @click="showAdaptList"
+        <hite-button permission="resource:credential:adapter" @click="showAdaptList"
           >适配</hite-button
         >
-        <hite-button v-if="ifShowTestBtn" key="test" @click="openTest"
+        <hite-button permission="resource:credential:test" v-if="ifShowTestBtn" key="test" @click="openTest"
           >测试</hite-button
         >
       </div>
