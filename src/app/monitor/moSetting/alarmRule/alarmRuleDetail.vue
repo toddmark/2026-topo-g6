@@ -4,7 +4,7 @@
     <section class="main-collapse-wrapper" v-else>
       <div class="btns-wrapper">
         <hite-button @click="goback">返回</hite-button>
-        <hite-button permission="monitor:alarmRule:edit" @click="goEdit">编辑</hite-button>
+        <hite-button permission="monitor:alarmRule:edit" v-if="!form.enable" @click="goEdit">编辑</hite-button>
       </div>
       <section class="main-content">
         <hite-form
