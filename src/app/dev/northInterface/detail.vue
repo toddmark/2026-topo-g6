@@ -130,7 +130,7 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="密码" prop="password">
-                      <hite-input
+                      <hite-input-password
                         v-model="form.password"
                         placeholder="请输入"
                       />
