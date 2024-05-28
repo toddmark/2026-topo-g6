@@ -29,6 +29,7 @@
                   class="report-table static-table-wrapper" 
                   :data="elements[index].dataSource" 
                   :max-height="elements[index].tableConfig.tableHeight && elements[index].tableConfig.tableHeight > 0 ? elements[index].tableConfig.tableHeight : undefined"
+                  :stripe="$$theme == 'light' ? true : false" border
                   header-row-class-name="headerRowClassName"
                   row-class-name="rowClassName"
                   cell-class-name="cellClassName"
@@ -101,6 +102,7 @@
       .report-table {
         ::v-deep .cell {
           display: inline-block;
+          vertical-align: middle;
           white-space: nowrap;
           overflow: hidden;
           width: auto !important;
