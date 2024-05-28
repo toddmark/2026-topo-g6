@@ -198,10 +198,6 @@ export default {
             return !allChildValue.includes(item);
           });
         }
-        console.log(
-          "🚀 ~ checkedValue=checkedValue.filter ~ checkedValue:",
-          checkedValue
-        );
 
         Array.from(nodes).map((item) => {
           const labelDom = item.getElementsByClassName("el-checkbox")[0];
