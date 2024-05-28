@@ -173,7 +173,7 @@
                     </hite-col>
                     <hite-col :span="12" v-if="form.parameters.opcuaAuthType==2">
                       <hite-form-item label="密码" prop="parameters.password" key="parameters.password">
-                        <hite-input v-model="form.parameters.password" placeholder="请输入" maxlength="255"></hite-input>
+                        <hite-input-password v-model="form.parameters.password" placeholder="请输入" maxlength="255"></hite-input-password>
                       </hite-form-item>
                     </hite-col>
 
