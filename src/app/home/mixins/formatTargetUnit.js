@@ -9,11 +9,10 @@ export default {
   },
   methods: {
     // 获取格式化后的单位
-    __getTargetUnit(max, min, unit, indicatorName, itemName) {
-      let maxAbsValue = Math.max(Math.abs(max), Math.abs(min))
+    __getTargetUnit(value, unit, indicatorName, itemName) {
       let targetUnit = null
       if(unit) {
-        const valueUnit = this.__indicatoItemFormatUnit({indicatorName: indicatorName, itemName: itemName, value: maxAbsValue, unit: unit})
+        const valueUnit = this.__indicatoItemFormatUnit({indicatorName: indicatorName, itemName: itemName, value: value, unit: unit})
         const reg = /([\d.]+)/
         const valueSeg = reg.exec(valueUnit)[1]
         targetUnit = valueUnit.replace(valueSeg, '')

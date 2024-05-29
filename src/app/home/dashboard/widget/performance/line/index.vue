@@ -254,7 +254,7 @@ export default {
           if(min == 0 && max == 0) {
             max = 1
           }
-          const targetUnit = this.__getTargetUnit(max, min, this.form[leftYAxisIndexs[0]].unit, this.form[leftYAxisIndexs[0]].indicatorName, this.form[leftYAxisIndexs[0]].indicatorItemName)
+          const targetUnit = this.__getTargetUnit(Math.max(Math.abs(max), Math.abs(min)), this.form[leftYAxisIndexs[0]].unit, this.form[leftYAxisIndexs[0]].indicatorName, this.form[leftYAxisIndexs[0]].indicatorItemName)
           yAxisOptions.push({
             type: 'value',
             interval: (max - min) / 5,
@@ -412,7 +412,7 @@ export default {
               if(valObj.value === 0 && unitMinObj[key].value === 0) {
                 unitMaxObj[key].value = 1
               }
-              unitMaxObj[key].targetUnit = this.__getTargetUnit(unitMaxObj[key].value, unitMinObj[key].value, key, unitMaxObj[key].indicatorName, unitMaxObj[key].indicatorItemName)
+              unitMaxObj[key].targetUnit = this.__getTargetUnit(Math.max(Math.abs(unitMaxObj[key].value), Math.abs(unitMinObj[key].value)), key, unitMaxObj[key].indicatorName, unitMaxObj[key].indicatorItemName)
             }
             this.form.forEach((item, index) => {
               if (!leftYAxisIndexs.includes(index)) {
@@ -847,7 +847,7 @@ export default {
           if(min == 0 && max == 0) {
             max = 1
           }
-          const targetUnit = this.__getTargetUnit(max, min, this.form[leftYAxisIndexs[0]].unit)
+          const targetUnit = this.__getTargetUnit(Math.max(Math.abs(max), Math.abs(min)), this.form[leftYAxisIndexs[0]].unit)
           yAxisOptions.push({
             type: 'value',
             interval: (max - min) / 5,
@@ -1005,7 +1005,7 @@ export default {
               if(valObj.value === 0 && unitMinObj[key].value === 0) {
                 unitMaxObj[key].value = 1
               }
-              unitMaxObj[key].targetUnit = this.__getTargetUnit(unitMaxObj[key].value, unitMinObj[key].value, key, unitMaxObj[key].indicatorName, unitMaxObj[key].indicatorItemName)
+              unitMaxObj[key].targetUnit = this.__getTargetUnit(Math.max(Math.abs(unitMaxObj[key].value), Math.abs(unitMinObj[key].value)), key, unitMaxObj[key].indicatorName, unitMaxObj[key].indicatorItemName)
             }
             this.form.forEach((item, index) => {
               if (!leftYAxisIndexs.includes(index)) {

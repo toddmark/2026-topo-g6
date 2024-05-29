@@ -123,7 +123,7 @@ export default {
           if(min == 0 && max == 0) {
             max = 1
           }
-          const targetUnit = this.__getTargetUnit(max, min, this.chartData.unit, this.chartData.indicatorName, this.chartData.indicatorItemName)
+          const targetUnit = this.__getTargetUnit(Math.max(Math.abs(max), Math.abs(min)), this.chartData.unit, this.chartData.indicatorName, this.chartData.indicatorItemName)
           yAxisOptions.push({
             type: 'value',
             interval: (max - min) / 5,
@@ -356,7 +356,7 @@ export default {
           if(min == 0 && max == 0) {
             max = 1
           }
-          const targetUnit = this.__getTargetUnit(max, min, this.chartData.unit, this.chartData.indicatorName, this.chartData.indicatorItemName)
+          const targetUnit = this.__getTargetUnit(Math.max(Math.abs(max), Math.abs(min)), this.chartData.unit, this.chartData.indicatorName, this.chartData.indicatorItemName)
           yAxisOptions.push({
             type: 'value',
             interval: (max - min) / 5,
