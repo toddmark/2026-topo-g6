@@ -91,7 +91,6 @@ export default {
         {
           label: "生成链路",
           icon: "&#xe6a0",
-          permission: "monitor:program:del",
           act: this.createLink,
         },
       ],
