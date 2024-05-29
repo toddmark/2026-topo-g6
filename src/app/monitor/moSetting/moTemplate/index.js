@@ -22,11 +22,11 @@ export default {
   },
   data() {
     var validateExpressions = (rule, value, callback) => {
-      this._filterPanelValidator({expressions: this.newAlarmRuleForm.expressions, columnName: '指标项名称', comparisonName: '比较符', paramsName: '阈值' } )(rule, value, callback)
+      this._filterPanelValidator({expressions: value, columnName: '指标项名称', comparisonName: '比较符', paramsName: '阈值' } )(rule, value, callback)
     };
     var validateRecoverExpressions = (rule, value, callback) => {
       if(this.newAlarmRuleForm.customRecover) {
-        this._filterPanelValidator({expressions: this.newAlarmRuleForm.recoverExpressions, columnName: '指标项名称', comparisonName: '比较符', paramsName: '阈值' } )(rule, value, callback)
+        this._filterPanelValidator({expressions: value, columnName: '指标项名称', comparisonName: '比较符', paramsName: '阈值' } )(rule, value, callback)
       }
       callback();
     };

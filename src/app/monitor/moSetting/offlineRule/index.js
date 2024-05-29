@@ -13,18 +13,7 @@ export default {
   },
   data() {
     var validateOffAlarmConfig = (rule, value, callback) => {
-      if(!this.form.expressions || !this.form.expressions.filters || this.form.expressions.filters.length === 0) {
-        callback(new Error('请添加离线参数'));
-      } else {
-        for(let filter of this.form.expressions.filters) {
-          if(filter.column == null || filter.column == '') {
-            callback(new Error('有指标项漏选'));
-          } else if(filter.params == null || filter.params === '') {
-            callback(new Error('有阈值漏填'));
-          }
-        }
-      }
-      callback();
+      this._filterPanelValidator({expressions: value, columnName: '指标项', comparisonName: '比较符', paramsName: '阈值' } )(rule, value, callback)
     };
     return {
       filterText: '',

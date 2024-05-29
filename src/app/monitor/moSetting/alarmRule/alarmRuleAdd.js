@@ -11,11 +11,11 @@ export default {
   },
   data() {
     const validateExpressions = (rule, value, callback) => {
-      this._filterPanelValidator({expressions: this.form.expressions, columnName: '指标项名称', comparisonName: '比较符', paramsName: '阈值' } )(rule, value, callback)
+      this._filterPanelValidator({expressions: value, columnName: '指标项名称', comparisonName: '比较符', paramsName: '阈值' } )(rule, value, callback)
     };
     const validateRecoverExpressions = (rule, value, callback) => {
       if(this.form.customRecover) {
-        this._filterPanelValidator({expressions: this.form.recoverExpressions, columnName: '指标项名称', comparisonName: '比较符', paramsName: '阈值' } )(rule, value, callback)
+        this._filterPanelValidator({expressions: value, columnName: '指标项名称', comparisonName: '比较符', paramsName: '阈值' } )(rule, value, callback)
       }
       callback();
     };

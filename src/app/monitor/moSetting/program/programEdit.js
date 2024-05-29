@@ -72,6 +72,8 @@ export default {
         ],
       },
       rules: {
+      },
+      baseRules: {
         name: [
           { required: true, validator: checkName, trigger: 'blur' }
         ],
@@ -80,7 +82,6 @@ export default {
         ],
       },
       newMetricsVisible: false,
-      dialogIndicatorVisible: false,
       indicatorTableConfig: {
         selectMode: "single",
         columns: [
@@ -134,9 +135,10 @@ export default {
           if (res.status === 200) {
             this.form = res.data ? res.data : {}
             this.form.programIndicatorDataList = res.data.programIndicatorDataList? res.data.programIndicatorDataList: []
+            this.createRules()
             if(this.form.programIndicatorDataList.length > 0) {
               const ps = []
-              this.form.programIndicatorDataList.forEach(item => {
+              this.form.programIndicatorDataList.forEach((item, index) => {
                 const p = metricsService.getMetricsByResourceClassAndName(item.resourceClass, item.indicator).then(res => {
                   if (res.status === 200) {
                     const metrics = res.data
@@ -177,6 +179,22 @@ export default {
           }
         })
       })
+    },
+    createRules() {
+      this.rules = {...this.baseRules}
+      if(this.form.programIndicatorDataList.length > 0) {
+        this.form.programIndicatorDataList.forEach((item, index) => {
+          this.rules['programIndicatorDataList.'+index+'.conditions'] = [
+            { required: false, validator: this.validateConditions, trigger: 'change' }
+          ]
+        })
+      }
+    },
+    validateConditions(rule, value, callback) {
+      if(value && value.filters && value.filters.length > 0) {
+        this._filterPanelValidator({expressions: value, columnName: '属性名称', comparisonName: '比较符', paramsName: '阈值' } )(rule, value, callback)
+      }
+      callback();
     },
     goback() {
       if(this.unsave) {
@@ -293,9 +311,6 @@ export default {
         indicatorLabel: ''
       }
     },
-    openDialogIndicator() {
-      this.dialogIndicatorVisible=true
-    },
     getIndicatorList(config) {
       if(!config) {
         config = {filters: []}
@@ -312,38 +327,46 @@ export default {
       })
     },
     confirmNewMetrics() {
-      if(this.form.programIndicatorDataList.findIndex(i => i.resourceClass+'#'+i.indicator === this.newMetricsForm.resourceClass+'#'+this.newMetricsForm.indicator) > -1) {
-        this.$message({
-          message: `指标${this.newMetricsForm.indicatorLabel}已经存在，不允许重复添加`,
-          type: 'warning',
-        });
-        return false
-      }
-      this.form.programIndicatorDataList.push({
-        resourceClass: this.newMetricsForm.resourceClass,
-        resourceLabel: this.newMetricsForm.resourceLabel,
-        indicatorLabel: this.newMetricsForm.indicatorLabel,
-        indicator: this.newMetricsForm.indicator,
-        conditions: {}
-      })
-      this.$set(this.switchStatus, this.newMetricsForm.resourceClass+ '#' +this.newMetricsForm.indicator, false)
-      if(!this.properties[this.newMetricsForm.resourceClass]) {
-        this.properties[this.newMetricsForm.resourceClass] = []
-        let res = this.__getMetaClass(this.newMetricsForm.resourceClass)
-        if (JSON.stringify(res.properties) == "{}") {
-          this.$message.error(this.newMetricsForm.resourceClass + "里没有field值")
-        } else {
-          for (var key in res.properties) {
-            let p = res.properties[key];
-            this.properties[this.newMetricsForm.resourceClass].push({ label: p.label, value: p.name, type:p.dataType })
+      this.$refs.newMetricsForm.validate((valid) => {
+        if (valid) {
+          if(this.form.programIndicatorDataList.findIndex(i => i.resourceClass+'#'+i.indicator === this.newMetricsForm.resourceClass+'#'+this.newMetricsForm.indicator) > -1) {
+            this.$message({
+              message: `指标${this.newMetricsForm.indicatorLabel}已经存在，不允许重复添加`,
+              type: 'warning',
+            });
+            return false
           }
+          this.form.programIndicatorDataList.push({
+            resourceClass: this.newMetricsForm.resourceClass,
+            resourceLabel: this.newMetricsForm.resourceLabel,
+            indicatorLabel: this.newMetricsForm.indicatorLabel,
+            indicator: this.newMetricsForm.indicator,
+            conditions: {}
+          })
+          this.$set(this.switchStatus, this.newMetricsForm.resourceClass+ '#' +this.newMetricsForm.indicator, false)
+          if(!this.properties[this.newMetricsForm.resourceClass]) {
+            this.properties[this.newMetricsForm.resourceClass] = []
+            let res = this.__getMetaClass(this.newMetricsForm.resourceClass)
+            if (JSON.stringify(res.properties) == "{}") {
+              this.$message.error(this.newMetricsForm.resourceClass + "里没有field值")
+            } else {
+              for (var key in res.properties) {
+                let p = res.properties[key];
+                this.properties[this.newMetricsForm.resourceClass].push({ label: p.label, value: p.name, type:p.dataType })
+              }
+            }
+          }
+          this.createRules()
+          this.newMetricsVisible = false
+        } else {
+          return false;
         }
-      }
-      this.newMetricsVisible = false
+      })
     },
     deleteIndicator(item, index) {
       this.form.programIndicatorDataList.splice(index, 1)
       this.$delete(this.switchStatus, item.resourceClass+'#'+item.indicator)
+      this.createRules()
     },
     resourceClassChange(val) {
       this.newMetricsForm.resourceLabel = val
@@ -360,27 +383,6 @@ export default {
           }
         });
       }
-    },
-    confirmIndicator() {
-      const selectedIndicator = this.$refs.indicatorTable.getSelection()
-      if (selectedIndicator == null) {
-        this.$message({
-          message: '请选择指标',
-          type: 'warning'
-        });
-        return
-      }
-      this.newMetricsForm.indicator = selectedIndicator.name
-      this.newMetricsForm.indicatorLabel = selectedIndicator.label
-      metricsService.getMetrics(selectedIndicator.id).then(res => {
-        if(res.status == 200) {
-          this.columns = res.data.items
-        } else {
-          // this.$message.error(res.message);
-          this.$errorTip(res.message)
-        }
-      })
-      this.dialogIndicatorVisible = false
     },
     switchIndicator(item) {
       if(!Object.hasOwn(this.switchStatus, item.resourceClass+'#'+item.indicator)) {

@@ -153,7 +153,9 @@
                           </div>
                         </div>
                         <div class="indicator-item-body" v-if="switchStatus[item.resourceClass+'#'+item.indicator]">
-                          <hite-filter-panel v-model="item.conditions" :columns="properties[item.resourceClass]" :headerTitles="['参数', '属性名称', '比较符', '阈值', '关联条件']"></hite-filter-panel>
+                          <hite-form-item label="" :prop="'programIndicatorDataList.'+ index + '.conditions' ">
+                            <hite-filter-panel v-model="item.conditions" :columns="properties[item.resourceClass]" :headerTitles="['参数', '属性名称', '比较符', '阈值', '关联条件']"></hite-filter-panel>
+                          </hite-form-item>
                         </div>
                       </div>
                     </div>
@@ -167,7 +169,7 @@
     </section>
     <hite-dialog title="指标" :visible.sync="newMetricsVisible" width="560px" @close="newMetricsVisible = false">
       <div class="dialog-wrapper">
-        <hite-form :model="newMetricsForm" :rules="newMetricsRules" label-position="left" label-width="80px" ref="alarmRuleForm" class="dialog-form">
+        <hite-form :model="newMetricsForm" :rules="newMetricsRules" label-position="left" label-width="80px" ref="newMetricsForm" class="dialog-form">
           <hite-row>
             <hite-form-item label="资源类型" prop="resourceClass">
               <resource-meta
@@ -180,12 +182,6 @@
           </hite-row>
           <hite-row v-if="newMetricsForm.resourceClass != null && newMetricsForm.resourceClass != ''">
             <hite-form-item label="指标" prop="indicator">
-              <!-- <hite-input :value="newMetricsForm.indicatorLabel" placeholder="请选择">
-                <div class="append-icon" slot="append" @click="openDialogIndicator">
-                  <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
-                </div>
-              </hite-input>
-              <input v-model="newMetricsForm.indicator" type="hidden" /> -->
               <indicator-select v-model="newMetricsForm.indicator" :meta="newMetricsForm.resourceClass" @load="onIndicatorLoad"></indicator-select>
             </hite-form-item>
           </hite-row>
@@ -194,21 +190,6 @@
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="newMetricsVisible = false">取消</hite-button>
         <hite-button @click="confirmNewMetrics">确定</hite-button>
-      </div>
-    </hite-dialog>
-    <hite-dialog title="指标" :visible.sync="dialogIndicatorVisible" width="1275px" @close="dialogIndicatorVisible = false">
-      <div class="dialog-wrapper">
-        <div class="dialog-table">
-          <hite-main-table ref="indicatorTable" v-if="dialogIndicatorVisible" v-model="indicatorTableConfig" :page="indicatorPage" @load="getIndicatorList">
-            <template v-slot:row="scope">
-              <a @click="$toPage({name: 'metricsDetail', params:{selectClass: config.selectClass, id: scope.row.id}})" style="color:#18AFFF" v-if="scope.column.name == 'label'">{{ scope.row.label }}</a>
-            </template>
-          </hite-main-table>
-        </div>
-      </div>
-      <div slot="footer" class="dialog-footer">
-        <hite-button type="default" @click="dialogIndicatorVisible = false">取消</hite-button>
-        <hite-button @click="confirmIndicator">确定</hite-button>
       </div>
     </hite-dialog>
     <tools-dialog :config="act"></tools-dialog>

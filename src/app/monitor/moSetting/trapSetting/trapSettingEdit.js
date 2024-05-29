@@ -9,25 +9,13 @@ export default {
   data() {
     var validateAlarmConfig = (rule, value, callback) => {
       if(this.form.alarmConfig && this.form.alarmConfig.filters && this.form.alarmConfig.filters.length > 0) {
-        for(let filter of this.form.alarmConfig.filters.values()) {
-          if(filter.column == null || filter.column == '') {
-            return callback(new Error('请填写OID'));
-          } else if(filter.params == null || filter.params == '') {
-            return callback(new Error('请填写阈值'));
-          }
-        }
+        this._filterPanelValidator({expressions: value, columnName: 'OID', comparisonName: '比较符', paramsName: '阈值' } )(rule, value, callback)
       }
       callback();
     };
     var validateRestoreConfig = (rule, value, callback) => {
       if(this.form.restoreConfig && this.form.restoreConfig.filters && this.form.restoreConfig.filters.length > 0) {
-        for(let filter of this.form.restoreConfig.filters.values()) {
-          if(filter.column == null || filter.column == '') {
-            return callback(new Error('请填写OID'));
-          } else if(filter.params == null || filter.params == '') {
-            return callback(new Error('请填写阈值'));
-          }
-        }
+        this._filterPanelValidator({expressions: value, columnName: 'OID', comparisonName: '比较符', paramsName: '阈值' } )(rule, value, callback)
       }
       callback();
     };
