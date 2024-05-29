@@ -48,6 +48,17 @@ export default {
     goBack(){
       this.$toPage("discoveryPlan", true);
     },
+    goAdd() {
+      this.$toPage("discoveryPlanAdd");
+    },
+    goEdit() {
+      this.$toPage({
+        name: "discoveryPlanEdit",
+        params: {
+          id: this.id
+        }
+      })
+    },
     get(){
       planService.get(this.id).then(res => {
         if(res.status == 200){

@@ -3,6 +3,8 @@
     <div class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button @click="goBack">返回</hite-button>
+        <hite-button permission="resource:discoveryPlan:add" @click="goAdd">新增</hite-button>
+        <hite-button permission="resource:discoveryPlan:edit" @click="goEdit">编辑</hite-button>
         <hite-button permission="resource:discoveryPlan:start" @click="start">开始发现</hite-button>
       </div>
       <div class="main-content">
