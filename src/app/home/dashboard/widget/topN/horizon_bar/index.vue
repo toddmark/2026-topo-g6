@@ -13,10 +13,11 @@ import widgetService from '@/api/home/widget/widgetService.js';
 import errNotice from "@/app/home/components/err-notice/index.vue"
 import noData from "@/app/home/components/no-data"
 import onThemeChanged from "@/app/home/mixins/onThemeChanged.js"
+import formatTargetUnit from "@/app/home/mixins/formatTargetUnit.js"
 
 export default {
   name: 'barChart',
-  mixins: [onThemeChanged],
+  mixins: [onThemeChanged, formatTargetUnit],
   components: {
     errNotice,
     noData
@@ -33,7 +34,8 @@ export default {
       options: null,
       isBeeper: false,
       colInfo: null,
-      showNoData: false
+      showNoData: false,
+      targetUnit: '',
     }
   },
   mounted() {
@@ -70,6 +72,7 @@ export default {
             this.showNoData = true
             return
           }
+          this.targetUnit = this.colInfo.unit
           this.form = res.data[0].list != null ? res.data[0].list : null
           if (!this.form) {
             if (this.myChart) {
@@ -77,6 +80,7 @@ export default {
               this.myChart = null;
             }
             this.showNoData = true
+            this.targetUnit = ''
             return
           }
           let yLabelWidth = this.$refs.chart.offsetWidth  * 0.25
@@ -88,6 +92,16 @@ export default {
           this.showNoData = false
           if (this.myChart == null || this.myChart.isDisposed()) {
             this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
+          }
+          let minNonZero = 0
+          for(let i = this.form.length -1; i >= 0; i--) {
+            if(this.form[i][this.colInfo.name] && this.form[i][this.colInfo.name] > 0) {
+              minNonZero = this.form[i][this.colInfo.name]
+              break
+            }
+          }
+          if(minNonZero > 0) {
+            this.targetUnit = this.__getTargetUnit(minNonZero, this.colInfo.unit, this.settingData.indicator, this.settingData.indicatorItem)
           }
           const series = [{
             type: 'bar',
@@ -104,6 +118,16 @@ export default {
                   position: 'right',
                   align: 'auto',
                   show: item.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
+                  formatter: params => {
+                    if (params == null) {
+                      return ''
+                    }
+                    if(this.targetUnit) {
+                      return this.__tFormatTargetUnit({value: params.value[1], unit: this.colInfo.unit, targetUnit: this.targetUnit, indicatorName: this.settingData.indicator, itemName: this.settingData.indicatorItem, showUnit: false})
+                    } else {
+                      return this.__indicatoItemFormatUnit({value: params.value[1], unit: this.colInfo.unit, indicatorName: this.settingData.indicator, itemName: this.settingData.indicatorItem})
+                    }
+                  }
                 }
               }
             }),
@@ -122,12 +146,17 @@ export default {
             },
             tooltip: {
               className: 'port-detail-tooltip',
-              formatter(params) {
+              formatter: params => {
                 if (params == null) {
                   return ''
                 }
                 if (params.value != null) {
-                  return params.marker + params.name + ':' + params.value[1]
+                  // return params.marker + params.name + ':' + params.value[1]
+                  if(this.targetUnit) {
+                    return params.marker + params.name + ':' + this.__tFormatTargetUnit({value: params.value[1], unit: this.colInfo.unit, targetUnit: this.targetUnit, indicatorName: this.settingData.indicator, itemName: this.settingData.indicatorItem, showUnit: false})
+                  } else {
+                    return params.marker + params.name + ':' + this.__indicatoItemFormatUnit({value: params.value[1], unit: this.colInfo.unit, indicatorName: this.settingData.indicator, itemName: this.settingData.indicatorItem})
+                  }
                 } else {
                   return params.marker + params.name
                 }
@@ -158,6 +187,16 @@ export default {
               },
               axisLabel: {
                 color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+                formatter: value => {
+                  if (parseFloat(value).toString() === "NaN") {
+                    return value
+                  }
+                  if(this.targetUnit) {
+                    return this.__tFormatTargetUnit({value, unit: this.colInfo.unit, targetUnit: this.targetUnit, indicatorName: this.settingData.indicator, itemName: this.settingData.indicator, itemName: this.settingData.indicatorItem, showUnit: false})
+                  } else {
+                    return this.__indicatoItemFormatUnit({value: value, unit: this.colInfo.unit, indicatorName: this.settingData.indicator, itemName: this.settingData.indicator, itemName: this.settingData.indicatorItem})
+                  }
+                }
               }
             },
             yAxis: {

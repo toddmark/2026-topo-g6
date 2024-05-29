@@ -395,7 +395,7 @@ export default {
           this.tempForm = this.form.alarmList && this.form.alarmList.length > 0 ? this.form.alarmList.slice(0, 99) : []
           if (this.tempForm && this.tempForm.length > 0) {
             this.tempForm.forEach(item => {
-              this.$set(item, 'duration', this.__formatDuration(item.createdTime, item.recoverTime))
+              this.$set(item, 'duration', this.__formatDuration(item.alarmTime, item.recoverTime))
             })
           }
           this.showMore = this.form.alarmList && this.form.alarmList.length > 99
@@ -551,7 +551,7 @@ export default {
     refreshDuration() {
       if (this.tempForm && this.tempForm.length > 0) {
         this.tempForm.forEach(item => {
-          item.duration = this.__formatDuration(item.createdTime, item.recoverTime)
+          item.duration = this.__formatDuration(item.alarmTime, item.recoverTime)
         })
       }
     },

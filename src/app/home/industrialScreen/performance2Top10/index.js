@@ -1,10 +1,12 @@
 import IndustrialScreenBasePanel from "@/app/home/industrialScreen/basePanel/index.vue";
 import industrialScreenService from '@/api/home/industrialScreenService.js';
 import * as echarts from "echarts";
+import formatTargetUnit from "@/app/home/mixins/formatTargetUnit.js"
 // import '../mock.js';
 
 export default {
   name: "industrialScreenPerformance2Top10",
+  mixins: [formatTargetUnit],
   components: {IndustrialScreenBasePanel},
   props: {
     config: {
@@ -30,6 +32,8 @@ export default {
       nextDataIndex: 0,
       dataList: [],
       chart: null,
+      currUnit: '',
+      targetUnit: '',
       chartOption: {
         tooltip: {
           show: true,
@@ -55,7 +59,11 @@ export default {
             return obj;
           },
           formatter: (params) => {
-            return "链路名称：" + params[0].name + "<br />当前值&emsp;：" + params[0].value + this.dataList[this.currentTabIndex].extraColumn.find(c=>c.name===this.config.indicators[this.nextTabIndex].item).unit;
+            if(this.targetUnit) {
+              return "链路名称：" + params[0].name + "<br />当前值&emsp;：" + this.__tFormatTargetUnit({value: params[0].value, unit: this.currUnit, targetUnit: this.targetUnit, indicatorName: this.config.indicators[this.nextTabIndex].name, itemName: this.config.indicators[this.nextTabIndex].item});
+            } else {
+              return "链路名称：" + params[0].name + "<br />当前值&emsp;：" + this.__indicatoItemFormatUnit({value: params[0].value, unit: this.currUnit, indicatorName: this.config.indicators[this.nextTabIndex].name, itemName: this.config.indicators[this.nextTabIndex].item})
+            }
           }
         },
         legend: {
@@ -76,7 +84,17 @@ export default {
               fontWeight: 400,
               fontSize: 14,
               color: '#BCD2E7',
-              lineHeight: 22
+              lineHeight: 22,
+              formatter: value => {
+                if (parseFloat(value).toString() === "NaN") {
+                  return value
+                }
+                if(this.targetUnit) {
+                  return this.__tFormatTargetUnit({value, unit: this.currUnit, targetUnit: this.targetUnit, indicatorName: this.config.indicators[this.nextTabIndex].name, itemName: this.config.indicators[this.nextTabIndex].item, showUnit: false})
+                } else {
+                  return this.__indicatoItemFormatUnit({value: value, unit: this.currUnit, indicatorName: this.config.indicators[this.nextTabIndex].name, itemName: this.config.indicators[this.nextTabIndex].item})
+                }
+              }
             },
             splitLine: {
               lineStyle: {
@@ -239,6 +257,19 @@ export default {
         });
       }
       let data = this.dataList[this.currentTabIndex];
+      let minNonZero = 0
+      for(let i = data.linkData.length -1; i >= 0; i--) {
+        if(data.linkData[i] && data.linkData[i].extraValue && Number(data.linkData[i].extraValue) > 0) {
+          minNonZero = Number(data.linkData[i].extraValue)
+          break
+        }
+      }
+      this.currUnit = this.dataList[this.currentTabIndex].extraColumn.find(c=>c.name===this.config.indicators[this.nextTabIndex].item).unit
+      if(minNonZero > 0) {
+        this.targetUnit = this.__getTargetUnit(minNonZero, this.currUnit, this.config.indicators[this.nextTabIndex].name, this.config.indicators[this.nextTabIndex].item)
+      } else {
+        this.targetUnit = this.currUnit
+      }
       this.chartOption.xAxis[0].data = [];
       this.chartOption.series[0].data = [];
       data.linkData.forEach(p => {

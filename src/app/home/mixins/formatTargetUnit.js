@@ -20,7 +20,7 @@ export default {
       return targetUnit
     },
       //数据千进制(格式化到某一单位)
-    __tFormatTargetUnit({value, unit, targetUnit, defalutValue=0, fixed=2, indicatorName, itemName}) {
+    __tFormatTargetUnit({value, unit, targetUnit, defalutValue=0, fixed=2, indicatorName, itemName, showUnit = true}) {
       let divisor = 1000
       if(factorJson[indicatorName] && factorJson[indicatorName].includes(itemName)) {
         divisor = 1024
@@ -34,39 +34,45 @@ export default {
       } else {
         let str = "";
         if (value == null) {
-          if (defalutValue == null) {
-            str = targetUnit;
+          if(showUnit) {
+            if (defalutValue == null) {
+              str = targetUnit;
+            } else {
+              str = defalutValue + targetUnit;
+            }
           } else {
-            str = defalutValue + targetUnit;
+            if(defalutValue != null) {
+              str = defalutValue
+            }
           }
         } else if(unit.toLowerCase() == 's') { //秒就不进行转换了
           value = Number(value)
-          str = (value !== 0? this.__toFixed({ value, fixed }): 0) + unit;
+          str = (value !== 0? this.__toFixed({ value, fixed }): 0) + (showUnit? unit: '');
         } else if(unit.toLowerCase() == 'ms') { //ms最多转换为s
           value = Number(value)
           if(targetUnit == 's') {
             value = value / 1000
-            str = this.__toFixed({ value, fixed }) + 's';
+            str = this.__toFixed({ value, fixed }) + (showUnit? 's': '');
           } else {
-            str = (value !== 0? this.__toFixed({ value, fixed }): 0) + unit;
+            str = (value !== 0? this.__toFixed({ value, fixed }): 0) + (showUnit? unit: '');
           }
         } else {
           value = Number(value)
-          str = this.__tFormatTarget(value, unit, fixed, targetUnit, divisor);
+          str = this.__tFormatTarget(value, unit, fixed, targetUnit, divisor, showUnit);
         }
         return str;
       }
     },
     //数据千进制(格式化到某一单位)
-    __tFormatTarget(value=0, unit, fixed=2, targetUnit, divisor) {
+    __tFormatTarget(value=0, unit, fixed=2, targetUnit, divisor, showUnit) {
       const reg = /([kmgtp]?)(bytes?)/i
       let magnitudeStr = ''
       let unitStr = ''
+      let tempUnit = ''
       if(reg.test(unit)) {
         const ret = reg.exec(unit)
         magnitudeStr = ret[1]
         unitStr = ret[2]
-        let tempUnit = ''
         if(unitStr != null) {
           tempUnit = unit.replaceAll(magnitudeStr, magnitudeStr.toLocaleUpperCase()).replaceAll(unitStr, 'B')
         } else {
@@ -101,22 +107,23 @@ export default {
           u = u + unit.slice(1);
           v = this.__toFixed({ value: v / divisor, fixed })
           v = Number(v)
-          return this.__tFormatTarget(v, u, fixed, targetUnit, divisor);
-        }
-      }
-      let str = (value !== 0? this.__toFixed({ value, fixed }): 0) + "";
-      if (str.endsWith(".00")) {
-        str = str.substring(0, str.length);
-      }
-
-      if(reg.test(unit)) {
-        if(unitStr != null) {
-          return str + unit.replaceAll(magnitudeStr, magnitudeStr.toLocaleUpperCase()).replaceAll(unitStr, 'B')
-        } else {
-          return str + unit.replaceAll(magnitudeStr, 'B')
+          return this.__tFormatTarget(v, u, fixed, targetUnit, divisor, showUnit);
         }
       } else {
-        return str + unit;
+        let str = (value !== 0? this.__toFixed({ value, fixed }): 0) + "";
+        if (str.endsWith(".00")) {
+          str = str.substring(0, str.length);
+        }
+  
+        if(reg.test(unit)) {
+          if(unitStr != null) {
+            return str + (showUnit? unit.replaceAll(magnitudeStr, magnitudeStr.toLocaleUpperCase()).replaceAll(unitStr, 'B'): '')
+          } else {
+            return str + (showUnit? unit.replaceAll(magnitudeStr, 'B'): '')
+          }
+        } else {
+          return str + (showUnit? unit: '');
+        }
       }
     },
   },
