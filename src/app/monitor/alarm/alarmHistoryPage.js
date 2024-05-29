@@ -388,9 +388,10 @@ export default {
     refreshDuration() {
       if (this.page && this.page.length > 0) {
         this.page.forEach((item) => {
-          item.duration = this.__formatDuration(
-            item.alarmTime,
-            item.recoverTime
+          this.$set(
+            item,
+            "duration",
+            this.__formatDuration(item.alarmTime, item.recoverTime)
           );
         });
       }
