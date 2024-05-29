@@ -107,7 +107,7 @@
                 <div class="alarm-item-body-head">
                   <div class="head-left">
                     {{
-                      (isToday(item.createdTime) === 0 || isToday(item.createdTime) === -1) ? formatterTime(item.createdTime, 'HH:mm:ss') : formatterTime(item.createdTime)
+                      (isToday(item.alarmTime) === 0 || isToday(item.alarmTime) === -1) ? formatterTime(item.alarmTime, 'HH:mm:ss') : formatterTime(item.alarmTime)
                     }}
                   </div>
                   <div class="head-center">
@@ -427,7 +427,7 @@ export default {
           this.tempForm = this.form.alarmList && this.form.alarmList.length > 0 ? this.form.alarmList.slice(0, 99) : []
           if (this.tempForm && this.tempForm.length > 0) {
             this.tempForm.forEach(item => {
-              this.$set(item, 'duration', this.__formatDuration(item.createdTime, item.recoverTime))
+              this.$set(item, 'duration', this.__formatDuration(item.alarmTime, item.recoverTime))
             })
           }
           this.showMore = this.form.alarmList && this.form.alarmList.length > 99
@@ -458,11 +458,11 @@ export default {
       let today = false
       let yesterday = false
       this.tempForm && this.tempForm.forEach(tf => {
-        if (!today && this.isToday(tf.createdTime) === 0) {
+        if (!today && this.isToday(tf.alarmTime) === 0) {
           this.$set(tf, 'isFirstToday', true)
           this.$set(tf, 'isFirstYesterday', false)
           today = true
-        } else if (!yesterday && this.isToday(tf.createdTime) === -1) {
+        } else if (!yesterday && this.isToday(tf.alarmTime) === -1) {
           this.$set(tf, 'isFirstYesterday', true)
           this.$set(tf, 'isFirstToday', false)
           yesterday = true
@@ -583,7 +583,7 @@ export default {
     refreshDuration() {
       if (this.tempForm && this.tempForm.length > 0) {
         this.tempForm.forEach(item => {
-          item.duration = this.__formatDuration(item.createdTime, item.recoverTime)
+          item.duration = this.__formatDuration(item.alarmTime, item.recoverTime)
         })
       }
     },
