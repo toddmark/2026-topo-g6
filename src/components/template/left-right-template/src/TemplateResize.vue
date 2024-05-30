@@ -20,7 +20,7 @@
         />
       </div>
     </div>
-    <div class="hidden-middle" ref="resizeBar">
+    <div :class="['hidden-middle', { 'resize': !$attrs.noresize}]" ref="resizeBar">
       <div class="hidden-middle-inner"></div>
     </div>
     <div class="right-side" :style="{}">
@@ -58,7 +58,7 @@ export default {
   created() {
   },
   mounted() {
-    this.updateWidth();
+    !this.$attrs.noresize && this.updateWidth();
   },
   beforeDestroy() {
     this.$refs.resizeBar.onmousedown = null;
@@ -150,11 +150,13 @@ export default {
       background: transparent;
     }
 
-    &:hover {
-      cursor: col-resize;
-
-      .hidden-middle-inner {
-        // background: var(--right-main-section-border-left);
+    &.resize {
+      &:hover {
+        cursor: col-resize;
+  
+        .hidden-middle-inner {
+          // background: var(--right-main-section-border-left);
+        }
       }
     }
   }
