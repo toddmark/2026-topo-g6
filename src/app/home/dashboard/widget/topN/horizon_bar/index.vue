@@ -72,6 +72,10 @@ export default {
             this.showNoData = true
             return
           }
+          // 运行时长单独处理
+          if((this.settingData.indicator == "system" && this.settingData.indicatorItem == 'upTime' || this.settingData.indicator == 'host_info' && this.settingData.indicatorItem == 'uptime' )) {
+            this.colInfo.unit = 'ms'
+          }
           this.targetUnit = this.colInfo.unit
           this.form = res.data[0].list != null ? res.data[0].list : null
           if (!this.form) {
@@ -93,15 +97,32 @@ export default {
           if (this.myChart == null || this.myChart.isDisposed()) {
             this.myChart = echarts.init(this.$refs.chart, 'hiteTheme')
           }
-          let minNonZero = 0
-          for(let i = this.form.length -1; i >= 0; i--) {
-            if(this.form[i][this.colInfo.name] && this.form[i][this.colInfo.name] > 0) {
-              minNonZero = this.form[i][this.colInfo.name]
-              break
+          // 运行时长单独处理
+          if((this.settingData.indicator == "system" && this.settingData.indicatorItem == 'upTime' || this.settingData.indicator == 'host_info' && this.settingData.indicatorItem == 'uptime' )) {
+            this.form.forEach(item => {
+              item[this.colInfo.name] = item[this.colInfo.name] * 10
+            })
+            let minNonZero = 0
+            for(let i = this.form.length -1; i >= 0; i--) {
+              if(this.form[i][this.colInfo.name] && this.form[i][this.colInfo.name] > 0) {
+                minNonZero = this.form[i][this.colInfo.name]
+                break
+              }
             }
-          }
-          if(minNonZero > 0) {
-            this.targetUnit = this.__getTargetUnit(minNonZero, this.colInfo.unit, this.settingData.indicator, this.settingData.indicatorItem)
+            if(minNonZero > 0) {
+              this.targetUnit = minNonZero > 86400000? '天': minNonZero > 3600000? '时': minNonZero > 60000? '分': '秒'
+            }
+          } else {
+            let minNonZero = 0
+            for(let i = this.form.length -1; i >= 0; i--) {
+              if(this.form[i][this.colInfo.name] && this.form[i][this.colInfo.name] > 0) {
+                minNonZero = this.form[i][this.colInfo.name]
+                break
+              }
+            }
+            if(minNonZero > 0) {
+              this.targetUnit = this.__getTargetUnit(minNonZero, this.colInfo.unit, this.settingData.indicator, this.settingData.indicatorItem)
+            }
           }
           const series = [{
             type: 'bar',
@@ -122,10 +143,15 @@ export default {
                     if (params == null) {
                       return ''
                     }
-                    if(this.targetUnit) {
-                      return this.__tFormatTargetUnit({value: params.value[1], unit: this.colInfo.unit, targetUnit: this.targetUnit, indicatorName: this.settingData.indicator, itemName: this.settingData.indicatorItem, showUnit: false})
-                    } else {
-                      return this.__indicatoItemFormatUnit({value: params.value[1], unit: this.colInfo.unit, indicatorName: this.settingData.indicator, itemName: this.settingData.indicatorItem})
+                    // 运行时长单独处理
+                    if((this.settingData.indicator == "system" && this.settingData.indicatorItem == 'upTime' || this.settingData.indicator == 'host_info' && this.settingData.indicatorItem == 'uptime' )) {
+                      return this.__formatDiff(params.value[1])
+                    } else { 
+                      if(this.targetUnit) {
+                        return this.__tFormatTargetUnit({value: params.value[1], unit: this.colInfo.unit, targetUnit: this.targetUnit, indicatorName: this.settingData.indicator, itemName: this.settingData.indicatorItem, showUnit: false})
+                      } else {
+                        return this.__indicatoItemFormatUnit({value: params.value[1], unit: this.colInfo.unit, indicatorName: this.settingData.indicator, itemName: this.settingData.indicatorItem})
+                      }
                     }
                   }
                 }
@@ -139,7 +165,7 @@ export default {
           this.options = {
             title: {
               show: this.settingData.graphProps.findIndex(p => p === 'showUnit') > -1,
-              subtext: this.colInfo.unit,
+              subtext: this.targetUnit,
               subtextStyle: {
                 color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
               },
@@ -151,11 +177,15 @@ export default {
                   return ''
                 }
                 if (params.value != null) {
-                  // return params.marker + params.name + ':' + params.value[1]
-                  if(this.targetUnit) {
-                    return params.marker + params.name + ':' + this.__tFormatTargetUnit({value: params.value[1], unit: this.colInfo.unit, targetUnit: this.targetUnit, indicatorName: this.settingData.indicator, itemName: this.settingData.indicatorItem, showUnit: false})
+                  // 运行时长单独处理
+                  if((this.settingData.indicator == "system" && this.settingData.indicatorItem == 'upTime' || this.settingData.indicator == 'host_info' && this.settingData.indicatorItem == 'uptime' )) {
+                    return params.marker + params.name + ':' + this.__formatDiff(params.value[1])
                   } else {
-                    return params.marker + params.name + ':' + this.__indicatoItemFormatUnit({value: params.value[1], unit: this.colInfo.unit, indicatorName: this.settingData.indicator, itemName: this.settingData.indicatorItem})
+                    if(this.targetUnit) {
+                      return params.marker + params.name + ':' + this.__tFormatTargetUnit({value: params.value[1], unit: this.colInfo.unit, targetUnit: this.targetUnit, indicatorName: this.settingData.indicator, itemName: this.settingData.indicatorItem, showUnit: false})
+                    } else {
+                      return params.marker + params.name + ':' + this.__indicatoItemFormatUnit({value: params.value[1], unit: this.colInfo.unit, indicatorName: this.settingData.indicator, itemName: this.settingData.indicatorItem})
+                    }
                   }
                 } else {
                   return params.marker + params.name
@@ -168,7 +198,7 @@ export default {
             grid: {
               top: 40,
               left: 20,
-              right: 20,
+              right: 30,
               bottom: 5,
             },
             xAxis: {
@@ -191,10 +221,30 @@ export default {
                   if (parseFloat(value).toString() === "NaN") {
                     return value
                   }
-                  if(this.targetUnit) {
-                    return this.__tFormatTargetUnit({value, unit: this.colInfo.unit, targetUnit: this.targetUnit, indicatorName: this.settingData.indicator, itemName: this.settingData.indicator, itemName: this.settingData.indicatorItem, showUnit: false})
+                  // 运行时长单独处理
+                  if((this.settingData.indicator == "system" && this.settingData.indicatorItem == 'upTime' || this.settingData.indicator == 'host_info' && this.settingData.indicatorItem == 'uptime' )) {
+                    let str = ''
+                    switch(this.targetUnit) {
+                      case '天':
+                        str = parseInt(value * 100 / 86400000) / 100
+                        break
+                      case '时':
+                        str = parseInt(value * 100 / 3600000) / 100
+                        break
+                      case '分':
+                        str = parseInt(value * 100 / 60000) / 100
+                        break
+                      case '秒':
+                        str = parseInt(value * 100 / 1000) / 100
+                        break
+                    }
+                    return str + this.targetUnit
                   } else {
-                    return this.__indicatoItemFormatUnit({value: value, unit: this.colInfo.unit, indicatorName: this.settingData.indicator, itemName: this.settingData.indicator, itemName: this.settingData.indicatorItem})
+                    if(this.targetUnit) {
+                      return this.__tFormatTargetUnit({value, unit: this.colInfo.unit, targetUnit: this.targetUnit, indicatorName: this.settingData.indicator, itemName: this.settingData.indicator, itemName: this.settingData.indicatorItem, showUnit: false})
+                    } else {
+                      return this.__indicatoItemFormatUnit({value: value, unit: this.colInfo.unit, indicatorName: this.settingData.indicator, itemName: this.settingData.indicator, itemName: this.settingData.indicatorItem})
+                    }
                   }
                 }
               }
