@@ -28,29 +28,31 @@
                 <el-table v-fit-col-width 
                   class="report-table static-table-wrapper" 
                   :data="elements[index].dataSource" 
-                  :max-height="elements[index].tableConfig.tableHeight && elements[index].tableConfig.tableHeight > 0 ? elements[index].tableConfig.tableHeight : undefined"
+                  :max-height="elements[index].tableConfig && elements[index].tableConfig.tableHeight && elements[index].tableConfig.tableHeight > 0 ? elements[index].tableConfig.tableHeight : undefined"
                   :stripe="$$theme == 'light' ? true : false" border
                   header-row-class-name="headerRowClassName"
                   row-class-name="rowClassName"
                   cell-class-name="cellClassName"
                   fit>
-                  <el-table-column
-                    :prop="col.name"
-                    :label="col.label"
-                    show-overflow-tooltip
-                    min-width="100"
-                    v-for="col in elements[index].tableConfig.columns"
-                    :key="col.name"
-                    >
-                    <template slot="header">
-                      <hite-tooltip effect="dark" type="table-header" :content="col.label" :disabled="col.label == null || col.label == ''" placement="top-start">
-                        <span class="table-header-title">{{ col.label }}</span>
-                      </hite-tooltip>
-                    </template>
-                    <template slot-scope="scope">
-                      <span>{{ scope.row[col.name] }}</span>
-                    </template>
-                  </el-table-column>
+                  <template v-if="elements[index].tableConfig && elements[index].tableConfig.columns && elements[index].tableConfig.columns.length > 0">
+                    <el-table-column
+                      :prop="col.name"
+                      :label="col.label"
+                      show-overflow-tooltip
+                      min-width="100"
+                      v-for="col in elements[index].tableConfig.columns"
+                      :key="col.name"
+                      >
+                      <template slot="header">
+                        <hite-tooltip effect="dark" type="table-header" :content="col.label" :disabled="col.label == null || col.label == ''" placement="top-start">
+                          <span class="table-header-title">{{ col.label }}</span>
+                        </hite-tooltip>
+                      </template>
+                      <template slot-scope="scope">
+                        <span>{{ scope.row[col.name] }}</span>
+                      </template>
+                    </el-table-column>
+                  </template>
                 </el-table>
               </div>
             </template>

@@ -182,6 +182,26 @@ export default {
               const dataName = this.findTargetString(pReg, item.dataSourceExpression)
               let seriesData = this.dataList[dataName]
               if (seriesData == null) {
+                if (item.type == 'table') {
+                  item.dataSource = null
+                  const propLabel = []
+                  item.columnList.forEach(col => {
+                    const colName = this.findTargetString(fReg, col.expression)
+                    propLabel.push({
+                      name: colName,
+                      label: col.text,
+                      width: col.width || 100,
+                      sortable: false
+                    })
+                  })
+                  
+                  let tableConfig = {
+                    selectMode: 'null',
+                    columns: propLabel,
+                    tableHeight: undefined,
+                  }
+                  item.tableConfig = tableConfig
+                }
                 return
               }
               if (item.type == 'pieChart') {
