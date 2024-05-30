@@ -168,7 +168,8 @@ export default {
     importResult(row, index){
       recordService.imports(row.id).then(res => {
         if(res.status == 200){
-          this.$success("导入成功");
+          const successCount = res.data.importCount;
+          this.$success(`导入成功${successCount}条数据`);
         }else{
           this.$error("导入失败", res);
         }
