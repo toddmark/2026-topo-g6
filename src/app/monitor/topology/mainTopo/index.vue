@@ -9,13 +9,14 @@
       :graph="graph"
       :currentTopoId="currentTopoId"
     />
-    <vue-ruler-tool
+    <!-- <vue-ruler-tool
       :content-layout="{ left: -18, top: -18 }"
       :is-scale-revise="false"
       :visible.sync="isEdit"
       :step-length="50"
       :isHotKey="false"
     >
+    </vue-ruler-tool> -->
       <div
         class="topo-graph"
         :style="{
@@ -35,7 +36,6 @@
           />
         </div>
       </div>
-    </vue-ruler-tool>
     <RightAttrBox
       ref="rightAttrBox"
       @updateNodeInfo="updateNodeInfo"
