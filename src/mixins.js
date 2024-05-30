@@ -4,7 +4,7 @@ import utils from '@/utils/utils';
 import filterUtils from "@/utils/filterUtils";
 import server from '@/api/server.js';
 import meta from "@/utils/meta.js";
-import { getArray } from "@/utils/index";
+import { getArray, getNumber } from "@/utils/index";
 import formUtils from "@/app/form/service/formUtils";
 import axios from 'axios';
 import moment from 'moment';
@@ -369,6 +369,18 @@ Vue.mixin({
           this.$warn("删除完成, 成功 " + data.success + " 条, 失败 " + data.fail + " 条。失败原因: [" + data.message + "]");
         }
       }
+    },
+    $operateInfo(data = {}) {
+      const total = getNumber(data.total);
+      const successCount = getNumber(data.successCount);
+      const failCount = total - successCount;
+      let message = `操作${total}条数据，成功${successCount}条`;
+
+      if (failCount > 0) {
+        message += `，失败${failCount}条`;
+      }
+
+      return message;
     },
     $errorTip(msg) {
       const h = this.$createElement;

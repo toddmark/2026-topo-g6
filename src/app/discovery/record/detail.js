@@ -31,7 +31,7 @@ export default {
         }else{
           label = this.__getMetaLabel(data.metaClass);
         }
-        return label + " (" + data.count + ")" 
+        return label + " (" + data.count + ")"
       } },
       metaTree: null,
       current: null,
@@ -188,7 +188,17 @@ export default {
       }
       recordService.imports(arr).then(res => {
         if(res.status == 200){
-          this.$success("导入成功");
+          const successCount = res.data.importCount;
+          const message = this.$operateInfo({
+            total: arr.length,
+            successCount,
+          });
+
+          if (successCount > 0) {
+            this.$refs.table.reloadData();
+          }
+
+          this.$success(message);
         }else{
           this.$error("导入失败", res);
         }
