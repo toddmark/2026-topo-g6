@@ -339,6 +339,13 @@ export default {
                 ft.params = JSON.stringify(ft.paramsArr)
               }
               let newobj = {...ft}
+              if(ft.comparison != 'IS_N' && ft.comparison != 'IS_NN' && ft.comparison != "BT" && ft.comparison != "IN" && ft.comparison != "N_I" && ft.params == '') {
+                if(['NE', 'NOT_LIKE'].includes(ft.comparison)) {
+                  newobj.comparison = 'IS_NN'
+                } else {
+                  newobj.comparison = 'IS_N'
+                }
+              }
               delete newobj.paramsFR
               delete newobj.paramsBC
               delete newobj.paramsArr
