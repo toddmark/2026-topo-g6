@@ -509,17 +509,31 @@ export default {
       m = Math.floor((now - d * 86400 - h * 3600) / 60)
       s = now - d * 86400 - h * 3600 - m * 60
     }
+    let result = ''
     if(d > 0) {
-      return d + "天" + h + "时" + m + "分" + s + "秒"
-    } else if(h > 0) {
-      return h + "时" + m + "分" + s + "秒"
-    } else if(m > 0) {
-      return m + "分" + s + "秒"
-    } else  if(s > 0) {
-      return s + "秒"
-    } else {
-      return ''
+      result += d + "天"
+    } 
+    if(h > 0) {
+      result += h + "时"
+    } 
+    if(m > 0) {
+      result += m + "分"
+    } 
+    if(s > 0) {
+      result += s + "秒"
     }
+    return result
+    // if(d > 0) {
+    //   return d + "天" + h + "时" + m + "分" + s + "秒"
+    // } else if(h > 0) {
+    //   return h + "时" + m + "分" + s + "秒"
+    // } else if(m > 0) {
+    //   return m + "分" + s + "秒"
+    // } else  if(s > 0) {
+    //   return s + "秒"
+    // } else {
+    //   return ''
+    // }
   },
   __formatDurationTime(time1, time2) {
     if (time2 == null) {
