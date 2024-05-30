@@ -9,7 +9,10 @@
         >
           <template v-slot:row="data">
             <template v-if="data.column.type == 'template'">
-              <hite-progress v-if="showTableType == 'progress'" :stroke-width="14" :percentage="data.row[data.column.name]"></hite-progress>
+              <span v-if="settingData.indicator == 'system' && data.column.name == 'upTime' || settingData.indicator == 'host_info' && data.column.name == 'uptime'">
+                {{ __formatDiff(data.row[data.column.name] * 10) }}
+              </span>
+              <hite-progress v-else-if="showTableType == 'progress'" :stroke-width="14" :percentage="data.row[data.column.name]"></hite-progress>
               <span v-else>{{ data.row[data.column.name] }}</span>
             </template>
           </template>
@@ -91,12 +94,22 @@
               if(colInfo == null) {
                 colInfo = metricsItem
               }
-              return {
-                name: metricsItem.name,
-                label: metricsItem.alias + (colInfo && colInfo.unit != null && colInfo.unit != ''? '('+ colInfo.unit +')': ''),
-                width: 100,
-                type: colInfo && colInfo.dataType === 'enum'? 'enum': colInfo && colInfo.unit && colInfo.unit == '%'? 'template': 'String',
-                enum: colInfo && colInfo.dict? colInfo.dict: '',
+              // 运行时长单独处理
+              if((this.settingData.indicator == "system" && colInfo.name == 'upTime' || this.settingData.indicator == 'host_info' && colInfo.name == 'uptime' )) {
+                return {
+                  name: metricsItem.name,
+                  label: metricsItem.alias || metricsItem.label,
+                  width: 100,
+                  type: 'template'
+                }
+              } else {
+                return {
+                  name: metricsItem.name,
+                  label: metricsItem.alias + (colInfo && colInfo.unit != null && colInfo.unit != ''? '('+ colInfo.unit +')': ''),
+                  width: 100,
+                  type: colInfo && colInfo.dataType === 'enum'? 'enum': colInfo && colInfo.unit && colInfo.unit == '%'? 'template': 'String',
+                  enum: colInfo && colInfo.dict? colInfo.dict: '',
+                }
               }
             })
             this.tableConfig.columns.unshift({
