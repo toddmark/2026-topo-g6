@@ -4,6 +4,7 @@ import {
   bindFromRouteToNextPageVnode,
   getBackPageParams,
 } from "@/utils/fromRoute";
+import { getNumber } from "@/utils/index";
 
 
 // 全局混入，关闭tab时清除组件缓存
@@ -353,7 +354,18 @@ Vue.mixin({
         }
       }
     },
+    $operateInfo(data = {}) {
+      const total = getNumber(data.total);
+      const successCount = getNumber(data.successCount);
+      const failCount = total - successCount;
+      let message = `操作${total}条数据，成功${successCount}条`;
 
+      if (failCount > 0) {
+        message += `，失败${failCount}条`;
+      }
+
+      return message;
+    },
     $watchPropsChange(props, callback) {
       if (Array.isArray(props)) {
         if (props && props.length > 0) {
