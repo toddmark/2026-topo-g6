@@ -554,19 +554,19 @@ export default {
             }
           }
 
-          let list = res.data;
-          list = this.__washResourceIcon(list);
+          // let list = res.data;
+          // list = this.__washResourceIcon(list);
 
-          const existedResourceIds = [];
+          // const existedResourceIds = [];
 
-          list.forEach((item) => {
-            if (item.metaClass === "PhysicalLink") {
-              rewriteObjectForLabelType(data.lines, item);
-            } else {
-              rewriteObjectForLabelType(data.elements, item);
-              existedResourceIds.push(item.id);
-            }
-          });
+          // list.forEach((item) => {
+          //   if (item.metaClass === "PhysicalLink") {
+          //     rewriteObjectForLabelType(data.lines, item);
+          //   } else {
+          //     rewriteObjectForLabelType(data.elements, item);
+          //     existedResourceIds.push(item.id);
+          //   }
+          // });
 
           // handele delete resource
           data.elements.forEach((element) => {
