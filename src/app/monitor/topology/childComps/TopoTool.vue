@@ -103,6 +103,19 @@
         </span>
       </el-tooltip>
 
+      <fragment v-if="isEdit">
+        <!-- 拓扑告警设置 -->
+        <el-tooltip
+          key="topoAlarmConfig"
+          content="拓扑告警设置"
+          placement="bottom"
+        >
+          <span @click="clickToolItem('topoAlarmConfig')" class="tools-item">
+            <hite-svg-theme :icon="'#icon-gaojingliebiaopeizhi'" />
+          </span>
+        </el-tooltip>
+      </fragment>
+
       <!-- 快照 -->
       <el-tooltip key="snapshot" content="快照" placement="bottom">
         <span @click="clickToolItem('snapshot')" class="tools-item">
@@ -178,17 +191,6 @@
         >
           <span @click="clickToolItem('sizeSet')" class="tools-item">
             <hite-svg-theme :icon="'#icon-beijingshezhi'" />
-          </span>
-        </el-tooltip>
-
-        <!-- 拓扑告警设置 -->
-        <el-tooltip
-          key="topoAlarmConfig"
-          content="拓扑告警设置"
-          placement="bottom"
-        >
-          <span @click="clickToolItem('topoAlarmConfig')" class="tools-item">
-            <hite-svg-theme :icon="'#icon-gaojingliebiaopeizhi'" />
           </span>
         </el-tooltip>
 
@@ -481,6 +483,37 @@
         </el-tooltip>
       </div>
 
+      <!-- 下标（文字）颜色 -->
+      <el-tooltip key="label-color" content="下标颜色" placement="bottom">
+        <hite-color-picker
+          v-model="toolConfig.labelColor"
+          @change="activeChangeColor"
+          class="topo-color-picker"
+        />
+        <!-- <el-color-picker
+            class="color-picker"
+            v-model="toolConfig.labelColor"
+            @change="activeChangeColor"
+            show-alpha
+          ></el-color-picker> -->
+      </el-tooltip>
+
+      <!-- 自动发现 -->
+      <el-tooltip
+        v-if="
+          !isEdit &&
+          graph &&
+          isWholeNetTopo(toolConfig.name) &&
+          $store.getters.roles.includes('administrator')
+        "
+        content="自动发现"
+        placement="bottom"
+      >
+        <span @click="clickToolItem('find')" class="tools-item">
+          <hite-svg-theme icon="#icon-faxian-tuoputu" />
+        </span>
+      </el-tooltip>
+
       <!-- 快捷帮助 -->
       <el-tooltip key="help-topo" content="快捷帮助" placement="bottom">
         <span class="tools-item">
@@ -618,37 +651,6 @@
         </span>
       </el-tooltip>
 
-      <!-- 下标（文字）颜色 -->
-      <el-tooltip key="label-color" content="下标颜色" placement="bottom">
-        <hite-color-picker
-          v-model="toolConfig.labelColor"
-          @change="activeChangeColor"
-          class="topo-color-picker"
-        />
-        <!-- <el-color-picker
-            class="color-picker"
-            v-model="toolConfig.labelColor"
-            @change="activeChangeColor"
-            show-alpha
-          ></el-color-picker> -->
-      </el-tooltip>
-
-      <!-- 自动发现 -->
-      <el-tooltip
-        v-if="
-          !isEdit &&
-          graph &&
-          isWholeNetTopo(toolConfig.name) &&
-          $store.getters.roles.includes('administrator')
-        "
-        content="自动发现"
-        placement="bottom"
-      >
-        <span @click="clickToolItem('find')" class="tools-item">
-          <hite-svg-theme icon="#icon-faxian-tuoputu" />
-        </span>
-      </el-tooltip>
-
       <!-- search -->
       <hite-select
         class="tools-search"
@@ -691,6 +693,8 @@
           icon="el-icon-search"
         ></hite-button>
       </el-autocomplete> -->
+
+
 
       <DiscoveryDialog
         :plan="discovery.plan"
