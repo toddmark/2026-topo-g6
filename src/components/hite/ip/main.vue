@@ -1,5 +1,8 @@
 <template>
-   <div class="ips-wrapper" :class="{ 'ips-wrapper-readonly': ifAllReadOnly }">
+  <div v-if="ifAllReadOnly">
+    <hite-input :value="value" ref="readOnlyInput" readonly />
+  </div>
+   <div v-else class="ips-wrapper">
     <input :value="ip1" ref="ip1" :readonly="readonlys[0]" @keyup="e => focusValid(e, 1)" class="native-input" @keydown.enter="enter" @blur="handleBlur" @paste="handlePaste"/>
     <span class="dot">.</span>
     <input :value="ip2" ref="ip2" :readonly="readonlys[1]" @keyup="e => focusValid(e, 2)" class="native-input"  @keydown.enter="enter" @blur="handleBlur" @paste="handlePaste"/>
@@ -122,9 +125,9 @@
         } else if(num === 4) {
           this.ip4 = e.target.value
         }
-        
+
         const val = this.ip1 + '.' + this.ip2 + '.' + this.ip3 + '.' + this.ip4;
-        
+
         this.$emit('change', val)
         this.validateOnChange(val);
       },
@@ -220,15 +223,6 @@
       margin-right: 3px;
       color: var(--basic-font-color);
       text-align: center;
-    }
-  }
-  .ips-wrapper-readonly {
-    color: var(--input__inner-disabled-color);
-    background: var(--input__inner-disabled-bg);
-    border-color: var(--input__inner-disabled-border);
-    cursor: default;
-    &:hover {
-      border-color: var(--input__inner-disabled-border);
     }
   }
 </style>
