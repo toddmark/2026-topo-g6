@@ -168,8 +168,9 @@ export default {
     importResult(row, index){
       recordService.imports(row.id).then(res => {
         if(res.status == 200){
-          const successCount = res.data.importCount;
-          this.$success(`导入成功${successCount}条数据`);
+          // const successCount = res.data.importCount;
+          // this.$success(`导入成功${successCount}条数据`);
+          this.$success("导入成功");
         }else{
           this.$error("导入失败", res);
         }
@@ -189,17 +190,18 @@ export default {
       }
       recordService.imports(arr).then(res => {
         if(res.status == 200){
-          const successCount = res.data.importCount;
-          const message = this.$operateInfo({
-            total: arr.length,
-            successCount,
-          });
+          // const successCount = res.data.importCount;
+          // const message = this.$operateInfo({
+          //   total: arr.length,
+          //   successCount,
+          // });
 
-          if (successCount > 0) {
-            this.$refs.table.reloadData();
-          }
+          // if (successCount > 0) {
+          //   this.$refs.table.reloadData();
+          // }
 
-          this.$success(message);
+          // this.$success(message);
+          this.$success("导入成功");
         }else{
           this.$error("导入失败", res);
         }
