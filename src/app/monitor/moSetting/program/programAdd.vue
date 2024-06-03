@@ -197,7 +197,7 @@
 <style lang="scss" scoped>
 .programAdd-container {
   .no-data {
-    border-top: 1px solid var(--static-table-wrapper-border-color);
+    border: 1px solid var(--static-table-wrapper-border-color);
     p {
       height: 20px;
       font-size: 14px;
