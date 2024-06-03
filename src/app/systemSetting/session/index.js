@@ -19,6 +19,7 @@ export default {
           name: "loginDuration",
           label: "登录时长",
           type: "template",
+          search: false,
           sortMethod: (a, b, type) => {
             // 升序
             if (type == 'asc') {
