@@ -61,12 +61,15 @@ export default {
       let res = [];
       if(arr.length > 0){
         for(let meta of arr){
+          if(meta.settings.hidden) {
+            continue
+          }
           if(temp["cmdb:resource:" + meta.name + ":view"] == true){
+            const children = meta.children
+            meta.children = []
             res.push(meta);
-          }else{
-            meta.children = this.walk(meta.children, temp);
-            if(meta.children.length > 0){
-              res.push(meta);
+            if(children && children.length > 0) {
+              meta.children = this.walk(children, temp);
             }
           }
         }
