@@ -33,7 +33,7 @@
             <!-- 列名 -->
             <div style="flex: 1; overflow: hidden; text-overflow: ellipsis;" :class="{ 'left-border': showHeader }">
               <template v-if="columnType == 'indicator'">
-                <indicator-item :class="{ 'indicator-item-readonly': readonly }" v-model="data.column" :limit="{type: 'struct'}" :meta="meta" @loaded="(params) => indicatorChange(data, params)" :disabled="readonly"></indicator-item>
+                <indicator-item :class="{ 'indicator-item-readonly': readonly }" style="width: 100%;" v-model="data.column" :limit="{type: 'struct'}" :meta="meta" @loaded="(params) => indicatorChange(data, params)" :disabled="readonly"></indicator-item>
               </template>
               <template v-else-if="columnType == 'input'">
                 <hite-input v-if="!readonly" v-model="data.column"></hite-input>
