@@ -56,6 +56,9 @@ export default {
         ],
         ipList:[
           { validator: this.checkResource, trigger: 'blur' }
+        ],
+        title:[
+          {required: true, message: '不能为空', trigger: 'blur'}
         ]
       },
       categoryList: []
