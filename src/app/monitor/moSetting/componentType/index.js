@@ -23,10 +23,10 @@ export default {
         operation:{
           width: 150,
           actions: [
-            {name: "edit", label: "编辑", icon: "edit", act: this.componentTypeEdit, hide: true, validate:(row, index)=>{
+            {name: "edit", label: "编辑", icon: "edit", permission: "resource:componentType:edit", act: this.componentTypeEdit, hide: true, validate:(row, index)=>{
               return row.name !== 'Component';
             }},
-            {name: "del", label: "删除", icon: "delete", act: this.delComponentType, hide: true, validate:(row, index)=>{
+            {name: "del", label: "删除", icon: "delete", permission: "resource:componentType:del", act: this.delComponentType, hide: true, validate:(row, index)=>{
               return row.flag == "1" && row.name !== 'Component';
             }}
           ]
@@ -92,6 +92,35 @@ export default {
         })        
       })
     },
-
+    batchDelComponentType() {
+      let selection = this.$refs.table.getSelection();
+      if (selection.length == 0) {
+        this.$message({
+          message: '请至少选择一条记录，再批量删除',
+          type: 'warning'
+        });
+        return
+      }
+      this.$hiteConfirm('确认删除吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        this.multipleSelection = selection.map(item => item.name);
+        componentTypeService.delComponentType(this.multipleSelection.join(',')).then(res => {
+          if (res.status === 200) {
+            this.$deleteInfo(res.data);
+            this.$refs.table.reloadData();
+          } else {
+            this.$errorTip('删除失败:' + res.message);
+          }
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      })
+    }
   },
 };
