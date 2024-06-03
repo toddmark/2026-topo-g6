@@ -1760,6 +1760,9 @@ button.el-picker-panel__icon-btn {
       //     padding-left: 18px;
       //   }
       // }
+      label.is-disabled {
+        cursor: no-drop;
+      }
     }
   }
 }

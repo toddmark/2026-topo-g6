@@ -37,7 +37,10 @@ export default {
         icon: "",
         description: "",
         flag: "1",
-        settings:{form:{}},
+        settings:{
+          hidden: false,
+          form:{}
+        },
         properties: {},
         children: [],
         // permission: {
@@ -265,7 +268,10 @@ export default {
           // this.meta = { ...res.data, permission };
 
           this.meta = res.data;
-
+          if(!Reflect.has(this.meta.settings, 'hidden')) {
+            this.$set(this.meta.settings, 'hidden', false)
+          }
+          console.log('this.meta:', this.meta);
           const propertiesArray = Object.values(this.meta.properties)
           this.propertiesValues = {}
           let bloods = this.__getMetaBloods(this.meta.name);

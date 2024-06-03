@@ -2,7 +2,7 @@
   <div class="container offlineRule-container">
     <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
-        <resource-tree :nodeClick="moNodeClick" ref="resourceTree" @getFirstLeaf="getFirstLeaf" />
+        <resource-tree :nodeClick="moNodeClick" ref="resourceTree" @getFirstAbstractionNode="getFirstAbstractionNode" />
       </div>
       <div class="rightsideCollapseBody" slot="rightside">
         <div class="main-mask" v-if="noRule">

@@ -40,11 +40,7 @@
                                   </hite-form-item>
                                   <hite-form-item label="类型名称" prop="label">
                                     <hite-input v-model="meta.label" placeholder="请输入"></hite-input>
-                                  </hite-form-item>
-                                  <hite-form-item label="父类型" prop="parent">
-                                    <hite-input :value="meta.parent ? resourceList[meta.parent].label : ''"
-                                      :readonly="true"></hite-input>
-                                  </hite-form-item>
+                                  </hite-form-item>                             
                                 </hite-col>
                                 <hite-col :span="12" class="avater-col">
                                   <hite-row>
@@ -63,6 +59,19 @@
                                       </div>
                                     </hite-form-item>
                                   </hite-row>
+                                </hite-col>
+                              </hite-row>
+                              <hite-row>
+                                <hite-col :span="12">
+                                  <hite-form-item label="父类型" prop="parent">
+                                    <hite-input :value="meta.parent ? resourceList[meta.parent].label : ''"
+                                      :readonly="true"></hite-input>
+                                  </hite-form-item>
+                                </hite-col>
+                                <hite-col :span="12">
+                                  <hite-form-item label="隐藏" prop="hidden">
+                                    <el-checkbox v-model="meta.settings.hidden"></el-checkbox>
+                                  </hite-form-item>
                                 </hite-col>
                               </hite-row>
                               <hite-row>

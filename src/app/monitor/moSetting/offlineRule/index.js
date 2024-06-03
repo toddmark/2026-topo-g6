@@ -78,7 +78,7 @@ export default {
     this.queryNoticeMethodOptions()
   },
   methods: {
-    getFirstLeaf(data) {
+    getFirstAbstractionNode(data) {
       this.form.resourceClass = data.name
       this.getOfflineRuleList().then(() => {
         if(this.offlineRuleOptions && this.offlineRuleOptions.length > 0) {
@@ -136,6 +136,10 @@ export default {
     },
     moNodeClick(data) {
       if(data.name == this.form.resourceClass) {
+        return
+      }
+      if(data.abstraction == '1') {
+        this.$refs.resourceTree.setCurrentKey(this.form.resourceClass)
         return
       }
       if(this.unsave) {
