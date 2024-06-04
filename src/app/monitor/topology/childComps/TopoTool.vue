@@ -124,7 +124,12 @@
       </el-tooltip>
 
       <!-- 卡片风格 -->
-      <el-tooltip key="nodeStyleCard" content="图元风格" placement="bottom">
+      <el-tooltip
+        v-if="showNodeStyle"
+        key="nodeStyleCard"
+        content="图元风格"
+        placement="bottom"
+      >
         <span class="tools-item">
           <el-popover
             placement="bottom-start"
@@ -285,6 +290,7 @@
           key="addPhyNode"
           content="点击添加物理图元"
           placement="bottom"
+          v-if="!isWholeNetTopo(toolConfig.name)"
         >
           <span @click="clickToolItem('addPhyNode')" class="tools-item">
             <hite-svg-theme icon="#icon-tianjiajiedian" />
@@ -394,10 +400,7 @@
       <!-- 链路下标 -->
       <el-tooltip key="link-label" content="链路下标" placement="bottom">
         <span class="tools-item">
-          <el-popover
-            placement="bottom-start"
-            trigger="click"
-          >
+          <el-popover placement="bottom-start" trigger="click">
             <!-- <div class="topo-tools-align-type-style">
               <p
                 v-for="item in linkLabelOptions"
@@ -517,23 +520,18 @@
       <!-- 快捷帮助 -->
       <el-tooltip key="help-topo" content="快捷帮助" placement="bottom">
         <span class="tools-item">
-          <el-popover
-            v-model="helpVisible"
-            placement="bottom-start"
-            :visible="true"
-            trigger="click"
-          >
+          <el-popover placement="bottom-start" :visible="true" trigger="click">
             <div class="help-topo">
               <div class="two-columns">
                 <div class="card-panel">
                   <div class="title">图元风格</div>
                   <div class="item">
                     <img src="/static/images/topo/help/normal.svg" alt="" />
-                    <span>无边框</span>
+                    <span>经典风格</span>
                   </div>
                   <div class="item">
                     <img src="/static/images/topo/help/card.svg" alt="" />
-                    <span>有边框</span>
+                    <span>卡片风格</span>
                   </div>
                 </div>
 
@@ -652,14 +650,16 @@
       </el-tooltip>
 
       <!-- search -->
-      <hite-select
+      <!-- <hite-select
         class="tools-search"
         v-model="searchLabel"
         placeholder="请选择"
+        remote
         filterable
         allow-create
         default-first-option
         @change="changeSearchLabel"
+        :remote-method="remoteMethod"
       >
         <el-option-group
           v-for="group in searchResult"
@@ -675,14 +675,16 @@
           >
           </el-option>
         </el-option-group>
-      </hite-select>
-      <!-- <el-autocomplete
+      </hite-select> -->
+      <el-autocomplete
+        ref="searchInput"
         class="tools-search"
         popper-class="topo-search-suggestion"
         v-model="searchLabel"
         :fetch-suggestions="querySearch"
         placeholder="请输入内容"
         @select="handleSelect"
+        @change="handleSelect"
       >
         <template slot-scope="{ item }">
           <span :title="`${item.label}`" class="label">{{ item.label }}</span>
@@ -692,9 +694,7 @@
           slot="append"
           icon="el-icon-search"
         ></hite-button>
-      </el-autocomplete> -->
-
-
+      </el-autocomplete>
 
       <DiscoveryDialog
         :plan="discovery.plan"
@@ -850,7 +850,7 @@ export default {
       linkLabelType: [],
       searchResult: [],
       lastSearchItem: null,
-      helpVisible: false,
+      showNodeStyle: true,
     };
   },
 
@@ -906,39 +906,42 @@ export default {
     },
 
     querySearch(queryString, cb) {
-      const suggestList = this.graph.getNodes().map((item) => {
-        const model = item.getModel();
-        return {
-          label: model.label,
-          id: model.id,
-          type: item.getType(),
-          item,
-        };
-      });
-      const suggestListEdges = this.graph.getEdges().map((item) => {
-        const model = item.getModel();
-        return {
-          label: model.label,
-          id: model.id,
-          type: item.getType(),
-          item,
-        };
-      });
-      const suggestListCombos = this.graph.getCombos().map((item) => {
-        const model = item.getModel();
-        return {
-          label: model.label,
-          id: model.id,
-          type: item.getType(),
-          item,
-        };
-      });
-      suggestList.push(...suggestListEdges, ...suggestListCombos);
-      const results = queryString
-        ? suggestList.filter(this.createFilter(queryString))
-        : suggestList;
-      // 调用 callback 返回建议列表的数据
-      cb(results);
+      // const suggestList = this.graph.getNodes().map((item) => {
+      //   const model = item.getModel();
+      //   return {
+      //     label: model.label,
+      //     id: model.id,
+      //     type: item.getType(),
+      //     item,
+      //   };
+      // });
+      // const suggestListEdges = this.graph.getEdges().map((item) => {
+      //   const model = item.getModel();
+      //   return {
+      //     label: model.label,
+      //     id: model.id,
+      //     type: item.getType(),
+      //     item,
+      //   };
+      // });
+      // const suggestListCombos = this.graph.getCombos().map((item) => {
+      //   const model = item.getModel();
+      //   return {
+      //     label: model.label,
+      //     id: model.id,
+      //     type: item.getType(),
+      //     item,
+      //   };
+      // });
+      // suggestList.push(...suggestListEdges, ...suggestListCombos);
+      // const results = queryString
+      //   ? suggestList.filter(this.createFilter(queryString))
+      //   : suggestList;
+      // // 调用 callback 返回建议列表的数据
+      const groupResult = this.searchResult.map((item) => item.options);
+      let result = groupResult.flat();
+      result = result.filter((item) => item.label.includes(this.searchLabel));
+      cb(result);
     },
 
     createFilter(queryString) {
@@ -966,52 +969,61 @@ export default {
       };
     },
 
-    // handleSelect(e) {
-    //   const nodeId = e.id;
-    //   this.searchLabel = e.label;
-    //   let item = this.graph.find("node", (node) => {
-    //     return node.get("model").id === nodeId && node.getModel().showLabel;
-    //   });
+    handleSelect(e) {
+      let val = "";
+      let nodeId = null;
+      if (!e.value) {
+        e = this.$refs["searchInput"].suggestions[0];
+      }
+      if (!e) {
+        return;
+      }
+      this.searchLabel = e.label;
+      val = e.value.replace(SPECIAL, "");
+      nodeId = val.substring(4);
+      let item = this.graph.find("node", (node) => {
+        return node.get("model").id === nodeId && node.getModel().showLabel;
+      });
 
-    //   if (!item) {
-    //     item = this.graph.find("edge", (edge) => {
-    //       return edge.get("model").label === this.searchLabel;
-    //     });
-    //   }
+      if (!item) {
+        item = this.graph.find("edge", (edge) => {
+          return edge.get("model").label === this.searchLabel;
+        });
+      }
 
-    //   if (!item) {
-    //     item = this.graph.findById(nodeId);
-    //   }
+      if (!item) {
+        item = this.graph.findById(nodeId);
+      }
 
-    //   if (!item) {
-    //     this.$message.error("没有找到");
-    //     return;
-    //   }
+      if (!item) {
+        this.$message.error("没有找到");
+        return;
+      }
 
-    //   const nodes = this.graph.getNodes();
-    //   if (nodes.length > 0) {
-    //     nodes.forEach((item) => {
-    //       item.setState("selected", false);
-    //     });
-    //   }
+      const nodes = this.graph.getNodes();
+      if (nodes.length > 0) {
+        nodes.forEach((item) => {
+          item.setState("selected", false);
+        });
+      }
 
-    //   const edges = this.graph.getEdges();
-    //   if (edges.length > 0) {
-    //     edges.forEach((item) => {
-    //       item.setState("selected", false);
-    //     });
-    //   }
+      const edges = this.graph.getEdges();
+      if (edges.length > 0) {
+        edges.forEach((item) => {
+          item.setState("selected", false);
+        });
+      }
 
-    //   const combos = this.graph.getCombos();
-    //   if (combos.length > 0) {
-    //     combos.forEach((item) => {
-    //       item.setState("selected", false);
-    //     });
-    //   }
+      const combos = this.graph.getCombos();
+      if (combos.length > 0) {
+        combos.forEach((item) => {
+          item.setState("selected", false);
+        });
+      }
 
-    //   item.setState("selected", true);
-    //   executeAnimation(item, this.graph);
-    // },
+      item.setState("selected", true);
+      executeAnimation(item, this.graph);
+    },
 
     formatTooltip(val) {
       const filterVal = this.alarmTypes.find(
@@ -1109,9 +1121,9 @@ export default {
         const { config } = item;
         if (item.config.isVirtualNode) {
           // 示意
-          if (item.label && item.showLabel) {
+          if (item.config.customLabel && item.showLabel) {
             nodesOptions[0].options.push({
-              label: item.label,
+              label: item.config.customLabel,
               value: this.specialId("vrno", item.id),
             });
           }
@@ -1218,47 +1230,47 @@ export default {
       ];
     },
 
-    changeSearchLabel(val, focus = true) {
-      if (val === "") {
-        return;
-      }
-      if (val.includes(SPECIAL)) {
-        val = val.replace(SPECIAL, "");
-        const trueId = val.substring(4);
-        const target = this.graph.findById(trueId);
-        if (this.lastSearchItem) {
-          this.lastSearchItem.setState("selected", false);
-        }
-        if (target) {
-          // 精确点击
-          target.setState("selected", true);
-          this.lastSearchItem = target;
+    // changeSearchLabel(val, focus = true) {
+    //   if (val === "") {
+    //     return;
+    //   }
+    //   if (val.includes(SPECIAL)) {
+    //     val = val.replace(SPECIAL, "");
+    //     const trueId = val.substring(4);
+    //     const target = this.graph.findById(trueId);
+    //     if (this.lastSearchItem) {
+    //       this.lastSearchItem.setState("selected", false);
+    //     }
+    //     if (target) {
+    //       // 精确点击
+    //       target.setState("selected", true);
+    //       this.lastSearchItem = target;
 
-          const model = target.getModel();
-          const combo = this.graph.findById(model.parentId.toString());
-          if (combo) {
-            const comboModel = combo.getModel();
-            if (comboModel.collapsed && model.parentId) {
-              combo.update({
-                config: {
-                  ...comboModel.config,
-                  selectedItem: target,
-                },
-              });
-            }
-          }
+    //       const model = target.getModel();
+    //       const combo = this.graph.findById(model.parentId.toString());
+    //       if (combo) {
+    //         const comboModel = combo.getModel();
+    //         if (comboModel.collapsed && model.parentId) {
+    //           combo.update({
+    //             config: {
+    //               ...comboModel.config,
+    //               selectedItem: target,
+    //             },
+    //           });
+    //         }
+    //       }
 
-          executeAnimation(target, this.graph, focus);
-        }
-      } else {
-        // 模糊搜索
-        this.clickToolItem("search");
-        // 清空方便实现重复搜索
-        setTimeout(() => {
-          this.searchLabel = "";
-        }, 1000);
-      }
-    },
+    //       executeAnimation(target, this.graph, focus);
+    //     }
+    //   } else {
+    //     // 模糊搜索
+    //     this.clickToolItem("search");
+    //     // 清空方便实现重复搜索
+    //     setTimeout(() => {
+    //       // this.searchLabel = "";
+    //     }, 1000);
+    //   }
+    // },
 
     specialId(prefix, id) {
       return prefix + id + SPECIAL;
@@ -1276,6 +1288,10 @@ export default {
     },
     showNetwork() {
       this.$refs.syncIpNetwork.resetInputHeight();
+    },
+
+    remoteMethod() {
+      console.log("!");
     },
   },
 };
@@ -1354,6 +1370,9 @@ export default {
         &:before {
           content: "\e778";
         }
+      }
+      ::v-deep .el-input-group__append {
+        text-align: center;
       }
     }
   }

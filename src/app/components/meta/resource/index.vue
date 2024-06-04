@@ -110,6 +110,14 @@ export default {
       type: Boolean,
       default: false,
     },
+    disabledAbstraction: { // abstraction为0的节点是否disabled
+      type: Boolean,
+      default: false,
+    },
+    hideHiddenNode: { // 资源类型是隐藏的节点，是否隐藏
+      type: Boolean,
+      default: false,
+    },
   },
   data() {
     return {
@@ -271,11 +279,17 @@ export default {
           res.children = res.children.filter((child) =>
             childFilterArr.includes(child.name)
           );
+          if(this.hideHiddenNode) {
+            res.children = res.children.filter((child) =>
+              !child.settings || !child.settings.hidden
+            );
+          }
         }
         // console.log('res.children:', res.children);
         this.options.push(
           ...this.getTreeData(res.children, "," + this.ignore + ",")
         );
+        console.log('this.options:', this.options);
       }
     },
 
@@ -283,19 +297,18 @@ export default {
     getTreeData(data, ignore) {
       let res = [];
       for (var i = 0; i < data.length; i++) {
-        // console.log(ignore);
-        // console.log(data[i].name);
-        // console.log(ignore.indexOf("," + data[i].name + ","))
-        if (ignore.indexOf("," + data[i].name + ",") >= 0) {
-          // console.log(data[i].name);
-        } else {
-          if (!data[i].children || data[i].children.length < 1) {
-            data[i].children = undefined;
-          } else {
-            data[i].children = this.getTreeData(data[i].children, ignore);
-          }
-          res.push(data[i]);
+        if(ignore.indexOf("," + data[i].name + ",") >= 0 || this.hideHiddenNode && (data[i].settings && data[i].settings.hidden)) {
+          continue
         }
+        if(this.disabledAbstraction && data[i].abstraction == '1') {
+          this.$set(data[i], 'disabled', true)
+        }
+        if (!data[i].children || data[i].children.length < 1) {
+          data[i].children = undefined;
+        } else {
+          data[i].children = this.getTreeData(data[i].children, ignore);
+        }
+        res.push(data[i]);
       }
       return res;
     },

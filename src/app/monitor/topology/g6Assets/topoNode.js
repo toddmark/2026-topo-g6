@@ -44,17 +44,45 @@ const TopoNode = (options, unregister) => {
 
         this.renderHaloCircie(cfg, group);
 
+        const zoom = ref.config.zoom;
+        let whichImg = "";
+        const zoomImg = [
+          '/static/images/topo/node_default.png',
+          `ops/api/v1/icon/download/${img}`
+        ];
+        if (zoom < 0.2) {
+          whichImg = zoomImg[0];
+        } else {
+          whichImg = zoomImg[1];
+        }
+
         group.addShape('image', {
           attrs: {
             x: 0.5,
             y: 0.5,
             width: width - 1,
             height: height - 1,
-            img: 'ops/api/v1/icon/download/' + img,
+            img: whichImg,
+            // img: '/static/404_images/404_cloud.png',
+            // img: '/static/404_images/404.png',
+            // img: '/static/images/landSpeace.jpg',
+            // img: '/static/images/login.svg',
+            // img: '/static/images/health_100.svg',
+            // img: '/static/images/clod1.png',
+
           },
           name: 'node-image-shape',
           draggable: true,
         });
+        // group.addShape('rect', {
+        //   attrs: {
+        //     width: width - 1,
+        //     height: height - 1,
+        //     fill: '#333',
+        //   },
+        //   name: 'node-image-shape',
+        //   draggable: true,
+        // });
 
 
         const keyShape = group.addShape('rect', {
@@ -67,6 +95,7 @@ const TopoNode = (options, unregister) => {
           name: 'node-rect-shape',
           draggable: true,
         });
+        // return keyShape;
 
         //!频繁改动的需求导致数据类型变化
         if (!config.nodeLabelType) {

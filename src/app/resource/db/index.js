@@ -56,6 +56,24 @@ export default {
         ip: {},
         links: []
       },
+      changeMetaRules: {
+        'ip.label': [
+          { required: true, message: '不能为空', trigger: 'blur'  }
+        ],
+        'ip.metaClass': [
+          { required: true, message: '不能为空', trigger: 'change'  }
+        ],
+      },
+      selectMetaAdd: {
+        visible: false,
+        meta: '',
+        formName: ''
+      },
+      selectMetaAddRules: {
+        meta: [
+          { required: true, message: '不能为空', trigger: 'change'  }
+        ],
+      },
       isExport: false
     }
   },
@@ -94,13 +112,16 @@ export default {
       let res = [];
       if (arr.length > 0) {
         for (let meta of arr) {
+          if(meta.settings.hidden) {
+            continue
+          }
           const hasPermission = temp["cmdb:resource:" + meta.name + ":view"] || this.$ifLikeAdministrator();
           if (hasPermission) {
+            const children = meta.children
+            meta.children = []
             res.push(meta);
-          } else {
-            meta.children = this.walk(meta.children, temp);
-            if (meta.children.length > 0) {
-              res.push(meta);
+            if(children && children.length > 0) {
+              meta.children = this.walk(children, temp);
             }
           }
         }
@@ -132,7 +153,27 @@ export default {
       }
     },
     addClick() {
-      this.$toPage({ name: "resourceAdd", params: { meta: this.current.name }, query: { form: this.formName } });
+      if(this.notAbstract) {
+        this.$toPage({ name: "resourceAdd", params: { meta: this.current.name }, query: { form: this.formName } });
+      } else {
+        this.selectMetaAdd.visible = true;
+      }
+    },
+    closeSelectMetaAdd() {
+      this.selectMetaAdd.visible = false;
+      this.selectMetaAdd.meta = '';
+      this.selectMetaAdd.formName = '';
+    },
+    confirmSelectMetaAdd() {
+      this.$refs.selectMetaAddForm.validate(valid => {
+        if(valid) {
+          this.selectMetaAdd.formName = this.__getMetaForm(this.selectMetaAdd.meta, "RESOURCE", "config");
+          this.selectMetaAdd.visible = false;
+          this.$toPage({ name: "resourceAdd", params: { meta: this.selectMetaAdd.meta }, query: { form: this.selectMetaAdd.formName } });
+        } else {
+          return false;
+        }
+      })
     },
     batchDelete() {
       let selection = this.$refs.table.getSelection();
@@ -216,7 +257,16 @@ export default {
       this.changeMeta.ip = {};
       this.changeMeta.links = [];
     },
-    async confirmChange() {
+    confirmChange() {
+      this.$refs.changeMetaForm.validate(valid => {
+        if(valid) {
+          this.doConfirmChange()
+        } else {
+          return false
+        }
+      })
+    },
+    async doConfirmChange() {
       let dRes = await resourceService.deletes(this.changeMeta.id);
       if (dRes.status == 200) {
         this.changeMeta.ip.id = null;

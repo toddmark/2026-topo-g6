@@ -420,7 +420,7 @@ export default {
       this.dialogSetAlarmRuleVisible = true
       this.tempAlarmRuleData = JSON.parse(JSON.stringify(row))
     },
-    getFirstLeaf(data) {
+    getFirstAbstractionNode(data) {
       this.nodeName = data.name
       this.form.resourceClass = data.name
       this.getDefaultForm().then(() => {
@@ -459,6 +459,10 @@ export default {
     },
     moNodeClick(data) {
       if(data.name == this.nodeName) {
+        return
+      }
+      if(data.abstraction == '1') {
+        this.$refs.resourceTree.setCurrentKey(this.nodeName)
         return
       }
       if(this.unsave) {

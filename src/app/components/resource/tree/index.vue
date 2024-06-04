@@ -50,8 +50,9 @@ export default {
   methods: {
     getData() {
       let data = JSON.parse(JSON.stringify(this.__getMetaClass(this.root).children));
-      if(this.ignore != null && this.ignore != "")
-      data = this.walk(data, "," + this.ignore + ",");
+      if(this.ignore != null && this.ignore != "") {
+        data = this.walk(data, "," + this.ignore + ",");
+      }
       this.treeData = data;
     },
     walk(data, ignore){
@@ -77,6 +78,8 @@ export default {
       if (this.treeData && this.treeData.length > 0) {
         const firstLeaf = this.getFirstLeaf(this.treeData[0])
         this.$emit('getFirstLeaf', firstLeaf)
+        const firstAbstractionNode = this.getFirstAbstractionNode(this.treeData[0])
+        this.$emit('getFirstAbstractionNode', firstAbstractionNode)
       }
     },
     getFirstLeaf(data) {
@@ -84,6 +87,15 @@ export default {
         return data
       } else {
         return this.getFirstLeaf(data.children[0])
+      }
+    },
+    getFirstAbstractionNode(data) {
+      if(data.abstraction == '0') {
+        return data
+      } else if (data.children && data.children.length > 0) {
+        for(const child of data.children) {
+          return this.getFirstAbstractionNode(child)
+        }
       }
     },
     setCurrentKey(key) {

@@ -21,7 +21,7 @@
           <div class="form-wrapper">
             <hite-main-table ref="table" v-if="tableLoaded" v-model="tableConfig" :page="page" @load="loadPage">
               <template #headers>
-                <hite-button v-permission="$ifLikeAdministrator() || [`cmdb:resource:${current.name}:add`]" @click="addClick" v-if="notAbstract">新增</hite-button>
+                <hite-button v-permission="$ifLikeAdministrator() || [`cmdb:resource:${current.name}:add`]" @click="addClick">新增</hite-button>
                 <hite-button v-permission="$ifLikeAdministrator() || [`cmdb:resource:${current.name}:del`]" @click="batchDelete">删除</hite-button>
                 <hite-button v-if="hasDiscovery(current.name,true)" @click="openBatchResourceDiscovery(current.name)">刷新</hite-button>
                 <hite-button @click="exportResource" v-if="showExport">导出</hite-button>
@@ -35,17 +35,21 @@
     
     <hite-dialog :title="'修改类型'" :visible.sync="changeMeta.visible" width="700px" height="50%" :append-to-body="false" @close="closeChange">
       <div class="dialog-wrapper" :v-if="changeMeta.visible">
-        <hite-form label-width="120px" class="dialog-form">
+        <hite-form label-width="120px" 
+          :model="changeMeta"
+          :rules="changeMetaRules" 
+          ref="changeMetaForm"
+          class="dialog-form">
           <hite-row>
             <hite-col :span="12">
-              <hite-form-item label="资源名称">
+              <hite-form-item label="资源名称" prop="ip.label">
                 <hite-input v-model="changeMeta.ip.label"></hite-input>
               </hite-form-item>
             </hite-col>
           </hite-row>
           <hite-row>
             <hite-col :span="12">
-              <hite-form-item label="转换类型">
+              <hite-form-item label="转换类型" prop="ip.metaClass">
                 <meta-resource v-model="changeMeta.ip.metaClass" :root="'webcam'"></meta-resource>
               </hite-form-item>
             </hite-col>
@@ -60,6 +64,26 @@
       <div slot="footer" class="dialog-footer">
         <hite-button  type="default" @click="closeChange">取消</hite-button>
         <hite-button @click="confirmChange">确认</hite-button>
+      </div>
+    </hite-dialog>
+    <hite-dialog :title="'选择资源类型'" :visible.sync="selectMetaAdd.visible" width="500px" height="50%" :append-to-body="false" @close="closeSelectMetaAdd">
+      <div class="dialog-wrapper" :v-if="selectMetaAdd.visible">
+        <hite-form label-width="100px"
+          :model="selectMetaAdd"
+          :rules="selectMetaAddRules" 
+          ref="selectMetaAddForm"
+          class="dialog-form"
+          >
+          <hite-row>
+            <hite-form-item label="资源类型" prop="meta">
+              <meta-resource v-model="selectMetaAdd.meta" :root="current && current.name || 'Resource'" disabledAbstraction hideHiddenNode></meta-resource>
+            </hite-form-item>
+          </hite-row>
+        </hite-form>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button  type="default" @click="closeSelectMetaAdd">取消</hite-button>
+        <hite-button @click="confirmSelectMetaAdd">确认</hite-button>
       </div>
     </hite-dialog>
     <hite-beeper type="websocket" :topics="['meta_object_resource_create','meta_object_resource_delete']" @beep="refreshTree"></hite-beeper>

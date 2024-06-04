@@ -1,6 +1,7 @@
 import utils from '@/utils/utils';
 import filterUtils from "@/utils/filterUtils";
 import formUtils from "@/app/form/service/formUtils";
+import axios from 'axios';
 import meta from "@/utils/meta.js";
 import store from "@/store/index.js";
 import server from '@/api/server.js';
@@ -250,11 +251,13 @@ export default {
 
     return value != null && value !== "";
   },
-  
+
   __getMetaClass(name, template) {
     let metaClass = meta.getMetaClass(name, template);
     if (metaClass != null) {
-      return JSON.parse(JSON.stringify(metaClass));
+      return {...metaClass};
+      //! 大数据量的时候有严重的性能问题，暂时换个语法
+      // return JSON.parse(JSON.stringify(metaClass));
     } else {
       return null;
     }
@@ -473,13 +476,13 @@ export default {
     let result = ''
     if(d > 0) {
       result += d + "天"
-    } 
+    }
     if(h > 0) {
       result += h + "时"
-    } 
+    }
     if(m > 0) {
       result += m + "分"
-    } 
+    }
     if(s > 0) {
       result += s + "秒"
     }
@@ -526,13 +529,13 @@ export default {
     let result = ''
     if(d > 0) {
       result += d + "天"
-    } 
+    }
     if(h > 0) {
       result += h + "时"
-    } 
+    }
     if(m > 0) {
       result += m + "分"
-    } 
+    }
     if(s > 0) {
       result += s + "秒"
     }

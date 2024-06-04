@@ -39,7 +39,7 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="排列顺序" prop="orderType">
+                    <hite-form-item label="排序方式" prop="orderType">
                       <hite-radio-group v-model="form.orderType" :options="orderTypeOptions">
                       </hite-radio-group>
                     </hite-form-item>

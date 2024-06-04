@@ -368,6 +368,24 @@ export default {
             series: series
           }
           this.myChart.setOption(this.options, true)
+          this.myChart.on('legendselectchanged', params => {
+            const series = this.options.series.filter(seri => params.selected[seri.name])
+            let maxValue = 0
+            series.forEach(seri => {
+              seri.data && seri.data.forEach(d => {
+                if (maxValue < d.value[1]) {
+                  maxValue = d.value[1]
+                }
+              })
+            })
+            if(maxValue == 0) {
+              maxValue = 1
+            }
+            this.options.legend.selected = params.selected
+            this.options.yAxis.interval = Math.ceil(maxValue / 5)
+            this.options.yAxis.max = Math.ceil(maxValue / 5) * 5
+            this.myChart.setOption(this.options, true)
+          })
           this.isBeeper = true
         } else {
           this.$refs.errNotice.open(res.message)

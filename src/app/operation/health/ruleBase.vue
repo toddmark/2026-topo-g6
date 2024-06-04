@@ -68,13 +68,8 @@
             <hite-collapse-item title="报告样式" name="3">
               <main class="content">
                 <hite-row>
-                  <hite-form-item label="健康标题">
-                    <div style="display: flex">
-                      <hite-checkbox style="margin-right: 5px" v-model="form.healthReportStyle[0].enable" :disabled="isReadonly('健康标题')"/>
-                      <hite-input style="flex-grow: 1" v-if="form.healthReportStyle[0].enable" v-model="form.healthReportStyle[0].value"
-                                maxlength="30" :readonly="isReadonly('健康标题')"/>
-                      <hite-input style="flex-grow: 1" v-else :readonly="true" value="不显示"/>
-                    </div>
+                  <hite-form-item label="健康标题" prop="title">
+                      <hite-input v-model="form.title" maxlength="30" :readonly="isReadonly('健康标题')"/>
                   </hite-form-item>
                 </hite-row>
 

@@ -36,9 +36,23 @@ export default {
                 paramKey: 'id',
                 key: "resourceId"
               }]
+            },
+            hidden: () => {
+              return this.config.resourceClass == null
             }
           },
-          {name: "resourceClass", label: "资源类型", type: "meta", width: 180},
+          {
+            name: "ip",
+            label: "IP",
+            width: 180,
+            hidden: () => {
+              return this.config.resourceClass != null
+            }
+          },
+          {name: "resourceClass", label: "资源类型", type: "meta", width: 180,
+            hidden: () => {
+              return this.config.resourceClass == null
+            }},
           {name: "collectTime", label: "接收时间", type: Date, width: 180},
         ],
         operation: {

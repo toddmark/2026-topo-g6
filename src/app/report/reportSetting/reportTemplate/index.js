@@ -31,7 +31,7 @@ export default {
           width: 150,
           actions: [
             {name: "preview", label: "预览", icon: "preview", act: this.reportTemplatePreview},
-            // {name: "export", label: "导出", icon: "&#xe654;", act: this.downloadReportTemplate},
+            {name: "export", label: "导出", icon: "&#xe654;", act: this.downloadReportTemplate},
             {name: "del", label: "删除", icon: "delete", permission: "report:template:del", act: this.delReportTemplate, validate:(row, index)=>{
               return row.flag == "1";
             }}

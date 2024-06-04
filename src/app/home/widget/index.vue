@@ -39,4 +39,13 @@
       }
     }
   }
+  .widgetDialog-container {
+    .main-collapse-wrapper {
+      .main-content {
+        .content {
+          padding: 16px 20px 0px 20px;
+        }
+      }
+    }
+  }
 </style>

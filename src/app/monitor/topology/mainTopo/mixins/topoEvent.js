@@ -5,46 +5,14 @@ import { edgesToServer, formatBytes, formatEdgeColor, getPosIndex, isActiveToolt
 import { debounce, throttle } from "lodash";
 import { getTopology } from "@/api/topology";
 
-
 export default {
   beforeDestroy() {
     window.onresize = null
-  },
-  data() {
-    return {
-      tipObserver: null,
-    }
   },
   methods: {
     mouseLeaveForTip(dom) {
       dom.innerHTML = '';
       dom.style.opacity = 0;
-      dom.style.bottom = 'unset';
-    },
-
-    tipObser(tipDom) {
-      if (this.tipObserver) {
-        return;
-      }
-      // Options for the observer (which mutations to observe)
-      const config = { attributes: true, childList: false, subtree: false };
-
-      // Callback function to execute when mutations are observed
-      const callback = (mutationList, observer) => {
-        for (const mutation of mutationList) {
-          if (mutation.type === "attributes") {
-            tipDom.style.bottom = '10px';
-            tipDom.style.top = 'unset';
-          }
-        }
-      };
-
-      // Create an observer instance linked to the callback function
-      this.tipObserver = new MutationObserver(callback);
-
-      // Start observing the target node for configured mutations
-      this.tipObserver.observe(tipDom, config);
-
     },
 
     getTipInfo(evt) {
@@ -109,26 +77,14 @@ export default {
           })
         }
 
-        const showTipDom = (tipDom) => {
-          const { top, height } = tipDom.getBoundingClientRect();
-          if (top + height > 940) {
-            let finalTop = 900 - height + 'px'
-            tipDom.style.bottom = '10px';
-            tipDom.style.top = 'unset';
-            this.tipObser(tipDom);
-          }
-          tipDom.style.opacity = 1;
-        }
-
         function getTipValue(outerSelf) {
           /**
            * g6 tooltip的生命周期：先有src\app\monitor\topology\g6Assets\tooltip.js
            * 生成html字符，等待mouseover触发后，根据字段返回处理html节点更新
           */
-
           const self = outerSelf;
           const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
-          showTipDom(tooltipDom);
+          tooltipDom.style.opacity = 1;
           service.getData(resourceId, params).then((res) => {
             const liItems = tooltipDom.children[0]?.children;
             if (res.data) {
@@ -205,8 +161,8 @@ export default {
               self.mouseLeaveForTip(tooltipDom);
             }
           });
-        }
 
+        }
 
       }
     },
@@ -382,11 +338,6 @@ export default {
         this.isHover = false;
         clearInterval(hoverTimer);
         hoverTimer = null;
-        // Later, you can stop observing
-        if (this.tipObserver) {
-          this.tipObserver.disconnect();
-          this.tipObserver = null;
-        }
       }
 
       graph.on("mousedown", (evt) => {
@@ -432,10 +383,12 @@ export default {
       });
 
       graph.on("canvas:dragstart", (evt) => {
+        this.isDraging = true;
         this.graph.get('canvas').set('localRefresh', false)
       });
 
       graph.on("canvas:dragend", (evt) => {
+        this.isDraging = false;
         this.graph.get('canvas').set('localRefresh', true)
       });
 
@@ -455,6 +408,7 @@ export default {
           edge.update({
             controlPoints
           })
+          console.log('!!!',);
         }
       });
 
@@ -837,6 +791,7 @@ export default {
         })
       });
 
+      let viewTimer = null;
       graph.on("viewportchange", (evt) => {
         let matrix = evt.matrix;
 
@@ -845,17 +800,17 @@ export default {
           rulerScale = 1;
         }
 
-        const vueHDom = document.getElementsByClassName('vue-ruler-h')[0];
-        const hChildren = vueHDom.children;
-        hChildren.forEach((span, index) => {
-          span.innerHTML = Math.round(index * rulerScale);
-        })
+        // const vueHDom = document.getElementsByClassName('vue-ruler-h')[0];
+        // const hChildren = vueHDom.children;
+        // hChildren.forEach((span, index) => {
+        //   span.innerHTML = Math.round(index * rulerScale);
+        // })
 
-        const vueVDom = document.getElementsByClassName("vue-ruler-v")[0];
-        const vChildren = vueVDom.children;
-        vChildren.forEach((span, index) => {
-          span.innerHTML = Math.round(index * rulerScale);
-        })
+        // const vueVDom = document.getElementsByClassName("vue-ruler-v")[0];
+        // const vChildren = vueVDom.children;
+        // vChildren.forEach((span, index) => {
+        //   span.innerHTML = Math.round(index * rulerScale);
+        // })
 
         if (this.config) {
           this.config.zoom = matrix[0];
@@ -864,7 +819,14 @@ export default {
         }
 
         if (evt.action === "zoom") {
-
+          if (!viewTimer) {
+            viewTimer = setTimeout(() => {
+              const nowData = this.graph.save();
+              this.graph.changeData(nowData);
+              viewTimer = null;
+              clearTimeout(viewTimer);
+            }, 2000)
+          }
           this.graph.get('canvas').set('localRefresh', false)
           //! save changeData不能频繁调用，有严重的性能问题
           // const nowData = this.graph.save();
@@ -895,10 +857,7 @@ export default {
         // this.graph.getCombos()?.forEach(item => {
         //   item.toBack();
         // })
-        if (!this.graph) {
-          return
-        }
-        const combosCount = this.graph?.getCombos()?.length;
+        const combosCount = this.graph.getCombos()?.length;
         if (!this.isDraging && combosCount > 0) {
           this.graph.updateCombos();
         }
