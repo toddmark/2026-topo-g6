@@ -98,7 +98,7 @@
             <hite-collapse-item title="资源参数" name="3">
               <main class="content">
                 <hite-row v-if="form.reportTemplateId != null && selectedTemplate != null && selectedTemplate.paramsList != null && selectedTemplate.paramsList.filter(param => param.type !== 'hidden').length > 0 && showParams">
-                  <hite-col :span="param.cols? param.cols: 12" v-for="(param, index) in selectedTemplate.paramsList" :key="index">
+                  <hite-col :span="param.cols? param.cols: 12" v-for="(param, index) in selectedTemplate.paramsList.filter(param => param.type !== 'hidden')" :key="index">
                     <hite-form-item :label="param.label" :prop="'params.' + param.name">
                       <resource-meta
                         v-model="form.params[param.name]"
