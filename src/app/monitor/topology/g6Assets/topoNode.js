@@ -51,26 +51,10 @@ const TopoNode = (options, unregister) => {
             width: width - 1,
             height: height - 1,
             img: 'ops/api/v1/icon/download/' + img,
-            // img: '/static/404_images/404_cloud.png',
-            // img: '/static/404_images/404.png',
-            // img: '/static/images/landSpeace.jpg',
-            // img: '/static/images/login.svg',
-            // img: '/static/images/health_100.svg',
-            // img: '/static/images/clod1.png',
-
           },
           name: 'node-image-shape',
           draggable: true,
         });
-        // group.addShape('rect', {
-        //   attrs: {
-        //     width: width - 1,
-        //     height: height - 1,
-        //     fill: '#333',
-        //   },
-        //   name: 'node-image-shape',
-        //   draggable: true,
-        // });
 
 
         const keyShape = group.addShape('rect', {
@@ -83,7 +67,6 @@ const TopoNode = (options, unregister) => {
           name: 'node-rect-shape',
           draggable: true,
         });
-        // return keyShape;
 
         //!频繁改动的需求导致数据类型变化
         if (!config.nodeLabelType) {

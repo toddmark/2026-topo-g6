@@ -432,13 +432,11 @@ export default {
       });
 
       graph.on("canvas:dragstart", (evt) => {
-        this.isDraging = true;
-        this.graph.get('canvas').set('localRefresh', false)
+        // this.graph.get('canvas').set('localRefresh', false)
       });
 
       graph.on("canvas:dragend", (evt) => {
-        this.isDraging = false;
-        this.graph.get('canvas').set('localRefresh', true)
+        // this.graph.get('canvas').set('localRefresh', true)
       });
 
       graph.on("canvas:mousemove", (evt) => {
