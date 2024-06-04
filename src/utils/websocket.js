@@ -183,6 +183,9 @@ function has(topic, topics) {
 
 function sync(newTopics, identify, cb) {
   let client = cache.clients.get(identify);
+
+  if (!client) return;
+
   if (newTopics.length > 0) {
     let newClient = {id: identify, topics: newTopics, onmessage: cb, status: client.status, last: client.last};
     saveClient(identify, newClient);
