@@ -5,7 +5,6 @@ import { edgesToServer, formatBytes, formatEdgeColor, getPosIndex, isActiveToolt
 import { debounce, throttle } from "lodash";
 import { getTopology } from "@/api/topology";
 
-
 export default {
   beforeDestroy() {
     window.onresize = null
@@ -92,7 +91,6 @@ export default {
               liItems && liItems.forEach(item => {
                 const name = item.getAttribute('data-attr');
                 const valueDom = item.getElementsByClassName('value')[0];
-                // if (name.includes('usage')) {
                 if (tipObj[name]) {
                   if (tipObj[name].element === 'ratio') {
                     // render progressbar
@@ -793,6 +791,7 @@ export default {
         })
       });
 
+      let viewTimer = null;
       graph.on("viewportchange", (evt) => {
         let matrix = evt.matrix;
 
@@ -820,7 +819,14 @@ export default {
         }
 
         if (evt.action === "zoom") {
-
+          if (!viewTimer) {
+            viewTimer = setTimeout(() => {
+              const nowData = this.graph.save();
+              this.graph.changeData(nowData);
+              viewTimer = null;
+              clearTimeout(viewTimer);
+            }, 2000)
+          }
           this.graph.get('canvas').set('localRefresh', false)
           //! save changeData不能频繁调用，有严重的性能问题
           // const nowData = this.graph.save();
