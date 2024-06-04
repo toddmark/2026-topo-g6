@@ -530,16 +530,16 @@ export default {
           data.elements.forEach((element) => {
             let deleted = false;
             if (!isVirtualNode(element)) {
-              if (!existedResourceIds.includes(element.resourceId)) {
-                // 资源被删除
-                if (!element.config) {
-                  element.config = {
-                    hasDeleted: true,
-                  };
-                } else {
-                  element.config.hasDeleted = true;
-                }
-              }
+              // if (!existedResourceIds.includes(element.resourceId)) {
+              //   // 资源被删除
+              //   if (!element.config) {
+              //     element.config = {
+              //       hasDeleted: true,
+              //     };
+              //   } else {
+              //     element.config.hasDeleted = true;
+              //   }
+              // }
             }
           });
         })
