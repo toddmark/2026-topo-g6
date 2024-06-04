@@ -481,7 +481,9 @@ Vue.mixin({
     __getMetaClass(name, template) {
       let metaClass = meta.getMetaClass(name, template);
       if (metaClass != null) {
-        return JSON.parse(JSON.stringify(metaClass));
+        return {...metaClass};
+        //! 大数据量的时候有严重的性能问题，暂时换个语法
+        // return JSON.parse(JSON.stringify(metaClass));
       } else {
         return null;
       }
@@ -549,7 +551,7 @@ Vue.mixin({
       }
     },
     __washResourceIcon(list) {
-      if(list != null && list.length > 0){
+      if (list != null && list.length > 0) {
         for(let res of list){
           if(res.icon == null || res.icon == ""){
             res.icon = this.__getMetaIcon(res.metaClass);
@@ -858,7 +860,7 @@ Vue.mixin({
       return utils.endsWith(str, suffix);
     },
     //数据千进制，最多保留2位小数
-    __tFormatUnitNumber(value, unit, defalutValue=0) {
+    __tFormatUnitNumber(value, unit, defalutValue = 0) {
       if (unit == null || unit == "") {
         value = parseInt(value * 100) / 100
         return value;
@@ -870,12 +872,12 @@ Vue.mixin({
           } else {
             str = defalutValue + unit;
           }
-        } else if(unit.toLowerCase() == 's') { //秒就不进行转换了
+        } else if (unit.toLowerCase() == 's') { //秒就不进行转换了
           value = parseInt(value * 100) / 100
           str = value + unit;
-        } else if(unit.toLowerCase() == 'ms') { //ms最多转换为s
+        } else if (unit.toLowerCase() == 'ms') { //ms最多转换为s
           value = Number(value)
-          if(value > 1000) {
+          if (value > 1000) {
             value = value / 1000
             str = parseInt(value * 100) / 100 + 's';
           } else {
@@ -889,7 +891,7 @@ Vue.mixin({
       }
     },
     // 最多保留2位小数
-    __tFormatNumber(value=0, unit) {
+    __tFormatNumber(value = 0, unit) {
       if (value > 1000) {
         let u = "";
         let v = value;
@@ -922,11 +924,11 @@ Vue.mixin({
       }
       let str = parseInt(value * 100) / 100;
       const reg = /([kmgtp]?)(bytes?)/i
-      if(reg.test(unit)) {
+      if (reg.test(unit)) {
         const ret = reg.exec(unit)
         const magnitudeStr = ret[1]
         const unitStr = ret[2]
-        if(unitStr != null) {
+        if (unitStr != null) {
           return str + unit.replaceAll(magnitudeStr, magnitudeStr.toLocaleUpperCase()).replaceAll(unitStr, 'B')
         } else {
           return str + unit.replaceAll(magnitudeStr, 'B')
@@ -947,10 +949,10 @@ Vue.mixin({
       return result;
     },
     //数据千进制
-    __tFormatUnit(value, unit, defalutValue=0, fixed=2) {
+    __tFormatUnit(value, unit, defalutValue = 0, fixed = 2) {
       if (unit == null || unit == "") {
         value = Number(value)
-        return value !== 0? this.__toFixed({ value, fixed }): 0;
+        return value !== 0 ? this.__toFixed({ value, fixed }) : 0;
       } else {
         let str = "";
         if (value == null) {
@@ -959,16 +961,16 @@ Vue.mixin({
           } else {
             str = defalutValue + unit;
           }
-        } else if(unit.toLowerCase() == 's') { //秒就不进行转换了
+        } else if (unit.toLowerCase() == 's') { //秒就不进行转换了
           value = Number(value)
-          str = (value !== 0? this.__toFixed({ value, fixed }): 0) + unit;
-        } else if(unit.toLowerCase() == 'ms') { //ms最多转换为s
+          str = (value !== 0 ? this.__toFixed({ value, fixed }) : 0) + unit;
+        } else if (unit.toLowerCase() == 'ms') { //ms最多转换为s
           value = Number(value)
-          if(value > 1000) {
+          if (value > 1000) {
             value = value / 1000
             str = this.__toFixed({ value, fixed }) + 's';
           } else {
-            str = (value !== 0? this.__toFixed({ value, fixed }): 0) + unit;
+            str = (value !== 0 ? this.__toFixed({ value, fixed }) : 0) + unit;
           }
         } else {
           value = Number(value)
@@ -977,7 +979,7 @@ Vue.mixin({
         return str;
       }
     },
-    __tFormat(value=0, unit, fixed=2) {
+    __tFormat(value = 0, unit, fixed = 2) {
       if (value > 1000) {
         let u = "";
         let v = value;
@@ -1009,17 +1011,17 @@ Vue.mixin({
           return this.__tFormat(v, u, fixed);
         }
       }
-      let str = (value !== 0? this.__toFixed({ value, fixed }): 0) + "";
+      let str = (value !== 0 ? this.__toFixed({ value, fixed }) : 0) + "";
       if (str.endsWith(".00")) {
         str = str.substring(0, str.length);
       }
 
       const reg = /([kmgtp]?)(bytes?)/i
-      if(reg.test(unit)) {
+      if (reg.test(unit)) {
         const ret = reg.exec(unit)
         const magnitudeStr = ret[1]
         const unitStr = ret[2]
-        if(unitStr != null) {
+        if (unitStr != null) {
           return str + unit.replaceAll(magnitudeStr, magnitudeStr.toLocaleUpperCase()).replaceAll(unitStr, 'B')
         } else {
           return str + unit.replaceAll(magnitudeStr, 'B')
@@ -1140,12 +1142,12 @@ Vue.mixin({
     copyObject(obj) {
       return utils.copy(obj);
     },
-    changeType(val,enumValue) {
-      if (val.dataType === "number"){
+    changeType(val, enumValue) {
+      if (val.dataType === "number") {
         enumValue = +enumValue;
-      } else if (val.dataType === "boolean" && enumValue === "true"){
+      } else if (val.dataType === "boolean" && enumValue === "true") {
         enumValue = true;
-      }else if (val.dataType === "boolean" && enumValue === "false"){
+      } else if (val.dataType === "boolean" && enumValue === "false") {
         enumValue = false;
       }
       return enumValue

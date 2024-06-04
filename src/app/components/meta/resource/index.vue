@@ -178,7 +178,6 @@ export default {
 
     changeHandle(val) {
       const getCheckedNodes = this.$refs["casc"].getCheckedNodes();
-      console.log("🚀 ~ changeHandle ~ getCheckedNodes:", getCheckedNodes.length)
 
       this.multiple && this.checkedChildren && this.checkChildren(getCheckedNodes);
 
@@ -212,7 +211,6 @@ export default {
         this.options.push(
           ...this.getTreeData(res.children, "," + this.ignore + ",")
         );
-        console.log('this.options:', this.options);
       }
     },
 
