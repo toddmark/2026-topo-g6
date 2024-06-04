@@ -124,7 +124,12 @@
       </el-tooltip>
 
       <!-- 卡片风格 -->
-      <el-tooltip key="nodeStyleCard" content="图元风格" placement="bottom">
+      <el-tooltip
+        v-if="showNodeStyle"
+        key="nodeStyleCard"
+        content="图元风格"
+        placement="bottom"
+      >
         <span class="tools-item">
           <el-popover
             placement="bottom-start"
@@ -853,6 +858,7 @@ export default {
       searchResult: [],
       lastSearchItem: null,
       helpVisible: false,
+      showNodeStyle: true,
     };
   },
 
@@ -976,6 +982,9 @@ export default {
       let nodeId = null;
       if (!e.value) {
         e = this.$refs["searchInput"].suggestions[0];
+      }
+      if (!e) {
+        return;
       }
       this.searchLabel = e.label;
       val = e.value.replace(SPECIAL, "");
@@ -1120,9 +1129,9 @@ export default {
         const { config } = item;
         if (item.config.isVirtualNode) {
           // 示意
-          if (item.label && item.showLabel) {
+          if (item.config.customLabel && item.showLabel) {
             nodesOptions[0].options.push({
-              label: item.label,
+              label: item.config.customLabel,
               value: this.specialId("vrno", item.id),
             });
           }

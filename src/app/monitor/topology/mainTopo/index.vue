@@ -16,27 +16,26 @@
       :step-length="50"
       :isHotKey="false"
     >
+    </vue-ruler-tool> -->
+    <div
+      class="topo-graph"
+      :style="{
+        width: config.width ? config.width + 'px' : '100%',
+        height: config.height ? config.height + 'px' : null,
+      }"
+    >
+      <div ref="mountNode" class="mount-node" :id="mountNodeId"></div>
       <div
-        class="topo-graph"
-        :style="{
-          width: config.width ? config.width + 'px' : '100%',
-          height: config.height ? config.height + 'px' : null,
-        }"
+        v-if="!loadTopo && config.topoAlarm && mode !== 'widget'"
+        class="topo-alarm"
       >
-        <div ref="mountNode" class="mount-node" :id="mountNodeId"></div>
-        <div
-          v-if="!loadTopo && config.topoAlarm && mode !== 'widget'"
-          class="topo-alarm"
-          :style="{ width: topoAlarmWidth + 'px' }"
-        >
-          <TopoAlarm
-            ref="topoAlarm"
-            :topologyId="currentTopoId"
-            :alarmConf="config.alarmConf"
-          />
-        </div>
+        <TopoAlarm
+          ref="topoAlarm"
+          :topologyId="currentTopoId"
+          :alarmConf="config.alarmConf"
+        />
       </div>
-    </vue-ruler-tool>
+    </div>
     <RightAttrBox
       ref="rightAttrBox"
       @updateNodeInfo="updateNodeInfo"
@@ -450,6 +449,7 @@ export default {
         console.error("error", error);
       }
     },
+
     async getTopologyData(id, fn) {
       this.loadTopo = true;
       this.graphTitle = "_拓扑图_" + new Date().toLocaleString();
@@ -512,34 +512,34 @@ export default {
             }
           }
 
-          // let list = res.data;
-          // list = this.__washResourceIcon(list);
+          let list = res.data;
+          list = this.__washResourceIcon(list);
 
-          // const existedResourceIds = [];
+          const existedResourceIds = [];
 
-          // list.forEach((item) => {
-          //   if (item.metaClass === "PhysicalLink") {
-          //     rewriteObjectForLabelType(data.lines, item);
-          //   } else {
-          //     rewriteObjectForLabelType(data.elements, item);
-          //     existedResourceIds.push(item.id);
-          //   }
-          // });
+          list.forEach((item) => {
+            if (item.metaClass === "PhysicalLink") {
+              rewriteObjectForLabelType(data.lines, item);
+            } else {
+              rewriteObjectForLabelType(data.elements, item);
+              existedResourceIds.push(item.id);
+            }
+          });
 
           // handele delete resource
           data.elements.forEach((element) => {
             let deleted = false;
             if (!isVirtualNode(element)) {
-              // if (!existedResourceIds.includes(element.resourceId)) {
-              //   // 资源被删除
-              //   if (!element.config) {
-              //     element.config = {
-              //       hasDeleted: true,
-              //     };
-              //   } else {
-              //     element.config.hasDeleted = true;
-              //   }
-              // }
+              if (!existedResourceIds.includes(element.resourceId)) {
+                // 资源被删除
+                if (!element.config) {
+                  element.config = {
+                    hasDeleted: true,
+                  };
+                } else {
+                  element.config.hasDeleted = true;
+                }
+              }
             }
           });
         })
@@ -548,56 +548,12 @@ export default {
           this.topoData.combos = combosToG6(data.elements, this.config);
           this.topoData.nodes = nodesToG6(data.elements);
 
-          this.config = Object.assign(
-            { ...originConfigInit },
-            // this.config,
-            data.config
-          );
+          this.$refs["topoTool"].showNodeStyle = data.elements.length < 101;
 
-          if (!data.config) {
-            // 初始化颜色
-            this.config.labelColor =
-              this.$$theme === "dark" ? "#ffffff" : "#000000";
-          }
-
-          this.config.syncResourceClass =
-            data.syncResourceClass.split(",") || [];
-          if (data.syncIp) {
-            this.config.syncIp = data.syncIp.split(",") || [];
-          }
-          // }
-
-          const { syncAll, syncElement, syncLine, syncRule, name } = data;
-          this.config.name = name;
-          if (
-            !this.config.nodeLabelType ||
-            typeof this.config.nodeLabelType === "string"
-          ) {
-            this.config.nodeLabelType = [nodeLabelOptions[1].value];
-          }
-          if (!this.config.linkLabelType) {
-            // none port
-            this.config.linkLabelType = [];
-          }
-
-          if (isWholeNetTopo(this.config.name)) {
-            if (
-              !this.config.syncResourceClass ||
-              this.config.syncResourceClass.length === 0
-            ) {
-              this.config.syncResourceClass = [
-                "network",
-                "host",
-                "terminal",
-                "Link",
-              ];
-            }
-          }
-
-          this.initG6();
           if (typeof fn === "function") {
             fn();
           }
+          this.initG6();
           this.loadTopo = false;
         });
     },
@@ -735,8 +691,8 @@ export default {
         linkCenter: true,
         modes: {
           default: [
-            "drag-canvas",
             "zoom-canvas",
+            "drag-canvas",
             "brush-select",
             {
               type: "drag-node",

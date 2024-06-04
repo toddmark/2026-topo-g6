@@ -289,7 +289,6 @@ export default {
         this.options.push(
           ...this.getTreeData(res.children, "," + this.ignore + ",")
         );
-        console.log('this.options:', this.options);
       }
     },
 
