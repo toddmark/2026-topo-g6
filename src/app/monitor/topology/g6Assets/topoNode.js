@@ -44,13 +44,25 @@ const TopoNode = (options, unregister) => {
 
         this.renderHaloCircie(cfg, group);
 
+        const zoom = ref.config.zoom;
+        let whichImg = "";
+        const zoomImg = [
+          '/static/images/topo/node_default.png',
+          `ops/api/v1/icon/download/${img}`
+        ];
+        if (zoom < 0.2) {
+          whichImg = zoomImg[0];
+        } else {
+          whichImg = zoomImg[1];
+        }
+
         group.addShape('image', {
           attrs: {
             x: 0.5,
             y: 0.5,
             width: width - 1,
             height: height - 1,
-            img: 'ops/api/v1/icon/download/' + img,
+            img: whichImg,
             // img: '/static/404_images/404_cloud.png',
             // img: '/static/404_images/404.png',
             // img: '/static/images/landSpeace.jpg',
