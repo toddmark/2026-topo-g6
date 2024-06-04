@@ -124,7 +124,12 @@
       </el-tooltip>
 
       <!-- 卡片风格 -->
-      <el-tooltip key="nodeStyleCard" content="图元风格" placement="bottom">
+      <el-tooltip
+        v-if="showNodeStyle"
+        key="nodeStyleCard"
+        content="图元风格"
+        placement="bottom"
+      >
         <span class="tools-item">
           <el-popover
             placement="bottom-start"
@@ -285,6 +290,7 @@
           key="addPhyNode"
           content="点击添加物理图元"
           placement="bottom"
+          v-if="!isWholeNetTopo(toolConfig.name)"
         >
           <span @click="clickToolItem('addPhyNode')" class="tools-item">
             <hite-svg-theme icon="#icon-tianjiajiedian" />
@@ -394,10 +400,7 @@
       <!-- 链路下标 -->
       <el-tooltip key="link-label" content="链路下标" placement="bottom">
         <span class="tools-item">
-          <el-popover
-            placement="bottom-start"
-            trigger="click"
-          >
+          <el-popover placement="bottom-start" trigger="click">
             <!-- <div class="topo-tools-align-type-style">
               <p
                 v-for="item in linkLabelOptions"
@@ -517,23 +520,18 @@
       <!-- 快捷帮助 -->
       <el-tooltip key="help-topo" content="快捷帮助" placement="bottom">
         <span class="tools-item">
-          <el-popover
-            v-model="helpVisible"
-            placement="bottom-start"
-            :visible="true"
-            trigger="click"
-          >
+          <el-popover placement="bottom-start" :visible="true" trigger="click">
             <div class="help-topo">
               <div class="two-columns">
                 <div class="card-panel">
                   <div class="title">图元风格</div>
                   <div class="item">
                     <img src="/static/images/topo/help/normal.svg" alt="" />
-                    <span>无边框</span>
+                    <span>经典风格</span>
                   </div>
                   <div class="item">
                     <img src="/static/images/topo/help/card.svg" alt="" />
-                    <span>有边框</span>
+                    <span>卡片风格</span>
                   </div>
                 </div>
 
@@ -852,7 +850,7 @@ export default {
       linkLabelType: [],
       searchResult: [],
       lastSearchItem: null,
-      helpVisible: false,
+      showNodeStyle: true,
     };
   },
 
@@ -976,6 +974,9 @@ export default {
       let nodeId = null;
       if (!e.value) {
         e = this.$refs["searchInput"].suggestions[0];
+      }
+      if (!e) {
+        return;
       }
       this.searchLabel = e.label;
       val = e.value.replace(SPECIAL, "");
@@ -1120,9 +1121,9 @@ export default {
         const { config } = item;
         if (item.config.isVirtualNode) {
           // 示意
-          if (item.label && item.showLabel) {
+          if (item.config.customLabel && item.showLabel) {
             nodesOptions[0].options.push({
-              label: item.label,
+              label: item.config.customLabel,
               value: this.specialId("vrno", item.id),
             });
           }

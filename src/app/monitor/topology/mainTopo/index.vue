@@ -9,34 +9,33 @@
       :graph="graph"
       :currentTopoId="currentTopoId"
     />
-    <vue-ruler-tool
+    <!-- <vue-ruler-tool
       :content-layout="{ left: -18, top: -18 }"
       :is-scale-revise="false"
       :visible.sync="isEdit"
       :step-length="50"
       :isHotKey="false"
     >
+    </vue-ruler-tool> -->
+    <div
+      class="topo-graph"
+      :style="{
+        width: config.width ? config.width + 'px' : '100%',
+        height: config.height ? config.height + 'px' : null,
+      }"
+    >
+      <div ref="mountNode" class="mount-node" :id="mountNodeId"></div>
       <div
-        class="topo-graph"
-        :style="{
-          width: config.width ? config.width + 'px' : '100%',
-          height: config.height ? config.height + 'px' : null,
-        }"
+        v-if="!loadTopo && config.topoAlarm && mode !== 'widget'"
+        class="topo-alarm"
       >
-        <div ref="mountNode" class="mount-node" :id="mountNodeId"></div>
-        <div
-          v-if="!loadTopo && config.topoAlarm && mode !== 'widget'"
-          class="topo-alarm"
-          :style="{ width: topoAlarmWidth + 'px' }"
-        >
-          <TopoAlarm
-            ref="topoAlarm"
-            :topologyId="currentTopoId"
-            :alarmConf="config.alarmConf"
-          />
-        </div>
+        <TopoAlarm
+          ref="topoAlarm"
+          :topologyId="currentTopoId"
+          :alarmConf="config.alarmConf"
+        />
       </div>
-    </vue-ruler-tool>
+    </div>
     <RightAttrBox
       ref="rightAttrBox"
       @updateNodeInfo="updateNodeInfo"
@@ -297,8 +296,8 @@ export default {
     SnmpVue,
     TelnetVue,
     OnvifVue,
-    DownLinkDialog,
     CleanDeletedVue,
+    DownLinkDialog,
   },
   computed: {
     isEdit() {
@@ -347,14 +346,13 @@ export default {
       isSaving: false,
       loadTopo: false,
       resizeObserver: null,
-      topoAlarmWidth: 1420,
       deletedNodes: [],
     };
   },
 
   mounted() {
     this.initTopo();
-    // const testMock = setTimeout(() => {
+    // setInterval(() => {
     //   const mock = {
     //     topology_alarm: [
     //       {
@@ -391,19 +389,18 @@ export default {
     //     ],
     //     topology_line_working_state_change: [
     //       {
-    //         resourceId: 2135,
+    //         resourceId: 2986,
     //         workingState: "offline",
     //       },
     //     ],
     //   };
     //   // this.listenWebsocket(mock);
-    //   this.listenLineColorStyle(mock);
-    //   // this.listenLineDashStyle(mock);
+    //   // this.listenLineColorStyle(mock);
+    //   this.listenLineDashStyle(mock);
     // }, 4000);
     this.resizeObserver = new ResizeObserver((entries) => {
       for (const entry of entries) {
         const width = entry.target.getBoundingClientRect().width;
-        this.topoAlarmWidth = width;
         if (this.$refs.topoAlarm) {
           this.$refs.topoAlarm.$el.style.width = width + "px";
         }
@@ -450,6 +447,7 @@ export default {
         console.error("error", error);
       }
     },
+
     async getTopologyData(id, fn) {
       this.loadTopo = true;
       this.graphTitle = "_拓扑图_" + new Date().toLocaleString();
@@ -463,6 +461,51 @@ export default {
         return;
       }
 
+      // if (data.config) {
+      this.config = Object.assign(
+        { ...originConfigInit },
+        // this.config,
+        data.config
+      );
+
+      if (!data.config) {
+        // 初始化颜色
+        this.config.labelColor =
+          this.$$theme === "dark" ? "#ffffff" : "#000000";
+      }
+
+      this.config.syncResourceClass = data.syncResourceClass.split(",") || [];
+      if (data.syncIp) {
+        this.config.syncIp = data.syncIp.split(",") || [];
+      }
+      // }
+
+      const { syncAll, syncElement, syncLine, syncRule, name } = data;
+      this.config.name = name;
+      if (
+        !this.config.nodeLabelType ||
+        typeof this.config.nodeLabelType === "string"
+      ) {
+        this.config.nodeLabelType = [nodeLabelOptions[1].value];
+      }
+      if (!this.config.linkLabelType) {
+        // none port
+        this.config.linkLabelType = [];
+      }
+
+      if (isWholeNetTopo(this.config.name)) {
+        if (
+          !this.config.syncResourceClass ||
+          this.config.syncResourceClass.length === 0
+        ) {
+          this.config.syncResourceClass = [
+            "network",
+            "host",
+            "terminal",
+            "Link",
+          ];
+        }
+      }
       // this.syncSet = {
       //   syncAll,
       //   syncElement,
@@ -512,34 +555,34 @@ export default {
             }
           }
 
-          // let list = res.data;
-          // list = this.__washResourceIcon(list);
+          let list = res.data;
+          list = this.__washResourceIcon(list);
 
-          // const existedResourceIds = [];
+          const existedResourceIds = [];
 
-          // list.forEach((item) => {
-          //   if (item.metaClass === "PhysicalLink") {
-          //     rewriteObjectForLabelType(data.lines, item);
-          //   } else {
-          //     rewriteObjectForLabelType(data.elements, item);
-          //     existedResourceIds.push(item.id);
-          //   }
-          // });
+          list.forEach((item) => {
+            if (item.metaClass === "PhysicalLink") {
+              rewriteObjectForLabelType(data.lines, item);
+            } else {
+              rewriteObjectForLabelType(data.elements, item);
+              existedResourceIds.push(item.id);
+            }
+          });
 
           // handele delete resource
           data.elements.forEach((element) => {
             let deleted = false;
             if (!isVirtualNode(element)) {
-              // if (!existedResourceIds.includes(element.resourceId)) {
-              //   // 资源被删除
-              //   if (!element.config) {
-              //     element.config = {
-              //       hasDeleted: true,
-              //     };
-              //   } else {
-              //     element.config.hasDeleted = true;
-              //   }
-              // }
+              if (!existedResourceIds.includes(element.resourceId)) {
+                // 资源被删除
+                if (!element.config) {
+                  element.config = {
+                    hasDeleted: true,
+                  };
+                } else {
+                  element.config.hasDeleted = true;
+                }
+              }
             }
           });
         })
@@ -548,67 +591,17 @@ export default {
           this.topoData.combos = combosToG6(data.elements, this.config);
           this.topoData.nodes = nodesToG6(data.elements);
 
-          this.config = Object.assign(
-            { ...originConfigInit },
-            // this.config,
-            data.config
-          );
+          this.$refs["topoTool"].showNodeStyle = data.elements.length < 101;
 
-          if (!data.config) {
-            // 初始化颜色
-            this.config.labelColor =
-              this.$$theme === "dark" ? "#ffffff" : "#000000";
-          }
-
-          this.config.syncResourceClass =
-            data.syncResourceClass.split(",") || [];
-          if (data.syncIp) {
-            this.config.syncIp = data.syncIp.split(",") || [];
-          }
-          // }
-
-          const { syncAll, syncElement, syncLine, syncRule, name } = data;
-          this.config.name = name;
-          if (
-            !this.config.nodeLabelType ||
-            typeof this.config.nodeLabelType === "string"
-          ) {
-            this.config.nodeLabelType = [nodeLabelOptions[1].value];
-          }
-          if (!this.config.linkLabelType) {
-            // none port
-            this.config.linkLabelType = [];
-          }
-
-          if (isWholeNetTopo(this.config.name)) {
-            if (
-              !this.config.syncResourceClass ||
-              this.config.syncResourceClass.length === 0
-            ) {
-              this.config.syncResourceClass = [
-                "network",
-                "host",
-                "terminal",
-                "Link",
-              ];
-            }
-          }
-
-          this.initG6();
           if (typeof fn === "function") {
             fn();
           }
+          this.initG6();
           this.loadTopo = false;
         });
     },
 
     initG6() {
-      const container = document.getElementById(this.mountNodeId);
-
-      if (!container) {
-        return;
-      }
-
       registryTopoNode({
         labelColor: this.config.labelColor,
         alarmLevel: this.config.alarmLevel,
@@ -727,7 +720,7 @@ export default {
       }
 
       this.graph = new G6.Graph({
-        container, // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
+        container: this.mountNodeId, // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
         width: adjustSize.width, // Number，必须，图的宽度
         height: adjustSize.height, // Number，必须，图的高度
 
@@ -735,8 +728,8 @@ export default {
         linkCenter: true,
         modes: {
           default: [
-            "drag-canvas",
             "zoom-canvas",
+            "drag-canvas",
             "brush-select",
             {
               type: "drag-node",
@@ -1106,8 +1099,8 @@ export default {
         this.deleteElementIds = [];
         this.deleteLineIds = [];
 
-        this.unSaveChange = false;
         if (res.status === 200) {
+          this.unSaveChange = false;
           this.getTopologyData(this.currentTopoId, () => {
             this.isSaving = false;
             if (fn) {
@@ -1135,7 +1128,7 @@ export default {
     async delete() {
       // 查询所有选中的元素
       const nodes = this.graph.findAllByState("node", "selected");
-      let edges = this.graph.findAllByState("edge", "selected");
+      const edges = this.graph.findAllByState("edge", "selected");
       const combos = this.graph
         .getCombos()
         .filter((item) => item.hasState("selected"));
@@ -1202,8 +1195,6 @@ export default {
         this.graph.removeItem(item);
       });
 
-      // 因为节点删除有可能链路已经删除，所以需要重新找线
-      edges = this.graph.findAllByState("edge", "selected");
       edges.forEach((item) => {
         const model = item.getModel();
         isDelete = true;
@@ -1279,7 +1270,6 @@ export default {
       // }
       this.$refs["topoTool"].isEdit = false;
       this.$refs["topoTool"].showAddList = false;
-      this.$refs["topoTool"].helpVisible = false;
       this.$refs["rightAttrBox"].drawer = false;
       this.deletedNodes = [];
       if (id) {
@@ -1630,7 +1620,7 @@ export default {
           (item) => item.resourceId
         );
 
-        this.graph?.getEdges()?.forEach((item) => {
+        this.graph.getEdges()?.forEach((item) => {
           const model = item.getModel();
           if (linesChangeResourceIds.includes(model.resourceId)) {
             // 画布更新
@@ -1654,14 +1644,13 @@ export default {
         const linesChangeResourceIds =
           val.topology_line_working_state_change.map((item) => item.resourceId);
 
-        this.graph?.getEdges()?.forEach((item) => {
+        this.graph.getEdges()?.forEach((item) => {
           const model = item.getModel();
           if (linesChangeResourceIds.includes(model.resourceId)) {
             // 画布更新
-            const model = item.getModel();
-            model.workingState = linesChange[model.resourceId].workingState;
-            const newModel = edgesToG6([model], this.config, this.graph)[0];
-            item.update(newModel);
+            item.update({
+              workingState: linesChange[model.resourceId].workingState,
+            });
           }
         });
       }
@@ -1866,6 +1855,7 @@ export default {
   .topo-alarm {
     position: absolute;
     bottom: 6px;
+    width: 1420px;
   }
 }
 </style>

@@ -315,25 +315,25 @@ export default {
             // 图实例根据数据更新节点位置
             this.graph.positionsAnimate();
 
-            //! 离谱，但是有效 http://192.168.7.24:8585/browse/NMS2-1977?filter=10306
-            setTimeout(() => {
-              if (topoToolVue.layoutType === 'force') {
-                const subgraphLayout = new G6.Layout[topoToolVue.layoutType](layoutConfig[topoToolVue.layoutType]);
-                subgraphLayout.init({
-                  nodes: renderDataNodes,
-                  combos: renderData.combos.filter(item => !item.config.isLock),
-                  // edges: renderData.edges,
-                });
-                // 执行布局
-                subgraphLayout.execute();
-                // 图实例根据数据更新节点位置
-                this.graph.positionsAnimate();
+            // //! 离谱，但是有效 http://192.168.7.24:8585/browse/NMS2-1977?filter=10306
+            // setTimeout(() => {
+            //   if (topoToolVue.layoutType === 'force') {
+            //     const subgraphLayout = new G6.Layout[topoToolVue.layoutType](layoutConfig[topoToolVue.layoutType]);
+            //     subgraphLayout.init({
+            //       nodes: renderDataNodes,
+            //       combos: renderData.combos.filter(item => !item.config.isLock),
+            //       // edges: renderData.edges,
+            //     });
+            //     // 执行布局
+            //     subgraphLayout.execute();
+            //     // 图实例根据数据更新节点位置
+            //     this.graph.positionsAnimate();
 
-              }
+            //   }
 
-              // for refresh node animation
-              this.graph.changeData(renderData);
-            }, 200)
+            //   // for refresh node animation
+            //   this.graph.changeData(renderData);
+            // }, 200)
           }
 
 
