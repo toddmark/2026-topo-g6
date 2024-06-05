@@ -98,7 +98,7 @@
                     <hite-form-item :label="param.label" :prop="'params.' + param.name">
                       <resource-meta
                         v-model="form.params[param.name]"
-                        :root="param.meta && param.meta.split(',').length > 0? '': param.meta"
+                        :root="param.meta && param.meta.split(',').length > 1? '': param.meta"
                         :multiple="param.multiple"
                         :childFilter="childFilter[param.name]"
                         disabled
@@ -106,7 +106,7 @@
                       ></resource-meta>
                       <resource-picker
                         v-model="form.params[param.name]"
-                        :meta="param.meta && param.meta.split(',').length > 0? '': param.meta"
+                        :meta="param.meta && param.meta.split(',').length > 1? '': param.meta"
                         :multiple="param.multiple"
                         :filters="filters[param.name]"
                         readonly
