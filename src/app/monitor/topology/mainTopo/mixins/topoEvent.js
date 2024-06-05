@@ -827,7 +827,9 @@ export default {
           } else {
             zoomToActual = false;
           }
+            console.log('zom',currentZoom);
           if (!viewTimer && (lastzoomToActual !== zoomToActual)) {
+            console.log('iiin',currentZoom);
             viewTimer = setTimeout(() => {
               const nowData = this.graph.save();
               this.graph.changeData(nowData);
