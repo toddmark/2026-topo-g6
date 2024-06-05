@@ -35,11 +35,6 @@
                         allow-create default-first-option></hite-select>
                     </hite-form-item>
                   </el-col>
-                  <el-col :span="12">
-                    <hite-form-item label="最近更新时间" prop="idCard">
-                      <hite-input v-model="form.updatedTime" placeholder="" disabled></hite-input>
-                    </hite-form-item>
-                  </el-col>
                 </el-row>
                 <el-row>
                   <el-col :span="24">

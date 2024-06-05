@@ -30,7 +30,6 @@ export default {
         label: "",
         flag: "1",
         tags: [],
-        updatedTime: "",
         description: "",
         originalContent: "",
       },
@@ -109,11 +108,6 @@ export default {
             const data = getObject(res.data);
             // tags为string，逗号拼接tag name
             const tags = typeof data.tags === "string" && data.tags.length ? data.tags.split(",") : [];
-
-            // 格式化“更新时间”
-            if (data.updatedTime) {
-              data.updatedTime = this.__formatTime(data.updatedTime, "YYYY-MM-DD HH:mm:ss");
-            }
 
             // 展示tag名称
             data.tags = tags;
