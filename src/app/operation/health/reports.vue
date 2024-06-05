@@ -16,6 +16,9 @@
             <span v-if="scope.column.name==='label' && scope.row.status!=='1'">
               <span>{{ scope.row.label }}</span>
             </span>
+            <span class="router-link" v-if="scope.column.name==='healthRuleLabel'">
+              <span @click="viewRule(scope.row)">{{ scope.row.healthRuleLabel }}</span>
+            </span>
           </template>
         </hite-main-table>
         <hite-beeper type="websocket" topics="health_report_change" @beep="refreshData"></hite-beeper>
