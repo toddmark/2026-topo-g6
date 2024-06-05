@@ -5,7 +5,14 @@ import {getArray} from "@/utils/index";
 export default {
   name: 'trap',
   components: {},
-  computed: {},
+  computed: {
+    tableTab() {
+      if(this.config.resourceClass == null || this.config.resourceClass == '') {
+        return this.otherTableConfig
+      }
+      return this.tableConfig
+    }
+  },
   data() {
     return {
       filterText: '',
@@ -37,22 +44,27 @@ export default {
                 key: "resourceId"
               }]
             },
-            hidden: () => {
-              return this.config.resourceClass == null
-            }
           },
+          {name: "resourceClass", label: "资源类型", type: "meta", width: 180},
+          {name: "collectTime", label: "接收时间", type: Date, width: 180},
+        ],
+        operation: {
+          width: 60,
+          actions: [
+            {name: "del", label: "删除", icon: "delete", permission: "monitor:trap:del", act: this.delTrap}
+          ]
+        },
+        sort: {column: 'id', order: 'desc'},
+      },
+      otherTableConfig: {
+        selectMode: "multi",
+        columns: [
+          {name: "label", label: "主题", type: "router", width: 220, router: {name: "trapDetail", params: "id"}},
           {
             name: "ip",
             label: "IP",
             width: 180,
-            hidden: () => {
-              return this.config.resourceClass != null
-            }
           },
-          {name: "resourceClass", label: "资源类型", type: "meta", width: 180,
-            hidden: () => {
-              return this.config.resourceClass == null
-            }},
           {name: "collectTime", label: "接收时间", type: Date, width: 180},
         ],
         operation: {
@@ -64,7 +76,7 @@ export default {
         sort: {column: 'id', order: 'desc'},
       },
       page: [],
-      multipleSelection: []
+      multipleSelection: [],
     }
   },
   watch: {
@@ -147,7 +159,11 @@ export default {
       trapSettingService.queryTrapList(config).then(res => {
         if (res.status == 200) {
           this.page = res.data.rows
-          this.tableConfig.total = res.data.total
+          if(this.config.resourceClass == null || this.config.resourceClass == '') {
+            this.otherTableConfig.total = res.data.total
+          } else {
+            this.tableConfig.total = res.data.total
+          }
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
@@ -201,12 +217,22 @@ export default {
             const selectionLength = selection.length;
             const pageLength = this.page.length;
             const ifDeleteAllInCurrentPage = selectionLength === pageLength;
-            const ifNotFirstPage = this.tableConfig.pageNum > 1;
-            const totalPage = Math.ceil(this.tableConfig.total / this.tableConfig.pageSize);
-            const ifLastPage = this.tableConfig.pageNum === totalPage;
-
-            if (ifDeleteAllInCurrentPage && ifLastPage && ifNotFirstPage) {
-              this.tableConfig.pageNum--;
+            if(this.config.resourceClass == null || this.config.resourceClass == '') {
+              const ifNotFirstPage = this.otherTableConfig.pageNum > 1;
+              const totalPage = Math.ceil(this.otherTableConfig.total / this.otherTableConfig.pageSize);
+              const ifLastPage = this.otherTableConfig.pageNum === totalPage;
+  
+              if (ifDeleteAllInCurrentPage && ifLastPage && ifNotFirstPage) {
+                this.otherTableConfig.pageNum--;
+              }
+            } else {
+              const ifNotFirstPage = this.tableConfig.pageNum > 1;
+              const totalPage = Math.ceil(this.tableConfig.total / this.tableConfig.pageSize);
+              const ifLastPage = this.tableConfig.pageNum === totalPage;
+  
+              if (ifDeleteAllInCurrentPage && ifLastPage && ifNotFirstPage) {
+                this.tableConfig.pageNum--;
+              }
             }
 
             this.$refs.table.reloadData();

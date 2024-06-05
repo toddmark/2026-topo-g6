@@ -25,11 +25,11 @@
       <i
         style="
           position: absolute;
-          top: 50%;
-          transform: translateY(-50%);
+          top: 0;
           right: -40px;
           width: 32px;
           height: 32px;
+          line-height: 32px;
           color: red;
         "
         class="iconfont"

@@ -792,6 +792,8 @@ export default {
       });
 
       let viewTimer = null;
+      let zoomToActual = true;
+      let lastzoomToActual = false;
       graph.on("viewportchange", (evt) => {
         let matrix = evt.matrix;
 
@@ -819,13 +821,22 @@ export default {
         }
 
         if (evt.action === "zoom") {
-          if (!viewTimer) {
+          const currentZoom = this.graph.getZoom();
+          if (currentZoom > 0.1) {
+            zoomToActual = true;
+          } else {
+            zoomToActual = false;
+          }
+            console.log('zom',currentZoom);
+          if (!viewTimer && (lastzoomToActual !== zoomToActual)) {
+            console.log('iiin',currentZoom);
             viewTimer = setTimeout(() => {
               const nowData = this.graph.save();
               this.graph.changeData(nowData);
               viewTimer = null;
+              lastzoomToActual = zoomToActual;
               clearTimeout(viewTimer);
-            }, 2000)
+            }, 500)
           }
           this.graph.get('canvas').set('localRefresh', false)
           //! save changeData不能频繁调用，有严重的性能问题

@@ -43,7 +43,7 @@
                   </hite-col>
                 </hite-row>
                 <hite-row>
-                  <hite-col :span="16">
+                  <hite-col :span="13">
                     <hite-form-item label="告警类型" prop="alarmType">
                       <hite-checkbox-group-enum v-model="form.alarmType" enum="monitor_detector_type" class="alarmType-checkbox-group" />
                     </hite-form-item>
@@ -70,8 +70,8 @@
       }
     }
   }
-  .main-collapse-wrapper .main-content .content {
-    padding: 16px 20px 0px 20px;
+  .alarmType-checkbox-group {
+    // white-space: normal;
   }
 }
 </style>
