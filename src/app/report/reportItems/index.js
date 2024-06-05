@@ -47,10 +47,10 @@ export default {
           { name: "category", label: "报表类型", type:"enum", enum: "report_category", width:100, hidden: () => {
             return this.currLevel == 2 || this.currLevel == 3
           }},
-          { name: "reportRuleName", label: "报表规则", width:120, search: false, hidden: () => {
+          { name: "reportRuleName", label: "规则名称", width:120, search: false, hidden: () => {
             return this.currLevel == 3
           }},
-          { name: "createdTime", label: "开始时间", type: Date, width:150},
+          { name: "createdTime", label: "执行时间", type: Date, width:150},
           { name: "endTime", label: "结束时间", type: Date, width:150},
           { name: "duration", label: "总耗时(秒)", width:100},
           { name: "status", label: "执行状态", type:"template", enum: "report_exec_status", width:100},

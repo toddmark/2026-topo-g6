@@ -158,6 +158,22 @@ export default {
         this.btnLoading = false;
       });
     },
+    getMonitorStateColor(status) {
+      if (status == "1") {
+        return "green-column"
+      } else {
+        return "red-column"
+      }
+    },
+    getWorkingStateColor(status) {
+      if (status == "online") {
+        return "online-color"
+      } else if (status == "offline") {
+        return "offline-color"
+      } else {
+        return "unknown-color"
+      }
+    },
   },
   watch: {
     current(val) {
@@ -191,6 +207,13 @@ export default {
               let tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);
               tableConfig.sort =  { column: "label", order: "asc" };
               tableConfig.refresh = {topics: "meta_object_resource_change"};
+              tableConfig.columns.forEach(col => {
+                if(col.name === 'monitorState') {
+                  col.type = 'template'
+                } else if(col.name === 'workingState') {
+                  col.type = 'template'
+                }
+              })
               this.tableConfig = tableConfig;
               this.tableLoaded = true;
             }
