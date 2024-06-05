@@ -12,7 +12,6 @@ export const getTableConfig = function () {
         type: "router",
         router: {
           name: "northInterfaceDetail",
-          params: "id",
           params: [{ paramKey: "id", key: "id" }],
         },
       },

@@ -1151,7 +1151,10 @@ export default {
 
       const result = await this.$hiteConfirm(
         "是否删除所选节点或链路？",
-        "提示"
+        "提示",
+        {
+          type: "warning",
+        }
       );
       if (result !== "confirm") {
         return;
@@ -1621,7 +1624,7 @@ export default {
           (item) => item.resourceId
         );
 
-        this.graph.getEdges()?.forEach((item) => {
+        this.graph?.getEdges()?.forEach((item) => {
           const model = item.getModel();
           if (linesChangeResourceIds.includes(model.resourceId)) {
             // 画布更新
@@ -1645,7 +1648,7 @@ export default {
         const linesChangeResourceIds =
           val.topology_line_working_state_change.map((item) => item.resourceId);
 
-        this.graph.getEdges()?.forEach((item) => {
+        this.graph?.getEdges()?.forEach((item) => {
           const model = item.getModel();
           if (linesChangeResourceIds.includes(model.resourceId)) {
             // 画布更新
