@@ -1,5 +1,6 @@
 import G6 from "@antv/g6";
 import { nodeLabelOptions, TOPO_NODE } from "../constant";
+import store from "@/store/index";
 
 export default function registryNode(options = {}, unregister) {
   if (unregister) {
@@ -7,7 +8,11 @@ export default function registryNode(options = {}, unregister) {
     return;
   }
 
-  const { labelColor } = options;
+  const labelColor = options.labelColor
+    ? options.labelColor
+    : store.getters.theme === "dark"
+    ? "#ffffff"
+    : "#262626";
 
   G6.registerNode(
     TOPO_NODE,
