@@ -264,6 +264,7 @@ export default {
         const { username, password } = row.parameters;
         config.params.username = username;
         config.params.password = password;
+        config.params.credential = row.name;
 
         config.props.showVideo = false;
         config.props.showExcuteResult = true;

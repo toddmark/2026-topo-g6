@@ -471,7 +471,6 @@
     <credential-select
       hidden
       ref="credentialSelect"
-      v-model="currentClick.id"
       :protocol="currentClick.protocol"
       style="height: 25px; margin-top: -8px"
       @select="onSelect"

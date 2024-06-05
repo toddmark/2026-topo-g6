@@ -153,7 +153,6 @@ export const getOnvifConfig = () => {
       // username: "operator",
       // password: "Hitecam9",
       samplingId: null,
-      fangwenxieyi: "onvif",
     },
     props: {
       metaClass: void 0,

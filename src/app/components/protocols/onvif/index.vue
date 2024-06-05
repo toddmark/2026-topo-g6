@@ -26,18 +26,18 @@
                 />
               </hite-form-item>
             </hite-col>
+
             <hite-col :span="12">
-              <hite-form-item
-                label="访问协议"
-                prop="fangwenxieyi"
-                key="fangwenxieyi"
-              >
-                <hite-select
-                  v-model="config.params.fangwenxieyi"
-                  :options="fangwenxieyiOpts"
-                ></hite-select>
+              <hite-form-item label="访问凭据" prop="credential">
+                <credential-select
+                  class="credential-select"
+                  v-model="config.params.credential"
+                  protocol="onvif"
+                  @select="handleCredentialSelect"
+                ></credential-select>
               </hite-form-item>
             </hite-col>
+
             <hite-col :span="12">
               <hite-form-item label="用户名" prop="username" key="username">
                 <hite-input
@@ -121,17 +121,18 @@
 <script>
 import flvjs from "flv.js";
 import { cloneDeep } from "lodash";
+import credentialSelect from '@/app/components/credential/select/index.vue';
 import toolService from "@/api/operation/toolService.js";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import ipPicker from "@/app/components/ip-picker/index.vue";
 import { validateIp } from "@/components/hite/ip/rule";
 import { getObject } from "@/utils/index";
 import { getDefaultConfig } from "../utils/config";
-import { fangwenxieyiOpts } from "../utils/constant";
 import vXterm from "../xterm/index.vue";
 
 export default {
   components: {
+    credentialSelect,
     samplingSelect,
     vXterm,
     ipPicker,
@@ -171,7 +172,6 @@ export default {
       result: false,
       started: false,
       messages: [],
-      fangwenxieyiOpts,
       flvPlayer: null,
       currentReqData: null,
       currentResData: null,
@@ -346,6 +346,13 @@ export default {
         this.keepAliveTimer = null;
       }
     },
+    handleCredentialSelect(credential) {
+      const parameters = getObject(credential.parameters);
+      const { username, password } = parameters;
+
+      this.config.params.username = username;
+      this.config.params.password = password;
+    },
   },
 };
 </script>
@@ -358,6 +365,10 @@ export default {
 ::v-deep {
   .el-input-number .el-input__inner {
     text-align: left;
+  }
+  .credential-select {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
   }
 }
 

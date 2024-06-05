@@ -63,22 +63,22 @@ export default {
   },
 
   created() {
-    // if (this.value != null && this.value != "") {
-    //   this.get(this.value);
-    // }
+    if (this.value != null && this.value != "") {
+      this.get(this.value);
+    }
   },
 
   watch: {
-    // value: {
-    //   handler(val) {
-    //     if(this.value != null && this.value != ""){
-    //       this.get(val);
-    //     }else{
-    //       this.credential = {};
-    //     }
-    //   },
-    //   deep: true
-    // },
+    value: {
+      handler(val) {
+        if(this.value != null && this.value != ""){
+          this.get(val);
+        }else{
+          this.credential = {};
+        }
+      },
+      deep: true
+    },
 
     credential: {
       handler(val) {
@@ -97,7 +97,8 @@ export default {
         if (res.status == 200) {
           this.credential = res.data;
         } else {
-          this.$error("表单查询失败", res);
+          // this.$error("表单查询失败", res);
+          this.credential = { name: val };
         }
       })
     },

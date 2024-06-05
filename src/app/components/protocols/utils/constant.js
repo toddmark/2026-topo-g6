@@ -38,10 +38,6 @@ export const versionOpts = [
   // { value: 3, label: "v3" },
 ];
 
-export const fangwenxieyiOpts = [
-  { value: "onvif", label: "onvif" }
-];
-
 export const opcuaAuthTypes = [
   { value: 1, label: "匿名" },
   { value: 2, label: "用户认证" },

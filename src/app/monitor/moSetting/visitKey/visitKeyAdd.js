@@ -309,6 +309,7 @@ export default {
         const {username, password} = this.form.parameters;
         config.params.username = username;
         config.params.password = password;
+        config.params.credential = this.form.name;
 
         config.props.showVideo = false;
         config.props.showExcuteResult = true;
