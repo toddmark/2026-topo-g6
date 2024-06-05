@@ -15,33 +15,25 @@
               <main class="content">
                 <el-row>
                   <el-col :span="12">
-                    <el-row>
-                      <hite-form-item label="知识名称" prop="label">
-                        <hite-input v-model="form.label" :maxlength="50" placeholder="请输入"></hite-input>
-                      </hite-form-item>
-                    </el-row>
+                    <hite-form-item label="知识名称" prop="label">
+                      <hite-input v-model="form.label" :maxlength="50" placeholder="请输入"></hite-input>
+                    </hite-form-item>
                   </el-col>
                   <el-col :span="12">
-                    <el-row>
-                      <hite-form-item label="标记" prop="flag">
-                        <hite-select v-model="form.flag" enum="system_flag" disabled></hite-select>
-                      </hite-form-item>
-                    </el-row>
+                    <hite-form-item label="标记" prop="flag">
+                      <hite-select v-model="form.flag" enum="system_flag" disabled></hite-select>
+                    </hite-form-item>
                   </el-col>
                   <el-col :span="12">
-                    <el-row>
-                      <hite-form-item label="知识分类" prop="categoryLabel">
-                        <hite-input v-model="categoryLabel" placeholder="" disabled></hite-input>
-                      </hite-form-item>
-                    </el-row>
+                    <hite-form-item label="知识分类" prop="categoryLabel">
+                      <hite-input v-model="categoryLabel" placeholder="" disabled></hite-input>
+                    </hite-form-item>
                   </el-col>
                   <el-col :span="12">
-                    <el-row>
-                      <hite-form-item label="标签" prop="tags">
-                        <hite-select v-model="form.tags" :options="tagOptions" multiple filterable
-                          allow-create default-first-option></hite-select>
-                      </hite-form-item>
-                    </el-row>
+                    <hite-form-item label="标签" prop="tags">
+                      <hite-select v-model="form.tags" :options="tagOptions" multiple filterable
+                        allow-create default-first-option></hite-select>
+                    </hite-form-item>
                   </el-col>
                   <el-col :span="12">
                     <hite-form-item label="最近更新时间" prop="idCard">
