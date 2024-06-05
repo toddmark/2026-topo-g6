@@ -39,18 +39,6 @@
             >
           </el-radio-group>
         </hite-form-item>
-        <hite-form-item label="文本位置" iStyle=".">
-          <hite-select v-model="form.config.labelDir" @change="updateNodeInfo">
-            <el-option
-              v-for="item in labelDir"
-              :key="item.value"
-              :value="item.value"
-              :label="item.label"
-              :hidden="item.value === 'mid' && form.config.labelPos === 'outer'"
-            >
-            </el-option>
-          </hite-select>
-        </hite-form-item>
 
         <hite-form-item label="文本颜色" iStyle=".">
           <hite-color-picker
@@ -68,6 +56,19 @@
             :min="12"
             :max="50"
           />
+        </hite-form-item>
+
+        <hite-form-item label="文本位置" iStyle=".">
+          <hite-select v-model="form.config.labelDir" @change="updateNodeInfo">
+            <el-option
+              v-for="item in labelDir"
+              :key="item.value"
+              :value="item.value"
+              :label="item.label"
+              :hidden="item.value === 'mid' && form.config.labelPos === 'outer'"
+            >
+            </el-option>
+          </hite-select>
         </hite-form-item>
 
         <hite-form-item label="组背景色" iStyle=".">
