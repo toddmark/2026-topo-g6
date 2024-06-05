@@ -9,7 +9,11 @@ export const getOpenPageParams = (params = {}) => {
     if (!to.params) {
       to.params = {};
     }
-    to.params.__fromRoute = currentVm.$route;
+
+    // 如果close为true是替换当前页面，那么不记录来源页面
+    if (!close) {
+      to.params.__fromRoute = currentVm.$route;
+    }
   }
 
   return { to, close };
