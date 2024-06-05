@@ -10,7 +10,7 @@ export default {
         selectMode: "multi",
         columns: [
           {name: "label", label: "报告名称", type: "template", router: {name: "healthReportView", params: "id"}},
-          {name: "healthRuleLabel", label: "健康规则", search: false,sortable: false},
+          {name: "healthRuleLabel", label: "健康规则",type: "template", router: {name: "healthRuleView", params: "healthRuleId"}, search: false,sortable: false},
           {name: "score", label: "健康度", search: false},
           {name: "duration", label: "耗时(秒)", search: false},
           {name: "reportTime", label: "生成时间", type: Date},
@@ -94,6 +94,14 @@ export default {
         name: 'healthReportView',
         params: {
           id: row.id
+        }
+      })
+    },
+    viewRule(row) {
+      this.$toPage({
+        name: 'healthRuleView',
+        params: {
+          id: row.healthRuleId
         }
       })
     },
