@@ -9,33 +9,34 @@
       :graph="graph"
       :currentTopoId="currentTopoId"
     />
-    <!-- <vue-ruler-tool
+    <!-- !注意，此DOM层级禁止改动，会影响查看态，编辑态。网格，背景色，背景图等功能正常显示 -->
+    <vue-ruler-tool
       :content-layout="{ left: -18, top: -18 }"
       :is-scale-revise="false"
       :visible.sync="isEdit"
       :step-length="50"
       :isHotKey="false"
     >
-    </vue-ruler-tool> -->
-    <div
-      class="topo-graph"
-      :style="{
-        width: config.width ? config.width + 'px' : '100%',
-        height: config.height ? config.height + 'px' : null,
-      }"
-    >
-      <div ref="mountNode" class="mount-node" :id="mountNodeId"></div>
       <div
-        v-if="!loadTopo && config.topoAlarm && mode !== 'widget'"
-        class="topo-alarm"
+        class="topo-graph"
+        :style="{
+          width: config.width ? config.width + 'px' : '100%',
+          height: config.height ? config.height + 'px' : null,
+        }"
       >
-        <TopoAlarm
-          ref="topoAlarm"
-          :topologyId="currentTopoId"
-          :alarmConf="config.alarmConf"
-        />
+        <div ref="mountNode" class="mount-node" :id="mountNodeId"></div>
+        <div
+          v-if="!loadTopo && config.topoAlarm && mode !== 'widget'"
+          class="topo-alarm"
+        >
+          <TopoAlarm
+            ref="topoAlarm"
+            :topologyId="currentTopoId"
+            :alarmConf="config.alarmConf"
+          />
+        </div>
       </div>
-    </div>
+    </vue-ruler-tool>
     <RightAttrBox
       ref="rightAttrBox"
       @updateNodeInfo="updateNodeInfo"
