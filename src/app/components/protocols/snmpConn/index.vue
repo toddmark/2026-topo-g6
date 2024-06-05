@@ -350,6 +350,9 @@ export default {
             validator: validateIp,
           },
         ],
+        version: [
+          { required: true, message: '请选择协议类型', trigger: 'change' }
+        ],
         readCommunity: [
           { required: true, message: "不能为空", trigger: ["blur", "change"] },
         ],
