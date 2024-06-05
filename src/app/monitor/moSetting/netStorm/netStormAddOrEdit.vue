@@ -701,13 +701,13 @@ export default {
             width: 240,
           },
           {
-            name: "portVlan",
-            label: "Vlan",
+            name: "portLabel",
+            label: "端口",
             sortable: false,
           },
           {
-            name: "portLabel",
-            label: "端口",
+            name: "portVlan",
+            label: "Vlan",
             sortable: false,
           },
           {
