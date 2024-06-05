@@ -44,16 +44,19 @@ const TopoNode = (options, unregister) => {
 
         this.renderHaloCircie(cfg, group);
 
-        const zoom = ref.config.zoom;
-        let whichImg = "";
         const zoomImg = [
           '/static/images/topo/node_default.png',
           `ops/api/v1/icon/download/${img}`
         ];
-        if (zoom < 0.2) {
-          whichImg = zoomImg[0];
-        } else {
-          whichImg = zoomImg[1];
+        let whichImg = zoomImg[1];
+        let zoom = null;
+        if (ref.config) {
+          zoom = ref.config.zoom;
+          if (zoom < 0.1) {
+            whichImg = zoomImg[0];
+          } else {
+            whichImg = zoomImg[1];
+          }
         }
 
         group.addShape('image', {
@@ -96,7 +99,7 @@ const TopoNode = (options, unregister) => {
           draggable: true,
         });
 
-        if (zoom < 0.2) {
+        if (zoom && zoom < 0.1) {
           return keyShape;
         }
 
