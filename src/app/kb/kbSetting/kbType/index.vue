@@ -8,11 +8,11 @@
               <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
             </div>
           </hite-input>
-          <div class="btn-wrapper" title="新增" v-if="editable && $hasPermission('knowledge:category:add')" @click="addRootNode">
+          <div class="btn-wrapper" title="新增" v-if="$hasPermission('knowledge:category:add')" @click="addRootNode">
             <i class="iconfont" style="width: 16px; height: 16px;"
               :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'">&#xe623;</i>
           </div>
-          <div class="btn-wrapper btn-wrapper--save" :class="{disabled: !unsave}" title="保存" @click="save"
+          <div v-if="editable" class="btn-wrapper btn-wrapper--save" :class="{disabled: !unsave}" title="保存" @click="save"
             v-loading="editLoading">
             <i class="iconfont" style="width: 16px; height: 16px;"
               :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'">&#xe67f;</i>

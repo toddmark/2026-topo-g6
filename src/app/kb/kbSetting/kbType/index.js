@@ -23,7 +23,7 @@ export default {
     showContent() {
       const editForm = getObject(this.editForm);
       const showContent = editForm.id != null && editForm.id !== "";
-      
+
       return showContent;
     },
   },
@@ -103,7 +103,7 @@ export default {
     save() {
       if (!this.unsave) return;
       if (this.editLoading) return;
-      
+
       this.$refs.editForm.validate((valid) => {
         // 验证通过
         if (valid) {
@@ -161,7 +161,7 @@ export default {
     deleteNode(e, node, data) {
       e.stopPropagation();
       e.preventDefault();
-      
+
       if (data.children && data.children.length) {
         return this.$error("当前文件夹下存在子级无法删除！");
       }
@@ -261,11 +261,11 @@ export default {
             const data = { id, parentId, label, flag, description };
             // 如果是编辑态，且选中的节点与当前节点是同一个，那么需要保留当前的编辑内容
             const ifQuerySameEditedNode = this.editable && this.editForm.id === nodeId;
-            
+
             if (!ifQuerySameEditedNode) {
               this.editForm = { ...data };
             }
-            
+
             this.formBeforeEdit = { ...data };
             resolve(res);
           } else {
@@ -327,15 +327,15 @@ export default {
       return new Promise((resolve, reject) => {
         // id在树中是否存在
         let ifIdOnTheTree = false;
-        
+
         levelOrderTraversal({
           root: this.treeData,
           cb: ({ node }) => {
             const { id } = node;
             const ifFinded = id === selectedId;
-            
+
             ifIdOnTheTree = ifFinded;
-            
+
             return ifFinded;
           }
         });
@@ -389,12 +389,10 @@ export default {
             {node.label}
           </div>
           {
-            this.editable && (
-              <span class="node-btns">
-                { this.$hasPermission('knowledge:category:add') && <svg-icon icon-class="add" title="新建" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.addChildNode(e, node, data)} />}
-                {data.flag === '1' && this.$hasPermission('knowledge:category:del') && <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.deleteNode(e, node, data)} />}
-              </span>
-            )
+            <span class="node-btns">
+              { this.$hasPermission('knowledge:category:add') && <svg-icon icon-class="add" title="新建" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.addChildNode(e, node, data)} />}
+              {data.flag === '1' && this.$hasPermission('knowledge:category:del') && <svg-icon icon-class="delete" style="width: 28px;height: 32px;padding: 8px 6px;" class-name="delete" on-click={(e) => this.deleteNode(e, node, data)} />}
+            </span>
           }
         </div>
       );
