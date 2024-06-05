@@ -1,15 +1,17 @@
 <template>
-  <el-radio-group v-if="!multiple" v-model="localValue" :disabled="disabled" class="level-radios" @input="input"
-                  @change="change">
-    <el-radio v-for="option in levelEnumOptions" :key="option.id" :label="option.value">
-      <span :class="__getAlarmLevelColor(option.value)">{{ option.label }}</span>
-    </el-radio>
-  </el-radio-group>
-  <hite-checkbox-group v-else v-model="localValue" :disabled="disabled" class="level-radios" @input="input"
-                       @change="change">
-    <hite-checkbox v-for="option in levelEnumOptions" :key="option.id" :label="option.value"><span
-      :class="__getAlarmLevelColor(option.value)">{{ option.label }}</span></hite-checkbox>
-  </hite-checkbox-group>
+  <div class="alarm-input-wrapper">
+    <el-radio-group v-if="!multiple" v-model="localValue" :disabled="disabled" class="level-radios" @input="input"
+                    @change="change">
+      <el-radio v-for="option in levelEnumOptions" :key="option.id" :label="option.value">
+        <span :class="__getAlarmLevelColor(option.value)">{{ option.label }}</span>
+      </el-radio>
+    </el-radio-group>
+    <hite-checkbox-group v-else v-model="localValue" :disabled="disabled" class="level-radios" @input="input"
+                         @change="change">
+      <hite-checkbox v-for="option in levelEnumOptions" :key="option.id" :label="option.value"><span
+        :class="__getAlarmLevelColor(option.value)">{{ option.label }}</span></hite-checkbox>
+    </hite-checkbox-group>
+  </div>
 </template>
 
 <script>
@@ -64,38 +66,34 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.level-radios {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  // flex-wrap: wrap;
-  padding-right: 20px;
-
-  ::v-deep {
-    .el-radio {
-      flex: 1;
-      margin-right: 16px;
-      display: flex;
-      align-items: center;
-      &:last-of-type {
-        margin-right: 0;
-      }
-      .el-radio__label {
+.alarm-input-wrapper {
+  width: 100%;
+  .level-radios {
+    display: flex;
+    align-items: center;
+    padding-right: 20px;
+  
+    ::v-deep {
+      .el-radio {
         flex: 1;
+        margin-right: 16px;
+        display: flex;
+        align-items: center;
+        &:last-of-type {
+          margin-right: 0;
+        }
+        .el-radio__label {
+          flex: 1;
+        }
       }
-    }
-
-    .el-checkbox {
-      // flex: 1;
-      margin-right: 4px;
-      // display: flex;
-      // align-items: center;
-      &:last-of-type {
-        margin-right: 0;
+  
+      .el-checkbox {
+        flex: 1;
+        margin-right: 4px;
+        &:last-of-type {
+          margin-right: 0;
+        }
       }
-      // .el-checkbox__label {
-      //   flex: 1;
-      // }
     }
   }
 }
