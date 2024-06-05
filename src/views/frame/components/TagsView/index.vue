@@ -421,12 +421,14 @@ export default {
       // }
     },
     changeTopNav(tag) {
-      this.$toPage({
-        path: tag.path,
-        query: this.querys(tag),
-        fullPath: tag.fullPath,
-      });
-      this.$emit("changeTopNav");
+      if (this.$route.fullPath !== tag.fullPath) {
+        this.$toPage({
+          path: tag.path,
+          query: this.querys(tag),
+          fullPath: tag.fullPath,
+        });
+        this.$emit("changeTopNav");
+      }
     },
     initContextMenu() {
       // 鼠标点击其他位置时隐藏菜单
