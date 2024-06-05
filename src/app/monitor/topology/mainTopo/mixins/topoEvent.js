@@ -802,17 +802,17 @@ export default {
           rulerScale = 1;
         }
 
-        // const vueHDom = document.getElementsByClassName('vue-ruler-h')[0];
-        // const hChildren = vueHDom.children;
-        // hChildren.forEach((span, index) => {
-        //   span.innerHTML = Math.round(index * rulerScale);
-        // })
+        const vueHDom = document.getElementsByClassName('vue-ruler-h')[0];
+        const hChildren = vueHDom.children;
+        hChildren.forEach((span, index) => {
+          span.innerHTML = Math.round(index * rulerScale);
+        })
 
-        // const vueVDom = document.getElementsByClassName("vue-ruler-v")[0];
-        // const vChildren = vueVDom.children;
-        // vChildren.forEach((span, index) => {
-        //   span.innerHTML = Math.round(index * rulerScale);
-        // })
+        const vueVDom = document.getElementsByClassName("vue-ruler-v")[0];
+        const vChildren = vueVDom.children;
+        vChildren.forEach((span, index) => {
+          span.innerHTML = Math.round(index * rulerScale);
+        })
 
         if (this.config) {
           this.config.zoom = matrix[0];
@@ -827,9 +827,7 @@ export default {
           } else {
             zoomToActual = false;
           }
-            console.log('zom',currentZoom);
           if (!viewTimer && (lastzoomToActual !== zoomToActual)) {
-            console.log('iiin',currentZoom);
             viewTimer = setTimeout(() => {
               const nowData = this.graph.save();
               this.graph.changeData(nowData);
