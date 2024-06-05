@@ -834,7 +834,7 @@ export default {
               viewTimer = null;
               lastzoomToActual = zoomToActual;
               clearTimeout(viewTimer);
-            }, 2000)
+            }, 500)
           }
           this.graph.get('canvas').set('localRefresh', false)
           //! save changeData不能频繁调用，有严重的性能问题
