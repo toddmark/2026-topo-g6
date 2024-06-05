@@ -17,6 +17,20 @@
                 <hite-button @click="batch(false);">停用</hite-button>
                 <hite-button v-if="hasDiscovery(current,true)" @click="openBatchResourceDiscovery(current)">刷新</hite-button>
               </template>
+              <template v-slot:row="data">
+                <hite-enum
+                  v-if="data.column.name === 'monitorState'"
+                  :class="getMonitorStateColor(data.row.monitorState)"
+                  :value="data.row.monitorState"
+                  :enum="data.column.parameters.enum"
+                ></hite-enum>
+                <hite-enum
+                  v-if="data.column.name === 'workingState'"
+                  :class="getWorkingStateColor(data.row.workingState)"
+                  :value="data.row.workingState"
+                  :enum="data.column.parameters.enum"
+                ></hite-enum>
+              </template>
             </hite-main-table>
           </div>
         </section>

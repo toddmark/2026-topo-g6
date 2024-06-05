@@ -162,6 +162,17 @@ aside {
   color: #D5D5D5 !important;
 }
 
+// 运行状态。在线/离线/未知
+.online-color {
+  color: #339F28;
+}
+.offline-color {
+  color: #EC3F3F;
+}
+.unknown-color {
+  color: #D9D9D9;
+}
+
 .alarm-level-urgency-color,
 .alarm-level-senior-color,
 .alarm-level-lurgency-color,
