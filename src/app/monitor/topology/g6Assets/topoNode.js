@@ -95,7 +95,10 @@ const TopoNode = (options, unregister) => {
           name: 'node-rect-shape',
           draggable: true,
         });
-        // return keyShape;
+
+        if (zoom < 0.2) {
+          return keyShape;
+        }
 
         //!频繁改动的需求导致数据类型变化
         if (!config.nodeLabelType) {
