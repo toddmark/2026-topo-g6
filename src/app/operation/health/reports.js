@@ -10,9 +10,10 @@ export default {
         selectMode: "multi",
         columns: [
           {name: "label", label: "报告名称", type: "template", router: {name: "healthReportView", params: "id"}},
-          {name: "healthRuleLabel", label: "健康规则", search: false},
+          {name: "healthRuleLabel", label: "健康规则", search: false,sortable: false},
+          {name: "score", label: "健康度", search: false},
+          {name: "duration", label: "耗时(秒)", search: false},
           {name: "reportTime", label: "生成时间", type: Date},
-          {name: "duration", label: "总耗时(秒)", search: false},
           {
             name: "status",
             label: "执行结果",
@@ -39,12 +40,12 @@ export default {
   methods: {
     queryReports(config) {
       healthReportService.queryReports(config).then(res => {
-        console.log("🚀 ~ healthReportService.queryReports ~ config:", config)
         if (res.status === 200) {
           res.data.rows.forEach(row => {
             if (row.duration <= 0) {
               row.duration = 1;
             }
+            row.score = Math.ceil(row.score);
           });
           this.page = res.data.rows
           this.tableConfig.total = res.data.total
