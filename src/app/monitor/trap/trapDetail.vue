@@ -57,6 +57,11 @@
                   </hite-col>
                 </hite-row>
                 <hite-row>
+                  <hite-col :span="12" v-if="form.resourceClass == null || form.resourceClass == ''">
+                    <hite-form-item label="IP" prop="manageipIp">
+                      <hite-input v-model="form.ip" readonly></hite-input>
+                    </hite-form-item>
+                  </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="管理IP" prop="manageIp">
                       <hite-input v-model="form.manageIp" readonly></hite-input>
