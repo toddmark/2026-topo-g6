@@ -97,9 +97,9 @@
         </tr>
         <tr class="tr">
           <th style="border-bottom: 0 none; vertical-align: top;">描述</th>
-          <el-tooltip effect="dark" :content="form.systemDesc" :disabled="!showTooltip" placement="top-start">
+          <el-tooltip effect="dark" :content="form.description" :disabled="!showTooltip" placement="top-start">
             <td colspan="3" style="padding-left: 0; padding-right: 0; border-bottom: 0 none;">
-                <textarea readonly class="mul-line-textarea" ref="systemDesc"
+                <textarea readonly class="mul-line-textarea" ref="description"
                   :style="'padding-top:4px;border-bottom: ' + borderBottom + 'px solid transparent;-webkit-line-clamp:' + lineClampNum + ';height:' + remarkTdHeight + 'px;'">
                 </textarea>
             </td>
@@ -145,7 +145,7 @@ export default {
         model: '',
         serialNumber: '',
         mac: '',
-        systemDesc: '',
+        description: '',
         alarmList: []
       },
       isBeeper: false,
@@ -175,10 +175,10 @@ export default {
       }).then(res => {
         if (res.status == 200) {
           this.form = res.data[0]
-          if(this.form.systemDesc == null || this.form.systemDesc === '') {
-            this.form.systemDesc = ''
+          if(this.form.description == null || this.form.description === '') {
+            this.form.description = ''
           }
-          this.$refs.systemDesc.innerHTML = this.form.systemDesc
+          this.$refs.description.innerHTML = this.form.description
         } else {
           this.$refs.errNotice.open(res.message)
         }
@@ -194,10 +194,10 @@ export default {
       })
     },
     measureTextHeight() {
-      const offsetWidth = this.$refs.systemDesc.offsetWidth
+      const offsetWidth = this.$refs.description.offsetWidth
       const div = document.createElement('div')
       div.style.cssText="display: block;padding-left: 12px; padding-right: 12px; padding-top:4px; padding-bottom: 0px; line-height: 26px; font-size: 14px; font-weight: 400; width:" + offsetWidth + 'px; border-bottom: ' + this.borderBottom + 'px solid transparent;'
-      div.innerHTML = this.form.systemDesc.replace(/\n/g, "<br/>")
+      div.innerHTML = this.form.description.replace(/\n/g, "<br/>")
       document.body.appendChild(div);
       // 获取高度
       const height = div.offsetHeight;
