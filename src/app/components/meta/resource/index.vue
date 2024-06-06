@@ -279,13 +279,10 @@ export default {
           res.children = res.children.filter((child) =>
             childFilterArr.includes(child.name)
           );
-          if(this.hideHiddenNode) {
-            res.children = res.children.filter((child) =>
-              !child.settings || !child.settings.hidden
-            );
-          }
         }
-        // console.log('res.children:', res.children);
+        if(this.hideHiddenNode && res.settings.hidden) {
+          res.children = []
+        }
         this.options.push(
           ...this.getTreeData(res.children, "," + this.ignore + ",")
         );
@@ -298,6 +295,8 @@ export default {
       let res = [];
       for (var i = 0; i < data.length; i++) {
         if(ignore.indexOf("," + data[i].name + ",") >= 0 || this.hideHiddenNode && (data[i].settings && data[i].settings.hidden)) {
+          data[i].children = []
+          res.push(data[i]);
           continue
         }
         if(this.disabledAbstraction && data[i].abstraction == '1') {

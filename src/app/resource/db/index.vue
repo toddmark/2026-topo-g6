@@ -76,7 +76,7 @@
           >
           <hite-row>
             <hite-form-item label="资源类型" prop="meta">
-              <meta-resource v-model="selectMetaAdd.meta" :root="current && current.name || 'Resource'" disabledAbstraction hideHiddenNode></meta-resource>
+              <meta-resource v-model="selectMetaAdd.meta" :root="current && current.name || 'Resource'" disabledAbstraction></meta-resource>
             </hite-form-item>
           </hite-row>
         </hite-form>

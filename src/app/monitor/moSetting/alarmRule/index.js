@@ -20,7 +20,7 @@ export default {
       this.firstCreated = false
     } else {
       if (this.config.resourceClass) {
-        this.getFirstLeaf()
+        this.getFirstAbstractionNode()
       }
     }
   },
@@ -119,7 +119,7 @@ export default {
 
   },
   methods: {
-    getFirstLeaf(data) {
+    getFirstAbstractionNode(data) {
       if (!this.config.resourceClass) {
         this.config.resourceClass = data.name
       }
@@ -129,6 +129,13 @@ export default {
       })
     },
     getResourceMetrics(data) {
+      if(data.name == this.config.resourceClass) {
+        return
+      }
+      if(data.abstraction == '1') {
+        this.$refs.resourceTree.setCurrentKey(this.config.resourceClass)
+        return
+      }
       this.config.resourceClass = data.name
       this.$refs.table.reloadData();
     },
