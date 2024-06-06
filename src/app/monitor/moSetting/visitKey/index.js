@@ -283,6 +283,14 @@ export default {
 
         config.visible = true;
         this.act = config;
+      } else if (name === "telnet") {
+        const {username, password, port} = row.parameters;
+        config.params.userName = username;
+        config.params.password = password;
+        config.params.port = port;
+
+        config.visible = true;
+        this.act = config;
       }
     },
   },

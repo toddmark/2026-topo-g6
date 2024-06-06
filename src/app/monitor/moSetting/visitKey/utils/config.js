@@ -5,6 +5,7 @@ export const protocol2Name = {
   wmic: "wmic",
   onvif: "onvif",
   opcua:"opcua",
+  telnet: "telnet",
 };
 
 export const couldTestProtocols = Object.keys(protocol2Name);
@@ -39,5 +40,5 @@ export const opcuaMessageSecurityModes = [
   {value: 3, label: "签名且加密"},
 ];
 
-export const hasUsernameProtocols = ['ssh', 'jdbc', 'wmi', 'onvif', 'winrm', 'wmic'];
-export const hasPasswordProtocols = ['ssh', 'jdbc', 'wmi', 'onvif', 'winrm', 'wmic'];
+export const hasUsernameProtocols = ['ssh', 'jdbc', 'wmi', 'onvif', 'winrm', 'wmic', 'telnet'];
+export const hasPasswordProtocols = ['ssh', 'jdbc', 'wmi', 'onvif', 'winrm', 'wmic', 'telnet'];
