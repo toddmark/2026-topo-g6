@@ -236,7 +236,7 @@ const originConfigInit = {
     bgStyle: "",
   },
   labelColor:
-    window.localStorage.getItem("theme") === "dark" ? "#FFFFFF" : "#263238",
+    window.localStorage.getItem("theme") === "dark" ? "#ffffff" : "#000000",
   eagleEye: true,
   topoAlarm: false,
   name: "",
@@ -408,6 +408,23 @@ export default {
       }
     });
     this.resizeObserver.observe(this.$refs.topoTool.$el);
+
+    try {
+      document.addEventListener(
+        "localUpdated",
+        (event) => {
+          if (
+            this.config === null ||
+            ["#ffffff", "#000000"].includes(this.config.labelColor)
+          ) {
+            this.changeLabelColor(event.value === "light" ? "#000" : "#fff");
+          }
+        },
+        false
+      );
+    } catch (error) {
+      console.error("error", error);
+    }
   },
 
   activated() {
