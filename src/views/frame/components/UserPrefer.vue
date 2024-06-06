@@ -1,5 +1,9 @@
 <template>
-  <hite-dialog :visible.sync="show" width="560px" @close="$emit('update:visible', false)">
+  <hite-dialog
+    :visible.sync="show"
+    width="560px"
+    @close="$emit('update:visible', false)"
+  >
     <slot slot="title">
       <span class="el-dialog__title title">个人偏好</span>
     </slot>
@@ -47,6 +51,7 @@ export default {
     return {
       show: this.visible,
       tab: "dark",
+      event: null,
     };
   },
 
@@ -57,9 +62,13 @@ export default {
   },
 
   mounted() {
-    const theme = window.localStorage.getItem('theme') || 'light';
+    const theme = window.localStorage.getItem("theme") || "light";
     this.tab = theme;
     this.resetBodyClass(theme);
+  },
+
+  beforeDestroy() {
+    this.event = null;
   },
 
   methods: {
@@ -68,9 +77,14 @@ export default {
     },
     changeTab(active) {
       this.tab = active;
-      window.localStorage.setItem('theme', active);
-      this.$store.dispatch('app/setTheme', active);
+      window.localStorage.setItem("theme", active);
+      this.$store.dispatch("app/setTheme", active);
       this.resetBodyClass(active);
+
+      this.event = new Event("localUpdated");
+      this.event.key = "themeChange";
+      this.event.value = active;
+      document.dispatchEvent(this.event);
     },
     resetBodyClass(theme) {
       const arr = ["light", "dark"];
@@ -78,7 +92,7 @@ export default {
         document.body.classList.remove(item);
       });
       document.body.classList.add(theme);
-    }
+    },
   },
 };
 </script>
@@ -95,7 +109,7 @@ export default {
       cursor: pointer;
       border-radius: 8px;
       box-sizing: content-box;
-      border: 2px solid rgba(#fff,0);
+      border: 2px solid rgba(#fff, 0);
       img {
         width: 100%;
         height: 100%;
