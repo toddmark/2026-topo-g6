@@ -6,7 +6,7 @@
           :nodeClick="getResourceMetrics"
           ref="resourceTree"
           v-if="!firstCreated"
-          @getFirstLeaf="getFirstLeaf"
+          @getFirstAbstractionNode="getFirstAbstractionNode"
         />
       </div>
       <div class="rightsideBody" slot="rightside">

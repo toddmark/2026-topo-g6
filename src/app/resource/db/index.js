@@ -112,15 +112,17 @@ export default {
       if (arr.length > 0) {
         for (let meta of arr) {
           if(meta.settings.hidden) {
-            continue
-          }
-          const hasPermission = temp["cmdb:resource:" + meta.name + ":view"] || this.$ifLikeAdministrator();
-          if (hasPermission) {
-            const children = meta.children
             meta.children = []
             res.push(meta);
-            if(children && children.length > 0) {
-              meta.children = this.walk(children, temp);
+          } else {
+            const hasPermission = temp["cmdb:resource:" + meta.name + ":view"] || this.$ifLikeAdministrator();
+            if (hasPermission) {
+              const children = meta.children
+              meta.children = []
+              res.push(meta);
+              if(children && children.length > 0) {
+                meta.children = this.walk(children, temp);
+              }
             }
           }
         }

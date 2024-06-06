@@ -57,9 +57,9 @@ export default {
       if(arr.length > 0){
         for(let meta of arr){
           if(meta.settings.hidden) {
-            continue
-          }
-          if(temp["cmdb:resource:" + meta.name + ":view"] == true){
+            meta.children = []
+            res.push(meta);
+          } else if(temp["cmdb:resource:" + meta.name + ":view"] == true){
             const children = meta.children
             meta.children = []
             res.push(meta);

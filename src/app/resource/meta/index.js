@@ -147,6 +147,7 @@ export default {
         sort: { column: 'updatedTime',order: 'desc'},
       },
       componentTypePage: [],
+      isLeaf: false
     }
 
   },
@@ -212,12 +213,19 @@ export default {
       return new Promise((resolve, reject) => {
         this.getTreeData().then(() => {
           const name = hasForm? this.meta.name: this.treeData[0].name
+          let metaClass = this.__getMetaClass(name);
+          if(!metaClass || !metaClass.children || metaClass.children.length == 0) {
+            this.isLeaf = true
+          } else {
+            this.isLeaf = false
+          }
           this.toAdd = false
           this.getMeta(name).then(resolve, reject)
         })
       })
     },
-    metaChange(data) {
+    metaChange(data, node) {
+      this.isLeaf = node.isLeaf
       if(this.unsave) {
         this.$hiteConfirm('有数据未保存，要继续吗?', '提示', {
           confirmButtonText: '继续',
