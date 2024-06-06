@@ -68,9 +68,9 @@
                                       :readonly="true"></hite-input>
                                   </hite-form-item>
                                 </hite-col>
-                                <hite-col :span="12">
+                                <hite-col :span="12" v-if="!isLeaf">
                                   <hite-form-item label="隐藏子类型" prop="hidden">
-                                    <el-checkbox v-model="meta.settings.hidden" :disabled="isLeaf"></el-checkbox>
+                                    <el-checkbox v-model="meta.settings.hidden"></el-checkbox>
                                   </hite-form-item>
                                 </hite-col>
                               </hite-row>
