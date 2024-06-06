@@ -44,7 +44,10 @@
     props: {
       value: [String, Number],
       size: String,
-      resize: String,
+      resize: {
+        type: String,
+        default: 'none'
+      },
       form: String,
       disabled: Boolean,
       readonly: Boolean,
