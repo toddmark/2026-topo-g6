@@ -295,12 +295,6 @@
     color: var(--table-column-drag-row-color);
     cursor: move;
   }
-  .el-table__body tr.hover-row>td,
-  .el-table__body tr.hover-row.current-row>td,
-  .el-table__body tr.hover-row.el-table__row--striped>td,
-  .el-table__body tr.hover-row.el-table__row--striped.current-row>td {
-    background-color: var(--el-table__body-tr-hover-td-bg);
-  }
 
   td.router-tool-tip-color {
     color: #18AFFF;

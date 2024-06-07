@@ -53,7 +53,7 @@ export default {
       templateOptions: [],
       indicatorTableConfig: {
         selectMode: "multi",
-        rowKey: 'rowKey',
+        rowKey: 'indicator',
         cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
           if(column.property == 'label') {
             return { color: "#18AFFF"}
@@ -75,7 +75,7 @@ export default {
       },
       indicatorTableConfigOp: {
         selectMode: "multi",
-        rowKey: 'rowKey',
+        rowKey: 'indicator',
         cellStyleFun: ({row, column, rowIndex, columnIndex}) => {
           if(column.property == 'label') {
             return { color: "#18AFFF"}
@@ -124,6 +124,7 @@ export default {
       },
       alarmRuleTableConfig: {
         selectMode: false,
+        rowKey: 'id',
         columns:[
           { name: "label", label: "告警规则", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
           { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80},
@@ -153,6 +154,7 @@ export default {
       },
       alarmRuleTableConfigOp: {
         selectMode: false,
+        rowKey: 'id',
         columns:[
           { name: "label", label: "告警规则", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
           { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80},

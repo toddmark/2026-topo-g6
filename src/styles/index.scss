@@ -332,7 +332,7 @@ aside {
 }
 
 .static-table-container {
-  .static-table-wrapper {
+  >.table-wrapper >.static-table-wrapper {
     height: 100%;
     background: transparent;
 
@@ -354,15 +354,17 @@ aside {
     }
 
     &:not(.no-hover) {
-      .el-table__body tr:not(.current-row):hover>td {
-        background-color: var(--el-table__body-tr-hover-td-bg);
-      }
-
-      .el-table__body tr.hover-row>td,
-      .el-table__body tr.hover-row.current-row>td,
-      .el-table__body tr.hover-row.el-table__row--striped>td,
-      .el-table__body tr.hover-row.el-table__row--striped.current-row>td {
-        background-color: var(--el-table__body-tr-hover-td-bg);
+      >.el-table__body-wrapper, >.el-table__fixed>.el-table__fixed-body-wrapper, >.el-table__fixed-right >.el-table__fixed-body-wrapper {
+        > .el-table__body > tbody > tr:not(.current-row):hover>td:not(.el-table__expanded-cell) {
+          background-color: var(--el-table__body-tr-hover-td-bg);
+        }
+  
+        > .el-table__body > tbody > tr.hover-row>td:not(.el-table__expanded-cell),
+        > .el-table__body > tbody > tr.hover-row.current-row>td:not(.el-table__expanded-cell),
+        > .el-table__body > tbody > tr.hover-row.el-table__row--striped>td:not(.el-table__expanded-cell),
+        > .el-table__body > tbody > tr.hover-row.el-table__row--striped.current-row>td:not(.el-table__expanded-cell) {
+          background-color: var(--el-table__body-tr-hover-td-bg);
+        }
       }
     }
 
