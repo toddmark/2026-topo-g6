@@ -295,84 +295,85 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph) => {
       }
     }
 
-    if (edge.config?.arrow && edge.config.arrow !== 'topo-line') {
-      // console.log("🚀 ~ edgesToG6 ~ edge.config?.arrow:", edge.config?.arrow)
-      // 箭头类型
-      const arrowType = ["topo-line", "left-right", "left", "right"];
-      const isAll = edge.config.arrow === "left-right";
-      const start = edge.config.arrow === "left";
-      const end = edge.config.arrow === "right";
-
-      const result = formatEdgeColor(edge);
-
-      if (isAll || start) {
-        const fromNode = graph?.findById(edge.source.toString());
-        let width = 50;
-        if (fromNode) {
-          const model = fromNode.getModel();
-          width = model.width;
-          if (model.type === "topo-node-card") {
-            width = width;
-          } else {
-            width = Math.round(width / 2);
-          }
-
-          edge.style.startArrow = {
-            path: G6.Arrow.vee(10, 10, width),
-            fill: result.stroke,
-            stroke: result.stroke,
-            lineDash: [0],
-            d: width,
-          };
-
-        }
-
-      } else {
-        edge.style.startArrow = {
-          path: G6.Arrow.vee(10, 10, 25),
-          fill: result.stroke,
-          stroke: result.stroke,
-          d: 25,
-          opacity: 0,
-        };
-      }
-
-      if (isAll || end) {
-        const toNode = graph?.findById(edge.target.toString());
-        let width = 50;
-        if (toNode) {
-          const model = toNode.getModel();
-          width = model.width;
-          if (model.type === "topo-node-card") {
-            width = width;
-          } else {
-            width = Math.round(width / 2);
-          }
-
-          edge.style.endArrow = {
-            path: G6.Arrow.vee(10, 10, width),
-            fill: result.stroke,
-            stroke: result.stroke,
-            lineDash: [0],
-            d: width,
-          };
-        }
-
-      } else {
-        // edge.style.endArrow = false;
-        edge.style.endArrow = {
-          path: G6.Arrow.vee(10, 10, 25),
-          fill: result.stroke,
-          stroke: result.stroke,
-          d: 25,
-          opacity: 0,
-        };
-      }
-    }
 
     if (edge.type === 'topo-polyline') {
       edge.style.startArrow = false;
       edge.style.endArrow = false;
+    } else {
+      if (edge.config?.arrow) {
+        // console.log("🚀 ~ edgesToG6 ~ edge.config?.arrow:", edge.config?.arrow)
+        // 箭头类型
+        const arrowType = ["topo-line", "left-right", "left", "right"];
+        const isAll = edge.config.arrow === "left-right";
+        const start = edge.config.arrow === "left";
+        const end = edge.config.arrow === "right";
+
+        const result = formatEdgeColor(edge);
+
+        if (isAll || start) {
+          const fromNode = graph?.findById(edge.source.toString());
+          let width = 50;
+          if (fromNode) {
+            const model = fromNode.getModel();
+            width = model.width;
+            if (model.type === "topo-node-card") {
+              width = width;
+            } else {
+              width = Math.round(width / 2);
+            }
+
+            edge.style.startArrow = {
+              path: G6.Arrow.vee(10, 10, width),
+              fill: result.stroke,
+              stroke: result.stroke,
+              lineDash: [0],
+              d: width,
+            };
+
+          }
+
+        } else {
+          edge.style.startArrow = {
+            path: G6.Arrow.vee(10, 10, 25),
+            fill: result.stroke,
+            stroke: result.stroke,
+            d: 25,
+            opacity: 0,
+          };
+        }
+
+        if (isAll || end) {
+          const toNode = graph?.findById(edge.target.toString());
+          let width = 50;
+          if (toNode) {
+            const model = toNode.getModel();
+            width = model.width;
+            if (model.type === "topo-node-card") {
+              width = width;
+            } else {
+              width = Math.round(width / 2);
+            }
+
+            edge.style.endArrow = {
+              path: G6.Arrow.vee(10, 10, width),
+              fill: result.stroke,
+              stroke: result.stroke,
+              lineDash: [0],
+              d: width,
+            };
+          }
+
+        } else {
+          // edge.style.endArrow = false;
+          edge.style.endArrow = {
+            path: G6.Arrow.vee(10, 10, 25),
+            fill: result.stroke,
+            stroke: result.stroke,
+            d: 25,
+            opacity: 0,
+          };
+        }
+      }
     }
 
 

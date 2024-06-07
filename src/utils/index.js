@@ -440,6 +440,12 @@ export function timeoutPromise(params = {}) {
   return new Promise((resolve) => setTimeout(resolve, timeout));
 }
 
+export function timeoutPromise(params = {}) {
+  const { timeout = 0 } = params;
+
+  return new Promise((resolve) => setTimeout(resolve, timeout));
+}
+
 export function removeEmoji(str) {
   // 匹配 Unicode 中的 emoji 范围，将其替换为空字符串
   return str.replace(
