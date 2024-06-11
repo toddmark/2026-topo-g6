@@ -21,6 +21,8 @@ export const getAllCount = async () => {
     let alarmUnreadCount = 0;
     let noticeReadCount = 0;
     let noticeUnreadCount = 0;
+    let configReadCount = 0;
+    let configUnreadCount = 0;
 
     if (groupCountRes.status === 200) {
       const data = getArray(groupCountRes.data);
@@ -35,6 +37,10 @@ export const getAllCount = async () => {
           noticeReadCount = count;
         } else if (type === "2" && status === "2") {
           noticeUnreadCount = count;
+        } else if (type === "3" && status === "1") {
+          configReadCount = count;
+        } else if (type === "3" && status === "2") {
+          configUnreadCount = count;
         }
       });
     }
@@ -44,6 +50,8 @@ export const getAllCount = async () => {
       alarmUnreadCount,
       noticeReadCount,
       noticeUnreadCount,
+      configReadCount,
+      configUnreadCount,
     };
   } catch (err) {
     return {
@@ -51,6 +59,8 @@ export const getAllCount = async () => {
       alarmUnreadCount: 0,
       noticeReadCount: 0,
       noticeUnreadCount: 0,
+      configReadCount: 0,
+      configUnreadCount: 0,
     };
   }
 };
@@ -60,6 +70,9 @@ export const getTreeData = ({
   alarmUnreadCount = 0,
   noticeReadCount = 0,
   noticeUnreadCount = 0,
+  configReadCount = 0,
+  configUnreadCount = 0,
+
 } = {}) => {
   const treeData = [
     {
@@ -97,6 +110,25 @@ export const getTreeData = ({
           type: 2,
           status: 1,
           count: noticeReadCount,
+        },
+      ],
+    },
+    {
+      label: "配置",
+      type: 3,
+      count: configUnreadCount + configReadCount,
+      children: [
+        {
+          label: "未读",
+          type: 3,
+          status: 2,
+          count: configUnreadCount,
+        },
+        {
+          label: "已读",
+          type: 3,
+          status: 1,
+          count: configReadCount,
         },
       ],
     },

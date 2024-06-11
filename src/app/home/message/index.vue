@@ -27,6 +27,11 @@
                   <a @click="readAndGoDetail(scope.row)" style="color:#18AFFF">{{ scope.row.title }}</a>
                 </template>
               </template>
+              <template v-if="scope.column.name == 'resourceName'">
+                <template v-if="ifSelectConfig">
+                  <a @click="clickResourceName(scope.row)" style="color:#18AFFF">{{ scope.row.resourceName }}</a>
+                </template>
+              </template>
               <hite-enum v-if="scope.column.name =='status'" :value="scope.row.status" enum="message_status" :style="'color: ' + getStatusColor(scope.row.status)"></hite-enum>
             </template>
           </hite-main-table>
