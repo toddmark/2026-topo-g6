@@ -1262,7 +1262,7 @@ export default {
           itemName: item.itemName,
           alias: item.alias,
           unit: item.unit,
-          key: item.keyValue,
+          key: item.key,
           config: item.config
         }))
       }).then(res => {
