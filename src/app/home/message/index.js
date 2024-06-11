@@ -1,5 +1,6 @@
 import userService from "@/api/userService";
 import { getTreeDataWithCount, getTreeData } from "./util";
+import { getConfigTableConfig } from "./utils/config";
 import { debounce } from "lodash";
 
 export default {
@@ -74,6 +75,7 @@ export default {
           ]
         },
       },
+      configTableConfig: getConfigTableConfig({ vm: this }),
       page: [],
       treeData,
       // 当前选中节点的数据
@@ -88,6 +90,9 @@ export default {
     ifSelectReport() {
       return this.selectedData.type == 2;
     },
+    ifSelectConfig() {
+      return this.selectedData.type == 3;
+    },
     ifShowReadBtn() {
       return this.selectedData.status != 1;
     },
@@ -95,6 +100,7 @@ export default {
       const tableConfigMap = {
         "1": this.alarmConfig,
         "2": this.reportConfig,
+        "3": this.configTableConfig,
       };
       const tableConfig = tableConfigMap[this.selectedData.type];
 
@@ -290,6 +296,10 @@ export default {
       }).catch(err => {
         console.log(err);
       })
+    },
+    clickResourceName(row) {
+      const { id } = row.content;
+      this.$toPage({ name: "monitorConfigChangeDetail", params: { id } });
     },
     clickReportTitle(row) {
       userService.readMessage(row.id).then(res => {

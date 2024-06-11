@@ -583,6 +583,9 @@ export default {
   __tFormatUnitNumber({value, unit, defalutValue=0, divisor=1000}) {
     if (unit == null || unit == "") {
       value = parseInt(value * 100) / 100
+      if(Number.isNaN(value)) {
+        return this.__delNaN(defalutValue, unit)
+      }
       return value;
     } else {
       let str = "";
@@ -594,9 +597,15 @@ export default {
         }
       } else if(unit.toLowerCase() == 's') { //秒就不进行转换了
         value = parseInt(value * 100) / 100
+        if(Number.isNaN(value)) {
+          return this.__delNaN(defalutValue, unit)
+        }
         str = value + unit;
       } else if(unit.toLowerCase() == 'ms') { //ms最多转换为s
         value = Number(value)
+        if(Number.isNaN(value)) {
+          return this.__delNaN(defalutValue, unit)
+        }
         if(value > 1000) {
           value = value / 1000
           str = parseInt(value * 100) / 100 + 's';
@@ -605,6 +614,9 @@ export default {
         }
       } else {
         value = Number(value)
+        if(Number.isNaN(value)) {
+          return this.__delNaN(defalutValue, unit)
+        }
         str = this.__tFormatNumber({value, unit, divisor});
       }
       return str;
@@ -657,6 +669,13 @@ export default {
       return str + unit;
     }
   },
+  __delNaN(defalutValue, unit) {
+    if (defalutValue == null) {
+      return unit;
+    } else {
+      return '--' + unit;
+    }
+  },
   __toFixed(params = {}) {
     const { value, fixed, remove0FromEnd = true } = params;
 
@@ -680,6 +699,9 @@ export default {
   __tFormatUnit({value, unit, defalutValue=0, fixed=2, divisor=1000}) {
     if (unit == null || unit == "") {
       value = Number(value)
+      if(Number.isNaN(value)) {
+        return this.__delNaN(defalutValue, unit)
+      }
       return value !== 0? this.__toFixed({ value, fixed }): 0;
     } else {
       let str = "";
@@ -691,9 +713,15 @@ export default {
         }
       } else if(unit.toLowerCase() == 's') { //秒就不进行转换了
         value = Number(value)
+        if(Number.isNaN(value)) {
+          return this.__delNaN(defalutValue, unit)
+        }
         str = (value !== 0? this.__toFixed({ value, fixed }): 0) + unit;
       } else if(unit.toLowerCase() == 'ms') { //ms最多转换为s
         value = Number(value)
+        if(Number.isNaN(value)) {
+          return this.__delNaN(defalutValue, unit)
+        }
         if(value > 1000) {
           value = value / 1000
           str = this.__toFixed({ value, fixed }) + 's';
@@ -702,6 +730,9 @@ export default {
         }
       } else {
         value = Number(value)
+        if(Number.isNaN(value)) {
+          return this.__delNaN(defalutValue, unit)
+        }
         str = this.__tFormat({value, unit, fixed, divisor});
       }
       return str;
@@ -759,7 +790,6 @@ export default {
     }
 
   },
-
   __getAvatar(account) {
     let info = store.getters.accountsCache[account];
     if (info == null) {
