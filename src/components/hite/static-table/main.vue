@@ -21,7 +21,9 @@
         :header-cell-style="headerCellStyle"
         @row-click="rowClick" @row-dblclick="rowDBClick" header-row-class-name="headerRowClassName"
         :header-cell-class-name="headerCellClassNameFun" :cell-style="config.cellStyleFun ? config.cellStyleFun : null"
-        :row-class-name="config.selectMode == 'single' ? 'rowClassNameCursorPoint' : 'rowClassName'"
+        :row-class-name="tableRowClassName"
+        @cell-mouse-enter="handleCellMouseEnter"
+        @cell-mouse-leave="handleCellMouseLeave"
         cell-class-name="cellClassName" :class="['static-table-wrapper', { 'no-hover': noHover }]"
         :span-method="config.spanMethod" v-if="config.columns && config.columns.length > 0">
         <template v-if="config.dragRow">
