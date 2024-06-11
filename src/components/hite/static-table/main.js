@@ -80,6 +80,7 @@ export default {
       resizeObserver: null,
       // tableData是value的copy，目的是可以在内部操作数据，刷新el-table
       tableData: [],
+      currentIndex: null,
     };
   },
   created() {
@@ -512,6 +513,19 @@ export default {
           })
       }
     },
+    handleCellMouseEnter(row, column, cell, event) {
+      this.currentIndex = row[this.rowKey];
+    },
+    handleCellMouseLeave(row, column, cell, event) {
+      this.currentIndex = null;
+    },
+    tableRowClassName({ row, rowIndex }) {
+      let rowClass = this.config.selectMode == 'single' ? 'rowClassNameCursorPoint' : 'rowClassName'
+      if (row[this.rowKey] === this.currentIndex) {
+        rowClass += ' hover-row-new';
+      }
+      return rowClass
+    }
   },
   computed: {
     // ipFormate(v) {
