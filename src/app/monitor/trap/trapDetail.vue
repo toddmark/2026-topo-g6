@@ -43,7 +43,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="资源名称" prop="resourceId">
-                      <resource-picker v-model="form.resourceId" :meta="'Resource'" :readonly="true" :composeData="getDefaultResource"></resource-picker>
+                      <resource-picker v-model="form.resourceId" :meta="'Resource'" :readonly="true" :composeData="getDefaultResource" recheck></resource-picker>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
