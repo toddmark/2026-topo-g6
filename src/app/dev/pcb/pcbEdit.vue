@@ -14,7 +14,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="型号" prop="model">
-                      <hite-input v-model="form.model" maxlength="20"></hite-input>
+                      <hite-input v-model="form.model"></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
