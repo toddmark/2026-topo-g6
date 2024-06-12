@@ -1270,7 +1270,7 @@ export default {
           itemName: item.itemName,
           alias: item.alias,
           unit: item.unit,
-          key: item.key,
+          key: item.keyValue,
           config: item.config
         }))
       }).then(res => {

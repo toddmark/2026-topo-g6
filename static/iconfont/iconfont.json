@@ -6,6 +6,20 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "40624880",
+      "name": "查看结果",
+      "font_class": "chakanjieguo",
+      "unicode": "e6c1",
+      "unicode_decimal": 59073
+    },
+    {
+      "icon_id": "40584889",
+      "name": "设为基准",
+      "font_class": "shebeijizhun",
+      "unicode": "e6c0",
+      "unicode_decimal": 59072
+    },
+    {
       "icon_id": "40515897",
       "name": "修改类型",
       "font_class": "a-ziyuan11",

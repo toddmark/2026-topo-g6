@@ -228,12 +228,8 @@ export default {
       } else {
         if (val != -1) {
           dataChange = true
-
           formDataService.get(this.formName, val).then(res => {
             if (this.recheck == true) {
-              if(!res.data.metaClass) {
-                return this.data = { id: val, label: "已删除", __deleted: true };
-              }
               let formName = this.__getMetaForm(res.data.metaClass, "RESOURCE", "config");
               if (this.formName == formName) {
                 this.setData(res, val)

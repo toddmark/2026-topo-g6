@@ -63,6 +63,12 @@ export default {
       }
     },
     headerCellStyle: {},
+    highlightCurrentRow: {
+      type: Boolean,
+      default() {
+        return false;
+      }
+    },
   },
   data() {
     return {
@@ -185,6 +191,8 @@ export default {
         this.$forceUpdate();
         this.$emit('selectionChange', this.selection);
       }
+
+      this.$emit('current-change', row);
     },
     onSelectionChange(val) {
       this.selection = val;

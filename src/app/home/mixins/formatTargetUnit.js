@@ -30,9 +30,6 @@ export default {
       }
       if (unit == null || unit == "") {
         value = Number(value)
-        if(Number.isNaN(value)) {
-          return this.__delNaN(defalutValue, targetUnit)
-        }
         return value !== 0? this.__toFixed({ value, fixed }): 0;
       } else {
         let str = "";
@@ -50,15 +47,9 @@ export default {
           }
         } else if(unit.toLowerCase() == 's') { //秒就不进行转换了
           value = Number(value)
-          if(Number.isNaN(value)) {
-            return this.__delNaN(defalutValue, unit)
-          }
           str = (value !== 0? this.__toFixed({ value, fixed }): 0) + (showUnit? unit: '');
         } else if(unit.toLowerCase() == 'ms') { //ms最多转换为s
           value = Number(value)
-          if(Number.isNaN(value)) {
-            return this.__delNaN(defalutValue, unit)
-          }
           if(targetUnit == 's') {
             value = value / 1000
             str = this.__toFixed({ value, fixed }) + (showUnit? 's': '');
@@ -67,9 +58,6 @@ export default {
           }
         } else {
           value = Number(value)
-          if(Number.isNaN(value)) {
-            return this.__delNaN(defalutValue, targetUnit)
-          }
           str = this.__tFormatTarget(value, unit, fixed, targetUnit, divisor, showUnit);
         }
         return str;

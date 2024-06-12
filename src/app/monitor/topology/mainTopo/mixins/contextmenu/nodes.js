@@ -63,7 +63,7 @@ async function contextEvent(mainTopo, type, model) {
     case "config_detail":
       //配置详情
       mainTopo.$toPage({
-        name: "resourceView",
+        name: "resourceShow",
         params: {
           meta: model.resourceClass,
           id: model.resourceId,

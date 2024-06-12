@@ -1,0 +1,177 @@
+import configBackupRuleService from "@/api/operation/configBackupRuleService";
+import NoticeMethodSelect from "@/app/components/noticeMethod/select/index.vue";
+import { getObject, splitString } from "@/utils/index";
+import TaskResourceTable from "./components/taskResourceTable/index.vue";
+import {
+  getTaskDetailDefaultForm,
+  cycleOptions,
+  backupNumberOptions,
+  getTimePickerOptions,
+} from "./utils/config";
+
+export default {
+  name: "BackupTaskDetail",
+  components: {
+    NoticeMethodSelect,
+    TaskResourceTable,
+  },
+  data() {
+    const timePickerOptions = getTimePickerOptions();
+
+    return {
+      form: getTaskDetailDefaultForm(),
+      rules: {
+        label: [{ required: true, message: "不能为空", trigger: "change" }],
+        cycle: [{ required: true, message: "不能为空", trigger: "change" }],
+        time: [{ required: true, message: "不能为空", trigger: "change" }],
+        validity: [{ required: true, message: "不能为空", trigger: "change" }],
+        params: [
+          {
+            required: true,
+            type: "array",
+            message: "不能为空",
+            trigger: "change",
+          },
+        ],
+        // receiver: [{ required: true, message: "不能为空", trigger: "change" }],
+      },
+      originResourceIds: [],
+      cycleOptions,
+      backupNumberOptions,
+      timePickerOptions,
+    };
+  },
+  computed: {
+    // 是否是新增模式
+    ifAddMode() {
+      return this.$route.name.includes("Add");
+    },
+    // 是否是编辑模式
+    ifEditMode() {
+      return this.$route.name.includes("Edit");
+    },
+    // 是否是详情只读模式
+    ifDetailMode() {
+      return this.$route.name.includes("Detail");
+    },
+  },
+  created() {
+    this.init();
+  },
+  methods: {
+    init() {
+      if (this.$route.params.id) {
+        this.queryDetail().then(() => {
+          this.$nextTick(() => {
+            this.$watchPropsChange(["form"]);
+          });
+        });
+      }
+    },
+    queryDetail() {
+      return configBackupRuleService
+        .queryRule({ id: this.$route.params.id })
+        .then((res) => {
+          if (res.status === 200) {
+            this.form = getObject(res.data);
+            const params = this.form.params;
+            this.form.params = params;
+            this.form.receiver = splitString({ data: this.form.receiver });
+            this.originResourceIds = params.map((item) => item.resourceId);
+          } else {
+            this.$errorTip(res.message);
+          }
+        });
+    },
+    async goback() {
+      // if (this.unsave) {
+      //   const { action } = await this.$commonHiteConfirm({
+      //     text: "有数据未保存，要返回吗?",
+      //   });
+
+      //   if (action !== "confirm") return;
+      // }
+
+      this.$backPage({
+        to: {
+          name: "configBackupTasks",
+        },
+        close: true,
+      });
+    },
+    // 跳转到编辑页
+    goEdit() {
+      this.$toPage(
+        {
+          name: "configBackupTasksEdit",
+          params: {
+            id: this.form.id,
+          },
+        },
+        true
+      );
+    },
+    // 保存
+    save() {
+      this.$refs.form.validate(async (valid) => {
+        if (valid) {
+          const { ifAddMode } = this;
+          // 新增、编辑使用不同方法
+          const request = ifAddMode
+            ? configBackupRuleService.addRule
+            : configBackupRuleService.editRule;
+          const form = { ...this.form };
+
+          form.params = form.params.map((param) => {
+            const { ip, resourceId, snmp, ssh, telnet, tftp } = param;
+            return { ip, resourceId, snmp, ssh, telnet, tftp };
+          });
+
+          form.receiver = form.receiver.join(",");
+
+          request(form).then((res) => {
+            if (res.status === 200) {
+              this.$message({
+                message: "保存成功",
+                type: "success",
+              });
+
+              // 新增成功后，跳转至编辑页
+              if (ifAddMode) {
+                this.$toPage(
+                  {
+                    name: "configBackupTasksEdit",
+                    params: {
+                      id: res.data,
+                    },
+                  },
+                  true
+                );
+              } else {
+                // 编辑成功后重新请求当前页数据
+                this.queryDetail().then(() => {
+                  this.$nextTick(() => {
+                    this.unsave = false;
+                  });
+                });
+              }
+            } else {
+              this.$errorTip(res.message);
+            }
+          });
+        } else {
+          return false;
+        }
+      });
+    },
+    // 跳转到添加页
+    goAdd() {
+      this.$toPage({
+        name: "configBackupTasksAdd",
+      });
+    },
+    cycleChange(val) {
+      this.form.time = "";
+    },
+  },
+};

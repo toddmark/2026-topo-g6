@@ -263,25 +263,19 @@ export default {
 
           const selectedNodes = this.graph.findAllByState('node', 'selected');
           if (selectedNodes.length > 1) {
-            const layoutItem = layoutConfig[topoToolVue.layoutType];
-            if (topoToolVue.layoutType === 'dagre') {
-              // 树形不支持局部布局
-              this.graph.updateLayout(layoutItem);
-            } else {
-              const subgraphLayout = new G6.Layout[layoutItem.type](layoutItem);
+            const subgraphLayout = new G6.Layout[layoutConfig[topoToolVue.layoutType].type](layoutConfig[topoToolVue.layoutType]);
 
-              subgraphLayout.init({
-                nodes: selectedNodes.filter(item => !item.getModel().config.isLock).map(item => item.getModel()),
-                // edges: selectedEdges,
-              });
+            subgraphLayout.init({
+              nodes: selectedNodes.filter(item => !item.getModel().config.isLock).map(item => item.getModel()),
+              // edges: renderData.edges,
+            });
 
 
-              // 执行布局
-              subgraphLayout.execute();
+            // 执行布局
+            subgraphLayout.execute();
 
-              // 图实例根据数据更新节点位置
-              this.graph.positionsAnimate();
-            }
+            // 图实例根据数据更新节点位置
+            this.graph.positionsAnimate();
             return;
           }
 
@@ -320,6 +314,26 @@ export default {
 
             // 图实例根据数据更新节点位置
             this.graph.positionsAnimate();
+
+            // //! 离谱，但是有效 http://192.168.7.24:8585/browse/NMS2-1977?filter=10306
+            // setTimeout(() => {
+            //   if (topoToolVue.layoutType === 'force') {
+            //     const subgraphLayout = new G6.Layout[topoToolVue.layoutType](layoutConfig[topoToolVue.layoutType]);
+            //     subgraphLayout.init({
+            //       nodes: renderDataNodes,
+            //       combos: renderData.combos.filter(item => !item.config.isLock),
+            //       // edges: renderData.edges,
+            //     });
+            //     // 执行布局
+            //     subgraphLayout.execute();
+            //     // 图实例根据数据更新节点位置
+            //     this.graph.positionsAnimate();
+
+            //   }
+
+            //   // for refresh node animation
+            //   this.graph.changeData(renderData);
+            // }, 200)
           }
 
 

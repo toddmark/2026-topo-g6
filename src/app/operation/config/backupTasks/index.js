@@ -1,0 +1,356 @@
+import configBackupRuleService from "@/api/operation/configBackupRuleService";
+import { splitString, getString } from "@/utils/index";
+import ExecDialog from "./components/execDialog/index.vue";
+import { getExecDialog, cycle2CN } from "./utils/config";
+import { queryExecResourceList, getLastTask } from "./utils/request";
+
+export default {
+  name: "backupTasks",
+  components: { ExecDialog },
+  computed: {},
+  data() {
+    return {
+      multipleSelection: [],
+      tableConfig: {
+        selectMode: "multi",
+        refresh: {
+          topics: "report_rule_change",
+        },
+        cellStyleFun: ({ row, column, rowIndex, columnIndex }) => {
+          if (column.property == "status") {
+            if (row.status == "0") {
+              return { color: "#67C8FF" };
+            } else if (row.status == "1") {
+              return { color: "#FFF84F" };
+            } else if (row.status == "2") {
+              return { color: "#59E443" };
+            } else if (row.status == "3") {
+              return { color: "#E46043" };
+            }
+          } else if (column.property == "enable") {
+            if (row.enable == "1") {
+              return { color: "#59E443" };
+            } else {
+              return { color: "#E46043" };
+            }
+          }
+        },
+        columns: [
+          {
+            name: "label",
+            label: "规则名称",
+            width: 120,
+            type: "router",
+            router: { name: "configBackupTasksDetail", params: "id" },
+          },
+          {
+            name: "enable",
+            label: "管理状态",
+            type: "template",
+            options: [
+              { label: "启用", value: true },
+              { label: "停用", value: false },
+            ],
+            width: 100,
+          },
+          {
+            name: "cycle",
+            label: "备份周期",
+            type: "template",
+            width: 80,
+          },
+          {
+            name: "nextTime",
+            label: "下次更新时间",
+            type: Date,
+            width: 100,
+          },
+          { name: "backupTime", label: "最近执行时间", type: Date, width: 100 },
+          {
+            name: "status",
+            label: "最近执行状态",
+            width: 130,
+            widthFixed: true,
+            type: "template",
+            sortable: false,
+          },
+          { name: "updatedTime", label: "更新时间", type: Date, width: 100 },
+        ],
+        operation: {
+          width: 150,
+          actions: [
+            {
+              name: "start",
+              label: "启用",
+              icon: "start",
+              act: this.enable,
+              hide: true,
+              validate: (row, index) => !row.enable,
+            },
+            {
+              name: "stop",
+              label: "停用",
+              icon: "stop",
+              act: this.enable,
+              hide: true,
+              validate: (row, index) => row.enable,
+            },
+            {
+              name: "gen",
+              label: "执行",
+              icon: "gen-report",
+              act: this.openExecDialog,
+              hide: true,
+              validate: (row, index) => row.status !== "1",
+            },
+            {
+              name: "gen",
+              label: "停止",
+              icon: "&#xe6c2",
+              act: this.openExecDialog,
+              hide: true,
+              validate: (row, index) => row.status === "1",
+            },
+            {
+              name: "edit",
+              label: "查看最近结果",
+              icon: "&#xe6c1",
+              act: this.openLastResult,
+            },
+            {
+              name: "edit",
+              label: "编辑",
+              icon: "edit",
+              act: this.edit,
+              validate: (row, index) => {
+                return !row.enable;
+              },
+            },
+            {
+              name: "del",
+              label: "删除",
+              icon: "delete",
+              act: this.del,
+              validate: (row, index) => {
+                return !row.enable;
+              },
+            },
+          ],
+        },
+        sort: { column: "updatedTime", order: "desc" },
+      },
+      page: [],
+      cycle2CN,
+      execDialog: getExecDialog(),
+    };
+  },
+  created() {
+    // this.init();
+  },
+  methods: {
+    getTaskList(config) {
+      return configBackupRuleService.queryRuleList(config).then((res) => {
+        if (res.status == 200) {
+          this.page = res.data.rows;
+          this.tableConfig.total = res.data.total;
+        } else {
+          this.$errorTip(res.message);
+        }
+      });
+    },
+    add() {
+      this.$toPage({
+        name: "configBackupTasksAdd",
+      });
+    },
+    edit({ id }) {
+      this.$toPage({
+        name: "configBackupTasksEdit",
+        params: {
+          id,
+        },
+      });
+    },
+    batchDel() {
+      let selection = this.$refs.table.getSelection();
+      if (selection.length == 0) {
+        this.$message({
+          message: "请至少选择一条记录，再批量删除",
+          type: "warning",
+        });
+        return;
+      }
+      selection = selection.filter((sel) => !sel.enable);
+      if (selection.length === 0) {
+        this.$message({
+          message: "没有停用规则，不能进行删除",
+          type: "warning",
+        });
+        return;
+      }
+      this.$hiteConfirm("确认删除吗?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          this.multipleSelection = selection.map((item) => item.id);
+          configBackupRuleService
+            .deleteRule(this.multipleSelection)
+            .then((res) => {
+              if (res.status === 200) {
+                this.$deleteInfo(res.data);
+                this.$refs.table.reloadData();
+              } else {
+                this.$errorTip("删除失败:" + res.message);
+              }
+            });
+        })
+        .catch(() => {
+          this.$message({
+            type: "info",
+            message: "已取消操作",
+          });
+        });
+    },
+    openExecDialog(row) {
+      this.execDialog.visible = true;
+      this.execDialog.loading = true;
+      this.execDialog.row = row;
+      this.execDialog.title = "立即执行";
+
+      queryExecResourceList(row)
+        .then((params) => {
+          this.execDialog.resourceList = params;
+        })
+        .finally(() => {
+          this.execDialog.loading = false;
+        });
+    },
+    openLastResult(row) {
+      this.execDialog.visible = true;
+      this.execDialog.loading = true;
+      this.execDialog.row = row;
+      this.execDialog.showBtn = false;
+      this.execDialog.title = "最近结果";
+
+      getLastTask(row)
+        .then((params) => {
+          this.execDialog.resourceList = params;
+        })
+        .finally(() => {
+          this.execDialog.loading = false;
+        });
+    },
+    closeExecDialog() {
+      this.execDialog = getExecDialog();
+    },
+    enable(row) {
+      configBackupRuleService.enable(row).then((res) => {
+        if (res.status === 200) {
+          this.$message({
+            message: row.enable ? "停用成功" : "启用成功",
+            type: "success",
+          });
+          this.$refs.table.reloadData();
+        } else {
+          this.$errorTip(
+            (row.enable ? "停用失败：" : "启用失败：") + res.message
+          );
+        }
+      });
+    },
+    stop(row) {
+      configBackupRuleService.enable(row).then((res) => {
+        if (res.status === 200) {
+          this.$message({
+            message: row.enable == 1 ? "停用成功" : "启用成功",
+            type: "success",
+          });
+        } else {
+          // this.$message({
+          //   message: (row.enable == 1? '停用失败：': '启用失败：') + res.message,
+          //   type: 'error'
+          // });
+          this.$errorTip(
+            (row.enable == 1 ? "停用失败：" : "启用失败：") + res.message
+          );
+        }
+      });
+    },
+    del(row) {
+      if (row.enable) {
+        this.$message({
+          message: "规则启用状态，不能删除",
+          type: "warning",
+        });
+        return;
+      }
+      this.$hiteConfirm("确认删除吗?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          configBackupRuleService.deleteRule([row.id]).then((res) => {
+            if (res.status === 200) {
+              this.$deleteInfo(res.data);
+              this.$refs.table.reloadData();
+            } else {
+              this.$errorTip("删除失败:" + res.message);
+            }
+          });
+        })
+        .catch(() => {
+          this.$message({
+            type: "info",
+            message: "已取消操作",
+          });
+        });
+    },
+    getEnableStatusColor(status) {
+      if (status) {
+        return "green-column";
+      } else {
+        return "red-column";
+      }
+    },
+    getStatusColor(status) {
+      if (status == "1") {
+        return "yellow-column";
+      } else if (status == "2") {
+        return "green-column";
+      } else if (status == "3") {
+        return "red-column";
+      }
+    },
+    translateStatus(status) {
+      if (status == "1") {
+        return "进行中";
+      } else if (status == "2") {
+        return "成功";
+      } else if (status == "3") {
+        return "失败";
+      }
+    },
+    refresh() {
+      this.$refs.table.reloadData();
+    },
+    translateCycle(row) {
+      const { cycle, time } = row;
+      const ifShowHHmm = ["day", "week", "month"].includes(cycle);
+      let cycleString = cycle2CN[row.cycle];
+
+      if (ifShowHHmm) {
+        const splitedTime = splitString({ data: time, symbol: " " });
+        const HHmm = getString(splitedTime[1]);
+        cycleString += ` ${HHmm}`;
+      } else {
+        const date = getString(time);
+        cycleString = date;
+      }
+
+      return cycleString;
+    },
+  },
+};

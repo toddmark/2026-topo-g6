@@ -1,0 +1,91 @@
+<template>
+  <fragment>
+    <div class="compare container">
+      <div class="main-wrapper">
+        <div class="main-content">
+          <div class="btns">
+            <hite-button :loading="exporting" @click="exportResult"
+              >导出结果</hite-button
+            >
+          </div>
+          <div class="compare-monaco-diff">
+            <MonacoDiff
+              :originalText="sourceContent"
+              :modifiedText="targetContent"
+            >
+              <template slot="header">
+                <MonacoDiffHeader
+                  :leftText="sourceTitle"
+                  :rightText="targetTitle"
+                />
+              </template>
+            </MonacoDiff>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="screenshot" ref="compareMonacoDiff">
+      <MonacoDiff
+        :originalText="sourceContent"
+        :modifiedText="targetContent"
+        ref="monacoDiff"
+      >
+        <template slot="header">
+          <MonacoDiffHeader :leftText="sourceTitle" :rightText="targetTitle" />
+        </template>
+      </MonacoDiff>
+    </div>
+  </fragment>
+  <!-- <div>
+    <div class="btns">
+      <hite-button :loading="exporting" @click="exportResult"
+        >导出结果</hite-button
+      >
+    </div>
+    <div
+      v-if="compareMonacoDiffShowing"
+      class="compare-monaco-diff"
+      ref="compareMonacoDiff"
+    >
+      <MonacoDiff
+        :originalText="sourceContent"
+        :modifiedText="targetContent"
+        ref="monacoDiff"
+      >
+        <template slot="header">
+          <MonacoDiffHeader :leftText="sourceTitle" :rightText="targetTitle" />
+        </template>
+      </MonacoDiff>
+    </div>
+  </div> -->
+</template>
+<script src="./compare.js"></script>
+<style lang="scss" scoped>
+.compare {
+  font-size: 14px;
+  .main-wrapper {
+    padding-bottom: 24px;
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      .compare-monaco-diff {
+        flex: 1;
+        margin-top: 8px;
+        position: relative;
+      }
+    }
+  }
+}
+
+.screenshot {
+  position: fixed;
+  left: 0;
+  top: 1000vh;
+  width: 1600px;
+  ::v-deep {
+    .monaco-diff-container {
+      display: block;
+    }
+  }
+}
+</style>

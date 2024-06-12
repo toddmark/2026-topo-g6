@@ -3,6 +3,7 @@ const path = require('path')
 const utils = require('./utils')
 const config = require('../config')
 const { VueLoaderPlugin } = require('vue-loader')
+const MonacoWebpackPlugin = require('monaco-editor-webpack-plugin')
 const vueLoaderConfig = require('./vue-loader.conf')
 const HappyPack = require('happypack')
 require('babel-polyfill')
@@ -108,6 +109,8 @@ module.exports = {
     ]
   },
   plugins: [
+    new MonacoWebpackPlugin(),
+
     new HappyPack({
       // 用唯一的标识符 id 来代表当前的 HappyPack 是用来处理一类特定的文件
       id: 'babel',
