@@ -151,6 +151,7 @@
                       <notice-method-select
                         v-model="form.receiver"
                         noticeType="configUpdate"
+                        :readonly="ifDetailMode"
                       />
                     </hite-form-item> </hite-col
                 ></hite-row>
