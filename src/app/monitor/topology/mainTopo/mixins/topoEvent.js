@@ -1,7 +1,7 @@
 import G6 from "@antv/g6";
 import service from "@/api/display/indicator.js";
 import { topoNodeData } from "../../constant";
-import { edgesToServer, formatBytes, formatEdgeColor, getPosIndex, isFloatImgById, isVirtualNode } from "../../g6Assets/utils";
+import { edgesToServer, formatBytes, formatEdgeColor, getPosIndex, isActiveTooltip, isFloatImgById, isVirtualNode } from "../../g6Assets/utils";
 import { debounce, throttle } from "lodash";
 import { getTopology } from "@/api/topology";
 
@@ -23,18 +23,13 @@ export default {
       const model = item.getModel();
       const { id } = model;
 
-      const { config, resourceId, } = item.getModel();
+      const { config, resourceId } = item.getModel();
       const mode = this.graph.getCurrentMode();
-
 
       if (resourceId && mode === 'default' && !config?.hasDeleted) {
         const tipObj = {};
         let params = [];
         if (config?.tipInfo?.length > 0) {
-          if (config.tipInfo.every(item => item.checked === false)) {
-            // *配置了，但又不选中，那么无事发生
-            return;
-          }
           params = config.tipInfo.map(item => {
             tipObj[item.name] = { ...item };
             return item.name
@@ -413,6 +408,7 @@ export default {
           edge.update({
             controlPoints
           })
+          console.log('!!!',);
         }
       });
 
@@ -441,7 +437,9 @@ export default {
         // 处理 tooltip 中的数据展示
         const name = evt.target.get('name');
 
+        // if (isActiveTooltip(name)) {
         timerMouseEnter(evt);
+        // }
 
         const { item } = evt;
         const { id } = item.getModel();

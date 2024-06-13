@@ -872,6 +872,18 @@ const formatEdgeColor = (edgeModel) => {
   return result;
 }
 
+const isActiveTooltip = (name) => {
+  //! 这方法不合理，引用而不使用了！
+  if (!name) {
+    return false;
+  }
+  const result = ['node-image-shape', 'edge-shape', 'node-text-shape',
+    'alarm-marker-shape', 'alarm-text-shape',
+    'card-node-rect-key-shape', 'card-node-image-shape',
+    'delete-node-image-shape', 'node-rect-shape', 'breath-circle-shape', 'circle-shape'].
+    some(item => name.includes(item))
+  return result;
+}
 
 const getPosIndex = (target, edgeShape) => {
   let wantPos = 0;
@@ -928,6 +940,7 @@ export {
   AlarmLevel,
   formatEdgeLabel,
   formatEdgeColor,
+  isActiveTooltip,
   getPosIndex,
   isWholeNetTopo,
   formatBytes,

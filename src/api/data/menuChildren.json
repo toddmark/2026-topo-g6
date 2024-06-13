@@ -746,5 +746,65 @@
       "url": "dev/pcb/pcbDetail.vue",
       "title": "板卡详情"
     }
+  ],
+  "configChangingNotice": [
+    {
+      "name": "configChangingNoticeAdd",
+      "path": "add",
+      "url": "operation/config/changingNotice/detail.vue",
+      "title": "新增配置变更通知"
+    },
+    {
+      "name": "configChangingNoticeEdit",
+      "path": "edit/:id",
+      "url": "operation/config/changingNotice/detail.vue",
+      "title": "编辑配置变更通知"
+    },
+    {
+      "name": "configChangingNoticeDetail",
+      "path": "detail/:id",
+      "url": "operation/config/changingNotice/detail.vue",
+      "title": "配置变更通知详情"
+    }
+  ],
+  "configBackupTasks": [
+    {
+      "name": "configBackupTasksDetail",
+      "path": "detail/:id",
+      "url": "operation/config/backupTasks/detail.vue",
+      "title": "配置备份任务详情"
+    },
+    {
+      "name": "configBackupTasksAdd",
+      "path": "add",
+      "url": "operation/config/backupTasks/detail.vue",
+      "title": "新增备份任务"
+    },
+    {
+      "name": "configBackupTasksEdit",
+      "path": "edit/:id",
+      "url": "operation/config/backupTasks/detail.vue",
+      "title": "编辑备份任务"
+    }
+  ],
+  "configCheck": [
+    {
+      "name": "configCheckBackup",
+      "path": "backup/:id",
+      "url": "operation/config/check/backup.vue",
+      "title": "配置列表"
+    },
+    {
+      "name": "configCheckCompare",
+      "path": "compare/:sourceId/:targetId",
+      "url": "operation/config/check/compare.vue",
+      "title": "配置对比"
+    },
+    {
+      "name": "changeCheckMonitor",
+      "path": "monitor",
+      "url": "operation/config/check/monitor.vue",
+      "title": "配置变更监测"
+    }
   ]
 }

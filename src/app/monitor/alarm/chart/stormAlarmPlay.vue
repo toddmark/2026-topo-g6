@@ -214,9 +214,8 @@ export default {
               img: this.__getMetaIcon(item.metaClass),
               width: 50,
               config: {
-                nodeLabelType: ["labelName"], // 联动配置：a1
+                nodeLabelType: ["labelName"],
                 hasDeleted: !item.existResource,
-                customLabel: item.label // 联动配置：a2
               },
               alarmCount: 0,
               style: {
