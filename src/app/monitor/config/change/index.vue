@@ -1,6 +1,12 @@
 <template>
   <div class="container">
     <div class="main-wrapper">
+      <div v-if="exportData.exporting" class="progress-container">
+        <el-progress
+          :stroke-width="4"
+          :percentage="exportData.percentage"
+        ></el-progress>
+      </div>
       <div class="main-content">
         <hite-main-table
           ref="table"
@@ -9,19 +15,12 @@
           @load="queryList"
         >
           <template #headers>
-            <hite-button @click="exportList">导出</hite-button>
+            <hite-button :loading="exportData.exporting" @click="exportList"
+              >导出</hite-button
+            >
             <hite-button @click="batchDel">删除</hite-button>
           </template>
           <template slot-scope="scope" slot="row">
-            <span
-              v-if="scope.column.name == 'status'"
-              :class="changeStatusColor(scope.row.status)"
-            >
-              <hite-enum
-                :value="scope.row.status"
-                :options="scope.column.options"
-              ></hite-enum>
-            </span>
             <span v-if="scope.column.name == 'resourceLabel'">
               <a
                 style="color: #18afff"
@@ -39,8 +38,21 @@
         ></hite-beeper>
       </div>
     </div>
+    <MonacoDiffShot
+      v-if="exportData.ifShowDiffShot"
+      ref="monacoDiffShot"
+      :sourceContent="exportData.sourceContent"
+      :targetContent="exportData.targetContent"
+      :sourceTitle="exportData.sourceTitle"
+      :targetTitle="exportData.targetTitle"
+      :fileName="exportData.fileName"
+      @expored="diffShotExpored"
+    />
   </div>
 </template>
 <script src="./index.js"></script>
-<style lang="scss" scoped></style>
-./configDetails.js./configDetails.js
+<style lang="scss" scoped>
+.progress-container {
+  padding-bottom: 8px;
+}
+</style>

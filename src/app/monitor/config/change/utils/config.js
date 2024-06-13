@@ -46,3 +46,19 @@ export const getManagementTableConfig = (params = {}) => {
     sort: { column: "updatedTime", order: "desc" },
   };
 };
+
+export const getExportData = () => {
+  return {
+    selection: [], // 选中项
+    exportedCount: 0, // 已导出计数
+    exporting: false, // 是否正在导出，按钮loading
+    ifShowDiffShot: false, // 是否显示diffShot
+    fileName: "", // 导出文件名
+    sourceContent: "", // 左边内容
+    targetContent: "", // 右边内容
+    sourceTitle: "", // 左边标题
+    targetTitle: "", // 右边标题
+    exportQueue: [], // 待导出数据的队列
+    percentage: 0, // 导出进度 0-100
+  };
+};
