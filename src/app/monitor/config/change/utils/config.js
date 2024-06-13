@@ -8,20 +8,24 @@ export const getManagementTableConfig = (params = {}) => {
         name: "resourceLabel",
         label: "资源名称",
         type: "template",
+        width: 150,
       },
       {
         name: "ip",
         label: "管理IP",
+        width: 130,
       },
       {
         name: "recordLabel",
         label: "当前配置名称",
+        width: 250,
       },
       {
         name: "compareRecordLabel",
         label: "比对配置名称",
+        width: 250,
       },
-      { name: "updatedTime", type: "Date", label: "变更监测时间" },
+      { name: "updatedTime", type: "Date", width: 170, label: "变更监测时间" },
     ],
     operation: {
       width: 120,

@@ -1,13 +1,13 @@
 import configBackupResourceService from "@/api/operation/configBackupResourceService";
 import utils from "@/utils/utils";
-import { getManagementTableConfig } from "./utils/config";
+import { getHistoryTableConfig } from "./utils/config";
 const { uuid } = utils;
 
 export default {
   name: "ConfigCheck",
   data() {
     return {
-      tableConfig: getManagementTableConfig({ vm: this }),
+      tableConfig: getHistoryTableConfig({ vm: this }),
       page: [],
       multipleSelection: [],
     };
@@ -89,7 +89,13 @@ export default {
 
       this.del(selection.map((item) => item.id));
     },
-    changeStatusColor() {},
+    getMonitorStateColor(monitorState) {
+      if (monitorState) {
+        return "green-column";
+      } else {
+        return "red-column";
+      }
+    },
     refreshData() {},
   },
 };

@@ -5,10 +5,14 @@ export const getManagementTableConfig = (params = {}) => {
     selectMode: "multi",
     columns: [
       {
-        name: "label",
+        name: "ruleLabel",
         label: "规则名称",
         type: "router",
-        router: { name: "configBackupTasksDetail", params: "id" },
+        router: {
+          name: "configBackupTasksDetail",
+          params: "id",
+          params: [{ paramKey: "id", key: "ruleId" }],
+        },
       },
       {
         name: "resourceLabel",
@@ -19,22 +23,20 @@ export const getManagementTableConfig = (params = {}) => {
         label: "管理IP",
       },
       {
-        name: "label",
+        name: "quantity",
         label: "备份数量",
         type: "router",
-        router: { name: "configCheckBackup", params: "id" },
+        router: {
+          name: "configCheckBackup",
+          params: [{ paramKey: "id", key: "id" }],
+        },
       },
       {
-        name: "status",
+        name: "monitorState",
         label: "配置变更监测",
         type: "template",
-        options: [
-          { value: "0", label: "执行失败" },
-          { value: "1", label: "未执行" },
-          { value: "2", label: "进行中" },
-        ],
       },
-      { name: "description", label: "最近备份时间" },
+      { name: "backupTime", type: "Date", label: "最近备份时间" },
     ],
     operation: {
       width: 120,
@@ -64,28 +66,22 @@ export const getHistoryTableConfig = (params = {}) => {
         name: "resourceLabel",
         label: "资源名称",
         type: "template",
+        width: 150,
       },
       {
         name: "ip",
         label: "管理IP",
+        width: 130,
       },
       {
-        name: "label",
+        name: "quantity",
         label: "备份数量",
         type: "router",
         router: { name: "configCheckBackup", params: "id" },
+        width: 110,
       },
-      {
-        name: "status",
-        label: "配置变更监测",
-        type: "template",
-        options: [
-          { value: "0", label: "执行失败" },
-          { value: "1", label: "未执行" },
-          { value: "2", label: "进行中" },
-        ],
-      },
-      { name: "description", label: "最近备份时间" },
+      { name: "backupTime", label: "备份转移时间", type: "Date", width: 170 },
+      { name: "updatedTime", label: "配置转移时间", type: "Date", width: 170 },
     ],
     operation: {
       width: 120,
