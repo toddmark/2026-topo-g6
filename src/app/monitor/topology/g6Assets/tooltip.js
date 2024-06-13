@@ -1,5 +1,4 @@
 import G6 from '@antv/g6';
-import { isActiveTooltip } from './utils';
 
 const tooltip = () => {
   return new G6.Tooltip({
@@ -20,16 +19,6 @@ const tooltip = () => {
       // 示意图元不响应
       if (!model?.resourceId) {
         return false;
-      }
-
-      if (isActiveTooltip(evt.target.cfg.name) && model.resourceId) {
-        // let isShowArr = model.config?.tipInfo?.filter(item => item.checked) || [];
-        // console.log("🚀 ~ tooltip ~ isShowArr:", model.config, isShowArr)
-        // if (isShowArr.length > 0) {
-        //   return true;
-        // } else {
-        //   return false;
-        // }
       }
 
       return true;
