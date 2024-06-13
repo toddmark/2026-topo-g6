@@ -603,7 +603,7 @@ export default {
             this.$message.warning("分组连线不可编辑");
             return;
           }
-          const result = edgesToServer([item])[0];
+          const result = edgesToServer([item], false)[0];
           this.$refs["rightAttrBox"].toggleVisible(result, this.config);
           this.editId = model.id;
         }
@@ -849,7 +849,6 @@ export default {
         this.graph.fitView(20, false, true);
         this.changeLoading(false);
       })
-
 
       window.onresize = () => {
         if (!graph || graph.get('destroyed')) return;

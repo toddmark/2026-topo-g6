@@ -301,7 +301,6 @@ export default {
               !item.config.isLock &&
               (item.comboId ? !lockedCombos.includes(item.comboId) : true)
             );
-            console.log("🚀 ~ emitToolsClick ~ renderDataNodes:", renderDataNodes)
 
             subgraphLayout.init({
               nodes: renderDataNodes,
