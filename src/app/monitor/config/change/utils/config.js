@@ -14,16 +14,14 @@ export const getManagementTableConfig = (params = {}) => {
         label: "管理IP",
       },
       {
-        name: "status",
-        label: "配置变更监测",
-        type: "template",
-        options: [
-          { value: "0", label: "执行失败" },
-          { value: "1", label: "未执行" },
-          { value: "2", label: "进行中" },
-        ],
+        name: "recordLabel",
+        label: "当前配置名称",
       },
-      { name: "description", label: "最近备份时间" },
+      {
+        name: "compareRecordLabel",
+        label: "比对配置名称",
+      },
+      { name: "updatedTime", type: "Date", label: "变更监测时间" },
     ],
     operation: {
       width: 120,
