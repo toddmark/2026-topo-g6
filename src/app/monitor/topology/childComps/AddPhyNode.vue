@@ -245,7 +245,7 @@ export default {
             let edge = {
               ...item,
               id: `temp_${item.id}`,
-              config: { resourceInfo: null },
+              config: { resourceInfo: null, arrow: "topo-line" },
               source: "",
               target: "",
               label: item.label,

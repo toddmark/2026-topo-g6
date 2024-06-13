@@ -205,7 +205,6 @@ export default {
       setTimeout(() => {
         const data = {
           nodes: serverData.deviceList.map((item) => {
-            console.log("🚀 ~ nodes:serverData.deviceList.map ~ item:", item)
             allResourceId.push(item.id);
 
             return {

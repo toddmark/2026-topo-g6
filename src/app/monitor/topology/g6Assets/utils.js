@@ -118,7 +118,7 @@ const nodesToG6 = (serverNodesData) => {
 
 
 // 链路对象到表结构
-const edgesToServer = (g6EdgesData) => {
+const edgesToServer = (g6EdgesData, clearId = true) => {
   const result = [];
   g6EdgesData.forEach(item => {
     const { id, source, target, type, style } = item.getModel();
@@ -131,7 +131,9 @@ const edgesToServer = (g6EdgesData) => {
     } else if (source.includes('temp')) {
       // 新建的节点还未入库
       tempLine.tempFromId = source;
-      delete tempLine.fromId;
+      if (clearId) {
+        delete tempLine.fromId;
+      }
     }
 
     // target
@@ -140,7 +142,9 @@ const edgesToServer = (g6EdgesData) => {
     } else if (target.includes('temp')) {
       // 新建的节点还未入库
       tempLine.tempToId = target;
-      delete tempLine.toId;
+      if (clearId) {
+        delete tempLine.toId;
+      }
     }
 
     // id
@@ -150,7 +154,9 @@ const edgesToServer = (g6EdgesData) => {
         id: parseInt(id),
       };
     } else {
-      delete tempLine.id
+      if (clearId) {
+        delete tempLine.id
+      }
     }
 
     if (style) {
@@ -195,10 +201,16 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph) => {
 
 
     let tempId = "";
+
     if (id === undefined) {
       tempId = `temp_${(Math.random() + 1).toString(36).substring(7)}_${new Date().getSeconds()}`;
     } else {
-      tempId = `${id.toString().includes('edge') ? id : (id || resourceId) + '-edge'}`;
+      // !如果编辑未保存的临时节点，那么不修改id
+      if (id.toString().includes('temp')) {
+        tempId = id;
+      } else {
+        tempId = `${id.toString().includes('edge') ? id : (id || resourceId) + '-edge'}`;
+      }
     }
 
     let resultLabel = '';
@@ -297,6 +309,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph) => {
 
 
     if (edge.type === 'topo-polyline') {
+      // 折线
       edge.style.startArrow = false;
       edge.style.endArrow = false;
     } else {
@@ -309,9 +322,15 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph) => {
         const end = edge.config.arrow === "right";
 
         const result = formatEdgeColor(edge);
+        const currentNodes = graph?.getNodes();
 
         if (isAll || start) {
-          const fromNode = graph?.findById(edge.source.toString());
+          let fromNode = graph?.findById(edge.source.toString());
+          if (!fromNode && currentNodes) {
+            fromNode = currentNodes.filter(
+              (item) => item.getModel().resourceId.toString() === edge.source.toString()
+            )[0];
+          }
           let width = 50;
           if (fromNode) {
             const model = fromNode.getModel();
@@ -337,13 +356,18 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph) => {
             path: G6.Arrow.vee(10, 10, 25),
             fill: result.stroke,
             stroke: result.stroke,
-            d: 25,
+            d: 1, // do not use 0, there is a strange render bug.
             opacity: 0,
           };
         }
 
         if (isAll || end) {
-          const toNode = graph?.findById(edge.target.toString());
+          let toNode = graph?.findById(edge.target.toString());
+          if (!toNode && currentNodes) {
+            toNode = currentNodes.filter(
+              (item) => item.getModel().resourceId.toString() === edge.target.toString()
+            )[0];
+          }
           let width = 50;
           if (toNode) {
             const model = toNode.getModel();
@@ -364,12 +388,11 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph) => {
           }
 
         } else {
-          // edge.style.endArrow = false;
           edge.style.endArrow = {
             path: G6.Arrow.vee(10, 10, 25),
             fill: result.stroke,
             stroke: result.stroke,
-            d: 25,
+            d: 1, // do not use 0, there is a strange render bug.
             opacity: 0,
           };
         }

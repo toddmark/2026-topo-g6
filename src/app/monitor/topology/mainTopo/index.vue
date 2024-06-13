@@ -1304,7 +1304,7 @@ export default {
       if (item) {
         const model = item.getModel();
         const { x, y, img, config } = nodeData;
-        const newModel = {
+        let newModel = {
           ...model,
           ...nodeData,
         };
@@ -1329,6 +1329,19 @@ export default {
           } else {
             item.unlock();
           }
+        }
+
+        if (newModel.id.includes("temp") && item.getType() === "edge") {
+          const currentNodes = this.graph.getNodes();
+          const sourceNode = currentNodes.filter(
+            (item) => item.getModel().resourceId.toString() === newModel.source
+          )[0];
+          const targetNode = currentNodes.filter(
+            (item) => item.getModel().resourceId.toString() === newModel.target
+          )[0];
+
+          newModel.source = sourceNode.getModel().id;
+          newModel.target = targetNode.getModel().id;
         }
 
         this.graph.updateItem(item, newModel);

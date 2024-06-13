@@ -1628,7 +1628,6 @@ export default {
     gap: 4px;
   }
   .full-columns {
-    margin-right: -4px;
     .card-panel {
       img {
         width: 14px;

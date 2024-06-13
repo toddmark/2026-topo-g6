@@ -169,7 +169,7 @@ const TopoNode = (options, unregister) => {
               let ruleStrLen = regStr.test(label) ? 8 : 15;
               ruleStrLen = Math.round(width * ruleStrLen / 50);
 
-              group.addShape('text', {
+              const textShape = group.addShape('text', {
                 attrs: {
                   // ...style,
                   x: (width + width + 2) / 2,
@@ -185,6 +185,10 @@ const TopoNode = (options, unregister) => {
                 zIndex: 999,
                 name: `card-node-text-shape-${i}`,
               });
+
+              if (textShape.getBBox().width > (width * 2)) {
+                textShape.attr('text', label.substr(0, ruleStrLen - 4) + '...');
+              }
 
             }
           }
