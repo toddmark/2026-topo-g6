@@ -24,7 +24,7 @@ export default {
         },
         selectMode: "multi",
         columns: [
-          { name: "model", label: "型号", width: 100, type: "router", router: { name: "pcbDetail", params: "id" } },
+          { name: "model", label: "板卡型号", width: 100, type: "router", router: { name: "pcbDetail", params: "id" } },
           { name: "resourceClass", label: "资源类型", type: "enum", options: this.resourceClassOptions, width: 100 },
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
           { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true},
