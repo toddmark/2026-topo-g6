@@ -22,6 +22,10 @@ export default {
       type: String,
       default: "",
     },
+    fileName: {
+      type: String,
+      default: "",
+    },
     autoExport: {
       type: Boolean,
       default: true,
@@ -37,7 +41,7 @@ export default {
   },
   methods: {
     async export() {
-      await exportResult({ vm: this });
+      await exportResult({ vm: this, fileName: this.fileName });
     },
     exportAndEmit() {
       if (this.autoExport) {

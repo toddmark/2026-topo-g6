@@ -2,7 +2,8 @@ import html2canvas from "html2canvas";
 import JsPdf from "jspdf";
 import { timeoutPromise } from "@/utils/index";
 
-const exportPdf = (canvas) => {
+const exportPdf = (params) => {
+  const { canvas, fileName = "导出pdf" } = params;
   // a4纸的正常尺寸是宽592.28，高是841.89，这里针对我自己的项目将宽高调换了
   const pageWidth = 592.28;
   const pageHeight = 841.89;
@@ -43,7 +44,7 @@ const exportPdf = (canvas) => {
     }
   }
   // 调用save方法生成pdf文件
-  PDF.save("导出pdf" + ".pdf");
+  PDF.save(fileName + ".pdf");
 };
 
 const exportJpg = (canvas) => {
@@ -61,7 +62,7 @@ const exportJpg = (canvas) => {
   document.body.removeChild(link);
 };
 
-export const exportResult = async ({ vm }) => {
+export const exportResult = async ({ vm, fileName }) => {
   const element = vm.$refs.compareMonacoDiff;
   const monacoDiffDom = vm.$refs.monacoDiff.$refs.monacoDiffDom;
   const diffEditor = vm.$refs.monacoDiff.monacoDiffIns.diffEditor;
@@ -93,5 +94,5 @@ export const exportResult = async ({ vm }) => {
   // 使用html2canvas进行截图
   const canvas = await html2canvas(element, html2canvasOptions);
 
-  exportPdf(canvas);
+  exportPdf({ canvas, fileName });
 };

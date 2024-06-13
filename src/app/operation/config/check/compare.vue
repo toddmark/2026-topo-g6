@@ -31,6 +31,7 @@
       :targetContent="targetContent"
       :sourceTitle="sourceTitle"
       :targetTitle="targetTitle"
+      :fileName="fileName"
       @expored="diffShotExpored"
     />
   </fragment>

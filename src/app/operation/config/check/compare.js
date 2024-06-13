@@ -13,6 +13,7 @@ export default {
       targetContent: "",
       sourceTitle: "",
       targetTitle: "",
+      fileName: "配置对比详情",
       exporting: false,
       ifShowDiffShot: false,
     };
