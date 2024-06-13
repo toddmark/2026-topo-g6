@@ -75,10 +75,15 @@ export default {
         originalText,
         modifiedText,
         onDidUpdateDiff: this.onDidUpdateDiff,
+        onDidChangeMarkers: this.onDidChangeMarkers,
       });
     },
     onDidUpdateDiff({ linesInfo }) {
       this.linesInfo = linesInfo;
+      this.$emit("onDidUpdateDiff");
+    },
+    onDidChangeMarkers() {
+      this.$emit("onDidChangeMarkers");
     },
     showDiff() {
       this.monacoDiffIns.showDiff();

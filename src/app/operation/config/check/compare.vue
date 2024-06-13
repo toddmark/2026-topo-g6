@@ -24,17 +24,15 @@
         </div>
       </div>
     </div>
-    <div class="screenshot" ref="compareMonacoDiff">
-      <MonacoDiff
-        :originalText="sourceContent"
-        :modifiedText="targetContent"
-        ref="monacoDiff"
-      >
-        <template slot="header">
-          <MonacoDiffHeader :leftText="sourceTitle" :rightText="targetTitle" />
-        </template>
-      </MonacoDiff>
-    </div>
+    <monacoDiffShot
+      v-if="ifShowDiffShot"
+      ref="monacoDiffShot"
+      :sourceContent="sourceContent"
+      :targetContent="targetContent"
+      :sourceTitle="sourceTitle"
+      :targetTitle="targetTitle"
+      @expored="diffShotExpored"
+    />
   </fragment>
   <!-- <div>
     <div class="btns">

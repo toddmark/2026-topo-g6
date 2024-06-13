@@ -1,12 +1,12 @@
 import configBackupRecordService from "@/api/operation/configBackupRecordService";
 import MonacoDiff from "@/app/components/monaco/monacoDiff/index.vue";
 import MonacoDiffHeader from "@/app/components/monaco/monacoDiffHeader/index.vue";
+import monacoDiffShot from "@/app/components/monaco/monacoDiffShot/index.vue";
 import { getObject } from "@/utils/index";
-import { exportResult } from "./utils/export";
 
 export default {
   name: "about",
-  components: { MonacoDiff, MonacoDiffHeader },
+  components: { MonacoDiff, MonacoDiffHeader, monacoDiffShot },
   data() {
     return {
       sourceContent: "",
@@ -14,6 +14,7 @@ export default {
       sourceTitle: "",
       targetTitle: "",
       exporting: false,
+      ifShowDiffShot: false,
     };
   },
   computed: {},
@@ -47,13 +48,11 @@ export default {
 
       this.exporting = true;
 
-      try {
-        await exportResult({ vm: this });
-      } catch (err) {
-        console.error(err);
-      } finally {
-        this.exporting = false;
-      }
+      this.ifShowDiffShot = true;
+    },
+    diffShotExpored() {
+      this.exporting = false;
+      this.ifShowDiffShot = false;
     },
   },
 };

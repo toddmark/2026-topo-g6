@@ -1,4 +1,5 @@
 import * as monaco from "monaco-editor";
+import { debounce } from "lodash";
 import { calculateLinesInfo } from "./index";
 import { getDefaultDiffOptions } from "./config";
 import LinesOperation from "./linesOperation";
@@ -10,6 +11,7 @@ export default class MonacoDiffUtil {
   originalText = null;
   modifiedText = null;
   onDidUpdateDiff = () => {};
+  onDidChangeMarkers = () => {};
 
   constructor(props = {}) {
     const { language = "javascript" } = props;
@@ -23,10 +25,12 @@ export default class MonacoDiffUtil {
       override,
       container,
       onDidUpdateDiff = this.onDidUpdateDiff,
+      onDidChangeMarkers = this.onDidChangeMarkers,
     } = params;
     const defaultDiffOptions = getDefaultDiffOptions();
 
     this.onDidUpdateDiff = onDidUpdateDiff;
+    this.onDidChangeMarkers = debounce(onDidChangeMarkers, 300);
     this.diffEditor = monaco.editor.createDiffEditor(
       container,
       {
@@ -39,6 +43,7 @@ export default class MonacoDiffUtil {
     this.linesOperation = new LinesOperation({ diffEditor: this.diffEditor });
 
     this.#onDidUpdateDiff();
+    this.#onDidChangeMarkers();
     this.setModel(params);
   };
 
@@ -65,6 +70,12 @@ export default class MonacoDiffUtil {
     });
   };
 
+  #onDidChangeMarkers = () => {
+    monaco.editor.onDidChangeMarkers((...args) => {
+      this.onDidChangeMarkers();
+    });
+  };
+
   showDiff = () => {
     this.linesOperation.foldSameLines();
   };
@@ -76,6 +87,7 @@ export default class MonacoDiffUtil {
   cleanUp = () => {
     this.diffEditor.dispose();
     this.diffEditor = null;
+    this.onDidChangeMarkers.cancel();
   };
 
   resize = () => {
