@@ -3,7 +3,7 @@
     class="common-dialog exec-dialog"
     :visible.sync="dialog.visible"
     :title="dialog.title"
-    width="65%"
+    width="1300px"
     top="9vh"
     @close="close"
   >

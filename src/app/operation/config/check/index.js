@@ -1,7 +1,6 @@
 import configBackupResourceService from "@/api/operation/configBackupResourceService";
 import utils from "@/utils/utils";
 import { getManagementTableConfig } from "./utils/config";
-const { uuid } = utils;
 
 export default {
   name: "ConfigCheck",

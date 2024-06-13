@@ -31,10 +31,17 @@
             fixed="left"
           >
           </el-table-column>
-          <el-table-column prop="label" label="资源名称"></el-table-column>
-          <el-table-column prop="ip" label="管理IP"> </el-table-column>
-          <el-table-column prop="manufacturer" label="厂商"> </el-table-column>
-          <el-table-column prop="model" label="型号"> </el-table-column>
+          <el-table-column
+            prop="label"
+            label="资源名称"
+            min-width="150"
+          ></el-table-column>
+          <el-table-column prop="ip" label="管理IP" min-width="130">
+          </el-table-column>
+          <el-table-column prop="manufacturer" label="厂商" min-width="160">
+          </el-table-column>
+          <el-table-column prop="model" label="型号" min-width="160">
+          </el-table-column>
           <el-table-column label="SSH" prop="ssh">
             <el-table-column prop="ssh" width="88">
               <template slot="header" slot-scope="scope">
@@ -133,7 +140,11 @@
               </template>
             </el-table-column>
           </el-table-column>
-          <el-table-column prop="channelSuccess" label="通道状态">
+          <el-table-column
+            prop="channelSuccess"
+            label="通道状态"
+            min-width="80"
+          >
             <template slot-scope="scope">
               <template v-if="__isNotEmpty(scope.row.channelSuccess)">
                 <span :class="getStatusColor(scope.row.channelSuccess)">{{
@@ -145,7 +156,7 @@
               </template>
             </template>
           </el-table-column>
-          <el-table-column prop="configSuccess" label="配置获取">
+          <el-table-column prop="configSuccess" label="配置获取" min-width="80">
             <template slot-scope="scope">
               <template v-if="__isNotEmpty(scope.row.configSuccess)">
                 <span :class="getStatusColor(scope.row.configSuccess)">{{

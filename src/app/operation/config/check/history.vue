@@ -13,13 +13,10 @@
           </template>
           <template slot-scope="scope" slot="row">
             <span
-              v-if="scope.column.name == 'status'"
-              :class="changeStatusColor(scope.row.status)"
+              v-if="scope.column.name === 'monitorState'"
+              :class="getMonitorStateColor(scope.row.monitorState)"
             >
-              <hite-enum
-                :value="scope.row.status"
-                :options="scope.column.options"
-              ></hite-enum>
+              {{ scope.row.monitorState ? "是" : "否" }}
             </span>
             <span v-if="scope.column.name == 'resourceLabel'">
               <a

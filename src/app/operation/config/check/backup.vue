@@ -30,6 +30,7 @@
 <style lang="scss" scoped>
 .container {
   display: flex;
+  overflow: auto;
   .config-list {
     width: 540px;
     padding: 8px;
@@ -45,6 +46,7 @@
     padding: 8px;
     border-left: 1px solid var(--basic-border-color);
     overflow: hidden;
+    min-width: 500px;
   }
 }
 </style>
