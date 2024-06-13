@@ -28,7 +28,7 @@
                 :value="pageCopy.slice((tableConfig.pageNum - 1) * tableConfig.pageSize, tableConfig.pageNum * tableConfig.pageSize)"
                 :config="tableConfig"
                 @sortChange="sortChange"
-                v-show="showTable && tableType == '1'"
+                v-if="showTable && tableType == '1'"
               >
               </hite-static-table>
             </el-tab-pane>
@@ -37,7 +37,7 @@
                 :value="pageCopy.slice((tableConfig.pageNum - 1) * tableConfig.pageSize, tableConfig.pageNum * tableConfig.pageSize)"
                 :config="tableConfig"
                 @sortChange="sortChange"
-                v-show="showTable && tableType == '2'"
+                v-if="showTable && tableType == '2'"
               >
               </hite-static-table>
             </el-tab-pane>
