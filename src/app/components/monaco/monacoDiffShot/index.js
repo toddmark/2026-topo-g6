@@ -49,14 +49,9 @@ export default {
       }
     },
     onDidUpdateDiff() {
-      if (this.ifSourceAndTargetEqual) {
+      setTimeout(() => {
         this.exportAndEmit();
-      }
-    },
-    onDidChangeMarkers() {
-      if (!this.ifSourceAndTargetEqual) {
-        this.exportAndEmit();
-      }
+      }, 100);
     },
   },
 };

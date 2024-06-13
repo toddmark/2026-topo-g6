@@ -3,7 +3,8 @@ import JsPdf from "jspdf";
 import { timeoutPromise } from "@/utils/index";
 
 const exportPdf = (params) => {
-  const { canvas, fileName = "导出pdf" } = params;
+  const { canvas } = params;
+  const fileName = params.fileName || "导出pdf";
   // a4纸的正常尺寸是宽592.28，高是841.89，这里针对我自己的项目将宽高调换了
   const pageWidth = 592.28;
   const pageHeight = 841.89;

@@ -5,7 +5,6 @@
       :originalText="sourceContent"
       :modifiedText="targetContent"
       @onDidUpdateDiff="onDidUpdateDiff"
-      @onDidChangeMarkers="onDidChangeMarkers"
     >
       <template slot="header">
         <MonacoDiffHeader :leftText="sourceTitle" :rightText="targetTitle" />
