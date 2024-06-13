@@ -31,6 +31,14 @@ export default {
       this.selection = selection;
     },
     exec() {
+      if (this.selection.length === 0) {
+        this.$message({
+          message: "请至少选择一条数据，再执行",
+          type: "warning",
+        });
+        return;
+      }
+
       const { id } = this.dialog.row;
       const data = this.selection.map((item) => {
         const { ip, resourceId, ssh, snmp, telnet, tftp } = item;
