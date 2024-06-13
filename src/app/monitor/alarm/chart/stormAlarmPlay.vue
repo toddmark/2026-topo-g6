@@ -10,10 +10,11 @@
         <div ref="mountNode" class="mount-node" id="storm-play-topo"></div>
       </div>
       <div class="lineChart-container">
-        <div style="width: 1000px; height: 70px" ref="chart" />
+        <div style="height: 300px" ref="chart" />
       </div>
       <div class="play-control">
         <el-slider
+          class="slider"
           v-model="sliderValue"
           :min="0"
           :max="playlist.length > 0 ? playlist.length - 1 : 1"
@@ -32,41 +33,41 @@
 
           <i class="button el-icon-caret-right" @click="stepClick('right')"></i>
         </div>
-
-        <hite-static-table
-          ref="table"
-          :value="tableList"
-          :config="tableConfig"
-          @sortChange="sortChange"
-        >
-          <template v-slot:row="data">
-            <template v-if="data.column.name === 'connector'">
-              <span v-if="data.row.connector">连通</span>
-              <span v-else class="exception-text">断开</span>
-            </template>
-            <template v-if="data.column.name === 'cpu'">
-              <span :class="data.row.cpuException && 'exception-text'">{{
-                data.row.cpu
-              }}</span>
-            </template>
-            <template v-if="data.column.name === 'inPkt'">
-              <span :class="data.row.inPktException && 'exception-text'">{{
-                data.row.inPkt
-              }}</span>
-            </template>
-            <template v-if="data.column.name === 'outPkt'">
-              <span :class="data.row.outPktException && 'exception-text'">{{
-                data.row.outPkt
-              }}</span>
-            </template>
-            <template v-if="data.column.name === 'outDiscard'">
-              <span :class="data.row.outDiscardException && 'exception-text'">{{
-                data.row.outDiscard
-              }}</span>
-            </template>
-          </template>
-        </hite-static-table>
       </div>
+      <hite-static-table
+        class="storm-timer-table"
+        ref="table"
+        :value="tableList"
+        :config="tableConfig"
+        @sortChange="sortChange"
+      >
+        <template v-slot:row="data">
+          <template v-if="data.column.name === 'connector'">
+            <span v-if="data.row.connector">连通</span>
+            <span v-else class="exception-text">断开</span>
+          </template>
+          <template v-if="data.column.name === 'cpu'">
+            <span :class="data.row.cpuException && 'exception-text'">{{
+              data.row.cpu
+            }}</span>
+          </template>
+          <template v-if="data.column.name === 'inPkt'">
+            <span :class="data.row.inPktException && 'exception-text'">{{
+              data.row.inPkt
+            }}</span>
+          </template>
+          <template v-if="data.column.name === 'outPkt'">
+            <span :class="data.row.outPktException && 'exception-text'">{{
+              data.row.outPkt
+            }}</span>
+          </template>
+          <template v-if="data.column.name === 'outDiscard'">
+            <span :class="data.row.outDiscardException && 'exception-text'">{{
+              data.row.outDiscard
+            }}</span>
+          </template>
+        </template>
+      </hite-static-table>
     </div>
     <div slot="footer" class="dialog-footer">
       <hite-button type="primary" @click="dialogVisible = false"
@@ -98,12 +99,22 @@ export default {
       tableConfig: {
         selectMode: false,
         height: 330,
+        cellStyleFun: ({ row, column, rowIndex, columnIndex }) => {
+          if (
+            (row.cpuException && column.property === "cpu") ||
+            (row.inPktException && column.property === "inPkt") ||
+            (row.outPktException && column.property === "outPkt") ||
+            (row.outDiscardException && column.property === "outDiscard")
+          ) {
+            return { background: "#e52626" };
+          }
+        },
         columns: [
-          { name: "resourceLabel", label: "设备", width: 200, sortable: true },
+          { name: "resourceLabel", label: "设备", width: 140, sortable: true },
           {
             name: "connector",
             label: "连通状态",
-            width: 120,
+            width: 90,
             sortable: true,
             type: "template",
           },
@@ -111,39 +122,42 @@ export default {
             name: "cpu",
             type: "template",
             label: "CPU使用率(%)",
-            width: 120,
+            width: 130,
             sortable: true,
-            sortMethod: (a,b) => {
+            sortMethod: (a, b) => {
               return Number(a.cpu) - Number(b.cpu);
-            }
+            },
           },
-          { name: "portName", label: "端口", width: 180, sortable: true },
+          { name: "portName", label: "端口", width: 100, sortable: true },
           {
             name: "inPkt",
             type: "template",
             label: "进广播包(pps)",
+            width: 120,
             sortable: true,
-            sortMethod: (a,b) => {
+            sortMethod: (a, b) => {
               return Number(a.inPkt) - Number(b.inPkt);
-            }
+            },
           },
           {
             name: "outPkt",
             type: "template",
             label: "出广播包(pps)",
+            width: 120,
             sortable: true,
-            sortMethod: (a,b) => {
+            sortMethod: (a, b) => {
               return Number(a.outPkt) - Number(b.outPkt);
-            }
+            },
           },
           {
             name: "outDiscard",
             type: "template",
             label: "出丢包数(pps)",
+            width: 120,
             sortable: true,
-            sortMethod: (a,b) => {
+            sortMethod: (a, b) => {
               return Number(a.outDiscard) - Number(b.outDiscard);
-            }
+            },
           },
           { name: "vlan", label: "vlan", sortable: true },
         ],
@@ -248,8 +262,8 @@ export default {
 
         this.graph = new G6.Graph({
           container: "storm-play-topo",
-          width: 1000,
-          height: 500,
+          width: 800,
+          height: 400,
           linkCenter: true,
           layout: {
             type: "grid",
@@ -267,11 +281,13 @@ export default {
             default: [""],
           },
           fitViewPadding: 40,
+          fitCenter: true,
         });
 
         this.graph.data(data);
         this.graph.render();
-        // this.graph.fitCenter(20);
+        // this.graph.fitView(10);
+        this.playStorm();
       }, 100);
 
       // init chart
@@ -291,13 +307,26 @@ export default {
             showMaxLabel: true,
             hideOverlap: false,
             formatter: function (value) {
-              return utils.timestampToString(value, "YYYY-MM-dd HH:mm:ss");
+              return utils.timestampToString(value, "HH:mm:ss");
             },
           },
         },
         yAxis: {
           type: "value",
-          show: false,
+          axisLine: {
+            lineStyle: {
+              color: this.$$theme == "dark" ? "#555B67" : "#DEDEDE",
+            },
+          },
+          axisLabel: {
+            color: this.$$theme == "dark" ? "#FFFFFF" : "#262626",
+            // showMinLabel: true,
+            showMaxLabel: true,
+            hideOverlap: false,
+            formatter: function (value) {
+              return value + '%';
+            },
+          },
         },
         series: [
           {
@@ -445,8 +474,16 @@ export default {
   }
 }
 
-.play-control {
+.storm-timer-table {
   padding: 0 50px 20px;
+}
+.play-control {
+  margin-top: -50px;
+  padding: 0 50px 20px;
+  .slider {
+    width: 94%;
+    margin-left: 40px;
+  }
   .play-buttons {
     text-align: center;
     color: var(--basic-font-color);
@@ -464,6 +501,6 @@ export default {
   padding: 0 70px;
 }
 .exception-text {
-  color: #e52626;
+  // color: #e52626;
 }
 </style>

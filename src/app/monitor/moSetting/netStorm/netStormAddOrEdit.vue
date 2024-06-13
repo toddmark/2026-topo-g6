@@ -516,19 +516,24 @@
         @close="closeCustomPointDialog"
       >
         <div class="custom-point-content">
-          <resource-picker
-            class="switch-picker"
-            :meta="`switch`"
-            v-model="resourceObj.resourceId"
-            @change="resourceChange"
-          ></resource-picker>
-
-          <hite-static-table
-            ref="portsTable"
-            :value="portsTable"
-            :config="portsTableConfig"
-          >
-          </hite-static-table>
+          <hite-form label-position="right" label-width="140px">
+            <hite-form-item label="选择资源">
+              <resource-picker
+                class="switch-picker"
+                :meta="`switch`"
+                v-model="resourceObj.resourceId"
+                @change="resourceChange"
+              ></resource-picker>
+            </hite-form-item>
+            <hite-form-item label="选择端口" v-if="portsTable.length > 0">
+              <hite-static-table
+                ref="portsTable"
+                :value="portsTable"
+                :config="portsTableConfig"
+              >
+              </hite-static-table>
+            </hite-form-item>
+          </hite-form>
         </div>
         <div slot="footer" class="dialog-footer">
           <hite-button @click="closeCustomPointDialog">取消</hite-button>
@@ -969,7 +974,7 @@ export default {
           stormService.getInfo(id).then((res) => {
             if (res.status === 200) {
               this.form = res.data;
-              console.log('wowoowowo',this.form.collectorId);
+              console.log("wowoowowo", this.form.collectorId);
               this.renderLinkTable(res.data.stormNodeConfigList);
               resolve();
             } else {
@@ -1308,10 +1313,19 @@ export default {
     },
 
     confirmCustomPoint() {
-      this.customPointDialog = false;
       const needConcat = [];
+      if (!this.$refs.portsTable) {
+        this.$errorTip("请选择资源");
+        return;
+      }
       const selection = this.$refs.portsTable.getSelection();
+      if(selection.length ===0) {
+        this.$errorTip("请选择端口");
+        return;
+      }
+
       const currentLinksId = this.linksTable.map((item) => item.tableId);
+      this.customPointDialog = false;
 
       selection.forEach((item) => {
         const selectedId = `${this.resourceObj.id}-${item.index}`;
