@@ -62,6 +62,8 @@ export default {
       this.del(selection.map((item) => item.id));
     },
     changeStatusColor() {},
-    refreshData() {},
+    refreshData() {
+      this.$refs.table.reloadData();
+    },
   },
 };

@@ -19,6 +19,11 @@
     <div class="config-file">
       <MonacoEditor :text="selectedItem.content" />
     </div>
+    <hite-beeper
+      type="websocket"
+      topics="config_backup_record_change"
+      @beep="refresh"
+    ></hite-beeper>
   </div>
 </template>
 <script src="./backup.js"></script>

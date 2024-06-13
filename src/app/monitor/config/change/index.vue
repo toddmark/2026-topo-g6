@@ -48,6 +48,11 @@
       :fileName="exportData.fileName"
       @expored="diffShotExpored"
     />
+    <hite-beeper
+      type="websocket"
+      topics="config_update_log_change"
+      @beep="refreshData"
+    ></hite-beeper>
   </div>
 </template>
 <script src="./index.js"></script>

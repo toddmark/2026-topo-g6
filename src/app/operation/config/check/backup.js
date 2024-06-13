@@ -31,15 +31,7 @@ export default {
     };
   },
   created() {
-    const { id } = this.$route.params;
-
-    this.queryList({ id }).then(() => {
-      const firstRow = this.data[0];
-
-      if (firstRow) {
-        this.$refs.table.setCurrentRow(firstRow);
-      }
-    });
+    this.refresh();
   },
   methods: {
     queryList({ id }) {
@@ -144,6 +136,26 @@ export default {
           });
         } else {
           this.$errorTip(res.message);
+        }
+      });
+    },
+    refresh() {
+      const { id } = this.$route.params;
+
+      this.queryList({ id }).then(() => {
+        let selectedRow = null;
+
+        if (
+          this.selectedItem &&
+          this.data.find((item) => item.id === this.selectedItem.id)
+        ) {
+          selectedRow = this.selectedItem;
+        } else {
+          selectedRow = this.data[0];
+        }
+
+        if (selectedRow) {
+          this.$refs.table.setCurrentRow(selectedRow);
         }
       });
     },
