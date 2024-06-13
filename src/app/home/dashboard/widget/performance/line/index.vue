@@ -633,10 +633,6 @@ export default {
                     this.genTableData()
                     this.lineTable = 'table'
                     this.$nextTick(() => {
-                      if (this.$refs['wd-table-content']) {
-                        const tableHeight = this.$refs['wd-table-content'].clientHeight
-                        this.tableConfig.tableHeight = tableHeight - 33
-                      }
                       this.lineTableLock = false
                     })
                   }
@@ -1219,10 +1215,6 @@ export default {
                 this.genTableData()
                 this.lineTable = 'table'
                 this.$nextTick(() => {
-                  if (this.$refs['wd-table-content']) {
-                    const tableHeight = this.$refs['wd-table-content'].clientHeight
-                    this.tableConfig.tableHeight = tableHeight - 33
-                  }
                   this.lineTableLock = false
                 })
               }
@@ -1320,6 +1312,10 @@ export default {
         }
       }
       this.$nextTick(() => {
+        if (this.$refs['wd-table-content']) {
+          const tableHeight = this.$refs['wd-table-content'].clientHeight
+          this.tableConfig.tableHeight = tableHeight - 33
+        }
         this.showTable = true
       })
     },
