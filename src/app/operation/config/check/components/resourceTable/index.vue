@@ -39,7 +39,7 @@
             </template>
           </el-table-column>
         </el-table-column>
-        <el-table-column label="最近配置与基线配置比对">
+        <el-table-column label="最近配置与上一次比对">
           <el-table-column prop="compareWithLast" width="220">
             <template slot="header" slot-scope="scope">
               <el-checkbox
