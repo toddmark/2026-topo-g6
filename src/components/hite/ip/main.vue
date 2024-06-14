@@ -183,6 +183,7 @@
 </script>
 <style lang="scss" scoped>
   .ips-wrapper {
+    height: 32px;
     display: flex;
     justify-content: flex-start;
     align-items: center;
