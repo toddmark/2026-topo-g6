@@ -317,6 +317,14 @@ export default {
     batchDelResource() {
       const selection = this.resourceSelection;
 
+      if (selection.length == 0) {
+        this.$message({
+          message: "请至少选择一条数据，再批量删除",
+          type: "warning",
+        });
+        return;
+      }
+
       const idMap = selection.reduce((idMap, item) => {
         idMap.set(item.id, true);
         return idMap;
@@ -348,6 +356,14 @@ export default {
     },
     batchTest() {
       const selection = this.resourceSelection;
+
+      if (selection.length == 0) {
+        this.$message({
+          message: "请至少选择一条数据，再批量测试",
+          type: "warning",
+        });
+        return;
+      }
 
       selection.forEach((item, index) => {
         const data = {
