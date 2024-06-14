@@ -41,6 +41,9 @@
           :page="historyDialog.page"
           @load="queryHistoryList"
         >
+          <template #headers>
+            <hite-button @click="batchDelHistory">删除</hite-button>
+          </template>
           <template v-slot:row="data">
             <span v-if="data.column.name == 'duration'">{{
               data.row.duration ? `${data.row.duration}毫秒` : ""
