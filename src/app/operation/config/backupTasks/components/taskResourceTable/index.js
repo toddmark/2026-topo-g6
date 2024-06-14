@@ -3,7 +3,7 @@ import configBackupRuleService from "@/api/operation/configBackupRuleService";
 import resourceService from "@/api/cmdb/resourceService";
 import formDataService from "@/api/form/formDataService.js";
 import MonacoEditor from "@/app/components/monaco/monacoEditor/index.vue";
-import { getArray } from "@/utils/index";
+import { getArray, timeoutPromise } from "@/utils/index";
 import RequestQueue from "@/utils/requestQueue";
 import { getResourceDialog, getConfigFileDialog } from "./utils/config";
 import { getColumnsInfo } from "./utils/request";
@@ -59,6 +59,7 @@ export default {
       resourceDialog: getResourceDialog(),
       configFileDialog: getConfigFileDialog(),
       requestQueueIns: new RequestQueue({ concurrency: 1 }),
+      testing: false,
     };
   },
   watch: {
@@ -354,7 +355,9 @@ export default {
         this.indeterminate[property] = ifIndeterminate;
       });
     },
-    batchTest() {
+    async batchTest() {
+      if (this.testing) return;
+
       const selection = this.resourceSelection;
 
       if (selection.length == 0) {
@@ -364,6 +367,16 @@ export default {
         });
         return;
       }
+
+      this.testing = true;
+
+      selection.forEach((item) => {
+        item.channelSuccess = null;
+        item.configSuccess = null;
+        item.content = "";
+      });
+
+      await timeoutPromise();
 
       selection.forEach((item, index) => {
         const data = {
@@ -375,18 +388,25 @@ export default {
           tftp: item.tftp,
         };
         const requestPromiseFactory = () => {
-          return configBackupRuleService.testRule(data).then((res) => {
-            if (res.status === 200) {
-              const data = res.data || {};
-              const { channelSuccess, configSuccess, content, resourceId } =
-                data;
-              item.channelSuccess = channelSuccess;
-              item.configSuccess = configSuccess;
-              item.content = content;
+          return configBackupRuleService
+            .testRule(data)
+            .then((res) => {
+              if (res.status === 200) {
+                const data = res.data || {};
+                const { channelSuccess, configSuccess, content, resourceId } =
+                  data;
+                item.channelSuccess = channelSuccess;
+                item.configSuccess = configSuccess;
+                item.content = content;
 
-              this.refresh();
-            }
-          });
+                this.refresh();
+              }
+            })
+            .finally(() => {
+              if (index === selection.length - 1) {
+                this.testing = false;
+              }
+            });
         };
 
         this.requestQueueIns.enqueue(requestPromiseFactory);

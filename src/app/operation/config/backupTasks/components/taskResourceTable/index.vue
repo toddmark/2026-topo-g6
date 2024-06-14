@@ -4,7 +4,9 @@
       <div class="btns">
         <el-button type="text" @click="openResourceDialog">增加</el-button>
         <el-button @click="batchDelResource" type="text">删除</el-button>
-        <el-button @click="batchTest" type="text">测试</el-button>
+        <el-button :loading="testing" @click="batchTest" type="text"
+          >测试</el-button
+        >
       </div>
     </div>
     <div class="static-table-container">
