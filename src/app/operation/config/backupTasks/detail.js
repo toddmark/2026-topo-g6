@@ -1,3 +1,4 @@
+import { debounce } from "lodash";
 import configBackupRuleService from "@/api/operation/configBackupRuleService";
 import NoticeMethodSelect from "@/app/components/noticeMethod/select/index.vue";
 import { getObject, splitString } from "@/utils/index";
@@ -53,6 +54,18 @@ export default {
     // 是否是详情只读模式
     ifDetailMode() {
       return this.$route.name.includes("Detail");
+    },
+  },
+  watch: {
+    "form.label": {
+      handler: debounce(function (val) {
+        const { path } = this.$route;
+        this.$updateVisitedView({
+          path,
+          subTitle: val,
+        });
+      }, 300),
+      immediate: true,
     },
   },
   created() {

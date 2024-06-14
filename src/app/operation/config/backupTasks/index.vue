@@ -9,8 +9,12 @@
           @load="getTaskList"
         >
           <template #headers>
-            <hite-button @click="add">新增</hite-button>
-            <hite-button @click="batchDel">删除</hite-button>
+            <hite-button permission="configBackup:rule:add" @click="add"
+              >新增</hite-button
+            >
+            <hite-button permission="configBackup:rule:del" @click="batchDel"
+              >删除</hite-button
+            >
           </template>
           <template v-slot:row="data">
             <span v-if="data.column.name === 'cycle'">

@@ -90,6 +90,7 @@ export default {
               label: "启用",
               icon: "start",
               act: this.enable,
+              permission: "configBackup:rule:enable",
               hide: true,
               validate: (row, index) => !row.enable,
             },
@@ -98,6 +99,7 @@ export default {
               label: "停用",
               icon: "stop",
               act: this.enable,
+              permission: "configBackup:rule:enable",
               hide: true,
               validate: (row, index) => row.enable,
             },
@@ -106,6 +108,7 @@ export default {
               label: "执行",
               icon: "gen-report",
               act: this.openExecDialog,
+              permission: "configBackup:rule:exec",
               hide: true,
               validate: (row, index) => row.status !== "1",
             },
@@ -114,6 +117,7 @@ export default {
               label: "停止",
               icon: "&#xe6c2",
               act: this.openExecDialog,
+              permission: "configBackup:rule:exec",
               hide: true,
               validate: (row, index) => row.status === "1",
             },
@@ -128,6 +132,7 @@ export default {
               label: "编辑",
               icon: "edit",
               act: this.edit,
+              permission: "configBackup:rule:edit",
               validate: (row, index) => {
                 return !row.enable;
               },
@@ -137,6 +142,7 @@ export default {
               label: "删除",
               icon: "delete",
               act: this.del,
+              permission: "configBackup:rule:del",
               validate: (row, index) => {
                 return !row.enable;
               },

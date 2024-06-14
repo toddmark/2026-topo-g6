@@ -52,7 +52,7 @@ const enable = (data = {}) => {
 
 // finish 执行
 const execRule = (params = {}) => {
-  const { id, ...data } = params;
+  const { id, data } = params;
 
   return monitorRequest({
     url: `${baseUrl}/exec/${id}`,

@@ -211,21 +211,54 @@ export default {
         this.ifLoadingCount = false;
       })
     },
-    clickAlarm(item){
-      userService.readMessage(item.id).then(res => {
-        if (res.status == 200) {
-          this.show = false;
-          this.loadTotal()
-          this.$toPage({name: 'alarmDetail', params: {id: item.messageId}})
-        } else {
-          // this.$message.error("已读消息失败：" + res.message);
-          this.$errorTip("已读消息失败：" + res.message);
-          console.log(res);
-        }
-      }).catch(err => {
-        console.log(err);
-      })
+    async handleResourceClick(data) {
+      const meta = "Resource";
+      const formName = this.__getMetaForm(meta, "RESOURCE", "config");
+      const { resourceId } = data;
 
+      const { resourceStatus, res } = await this.$isResourceDeleted({
+        form: formName,
+        id: resourceId,
+      });
+
+      if (resourceStatus === "exist") {
+        this.$toPage({
+          name: "resourceView",
+          params: { meta: res.data.metaClass, id: resourceId },
+        });
+      } else if (resourceStatus === "deleted") {
+        this.$message.warning("该资源已删除");
+      } else if (resourceStatus === "requestFailed") {
+        this.$error("读取资源失败", res);
+      }
+    },
+    clickAlarm(item) {
+      userService
+        .readMessage(item.id)
+        .then((res) => {
+          if (res.status == 200) {
+            this.show = false;
+            this.loadTotal();
+
+            const ifConfigUpdate = item.type === "3";
+
+            if (ifConfigUpdate) {
+              this.handleResourceClick(item.content);
+            } else {
+              this.$toPage({
+                name: "alarmDetail",
+                params: { id: item.messageId },
+              });
+            }
+          } else {
+            // this.$message.error("已读消息失败：" + res.message);
+            this.$errorTip("已读消息失败：" + res.message);
+            console.log(res);
+          }
+        })
+        .catch((err) => {
+          console.log(err);
+        });
     },
     clickReport(item) {
       userService.readMessage(item.id).then(res => {

@@ -64,24 +64,6 @@ const getMonitor = () => {
       }
 
       return data;
-      // const data = getObject(res.data);
-      // let params = [];
-
-      // if (res.status === 200) {
-      //   const paramsMap = getObject(data.paramsMap);
-      //   const resourceItems = Object.keys(paramsMap).map((resourceId) => ({
-      //     resourceId,
-      //   }));
-      //   const originResourceList = await peekResource(resourceItems);
-      //   params = originResourceList.map((item) => {
-      //     item.compareType = paramsMap[item.resourceId];
-      //     return item;
-      //   });
-      // }
-
-      // data.params = params;
-
-      // return data;
     })
     .catch((err) => {
       console.error(err);
@@ -119,10 +101,9 @@ export const requestMonitorResourceList = async (argsObj = {}) => {
     await Promise.all(promiseList);
 
   const params = resourceList.map((item) => {
-    const param = paramsMap[item.resourceId];
+    const compareType = paramsMap[item.resourceId];
 
-    if (param) {
-      const { compareType } = param;
+    if (compareType) {
       item.compareWithBaseline = compareType === "baseline";
       item.compareWithLast = compareType === "last";
     } else {

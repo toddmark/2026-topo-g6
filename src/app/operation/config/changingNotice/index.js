@@ -58,6 +58,7 @@ export default {
               label: "启用",
               icon: "start",
               act: this.changeEnableStatus,
+              permission: "configBackup:notice:enable",
               hide: true,
               validate: (row, index) => {
                 return row.enable == false && row.flag != "0";
@@ -67,6 +68,7 @@ export default {
               label: "停用",
               icon: "stop",
               act: this.changeEnableStatus,
+              permission: "configBackup:notice:enable",
               hide: true,
               validate: (row, index) => {
                 return row.enable == true && row.flag != "0";
@@ -76,6 +78,7 @@ export default {
               label: "修改",
               icon: "edit",
               act: this.edit,
+              permission: "configBackup:notice:edit",
               validate: (row, index) => {
                 return row.enable == false && row.flag != "0";
               },
@@ -84,6 +87,7 @@ export default {
               label: "删除",
               icon: "delete",
               act: this.singleDelete,
+              permission: "configBackup:notice:del",
               validate: (row, index) => {
                 return row.enable == false && row.flag != "0";
               },

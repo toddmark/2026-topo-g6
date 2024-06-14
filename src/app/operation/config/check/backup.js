@@ -1,8 +1,5 @@
 import configBackupRecordService from "@/api/operation/configBackupRecordService";
 import MonacoEditor from "@/app/components/monaco/monacoEditor/index.vue";
-import utils from "@/utils/utils";
-
-const { uuid } = utils;
 
 export default {
   name: "ConfigList",
@@ -20,6 +17,7 @@ export default {
               label: "设为基线",
               icon: "&#xe6c0",
               act: this.setAsBaseLine,
+              permission: "configBackup:resource:edit",
             },
           ],
         },
@@ -70,6 +68,14 @@ export default {
       this.$toPage({
         name: "configCheckCompare",
         params: { sourceId, targetId },
+      });
+    },
+    goback() {
+      this.$backPage({
+        to: {
+          name: "configCheck",
+        },
+        close: true,
       });
     },
     async deleteRule(ids) {

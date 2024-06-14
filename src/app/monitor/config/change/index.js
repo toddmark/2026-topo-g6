@@ -1,7 +1,7 @@
 import configUpdateLogService from "@/api/operation/configUpdateLogService";
 import MonacoDiffShot from "@/app/components/monaco/monacoDiffShot/index.vue";
 import RequestQueue from "@/utils/requestQueue";
-import { queryCompareDetail } from "./utils/request";
+import { queryCompareDetail, requestLogList } from "./utils/request";
 import { getManagementTableConfig, getExportData } from "./utils/config";
 
 export default {
@@ -18,15 +18,10 @@ export default {
     };
   },
   methods: {
-    queryList(config) {
-      configUpdateLogService.queryLogList(config).then((res) => {
-        if (res.status === 200) {
-          this.page = res.data.rows;
-          this.tableConfig.total = res.data.total;
-        } else {
-          this.$errorTip(res.message);
-        }
-      });
+    async queryList(config) {
+      const { logList, total } = await requestLogList({ config, vm: this });
+      this.page = logList;
+      this.tableConfig.total = total;
     },
     async handleResourceClick(data) {
       const meta = "Resource";
@@ -40,9 +35,9 @@ export default {
 
       if (resourceStatus === "exist") {
         this.$toPage({
-          name: "performanceDetail",
+          name: "resourceView",
           params: {
-            meta: res?.data?.dataSource?.name,
+            meta: res.data.metaClass,
             id: data.row.resourceId,
           },
         });

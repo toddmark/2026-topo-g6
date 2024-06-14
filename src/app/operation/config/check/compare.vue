@@ -4,6 +4,7 @@
       <div class="main-wrapper">
         <div class="main-content">
           <div class="btns">
+            <hite-button key="back" @click="goback">返回</hite-button>
             <hite-button :loading="exporting" @click="exportResult"
               >导出结果</hite-button
             >
@@ -67,6 +68,14 @@
     .main-content {
       display: flex;
       flex-direction: column;
+      .btns {
+        ::v-deep {
+          .el-button {
+            height: 32px;
+            float: left;
+          }
+        }
+      }
       .compare-monaco-diff {
         flex: 1;
         margin-top: 8px;

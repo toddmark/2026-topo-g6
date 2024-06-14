@@ -5,6 +5,7 @@
         <hite-button key="back" @click="goback">返回</hite-button>
         <hite-button
           v-if="ifDetailMode && !form.enable"
+          permission="configBackup:rule:edit"
           key="edit"
           @click="goEdit"
           >编辑</hite-button
@@ -16,7 +17,11 @@
           :disabled="ifEditMode && !unsave"
           >保存</hite-button
         >
-        <hite-button v-if="ifEditMode || ifDetailMode" key="add" @click="goAdd"
+        <hite-button
+          v-if="ifEditMode || ifDetailMode"
+          permission="configBackup:rule:add"
+          key="add"
+          @click="goAdd"
           >新增</hite-button
         >
       </div>

@@ -28,7 +28,6 @@
               <!-- 修改 -->
               <hite-button
                 v-if="ifAdministrator"
-                permission="sso:session:del"
                 @click="sessionExitAll"
                 >强制退出</hite-button
               >

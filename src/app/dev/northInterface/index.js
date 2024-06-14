@@ -3,17 +3,6 @@ import { getTableConfig, getDefaultHistoryDialog } from "./utils/config";
 
 export default {
   data() {
-    const defaultHistoryDialog = getDefaultHistoryDialog();
-    defaultHistoryDialog.tableConfig.operation = {
-      actions: [
-        {
-          label: "删除",
-          icon: "delete",
-          act: this.singleDelHistory,
-        },
-      ],
-    };
-
     return {
       tableConfig: {
         ...getTableConfig(),
@@ -67,7 +56,7 @@ export default {
         },
       },
       page: [],
-      historyDialog: defaultHistoryDialog,
+      historyDialog: getDefaultHistoryDialog({ vm: this }),
     };
   },
   created() {},
@@ -116,14 +105,15 @@ export default {
       this.historyDialog.visible = true;
     },
     closeHistory() {
-      this.historyDialog = getDefaultHistoryDialog();
+      this.historyDialog = getDefaultHistoryDialog({ vm: this });
     },
     queryHistoryList(config) {
       const model = JSON.parse(JSON.stringify(config));
-      model.filters = this.__andFilter(
-        model.filters,
-        {column: "outboundId", comparison: "EQ", params: this.historyDialog.form.outboundId}
-      );
+      model.filters = this.__andFilter(model.filters, {
+        column: "outboundId",
+        comparison: "EQ",
+        params: this.historyDialog.form.outboundId,
+      });
 
       this.historyDialog.loading = true;
 
@@ -167,17 +157,15 @@ export default {
         type: "warning",
       })
         .then(() => {
-          this.multipleSelection = selection.map((item) => item.id);
-          northInterfaceService
-            .deleteOutbound(this.multipleSelection)
-            .then((res) => {
-              if (res.status === 200) {
-                this.$deleteInfo(res.data);
-                this.$refs.table.reloadData();
-              } else {
-                this.$errorTip("删除失败:" + res.message);
-              }
-            });
+          const ids = selection.map((item) => item.id);
+          northInterfaceService.deleteOutbound(ids).then((res) => {
+            if (res.status === 200) {
+              this.$deleteInfo(res.data);
+              this.$refs.table.reloadData();
+            } else {
+              this.$errorTip("删除失败:" + res.message);
+            }
+          });
         })
         .catch(() => {
           this.$message({
@@ -231,17 +219,15 @@ export default {
         type: "warning",
       })
         .then(() => {
-          this.multipleSelection = selection.map((item) => item.id);
-          northInterfaceService
-            .deleteRecord(this.multipleSelection)
-            .then((res) => {
-              if (res.status === 200) {
-                this.$deleteInfo(res.data);
-                this.$refs.historyTable.reloadData();
-              } else {
-                this.$errorTip("删除失败:" + res.message);
-              }
-            });
+          const ids = selection.map((item) => item.id);
+          northInterfaceService.deleteRecord(ids).then((res) => {
+            if (res.status === 200) {
+              this.$deleteInfo(res.data);
+              this.$refs.historyTable.reloadData();
+            } else {
+              this.$errorTip("删除失败:" + res.message);
+            }
+          });
         })
         .catch(() => {
           this.$message({

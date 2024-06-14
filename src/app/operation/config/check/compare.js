@@ -44,6 +44,14 @@ export default {
         return data;
       });
     },
+    goback() {
+      this.$backPage({
+        to: {
+          name: "configCheckBackup",
+        },
+        close: true,
+      });
+    },
     async exportResult() {
       if (this.exporting) return;
 

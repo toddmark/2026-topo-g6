@@ -37,8 +37,8 @@ export const getBackPageParams = (params = {}) => {
   const { __fromRoute } = currentVm;
 
   if (toIsObject && __fromRoute && backToFrom) {
-    const { name } = __fromRoute;
-    return { to: { ...to, name }, close };
+    const { name, params, query } = __fromRoute;
+    return { to: { ...to, name, params, query }, close };
   } else {
     return { to, close };
   }

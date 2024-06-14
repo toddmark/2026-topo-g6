@@ -2,9 +2,12 @@
   <div class="container">
     <div class="config-list">
       <div class="btns">
+        <hite-button key="back" @click="goback">返回</hite-button>
         <hite-button @click="compareConfig">配置对比</hite-button>
         <hite-button @click="exportConfig">导出配置</hite-button>
-        <hite-button @click="batchDel">删除备份</hite-button>
+        <hite-button permission="configBackup:resource:del" @click="batchDel"
+          >删除备份</hite-button
+        >
       </div>
       <div class="table">
         <hite-static-table
@@ -36,6 +39,14 @@
     padding: 8px;
     display: flex;
     flex-direction: column;
+    .btns {
+      ::v-deep {
+        .el-button {
+          height: 32px;
+          float: left;
+        }
+      }
+    }
     .table {
       flex: 1;
       margin-top: 8px;

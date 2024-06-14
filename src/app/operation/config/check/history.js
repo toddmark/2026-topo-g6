@@ -1,7 +1,6 @@
 import configBackupResourceService from "@/api/operation/configBackupResourceService";
-import utils from "@/utils/utils";
 import { getHistoryTableConfig } from "./utils/config";
-const { uuid } = utils;
+import { requestResourceList } from "./utils/request";
 
 export default {
   name: "ConfigCheck",
@@ -13,7 +12,7 @@ export default {
     };
   },
   methods: {
-    queryList(config) {
+    async queryList(config) {
       const model = JSON.parse(JSON.stringify(config));
 
       model.filters = [
@@ -24,14 +23,13 @@ export default {
         }),
       ];
 
-      configBackupResourceService.queryResourceList(model).then((res) => {
-        if (res.status === 200) {
-          this.page = res.data.rows;
-          this.tableConfig.total = res.data.total;
-        } else {
-          this.$errorTip(res.message);
-        }
+      const { resourceList, total } = await requestResourceList({
+        config: model,
+        vm: this,
       });
+
+      this.page = resourceList;
+      this.tableConfig.total = total;
     },
     async handleResourceClick(data) {
       const meta = "Resource";
@@ -45,9 +43,9 @@ export default {
 
       if (resourceStatus === "exist") {
         this.$toPage({
-          name: "performanceDetail",
+          name: "resourceView",
           params: {
-            meta: res?.data?.dataSource?.name,
+            meta: res.data.metaClass,
             id: data.row.resourceId,
           },
         });

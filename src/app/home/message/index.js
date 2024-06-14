@@ -1,5 +1,6 @@
 import userService from "@/api/userService";
 import { getTreeDataWithCount, getTreeData } from "./util";
+import { patchResourceInfo } from "./utils/request";
 import { getConfigTableConfig } from "./utils/config";
 import { debounce } from "lodash";
 
@@ -129,44 +130,55 @@ export default {
       let params = JSON.parse(JSON.stringify(config));
       params.type = this.selectedData.type;
       params.status = this.selectedData.status;
-      userService.pageMessage(params).then(res => {
-        // requestId 不等于 this.requestId，说明不是最新的请求，那么不执行后续代码
-        if (requestId !== this.requestId) {
-          return;
-        }
+      userService
+        .pageMessage(params)
+        .then(async (res) => {
+          // requestId 不等于 this.requestId，说明不是最新的请求，那么不执行后续代码
+          if (requestId !== this.requestId) {
+            return;
+          }
 
-        if (res.status == 200) {
-          for (let row of res.data.rows) {
-            let content = {};
-            try {
-              content = JSON.parse(row.content);
-            } catch (ex) {
-              console.log(ex);
+          if (res.status == 200) {
+            for (let row of res.data.rows) {
+              let content = {};
+              try {
+                content = JSON.parse(row.content);
+              } catch (ex) {
+                console.log(ex);
+              }
+              row.content = content;
             }
-            row.content = content;
-          }
-          this.page = res.data.rows;
-          const { type } = this.selectedData;
-          const ifAlarmType = type == "1";
-          const ifReportType = type == "2";
 
-          if (ifAlarmType) {
-            this.alarmConfig.total = res.data.total;
-          } else if (ifReportType) {
-            this.reportConfig.total = res.data.total;
-          }
+            const ifConfigUpdate = params.type == 3;
 
-          return this.refreshCount();
-        } else {
-          // this.$message.error("读取消息失败：" + res.message);
-          this.$errorTip("读取消息失败：" + res.message);
-          console.log(res);
-        }
-      }).catch(err => {
-        console.log(err);
-      }).finally(() => {
-        this.ifPageLoading = false;
-      });
+            if (ifConfigUpdate) {
+              res.data.rows = await patchResourceInfo(res.data.rows);
+            }
+
+            this.page = res.data.rows;
+            const { type } = this.selectedData;
+            const ifAlarmType = type == "1";
+            const ifReportType = type == "2";
+
+            if (ifAlarmType) {
+              this.alarmConfig.total = res.data.total;
+            } else if (ifReportType) {
+              this.reportConfig.total = res.data.total;
+            }
+
+            return this.refreshCount();
+          } else {
+            // this.$message.error("读取消息失败：" + res.message);
+            this.$errorTip("读取消息失败：" + res.message);
+            console.log(res);
+          }
+        })
+        .catch((err) => {
+          console.log(err);
+        })
+        .finally(() => {
+          this.ifPageLoading = false;
+        });
     },
     readAll() {
       const { type } = this.selectedData;
@@ -297,9 +309,16 @@ export default {
         console.log(err);
       })
     },
-    clickResourceName(row) {
-      const { id } = row.content;
-      this.$toPage({ name: "monitorConfigChangeDetail", params: { id } });
+    clickResourceLabel(row) {
+      const { resourceId, metaClass } = row.content;
+
+      this.$toPage({
+        name: "resourceView",
+        params: {
+          meta: metaClass,
+          id: resourceId,
+        },
+      });
     },
     clickReportTitle(row) {
       userService.readMessage(row.id).then(res => {
