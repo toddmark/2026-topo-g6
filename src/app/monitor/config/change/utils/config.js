@@ -41,6 +41,7 @@ export const getManagementTableConfig = (params = {}) => {
           label: "删除",
           icon: "&#xe691",
           act: vm.singleDel,
+          permission: "configBackup:log:del",
           validate: (row) => {
             return row.status !== "2" && row.flag === "1"; //非执行中 且 自定义
           },

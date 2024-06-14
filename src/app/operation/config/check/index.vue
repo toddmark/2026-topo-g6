@@ -9,10 +9,16 @@
           @load="queryList"
         >
           <template #headers>
-            <hite-button @click="configChangeMonitoring"
+            <hite-button
+              permission="configBackup:resource:edit"
+              @click="configChangeMonitoring"
               >配置变更监测</hite-button
             >
-            <hite-button @click="batchDel">删除</hite-button>
+            <hite-button
+              permission="configBackup:resource:del"
+              @click="batchDel"
+              >删除</hite-button
+            >
           </template>
           <template slot-scope="scope" slot="row">
             <span :class="getEnableStatusColor(scope.row.monitorState)">

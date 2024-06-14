@@ -4,7 +4,9 @@
       <div class="btns">
         <hite-button @click="compareConfig">配置对比</hite-button>
         <hite-button @click="exportConfig">导出配置</hite-button>
-        <hite-button @click="batchDel">删除备份</hite-button>
+        <hite-button permission="configBackup:resource:del" @click="batchDel"
+          >删除备份</hite-button
+        >
       </div>
       <div class="table">
         <hite-static-table

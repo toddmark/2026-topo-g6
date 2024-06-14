@@ -18,7 +18,7 @@
             <hite-button :loading="exportData.exporting" @click="exportList"
               >导出</hite-button
             >
-            <hite-button @click="batchDel">删除</hite-button>
+            <hite-button permission="configBackup:log:del" @click="batchDel">删除</hite-button>
           </template>
           <template slot-scope="scope" slot="row">
             <span v-if="scope.column.name == 'resourceLabel'">
