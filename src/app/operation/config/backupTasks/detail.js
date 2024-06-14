@@ -62,9 +62,9 @@ export default {
     init() {
       if (this.$route.params.id) {
         this.queryDetail().then(() => {
-          this.$nextTick(() => {
+          setTimeout(() => {
             this.$watchPropsChange(["form"]);
-          });
+          }, 1000);
         });
       }
     },

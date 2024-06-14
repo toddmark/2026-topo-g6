@@ -19,7 +19,11 @@ export default {
     };
   },
   created() {
-    this.queryDetail();
+    this.queryDetail().then(() => {
+      this.$nextTick(() => {
+        this.$watchPropsChange(["form"]);
+      });
+    });
     this.queryNoticeMethodOptions();
   },
   methods: {

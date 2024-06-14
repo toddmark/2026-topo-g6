@@ -3,7 +3,9 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button key="back" @click="goback">返回</hite-button>
-        <hite-button key="save" @click="save">保存</hite-button>
+        <hite-button key="save" :disabled="!unsave" @click="save"
+          >保存</hite-button
+        >
       </div>
       <section class="main-content">
         <hite-form

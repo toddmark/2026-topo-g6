@@ -227,7 +227,7 @@ export default {
     },
     loadPage(config) {
       let model = JSON.parse(JSON.stringify(config));
-      let meta = "Resource";
+      let meta = "network";
       let formName = this.__getMetaForm(meta, "RESOURCE", "config");
       if (formName == null || formName == "") {
         return;
