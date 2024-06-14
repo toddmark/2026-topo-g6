@@ -1561,8 +1561,7 @@ export default {
 
     .urgency {
       position: absolute;
-
-      top: 8px;
+      top: 7px;
       right: -40px;
       background-color: #f84040;
       border-top-right-radius: 4px;

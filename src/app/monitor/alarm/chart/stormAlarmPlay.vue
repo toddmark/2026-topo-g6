@@ -326,7 +326,7 @@ export default {
             showMaxLabel: true,
             hideOverlap: false,
             formatter: function (value) {
-              return value + '%';
+            return value + ''; // %
             },
           },
         },

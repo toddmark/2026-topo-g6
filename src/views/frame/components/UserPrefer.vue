@@ -38,6 +38,7 @@
 </template>
 
 <script>
+import userService from '@/api/userService';
 export default {
   name: "UserPrefer",
 
@@ -85,6 +86,7 @@ export default {
       this.event.key = "themeChange";
       this.event.value = active;
       document.dispatchEvent(this.event);
+      userService.setSkin(active);
     },
     resetBodyClass(theme) {
       const arr = ["light", "dark"];

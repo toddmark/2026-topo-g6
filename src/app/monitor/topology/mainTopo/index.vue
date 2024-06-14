@@ -417,7 +417,7 @@ export default {
             this.config === null ||
             ["#ffffff", "#000000"].includes(this.config.labelColor)
           ) {
-            this.changeLabelColor(event.value === "light" ? "#000" : "#fff");
+            this.changeLabelColor(event.value === "light" ? "#000000" : "#ffffff");
           }
         },
         false
