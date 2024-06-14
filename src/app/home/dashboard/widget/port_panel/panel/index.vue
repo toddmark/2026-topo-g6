@@ -20,26 +20,32 @@
                   <label>
                     型号：
                   </label>
-                  <span class="text-ellipsis">
-                    {{ form.baseInfo.model }}
-                  </span>
+                  <hite-tooltip effect="dark" :content="form.baseInfo.model" placement="top">
+                    <span class="text-ellipsis">
+                      {{ form.baseInfo.model }}
+                    </span>
+                  </hite-tooltip>
                 </div>
 
                 <div class="sum-item">
                   <label>
                     MAC地址：
                   </label>
-                  <span class="text-ellipsis">
-                    {{ form.baseInfo.mac }}
-                  </span>
+                  <hite-tooltip effect="dark" :content="form.baseInfo.mac" placement="top">
+                    <span class="text-ellipsis">
+                      {{ form.baseInfo.mac }}
+                    </span>
+                  </hite-tooltip>
                 </div>
                 <div class="sum-item">
                   <label>
                     序列号：
                   </label>
-                  <span class="text-ellipsis">
-                    {{ form.baseInfo.serialNumber }}
-                  </span>
+                  <hite-tooltip effect="dark" :content="form.baseInfo.serialNumber" placement="top">
+                    <span class="text-ellipsis">
+                      {{ form.baseInfo.serialNumber }}
+                    </span>
+                  </hite-tooltip>
                 </div>
                 <div class="sum-rows-item">
                   <label>
@@ -85,9 +91,11 @@
                     <label>
                       序列号：
                     </label>
-                    <span class="text-ellipsis">
-                      {{ form.baseInfo.serialNumber }}
-                    </span>
+                    <hite-tooltip effect="dark" :content="form.baseInfo.serialNumber" placement="top">
+                      <span class="text-ellipsis">
+                        {{ form.baseInfo.serialNumber }}
+                      </span>
+                    </hite-tooltip>
                   </div>
                 </div>
                 <div class="sum-wrapper-flex">
@@ -95,17 +103,21 @@
                     <label>
                       MAC地址：
                     </label>
-                    <span class="text-ellipsis">
-                      {{ form.baseInfo.mac }}
-                    </span>
+                    <hite-tooltip effect="dark" :content="form.baseInfo.mac" placement="top">
+                      <span class="text-ellipsis">
+                        {{ form.baseInfo.mac }}
+                      </span>
+                    </hite-tooltip>
                   </div>
                   <div class="sum-item">
                     <label>
                       型号：
                     </label>
-                    <span class="text-ellipsis">
-                      {{ form.baseInfo.model }}
-                    </span>
+                    <hite-tooltip effect="dark" :content="form.baseInfo.model" placement="top">
+                      <span class="text-ellipsis">
+                        {{ form.baseInfo.model }}
+                      </span>
+                    </hite-tooltip>
                   </div>
                 </div>
                 <div class="sum-wrapper-status" :style="'width:' + (showMore? '265px': '190px')">
@@ -163,9 +175,11 @@
                     <label>
                       序列号：
                     </label>
-                    <span class="text-ellipsis">
-                      {{ form.baseInfo.serialNumber }}
-                    </span>
+                    <hite-tooltip effect="dark" :content="form.baseInfo.serialNumber" placement="top">
+                      <span class="text-ellipsis">
+                        {{ form.baseInfo.serialNumber }}
+                      </span>
+                    </hite-tooltip>
                   </div>
                 </div>
                 <div class="sum-wrapper-flex">
@@ -173,9 +187,11 @@
                     <label>
                       MAC地址：
                     </label>
-                    <span class="text-ellipsis">
-                      {{ form.baseInfo.mac }}
-                    </span>
+                    <hite-tooltip effect="dark" :content="form.baseInfo.mac" placement="top">
+                      <span class="text-ellipsis">
+                        {{ form.baseInfo.mac }}
+                      </span>
+                    </hite-tooltip>
                   </div>
                   <div class="sum-item">
                     <label>
@@ -243,17 +259,21 @@
                   <label>
                     MAC地址：
                   </label>
-                  <span class="text-ellipsis">
-                    {{ form.baseInfo.mac }}
-                  </span>
+                  <hite-tooltip effect="dark" :content="form.baseInfo.mac" placement="top">
+                    <span class="text-ellipsis">
+                      {{ form.baseInfo.mac }}
+                    </span>
+                  </hite-tooltip>
                 </div>
                 <div class="sum-item">
                   <label>
                     序列号：
                   </label>
-                  <span class="text-ellipsis">
-                    {{ form.baseInfo.serialNumber }}
-                  </span>
+                  <hite-tooltip effect="dark" :content="form.baseInfo.serialNumber" placement="top">
+                    <span class="text-ellipsis">
+                      {{ form.baseInfo.serialNumber }}
+                    </span>
+                  </hite-tooltip>
                 </div>
                 <div class="sum-rows-item">
                   <label>
@@ -329,9 +349,11 @@
                 <label>
                   序列号：
                 </label>
-                <span class="text-ellipsis">
-                  {{ form.baseInfo.serialNumber }}
-                </span>
+                <hite-tooltip effect="dark" :content="form.baseInfo.serialNumber" placement="top">
+                  <span class="text-ellipsis">
+                    {{ form.baseInfo.serialNumber }}
+                  </span>
+                </hite-tooltip>
               </div>
             </div>
             <div class="sum-wrapper-flex">
@@ -339,17 +361,21 @@
                 <label>
                   MAC地址：
                 </label>
-                <span class="text-ellipsis">
-                  {{ form.baseInfo.mac }}
-                </span>
+                <hite-tooltip effect="dark" :content="form.baseInfo.mac" placement="top">
+                  <span class="text-ellipsis">
+                    {{ form.baseInfo.mac }}
+                  </span>
+                </hite-tooltip>
               </div>
               <div class="sum-item">
                 <label>
                   型号：
                 </label>
-                <span class="text-ellipsis">
-                  {{ form.baseInfo.model }}
-                </span>
+                <hite-tooltip effect="dark" :content="form.baseInfo.model" placement="top">
+                  <span class="text-ellipsis">
+                    {{ form.baseInfo.model }}
+                  </span>
+                </hite-tooltip>
               </div>
             </div>
             <div class="sum-wrapper-status">
