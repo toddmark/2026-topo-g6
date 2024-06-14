@@ -70,6 +70,14 @@ export default {
         params: { sourceId, targetId },
       });
     },
+    goback() {
+      this.$backPage({
+        to: {
+          name: "configCheck",
+        },
+        close: true,
+      });
+    },
     async deleteRule(ids) {
       const { action } = await this.$commonHiteConfirm({ text: "确认删除吗?" });
       if (action === "cancel") return;
