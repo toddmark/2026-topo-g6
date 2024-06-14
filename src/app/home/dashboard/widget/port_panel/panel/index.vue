@@ -1409,8 +1409,10 @@ export default {
     color: var(--basic-font-color);
     text-align: left;
     // cursor: pointer;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
     .label {
-      float: left;
       text-align: left;
       height: 30px;
       line-height: 30px;
@@ -1419,21 +1421,11 @@ export default {
     }
 
     .text {
-      float: left;
       text-align: left;
       height: 30px;
       line-height: 30px;
       font-weight: 400;
       white-space: nowrap;
-    }
-
-    &::after {
-      visibility: hidden;
-      display: block;
-      font-size: 0;
-      content: " ";
-      clear: both;
-      height: 0;
     }
   }
 
