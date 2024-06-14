@@ -119,10 +119,9 @@ export const requestMonitorResourceList = async (argsObj = {}) => {
     await Promise.all(promiseList);
 
   const params = resourceList.map((item) => {
-    const param = paramsMap[item.resourceId];
+    const compareType = paramsMap[item.resourceId];
 
-    if (param) {
-      const { compareType } = param;
+    if (compareType) {
       item.compareWithBaseline = compareType === "baseline";
       item.compareWithLast = compareType === "last";
     } else {

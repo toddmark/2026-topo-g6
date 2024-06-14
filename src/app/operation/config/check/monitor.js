@@ -76,6 +76,8 @@ export default {
             return paramsMap;
           }, {});
 
+          delete form.params;
+
           configBackupResourceService.saveMonitor(form).then((res) => {
             if (res.status === 200) {
               this.$message({
