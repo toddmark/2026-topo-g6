@@ -3,17 +3,6 @@ import { getTableConfig, getDefaultHistoryDialog } from "./utils/config";
 
 export default {
   data() {
-    const defaultHistoryDialog = getDefaultHistoryDialog();
-    defaultHistoryDialog.tableConfig.operation = {
-      actions: [
-        {
-          label: "删除",
-          icon: "delete",
-          act: this.singleDelHistory,
-        },
-      ],
-    };
-
     return {
       tableConfig: {
         ...getTableConfig(),
@@ -67,7 +56,7 @@ export default {
         },
       },
       page: [],
-      historyDialog: defaultHistoryDialog,
+      historyDialog: getDefaultHistoryDialog({ vm: this }),
     };
   },
   created() {},
@@ -116,7 +105,7 @@ export default {
       this.historyDialog.visible = true;
     },
     closeHistory() {
-      this.historyDialog = getDefaultHistoryDialog();
+      this.historyDialog = getDefaultHistoryDialog({ vm: this });
     },
     queryHistoryList(config) {
       const model = JSON.parse(JSON.stringify(config));

@@ -49,7 +49,7 @@ export const getTableConfig = function () {
   };
 };
 
-export const getDefaultHistoryDialog = () => {
+export const getDefaultHistoryDialog = ({ vm } = {}) => {
   const methodOpts = [
     {
       label: "资源",
@@ -116,6 +116,15 @@ export const getDefaultHistoryDialog = () => {
           search: false,
         },
       ],
+      operation: {
+        actions: [
+          {
+            label: "删除",
+            icon: "delete",
+            act: vm.singleDelHistory,
+          },
+        ],
+      },
       sort: { column: "id", order: "desc" },
     },
     page: [],
@@ -187,7 +196,7 @@ export const getDefaultForm = () => {
     alarmFrequency: null,
     alarmNext: "",
     _alarmType: [],
-    _alarmStatus: ['ALARM'],
+    _alarmStatus: ["ALARM"],
   };
 };
 
