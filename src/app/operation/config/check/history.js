@@ -45,9 +45,9 @@ export default {
 
       if (resourceStatus === "exist") {
         this.$toPage({
-          name: "performanceDetail",
+          name: "resourceView",
           params: {
-            meta: res?.data?.dataSource?.name,
+            meta: res.data.metaClass,
             id: data.row.resourceId,
           },
         });

@@ -62,7 +62,12 @@ export default {
   },
   methods: {
     goback() {
-      this.$toPage("resourceDB", true);
+      this.$backPage({
+        to: {
+          name: "resourceDB",
+        },
+        close: true,
+      });
     },
     toEdit(){
       this.$toPage({name: "resourceEdit", params: {meta: this.meta, id: this.id}}, true);
