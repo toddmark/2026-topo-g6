@@ -71,7 +71,7 @@ export default {
           return idMap;
         }, new Map());
 
-        const newValue = val.filter((id) => !idMap.has(id));
+        const newValue = val.filter(({ id }) => !idMap.has(id));
 
         // 存在新的id，请求info
         if (newValue.length > 0) {
@@ -336,6 +336,7 @@ export default {
       });
 
       this.tableData = [...newValue];
+      this.resourceSelection = [];
 
       this.$emit("change", newValue);
       this.dispatch("ElFormItem", "el.form.change", [newValue]);
