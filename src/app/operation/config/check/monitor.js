@@ -1,7 +1,7 @@
 import configBackupResourceService from "@/api/operation/configBackupResourceService";
 import noticeMethodService from "@/api/monitor/noticeMethodService";
-import ResourceTable from "../components/resourceTable/index.vue";
-import { getMonitor } from "./utils/request";
+import ResourceTable from "./components/resourceTable/index.vue";
+import { requestMonitorResourceList } from "./utils/request";
 
 export default {
   name: "ConfigChangeMonitor",
@@ -97,16 +97,15 @@ export default {
       });
     },
     queryDetail() {
-      return getMonitor().then((data) => {
-        data.params = data.params.map((item) => {
-          const { compareType } = item;
+      const config = {
+        pageNum: 1,
+        pageSize: 10000,
+        filters: [],
+        order: "",
+        sort: { column: "updatedTime", order: "desc" },
+      };
 
-          item.compareWithBaseline = compareType === "baseline";
-          item.compareWithLast = compareType === "last";
-
-          return item;
-        });
-
+      return requestMonitorResourceList({ config, vm: this }).then((data) => {
         this.form = data;
       });
     },

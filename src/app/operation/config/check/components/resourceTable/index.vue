@@ -13,7 +13,7 @@
         cell-class-name="cellClassName"
         style="width: 100%"
       >
-        <el-table-column prop="label" label="资源名称"> </el-table-column>
+        <el-table-column prop="resourceLabel" label="资源名称"> </el-table-column>
         <el-table-column prop="ip" label="管理IP"> </el-table-column>
         <el-table-column prop="manufacturer" label="厂商"> </el-table-column>
         <el-table-column prop="model" label="型号"> </el-table-column>

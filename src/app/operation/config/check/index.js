@@ -1,6 +1,6 @@
 import configBackupResourceService from "@/api/operation/configBackupResourceService";
-import utils from "@/utils/utils";
 import { getManagementTableConfig } from "./utils/config";
+import { requestResourceList } from "./utils/request";
 
 export default {
   name: "ConfigCheck",
@@ -12,15 +12,14 @@ export default {
     };
   },
   methods: {
-    queryList(config) {
-      configBackupResourceService.queryResourceList(config).then((res) => {
-        if (res.status === 200) {
-          this.page = res.data.rows;
-          this.tableConfig.total = res.data.total;
-        } else {
-          this.$errorTip(res.message);
-        }
+    async queryList(config) {
+      const { resourceList, total } = await requestResourceList({
+        config,
+        vm: this,
       });
+
+      this.page = resourceList;
+      this.tableConfig.total = total;
     },
     // 配置变更监测
     configChangeMonitoring() {
@@ -60,7 +59,13 @@ export default {
 
       this.del(selection.map((item) => item.id));
     },
-    changeStatusColor() {},
+    getEnableStatusColor(status) {
+      if (status) {
+        return "red-column";
+      } else {
+        return "green-column";
+      }
+    },
     refreshData() {
       this.$refs.table.reloadData();
     },

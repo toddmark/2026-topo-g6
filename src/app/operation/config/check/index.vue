@@ -15,14 +15,8 @@
             <hite-button @click="batchDel">删除</hite-button>
           </template>
           <template slot-scope="scope" slot="row">
-            <span
-              v-if="scope.column.name == 'status'"
-              :class="changeStatusColor(scope.row.status)"
-            >
-              <hite-enum
-                :value="scope.row.status"
-                :options="scope.column.options"
-              ></hite-enum>
+            <span :class="getEnableStatusColor(scope.row.monitorState)">
+              {{ scope.row.monitorState ? "是" : "否" }}
             </span>
           </template>
         </hite-main-table>
