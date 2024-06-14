@@ -24,11 +24,13 @@
             </span>
             <span v-if="scope.column.name == 'resourceLabel'">
               <a
+                v-if="__isNotEmpty(scope.row.resourceLabel)"
                 style="color: #18afff"
                 @click="() => handleResourceClick(scope)"
               >
                 {{ scope.row.resourceLabel }}
               </a>
+              <span v-else>--</span>
             </span>
           </template>
         </hite-main-table>

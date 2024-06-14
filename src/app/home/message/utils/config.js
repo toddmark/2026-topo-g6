@@ -12,7 +12,7 @@ export const getConfigTableConfig = (params = {}) => {
         sortable: false,
       },
       {
-        name: "resourceName",
+        name: "content.resourceLabel",
         label: "资源名称",
         type: "template",
         className: "router-tool-tip-color",
@@ -34,8 +34,9 @@ export const getConfigTableConfig = (params = {}) => {
         sortable: false,
       },
       {
-        name: "monitorTime",
+        name: "content.monitorTime",
         label: "变更检测时间",
+        type: "Date",
         width: 100,
       },
     ],
