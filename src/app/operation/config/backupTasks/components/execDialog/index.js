@@ -57,6 +57,28 @@ export default {
             this.close();
             this.$emit("refresh");
           } else {
+            this.$errorTip("执行失败");
+          }
+        })
+        .finally(() => {
+          this.btnLoading = false;
+        });
+    },
+    pause() {
+      const { id } = this.dialog.row;
+      this.btnLoading = true;
+
+      configBackupRuleService
+        .stopRule({ id })
+        .then((res) => {
+          if (res.status === 200) {
+            this.$message({
+              message: "终止成功",
+              type: "success",
+            });
+            this.close();
+            this.$emit("refresh");
+          } else {
             this.$errorTip("终止失败");
           }
         })
@@ -64,6 +86,5 @@ export default {
           this.btnLoading = false;
         });
     },
-    pause() {},
   },
 };
