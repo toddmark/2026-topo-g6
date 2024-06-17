@@ -40,7 +40,6 @@ async function contextEvent(mainTopo, type, model) {
   switch (type) {
     case "real_time_alarm":
       // 实时告警
-      console.log('mm', model.resourceId, model);
       mainTopo.$toPage({
         name: 'alarmHistoryPage',
         params: {

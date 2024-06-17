@@ -972,7 +972,8 @@ export default {
       let val = "";
       let nodeId = null;
       if (!e.value) {
-        e = this.$refs["searchInput"].suggestions[0];
+        this.clickToolItem("search");
+        return;
       }
       if (!e) {
         return;
@@ -1561,8 +1562,7 @@ export default {
 
     .urgency {
       position: absolute;
-
-      top: 8px;
+      top: 7px;
       right: -40px;
       background-color: #f84040;
       border-top-right-radius: 4px;

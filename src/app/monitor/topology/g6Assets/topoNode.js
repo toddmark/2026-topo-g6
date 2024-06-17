@@ -392,6 +392,7 @@ const TopoNode = (options, unregister) => {
           showLabel, showHalo, style, resourceId, x, y,
           alarmCount, performanceValue, config, maxLevel, originImg
         } = cfg;
+
         const mode = ref.graph?.getCurrentMode();
 
 
@@ -487,6 +488,8 @@ const TopoNode = (options, unregister) => {
 
         const mode = ref.graph?.getCurrentMode();
 
+        alarmCount = 99;
+
         if (
           alarmCount > 0 &&
           !config.hasDeleted &&
@@ -508,20 +511,21 @@ const TopoNode = (options, unregister) => {
               attrs: {
                 x: width,
                 y: 0,
-                r: width / 5,
+                r: Number(alarmCount) > 99 ? width / 4 : width / 5,
                 fill: AlarmLevel[maxLevel]?.color || "#f00",
                 symbol: 'circle',
               },
               // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
               name: 'alarm-marker-shape',
             });
+
             group.addShape('text', {
               attrs: {
                 x: width,
                 y: Math.round(width * 1 / 50),
                 textAlign: 'center',
                 textBaseline: 'middle',
-                text: Number(alarmCount) > 99 ? 99 : alarmCount,
+                text: Number(alarmCount) > 99 ? '99+' : alarmCount,
                 fill: 'white',
                 fontSize: Math.round(width * 12 / 50),
               },

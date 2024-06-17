@@ -1,22 +1,36 @@
 <template>
   <div class="login-container">
     <div class="login-logo">
-      <img v-if="systemLogo" style="width: 44px; height: 45px; vertical-align: middle;" :src="'ops/api/v1/icon/download/' + systemLogo" />
+      <img
+        v-if="systemLogo"
+        style="width: 44px; height: 45px; vertical-align: middle"
+        :src="'ops/api/v1/icon/download/' + systemLogo"
+      />
       <svg-icon
         v-else
         icon-class="logo"
-        style="width: 44px; height: 45px; vertical-align: middle;"
+        style="width: 44px; height: 45px; vertical-align: middle"
         class-name="logo"
       />
       <span class="logo-name">{{ systemName }}</span>
     </div>
     <div class="login-block">
       <template v-if="!showCertificate">
-        <p class="login-title">
-          登录
-        </p>
-        <el-form ref="loginForm" :model="loginForm" :rules="loginRules" class="login-form" autocomplete="on" label-width="1px" label-position="left">
-          <el-form-item prop="name" style="margin-bottom: 32px; position: relative;" :error="errorMsg.name">
+        <p class="login-title">登录</p>
+        <el-form
+          ref="loginForm"
+          :model="loginForm"
+          :rules="loginRules"
+          class="login-form"
+          autocomplete="on"
+          label-width="1px"
+          label-position="left"
+        >
+          <el-form-item
+            prop="name"
+            style="margin-bottom: 32px; position: relative"
+            :error="errorMsg.name"
+          >
             <hite-input
               ref="name"
               v-model="loginForm.name"
@@ -24,28 +38,51 @@
               name="name"
               type="text"
               tabindex="1"
-              autocomplete="on">
+              autocomplete="on"
+            >
               <svg-icon slot="prefix" icon-class="user" />
             </hite-input>
           </el-form-item>
-          <hite-tooltip v-model="capsTooltip" content="Caps lock is On" placement="right" manual>
-            <el-form-item prop="password" style="margin-bottom: 24px; position: relative;" :error="errorMsg.password">
+          <hite-tooltip
+            v-model="capsTooltip"
+            content="Caps lock is On"
+            placement="right"
+            manual
+          >
+            <el-form-item
+              prop="password"
+              style="margin-bottom: 24px; position: relative"
+              :error="errorMsg.password"
+            >
               <hite-input
                 :key="passwordType"
                 ref="password"
                 v-model="loginForm.password"
                 type="text"
-                :class="[{ pshide: passwordType === 'password' && loginForm.password != null && loginForm.password !== '' }, 'password']"
+                :class="[
+                  {
+                    pshide:
+                      passwordType === 'password' &&
+                      loginForm.password != null &&
+                      loginForm.password !== '',
+                  },
+                  'password',
+                ]"
                 placeholder="密码"
                 name="password"
                 tabindex="2"
                 autocomplete="off"
                 @keyup.native="checkCapslock"
                 @blur="capsTooltip = false"
-                @keyup.enter.native="handleLogin">
+                @keyup.enter.native="handleLogin"
+              >
                 <svg-icon slot="prefix" icon-class="password" />
                 <span slot="suffix" class="show-pwd" @click="showPwd">
-                  <svg-icon :icon-class="passwordType === 'password' ? 'eye' : 'eye-open'" />
+                  <svg-icon
+                    :icon-class="
+                      passwordType === 'password' ? 'eye' : 'eye-open'
+                    "
+                  />
                 </span>
               </hite-input>
             </el-form-item>
@@ -53,24 +90,45 @@
           <hite-row>
             <hite-col :span="12">
               <hite-checkbox v-model="remember">
-                <span style="height: 22px;font-size: 14px;font-weight: 400;color: #262626;line-height: 22px;">记住密码</span>
+                <span
+                  style="
+                    height: 22px;
+                    font-size: 14px;
+                    font-weight: 400;
+                    color: #262626;
+                    line-height: 22px;
+                  "
+                  >记住密码</span
+                >
               </hite-checkbox>
             </hite-col>
-            <hite-col :span="12" style="text-align: right;">
+            <hite-col :span="12" style="text-align: right">
               <!-- <el-link type="primary" style="height: 22px; font-size: 14px; font-weight: 400; color: #147BF4; line-height: 22px;">忘记密码?</el-link> -->
             </hite-col>
           </hite-row>
 
-          <hite-button :loading="loading" type="primary" class="login-btn" @click.native.prevent="handleLogin">登录</hite-button>
+          <hite-button
+            :loading="loading"
+            type="primary"
+            class="login-btn"
+            @click.native.prevent="handleLogin"
+            >登录</hite-button
+          >
         </el-form>
       </template>
       <template v-else>
-        <p class="certificate-title">
-          许可证
-        </p>
+        <p class="certificate-title">许可证</p>
         <div class="certificate-body">
           <p class="certificate-tip">
-            {{ loginMsg && loginMsg.code === 5000? '首次登录请注册许可证': loginMsg && loginMsg.code === 5001? '您的许可证无效请更新':  loginMsg && loginMsg.code === 5002? '您的许可证已过期请更新': '请注册许可证' }}
+            {{
+              loginMsg && loginMsg.code === 5000
+                ? "首次登录请注册许可证"
+                : loginMsg && loginMsg.code === 5001
+                ? "您的许可证无效请更新"
+                : loginMsg && loginMsg.code === 5002
+                ? "您的许可证已过期请更新"
+                : "请注册许可证"
+            }}
           </p>
           <div class="certificate-steps">
             <div class="step-item">
@@ -78,7 +136,11 @@
                 <div class="step-item-line-ball">1</div>
               </div>
               <div class="step-item-text">
-                <a style="color:#46A0FC; line-height: 24px;" @click="downloadCategory">点击</a><span style="line-height: 24px;">下载产品标识</span>
+                <a
+                  style="color: #46a0fc; line-height: 24px"
+                  @click="downloadCategory"
+                  >点击</a
+                ><span style="line-height: 24px">下载产品标识</span>
               </div>
             </div>
             <div class="step-item">
@@ -86,9 +148,16 @@
                 <div class="step-item-line-ball">2</div>
               </div>
               <div class="step-item-text">
-                <a style="color:#46A0FC; line-height: 24px;" @click="uploadFile">点击</a><span style="line-height: 24px;">上传许可证</span>
-                <form ref="fileform" style="display: none;">
-                  <input type="file" ref="fileInput" accept=".lic" @change="fileChange" />
+                <a style="color: #46a0fc; line-height: 24px" @click="uploadFile"
+                  >点击</a
+                ><span style="line-height: 24px">上传许可证</span>
+                <form ref="fileform" style="display: none">
+                  <input
+                    type="file"
+                    ref="fileInput"
+                    accept=".lic"
+                    @change="fileChange"
+                  />
                 </form>
                 <div class="file-list" v-if="certificateSuccess">
                   <i class="el-icon-document"></i>
@@ -99,7 +168,12 @@
             </div>
           </div>
         </div>
-        <hite-button :loading="loading" class="login-btn" @click.native.prevent="confirmCertificate">确定</hite-button>
+        <hite-button
+          :loading="loading"
+          class="login-btn"
+          @click.native.prevent="confirmCertificate"
+          >确定</hite-button
+        >
       </template>
     </div>
     <div class="copy-right">
@@ -117,10 +191,10 @@
       <div slot="title" class="dialog-title">
         <svg-icon
           icon-class="blue-warn"
-          style="width: 24; height: 24; vertical-align: middle;"
+          style="width: 24; height: 24; vertical-align: middle"
           class-name="blue-warn"
         />
-        <span style="margin-left: 8px;">账户锁定</span>
+        <span style="margin-left: 8px">账户锁定</span>
       </div>
       <p class="text">{{ loginMsg && loginMsg.msg }}</p>
       <div slot="footer" class="dialog-footer">
@@ -132,34 +206,34 @@
 
 <script>
 import { mapState } from "vuex";
-import SocialSign from './components/SocialSignin'
+import SocialSign from "./components/SocialSignin";
 import category from "@/api/category.js";
-import Cookies from 'js-cookie'
+import Cookies from "js-cookie";
 import userService from "@/api/userService";
 import accountService from "@/api/systemSetting/account/accountService";
-import crypt from '@/utils/crypt.js'
+import crypt from "@/utils/crypt.js";
 import cacheService from "@/api/cacheService.js";
 import aboutService from "@/api/systemSetting/about/aboutService.js";
 import { removeAudioDetectFlag } from "@/utils/checkAutoplaySupport";
 import utils from "@/utils/utils.js";
 const { trim } = utils;
 import { getDefaultErrorMsg } from "./utils/config";
-import { getToken } from '@/utils/auth'
+import { getToken } from "@/utils/auth";
 
 export default {
-  name: 'Login',
+  name: "Login",
   components: { SocialSign },
   data() {
     return {
       loginForm: {
-        name: '',
-        password: ''
+        name: "",
+        password: "",
       },
       loginRules: {
-        name: [{ required: true, trigger: 'blur', message: '请输入账户' }],
-        password: [{ required: true, trigger: 'blur', message: '请输入密码' }]
+        name: [{ required: true, trigger: "blur", message: "请输入账户" }],
+        password: [{ required: true, trigger: "blur", message: "请输入密码" }],
       },
-      passwordType: 'password',
+      passwordType: "password",
       capsTooltip: false,
       loading: false,
       remember: false,
@@ -171,51 +245,51 @@ export default {
       lockAccountVisible: false,
       showCertificate: false,
       confirmForm: {
-        fileName: ""
+        fileName: "",
       },
       certificateSuccess: false,
-    }
+    };
   },
   computed: {
     ...mapState({
-      systemName: state => state.app.systemName,
-      systemLogo: state => state.app.systemLogo,
-      systemAuthorization: state => state.app.systemAuthorization,
+      systemName: (state) => state.app.systemName,
+      systemLogo: (state) => state.app.systemLogo,
+      systemAuthorization: (state) => state.app.systemAuthorization,
     }),
   },
   watch: {
     $route: {
-      handler: function(route) {
-        const query = route.query
+      handler: function (route) {
+        const query = route.query;
         if (query) {
-          this.redirect = query.redirect
-          this.otherQuery = this.getOtherQuery(query)
+          this.redirect = query.redirect;
+          this.otherQuery = this.getOtherQuery(query);
         }
       },
-      immediate: true
-    }
+      immediate: true,
+    },
   },
   created() {
-    const token = getToken()
-    console.log('token:', token);
-    if(token) {
-      this.$toPage({ path: '/' })
-      return
+    const token = getToken();
+    console.log("token:", token);
+    if (token) {
+      this.$toPage({ path: "/" });
+      return;
     }
-    this.remember = Cookies.get('remember') === 'true'? true: false
-    if(this.remember) {
-      this.loginForm.password = crypt.decrypt(Cookies.get('password'))
+    this.remember = Cookies.get("remember") === "true" ? true : false;
+    if (this.remember) {
+      this.loginForm.password = crypt.decrypt(Cookies.get("password"));
     } else {
-      Cookies.remove('password')
+      Cookies.remove("password");
     }
-    this.loginForm.name = Cookies.get('userName')
-    this.checkLicenseStatus()
+    this.loginForm.name = Cookies.get("userName");
+    this.checkLicenseStatus();
   },
   mounted() {
-    if (this.loginForm.name === '') {
-      this.$refs.name.focus()
-    } else if (this.loginForm.password === '') {
-      this.$refs.password.focus()
+    if (this.loginForm.name === "") {
+      this.$refs.name.focus();
+    } else if (this.loginForm.password === "") {
+      this.$refs.password.focus();
     }
   },
   beforeDestroy() {
@@ -223,153 +297,175 @@ export default {
   },
   methods: {
     checkLicenseStatus() {
-      aboutService.queryLicenseStatus().then(res => {
-      if (res.status == 200) {
-        if(res.data != 200) {
-          this.loginMsg = {
-            code: res.data
+      aboutService.queryLicenseStatus().then((res) => {
+        if (res.status == 200) {
+          if (res.data != 200) {
+            this.loginMsg = {
+              code: res.data,
+            };
+            this.showCertificate = true;
           }
-          this.showCertificate = true
+        } else {
+          // this.$message.error(res.message);
+          this.$errorTip(res.message);
         }
-      } else {
-        // this.$message.error(res.message);
-        this.$errorTip(res.message)
-      }
-    })
+      });
     },
     checkCapslock(e) {
-      const { key } = e
-      this.capsTooltip = key && key.length === 1 && (key >= 'A' && key <= 'Z')
+      const { key } = e;
+      this.capsTooltip = key && key.length === 1 && key >= "A" && key <= "Z";
     },
     showPwd() {
-      if (this.passwordType === 'password') {
-        this.passwordType = ''
+      if (this.passwordType === "password") {
+        this.passwordType = "";
       } else {
-        this.passwordType = 'password'
+        this.passwordType = "password";
       }
       this.$nextTick(() => {
-        this.$refs.password.focus()
-      })
+        this.$refs.password.focus();
+      });
     },
     handleLogin() {
-      this.$refs.loginForm.validate(valid => {
+      this.$refs.loginForm.validate((valid) => {
         if (valid) {
-          this.loading = true
+          this.loading = true;
           this.errorMsg = getDefaultErrorMsg();
-          this.$store.dispatch('user/userLogin', this.loginForm)
-            .then(async () => {
+          this.$store
+            .dispatch("user/userLogin", this.loginForm)
+            .then(async (data) => {
               removeAudioDetectFlag();
-              this.loginMsg = null
-              const initMenu = category.init()
+              this.loginMsg = null;
+              const initMenu = category.init();
               const initCache = cacheService.init();
-              const p4 = this.$store.dispatch('user/getUserInfo')
-              const p5 = accountService.cacheAccountMap()
-              await Promise.all([initMenu,initCache, p4, p5])
+              const p4 = this.$store.dispatch("user/getUserInfo");
+              const p5 = accountService.cacheAccountMap();
+              await Promise.all([initMenu, initCache, p4, p5]);
               setInterval(() => {
-                userService.ping()
-              }, 600000)
-              this.$store.dispatch('tagsView/delAllViews', null, { root: true })
+                userService.ping();
+              }, 600000);
+              this.$store.dispatch("tagsView/delAllViews", null, {
+                root: true,
+              });
               // 清除dialog计数
-              this.$store.dispatch('app/resetDialog');
-              const path = this.redirect != null && this.redirect != '' && this.redirect != '/login'? this.redirect: '/'
-              this.$toPage({ path: path, query: this.otherQuery })
-              this.loading = false
-              Cookies.set('remember', this.remember)
-              if(this.remember) {
-                Cookies.set('password', crypt.encrypt(this.loginForm.password))
+              this.$store.dispatch("app/resetDialog");
+              const path =
+                this.redirect != null &&
+                this.redirect != "" &&
+                this.redirect != "/login"
+                  ? this.redirect
+                  : "/";
+              this.$toPage({ path: path, query: this.otherQuery });
+              this.loading = false;
+              Cookies.set("remember", this.remember);
+              if (this.remember) {
+                Cookies.set("password", crypt.encrypt(this.loginForm.password));
               } else {
-                Cookies.remove('password')
+                Cookies.remove("password");
               }
-              Cookies.set('userName', this.loginForm.name)
+              Cookies.set("userName", this.loginForm.name);
+
+              p4.then((res) => {
+                window.localStorage.setItem("theme", res.skin);
+                const arr = ["light", "dark"];
+                arr.forEach((item) => {
+                  document.body.classList.remove(item);
+                });
+                document.body.classList.add(res.skin);
+              });
             })
             .catch((errObj) => {
-              console.log('handleLogin err:', errObj.msg);
-              this.loading = false
-              if(errObj.code === 3000) {
-                this.loginMsg = errObj
+              console.log("handleLogin err:", errObj.msg);
+              this.loading = false;
+              if (errObj.code === 3000) {
+                this.loginMsg = errObj;
                 this.errorMsg.name = errObj.msg;
-              } else if(errObj.code === 3001) {
-                this.loginMsg = errObj
+              } else if (errObj.code === 3001) {
+                this.loginMsg = errObj;
                 this.errorMsg.password = errObj.msg;
-              } else if(errObj.code === 3002 || errObj.code === 3003) {
+              } else if (errObj.code === 3002 || errObj.code === 3003) {
                 if (trim(errObj?.msg) === "账号锁定") {
                   errObj.msg = "";
                 }
-                this.loginMsg = errObj
-                this.lockAccountVisible = true
-              } else if(errObj.code === 5000 || errObj.code === 5001 || errObj.code === 5002) {
-                this.loginMsg = errObj
-                this.showCertificate = true
+                this.loginMsg = errObj;
+                this.lockAccountVisible = true;
+              } else if (
+                errObj.code === 5000 ||
+                errObj.code === 5001 ||
+                errObj.code === 5002
+              ) {
+                this.loginMsg = errObj;
+                this.showCertificate = true;
               } else {
-                this.loginMsg = null
+                this.loginMsg = null;
                 this.errorMsg = getDefaultErrorMsg();
                 // this.$message.error(errObj.msg);
                 this.$errorTip(errObj.msg);
               }
-            })
+            });
         } else {
-          console.log('error submit!!')
-          return false
+          console.log("error submit!!");
+          return false;
         }
-      })
+      });
     },
     getOtherQuery(query) {
       return Object.keys(query).reduce((acc, cur) => {
-        if (cur !== 'redirect') {
-          acc[cur] = query[cur]
+        if (cur !== "redirect") {
+          acc[cur] = query[cur];
         }
-        return acc
-      }, {})
+        return acc;
+      }, {});
     },
     downloadCategory() {
-      aboutService.licenseDownload()
+      aboutService.licenseDownload();
     },
     uploadFile() {
-      this.$refs.fileInput.click()
+      this.$refs.fileInput.click();
     },
     fileChange(e) {
-      const file = e.target.files[0]
-      if(file) {
-        const mb = file.size / (1024 * 1024)
-        if(mb > 5) {
+      const file = e.target.files[0];
+      if (file) {
+        const mb = file.size / (1024 * 1024);
+        if (mb > 5) {
           this.$message({
-            message: '文件不能超过5M，请重新上传！',
-            type: 'warning'
+            message: "文件不能超过5M，请重新上传！",
+            type: "warning",
           });
-          return
+          return;
         }
-        const formData = new FormData()
-        formData.append('file', file)
-        aboutService.licenseUpload(formData).then(res => {
+        const formData = new FormData();
+        formData.append("file", file);
+        aboutService.licenseUpload(formData).then((res) => {
           if (res.status == 200) {
-            this.certificateSuccess = true
-            const pos = this.$refs.fileInput.value.lastIndexOf("\\")
-            this.confirmForm.fileName = this.$refs.fileInput.value.substring(pos + 1)
+            this.certificateSuccess = true;
+            const pos = this.$refs.fileInput.value.lastIndexOf("\\");
+            this.confirmForm.fileName = this.$refs.fileInput.value.substring(
+              pos + 1
+            );
           } else {
-            this.certificateSuccess = false
+            this.certificateSuccess = false;
             // this.$message.error(res.message);
-            this.$errorTip(res.message)
+            this.$errorTip(res.message);
           }
-        })
-      }
-    },
-    confirmCertificate() {
-      if(this.certificateSuccess) {
-        this.showCertificate = false
-      } else {
-        this.showCertificate = true
-        this.$message({
-          message: '请完成许可证书注册！',
-          type: 'warning'
         });
       }
     },
-  }
-}
+    confirmCertificate() {
+      if (this.certificateSuccess) {
+        this.showCertificate = false;
+      } else {
+        this.showCertificate = true;
+        this.$message({
+          message: "请完成许可证书注册！",
+          type: "warning",
+        });
+      }
+    },
+  },
+};
 </script>
 
 <style lang="scss" scoped>
-
 .login-container {
   height: 100vh;
   min-height: 100px;
@@ -410,16 +506,17 @@ export default {
       line-height: 22px;
     }
   }
-  .login-block{
+  .login-block {
     width: 400px;
     height: 410px;
     position: absolute;
     top: 50%;
     transform: translateY(-251px);
     right: 16.7%;
-    background: rgba(255,255,255,0.6);
+    background: rgba(255, 255, 255, 0.6);
     backdrop-filter: blur(2px);
-    box-shadow: 0px 0px 40px 0px rgba(26,68,131,0.1), 0px 0px 8px 0px rgba(26,68,131,0.08);
+    box-shadow: 0px 0px 40px 0px rgba(26, 68, 131, 0.1),
+      0px 0px 8px 0px rgba(26, 68, 131, 0.08);
     border-radius: 8px 8px 8px 8px;
     padding: 30px 20px 16px;
     .login-title {
@@ -448,11 +545,11 @@ export default {
         .el-input {
           .el-input__inner {
             border-radius: 0;
-            background: #FFFFFF;
-            border: 1px solid #D9D9D9;
+            background: #ffffff;
+            border: 1px solid #d9d9d9;
             height: 40px;
             line-height: 38px;
-            color: #211F1F;
+            color: #211f1f;
             font-size: 14px;
             padding-left: 32px;
             &::placeholder {
@@ -468,7 +565,8 @@ export default {
               color: #262626;
             }
           }
-          .el-input__prefix, .el-input__suffix {
+          .el-input__prefix,
+          .el-input__suffix {
             line-height: 40px;
             .svg-icon {
               width: 14px;
@@ -487,10 +585,10 @@ export default {
           &.pshide {
             .el-input__inner {
               font-family: text-security-disc;
-              -webkit-text-security:disc;
-              -ms-text-security:disc;
-              -moz-text-security:disc;
-              -o-text-security:disc;
+              -webkit-text-security: disc;
+              -ms-text-security: disc;
+              -moz-text-security: disc;
+              -o-text-security: disc;
               &::placeholder {
                 font-family: Microsoft YaHei;
               }
@@ -503,7 +601,6 @@ export default {
               &::-ms-input-placeholder {
                 font-family: Microsoft YaHei;
               }
-
             }
           }
         }
@@ -515,7 +612,7 @@ export default {
         height: 18px;
         font-size: 12px;
         font-weight: 400;
-        color: #FF3131;
+        color: #ff3131;
         line-height: 18px;
       }
     }
@@ -526,8 +623,8 @@ export default {
       width: 100%;
       padding: 0;
       margin-top: 40px;
-      background: #147BF4;
-      color: #FFFFFF;
+      background: #147bf4;
+      color: #ffffff;
       font-size: 14px;
       font-weight: 600;
     }
@@ -546,7 +643,7 @@ export default {
       padding-right: 9px;
       padding-top: 32px;
       height: 165px;
-      border-top: 1px solid #D9D9D9;
+      border-top: 1px solid #d9d9d9;
       .certificate-tip {
         height: 22px;
         font-size: 14px;
@@ -572,10 +669,10 @@ export default {
               height: 24px;
               line-height: 24px;
               border-radius: 50%;
-              background: #39ADFF;
+              background: #39adff;
               font-size: 14px;
               font-weight: 400;
-              color: #FFFFFF;
+              color: #ffffff;
               text-align: center;
               opacity: 1;
               position: absolute;
@@ -585,9 +682,9 @@ export default {
             }
             &::after {
               position: absolute;
-              content: '';
+              content: "";
               width: 2px;
-              background: #D9D9D9;
+              background: #d9d9d9;
               top: 0;
               bottom: 0;
               left: 50%;
@@ -612,33 +709,36 @@ export default {
             line-height: 32px;
             margin-right: 5px;
             opacity: 0;
-            animation: fadeInAnimation ease .3s;
+            animation: fadeInAnimation ease 0.3s;
             animation-iteration-count: 1;
             animation-fill-mode: forwards;
-            .file-success, .file-remove {
+            .file-success,
+            .file-remove {
               font-size: 12px;
             }
             .file-success {
               display: inline-block;
-              color: #52BC47;
+              color: #52bc47;
             }
           }
           @keyframes fadeInAnimation {
-             0% { opacity: 0; }
-             100% { opacity: 1; }
+            0% {
+              opacity: 0;
+            }
+            100% {
+              opacity: 1;
+            }
           }
         }
       }
     }
   }
 }
-
 </style>
 <style lang="scss">
-
 .account-lock-dialog {
   .el-dialog__header {
-    background: #FFFFFF;
+    background: #ffffff;
     border: 0 none;
     height: 52px;
     line-height: 24px;
@@ -657,18 +757,18 @@ export default {
     }
   }
   .el-dialog__body {
-    background: #FFFFFF;
+    background: #ffffff;
     padding: 16px 24px 16px;
     .text {
       font-size: 14px;
       font-weight: 400;
-      color: rgba(0,0,0,0.6);
+      color: rgba(0, 0, 0, 0.6);
       padding-left: 32px;
       margin: 0;
     }
   }
   .el-dialog__footer {
-    background: #FFFFFF;
+    background: #ffffff;
     border: 0 none;
   }
 }
@@ -682,7 +782,7 @@ export default {
     word-break: break-all;
     display: block;
     .link-to-kb {
-      color: #39ADFF;
+      color: #39adff;
       cursor: pointer;
     }
   }

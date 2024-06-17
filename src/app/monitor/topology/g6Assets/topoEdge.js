@@ -99,6 +99,7 @@ const TopoEdge = (options, unregister) => {
       alarmCount, maxLevel, style } = cfg;
 
     // alarmCount = 10;
+    // maxLevel = 1;
 
     // 告警动画处理
     const alarmCircle = shape.getPoint(0.5);
@@ -109,32 +110,34 @@ const TopoEdge = (options, unregister) => {
         if (maxLevel && maxLevel >= alarmLevel) {
           renderBreathShape(cfg, group);
         }
-      }
-      group.addShape('marker', {
-        attrs: {
-          x: alarmCircle.x,
-          y: alarmCircle.y,
-          r: 10,
-          fill: AlarmLevel[maxLevel]?.color || "#f00",
-          symbol: 'circle',
-        },
-        // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
-        name: 'edge-alarm-marker-shape',
-      });
+        if (maxLevel >= alarmLevel) {
+          group.addShape('marker', {
+            attrs: {
+              x: alarmCircle.x,
+              y: alarmCircle.y,
+              r: 10,
+              fill: AlarmLevel[maxLevel]?.color || "#f00",
+              symbol: 'circle',
+            },
+            // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+            name: 'edge-alarm-marker-shape',
+          });
 
-      group.addShape('text', {
-        attrs: {
-          x: alarmCircle.x,
-          y: alarmCircle.y + 2,
-          textAlign: 'center',
-          textBaseline: 'middle',
-          text: Number(alarmCount) > 99 ? 99 : alarmCount,
-          fill: 'white',
-          fontSize: 12,
-        },
-        // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
-        name: 'edge-alarm-text-shape',
-      });
+          group.addShape('text', {
+            attrs: {
+              x: alarmCircle.x,
+              y: alarmCircle.y + 2,
+              textAlign: 'center',
+              textBaseline: 'middle',
+              text: Number(alarmCount) > 99 ? 99 : alarmCount,
+              fill: 'white',
+              fontSize: 12,
+            },
+            // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+            name: 'edge-alarm-text-shape',
+          });
+        }
+      }
     }
 
     /* 链路颜色逻辑处理
@@ -297,13 +300,14 @@ const TopoEdge = (options, unregister) => {
         });
 
         const fromPortTextSize = fromPortText.getBBox();
+        const textColor = fromPortText.attr('fill');
         group.addShape('rect', {
           attrs: {
             width: fromPortTextSize.width,
             height: fromPortTextSize.height + 4,
             x: fromPoint.x - fromPortTextSize.width / 2,
             y: fromPoint.y - fromPortTextSize.height / 2 - 3,
-            fill: "#f8f8f8",
+            fill: textColor === '#000000' ? "#f8f8f8" : "#2c303b",
             stroke: result.stroke || '#66bc57',
           },
           name: "fromPortName-text-rect"
@@ -330,13 +334,14 @@ const TopoEdge = (options, unregister) => {
         });
 
         const toPointTextSize = toPointText.getBBox();
+        const textColor = toPointText.attr('fill');
         group.addShape('rect', {
           attrs: {
             width: toPointTextSize.width,
             height: toPointTextSize.height + 4,
             x: toPoint.x - toPointTextSize.width / 2,
             y: toPoint.y - toPointTextSize.height / 2 - 3,
-            fill: "#f8f8f8",
+            fill: textColor === '#000000' ? "#f8f8f8" : "#2c303b",
             stroke: result.stroke || '#66bc57',
           },
           name: "toPortName-text-rect"

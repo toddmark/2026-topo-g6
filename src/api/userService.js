@@ -1,5 +1,5 @@
 'use strict';
-import {ssoRequest, opsRequest} from '@/api/restful-api'
+import { ssoRequest, opsRequest } from '@/api/restful-api'
 
 const login = (params) => {
   return ssoRequest({
@@ -38,7 +38,7 @@ const editPassword = (params) => {
   })
 }
 
-const getMessageCount = ({type = 0, status = 2} = {}) => {
+const getMessageCount = ({ type = 0, status = 2 } = {}) => {
   return opsRequest({
     url: `/api/v1/notice/message/count/${type}?status=${status}`,
     method: 'get'
@@ -95,6 +95,13 @@ const queryAllUserInfo = (type) => {
   })
 }
 
+const setSkin = (skin) => {
+  return ssoRequest({
+    url: `/api/v1/sso/account/updateSkin/${skin}`,
+    method: 'put',
+  })
+}
+
 export default {
   login,
   getInfo,
@@ -108,4 +115,5 @@ export default {
   readAllMessage,
   delMessage,
   queryAllUserInfo,
+  setSkin,
 }

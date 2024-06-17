@@ -326,7 +326,7 @@ export default {
             showMaxLabel: true,
             hideOverlap: false,
             formatter: function (value) {
-              return value + '%';
+            return value.toFixed(2) + '%'; // %
             },
           },
         },
@@ -342,13 +342,16 @@ export default {
       });
 
       this.option.series[0].data = serverData.stormPlayNodeList.map((item) => {
-        const xaxisList = this.getCurrentTopoAlarmStorm(item);
-        const sum = xaxisList.reduce((acc, cur) => {
-          return acc + cur.alarmCount;
-        }, 0);
+        return item.errorRate;
+      })
+      // this.option.series[0].data = serverData.stormPlayNodeList.map((item) => {
+      //   const xaxisList = this.getCurrentTopoAlarmStorm(item);
+      //   const sum = xaxisList.reduce((acc, cur) => {
+      //     return acc + cur.alarmCount;
+      //   }, 0);
 
-        return sum;
-      });
+      //   return sum;
+      // });
 
       this.myChart.setOption(this.option);
     },
