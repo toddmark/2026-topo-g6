@@ -348,7 +348,7 @@ export default {
             width: 170,
             widthFixed: true,
           },
-          { name: "source_type", 
+          { name: "sourceType", 
             label: "来源", 
             search: false,
             type: "enum",
