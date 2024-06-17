@@ -972,7 +972,8 @@ export default {
       let val = "";
       let nodeId = null;
       if (!e.value) {
-        e = this.$refs["searchInput"].suggestions[0];
+        this.clickToolItem("search");
+        return;
       }
       if (!e) {
         return;

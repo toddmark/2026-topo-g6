@@ -459,7 +459,8 @@ export default {
           break;
 
         case "search":
-          //! 这里大部分逻辑不会走，搜索的真正入口在 src\app\monitor\topology\childComps\TopoTool.vue changeSearchLabel
+          // !onselect 在这里 src\app\monitor\topology\childComps\TopoTool.vue changeSearchLabel
+          // !这里是 onchange
           if (this.lastSearchItem) {
             this.lastSearchItem.setState("selected", false);
           }
