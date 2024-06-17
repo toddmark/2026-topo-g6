@@ -29,20 +29,28 @@ const getSelectedResourceIdList = (params = {}) => {
 
   vm.resourceDialog.selectedResourceIds = [...currentSelectedResourceIds];
 
-  return configBackupRuleService.getResourceIdList().then((res) => {
-    if (res.status === 200) {
-      if (res.data && res.data.length) {
-        res.data = res.data.filter((id) => !deletedOriginResourceIdMap.has(id));
+  return configBackupRuleService
+    .getResourceIdList()
+    .then((res) => {
+      if (res.status === 200) {
+        if (res.data && res.data.length) {
+          res.data = res.data.filter(
+            (id) => !deletedOriginResourceIdMap.has(id)
+          );
 
-        vm.resourceDialog.selectedResourceIds = [
-          ...vm.resourceDialog.selectedResourceIds,
-          ...res.data,
-        ];
+          vm.resourceDialog.selectedResourceIds = [
+            ...vm.resourceDialog.selectedResourceIds,
+            ...res.data,
+          ];
+        }
+      } else {
+        throw new Error(res.message);
       }
-    } else {
-      throw new Error(res.message);
-    }
-  });
+    })
+    .catch((err) => {
+      console.error(err);
+      vm.resourceDialog.selectedResourceIds = null;
+    });
 };
 
 const getResourceColumns = (params = {}) => {

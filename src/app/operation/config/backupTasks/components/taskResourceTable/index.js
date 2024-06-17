@@ -176,6 +176,15 @@ export default {
 
       if (!effectOthers) return;
 
+      // 选中ssh或telnet时，判断之前选择的是否是snmp，是则需要将tftp取消选中
+      if (["ssh", "telnet"].includes(property)) {
+        const snmpValue = row.snmp;
+
+        if (snmpValue) {
+          this.setItemCheck({ row, property: "tftp", value: false });
+        }
+      }
+
       // 选中ssh或telnet或snmp
       if (property !== "tftp") {
         // 选中ssh或telnet或snmp
@@ -227,6 +236,10 @@ export default {
       row._disabled[property] = value;
     },
     loadPage(config) {
+      if (this.resourceDialog.selectedResourceIds == null) {
+        return;
+      }
+
       let model = JSON.parse(JSON.stringify(config));
       let meta = "network";
       let formName = this.__getMetaForm(meta, "RESOURCE", "config");
