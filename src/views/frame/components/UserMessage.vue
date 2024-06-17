@@ -317,6 +317,7 @@ export default {
       userService.readMessage(item.id).then(res => {
         if (res.status == 200) {
           this.loadTotal()
+          this.loadList()
         } else {
           // this.$message.error("已读消息失败：" + res.message);
           this.$errorTip("已读消息失败：" + res.message);
