@@ -99,15 +99,17 @@ export default {
                 if (tipObj[name]) {
                   if (tipObj[name].element === 'ratio') {
                     // render progressbar
-                    const numValue = parseInt(res.data[name]) || 0;
+                    const numValue = parseInt(res.data[name]) || '--';
                     const progressHTML = `<div style="width: 170px;position: absolute; right: 86px; top: -42px;"
                     class="el-progress el-progress--line is-success el-progress--text-inside"
                   >
                     <div class="el-progress-bar">
                       <div class="el-progress-bar__outer" style="height: 16px; background-color: rgb(235, 238, 245);">
-                        <div class="el-progress-bar__inner" style="width: ${numValue}%;max-width: 100%;">
+                        <div class="el-progress-bar__inner"
+                          style="width: ${!isNaN(numValue) ? numValue + '%' : numValue};max-width: 100%;"
+                        >
                           <div class="el-progress-bar__innerText">
-                            ${numValue}%
+                            ${!isNaN(numValue) ? numValue + '%' : numValue}
                           </div>
                         </div>
                       </div>
