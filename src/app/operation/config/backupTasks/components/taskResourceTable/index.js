@@ -227,6 +227,10 @@ export default {
       row._disabled[property] = value;
     },
     loadPage(config) {
+      if (this.resourceDialog.selectedResourceIds == null) {
+        return;
+      }
+
       let model = JSON.parse(JSON.stringify(config));
       let meta = "network";
       let formName = this.__getMetaForm(meta, "RESOURCE", "config");
