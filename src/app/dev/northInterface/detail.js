@@ -300,7 +300,16 @@ export default {
         const { _origin: currentNode } = this.indicatorDialog.form;
 
         currentNode._indicators = _indicators;
+        this.refreshResourceTree();
         this.closeIndicatorDialog();
+      });
+    },
+    refreshResourceTree() {
+      const checkedKeys = this.$refs.resourceTree.getCheckedKeys();
+      // 触发dom更新，渲染测试结果
+      this.resourceTree = [...this.resourceTree];
+      this.$nextTick(() => {
+        this.$refs.resourceTree.setCheckedKeys(checkedKeys);
       });
     },
     handleEnableChange(value, checked) {
