@@ -6,6 +6,20 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "40742576",
+      "name": "删除",
+      "font_class": "shanchu2",
+      "unicode": "e6c4",
+      "unicode_decimal": 59076
+    },
+    {
+      "icon_id": "40742575",
+      "name": "忽略",
+      "font_class": "hulve",
+      "unicode": "e6c5",
+      "unicode_decimal": 59077
+    },
+    {
       "icon_id": "40725458",
       "name": "新设备提醒",
       "font_class": "xinshebeitixing",

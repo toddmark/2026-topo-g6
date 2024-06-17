@@ -8,6 +8,13 @@ const getNewDeviceConfig = (id) => {
   })
 }
 
+const getNewDeviceCount = (id) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/newDevice/count',
+    method: 'get',
+  })
+}
+
 const saveNewDeviceConfig = (params) => {
   return monitorRequest({
     url: '/api/v1/monitor/newDevice/config/save',
@@ -31,9 +38,19 @@ const queryNewDeviceList = (params) => {
   })
 }
 
+const deleteNewDevice = (id) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/newDevice/delete/'+id,
+    method: 'delete',
+  })
+}
+
+
 export default {
   getNewDeviceConfig,
+  getNewDeviceCount,
   saveNewDeviceConfig,
   importNewDeviceToDB,
   queryNewDeviceList,
+  deleteNewDevice
 }
