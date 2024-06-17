@@ -135,6 +135,9 @@ export default {
             onMessage: this.onMsg,
           });
           this.started = true;
+        })
+        .catch((err) => {
+          console.log(err);
         });
     },
     connected() {
