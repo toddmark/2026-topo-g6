@@ -1,6 +1,9 @@
 <template>
   <!-- <div class="userbar"> -->
   <div class="userbar-container">
+    <div class="search-wrapper" @click="openNewDeviceDialog" v-show="showNewDeviceIcon">
+      <i class="iconfont">&#xe6c3;</i>
+    </div>
     <div class="search-wrapper" @click="openHelpCenterDialog">
       <i class="iconfont">&#xe683;</i>
     </div>
@@ -212,6 +215,26 @@
                  :showClose="true" closeOnPressEscape :before-close="handleBeforeClose">
       <help-center v-if="showHelpCenterDialog" :keyword="keywordInUserbar" @select-card="handleCardSelect"/>
     </hite-dialog>
+    <hite-dialog title="新设备发现" :visible.sync="newDeviceVisible" width="1275px" height="80%" @close="newDeviceVisible = false">
+      <div class="dialog-wrapper rule-select" v-if="newDeviceVisible">
+        <div class="dialog-table">
+          <hite-main-table ref="newDeviceTable" :config="newDeviceTableConfig" :page="newDevicePage" @load="loadNewDevicePage" :searchBar="false">
+            <template v-slot:row="data">
+              <alarm-label v-if="data.column.name === 'level'" :value="data.row.level" />
+              <hite-checkbox v-if="data.column.name == 'manualRecover'" v-model="data.row.manualRecover"
+                disabled></hite-checkbox>
+              <template v-if="data.column.name == 'indicator'">
+                <span v-if="data.row.indicator">{{ data.row.indicator.label }}</span>
+              </template>
+            </template>
+          </hite-main-table>
+        </div>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="default" @click="newDeviceVisible = false">关闭</hite-button>
+      </div>
+    </hite-dialog>
+    <hite-beeper type="websocket" topics="new_discovery_find" @beep="showNewDeviceIcon=true"></hite-beeper>
   </div>
 </template>
 
@@ -227,6 +250,7 @@ import personService from "@/api/systemSetting/person/personService.js";
 import accountService from "@/api/systemSetting/account/accountService";
 import userService from "@/api/userService.js";
 import aboutService from "@/api/systemSetting/about/aboutService.js";
+import newDeviceDervice from "@/api/monitor/newDeviceDervice.js";
 
 export default {
   components: {
@@ -322,6 +346,65 @@ export default {
         fileName: ""
       },
       formData: null,
+      newDeviceVisible: false,
+      newDeviceTableConfig: {
+        selectMode: false,
+        rowKey: 'id',
+        columns:[
+          {
+            name: "metaClass",
+            label: "资源类型",
+            type: "meta",
+            width: 110,
+          },
+          {
+            name: "label",
+            label: "资源名称",
+            width: 169,
+          },
+          {
+            name: "ip",
+            label: "IP地址",
+            width: 150,
+            type: "IP",
+          },
+          {
+            name: "discoveryTime",
+            label: "发现时间",
+            type: "Date",
+            width: 170,
+            widthFixed: true,
+          },
+          { name: "source_type", 
+            label: "来源", 
+            search: false,
+            type: "enum",
+            options: [{value: 1, label: "新设备发现"}, {value: 2, label: "摄像头嗅探"}],
+            width: 110
+          },
+          {
+            name: "status",
+            label: "状态",
+            type: "enum",
+            options: [{value: 0, label: "待确认"}, {value: 1, label: "已确认"}, {value: 2, label: "自动入库"}],
+            width: 120,
+            widthFixed: true,
+            search: false,
+          }
+        
+        ],
+        operation:{
+          width: 60,
+          actions: [
+            {name: "import", label: "入库", icon: "&#xe65c;", act: this.confirmNewDevice, validate: (row, index) => {
+              return row.status == 0;
+            }},
+          ]
+        },
+        sort: { column: 'updatedTime',order: 'desc'},
+      },
+      newDevicePage: [],
+      showNewDeviceIcon: false
     }
   },
   computed: {
@@ -343,6 +426,7 @@ export default {
   },
   mounted() {
     this.getPersonInfo();
+    this.fetchNewDevice()
   },
   methods: {
     ...mapActions({
@@ -362,6 +446,58 @@ export default {
         email: null,
         mobile: null,
       };
+    },
+    fetchNewDevice() {
+      const config = { filters: [], pageNum: 1, pageSize: 1 }
+      newDeviceDervice.queryNewDeviceList(config).then(res => {
+        if (res.status === 200) {
+          this.newDevicePage = res.data.rows
+          if(this.newDevicePage.length > 0) {
+            this.showNewDeviceIcon = true
+          } else {
+            this.showNewDeviceIcon = false
+          }
+        } else {
+          this.$errorTip(res.message)
+        }
+      })
+    },
+    loadNewDevicePage(config) {
+      newDeviceDervice.queryNewDeviceList(config).then(res => {
+        if (res.status === 200) {
+          this.newDevicePage = res.data.rows
+          this.newDeviceTableConfig.total = res.data.total
+        } else {
+          this.$errorTip(res.message)
+        }
+      })
+    },
+    openNewDeviceDialog() {
+      this.newDevicePage = []
+      this.newDeviceVisible = true
+    },
+    confirmNewDevice({id}) {
+      this.$hiteConfirm('是否需要将设备入库?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        newDeviceDervice.importNewDeviceToDB(id).then(res => {
+          if (res.status === 200) {
+            this.$message({
+              message: '确认成功',
+              type: 'success',
+            });
+          } else {
+            this.$errorTip(res.message)
+          }
+        })
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消操作'
+        })
+      })
     },
     getPersonInfo() {
       const promiseList = [];

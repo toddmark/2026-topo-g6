@@ -1,0 +1,39 @@
+'use strict';
+import {monitorRequest} from '@/api/restful-api'
+
+const getNewDeviceConfig = (id) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/newDevice/config',
+    method: 'get',
+  })
+}
+
+const saveNewDeviceConfig = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/newDevice/config/save',
+    method: 'post',
+    data: params
+  })
+}
+
+const importNewDeviceToDB = (id) => {
+  return monitorRequest({
+    url: 'api/v1/monitor/newDevice/confirm/' + id,
+    method: 'post',
+  })
+}
+
+const queryNewDeviceList = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/newDevice/page',
+    method: 'post',
+    data: params
+  })
+}
+
+export default {
+  getNewDeviceConfig,
+  saveNewDeviceConfig,
+  importNewDeviceToDB,
+  queryNewDeviceList,
+}

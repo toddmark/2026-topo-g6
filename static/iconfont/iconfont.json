@@ -6,6 +6,34 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "40725458",
+      "name": "新设备提醒",
+      "font_class": "xinshebeitixing",
+      "unicode": "e6c3",
+      "unicode_decimal": 59075
+    },
+    {
+      "icon_id": "40629806",
+      "name": "终止任务 ",
+      "font_class": "a-zhongzhirenwu1",
+      "unicode": "e6c2",
+      "unicode_decimal": 59074
+    },
+    {
+      "icon_id": "40624880",
+      "name": "查看结果",
+      "font_class": "chakanjieguo",
+      "unicode": "e6c1",
+      "unicode_decimal": 59073
+    },
+    {
+      "icon_id": "40584889",
+      "name": "设为基准",
+      "font_class": "shebeijizhun",
+      "unicode": "e6c0",
+      "unicode_decimal": 59072
+    },
+    {
       "icon_id": "40515897",
       "name": "修改类型",
       "font_class": "a-ziyuan11",
