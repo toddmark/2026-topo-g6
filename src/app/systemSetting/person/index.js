@@ -31,10 +31,10 @@ export default {
             topics: "user_change"
           },
           columns:[
-            { name: "name", label: "姓名", width:120, type:"router", router: {name: "personDetail", params: "id"}}, 
-            { name: "gender", label: "性别", type:"enum", enum: "system_sex", width:80}, 
+            { name: "name", label: "姓名", width:120, type:"router", router: {name: "personDetail", params: "id"}},
+            { name: "gender", label: "性别", type:"enum", enum: "system_sex", width:80},
             { name: "departmentId", label: "部门", type: 'template', search: false, width:150},
-            { name: "accountName", label: "账户", width:120, type:"router", search: false, router: {name: "accountInfo", params: {paramKey:"id", key:"accountId"}}}, 
+            { name: "accountName", label: "账户", width:120, type:"router", search: false, sortable: false, router: {name: "accountInfo", params: {paramKey:"id", key:"accountId"}}},
             { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
             { name: "updatedTime", label: "更新时间", type: Date, width:180, widthFixed: true}],
           operation:{
@@ -131,7 +131,7 @@ export default {
             this.$message({
               type: 'info',
               message: '已取消操作'
-            })        
+            })
           })
         })
       },
@@ -169,7 +169,7 @@ export default {
             this.$message({
               type: 'info',
               message: '已取消操作'
-            })        
+            })
           })
         })
       },
