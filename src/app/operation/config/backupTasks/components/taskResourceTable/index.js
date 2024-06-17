@@ -176,6 +176,15 @@ export default {
 
       if (!effectOthers) return;
 
+      // 选中ssh或telnet时，判断之前选择的是否是snmp，是则需要将tftp取消选中
+      if (["ssh", "telnet"].includes(property)) {
+        const snmpValue = row.snmp;
+
+        if (snmpValue) {
+          this.setItemCheck({ row, property: "tftp", value: false });
+        }
+      }
+
       // 选中ssh或telnet或snmp
       if (property !== "tftp") {
         // 选中ssh或telnet或snmp
