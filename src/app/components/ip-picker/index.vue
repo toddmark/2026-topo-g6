@@ -90,7 +90,7 @@ export default {
         return;
       }
 
-      
+
       let model = JSON.parse(JSON.stringify(config));
       let filters = [this.__newFilter({column: "metaClass", comparison: "N_I", params: "Subnet,Link,hubDevice,macDevice"})];
       model.filters = this.__andFilters(model.filters, filters);
@@ -194,14 +194,15 @@ export default {
 ::v-deep {
   div.ips-wrapper {
     border-radius: 4px 0 0 4px;
-    &.ips-picker-readonly {
-      border-radius: 4px;
-    }
 
     .native-input,
     .dot {
       height: 30px;
     }
   }
+}
+
+.ips-picker-readonly {
+  flex: 1;
 }
 </style>
