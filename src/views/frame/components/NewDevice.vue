@@ -217,7 +217,7 @@ export default {
   }
   .msg-wrapper {
     width: 32px;
-    height: 32px;
+    height: 28px;
     line-height: 32px;
     text-align: center;
     cursor: pointer;
