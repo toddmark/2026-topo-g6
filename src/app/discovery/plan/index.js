@@ -189,8 +189,8 @@ export default {
       newDeviceDervice.getNewDeviceConfig().then(res => {
         if (res.status == 200) {
           if(res.data && res.data.length > 0) {
-            const data1 = res.data.find(d => d.type === '1')
-            const data2 = res.data.find(d => d.type === '2')
+            const data1 = res.data.find(d => d.type === 1)
+            const data2 = res.data.find(d => d.type === 2)
             this.newDeviceSetting.form.newDeviceId = data1.id
             this.newDeviceSetting.form.newDeviceEnable = data1.enable
             this.newDeviceSetting.form.newDeviceImportMode = data1.inDbType
@@ -225,13 +225,13 @@ export default {
             enable: this.newDeviceSetting.form.newDeviceEnable,
             id: this.newDeviceSetting.form.newDeviceId,
             inDbType: this.newDeviceSetting.form.newDeviceImportMode,
-            type: '1',
+            type: 1,
           })
           params.push({
             enable: this.newDeviceSetting.form.cameraSnifferEnable,
             id: this.newDeviceSetting.form.cameraSnifferId,
             inDbType: this.newDeviceSetting.form.cameraSnifferImportMode,
-            type: '2',
+            type: 2,
             range: this.newDeviceSetting.form.snifferRange
           })
           newDeviceDervice.saveNewDeviceConfig(params).then(res => {
