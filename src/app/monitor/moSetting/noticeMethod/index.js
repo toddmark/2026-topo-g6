@@ -81,6 +81,9 @@ export default {
               icon: "edit",
               permission: "monitor:noticeMethod:edit",
               act: this.edit,
+              validate: (row, index) => {
+                return row.enable == false && row.flag != "0";
+              },
             },
             {
               label: "删除",

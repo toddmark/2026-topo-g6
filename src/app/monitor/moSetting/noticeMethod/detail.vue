@@ -3,7 +3,7 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button key="back" @click="goback">返回</hite-button>
-        <hite-button v-if="ifDetailMode" key="edit" @click="goEdit" permission="monitor:noticeMethod:edit"
+        <hite-button v-if="ifDetailMode && !form.enable" key="edit" @click="goEdit" permission="monitor:noticeMethod:edit"
           >编辑</hite-button
         >
         <hite-button

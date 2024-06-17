@@ -56,7 +56,7 @@ export default {
   },
   created() {
     const defaultForm = getChangingNoticeForm();
-    defaultForm.enable = this.ifAddMode;
+    defaultForm.enable = this.ifAddMode || this.ifDetailMode; // 新增或详情时，默认为true
     defaultForm.id = parseParam(this.$route.params.id);
 
     this.form = defaultForm;
