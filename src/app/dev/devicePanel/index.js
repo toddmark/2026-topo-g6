@@ -236,7 +236,7 @@ export default {
             { name: "resourceClass", label: "资源类型", type: "enum", options: this.resourceClassOptions, width: 100 },
             { name: "model", label: "型号", width: 100 },
             { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
-            { name: "remark", label: "备注", width: 130 }
+            { name: "remark", label: "描述", width: 130 }
           ]
         }
       });
