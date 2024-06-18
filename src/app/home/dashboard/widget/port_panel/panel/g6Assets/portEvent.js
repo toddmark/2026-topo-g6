@@ -456,6 +456,10 @@ export default {
             <span class="text">${data.name != null ? data.name : ''}</span>
           </li>
           <li>
+            <span class="label">端口描述：</span>
+            <span class="text">${data.description != null ? data.description : ''}</span>
+          </li>
+          <li>
             <span class="label">端口类型：</span>
             <span class="text">${data.type != null ? data.type : ''}</span>
           </li>
@@ -503,6 +507,10 @@ export default {
           <li>
             <span class="label">端口名称：</span>
             <span class="text">${data.name != null ? data.name : ''}</span>
+          </li>
+          <li>
+            <span class="label">端口描述：</span>
+            <span class="text">${data.description != null ? data.description : ''}</span>
           </li>
           <li>
             <span class="label">端口类型：</span>

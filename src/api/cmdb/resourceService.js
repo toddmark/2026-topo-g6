@@ -183,6 +183,14 @@ const fastLink = (params = {}) => {
   })
 };
 
+const updatePort = (data) => {
+  return cmdbRequest({
+    url: '/api/v1/resource/object/portConfig',
+    method: 'put',
+    data: data
+  })
+}
+
 const downloadResource = (params) => {
   const href = server.getServer().cmdb + '/api/v1/resource/object/export?meta=' + params.metaClass
   let xhr = new XMLHttpRequest()
@@ -229,5 +237,6 @@ export default {
   group,
   getResourceById,
   fastLink,
+  updatePort,
   downloadResource
 }
