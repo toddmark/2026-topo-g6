@@ -486,8 +486,8 @@ export default {
   margin-top: -50px;
   padding: 0 50px 20px;
   .slider {
-    width: 94%;
-    margin-left: 40px;
+    width: 87%;
+    margin-left: 87px;
   }
   .play-buttons {
     text-align: center;
