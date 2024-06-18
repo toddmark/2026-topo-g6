@@ -38,7 +38,7 @@ export default {
         columns: [
           {
             name: "label",
-            label: "规则名称",
+            label: "任务名称",
             width: 238,
             type: "router",
             router: { name: "configBackupTasksDetail", params: "id" },

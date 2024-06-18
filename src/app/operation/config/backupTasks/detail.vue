@@ -40,7 +40,7 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="规则名称" prop="label">
+                    <hite-form-item label="任务名称" prop="label">
                       <hite-input
                         v-model="form.label"
                         :maxlength="50"
