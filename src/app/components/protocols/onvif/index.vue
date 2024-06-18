@@ -28,6 +28,19 @@
             </hite-col>
 
             <hite-col :span="12">
+              <hite-form-item label="端口" prop="port" key="port">
+                <el-input-number
+                  v-model="config.params.port"
+                  :min="1"
+                  :max="9999"
+                  :controls="false"
+                  placeholder="请输入"
+                  style="width: 100%"
+                />
+              </hite-form-item>
+            </hite-col>
+
+            <hite-col :span="12">
               <hite-form-item label="访问凭据" prop="credential">
                 <credential-select
                   class="credential-select"
@@ -121,7 +134,7 @@
 <script>
 import flvjs from "flv.js";
 import { cloneDeep } from "lodash";
-import credentialSelect from '@/app/components/credential/select/index.vue';
+import credentialSelect from "@/app/components/credential/select/index.vue";
 import toolService from "@/api/operation/toolService.js";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import ipPicker from "@/app/components/ip-picker/index.vue";
@@ -153,6 +166,9 @@ export default {
             trigger: "change",
             validator: validateIp,
           },
+        ],
+        port: [
+          { required: true, message: "不能为空", trigger: ["blur", "change"] },
         ],
         username: [
           {
@@ -231,17 +247,15 @@ export default {
 
         this.started = true;
 
-        this.openFlv()
-          .finally(() => {
-            this.started = false;
-          });
+        this.openFlv().finally(() => {
+          this.started = false;
+        });
       });
     },
     openFlv() {
       const { samplingId: appId } = this.config.params;
       const params = { appId };
-      const { username, password, ipAddress } = this.config.params;
-      const data = { username, password, ipAddress };
+      const data = { ...this.config.params };
       const reqData = { params, data };
       const { id } = this;
 

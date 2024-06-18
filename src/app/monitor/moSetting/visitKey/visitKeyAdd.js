@@ -261,6 +261,8 @@ export default {
         this.form.parameters.opcuaAuthType = 2
         this.form.parameters.opcuaSecurityPolicy = 'None'
         this.form.parameters.opcuaMessageSecurityMode = 1
+      } else if (val === 'onvif') {
+        this.form.parameters.port = '9999'
       } else {
         this.form.parameters.port = null
       }
@@ -306,9 +308,10 @@ export default {
         config.visible = true;
         this.act = config;
       } else if (name === "onvif") {
-        const {username, password} = this.form.parameters;
+        const {username, password, port} = this.form.parameters;
         config.params.username = username;
         config.params.password = password;
+        config.params.port = port;
         config.params.credential = this.form.name;
 
         config.props.showVideo = false;
