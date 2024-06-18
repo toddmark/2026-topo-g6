@@ -48,22 +48,22 @@
           </template>
           <template v-if="data.column.name === 'cpu'">
             <span :class="data.row.cpuException && 'exception-text'">{{
-              data.row.cpu
+              data.row.cpu || '--'
             }}</span>
           </template>
           <template v-if="data.column.name === 'inPkt'">
             <span :class="data.row.inPktException && 'exception-text'">{{
-              data.row.inPkt
+              data.row.inPkt|| '--'
             }}</span>
           </template>
           <template v-if="data.column.name === 'outPkt'">
             <span :class="data.row.outPktException && 'exception-text'">{{
-              data.row.outPkt
+              data.row.outPkt|| '--'
             }}</span>
           </template>
           <template v-if="data.column.name === 'outDiscard'">
             <span :class="data.row.outDiscardException && 'exception-text'">{{
-              data.row.outDiscard
+              data.row.outDiscard|| '--'
             }}</span>
           </template>
         </template>
@@ -106,7 +106,7 @@ export default {
             (row.outPktException && column.property === "outPkt") ||
             (row.outDiscardException && column.property === "outDiscard")
           ) {
-            return { background: "#e52626" };
+            // return { background: "#e52626" };
           }
         },
         columns: [
@@ -506,6 +506,6 @@ export default {
   padding: 0 70px;
 }
 .exception-text {
-  // color: #e52626;
+  color: #e52626;
 }
 </style>
