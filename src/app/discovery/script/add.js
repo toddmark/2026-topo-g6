@@ -31,7 +31,7 @@ export default {
   },
   methods: {
     goBack(){
-      this.$toPage("discoveryPlan", true);
+      this.$toPage("discoveryScript", true);
     },
     save(){
       scriptService.save(this.discovery).then(res => {
