@@ -7,7 +7,10 @@
       @close="dialogVisible = false"
     >
       <div class="clean-nodes-content">
-        <el-checkbox v-model="checkAll" @change="handleCheckAllChange"
+        <el-checkbox
+          v-model="checkAll"
+          @change="handleCheckAllChange"
+          :indeterminate="indeterminate"
           >全选</el-checkbox
         >
         <div class="checkbox-content">
@@ -48,6 +51,7 @@ export default {
       checkAll: true,
       checkedNodes: [""],
       nodes: [""],
+      indeterminate: false,
     };
   },
 
@@ -64,6 +68,8 @@ export default {
       if (newVal.length === this.nodes.length) {
         this.checkAll = true;
       }
+      this.indeterminate =
+        newVal.length > 0 && newVal.length < this.nodes.length;
     },
   },
 
