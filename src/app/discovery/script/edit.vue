@@ -40,7 +40,7 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="执行顺序" prop="version">
-                      <el-input-number v-model="discovery.sort" maxlength="50" placeholder="请输入"/>
+                      <el-input-number v-model="discovery.sort" :min="-1" :max="999" controls-position="right" placeholder="请输入"/>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
