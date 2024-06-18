@@ -38,6 +38,19 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
+                <hite-row>
+                  <hite-col>
+                    <hite-form-item label="描述" prop="remark">
+                      <hite-input
+                        v-model="form.remark"
+                        type="textarea"
+                        :rows="3"
+                        maxlength="255"
+                        placeholder="请输入"
+                      ></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
               </main>
             </el-tab-pane>
             <el-tab-pane label="板卡设计" name="designer" class="designer-tab">
