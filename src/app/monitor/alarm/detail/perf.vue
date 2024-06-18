@@ -386,28 +386,7 @@
                       <hite-row>
                         <hite-col :span="12">
                           <hite-form-item label="告警等级" prop="level">
-                            <el-radio-group
-                              v-model="form.detectorExpression.level"
-                              disabled
-                              class="level-radios"
-                              style="padding-right: 20px"
-                            >
-                              <el-radio :label="5"
-                                ><span class="urgency">紧急</span></el-radio
-                              >
-                              <el-radio :label="4"
-                                ><span class="senior">高级</span></el-radio
-                              >
-                              <el-radio :label="3"
-                                ><span class="lurgency">普通</span></el-radio
-                              >
-                              <el-radio :label="2"
-                                ><span class="general">警告</span></el-radio
-                              >
-                              <el-radio :label="1"
-                                ><span class="hint">提示</span></el-radio
-                              >
-                            </el-radio-group>
+                            <alarm-input  v-model="form.detectorExpression.level" disabled />
                           </hite-form-item>
                         </hite-col>
                         <hite-col :span="12">
@@ -463,6 +442,18 @@
                         </hite-col>
                       </hite-row>
                       <hite-row>
+                        <hite-col :span="12">
+                          <hite-form-item label="规则状态">
+                            <hite-switch v-model="form.detectorExpression.enable"
+                              active-text="启用"
+                              inactive-text="停用"
+                              disabled
+                              >
+                            </hite-switch>
+                          </hite-form-item>
+                        </hite-col>
+                      </hite-row>
+                      <hite-row>
                         <hite-col>
                           <hite-form-item label="描述" prop="description">
                             <hite-input
@@ -491,14 +482,10 @@
                           </hite-form-item>
                         </hite-col>
                       </hite-row>
-                      <hite-row>
+                      <hite-row v-if="form.detectorExpression.indicator !=null && form.detectorExpression.indicator != ''">
                         <hite-form-item
                           label="参数设置"
                           prop="expressions"
-                          v-if="
-                            form.detectorExpression.indicator != null &&
-                            form.detectorExpression.indicator != ''
-                          "
                         >
                           <hite-filter-panel
                             v-model="form.detectorExpression.expressions"
@@ -513,6 +500,13 @@
                             readonly
                           ></hite-filter-panel>
                         </hite-form-item>
+                      </hite-row>
+                      <hite-row v-if="form.detectorExpression.indicator !=null && form.detectorExpression.indicator != '' && form.detectorExpression.resourceClass != 'Link' && form.detectorExpression.resourceClass != 'PhysicalLink'">
+                        <hite-col :span="12">
+                          <hite-form-item label="快照指标" prop="snapshotIndicator">
+                            <hite-input :value="form.detectorExpression.snapshotIndicator?form.detectorExpression.snapshotIndicator.label: ''" readonly="readonly"></hite-input>
+                          </hite-form-item>
+                        </hite-col>
                       </hite-row>
                     </main>
                   </hite-collapse-item>
@@ -551,6 +545,25 @@
                       </hite-form-item>
                     </main>
                   </hite-collapse-item>
+                  <hite-collapse-item title="通知方式" name="4">
+                    <main class="content">
+                      <hite-row>
+                        <hite-col :span="12">
+                          <hite-form-item label="通知方式名称" prop="noticeMethodId" key="noticeMethodId">
+                            <hite-select
+                              v-model="form.detectorExpression.noticeMethodId"
+                              :options="noticeMethodOptions"
+                              placeholder="请选择"
+                              disabled
+                              clearable
+                              filterable
+                              default-first-option
+                            ></hite-select>
+                          </hite-form-item>
+                        </hite-col>
+                      </hite-row>
+                    </main>
+                  </hite-collapse-item>
                 </hite-collapse>
               </hite-form>
             </section>
@@ -575,6 +588,8 @@
   import HistoryChart from "@/app/monitor/alarm/chart/historyIndex.vue";
   import FishboneChart from "@/app/monitor/alarm/detail/fishbone-chart.vue";
   import resourceService from "@/api/cmdb/resourceService";
+  import noticeMethodService from "@/api/monitor/noticeMethodService";
+  import AlarmInput from '@/app/components/alarm/input';
   import { ensureLineLeftPosition, initFishboneData } from "@/app/monitor/alarm/detail/common.js"
 
   export default {
@@ -583,7 +598,8 @@
       AlarmLabel,
       RealTimeChart,
       HistoryChart,
-      FishboneChart
+      FishboneChart,
+      AlarmInput
     },
     inject: ['formData'],
     data() {
@@ -642,7 +658,8 @@
         isCollectionType: false,
         columns: [],
         indicatorItemPage: [],
-        resourceDeleted: false
+        resourceDeleted: false,
+        noticeMethodOptions: []
       }
     },
     computed: {
@@ -676,6 +693,7 @@
 
         ensureLineLeftPosition(this.fishboneData)
         this.getNodeTemplateList()
+        this.queryNoticeMethodOptions()
       },
       getNodeTemplateList() {
         if (!this.form.detectorExpression.resourceClass) {
@@ -839,6 +857,31 @@
             this.$errorTip(res.message)
           }
         })
+      },
+      queryNoticeMethodOptions() {
+        const config = {
+          pageNum: 1,
+          pageSize: 10000,
+          filters: [],
+          order: "",
+          sort: { column: "updatedTime", order: "desc" },
+          noticeType: "alarm",
+        };
+
+        return noticeMethodService.queryConfigList(config).then((res) => {
+          if (res.status == 200) {
+            this.noticeMethodOptions = res.data.rows.map(
+              (item) => {
+                return {
+                  label: item.label,
+                  value: item.id,
+                };
+              }
+            );
+          } else {
+            this.$errorTip(res.message);
+          }
+        });
       },
     }
   }

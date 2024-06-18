@@ -50,15 +50,18 @@ export default {
     this.form = defaultForm;
 
     this.initNoticeMethodOpts();
-    this.initAccountOpts();
-    this.initAccountGroupOpts();
-
+    
     if (this.ifEditMode || this.ifDetailMode) {
       this.queryDetail(this.form.id).then(() => {
+        this.initAccountOpts();
+        this.initAccountGroupOpts();
         this.$nextTick(() => {
           this.ifEditMode && this.$watchPropsChange(["form"]);
         });
       });
+    } else {
+      this.initAccountOpts();
+      this.initAccountGroupOpts();
     }
   },
   methods: {
@@ -118,6 +121,19 @@ export default {
               value: item.id,
             };
           });
+          if(this.form.accountIds && this.form.accountIds.length > 0 ) {
+            console.log('this.form.accountIds:', this.form.accountIds);
+            const deletesIds = this.form.accountIds.filter(id => this.accountOptions.findIndex(option => option.value == id) < 0)
+            if(deletesIds && deletesIds.length > 0) {
+              deletesIds.forEach(id => {
+                this.accountOptions.push({
+                  label: '账户已删除',
+                  value: id,
+                })
+              })
+            }
+          }
+          console.log('this.accountOptions:', this.accountOptions);
         } else {
           this.$errorTip(res.message);
         }
@@ -141,6 +157,17 @@ export default {
               value: item.id,
             };
           });
+          if(this.form.accountGroupIds && this.form.accountGroupIds.length > 0 ) {
+            const deletesIds = this.form.accountGroupIds.filter(id => this.accountGroupOptions.findIndex(option => option.value == id) < 0)
+            if(deletesIds && deletesIds.length > 0) {
+              deletesIds.forEach(id => {
+                this.accountGroupOptions.push({
+                  label: '账户组已删除',
+                  value: id,
+                })
+              })
+            }
+          }
         } else {
           this.$errorTip(res.message);
         }
