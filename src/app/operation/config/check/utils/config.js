@@ -78,7 +78,7 @@ export const getHistoryTableConfig = (params = {}) => {
         name: "quantity",
         label: "备份数量",
         type: "router",
-        router: { name: "configCheckBackup", params: "id" },
+        router: { name: "configHistoryBackup", params: "id" },
         width: 110,
       },
       { name: "backupTime", label: "备份转移时间", type: "Date", width: 170 },

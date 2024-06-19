@@ -806,5 +806,13 @@
       "url": "operation/config/check/monitor.vue",
       "title": "配置变更监测"
     }
+  ],
+  "configHistory": [
+    {
+      "name": "configHistoryBackup",
+      "path": "backup/:id",
+      "url": "operation/config/check/historyBackup.vue",
+      "title": "配置列表"
+    }
   ]
 }
