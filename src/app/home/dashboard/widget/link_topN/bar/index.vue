@@ -151,18 +151,27 @@ export default {
           this.options = {
             tooltip: {
               className: 'port-detail-tooltip',
+              trigger: "axis",
+              axisPointer: {
+                lineStyle: {
+                  color: this.$$theme == 'dark' ? "#555B67" : "#DEDEDE",
+                  type: "solid",
+                  width: 1,
+                }
+              },
               formatter: params => {
-                if (params == null) {
+                if (params == null || params.length == 0) {
                   return ''
                 }
-                if (params.value != null) {
+                const param = params[0]
+                if (param.value != null) {
                   if(this.targetUnit) {
-                    return params.marker + params.name + ':' + this.__tFormatTargetUnit({value: params.value[1], unit: this.colInfo.unit, targetUnit: this.targetUnit, indicatorName: this.showIndicatorItem.indicatorName, itemName: this.showIndicatorItem.name, showUnit: false})
+                    return param.marker + param.name + ':' + this.__tFormatTargetUnit({value: param.value[1], unit: this.colInfo.unit, targetUnit: this.targetUnit, indicatorName: this.showIndicatorItem.indicatorName, itemName: this.showIndicatorItem.name, showUnit: false})
                   } else {
-                    return params.marker + params.name + ':' + this.__indicatoItemFormatUnit({value: params.value[1], unit: this.colInfo.unit, indicatorName: this.showIndicatorItem.indicatorName, itemName: this.showIndicatorItem.name})
+                    return param.marker + param.name + ':' + this.__indicatoItemFormatUnit({value: param.value[1], unit: this.colInfo.unit, indicatorName: this.showIndicatorItem.indicatorName, itemName: this.showIndicatorItem.name})
                   }
                 } else {
-                  return params.marker + params.name
+                  return param.marker + param.name
                 }
               }
             },
