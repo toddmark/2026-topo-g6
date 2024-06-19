@@ -365,12 +365,13 @@ export default {
               Cookies.set("userName", this.loginForm.name);
 
               p4.then((res) => {
-                window.localStorage.setItem("theme", res.skin);
+                const nowSkin = res.skin || 'light';
+                window.localStorage.setItem("theme", nowSkin);
                 const arr = ["light", "dark"];
                 arr.forEach((item) => {
                   document.body.classList.remove(item);
                 });
-                document.body.classList.add(res.skin);
+                document.body.classList.add(nowSkin);
               });
             })
             .catch((errObj) => {
