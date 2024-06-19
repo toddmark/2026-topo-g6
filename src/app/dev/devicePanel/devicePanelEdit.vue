@@ -524,6 +524,7 @@
                     <img-setting
                       ref="imgSetting"
                       v-model="portSettingForm['electric'].working"
+                      :showDel="false"
                       :wh="28"
                       category="panel.port"
                     >
@@ -535,6 +536,7 @@
                     <img-setting
                       ref="imgSetting"
                       v-model="portSettingForm['electric'].notWorking"
+                      :showDel="false"
                       :wh="28"
                       category="panel.port"
                     >
@@ -546,6 +548,7 @@
                     <img-setting
                       ref="imgSetting"
                       v-model="portSettingForm['electric'].shutDown"
+                      :showDel="false"
                       :wh="28"
                       category="panel.port"
                     >
@@ -557,6 +560,7 @@
                     <img-setting
                       ref="imgSetting"
                       v-model="portSettingForm['electric'].blank"
+                      :showDel="false"
                       :wh="28"
                       category="panel.port"
                     >
@@ -577,6 +581,7 @@
                     <img-setting
                       ref="imgSetting"
                       v-model="portSettingForm['optical'].working"
+                      :showDel="false"
                       :wh="28"
                       category="panel.port"
                     >
@@ -588,6 +593,7 @@
                     <img-setting
                       ref="imgSetting"
                       v-model="portSettingForm['optical'].notWorking"
+                      :showDel="false"
                       :wh="28"
                       category="panel.port"
                     >
@@ -599,6 +605,7 @@
                     <img-setting
                       ref="imgSetting"
                       v-model="portSettingForm['optical'].shutDown"
+                      :showDel="false"
                       :wh="28"
                       category="panel.port"
                     >
@@ -610,6 +617,7 @@
                     <img-setting
                       ref="imgSetting"
                       v-model="portSettingForm['optical'].blank"
+                      :showDel="false"
                       :wh="28"
                       category="panel.port"
                     >
@@ -642,6 +650,7 @@
                               <img-setting
                                 ref="imgSetting"
                                 v-model="hybridElectricLink"
+                                :showDel="false"
                                 :wh="32"
                                 category="panel.port"
                               >
@@ -658,6 +667,7 @@
                               <img-setting
                                 ref="imgSetting"
                                 v-model="hybridOpticalLink"
+                                :showDel="false"
                                 :wh="32"
                                 category="panel.port"
                               >
@@ -674,6 +684,7 @@
                     <img-setting
                       ref="imgSetting"
                       v-model="portSettingForm['hybrid'].notWorking"
+                      :showDel="false"
                       :wh="28"
                       category="panel.port"
                     >
@@ -685,6 +696,7 @@
                     <img-setting
                       ref="imgSetting"
                       v-model="portSettingForm['hybrid'].shutDown"
+                      :showDel="false"
                       :wh="28"
                       category="panel.port"
                     >
@@ -696,6 +708,7 @@
                     <img-setting
                       ref="imgSetting"
                       v-model="portSettingForm['hybrid'].blank"
+                      :showDel="false"
                       :wh="28"
                       category="panel.port"
                     >
