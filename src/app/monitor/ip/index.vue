@@ -63,7 +63,7 @@ export default {
         selectMode: "none",
         columns: [
           { name: "ip", label: "IP地址", width: 120, type: "IP", },
-          { name: "enabled", label: "开启", type: "enum", options:[{value:true, label: "是"}], width: 100, },
+          { name: "enabled", label: "开启", type: "enum", options:[{value:true, label: "是"},{value:false, label: "否"}], width: 100, },
           { name: "sources", label: "来源", width: 200, search: false, },
           { name: "state", label: "状态", width: 100, search: false, },
           { "name": "updatedTime", "label": "更新时间", "type": "Date" }
