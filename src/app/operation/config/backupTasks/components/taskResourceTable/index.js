@@ -3,10 +3,14 @@ import configBackupRuleService from "@/api/operation/configBackupRuleService";
 import resourceService from "@/api/cmdb/resourceService";
 import formDataService from "@/api/form/formDataService.js";
 import MonacoEditor from "@/app/components/monaco/monacoEditor/index.vue";
-import { getArray, timeoutPromise } from "@/utils/index";
+import { getObject, getArray, timeoutPromise } from "@/utils/index";
 import RequestQueue from "@/utils/requestQueue";
 import { getResourceDialog, getConfigFileDialog } from "./utils/config";
-import { getColumnsInfo } from "./utils/request";
+import {
+  getColumnsInfo,
+  topoPeekAndGetCredential,
+  getCredential,
+} from "./utils/request";
 
 export default {
   name: "TaskResourceTable",
@@ -47,8 +51,18 @@ export default {
         tftp: false,
       },
       disableAll: {
+        ssh: false,
+        telnet: false,
+        snmp: false,
         tftp: true,
       },
+      hideAll: {
+        ssh: true,
+        telnet: true,
+        snmp: true,
+        tftp: true,
+      },
+
       indeterminate: {
         ssh: false,
         telnet: false,
@@ -60,6 +74,7 @@ export default {
       configFileDialog: getConfigFileDialog(),
       requestQueueIns: new RequestQueue({ concurrency: 1 }),
       testing: false,
+      resourceDialogCfmLoading: false,
     };
   },
   watch: {
@@ -87,23 +102,8 @@ export default {
         return { ...item };
       });
 
-      const originResourceList = await resourceService
-        .topoPeek(resourceItems)
-        .then((res) => {
-          let originResourceList = [];
-          if (res.status === 200) {
-            originResourceList = getArray(res.data).map((item) => {
-              const { id, label, ip, manufacturer, model } = item;
-              return { id, label, ip, manufacturer, model };
-            });
-          }
-
-          return originResourceList;
-        })
-        .catch((err) => {
-          console.error(err);
-          return [];
-        });
+      const [originResourceList, resourceId2Protocol] =
+        await topoPeekAndGetCredential({ resourceItems });
 
       const idMap = originResourceList.reduce((idMap, item) => {
         idMap.set(item.id, item);
@@ -118,12 +118,39 @@ export default {
         newItem.telnet = Boolean(newItem.telnet);
         newItem.snmp = Boolean(newItem.snmp);
         newItem.tftp = Boolean(newItem.tftp);
-        newItem._disabled = newItem._disabled || { tftp: true };
+
+        const ifCheckSshOrTelnet = newItem.ssh || newItem.telnet;
+        const ifCheckSnmp = newItem.snmp;
+        const tftpDisabled = ifCheckSnmp
+          ? true
+          : ifCheckSshOrTelnet
+          ? false
+          : true;
+        newItem._disabled = {
+          tftp: tftpDisabled,
+        };
+        newItem._hide = { ssh: false, telnet: false, snmp: false, tftp: false };
+
+        // 若资源没有绑定相应协议的访问凭据，那么隐藏checkbox
+        if (resourceId2Protocol) {
+          ["ssh", "telnet", "snmp"].forEach((protocol) => {
+            const hasProtocol =
+              resourceId2Protocol[item.resourceId] &&
+              resourceId2Protocol[item.resourceId][protocol];
+            newItem._hide[protocol] = !hasProtocol;
+          });
+
+          // 前面三项都隐藏，那么tftp也隐藏掉
+          newItem._hide.tftp = ["ssh", "telnet", "snmp"].every(
+            (protocol) => newItem._hide[protocol]
+          );
+        }
 
         return newItem;
       });
 
-      this.setHeaderCheckboxStatus({ list: this.tableData });
+      this.setHideAll();
+      this.setCheckAllAndIndeterminate();
     },
     headerOperate(type) {
       console.log(type);
@@ -136,7 +163,11 @@ export default {
         value,
       } = data;
 
-      this.tableData.forEach((row) => {
+      const notHideFiltered = this.tableData.filter(
+        (item) => !item._hide[property]
+      );
+
+      notHideFiltered.forEach((row) => {
         this.setItemCheck({ row, property, value });
       });
 
@@ -158,18 +189,32 @@ export default {
     setItemCheck({ row, property, value, effectOthers = true }) {
       row[property] = value;
 
-      const list = this.tableData;
+      // list为当前项所在列所有显示的checkbox
+      const list = this.tableData.filter((item) => !item._hide[property]);
+      // 所有显示的checkbox中，被选中的数量
       const checkedCount = list.filter((row) => {
         return row[property];
       }).length;
-      const checkedSSHorTelnetCount = list.filter((row) => {
-        return row.ssh || row.telnet;
+
+      const sshAndTelnet = ["ssh", "telnet"];
+      // 有ssh或telnet的list
+      const listHasSSHOrTelnet = this.tableData.filter((item) => {
+        // 有ssh或telnet
+        return sshAndTelnet.some((protocol) => !item._hide[protocol]);
+      });
+      const checkedSSHorTelnetCount = listHasSSHOrTelnet.filter((row) => {
+        // 有ssh或telnet 且选中
+        return sshAndTelnet.some(
+          (protocol) => !row._hide[protocol] && row[protocol]
+        );
       }).length;
 
-      const ifCheckAll = checkedCount > 0 && checkedCount === list.length;
-      const ifIndeterminate = checkedCount > 0 && checkedCount < list.length;
+      const ifCheckAll = checkedCount > 0 && checkedCount === list.length; // 判断该列是否全选
+      const ifIndeterminate = checkedCount > 0 && checkedCount < list.length; // 判断该列是否半选
+      // 判断列表中的ssh和telnet的并集是否全选
       const ifCheckAllBeforeTftp =
-        checkedSSHorTelnetCount > 0 && checkedSSHorTelnetCount === list.length;
+        checkedSSHorTelnetCount > 0 &&
+        checkedSSHorTelnetCount === listHasSSHOrTelnet.length;
 
       this.checkAll[property] = ifCheckAll;
       this.indeterminate[property] = ifIndeterminate;
@@ -218,16 +263,13 @@ export default {
         this.disableAll.tftp = true;
       }
 
-      // TFTP前面的列没有选中，那么TFTP禁用
+      // TFTP前面的列(ssh、telnet)没有选中，那么TFTP禁用
+      // 如果有选中，那么TFTP解除禁用
       if (["ssh", "telnet"].includes(property)) {
         this.setItemDisabled({ row, property: "tftp", value: !value });
 
         // tftp前面的ssh、telnet是全部选中，那么tftp需要解除禁用
-        if (ifCheckAllBeforeTftp) {
-          this.disableAll.tftp = false;
-        } else {
-          this.disableAll.tftp = true;
-        }
+        this.disableAll.tftp = !ifCheckAllBeforeTftp;
       }
 
       this.$emit("check-change", { row, property, value });
@@ -262,31 +304,55 @@ export default {
         }
       });
     },
-    confirmSelect() {
+    async confirmSelect() {
+      this.resourceDialogCfmLoading = true;
+
       let selection = this.$refs.resourceTableInDialog.getSelection();
 
-      selection = cloneDeep(selection).map((item) => {
-        ["ssh", "telnet", "snmp", "tftp"].forEach((type) => {
-          const ifCheckAll = this.checkAll[type];
-          if (ifCheckAll) {
-            this.checkAll[type] = false;
-            this.indeterminate[type] = true;
-          }
-        });
+      let resourceId2Protocol = null;
 
+      if (selection.length > 0) {
+        // 请求访问凭据信息
+        resourceId2Protocol = await getCredential({
+          resourceItems: selection.map((item) => ({ resourceId: item.id })),
+        });
+      }
+
+      selection = cloneDeep(selection).map((item) => {
         item.ssh = false;
         item.telnet = false;
         item.snmp = false;
         item.tftp = false;
 
-        item._disabled = { tftp: true };
-
         item.resourceId = item.id;
+
+        item._disabled = { tftp: true };
+        item._hide = { ssh: false, telnet: false, snmp: false, tftp: false };
+
+        // 若资源没有绑定相应协议的访问凭据，那么隐藏checkbox
+        if (resourceId2Protocol) {
+          ["ssh", "telnet", "snmp"].forEach((protocol) => {
+            const hasProtocol =
+              resourceId2Protocol[item.resourceId] &&
+              resourceId2Protocol[item.resourceId][protocol];
+            item._hide[protocol] = !hasProtocol;
+          });
+
+          // 前面三项都隐藏，那么tftp也隐藏掉
+          item._hide.tftp = ["ssh", "telnet", "snmp"].every(
+            (protocol) => item._hide[protocol]
+          );
+        }
 
         return item;
       });
 
+      this.resourceDialogCfmLoading = false;
+
       this.tableData = [...this.tableData, ...selection];
+
+      this.setHideAll();
+      this.setCheckAllAndIndeterminate();
 
       const newValue = [...this.tableData];
       this.$emit("change", newValue);
@@ -350,6 +416,9 @@ export default {
 
       this.tableData = [...newValue];
       this.resourceSelection = [];
+
+      this.setHideAll();
+      this.setCheckAllAndIndeterminate();
 
       this.$emit("change", newValue);
       this.dispatch("ElFormItem", "el.form.change", [newValue]);
@@ -451,6 +520,77 @@ export default {
       } else {
         return "red-column";
       }
+    },
+    // 设置全选是否选中以及是否半选
+    setCheckAllAndIndeterminate() {
+      const protocols = ["ssh", "telnet", "snmp", "tftp"];
+      let checkAll = {
+        ssh: true,
+        telnet: true,
+        snmp: true,
+        tftp: true,
+      };
+
+      const indeterminate = {
+        ssh: false,
+        telnet: false,
+        snmp: false,
+        tftp: false,
+      };
+
+      if (this.tableData.length > 0) {
+        this.tableData.forEach((item) => {
+          protocols.forEach((protocol) => {
+            if (!item._hide[protocol]) {
+              checkAll[protocol] = checkAll[protocol] && item[protocol];
+              indeterminate[protocol] =
+                indeterminate[protocol] || item[protocol];
+            }
+          });
+        });
+      } else {
+        checkAll = {
+          ssh: false,
+          telnet: false,
+          snmp: false,
+          tftp: false,
+        };
+      }
+
+      protocols.forEach((protocol) => {
+        if (checkAll[protocol]) {
+          indeterminate[protocol] = false;
+        }
+
+        this.checkAll[protocol] = checkAll[protocol];
+        this.indeterminate[protocol] = indeterminate[protocol];
+      });
+    },
+    // 设置是否隐藏全选
+    setHideAll() {
+      const protocols = ["ssh", "telnet", "snmp", "tftp"];
+      const hideAll = {
+        ssh: true,
+        telnet: true,
+        snmp: true,
+        tftp: true,
+      };
+
+      this.tableData.forEach((item) => {
+        protocols.forEach((protocol) => {
+          hideAll[protocol] = hideAll[protocol] && item._hide[protocol];
+        });
+      });
+
+      protocols.forEach((protocol) => {
+        this.hideAll[protocol] = hideAll[protocol];
+      });
+    },
+    selectable(row) {
+      const _hide = getObject(row._hide);
+      const protocols = Object.keys(_hide);
+
+      return protocols.some((protocol) => !_hide[protocol]);
     },
   },
 };

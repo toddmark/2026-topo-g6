@@ -1,4 +1,6 @@
 import formService from "@/api/form/formService.js";
+import resourceService from "@/api/cmdb/resourceService";
+import credentialService from "@/api/monitor/credentialService.js";
 import configBackupRuleService from "@/api/operation/configBackupRuleService";
 import { getArray } from "@/utils/index";
 
@@ -84,6 +86,66 @@ export const getColumnsInfo = (params = {}) => {
     }),
     getResourceColumns({ vm, formName }),
   ];
+
+  return Promise.all(promiseList);
+};
+
+const topoPeek = async (params = {}) => {
+  const { resourceItems } = params;
+
+  const originResourceList = await resourceService
+    .topoPeek(resourceItems)
+    .then((res) => {
+      let originResourceList = [];
+      if (res.status === 200) {
+        originResourceList = getArray(res.data).map((item) => {
+          const { id, label, ip, manufacturer, model } = item;
+          return { id, label, ip, manufacturer, model };
+        });
+      }
+
+      return originResourceList;
+    })
+    .catch((err) => {
+      console.error(err);
+      return [];
+    });
+
+  return originResourceList;
+};
+
+export const getCredential = async (params = {}) => {
+  const { resourceItems } = params;
+  const resourceIdList = resourceItems.map((item) => item.resourceId);
+  let resourceId2Protocol = null;
+
+  return credentialService
+    .listResources(resourceIdList)
+    .then((res) => {
+      if (res.status == 200) {
+        const data = getArray(res.data);
+        resourceId2Protocol = data.reduce((map, item) => {
+          for (let protocol in item) {
+            if (!map[item[protocol].resourceId]) {
+              map[item[protocol].resourceId] = {};
+            }
+            map[item[protocol].resourceId][protocol] = true;
+          }
+          return map;
+        }, {});
+      } else {
+        this.$errorTip("读取资源失败：" + res.message);
+      }
+      return resourceId2Protocol;
+    })
+    .catch((err) => {
+      console.log(err);
+      return resourceId2Protocol;
+    });
+};
+
+export const topoPeekAndGetCredential = (params = {}) => {
+  const promiseList = [topoPeek(params), getCredential(params)];
 
   return Promise.all(promiseList);
 };

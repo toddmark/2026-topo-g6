@@ -31,6 +31,7 @@
             type="selection"
             align="center"
             fixed="left"
+            :selectable="selectable"
           >
           </el-table-column>
           <el-table-column
@@ -48,6 +49,7 @@
             <el-table-column prop="ssh" width="88">
               <template slot="header" slot-scope="scope">
                 <el-checkbox
+                  v-if="!hideAll[scope.column.property]"
                   :disabled="disabled"
                   :indeterminate="indeterminate[scope.column.property]"
                   :value="checkAll[scope.column.property]"
@@ -59,6 +61,7 @@
               </template>
               <template slot-scope="scope">
                 <el-checkbox
+                  v-if="!scope.row._hide[scope.column.property]"
                   :disabled="disabled"
                   :value="scope.row[scope.column.property]"
                   @change="
@@ -72,6 +75,7 @@
             <el-table-column prop="telnet" width="88">
               <template slot="header" slot-scope="scope">
                 <el-checkbox
+                  v-if="!hideAll[scope.column.property]"
                   :disabled="disabled"
                   :indeterminate="indeterminate[scope.column.property]"
                   :value="checkAll[scope.column.property]"
@@ -83,6 +87,7 @@
               </template>
               <template slot-scope="scope">
                 <el-checkbox
+                  v-if="!scope.row._hide[scope.column.property]"
                   :disabled="disabled"
                   :value="scope.row[scope.column.property]"
                   @change="
@@ -96,6 +101,7 @@
             <el-table-column prop="snmp" width="88">
               <template slot="header" slot-scope="scope">
                 <el-checkbox
+                  v-if="!hideAll[scope.column.property]"
                   :disabled="disabled"
                   :indeterminate="indeterminate[scope.column.property]"
                   :value="checkAll[scope.column.property]"
@@ -107,6 +113,7 @@
               </template>
               <template slot-scope="scope">
                 <el-checkbox
+                  v-if="!scope.row._hide[scope.column.property]"
                   :disabled="disabled"
                   :value="scope.row[scope.column.property]"
                   @change="
@@ -120,6 +127,7 @@
             <el-table-column prop="tftp" width="88">
               <template slot="header" slot-scope="scope">
                 <el-checkbox
+                  v-if="!hideAll[scope.column.property]"
                   :indeterminate="indeterminate[scope.column.property]"
                   :value="checkAll[scope.column.property]"
                   :disabled="disabled || disableAll[scope.column.property]"
@@ -131,6 +139,7 @@
               </template>
               <template slot-scope="scope">
                 <el-checkbox
+                  v-if="!scope.row._hide[scope.column.property]"
                   :value="scope.row[scope.column.property]"
                   :disabled="
                     disabled || scope.row._disabled[scope.column.property]
