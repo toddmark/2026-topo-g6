@@ -1,6 +1,7 @@
 import trapRecognizeService from '@/api/dev/trapRecognizeService.js'
 import OidSelect from '@/app/components/oid/select/index.vue'
 import { debounce } from "lodash";
+import { tryParse } from "@/utils/index";
 
 export default {
   name: 'trapRecognizeAdd',
@@ -58,8 +59,9 @@ export default {
       return trapRecognizeService.getTrapRecognize(this.form.id).then(res => {
         if(res.status == 200) {
           this.form = res.data
-          this.$set(this.form, 'value', Object.keys(this.form.status)[0])
-          this.$set(this.form, 'portStatus', Object.values(this.form.status)[0])
+          const status = tryParse(this.form.status);
+          this.$set(this.form, 'value', Object.keys(status)[0])
+          this.$set(this.form, 'portStatus', Object.values(status)[0])
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
