@@ -35,7 +35,7 @@ export const backupNumberOptions = (() => {
   const options = [];
 
   for (let i = 1; i <= max; i++) {
-    options.push({ label: `${i}年`, value: i });
+    options.push({ label: `${i}年`, value: i * 365 });
   }
 
   return options;
