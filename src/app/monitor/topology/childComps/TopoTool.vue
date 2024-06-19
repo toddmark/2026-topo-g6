@@ -960,14 +960,19 @@ export default {
       }
 
       let node = list[0];
-      let className = "";
-      do {
-        if (className !== node.firstChild.className) {
-          className = node.firstChild.className;
-          node.classList.add(`type-${className}`);
-        }
-        node = node.nextElementSibling;
-      } while (node);
+      if (node) {
+        let className = "";
+        do {
+          if (className !== node.firstChild.className) {
+            className = node.firstChild.className;
+            nodeLabelOptions.forEach(item => {
+              node.classList.remove(`type-${item.value}`)
+            })
+            node.classList.add(`type-${className}`);
+          }
+          node = node.nextElementSibling;
+        } while (node);
+      }
     },
 
     createFilter(queryString) {
@@ -1049,6 +1054,7 @@ export default {
       }
 
       item.setState("selected", true);
+      console.log("🚀 ~ handleSelect ~ item:", item);
       executeAnimation(item, this.graph);
     },
 
@@ -1184,7 +1190,7 @@ export default {
                 nodesOptions[index].options.push({
                   label,
                   value: this.specialId(
-                    nodeLabelOptions[i].value.substring(0, 4),
+                    nodeLabelOptions[index].value.substring(0, 4),
                     item.id
                   ),
                 });
@@ -1317,24 +1323,18 @@ export default {
       this.$refs.syncIpNetwork.resetInputHeight();
     },
 
-    remoteMethod() {
-      console.log("!");
-    },
+    // remoteMethod() {
+    //   console.log("!");
+    // },
 
     getOptionClass(type) {
       // src\app\monitor\topology\constant.js
-      if (type.includes("labe")) {
-        return "labelName";
-      }
-      if (type.includes("reso")) {
-        return "resourceName";
-      }
-      if (type.includes("mana")) {
-        return "manageIP";
-      }
-      if (type.includes("MACa")) {
-        return "MACaddress";
-      }
+      const result = nodeLabelOptions.filter((item) => {
+        if (type.includes(item.value.substring(0, 4))) {
+          return true;
+        }
+      });
+      return result[0].value;
     },
   },
 };
