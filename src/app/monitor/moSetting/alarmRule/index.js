@@ -206,11 +206,11 @@ export default {
             // });
             this.$errorTip('删除失败:' + res.message);
           }
-        }).catch(() => {
-          this.$message({
-            type: 'info',
-            message: '已取消操作'
-          })
+        })
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消操作'
         })
       })
     },
@@ -249,11 +249,11 @@ export default {
             // });
             this.$errorTip('删除失败:' + res.message);
           }
-        }).catch(() => {
-          this.$message({
-            type: 'info',
-            message: '已取消操作'
-          })
+        })
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消操作'
         })
       })
     },
