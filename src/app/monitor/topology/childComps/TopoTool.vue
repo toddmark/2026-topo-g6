@@ -686,7 +686,9 @@
         @change="handleSelect"
       >
         <template slot-scope="{ item }">
-          <span :title="`${item.label}`" class="label">{{ item.label }}</span>
+          <span :title="`${item.label}`" :class="getOptionClass(item.value)">{{
+            item.label
+          }}</span>
         </template>
         <hite-button
           @click="clickToolItem('search')"
@@ -941,6 +943,31 @@ export default {
       let result = groupResult.flat();
       result = result.filter((item) => item.label.includes(this.searchLabel));
       cb(result);
+      this.$nextTick().then(() => {
+        this.renderGroupTitle();
+      });
+    },
+
+    renderGroupTitle() {
+      const topoSuggestionDom = document.getElementsByClassName(
+        "topo-search-suggestion "
+      )[0];
+      let list = null;
+      if (topoSuggestionDom) {
+        list = document
+          .getElementsByClassName("el-autocomplete-suggestion__list")[0]
+          .getElementsByTagName("li");
+      }
+
+      let node = list[0];
+      let className = "";
+      do {
+        if (className !== node.firstChild.className) {
+          className = node.firstChild.className;
+          node.classList.add(`type-${className}`);
+        }
+        node = node.nextElementSibling;
+      } while (node);
     },
 
     createFilter(queryString) {
@@ -1138,7 +1165,7 @@ export default {
               switch (whichLabel) {
                 case nodeLabelOptions[0].value:
                   index = 0;
-                  label = item.label;
+                  label = config.customLabel || item.label;
                   break;
                 case nodeLabelOptions[1].value:
                   index = 1;
@@ -1292,6 +1319,22 @@ export default {
 
     remoteMethod() {
       console.log("!");
+    },
+
+    getOptionClass(type) {
+      // src\app\monitor\topology\constant.js
+      if (type.includes("labe")) {
+        return "labelName";
+      }
+      if (type.includes("reso")) {
+        return "resourceName";
+      }
+      if (type.includes("mana")) {
+        return "manageIP";
+      }
+      if (type.includes("MACa")) {
+        return "MACaddress";
+      }
     },
   },
 };
@@ -1496,6 +1539,46 @@ export default {
 .topo-search-suggestion {
   border: 1px solid var(--topo-search-suggestion-border);
   background: var(--topo-search-suggestion-bg);
+  .type-labelName,
+  .type-resourceName,
+  .type-manageIP,
+  .type-MACaddress {
+    margin-top: 28px;
+    position: relative;
+    overflow: visible;
+    &::before {
+      pointer-events: none;
+      display: block;
+      position: absolute;
+      top: -25px;
+      font-size: 14px;
+      color: #262626;
+      border-top: 1px solid #e0e3ea;
+      opacity: 0.7;
+      width: 80%;
+      line-height: 30px;
+    }
+  }
+  .type-labelName {
+    &::before {
+      content: "图元名称";
+    }
+  }
+  .type-resourceName {
+    &::before {
+      content: "资源名称";
+    }
+  }
+  .type-manageIP {
+    &::before {
+      content: "管理IP";
+    }
+  }
+  .type-MACaddress {
+    &::before {
+      content: "MAC地址";
+    }
+  }
 }
 
 .custom-badge {
