@@ -9,8 +9,9 @@
           >删除备份</hite-button
         >
       </div>
-      <div class="table">
+      <div class="table" ref="tableContainer">
         <hite-static-table
+          v-if="tableLoaded"
           ref="table"
           :value="data"
           :config="tableConfig"
