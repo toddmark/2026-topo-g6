@@ -285,20 +285,31 @@ export default {
       this.$refs.fileInput.value = null;
     },
     // 查询标签选项
-    queryTags() {
-      return kbLabelService.getTree()
+    queryTags(params = {}) {
+      const alarmTags = getArray(params.alarmTags);
+      let tagOptions = [...alarmTags];
+
+      return kbLabelService
+        .getTree()
         .then((res) => {
           if (res.status === 200) {
-            this.addKbData.tagOptions = res.data.map((tag) => {
+            const resData = res.data.map((tag) => {
               return {
                 ...tag,
-                value: tag.label
-              }
+                value: tag.label,
+              };
             });
+
+            tagOptions = [...tagOptions, ...resData];
           } else {
-            this.$errorTip(res.message)
+            this.$errorTip(res.message);
           }
+
+          this.addKbData.tagOptions = tagOptions;
         })
+        .catch(() => {
+          this.addKbData.tagOptions = tagOptions;
+        });
     },
     // 查询知识分类
     queryCategories() {
@@ -323,11 +334,48 @@ export default {
         }
       })
     },
+    getAlarmTags() {
+      const form = this.$refs.detail.form;
+      const notTranslateKeys = [
+        "resourceIp",
+        "indicatorLabel",
+        "detectorLabel",
+      ];
+      const metaClass = form.resourceClass;
+      const alarmType = form.alarmType;
+
+      notTranslateKeys.forEach((key) => {
+        if (this.__isNotEmpty(form[key])) {
+          alarmTags.push({
+            label: form[key],
+            value: form[key],
+          });
+        }
+      });
+
+      const resourceLabel = this.__getMetaLabel(metaClass);
+      const alarmTypeLabel = this.__translateByEnum(
+        "monitor_detector_type",
+        alarmType
+      );
+
+      [resourceLabel, alarmTypeLabel].forEach((label) => {
+        if (this.__isNotEmpty(label)) {
+          alarmTags.push({
+            label,
+            value: label,
+          });
+        }
+      });
+
+      return alarmTags;
+    },
     async openAddKbDialog() {
       this.addKbData.addkbFormVisible = true;
       this.addKbData.addKbFormLoading = true;
 
-      const queryTagProm = this.queryTags();
+      const alarmTags = this.getAlarmTags();
+      const queryTagProm = this.queryTags({ alarmTags });
       const queryCategoryProm = this.queryCategories();
       const PromiseList = [queryTagProm, queryCategoryProm];
 

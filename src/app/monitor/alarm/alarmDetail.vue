@@ -14,11 +14,11 @@
         >
         <hite-button type="primary" @click="showSnapshotData" v-if="form.alarmType == 'perf' && snapshotData">快照数据</hite-button>
       </div>
-      <detail-ip v-if="form.alarmType == 'ip'"/>
-      <detail-perf v-if="form.alarmType == 'perf'"/>
-      <detail-storm v-if="form.alarmType == 'storm'"/>
-      <detail-syslog v-if="form.alarmType == 'syslog'"/>
-      <detail-trap v-if="form.alarmType == 'trap'"/>
+      <detail-ip v-if="form.alarmType == 'ip'" ref="detail"/>
+      <detail-perf v-if="form.alarmType == 'perf'" ref="detail"/>
+      <detail-storm v-if="form.alarmType == 'storm'" ref="detail"/>
+      <detail-syslog v-if="form.alarmType == 'syslog'" ref="detail"/>
+      <detail-trap v-if="form.alarmType == 'trap'" ref="detail"/>
     </section>
     <div class="leave-message-entry-container" v-permission="['monitor:alarm:message']">
       <hite-tooltip
