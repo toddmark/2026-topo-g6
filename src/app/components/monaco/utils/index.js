@@ -28,7 +28,10 @@ export const calculateLinesInfo = (params = {}) => {
     }
   });
 
-  const sameLines = originalLineCount - removedLines - modifiedLines;
+  const sameLines = Math.max(
+    originalLineCount - removedLines - modifiedLines,
+    0
+  );
 
   return { sameLines, addedLines, removedLines, modifiedLines };
 };

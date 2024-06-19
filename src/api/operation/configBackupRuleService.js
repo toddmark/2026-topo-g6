@@ -58,6 +58,7 @@ const execRule = (params = {}) => {
     url: `${baseUrl}/exec/${id}`,
     method: "put",
     data,
+    timeout: 0,
   });
 };
 
@@ -95,6 +96,7 @@ const stopRule = (data = {}) => {
   return monitorRequest({
     url: `${baseUrl}/stop/${id}`,
     method: "put",
+    timeout: 0,
   });
 };
 

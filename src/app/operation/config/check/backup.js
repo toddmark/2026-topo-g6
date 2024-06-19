@@ -26,10 +26,15 @@ export default {
       selectedItem: {
         content: "",
       },
+      tableLoaded: false,
     };
   },
   created() {
     this.refresh();
+  },
+  mounted() {
+    this.tableConfig.tableHeight = this.$refs.tableContainer.offsetHeight;
+    this.tableLoaded = true;
   },
   methods: {
     queryList({ id }) {
