@@ -69,10 +69,10 @@ export default {
           snifferRange: []
         },
         rules: {
-          newDeviceEnable: [{ required: true, message: "不能为空", trigger: "change" }],
-          cameraSnifferEnable: [{ required: true, message: "不能为空", trigger: "change" }],
-          newDeviceImportMode: [{ required: true, message: "不能为空", trigger: "change" }],
-          cameraSnifferImportMode: [{ required: true, message: "不能为空", trigger: "change" }],
+          // newDeviceEnable: [{ required: true, message: "不能为空", trigger: "change" }],
+          // cameraSnifferEnable: [{ required: true, message: "不能为空", trigger: "change" }],
+          // newDeviceImportMode: [{ required: true, message: "不能为空", trigger: "change" }],
+          // cameraSnifferImportMode: [{ required: true, message: "不能为空", trigger: "change" }],
         }
       },
       importModeOptions: [{
