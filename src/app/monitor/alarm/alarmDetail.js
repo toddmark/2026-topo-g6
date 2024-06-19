@@ -335,6 +335,7 @@ export default {
       })
     },
     getAlarmTags() {
+      const alarmTags = [];
       const form = this.$refs.detail.form;
       const notTranslateKeys = [
         "resourceIp",
