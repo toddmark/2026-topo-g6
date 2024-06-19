@@ -55,7 +55,7 @@
               <slot name="blank"></slot>
             </div>
           </template>
-          <div class="img-cover" @click.stop="deleteImg" v-if="!disabled">
+          <div class="img-cover" @click.stop="deleteImg" v-if="!disabled && showDel">
             <svg-icon class="icon-item white-close" icon-class="white-close" />
           </div>
         </div>
@@ -117,6 +117,10 @@ export default {
       type: Number,
       default: 400,
     },
+    showDel: {
+      type: Boolean,
+      default: true,
+    }
   },
   computed: {
     imgCoverBoxCls() {
@@ -272,17 +276,15 @@ export default {
 <style lang="scss">
 .img-cover-box {
   position: relative;
+  cursor: pointer;
   .main-icon {
     height: 100%;
     width: 100%;
     border-radius: 8px;
   }
   &.img-cover-disabled {
+    cursor: not-allowed;
     background: var(--input__inner-disabled-bg);
-    .img-cover,
-    .img-noImg {
-      cursor: not-allowed;
-    }
   }
 }
 .img-cover-box--has-icon {
