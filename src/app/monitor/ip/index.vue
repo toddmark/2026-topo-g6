@@ -9,7 +9,7 @@
         </hite-main-table>
       </div>
     </div>
-    
+
     <hite-dialog title="IP监控参数" :visible.sync="setting.visible" width="1000px" height="80%" :append-to-body="false" @close="closeSetting">
       <div class="dialog-content">
         <hite-form v-if="setting.visible" ref="form" :model="setting.settings" label-width="120px" :rules="rules">
@@ -60,11 +60,11 @@ export default {
     return {
       tableConfig: {
         selectMode: "none",
-        columns: [ 
-          { name: "ip", label: "IP地址", width: 120, type: "IP", }, 
+        columns: [
+          { name: "ip", label: "IP地址", width: 120, type: "IP", },
           { name: "enabled", label: "开启", type: "enum", options:[{value:true, label: "是"}], width: 100, },
           { name: "sources", label: "来源", type: "enum", options:[{value:"RESOURCE", label: "是"}], width: 200, },
-          { name: "state", label: "状态", width: 100, },
+          { name: "state", label: "状态", width: 100, search: false, },
           { "name": "updatedTime", "label": "更新时间", "type": "Date" }
         ],
         sort: { column: "updatedTime", order: "desc" },
