@@ -172,7 +172,7 @@ export default {
       });
     },
     singleDel(row) {
-      this.del(row.id);
+      this.del([row.id]);
     },
     batchDel() {
       const selection = this.$refs.table.getSelection();
