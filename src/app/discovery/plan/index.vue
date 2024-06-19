@@ -6,6 +6,7 @@
           <template #headers>
             <hite-button @click="goAdd" permission="resource:discoveryPlan:add">新增</hite-button>
             <hite-button @click="batchDel" permission="resource:discoveryPlan:del">删除</hite-button>
+            <hite-button @click="discoveryNewDevice">新设备发现</hite-button>
           </template>
         </hite-main-table>
       </div>
@@ -27,6 +28,53 @@
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeSampling">取消</hite-button>
         <hite-button @click="startPlan">开始发现</hite-button>
+      </div>
+    </hite-dialog>
+    <hite-dialog title="新设备发现设置" :visible.sync="newDeviceSetting.visible" width="700px" @close="dialogNewDeviceSettingClose">
+      <hite-form :model="newDeviceSetting.form" :rules="newDeviceSetting.rules" label-position="right" label-width="100px" ref="newDeviceSettingForm"
+        class="dialog-form">
+        <hite-row>
+          <hite-col :span="12">
+            <hite-form-item label="新设备发现" prop="newDeviceEnable">
+              <hite-switch v-model="newDeviceSetting.form.newDeviceEnable"
+                active-text="启用"
+                inactive-text="停用">
+              </hite-switch>
+            </hite-form-item>
+          </hite-col>
+          <hite-col :span="12">
+            <hite-form-item label="入库方式" prop="newDeviceImportMode">
+              <hite-radio-group v-model="newDeviceSetting.form.newDeviceImportMode" :options="importModeOptions" />
+            </hite-form-item>
+          </hite-col>
+        </hite-row>
+        <hite-row>
+          <hite-col :span="12">
+            <hite-form-item label="摄像头嗅探" prop="cameraSnifferEnable">
+              <hite-switch v-model="newDeviceSetting.form.cameraSnifferEnable"
+                active-text="启用"
+                inactive-text="停用">
+              </hite-switch>
+            </hite-form-item>
+          </hite-col>
+          <hite-col :span="12">
+            <hite-form-item label="入库方式" prop="cameraSnifferImportMode">
+              <hite-radio-group v-model="newDeviceSetting.form.cameraSnifferImportMode" :options="importModeOptions" />
+            </hite-form-item>
+          </hite-col>
+        </hite-row>
+
+        <hite-row>
+          <hite-col :span="24">
+            <hite-form-item label="嗅探范围" prop="snifferRange">
+              <hite-ip-range v-model="newDeviceSetting.form.snifferRange" :multiple="true"></hite-ip-range>
+            </hite-form-item>
+          </hite-col>
+        </hite-row>
+      </hite-form>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="default" @click="dialogNewDeviceSettingClose()">取消</hite-button>
+        <hite-button @click="confirmNewDeviceSetting">确定</hite-button>
       </div>
     </hite-dialog>
   </div>

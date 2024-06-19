@@ -1,7 +1,7 @@
 import discoveryService from "@/api/discovery/discover.js";
 import planService from "@/api/discovery/planService.js";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
-import healthRuleService from "@/api/operation/healthRuleService";
+import newDeviceDervice from "@/api/monitor/newDeviceDervice.js";
 
 export default {
   props: {
@@ -56,7 +56,32 @@ export default {
         visible: false,
         id: 0,
         samplingAppId: null
-      }
+      },
+      newDeviceSetting: {
+        visible: false,
+        form: {
+          newDeviceId: null,
+          newDeviceEnable: false,
+          newDeviceImportMode: 1,
+          cameraSnifferId: null,
+          cameraSnifferEnable: false,
+          cameraSnifferImportMode: 1,
+          snifferRange: []
+        },
+        rules: {
+          newDeviceEnable: [{ required: true, message: "不能为空", trigger: "change" }],
+          cameraSnifferEnable: [{ required: true, message: "不能为空", trigger: "change" }],
+          newDeviceImportMode: [{ required: true, message: "不能为空", trigger: "change" }],
+          cameraSnifferImportMode: [{ required: true, message: "不能为空", trigger: "change" }],
+        }
+      },
+      importModeOptions: [{
+        value: 1,
+        label: '人工确认'
+      }, {
+        value: 2,
+        label: '自动入库'
+      }]
     }
   },
   methods: {
@@ -66,7 +91,7 @@ export default {
           this.page = res.data.rows;
           this.tableConfig.total = res.data.total;
         } else {
-          this.$error("读取失败", res.message);
+          this.$errorTip("读取失败:" + res.message);
         }
       })
     },
@@ -83,10 +108,10 @@ export default {
           this.closeSampling();
           this.$toPage({ name: "discoveryRecordDetail", params: { id: res.data } });
         } else {
-          this.$error("启动失败", res);
+          this.$errorTip("启动失败:" + res.message);
         }
       }).catch(err => {
-        this.$error("启动失败", err);
+        this.$errorTip("启动失败:" + err);
       });
     },
     closeSampling() {
@@ -100,10 +125,10 @@ export default {
           this.$refs.table.reloadData();
           this.$success("中止成功");
         } else {
-          this.$error("中止失败", res);
+          this.$errorTip("中止失败:" + res.message);
         }
       }).catch(err => {
-        this.$error("中止失败", err);
+        this.$errorTip("中止失败:" + err);
       });
     },
     goAdd() {
@@ -160,5 +185,70 @@ export default {
       }
       this.del(ids.join(","));
     },
+    discoveryNewDevice() {
+      newDeviceDervice.getNewDeviceConfig().then(res => {
+        if (res.status == 200) {
+          if(res.data && res.data.length > 0) {
+            const data1 = res.data.find(d => d.type === 1)
+            const data2 = res.data.find(d => d.type === 2)
+            this.newDeviceSetting.form.newDeviceId = data1.id
+            this.newDeviceSetting.form.newDeviceEnable = data1.enable
+            this.newDeviceSetting.form.newDeviceImportMode = data1.inDbType
+            this.newDeviceSetting.form.cameraSnifferId = data2.id
+            this.newDeviceSetting.form.cameraSnifferEnable = data2.enable
+            this.newDeviceSetting.form.cameraSnifferImportMode = data2.inDbType
+            this.newDeviceSetting.form.snifferRange = data2.range
+          }
+        } else {
+          this.$errorTip(res.message)
+        }
+      })
+      this.newDeviceSetting.visible = true
+    },
+    dialogNewDeviceSettingClose() {
+      this.newDeviceSetting.form = {
+        newDeviceId: null,
+        newDeviceEnable: false,
+        newDeviceImportMode: 1,
+        cameraSnifferId: null,
+        cameraSnifferEnable: false,
+        cameraSnifferImportMode: 1,
+        snifferRange: []
+      }
+      this.newDeviceSetting.visible = false
+    },
+    confirmNewDeviceSetting() {
+      this.$refs.newDeviceSettingForm.validate(valid => {
+        if (valid) {
+          const params = []
+          params.push({
+            enable: this.newDeviceSetting.form.newDeviceEnable,
+            id: this.newDeviceSetting.form.newDeviceId,
+            inDbType: this.newDeviceSetting.form.newDeviceImportMode,
+            type: 1,
+          })
+          params.push({
+            enable: this.newDeviceSetting.form.cameraSnifferEnable,
+            id: this.newDeviceSetting.form.cameraSnifferId,
+            inDbType: this.newDeviceSetting.form.cameraSnifferImportMode,
+            type: 2,
+            range: this.newDeviceSetting.form.snifferRange
+          })
+          newDeviceDervice.saveNewDeviceConfig(params).then(res => {
+            if (res.status == 200) {
+              this.newDeviceSetting.visible = false
+              this.$success("保存成功");
+            } else {
+              this.$errorTip("保存失败:" + res.message);
+            }
+          }).catch(err => {
+            this.$errorTip("保存失败:" + err);
+            console.log(err);
+          })
+        } else {
+          return false;
+        }
+      })
+    }
   },
 };

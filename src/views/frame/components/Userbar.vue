@@ -1,6 +1,7 @@
 <template>
   <!-- <div class="userbar"> -->
   <div class="userbar-container">
+    <new-device></new-device>
     <div class="search-wrapper" @click="openHelpCenterDialog">
       <i class="iconfont">&#xe683;</i>
     </div>
@@ -195,6 +196,7 @@ import Hamburger from '@/components/element-admin/Hamburger';
 // import ThemeChange from './ThemeChange';
 import UserPrefer from './UserPrefer.vue';
 import UserMessage from './UserMessage.vue';
+import NewDevice from './NewDevice.vue';
 import HelpCenter from "@/app/components/HelpCenter/index.vue";
 import personService from "@/api/systemSetting/person/personService.js";
 import accountService from "@/api/systemSetting/account/accountService";
@@ -208,6 +210,7 @@ export default {
     // ThemeChange,
     UserPrefer,
     UserMessage,
+    NewDevice,
     HelpCenter,
   },
   data() {
