@@ -117,17 +117,17 @@
         </el-form>
       </template>
       <template v-else>
-        <p class="certificate-title">许可证</p>
+        <p class="certificate-title">License许可证书</p>
         <div class="certificate-body">
           <p class="certificate-tip">
             {{
               loginMsg && loginMsg.code === 5000
-                ? "首次登录请注册许可证"
+                ? "首次登录请注册License许可证书"
                 : loginMsg && loginMsg.code === 5001
-                ? "您的许可证无效请更新"
+                ? "您的License许可证书无效请更新"
                 : loginMsg && loginMsg.code === 5002
-                ? "您的许可证已过期请更新"
-                : "请注册许可证"
+                ? "您的License许可证书已过期请更新"
+                : "请注册License许可证书"
             }}
           </p>
           <div class="certificate-steps">
@@ -150,7 +150,7 @@
               <div class="step-item-text">
                 <a style="color: #46a0fc; line-height: 24px" @click="uploadFile"
                   >点击</a
-                ><span style="line-height: 24px">上传许可证</span>
+                ><span style="line-height: 24px">上传License证书</span>
                 <form ref="fileform" style="display: none">
                   <input
                     type="file"
