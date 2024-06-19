@@ -5,7 +5,7 @@ export const getTaskDetailDefaultForm = () => {
     description: "",
     cycle: "day",
     time: "",
-    validity: 5,
+    validity: 365,
     params: [],
     receiver: [],
   };
