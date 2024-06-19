@@ -54,7 +54,7 @@ export default {
       const selection = this.$refs.table.getSelection();
 
       if (selection.length !== 2) {
-        return this.$warn("仅且选择两份数据对比!");
+        return this.$warn("请选择两份数据对比!");
       }
 
       const [{ id: sourceId }, { id: targetId }] = selection;
