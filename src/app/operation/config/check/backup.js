@@ -11,7 +11,7 @@ export default {
         showIndex: true,
         columns: [{ name: "label", label: "配置名称", width: 120 }],
         operation: {
-          width: 60,
+          width: 55,
           actions: [
             {
               label: "设为基线",
@@ -56,7 +56,13 @@ export default {
 
       return configBackupRecordService.queryRecordList(config).then((res) => {
         if (res.status === 200) {
-          this.data = res.data.rows;
+          this.data = res.data.rows.map((item) => {
+            if (item.baseline) {
+              item.label += `（基线文件）`;
+            }
+
+            return item;
+          });
           this.tableConfig.total = res.data.total;
         }
       });
@@ -145,6 +151,8 @@ export default {
             message: "设置基线成功",
             type: "success",
           });
+
+          this.refresh();
         } else {
           this.$errorTip(res.message);
         }
