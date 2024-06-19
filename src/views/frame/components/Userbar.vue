@@ -119,17 +119,17 @@
                    class="passwd-content-form">
           <hite-row>
             <hite-form-item label="原始密码" prop="old">
-              <hite-input v-model="form.old" placeholder="请输入" show-password />
+              <hite-input-password v-model="form.old" placeholder="请输入" :maxlength="255"></hite-input-password>
             </hite-form-item>
           </hite-row>
           <hite-row>
             <hite-form-item label="更改密码" prop="password">
-              <hite-input v-model="form.password" placeholder="请输入" show-password />
+              <hite-input-password v-model="form.password" placeholder="请输入" :maxlength="255"></hite-input-password>
             </hite-form-item>
           </hite-row>
           <hite-row>
             <hite-form-item label="重复密码" prop="confirmPwd">
-              <hite-input v-model="form.confirmPwd" placeholder="请输入" show-password />
+              <hite-input-password v-model="form.confirmPwd" placeholder="请输入" :maxlength="255"></hite-input-password>
             </hite-form-item>
           </hite-row>
         </hite-form>
