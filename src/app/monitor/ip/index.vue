@@ -51,6 +51,7 @@
 
 <script>
 import ipRuleService from "@/api/monitor/ipRuleService.js";
+import { getArray } from "@/utils/index";
 
 export default {
   name: "trap",
@@ -82,7 +83,15 @@ export default {
     loadPage(config) {
       ipRuleService.page(config).then((res) => {
         if (res.status == 200) {
-          this.page = res.data.rows;
+          this.page = res.data.rows.map(item => {
+            const sources = getArray(item.sources);
+
+            if (sources.length === 0) {
+              item.sources = "";
+            }
+
+            return item;
+          });
           this.tableConfig.total = res.data.total;
         } else {
           this.$errorTip(res.message)
