@@ -102,7 +102,7 @@
                             selectableRange: '00:00:00-23:59:59',
                           }"
                           format="HH:mm"
-                          value-format="yyyy-MM-dd HH:mm"
+                          value-format="HH:mm"
                           placeholder="请选择时间"
                         >
                         </el-time-picker>
@@ -111,9 +111,9 @@
                           v-model="form.time"
                           :picker-options="timePickerOptions"
                           type="datetime"
-                          default-time="00:00:00"
-                          format="yyyy-MM-dd HH:mm:ss"
-                          value-format="yyyy-MM-dd HH:mm:ss"
+                          default-time="00:00"
+                          format="yyyy-MM-dd HH:mm"
+                          value-format="yyyy-MM-dd HH:mm"
                           placeholder="请选择时间"
                           class="time-picker"
                         >

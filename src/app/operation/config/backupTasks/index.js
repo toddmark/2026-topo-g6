@@ -351,9 +351,11 @@ export default {
       let cycleString = cycle2CN[row.cycle];
 
       if (ifShowHHmm) {
-        const splitedTime = splitString({ data: time, symbol: " " });
-        const HHmm = getString(splitedTime[1]);
-        cycleString += ` ${HHmm}`;
+        const HHmm = getString(time);
+
+        if (HHmm) {
+          cycleString += ` ${HHmm}`;
+        }
       } else {
         const date = getString(time);
         cycleString = date;
