@@ -3,6 +3,7 @@
     <hite-main-table ref="table" v-model="config" :page="data" @load="loadPage">
       <template #headers>
         <hite-button @click="openAdd()">新增</hite-button>
+        <hite-button @click="batchDel">删除</hite-button>
       </template>
     </hite-main-table>
     <hite-dialog title="参数" :visible.sync="add.visible" width="30%" @close="closeAdd">
@@ -96,6 +97,43 @@ export default {
           return false;
         }
       });
+    },
+    batchDel() {
+      const selection = this.$refs.table.getSelection();
+
+      if (selection.length == 0) {
+        this.$message({
+          message: '请至少选择一条数据，再批量删除',
+          type: 'warning'
+        });
+        return
+      }
+
+      this.$hiteConfirm('确认删除吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        const multipleSelection = selection.map(item => item.id);
+
+        paramService.deletes(multipleSelection.join(',')).then(res => {
+          if (res.status == 200) {
+            this.$deleteInfo(res.data);
+            this.$refs.table.reloadData();
+          } else {
+            this.$errorTip("删除失败:" + res.message);
+          }
+        }).catch(err => {
+          this.$errorTip("删除失败:" + err);
+          console.log(err);
+        })
+
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消操作'
+        })
+      })
     },
     deleteRow(row, index) {
       this.$hiteConfirm('确认删除吗?', '提示', {
