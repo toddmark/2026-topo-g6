@@ -583,7 +583,7 @@ export default {
           const data = e.item.getModel().portData
           let ul = '<ul class="port-panel-context-menu-ul">'
           if(data.ifAdminStatus != null) {
-            const title = data.ifAdminStatus == 1? "禁用": "启用"
+            const title = data.ifAdminStatus == 1? "端口禁用": "端口启用"
             ul += '<li data-op-type="ifAdminStatus">' + title + '</li>'
           }
           ul += '<li data-op-type="editVlan">修改Vlan</li>' +
@@ -1740,12 +1740,13 @@ export default {
     margin-top: 7px;
     margin-bottom: 7px;
     li {
+      padding: 0 27px;
       height: 32px;
       line-height: 32px;
       color: var(--basic-font-color);
       font-size: 14px;
       font-weight: 400;
-      text-align: center;
+      text-align: left;
       cursor: pointer;
       &:hover {
         background: rgba(20,123,244,0.2);
