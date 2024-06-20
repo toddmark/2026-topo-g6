@@ -67,14 +67,14 @@ export default {
         });
         return
       }
-      selection = selection.filter(sel => sel.flag == "1")
-      if(selection.length === 0) {
-        this.$message({
-          message: '没有自定义的脚本，不能进行删除',
-          type: 'warning'
-        });
-        return
-      }
+      // selection = selection.filter(sel => sel.flag == "1")
+      // if(selection.length === 0) {
+      //   this.$message({
+      //     message: '没有自定义的脚本，不能进行删除',
+      //     type: 'warning'
+      //   });
+      //   return
+      // }
       this.$hiteConfirm('确认删除吗?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
