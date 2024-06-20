@@ -32,12 +32,12 @@
       </div>
     </left-right-template>
     <discovery-dialog :plan="discovery.plan" :mode="discovery.mode" v-if="discovery.visible" @done="closeDiscovery" :disableItems="discovery.disableItems"></discovery-dialog>
-    
+
     <hite-dialog :title="'修改类型'" :visible.sync="changeMeta.visible" width="700px" height="50%" :append-to-body="false" @close="closeChange">
       <div class="dialog-wrapper" :v-if="changeMeta.visible">
-        <hite-form label-width="120px" 
+        <hite-form label-width="120px"
           :model="changeMeta"
-          :rules="changeMetaRules" 
+          :rules="changeMetaRules"
           ref="changeMetaForm"
           class="dialog-form">
           <hite-row>
@@ -70,7 +70,7 @@
       <div class="dialog-wrapper" :v-if="selectMetaAdd.visible">
         <hite-form label-width="100px"
           :model="selectMetaAdd"
-          :rules="selectMetaAddRules" 
+          :rules="selectMetaAddRules"
           ref="selectMetaAddForm"
           class="dialog-form"
           >
@@ -86,6 +86,11 @@
         <hite-button @click="confirmSelectMetaAdd">确认</hite-button>
       </div>
     </hite-dialog>
+    <identify-links-dialog
+      v-if="identifyLinksDialog.visible"
+      :dialog="identifyLinksDialog"
+      @close="closeIdentifyLinksDialog"
+    />
     <hite-beeper type="websocket" :topics="['meta_object_resource_create','meta_object_resource_delete']" @beep="refreshTree"></hite-beeper>
   </div>
 </template>

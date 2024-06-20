@@ -183,6 +183,24 @@ const fastLink = (params = {}) => {
   })
 };
 
+
+// 根据资源ID分析链路
+const getResourceLinkById = (id) => {
+  return cmdbRequest({
+    url: `/api/v1/resource/link/analyse/${id}`,
+    method: 'get',
+  })
+};
+
+// 更新链路
+const updateResourceLink = (data) => {
+  return cmdbRequest({
+    url: `/api/v1/resource/link/update`,
+    method: 'post',
+    data,
+  })
+};
+
 const updatePort = (data) => {
   return cmdbRequest({
     url: '/api/v1/resource/object/portConfig',
@@ -238,5 +256,7 @@ export default {
   getResourceById,
   fastLink,
   updatePort,
-  downloadResource
+  downloadResource,
+  getResourceLinkById,
+  updateResourceLink,
 }

@@ -3,12 +3,15 @@ import formService from '@/api/form/formService.js';
 import formDataService from "@/api/form/formDataService.js";
 import discoveryMixin from "@/app/resource/db/discoveryMixin.js"
 import metaResource from "@/app/components/meta/resource/index.vue";
+import IdentifyLinksDialog from "./components/identifyLinksDialog/index.vue";
+import { getIdentifyLinksDialog } from "./components/identifyLinksDialog/utils/config";
 
 export default {
   props: {},
   mixins: [discoveryMixin],
   components: {
-    metaResource
+    metaResource,
+    IdentifyLinksDialog,
   },
   computed: {
     notAbstract() {
@@ -73,7 +76,8 @@ export default {
           { required: true, message: '不能为空', trigger: 'change'  }
         ],
       },
-      isExport: false
+      isExport: false,
+      identifyLinksDialog: getIdentifyLinksDialog(),
     }
   },
   methods: {
@@ -307,6 +311,14 @@ export default {
         this.isExport = false
       })
     },
+    identifyLinks(row) {
+      this.identifyLinksDialog.visible = true;
+      this.identifyLinksDialog.row = row;
+      this.identifyLinksDialog.loading = true;
+    },
+    closeIdentifyLinksDialog() {
+      this.identifyLinksDialog = getIdentifyLinksDialog();
+    },
   },
   watch: {
     current(val) {
@@ -352,6 +364,22 @@ export default {
                     icon: "delete",
                     permission: ({ row }) => this.$ifLikeAdministrator() || `cmdb:resource:${row.metaClass}:del`,
                     act: this.rowAction
+                  },
+                  {
+                    name: "linkIdentification",
+                    label: "链路识别",
+                    icon: "&#xe6a0",
+                    permission: ({ row }) =>
+                      this.$ifLikeAdministrator() ||
+                      `cmdb:resource:${row.metaClass}:edit`,
+                    hide: true,
+                    validate: (row, index) => {
+                      const ifTerminalOrDevice =
+                        this.__isMeta(row.metaClass, "terminal") ||
+                        this.__isMeta(row.metaClass, "device");
+                      return ifTerminalOrDevice;
+                    },
+                    act: this.identifyLinks,
                   }]
               };
               let tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);
