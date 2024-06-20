@@ -1054,7 +1054,6 @@ export default {
       }
 
       item.setState("selected", true);
-      console.log("🚀 ~ handleSelect ~ item:", item);
       executeAnimation(item, this.graph);
     },
 

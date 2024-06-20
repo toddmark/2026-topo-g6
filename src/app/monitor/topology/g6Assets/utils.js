@@ -605,6 +605,15 @@ const executeAnimation = (node, graph, focus = true) => {
   let targetImg = node.get('group').findAll(() => true);
   const { type } = node.getModel();
   // normal style
+
+  if (focus) {
+    graph.stopAnimate();
+    graph.focusItem(node, true, {
+      easing: 'easeCubic',
+      duration: 400,
+    });
+  }
+
   if (type === "topo-node") {
     const hideItems = []
     targetImg.forEach(item => {
@@ -742,12 +751,6 @@ const executeAnimation = (node, graph, focus = true) => {
     })
   }
 
-  if (focus) {
-    graph.focusItem(node, true, {
-      easing: 'easeCubic',
-      duration: 400,
-    });
-  }
 };
 
 const isFloatImgById = (id) => {
