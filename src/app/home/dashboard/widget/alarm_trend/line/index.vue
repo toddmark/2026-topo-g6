@@ -74,6 +74,19 @@ export default {
             this.showNoData = true
             return
           }
+
+          // 取第一个等级的第一条数据点，判断date和time的差值
+          let reserveFormat = 'M'
+          const firstData = this.form[this.settingData.alarmLevel[0]][0]
+          const diff = firstData.time - firstData.date
+          if(diff <= 60 * 60 * 1000) { // 小于1小时，显示到分
+            reserveFormat = 'M'
+          } else if(diff == 60 * 60 * 1000 || diff == 4 * 60 * 60 * 1000) { // 等于1小时或者4小时，显示到时
+            reserveFormat = 'H'
+          } else if(diff >= 24 * 60 * 60 * 1000) { // 等于1天，显示到天
+            reserveFormat = 'D'
+          }
+
           const series = []
           let xAxisArr = []
           const legendData = []
@@ -98,9 +111,10 @@ export default {
               if (maxValue < d.value) {
                 maxValue = d.value
               }
-              xAxisArr.push(d.time)
+              d.date = this.cutTime(reserveFormat, d.date)
+              xAxisArr.push(d.date)
               return {
-                value: [d.time, d.value],
+                value: [d.date, d.value],
                 label: {
                   color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
                   show: d.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
@@ -186,7 +200,8 @@ export default {
                   }
                 })
                 if(str) {
-                  str = utils.timestampToString(params[0].value[0], 'MM-dd HH:mm') + "<br />" + str;
+                  // str = utils.timestampToString(params[0].value[0], 'MM-dd HH:mm') + "<br />" + str;
+                  str = this.cutFormatterDate(params[0].value[0], reserveFormat) + "<br />" + str;
                 }
                 return str;
               }
@@ -219,7 +234,8 @@ export default {
               height: 20,
               xAxisIndex: 0,
               labelFormatter: params => {
-                let str = utils.timestampToString(params, 'MM-dd HH:mm').replace(' ', '\n')
+                // let str = utils.timestampToString(params, 'MM-dd HH:mm').replace(' ', '\n')
+                let str = this.cutFormatterDate(params, reserveFormat).replace(' ', '\n')
                 return str
               }
             }],
@@ -227,7 +243,7 @@ export default {
               type: 'time',
               boundaryGap: false,
               data: xAxisArr,
-              min: this.beginTime,
+              min: this.cutTime(reserveFormat, this.beginTime),
               max: this.endTime,
               axisLine: {
                 "lineStyle": {
@@ -236,8 +252,9 @@ export default {
               },
               axisLabel: {
                 color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
-                formatter: function (value, index) {
-                  return utils.timestampToString(value, 'MM-dd HH:mm')
+                formatter: value => {
+                  // return utils.timestampToString(value, 'MM-dd HH:mm')
+                  return this.cutFormatterDate(value, reserveFormat)
                 }
               },
             },
@@ -328,10 +345,40 @@ export default {
         this.beginTime = times.getTime() - 3600000 * settingData.fewHours
         this.endTime = times.getTime()
       }
+      this.beginTime = this.resetBeginTime(this.beginTime, this.endTime)
     },
     refreshSize() {
       this.myChart && this.myChart.resize()
     },
+    cutTime(reserveFormat, diff) {
+      let date = new Date(diff);
+      if(reserveFormat == 'M') {  // 显示到分
+        date.setSeconds(0, 0)
+      } else if(reserveFormat == 'H') { // 显示到时
+        date.setMinutes(0, 0, 0)
+      } else if(reserveFormat == 'D') { // 显示到天
+        date.setHours(0, 0, 0, 0)
+      }
+      return date.getTime();
+    },
+    cutFormatterDate(value, reserveFormat) {
+      if(reserveFormat == 'M') {  // 显示到分
+        return utils.timestampToString(value, 'MM-dd HH:mm') 
+      } else if(reserveFormat == 'H') { // 显示到时
+        return utils.timestampToString(value, 'MM-dd HH')
+      } else if(reserveFormat == 'D') { // 显示到天
+        return utils.timestampToString(value, 'MM-dd') 
+      }
+      return utils.timestampToString(value, 'MM-dd HH:mm') 
+    },
+    resetBeginTime(beginTime, endTime) {
+      const time = (endTime - beginTime) / 20 / 1000;
+      if (time > 6 * 60 * 60) {
+        beginTime = beginTime + 24 * 60 * 60 * 1000
+        beginTime = this.cutTime('D', beginTime)
+      }
+      return beginTime
+    }
   }
 }
 </script>

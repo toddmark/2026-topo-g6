@@ -43,6 +43,8 @@ export default {
           }
           topoToolVue.isEdit = false;
           topoToolVue.showAddList = false;
+          this.deleteElementIds = [];
+          this.deleteLineIds = [];
           this.$refs["rightAttrBox"].toggleVisible(false);
           this.graph.setMode("default");
           if (this.unSaveChange) {
@@ -523,6 +525,7 @@ export default {
               // })
             })
             this.lastSearchItem = items[0];
+            console.log("🚀 ~ emitToolsClick ~ items[0]:", items[0].getModel().id)
             executeAnimation(items[0], this.graph);
           }
           break;
