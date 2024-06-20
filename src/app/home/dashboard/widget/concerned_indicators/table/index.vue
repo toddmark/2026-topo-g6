@@ -371,6 +371,8 @@
       }
     }
     .content {
+      height: 100%;
+      overflow-y: auto;
       .table {
         width: 100%;
         border-bottom: solid 1px var(--el-collapse-item-border-color);
