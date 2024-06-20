@@ -12,6 +12,10 @@ export default class G6Util {
     registNode({ G6UtilIns: this });
   };
 
+  unregist = () => {
+    registNode({}, true);
+  };
+
   init = (params = {}) => {
     const { minimapContainer, ...restParams } = params;
     const grid = new G6.Grid({
@@ -51,6 +55,7 @@ export default class G6Util {
   };
 
   cleanUp = () => {
+    this.unregist();
     this.graph.off();
     this.graph.destroy();
     this.graph = null;
