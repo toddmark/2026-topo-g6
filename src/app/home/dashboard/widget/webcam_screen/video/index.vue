@@ -135,7 +135,7 @@
                 this.flvPlayer.play();
               }
             } else {
-              const msg = res.message || "获取视频地址失败";
+              const msg = "获取视频地址失败";
               this.showLoading = false
               this.$refs.errNotice.open(msg)
             }
