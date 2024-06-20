@@ -38,7 +38,7 @@
                   <div class="ip-address-count-desc">离线</div>
                   <div class="ip-address-count-num">{{ counts.offline }}</div>
                 </div>
-                <div class="ip-address-count-item ip-address-count-item-unknown">
+                <div v-if="counts.unknown > 0" class="ip-address-count-item ip-address-count-item-unknown">
                   <div class="example-icon"></div>
                   <div class="ip-address-count-desc">未知</div>
                   <div class="ip-address-count-num">{{ counts.unknown }}</div>
@@ -277,7 +277,7 @@
 
       .ip-address-count-item-unknown {
         .example-icon {
-          background: var(--ip-address-status-item-bg-color);
+          background: var(--ip-address-status-unknown-item-bg-color);
         }
       }
 
@@ -403,6 +403,11 @@
             color: #ffffff;
           }
 
+          &.ip-address-status-item-unknown {
+            background: url(/static/images/ip/ip-unknown.svg) no-repeat;
+            color: #ffffff;
+          }
+
           &.ip-address-status-item-broadcasting {
             background: var(--ip-start-end-url) no-repeat;
           }
@@ -436,6 +441,11 @@
             &.ip-address-status-item-offline-whitelisted {
               display: block;
               background: url(/static/images/ip/ip-offline-whitelisted.svg) no-repeat;
+            }
+
+            &.ip-address-status-item-unknown-whitelisted {
+              display: block;
+              background: url(/static/images/ip/ip-unknown-whitelisted.svg) no-repeat;
             }
           }
 
