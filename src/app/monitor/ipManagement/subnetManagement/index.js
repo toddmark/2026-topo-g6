@@ -212,6 +212,11 @@ export default {
       return {
         "ip-address-status-item-online": item.ipStatus === this.ONLINE_STATUS,
         "ip-address-status-item-offline": item.ipStatus === this.OFFLINE_STATUS,
+        "ip-address-status-item-unknown": ![
+          this.ONLINE_STATUS,
+          this.OFFLINE_STATUS,
+          this.UNUSED_STATUS,
+        ].includes(item.ipStatus),
       };
     },
     getItemWhitelistedClass(item) {
@@ -223,6 +228,14 @@ export default {
           className.push("ip-address-status-item-online-whitelisted");
         } else if (ipStatus === this.OFFLINE_STATUS) {
           className.push("ip-address-status-item-offline-whitelisted");
+        } else if (
+          ![
+            this.ONLINE_STATUS,
+            this.OFFLINE_STATUS,
+            this.UNUSED_STATUS,
+          ].includes(ipStatus)
+        ) {
+          className.push("ip-address-status-item-unknown-whitelisted");
         }
       }
 

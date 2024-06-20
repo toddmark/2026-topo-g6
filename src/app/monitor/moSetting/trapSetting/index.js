@@ -57,7 +57,7 @@ export default {
               return row.enable == false;
             }},
             {label: "删除", icon: "delete", permission: "monitor:logRule:del", act: this.delReportRule, validate:(row, index)=>{
-              return row.enable == false;
+              return row.flag == "1" && row.enable == false;
             }}
           ]
         },

@@ -1,5 +1,6 @@
 import { TOPO_NODE } from "@/app/components/topoBox/utils/constant";
 import utils from "@/utils/utils";
+import { formatEdgeColor } from "../../g6Assets/utils";
 const { uuid } = utils;
 
 export const edgesToG6 = (edges) => {
@@ -10,8 +11,12 @@ export const edgesToG6 = (edges) => {
 
     edge._uuId = uuid();
     edge._id = edge.id;
+    edge.style = edge.style || {};
+
+    const colorStyle = formatEdgeColor(edge);
 
     edge.style = {
+      ...colorStyle,
       lineWidth: edge.id == null ? 2 : 1,
     };
 

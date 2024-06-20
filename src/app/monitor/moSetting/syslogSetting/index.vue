@@ -80,6 +80,14 @@ export default {
             width:100, 
             widthFixed: true
           },
+          { 
+            name: "flag", 
+            label: "标记", 
+            type: "enum", 
+            enum: "system_flag", 
+            width: 80, 
+            widthFixed: true 
+          },
         ],
         operation: {
           width: 150,
@@ -120,7 +128,7 @@ export default {
               permission: "monitor:logRule:del",
               act: this.deleteRow,
               validate: (row, index) => {
-                return row.enable == false;
+                return row.flag == "1" && row.enable == false;
               },
             },
           ],
