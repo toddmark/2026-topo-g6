@@ -412,6 +412,20 @@
       <div class="dialog-wrapper">
         <div class="dialog-table" style="padding: 10px 26px 10px 26px; max-height: 500px; overflow: auto;">
           <hite-static-table ref="hiddenPortTable" v-model="hiddenPortTableData" :config="hiddenPortTableConfig">
+            <template v-slot:row="data">
+              <hite-enum
+                v-if="data.column.name === 'ifAdminStatus'"
+                :class="getTramAlarmStatusColor(data.row.ifAdminStatus)"
+                :value="data.row.ifAdminStatus"
+                enum="port_admin_status"
+              ></hite-enum>
+              <hite-enum
+                v-if="data.column.name === 'ifOperStatus'"
+                :class="getTramAlarmStatusColor(data.row.ifOperStatus)"
+                :value="data.row.ifOperStatus"
+                enum="port_status"
+              ></hite-enum>
+            </template>
           </hite-static-table>
         </div>
       </div>
@@ -532,8 +546,8 @@ export default {
           { name: "name", label: "端口名称", width: 100 },
           { name: "portType", label: "端口类型", type: 'enum', options: [{label: '电口', value: 1}, {label: '光口', value: 2},{label: '广电混合', value: 3}], width: 100 },
           { name: "slotIndex", label: "插槽", width: 100 },
-          { name: "ifAdminStatus", label: "管理状态", type: "enum", enum: "port_admin_status", width: 100 },
-          { name: "ifOperStatus", label: "运行状态", type: "enum", enum: "port_status", width: 100 },
+          { name: "ifAdminStatus", label: "管理状态", type: "template", enum: "port_admin_status", width: 100 },
+          { name: "ifOperStatus", label: "运行状态", type: "template", enum: "port_status", width: 100 },
         ],
       },
       hiddenPortTableData: [],
@@ -1447,6 +1461,13 @@ export default {
     initRemoveContextMenu() {
       // 鼠标点击其他位置时隐藏菜单
       window.addEventListener("click", this.hideCustomMenu);
+    },
+    getTramAlarmStatusColor(status) {
+      if (status === 1) {
+        return "green-column";
+      } else {
+        return "red-column";
+      }
     },
   },
 }
