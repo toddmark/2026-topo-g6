@@ -268,6 +268,10 @@ export default {
         }
       }
     }
+    if(this.source == 'topo') {
+      this.currTreeType = 'perf'
+      this.currTreeId = 11
+    }
     this.config.alarmType = this.currTreeType
     this.config.alarmStatus = this.currTreeId < 0 ? null : this.currTreeId%2 === 1 ? 'ALARM' : 'RECOVER'
   },
