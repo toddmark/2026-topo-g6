@@ -34,17 +34,24 @@ export default {
       this.$toPage("discoveryScript", true);
     },
     save(){
-      scriptService.save(this.discovery).then(res => {
-        if(res.status == 200){
-          this.$success("保存成功");
-          this.$toPage({name: "discoveryPlanEdit", params:{ name: this.discovery.name} }, true)
-        }else{
-          this.$error("保存失败" + res);
+      this.$refs.form.validate((valid) => {
+        if (valid) {
+          scriptService.save(this.discovery).then(res => {
+            if(res.status == 200){
+              this.$success("保存成功");
+              this.$toPage({name: "discoveryPlanEdit", params:{ name: this.discovery.name} }, true)
+            }else{
+              this.$errorTip("保存失败" + res.message);
+            }
+          }).catch(err => {
+            this.$errorTip("保存失败" + err);
+            console.log(err);
+          })
+
+        } else {
+          return false;
         }
-      }).catch(err => {
-        this.$error("保存失败", err);
-        console.log(err);
-      })
+      }); 
     },
     editorInit: function () {
       require("brace/ext/language_tools");

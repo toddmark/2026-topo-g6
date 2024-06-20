@@ -72,20 +72,26 @@ export default {
       }
     },
     save(){
-      scriptService.save(this.discovery).then(res => {
-        if(res.status == 200){
-          this.$success("保存成功");
-          this.discovery = res.data;
-          this.$nextTick(() => {
-            this.unsave = false
+      this.$refs.form.validate((valid) => {
+        if (valid) {
+          scriptService.save(this.discovery).then(res => {
+            if(res.status == 200){
+              this.$success("保存成功");
+              this.discovery = res.data;
+              this.$nextTick(() => {
+                this.unsave = false
+              })
+            }else{
+              this.$errorTip("保存失败" + res.message);
+            }
+          }).catch(err => {
+            this.$errorTip("保存失败" + err);
+            console.log(err);
           })
-        }else{
-          this.$error("保存失败", res);
+        } else {
+          return false;
         }
-      }).catch(err => {
-        this.$error("保存失败", err);
-        console.log(err);
-      })
+      }); 
     },
     editorInit: function () {
       require("brace/ext/language_tools");

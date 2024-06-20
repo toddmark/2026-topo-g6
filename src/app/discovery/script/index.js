@@ -25,7 +25,10 @@ export default {
         operation: {
           actions: [
             { name: "download", label: "导出", icon: "download", act: this.download }, 
-            { name: "edit", label: "编辑", icon: "edit", act: this.goEdit }
+            { name: "edit", label: "编辑", icon: "edit", act: this.goEdit },
+            { name: "del", label: "删除", icon: "delete", act: this.del, 
+              validate: (row, index) => { return row.flag == "1"; }
+            }
           ]
         },
         sort: { column: 'updatedTime', order: 'desc' },
@@ -53,6 +56,72 @@ export default {
         params: {
           name: row.name
         }
+      })
+    },
+    batchDel() {
+      let selection = this.$refs.table.getSelection();
+      if(selection.length == 0) {
+        this.$message({
+          message: '请至少选择一条记录，再批量删除',
+          type: 'warning'
+        });
+        return
+      }
+      selection = selection.filter(sel => sel.flag == "1")
+      if(selection.length === 0) {
+        this.$message({
+          message: '没有自定义的脚本，不能进行删除',
+          type: 'warning'
+        });
+        return
+      }
+      this.$hiteConfirm('确认删除吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        const multipleSelection = selection.map(item => item.name);
+        scriptService.deleteScript(multipleSelection.join(',')).then(res => {
+          if (res.status === 200) {
+            this.$deleteInfo(res.data);
+            this.$refs.table.reloadData()
+          } else {
+            this.$errorTip(res.message)
+          }
+        })
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消操作'
+        })
+      })
+    },
+    del(row) {
+      if (row.flag == '0') {
+        this.$message({
+          message: '系统标识数据，不能删除',
+          type: 'warning'
+        });
+        return
+      }
+      this.$hiteConfirm('确认删除吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        scriptService.deleteScript(row.name).then(res => {
+          if (res.status === 200) {
+            this.$deleteInfo(res.data);
+            this.$refs.table.reloadData()
+          } else {
+            this.$errorTip(res.message)
+          }
+        })
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消操作'
+        })
       })
     },
     download(row){
