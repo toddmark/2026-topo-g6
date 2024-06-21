@@ -2,11 +2,11 @@
   <div class="user-message-container">
     <el-badge class="userbar-badge" :value="count" :max="99" v-if="count && count > 0">
       <div class="msg-wrapper" @click="setShow">
-        <svg-icon class="hite-msg" icon-class="hite-msg"></svg-icon>
+        <i class="iconfont hite-msg">&#xe6c6;</i>
       </div>
     </el-badge>
     <div class="msg-wrapper" @click="setShow" v-else>
-      <svg-icon class="hite-msg" icon-class="hite-msg"></svg-icon>
+      <i class="iconfont hite-msg">&#xe6c6;</i>
     </div>
     <el-card v-show="show" class="msg-card" :body-style="{ padding: '10px 0px 0px 0px' }" ref="msgCard" v-loading="ifLoadingMessage">
       <div slot="header" class="msg-header">
@@ -342,6 +342,7 @@ export default {
 
 <style lang="scss">
 .user-message-container {
+  margin-right: 37px;
   .userbar-badge {
     .el-badge__content.is-fixed {
       border: 0 none;
@@ -352,15 +353,14 @@ export default {
     }
   }
   .msg-wrapper {
-    width: 32px;
+    width: 20px;
     height: 32px;
     line-height: 32px;
     text-align: center;
     cursor: pointer;
     .hite-msg {
-      width: 16px;
-      height: 20px;
-      vertical-align: middle;
+      font-size: 20px;
+      color: #FFFFFF;
     }
   }
 

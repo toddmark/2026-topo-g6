@@ -205,7 +205,7 @@ export default {
 
 <style lang="scss">
 .new-device-msg-container {
-  margin-right: 4px;
+  margin-right: 30px;
   .userbar-badge {
     .el-badge__content.is-fixed {
       border: 0 none;
@@ -216,14 +216,13 @@ export default {
     }
   }
   .msg-wrapper {
-    width: 32px;
-    height: 28px;
+    width: 20px;
+    height: 32px;
     line-height: 32px;
     text-align: center;
     cursor: pointer;
     .hite-msg {
-      margin-top: 4px;
-      font-size: 18px;
+      font-size: 20px;
       color: #FFFFFF;
     }
   }

@@ -6,6 +6,13 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "40803983",
+      "name": "消息提醒",
+      "font_class": "xiaoxitixing",
+      "unicode": "e6c6",
+      "unicode_decimal": 59078
+    },
+    {
       "icon_id": "40742576",
       "name": "删除",
       "font_class": "shanchu2",
@@ -581,7 +588,7 @@
     },
     {
       "icon_id": "38028391",
-      "name": "搜索",
+      "name": "知识搜索",
       "font_class": "search",
       "unicode": "e683",
       "unicode_decimal": 59011

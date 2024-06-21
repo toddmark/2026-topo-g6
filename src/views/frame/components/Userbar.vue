@@ -13,8 +13,8 @@
           <img referrerpolicy="no-referrer" src="@/icons/img/avatar-man.png" v-else style="width: 100%; height: 100%;"/>
         </div>
       </div>
-      <el-dropdown>
-        <span class="el-dropdown-link" style="padding-left: 6px; padding-right: 3px; cursor: pointer;">
+      <el-dropdown class="user-setting-dropdown">
+        <span class="el-dropdown-link" style="padding: 4px; cursor: pointer;">
           <i class="el-icon-caret-bottom" style="color: #E3E4EA;"></i>
         </span>
         <el-dropdown-menu slot="dropdown" class="user-setting">
@@ -537,24 +537,22 @@ export default {
 .userbar-container {
   position: absolute;
   right: 2px;
-  top: 6px;
-  width: 162px;
+  top: 3px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   background: var(--head-menu-bg);
 
   .search-wrapper {
+    width: 20px;
     height: 32px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    line-height: 32px;
+    margin-right: 30px;
     cursor: pointer;
     user-select: none;
     margin-bottom: 0;
 
     .iconfont {
-      margin-top: 4px;
       font-size: 20px;
       color: #FFFFFF;
     }
@@ -567,15 +565,17 @@ export default {
   }
 
   .avatar-wraper {
-    padding: 0 2px;
-
     .avater-img {
-      width: 36px;
-      height: 36px;
-      border-radius: 18px;
+      width: 42px;
+      height: 42px;
+      border-radius: 21px;
       overflow: hidden;
       cursor: pointer;
     }
+  }
+  .user-setting-dropdown {
+    margin-left: 8px;
+    margin-right: 16px;
   }
 }
 
