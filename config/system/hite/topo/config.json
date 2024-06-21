@@ -1,0 +1,10 @@
+{
+  "toolbar": {
+    "sync": {
+      "hidden": true
+    }
+  },
+  "topoAlarm": {
+    "position": "bottom"
+  }
+}

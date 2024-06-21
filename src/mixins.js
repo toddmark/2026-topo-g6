@@ -5,7 +5,7 @@ import {
   getBackPageParams,
 } from "@/utils/fromRoute";
 import { getNumber } from "@/utils/index";
-
+import Config from "@/api/server.js";
 
 // 全局混入，关闭tab时清除组件缓存
 Vue.mixin({
@@ -85,6 +85,9 @@ Vue.mixin({
     $$bigScreen() {
       let height = window.innerHeight;
       return height > 850;
+    },
+    $$hiteConfig() {
+      return Config.getConfig();
     }
   },
   methods: {

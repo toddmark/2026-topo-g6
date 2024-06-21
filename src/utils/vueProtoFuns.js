@@ -926,6 +926,7 @@ export default {
   getSystemServices() {
     return this.getSystemConfig().services;
   },
+
   getProductConfig(key, defaultValue) {
     let result = null;
     let text = localStorage.getItem('productconfig');

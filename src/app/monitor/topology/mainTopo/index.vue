@@ -1,5 +1,6 @@
 <template>
   <div class="main-topo-container" ref="topoContainer">
+    <h1>{{$$hiteConfig}}</h1>
     <TopoTool
       v-show="mode !== 'widget'"
       ref="topoTool"
@@ -224,6 +225,7 @@ import {
   getTelnetConfig,
 } from "@/app/components/protocols/utils/config";
 
+
 const originConfigInit = {
   canvasX: 0,
   canvasY: 0,
@@ -417,7 +419,9 @@ export default {
             this.config === null ||
             ["#ffffff", "#000000"].includes(this.config.labelColor)
           ) {
-            this.changeLabelColor(event.value === "light" ? "#000000" : "#ffffff");
+            this.changeLabelColor(
+              event.value === "light" ? "#000000" : "#ffffff"
+            );
           }
         },
         false
