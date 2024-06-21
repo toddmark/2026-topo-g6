@@ -370,9 +370,6 @@
       openSearchKbDialog() {
         this.$emit('openSearchKbDialog')
       },
-      downFile(fileCode) {
-        fileService.download(fileCode)
-      },
     }
   }
 </script>

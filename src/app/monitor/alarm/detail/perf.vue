@@ -32,7 +32,7 @@
             <hite-row>
               <hite-col :span="12">
                 <hite-form-item label="资源名称" prop="resourceId">
-                  <hite-input v-model="form.resourceLabel" :readonly="true"></hite-input>
+                  <hite-input v-model="form.resourceLabel" :readonly="true" class="router-input" @click.native="toPerformanceDetail"></hite-input>
                 </hite-form-item>
               </hite-col>
               <hite-col :span="12">
@@ -883,6 +883,17 @@
           }
         });
       },
+      toPerformanceDetail() {
+        const label = this.__getMetaLabel(this.form.resourceClass)
+        if(!label) {
+          this.$message({
+            message: '资源已删除！',
+            type: 'warning'
+          });
+        } else {
+          this.$toPage({name: 'performanceDetail', params:{meta: this.form.resourceClass, template: 'resource', id: this.form.resourceId}})
+        }
+      }
     }
   }
 </script>

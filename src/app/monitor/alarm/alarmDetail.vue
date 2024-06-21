@@ -566,6 +566,13 @@
       }
     }
   }
+
+  ::v-deep .router-input {
+    .el-input__inner {
+      color: #18AFFF;
+      cursor: pointer;
+    }
+  }
 }
 </style>
 <style lang="scss">
