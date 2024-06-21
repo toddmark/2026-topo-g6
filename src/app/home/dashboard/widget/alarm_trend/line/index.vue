@@ -244,7 +244,7 @@ export default {
               boundaryGap: false,
               data: xAxisArr,
               min: this.cutTime(reserveFormat, this.beginTime),
-              max: this.endTime,
+              max: this.cutTime(reserveFormat, this.endTime),
               axisLine: {
                 "lineStyle": {
                   "color": this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
@@ -252,6 +252,7 @@ export default {
               },
               axisLabel: {
                 color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+                showMaxLabel: true,
                 formatter: value => {
                   // return utils.timestampToString(value, 'MM-dd HH:mm')
                   return this.cutFormatterDate(value, reserveFormat)
