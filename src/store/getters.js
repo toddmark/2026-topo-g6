@@ -19,6 +19,7 @@ const getters = {
   categories: state => state.menu.categories,
   menus: state => state.menus.menus,
   showLeftMenu: state => state.menu.showLeftMenu,
+  leftMenuSwitch: state => state.menu.leftMenuSwitch,
   childrenMenus: state => state.menus.childrenMenus,
   navs: state => state.menu.navs,
   menuItem: state => state.menu.menuItem,

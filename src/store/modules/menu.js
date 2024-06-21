@@ -8,6 +8,7 @@ const state = {
     name:""
   },
   showLeftMenu: true,
+  leftMenuSwitch: true,
 }
 
 const mutations = {
@@ -22,7 +23,10 @@ const mutations = {
   },
   SET_SHOW_LEFT_MENU: (state, showLeftMenu) => {
     state.showLeftMenu = showLeftMenu
-  }
+  },
+  SET_LEFT_MENU_SWITCH: (state, leftMenuSwitch) => {
+    state.leftMenuSwitch = leftMenuSwitch;
+  },
 }
 
 const actions = {

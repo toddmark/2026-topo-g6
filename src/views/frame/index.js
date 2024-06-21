@@ -6,6 +6,7 @@ import Breadcrumb from "@/components/element-admin/Breadcrumb";
 import store from '@/store'
 import * as echarts from 'echarts';
 import { setAudioDetectFlag, getAudioDetectFlag } from "@/utils/checkAutoplaySupport";
+import { getObject } from "@/utils/index";
 
 const homePageMenu = {
   name: 'pandect',
@@ -53,7 +54,7 @@ export default {
   },
   mixins: [ResizeMixin],
   computed: {
-    ...mapGetters(["token"]),
+    ...mapGetters(["token", "leftMenuSwitch"]),
     ...mapState({
       systemName: state => state.app.systemName,
       systemLogo: state => state.app.systemLogo,
@@ -86,7 +87,7 @@ export default {
         }
       }
       return showLeft
-    }
+    },
   },
   watch: {
     "$route": {
@@ -108,6 +109,7 @@ export default {
     this.topics.push(this.accountRoleChangeTopic)
     this.topics.push(this.sessionDeleteTopic)
     this.initLeftMenu()
+    this.initLeftMenuSwitch()
   },
   mounted() {
     this.updateWidth()
@@ -154,6 +156,11 @@ export default {
           }
         }
       }
+    },
+    initLeftMenuSwitch() {
+      const { isFirstLevel, isLeaf } = getObject(this.$route.meta);
+      const isFirstLevelLeaf = isFirstLevel && isLeaf;
+      store.commit("menu/SET_LEFT_MENU_SWITCH", !isFirstLevelLeaf);
     },
     updateWidth() {
       let hiddenRight = document.querySelector('.hidden-right')
@@ -205,7 +212,20 @@ export default {
       for (let c of item.children) {
         this.currentItems.push(c);
       }
-      item.children && item.children.length > 0 && this.getSecendMenus(item);
+
+      const isLeaf = item.children == null || item.children.length === 0;
+      const isFirstLevel = item.level === 1;
+      const isFirstLevelLeaf = isLeaf && isFirstLevel;
+
+      store.commit("menu/SET_LEFT_MENU_SWITCH", !isFirstLevelLeaf);
+
+      if (isFirstLevelLeaf) {
+        return this.$toPage({
+          name: item.name
+        });
+      } else {
+        this.getSecendMenus(item);
+      }
     },
     // 默认选中二级菜单
     getSecendMenus(item) {

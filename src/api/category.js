@@ -3,13 +3,14 @@ import menuService from "./systemSetting/menu/menuService.js";
 import store from "@/store";
 import { Message } from "element-ui";
 import menuChildren from "@/api/data/menuChildren.json";
+import { markNodeLevel } from "@/utils/tree";
 
 let homePage = "";
 export default {
   async init() {
     let res = await menuService.queryMenu();
     if (res != null && res.status == 200) {
-      let menu = res.data;
+      let menu = markNodeLevel({ root: res.data });
       // let permissionObj = {}
       // searchPermissionData(menu, permissionObj)
       // store.dispatch('permission/addPermissions', permissionObj)
@@ -43,13 +44,18 @@ export default {
         children: [],
       };
 
-      !selectable &&
-        (await queryCategory(
+      // 没有children，即一级叶子菜单
+      if (selectable) {
+        route = setLevel1Route({ route, category: item });
+      } else {
+        // 有children，则将children放置进动态路由
+        await queryCategory(
           route.children,
           item.children,
           route.meta.navs,
           route.meta.routeNames
-        ));
+        )
+      }
       routes.push(route);
     }
 
@@ -82,6 +88,34 @@ export default {
   },
 };
 
+const setLevel1Route = ({ route, category }) => {
+  route = { ...route };
+
+  delete route.name;
+
+  route.children = [
+    {
+      path: "index",
+      component: (resolve) =>
+        require([`@/app/${category.url}`], resolve),
+      name: category.name,
+      alwaysShow: true,
+      meta: {
+        title: category.title,
+        noCache: false,
+        navs: [category.title],
+        routeNames: [category.name],
+        isLeaf: true,
+        parameters: category.parameters,
+        isFirstLevel: true,
+      },
+      children: [],
+    },
+  ]
+
+  return route;
+};
+
 const searchPermissionData = (datas, permissionObj) => {
   for (let i = 0; i < datas.length; i++) {
     const data = datas[i];
@@ -98,7 +132,8 @@ const firstChild = (routes) => {
   if (!homePage) {
     homePage = routes[0].path;
   } else {
-    homePage += "/" + routes[0].path;
+    const path = routes[0].path;
+    homePage += "/" + path;
   }
   if (routes[0].children && routes[0].children.length) {
     firstChild(routes[0].children);

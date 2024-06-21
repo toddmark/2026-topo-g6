@@ -25,6 +25,7 @@
       style="position: relative; padding: 0; height: calc(100vh - 48px)"
     >
       <el-aside
+        v-show="leftMenuSwitch"
         style="padding: 0"
         :width="lwidth + 'px'"
         class="left_menu_container"
@@ -41,7 +42,7 @@
       <el-main class="right_main_section">
         <el-container style="padding: 0; height: 100%">
           <el-header style="padding: 0px 0px; height: auto">
-            <div class="breadcrumb-nav">
+            <div v-show="leftMenuSwitch" class="breadcrumb-nav">
               <div class="menu-switch" @click="closeLeft">
                 <svg-icon
                   :icon-class="
@@ -66,9 +67,11 @@
                   v-else
                 />
               </div>
-              <breadcrumb class="item" />
+              <div class="breadcrumb-container">
+                <breadcrumb class="item" />
+              </div>
             </div>
-            <div>
+            <div class="tags-view-wrapper">
               <tags-view @changeTopNav="initLeftMenu" />
             </div>
           </el-header>
@@ -216,7 +219,6 @@
     margin: 0;
     padding: 0;
     background: var(--breadcrumb-nav-bg);
-    border-bottom: 1px solid var(--breadcrumb-nav-bg-border-color);
     display: flex;
     align-items: center;
     flex-direction: row;
@@ -227,9 +229,16 @@
       line-height: 36px;
       text-align: center;
       border-right: 1px solid var(--breadcrumb-nav-bg-border-color);
-      margin-right: 8px;
       cursor: pointer;
     }
+
+    .breadcrumb-container {
+      margin-left: 8px;
+    }
+  }
+
+  .tags-view-wrapper {
+    border-top: 1px solid var(--breadcrumb-nav-bg-border-color);
   }
 
   .header_logo {
