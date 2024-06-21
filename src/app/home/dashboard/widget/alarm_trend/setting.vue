@@ -16,7 +16,7 @@
                   <hite-col :span="12">
                     <hite-form-item label="图形属性">
                       <hite-checkbox-group v-model="form.graphProps">
-                        <hite-checkbox label="showLegend" v-if="form.chartType != 'line'">图例</hite-checkbox>
+                        <hite-checkbox label="showLegend">图例</hite-checkbox>
                         <hite-checkbox label="showTag">标签</hite-checkbox>
                       </hite-checkbox-group>
                     </hite-form-item>

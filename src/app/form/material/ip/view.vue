@@ -56,7 +56,7 @@ export default {
   created() {
       let v = this.value;
       if(v == null || v == ''){
-        v = this.element.parameters.defaultValue
+        v = this.element.parameters.defaultValue || null;
       }
       this.setCurrentValue(v);
   },

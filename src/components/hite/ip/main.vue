@@ -59,6 +59,9 @@
     },
     watch: {
       value() {
+        if (this.value == null) {
+          return;
+        }
         const vs = this.value? this.value.split('.'): []
         this.ip1 = vs[0]||''
         this.ip2 = vs[1]||''
@@ -126,9 +129,16 @@
           this.ip4 = e.target.value
         }
 
-        const val = this.ip1 + '.' + this.ip2 + '.' + this.ip3 + '.' + this.ip4;
+        let val = this.ip1 + "." + this.ip2 + "." + this.ip3 + "." + this.ip4;
+        const result = parseIp(val);
 
-        this.$emit('change', val)
+        if (result) {
+          val = result.ipAddress;
+        } else {
+          val = null;
+        }
+
+        this.$emit("change", val);
         this.validateOnChange(val);
       },
       validate(){
