@@ -335,6 +335,33 @@ Vue.mixin({
         type: 'warning'
       });
     },
+    $batchInfo(params = {}) {
+      const { data, type = "删除" } = params;
+
+      if (this.$$banMessage == true) {
+        return;
+      }
+      if (data == null) {
+        return;
+      }
+      if (data.success == 0) {
+        if (data.fail > 0) {
+          this.$errorTip(
+            `${type}失败 ${data.fail} 条。失败原因：[${data.message}]`
+          );
+        } else {
+          this.$success(`${type}成功`);
+        }
+      } else {
+        if (data.fail == 0) {
+          this.$errorTip(`成功${type} ${data.success} 条`);
+        } else {
+          this.$errorTip(
+            `${type}完成, 成功 ${data.success} 条, 失败 ${data.fail} 条。失败原因: [${data.message}]`
+          );
+        }
+      }
+    },
     $deleteInfo(data) {
       if (this.$$banMessage == true) {
         return;

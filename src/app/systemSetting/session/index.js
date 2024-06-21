@@ -11,6 +11,9 @@ export default {
       multipleSelection: [],
       config: {
         selectMode: "multi",
+        selectable: (row) => {
+          return this.$store.getters.userInfo.id !== row.id;
+        },
         columns: [{ name: "sessionId", label: "会话ID", width:300},
         { name: "name", label: "账户", width:200},
         { name: "ip", label: "登录IP", width:200},
@@ -25,7 +28,7 @@ export default {
             if (type == 'asc') {
               return b.loginDurationTime - a.loginDurationTime;
             } else {
-              return a.loginDurationTime - b.loginDurationTime; 
+              return a.loginDurationTime - b.loginDurationTime;
             }
           },
           width: 200,
@@ -248,16 +251,10 @@ export default {
         this.multipleSelection = selection.map(item => item.id);
         sessionService.deleteSession(this.multipleSelection).then(res => {
           if (res.status === 200) {
-            this.$message({
-              message: '退出成功',
-              type: 'success'
-            });
+            this.$batchInfo({ data: res.data, type: "退出" });
+            this.reloadData();
           } else {
-            // this.$message({
-            //   message: '退出失败:' + res.message,
-            //   type: 'error'
-            // });
-            this.$errorTip('退出失败:' + res.message);
+            this.$errorTip("退出失败:" + res.message);
           }
         })
       }).catch(() => {
@@ -338,7 +335,7 @@ export default {
           }
         }
       }
-      
+
     },
     changeCom(index) {
       this.search.filters[index].params = ""
