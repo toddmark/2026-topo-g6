@@ -74,7 +74,7 @@
       </hite-form>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="dialogNewDeviceSettingClose()">取消</hite-button>
-        <hite-button @click="confirmNewDeviceSetting">确定</hite-button>
+        <hite-button @click="confirmNewDeviceSetting">保存</hite-button>
       </div>
     </hite-dialog>
   </div>
