@@ -78,7 +78,7 @@ export default {
             name: "status",
             label: "状态",
             type: "enum",
-            options: [{value: 0, label: "待确认"}, {value: 1, label: "已确认"}, {value: 2, label: "自动入库"}],
+            options: [{value: 0, label: "未确认"}, {value: 1, label: "已确认"}, {value: 2, label: "自动入库"}],
             width: 120,
             widthFixed: true,
             search: false,
