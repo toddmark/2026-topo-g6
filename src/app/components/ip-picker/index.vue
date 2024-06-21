@@ -27,6 +27,7 @@
 <script>
 import formDataService from "@/api/form/formDataService.js";
 import formService from "@/api/form/formService";
+import { fetchCredential } from "@/requestWrapper/monitor/credentialWrapper";
 
 export default {
   model: {
@@ -44,6 +45,14 @@ export default {
       type: String,
       default: "Resource"
     },
+    needFetchCredential: {
+      type: Boolean,
+      default: false,
+    },
+    protocols: {
+      type: Array,
+      default: () => [],
+    },
   },
   data() {
     return {
@@ -53,6 +62,7 @@ export default {
         config: {},
         page: [],
       },
+      loadingCredential: false,
     }
   },
   computed: {
@@ -135,7 +145,7 @@ export default {
         this.$error("加载表单失败", err);
       });
     },
-    confirmResource() {
+    async confirmResource() {
       const selection = this.$refs.resourceTable.getSelection();
 
       if (selection == null) {
@@ -147,6 +157,24 @@ export default {
       }
 
       this.currentValue = selection.ip;
+
+      const resourceChangeData = { selection, credentials: {} };
+
+      if (this.needFetchCredential) {
+        if (this.loadingCredential) return;
+        const resourceId = selection.id;
+        const protocols = this.protocols;
+
+        this.loadingCredential = true;
+        const credentials = await fetchCredential({ resourceId, protocols });
+        this.loadingCredential = false;
+
+        if (credentials) {
+          resourceChangeData.credentials = credentials;
+        }
+      }
+
+      this.$emit("resource-change", resourceChangeData);
       this.$emit("selection-change", selection);
       this.resourceFormVisible = false;
     },

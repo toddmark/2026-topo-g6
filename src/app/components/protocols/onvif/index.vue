@@ -21,8 +21,11 @@
               <hite-form-item label="IP地址" prop="ipAddress" key="ipAddress">
                 <ip-picker
                   v-model="config.params.ipAddress"
+                  need-fetch-credential
+                  :protocols="['onvif']"
                   :readonlys="[started, started, started, started]"
                   :meta="config.props.metaClass || 'webcam'"
+                  @resource-change="ipPickerResourceChange"
                 />
               </hite-form-item>
             </hite-col>
@@ -366,6 +369,13 @@ export default {
 
       this.config.params.username = username;
       this.config.params.password = password;
+    },
+    ipPickerResourceChange({ credentials }) {
+      const { onvif: credential } = credentials;
+
+      if (credential) {
+        this.handleCredentialSelect(credential);
+      }
     },
   },
 };
