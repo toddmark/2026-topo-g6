@@ -193,7 +193,17 @@ export default {
       const { data } = params;
       const queryData = {
         fromId: this.id,
-        data: data.map((item) => item._data),
+        data: data.map((item) => {
+          const _data = { ...item._data };
+
+          ["fromIndex", "toIndex"].forEach((key) => {
+            if (_data[key] != null) {
+              _data[key] = Number(_data[key]);
+            }
+          });
+
+          return _data;
+        }),
       };
 
       return resourceService.fastLink(queryData).then((res) => {

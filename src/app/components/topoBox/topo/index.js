@@ -1,5 +1,4 @@
-import { debounce } from "lodash";
-
+import G6 from "@antv/g6";
 import { timeoutPromise } from "@/utils/index.js";
 import utils from "@/utils/utils";
 import ResizeObserverUtil from "@/utils/resizeObserverUtil.js";
@@ -64,6 +63,8 @@ export default {
       const graph = this.G6UtilIns.graph;
 
       this.initEvents(config);
+
+      G6.Util.processParallelEdges(this.data.edges, 60, "quadratic");
 
       graph.data(this.data);
       graph.render();
