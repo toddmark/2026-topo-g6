@@ -1,4 +1,7 @@
 {
+  "topoTree": {
+    "treeWidth": 280
+  },
   "toolbar": {
     "sync": {
       "hidden": true

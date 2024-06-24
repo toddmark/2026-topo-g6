@@ -378,16 +378,12 @@ export default {
                 type: 'success'
               });
               this.dialogAddDashboardVisible = false
-              this.getDashboardList()
+              // this.getDashboardList()
               this.handleItem(res.data)
               if(this.$hasPermission('index:dashboard:edit')) {
                 this.state = 'edit'
               }
             } else {
-              // this.$message({
-              //   message: '新增失败:'+res.message,
-              //   type: 'error'
-              // });
               this.$errorTip('新增失败:' + res.message);
             }
           })

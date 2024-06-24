@@ -63,7 +63,30 @@
           <svg v-if="data.isLeaf" class="hite-iconfont">
             <use xlink:href="#icon-tu"></use>
           </svg>
-          <span>{{ data.label }}</span>
+          <span
+            class="label-text"
+            :class="$$hiteConfig['topo-config']['topoTree']['treeWidth'] > 280 && 'width150'"
+            >{{ data.label }}
+          </span>
+          <div
+            class="level-dot-panel"
+            v-if="$$hiteConfig['topo-config']['topoTree']['treeWidth'] > 280"
+          >
+            <span class="level-dot one"
+              ><span class="font"> {{ getNumber(3) }} </span>
+            </span>
+            <span class="level-dot two"
+              ><span class="font"> {{ getNumber(999) }} </span></span
+            >
+            <span class="level-dot three"
+              ><span class="font">{{ getNumber("123") }} </span></span
+            >
+            <span class="level-dot four"
+              ><span class="font"> {{ getNumber("abc") }} </span></span
+            >
+            <span class="level-dot five"><span class="font"> 32 </span></span>
+            <span class="level-dot six"><span class="font"> 123 </span></span>
+          </div>
         </div>
         <div class="node-operate">
           <!-- 文件夹操作  -->
@@ -548,13 +571,23 @@ export default {
     changeSearch() {
       this.$refs.tree.filter(this.filterText);
     },
+
+    getNumber(num) {
+      num = Number(num);
+      if (isNaN(num)) {
+        return 0;
+      }
+      if (num > 99) {
+        return 99;
+      }
+      return num;
+    },
   },
 };
 </script>
 
 <style lang="scss" scoped>
 .tree-menu-container {
-  padding-left: 16px;
   padding-top: 8px;
   padding-bottom: 120px;
   overflow: auto;
@@ -566,7 +599,7 @@ export default {
   background-color: var(--left-menu-bg);
   .search-panel {
     position: relative;
-    width: 80%;
+    width: calc(100% - 36px);
   }
   .tree-search {
     // width: 212px;
@@ -578,16 +611,16 @@ export default {
   }
   .add-operate-icon {
     position: absolute;
-    right: -45px;
+    right: -44px;
     padding: 2px;
-    /* border: 1px solid #d9d9d9; */
+    border: 1px solid var(--basic-border-color);
     margin-right: 8px;
     width: 32px;
     height: 32px;
     text-align: center;
     line-height: 36px;
     cursor: pointer;
-    background: rgba(199, 208, 229, 0.1);
+    background: var(--left-menu-bg);
     border-radius: 4px;
     .hite-iconfont {
       width: 22px;
@@ -613,9 +646,53 @@ export default {
       }
     }
     .node-icon {
-      max-width: 150px;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      .label-text {
+        max-width: 150px;
+        display: inline-block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        line-height: 1;
+        &.width150 {
+          width: 150px;
+        }
+      }
+      .level-dot-panel {
+        display: inline-block;
+        position: relative;
+        top: -2px;
+      }
+      .level-dot {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        line-height: 15px;
+        text-align: center;
+        .font {
+          color: #fff;
+          font-size: 12px;
+          scale: 0.9;
+          display: block;
+        }
+        &.one {
+          background: #e82525;
+        }
+        &.two {
+          background: #e77104;
+        }
+        &.three {
+          background: #f6bb25;
+        }
+        &.four {
+          background: #c23ab5;
+        }
+        &.five {
+          background: #2d9eed;
+        }
+        &.six {
+          background: #52bc48;
+        }
+      }
     }
     .node-operate {
       display: none;

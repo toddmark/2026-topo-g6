@@ -1,6 +1,5 @@
 <template>
   <div class="main-topo-container" ref="topoContainer">
-    <h1>{{$$hiteConfig}}</h1>
     <TopoTool
       v-show="mode !== 'widget'"
       ref="topoTool"
@@ -159,7 +158,7 @@
 <script>
 import G6 from "@antv/g6";
 
-//组件
+// 组件
 import VueRulerTool from "vue-ruler-tool";
 
 import AddPhyNode from "../childComps/AddPhyNode.vue";
@@ -224,7 +223,6 @@ import {
   getSSHConfig,
   getTelnetConfig,
 } from "@/app/components/protocols/utils/config";
-
 
 const originConfigInit = {
   canvasX: 0,
@@ -1204,6 +1202,7 @@ export default {
         return;
       }
 
+      const needToDelete = [];
       nodes.forEach((item) => {
         const model = item.getModel();
         isDelete = true;
@@ -1217,7 +1216,7 @@ export default {
           this.deleteElementIds.push(model.id);
         }
 
-        this.graph.removeItem(item);
+        needToDelete.push(item);
       });
 
       edges.forEach((item) => {
@@ -1226,6 +1225,11 @@ export default {
         if (!model.id.includes("temp")) {
           this.deleteLineIds.push(model.id);
         }
+        this.graph.removeItem(item);
+      });
+
+      // !先删除线，再删除点
+      needToDelete.forEach((item) => {
         this.graph.removeItem(item);
       });
 
