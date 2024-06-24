@@ -13,34 +13,11 @@ const OptimizeCSSAssetsPlugin = require('optimize-css-assets-webpack-plugin')
 const UglifyJsPlugin = require('uglifyjs-webpack-plugin')
 var GenerateAssetPlugin = require('generate-asset-webpack-plugin');
 const { version, releaseTime } = require("../package.json")
-
-const fs = require("fs");
-const systemPath = path.resolve(__dirname,'../config/system/' + process.env.config + '');
+const { createConfig } = utils;
 
 var createServerConfig = function (compilation) {
   let serverConfig = require('../config/server.json');
   return JSON.stringify(serverConfig, null, 2);
-}
-
-var createConfigConfig = function (compilation) {
-  let systemConfig = {};
-  walkPath("", systemConfig);
-  return JSON.stringify(systemConfig, null, 2);
-}
-
-function walkPath(configPath,  systemConfig) {
-  let currentDirPath = path.join(systemPath, configPath);
-  fs.readdirSync(currentDirPath).forEach(function (name) {
-    let thisPath = path.join(configPath, name);
-    let filePath = path.join(currentDirPath, name);
-    let stat = fs.statSync(filePath);
-    if (stat.isFile()) {
-      let content = require(filePath);
-      systemConfig[thisPath.replace(/\\/g, "-").replace(/\//g, "-").replace(".json", "")] = content ;
-    } else if (stat.isDirectory()) {
-      walkPath(thisPath, systemConfig);
-    }
-  });
 }
 
 function resolve(dir) {
@@ -144,7 +121,7 @@ const webpackConfig = merge(baseWebpackConfig, {
     new GenerateAssetPlugin({
       filename: 'config.json',
       fn: (compilation, cb) => {
-        cb(null, createConfigConfig(compilation));
+        cb(null, createConfig(compilation));
       },
       extraFiles: []
     }),

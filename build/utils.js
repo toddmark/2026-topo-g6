@@ -1,4 +1,5 @@
 'use strict'
+const fs = require("fs");
 const path = require('path')
 const config = require('../config')
 const MiniCssExtractPlugin = require('mini-css-extract-plugin')
@@ -112,4 +113,34 @@ exports.createNotifierCallback = () => {
       icon: path.join(__dirname, 'logo.png')
     })
   }
+}
+
+const systemPath = path.resolve(__dirname,'../config/system/' + process.env.config);
+
+function walkPath(configPath,  systemConfig) {
+  let currentDirPath = path.join(systemPath, configPath);
+  console.log("currentDirPath", currentDirPath)
+  fs.readdirSync(currentDirPath).forEach(function (name) {
+    let thisPath = path.join(configPath, name);
+    let filePath = path.join(currentDirPath, name);
+    let stat = fs.statSync(filePath);
+    if (stat.isFile()) {
+      let content = require(filePath);
+      systemConfig[thisPath.replace(/\\/g, "-").replace(".json", "")] = content ;
+    } else if (stat.isDirectory()) {
+      walkPath(thisPath, systemConfig);
+    }
+  });
+}
+
+exports.createConfig = function (params = {}) {
+  const { ifStringify = true } = params;
+  let systemConfig = {};
+  walkPath("", systemConfig);
+
+  if (ifStringify) {
+    systemConfig = JSON.stringify(systemConfig);
+  }
+
+  return systemConfig;
 }
