@@ -10,9 +10,6 @@ const FriendlyErrorsPlugin = require('friendly-errors-webpack-plugin')
 const portfinder = require('portfinder')
 const { version, releaseTime } = require("../package.json")
 
-const fs = require("fs");
-const systemPath = path.resolve(__dirname,'../config/system/' + process.env.config);
-
 const express = require('express')
 const app = express()
 
@@ -20,30 +17,11 @@ var apiRoutes = express.Router();
 app.use('/server.json', apiRoutes)
 app.use('/config.json', apiRoutes)
 
+const { createConfig } = utils;
+
 var createServerConfig = function (compilation) {
   var serverConfig = require('../config/server.' + process.env.server + '.json')
   return serverConfig;
-}
-
-var createConfig = function (compilation) {
-  let systemConfig = {};
-  walkPath("", systemConfig);
-  return systemConfig;
-}
-
-function walkPath(configPath,  systemConfig) {
-  let currentDirPath = path.join(systemPath, configPath);
-  fs.readdirSync(currentDirPath).forEach(function (name) {
-    let thisPath = path.join(configPath, name);
-    let filePath = path.join(currentDirPath, name);
-    let stat = fs.statSync(filePath);
-    if (stat.isFile()) {
-      let content = require(filePath);
-      systemConfig[thisPath.replace(/\\/g, "-").replace(".json", "")] = content ;
-    } else if (stat.isDirectory()) {
-      walkPath(thisPath, systemConfig);
-    }
-  });
 }
 
 function resolve(dir) {
@@ -80,7 +58,7 @@ const devWebpackConfig = merge(baseWebpackConfig, {
       app.get('/config.json', (req, res) => {
         try{
 
-          res.json(createConfig());
+          res.json(createConfig({ ifStringify: false }));
         }catch(ex){
           res.json(JSON.stringify(ex));
         }
