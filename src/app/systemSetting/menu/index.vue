@@ -61,7 +61,7 @@
                       <hite-row>
                         <hite-form-item label="菜单图标">
                           <div class="avater">
-                            <img-setting ref="imgSetting" v-model="form.icon" category="menu.system" :imgSize="24" :disabled="isReadonly">
+                            <img-setting ref="imgSetting" v-model="form.icon" category="menu.system" :imgSize="24" :disabled="isReadonly" :acceptList="['.svg']">
                               <template #blank>
                                 <i class="iconfont iconfont-add">&#xe623;</i>
                               </template>
