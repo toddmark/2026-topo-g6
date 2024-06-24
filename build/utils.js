@@ -114,6 +114,13 @@ exports.createNotifierCallback = () => {
     })
   }
 }
+function tryParse(jsonString, defaultValue = {}) {
+  try {
+    return JSON.parse(jsonString);
+  } catch (err) {
+    return defaultValue;
+  }
+}
 
 const systemPath = path.resolve(__dirname,'../config/system/' + process.env.config);
 
@@ -125,8 +132,8 @@ function walkPath(configPath,  systemConfig) {
     let filePath = path.join(currentDirPath, name);
     let stat = fs.statSync(filePath);
     if (stat.isFile()) {
-      let content = require(filePath);
-      systemConfig[thisPath.replace(/\\/g, "-").replace(".json", "")] = content ;
+      let content = fs.readFileSync(filePath, "utf-8");
+      systemConfig[thisPath.replace(/\\/g, "-").replace(".json", "")] = tryParse(content) ;
     } else if (stat.isDirectory()) {
       walkPath(thisPath, systemConfig);
     }
