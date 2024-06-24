@@ -59,7 +59,7 @@ const TopoNode = (options, unregister) => {
           }
         }
 
-        group.addShape('image', {
+        const keyShape = group.addShape('image', {
           attrs: {
             x: 0.5,
             y: 0.5,
@@ -88,7 +88,7 @@ const TopoNode = (options, unregister) => {
         // });
 
 
-        const keyShape = group.addShape('rect', {
+        group.addShape('rect', {
           attrs: {
             // x,
             // y,

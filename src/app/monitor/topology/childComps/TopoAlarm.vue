@@ -1,5 +1,5 @@
 <template>
-  <div class="topo-alarm-container">
+  <div class="topo-alarm-container" ref="topoAlarm">
     <!-- -->
     <el-tabs
       v-model="activeName"
@@ -350,6 +350,14 @@ export default {
 
   mounted() {
     this.getConfig();
+    const isFixed = this.$$hiteConfig["topo-config"]["topoAlarm"]["fixed"];
+    if (isFixed) {
+      if (this.$refs.topoAlarm) {
+        const dom = this.$refs.topoAlarm;
+        console.log("🚀 ~ mounted ~ dom:", dom);
+        document.body.append(dom.parentElement);
+      }
+    }
   },
 
   methods: {
@@ -462,6 +470,7 @@ export default {
           this.tableConfig.total = res.data.total;
           this.tableLoaded = true;
           this.isBeeper = true;
+
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message);
@@ -620,6 +629,7 @@ export default {
       }
     }
   }
+
   &.file-list-container {
     flex: 1;
     overflow: hidden;
@@ -662,5 +672,14 @@ export default {
       }
     }
   }
+}
+</style>
+<style lang="scss">
+.topo-alarm-fixed {
+  position: fixed;
+  width: 100%;
+  bottom: 0;
+  left: 0;
+  z-index: 9999;
 }
 </style>

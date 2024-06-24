@@ -65,7 +65,10 @@
           </svg>
           <span
             class="label-text"
-            :class="$$hiteConfig['topo-config']['topoTree']['treeWidth'] > 280 && 'width150'"
+            :class="
+              $$hiteConfig['topo-config']['topoTree']['treeWidth'] > 280 &&
+              'width150'
+            "
             >{{ data.label }}
           </span>
           <div
@@ -86,6 +89,7 @@
             >
             <span class="level-dot five"><span class="font"> 32 </span></span>
             <span class="level-dot six"><span class="font"> 123 </span></span>
+            <span class="level-dot seven"><span class="font"> 123 </span></span>
           </div>
         </div>
         <div class="node-operate">
@@ -653,7 +657,7 @@ export default {
         text-overflow: ellipsis;
         line-height: 1;
         &.width150 {
-          width: 150px;
+          width: 100px;
         }
       }
       .level-dot-panel {
@@ -675,22 +679,25 @@ export default {
           display: block;
         }
         &.one {
-          background: #e82525;
+          background: #e52626;
         }
         &.two {
-          background: #e77104;
+          background: #e77913;
         }
         &.three {
-          background: #f6bb25;
+          background: #f2eb40;
         }
         &.four {
-          background: #c23ab5;
+          background: #da5eda;
         }
         &.five {
           background: #2d9eed;
         }
         &.six {
-          background: #52bc48;
+          background: #52bc47;
+        }
+        &.seven {
+          background: #a9bcd8;
         }
       }
     }

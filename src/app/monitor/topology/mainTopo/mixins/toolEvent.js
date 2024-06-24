@@ -144,10 +144,15 @@ export default {
         case "topoAlarm":
           topoToolVue.toolConfig.topoAlarm = !topoToolVue.toolConfig.topoAlarm;
           if (topoToolVue.toolConfig.topoAlarm) {
-            const width = topoToolVue.$el.getBoundingClientRect().width
-            this.$nextTick(() => {
-              this.$refs.topoAlarm.$el.style.width = width + "px";
-            })
+
+            const isFixed =
+              this.$$hiteConfig["topo-config"]["topoAlarm"]["fixed"];
+            if (!isFixed) {
+              const width = topoToolVue.$el.getBoundingClientRect().width
+              this.$nextTick(() => {
+                this.$refs.topoAlarm.$el.style.width = width + "px";
+              })
+            }
           }
           break;
 

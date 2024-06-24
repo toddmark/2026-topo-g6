@@ -27,7 +27,11 @@
         <div ref="mountNode" class="mount-node" :id="mountNodeId"></div>
         <div
           v-if="!loadTopo && config.topoAlarm && mode !== 'widget'"
-          class="topo-alarm"
+          :class="
+            $$hiteConfig['topo-config']['topoAlarm']['fixed']
+              ? 'topo-alarm-fixed'
+              : 'topo-alarm'
+          "
         >
           <TopoAlarm
             ref="topoAlarm"
@@ -399,15 +403,18 @@ export default {
     //   // this.listenLineColorStyle(mock);
     //   this.listenLineDashStyle(mock);
     // }, 4000);
-    this.resizeObserver = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        const width = entry.target.getBoundingClientRect().width;
-        if (this.$refs.topoAlarm) {
-          this.$refs.topoAlarm.$el.style.width = width + "px";
+    const isFixed = this.$$hiteConfig["topo-config"]["topoAlarm"]["fixed"];
+    if (!isFixed) {
+      this.resizeObserver = new ResizeObserver((entries) => {
+        for (const entry of entries) {
+          const width = entry.target.getBoundingClientRect().width;
+          if (this.$refs.topoAlarm) {
+            this.$refs.topoAlarm.$el.style.width = width + "px";
+          }
         }
-      }
-    });
-    this.resizeObserver.observe(this.$refs.topoTool.$el);
+      });
+      this.resizeObserver.observe(this.$refs.topoTool.$el);
+    }
 
     try {
       document.addEventListener(
@@ -748,8 +755,8 @@ export default {
         linkCenter: true,
         modes: {
           default: [
-            "zoom-canvas",
-            "drag-canvas",
+            { type: "zoom-canvas", enableOptimize: true },
+            { type: "drag-canvas", enableOptimize: true },
             "brush-select",
             {
               type: "drag-node",
@@ -1898,6 +1905,13 @@ export default {
     position: absolute;
     bottom: 6px;
     width: 1420px;
+  }
+  .topo-alarm-fixed {
+    position: fixed;
+    width: 100%;
+    bottom: 0;
+    left: 0;
+    z-index: 999;
   }
 }
 </style>
