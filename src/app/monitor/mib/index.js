@@ -570,6 +570,7 @@ export default {
       },
       removeFile() {
         this.importForm.fileName = ""
+        this.$refs.fileInput.value = ''
       },
       confirmImport() {
         this.$refs.importForm.validate(async (valid) => {

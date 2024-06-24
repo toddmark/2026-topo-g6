@@ -199,11 +199,11 @@ export default {
             this.newDeviceSetting.form.cameraSnifferImportMode = data2.inDbType
             this.newDeviceSetting.form.snifferRange = data2.range
           }
+          this.newDeviceSetting.visible = true
         } else {
           this.$errorTip(res.message)
         }
       })
-      this.newDeviceSetting.visible = true
     },
     dialogNewDeviceSettingClose() {
       this.newDeviceSetting.form = {
