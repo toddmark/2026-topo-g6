@@ -1,5 +1,4 @@
-import { debounce } from "lodash";
-
+import G6 from "@antv/g6";
 import { timeoutPromise } from "@/utils/index.js";
 import utils from "@/utils/utils";
 import ResizeObserverUtil from "@/utils/resizeObserverUtil.js";
@@ -50,29 +49,52 @@ export default {
       const { topoDom: container, minimapDom: minimapContainer } = this.$refs;
       const width = container.scrollWidth;
       const height = container.scrollHeight || 500;
-      this.G6UtilIns.regist();
-      this.G6UtilIns.init({
+      const config = {
         container,
         minimapContainer,
         width,
         height,
         ...this.initParams,
-      });
+      };
 
+      this.G6UtilIns.regist();
+      this.G6UtilIns.init(config);
+
+      const graph = this.G6UtilIns.graph;
+
+      this.initEvents(config);
+
+      G6.Util.processParallelEdges(this.data.edges, 60, "quadratic");
+
+      graph.data(this.data);
+      graph.render();
+    },
+    initEvents(config) {
+      const { maxZoom = 1 } = config;
+
+      const graph = this.G6UtilIns.graph;
       const beforeLayoutHandler = () => {
-        this.G6UtilIns.graph.off("beforelayout");
+        graph.off("beforelayout");
         this.$emit("beforeFirstLayout");
       };
       const afterLayoutHanlder = () => {
-        this.G6UtilIns.graph.off("afterlayout");
+        graph.off("afterlayout");
         this.$emit("afterFirstLayout");
       };
+      const afterRenderHanlder = () => {
+        const currentZoom = graph.getZoom();
 
-      this.G6UtilIns.graph.on("beforelayout", beforeLayoutHandler);
-      this.G6UtilIns.graph.on("afterlayout", afterLayoutHanlder);
+        if (currentZoom > maxZoom) {
+          graph.zoomTo(maxZoom);
+        }
 
-      this.G6UtilIns.graph.data(this.data);
-      this.G6UtilIns.graph.render();
+        graph.off("afterrender");
+        this.$emit("afterFirstRender");
+      };
+
+      graph.on("beforelayout", beforeLayoutHandler);
+      graph.on("afterlayout", afterLayoutHanlder);
+      graph.on("afterrender", afterRenderHanlder);
     },
     async changeSize() {
       const { rootDom, topoDom } = this.$refs;
