@@ -143,9 +143,8 @@ export default {
           this.$nextTick(() => {
             this.$refs.tree.setCurrentKey(this.selectedData.subnet);
           });
+          this.nodeClick(selectedData);
         }
-
-        this.nodeClick(selectedData);
 
         resolve(selectedData);
       });
