@@ -1,7 +1,8 @@
 <template>
   <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
     <hite-form-item :label="label" prop="currentValue">
-        <resource-picker v-model="shell.currentValue" :readonly="localReadonly" @change="onChange" @load="onLoad" :meta="element.parameters.meta" :ignore="element.parameters.ignore" :recheck="true"></resource-picker>
+      <resource-picker v-model="shell.currentValue" :readonly="localReadonly" @change="onChange" @load="onLoad"
+        :meta="element.parameters.meta" :ignore="element.parameters.ignore" :recheck="true"></resource-picker>
     </hite-form-item>
   </hite-form>
 </template>
@@ -14,7 +15,7 @@ import scriptUtils from "../../service/scriptUtils";
 
 export default {
   mixins: [mixins, viewMixins],
-  components: {resourcePicker},
+  components: { resourcePicker },
   model: {
     prop: "value",
     event: ["change"],
@@ -56,7 +57,7 @@ export default {
     };
   },
   created() {
-      this.setCurrentValue(this.value);
+    this.setCurrentValue(this.value);
   },
   watch: {
     value(val) {
@@ -69,10 +70,10 @@ export default {
     // },
   },
   methods: {
-    onLoad(params){
+    onLoad(params) {
       scriptUtils.elementScript(this.element, this.form, "load", null, params, null, this.data, this.mode);
     },
-    onChange(val, content){
+    onChange(val, content) {
       this.$emit("change", val, content);
     },
     setCurrentValue(val) {
@@ -89,12 +90,17 @@ export default {
         let v = this.$refs.control_view;
         if (v != null && v.validate != null) {
           v.validate((valid, info) => {
+            if (valid) {
               resolve(valid);
-            })
+            } else {
+              reject(info);
+            }
+          })
             .catch((res, info) => {
               reject(res);
             });
         } else {
+          console.log("yyyy")
           resolve(true);
         }
       });

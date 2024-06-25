@@ -1,11 +1,13 @@
 <template>
   <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
     <hite-form-item :label="label" prop="currentValue">
-      <el-input v-if="localParameters.inputType == 'textarea'" v-model="shell.currentValue" :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange"
-        type="textarea" :autosize="autosize" :style="localStyle" :maxlength="maxlength">
+      <el-input v-if="localParameters.inputType == 'textarea'" v-model="shell.currentValue" :disabled="localReadonly"
+        @focus="onFocus" @blur="onBlur" @change="onChange" type="textarea" :autosize="autosize" :style="localStyle"
+        :maxlength="maxlength">
       </el-input>
-      <el-input v-else-if="localParameters.inputType == 'password'" v-model="shell.currentValue" :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange"
-      :style="localStyle" :maxlength="maxlength" show-password></el-input>
+      <el-input v-else-if="localParameters.inputType == 'password'" v-model="shell.currentValue"
+        :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange" :style="localStyle"
+        :maxlength="maxlength" show-password></el-input>
       <el-input v-else v-model="shell.currentValue" :disabled="localReadonly" @focus="onFocus" @blur="onBlur"
         @change="onChange" :style="localStyle" :maxlength="maxlength"></el-input>
     </hite-form-item>
@@ -54,7 +56,7 @@ export default {
     };
   },
   created() {
-      // this.setCurrentValue(this.value);
+    // this.setCurrentValue(this.value);
   },
   watch: {
     value(val) {
@@ -81,12 +83,12 @@ export default {
         let v = this.$refs.control_view;
         if (v != null && v.validate != null) {
           v.validate((valid, info) => {
-            if(valid){
+            if (valid) {
               resolve(valid);
-            }else{
+            } else {
               reject(info);
             }
-            })
+          })
             .catch((res, info) => {
               reject(res);
             });
@@ -115,8 +117,8 @@ export default {
       }
       return rules;
     },
-    maxlength(){
-      if(this.localParameters.max > 0){
+    maxlength() {
+      if (this.localParameters.max > 0) {
         return this.localParameters.max;
       }
       return null;

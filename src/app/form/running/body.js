@@ -65,6 +65,8 @@ export default {
       return mode;
     },
     $validate(action) {
+      console.log("ss");
+      debugger;
       return new Promise((resolve, reject) => {
         let mode = this.getMode(action);
         scriptUtils.formValidate(this.formInstance, this.currentValue, mode).then(v => {

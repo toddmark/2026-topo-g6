@@ -1,11 +1,12 @@
 <template>
   <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
     <hite-form-item :label="label" prop="currentValue">
-      <el-date-picker v-if="localParameters.type == 'dateTime'" v-model="shell.currentValue" value-format="yyyy-MM-dd HH:mm:ss" :disabled="localReadonly"
-        @focus="onFocus" type="datetime" :style="localStyle">
+      <el-date-picker v-if="localParameters.type == 'dateTime'" v-model="shell.currentValue"
+        value-format="yyyy-MM-dd HH:mm:ss" :disabled="localReadonly" @focus="onFocus" type="datetime"
+        :style="localStyle">
       </el-date-picker>
-      <el-date-picker v-else v-model="shell.currentValue" value-format="yyyy-MM-dd" :disabled="localReadonly" @focus="onFocus"
-        type="date" :style="localStyle">
+      <el-date-picker v-else v-model="shell.currentValue" value-format="yyyy-MM-dd" :disabled="localReadonly"
+        @focus="onFocus" type="date" :style="localStyle">
       </el-date-picker>
     </hite-form-item>
   </hite-form>
@@ -142,8 +143,12 @@ export default {
         let v = this.$refs.control_view;
         if (v != null && v.validate != null) {
           v.validate((valid, info) => {
+            if (valid) {
               resolve(valid);
-            })
+            } else {
+              reject(info);
+            }
+          })
             .catch((err) => {
               reject(err);
             });

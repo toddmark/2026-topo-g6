@@ -1,19 +1,17 @@
 <template>
   <hite-form ref="control_view" :model="shell" :rules="rules">
     <hite-form-item v-if="element.parameters.inputType == 'textarea'" prop="currentValue" :label="element.label">
-      <el-input v-model="shell.currentValue"
-        :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange"
-        type="textarea" :autosize="autosize">
+      <el-input v-model="shell.currentValue" :disabled="localReadonly" @focus="onFocus" @blur="onBlur"
+        @change="onChange" type="textarea" :autosize="autosize">
       </el-input>
     </hite-form-item>
     <hite-form-item v-else-if="element.parameters.inputType == 'password'" prop="currentValue" :label="element.label">
-      <el-input v-model="shell.currentValue" 
-        :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange"
-        show-password></el-input>
+      <el-input v-model="shell.currentValue" :disabled="localReadonly" @focus="onFocus" @blur="onBlur"
+        @change="onChange" show-password></el-input>
     </hite-form-item>
     <hite-form-item v-else prop="currentValue" :label="element.label">
-      <el-input v-model="shell.currentValue" 
-        :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange"></el-input>
+      <el-input v-model="shell.currentValue" :disabled="localReadonly" @focus="onFocus" @blur="onBlur"
+        @change="onChange"></el-input>
     </hite-form-item>
   </hite-form>
 </template>
@@ -78,9 +76,12 @@ export default {
         let v = this.$refs.control_view;
         if (v != null && v.validate != null) {
           v.validate((valid, info) => {
+            if (valid) {
               resolve(valid);
-            })
-            .catch((err) => {
+            } else {
+              reject(info);
+            }
+          }).catch((err) => {
               reject(err);
             });
         } else {

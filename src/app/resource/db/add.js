@@ -39,6 +39,8 @@ export default {
     },
     save() {
       this.$refs.form.$validate().then(re => {
+        console.log("xx")
+        debugger;
         formDataService.save(this.formName, this.object).then(res => {
           if (res.status == 200) {
             this.$success("保存成功");
@@ -46,6 +48,7 @@ export default {
           }else{
             this.$errorTip("保存失败:" +res.message);
           }
+          debugger;
         }).catch(err => {
           this.$errorTip("保存失败");
           console.log(err);

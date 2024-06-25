@@ -1,8 +1,11 @@
 <template>
-  <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition" style="width:100%">
-    <hite-form-item :label="label" prop="currentValue">        
-        <resource-meta v-if="element.parameters.template == 'resource'" v-model="shell.currentValue" :disabled="localReadonly"></resource-meta>
-        <meta-select v-else v-model="shell.currentValue" :template="element.parameters.template" :readonly="localReadonly"></meta-select>
+  <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition"
+    style="width:100%">
+    <hite-form-item :label="label" prop="currentValue">
+      <resource-meta v-if="element.parameters.template == 'resource'" v-model="shell.currentValue"
+        :disabled="localReadonly"></resource-meta>
+      <meta-select v-else v-model="shell.currentValue" :template="element.parameters.template"
+        :readonly="localReadonly"></meta-select>
     </hite-form-item>
   </hite-form>
 </template>
@@ -15,7 +18,7 @@ import resourceMeta from '@/app/components/meta/resource/index.vue'
 
 export default {
   mixins: [mixins, viewMixins],
-  components: {metaSelect,resourceMeta},
+  components: { metaSelect, resourceMeta },
   model: {
     prop: "value",
     event: ["change"],
@@ -57,7 +60,7 @@ export default {
     };
   },
   created() {
-      // this.setCurrentValue(this.value);
+    // this.setCurrentValue(this.value);
   },
   watch: {
     value(val) {
@@ -84,8 +87,12 @@ export default {
         let v = this.$refs.control_view;
         if (v != null && v.validate != null) {
           v.validate((valid, info) => {
+            if (valid) {
               resolve(valid);
-            })
+            } else {
+              reject(info);
+            }
+          })
             .catch((res, info) => {
               reject(res);
             });

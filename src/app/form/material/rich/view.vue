@@ -2,8 +2,8 @@
   <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
     <hite-form-item :label="label" prop="currentValue">
       <div v-if="localReadonly" v-html="shell.currentValue"></div>
-      <tinymce v-else :height="300" v-model="shell.currentValue" :isReadOnly="localReadonly" @focus="onFocus" @blur="onBlur"
-        @change="onChange" :style="localStyle" />
+      <tinymce v-else :height="300" v-model="shell.currentValue" :isReadOnly="localReadonly" @focus="onFocus"
+        @blur="onBlur" @change="onChange" :style="localStyle" />
     </hite-form-item>
   </hite-form>
 </template>
@@ -85,8 +85,12 @@ export default {
         let v = this.$refs.control_view;
         if (v != null && v.validate != null) {
           v.validate((valid, info) => {
+            if (valid) {
               resolve(valid);
-            })
+            } else {
+              reject(info);
+            }
+          })
             .catch((err) => {
               reject(err);
             });
