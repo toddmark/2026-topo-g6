@@ -1,6 +1,6 @@
 <template>
   <div class="container widgetChart-container">
-    <div class="health-container" v-if="settingData.resourceId>0">
+    <div class="health-container" v-if="settingData.resourceId>0 && form.resultList">
       <div class="health-left">
         <div class="health-left-top">
           <el-tooltip v-if="form.fitnessStatus!=='normal'" placement="right" :offset="70" :visible-arrow="false" popper-class="dashboard-health-left-top-tooltip">
@@ -51,7 +51,7 @@
       </div>
     </div>
     <div class="health-container" v-else>
-      <no-data text="未获取到资源信息" class="resource-empty"></no-data>
+      <no-data :text="errorMsg" class="resource-empty"></no-data>
     </div>
   </div>
 </template>

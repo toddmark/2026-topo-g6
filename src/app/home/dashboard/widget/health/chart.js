@@ -48,7 +48,8 @@ export default {
       alarmList: this.$store.getters.dictionaryInfo['monitor_detector_level'].options.slice().sort(function (a, b) {
         return parseInt(b.value) - parseInt(a.value);
       }),
-      fitnessStatusList: this.$store.getters.dictionaryInfo['resource_fitness_status'].options
+      fitnessStatusList: JSON.parse(JSON.stringify(this.$store.getters.dictionaryInfo['resource_fitness_status'].options)),
+      errorMsg:"未获取到资源信息"
     }
   },
   created() {
@@ -87,7 +88,7 @@ export default {
               this.fitnessStatusList.forEach((item,index)=> item.description=linkList[index])
             }
           } else {
-            this.$errorTip(res.message);
+            this.errorMsg = res.message;
           }
           this.isBusy(false)
         });
