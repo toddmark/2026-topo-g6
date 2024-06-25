@@ -1,6 +1,9 @@
 import G6 from '@antv/g6';
 
-const tooltip = () => {
+
+const tooltip = (config) => {
+  const { $$hiteConfig } = config;
+
   return new G6.Tooltip({
     offsetX: 10,
     offsetY: 10,
@@ -9,9 +12,11 @@ const tooltip = () => {
     shouldBegin: (evt) => {
       // !决定tooltip 是否出现，这里是先决条件(同步)，后续逻辑在 \mainTopo\mixins\topoEvent.js @getTipInfo(异步)
       const model = evt.item.getModel();
-
       const toolPanel = document.getElementById('topo-header-tools-panel');
       const isEdit = toolPanel.getAttribute('data-isedit');
+      if ($$hiteConfig.topo.config.node.tooltip !== undefined) {
+        return $$hiteConfig.topo.config.node.tooltip;
+      }
       if (isEdit === 'true' || model.config?.hasDeleted) {
         return false;
       }

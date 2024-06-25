@@ -128,7 +128,7 @@ export default {
         columns:[
           { name: "label", label: "告警规则", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
           { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80},
-          { name: "level", label: "告警等级", type: 'template', width:100, widthFixed: true},
+          { name: "level", label: "告警等级", type: 'template', width:115, widthFixed: true},
           { name: "catInterval", label: "复检频率", type: 'enum', options: [{
               label: '--',
               value: 0
@@ -158,7 +158,7 @@ export default {
         columns:[
           { name: "label", label: "告警规则", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
           { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80},
-          { name: "level", label: "告警等级", type: 'template', width:100, widthFixed: true},
+          { name: "level", label: "告警等级", type: 'template', width:115, widthFixed: true},
           { name: "catInterval", label: "复检频率", type: 'enum', options: [{
               label: '--',
               value: 0
@@ -200,7 +200,7 @@ export default {
         columns:[
           { name: "label", label: "告警规则", width:120, type:"router", router: {name: "alarmRuleDetail", params: "id"}},
           { name: "type", label: "告警类型", type:"enum", enum: "monitor_detector_type", width:80},
-          { name: "level", label: "告警等级", type: 'template', width:100, widthFixed: true},
+          { name: "level", label: "告警等级", type: 'template', width:115, widthFixed: true},
           { name: "manualRecover", label: "人工恢复", type: 'template', width:80},
           { name: "indicator", label: "指标", width:120, type: 'template', search: false},
           { name: "description", label: "描述", width:150, sortable:false },

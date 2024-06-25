@@ -207,7 +207,7 @@ export default {
             label: "告警等级",
             type: "template",
             enum: "monitor_detector_level",
-            width: 100,
+            width: 115,
             widthFixed: true,
           },
           {
@@ -354,7 +354,6 @@ export default {
     if (isFixed) {
       if (this.$refs.topoAlarm) {
         const dom = this.$refs.topoAlarm;
-        console.log("🚀 ~ mounted ~ dom:", dom);
         document.body.append(dom.parentElement);
       }
     }

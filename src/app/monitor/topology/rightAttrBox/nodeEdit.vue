@@ -242,7 +242,11 @@
               :readonly="true"
             ></resource-picker>
           </hite-form-item>
-          <hite-form-item v-if="form.resourceId" label="光圈设置" iStyle=".">
+          <hite-form-item
+            v-if="$$hiteConfig.topo.config.node.showHalo && form.resourceId"
+            label="光圈设置"
+            iStyle="."
+          >
             <hite-switch
               v-model="form.showHalo"
               :active-value="true"
@@ -264,7 +268,7 @@
             ></indicator-config>
           </hite-form-item>
         </el-collapse-item>
-        <el-collapse-item v-if="form.resourceId" name="3">
+        <el-collapse-item v-if="$$hiteConfig.topo.config.node.tooltip && form.resourceId" name="3">
           <template slot="title">
             TIP信息
             <span

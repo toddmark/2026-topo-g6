@@ -86,7 +86,7 @@ export default {
             label: "告警等级",
             type: 'template',
             enum: "monitor_detector_level",
-            width: 100,
+            width: 115,
             widthFixed: true
           },
           { name: "enable", label: "规则状态", type:"template", options:[{value: 1, label: "启用"}, {value: 0, label: "停用"}], width:100, widthFixed: true }, 
