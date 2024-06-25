@@ -746,8 +746,8 @@ export default {
         linkCenter: true,
         modes: {
           default: [
-            "zoom-canvas",
-            "drag-canvas",
+            {type:"zoom-canvas",enableOptimize: true},
+            {type:"drag-canvas",enableOptimize: true},
             "brush-select",
             {
               type: "drag-node",
