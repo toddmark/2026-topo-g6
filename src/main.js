@@ -57,6 +57,7 @@ import tools from '@/utils/tools'
 import Fragment from 'vue-fragment'
 import Contextmenu from "vue-contextmenujs"
 import vueProtoFuns from "@/utils/vueProtoFuns"
+import Config from "@/api/server.js";
 
 Vue.use(Fragment.Plugin)
 Vue.use(Contextmenu);
@@ -65,6 +66,7 @@ Vue.use(tools)
 for(const [name, func] of Object.entries(vueProtoFuns)) {
   Vue.prototype[name] = func
 }
+Vue.prototype.$$hiteConfig = Config.getConfig()
 
 Object.keys(filters).forEach((key) => {
   Vue.filter(key, filters[key]);
