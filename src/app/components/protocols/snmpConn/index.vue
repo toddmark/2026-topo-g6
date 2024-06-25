@@ -322,6 +322,7 @@ import { fetchCredential } from "../utils/requestWrapper";
 import { getDefaultConfig } from "../utils/config";
 import { versionOpts } from "../utils/constant";
 import screen from "../screen/index.vue";
+import { getSnmpConnConfig } from "../utils/config";
 
 export default {
   components: {
@@ -468,17 +469,17 @@ export default {
         }
       });
     },
+    resetVisitKeyItems() {
+      const defaultConfig = getSnmpConnConfig();
+      this.config.props.visitKeyItems = defaultConfig.props.visitKeyItems;
+      this.config.params.version = defaultConfig.params.version;
+      this.config.params.snmpVersion = "2c";
+      this.config.params.readCommunity = defaultConfig.params.readCommunity;
+      this.config.params.writeCommunity = defaultConfig.params.writeCommunity;
+      this.config.params.snmpV3Param = defaultConfig.params.snmpV3Param;
+    },
     closeVisitKey() {
-      this.config.props.visitKeyItems = null;
-      this.config.params.version = null;
-      this.config.params.readCommunity = null;
-      this.config.params.writeCommunity = null;
-      this.config.params.snmpV3Param.userName = null;
-      this.config.params.snmpV3Param.security = null;
-      this.config.params.snmpV3Param.authType = null;
-      this.config.params.snmpV3Param.authPass = null;
-      this.config.params.snmpV3Param.privType = null;
-      this.config.params.snmpV3Param.privPass = null;
+      this.resetVisitKeyItems();
     },
     confirmVisitKey() {
       const selectedVisitKey = this.$refs.visitKeyTable.getSelection();
@@ -537,11 +538,14 @@ export default {
       const resourceId = selectedItem.id;
       const res = await fetchCredential({ resourceId, type: "snmp" });
 
-      if (!res) return;
-
-      const visitKeyItems = res.data;
-
-      this.config.props.visitKeyItems = visitKeyItems;
+      if (res) {
+        this.config.props.visitKeyItems = res.data;
+      } else {
+        this.resetVisitKeyItems();
+        this.$nextTick(() => {
+          this.$refs.form.clearValidate();
+        });
+      }
     },
     visitKeyLoadPage(config) {
       if (!config) {

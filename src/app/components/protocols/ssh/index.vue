@@ -234,11 +234,18 @@ export default {
       const resourceId = selectedItem.id;
       const res = await fetchCredential({ resourceId, type: "ssh" });
 
-      if (!res) return;
-
-      this.config.params.userName = res.data.parameters.username;
-      this.config.params.password = res.data.parameters.password;
-      this.config.params.port = res.data.parameters.port;
+      if (res) {
+        this.config.params.userName = res.data.parameters.username;
+        this.config.params.password = res.data.parameters.password;
+        this.config.params.port = res.data.parameters.port;
+      } else {
+        this.config.params.userName = "";
+        this.config.params.password = "";
+        this.config.params.port = 22;
+        this.$nextTick(() => {
+          this.$refs.form.clearValidate();
+        });
+      }
     },
   },
 };
