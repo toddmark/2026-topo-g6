@@ -5,6 +5,7 @@
         <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="getTrapAlarmList">
           <template #headers>
             <hite-button permission="monitor:logRule:add" @click="addTrapSetting">新增</hite-button>
+            <hite-button @click="settingTrap">设置</hite-button>
             <hite-button permission="monitor:logRule:del" @click="batchDelTrapSetting">删除</hite-button>
           </template>
           <template v-slot:row="data">
@@ -24,6 +25,22 @@
         </hite-main-table>
       </div>
     </div>
+    <hite-dialog title="设置" :visible.sync="dialogSettingTrapVisible" width="400px" @close="closeSettingTrapDialog">
+      <div class="dialog-wrapper" v-loading="settingTrapFormLoading">
+        <hite-form :model="settingTrapForm" :rules="settingTrapRules" label-position="left" label-width="80px"
+          ref="settingTrapForm" class="dialog-form">
+          <hite-row>
+            <hite-form-item label="保存时间" prop="trap_alarm_validity">
+              <hite-select v-model="settingTrapForm.trap_alarm_validity" enum="monitor_trap_validity"></hite-select>
+            </hite-form-item>
+          </hite-row>
+        </hite-form>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="default" @click="closeSettingTrapDialog">取消</hite-button>
+        <hite-button @click="confirmSettingTrap">保存</hite-button>
+      </div>
+    </hite-dialog>
   </div>
 </template>
 

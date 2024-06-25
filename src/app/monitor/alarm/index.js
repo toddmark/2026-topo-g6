@@ -11,11 +11,6 @@ export default {
     AlarmLabel
   },
   data() {
-    let alarmRecoverEnsure = ''
-    const text = localStorage.getItem('hiteconfig');
-    const config = JSON.parse(text);
-    alarmRecoverEnsure = config.alarm.config.alarmRecoverEnsure
-
     const { treeData } = getTreeData();
     return {
       treeData,
@@ -70,13 +65,13 @@ export default {
           width: 70,
           actions: [
             {
-              label: "恢复", icon: "&#xe630;", act: this.recoverAlarm, permission: "monitor:alarm:recover", hide: alarmRecoverEnsure == 'ensure', validate: (row, index) => {
-                return row.alarmStatus == 'ALARM' && alarmRecoverEnsure == 'recover';
+              label: "恢复", icon: "&#xe630;", act: this.recoverAlarm, permission: "monitor:alarm:recover", hide: this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'ensure', validate: (row, index) => {
+                return row.alarmStatus == 'ALARM' && this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'recover';
               }
             },
             {
-              label: "确认", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", hide: alarmRecoverEnsure == 'recover', validate: (row, index) => {
-                return alarmRecoverEnsure == 'ensure';
+              label: "确认", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", hide: this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'recover', validate: (row, index) => {
+                return this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'ensure';
               }
             },
             { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm, permission: "monitor:alarm:message" },
@@ -149,13 +144,13 @@ export default {
           width: 70,
           actions: [
             {
-              label: "恢复", icon: "&#xe630;", act: this.recoverAlarm, permission: "monitor:alarm:recover", hide: alarmRecoverEnsure == 'ensure', validate: (row, index) => {
-                return row.alarmStatus == 'ALARM' && alarmRecoverEnsure == 'recover';
+              label: "恢复", icon: "&#xe630;", act: this.recoverAlarm, permission: "monitor:alarm:recover", hide: this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'ensure', validate: (row, index) => {
+                return row.alarmStatus == 'ALARM' && this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'recover';
               }
             },
             {
-              label: "确认", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", hide: alarmRecoverEnsure == 'recover', validate: (row, index) => {
-                return alarmRecoverEnsure == 'ensure';
+              label: "确认", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", hide: this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'recover', validate: (row, index) => {
+                return this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'ensure';
               }
             },
             { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm, permission: "monitor:alarm:message" },
@@ -214,13 +209,13 @@ export default {
           width: 70,
           actions: [
             {
-              label: "恢复", icon: "&#xe630;", act: this.recoverAlarm, permission: "monitor:alarm:recover", hide: alarmRecoverEnsure == 'ensure', validate: (row, index) => {
-                return row.alarmStatus == 'ALARM' && alarmRecoverEnsure == 'recover';
+              label: "恢复", icon: "&#xe630;", act: this.recoverAlarm, permission: "monitor:alarm:recover", hide: this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'ensure', validate: (row, index) => {
+                return row.alarmStatus == 'ALARM' && this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'recover';
               }
             },
             {
-              label: "确认", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", hide: alarmRecoverEnsure == 'recover', validate: (row, index) => {
-                return alarmRecoverEnsure == 'ensure';
+              label: "确认", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", hide: this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'recover', validate: (row, index) => {
+                return this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'ensure';
               }
             },
             { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm, permission: "monitor:alarm:message" },
@@ -255,13 +250,13 @@ export default {
           width: 70,
           actions: [
             {
-              label: "恢复", icon: "&#xe630;", act: this.recoverAlarm, permission: "monitor:alarm:recover", hide: alarmRecoverEnsure == 'ensure', validate: (row, index) => {
-                return row.alarmStatus == 'ALARM' && alarmRecoverEnsure == 'recover';
+              label: "恢复", icon: "&#xe630;", act: this.recoverAlarm, permission: "monitor:alarm:recover", hide: this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'ensure', validate: (row, index) => {
+                return row.alarmStatus == 'ALARM' && this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'recover';
               }
             },
             {
-              label: "确认", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", hide: alarmRecoverEnsure == 'recover', validate: (row, index) => {
-                return alarmRecoverEnsure == 'ensure';
+              label: "确认", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", hide: this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'recover', validate: (row, index) => {
+                return this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'ensure';
               }
             },
             {label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm, permission: "monitor:alarm:message"},
@@ -280,7 +275,6 @@ export default {
       fileCategory: 'alarm',
       showTable: true,
       isExport: false,
-      alarmRecoverEnsure: alarmRecoverEnsure
     }
 
   },

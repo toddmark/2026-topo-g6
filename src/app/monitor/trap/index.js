@@ -77,6 +77,14 @@ export default {
       },
       page: [],
       multipleSelection: [],
+      dialogSettingTrapVisible: false,
+      settingTrapForm: {
+        trap_validity: 31
+      },
+      settingTrapFormLoading: false,
+      settingTrapRules: {
+        trap_validity: { required: true, message: "不能为空", trigger: "change" },
+      }
     }
   },
   watch: {
@@ -275,6 +283,39 @@ export default {
     refreshData() {
       this.refreshTree()
       this.$refs.table.reloadData();
+    },
+    settingTrap() {
+      this.settingTrapFormLoading = true
+      this.dialogSettingTrapVisible = true
+      trapSettingService.getSetting().then(res => {
+        if (res.status == 200) {
+          this.settingTrapFormLoading = false
+          if(res.data.trap_validity == null) {
+            this.settingTrapForm.trap_validity = 31
+          } else {
+            this.settingTrapForm.trap_validity = res.data.trap_validity
+          }
+        } else {
+          this.$errorTip(res.message)
+        }
+      })
+    },
+    closeSettingTrapDialog() {
+      this.dialogSettingTrapVisible = false
+      this.settingTrapForm.trap_validity = 31
+    },
+    confirmSettingTrap() {
+      trapSettingService.updateSetting(this.settingTrapForm).then(res => {
+        if (res.status === 200) {
+          this.$message({
+            message: "保存成功",
+            type: 'success'
+          });
+          this.closeSettingTrapDialog()
+        } else {
+          this.$errorTip("保存失败:" + res.message);
+        }
+      })
     }
   },
 };
