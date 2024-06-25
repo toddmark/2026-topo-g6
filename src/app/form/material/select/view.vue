@@ -1,11 +1,11 @@
 <template>
   <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
     <hite-form-item :label="label" prop="currentValue">
-      <hite-select v-if="element.parameters.dataType == 'ENUM'" v-model="shell.currentValue" :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange"
-        :enum="element.parameters.enum" :style="localStyle">
+      <hite-select v-if="element.parameters.dataType == 'ENUM'" v-model="shell.currentValue" :disabled="localReadonly"
+        @focus="onFocus" @blur="onBlur" @change="onChange" :enum="element.parameters.enum" :style="localStyle">
       </hite-select>
-      <hite-select v-else v-model="shell.currentValue" :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange"
-        :options="element.parameters.options" :style="localStyle"></hite-select>
+      <hite-select v-else v-model="shell.currentValue" :disabled="localReadonly" @focus="onFocus" @blur="onBlur"
+        @change="onChange" :options="element.parameters.options" :style="localStyle"></hite-select>
     </hite-form-item>
   </hite-form>
 </template>
@@ -52,7 +52,7 @@ export default {
   },
   data() {
     let v = this.value;
-    if (v == "" || v == undefined && this.element.parameters.defaultValue != null && this.element.parameters.defaultValue != ""){
+    if (v == "" || v == undefined && this.element.parameters.defaultValue != null && this.element.parameters.defaultValue != "") {
       v = this.element.parameters.defaultValue;
     }
     return {
@@ -88,8 +88,12 @@ export default {
         let v = this.$refs.control_view;
         if (v != null && v.validate != null) {
           v.validate((valid, info) => {
+            if (valid) {
               resolve(valid);
-            })
+            } else {
+              reject(info);
+            }
+          })
             .catch((err) => {
               reject(err);
             });

@@ -1,9 +1,11 @@
 <template>
   <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
     <hite-form-item :label="label" prop="currentValue">
-      <el-input-number v-model="shell.currentValue" :max="element.parameters.max" :min="element.parameters.min" :step="element.parameters.step" 
-        :precision="element.parameters.precision" :controls="element.parameters.controls" :controls-position="element.parameters.controlsPosition" 
-        :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange" :style="localStyle" style="width:100%"></el-input-number>
+      <el-input-number v-model="shell.currentValue" :max="element.parameters.max" :min="element.parameters.min"
+        :step="element.parameters.step" :precision="element.parameters.precision"
+        :controls="element.parameters.controls" :controls-position="element.parameters.controlsPosition"
+        :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange" :style="localStyle"
+        style="width:100%"></el-input-number>
     </hite-form-item>
   </hite-form>
 </template>
@@ -50,7 +52,7 @@ export default {
   },
   data() {
     let v = this.value;
-    if(v == null && this.element.parameters.defaultValue != null && this.element.parameters.defaultValue != ''){
+    if (v == null && this.element.parameters.defaultValue != null && this.element.parameters.defaultValue != '') {
       v = this.element.parameters.defaultValue;
       v = Number(v);
     }
@@ -89,8 +91,12 @@ export default {
         let v = this.$refs.control_view;
         if (v != null && v.validate != null) {
           v.validate((valid, info) => {
+            if (valid) {
               resolve(valid);
-            })
+            } else {
+              reject(info);
+            }
+          })
             .catch((err) => {
               reject(err);
             });
@@ -103,7 +109,7 @@ export default {
   computed: {
     rules() {
       let rules = JSON.parse(JSON.stringify(this.element.rules));
-        //<hite-switch v-model="element.parameters.required"></hite-switch>选了会生造一个required属性
+      //<hite-switch v-model="element.parameters.required"></hite-switch>选了会生造一个required属性
       if (rules.currentValue.length > 1) {
         if (rules.currentValue[1].pattern == "") {
           rules.currentValue.splice(1, 1);

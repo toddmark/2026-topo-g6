@@ -1,7 +1,8 @@
 <template>
   <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth">
     <hite-form-item prop="currentValue" :label="element.label">
-      <hite-attachment v-model="shell.currentValue" :category="element.parameters.category" :style="localStyle"></hite-attachment>
+      <hite-attachment v-model="shell.currentValue" :category="element.parameters.category"
+        :style="localStyle"></hite-attachment>
     </hite-form-item>
   </hite-form>
 </template>
@@ -54,9 +55,9 @@ export default {
     };
   },
   created() {
-      this.setCurrentValue(this.value);
-      if(this.value == null || this.value == '')
-        this.shell.currentValue = this.element.parameters.defaultValue
+    this.setCurrentValue(this.value);
+    if (this.value == null || this.value == '')
+      this.shell.currentValue = this.element.parameters.defaultValue
   },
   watch: {
     value(val) {
@@ -81,8 +82,12 @@ export default {
         let v = this.$refs.control_view;
         if (v != null && v.validate != null) {
           v.validate((valid, info) => {
+            if (valid) {
               resolve(valid);
-            })
+            } else {
+              reject(info);
+            }
+          })
             .catch((res, info) => {
               reject(res);
             });

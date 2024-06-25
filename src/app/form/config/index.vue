@@ -12,7 +12,7 @@
       </div>
     </div>
     <hite-dialog title="导入" :visible.sync="importConfig.visible" @close="closeImport">
-      <el-form v-if="importConfig.visible">
+      <el-form style="padding: 16px 0 11px;" v-if="importConfig.visible">
         <el-row>
           <el-col :span="21">
             <el-form-item label="文件" label-width="100px">

@@ -1,7 +1,8 @@
 <template>
   <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
     <hite-form-item :label="label" prop="currentValue">
-      <hite-ip v-model="shell.currentValue" :readonlys="[localReadonly, localReadonly, localReadonly, localReadonly]" @change="onChange" :style="localStyle"></hite-ip>
+      <hite-ip v-model="shell.currentValue" :readonlys="[localReadonly, localReadonly, localReadonly, localReadonly]"
+        @change="onChange" :style="localStyle"></hite-ip>
     </hite-form-item>
   </hite-form>
 </template>
@@ -54,11 +55,11 @@ export default {
     };
   },
   created() {
-      let v = this.value;
-      if(v == null || v == ''){
-        v = this.element.parameters.defaultValue || null;
-      }
-      this.setCurrentValue(v);
+    let v = this.value;
+    if (v == null || v == '') {
+      v = this.element.parameters.defaultValue || null;
+    }
+    this.setCurrentValue(v);
   },
   watch: {
     value(val) {
@@ -85,8 +86,12 @@ export default {
         let v = this.$refs.control_view;
         if (v != null && v.validate != null) {
           v.validate((valid, info) => {
+            if (valid) {
               resolve(valid);
-            })
+            } else {
+              reject(info);
+            }
+          })
             .catch((res, info) => {
               reject(res);
             });

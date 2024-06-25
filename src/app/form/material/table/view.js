@@ -76,19 +76,19 @@ export default {
       if (res.status == 200) {
         this.formInstance = res.data;
         let actions = [];
-        if(this.element.parameters.action.update === true){
-          actions.push({ name: "edit", label: "编辑", icon: "edit", act: this.rowAction, validate:this.actionValidate, hide: true});
+        if (this.element.parameters.action.update === true) {
+          actions.push({ name: "edit", label: "编辑", icon: "edit", act: this.rowAction, validate: this.actionValidate, hide: true });
         }
-        if(this.element.parameters.action.delete === true){
-          actions.push({ name: "delete", label: "删除", icon: "delete", act: this.rowAction, validate:this.actionValidate, hide: true});
+        if (this.element.parameters.action.delete === true) {
+          actions.push({ name: "delete", label: "删除", icon: "delete", act: this.rowAction, validate: this.actionValidate, hide: true });
         }
-        actions.push({ name: "view", label: "查看", icon: "eye-open", act: this.rowAction});
+        actions.push({ name: "view", label: "查看", icon: "eye-open", act: this.rowAction });
         let operation = {
           actions: actions
         };
 
         let columns = this.__parseFormColumns(res.data.tableConfig.columns, operation);
-        this.tableConfig = {selectMode:"none",columns :columns, operation: operation}
+        this.tableConfig = { selectMode: "none", columns: columns, operation: operation }
         this.tableHeight = "150px";
       } else {
         // this.$message.error("加载表单失败:" + res.message);
@@ -113,24 +113,24 @@ export default {
     setCurrentValue(val) {
       this.shell.currentValue = val;
     },
-    actionValidate(){
+    actionValidate() {
       return this.localReadonly != true;
     },
     rowAction(row, index, action) {
-      if(action == 'edit'){
+      if (action == 'edit') {
         this.onEditClick(row, index);
-      }else if(action == "view"){
+      } else if (action == "view") {
         this.onViewClick(row, index);
-      }else if(action == "delete"){
+      } else if (action == "delete") {
         this.onDeleteClick(row, index);
-      }else{
+      } else {
         this.console.log(action)
       }
     },
     onAddClick() {
       this.add.show = true;
     },
-    confirmAdd(){
+    confirmAdd() {
       this.$refs.add_form.$validate().then(res => {
         this.saveAdd();
       }).catch(err => {
@@ -139,10 +139,10 @@ export default {
         console.log(err);
       })
     },
-    saveAdd(){
+    saveAdd() {
       // let arr = this.shell.currentValue;
       // console.log(arr)
-      if(this.shell.currentValue == null){
+      if (this.shell.currentValue == null) {
         this.shell.currentValue = [];
       }
       this.add.data.metaClass = this.element.parameters.meta;
@@ -150,7 +150,7 @@ export default {
       // this.shell.currentValue = arr;
       this.closeAdd();
     },
-    closeAdd(){
+    closeAdd() {
       this.add.show = false;
       this.add.data = {};
     },
@@ -159,7 +159,7 @@ export default {
       this.edit.index = index;
       this.edit.show = true;
     },
-    confirmEdit(){
+    confirmEdit() {
       this.$refs.edit_form.$validate().then(res => {
         this.saveEdit();
       }).catch(err => {
@@ -168,11 +168,11 @@ export default {
         console.log(err);
       })
     },
-    saveEdit(){
+    saveEdit() {
       this.$set(this.shell.currentValue, this.edit.index, this.edit.data);
       this.closeEdit();
     },
-    closeEdit(){
+    closeEdit() {
       this.edit.show = false;
       this.edit.data = {};
       this.edit.index = -1;
@@ -181,28 +181,28 @@ export default {
       this.view.data = JSON.parse(JSON.stringify(row));
       this.view.show = true;
     },
-    closeView(){
+    closeView() {
       this.view.show = false;
       this.view.data = {};
     },
     onSelectClick() {
       this.select.show = true;
     },
-    onSelectionChange(val){
+    onSelectionChange(val) {
       this.select.selection = val;
     },
-    confirmSelect(){
+    confirmSelect() {
       let arr = this.shell.currentValue;
-      if(arr == null){
+      if (arr == null) {
         arr = [];
       }
-      for(let one of this.select.selection){
+      for (let one of this.select.selection) {
         arr.push(one);
       }
       this.shell.currentValue = arr;
       this.closeSelect();
     },
-    closeSelect(){
+    closeSelect() {
       this.select.show = false;
       this.select.selection = [];
     },
@@ -220,8 +220,12 @@ export default {
         let v = this.$refs.control_view;
         if (v != null && v.validate != null) {
           v.validate((valid, info) => {
+            if (valid) {
               resolve(valid);
-            })
+            } else {
+              reject(info);
+            }
+          })
             .catch((res, info) => {
               reject(res);
             });
@@ -243,10 +247,10 @@ export default {
       }
       return rules;
     },
-    creatable(){
+    creatable() {
       return this.element.parameters.action.create === true;
     },
-    selectable(){
+    selectable() {
     }
   },
 };

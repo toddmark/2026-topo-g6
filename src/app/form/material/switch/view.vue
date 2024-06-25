@@ -1,8 +1,10 @@
 <template>
   <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
     <hite-form-item :label="label" prop="currentValue">
-      <hite-switch v-if="localParameters.type == 'switch'" v-model="shell.currentValue" :disabled="localReadonly" @change="onChange" :style="localStyle" > </hite-switch>
-      <el-checkbox v-else v-model="shell.currentValue" :disabled="localReadonly" @change="onChange" :style="localStyle" > </el-checkbox>
+      <hite-switch v-if="localParameters.type == 'switch'" v-model="shell.currentValue" :disabled="localReadonly"
+        @change="onChange" :style="localStyle"> </hite-switch>
+      <el-checkbox v-else v-model="shell.currentValue" :disabled="localReadonly" @change="onChange" :style="localStyle">
+      </el-checkbox>
     </hite-form-item>
   </hite-form>
 </template>
@@ -55,9 +57,9 @@ export default {
     };
   },
   created() {
-      this.setCurrentValue(this.value);
-      if(this.value == null || this.value == undefined)
-        this.shell.currentValue = this.element.parameters.defaultValue
+    this.setCurrentValue(this.value);
+    if (this.value == null || this.value == undefined)
+      this.shell.currentValue = this.element.parameters.defaultValue
   },
   activated() {
   },
@@ -86,8 +88,12 @@ export default {
         let v = this.$refs.control_view;
         if (v != null && v.validate != null) {
           v.validate((valid, info) => {
+            if (valid) {
               resolve(valid);
-            })
+            } else {
+              reject(info);
+            }
+          })
             .catch((err) => {
               reject(err);
             });
@@ -100,7 +106,7 @@ export default {
   computed: {
     rules() {
       let rules = JSON.parse(JSON.stringify(this.element.rules));
-        //<hite-switch v-model="element.parameters.required"></hite-switch>选了会生造一个required属性
+      //<hite-switch v-model="element.parameters.required"></hite-switch>选了会生造一个required属性
       if (rules.currentValue.length > 1) {
         if (rules.currentValue[1].pattern == "") {
           rules.currentValue.splice(1, 1);

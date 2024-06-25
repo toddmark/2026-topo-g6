@@ -85,7 +85,11 @@ export default {
         let v = this.$refs.control_view;
         if (v != null && v.validate != null) {
           v.validate((valid, info) => {
-            resolve(valid);
+            if (valid) {
+              resolve(valid);
+            } else {
+              reject(info);
+            }
           })
             .catch((res, info) => {
               reject(res);
