@@ -1,6 +1,6 @@
 <template>
   <transition name="panel-right">
-    <div v-if="drawer" class="right-attr-box">
+    <div v-if="drawer" class="right-attr-box" :class="!leftMenuSwitch && 'no-breadcrum'">
       <NodeEditVue
         v-if="editType === 'node'"
         ref="nodeEdit"
@@ -30,6 +30,7 @@
 </template>
 
 <script>
+import { mapState, mapGetters } from "vuex";
 import resourcePicker from "@/app/components/resource/picker/index.vue";
 import NodeEditVue from "./nodeEdit.vue";
 import EdgeEditVue from "./edgeEdit.vue";
@@ -45,6 +46,11 @@ export default {
     FloatImgVue,
     ComboEditVue,
   },
+
+  computed: {
+    ...mapGetters(["leftMenuSwitch"]),
+  },
+
   data() {
     return {
       drawer: false,
@@ -53,7 +59,8 @@ export default {
     };
   },
 
-  mounted() {},
+  mounted() {
+  },
 
   methods: {
     toggleVisible(item, topoConfig) {
@@ -307,6 +314,9 @@ export default {
   }
   .clear-input .tag-item .tag-item-text {
     // color: var(--basic-font-color);
+  }
+  &.no-breadcrum {
+    height: calc(100vh - 85px);
   }
 }
 </style>

@@ -66,14 +66,14 @@
           <span
             class="label-text"
             :class="
-              $$hiteConfig['topo-config']['topoTree']['treeWidth'] > 280 &&
+              $$hiteConfig.topo.config.topoTree.treeWidth > 280 &&
               'width150'
             "
             >{{ data.label }}
           </span>
           <div
             class="level-dot-panel"
-            v-if="$$hiteConfig['topo-config']['topoTree']['treeWidth'] > 280"
+            v-if="$$hiteConfig.topo.config.topoTree.treeWidth > 280"
           >
             <span class="level-dot one"
               ><span class="font"> {{ getNumber(3) }} </span>

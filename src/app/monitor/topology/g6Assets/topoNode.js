@@ -90,8 +90,8 @@ const TopoNode = (options, unregister) => {
 
         group.addShape('rect', {
           attrs: {
-            // x,
-            // y,
+            x: 0,
+            y: 0,
             width,
             height,
           },

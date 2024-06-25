@@ -1,7 +1,7 @@
 <template>
   <div class="topology-edit-container container">
     <left-right-template
-      :leftWidth="$$hiteConfig['topo-config']['topoTree']['treeWidth']"
+      :leftWidth="$$hiteConfig.topo.config.topoTree.treeWidth"
       height="100%"
       :showSwitch="true"
       @closeLeft="closeLeft"

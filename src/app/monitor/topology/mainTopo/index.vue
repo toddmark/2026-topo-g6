@@ -28,7 +28,7 @@
         <div
           v-if="!loadTopo && config.topoAlarm && mode !== 'widget'"
           :class="
-            $$hiteConfig['topo-config']['topoAlarm']['fixed']
+            $$hiteConfig.topo.config.topoAlarm.fixed
               ? 'topo-alarm-fixed'
               : 'topo-alarm'
           "
@@ -403,7 +403,7 @@ export default {
     //   // this.listenLineColorStyle(mock);
     //   this.listenLineDashStyle(mock);
     // }, 4000);
-    const isFixed = this.$$hiteConfig["topo-config"]["topoAlarm"]["fixed"];
+    const isFixed = this.$$hiteConfig.topo.config.topoAlarm.fixed;
     if (!isFixed) {
       this.resizeObserver = new ResizeObserver((entries) => {
         for (const entry of entries) {
@@ -755,8 +755,14 @@ export default {
         linkCenter: true,
         modes: {
           default: [
-            { type: "zoom-canvas", enableOptimize: true },
-            { type: "drag-canvas", enableOptimize: true },
+            {
+              type: "zoom-canvas",
+              enableOptimize: this.topoData.nodes.length > 100,
+            },
+            {
+              type: "drag-canvas",
+              enableOptimize: this.topoData.nodes.length > 100,
+            },
             "brush-select",
             {
               type: "drag-node",
@@ -921,10 +927,12 @@ export default {
 
         nodeStateStyles: {
           selected: {
-            fill: "rgba(0,179,254,0.6)",
-            lineWidth: 2,
-            radius: 3,
-            stroke: "#00B5FF",
+            "node-rect-shape": {
+              fill: "rgba(0,179,254,0.6)",
+              lineWidth: 2,
+              radius: 3,
+              stroke: "#00B5FF",
+            },
           },
         },
 

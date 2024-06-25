@@ -350,7 +350,7 @@ export default {
 
   mounted() {
     this.getConfig();
-    const isFixed = this.$$hiteConfig["topo-config"]["topoAlarm"]["fixed"];
+    const isFixed = this.$$hiteConfig.topo.config.topoAlarm.fixed;
     if (isFixed) {
       if (this.$refs.topoAlarm) {
         const dom = this.$refs.topoAlarm;
