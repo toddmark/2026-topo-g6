@@ -351,30 +351,10 @@ export default {
     return formUtils.buildColumns(raw);
   },
   __getAlarmLevelColor(level) {
-    if (level == "1") {
-      return "alarm-level-hint-color"
-    } else if (level == "2") {
-      return "alarm-level-general-color"
-    } else if (level == "3") {
-      return "alarm-level-lurgency-color"
-    } else if (level == "4") {
-      return "alarm-level-senior-color"
-    } else if (level == "5") {
-      return "alarm-level-urgency-color"
-    }
+    return this.$$hiteConfig.alarm.config.alarmLevelColor[level]
   },
   __getAlarmLevelColorValue(level) {
-    if (level == "5") {
-      return "#EC3F3F"
-    } else if (level == "4") {
-      return "#C23AB5"
-    } else if (level == "3") {
-      return "#E77913"
-    } else if (level == "2") {
-      return "#D9C300"
-    } else if (level == "1") {
-      return "#2D9EED"
-    }
+    return this.$$hiteConfig.alarm.config.alarmLevelColorValue[level]
   },
   __formatTime(time, format) {
     if (time == null || time == "") {

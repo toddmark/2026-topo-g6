@@ -177,7 +177,14 @@ aside {
 .alarm-level-senior-color,
 .alarm-level-lurgency-color,
 .alarm-level-general-color,
-.alarm-level-hint-color {
+.alarm-level-hint-color,
+.alarm-level-1-color-thales,
+.alarm-level-2-color-thales,
+.alarm-level-3-color-thales,
+.alarm-level-4-color-thales,
+.alarm-level-5-color-thales,
+.alarm-level-6-color-thales,
+.alarm-level-7-color-thales {
   color: rgb(255, 255, 255);
   height: 24px;
   // width: 60px;
@@ -192,12 +199,18 @@ aside {
 }
 
 .level-radios {
-
   .alarm-level-urgency-color,
   .alarm-level-senior-color,
   .alarm-level-lurgency-color,
   .alarm-level-general-color,
-  .alarm-level-hint-color {
+  .alarm-level-hint-color,
+  .alarm-level-1-color-thales,
+  .alarm-level-2-color-thales,
+  .alarm-level-3-color-thales,
+  .alarm-level-4-color-thales,
+  .alarm-level-5-color-thales,
+  .alarm-level-6-color-thales,
+  .alarm-level-7-color-thales {
     padding: 0 4px 0 4px;
     width: 100%;
   }
@@ -222,6 +235,29 @@ aside {
 
 .alarm-level-hint-color {
   background-color: #44B2FF;
+}
+
+.alarm-level-1-color-thales {
+  background-color: #A9BCD8;
+}
+.alarm-level-2-color-thales {
+  background-color: #52BC47;
+}
+.alarm-level-3-color-thales {
+  background-color: #2D9EED;
+}
+.alarm-level-4-color-thales {
+  background-color: #DA5EDA;
+}
+.alarm-level-5-color-thales {
+  background-color: #F2EB40;
+  color: #AB8500;
+}
+.alarm-level-6-color-thales {
+  background-color: #E77913;
+}
+.alarm-level-7-color-thales {
+  background-color: #E52626;
 }
 
 .hite-iconfont {

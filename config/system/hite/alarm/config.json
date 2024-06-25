@@ -1,0 +1,16 @@
+{
+  "alarmLevelColor": {
+    "1": "alarm-level-hint-color",
+    "2": "alarm-level-general-color",
+    "3": "alarm-level-lurgency-color",
+    "4": "alarm-level-senior-color",
+    "5": "alarm-level-urgency-color"
+  },
+  "alarmLevelColorValue": {
+    "1": "#2D9EED",
+    "2": "#D9C300",
+    "3": "#E77913",
+    "4": "#C23AB5",
+    "5": "#EC3F3F"
+  }
+}
