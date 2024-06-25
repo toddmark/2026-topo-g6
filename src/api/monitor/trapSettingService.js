@@ -93,6 +93,21 @@ const getTrapTree = (id) => {
   })
 }
 
+const getSetting = () => {
+  return monitorRequest({
+    url: '/api/v1/monitor/trap/setting',
+    method: 'get',
+  })
+}
+
+const updateSetting = (setting) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/trap/setting',
+    method: 'post',
+    data: setting
+  })
+}
+
 export default {
   queryTrapAlarmList,
   deleteTrapAlarm,
@@ -106,4 +121,6 @@ export default {
   deleteTrap,
   getTrap,
   getTrapTree,
+  getSetting,
+  updateSetting,
 }
