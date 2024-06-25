@@ -11,7 +11,7 @@ export const getDefaultTrapReceiveForm = () => {
   return {
     id: null,
     enable: true,
-    validity: 31,
+    // validity: 31,
     port: [],
     ip: [],
   };

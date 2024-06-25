@@ -139,7 +139,7 @@
     </hite-dialog>
     <hite-dialog class="common-dialog" title="Trap接收设置" :visible.sync="trapReceiveDialogVisible" width="800px" @closed="trapReceiveDialogClosed">
       <div class="dialog-wrapper" v-loading="trapReceiveDialogLoading">
-        <hite-form :model="trapReceiveForm" :rules="trapReceiveFormRules" label-position="right" label-width="100px" ref="trapReceiveForm" class="dialog-form">
+        <hite-form :model="trapReceiveForm" :rules="trapReceiveFormRules" label-position="right" label-width="80px" ref="trapReceiveForm" class="dialog-form">
           <hite-row>
             <hite-col :span="12">
               <hite-form-item label="接收状态" prop="enable" key="enable">
@@ -149,16 +149,13 @@
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
-              <hite-form-item label="保存时间" prop="validity" key="validity">
-                <!-- <el-input-number v-model="trapReceiveForm.validity" :min="7" :max="300" controls-position="right"></el-input-number> -->
+              <!-- <hite-form-item label="保存时间" prop="validity" key="validity">
                 <hite-select v-model="trapReceiveForm.validity" enum="monitor_trap_validity"></hite-select>
+              </hite-form-item> -->
+              <hite-form-item label="侦听端口" prop="port" key="port">
+                <hite-select v-model="trapReceiveForm.port" :options="trapReceivePortOpts" allow-create filterable default-first-option multiple placeholder="请选择"></hite-select>
               </hite-form-item>
             </hite-col>
-          </hite-row>
-          <hite-row>
-            <hite-form-item label="侦听端口" prop="port" key="port">
-              <hite-select v-model="trapReceiveForm.port" :options="trapReceivePortOpts" allow-create filterable default-first-option multiple placeholder="请选择"></hite-select>
-            </hite-form-item>
           </hite-row>
           <hite-row>
             <hite-form-item label="管理IP" prop="ip" key="ip">
