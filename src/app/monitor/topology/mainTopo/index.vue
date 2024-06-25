@@ -84,13 +84,25 @@
       :topologyId="currentTopoId"
       :parent="this"
       :alarmConf="config.alarmConf"
-      @updateTopoConfig="updateTopoConfig"
+      @updateTopoConfig="(params) => updateTopoConfig('alarmConf', params)"
     />
 
     <CleanDeletedVue
       ref="cleanDeleted"
       :deletedNodes="deletedNodes"
       @batchDelete="batchDelete"
+    />
+
+    <SyncDialog
+      v-if="$$hiteConfig.topo.config.toolbar.syncDialog"
+      ref="syncDialog"
+      :config="{
+        syncResourceClass: config.syncResourceClass,
+        syncIp: config.syncIp,
+      }"
+      @updateTopoConfig="
+        (params) => updateTopoConfig(['syncResourceClass', 'syncIp'], params)
+      "
     />
 
     <!-- ↓ 右键菜单组件 ↓ -->
@@ -178,13 +190,15 @@ import TopoAlarmConfigVue from "../childComps/TopoAlarmConfig.vue";
 import BackgroundSetVue from "../childComps/backgroundSet/index.vue";
 import SizeSetVue from "../childComps/setSize.vue";
 import DownLinkDialog from "../childComps/DownLinkDialog/index.vue";
+import CleanDeletedVue from "../childComps/CleanDeleted.vue";
+import SyncDialog from "../childComps/SyncDialog.vue";
+
 import PingVue from "@/app/components/protocols/ping/index.vue";
 import SnmpConnVue from "@/app/components/protocols/snmpConn/index.vue";
 import SshVue from "@/app/components/protocols/ssh/index.vue";
 import SnmpVue from "@/app/components/protocols/snmp/index.vue";
 import TelnetVue from "@/app/components/protocols/telnet/index.vue";
 import OnvifVue from "@/app/components/protocols/onvif/index.vue";
-import CleanDeletedVue from "../childComps/CleanDeleted.vue";
 
 // 工具
 import registryTopoNode from "../g6Assets/topoNode";
@@ -303,6 +317,7 @@ export default {
     OnvifVue,
     CleanDeletedVue,
     DownLinkDialog,
+    SyncDialog,
   },
   computed: {
     isEdit() {
@@ -739,7 +754,7 @@ export default {
           : this.$refs.topoContainer?.clientHeight - 40,
       };
 
-      let plugins = [tooltip(), grid];
+      let plugins = [tooltip({ $$hiteConfig: this.$$hiteConfig }), grid];
       if (this.mode === "widget") {
         // plugins = [];
       } else {
@@ -1871,8 +1886,18 @@ export default {
       });
     },
 
-    updateTopoConfig(newVal) {
-      this.config.alarmConf = newVal;
+    updateTopoConfig(name, newVal) {
+      if (!name) {
+        return;
+      }
+      if (typeof name === "string") {
+        this.config[name] = newVal;
+      }
+      if (name instanceof Array) {
+        name.forEach((key) => {
+          this.config[key] = newVal[key];
+        });
+      }
     },
 
     handleDownLinkDialogClose() {

@@ -146,7 +146,7 @@ export default {
           if (topoToolVue.toolConfig.topoAlarm) {
 
             const isFixed =
-              this.$$hiteConfig["topo-config"]["topoAlarm"]["fixed"];
+              this.$$hiteConfig.topo.config.topoAlarm.fixed;
             if (!isFixed) {
               const width = topoToolVue.$el.getBoundingClientRect().width
               this.$nextTick(() => {
@@ -366,12 +366,15 @@ export default {
           this.$refs["sizeSetDialog"].visible = true;
           break;
 
+        case "syncDialog":
+          this.$refs["syncDialog"].visible = true;
+          break;
+
         case "syncSet":
           // topoToolVue.$refs["syncSetDialog"].expandChange();
           break;
 
         case "sync":
-          this.$refs["syncDialog"].visible = true;
           break;
 
         case "nodeStyleNormal":

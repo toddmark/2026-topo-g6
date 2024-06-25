@@ -3,11 +3,16 @@
     "treeWidth": 400
   },
   "topoAlarm": {
-    "fixed":true
+    "fixed": true
+  },
+  "node": {
+    "tooltip": false,
+    "showHalo": false
+  },
+  "edge": {
+    "tooltip": false
   },
   "toolbar": {
-    "sync": {
-      "hidden": true
-    }
+    "syncDialog": true
   }
 }

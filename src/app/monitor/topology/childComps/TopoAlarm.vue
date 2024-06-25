@@ -354,7 +354,6 @@ export default {
     if (isFixed) {
       if (this.$refs.topoAlarm) {
         const dom = this.$refs.topoAlarm;
-        console.log("🚀 ~ mounted ~ dom:", dom);
         document.body.append(dom.parentElement);
       }
     }
