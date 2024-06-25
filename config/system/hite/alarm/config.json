@@ -12,5 +12,6 @@
     "3": "#E77913",
     "4": "#C23AB5",
     "5": "#EC3F3F"
-  }
+  },
+  "alarmRecoverEnsure": "recover"
 }

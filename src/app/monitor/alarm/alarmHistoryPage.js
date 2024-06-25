@@ -51,24 +51,7 @@ export default {
           { name: "alarmLabel", label: "告警名称", width: 100, type: "router", router: { name: "alarmDetail", params: "id" } },
           { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width: 100, widthFixed: true },
           {
-            name: "indicatorLabel", label: "指标名称", type: 'template', width: 100, hidden: () => {
-              return this.currTreeType !== 'perf'
-            }
-          },
-          {
-            name: "_content", label: "日志内容", search: false, hidden: () => {
-              return this.currTreeType !== 'syslog'
-            }
-          },
-          {
-            name: "resourceLabel", label: "资源名称", width: 120, type: "router", router: { name: "resourceShow", params: [{ paramKey: 'meta', key: "resourceClass" }, { template: "resource" }, { paramKey: 'id', key: "resourceId" }] }, hidden: () => {
-              return this.currTreeType !== 'trap'
-            }
-          },
-          {
-            name: "theme", label: "主题", type: "template", width: 180, search: false, sortable: false, hidden: () => {
-              return this.currTreeType !== 'trap'
-            }
+            name: "indicatorLabel", label: "指标名称", type: 'template', width: 100
           },
           { name: "alarmTime", label: "告警时间", type: Date, width: 180, widthFixed: true },
           { name: "duration", label: "持续时长", width: 150, widthFixed: true, search: false, sortable: false },
@@ -97,11 +80,6 @@ export default {
         columns: [
           { name: "alarmLabel", label: "告警名称", width: 100, type: "router", router: { name: "alarmDetail", params: "id" } },
           { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width: 100, widthFixed: true },
-          {
-            name: "indicatorLabel", label: "指标名称", type: 'template', width: 100, hidden: () => {
-              return this.currTreeType !== 'perf'
-            }
-          },
           {
             name: "_content", label: "日志内容", search: false, hidden: () => {
               return this.currTreeType !== 'syslog'

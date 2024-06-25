@@ -55,6 +55,13 @@ const recoverAlarm = (ids) => {
   })
 }
 
+const ensureAlarm = (ids) => {
+  return monitorRequest({
+    url: '/api/v1/alarm/ensure/' + ids,
+    method: 'post',
+  })
+}
+
 const downloadAlarm = (params) => {
   const href = server.getServer().monitor + '/api/v1/alarm/export'
   let xhr = new XMLHttpRequest()
@@ -101,6 +108,7 @@ export default {
   saveAlarm,
   confirmAlarm,
   recoverAlarm,
+  ensureAlarm,
   downloadAlarm,
   getMaxLevel
 }

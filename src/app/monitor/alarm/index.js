@@ -11,6 +11,11 @@ export default {
     AlarmLabel
   },
   data() {
+    let alarmRecoverEnsure = ''
+    const text = localStorage.getItem('hiteconfig');
+    const config = JSON.parse(text);
+    alarmRecoverEnsure = config.alarm.config.alarmRecoverEnsure
+
     const { treeData } = getTreeData();
     return {
       treeData,
@@ -47,24 +52,7 @@ export default {
           { name: "alarmLabel", label: "告警名称", width: 100, type: "router", router: { name: "alarmDetail", params: "id" } },
           { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width: 100, widthFixed: true },
           {
-            name: "indicatorLabel", label: "指标名称", type: 'template', width: 100, hidden: () => {
-              return this.currTreeType !== 'perf'
-            }
-          },
-          {
-            name: "_content", label: "日志内容", search: false, hidden: () => {
-              return this.currTreeType !== 'syslog'
-            }
-          },
-          {
-            name: "resourceLabel", label: "资源名称", width: 120, type: "router", router: { name: "resourceShow", params: [{ paramKey: 'meta', key: "resourceClass" }, { template: "resource" }, { paramKey: 'id', key: "resourceId" }] }, hidden: () => {
-              return this.currTreeType !== 'trap'
-            }
-          },
-          {
-            name: "theme", label: "主题", type: "template", width: 180, search: false, sortable: false, hidden: () => {
-              return this.currTreeType !== 'trap'
-            }
+            name: "indicatorLabel", label: "指标名称", type: 'template', width: 100
           },
           { name: "alarmTime", label: "告警时间", type: Date, width: 180, widthFixed: true },
           { name: "duration", label: "持续时长", width: 150, widthFixed: true, search: false, sortable: false },
@@ -82,8 +70,13 @@ export default {
           width: 70,
           actions: [
             {
-              label: "恢复", icon: "&#xe630;", act: this.recoverAlarm, permission: "monitor:alarm:recover", validate: (row, index) => {
-                return row.alarmStatus == 'ALARM';
+              label: "恢复", icon: "&#xe630;", act: this.recoverAlarm, permission: "monitor:alarm:recover", hide: alarmRecoverEnsure == 'ensure', validate: (row, index) => {
+                return row.alarmStatus == 'ALARM' && alarmRecoverEnsure == 'recover';
+              }
+            },
+            {
+              label: "确认", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", hide: alarmRecoverEnsure == 'recover', validate: (row, index) => {
+                return alarmRecoverEnsure == 'ensure';
               }
             },
             { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm, permission: "monitor:alarm:message" },
@@ -104,11 +97,6 @@ export default {
         columns: [
           { name: "alarmLabel", label: "告警名称", width: 100, type: "router", router: { name: "alarmDetail", params: "id" } },
           { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width: 100, widthFixed: true },
-          {
-            name: "indicatorLabel", label: "指标名称", type: 'template', width: 100, hidden: () => {
-              return this.currTreeType !== 'perf'
-            }
-          },
           {
             name: "_content", label: "日志内容", search: false, hidden: () => {
               return this.currTreeType !== 'syslog'
@@ -161,8 +149,13 @@ export default {
           width: 70,
           actions: [
             {
-              label: "恢复", icon: "&#xe630;", act: this.recoverAlarm, permission: "monitor:alarm:recover", validate: (row, index) => {
-                return row.alarmStatus == 'ALARM';
+              label: "恢复", icon: "&#xe630;", act: this.recoverAlarm, permission: "monitor:alarm:recover", hide: alarmRecoverEnsure == 'ensure', validate: (row, index) => {
+                return row.alarmStatus == 'ALARM' && alarmRecoverEnsure == 'recover';
+              }
+            },
+            {
+              label: "确认", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", hide: alarmRecoverEnsure == 'recover', validate: (row, index) => {
+                return alarmRecoverEnsure == 'ensure';
               }
             },
             { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm, permission: "monitor:alarm:message" },
@@ -221,8 +214,13 @@ export default {
           width: 70,
           actions: [
             {
-              label: "恢复", icon: "&#xe630;", act: this.recoverAlarm, permission: "monitor:alarm:recover", validate: (row, index) => {
-                return row.alarmStatus == 'ALARM';
+              label: "恢复", icon: "&#xe630;", act: this.recoverAlarm, permission: "monitor:alarm:recover", hide: alarmRecoverEnsure == 'ensure', validate: (row, index) => {
+                return row.alarmStatus == 'ALARM' && alarmRecoverEnsure == 'recover';
+              }
+            },
+            {
+              label: "确认", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", hide: alarmRecoverEnsure == 'recover', validate: (row, index) => {
+                return alarmRecoverEnsure == 'ensure';
               }
             },
             { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm, permission: "monitor:alarm:message" },
@@ -256,9 +254,16 @@ export default {
         operation:{
           width: 70,
           actions: [
-            {label: "恢复", icon: "&#xe630;", act: this.recoverAlarm, permission: "monitor:alarm:recover", validate:(row, index)=>{
-              return row.alarmStatus == 'ALARM';
-            }},
+            {
+              label: "恢复", icon: "&#xe630;", act: this.recoverAlarm, permission: "monitor:alarm:recover", hide: alarmRecoverEnsure == 'ensure', validate: (row, index) => {
+                return row.alarmStatus == 'ALARM' && alarmRecoverEnsure == 'recover';
+              }
+            },
+            {
+              label: "确认", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", hide: alarmRecoverEnsure == 'recover', validate: (row, index) => {
+                return alarmRecoverEnsure == 'ensure';
+              }
+            },
             {label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm, permission: "monitor:alarm:message"},
           ]
         },
@@ -274,7 +279,8 @@ export default {
       },
       fileCategory: 'alarm',
       showTable: true,
-      isExport: false
+      isExport: false,
+      alarmRecoverEnsure: alarmRecoverEnsure
     }
 
   },
@@ -454,6 +460,44 @@ export default {
           if (res.status === 200) {
             this.$message({
               message: '恢复成功',
+              type: 'success',
+            });
+          } else {
+            // this.$message.error(res.message);
+            this.$errorTip(res.message)
+          }
+        })
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消操作'
+        })
+      })
+    },
+    ensureAlarm({ id }) {
+      this.doEnsureAlarm(id)
+    },
+    batchEnsureAlarm() {
+      let selection = this.$refs.table.getSelection();
+      if (selection.length == 0) {
+        this.$message({
+          message: '请至少选择一条记录，再批量确认',
+          type: 'warning'
+        });
+        return
+      }
+      this.doEnsureAlarm(selection.map(item => item.id).join(','))
+    },
+    doEnsureAlarm(ids) {
+      this.$hiteConfirm('确认告警吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        alarmService.ensureAlarm(ids).then(res => {
+          if (res.status === 200) {
+            this.$message({
+              message: '确认成功',
               type: 'success',
             });
           } else {
