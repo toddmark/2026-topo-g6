@@ -48,7 +48,8 @@ export default {
         sort: { column: 'updatedTime', order: 'desc' },
       },
       page: [],
-      messages: []
+      messages: [],
+      id: this.$route.params.id,
     };
   },
   methods: {
@@ -58,7 +59,7 @@ export default {
       this.getTree();
     },
     getRecord() {
-      return recordService.get(this.$route.params.id).then(res => {
+      return recordService.get(this.id).then(res => {
         if (res.status == 200) {
           this.record = res.data;
           if (this.record.status != "processing") {
@@ -72,7 +73,7 @@ export default {
       })
     },
     getTree() {
-      recordService.tree(this.$route.params.id).then(res => {
+      recordService.tree(this.id).then(res => {
         if (res.status == 200) {
           const excludeMetaClasses = getArray(this.record?.param?.excludeMetaClasses);
           let tree = [res.data];
@@ -97,7 +98,7 @@ export default {
       })
     },
     getMessages() {
-      recordService.getMessages(this.$route.params.id).then(res => {
+      recordService.getMessages(this.id).then(res => {
         if (res.status == 200) {
           this.messages = res.data;
         } else {
@@ -110,7 +111,7 @@ export default {
       this.$toPage("discoveryRecord", true);
     },
     stop() {
-      discoveryService.stop(this.$route.params.id).then(res => {
+      discoveryService.stop(this.id).then(res => {
         if(res.status == 200){
           this.load();
           this.$success("中止成功");
@@ -152,7 +153,7 @@ export default {
       this.current = data;
     },
     loadPage(config) {
-      recordService.pageRecord(this.$route.params.id, this.current.metaClass, config).then(res => {
+      recordService.pageRecord(this.id, this.current.metaClass, config).then(res => {
         if (res.status == 200) {
           this.page = res.data.rows;
           this.tableConfig.total = res.data.total;
