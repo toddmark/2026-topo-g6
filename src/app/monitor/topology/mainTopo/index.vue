@@ -746,8 +746,8 @@ export default {
         linkCenter: true,
         modes: {
           default: [
-            {type:"zoom-canvas",enableOptimize: true},
-            {type:"drag-canvas",enableOptimize: true},
+            { type: "zoom-canvas", enableOptimize: true },
+            { type: "drag-canvas", enableOptimize: true },
             "brush-select",
             {
               type: "drag-node",
@@ -912,10 +912,12 @@ export default {
 
         nodeStateStyles: {
           selected: {
-            fill: "rgba(0,179,254,0.6)",
-            lineWidth: 2,
-            radius: 3,
-            stroke: "#00B5FF",
+            "node-rect-shape": {
+              fill: "rgba(0,179,254,0.6)",
+              lineWidth: 2,
+              radius: 3,
+              stroke: "#00B5FF",
+            },
           },
         },
 
