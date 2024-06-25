@@ -17,5 +17,6 @@
     "6": "#E77913",
     "7": "#E52626"
   },
-  "alarmRecoverEnsure": "ensure"
+  "alarmRecoverEnsure": "ensure",
+  "trap_alarm_validity": 3
 }

@@ -54,6 +54,14 @@ export default {
         sort: { column: 'updatedTime',order: 'desc'},
       },
       page: [],
+      dialogSettingTrapVisible: false,
+      settingTrapForm: {
+        trap_alarm_validity: this.$$hiteConfig.alarm.config.trap_alarm_validity
+      },
+      settingTrapFormLoading: false,
+      settingTrapRules: {
+        trap_alarm_validity: { required: true, message: "不能为空", trigger: "change" },
+      }
     }
   },
   created() {
@@ -182,5 +190,38 @@ export default {
         })
       })
     },
+    settingTrap() {
+      this.settingTrapFormLoading = true
+      this.dialogSettingTrapVisible = true
+      trapSettingService.getSetting().then(res => {
+        if (res.status == 200) {
+          this.settingTrapFormLoading = false
+          if(res.data.trap_alarm_validity == null) {
+            this.settingTrapForm.trap_alarm_validity = this.$$hiteConfig.alarm.config.trap_alarm_validity
+          } else {
+            this.settingTrapForm.trap_alarm_validity = res.data.trap_alarm_validity
+          }
+        } else {
+          this.$errorTip(res.message)
+        }
+      })
+    },
+    closeSettingTrapDialog() {
+      this.dialogSettingTrapVisible = false
+      this.settingTrapForm.trap_alarm_validity = this.$$hiteConfig.alarm.config.trap_alarm_validity
+    },
+    confirmSettingTrap() {
+      trapSettingService.updateSetting(this.settingTrapForm).then(res => {
+        if (res.status === 200) {
+          this.$message({
+            message: "保存成功",
+            type: 'success'
+          });
+          this.closeSettingTrapDialog()
+        } else {
+          this.$errorTip("保存失败:" + res.message);
+        }
+      })
+    }
   },
 };
