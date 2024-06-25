@@ -382,12 +382,14 @@ export default {
     renderContent(h, { node, data, store }) {
       return (
         <div class="custom-tree-node">
-          <div class="label-icon">
-            <span class="node-icon" style="margin-right: 5px;">
-              <svg-icon icon-class="mib-folder" style="width: 14px; height: 14px" />
-            </span>
-            {node.label}
-          </div>
+          <hite-tooltip content={data.label}>
+            <div class="label-icon">
+              <span class="node-icon" style="margin-right: 5px;">
+                <svg-icon icon-class="mib-folder" style="width: 14px; height: 14px" />
+              </span>
+              <span>{data.label}</span>
+            </div>
+          </hite-tooltip>
           {
             <span class="node-btns">
               { this.$hasPermission('knowledge:category:add') && <svg-icon icon-class="add" title="新建" style="width: 28px;height: 32px;padding: 4px 2px;" class-name="add" on-click={(e) => this.addChildNode(e, node, data)} />}
