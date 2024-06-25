@@ -28,7 +28,7 @@ export default {
         },
         columns:[
           { name: "label", label: "告警规则", width:120, type:"router", router: {name: "trapSettingDetail", params: "id"}},
-          { name: "level", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:100, widthFixed: true },
+          { name: "level", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:115, widthFixed: true },
           { name: "enable", label: "规则状态", type:"template", options:[{value: 1, label: "启用"}, {value: 0, label: "停用"}], width:100, widthFixed: true }, 
           { name: "version", label: "SNMP版本", width:120, widthFixed: true, type:"enum", options:[{ label: 'V1', value: 'V1' }, { label: 'V2C/V3', value: 'V2C' }]},
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },

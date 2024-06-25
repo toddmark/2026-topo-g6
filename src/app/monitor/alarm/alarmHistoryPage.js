@@ -49,7 +49,7 @@ export default {
         },
         columns: [
           { name: "alarmLabel", label: "告警名称", width: 100, type: "router", router: { name: "alarmDetail", params: "id" } },
-          { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width: 100, widthFixed: true },
+          { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width: 115, widthFixed: true },
           {
             name: "indicatorLabel", label: "指标名称", type: 'template', width: 100
           },
@@ -79,7 +79,7 @@ export default {
         },
         columns: [
           { name: "alarmLabel", label: "告警名称", width: 100, type: "router", router: { name: "alarmDetail", params: "id" } },
-          { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width: 100, widthFixed: true },
+          { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width: 115, widthFixed: true },
           {
             name: "_content", label: "日志内容", search: false, hidden: () => {
               return this.currTreeType !== 'syslog'
@@ -142,7 +142,7 @@ export default {
         },
         columns: [
           { name: "alarmLabel", label: "告警规则", width: 200, type: "router", router: { name: "alarmDetail", params: "id" } },
-          { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width: 100, widthFixed: true },
+          { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width: 115, widthFixed: true },
           { name: "alarmTime", label: "告警时间", type: Date, width: 380, widthFixed: true },
           { name: "duration", label: "持续时长", width: 350, widthFixed: true, search: false, sortable: false },
           {
@@ -191,7 +191,7 @@ export default {
         },
         columns:[
           { name: "alarmLabel", label: "告警名称", width:100, type:"router", router: {name: "alarmDetail", params: "id"}},
-          { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:100, widthFixed: true},
+          { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:115, widthFixed: true},
           { name: "resourceMac", label: "MAC地址", width:100 },
           { name: "alarmTime", label: "告警时间", type: Date, width:180, widthFixed: true},
           { name: "duration", label: "持续时长", width:150, widthFixed: true, search: false, sortable: false },

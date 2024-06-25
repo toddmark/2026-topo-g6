@@ -77,7 +77,7 @@ export default {
             label: "告警等级",
             type: "template",
             enum: "monitor_detector_level",
-            width:100, 
+            width:115, 
             widthFixed: true
           },
           { 
