@@ -63,10 +63,10 @@ Vue.use(Fragment.Plugin)
 Vue.use(Contextmenu);
 Vue.use(tools)
 
+Vue.prototype.$$hiteConfig = Config.getConfig()
 for(const [name, func] of Object.entries(vueProtoFuns)) {
   Vue.prototype[name] = func
 }
-Vue.prototype.$$hiteConfig = Config.getConfig()
 
 Object.keys(filters).forEach((key) => {
   Vue.filter(key, filters[key]);
