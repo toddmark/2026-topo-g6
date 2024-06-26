@@ -435,7 +435,7 @@
         <hite-button @click="confirmVisitKey">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="导入" :visible.sync="dialogImportVisible" width="30%" @close="dialogImportVisible = false">
+    <hite-dialog title="导入" :visible.sync="dialogImportVisible" width="30%" @close="dialogImportVisible = false" v-loading="importMibLoading">
       <hite-form
         :model="importForm"
         :rules="importRules"

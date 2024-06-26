@@ -134,6 +134,7 @@ export default {
           page: [],
         },
         resourceFormVisible: false,
+        importMibLoading: false,
       }
 
     },
@@ -576,6 +577,7 @@ export default {
       confirmImport() {
         this.$refs.importForm.validate(async (valid) => {
           if (valid) {
+            this.importMibLoading = true
             const formData = new FormData()
             formData.append('file', this.$refs.fileInput.files[0])
             
@@ -591,6 +593,8 @@ export default {
                 // this.$message.error(res.message);
                 this.$errorTip(res.message)
               }
+            }).finally(() => {
+              this.importMibLoading = false
             })
           } else {
             return false;
