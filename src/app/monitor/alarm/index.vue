@@ -23,7 +23,9 @@
             <template #headers>
               <hite-button @click="batchRecoverAlarm" v-if="(currTreeId < 0 || (currTreeId > 0 && currTreeId % 2 == 1)) && $$hiteConfig.alarm.config.alarmRecoverEnsure == 'recover' && $hasPermission('monitor:alarm:recover')">恢复</hite-button>
               <hite-button @click="batchEnsureAlarm" v-if="$$hiteConfig.alarm.config.alarmRecoverEnsure == 'ensure' && $hasPermission('monitor:alarm:recover')">确认</hite-button>
-              <hite-button @click="exportAlarm" v-if="currTreeType == 'perf' && currTreeId > 0">导出</hite-button>
+              <hite-button @click="exportAlarm" v-if="currTreeType == 'perf' && currTreeId > 0 && $$hiteConfig.alarm.config.perfExport">导出</hite-button>
+              <hite-button @click="fullExportAlarm" v-if="$$hiteConfig.alarm.config.fullExport">导出</hite-button>
+              <hite-button @click="openTrapBackupList" v-if="currTreeType == 'trap' && currTreeId < 0 && $$hiteConfig.alarm.config.trapBackupExport">备份告警</hite-button>
             </template>
             <template v-slot:row="data">
               <alarm-label v-if="data.column.name === 'alarmLevel'" :value="data.row.alarmLevel"></alarm-label>
@@ -108,6 +110,48 @@
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="dialogConfirmVisible = false">取消</hite-button>
         <hite-button @click="confirmAlarm">确定</hite-button>
+      </div>
+    </hite-dialog>
+    <hite-dialog title="导出" :visible.sync="dialogFullExportVisible" width="680px" @close="closeFullExportDialog">
+      <div class="dialog-wrapper">
+        <hite-form :model="fullExportForm" :rules="fullExportRules" label-position="left" label-width="80px" ref="fullExportForm"
+          class="dialog-form">
+          <hite-row>
+            <hite-form-item label="告警类型" prop="alarmTypes">
+              <hite-select v-model="fullExportForm.alarmTypes" enum="monitor_detector_type" multiple></hite-select>
+            </hite-form-item>
+          </hite-row>
+          <hite-row>
+            <hite-form-item label="时间范围" prop="dateTimeRange">
+              <el-date-picker
+                v-model="fullExportForm.dateTimeRange"
+                type="datetimerange"
+                range-separator="至"
+                start-placeholder="开始日期"
+                end-placeholder="结束日期"
+                :picker-options="pickerOptions"
+                :default-time="['00:00:00', '00:00:00']"
+                format="yyyy-MM-dd HH:mm:ss"
+                >
+              </el-date-picker>
+            </hite-form-item>
+          </hite-row>
+        </hite-form>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="default" @click="closeFullExportDialog">取消</hite-button>
+        <hite-button @click="confirmFullExport">确定</hite-button>
+      </div>
+    </hite-dialog>
+    <hite-dialog title="告警备份文件" :visible.sync="dialogTrapBackupFileVisible" width="480px" @close="closeTrapBackupList">
+      <div class="dialog-wrapper" v-loading="dialogTrapBackupFileLoading">
+        <div class="dialog-table trap-backup-file-dialog">
+          <hite-static-table ref="trapBackupFileTable" :config="trapBackupFileTableConfig" v-model="trapBackupPage">
+          </hite-static-table>
+        </div>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="default" @click="closeTrapBackupList">取消</hite-button>
       </div>
     </hite-dialog>
     <hite-beeper type="websocket" topics="alarm_change" @beep="initAlarmCount"></hite-beeper>
@@ -198,5 +242,8 @@
         }
       }
     }
+  }
+  .trap-backup-file-dialog {
+    padding: 10px 26px 10px 26px;
   }
 </style>

@@ -62,8 +62,48 @@ const ensureAlarm = (ids) => {
   })
 }
 
-const downloadAlarm = (params) => {
-  const href = server.getServer().monitor + '/api/v1/alarm/export'
+const getTrapBackupList = () => {
+  return monitorRequest({
+    url: '/api/v1/alarm/getTrapBackupList',
+    method: 'get',
+  })
+}
+
+const downloadTrapAlarmFile = (fileName) => {
+  let href = server.getServer().monitor + '/api/v1/alarm/download/trapAlarm/' + fileName
+  let xhr = new XMLHttpRequest()
+  xhr.open('get', href, true)
+  xhr.setRequestHeader("token", getToken())
+  xhr.responseType = 'blob'
+  xhr.timeout = 30000
+  xhr.onload = function (e) {
+    if (this.status == 200) {
+      let fileName = null
+      let contentDisposition = xhr.getResponseHeader('Content-disposition')
+      if (contentDisposition) {
+        fileName = window.decodeURI(contentDisposition.split('=')[1], 'UTF-8')
+        if (fileName.indexOf(';') >= 0)
+          fileName = fileName.substring(0, fileName.indexOf(';'))
+      }
+      let blob = this.response
+      let a = document.createElement('a')
+      let url = URL.createObjectURL(blob)
+      a.href = url
+      a.target = "_blank"
+      fileName && (a.download = fileName)
+      a.click()
+      window.URL.revokeObjectURL(url)
+    }
+  }
+  //发送请求
+  xhr.send()
+}
+
+const downloadAlarm = (params, all) => {
+  let href = server.getServer().monitor + '/api/v1/alarm/export'
+  if(all != null) {
+    href += '?all=' + all
+  }
   let xhr = new XMLHttpRequest()
   xhr.open('POST', href, true)
   xhr.setRequestHeader("token", getToken())
@@ -110,5 +150,7 @@ export default {
   recoverAlarm,
   ensureAlarm,
   downloadAlarm,
-  getMaxLevel
+  getMaxLevel,
+  getTrapBackupList,
+  downloadTrapAlarmFile
 }

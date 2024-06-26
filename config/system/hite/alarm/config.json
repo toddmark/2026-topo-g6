@@ -14,5 +14,9 @@
     "5": "#EC3F3F"
   },
   "alarmRecoverEnsure": "recover",
-  "trap_alarm_validity": -1
+  "trap_alarm_validity": -1,
+  "perfExport": true,
+  "fullExport": false,
+  "fullExportAlarmTypes": [],
+  "trapBackupExport": false
 }
