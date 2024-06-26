@@ -26,7 +26,6 @@
                   ref="syncSetDialog"
                   v-model="form.syncResourceClass"
                   :multiple="true"
-                  checkedChildren
                 ></meta-resource>
               </el-popover>
             </hite-form-item>
@@ -101,6 +100,6 @@ export default {
 <style lang="scss" scoped>
 .content {
   padding: 20px;
-  height: 100px;
+  height: 300px;
 }
 </style>

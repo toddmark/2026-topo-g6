@@ -498,10 +498,12 @@ const TopoNode = (options, unregister) => {
         ) {
 
           if (alarmLevel) {
+            // alarmLevel > 0 动画闪烁
             if (maxLevel && maxLevel >= alarmLevel) {
               this.renderBreathShape(cfg, group);
             }
           } else {
+            // alarmLevel = 0 气泡
 
             if (!width) {
               width = 50;

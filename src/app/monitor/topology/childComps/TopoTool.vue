@@ -284,7 +284,7 @@
         </span>
       </el-tooltip>
 
-      <!-- 添加物理图元 -->
+      <!-- 添加资源 -->
       <fragment v-if="isEdit">
         <el-tooltip key="addResource" content="添加资源" placement="bottom">
           <span class="tools-item">
@@ -295,7 +295,8 @@
             >
               <div class="topo-tools-align-type-style">
                 <meta-resource
-                  v-model="addRecource"
+                  :panelMode="true"
+                  v-model="addResource"
                   checkedChildren
                   :disabledAbstraction="true"
                   @change="showAddResource"
@@ -889,7 +890,7 @@ export default {
       searchResult: [],
       lastSearchItem: null,
       showNodeStyle: true,
-      addRecource: null,
+      addResource: null,
     };
   },
 
@@ -918,7 +919,9 @@ export default {
     },
   },
 
-  mounted() {},
+  mounted() {
+    console.log(this.__getEnum('monitor_detector_level'))
+  },
 
   methods: {
     clickToolItem(type, value) {
@@ -1375,8 +1378,8 @@ export default {
     },
 
     showAddResource(val) {
-      this.clickToolItem('addResource', val);
-    }
+      this.clickToolItem("addResource", val);
+    },
   },
 };
 </script>

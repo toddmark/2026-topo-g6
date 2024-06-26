@@ -66,122 +66,151 @@
           <span
             class="label-text"
             :class="
-              $$hiteConfig.topo.config.topoTree.treeWidth > 280 &&
-              'width150'
+              $$hiteConfig.topo.config.topoTree.treeWidth > 280 && 'width150'
             "
             >{{ data.label }}
           </span>
+        </div>
+        <div class="node-operate">
           <div
             class="level-dot-panel"
             v-if="$$hiteConfig.topo.config.topoTree.treeWidth > 280"
           >
             <span class="level-dot one"
-              ><span class="font"> {{ getNumber(3) }} </span>
+              ><span class="font"> {{ getNumber(data.alarmCount, 7) }} </span>
             </span>
             <span class="level-dot two"
-              ><span class="font"> {{ getNumber(999) }} </span></span
+              ><span class="font">
+                {{ getNumber(data.alarmCount, 6) }}
+              </span></span
             >
             <span class="level-dot three"
-              ><span class="font">{{ getNumber("123") }} </span></span
+              ><span class="font"
+                >{{ getNumber(data.alarmCount, 5) }}
+              </span></span
             >
             <span class="level-dot four"
-              ><span class="font"> {{ getNumber("abc") }} </span></span
+              ><span class="font">
+                {{ getNumber(data.alarmCount, 4) }}
+              </span></span
             >
-            <span class="level-dot five"><span class="font"> 32 </span></span>
-            <span class="level-dot six"><span class="font"> 123 </span></span>
-            <span class="level-dot seven"><span class="font"> 123 </span></span>
+            <span class="level-dot five"
+              ><span class="font">
+                {{ getNumber(data.alarmCount, 3) }}
+              </span></span
+            >
+            <span class="level-dot six"
+              ><span class="font">
+                {{ getNumber(data.alarmCount, 2) }}
+              </span></span
+            >
+            <span class="level-dot seven"
+              ><span class="font">
+                {{ getNumber(data.alarmCount, 1) }}
+              </span></span
+            >
           </div>
-        </div>
-        <div class="node-operate">
-          <!-- 文件夹操作  -->
-          <el-tooltip
-            content="新建拓扑图"
-            placement="bottom"
-            v-if="!data.isLeaf"
-            v-permission="[`monitor:topology:add`]"
-          >
-            <span
-              @click="openNameDialog('拓扑图', data, false)"
-              class="item-ope"
-            >
-              <svg class="hite-iconfont">
-                <use xlink:href="#icon-tu"></use>
-              </svg>
-            </span>
-          </el-tooltip>
-          <el-tooltip
-            content="新建文件夹"
-            placement="bottom"
-            v-if="!data.isLeaf"
-            v-permission="[`monitor:topology:add`]"
-          >
-            <span
-              @click="openNameDialog('文件夹', data, false)"
-              class="item-ope"
-            >
-              <svg class="hite-iconfont">
-                <use xlink:href="#icon-xinjianwenjianjia"></use>
-              </svg>
-            </span>
-          </el-tooltip>
-          <el-tooltip content="编辑" placement="bottom" v-if="!data.isLeaf">
-            <span @click.stop="operateClick('rename', data)" class="item-ope">
-              <svg class="hite-iconfont">
-                <use xlink:href="#icon-zhongmingming"></use>
-              </svg>
-            </span>
-          </el-tooltip>
-          <el-tooltip
-            content="删除"
-            placement="bottom"
-            v-if="
-              !data.isLeaf && (!data.children || data.children.length === 0)
-            "
-          >
-            <span @click.stop="operateClick('delete', data)" class="pop-item">
-              <svg class="hite-iconfont">
-                <use xlink:href="#icon-shanchutuoputu"></use>
-              </svg>
-            </span>
-          </el-tooltip>
 
-          <!-- topo图操作  -->
-          <el-tooltip
-            content="编辑"
-            placement="bottom"
-            v-if="data.isLeaf"
-            v-permission="[`topology:id:${data.id}:edit`]"
-          >
-            <span @click.stop="operateClick('rename', data)" class="item-ope">
-              <svg class="hite-iconfont">
-                <use xlink:href="#icon-zhongmingming"></use>
-              </svg>
-            </span>
-          </el-tooltip>
-          <el-tooltip
-            content="复制"
-            placement="bottom"
-            v-if="data.isLeaf"
-            v-permission="[`monitor:topology:add`]"
-          >
-            <span @click.stop="operateClick('copy', data)" class="pop-item">
-              <svg class="hite-iconfont">
-                <use xlink:href="#icon-fuzhituoputu"></use>
-              </svg>
-            </span>
-          </el-tooltip>
-          <el-tooltip
-            content="删除"
-            placement="bottom"
-            v-if="data.isLeaf && data.flag === '1'"
-            v-permission="[`topology:id:${data.id}:del`]"
-          >
-            <span @click.stop="operateClick('delete', data)" class="pop-item">
-              <svg class="hite-iconfont">
-                <use xlink:href="#icon-shanchutuoputu"></use>
-              </svg>
-            </span>
-          </el-tooltip>
+          <fragment v-if="data.name !== 'subnet'">
+            <!-- 文件夹操作  -->
+            <el-tooltip
+              content="新建拓扑图"
+              placement="bottom"
+              v-if="!data.isLeaf"
+              v-permission="[`monitor:topology:add`]"
+            >
+              <span
+                @click="openNameDialog('拓扑图', data, false)"
+                class="item-ope"
+              >
+                <svg class="hite-iconfont">
+                  <use xlink:href="#icon-tu"></use>
+                </svg>
+              </span>
+            </el-tooltip>
+            <el-tooltip
+              content="新建文件夹"
+              placement="bottom"
+              v-if="!data.isLeaf"
+              v-permission="[`monitor:topology:add`]"
+            >
+              <span
+                @click="openNameDialog('文件夹', data, false)"
+                class="item-ope"
+              >
+                <svg class="hite-iconfont">
+                  <use xlink:href="#icon-xinjianwenjianjia"></use>
+                </svg>
+              </span>
+            </el-tooltip>
+            <el-tooltip content="编辑" placement="bottom" v-if="!data.isLeaf">
+              <span @click.stop="operateClick('rename', data)" class="item-ope">
+                <svg class="hite-iconfont">
+                  <use xlink:href="#icon-zhongmingming"></use>
+                </svg>
+              </span>
+            </el-tooltip>
+            <el-tooltip
+              content="删除"
+              placement="bottom"
+              v-if="
+                !data.isLeaf && (!data.children || data.children.length === 0)
+              "
+            >
+              <span
+                @click.stop="operateClick('delete', data)"
+                class="item-ope pop-item"
+              >
+                <svg class="hite-iconfont">
+                  <use xlink:href="#icon-shanchutuoputu"></use>
+                </svg>
+              </span>
+            </el-tooltip>
+
+            <!-- topo图操作  -->
+            <el-tooltip
+              content="编辑"
+              placement="bottom"
+              v-if="data.isLeaf"
+              v-permission="[`topology:id:${data.id}:edit`]"
+            >
+              <span @click.stop="operateClick('rename', data)" class="item-ope">
+                <svg class="hite-iconfont">
+                  <use xlink:href="#icon-zhongmingming"></use>
+                </svg>
+              </span>
+            </el-tooltip>
+            <el-tooltip
+              content="复制"
+              placement="bottom"
+              v-if="data.isLeaf"
+              v-permission="[`monitor:topology:add`]"
+            >
+              <span
+                @click.stop="operateClick('copy', data)"
+                class="item-ope pop-item"
+              >
+                <svg class="hite-iconfont">
+                  <use xlink:href="#icon-fuzhituoputu"></use>
+                </svg>
+              </span>
+            </el-tooltip>
+            <el-tooltip
+              content="删除"
+              placement="bottom"
+              v-if="data.isLeaf && data.flag === '1'"
+              v-permission="[`topology:id:${data.id}:del`]"
+            >
+              <span
+                @click.stop="operateClick('delete', data)"
+                class="item-ope pop-item"
+              >
+                <svg class="hite-iconfont">
+                  <use xlink:href="#icon-shanchutuoputu"></use>
+                </svg>
+              </span>
+            </el-tooltip>
+          </fragment>
         </div>
       </div>
     </el-tree>
@@ -281,7 +310,26 @@ export default {
           };
           resortTree(res.data, 0);
 
+          // !特殊处理子网
+          res.data.map((item, index) => {
+            if (item.name === "subnet") {
+              if (!this.hasSubnetAuth()) {
+                // 踢掉没有权限的
+                res.data.splice(index, 1);
+              }
+              if (item.children) {
+                item.children = item.children.map((item) => ({
+                  ...item,
+                  name: "subnet",
+                }));
+              }
+            }
+            return item;
+          });
+          // !特殊处理子网 end
+
           this.treeData = res.data;
+
           if (this.currentNode?.id) {
             this.$nextTick(() => {
               this.$refs.tree.setCurrentKey(
@@ -576,8 +624,15 @@ export default {
       this.$refs.tree.filter(this.filterText);
     },
 
-    getNumber(num) {
-      num = Number(num);
+    getNumber(alarmCount, level) {
+      let num = 0;
+      const result = alarmCount.filter((item) => item.level === level);
+      if (result.length > 0) {
+        return result[0].count;
+      } else {
+        return 0;
+      }
+
       if (isNaN(num)) {
         return 0;
       }
@@ -585,6 +640,10 @@ export default {
         return 99;
       }
       return num;
+    },
+
+    hasSubnetAuth() {
+      return this.$store.getters.roles.includes("subnetTopology");
     },
   },
 };
@@ -635,6 +694,7 @@ export default {
     display: inline-block;
     position: relative;
     top: 0;
+    visibility: hidden;
   }
   .menu-tree {
     .custom-tree-node {
@@ -646,6 +706,9 @@ export default {
       &:hover {
         .node-operate {
           display: block;
+          .item-ope {
+            visibility: visible;
+          }
         }
       }
     }
@@ -660,10 +723,16 @@ export default {
           width: 100px;
         }
       }
+    }
+    .node-operate {
+      // min-width: 226px;
+      position: relative;
+      top: 2px;
       .level-dot-panel {
         display: inline-block;
-        position: relative;
+        position: absolute;
         top: -2px;
+        right: 90px;
       }
       .level-dot {
         display: inline-block;
@@ -700,11 +769,6 @@ export default {
           background: #a9bcd8;
         }
       }
-    }
-    .node-operate {
-      display: none;
-      position: relative;
-      top: 2px;
     }
   }
 }

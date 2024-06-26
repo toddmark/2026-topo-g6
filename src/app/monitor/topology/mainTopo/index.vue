@@ -87,7 +87,12 @@
       @updateTopoConfig="(params) => updateTopoConfig('alarmConf', params)"
     />
 
-    <AddResource ref="addResource" :resource="addResource"/>
+    <AddResource
+      ref="addResource"
+      :resource="addResource"
+      @addResourceNode="addResourceNode"
+      @closeAddResource="closeAddResource"
+    />
 
     <CleanDeletedVue
       ref="cleanDeleted"
@@ -638,7 +643,7 @@ export default {
           this.topoData.combos = combosToG6(data.elements, this.config);
           this.topoData.nodes = nodesToG6(data.elements);
 
-          this.$refs["topoTool"].showNodeStyle = data.elements.length < 101;
+          this.$refs["topoTool"].showNodeStyle = data.elements.length < 300;
 
           if (typeof fn === "function") {
             fn();
@@ -777,11 +782,11 @@ export default {
           default: [
             {
               type: "zoom-canvas",
-              enableOptimize: this.topoData.nodes.length > 100,
+              enableOptimize: this.topoData.nodes.length > 300,
             },
             {
               type: "drag-canvas",
-              enableOptimize: this.topoData.nodes.length > 100,
+              enableOptimize: this.topoData.nodes.length > 300,
             },
             "brush-select",
             {
@@ -1911,6 +1916,19 @@ export default {
         id: null,
         model: null,
       };
+    },
+
+    addResourceNode(data) {
+      // !总感觉怪怪的，时间紧，代码就垃圾了
+      this.addResource = null;
+      this.$refs.topoTool.addResource = null;
+      const confirm = this.$refs.addPhyNode.confirm;
+      confirm([data]);
+    },
+
+    closeAddResource() {
+      this.addResource = null;
+      this.$refs.topoTool.addResource = null;
     },
   },
 

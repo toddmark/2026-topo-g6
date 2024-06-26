@@ -31,6 +31,7 @@ import { topoNodeData } from "../constant";
 import recordService from "@/api/discovery/recordService";
 import { formatEdgeLabel } from "../g6Assets/utils";
 import alarmService from "@/api/monitor/alarmService";
+import check from "@/app/operation/config/check";
 export default {
   name: "AddPhyNode",
   props: ["topoConfig", "createNode", "graph"],
@@ -118,12 +119,18 @@ export default {
       });
     },
 
-    confirm() {
-      const checks = this.$refs["table"].getSelection();
+    confirm(data = []) {
+      let checks = [];
+      if (data.length > 0) {
+        checks = data;
+      } else {
+        checks = this.$refs["table"].getSelection();
+      }
       this.visible = false;
-      if (checks.length === 0) {
+      if (checks.length === 0 && !data) {
         return;
       }
+      console.log("🚀 ~ confirm ~ checks:", checks);
       const rectSize = Math.ceil(Math.sqrt(checks.length));
       const center = this.graph.getViewPortCenterPoint();
       const graphCenter = this.graph.getCanvasByPoint(center.x, center.y);
