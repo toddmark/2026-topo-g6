@@ -669,6 +669,10 @@ export default {
     },
     downloadBackupFile({fileName}) {
       this.closeTrapBackupList()
+      let index = fileName.indexOf('.')
+      if(index >= 0) {
+        fileName = fileName.slice(0, index)
+      }
       alarmService.downloadTrapAlarmFile(fileName)
     }
   },
