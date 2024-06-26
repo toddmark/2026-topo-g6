@@ -170,9 +170,6 @@ export default {
             validator: validateIp,
           },
         ],
-        port: [
-          { required: true, message: "不能为空", trigger: ["blur", "change"] },
-        ],
         username: [
           {
             required: true,

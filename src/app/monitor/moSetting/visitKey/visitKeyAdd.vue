@@ -113,8 +113,8 @@
                       </hite-form-item>
                     </hite-col>
                     <hite-col :span="12">
-                      <hite-form-item label="端口" prop="parameters.port" key="parameters.port">
-                        <el-input-number v-model="form.parameters.port" :min="1" :max="9999" :controls="false"
+                      <hite-form-item label="端口" prop="parameters.port" key="parameters.port" :required="requirePortProtocols.includes(form.protocol)">
+                        <hite-input-number v-model="form.parameters.port" :max="9999" :controls="false"
                           placeholder="请输入" style="width:100%;" />
                       </hite-form-item>
                     </hite-col>
@@ -139,8 +139,8 @@
                   </template>
                   <template v-if="form.protocol==='opcua'">
                     <hite-col :span="12">
-                      <hite-form-item label="端口" prop="parameters.port" key="parameters.port">
-                        <el-input-number v-model="form.parameters.port" :min="1" :max="8000" :controls="false" placeholder="请输入" style="width:100%;" />
+                      <hite-form-item label="端口" prop="parameters.port" key="parameters.port" required>
+                        <hite-input-number v-model="form.parameters.port" :max="8000" :controls="false" placeholder="请输入" style="width:100%;" />
                       </hite-form-item>
                     </hite-col>
 
