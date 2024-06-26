@@ -89,13 +89,13 @@ export default {
           const p1 = this.getCategoryInfo(this.form.categoryId);
           ps.push(p1)
         }
-    
+
         // 如果params中存在知识id，那么回显
         if (this.form.id) {
           const p2 = this.queryDetail(this.form.id);
           ps.push(p2)
         }
-    
+
         // 查询标签选项
         const p3 = this.queryTags();
         ps.push(p3)
@@ -208,10 +208,15 @@ export default {
           // 新增、编辑使用不同方法
           const request = ifAddMode ? kbKnowledgeService.add : kbKnowledgeService.edit;
           const form = { ...this.form };
+
+          if (typeof form.originalContent === "string" && form.originalContent.length > 61000) {
+            return this.$message.warning("内容过多，可以尝试将图片在工具栏中“插入-图片-上传”后重试");
+          }
+
           form.tags = form.tags.join(",");
 
           let content = "";
-          
+
           if (typeof form.originalContent === "string" && form.originalContent.length) {
             let divDom = document.createElement("div");
             divDom.innerHTML = form.originalContent;
@@ -220,7 +225,7 @@ export default {
           }
 
           form.content = content;
-          
+
           request(form).then(res => {
             if (res.status === 200) {
               this.$message({
