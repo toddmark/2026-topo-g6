@@ -15,57 +15,34 @@
         ref="form"
         class="content-form"
       >
-        <hite-collapse>
-          <hite-collapse-item title="资源范围" name="2">
-            <main class="content">
-              <!-- <hite-form-item label="资源条件" prop="conditions" key="conditions"
-                  v-if="form.resourceClass != null && form.resourceClass != ''">
-                  <hite-filter-panel v-model="form.conditions" :level-limit="3" :columns="properties"
-                    :headerTitles="['参数', '属性名称', '比较符', '阈值', '关联条件']"></hite-filter-panel>
-                </hite-form-item> -->
-              <hite-col :span="12">
-                <hite-form-item
-                  label="资源类型"
-                  prop="resourceClass"
-                  key="resourceClass"
-                >
-                  <el-popover
-                    placement="bottom-start"
-                    trigger="click"
-                    :visible-arrow="false"
-                  >
-                    <meta-resource
-                      ref="syncSetDialog"
-                      :panelMode="true"
-                      v-model="form.syncResourceClass"
-                      :multiple="true"
-                      checkedChildren
-                    ></meta-resource>
-                    <hite-svg-theme
-                      class="resource-choice"
-                      slot="reference"
-                      :icon="{
-                        dark: '#icon-tongbushezhi',
-                        light: '#icon-tongbushezhi',
-                      }"
-                    />
-                  </el-popover>
-                </hite-form-item>
-              </hite-col>
-              <hite-col :span="24">
-                <hite-form-item label="IP范围">
-                  <hite-ip-range
-                    ref="syncIpNetwork"
-                    v-model="form.syncIp"
-                    :multiple="true"
-                    :inputMaxWidth="222"
-                    :modes="['subnet', 'range']"
-                  ></hite-ip-range>
-                </hite-form-item>
-              </hite-col>
-            </main>
-          </hite-collapse-item>
-        </hite-collapse>
+        <main class="content">
+          <hite-col :span="12">
+            <hite-form-item
+              label="资源类型"
+              prop="resourceClass"
+              key="resourceClass"
+            >
+                <meta-resource
+                  ref="syncSetDialog"
+                  v-model="form.syncResourceClass"
+                  :multiple="true"
+                  checkedChildren
+                ></meta-resource>
+              </el-popover>
+            </hite-form-item>
+          </hite-col>
+          <hite-col :span="24">
+            <hite-form-item label="IP范围">
+              <hite-ip-range
+                ref="syncIpNetwork"
+                v-model="form.syncIp"
+                :multiple="true"
+                :inputMaxWidth="222"
+                :modes="['subnet', 'range']"
+              ></hite-ip-range>
+            </hite-form-item>
+          </hite-col>
+        </main>
       </hite-form>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeSync">取消</hite-button>
@@ -122,11 +99,8 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.resource-choice {
-  width: 24px;
-  height: 24px;
-  position: relative;
-  top: 4px;
-  cursor: pointer;
+.content {
+  padding: 20px;
+  height: 100px;
 }
 </style>

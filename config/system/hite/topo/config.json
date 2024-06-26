@@ -13,6 +13,7 @@
     "tooltip": false
   },
   "toolbar": {
-    "syncDialog": true
+    "syncDialog": true,
+    "showAddResource": true
   }
 }
