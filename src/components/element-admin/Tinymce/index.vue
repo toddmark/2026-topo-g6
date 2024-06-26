@@ -69,7 +69,7 @@ export default {
     },
     isReadOnly: {
       type: Boolean,
-      default: false,
+      default: false
     },
     category: {
       type: String,
