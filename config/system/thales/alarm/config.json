@@ -18,5 +18,9 @@
     "7": "#E52626"
   },
   "alarmRecoverEnsure": "ensure",
-  "trap_alarm_validity": 3
+  "trap_alarm_validity": 3,
+  "perfExport": false,
+  "fullExport": true,
+  "fullExportAlarmTypes": ["perf", "trap"],
+  "trapBackupExport": true
 }

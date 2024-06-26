@@ -275,6 +275,38 @@ export default {
       fileCategory: 'alarm',
       showTable: true,
       isExport: false,
+      dialogFullExportVisible: false,
+      fullExportForm: {
+        alarmTypes: this.$$hiteConfig.alarm.config.fullExportAlarmTypes,
+        dateTimeRange: null,
+      },
+      fullExportRules: {
+        alarmTypes: [
+          { required: true, message: '不能为空', trigger: 'change' }
+        ],
+      },
+      pickerOptions: {
+        disabledDate(time) {
+          return time.getTime() > Date.now();
+        },
+      },
+      dialogTrapBackupFileVisible: false,
+      dialogTrapBackupFileLoading: false,
+      trapBackupFileTableConfig: {
+        selectMode: false,
+        height: 407,
+        columns:[
+          { name: "fileName", label: "文件", width:100},
+        ],
+        operation:{
+          width: 60,
+          actions: [
+            {name: "export", label: "导出", icon: "&#xe654;", act: this.downloadBackupFile}
+          ]
+        },
+        sort: { column: 'alarmTime', order: 'desc'},
+      },
+      trapBackupPage: []
     }
 
   },
@@ -566,6 +598,78 @@ export default {
     exportAlarm() {
       this.isExport = true
       this.$refs.table.reloadData()
+    },
+    fullExportAlarm() {
+      this.dialogFullExportVisible = true
+    },
+    closeFullExportDialog() {
+      this.fullExportForm.alarmTypes = this.$$hiteConfig.alarm.config.fullExportAlarmTypes
+      this.fullExportForm.dateTimeRange = null
+      this.dialogFullExportVisible = false
+    },
+    confirmFullExport() {
+      this.$refs.fullExportForm.validate(valid => {
+        if(valid) {
+          const model = {
+            filters: [
+               {
+                 column: "alarmType",
+                 comparison: "IN",
+                 condition: "AND",
+                 params: this.fullExportForm.alarmTypes,
+                 type: "STRING"
+               }
+             ],
+             pageNum: 1,
+             pageSize: 100000,
+             sort: {
+               column: "alarmTime",
+               order: "desc",
+               type: "DATETIME"
+             }
+           }
+          let beginTime = null
+          let endTime = null
+          if(this.fullExportForm.dateTimeRange && this.fullExportForm.dateTimeRange.length > 0) {
+            beginTime = new Date(this.fullExportForm.dateTimeRange[0]).getTime()
+            endTime = new Date(this.fullExportForm.dateTimeRange[1]).getTime()
+          }
+          if(beginTime && endTime) {
+            const params = this.__formatTime(beginTime, 'yyyy-MM-DD HH:mm:ss') + ',' + this.__formatTime(endTime, 'yyyy-MM-DD HH:mm:ss')
+            model.filters.push({
+              column: "alarmTime",
+              comparison: "BT",
+              params: params,
+              condition: "AND",
+              type: "Date"
+            })
+          }
+          alarmService.downloadAlarm(model, true)
+        } else {
+          return false
+        }
+      })
+    },
+    openTrapBackupList() {
+      this.dialogTrapBackupFileVisible = true
+      this.dialogTrapBackupFileLoading = true
+      alarmService.getTrapBackupList().then(res => {
+        if (res.status === 200) {
+          this.trapBackupPage = res.data.map(value => ({fileName: value}))
+          this.dialogTrapBackupFileLoading = false
+        } else {
+          this.$errorTip(res.message)
+        }
+      })
+    },
+    closeTrapBackupList() {
+      this.dialogTrapBackupFileVisible = false
+      this.dialogTrapBackupFileLoading = false
+      this.trapBackupPage = []
+    },
+    downloadBackupFile({fileName}) {
+      this.closeTrapBackupList()
+      alarmService.downloadTrapAlarmFile(fileName)
     }
   },
 };
