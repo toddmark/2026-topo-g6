@@ -50,6 +50,7 @@ export default {
             {
               label: "启用",
               icon: "start",
+              permission: "monitor:sampling:add",
               act: this.changeStatus,
               hide: true,
               validate: (row, index) => {
@@ -59,6 +60,7 @@ export default {
             {
               label: "停用",
               icon: "stop",
+              permission: "monitor:sampling:add",
               act: this.changeStatus,
               hide: true,
               validate: (row, index) => {
