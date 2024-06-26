@@ -4,6 +4,7 @@ import { splitString, getArray } from "@/utils/index";
 import conditionTableVue from "@/app/monitor/moSetting/syslogSetting/conditionTable";
 import { syslogLevel, syslogType } from "./constant";
 import { getDefaultSamplingForm, getDefaultTrapReceiveForm, getDefaultSyslogReceiveForm } from "./utils";
+import { updateSampling } from "./utils/request";
 
 export default {
   name: 'sampling',
@@ -46,6 +47,26 @@ export default {
         ],
         operation: {
           actions: [
+            {
+              label: "启用",
+              icon: "start",
+              permission: "monitor:sampling:add",
+              act: this.changeStatus,
+              hide: true,
+              validate: (row, index) => {
+                return row.status === "0";
+              },
+            },
+            {
+              label: "停用",
+              icon: "stop",
+              permission: "monitor:sampling:add",
+              act: this.changeStatus,
+              hide: true,
+              validate: (row, index) => {
+                return row.status === "1";
+              },
+            },
             { label: "修改", icon: "edit", permission: "monitor:sampling:add", act: this.openEdit },
             {
               label: "删除", icon: "delete", permission: "monitor:sampling:add", hide:true, act: this.deleteOne, validate: (row, index) => {
@@ -202,20 +223,15 @@ export default {
     confirmEdit() {
       this.$refs.edit.validate((valid, params) => {
         if (valid) {
-          const { id, label, status, ip, description } = this.edit.data;
-          const data = { id, label, status, ip, description };
-
-          appAccoutService.update(data).then(res => {
-            if (res.status == 200) {
+          updateSampling({ data: this.edit.data })
+            .then(() => {
               this.$success("更新成功");
               this.closeEdit();
               this.loadPage();
-            } else {
-              this.$error("更新失败", res);
-            }
-          }).catch(err => {
-            this.$error("更新失败", err);
-          })
+            })
+            .catch((err) => {
+              this.$error("更新失败", err);
+            });
         }
       });
     },
@@ -554,6 +570,22 @@ export default {
         })
       }
       callback();
+    },
+    changeStatus(row) {
+      const data = {
+        ...row,
+        status: row.status === "1" ? "0" : "1",
+      };
+      const typeCN = data.status === "1" ? "启用" : "停用";
+
+      updateSampling({ data })
+        .then(() => {
+          this.$success(`${typeCN}成功`);
+          this.loadPage();
+        })
+        .catch((err) => {
+          this.$error(`${typeCN}失败`, err);
+        });
     },
   },
 };
