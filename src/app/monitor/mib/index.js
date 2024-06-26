@@ -90,6 +90,7 @@ export default {
         importForm: {
           manufacturer: "",
           fileName: "",
+          initTrapAlarmConfig: this.$$hiteConfig.mib.config.initTrapAlarmConfig
         },
         importRules: {
           manufacturer: [
@@ -578,7 +579,7 @@ export default {
             const formData = new FormData()
             formData.append('file', this.$refs.fileInput.files[0])
             
-            mibService.uploadMibFile(formData, this.importForm.manufacturer).then(res => {
+            mibService.uploadMibFile(formData, this.importForm.manufacturer, this.importForm.initTrapAlarmConfig).then(res => {
               if(res.status === 200) {
                 this.$message({
                   message: '上传成功',

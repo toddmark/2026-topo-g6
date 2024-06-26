@@ -46,9 +46,9 @@ const deleteMib = (id) => {
   })
 }
 
-const uploadMibFile = (data, manufacture) => {
+const uploadMibFile = (data, manufacture, initTrapAlarmConfig) => {
   return monitorRequest({
-    url: '/api/v1/monitor/mib/import/file?manufacture=' + manufacture ,
+    url: '/api/v1/monitor/mib/import/file?manufacture=' + manufacture + '&initTrapAlarmConfig=' + initTrapAlarmConfig ,
     method: 'post',
     data: data
   })
