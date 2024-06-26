@@ -833,8 +833,7 @@ const formatEdgeColor = (edgeModel) => {
     // 链路阻塞
     // result.stroke = "#a8a8a8";
     result.stroke = "#5dbc50";
-
-    result.lineDash = 1;
+    result.lineDash = [4];
   } else {
     result.stroke = "#5dbc50"; // green
   }
