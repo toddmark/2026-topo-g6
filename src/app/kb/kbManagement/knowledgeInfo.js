@@ -198,6 +198,11 @@ export default {
           // 新增、编辑使用不同方法
           const request = ifAddMode ? kbKnowledgeService.add : kbKnowledgeService.edit;
           const form = { ...this.form };
+
+          if (typeof form.originalContent === "string" && form.originalContent.length > 61000) {
+            return this.$message.warning("内容过多，可以尝试将图片在工具栏中“插入-图片-上传”后重试");
+          }
+
           form.tags = form.tags.join(",");
 
           let content = "";
