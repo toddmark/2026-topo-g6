@@ -10,6 +10,7 @@ const state = {
   size: Cookies.get('size') || 'medium',
   showDialog: false,
   theme: window.localStorage.getItem('theme') || 'light',
+  config: null,
   // 右上角搜索dialog
   showHelpCenterDialog: false,
   // 右上角搜索关键字
@@ -53,6 +54,9 @@ const mutations = {
   },
   SET_THEME: (state, theme) => {
     state.theme = theme;
+  },
+  SET_CONFIG: (state, config) => {
+    state.config = config;
   },
   SET_DIALOG: (state, dialog) => {
     if(dialog){
@@ -111,6 +115,9 @@ const actions = {
   },
   setTheme({ commit }, theme) {
     commit('SET_THEME', theme)
+  },
+  setConfig({ commit }, config) {
+    commit('SET_CONFIG', config);
   },
   setDialog({ commit }, dialog) {
     commit('SET_DIALOG', dialog)

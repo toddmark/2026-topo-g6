@@ -63,7 +63,6 @@ Vue.use(Fragment.Plugin)
 Vue.use(Contextmenu);
 Vue.use(tools)
 
-Vue.prototype.$$hiteConfig = Config.getConfig()
 for(const [name, func] of Object.entries(vueProtoFuns)) {
   Vue.prototype[name] = func
 }
@@ -110,8 +109,13 @@ function getOtherQuery(query) {
   }, {})
 }
 
-async function init() {
+async function initConfig () {
   await server.init(); // 系统配置，必须先执行
+  Vue.prototype.$$hiteConfig = store.state.app.config;
+}
+
+async function init() {
+  await initConfig();
   const token = getToken()
   store.dispatch('app/getSystemInfo');
   if(token) {

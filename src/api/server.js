@@ -1,3 +1,6 @@
+import store from "@/store/index.js";
+import { tryParse } from "@/utils/index";
+
 function init() {
   let promises = [];
   let p1 = new Promise((resolve, reject) => {
@@ -23,6 +26,7 @@ function init() {
     xhr.onload = function () {
       if (xhr.status == 200) {
         localStorage.setItem('hiteconfig', xhr.responseText);
+        store.dispatch("app/setConfig", tryParse(xhr.responseText, null));
         resolve(xhr.responseText);
       } else {
         reject(null);
