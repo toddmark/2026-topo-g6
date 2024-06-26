@@ -65,7 +65,7 @@ export default {
     },
     category: {
       type: String,
-      default: "",
+      default: "kb",
     },
   },
   data() {
