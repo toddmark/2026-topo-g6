@@ -177,7 +177,7 @@ export default {
       }).then(() => {
         newDeviceDervice.deleteNewDevice(id).then(res => {
           if(res.status === 200) {
-            this.$deleteInfo(res.data);
+            this.$batchInfo({ data: res.data, type: title });
             this.$refs.newDeviceTable.reloadData();
           } else {
             this.$errorTip(title+ '失败:'+res.message);
