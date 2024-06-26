@@ -9,6 +9,7 @@
 
 <script>
 import { mapState } from "vuex";
+import { upload } from "@/utils/upload";
 /**
  * docs:
  * https://panjiachen.github.io/vue-element-admin-site/feature/component/rich-editor.html#tinymce
@@ -61,7 +62,11 @@ export default {
     isReadOnly: {
       type: Boolean,
       default: false
-    }
+    },
+    category: {
+      type: String,
+      default: "",
+    },
   },
   data() {
     return {
@@ -164,6 +169,21 @@ export default {
         default_link_target: '_blank',
         link_title: false,
         nonbreaking_force_tab: true, // inserting nonbreaking space &nbsp; need Nonbreaking Space Plugin
+        images_upload_handler: async (blobInfo, succFun, failFun) => {
+          const file = blobInfo.blob();
+          const ifFileType = file instanceof File;
+
+          if (!ifFileType) {
+            return;
+          }
+
+          try {
+            const location = await upload({ file, category: this.category });
+            succFun(`ops/api/v1/icon/download/${location}`);
+          } catch (err) {
+            failFun(err);
+          }
+        },
         init_instance_callback: editor => {
           if (_this.value) {
             editor.setContent(_this.value)
