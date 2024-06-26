@@ -87,6 +87,8 @@
       @updateTopoConfig="(params) => updateTopoConfig('alarmConf', params)"
     />
 
+    <AddResource ref="addResource" :resource="addResource"/>
+
     <CleanDeletedVue
       ref="cleanDeleted"
       :deletedNodes="deletedNodes"
@@ -183,6 +185,7 @@ import TopoTool from "../childComps/TopoTool.vue";
 import RightAttrBox from "../rightAttrBox/index.vue";
 import TopoAlarm from "../childComps/TopoAlarm.vue";
 import TopoAlarmConfigVue from "../childComps/TopoAlarmConfig.vue";
+import AddResource from "../childComps/AddResource.vue";
 
 // !abandon
 // import SyncSetVue from "../childComps/sync/config.vue";
@@ -302,6 +305,7 @@ export default {
     RightAttrBox,
     TopoAlarm,
     TopoAlarmConfigVue,
+    AddResource,
     // SyncSetVue,
     // SyncVue,
     BackgroundSetVue,
@@ -367,6 +371,7 @@ export default {
       loadTopo: false,
       resizeObserver: null,
       deletedNodes: [],
+      addResource: null,
     };
   },
 

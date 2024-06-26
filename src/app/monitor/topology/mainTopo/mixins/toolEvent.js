@@ -93,6 +93,12 @@ export default {
         //   topoToolVue.showAddList = !topoToolVue.showAddList;
         //   // this.$emit("emitToolsClick", "addNode");
         //   break;
+
+        case "addResource":
+          this.$refs['addResource'].visible = true;
+          this.addResource = value;
+          break;
+
         case "addPhyNode":
           this.$refs['addPhyNode'].visible = true;
           break;

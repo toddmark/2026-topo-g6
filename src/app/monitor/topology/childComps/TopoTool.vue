@@ -286,6 +286,26 @@
 
       <!-- 添加物理图元 -->
       <fragment v-if="isEdit">
+        <el-tooltip key="addResource" content="添加资源" placement="bottom">
+          <span class="tools-item">
+            <el-popover
+              placement="bottom-start"
+              trigger="click"
+              :visible-arrow="false"
+            >
+              <div class="topo-tools-align-type-style">
+                <meta-resource
+                  v-model="addRecource"
+                  checkedChildren
+                  :disabledAbstraction="true"
+                  @change="showAddResource"
+                ></meta-resource>
+              </div>
+              <hite-svg-theme icon="#icon-xinzengshebei" slot="reference" />
+            </el-popover>
+          </span>
+        </el-tooltip>
+
         <el-tooltip
           key="addPhyNode"
           content="点击添加物理图元"
@@ -295,6 +315,7 @@
             <hite-svg-theme icon="#icon-tianjiajiedian" />
           </span>
         </el-tooltip>
+
         <el-tooltip
           key="virtualNode"
           content="拖拽添加示意图元"
@@ -868,6 +889,7 @@ export default {
       searchResult: [],
       lastSearchItem: null,
       showNodeStyle: true,
+      addRecource: null,
     };
   },
 
@@ -1351,6 +1373,10 @@ export default {
       });
       return result[0].value;
     },
+
+    showAddResource(val) {
+      this.clickToolItem('addResource', val);
+    }
   },
 };
 </script>

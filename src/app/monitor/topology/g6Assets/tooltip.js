@@ -14,9 +14,16 @@ const tooltip = (config) => {
       const model = evt.item.getModel();
       const toolPanel = document.getElementById('topo-header-tools-panel');
       const isEdit = toolPanel.getAttribute('data-isedit');
-      if ($$hiteConfig.topo.config.node.tooltip !== undefined) {
+      const type = evt.item.getType();
+
+      if (type === 'node' && $$hiteConfig.topo.config.node.tooltip !== undefined) {
         return $$hiteConfig.topo.config.node.tooltip;
       }
+
+      if (type === 'edge' && $$hiteConfig.topo.config.edge.tooltip !== undefined) {
+        return $$hiteConfig.topo.config.edge.tooltip;
+      }
+
       if (isEdit === 'true' || model.config?.hasDeleted) {
         return false;
       }
