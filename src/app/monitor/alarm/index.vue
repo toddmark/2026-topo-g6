@@ -112,7 +112,7 @@
         <hite-button @click="confirmAlarm">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="导出" :visible.sync="dialogFullExportVisible" width="680px" @close="closeFullExportDialog">
+    <hite-dialog title="导出" :visible.sync="dialogFullExportVisible" width="680px" @close="closeFullExportDialog" v-loading="fullExportLoading">
       <div class="dialog-wrapper">
         <hite-form :model="fullExportForm" :rules="fullExportRules" label-position="left" label-width="80px" ref="fullExportForm"
           class="dialog-form">

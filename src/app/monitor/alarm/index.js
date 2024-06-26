@@ -276,6 +276,7 @@ export default {
       showTable: true,
       isExport: false,
       dialogFullExportVisible: false,
+      fullExportLoading: false,
       fullExportForm: {
         alarmTypes: this.$$hiteConfig.alarm.config.fullExportAlarmTypes,
         dateTimeRange: null,
@@ -610,6 +611,7 @@ export default {
     confirmFullExport() {
       this.$refs.fullExportForm.validate(valid => {
         if(valid) {
+          this.fullExportLoading = true
           const model = {
             filters: [
                {
@@ -644,7 +646,10 @@ export default {
               type: "Date"
             })
           }
-          alarmService.downloadAlarm(model, true)
+          alarmService.downloadAlarm(model, true).finally(() => {
+            this.fullExportLoading = false
+            this.closeFullExportDialog()
+          })
         } else {
           return false
         }
@@ -668,12 +673,14 @@ export default {
       this.trapBackupPage = []
     },
     downloadBackupFile({fileName}) {
-      this.closeTrapBackupList()
       let index = fileName.indexOf('.')
       if(index >= 0) {
         fileName = fileName.slice(0, index)
       }
-      alarmService.downloadTrapAlarmFile(fileName)
+      this.dialogTrapBackupFileLoading = true
+      alarmService.downloadTrapAlarmFile(fileName).finally(() => {
+        this.dialogTrapBackupFileLoading = false
+      })
     }
   },
 };
