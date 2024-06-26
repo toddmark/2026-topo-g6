@@ -361,18 +361,24 @@ export default {
       }
     },
     handleCredentialSelect(credential) {
-      const parameters = getObject(credential.parameters);
-      const { username, password } = parameters;
+      if (credential) {
+        const parameters = getObject(credential.parameters);
+        const { username, password, port } = parameters;
 
-      this.config.params.username = username;
-      this.config.params.password = password;
+        this.config.params.username = username;
+        this.config.params.password = password;
+        this.config.params.port = port;
+        this.config.params.credential = credential.name;
+      } else {
+        this.config.params.username = "";
+        this.config.params.password = "";
+        this.config.params.port = void 0;
+        this.config.params.credential = "";
+      }
     },
     ipPickerResourceChange({ credentials }) {
       const { onvif: credential } = credentials;
-
-      if (credential) {
-        this.handleCredentialSelect(credential);
-      }
+      this.handleCredentialSelect(credential);
     },
   },
 };
