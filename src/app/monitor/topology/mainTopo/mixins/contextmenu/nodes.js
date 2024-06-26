@@ -151,9 +151,18 @@ async function contextEvent(mainTopo, type, model) {
 
     case "onvif":
       const onvifNewConfig = name2Config("onvif");
-      onvifNewConfig.params.ipAddress = model.config.resourceInfo.ip;
-      onvifNewConfig.visible = true;
-      mainTopo.onvifConfig = onvifNewConfig;
+      fetchCredential(model.resourceId, 'onvif', (res) => {
+        onvifNewConfig.visible = true;
+        if (res) {
+          onvifNewConfig.params.ipAddress = model.config.resourceInfo.ip;
+          onvifNewConfig.params.username = res.data.parameters.username;
+          onvifNewConfig.params.password = res.data.parameters.password;
+          onvifNewConfig.params.port = res.data.parameters.port;
+          onvifNewConfig.params.credential = res.data.name;
+        }
+        mainTopo.onvifConfig = onvifNewConfig;
+      })
+
       break;
 
     case "downLinkNode":

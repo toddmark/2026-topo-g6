@@ -13,6 +13,7 @@ import {
   opcuaAuthTypes,
   opcuaSecurityPolicies,
   opcuaMessageSecurityModes,
+  requirePortProtocols,
 } from "./utils/config";
 
 export default {
@@ -24,8 +25,9 @@ export default {
   },
   data() {
     const checkParamsPort = (rule, value, callback) => {
-      if (this.form.protocol === 'ssh' || this.form.protocol === 'snmp' || this.form.protocol === 'jdbc' || this.form.protocol === 'opcua') {
-        if (value == null || value == '') {
+      const port = this.form.parameters.port;
+      if (requirePortProtocols.includes(this.form.protocol)) {
+        if (port == null || port == '') {
           callback(new Error('请输入端口'));
         } else {
           callback();
@@ -70,6 +72,7 @@ export default {
       },
       hasUsernameProtocols,
       hasPasswordProtocols,
+      requirePortProtocols,
       back: {},
       rules: {
         name: [
@@ -93,7 +96,7 @@ export default {
           {required: true, validator: checkParamsUsername, trigger: 'blur'}
         ],
         'parameters.port': [
-          {required: true, validator: checkParamsPort, trigger: 'blur'}
+          { validator: checkParamsPort, trigger: 'change'}
         ],
         'parameters.communityRead': [
           {required: true, validator: checkParamsCommunity, trigger: 'blur'}

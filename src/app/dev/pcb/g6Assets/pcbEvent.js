@@ -139,6 +139,7 @@ export default {
         if ([1, 2, 3].includes(type)) {
           const width = type == 1? this.form.portIcon['electric'].width: type == 2? this.form.portIcon['optical'].width: this.form.portIcon['hybrid'].width
           const height = type == 1? this.form.portIcon['electric'].height: type == 2? this.form.portIcon['optical'].height: this.form.portIcon['hybrid'].height
+          let labelIndex = ++this.maxLabelIndex
           const [minX, minY, maxX, maxY] = [0 + width / 2, 0 + height / 2, this.form.width - width / 2, this.form.height - height / 2]; 
           let x = evt.x
           let y = evt.y
@@ -155,7 +156,7 @@ export default {
 
           const config = {
             id: `temp_${createUniqueString()}`,
-            label: this.graphData.nodes.length + 1,
+            label: labelIndex + 1,
             type: "pcb-node-design",
             direction: 1,
             x: x,

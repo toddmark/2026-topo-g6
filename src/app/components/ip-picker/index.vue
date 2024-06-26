@@ -169,9 +169,7 @@ export default {
         const credentials = await fetchCredential({ resourceId, protocols });
         this.loadingCredential = false;
 
-        if (credentials) {
-          resourceChangeData.credentials = credentials;
-        }
+        resourceChangeData.credentials = credentials;
       }
 
       this.$emit("resource-change", resourceChangeData);

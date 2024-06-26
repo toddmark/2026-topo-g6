@@ -4,7 +4,7 @@ import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
 import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
 import { protocolOptions } from "@/app/components/protocols/utils/constant";
 import resourceList from './resourceList.vue';
-import { protocol2Name, isShowTestBtn, snmp2SnmpVersion, hasUsernameProtocols, hasPasswordProtocols, opcuaAuthTypes,opcuaSecurityPolicies,opcuaMessageSecurityModes } from "./utils/config";
+import { protocol2Name, isShowTestBtn, snmp2SnmpVersion, hasUsernameProtocols, hasPasswordProtocols, opcuaAuthTypes,opcuaSecurityPolicies,opcuaMessageSecurityModes, requirePortProtocols } from "./utils/config";
 import { debounce } from "lodash";
 
 export default {
@@ -16,8 +16,9 @@ export default {
   },
   data() {
     const checkParamsPort = (rule, value, callback) => {
-      if(this.form.protocol === 'ssh' || this.form.protocol === 'snmp' || this.form.protocol === 'jdbc' || this.form.protocol === 'opcua') {
-        if (value == null || value == '') {
+      const port = this.form.parameters.port;
+      if (requirePortProtocols.includes(this.form.protocol)) {
+        if (port == null || port == '') {
           callback(new Error('请输入端口'));
         } else {
           callback();
@@ -64,6 +65,7 @@ export default {
       },
       hasUsernameProtocols,
       hasPasswordProtocols,
+      requirePortProtocols,
       back: {},
       rules: {
         name: [
@@ -82,7 +84,7 @@ export default {
           { required: true, validator: checkParamsUsername,trigger: 'blur' }
         ],
         'parameters.port': [
-          { required: true, validator: checkParamsPort, trigger: 'blur' }
+          { validator: checkParamsPort, trigger: 'change' }
         ],
         'parameters.communityRead': [
           { required: true, validator: checkParamsCommunity, trigger: 'blur' }

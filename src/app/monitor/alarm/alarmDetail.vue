@@ -13,6 +13,7 @@
           >风暴播放</hite-button
         >
         <hite-button type="primary" @click="showSnapshotData" v-if="form.alarmType == 'perf' && snapshotData">快照数据</hite-button>
+        <hite-button type="primary" @click="openTrapRuleDialog" v-if="form.alarmType == 'trap'">{{ trapRuleForm.flag == '1'? '编辑': '新增'}}Trap告警规则</hite-button>
       </div>
       <detail-ip v-if="form.alarmType == 'ip'" ref="detail"/>
       <detail-perf v-if="form.alarmType == 'perf'" ref="detail"/>
@@ -235,6 +236,175 @@
       </div>
     </hite-dialog>
     <StormAlarmPlay ref="stormAlarmPlay" />
+    <hite-dialog title="Trap告警规则" :visible.sync="trapRuleDialogVisible" width="80%" @close="closeTrapRuleDialog">
+      <div class="dialog-wrapper" v-if="form.alarmType == 'trap'" v-loading="trapRuleDialogLoading">
+        <div class="container trapSettingEdit-container">
+          <section class="main-collapse-wrapper">
+            <section class="main-content">
+              <hite-form
+                :model="trapRuleForm"
+                :rules="trapRuleRules"
+                label-position="right"
+                label-width="120px"
+                ref="trapRuleForm"
+                class="content-form"
+              >
+                <hite-collapse>
+                  <hite-collapse-item title="基本信息" name="1">
+                    <main class="content">
+                      <hite-row>
+                        <hite-col :span="12">
+                          <hite-form-item label="告警规则" prop="label">
+                            <hite-input v-model="trapRuleForm.label" placeholder="请输入"></hite-input>
+                          </hite-form-item>
+                        </hite-col>
+                        <hite-col :span="12">
+                          <hite-form-item label="标记">
+                            <hite-select v-model="trapRuleForm.flag" enum="system_flag" disabled></hite-select>
+                          </hite-form-item>
+                        </hite-col>
+                      </hite-row>
+                      <hite-row>
+                        <hite-col :span="12">
+                          <hite-form-item label="告警等级">
+                            <el-radio-group v-model="trapRuleForm.level" class="level-radios">
+                              <el-radio :label="5"><span class="urgency">紧急</span></el-radio>
+                              <el-radio :label="4"><span class="senior">高级</span></el-radio>
+                              <el-radio :label="3"><span class="lurgency">普通</span></el-radio>
+                              <el-radio :label="2"><span class="general">警告</span></el-radio>
+                              <el-radio :label="1"><span class="hint">提示</span></el-radio>
+                            </el-radio-group>
+                          </hite-form-item>
+                        </hite-col>
+                        <hite-col :span="12">
+                          <hite-form-item label="告警类型">
+                            <hite-input value="Trap告警" disabled />
+                          </hite-form-item>
+                        </hite-col>
+                      </hite-row>
+                      <hite-row>
+                        <hite-col :span="12">
+                          <hite-form-item label="SNMP版本" prop="version">
+                            <hite-select
+                              v-model="trapRuleForm.version"
+                              :options="snmpOptions"
+                            ></hite-select>
+                          </hite-form-item>
+                        </hite-col>
+                        <hite-col :span="12">
+                          <hite-form-item label="规则状态">
+                            <hite-switch
+                              :disabled="true"
+                              v-model="trapRuleForm.enable"
+                              active-text="启用"
+                              inactive-text="停用">
+                            </hite-switch>
+                          </hite-form-item>
+                        </hite-col>
+                      </hite-row>
+                      <hite-row>
+                        <hite-col :span="24">
+                          <hite-form-item label="管理IP" prop="ip">
+                            <hite-ip-range v-model="ips" :multiple="true"></hite-ip-range>
+                          </hite-form-item>
+                        </hite-col>
+                      </hite-row>
+                    </main>
+                  </hite-collapse-item>
+                  <hite-collapse-item title="告警信息" name="2">
+                    <main class="content">
+                      <hite-row v-if="trapRuleForm.version == 'V1'">
+                        <hite-col :span="12">
+                          <hite-form-item label="Trap类型">
+                            <hite-select v-model="trapRuleForm.trapType" enum="generic_trap" placeholder="请选择"></hite-select>
+                          </hite-form-item>
+                        </hite-col>
+                        <hite-col :span="12">
+                          <hite-form-item label="企业OID" prop="oid">
+                            <hite-select v-model="oids" :options="oidOptions" allow-create filterable default-first-option multiple placeholder="请选择" @change="changeOidOptions"></hite-select>
+                          </hite-form-item>
+                        </hite-col>
+                      </hite-row>
+                      <hite-row>
+                        <hite-form-item label="参数设置" prop="alarmConfig">
+                          <hite-filter-panel v-model="trapRuleForm.alarmConfig" v-if="showfilterPanel" :headerTitles="['参数', 'OID', '比较符', '阈值', '关联条件']" columnType="input"></hite-filter-panel>
+                        </hite-form-item>
+                      </hite-row>
+                    </main>
+                  </hite-collapse-item>
+                  <hite-collapse-item title="恢复信息" name="3">
+                    <main class="content">
+                      <hite-row>
+                        <hite-col :span="12">
+                          <hite-form-item label="恢复方式" prop="restoreCustom">
+                            <hite-checkbox :value="true" disabled>人工恢复</hite-checkbox>
+                            <hite-checkbox v-model="trapRuleForm.restoreCustom">自定义</hite-checkbox>
+                          </hite-form-item>
+                        </hite-col>
+                      </hite-row>
+                      <hite-row v-if="trapRuleForm.version == 'V1' && trapRuleForm.restoreCustom">
+                        <hite-col :span="12">
+                          <hite-form-item label="Trap类型">
+                            <hite-select v-model="trapRuleForm.restoreTrapType" enum="generic_trap" placeholder="请选择"></hite-select>
+                          </hite-form-item>
+                        </hite-col>
+                        <hite-col :span="12">
+                          <hite-form-item label="企业OID" prop="oid">
+                            <hite-select v-model="restoreOids" :options="restoreOidOptions" allow-create filterable default-first-option multiple placeholder="请选择" @change="changeRestoreOidOptions"></hite-select>
+                          </hite-form-item>
+                        </hite-col>
+                      </hite-row>
+                      <hite-row>
+                        <hite-form-item label="参数设置" prop="restoreConfig" v-if="trapRuleForm.restoreCustom">
+                          <hite-filter-panel v-model="trapRuleForm.restoreConfig" v-if="showfilterPanel" :headerTitles="['参数', 'OID', '比较符', '阈值', '关联条件']" columnType="input"></hite-filter-panel>
+                        </hite-form-item>
+                      </hite-row>
+                    </main>
+                  </hite-collapse-item>
+                  <hite-collapse-item title="通知方式" name="4">
+                    <main class="content">
+                      <hite-row>
+                        <hite-col :span="12">
+                          <hite-form-item label="通知方式名称" prop="noticeMethodId" key="noticeMethodId">
+                            <hite-select
+                              v-model="trapRuleForm.noticeMethodId"
+                              :options="noticeMethodOptions"
+                              placeholder="请选择"
+                              clearable
+                              filterable
+                              default-first-option
+                            ></hite-select>
+                          </hite-form-item>
+                        </hite-col>
+                        <hite-col :span="12">
+                          <hite-form-item label="告警驱动">
+                            <hite-select v-model="trapRuleForm.alarmEvent" enum="monitor_trap_handler" placeholder="请选择"></hite-select>
+                          </hite-form-item>
+                        </hite-col>
+                      </hite-row>
+                      <hite-row v-if="trapRuleForm.restoreCustom">
+                        <hite-col :span="12">
+                          <div style="height: 1px;"></div>
+                        </hite-col>
+                        <hite-col :span="12">
+                          <hite-form-item label="恢复驱动">
+                            <hite-select v-model="trapRuleForm.restoreEvent" enum="monitor_trap_handler" placeholder="请选择"></hite-select>
+                          </hite-form-item>
+                        </hite-col>
+                      </hite-row>
+                    </main>
+                  </hite-collapse-item>
+                </hite-collapse>
+              </hite-form>
+            </section>
+          </section>
+        </div>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="default" @click="closeTrapRuleDialog">取消</hite-button>
+        <hite-button @click="saveTrapRule">保存</hite-button>
+      </div>
+    </hite-dialog>
     <hite-beeper
       v-if="isBeeper && this.form.alarmStatus === 'ALARM'"
       type="timer"

@@ -947,7 +947,7 @@ export default {
 
                   this.graphData.nodes.push({
                     id: dm.id + '_' + portInfo.id,
-                    label: pcbIndex + 1,
+                    label: portInfo.num,
                     type: "port-node",
                     direction: portInfo.direction,
                     x: portX,

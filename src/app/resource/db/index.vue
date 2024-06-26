@@ -26,6 +26,14 @@
                 <hite-button v-if="hasDiscovery(current.name,true)" @click="openBatchResourceDiscovery(current.name)">刷新</hite-button>
                 <hite-button @click="exportResource" v-if="showExport">导出</hite-button>
               </template>
+              <template v-slot:row="data">
+                <hite-enum
+                  v-if="data.column.name === 'workingState'"
+                  :class="getWorkingStateColor(data.row.workingState)"
+                  :value="data.row.workingState"
+                  :enum="data.column.parameters.enum"
+                ></hite-enum>
+              </template>
             </hite-main-table>
           </div>
         </section>

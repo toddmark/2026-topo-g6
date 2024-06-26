@@ -164,6 +164,7 @@ export default {
       graph.on("canvas:drop", (evt) => {
         const type = this.dragElementType;
         if ([1, 2, 3, 4].includes(type)) { // 电口，光口，光电混合口，板卡
+          let labelIndex = null
           let minX = 0
           let minY = 0
           let maxX = 0
@@ -173,9 +174,11 @@ export default {
           if(type === 4) {
             width = 340
             height = 50
+            labelIndex = ++this.maxPcbIndex
           } else {
             width = type == 1? this.form.portIcon['electric'].width: type == 2? this.form.portIcon['optical'].width: this.form.portIcon['hybrid'].width
             height = type == 1? this.form.portIcon['electric'].height: type == 2? this.form.portIcon['optical'].height: this.form.portIcon['hybrid'].height
+            labelIndex = ++this.maxOrdinaryIndex
           }
           minX = 0 + width / 2
           minY = 0 + height / 2
@@ -193,10 +196,9 @@ export default {
           } else if (y > maxY) {  
             y = maxY
           }
-
           const config = {
             id: `temp_${createUniqueString()}`,
-            label: this.graphData.nodes.length + 1,
+            label: labelIndex + 1,
             type: "port-node-design",
             direction: 1,
             x: x,
