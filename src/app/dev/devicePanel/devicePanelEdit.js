@@ -118,7 +118,9 @@ export default {
         width: 340,
         height: 50
       },
-      pcbNode: null
+      pcbNode: null,
+      maxOrdinaryIndex: -1,
+      maxPcbIndex: -1
     }
   },
   created() {
@@ -222,18 +224,29 @@ export default {
             this.$set(this.form, 'scalingRate', 100)
           }
           this.resourceIdArr = this.form.resourceIds != null && this.form.resourceIds != '' ? this.form.resourceIds.split(',') : []
-          this.graphData.nodes = this.form.detailModelList.map((dm, index) => ({
-            id: dm.id + '',
-            label: dm.num != null && dm.num !== ''? dm.num: (index + 1),
-            type: "port-node-design",
-            direction: dm.direction,
-            x: dm.x,
-            y: dm.y,
-            portType: dm.type,
-            width: dm.width,
-            height: dm.height
-          }))
-
+          this.graphData.nodes = this.form.detailModelList.map(dm => {
+            let labelIndex = dm.num - 1
+            if(dm.type === 4) {
+              if(this.maxPcbIndex < labelIndex) {
+                this.maxPcbIndex = labelIndex
+              }
+            } else {
+              if(this.maxOrdinaryIndex < labelIndex) {
+                this.maxOrdinaryIndex = labelIndex
+              }
+            }
+            return {
+              id: dm.id + '',
+              label: dm.num,
+              type: "port-node-design",
+              direction: dm.direction,
+              x: dm.x,
+              y: dm.y,
+              portType: dm.type,
+              width: dm.width,
+              height: dm.height
+            }
+          })
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message)

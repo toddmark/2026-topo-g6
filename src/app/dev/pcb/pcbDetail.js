@@ -110,7 +110,7 @@ export default {
           this.form = res.data ? res.data : {}
           this.graphData.nodes = this.form.detailModelList.map((dm, index) => ({
             id: dm.id + '',
-            label: index + 1,
+            label: dm.num,
             type: "pcb-node-design",
             direction: dm.direction,
             x: dm.x,

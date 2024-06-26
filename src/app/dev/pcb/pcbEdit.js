@@ -94,7 +94,8 @@ export default {
       mountNodeId: this.randomName(12),
       resourceClassOptions: [],
       showBackground: false,
-      selectedItems: []
+      selectedItems: [],
+      maxLabelIndex: -1
     }
   },
   created() {
@@ -172,15 +173,21 @@ export default {
       return boardCardService.getBoardCard(this.form.id).then(res => {
         if (res.status === 200) {
           this.form = res.data ? res.data : {}
-          this.graphData.nodes = this.form.detailModelList.map((dm, index) => ({
-            id: dm.id + '',
-            label: index + 1,
-            type: "pcb-node-design",
-            direction: dm.direction,
-            x: dm.x,
-            y: dm.y,
-            portType: dm.type,
-          }))
+          this.graphData.nodes = this.form.detailModelList.map((dm, index) => {
+            let labelIndex = dm.num - 1
+            if(this.maxLabelIndex < labelIndex) {
+              this.maxLabelIndex = labelIndex
+            }
+            return {
+              id: dm.id + '',
+              label: dm.num,
+              type: "pcb-node-design",
+              direction: dm.direction,
+              x: dm.x,
+              y: dm.y,
+              portType: dm.type,
+            }
+          })
 
         } else {
           // this.$message.error(res.message);
@@ -372,7 +379,8 @@ export default {
             direction: node.direction,
             type: node.portType,
             x: node.x,
-            y: node.y
+            y: node.y,
+            num: node.label
           }))
           boardCardService.updateBoardCard(this.form).then(res => {
             if (res.status === 200) {
