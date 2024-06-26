@@ -43,7 +43,7 @@
               </hite-form-item>
             </hite-col>
 
-            <hite-col :span="12">
+            <hite-col :span="12" v-if="config.props.showCredential">
               <hite-form-item label="访问凭据" prop="credential">
                 <credential-select
                   class="credential-select"

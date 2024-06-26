@@ -268,6 +268,7 @@ export default {
 
         config.props.showVideo = false;
         config.props.showExcuteResult = true;
+        config.props.showCredential = false;
 
         config.visible = true;
         this.act = config;

@@ -159,6 +159,7 @@ export const getOnvifConfig = () => {
       metaClass: void 0,
       showVideo: true,
       showExcuteResult: false,
+      showCredential: true,
     },
   };
 };
