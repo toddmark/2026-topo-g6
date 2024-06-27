@@ -2,7 +2,7 @@ import Vue from "vue";
 import utils from "@/utils/utils";
 import iconService from "@/api/icon/iconService.js";
 import { ERROR } from "dropzone";
-const defaultAccept = [".svg", ".png", ".jpg", ".jpeg"];
+const defaultAccept = ["image/jpeg", "image/png", "image/webp", "image/gif"];
 const PER_MB_BYTES = 1048576; // 1024 * 1024
 const TEN_MB_BYTES = 10485760;
 export const UPLOAD_SUCCESS_CODE = "1";
@@ -22,9 +22,7 @@ export const upload = (params = {}) => {
 
   return new Promise((resolve) => {
     if (file) {
-      const ifAcceptFileType = acceptList.some((suffix) =>
-        utils.endsWith(file.name, suffix)
-      );
+      const ifAcceptFileType = acceptList.includes(file.type);
 
       if (!ifAcceptFileType) {
         return resolve({
