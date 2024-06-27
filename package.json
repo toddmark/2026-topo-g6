@@ -16,7 +16,7 @@
     "lint": "eslint --ext .js,.vue src",
     "release:time": "sh release.sh",
     "build:dev": "cross-env NODE_ENV=production server=dev config=hite  node build/build.js",
-    "build:prod": "cross-env NODE_ENV=production server=test config=hite  node build/build.js",
+    "build:prod": "cross-env NODE_ENV=production server=test config=thales  node build/build.js",
     "release": "npm run release:time && npm run build:prod",
     "build:stage": "vue-cli-service build --mode staging",
     "preview": "node build/index.js --preview",
