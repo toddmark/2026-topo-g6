@@ -47,7 +47,7 @@
                   </hite-select>
                 </el-col>
               </div>
-              <div v-else-if="(enumMap[filter.column] != undefined && enumMap[filter.column] != '') || filter.meta" >
+              <div v-else-if="(enumMap[filter.column] != undefined && enumMap[filter.column] != '') || (optionMap[filter.column] != undefined && optionMap[filter.column] != '') || filter.meta" >
                 <el-col :span="4">
                   <hite-select v-model="filter.comparison" :enum="'meta_comparison'" @change="changeCom({ index, filter })" first>
                   </hite-select>
