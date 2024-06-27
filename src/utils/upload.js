@@ -5,6 +5,11 @@ import { ERROR } from "dropzone";
 const defaultAccept = [".svg", ".png", ".jpg", ".jpeg"];
 const PER_MB_BYTES = 1048576; // 1024 * 1024
 const TEN_MB_BYTES = 10485760;
+export const UPLOAD_SUCCESS_CODE = "1";
+export const UPLOAD_FAIL_CODE = "2";
+export const FILE_TYPE_CODE = "3";
+export const FILE_SIZE_CODE = "4";
+export const FILE_EMPTY_CODE = "5";
 
 export const upload = (params = {}) => {
   const {
@@ -24,6 +29,7 @@ export const upload = (params = {}) => {
       if (!ifAcceptFileType) {
         return resolve({
           status: "rejected",
+          code: FILE_TYPE_CODE,
           message: "文件格式不正确，请重新上传！",
         });
       }
@@ -34,6 +40,7 @@ export const upload = (params = {}) => {
       if (mb > limitMb) {
         return resolve({
           status: "rejected",
+          code: FILE_SIZE_CODE,
           message: `文件不能超过${limitMb}M，请重新上传！`,
         });
       }
@@ -46,11 +53,13 @@ export const upload = (params = {}) => {
         if (res.status == 200) {
           resolve({
             status: "fulfilled",
+            code: UPLOAD_SUCCESS_CODE,
             data: res.data,
           });
         } else {
           resolve({
             status: "rejected",
+            code: UPLOAD_FAIL_CODE,
             message: "上传失败",
           });
         }
@@ -58,6 +67,7 @@ export const upload = (params = {}) => {
     } else {
       resolve({
         status: "rejected",
+        code: FILE_EMPTY_CODE,
         message: "文件为空",
       });
     }
