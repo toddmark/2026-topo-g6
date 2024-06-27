@@ -385,7 +385,6 @@ export default {
 
   mounted() {
     this.initTopo();
-    this.__getTopoAlarmLevel();
     // setInterval(() => {
     //   const mock = {
     //     topology_alarm: [

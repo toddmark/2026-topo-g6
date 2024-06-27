@@ -285,7 +285,9 @@
       </el-tooltip>
 
       <!-- 添加资源 -->
-      <fragment v-if="isEdit">
+      <fragment
+        v-if="isEdit && $$hiteConfig.topo.config.toolbar.showAddResource"
+      >
         <el-tooltip key="addResource" content="添加资源" placement="bottom">
           <span class="tools-item">
             <el-popover
@@ -448,7 +450,11 @@
         </span>
       </el-tooltip>
 
-      <div v-if="isEdit && graph" v-permission="handlePermission()">
+      <!-- 同步设置 thales版本 -->
+      <div
+        v-if="isEdit && graph && $$hiteConfig.topo.config.toolbar.syncDialog"
+        v-permission="handlePermission()"
+      >
         <el-tooltip key="syncDialog" content="同步设置" placement="bottom">
           <span @click="clickToolItem('syncDialog')" class="tools-item">
             <hite-svg-theme
@@ -463,7 +469,7 @@
       </div>
 
       <fragment v-if="!$$hiteConfig.topo.config.toolbar.syncDialog">
-        <!-- 同步设置 -->
+        <!-- 同步设置 hite版本 -->
         <div v-if="isEdit && graph" v-permission="handlePermission()">
           <el-tooltip key="syncSet" content="同步设置" placement="bottom">
             <span @click="clickToolItem('syncSet')" class="tools-item">
