@@ -42,8 +42,8 @@
       <el-main class="right_main_section">
         <el-container style="padding: 0; height: 100%">
           <el-header style="padding: 0px 0px; height: auto">
-            <div v-show="leftMenuSwitch" class="breadcrumb-nav">
-              <div class="menu-switch" @click="closeLeft">
+            <div class="breadcrumb-nav">
+              <div v-show="leftMenuSwitch" class="menu-switch" @click="closeLeft">
                 <svg-icon
                   :icon-class="
                     showLeft ? 'menu-drawer-pinch' : 'menu-drawer-unfold'
