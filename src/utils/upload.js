@@ -22,6 +22,7 @@ export const upload = (params = {}) => {
 
     if (!ifAcceptFileType) {
       Vue.prototype.$message({
+        customClass: "el-message-upload-file--warning",
         message: "文件格式不正确，请重新上传！",
         type: "warning",
       });
@@ -33,6 +34,7 @@ export const upload = (params = {}) => {
 
     if (mb > limitMb) {
       Vue.prototype.$message({
+        customClass: "el-message-upload-file--warning",
         message: `文件不能超过${limitMb}M，请重新上传！`,
         type: "warning",
       });
