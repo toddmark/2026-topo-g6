@@ -394,7 +394,7 @@ aside {
         > .el-table__body > tbody > tr:not(.current-row):hover>td:not(.el-table__expanded-cell) {
           background-color: var(--el-table__body-tr-hover-td-bg);
         }
-
+  
         > .el-table__body > tbody > tr.hover-row>td:not(.el-table__expanded-cell),
         > .el-table__body > tbody > tr.hover-row.current-row>td:not(.el-table__expanded-cell),
         > .el-table__body > tbody > tr.hover-row.el-table__row--striped>td:not(.el-table__expanded-cell),
@@ -928,7 +928,4 @@ div.tox-tinymce {
 //* tinymce
 div.tox-tinymce-aux {
   z-index: 5000;
-}
-.el-message-upload-file--warning {
-  z-index: 5050 !important;
 }
