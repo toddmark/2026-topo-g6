@@ -28,11 +28,13 @@ export default {
         flag: "",
         level: 1,
         oid: "",
+        alarmSpecific: "",
         restoreConfig: {},
         trapType: "",
         restoreTrapType: "",
         restoreOid: "",
         restoreCustom: false,
+        restoreSpecific: "",
         version: "",
         noticeMethodId: null
       },

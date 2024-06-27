@@ -91,6 +91,13 @@
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
+                <hite-row v-if="form.version == 'V1'">
+                  <hite-col :span="12">
+                    <hite-form-item label="企业特征码" prop="alarmSpecific">
+                      <hite-input v-model="form.alarmSpecific" placeholder="请输入"></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
                 <hite-row>
                   <hite-form-item label="参数设置" prop="alarmConfig">
                     <hite-filter-panel v-model="form.alarmConfig" v-if="showfilterPanel" :headerTitles="['参数', 'OID', '比较符', '阈值', '关联条件']" columnType="input"></hite-filter-panel>
@@ -117,6 +124,13 @@
                   <hite-col :span="12">
                     <hite-form-item label="企业OID" prop="oid">
                       <hite-select v-model="restoreOids" :options="restoreOidOptions" allow-create filterable default-first-option multiple placeholder="请选择" @change="changeRestoreOidOptions"></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                <hite-row v-if="form.version == 'V1' && form.restoreCustom">
+                  <hite-col :span="12">
+                    <hite-form-item label="企业特征码" prop="restoreSpecific">
+                      <hite-input v-model="form.restoreSpecific" placeholder="请输入"></hite-input>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
