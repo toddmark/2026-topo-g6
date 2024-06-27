@@ -224,7 +224,7 @@
                   v-model="alarmLevelSlider"
                   :step="1"
                   :min="1"
-                  :max="5"
+                  :max="Object.keys(__getTopoAlarmLevel()).length"
                   @input="alarmLevelChange"
                 >
                 </el-slider>
@@ -639,31 +639,12 @@
                 <div class="card-panel">
                   <div class="title">告警等级颜色</div>
                   <div class="item">
-                    <img
-                      src="/static/images/topo/help/alarmLevel5.svg"
-                      alt=""
-                    />
-                    <span>紧急</span>
-                    <img
-                      src="/static/images/topo/help/alarmLevel4.svg"
-                      alt=""
-                    />
-                    <span>高级</span>
-                    <img
-                      src="/static/images/topo/help/alarmLevel3.svg"
-                      alt=""
-                    />
-                    <span>普通</span>
-                    <img
-                      src="/static/images/topo/help/alarmLevel2.svg"
-                      alt=""
-                    />
-                    <span>警告</span>
-                    <img
-                      src="/static/images/topo/help/alarmLevel1.svg"
-                      alt=""
-                    />
-                    <span>提示</span>
+                    <span v-for="item in alarmLevelOptions">
+                      <span class="dot" :style="`background: ${item.color};`"
+                        >3</span
+                      >
+                      {{ item.text }}
+                    </span>
                   </div>
                 </div>
 
@@ -811,11 +792,7 @@ import {
   nodeLabelOptions,
   linkLabelOptions,
 } from "../constant.js";
-import {
-  executeAnimation,
-  formatEdgeColor,
-  isWholeNetTopo,
-} from "../g6Assets/utils.js";
+import { executeAnimation, isWholeNetTopo } from "../g6Assets/utils.js";
 import componentType from "../../moSetting/componentType";
 const SPECIAL = "~special~";
 export default {
@@ -824,8 +801,21 @@ export default {
     topoConfig: {},
     graph: {},
     currentTopoId: {},
+    alarmLevel: {},
   },
   data() {
+    const alarmOptions = this.__getTopoAlarmLevel();
+    let alarmOpsTemp = [];
+    Object.keys(alarmOptions).forEach((item) => {
+      const alarmObj = alarmOptions[item];
+      alarmOpsTemp.push({
+        color: alarmObj.color,
+        class: alarmObj.name,
+        text: alarmObj.label,
+        level: Number(item),
+      });
+    });
+
     return {
       activeType: false,
       showAddList: false,
@@ -838,37 +828,14 @@ export default {
       layoutOptions,
       searchLabel: "",
       diffs: 0,
+      alarmLevelOptions: alarmOpsTemp,
       alarmTypes: [
         {
           class: "bubble",
           text: "气泡",
           level: 0,
         },
-        {
-          class: "hint",
-          text: "提示",
-          level: 1,
-        },
-        {
-          class: "general",
-          text: "警告",
-          level: 2,
-        },
-        {
-          class: "lurgency",
-          text: "普通",
-          level: 3,
-        },
-        {
-          class: "senior",
-          text: "高级",
-          level: 4,
-        },
-        {
-          class: "urgency",
-          text: "紧急",
-          level: 5,
-        },
+        ...alarmOpsTemp,
       ],
       nodeLabelOptions,
       linkLabelOptions,
@@ -919,9 +886,7 @@ export default {
     },
   },
 
-  mounted() {
-    console.log(this.__getEnum('monitor_detector_level'))
-  },
+  mounted() {},
 
   methods: {
     clickToolItem(type, value) {
@@ -1148,13 +1113,18 @@ export default {
           if (index > 0) {
             const span = document.createElement("span");
             span.className = item.class;
+            span.style.background = item.color;
             fragment.appendChild(span);
           }
         });
 
+        const SilderLength =
+          Object.keys(this.__getTopoAlarmLevel()).length - 1 || 4;
+
         const rangeMasker = document.createElement("div");
         rangeMasker.className = "custom-slider-masker";
-        rangeMasker.style.width = (this.toolConfig.alarmLevel - 1) * 25 + "%";
+        rangeMasker.style.width =
+          (this.toolConfig.alarmLevel - 1) * (100 / SilderLength) + "%";
 
         fragment.appendChild(rangeMasker);
 
@@ -1745,6 +1715,16 @@ export default {
     }
     .offset-left {
       margin-left: 16px;
+    }
+    .dot {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      color: #fff;
+      line-height: 1;
+      text-align: center;
+      font-size: 12px;
     }
   }
   .two-columns {

@@ -3,7 +3,7 @@ import utils from "@/utils/utils";
 import { formatEdgeColor } from "../../g6Assets/utils";
 const { uuid } = utils;
 
-export const edgesToG6 = (edges) => {
+export const edgesToG6 = (edges, AlarmLevel) => {
   return edges.map((edge) => {
     edge._data = { ...edge };
     edge.source = edge.fromIp == null ? `${edge.fromId}` : edge.fromIp; // 优先使用fromIp，fromId兜底
@@ -13,7 +13,7 @@ export const edgesToG6 = (edges) => {
     edge._id = edge.id;
     edge.style = edge.style || {};
 
-    const colorStyle = formatEdgeColor(edge);
+    const colorStyle = formatEdgeColor(edge, { AlarmLevel });
 
     edge.style = {
       ...colorStyle,

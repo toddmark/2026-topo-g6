@@ -227,11 +227,11 @@ export default {
     });
     return hasAdminRole;
   },
-  __newFilter({column, comparison, params, condition, type}) {
-    return filterUtils.newFilter({column, comparison, params, condition, type})
+  __newFilter({ column, comparison, params, condition, type }) {
+    return filterUtils.newFilter({ column, comparison, params, condition, type })
   },
-  __andFilter(source, {column, comparison, params, type}) {
-    return filterUtils.andFilter(source, {column, comparison, params, type});
+  __andFilter(source, { column, comparison, params, type }) {
+    return filterUtils.andFilter(source, { column, comparison, params, type });
   },
   __andFilters(source, target, condition) {
     return filterUtils.andFilters(source, target, condition);
@@ -255,7 +255,7 @@ export default {
   __getMetaClass(name, template) {
     let metaClass = meta.getMetaClass(name, template);
     if (metaClass != null) {
-      return {...metaClass};
+      return { ...metaClass };
       //! 大数据量的时候有严重的性能问题，暂时换个语法
       // return JSON.parse(JSON.stringify(metaClass));
     } else {
@@ -325,12 +325,12 @@ export default {
     }
   },
   __washResourceIcon(list) {
-    if(list != null && list.length > 0){
-      for(let res of list){
-        if(res.icon == null || res.icon == ""){
+    if (list != null && list.length > 0) {
+      for (let res of list) {
+        if (res.icon == null || res.icon == "") {
           res.icon = this.__getMetaIcon(res.metaClass);
           let mmic = meta.getMMIcon(res.manufacturer, res.model);
-          if(mmic != null){
+          if (mmic != null) {
             res.icon = mmic;
           }
         }
@@ -356,6 +356,29 @@ export default {
   __getAlarmLevelColorValue(level) {
     return this.$$hiteConfig.alarm.config.alarmLevelColorValue[level]
   },
+
+  __getTopoAlarmLevel() {
+    const alarmOptions = this.__getEnum('monitor_detector_level')?.options;
+    const alarmLevelObj = {
+      1: { color: "#44B2FF", name: "hint", label: "提示" },
+      2: { color: "#D9C300", name: "general", label: "警告" },
+      3: { color: "#F88240", name: "lurgency", label: "普通" },
+      4: { color: "#AC2DE9", name: "senior", label: "高级" },
+      5: { color: "#F84040", name: "urgency", label: "紧急" },
+    };
+
+    alarmOptions.forEach(item => {
+      alarmLevelObj[Number(item.value)] = {
+        ...alarmLevelObj[Number(item.value)],
+        // name: this.$$hiteConfig.alarm.config.alarmLevelColor[item.value],
+        label: item.label,
+        color: this.$$hiteConfig.alarm.config.alarmLevelColorValue[item.value]
+      };
+    })
+
+    return alarmLevelObj;
+  },
+
   __formatTime(time, format) {
     if (time == null || time == "") {
       return "";
@@ -430,7 +453,7 @@ export default {
   },
   //时间戳格式化，diff单位：毫秒
   __formatDiff(diff) {
-    if(diff == null || diff === '') {
+    if (diff == null || diff === '') {
       return ''
     }
     diff = Math.floor(Number(diff) / 1000)
@@ -454,16 +477,16 @@ export default {
       s = diff - d * 86400 - h * 3600 - m * 60
     }
     let result = ''
-    if(d > 0) {
+    if (d > 0) {
       result += d + "天"
     }
-    if(h > 0) {
+    if (h > 0) {
       result += h + "时"
     }
-    if(m > 0) {
+    if (m > 0) {
       result += m + "分"
     }
-    if(s > 0) {
+    if (s > 0) {
       result += s + "秒"
     }
     return result
@@ -480,7 +503,7 @@ export default {
     // }
   },
   __formatDuration(time1, time2) {
-    if(time1 == null || time1 === '') {
+    if (time1 == null || time1 === '') {
       return ''
     }
     if (time2 == null) {
@@ -507,16 +530,16 @@ export default {
       s = now - d * 86400 - h * 3600 - m * 60
     }
     let result = ''
-    if(d > 0) {
+    if (d > 0) {
       result += d + "天"
     }
-    if(h > 0) {
+    if (h > 0) {
       result += h + "时"
     }
-    if(m > 0) {
+    if (m > 0) {
       result += m + "分"
     }
-    if(s > 0) {
+    if (s > 0) {
       result += s + "秒"
     }
     return result
@@ -552,18 +575,18 @@ export default {
     return utils.endsWith(str, suffix);
   },
   // 根据指标项是否在factor_1024.json配置文件中，判断 divisor，最多保留2位小数
-  __indicatoItemFormatUnitNumber({indicatorName, itemName, value, unit, defalutValue}) {
+  __indicatoItemFormatUnitNumber({ indicatorName, itemName, value, unit, defalutValue }) {
     let divisor = 1000
-    if(factorJson[indicatorName] && factorJson[indicatorName].includes(itemName)) {
+    if (factorJson[indicatorName] && factorJson[indicatorName].includes(itemName)) {
       divisor = 1024
     }
-    return this.__tFormatUnitNumber({value: value, unit: unit, defalutValue: defalutValue, divisor: divisor})
+    return this.__tFormatUnitNumber({ value: value, unit: unit, defalutValue: defalutValue, divisor: divisor })
   },
   //数据千进制，最多保留2位小数
-  __tFormatUnitNumber({value, unit, defalutValue=0, divisor=1000}) {
+  __tFormatUnitNumber({ value, unit, defalutValue = 0, divisor = 1000 }) {
     if (unit == null || unit == "") {
       value = parseInt(value * 100) / 100
-      if(Number.isNaN(value)) {
+      if (Number.isNaN(value)) {
         return this.__delNaN(defalutValue, unit)
       }
       return value;
@@ -575,18 +598,18 @@ export default {
         } else {
           str = defalutValue + unit;
         }
-      } else if(unit.toLowerCase() == 's') { //秒就不进行转换了
+      } else if (unit.toLowerCase() == 's') { //秒就不进行转换了
         value = parseInt(value * 100) / 100
-        if(Number.isNaN(value)) {
+        if (Number.isNaN(value)) {
           return this.__delNaN(defalutValue, unit)
         }
         str = value + unit;
-      } else if(unit.toLowerCase() == 'ms') { //ms最多转换为s
+      } else if (unit.toLowerCase() == 'ms') { //ms最多转换为s
         value = Number(value)
-        if(Number.isNaN(value)) {
+        if (Number.isNaN(value)) {
           return this.__delNaN(defalutValue, unit)
         }
-        if(value > 1000) {
+        if (value > 1000) {
           value = value / 1000
           str = parseInt(value * 100) / 100 + 's';
         } else {
@@ -594,16 +617,16 @@ export default {
         }
       } else {
         value = Number(value)
-        if(Number.isNaN(value)) {
+        if (Number.isNaN(value)) {
           return this.__delNaN(defalutValue, unit)
         }
-        str = this.__tFormatNumber({value, unit, divisor});
+        str = this.__tFormatNumber({ value, unit, divisor });
       }
       return str;
     }
   },
   // 最多保留2位小数
-  __tFormatNumber({value=0, unit, divisor=1000}) {
+  __tFormatNumber({ value = 0, unit, divisor = 1000 }) {
     if (value > divisor) {
       let u = "";
       let v = value;
@@ -631,16 +654,16 @@ export default {
       if (u != "") {
         u = u + unit.slice(1);
         v = (v / divisor);
-        return this.__tFormatNumber({value: v, unit: u, divisor});
+        return this.__tFormatNumber({ value: v, unit: u, divisor });
       }
     }
     let str = parseInt(value * 100) / 100;
     const reg = /([kmgtp]?)(bytes?)/i
-    if(reg.test(unit)) {
+    if (reg.test(unit)) {
       const ret = reg.exec(unit)
       const magnitudeStr = ret[1]
       const unitStr = ret[2]
-      if(unitStr != null) {
+      if (unitStr != null) {
         return str + unit.replaceAll(magnitudeStr, magnitudeStr.toLocaleUpperCase()).replaceAll(unitStr, 'B')
       } else {
         return str + unit.replaceAll(magnitudeStr, 'B')
@@ -667,22 +690,22 @@ export default {
 
     return result;
   },
-   // 根据指标项是否在factor_1024.json配置文件中，判断 divisor，数据千进制
-   __indicatoItemFormatUnit({indicatorName, itemName, value, unit, defalutValue, fixed=2}) {
+  // 根据指标项是否在factor_1024.json配置文件中，判断 divisor，数据千进制
+  __indicatoItemFormatUnit({ indicatorName, itemName, value, unit, defalutValue, fixed = 2 }) {
     let divisor = 1000
-    if(factorJson[indicatorName] && factorJson[indicatorName].includes(itemName)) {
+    if (factorJson[indicatorName] && factorJson[indicatorName].includes(itemName)) {
       divisor = 1024
     }
-    return this.__tFormatUnit({value: value, unit: unit, defalutValue: defalutValue, fixed: fixed, divisor: divisor})
+    return this.__tFormatUnit({ value: value, unit: unit, defalutValue: defalutValue, fixed: fixed, divisor: divisor })
   },
   //数据千进制
-  __tFormatUnit({value, unit, defalutValue=0, fixed=2, divisor=1000}) {
+  __tFormatUnit({ value, unit, defalutValue = 0, fixed = 2, divisor = 1000 }) {
     if (unit == null || unit == "") {
       value = Number(value)
-      if(Number.isNaN(value)) {
+      if (Number.isNaN(value)) {
         return this.__delNaN(defalutValue, unit)
       }
-      return value !== 0? this.__toFixed({ value, fixed }): 0;
+      return value !== 0 ? this.__toFixed({ value, fixed }) : 0;
     } else {
       let str = "";
       if (value == null) {
@@ -691,34 +714,34 @@ export default {
         } else {
           str = defalutValue + unit;
         }
-      } else if(unit.toLowerCase() == 's') { //秒就不进行转换了
+      } else if (unit.toLowerCase() == 's') { //秒就不进行转换了
         value = Number(value)
-        if(Number.isNaN(value)) {
+        if (Number.isNaN(value)) {
           return this.__delNaN(defalutValue, unit)
         }
-        str = (value !== 0? this.__toFixed({ value, fixed }): 0) + unit;
-      } else if(unit.toLowerCase() == 'ms') { //ms最多转换为s
+        str = (value !== 0 ? this.__toFixed({ value, fixed }) : 0) + unit;
+      } else if (unit.toLowerCase() == 'ms') { //ms最多转换为s
         value = Number(value)
-        if(Number.isNaN(value)) {
+        if (Number.isNaN(value)) {
           return this.__delNaN(defalutValue, unit)
         }
-        if(value > 1000) {
+        if (value > 1000) {
           value = value / 1000
           str = this.__toFixed({ value, fixed }) + 's';
         } else {
-          str = (value !== 0? this.__toFixed({ value, fixed }): 0) + unit;
+          str = (value !== 0 ? this.__toFixed({ value, fixed }) : 0) + unit;
         }
       } else {
         value = Number(value)
-        if(Number.isNaN(value)) {
+        if (Number.isNaN(value)) {
           return this.__delNaN(defalutValue, unit)
         }
-        str = this.__tFormat({value, unit, fixed, divisor});
+        str = this.__tFormat({ value, unit, fixed, divisor });
       }
       return str;
     }
   },
-  __tFormat({value=0, unit, fixed=2, divisor=1000}) {
+  __tFormat({ value = 0, unit, fixed = 2, divisor = 1000 }) {
     if (value > divisor) {
       let u = "";
       let v = value;
@@ -747,20 +770,20 @@ export default {
         u = u + unit.slice(1);
         v = this.__toFixed({ value: v / divisor, fixed })
         v = Number(v)
-        return this.__tFormat({value: v, unit: u, fixed, divisor});
+        return this.__tFormat({ value: v, unit: u, fixed, divisor });
       }
     }
-    let str = (value !== 0? this.__toFixed({ value, fixed }): 0) + "";
+    let str = (value !== 0 ? this.__toFixed({ value, fixed }) : 0) + "";
     if (str.endsWith(".00")) {
       str = str.substring(0, str.length);
     }
 
     const reg = /([kmgtp]?)(bytes?)/i
-    if(reg.test(unit)) {
+    if (reg.test(unit)) {
       const ret = reg.exec(unit)
       const magnitudeStr = ret[1]
       const unitStr = ret[2]
-      if(unitStr != null) {
+      if (unitStr != null) {
         return str + unit.replaceAll(magnitudeStr, magnitudeStr.toLocaleUpperCase()).replaceAll(unitStr, 'B')
       } else {
         return str + unit.replaceAll(magnitudeStr, 'B')
@@ -807,20 +830,20 @@ export default {
     }
   },
   //filterPanel表达式验证
-  _filterPanelValidator({expressions, columnName="属性名称", comparisonName="比较符", paramsName="参数"}) {
-     return (rule, value, callback) => {
-      if(!expressions.filters || expressions.filters.length === 0) {
+  _filterPanelValidator({ expressions, columnName = "属性名称", comparisonName = "比较符", paramsName = "参数" }) {
+    return (rule, value, callback) => {
+      if (!expressions.filters || expressions.filters.length === 0) {
         callback(new Error('请添加数据'));
       } else {
-        for(const filter of expressions.filters) {
-          if(!filter.column) {
-            callback(new Error('有'+columnName+'漏选'));
+        for (const filter of expressions.filters) {
+          if (!filter.column) {
+            callback(new Error('有' + columnName + '漏选'));
             return
-          } else if(!filter.comparison) {
-            callback(new Error('有'+comparisonName+'漏选'));
+          } else if (!filter.comparison) {
+            callback(new Error('有' + comparisonName + '漏选'));
             return
-          } else if(filter.comparison != 'IS_N' && filter.comparison != 'IS_NN' && (filter.params == null || filter.params === '' || filter.params.length === 0)) {
-            callback(new Error('有'+paramsName+'未填'));
+          } else if (filter.comparison != 'IS_N' && filter.comparison != 'IS_NN' && (filter.params == null || filter.params === '' || filter.params.length === 0)) {
+            callback(new Error('有' + paramsName + '未填'));
             return
           }
         }
@@ -936,12 +959,12 @@ export default {
   copyObject(obj) {
     return utils.copy(obj);
   },
-  changeType(val,enumValue) {
-    if (val.dataType === "number"){
+  changeType(val, enumValue) {
+    if (val.dataType === "number") {
       enumValue = +enumValue;
-    } else if (val.dataType === "boolean" && enumValue === "true"){
+    } else if (val.dataType === "boolean" && enumValue === "true") {
       enumValue = true;
-    }else if (val.dataType === "boolean" && enumValue === "false"){
+    } else if (val.dataType === "boolean" && enumValue === "false") {
       enumValue = false;
     }
     return enumValue

@@ -559,7 +559,6 @@ import jsonData from "@/app/monitor/topology/g6Assets/loading.json";
 import resourceService from "@/api/cmdb/resourceService";
 import noticeMethodService from "@/api/monitor/noticeMethodService";
 import server from "@/api/server";
-import { AlarmLevel } from "../../topology/g6Assets/utils";
 import AlarmInput from "@/app/components/alarm/input";
 
 export default {
@@ -591,7 +590,6 @@ export default {
       spanArr2: [],
       pos1: 0,
       pos2: 0,
-      AlarmLevel,
       lottieOptions: {
         jsonData,
       },

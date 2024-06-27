@@ -796,14 +796,6 @@ const Grid = {
   }
 }
 
-const AlarmLevel = {
-  1: { color: "#44B2FF", name: "hint", label: "提示" },
-  2: { color: "#D9C300", name: "general", label: "警告" },
-  3: { color: "#F88240", name: "lurgency", label: "普通" },
-  4: { color: "#AC2DE9", name: "senior", label: "高级" },
-  5: { color: "#F84040", name: "urgency", label: "紧急" },
-};
-
 const formatEdgeLabel = (edgeModel) => {
   let resultLabel = '';
   const { config } = edgeModel;
@@ -848,8 +840,9 @@ const formatEdgeLabel = (edgeModel) => {
   return resultLabel;
 }
 
-const formatEdgeColor = (edgeModel) => {
+const formatEdgeColor = (edgeModel, options) => {
   const { style, workingState, stpStatus, maxLevel } = edgeModel;
+  const { AlarmLevel } = options;
 
   let result = {
     stroke: "#5dbc50",
@@ -929,7 +922,6 @@ export {
   isFloatImgById,
   isVirtualNode,
   Grid,
-  AlarmLevel,
   formatEdgeLabel,
   formatEdgeColor,
   getPosIndex,

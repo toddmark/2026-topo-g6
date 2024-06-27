@@ -1,6 +1,5 @@
 import G6 from "@antv/g6";
 import { formatEdgeColor, getPosIndex } from "./utils";
-import { AlarmLevel } from "./utils";
 
 /**
  * ! 线路的 label 逻辑与 topoNode 不同:
@@ -19,7 +18,7 @@ const TopoEdge = (options, unregister) => {
     return;
   }
 
-  const { labelColor, alarmLevel, ref } = options;
+  const { labelColor, alarmLevel, ref, ALARMLEVEL: AlarmLevel } = options;
 
   // 公共方法
 
@@ -146,7 +145,7 @@ const TopoEdge = (options, unregister) => {
       3 用户自定义状态
       优先级 为 1 > 2 > 3
     */
-    const result = formatEdgeColor(cfg);
+    const result = formatEdgeColor(cfg, { AlarmLevel });
     path.attrs.stroke = result.stroke;
     // path.attrs.lineDash = [4] || result.lineDash;
 
@@ -263,7 +262,7 @@ const TopoEdge = (options, unregister) => {
 
     if (cfg?.config?.resourceInfo) {
       const { fromPortName, toPortName, fromPortAbbr, toPortAbbr } = config.resourceInfo;
-      const result = formatEdgeColor(cfg);
+      const result = formatEdgeColor(cfg, {AlarmLevel});
 
       let pointValue = 0.3;
       if (totalLength <= 300) {

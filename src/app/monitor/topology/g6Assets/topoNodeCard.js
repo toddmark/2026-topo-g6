@@ -1,7 +1,6 @@
 
 import G6 from "@antv/g6";
 import { nodeLabelOptions } from "../constant";
-import { AlarmLevel } from "./utils";
 
 const TopoNode = (options, unregister) => {
   if (unregister) {
@@ -9,7 +8,7 @@ const TopoNode = (options, unregister) => {
     return;
   }
 
-  const { labelColor, alarmLevel, theme, ref } = options;
+  const { labelColor, alarmLevel, theme, ref, ALARMLEVEL: AlarmLevel } = options;
   G6.registerNode(
     'topo-node-card',
     {
@@ -42,7 +41,7 @@ const TopoNode = (options, unregister) => {
         color = this.renderHaloRect(cfg, group);
 
         if (alarmCount > 0) {
-          color = AlarmLevel[maxLevel].color;
+          color = AlarmLevel[maxLevel]?.color;
         }
 
         const textTotalHeight = config?.nodeLabelType?.length * height / 3 || height / 3;

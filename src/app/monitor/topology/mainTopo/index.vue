@@ -8,6 +8,7 @@
       :topoConfig="config"
       :graph="graph"
       :currentTopoId="currentTopoId"
+      :alarmLevel="alarmLevel"
     />
     <!-- !注意，此DOM层级禁止改动，会影响查看态，编辑态。网格，背景色，背景图等功能正常显示 -->
     <vue-ruler-tool
@@ -84,6 +85,7 @@
       :topologyId="currentTopoId"
       :parent="this"
       :alarmConf="config.alarmConf"
+      :alarmLevel="__getTopoAlarmLevel()"
       @updateTopoConfig="(params) => updateTopoConfig('alarmConf', params)"
     />
 
@@ -377,11 +379,13 @@ export default {
       resizeObserver: null,
       deletedNodes: [],
       addResource: null,
+      alarmLevel: this.__getTopoAlarmLevel()
     };
   },
 
   mounted() {
     this.initTopo();
+    this.__getTopoAlarmLevel();
     // setInterval(() => {
     //   const mock = {
     //     topology_alarm: [
@@ -657,11 +661,13 @@ export default {
       registryTopoNode({
         labelColor: this.config.labelColor,
         alarmLevel: this.config.alarmLevel,
+        ALARMLEVEL: this.__getTopoAlarmLevel(),
         ref: this,
       });
       registryTopoNodeCard({
         labelColor: this.config.labelColor,
         alarmLevel: this.config.alarmLevel,
+        ALARMLEVEL: this.__getTopoAlarmLevel(),
         theme: this.$$theme,
         ref: this,
       });
@@ -672,6 +678,7 @@ export default {
       registryTopoEdge({
         labelColor: this.config.labelColor,
         alarmLevel: this.config.alarmLevel,
+        ALARMLEVEL: this.__getTopoAlarmLevel(),
         ref: this,
       });
 
@@ -1930,6 +1937,7 @@ export default {
       this.addResource = null;
       this.$refs.topoTool.addResource = null;
     },
+
   },
 
   watch: {},

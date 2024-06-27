@@ -25,10 +25,7 @@
               :prop="`dataArray.${index}.title`"
               :rules="rules.title"
             >
-              <hite-input
-                v-model="form.title"
-                :maxlength="8"
-              />
+              <hite-input v-model="form.title" :maxlength="8" />
             </hite-form-item>
             <hite-form-item label="告警等级">
               <hite-select
@@ -62,7 +59,10 @@
           </hite-col>
           <div class="operate-btn">
             <i
-              v-if="index === forms.dataArray.length - 1 && forms.dataArray.length < 4"
+              v-if="
+                index === forms.dataArray.length - 1 &&
+                forms.dataArray.length < 4
+              "
               class="add-row el-icon-plus"
               @click="clickRow('+', index)"
             ></i>
@@ -86,7 +86,6 @@
 
 <script>
 import { getTopologyAlarmConf, setTopologyAlarmConf } from "@/api/topology";
-import { AlarmLevel } from "../g6Assets/utils";
 export default {
   name: "TopoAlarmConfig",
   props: {
@@ -102,16 +101,10 @@ export default {
     updateTopoConfig: {
       type: Function,
     },
+    alarmLevel: {},
   },
 
   data() {
-    const options = [];
-    for (let item in AlarmLevel) {
-      options.push({
-        label: AlarmLevel[item].label,
-        value: Number(item),
-      });
-    }
 
     const alarmConf = this.alarmConf.map((item) => ({
       ...item,
@@ -121,7 +114,7 @@ export default {
     return {
       dialogVisible: false,
       forms: { dataArray: JSON.parse(JSON.stringify(alarmConf)) },
-      alarmLevelOptions: options,
+      alarmLevelOptions: [],
       rules: {
         title: [{ required: true, message: "不能为空", trigger: "blur" }],
       },
@@ -133,6 +126,16 @@ export default {
       if (newVal) {
         // this.getConfig();
       }
+    },
+    alarmLevel(newVal) {
+      const options = [];
+      for (let item in this.alarmLevel) {
+        options.push({
+          label: this.alarmLevel[item].label,
+          value: Number(item),
+        });
+      }
+      this.alarmLevelOptions = options;
     },
 
     dialogVisible(newVal, oldVal) {

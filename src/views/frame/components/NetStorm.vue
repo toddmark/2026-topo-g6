@@ -35,7 +35,6 @@
 
 <script>
 // 请先关闭下方窗口
-import { AlarmLevel } from "@/app/monitor/topology/g6Assets/utils";
 import utils from "@/utils/utils.js";
 
 export default {
@@ -44,7 +43,7 @@ export default {
 
   data() {
     return {
-      AlarmLevel,
+      AlarmLevel: this.__getTopoAlarmLevel(),
       alarmInfos: [],
     };
   },

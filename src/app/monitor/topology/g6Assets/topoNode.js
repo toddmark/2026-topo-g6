@@ -1,6 +1,5 @@
 import G6 from "@antv/g6";
 import { nodeLabelOptions } from "../constant";
-import { AlarmLevel } from "./utils";
 
 
 const TopoNode = (options, unregister) => {
@@ -10,7 +9,7 @@ const TopoNode = (options, unregister) => {
     return;
   }
 
-  const { labelColor, alarmLevel, ref } = options;
+  const { labelColor, alarmLevel, ref, ALARMLEVEL: AlarmLevel } = options;
 
   G6.registerNode(
     'topo-node',
@@ -488,7 +487,7 @@ const TopoNode = (options, unregister) => {
 
         const mode = ref.graph?.getCurrentMode();
 
-        alarmCount = 99;
+        // alarmCount = 99;
 
         if (
           alarmCount > 0 &&

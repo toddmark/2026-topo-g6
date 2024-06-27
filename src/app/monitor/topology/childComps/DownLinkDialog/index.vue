@@ -100,6 +100,7 @@ export default {
       linkDialog: getDefaultLinkDialog(),
       linkTableConfig,
       createLinkDialog: getDefaultCreateLinkDialog(),
+      alarmLevel: this.__getTopoAlarmLevel(),
     };
   },
   methods: {
@@ -119,7 +120,7 @@ export default {
       }
 
       const topoData = {
-        edges: edgesToG6(linkList),
+        edges: edgesToG6(linkList, this.alarmLevel),
         nodes: nodesToG6(nodeList),
       };
 
