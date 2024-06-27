@@ -188,11 +188,12 @@ export default {
             return;
           }
 
-          try {
-            const location = await upload({ file, category: this.category });
-            succFun(`ops/api/v1/icon/download/${location}`);
-          } catch (err) {
-            failFun(err);
+          const { status, data, message } = await upload({ file, category: this.category });
+
+          if (status === "fulfilled") {
+            succFun(`ops/api/v1/icon/download/${data}`);
+          } else {
+            failFun(message);
           }
         },
         init_instance_callback: (editor) => {
