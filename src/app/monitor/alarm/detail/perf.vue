@@ -805,7 +805,7 @@
                   value: indicatorItemValue,
                   unit: indicatorItem.unit,
                   keyValue: this.form.indicatorKey != null && this.form.indicatorKey !== ''? this.form.indicatorKey.split(':')[0]: '',
-                  keyValueLabel: this.form.indicatorKey != null && this.form.indicatorKey !== ''? this.form.indicatorKey.split(':')[1]: '',
+                  keyValueLabel: this.form.indicatorKey != null && this.form.indicatorKey !== ''? this.form.indicatorKey.split(':').slice(1).join(':'): '',
                   dict: indicatorItem.dict
                 })
               })
@@ -840,7 +840,7 @@
                   indicatorLabel: indicator?.label,
                   itemName: indicatorItem?.name,
                   keyValue: this.form.indicatorKey != null && this.form.indicatorKey !== ''? this.form.indicatorKey.split(':')[0]: '',
-                  keyValueLabel: this.form.indicatorKey != null && this.form.indicatorKey !== ''? this.form.indicatorKey.split(':')[1]: '',
+                  keyValueLabel: this.form.indicatorKey != null && this.form.indicatorKey !== ''? this.form.indicatorKey.split(':').slice(1).join(':'): '',
                   value: alarmValueItem?.value,
                   unit: indicatorItem?.unit || "",
                   resourceClass: this.form.resourceClass,
