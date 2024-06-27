@@ -29,6 +29,7 @@ export default {
         flag: "1",
         level: 1,
         oid: "",
+        alarmSpecific: "",
         restoreConfig: {
           filters:[]
         },
@@ -36,6 +37,7 @@ export default {
         restoreTrapType: "",
         restoreOid: "",
         restoreCustom: false,
+        restoreSpecific: "",
         version: "V1",
         noticeMethodId: null
       },
