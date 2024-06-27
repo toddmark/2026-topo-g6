@@ -454,7 +454,7 @@
         <hite-form :model="editPortForm" :rules="editPortRules" label-position="left" label-width="80px"
           ref="editDescForm" class="dialog-form">
           <hite-row>
-            <hite-form-item label="端口描述" prop="value">
+            <hite-form-item label="端口描述">
               <hite-input v-model="editPortForm.value" type="textarea" placeholder="请输入"></hite-input>
             </hite-form-item>
           </hite-row>
