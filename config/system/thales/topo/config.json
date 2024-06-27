@@ -1,13 +1,20 @@
+
 {
   "topoTree": {
-    "treeWidth": 280
-  },
-  "toolbar": {
-    "sync": {
-      "hidden": true
-    }
+    "treeWidth": 450
   },
   "topoAlarm": {
-    "position": "bottom"
+    "fixed": true
+  },
+  "node": {
+    "tooltip": false,
+    "showHalo": false
+  },
+  "edge": {
+    "tooltip": false
+  },
+  "toolbar": {
+    "syncDialog": true,
+    "showAddResource": true
   }
 }
