@@ -612,6 +612,7 @@ export default {
             })
 
           } else { //系统类型的告警规则，对应新增
+            const params = {...this.trapRuleForm, flag: '1'}
             trapSettingService.saveTrapAlarm(this.trapRuleForm).then(res => {
               if (res.status === 200) {
                 this.closeTrapRuleDialog()
