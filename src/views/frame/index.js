@@ -128,6 +128,9 @@ export default {
     this.topics.push(this.sessionDeleteTopic)
     this.initLeftMenu()
     this.initLeftMenuSwitch()
+    window.handleNoticeMethodTopic = (...args) => {
+      this.handleNoticeMethodTopic(...args);
+    };
   },
   mounted() {
     this.updateWidth()
@@ -449,7 +452,7 @@ export default {
     handleNoticeMethodTopic(data) {
       if (data) {
         const obj = getObject(data);
-        const msgList = getArray(obj[this.topic]);
+        const msgList = getArray(obj[this.noticeMethodTopic]);
         const voiceConfig = tryParse(msgList[0]);
         const { voiceEnable, noticeType } = voiceConfig;
 
