@@ -192,7 +192,11 @@ const edgesToServer = (g6EdgesData, clearId = true) => {
 }
 
 // 表结构到链路对象
-const edgesToG6 = (serverEdgesData, topoConfig, graph) => {
+const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
+  let AlarmLevel = {};
+  if(options) {
+    AlarmLevel = options.AlarmLevel;
+  }
 
   const result = [];
   serverEdgesData.forEach(item => {
@@ -321,7 +325,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph) => {
         const start = edge.config.arrow === "left";
         const end = edge.config.arrow === "right";
 
-        const result = formatEdgeColor(edge);
+        const result = formatEdgeColor(edge, {AlarmLevel});
         const currentNodes = graph?.getNodes();
 
         if (isAll || start) {

@@ -297,7 +297,7 @@
             :disabled="!tipInfoBtnEdit"
           />
         </el-collapse-item>
-        <el-collapse-item v-if="form.resourceId" name="4">
+        <el-collapse-item v-if="form.resourceId && !$$hiteConfig.topo.config.node.overContextMenu" name="4">
           <template slot="title">
             右键菜单信息
             <span

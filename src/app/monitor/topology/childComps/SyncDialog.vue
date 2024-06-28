@@ -100,6 +100,6 @@ export default {
 <style lang="scss" scoped>
 .content {
   padding: 20px;
-  height: 300px;
+  height: 200px;
 }
 </style>

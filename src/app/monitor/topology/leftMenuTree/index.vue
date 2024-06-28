@@ -131,7 +131,7 @@
             <el-tooltip
               content="新建文件夹"
               placement="bottom"
-              v-if="!data.isLeaf"
+              v-if="!data.isLeaf && data.level < 3"
               v-permission="[`monitor:topology:add`]"
             >
               <span
@@ -278,17 +278,21 @@ export default {
     getCategoryTree() {
       getCategoryTree().then((res) => {
         if (res.data.length > 0) {
-          const resortTree = (branch, parentId) => {
+          const resortTree = (branch, parentId, level) => {
             branch.forEach((item, index) => {
               if (item.children && item.children.length > 0) {
-                resortTree(item.children, item.id);
+                level++;
+                resortTree(item.children, item.id, level);
               }
               const { id, isLeaf } = item;
 
               item.treeId = `${item.id}-${item.isLeaf}`;
+              item.level = level;
+
               if (
                 !window.localStorage.getItem("currentTopoNode") &&
-                item.flag === "0" // 系统预置
+                item.flag === "0" &&
+                item.name !== "subnet" // 系统预置
               ) {
                 window.localStorage.setItem(
                   "currentTopoNode",
@@ -308,7 +312,7 @@ export default {
               }
             });
           };
-          resortTree(res.data, 0);
+          resortTree(res.data, 0, 0);
 
           // !特殊处理子网
           res.data.map((item, index) => {
@@ -394,7 +398,6 @@ export default {
             }
           } else {
             // 节点为拓扑图时
-            console.log("!!!");
             if (type === "文件夹") {
               // 添加文件夹，parentId 为 当前选中的 parentId
               paramsTreeNode.parentId = treeNode.parentId;
@@ -625,12 +628,15 @@ export default {
     },
 
     getNumber(alarmCount, level) {
+      if (!alarmCount) {
+        return;
+      }
       let num = 0;
       const result = alarmCount.filter((item) => item.level === level);
       if (result.length > 0) {
-        return result[0].count;
+        num = result[0].count;
       } else {
-        return 0;
+        num = 0;
       }
 
       if (isNaN(num)) {
@@ -643,7 +649,10 @@ export default {
     },
 
     hasSubnetAuth() {
-      return this.$store.getters.roles.includes("subnetTopology") || this.$store.getters.roles.includes("administrator");
+      return (
+        this.$store.getters.roles.includes("subnetTopology") ||
+        this.$store.getters.roles.includes("administrator")
+      );
     },
   },
 };

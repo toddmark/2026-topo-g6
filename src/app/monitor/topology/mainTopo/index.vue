@@ -379,7 +379,7 @@ export default {
       resizeObserver: null,
       deletedNodes: [],
       addResource: null,
-      alarmLevel: this.__getTopoAlarmLevel()
+      alarmLevel: this.__getTopoAlarmLevel(),
     };
   },
 
@@ -516,10 +516,30 @@ export default {
         return;
       }
 
-      // if (data.config) {
+      const initConfig = {};
+      if (data.config === null) {
+        initConfig.topoAlarm = this.$$hiteConfig.topo.config.topoAlarm.show;
+
+        if (this.$$hiteConfig.topo.config.topoAlarm.allAlarm) {
+          initConfig.alarmConf = [
+            {
+              index: "0",
+              title: "当前告警",
+              alarmLevel: [],
+              alarmStatus: "",
+              alarmType: [],
+            },
+          ];
+        }
+      }
+
+      // 三步合并
       this.config = Object.assign(
+        // 原始数据
         { ...originConfigInit },
-        // this.config,
+        // 初始化后数据
+        initConfig,
+        // 操作数据
         data.config
       );
 
@@ -642,7 +662,9 @@ export default {
           });
         })
         .finally(() => {
-          this.topoData.edges = edgesToG6(data.lines, this.config);
+          this.topoData.edges = edgesToG6(data.lines, this.config, this.graph, {
+            AlarmLevel: this.__getTopoAlarmLevel(),
+          });
           this.topoData.combos = combosToG6(data.elements, this.config);
           this.topoData.nodes = nodesToG6(data.elements);
 
@@ -1095,6 +1117,18 @@ export default {
         lines: [],
         // ...this.syncSet,
       };
+
+      if (this.$$hiteConfig.topo.config.topoAlarm.allAlarm) {
+        topologySaveData.config.alarmConf = [
+          {
+            index: "0",
+            title: "当前告警",
+            alarmLevel: [],
+            alarmStatus: "",
+            alarmType: [],
+          },
+        ];
+      }
 
       const nodes = this.graph.getNodes();
       topologySaveData.elements = nodesToServer(nodes);
@@ -1936,10 +1970,26 @@ export default {
       this.addResource = null;
       this.$refs.topoTool.addResource = null;
     },
-
   },
 
-  watch: {},
+  watch: {
+    $route(to, from) {
+      if (this.$$hiteConfig.topo.config.topoAlarm.fixed) {
+        if (this.$refs.topoAlarm) {
+          const parent = this.$refs.topoAlarm.$el.parentElement;
+          if (to.path === "/topology/index") {
+            parent.style.display = "block";
+          }
+
+          if (from.path === "/topology/index") {
+            parent.style.display = "none";
+          }
+        }
+        // this.$refs.topoAlarm
+        console.log(this.$refs.topoAlarm, this.config.topoAlarm);
+      }
+    },
+  },
 };
 </script>
 

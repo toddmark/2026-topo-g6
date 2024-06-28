@@ -1,5 +1,9 @@
 <template>
-  <div class="topo-alarm-container" ref="topoAlarm">
+  <div
+    class="topo-alarm-container"
+    ref="topoAlarm"
+    :class="$$hiteConfig.topo.config.topoAlarm.allAlarm && 'onlyAllAlarm'"
+  >
     <!-- -->
     <el-tabs
       v-model="activeName"
@@ -469,7 +473,6 @@ export default {
           this.tableConfig.total = res.data.total;
           this.tableLoaded = true;
           this.isBeeper = true;
-
         } else {
           // this.$message.error(res.message);
           this.$errorTip(res.message);
@@ -607,6 +610,7 @@ export default {
   z-index: 1;
   border-top: 1px solid var(--leftside-body-border-color);
   width: 100%;
+
   ::v-deep {
     .el-badge__content.is-fixed {
       top: -2px;
@@ -615,6 +619,14 @@ export default {
     }
     .el-tabs.el-tabs--left .el-tabs__header .el-tabs__item {
       padding: 0 24px;
+    }
+  }
+
+  &.onlyAllAlarm {
+    ::v-deep {
+      .el-tabs__header {
+        display: none;
+      }
     }
   }
 }

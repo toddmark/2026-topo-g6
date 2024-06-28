@@ -3,11 +3,14 @@
     "treeWidth": 280
   },
   "topoAlarm": {
-    "fixed": false
+    "fixed": false,
+    "show": false,
+    "allAlarm": false
   },
   "node": {
     "tooltip": true,
-    "showHalo":true
+    "showHalo":true,
+    "overContextMenu": false
   },
   "edge": {
     "tooltip":true

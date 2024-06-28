@@ -367,6 +367,8 @@ export default {
               p4.then((res) => {
                 const nowSkin = res.skin || 'light';
                 window.localStorage.setItem("theme", nowSkin);
+                this.$store.dispatch("app/setTheme", nowSkin);
+
                 const arr = ["light", "dark"];
                 arr.forEach((item) => {
                   document.body.classList.remove(item);

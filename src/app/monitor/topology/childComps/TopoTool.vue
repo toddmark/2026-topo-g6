@@ -103,7 +103,7 @@
         </span>
       </el-tooltip>
 
-      <fragment v-if="isEdit">
+      <fragment v-if="isEdit && !this.$$hiteConfig.topo.config.topoAlarm.allAlarm">
         <!-- 拓扑告警设置 -->
         <el-tooltip
           key="topoAlarmConfig"
@@ -285,10 +285,13 @@
       </el-tooltip>
 
       <!-- 添加资源 -->
-      <fragment
-        v-if="isEdit && $$hiteConfig.topo.config.toolbar.showAddResource"
-      >
-        <el-tooltip key="addResource" content="添加资源" placement="bottom">
+      <fragment v-if="isEdit">
+        <el-tooltip
+          v-if="$$hiteConfig.topo.config.toolbar.showAddResource"
+          key="addResource"
+          content="添加资源"
+          placement="bottom"
+        >
           <span class="tools-item">
             <el-popover
               placement="bottom-start"
@@ -1326,7 +1329,10 @@ export default {
     },
 
     handlePermission() {
-      return [`topology:id:${this.currentTopoId}:edit`];
+      const isTrueRole =
+        this.$store.getters.roles.includes("subnetTopology") ||
+        this.$store.getters.roles.includes("administrator");
+      return [`topology:id:${this.currentTopoId}:edit`] || isTrueRole;
       // if (this.toolConfig.name === "default_topology") {
       //   return true;
       // } else {

@@ -3,7 +3,6 @@ import G6 from '@antv/g6';
 
 const tooltip = (config) => {
   const { $$hiteConfig } = config;
-  console.log("🚀 ~ tooltip ~ $$hiteConfig:", $$hiteConfig)
 
   return new G6.Tooltip({
     offsetX: 10,

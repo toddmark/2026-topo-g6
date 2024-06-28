@@ -1,14 +1,16 @@
-
 {
   "topoTree": {
     "treeWidth": 450
   },
   "topoAlarm": {
-    "fixed": true
+    "fixed": true,
+    "show": true,
+    "allAlarm": true
   },
   "node": {
     "tooltip": false,
-    "showHalo": false
+    "showHalo": false,
+    "overContextMenu": ["real_time_alarm", "config_detail", "ping", "web"]
   },
   "edge": {
     "tooltip": false

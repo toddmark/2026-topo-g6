@@ -228,6 +228,7 @@ export const getNodes = (mainTopo, item) => {
       showContextMenu();
     } else {
 
+
       let originData = [];
       // 需要去查询预置数据
       if (!config.contextMenuInfo || (config.contextMenuInfo?.length === 0 && !config?.hasDeleted)) {
@@ -244,6 +245,13 @@ export const getNodes = (mainTopo, item) => {
               checked: item.selected,
             };
           });
+
+          const overContextMenu = mainTopo.$$hiteConfig.topo.config.node.overContextMenu;
+          if (overContextMenu) {
+            originData = originData.filter(item => {
+              return overContextMenu.includes(item.name);
+            })
+          }
 
           const menuContainer = document.getElementsByClassName("custom-topo-class")[0];
           menuContainer.style.opacity = 1;
