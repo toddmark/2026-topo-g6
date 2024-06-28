@@ -6,7 +6,7 @@ import Breadcrumb from "@/components/element-admin/Breadcrumb";
 import store from '@/store'
 import * as echarts from 'echarts';
 import { setAudioDetectFlag, getAudioDetectFlag } from "@/utils/checkAutoplaySupport";
-import { getObject, getArray, tryParse } from "@/utils/index";
+import { getObject, getArray } from "@/utils/index";
 import { levelOrderTraversal } from "@/utils/tree";
 
 const homePageMenu = {
@@ -41,7 +41,6 @@ export default {
       switchIcon: 'to-left',
       beforeLwidth: null,
       topics: ['meta_resource', 'meta_component'],
-      noticeMethodTopic: "notice_message_" + this.$store.getters.userInfo.id,
       accountRoleChangeTopic: null,
       sessionDeleteTopic: null,
       accountChangeVisible: false,
@@ -128,9 +127,6 @@ export default {
     this.topics.push(this.sessionDeleteTopic)
     this.initLeftMenu()
     this.initLeftMenuSwitch()
-    window.handleNoticeMethodTopic = (...args) => {
-      this.handleNoticeMethodTopic(...args);
-    };
   },
   mounted() {
     this.updateWidth()
@@ -449,23 +445,7 @@ export default {
         }
       }
     },
-    handleNoticeMethodTopic(data) {
-      if (data) {
-        const obj = getObject(data);
-        const msgList = getArray(obj[this.noticeMethodTopic]);
-        const voiceConfig = tryParse(msgList[0]);
-        const { voiceEnable, noticeType } = voiceConfig;
 
-        // 播放告警声音
-        if (this.$store.state.app.supportAutoplayAudio && voiceEnable) {
-          if (noticeType === "alarm") {
-            this.$refs.alarmAudio.play();
-          } else if (noticeType === "report") {
-            this.$refs.reportAudio.play();
-          }
-        }
-      }
-    },
     handleLicenseInvalid() {
       this.toLogout();
     },
