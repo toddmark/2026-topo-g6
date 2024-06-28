@@ -10,6 +10,7 @@
         style="width: 1241px; height: 353px"
       />
       <svg-icon
+        v-if="hasMenu.ifHasKbManagementMenu"
         v-permission="[`knowledge:content:add`]"
         :icon-class="
           $$theme == 'dark'
@@ -22,6 +23,7 @@
         @click="openAddKbDialog"
       />
       <svg-icon
+        v-if="hasMenu.ifHasKnowledgeMenu"
         :icon-class="
           $$theme == 'dark'
             ? 'fishbone-kb-search-dark'
@@ -41,9 +43,9 @@
               resourceId: form.resourceId != null? form.resourceId: -1,
               detectorId: form.detectorId,
             },
-            query: { 
-              alarmType: form.alarmType, 
-              source: 'alarmDetail', 
+            query: {
+              alarmType: form.alarmType,
+              source: 'alarmDetail',
               isOffAlarm: form.detectorExpression && form.detectorExpression.isOffAlarm? true: false,
               resourceIp: form.resourceIp
              },
@@ -160,6 +162,8 @@
 </template>
 <script>
   import utils from '@/utils/utils.js'
+  import { getObject, getArray } from "@/utils/index";
+  import { levelOrderTraversal } from "@/utils/tree";
 
   export default {
     props: {
@@ -180,6 +184,23 @@
     computed: {
       form() {
         return this.formData()
+      },
+      hasMenu() {
+        const menus = getObject(this.$store.state.menus);
+        const data = getArray(menus.data);
+        let ifHasKnowledgeMenu = false;
+        let ifHasKbManagementMenu = false;
+
+        levelOrderTraversal({
+          root: data,
+          cb: ({ node }) => {
+            ifHasKnowledgeMenu = ifHasKnowledgeMenu || node.name === "knowledge";
+            ifHasKbManagementMenu =
+              ifHasKbManagementMenu || node.name === "kbManagement";
+          },
+        });
+
+        return { ifHasKnowledgeMenu, ifHasKbManagementMenu };
       },
     },
     methods: {
