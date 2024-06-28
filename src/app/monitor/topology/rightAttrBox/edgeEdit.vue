@@ -256,7 +256,7 @@
           :disabled="!tipInfoBtnEdit"
         />
       </el-collapse-item>
-      <el-collapse-item v-if="form.resourceId" name="4">
+      <el-collapse-item v-if="form.resourceId && !$$hiteConfig.topo.config.edge.overContextMenu" name="4">
         <template slot="title">
           右键菜单信息
           <span
@@ -457,7 +457,9 @@ export default {
         }
         if (this.form.config.contextMenuInfo?.length > 0) {
           this.$nextTick(() => {
-            this.$refs.contextMenuList.setCheckedKeys(config.contextMenuInfo);
+            if(this.$refs.contextMenuList) {
+              this.$refs.contextMenuList.setCheckedKeys(config.contextMenuInfo);
+            }
           });
         }
 

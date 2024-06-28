@@ -10,10 +10,12 @@
   "node": {
     "tooltip": false,
     "showHalo": false,
-    "overContextMenu": ["real_time_alarm", "config_detail", "ping", "web"]
+    "overContextMenu": ["real_time_alarm", "config_detail", "ping", "web"],
+    "createStorm": false
   },
   "edge": {
-    "tooltip": false
+    "tooltip": false,
+    "overContextMenu": [1,3]
   },
   "toolbar": {
     "syncDialog": true,

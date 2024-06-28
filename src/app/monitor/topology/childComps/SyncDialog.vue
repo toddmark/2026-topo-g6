@@ -22,12 +22,11 @@
               prop="resourceClass"
               key="resourceClass"
             >
-                <meta-resource
-                  ref="syncSetDialog"
-                  v-model="form.syncResourceClass"
-                  :multiple="true"
-                ></meta-resource>
-              </el-popover>
+              <meta-resource
+                source="topo"
+                v-model="form.syncResourceClass"
+                :multiple="true"
+              ></meta-resource>
             </hite-form-item>
           </hite-col>
           <hite-col :span="24">
@@ -83,7 +82,8 @@ export default {
     },
   },
 
-  mounted() {},
+  mounted() {
+  },
 
   methods: {
     confirmSync() {

@@ -212,7 +212,7 @@ export const getNodes = (mainTopo, item) => {
 
   // 运行态
   if (mode === 'default') {
-    if (nodes.length >= 2 && mode === 'default') {
+    if (nodes.length >= 2 && mode === 'default' && mainTopo.$$hiteConfig.topo.config.node.createStorm) {
       result.push({
         label: "创建网络风暴规则",
         onClick: () => {

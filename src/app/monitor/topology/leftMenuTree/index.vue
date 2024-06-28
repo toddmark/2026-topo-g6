@@ -64,6 +64,7 @@
             <use xlink:href="#icon-tu"></use>
           </svg>
           <span
+            :title="data.label"
             class="label-text"
             :class="
               $$hiteConfig.topo.config.topoTree.treeWidth > 280 && 'width150'
@@ -74,7 +75,9 @@
         <div class="node-operate">
           <div
             class="level-dot-panel"
-            v-if="$$hiteConfig.topo.config.topoTree.treeWidth > 280 && data.isLeaf"
+            v-if="
+              $$hiteConfig.topo.config.topoTree.treeWidth > 280 && data.isLeaf
+            "
           >
             <span class="level-dot one"
               ><span class="font"> {{ getNumber(data.alarmCount, 7) }} </span>

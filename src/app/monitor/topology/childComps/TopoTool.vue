@@ -1196,7 +1196,7 @@ export default {
         } else {
           let label = "";
           // 物理
-          if (config.resourceInfo) {
+          if (config.resourceInfo && config.nodeLabelType) {
             for (let i = 0; i < config.nodeLabelType.length; i++) {
               let index = 0;
               const whichLabel = config.nodeLabelType[i];
