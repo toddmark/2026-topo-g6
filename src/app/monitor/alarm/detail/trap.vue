@@ -125,6 +125,16 @@
                 </hite-form-item>
               </hite-col>
             </hite-row>
+            <hite-row v-if="form.alarmValue && form.alarmValue.version == 'V1'">
+              <hite-col :span="12">
+                <hite-form-item label="企业特征码" prop="specificTrap">
+                  <hite-input
+                    :value="form.alarmValue && form.alarmValue.specificTrap"
+                    readonly
+                  ></hite-input>
+                </hite-form-item>
+              </hite-col>
+            </hite-row>
             <hite-row>
               <hite-form-item label="">
                 <hite-static-table
@@ -165,6 +175,13 @@
                     :value="form.alarmValue && form.alarmValue.ruleOid"
                     readonly
                   ></hite-input>
+                </hite-form-item>
+              </hite-col>
+            </hite-row>
+            <hite-row v-if="form.alarmValue && form.alarmValue.version == 'V1'">
+              <hite-col :span="12">
+                <hite-form-item label="企业特征码" prop="ruleSpecificTrap">
+                  <hite-input :value="form.alarmValue && form.alarmValue.ruleSpecificTrap" readonly></hite-input>
                 </hite-form-item>
               </hite-col>
             </hite-row>
