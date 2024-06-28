@@ -1,16 +1,27 @@
 export const getNodes = (mainTopo, item) => {
   const model = item.getModel();
-  console.log("🚀 ~ getNodes ~ model:", model)
   let { config } = model;
 
   let result = [];
-  const RIGHT_MENU = [
+  const originContextMenu = [
     { id: 1, label: "当前告警", checked: true },
     { id: 2, label: "性能详情", checked: true },
-    { id: 3, label: "配置详情", checked: true },
-  ];
+    { id: 3, label: "配置详情", checked: true }];
+  let RIGHT_MENU = [];
+  const overContextMenu = mainTopo.$$hiteConfig.topo.config.edge.overContextMenu;
+  if (overContextMenu) {
+    RIGHT_MENU = overContextMenu.map(item => {
+      return originContextMenu.find(originItem => originItem.id === item);
+    })
+  } else {
+    RIGHT_MENU = originContextMenu
+  }
 
-  if (!config.contextMenuInfo || config?.contextMenuInfo.length === 0) {
+  if (!overContextMenu) {
+    if (!config.contextMenuInfo || config?.contextMenuInfo.length === 0) {
+      config.contextMenuInfo = RIGHT_MENU;
+    }
+  } else {
     config.contextMenuInfo = RIGHT_MENU;
   }
 
