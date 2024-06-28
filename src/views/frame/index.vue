@@ -150,6 +150,9 @@
       :topics="`login_out_${token}`"
       @beep="tokenExpired"
     ></hite-beeper>
+    <hite-beeper type="websocket" :topics="noticeMethodTopic" @beep="handleNoticeMethodTopic"></hite-beeper>
+    <audio ref="alarmAudio" :loop="false" src="/static/media/alarm-baritone.mp3" preload="auto"></audio>
+    <audio ref="reportAudio" :loop="false" src="/static/media/ding.mp3" preload="auto"></audio>
   </el-container>
 </template>
 
