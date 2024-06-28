@@ -261,7 +261,7 @@
                         </hite-col>
                         <hite-col :span="12">
                           <hite-form-item label="标记">
-                            <hite-select v-model="trapRuleForm.flag" enum="system_flag" disabled></hite-select>
+                            <hite-select value="1" enum="system_flag" disabled></hite-select>
                           </hite-form-item>
                         </hite-col>
                       </hite-row>
