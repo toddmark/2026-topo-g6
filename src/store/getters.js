@@ -18,6 +18,7 @@ const getters = {
   errorLogs: state => state.errorLog.logs,
   categories: state => state.menu.categories,
   menus: state => state.menus.menus,
+  homeMenuName: state => state.menu.homeMenu.name,
   showLeftMenu: state => state.menu.showLeftMenu,
   leftMenuSwitch: state => state.menu.leftMenuSwitch,
   childrenMenus: state => state.menus.childrenMenus,

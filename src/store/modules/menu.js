@@ -7,6 +7,7 @@ const state = {
     chirldren:[],
     name:""
   },
+  homeMenu: {},
   showLeftMenu: true,
   leftMenuSwitch: true,
 }
@@ -21,6 +22,9 @@ const mutations = {
   SET_MENUITEM: (state, menuItem) => {
     state.menuItem = Object.assign({}, menuItem)
   },
+  SET_HOME_MENU: (state, homeMenu) => {
+    state.homeMenu = homeMenu;
+  },
   SET_SHOW_LEFT_MENU: (state, showLeftMenu) => {
     state.showLeftMenu = showLeftMenu
   },
@@ -32,6 +36,9 @@ const mutations = {
 const actions = {
   GetMenus({commit}, state) {
       commit('SET_MENUS', state)
+  },
+  setHomeMenu({ commit }, homeMenu) {
+    commit('SET_HOME_MENU', homeMenu);
   },
   SET_MENU_ITEM({commit}, menuItem) {
     commit('SET_MENUITEM', menuItem)
