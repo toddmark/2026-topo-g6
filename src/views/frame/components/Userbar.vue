@@ -5,7 +5,7 @@
     <div v-if="$$hiteConfig.global.config.helpCenter" class="search-wrapper" @click="openHelpCenterDialog">
       <i class="iconfont">&#xe683;</i>
     </div>
-    <user-message v-show="$$hiteConfig.global.config.userMessage && false"></user-message>
+    <user-message v-show="$$hiteConfig.global.config.userMessage"></user-message>
     <div class="userbar-right">
       <div class="avatar-wraper" @click="openUserInfoDialog">
         <div class="avater-img">
