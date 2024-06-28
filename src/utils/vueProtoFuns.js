@@ -255,9 +255,7 @@ export default {
   __getMetaClass(name, template) {
     let metaClass = meta.getMetaClass(name, template);
     if (metaClass != null) {
-      return { ...metaClass };
-      //! 大数据量的时候有严重的性能问题，暂时换个语法
-      // return JSON.parse(JSON.stringify(metaClass));
+      return JSON.parse(JSON.stringify(metaClass));
     } else {
       return null;
     }
