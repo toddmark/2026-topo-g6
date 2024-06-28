@@ -483,8 +483,13 @@ export default {
       this.graph.destroy();
       this.graph = null;
     }
-    this.resizeObserver.disconnect();
-    this.resizeObserver = null;
+    if (this.resizeObserver) {
+      this.resizeObserver.disconnect();
+      this.resizeObserver = null;
+    }
+    if (this.$refs.topoAlarm) {
+      this.$refs.topoAlarm.$el.parentElement.remove();
+    }
   },
 
   updated() {},

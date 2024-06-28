@@ -1085,7 +1085,7 @@ export default {
     },
 
     alarmLevelChange(val) {
-      console.log("🚀 ~ alarmLevelChange ~ val:", val);
+
       const alarmLength = Object.keys(this.__getTopoAlarmLevel()).length;
 
       if (this.alarmLevelRadio === 0) {
