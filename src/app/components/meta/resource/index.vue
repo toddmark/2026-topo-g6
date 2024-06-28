@@ -269,6 +269,7 @@ export default {
       let rt = this.root == "" ? "Resource" : this.root;
       // console.log(rt);
       let res = this.__getMetaClass(rt);
+      res = JSON.parse(JSON.stringify(res)) // 此处的meta数据是从store中获取的，全局共享，不能直接修改
       this.options.splice(0, this.options.length);
 
       if (res && res.children && res.children.length > 0) {
