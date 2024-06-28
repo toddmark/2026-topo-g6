@@ -870,7 +870,7 @@ export default {
       lastSearchItem: null,
       showNodeStyle: true,
       addResource: null,
-    showAlarmSliderTip: true,
+      showAlarmSliderTip: true,
     };
   },
 
@@ -1085,7 +1085,6 @@ export default {
     },
 
     alarmLevelChange(val) {
-
       const alarmLength = Object.keys(this.__getTopoAlarmLevel()).length;
 
       if (this.alarmLevelRadio === 0) {
@@ -1370,6 +1369,10 @@ export default {
           return true;
         }
       });
+      if (result.length === 0) {
+        console.log(type, result);
+        return;
+      }
       return result[0].value;
     },
 
