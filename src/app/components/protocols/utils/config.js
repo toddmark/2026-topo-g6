@@ -149,7 +149,7 @@ export const getOnvifConfig = () => {
       ipAddress: "",
       username: "",
       password: "",
-      port: 9999,
+      port: void 0,
       // ipAddress: "192.168.200.100",
       // username: "operator",
       // password: "Hitecam9",
