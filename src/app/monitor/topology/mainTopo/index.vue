@@ -1986,7 +1986,6 @@ export default {
           }
         }
         // this.$refs.topoAlarm
-        console.log(this.$refs.topoAlarm, this.config.topoAlarm);
       }
     },
   },

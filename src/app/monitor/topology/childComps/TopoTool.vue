@@ -103,7 +103,9 @@
         </span>
       </el-tooltip>
 
-      <fragment v-if="isEdit && !this.$$hiteConfig.topo.config.topoAlarm.allAlarm">
+      <fragment
+        v-if="isEdit && !this.$$hiteConfig.topo.config.topoAlarm.allAlarm"
+      >
         <!-- 拓扑告警设置 -->
         <el-tooltip
           key="topoAlarmConfig"
@@ -224,8 +226,9 @@
                   v-model="alarmLevelSlider"
                   :step="1"
                   :min="1"
-                  :max="Object.keys(__getTopoAlarmLevel()).length"
+                  :max="Object.keys(__getTopoAlarmLevel()).length + 1"
                   @input="alarmLevelChange"
+                  :show-tooltip="showAlarmSliderTip"
                 >
                 </el-slider>
               </div>
@@ -867,6 +870,7 @@ export default {
       lastSearchItem: null,
       showNodeStyle: true,
       addResource: null,
+    showAlarmSliderTip: true,
     };
   },
 
@@ -1077,10 +1081,13 @@ export default {
         (item) => item.level === Number(val)
       );
 
-      return filterVal ? filterVal.text : " ";
+      return filterVal ? filterVal.text : "-";
     },
 
     alarmLevelChange(val) {
+      console.log("🚀 ~ alarmLevelChange ~ val:", val);
+      const alarmLength = Object.keys(this.__getTopoAlarmLevel()).length;
+
       if (this.alarmLevelRadio === 0) {
         this.toolConfig.alarmLevel = 0;
       } else {
@@ -1089,19 +1096,25 @@ export default {
       if (val === 1) {
         this.alarmLevelSlider = 1;
       }
-      if (val === 6) {
-        this.alarmLevelSlider = 5;
+      if (val === alarmLength + 1) {
+        this.toolConfig.alarmLevel = alarmLength;
+        this.alarmLevelSlider = alarmLength;
+        this.showAlarmSliderTip = false;
+      } else {
+        this.showAlarmSliderTip = true;
       }
 
       const rangeMasker = document.getElementsByClassName(
         "custom-slider-masker"
       )[0];
+      const SilderLength = alarmLength || 5;
+      const singleSpanWidth = (100 / SilderLength).toFixed(2);
       if (rangeMasker) {
         const max =
-          this.toolConfig.alarmLevel - 1 < 5
+          this.toolConfig.alarmLevel - 1 < SilderLength
             ? this.toolConfig.alarmLevel - 1
-            : 4;
-        rangeMasker.style.width = max * 25 + "%";
+            : this.toolConfig.alarmLevel;
+        rangeMasker.style.width = (val - 1) * singleSpanWidth + "%";
       }
     },
 
@@ -1114,6 +1127,9 @@ export default {
         sliderContainer.getElementsByClassName("el-slider__runway")[0];
 
       const isExist = sliderContainer.getElementsByClassName("custom-range")[0];
+      const SilderLength = Object.keys(this.__getTopoAlarmLevel()).length || 5;
+      const singleSpanWidth = (100 / SilderLength).toFixed(2);
+
       if (!isExist) {
         const customRange = document.createElement("div");
         customRange.className = "custom-range";
@@ -1123,17 +1139,15 @@ export default {
             const span = document.createElement("span");
             span.className = item.class;
             span.style.background = item.color;
+            span.style.width = `${singleSpanWidth}%`;
             fragment.appendChild(span);
           }
         });
 
-        const SilderLength =
-          Object.keys(this.__getTopoAlarmLevel()).length - 1 || 4;
-
         const rangeMasker = document.createElement("div");
         rangeMasker.className = "custom-slider-masker";
-        rangeMasker.style.width =
-          (this.toolConfig.alarmLevel - 1) * (100 / SilderLength) + "%";
+        var temp = (this.toolConfig.alarmLevel - 1) * singleSpanWidth + "%";
+        rangeMasker.style.width = temp;
 
         fragment.appendChild(rangeMasker);
 
@@ -1332,7 +1346,7 @@ export default {
       const isTrueRole =
         this.$store.getters.roles.includes("subnetTopology") ||
         this.$store.getters.roles.includes("administrator");
-      return [`topology:id:${this.currentTopoId}:edit`] || isTrueRole;
+      return isTrueRole || [`topology:id:${this.currentTopoId}:edit`];
       // if (this.toolConfig.name === "default_topology") {
       //   return true;
       // } else {
@@ -1636,6 +1650,11 @@ export default {
     width: 100%;
     height: 6px;
     top: -8px;
+    span:last-child {
+      width: 50px;
+      height: 50px;
+      display: block;
+    }
     span {
       position: relative;
       display: inline-block;
@@ -1654,32 +1673,24 @@ export default {
         z-index: 1;
       }
     }
-    .hint {
-      border-top-left-radius: 4px;
-      border-bottom-left-radius: 4px;
-      background-color: #44b2ff;
-    }
-    .general {
-      background-color: #f2eb40;
-    }
-    .lurgency {
-      background-color: #f88240;
-    }
-    .senior {
-      background-color: #ac2de9;
-    }
+    // .hint {
+    //   border-top-left-radius: 4px;
+    //   border-bottom-left-radius: 4px;
+    //   background-color: #44b2ff;
+    // }
+    // .general {
+    //   background-color: #f2eb40;
+    // }
+    // .lurgency {
+    //   background-color: #f88240;
+    // }
+    // .senior {
+    //   background-color: #ac2de9;
+    // }
+    // .urgency {
+    //   background-color: #f84040;
+    // }
 
-    .urgency {
-      position: absolute;
-      top: 7px;
-      right: -40px;
-      background-color: #f84040;
-      border-top-right-radius: 4px;
-      border-bottom-right-radius: 4px;
-      &:after {
-        display: none;
-      }
-    }
     .custom-slider-masker {
       position: absolute;
       left: 0;

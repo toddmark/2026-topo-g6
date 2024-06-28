@@ -15,7 +15,6 @@ function checkPermission(el, binding, vnode) {
 
   if (ifArray) {
     const targetPermissions = value;
-
     hasPermission = permissions.some((perm) => {
       return targetPermissions.includes(perm);
     });
