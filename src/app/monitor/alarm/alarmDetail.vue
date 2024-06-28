@@ -3,9 +3,10 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button @click="goback">返回</hite-button>
-        <hite-button @click="openConfirmRecoverDialog" permission="monitor:alarm:recover" v-if="form.alarmStatus === 'ALARM'"
+        <hite-button @click="openConfirmRecoverDialog" permission="monitor:alarm:recover" v-if="form.alarmStatus === 'ALARM' && $$hiteConfig.alarm.config.alarmRecoverEnsure == 'recover'"
           >恢复</hite-button
         >
+        <hite-button @click="ensureAlarm" permission="monitor:alarm:recover" v-if="$$hiteConfig.alarm.config.alarmRecoverEnsure == 'ensure'">确认</hite-button>
         <hite-button
           v-if="form.alarmType === 'storm'"
           type="primary"

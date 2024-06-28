@@ -680,5 +680,28 @@ export default {
         })
       }
     },
+    ensureAlarm() {
+      this.$hiteConfirm('确认告警吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        alarmService.ensureAlarm(this.form.id).then(res => {
+          if (res.status === 200) {
+            this.$message({
+              message: '确认成功',
+              type: 'success',
+            });
+          } else {
+            this.$errorTip(res.message)
+          }
+        })
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消操作'
+        })
+      })
+    }
   },
 };
