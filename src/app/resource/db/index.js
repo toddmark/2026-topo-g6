@@ -364,25 +364,12 @@ export default {
                     act: this.rowAction
                   }]
               };
-              if(this.$$hiteConfig.resource.config.showWorkingStateCol) {
-                const columns = res.data.tableConfig.columns
-                if(columns.findIndex(col => col.name == 'workingState') < 0) {
-                  columns.push({
-                    description: "",
-                    label: "运行状态",
-                    name: "workingState",
-                    parameters: {
-                      enum: "monitor_working_state"
-                    },
-                    search: true,
-                    sortable: true,
-                    type: "template",
-                    width: 120,
-                    widthFixed: true
-                  })
-                }
-              }
               let tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);
+              tableConfig.columns.forEach(col => {
+                if(col.name === 'workingState') {
+                  col.type = 'template'
+                }
+              })
               tableConfig.refresh = { topics: "meta_object_resource_change" };
               this.tableConfig = tableConfig;
               this.tableLoaded = true;
