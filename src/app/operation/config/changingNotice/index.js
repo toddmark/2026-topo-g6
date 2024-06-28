@@ -79,9 +79,6 @@ export default {
               icon: "edit",
               act: this.edit,
               permission: "configBackup:notice:edit",
-              validate: (row, index) => {
-                return row.enable == false && row.flag != "0";
-              },
             },
             {
               label: "删除",
