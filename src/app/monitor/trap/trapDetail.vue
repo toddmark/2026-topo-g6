@@ -21,8 +21,6 @@
                       <hite-input v-model="form.label" readonly></hite-input>
                     </hite-form-item>
                   </hite-col>
-                </hite-row>
-                <hite-row>             
                   <hite-col :span="12">
                     <hite-form-item label="资源类型" prop="resourceClass">
                       <resource-meta
@@ -38,12 +36,18 @@
                     <hite-form-item label="Enterprise/OID" prop="oid">
                       <hite-input v-model="form.oid" readonly></hite-input>
                     </hite-form-item>
-                  </hite-col>
-                </hite-row>
-                <hite-row>
+                  </hite-col>           
                   <hite-col :span="12">
                     <hite-form-item label="资源名称" prop="resourceId">
                       <resource-picker v-model="form.resourceId" :meta="'Resource'" :readonly="true" :composeData="getDefaultResource" recheck></resource-picker>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12" v-if="form.version == 'V1'">
+                    <hite-form-item label="企业特征码" prop="specificTrap">
+                      <hite-input
+                        :value="form.specificTrap"
+                        readonly
+                      ></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
@@ -55,8 +59,6 @@
                       ></hite-select>
                     </hite-form-item>
                   </hite-col>
-                </hite-row>
-                <hite-row>
                   <hite-col :span="12" v-if="form.resourceClass == null || form.resourceClass == ''">
                     <hite-form-item label="IP" prop="manageipIp">
                       <hite-input v-model="form.ip" readonly></hite-input>
@@ -72,8 +74,6 @@
                       <hite-input-password v-model="form.community" readonly></hite-input-password>
                     </hite-form-item>
                   </hite-col>               
-                </hite-row>
-                <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="发送地址" prop="ip">
                       <hite-input v-model="form.ip" readonly></hite-input>
