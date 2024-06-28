@@ -22,6 +22,7 @@ import DetailPerf from '@/app/monitor/alarm/detail/perf.vue';
 import DetailStorm from '@/app/monitor/alarm/detail/storm.vue';
 import DetailSyslog from '@/app/monitor/alarm/detail/syslog.vue';
 import DetailTrap from '@/app/monitor/alarm/detail/trap.vue';
+import AlarmInput from '@/app/components/alarm/input';
 
 export default {
   name: 'alarmDetail',
@@ -35,7 +36,8 @@ export default {
     DetailPerf,
     DetailStorm,
     DetailSyslog,
-    DetailTrap
+    DetailTrap,
+    AlarmInput
   },
   provide() {
     return {

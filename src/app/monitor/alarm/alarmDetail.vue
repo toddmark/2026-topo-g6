@@ -237,7 +237,7 @@
       </div>
     </hite-dialog>
     <StormAlarmPlay ref="stormAlarmPlay" />
-    <hite-dialog title="Trap告警规则" :visible.sync="trapRuleDialogVisible" width="80%" @close="closeTrapRuleDialog">
+    <hite-dialog title="Trap告警规则" :visible.sync="trapRuleDialogVisible" width="1700px" @close="closeTrapRuleDialog">
       <div class="dialog-wrapper" v-if="form.alarmType == 'trap'" v-loading="trapRuleDialogLoading">
         <div class="container trapSettingEdit-container">
           <section class="main-collapse-wrapper">
@@ -268,13 +268,7 @@
                       <hite-row>
                         <hite-col :span="12">
                           <hite-form-item label="告警等级">
-                            <el-radio-group v-model="trapRuleForm.level" class="level-radios">
-                              <el-radio :label="5"><span class="urgency">紧急</span></el-radio>
-                              <el-radio :label="4"><span class="senior">高级</span></el-radio>
-                              <el-radio :label="3"><span class="lurgency">普通</span></el-radio>
-                              <el-radio :label="2"><span class="general">警告</span></el-radio>
-                              <el-radio :label="1"><span class="hint">提示</span></el-radio>
-                            </el-radio-group>
+                            <alarm-input  v-model="trapRuleForm.level" />
                           </hite-form-item>
                         </hite-col>
                         <hite-col :span="12">

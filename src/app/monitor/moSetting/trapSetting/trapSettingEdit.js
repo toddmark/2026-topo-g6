@@ -1,10 +1,12 @@
 import trapSettingService from '@/api/monitor/trapSettingService.js';
 import noticeMethodService from "@/api/monitor/noticeMethodService";
+import AlarmInput from '@/app/components/alarm/input';
 import { debounce } from "lodash";
 
 export default {
   name: 'trapSettingEdit',
   components: {
+    AlarmInput
   },
   data() {
     var validateAlarmConfig = (rule, value, callback) => {

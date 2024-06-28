@@ -62,27 +62,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="告警等级">
-                      <el-radio-group
-                        v-model="form.alarmLevel"
-                        class="level-radios"
-                        :disabled="ifDetailMode"
-                      >
-                        <el-radio :label="5"
-                          ><span class="urgency">紧急</span></el-radio
-                        >
-                        <el-radio :label="4"
-                          ><span class="senior">高级</span></el-radio
-                        >
-                        <el-radio :label="3"
-                          ><span class="lurgency">普通</span></el-radio
-                        >
-                        <el-radio :label="2"
-                          ><span class="general">警告</span></el-radio
-                        >
-                        <el-radio :label="1"
-                          ><span class="hint">提示</span></el-radio
-                        >
-                      </el-radio-group>
+                      <alarm-input  v-model="form.alarmLevel" :disabled="ifDetailMode"/>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
@@ -224,12 +204,14 @@ import { syslogLevel, syslogType } from "../sampling/constant";
 import conditionTableVue from "./conditionTable.vue";
 import syslogSettingService from "@/api/monitor/syslogSettingService.js";
 import noticeMethodService from "@/api/monitor/noticeMethodService";
+import AlarmInput from '@/app/components/alarm/input';
 import { debounce } from "lodash";
 
 export default {
   name: "syslogSettingAddOrEdit",
   components: {
     conditionTableVue,
+    AlarmInput
   },
 
   data() {

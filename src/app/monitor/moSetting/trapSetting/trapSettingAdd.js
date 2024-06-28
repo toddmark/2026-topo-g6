@@ -1,9 +1,11 @@
 import trapSettingService from '@/api/monitor/trapSettingService.js';
 import noticeMethodService from "@/api/monitor/noticeMethodService";
+import AlarmInput from '@/app/components/alarm/input';
 
 export default {
   name: 'trapSettingAdd',
   components: {
+    AlarmInput
   },
   data() {
     var validateAlarmConfig = (rule, value, callback) => {

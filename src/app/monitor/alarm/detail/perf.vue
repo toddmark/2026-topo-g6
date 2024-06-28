@@ -883,15 +883,20 @@
           }
         });
       },
-      toPerformanceDetail() {
-        const label = this.__getMetaLabel(this.form.resourceClass)
-        if(!label) {
-          this.$message({
-            message: '资源已删除！',
-            type: 'warning'
-          });
-        } else {
-          this.$toPage({name: 'performanceDetail', params:{meta: this.form.resourceClass, template: 'resource', id: this.form.resourceId}})
+      async toPerformanceDetail() {
+        const formName = this.__getMetaForm(this.form.resourceClass, "RESOURCE", "config");
+
+        const { resourceStatus, res } = await this.$isResourceDeleted({
+          form: formName,
+          id: this.form.resourceId,
+        });
+
+        if (resourceStatus === "exist") {
+          this.$toPage({name: 'resourceView', params:{meta: this.form.resourceClass, template: 'resource', id: this.form.resourceId}});
+        } else if (resourceStatus === "deleted") {
+          this.$message.warning("该资源已删除");
+        } else if (resourceStatus === "requestFailed") {
+          this.$error("读取资源失败", res);
         }
       }
     }
