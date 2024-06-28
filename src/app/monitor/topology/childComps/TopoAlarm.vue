@@ -208,7 +208,7 @@ export default {
           {
             name: "alarmLabel",
             label: "告警名称",
-            width: 300,
+            width: 600,
             type: "router",
             router: { name: "alarmDetail", params: "id" },
             widthFixed: true,
