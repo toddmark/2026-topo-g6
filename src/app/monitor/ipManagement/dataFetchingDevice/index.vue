@@ -33,7 +33,7 @@
         </hite-main-table>
       </div>
     </div>
-    <hite-dialog class="common-dialog coll-management-config-dialog" :visible.sync="configDialog.visible" title="采集配置"
+    <hite-dialog class="common-dialog coll-management-config-dialog" :visible.sync="configDialog.visible" title="取数设备"
       width="1200px" height="80%" :show-close="true" @closed="configDialogClosed">
       <div class="dialog-content" v-loading="configDialog.loading">
         <div class="sync-left">

@@ -272,7 +272,6 @@ export default {
       this.configDialog.selectionOfSelected = selection;
     },
     openConfigDialog() {
-      console.log("openConfigDialog");
       this.configDialog.visible = true;
       this.configDialog.loading = true;
 
