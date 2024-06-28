@@ -231,7 +231,7 @@
           ></resource-picker>
         </hite-form-item>
       </el-collapse-item>
-      <el-collapse-item v-if="form.resourceId" name="3">
+      <el-collapse-item v-if="$$hiteConfig.topo.config.edge.tooltip && form.resourceId" name="3">
         <template slot="title">
           TIP信息
           <span
