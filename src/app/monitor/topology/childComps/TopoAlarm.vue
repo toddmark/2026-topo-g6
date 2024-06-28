@@ -296,13 +296,14 @@ export default {
           width: 70,
           actions: [
             {
-              label: "恢复",
-              icon: "&#xe630;",
-              act: this.recoverAlarm,
-              permission: "monitor:alarm:recover",
-              validate: (row, index) => {
-                return row.alarmStatus == "ALARM";
-              },
+              label: "恢复", icon: "&#xe630;", act: this.recoverAlarm, permission: "monitor:alarm:recover", hide: this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'ensure', validate: (row, index) => {
+                return row.alarmStatus == 'ALARM' && this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'recover';
+              }
+            },
+            {
+              label: "确认", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", hide: this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'recover', validate: (row, index) => {
+                return this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'ensure';
+              }
             },
             {
               label: "留言",
@@ -529,7 +530,32 @@ export default {
           });
         });
     },
-
+    ensureAlarm({ id }) {
+      this.doEnsureAlarm(id)
+    },
+    doEnsureAlarm(ids) {
+      this.$hiteConfirm('确认告警吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        alarmService.ensureAlarm(ids).then(res => {
+          if (res.status === 200) {
+            this.$message({
+              message: '确认成功',
+              type: 'success',
+            });
+          } else {
+            this.$errorTip(res.message)
+          }
+        })
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消操作'
+        })
+      })
+    },
     popConfirmAlarm({ id }) {
       this.confirmForm.alarmId = id;
       this.confirmForm.confirmInfo = "";
