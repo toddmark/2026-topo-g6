@@ -42,8 +42,8 @@
       <el-main class="right_main_section">
         <el-container style="padding: 0; height: 100%">
           <el-header style="padding: 0px 0px; height: auto">
-            <div v-show="leftMenuSwitch" class="breadcrumb-nav">
-              <div class="menu-switch" @click="closeLeft">
+            <div class="breadcrumb-nav">
+              <div v-show="leftMenuSwitch" class="menu-switch" @click="closeLeft">
                 <svg-icon
                   :icon-class="
                     showLeft ? 'menu-drawer-pinch' : 'menu-drawer-unfold'
@@ -129,9 +129,11 @@
     >
       <div class="dialog-wrapper">
         当前浏览器设置未启用多媒体声音自动播放，影响网管系统声音告警通知能力，若需要网管系统支持声音告警方式，请启用浏览器相关设置。<span
-          class="link-to-kb" @click="toKbPage"
-          >点击查看配置详情</span
-        >。
+          v-if="ifHasKnowledgeMenu"
+          class="link-to-kb"
+          @click="toKbPage"
+          >点击查看配置详情。</span
+        >
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button style="min-width: 72px !important;" @click="closeDetectAudioDialog">我知道了</hite-button>

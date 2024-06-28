@@ -79,6 +79,14 @@
                           <div class="tooltip-form-value">{{ item.mac }}</div>
                         </div>
                         <div class="tooltip-form-item">
+                          <div class="tooltip-form-label">资源类型：</div>
+                          <div class="tooltip-form-value">{{ __getMetaLabel(item.metaClass) }}</div>
+                        </div>
+                        <div class="tooltip-form-item">
+                          <div class="tooltip-form-label">资源名称：</div>
+                          <div class="tooltip-form-value">{{ item.resourceLabel }}</div>
+                        </div>
+                        <div class="tooltip-form-item">
                           <div class="tooltip-form-label">接入设备：</div>
                           <div class="tooltip-form-value">{{ item.linkIp }}</div>
                         </div>

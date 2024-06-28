@@ -25,35 +25,37 @@
               <bar-chart :data="elements[index]" :chartHeight="item.h" :chartWidth="item.w" v-else-if="elements[index].type=='barChart'" :key="item.i +'b'"  :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'"/>
               <line-chart :data="elements[index]" :chartHeight="item.h" :chartWidth="item.w" v-else-if="elements[index].type=='lineChart'" :key="item.i +'l'" :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'"/>
               <div v-if="elements[index].type=='table'" class="wd-table-wrapper static-table-container" :key="item.i +'t'" :style="'position:absolute; left:'+item.x+'px; top:'+item.y+'px; width:'+item.w+'px; height:'+item.h+'px;'">
-                <el-table v-fit-col-width 
-                  class="report-table static-table-wrapper" 
-                  :data="elements[index].dataSource" 
-                  :max-height="elements[index].tableConfig && elements[index].tableConfig.tableHeight && elements[index].tableConfig.tableHeight > 0 ? elements[index].tableConfig.tableHeight : undefined"
-                  :stripe="$$theme == 'light' ? true : false" border
-                  header-row-class-name="headerRowClassName"
-                  row-class-name="rowClassName"
-                  cell-class-name="cellClassName"
-                  fit>
-                  <template v-if="elements[index].tableConfig && elements[index].tableConfig.columns && elements[index].tableConfig.columns.length > 0">
-                    <el-table-column
-                      :prop="col.name"
-                      :label="col.label"
-                      show-overflow-tooltip
-                      min-width="100"
-                      v-for="col in elements[index].tableConfig.columns"
-                      :key="col.name"
-                      >
-                      <template slot="header">
-                        <hite-tooltip effect="dark" type="table-header" :content="col.label" :disabled="col.label == null || col.label == ''" placement="top-start">
-                          <span class="table-header-title">{{ col.label }}</span>
-                        </hite-tooltip>
-                      </template>
-                      <template slot-scope="scope">
-                        <span>{{ scope.row[col.name] }}</span>
-                      </template>
-                    </el-table-column>
-                  </template>
-                </el-table>
+                <div class="table-wrapper">
+                  <el-table v-fit-col-width 
+                    class="report-table static-table-wrapper" 
+                    :data="elements[index].dataSource" 
+                    :max-height="elements[index].tableConfig && elements[index].tableConfig.tableHeight && elements[index].tableConfig.tableHeight > 0 ? elements[index].tableConfig.tableHeight : undefined"
+                    :stripe="$$theme == 'light' ? true : false" border
+                    header-row-class-name="headerRowClassName"
+                    row-class-name="rowClassName"
+                    cell-class-name="cellClassName"
+                    fit>
+                    <template v-if="elements[index].tableConfig && elements[index].tableConfig.columns && elements[index].tableConfig.columns.length > 0">
+                      <el-table-column
+                        :prop="col.name"
+                        :label="col.label"
+                        show-overflow-tooltip
+                        min-width="100"
+                        v-for="col in elements[index].tableConfig.columns"
+                        :key="col.name"
+                        >
+                        <template slot="header">
+                          <hite-tooltip effect="dark" type="table-header" :content="col.label" :disabled="col.label == null || col.label == ''" placement="top-start">
+                            <span class="table-header-title">{{ col.label }}</span>
+                          </hite-tooltip>
+                        </template>
+                        <template slot-scope="scope">
+                          <span>{{ scope.row[col.name] }}</span>
+                        </template>
+                      </el-table-column>
+                    </template>
+                  </el-table>
+                </div>
               </div>
             </template>
           </div>

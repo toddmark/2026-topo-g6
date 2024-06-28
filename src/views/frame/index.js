@@ -6,7 +6,8 @@ import Breadcrumb from "@/components/element-admin/Breadcrumb";
 import store from '@/store'
 import * as echarts from 'echarts';
 import { setAudioDetectFlag, getAudioDetectFlag } from "@/utils/checkAutoplaySupport";
-import { getObject } from "@/utils/index";
+import { getObject, getArray } from "@/utils/index";
+import { levelOrderTraversal } from "@/utils/tree";
 
 const homePageMenu = {
   name: 'pandect',
@@ -72,6 +73,20 @@ export default {
         }
       }
       return res;
+    },
+    ifHasKnowledgeMenu() {
+      const menus = getObject(this.$store.state.menus);
+      const data = getArray(menus.data);
+      let ifHasKnowledgeMenu = false;
+      levelOrderTraversal({
+        root: data,
+        cb: ({ node }) => {
+          ifHasKnowledgeMenu = node.name === "knowledge";
+          return ifHasKnowledgeMenu;
+        },
+      });
+
+      return ifHasKnowledgeMenu;
     },
     secMenu() {
       return this.$store.state.menus.childrenMenus || {};

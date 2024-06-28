@@ -5,6 +5,7 @@ import kbLabelService from "@/api/kb/kbSetting/kbLabel/kbLabelService";
 import imgSetting from '@/app/components/imgSetting'
 import Tinymce from "@/components/element-admin/Tinymce";
 import { getObject } from "@/utils/index";
+import { uploadBase64Img, TEN_MB_BYTES } from "@/utils/upload";
 import { debounce } from "lodash";
 
 const parseParam = (value) => {
@@ -42,6 +43,7 @@ export default {
       },
       // 当前路由名称
       routeName: "",
+      editBtnLoading: false,
     }
   },
   computed: {
@@ -197,6 +199,23 @@ export default {
           const { ifAddMode } = this;
           // 新增、编辑使用不同方法
           const request = ifAddMode ? kbKnowledgeService.add : kbKnowledgeService.edit;
+
+          if (typeof this.form.originalContent === "string") {
+            const { content, ifHasFail } = await uploadBase64Img({
+              content: this.form.originalContent,
+              limitBytes: TEN_MB_BYTES,
+              category: "kb",
+            });
+
+            this.form.originalContent = content;
+
+            if (ifHasFail) {
+              return this.$message.warning(
+                "存在上传失败的图片，图片大小应不超过10M，格式应为png或jpg，已标记为红色"
+              );
+            }
+          }
+
           const form = { ...this.form };
 
           if (typeof form.originalContent === "string" && form.originalContent.length > 61000) {
@@ -216,7 +235,11 @@ export default {
 
           form.content = content;
 
+          this.editBtnLoading = true;
+
           request(form).then(res => {
+            this.editBtnLoading = false;
+
             if (res.status === 200) {
               this.$message({
                 message: '保存成功',
@@ -245,6 +268,9 @@ export default {
               this.$errorTip(res.message)
             }
           })
+          .catch((err) => {
+            this.editBtnLoading = false;
+          });
         } else {
           return false;
         }
