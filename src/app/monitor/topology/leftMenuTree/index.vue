@@ -74,7 +74,7 @@
         <div class="node-operate">
           <div
             class="level-dot-panel"
-            v-if="$$hiteConfig.topo.config.topoTree.treeWidth > 280"
+            v-if="$$hiteConfig.topo.config.topoTree.treeWidth > 280 && data.isLeaf"
           >
             <span class="level-dot one"
               ><span class="font"> {{ getNumber(data.alarmCount, 7) }} </span>
