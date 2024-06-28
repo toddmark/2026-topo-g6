@@ -2,10 +2,10 @@
   <!-- <div class="userbar"> -->
   <div class="userbar-container">
     <new-device></new-device>
-    <div class="search-wrapper" @click="openHelpCenterDialog">
+    <div v-if="$$hiteConfig.global.config.helpCenter" class="search-wrapper" @click="openHelpCenterDialog">
       <i class="iconfont">&#xe683;</i>
     </div>
-    <user-message></user-message>
+    <user-message v-if="$$hiteConfig.global.config.userMessage"></user-message>
     <div class="userbar-right">
       <div class="avatar-wraper" @click="openUserInfoDialog">
         <div class="avater-img">
@@ -316,6 +316,7 @@ export default {
   },
   created() {
     this.userInfo = this.$store.getters.userInfo
+    console.log(this.$$hiteConfig)
   },
   mounted() {
     this.getPersonInfo();
