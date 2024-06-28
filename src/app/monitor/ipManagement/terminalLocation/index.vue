@@ -53,7 +53,7 @@
     <hite-dialog
       class="common-dialog ip-management-history-dialog"
       :visible.sync="ipHistoryDialog.visible"
-      title="变更记录"
+      :title="ipHistoryDialog.form.ip + '变更记录'"
       width="1000px"
       height="80%"
       top="7vh"
@@ -61,19 +61,6 @@
       @close="historyDialogClose"
     >
       <div class="dialog-wrapper" v-loading="ipHistoryDialog.loading">
-        <hite-form
-          :model="ipHistoryDialog.form"
-          label-position="right"
-          label-width="21px"
-        >
-          <hite-row>
-            <hite-col :span="15">
-              <hite-form-item label="IP" prop="ip" key="ip">
-                <hite-input :value="ipHistoryDialog.form.ip" disabled />
-              </hite-form-item>
-            </hite-col>
-          </hite-row>
-        </hite-form>
         <hite-main-table
           v-if="ipHistoryDialog.visible"
           ref="ipHistoryTable"

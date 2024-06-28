@@ -1,4 +1,5 @@
 import alarmService from "@/api/monitor/alarmService";
+import store from "@/store/index.js";
 
 export const getAllCount = async (params) => {
   try {
@@ -121,8 +122,10 @@ export const getTreeData = ({
   ipHisCount = 0,
   targetTypes = [],
 } = {}, excludeAlarmType = null) => {
-  let treeData = [
-    {
+  let treeData = []
+  const treeAlarmTypes = store.state.app.config.alarm.config.treeAlarmTypes
+  if(treeAlarmTypes.includes('perf')) {
+    treeData.push({
       id: -1,
       label: "性能告警",
       type: "perf",
@@ -139,8 +142,10 @@ export const getTreeData = ({
           count: perfHisCount,
         },
       ],
-    },
-    {
+    })
+  }
+  if(treeAlarmTypes.includes('storm')) {
+    treeData.push({
       id: -2,
       label: "网络风暴告警",
       type: "storm",
@@ -157,8 +162,10 @@ export const getTreeData = ({
           count: netStormHisCount,
         },
       ],
-    },
-    {
+    })
+  }
+  if(treeAlarmTypes.includes('trap')) {
+    treeData.push({
       id: -3,
       label: "Trap告警",
       type: "trap",
@@ -175,8 +182,10 @@ export const getTreeData = ({
           count: trapHisCount,
         },
       ],
-    },
-    {
+    })
+  }
+  if(treeAlarmTypes.includes('syslog')) {
+    treeData.push({
       id: -4,
       label: "Syslog告警",
       type: "syslog",
@@ -193,8 +202,10 @@ export const getTreeData = ({
           count: syslogHisCount,
         },
       ],
-    },
-    {
+    })
+  }
+  if(treeAlarmTypes.includes('ip')) {
+    treeData.push({
       id: -5,
       label: "IP告警",
       type: "ip",
@@ -211,8 +222,8 @@ export const getTreeData = ({
           count: ipHisCount,
         },
       ],
-    },
-  ];
+    })
+  }
 
   if (targetTypes.length > 0) {
     treeData = treeData.filter((node) => {
