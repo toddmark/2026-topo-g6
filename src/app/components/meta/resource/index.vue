@@ -118,10 +118,6 @@ export default {
       type: Boolean,
       default: false,
     },
-    source: {
-      type: String,
-      default: "disable"
-    },
   },
   data() {
     return {
@@ -305,10 +301,7 @@ export default {
           continue
         }
         if(this.disabledAbstraction && data[i].abstraction == '1') {
-          console.log('this',this.source);
-          if(this.source === 'topo') {
-            this.$set(data[i], 'disabled', true)
-          }
+          this.$set(data[i], 'disabled', true)
         }
         if (!data[i].children || data[i].children.length < 1) {
           data[i].children = undefined;

@@ -23,7 +23,6 @@
               key="resourceClass"
             >
               <meta-resource
-                source="topo"
                 v-model="form.syncResourceClass"
                 :multiple="true"
               ></meta-resource>
