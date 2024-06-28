@@ -119,8 +119,6 @@ export default {
       this.type = type;
     },
     loadPage(config) {
-      if (this.ifPageLoading) return;
-
       this.ifPageLoading = true;
 
       // 闭包存储
@@ -137,6 +135,8 @@ export default {
           if (requestId !== this.requestId) {
             return;
           }
+
+          this.ifPageLoading = false;
 
           if (res.status == 200) {
             for (let row of res.data.rows) {
@@ -174,10 +174,8 @@ export default {
           }
         })
         .catch((err) => {
-          console.log(err);
-        })
-        .finally(() => {
           this.ifPageLoading = false;
+          console.log(err);
         });
     },
     readAll() {
@@ -341,13 +339,13 @@ export default {
         return ""
       }
     },
-    handleNodeClick: debounce(function (data) {
+    handleNodeClick(data) {
       this.alarmConfig.pageNum = 1;
       this.selectedData = data;
       this.$nextTick(() => {
         this.$refs.table?.reloadData();
       });
-    }, 500),
+    },
     refreshCount() {
       return getTreeDataWithCount().then(({ treeData }) => {
         this.treeData = treeData;
