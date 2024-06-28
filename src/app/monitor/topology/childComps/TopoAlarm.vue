@@ -4,6 +4,13 @@
     ref="topoAlarm"
     :class="$$hiteConfig.topo.config.topoAlarm.allAlarm && 'onlyAllAlarm'"
   >
+    <div v-if="$$hiteConfig.topo.config.topoAlarm.fixed" class="fixed-drag">
+      <img
+        @mousedown="mousedown"
+        :src="`/static/images/topo/toolbarBtn/drag-${$$theme}.svg`"
+        draggable="false"
+      />
+    </div>
     <!-- -->
     <el-tabs
       v-model="activeName"
@@ -296,14 +303,31 @@ export default {
           width: 70,
           actions: [
             {
-              label: "恢复", icon: "&#xe630;", act: this.recoverAlarm, permission: "monitor:alarm:recover", hide: this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'ensure', validate: (row, index) => {
-                return row.alarmStatus == 'ALARM' && this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'recover';
-              }
+              label: "恢复",
+              icon: "&#xe630;",
+              act: this.recoverAlarm,
+              permission: "monitor:alarm:recover",
+              hide:
+                this.$$hiteConfig.alarm.config.alarmRecoverEnsure == "ensure",
+              validate: (row, index) => {
+                return (
+                  row.alarmStatus == "ALARM" &&
+                  this.$$hiteConfig.alarm.config.alarmRecoverEnsure == "recover"
+                );
+              },
             },
             {
-              label: "确认", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", hide: this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'recover', validate: (row, index) => {
-                return this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'ensure';
-              }
+              label: "确认",
+              icon: "&#xe630;",
+              act: this.ensureAlarm,
+              permission: "monitor:alarm:recover",
+              hide:
+                this.$$hiteConfig.alarm.config.alarmRecoverEnsure == "recover",
+              validate: (row, index) => {
+                return (
+                  this.$$hiteConfig.alarm.config.alarmRecoverEnsure == "ensure"
+                );
+              },
             },
             {
               label: "留言",
@@ -331,8 +355,8 @@ export default {
       confirmRules: {
         confirmInfo: [{ required: true, message: "不能为空", trigger: "blur" }],
       },
-
       isBeeper: false,
+      dragY: 0,
     };
   },
 
@@ -531,30 +555,32 @@ export default {
         });
     },
     ensureAlarm({ id }) {
-      this.doEnsureAlarm(id)
+      this.doEnsureAlarm(id);
     },
     doEnsureAlarm(ids) {
-      this.$hiteConfirm('确认告警吗?', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'warning'
-      }).then(() => {
-        alarmService.ensureAlarm(ids).then(res => {
-          if (res.status === 200) {
-            this.$message({
-              message: '确认成功',
-              type: 'success',
-            });
-          } else {
-            this.$errorTip(res.message)
-          }
-        })
-      }).catch(() => {
-        this.$message({
-          type: 'info',
-          message: '已取消操作'
-        })
+      this.$hiteConfirm("确认告警吗?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
       })
+        .then(() => {
+          alarmService.ensureAlarm(ids).then((res) => {
+            if (res.status === 200) {
+              this.$message({
+                message: "确认成功",
+                type: "success",
+              });
+            } else {
+              this.$errorTip(res.message);
+            }
+          });
+        })
+        .catch(() => {
+          this.$message({
+            type: "info",
+            message: "已取消操作",
+          });
+        });
     },
     popConfirmAlarm({ id }) {
       this.confirmForm.alarmId = id;
@@ -624,6 +650,28 @@ export default {
     removeFile() {
       this.confirmForm.fileCode = "";
       this.confirmForm.fileName = "";
+    },
+
+    mousedown(e) {
+      this.dragY = e.y;
+      const tabContent =
+        this.$refs.topoAlarm.getElementsByClassName("el-tabs")[0];
+      const tableContent = this.$refs.topoAlarm.getElementsByClassName(
+        "main-table-container"
+      )[0];
+      const oldTabHeight = tabContent.getBoundingClientRect().height;
+      const oldTableHeight = tableContent.getBoundingClientRect().height;
+      document.onmousemove = (documentEvent) => {
+        const offset = documentEvent.y - this.dragY;
+        console.log("🚀 ~ mousedown ~ offset:", offset);
+        tabContent.style.height = oldTabHeight - offset + "px";
+        tableContent.style.height = oldTableHeight - offset + "px";
+      };
+
+      document.onmouseup = () => {
+        document.onmousemove = null;
+        document.onmouseup = null;
+      };
     },
   },
 };
@@ -718,5 +766,15 @@ export default {
   bottom: 0;
   left: 0;
   z-index: 9999;
+}
+.fixed-drag {
+  text-align: center;
+  position: relative;
+  top: 12px;
+  z-index: 1;
+  margin-top: -12px;
+  img {
+    cursor: n-resize;
+  }
 }
 </style>
