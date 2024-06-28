@@ -9,11 +9,13 @@
   },
   "node": {
     "tooltip": true,
-    "showHalo":true,
-    "overContextMenu": false
+    "showHalo": true,
+    "overContextMenu": false,
+    "createStorm": true
   },
   "edge": {
-    "tooltip":true
+    "tooltip": true,
+    "overContextMenu": false
   },
   "toolbar": {
     "syncDialog": false,
