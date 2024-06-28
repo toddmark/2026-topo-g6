@@ -265,9 +265,9 @@ export default {
         this.form.parameters.opcuaSecurityPolicy = 'None'
         this.form.parameters.opcuaMessageSecurityMode = 1
       } else if (val === 'onvif') {
-        this.form.parameters.port = '9999'
+        this.form.parameters.port = void 0
       } else {
-        this.form.parameters.port = null
+        this.form.parameters.port = void 0
       }
       this.root = root;
     },
