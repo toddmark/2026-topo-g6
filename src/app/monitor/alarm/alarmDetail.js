@@ -530,12 +530,13 @@ export default {
       this.getTrapSetting()
     },
     closeTrapRuleDialog() {
+      const flag = this.trapRuleForm.flag
       this.trapRuleForm = {
         alarmConfig: {},
         enable: true,
         ip: "",
         label: "",
-        flag: "",
+        flag: flag,
         level: 1,
         oid: "",
         restoreConfig: {},

@@ -6,70 +6,73 @@
       >
     </div>
 
-    <el-table
-      class="static-table-wrapper"
-      :data="tableData"
-      header-cell-class-name="condition-table-header"
-      row-class-name="rowClassName"
-      cell-class-name="cellClassName"
-      header-row-class-name="headerRowClassName"
-      border
-    >
-      <el-table-column label="参数" width="140">
-        <template slot-scope="scope">
-          <span>{{ aliasMap[scope.$index] }}</span>
-        </template>
-      </el-table-column>
-      <el-table-column label="比较符" width="140">
-        <template slot-scope="scope">
-          <el-select
-            class="hite-select" popper-class="hite-select-popper"
-            :disabled="readonly"
-            v-model="scope.row.comparison"
-            @change="changeData"
-          >
-            <el-option value="LIKE" label="包含" />
-            <el-option value="NOT_LIKE" label="不包含" />
-          </el-select>
-        </template>
-      </el-table-column>
-      <el-table-column label="阈值" width="240">
-        <template slot-scope="scope">
-          <el-input
-            :disabled="readonly"
-            type="text"
-            v-model="scope.row.params"
-            @change="changeData"
-          />
-        </template>
-      </el-table-column>
-      <el-table-column label="关联条件" width="90" v-if="tableData.length>1">
-        <template slot-scope="scope">
-          <el-select
-            class="hite-select" popper-class="hite-select-popper"
-            :disabled="readonly"
-            v-model="scope.row.condition"
-            @change="changeData"
-            v-if="scope.$index<tableData.length-1"
-          >
-            <el-option label="或" value="OR" />
-            <el-option label="且" value="AND" />
-          </el-select>
-        </template>
-      </el-table-column>
-      <el-table-column label="操作">
-        <template slot-scope="scope">
-          <hite-button
-            type="text"
-            @click="handleDelete(scope.$index, scope.row)"
-            v-if="!readonly"
-          >
-            <svg-icon icon-class="delete" style="width: 16px; height: 16px" />
-          </hite-button>
-          <!-- <span v-if="readonly">-</span> -->
-        </template>
-      </el-table-column>
-    </el-table>
+    <div class="table-wrapper">
+      <el-table
+        class="static-table-wrapper"
+        :data="tableData"
+        header-cell-class-name="condition-table-header"
+        row-class-name="rowClassName"
+        cell-class-name="cellClassName"
+        header-row-class-name="headerRowClassName"
+        border
+      >
+        <el-table-column label="参数" width="140">
+          <template slot-scope="scope">
+            <span>{{ aliasMap[scope.$index] }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="比较符" width="140">
+          <template slot-scope="scope">
+            <el-select
+              class="hite-select" popper-class="hite-select-popper"
+              :disabled="readonly"
+              v-model="scope.row.comparison"
+              @change="changeData"
+            >
+              <el-option value="LIKE" label="包含" />
+              <el-option value="NOT_LIKE" label="不包含" />
+            </el-select>
+          </template>
+        </el-table-column>
+        <el-table-column label="阈值" width="240">
+          <template slot-scope="scope">
+            <el-input
+              :disabled="readonly"
+              type="text"
+              v-model="scope.row.params"
+              @change="changeData"
+            />
+          </template>
+        </el-table-column>
+        <el-table-column label="关联条件" width="90" v-if="tableData.length>1">
+          <template slot-scope="scope">
+            <el-select
+              class="hite-select" popper-class="hite-select-popper"
+              :disabled="readonly"
+              v-model="scope.row.condition"
+              @change="changeData"
+              v-if="scope.$index<tableData.length-1"
+            >
+              <el-option label="或" value="OR" />
+              <el-option label="且" value="AND" />
+            </el-select>
+          </template>
+        </el-table-column>
+        <el-table-column label="操作">
+          <template slot-scope="scope">
+            <hite-button
+              type="text"
+              @click="handleDelete(scope.$index, scope.row)"
+              v-if="!readonly"
+            >
+              <svg-icon icon-class="delete" style="width: 16px; height: 16px" />
+            </hite-button>
+            <!-- <span v-if="readonly">-</span> -->
+          </template>
+        </el-table-column>
+      </el-table>
+
+    </div>
 
     <footer class="condition-table-footer">
       <p>表达式：{{ expressionShow }}</p>
