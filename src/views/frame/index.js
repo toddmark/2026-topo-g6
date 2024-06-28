@@ -107,6 +107,8 @@ export default {
   watch: {
     "$route": {
       handler(val) {
+        this.initLeftMenuSwitch();
+
         if (val != null && val.matched != null && val.matched.length > 0 && val.matched[0] != null) {
           let rt = val.matched[0].name;
           if (this.currentTopNav != rt) {

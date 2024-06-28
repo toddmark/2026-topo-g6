@@ -137,6 +137,10 @@ const firstChild = (routes) => {
   }
   if (routes[0].children && routes[0].children.length) {
     firstChild(routes[0].children);
+  } else {
+    const homeMenu = routes[0];
+    homeMenu._path = homePage;
+    store.dispatch("menu/setHomeMenu", homeMenu);
   }
 };
 

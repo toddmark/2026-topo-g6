@@ -58,7 +58,7 @@
             <span
               class="tab-item-btn"
               @click="handleClose(tag, index)"
-              v-if="visitedViews.length > 1 || tag.name !== 'overview'"
+              v-if="visitedViews.length > 1 || tag.name !== homeMenuName"
             >
               <i class="icon-item iconfont" title="关闭">&#xe62f;</i>
             </span>
@@ -90,6 +90,7 @@
 <script>
 import { debounce } from "lodash";
 import vuedraggable from "vuedraggable";
+import { mapGetters } from 'vuex'
 import { requestFullScreen } from "@/utils";
 import { getString } from "@/utils/index";
 import { getTabDomInfo } from "./utils";
@@ -116,6 +117,7 @@ export default {
     };
   },
   computed: {
+    ...mapGetters(["homeMenuName"]),
     visitedViews: {
       get() {
         return this.$store.state.tagsView.visitedViews;
@@ -523,8 +525,7 @@ export default {
             this.scrollToLastTag();
           }, 0);
         } else {
-          const pathName = "overview";
-          this.$toPage({ name: pathName });
+          this.$toPage({ name: this.homeMenuName });
           setTimeout(() => {
             this.$emit("changeTopNav");
           }, 0);
