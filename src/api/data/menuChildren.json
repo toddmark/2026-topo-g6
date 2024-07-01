@@ -814,5 +814,13 @@
       "url": "operation/config/check/historyBackup.vue",
       "title": "配置列表"
     }
+  ],
+  "configChange": [
+    {
+      "name": "ConfigChangeDetail",
+      "path": "detail/:sourceId/:targetId",
+      "url": "monitor/config/change/detail.vue",
+      "title": "配置变更信息详情"
+    }
   ]
 }

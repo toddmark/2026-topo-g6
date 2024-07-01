@@ -5,7 +5,7 @@ import monacoDiffShot from "@/app/components/monaco/monacoDiffShot/index.vue";
 import { getObject } from "@/utils/index";
 
 export default {
-  name: "about",
+  name: "Compare",
   components: { MonacoDiff, MonacoDiffHeader, monacoDiffShot },
   data() {
     return {
@@ -16,20 +16,32 @@ export default {
       fileName: "配置对比详情",
       exporting: false,
       ifShowDiffShot: false,
+      loading: false,
+      loaded: false,
     };
   },
   computed: {},
   created() {
     const { sourceId, targetId } = this.$route.params;
+    const promiseList = [];
 
-    this.queryDetail(sourceId).then((sourceData) => {
-      this.sourceTitle = sourceData.label;
-      this.sourceContent = sourceData.content;
-    });
+    promiseList.push(
+      this.queryDetail(sourceId).then((sourceData) => {
+        this.sourceTitle = sourceData.label;
+        this.sourceContent = sourceData.content;
+      })
+    );
+    promiseList.push(
+      this.queryDetail(targetId).then((targetData) => {
+        this.targetTitle = targetData.label;
+        this.targetContent = targetData.content;
+      })
+    );
 
-    this.queryDetail(targetId).then((targetData) => {
-      this.targetTitle = targetData.label;
-      this.targetContent = targetData.content;
+    this.loading = true;
+    Promise.all(promiseList).finally(() => {
+      this.loading = false;
+      this.loaded = true;
     });
   },
   methods: {

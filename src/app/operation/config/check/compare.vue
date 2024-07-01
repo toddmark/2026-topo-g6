@@ -11,6 +11,7 @@
           </div>
           <div class="compare-monaco-diff">
             <MonacoDiff
+              v-if="loaded"
               :originalText="sourceContent"
               :modifiedText="targetContent"
             >
