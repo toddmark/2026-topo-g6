@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div style="height: 100%">
     <div class="compare container">
       <div class="main-wrapper">
         <div class="main-content">
