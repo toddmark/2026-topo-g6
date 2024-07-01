@@ -56,7 +56,6 @@ export default {
       }).then(res => {
         if(res.status == 200) {
           this.form = res.data?.[0] || []
-          this.form = this.form.slice(0, 4)
           this.isBeeper = true
         } else {
           this.$refs.errNotice.open(res.message)
