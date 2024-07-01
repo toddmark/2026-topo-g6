@@ -211,10 +211,11 @@ export default {
 
       const ifCheckAll = checkedCount > 0 && checkedCount === list.length; // 判断该列是否全选
       const ifIndeterminate = checkedCount > 0 && checkedCount < list.length; // 判断该列是否半选
-      // 判断列表中的ssh和telnet的并集是否全选
+      // 判断列表中的ssh和telnet的并集是否全选，且并集的数量等于列表的总数
       const ifCheckAllBeforeTftp =
         checkedSSHorTelnetCount > 0 &&
-        checkedSSHorTelnetCount === listHasSSHOrTelnet.length;
+        checkedSSHorTelnetCount === listHasSSHOrTelnet.length &&
+        listHasSSHOrTelnet.length === this.tableData.length;
 
       this.checkAll[property] = ifCheckAll;
       this.indeterminate[property] = ifIndeterminate;
