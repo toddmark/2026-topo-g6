@@ -6,43 +6,49 @@
           近24小时运行概览
         </div>
         <hite-lottie :options="lottieOptions" class="ellipse"/>
-        <div class="ball perf" :style="'left:' + (-23 * ratio) + 'px; top: ' + 90 * ratio + 'px;'">
+        <div class="ball perf" :style="'left:' + (-15 * ratio) + 'px; top: ' + 30 * ratio + 'px;'">
           <p class="ball-sum">{{ form.perf }}</p>
           <span class="ball-label">
             性能告警
           </span>
         </div>
-        <div class="ball offline" :style="'left:' + (86 * ratio) + 'px; top: ' + (-15) * ratio + 'px;'">
+        <div class="ball offline" :style="'left:' + (138 * ratio) + 'px; top: ' + (-26) * ratio + 'px;'">
           <p class="ball-sum">{{ form.offline }}</p>
           <span class="ball-label">
             离线告警
           </span>
         </div>
-        <div class="ball ip" :style="'left:' + (65 * ratio) + 'px; top: ' + (220) * ratio + 'px;'">
+        <div class="ball ip" :style="'left:' + (10 * ratio) + 'px; top: ' + (185) * ratio + 'px;'">
           <p class="ball-sum">{{ form.ip }}</p>
           <span class="ball-label">
             IP告警
           </span>
         </div>
-        <div class="ball storm" :style="'left:' + (290 * ratio) + 'px; top: ' + (-10) * ratio + 'px;'">
+        <div class="ball storm" :style="'left:' + (315 * ratio) + 'px; top: ' + (-6) * ratio + 'px;'">
           <p class="ball-sum">{{ form.storm }}</p>
           <span class="ball-label">
             网络风暴告警
           </span>
         </div>
-        <div class="ball trap" :style="'left:' + (255 * ratio) + 'px; top: ' + (287) * ratio + 'px;'">
-          <p class="ball-sum">{{ form.trap }}</p>
+        <div class="ball config" :style="'left:' + (139 * ratio) + 'px; top: ' + (269) * ratio + 'px;'">
+          <p class="ball-sum">{{ form.configRecentCount }}</p>
           <span class="ball-label">
-            Trap告警
+            配置变更
           </span>
         </div>
-        <div class="ball ringChange" :style="'left:' + (460 * ratio) + 'px; top: ' + (85) * ratio + 'px;'">
+        <div class="ball ringChange" :style="'left:' + (452 * ratio) + 'px; top: ' + (77) * ratio + 'px;'">
           <p class="ball-sum">{{ form.ringChange }}</p>
           <span class="ball-label">
             环网切换
           </span>
         </div>
-        <div class="ball syslog" :style="'left:' + (450 * ratio) + 'px; top: ' + (250) * ratio + 'px;'">
+        <div class="ball trap" :style="'left:' + (311 * ratio) + 'px; top: ' + (284) * ratio + 'px;'">
+          <p class="ball-sum">{{ form.trap }}</p>
+          <span class="ball-label">
+            Trap告警
+          </span>
+        </div>
+        <div class="ball syslog" :style="'left:' + (468 * ratio) + 'px; top: ' + (222) * ratio + 'px;'">
           <p class="ball-sum">{{ form.syslog }}</p>
           <span class="ball-label">
             Syslog告警
@@ -78,6 +84,7 @@ export default {
       form: {
         offline: 0,
         storm: 0,
+        configRecentCount: 0,
         ringChange: 0,
         ip: 0,
         trap: 0,
@@ -104,6 +111,7 @@ export default {
       } else {
         this.ratio = offsetHeight / 420
       }
+      console.log('this.ratio:', this.ratio);
       if(this.ratio > 1.6) {
         this.ratio = 1.6
       }
@@ -206,6 +214,9 @@ export default {
 
       }
       &.storm {
+
+      }
+      &.config {
 
       }
       &.trap {
