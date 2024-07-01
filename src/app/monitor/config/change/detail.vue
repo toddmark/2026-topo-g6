@@ -1,5 +1,5 @@
 <template>
-  <fragment>
+  <div>
     <div class="compare container">
       <div class="main-wrapper">
         <div class="main-content">
@@ -36,7 +36,7 @@
       :fileName="fileName"
       @expored="diffShotExpored"
     />
-  </fragment>
+  </div>
   <!-- <div>
     <div class="btns">
       <hite-button :loading="exporting" @click="exportResult"

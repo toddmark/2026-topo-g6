@@ -194,7 +194,7 @@ export default {
       const { recordId: sourceId, compareRecordId: targetId } = row;
 
       this.$toPage({
-        name: "ConfigChangeDetail",
+        name: "configChangeDetail",
         params: { sourceId, targetId },
       });
     },

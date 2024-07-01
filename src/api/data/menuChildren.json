@@ -817,7 +817,7 @@
   ],
   "configChange": [
     {
-      "name": "ConfigChangeDetail",
+      "name": "configChangeDetail",
       "path": "detail/:sourceId/:targetId",
       "url": "monitor/config/change/detail.vue",
       "title": "配置变更信息详情"
