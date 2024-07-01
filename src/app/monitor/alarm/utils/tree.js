@@ -120,129 +120,202 @@ export const getTreeData = ({
   netStormHisCount = 0,
   ipCurrCount = 0,
   ipHisCount = 0,
-  targetTypes = [],
-} = {}, excludeAlarmType = null) => {
+  targetTypes = null,
+  excludeAlarmType = null,
+  onlyAlarmOrHistory= null
+} = {}) => {
+  let excludeAlarmTypeArr = []
+  if(excludeAlarmType) {
+    excludeAlarmTypeArr = excludeAlarmType.split(',')
+  }
   let treeData = []
   const treeAlarmTypes = store.state.app.config.alarm.config.treeAlarmTypes
-  if(treeAlarmTypes.includes('perf')) {
-    treeData.push({
+  if(treeAlarmTypes.includes('perf') && (targetTypes == null || targetTypes.includes('perf')) && !excludeAlarmTypeArr.includes('perf')) {
+    const perfData = {
       id: -1,
       label: "性能告警",
       type: "perf",
       count: perfSum,
-      children: [
-        {
+      children: [],
+    }
+    if(onlyAlarmOrHistory != null) {
+      if(onlyAlarmOrHistory == 'ALARM') {
+        perfData.children.push({
           id: 11,
           label: "当前告警",
           count: perfCurrCount,
-        },
-        {
+        })
+      } else if(onlyAlarmOrHistory == 'RECOVER') {
+        perfData.children.push({
           id: 12,
           label: "历史告警",
           count: perfHisCount,
-        },
-      ],
-    })
+        })
+      }
+    } else {
+      perfData.children.push({
+        id: 11,
+        label: "当前告警",
+        count: perfCurrCount,
+      })
+      perfData.children.push({
+        id: 12,
+        label: "历史告警",
+        count: perfHisCount,
+      })
+    }
+    treeData.push(perfData)
   }
-  if(treeAlarmTypes.includes('storm')) {
-    treeData.push({
+  if(treeAlarmTypes.includes('storm') && (targetTypes == null || targetTypes.includes('storm')) && !excludeAlarmTypeArr.includes('storm')) {
+    const stormData = {
       id: -2,
       label: "网络风暴告警",
       type: "storm",
       count: netStormSum,
-      children: [
-        {
+      children: [],
+    }
+    if(onlyAlarmOrHistory != null) {
+      if(onlyAlarmOrHistory == 'ALARM') {
+        stormData.children.push({
           id: 21,
           label: "当前告警",
           count: netStormCurrCount,
-        },
-        {
+        })
+      } else if(onlyAlarmOrHistory == 'RECOVER') {
+        stormData.children.push({
           id: 22,
           label: "历史告警",
           count: netStormHisCount,
-        },
-      ],
-    })
+        })
+      }
+    } else {
+      stormData.children.push({
+        id: 21,
+        label: "当前告警",
+        count: netStormCurrCount,
+      })
+      stormData.children.push({
+        id: 22,
+        label: "历史告警",
+        count: netStormHisCount,
+      })
+    }
+    treeData.push(stormData)
   }
-  if(treeAlarmTypes.includes('trap')) {
-    treeData.push({
+  if(treeAlarmTypes.includes('trap') && (targetTypes == null || targetTypes.includes('trap')) && !excludeAlarmTypeArr.includes('trap')) {
+    const trapData = {
       id: -3,
       label: "Trap告警",
       type: "trap",
       count: trapSum,
-      children: [
-        {
+      children: [],
+    }
+    if(onlyAlarmOrHistory != null) {
+      if(onlyAlarmOrHistory == 'ALARM') {
+        trapData.children.push({
           id: 31,
           label: "当前告警",
           count: trapCurrCount,
-        },
-        {
+        })
+      } else if(onlyAlarmOrHistory == 'RECOVER') {
+        trapData.children.push({
           id: 32,
           label: "历史告警",
           count: trapHisCount,
-        },
-      ],
-    })
+        })
+      }
+    } else {
+      trapData.children.push({
+        id: 31,
+        label: "当前告警",
+        count: trapCurrCount,
+      })
+      trapData.children.push({
+        id: 32,
+        label: "历史告警",
+        count: trapHisCount,
+      })
+    }
+    treeData.push(trapData)
   }
-  if(treeAlarmTypes.includes('syslog')) {
-    treeData.push({
+  if(treeAlarmTypes.includes('syslog') && (targetTypes == null || targetTypes.includes('syslog')) && !excludeAlarmTypeArr.includes('syslog')) {
+    const syslogData = {
       id: -4,
       label: "Syslog告警",
       type: "syslog",
       count: syslogSum,
-      children: [
-        {
+      children: [],
+    }
+    if(onlyAlarmOrHistory != null) {
+      if(onlyAlarmOrHistory == 'ALARM') {
+        syslogData.children.push({
           id: 41,
           label: "当前告警",
           count: syslogCurrCount,
-        },
-        {
+        })
+      } else if(onlyAlarmOrHistory == 'RECOVER') {
+        syslogData.children.push({
           id: 42,
           label: "历史告警",
           count: syslogHisCount,
-        },
-      ],
-    })
+        })
+      }
+    } else {
+      syslogData.children.push({
+        id: 41,
+        label: "当前告警",
+        count: syslogCurrCount,
+      })
+      syslogData.children.push({
+        id: 42,
+        label: "历史告警",
+        count: syslogHisCount,
+      })
+    }
+    treeData.push(syslogData)
   }
-  if(treeAlarmTypes.includes('ip')) {
-    treeData.push({
+  if(treeAlarmTypes.includes('ip') && (targetTypes == null || targetTypes.includes('ip')) && !excludeAlarmTypeArr.includes('ip')) {
+    const ipData = {
       id: -5,
       label: "IP告警",
       type: "ip",
       count: ipSum,
-      children: [
-        {
+      children: [],
+    }
+    if(onlyAlarmOrHistory != null) {
+      if(onlyAlarmOrHistory == 'ALARM') {
+        ipData.children.push({
           id: 51,
           label: "当前告警",
           count: ipCurrCount,
-        },
-        {
+        })
+      } else if(onlyAlarmOrHistory == 'RECOVER') {
+        ipData.children.push({
           id: 52,
           label: "历史告警",
           count: ipHisCount,
-        },
-      ],
-    })
+        })
+      }
+    } else {
+      ipData.children.push({
+        id: 51,
+        label: "当前告警",
+        count: ipCurrCount,
+      })
+      ipData.children.push({
+        id: 52,
+        label: "历史告警",
+        count: ipHisCount,
+      })
+    }
+    treeData.push(ipData)
   }
-
-  if (targetTypes.length > 0) {
-    treeData = treeData.filter((node) => {
-      return targetTypes.includes(node.type);
-    });
-  }
-  if(excludeAlarmType) {
-    const excludeAlarmTypeArr = excludeAlarmType.split(',')
-    treeData = treeData.filter((node) => {
-      return !excludeAlarmTypeArr.includes(node.type);
-    });
-  }
-
   return { treeData };
 };
 
-export const getTreeDataWithCount = async ( targetTypes = [], excludeAlarmType = null, params = {}) => {
+export const getTreeDataWithCount = async ({targetTypes = null, excludeAlarmType = null, onlyAlarmOrHistory = null, params = {}} = {}) => {
   const counts = await getAllCount(params);
-  const { treeData } = getTreeData({ ...counts, targetTypes }, excludeAlarmType);
+  const { treeData } = getTreeData({ ...counts, targetTypes, excludeAlarmType, onlyAlarmOrHistory});
 
   return { treeData, counts };
 };

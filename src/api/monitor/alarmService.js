@@ -104,11 +104,14 @@ const downloadTrapAlarmFile = (fileName) => {
   })
 }
 
-const downloadAlarm = (params, all) => {
+const downloadAlarm = (params, all, withDuration) => {
   return new Promise((resovle, reject) => {
     let href = server.getServer().monitor + '/api/v1/alarm/export'
     if(all != null) {
       href += '?all=' + all
+    }
+    if(withDuration != null) {
+      href += (all != null? '&withDuration=' + withDuration: '?withDuration=' + withDuration)
     }
     let xhr = new XMLHttpRequest()
     xhr.open('POST', href, true)
