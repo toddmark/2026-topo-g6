@@ -59,7 +59,7 @@ export default {
     goback() {
       this.$backPage({
         to: {
-          name: "configCheckBackup",
+          name: "configChange",
         },
         close: true,
       });
