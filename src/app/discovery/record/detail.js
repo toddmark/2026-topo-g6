@@ -151,6 +151,7 @@ export default {
     },
     metaChange(data,node,c) {
       this.current = data;
+      this.tableConfig.pageNum = 1
     },
     loadPage(config) {
       recordService.pageRecord(this.id, this.current.metaClass, config).then(res => {

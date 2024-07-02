@@ -247,7 +247,7 @@ export default {
         }
       }
     }
-    if(this.source == 'topo') {
+    if(this.source == 'topo' || this.source == 'offline_alarm') {
       this.currTreeType = 'perf'
       this.currTreeId = 11
     }
