@@ -187,7 +187,7 @@ export default {
             });
             this.graph.zoomTo(currentZoom);
             this.changeLoading(false);
-          }, 500)
+          }, 1000)
 
           break;
 

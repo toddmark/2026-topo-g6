@@ -1424,7 +1424,7 @@ export default {
           }
         }
 
-        if (newModel.id.includes("temp") && item.getType() === "edge") {
+        if (newModel.id.toString().includes("temp") && item.getType() === "edge") {
           const currentNodes = this.graph.getNodes();
           const sourceNode = currentNodes.filter(
             (item) => item.getModel().resourceId.toString() === newModel.source

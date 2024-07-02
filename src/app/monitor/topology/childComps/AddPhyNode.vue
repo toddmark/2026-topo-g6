@@ -130,7 +130,7 @@ export default {
       if (checks.length === 0 && !data) {
         return;
       }
-      console.log("🚀 ~ confirm ~ checks:", checks);
+
       const rectSize = Math.ceil(Math.sqrt(checks.length));
       const center = this.graph.getViewPortCenterPoint();
       const graphCenter = this.graph.getCanvasByPoint(center.x, center.y);
