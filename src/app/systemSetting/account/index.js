@@ -42,7 +42,7 @@ export default {
         { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
         operation: {
           actions: [{ name: "edit", label: "编辑", icon: "edit", permission: "sso:account:edit", act: this.accountEdit, validate: (row, index) => {
-            return row.status == "1";
+            return row.status == "1" && row.flag == "1";
           } },
           {
             name: "lock", label: "锁定", icon: "account-lock", permission: "sso:account:edit", act: this.lockUnlockStatus, validate: (row, index, action) => {
