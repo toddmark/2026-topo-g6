@@ -47,9 +47,6 @@
       repaintTable() {
         this.formData = this.data.items.map(item => {
           let label = item.label
-          if(item.unit) {
-            label += '(' + item.unit + ')'
-          }
           let val = ''
           if(this.data.indicatorDataList != null && this.data.indicatorDataList.length > 0) {
             const vs = this.data.indicatorDataList[0]
@@ -58,6 +55,10 @@
               val = this.getEnumLabel(val, item.dict)
             } else if(val == null || val ==='') {
               val = '--'
+            } else {
+              if(item.unit) {
+                val = this.__indicatoItemFormatUnitNumber({indicatorName: this.data.name, itemName: item.name, value: val, unit: item.unit})
+              }
             }
           } else {
             val = '--'
