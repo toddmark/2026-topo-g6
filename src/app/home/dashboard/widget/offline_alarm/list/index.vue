@@ -94,17 +94,16 @@ export default {
   padding-right: 38px;
   padding-top: 5px;
   overflow-y: auto;
-  overflow-x: visible;
+  overflow-x: auto;
   margin: 0 auto;
   background: var(--dashboard-chart-bg);
-  display: flex;
-  justify-content: center;
-  align-items: center;
   
   .offline_alarm-body {
     min-width: 500px;
     min-height: 260px;
+    height: 100%;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
