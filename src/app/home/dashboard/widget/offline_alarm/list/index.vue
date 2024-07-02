@@ -3,15 +3,19 @@
     <div class="offline_alarm-body">
       <template v-if="form && form.length > 0">
         <div class="offline_alarm-row">
-          <div :class="['offline_alarm-item', 'offline_alarm-item-'+item.duration]" v-for="(item, index) in form.slice(0, 3)" :key="index">
-            <p class="offline_alarm-item-count" @click="toAlarm(item.duration)">{{ item.alarmCount }}</p>
-            <span class="offline_alarm-item-title">大于{{ item.duration }}小时未恢复</span>
+          <div class="offline_alarm-item-wrapper" v-for="(item, index) in form.slice(0, 3)" :key="index">
+            <div :class="['offline_alarm-item', 'offline_alarm-item-'+item.duration]">
+              <p class="offline_alarm-item-count" @click="toAlarm(item.duration)">{{ item.alarmCount }}</p>
+              <span class="offline_alarm-item-title">大于{{ item.duration }}小时未恢复</span>
+            </div>
           </div>
         </div>
         <div class="offline_alarm-row" v-if="form.length > 3">
-          <div :class="['offline_alarm-item', 'offline_alarm-item-'+item.duration]" v-for="(item, index) in form.slice(3)" :key="index">
-            <p class="offline_alarm-item-count" @click="toAlarm(item.duration)">{{ item.alarmCount }}</p>
-            <span class="offline_alarm-item-title">大于{{ item.duration }}小时未恢复</span>
+          <div class="offline_alarm-item-wrapper" v-for="(item, index) in form.slice(3)" :key="index">
+            <div :class="['offline_alarm-item', 'offline_alarm-item-'+item.duration]">
+              <p class="offline_alarm-item-count" @click="toAlarm(item.duration)">{{ item.alarmCount }}</p>
+              <span class="offline_alarm-item-title">大于{{ item.duration }}小时未恢复</span>
+            </div>
           </div>
         </div>
       </template>
@@ -79,9 +83,6 @@ export default {
         },
       })
     },
-    refreshSize() {
-
-    }
   },
 };
 </script>
@@ -112,6 +113,20 @@ export default {
       justify-content: center;
       align-items: center;
       width: 100%;
+      .offline_alarm-item-wrapper {
+        width: calc(50% - 83px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        &:first-child {
+          width: calc(25% + 41.5px);
+          justify-content: flex-start;
+        }
+        &:last-child {
+          width: calc(25% + 41.5px);
+          justify-content: flex-end;
+        }
+      }
       .offline_alarm-item {
         width: 166px;
         height: 130px;
@@ -161,12 +176,7 @@ export default {
         &.offline_alarm-item-24 {
           background: url('/static/images/wd_offline_alarm_24.svg');
         }
-        &:first-child {
-          margin-left: 0;
-        }
-        &:last-child {
-          margin-right: 0;
-        }
+        
       }
     }
   }
