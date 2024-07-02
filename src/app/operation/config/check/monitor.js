@@ -102,7 +102,13 @@ export default {
       const config = {
         pageNum: 1,
         pageSize: 10000,
-        filters: [],
+        filters: [
+          this.__newFilter({
+            column: "delFlag",
+            comparison: "EQ",
+            params: false,
+          }),
+        ],
         order: "",
         sort: { column: "updatedTime", order: "desc" },
       };

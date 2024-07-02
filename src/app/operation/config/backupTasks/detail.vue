@@ -153,11 +153,15 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="邮件推送" prop="receiver">
-                      <notice-method-select
+                      <hite-select
                         v-model="form.receiver"
-                        noticeType="configUpdate"
-                        :readonly="ifDetailMode"
-                      />
+                        :options="accountOptions"
+                        placeholder="请选择"
+                        multiple
+                        filterable
+                        default-first-option
+                        :disabled="ifDetailMode"
+                      ></hite-select>
                     </hite-form-item> </hite-col
                 ></hite-row>
               </main>
