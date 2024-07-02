@@ -419,37 +419,14 @@ export default {
               this.activeName = this.tabs[0]?.index.toString();
             }
           }
+          const current = this.tabs[0];
+          this.current = {
+            alarmType: current.alarmType,
+            alarmStatus: current.alarmStatus,
+          };
+          console.log('this',this.current.alarmType);
           this.tableLoaded = true;
           this.isBeeper = true;
-        }
-      });
-
-      return;
-      getTopologyAlarmConf(this.topologyId).then((res) => {
-        if (res.data.length > 0) {
-          const tempTabs = [];
-          res.data.forEach(async (item, index) => {
-            const countRes = await topologyAlarmCount(this.topologyId, item.id);
-            tempTabs.push({
-              ...item,
-              id: item.id.toString(),
-              count: countRes.data,
-            });
-
-            this.tabs = tempTabs.sort((a, b) => {
-              // asc by id
-              return Number(a.id) - Number(b.id);
-            });
-
-            if (index === res.data.length - 1) {
-              this.activeName = this.tabs[0]?.id;
-              this.current = {
-                alarmType: this.tabs[0]?.alarmType,
-                alarmStatus: this.tabs[0]?.alarmStatus,
-              };
-              this.getTable(this.activeName);
-            }
-          });
         }
       });
     },
