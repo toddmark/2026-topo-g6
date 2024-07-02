@@ -302,6 +302,9 @@ export default {
         //   });
         // });
 
+        if (edgesResourceIds.length === 0) {
+          return;
+        }
         resourceService.topoPeek(edgesResourceIds).then((res) => {
           createEdge.forEach((item) => {
             const newModel = { ...item };
