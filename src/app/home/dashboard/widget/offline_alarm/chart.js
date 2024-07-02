@@ -1,9 +1,7 @@
 import ListChart from './list/index.vue'
-import onSizeChanged from "@/app/home/mixins/onSizeChanged.js"
 
 export default {
   name: 'widgetChart',
-  mixins:[onSizeChanged],
   components: {
     ListChart,
   },
@@ -36,7 +34,6 @@ export default {
     }
   },
   mounted() {
-    this.$watchSizeChanged(this.$refs.widgetChart, this.refreshSize, 200);
   },
   computed: {},
   methods: {
@@ -45,9 +42,6 @@ export default {
       this.$nextTick(() => {
         this.showChart = true
       })
-    },
-    refreshSize() {
-      this.$refs.listChart && this.$refs.listChart.refreshSize()
     },
     isBusy(val) {
       this.busy = val
