@@ -19,7 +19,7 @@ export default {
       return this.ifHasSelectedId;
     },
   },
-  activated() {
+  mounted() {
     this.$refs.orgTree.reload(this.selectedData);
   },
   data() {

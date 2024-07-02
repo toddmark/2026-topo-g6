@@ -25,8 +25,8 @@
       <hite-tree
         class="filter-tree"
         node-key="id"
-        default-expand-all
         ref="tree"
+        use-expanded-cache
         :data="treeData"
         :props="defaultProps"
         :highlight-current="true"

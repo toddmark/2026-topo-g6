@@ -26,7 +26,7 @@
           </div>
         </div>
         <div class="left-flexible-wrapper">
-          <hite-tree class="filter-tree" node-key="id" default-expand-all :data="treeData" :props="defaultProps"
+          <hite-tree class="filter-tree" node-key="id" use-expanded-cache :data="treeData" :props="defaultProps"
             :highlight-current="true" :expand-on-click-node="false" :draggable="false" :filter-node-method="(value, data, node) => this.$filterNode(value, data, node, defaultProps.label)"
             :render-content="renderContent" @node-click="beforeGetNodeInfo" ref="tree">
           </hite-tree>
