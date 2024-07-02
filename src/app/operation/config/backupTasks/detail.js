@@ -1,5 +1,6 @@
 import { debounce } from "lodash";
 import configBackupRuleService from "@/api/operation/configBackupRuleService";
+import accountService from "@/api/systemSetting/account/accountService";
 import NoticeMethodSelect from "@/app/components/noticeMethod/select/index.vue";
 import { getObject, splitString } from "@/utils/index";
 import TaskResourceTable from "./components/taskResourceTable/index.vue";
@@ -40,6 +41,7 @@ export default {
       cycleOptions,
       backupNumberOptions,
       timePickerOptions,
+      accountOptions: [], // 邮件推送下拉选项
     };
   },
   computed: {
@@ -80,6 +82,8 @@ export default {
           }, 1000);
         });
       }
+
+      this.initAccountOpts();
     },
     queryDetail() {
       return configBackupRuleService
@@ -89,12 +93,37 @@ export default {
             this.form = getObject(res.data);
             const params = this.form.params;
             this.form.params = params;
-            this.form.receiver = splitString({ data: this.form.receiver });
+            this.form.receiver = splitString({ data: this.form.receiver }).map(
+              (id) => Number(id)
+            );
             this.originResourceIds = params.map((item) => item.resourceId);
           } else {
             this.$errorTip(res.message);
           }
         });
+    },
+    // 请求账户下拉选项
+    initAccountOpts() {
+      const config = {
+        pageNum: 1,
+        pageSize: 10000,
+        filters: [],
+        order: "",
+        sort: { column: "updatedTime", order: "desc" },
+      };
+
+      accountService.queryAccount(config).then((res) => {
+        if (res.status == 200) {
+          this.accountOptions = res.data.rows.map((item) => {
+            return {
+              label: item.name,
+              value: item.id,
+            };
+          });
+        } else {
+          this.$errorTip(res.message);
+        }
+      });
     },
     async goback() {
       // if (this.unsave) {

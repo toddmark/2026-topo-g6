@@ -13,8 +13,18 @@ export default {
   },
   methods: {
     async queryList(config) {
+      const model = JSON.parse(JSON.stringify(config));
+
+      model.filters = [
+        this.__newFilter({
+          column: "delFlag",
+          comparison: "EQ",
+          params: false,
+        }),
+      ];
+
       const { resourceList, total } = await requestResourceList({
-        config,
+        config: model,
         vm: this,
       });
 

@@ -159,7 +159,7 @@
                     @change="fileChange"
                   />
                 </form>
-                <div class="file-list" v-if="certificateSuccess">
+                <div class="file-list" v-if="confirmForm.fileName">
                   <i class="el-icon-document"></i>
                   <span>{{ confirmForm.fileName }}</span>
                   <i class="file-success iconfont">&#xe63a;</i>
@@ -169,7 +169,7 @@
           </div>
         </div>
         <hite-button
-          :loading="loading"
+          :loading="cfmBtnLoading"
           class="login-btn"
           @click.native.prevent="confirmCertificate"
           >确定</hite-button
@@ -236,6 +236,8 @@ export default {
       passwordType: "password",
       capsTooltip: false,
       loading: false,
+      cfmBtnLoading: false,
+      licenseFile: null,
       remember: false,
       redirect: undefined,
       otherQuery: {},
@@ -436,33 +438,35 @@ export default {
           });
           return;
         }
-        const formData = new FormData();
-        formData.append("file", file);
-        aboutService.licenseUpload(formData).then((res) => {
-          if (res.status == 200) {
-            this.certificateSuccess = true;
-            const pos = this.$refs.fileInput.value.lastIndexOf("\\");
-            this.confirmForm.fileName = this.$refs.fileInput.value.substring(
-              pos + 1
-            );
-          } else {
-            this.certificateSuccess = false;
-            // this.$message.error(res.message);
-            this.$errorTip(res.message);
-          }
-        });
+
+        this.licenseFile = file;
+        this.confirmForm.fileName = file.name;
       }
     },
     confirmCertificate() {
-      if (this.certificateSuccess) {
-        this.showCertificate = false;
-      } else {
-        this.showCertificate = true;
-        this.$message({
-          message: "请完成许可证书注册！",
-          type: "warning",
-        });
+      if (this.licenseFile == null) {
+        this.$message.warning("请完成许可证书注册！");
+        return;
       }
+
+      if (this.cfmBtnLoading) return;
+      this.cfmBtnLoading = true;
+
+      const formData = new FormData();
+      formData.append("file", this.licenseFile);
+      aboutService
+        .licenseUpload(formData)
+        .then((res) => {
+          if (res.status == 200) {
+            this.showCertificate = false;
+          } else {
+            this.showCertificate = true;
+            this.$errorTip(res.message);
+          }
+        })
+        .finally(() => {
+          this.cfmBtnLoading = false;
+        });
     },
   },
 };
