@@ -3,7 +3,7 @@
     <div class="offline_alarm-body">
       <template v-if="form && form.length > 0">
         <div class="offline_alarm-row">
-          <div class="offline_alarm-item-wrapper" v-for="(item, index) in form.slice(0, 3)" :key="index">
+          <div :class="['offline_alarm-item-wrapper', {'offline_alarm-item-wrapper-single': form.length == 1 }]" v-for="(item, index) in form.slice(0, 3)" :key="index">
             <div :class="['offline_alarm-item', 'offline_alarm-item-'+item.duration]">
               <p class="offline_alarm-item-count" @click="toAlarm(item.duration)">{{ item.alarmCount }}</p>
               <span class="offline_alarm-item-title">大于{{ item.duration }}小时未恢复</span>
@@ -11,7 +11,7 @@
           </div>
         </div>
         <div class="offline_alarm-row" v-if="form.length > 3">
-          <div class="offline_alarm-item-wrapper" v-for="(item, index) in form.slice(3)" :key="index">
+          <div :class="['offline_alarm-item-wrapper', {'offline_alarm-item-wrapper-single': form.length == 4 }]" v-for="(item, index) in form.slice(3)" :key="index">
             <div :class="['offline_alarm-item', 'offline_alarm-item-'+item.duration]">
               <p class="offline_alarm-item-count" @click="toAlarm(item.duration)">{{ item.alarmCount }}</p>
               <span class="offline_alarm-item-title">大于{{ item.duration }}小时未恢复</span>
@@ -125,6 +125,9 @@ export default {
         &:last-child {
           width: calc(25% + 41.5px);
           justify-content: flex-end;
+        }
+        &.offline_alarm-item-wrapper-single {
+          justify-content: center;
         }
       }
       .offline_alarm-item {
