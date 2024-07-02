@@ -10,29 +10,49 @@
       </div>
       <div class="rightsideBody" slot="rightside">
         <div class="right-flexible-wrapper">
-          <hite-main-table ref="table" v-model="tableConfig" :config="config" :page="page" @load="getPersonList" v-if="showContent">
+          <hite-main-table
+            ref="table"
+            v-model="tableConfig"
+            :config="config"
+            :page="page"
+            @load="getPersonList"
+            v-if="showContent"
+          >
             <template #headers>
-              <hite-button key="add" permission="knowledge:content:add" @click="addPerson">新增</hite-button>
-              <hite-button key="delete" permission="knowledge:content:del" @click="batchDelPerson">删除</hite-button>
+              <hite-button
+                key="add"
+                permission="knowledge:content:add"
+                @click="addPerson"
+                >新增</hite-button
+              >
+              <hite-button
+                key="delete"
+                permission="knowledge:content:del"
+                @click="batchDelPerson"
+                >删除</hite-button
+              >
             </template>
           </hite-main-table>
         </div>
       </div>
     </left-right-template>
-    <hite-beeper type="websocket" topics="knowledge_content_change" @beep="freshkbKnowledgeTree"></hite-beeper>
+    <hite-beeper
+      type="websocket"
+      topics="knowledge_content_change"
+      @beep="freshkbKnowledgeTree"
+    ></hite-beeper>
   </div>
 </template>
 
-<script src="./index.js">
-</script>
+<script src="./index.js"></script>
 
 <style lang="scss" scoped>
-  .person-container {
-    .node-btns {
-      font-size: 16px;
-      .btn-icon {
-        padding: 3px 3px;
-      }
+.person-container {
+  .node-btns {
+    font-size: 16px;
+    .btn-icon {
+      padding: 3px 3px;
     }
   }
+}
 </style>

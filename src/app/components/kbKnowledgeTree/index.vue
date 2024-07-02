@@ -1,22 +1,49 @@
 <template>
   <div class="tree-container">
     <div class="search-wrapper">
-      <hite-input placeholder="关键字查询" v-model="filterText" class="search-input">
+      <hite-input
+        placeholder="关键字查询"
+        v-model="filterText"
+        class="search-input"
+      >
         <div class="search-suffix" slot="suffix">
-          <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
+          <i
+            class="iconfont"
+            style="
+              width: 14px;
+              height: 14px;
+              opacity: 0.6;
+              filter: alpha(opacity=60);
+            "
+            :style="$$theme == 'dark' ? 'color: #FFFFFF' : 'color: #8C8C8C'"
+            >&#xe683;</i
+          >
         </div>
       </hite-input>
     </div>
     <div class="tree-wrapper">
-      <hite-tree class="filter-tree" node-key="id" default-expand-all ref="tree" :data="treeData" :props="defaultProps"
-        :highlight-current="true" :expand-on-click-node="false" :filter-node-method="(value, data, node) => this.$filterNode(value, data, node, defaultProps.label)"
-        :render-content="renderContent" @node-click="handleNodeClick">
+      <hite-tree
+        class="filter-tree"
+        node-key="id"
+        default-expand-all
+        ref="tree"
+        :data="treeData"
+        :props="defaultProps"
+        :highlight-current="true"
+        :expand-on-click-node="false"
+        :filter-node-method="
+          (value, data, node) =>
+            this.$filterNode(value, data, node, defaultProps.label)
+        "
+        :render-content="renderContent"
+        @node-click="handleNodeClick"
+      >
       </hite-tree>
     </div>
   </div>
 </template>
 <script>
-import service from '@/api/kb/kbSetting/kbType/kbTypeService';
+import service from "@/api/kb/kbSetting/kbType/kbTypeService";
 import { getArray, getObject } from "@/utils";
 import { levelOrderTraversal } from "@/utils/tree";
 import { getTreeIds } from "./util";
@@ -24,21 +51,21 @@ import { getTreeIds } from "./util";
 export default {
   data() {
     return {
-      filterText: '',
+      filterText: "",
       treeData: [],
       defaultProps: {
-        children: 'children',
-        label: 'label'
+        children: "children",
+        label: "label",
       },
-    }
+    };
   },
   props: {
     nodeClick: {
-      type: Function
+      type: Function,
     },
     nodeId: {
-      default: null
-    }
+      default: null,
+    },
   },
   watch: {
     filterText(val) {
@@ -57,11 +84,11 @@ export default {
           cb: ({ node }) => {
             const { id } = node;
             const ifFinded = id === selectedData.id;
-            
+
             ifIdOnTheTree = ifFinded;
-            
+
             return ifFinded;
-          }
+          },
         });
 
         // 如果没有传入selectedId，使用树中的第一个节点
@@ -80,27 +107,27 @@ export default {
       typeof this.nodeClick === "function" && this.nodeClick({ data, ids });
     },
     getData() {
-      return service.getTree().then(res => {
+      return service.getTree().then((res) => {
         const data = getArray(res.data);
-        this.treeData = data
-        localStorage.setItem('treeData', JSON.stringify(this.treeData))
+        this.treeData = data;
+        localStorage.setItem("treeData", JSON.stringify(this.treeData));
         if (this.treeData && this.treeData.length > 0) {
-          const firstLeafId = this.getFirstLeafId(this.treeData[0])
-          this.$emit('getFirstLeafId', firstLeafId)
+          const firstLeafId = this.getFirstLeafId(this.treeData[0]);
+          this.$emit("getFirstLeafId", firstLeafId);
         }
 
         return data;
-      })
+      });
     },
     getFirstLeafId(data) {
       if (!data.children || data.children.length === 0) {
-        return data.id
+        return data.id;
       } else {
-        return this.getFirstLeafId(data.children[0])
+        return this.getFirstLeafId(data.children[0]);
       }
     },
     remove(data) {
-      this.$refs.tree.remove(data)
+      this.$refs.tree.remove(data);
     },
     // 树节点的内容区的渲染
     renderContent(h, { node, data, store }) {
@@ -108,15 +135,18 @@ export default {
         <div class="custom-tree-node">
           <div class="label-icon">
             <span class="node-icon" style="margin-right: 5px;">
-              <svg-icon icon-class="mib-folder" style="width: 14px; height: 14px" />
+              <svg-icon
+                icon-class="mib-folder"
+                style="width: 14px; height: 14px"
+              />
             </span>
             {node.label}
           </div>
         </div>
       );
     },
-  }
-}
+  },
+};
 </script>
 <style lang="scss" scoped>
 .tree-container {

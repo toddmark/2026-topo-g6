@@ -1,11 +1,11 @@
-import service from '@/api/kb/kbKnowledge/kbKnowledgeService';
-import kbKnowledgeTree from '@/app/components/kbKnowledgeTree';
+import service from "@/api/kb/kbKnowledge/kbKnowledgeService";
+import kbKnowledgeTree from "@/app/components/kbKnowledgeTree";
 import { getArray, getObject } from "@/utils/index";
 
 export default {
-  name: 'kbKnowledge',
+  name: "kbKnowledge",
   components: {
-    kbKnowledgeTree
+    kbKnowledgeTree,
   },
   computed: {
     categoryId() {
@@ -17,7 +17,7 @@ export default {
     },
     showContent() {
       return this.ifHasSelectedId;
-    }
+    },
   },
   activated() {
     this.$refs.orgTree.reload(this.selectedData);
@@ -38,29 +38,59 @@ export default {
       tableConfig: {
         selectMode: "multi",
         refresh: {
-          topics: "user_change"
+          topics: "user_change",
         },
         columns: [
-          { name: "label", label: "知识名称", width: 120, type: "router", router: { name: "knowledgeDetail", params: ["categoryId", "id"] } },
+          {
+            name: "label",
+            label: "知识名称",
+            width: 120,
+            type: "router",
+            router: { name: "knowledgeDetail", params: ["categoryId", "id"] },
+          },
           { name: "tags", label: "标签", width: 80 },
           { name: "description", label: "描述", width: 150 },
-          { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
-          { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
+          {
+            name: "flag",
+            label: "标记",
+            type: "enum",
+            enum: "system_flag",
+            width: 80,
+            widthFixed: true,
+          },
+          {
+            name: "updatedTime",
+            label: "更新时间",
+            type: Date,
+            width: 180,
+            widthFixed: true,
+          },
+        ],
         operation: {
           actions: [
-            { name: "edit", label: "编辑", icon: "edit", permission: "knowledge:content:edit", act: this.knowledgeEdit },
             {
-              name: "del", label: "删除", icon: "delete", permission: "knowledge:content:del", act: this.delPerson, validate: (row, index) => {
+              name: "edit",
+              label: "编辑",
+              icon: "edit",
+              permission: "knowledge:content:edit",
+              act: this.knowledgeEdit,
+            },
+            {
+              name: "del",
+              label: "删除",
+              icon: "delete",
+              permission: "knowledge:content:del",
+              act: this.delPerson,
+              validate: (row, index) => {
                 return row.flag === "1";
-              }
-            }
-          ]
+              },
+            },
+          ],
         },
-        sort: { column: 'updatedTime', order: 'desc' },
+        sort: { column: "updatedTime", order: "desc" },
       },
       page: [],
-    }
-
+    };
   },
   methods: {
     getOrgPersons({ data, ids }) {
@@ -71,7 +101,7 @@ export default {
         this.$nextTick(() => {
           if (this.$refs.table) {
             this.$refs.table.search.mode = "keywords";
-            this.tableConfig.pageNum = 1
+            this.tableConfig.pageNum = 1;
             this.$refs.table.reloadData();
           }
         });
@@ -82,118 +112,130 @@ export default {
     },
     getPersonList(config) {
       const model = JSON.parse(JSON.stringify(config));
-      model.filters = this.__andFilter( model.filters, {column: "categoryId", comparison: "IN", params: this.categoryIds});
+      model.filters = this.__andFilter(model.filters, {
+        column: "categoryId",
+        comparison: "IN",
+        params: this.categoryIds,
+      });
 
-      service.queryList(model).then(res => {
+      service.queryList(model).then((res) => {
         if (res.status == 200) {
-          this.page = res.data.rows
-          this.tableConfig.total = res.data.total
+          this.page = res.data.rows;
+          this.tableConfig.total = res.data.total;
         } else {
           // this.$message.error(res.message);
-          this.$errorTip(res.message)
+          this.$errorTip(res.message);
         }
-      })
+      });
     },
     goDetail(id) {
       this.$toPage({
-        name: 'knowledgeDetail',
+        name: "knowledgeDetail",
         params: {
           categoryId: this.categoryId,
-          id
-        }
-      })
+          id,
+        },
+      });
     },
     addPerson() {
       this.$toPage({
-        name: 'knowledgeAdd',
+        name: "knowledgeAdd",
         params: {
-          categoryId: this.categoryId
-        }
+          categoryId: this.categoryId,
+        },
       });
     },
     batchDelPerson() {
       let selection = this.$refs.table.getSelection();
       if (selection.length == 0) {
         this.$message({
-          message: '请至少选择一条记录，再批量删除',
-          type: 'warning'
+          message: "请至少选择一条记录，再批量删除",
+          type: "warning",
         });
-        return
+        return;
       }
-      selection = selection.filter(sel => sel.accountId !== this.$store.getters.userInfo.id)
+      selection = selection.filter(
+        (sel) => sel.accountId !== this.$store.getters.userInfo.id
+      );
       if (selection.length === 0) {
         this.$message({
-          message: '没有非登录人账户人员，不能进行删除',
-          type: 'warning'
+          message: "没有非登录人账户人员，不能进行删除",
+          type: "warning",
         });
-        return
+        return;
       }
-      this.$hiteConfirm('确认删除吗?', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'warning'
+      this.$hiteConfirm("确认删除吗?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
       }).then(() => {
-        this.multipleSelection = selection.map(item => item.id);
-        service.deleteItem(this.multipleSelection).then(res => {
-          if (res.status === 200) {
-            // this.$message({
-            //   message: '删除成功',
-            //   type: 'success'
-            // });
-            this.$deleteInfo(res.data);
-            this.$refs.orgTree.reload(this.selectedData);
-          } else {
-            // this.$message({
-            //   message: '删除失败:' + res.message,
-            //   type: 'error'
-            // });
-            this.$errorTip('删除失败:' + res.message);
-          }
-        }).catch(() => {
-          this.$message({
-            type: 'info',
-            message: '已取消操作'
+        this.multipleSelection = selection.map((item) => item.id);
+        service
+          .deleteItem(this.multipleSelection)
+          .then((res) => {
+            if (res.status === 200) {
+              // this.$message({
+              //   message: '删除成功',
+              //   type: 'success'
+              // });
+              this.$deleteInfo(res.data);
+              this.$refs.orgTree.reload(this.selectedData);
+            } else {
+              // this.$message({
+              //   message: '删除失败:' + res.message,
+              //   type: 'error'
+              // });
+              this.$errorTip("删除失败:" + res.message);
+            }
           })
-        })
-      })
+          .catch(() => {
+            this.$message({
+              type: "info",
+              message: "已取消操作",
+            });
+          });
+      });
     },
     knowledgeEdit({ id }) {
       this.$toPage({
-        name: 'knowledgeEdit',
+        name: "knowledgeEdit",
         params: {
           categoryId: this.categoryId,
-          id
-        }
-      })
+          id,
+        },
+      });
     },
     delPerson({ id }) {
-      this.$hiteConfirm('确认删除吗?', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'warning'
+      this.$hiteConfirm("确认删除吗?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
       }).then(() => {
-        service.deleteItem([id]).then(res => {
-          if (res.status === 200) {
-            // this.$message({
-            //   message: '删除成功',
-            //   type: 'success'
-            // });
-            this.$deleteInfo(res.data);
-            this.$refs.orgTree.reload(this.selectedData);
-          } else {
-            // this.$message({
-            //   message: '删除失败:' + res.message,
-            //   type: 'error'
-            // });
-            this.$errorTip('删除失败:' + res.message);
-          }
-        }).catch(() => {
-          this.$message({
-            type: 'info',
-            message: '已取消操作'
+        service
+          .deleteItem([id])
+          .then((res) => {
+            if (res.status === 200) {
+              // this.$message({
+              //   message: '删除成功',
+              //   type: 'success'
+              // });
+              this.$deleteInfo(res.data);
+              this.$refs.orgTree.reload(this.selectedData);
+            } else {
+              // this.$message({
+              //   message: '删除失败:' + res.message,
+              //   type: 'error'
+              // });
+              this.$errorTip("删除失败:" + res.message);
+            }
           })
-        })
-      })
+          .catch(() => {
+            this.$message({
+              type: "info",
+              message: "已取消操作",
+            });
+          });
+      });
     },
     // 在filters中添加categoryId
     setCategoryIds(config, ids) {
@@ -205,14 +247,16 @@ export default {
       // 获取filters数组
       const filters = getArray(config.filters);
       // 判断当前filters中是否存在categoryId
-      const categoryIdColumnIdx = filters.findIndex((item) => item.column === categoryId);
+      const categoryIdColumnIdx = filters.findIndex(
+        (item) => item.column === categoryId
+      );
       // 是否存在categoryId
       const hasCategoryIdColumn = categoryIdColumnIdx > -1;
       const params = {
         column: categoryId,
         comparison: "IN",
         condition: "AND",
-        params: ids
+        params: ids,
       };
 
       // 如果原来有categoryId，那么替换
@@ -227,14 +271,10 @@ export default {
 
       return config;
     },
-    importPerson() {
-
-    },
-    exportPerson() {
-
-    },
+    importPerson() {},
+    exportPerson() {},
     freshkbKnowledgeTree() {
       this.$refs.orgTree.reload(this.selectedData);
-    }
+    },
   },
 };
