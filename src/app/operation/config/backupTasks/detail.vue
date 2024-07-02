@@ -111,7 +111,6 @@
                           v-model="form.time"
                           :picker-options="timePickerOptions"
                           type="datetime"
-                          default-time="00:00"
                           format="yyyy-MM-dd HH:mm"
                           value-format="yyyy-MM-dd HH:mm"
                           placeholder="请选择时间"
