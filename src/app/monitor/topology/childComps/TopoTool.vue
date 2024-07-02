@@ -474,66 +474,70 @@
         </el-tooltip>
       </div>
 
-      <fragment v-if="!$$hiteConfig.topo.config.toolbar.syncDialog">
-        <!-- 同步设置 hite版本 -->
-        <div v-if="isEdit && graph" v-permission="handlePermission()">
-          <el-tooltip key="syncSet" content="同步设置" placement="bottom">
-            <span @click="clickToolItem('syncSet')" class="tools-item">
-              <el-popover
-                placement="bottom-start"
-                trigger="click"
-                :visible-arrow="false"
-              >
-                <div class="topo-tools-align-type-style">
-                  <meta-resource
-                    ref="syncSetDialog"
-                    :panelMode="true"
-                    v-model="toolConfig.syncResourceClass"
-                    :multiple="true"
-                    checkedChildren
-                  ></meta-resource>
-                </div>
-                <hite-svg-theme
-                  slot="reference"
-                  :icon="{
-                    dark: '#icon-tongbushezhi',
-                    light: '#icon-tongbushezhi',
-                  }"
-                />
-              </el-popover>
-            </span>
-          </el-tooltip>
-        </div>
-
-        <!-- 网段同步 -->
-        <div v-if="isEdit && graph" v-permission="handlePermission()">
-          <el-tooltip key="sync-network" content="网段同步" placement="bottom">
-            <span class="tools-item">
-              <el-popover
-                placement="bottom-start"
-                trigger="click"
-                :visible-arrow="false"
-                @show="showNetwork"
-              >
-                <hite-ip-range
-                  ref="syncIpNetwork"
-                  v-model="toolConfig.syncIp"
+      <!-- 同步设置 hite版本 -->
+      <div
+        v-if="!$$hiteConfig.topo.config.toolbar.syncDialog && isEdit && graph"
+        v-permission="handlePermission()"
+      >
+        <el-tooltip key="syncSet" content="同步设置" placement="bottom">
+          <span @click="clickToolItem('syncSet')" class="tools-item">
+            <el-popover
+              placement="bottom-start"
+              trigger="click"
+              :visible-arrow="false"
+            >
+              <div class="topo-tools-align-type-style">
+                <meta-resource
+                  ref="syncSetDialog"
+                  :panelMode="true"
+                  v-model="toolConfig.syncResourceClass"
                   :multiple="true"
-                  :inputMaxWidth="222"
-                  :modes="['subnet', 'range']"
-                ></hite-ip-range>
-                <hite-svg-theme
-                  slot="reference"
-                  :icon="{
-                    dark: '#icon-a-Group8315',
-                    light: '#icon-a-Group8315',
-                  }"
-                />
-              </el-popover>
-            </span>
-          </el-tooltip>
-        </div>
-      </fragment>
+                  checkedChildren
+                ></meta-resource>
+              </div>
+              <hite-svg-theme
+                slot="reference"
+                :icon="{
+                  dark: '#icon-tongbushezhi',
+                  light: '#icon-tongbushezhi',
+                }"
+              />
+            </el-popover>
+          </span>
+        </el-tooltip>
+      </div>
+
+      <!-- 网段同步 -->
+      <div
+        v-if="!$$hiteConfig.topo.config.toolbar.syncDialog && isEdit && graph"
+        v-permission="handlePermission()"
+      >
+        <el-tooltip key="sync-network" content="网段同步" placement="bottom">
+          <span class="tools-item">
+            <el-popover
+              placement="bottom-start"
+              trigger="click"
+              :visible-arrow="false"
+              @show="showNetwork"
+            >
+              <hite-ip-range
+                ref="syncIpNetwork"
+                v-model="toolConfig.syncIp"
+                :multiple="true"
+                :inputMaxWidth="222"
+                :modes="['subnet', 'range']"
+              ></hite-ip-range>
+              <hite-svg-theme
+                slot="reference"
+                :icon="{
+                  dark: '#icon-a-Group8315',
+                  light: '#icon-a-Group8315',
+                }"
+              />
+            </el-popover>
+          </span>
+        </el-tooltip>
+      </div>
 
       <!-- 下标（文字）颜色 -->
       <el-tooltip key="label-color" content="下标颜色" placement="bottom">
