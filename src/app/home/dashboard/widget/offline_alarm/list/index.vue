@@ -102,7 +102,7 @@ export default {
   align-items: center;
   
   .offline_alarm-body {
-    min-width: 600px;
+    min-width: 500px;
     min-height: 260px;
     display: flex;
     justify-content: center;
@@ -131,8 +131,6 @@ export default {
         width: 166px;
         height: 130px;
         position: relative;
-        margin-left: 26px;
-        margin-right: 26px;
         .offline_alarm-item-count {
           position: absolute;
           top: 0;
