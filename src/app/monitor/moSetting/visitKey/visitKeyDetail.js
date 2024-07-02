@@ -10,6 +10,7 @@ import {
   snmp2SnmpVersion,
   hasUsernameProtocols,
   hasPasswordProtocols,
+  hasEnablePasswordProtocols,
   opcuaAuthTypes,
   opcuaSecurityPolicies,
   opcuaMessageSecurityModes
@@ -40,6 +41,7 @@ export default {
       },
       hasUsernameProtocols,
       hasPasswordProtocols,
+      hasEnablePasswordProtocols,
       act: getDefaultConfig(),
       protocolOptions,
       snmp2SnmpVersion,

@@ -60,6 +60,11 @@
                         }]" first></hite-select>
                       </hite-form-item>
                     </hite-col>
+                    <hite-col :span="12" v-if="hasEnablePasswordProtocols.includes(form.protocol)">
+                      <hite-form-item label="特权模式密码" prop="parameters.enablePassword" key="parameters.enablePassword">
+                        <hite-input-password v-model="form.parameters.enablePassword" placeholder="请输入" maxlength="255"></hite-input-password>
+                      </hite-form-item>
+                    </hite-col>
                   </template>
                   <template v-if="form.protocol === 'snmp' && form.parameters.snmpVersion == '3'">
                     <hite-col :span="12">

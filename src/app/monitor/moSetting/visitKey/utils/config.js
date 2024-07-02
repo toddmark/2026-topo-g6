@@ -43,3 +43,4 @@ export const opcuaMessageSecurityModes = [
 export const hasUsernameProtocols = ['ssh', 'jdbc', 'wmi', 'onvif', 'winrm', 'wmic', 'telnet'];
 export const hasPasswordProtocols = ['ssh', 'jdbc', 'wmi', 'onvif', 'winrm', 'wmic', 'telnet'];
 export const requirePortProtocols = ['ssh', 'snmp', 'jdbc', 'opcua'];
+export const hasEnablePasswordProtocols = ['ssh', 'telnet'];
