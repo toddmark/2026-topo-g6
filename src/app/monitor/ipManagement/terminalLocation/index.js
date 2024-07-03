@@ -47,6 +47,7 @@ export default {
             width: 169,
             type: "template",
             className: "router-tool-tip-color",
+            showOverflowTooltip: true,
           },
           {
             name: "metaClass",
