@@ -20,7 +20,7 @@
         </div>
       </template>
       <no-data v-else-if="isBeeper"></no-data>
-      <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="repaintTable" ></hite-beeper>
+      <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="init" ></hite-beeper>
       <err-notice ref="errNotice"></err-notice>
     </div>
   </div>
