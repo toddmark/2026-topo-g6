@@ -39,7 +39,7 @@ export default {
           scriptService.save(this.discovery).then(res => {
             if(res.status == 200){
               this.$success("保存成功");
-              this.$toPage({name: "discoveryPlanEdit", params:{ name: this.discovery.name} }, true)
+              this.$toPage({name: "discoveryScriptEdit", params:{ name: this.discovery.name} }, true)
             }else{
               this.$errorTip("保存失败" + res.message);
             }
@@ -51,7 +51,7 @@ export default {
         } else {
           return false;
         }
-      }); 
+      });
     },
     editorInit: function () {
       require("brace/ext/language_tools");
