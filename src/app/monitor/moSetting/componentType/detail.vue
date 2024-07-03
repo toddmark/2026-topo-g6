@@ -3,8 +3,8 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button @click="goback">返回</hite-button>
-        <hite-button permission="monitor:componentType:add" @click="goAdd">新增</hite-button>
-        <hite-button permission="monitor:componentType:edit" @click="goEdit" v-if="form.name!== 'Component'">编辑</hite-button>
+        <hite-button permission="resource:componentType:add" @click="goAdd">新增</hite-button>
+        <hite-button permission="resource:componentType:edit" @click="goEdit" v-if="form.name!== 'Component'">编辑</hite-button>
       </div>
       <section class="main-content">
         <hite-form
