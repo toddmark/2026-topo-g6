@@ -26,7 +26,7 @@ export default {
             {name: "edit", label: "编辑", icon: "edit", permission: "resource:componentType:edit", act: this.componentTypeEdit, hide: true, validate:(row, index)=>{
               return row.name !== 'Component';
             }},
-            {name: "del", label: "删除", icon: "delete", permission: "resource:componentType:del", act: this.delComponentType, hide: true, validate:(row, index)=>{
+            {name: "del", label: "删除", icon: "delete", permission: "resource:componentType:del", act: this.delComponentType, validate:(row, index)=>{
               return row.flag == "1" && row.name !== 'Component';
             }}
           ]

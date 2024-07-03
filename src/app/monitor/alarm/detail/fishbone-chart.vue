@@ -41,7 +41,7 @@
             name: 'alarmHistoryPage',
             params: {
               resourceId: form.resourceId != null? form.resourceId: -1,
-              detectorId: form.detectorId,
+              detectorId: form.detectorId != null? form.detectorId: -1,
             },
             query: {
               alarmType: form.alarmType,

@@ -144,7 +144,12 @@
             <hite-col :span="12">
               <hite-form-item label="接收状态" prop="enable" key="enable">
                 <hite-switch
-                  v-model="trapReceiveForm.enable">
+                  v-model="trapReceiveForm.enable"
+                  :active-value="true"
+                  :inactive-value="false"
+                  active-text="启用"
+                  inactive-text="停用"
+                >
                 </hite-switch>
               </hite-form-item>
             </hite-col>
@@ -182,7 +187,13 @@
           <hite-row>
             <hite-col :span="12">
               <hite-form-item label="接收状态" prop="enable">
-                <hite-switch v-model="syslogReceiveForm.enable">
+                <hite-switch
+                  v-model="syslogReceiveForm.enable"
+                  :active-value="true"
+                  :inactive-value="false"
+                  active-text="启用"
+                  inactive-text="停用"
+                >
                 </hite-switch>
               </hite-form-item>
             </hite-col>

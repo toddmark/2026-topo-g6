@@ -23,6 +23,15 @@ const create = (param) => {
   })
 }
 
+const edit = (param) => {
+  const { id, ...data } = param;
+  return monitorRequest({
+    url: '/api/v1/monitor/system/param/' + id,
+    method: 'put',
+    data
+  })
+}
+
 const deletes = (ids) => {
   return monitorRequest({
     url: '/api/v1/monitor/system/param/' + ids,
@@ -35,4 +44,5 @@ export default {
   list,
   deletes,
   create,
+  edit,
 }

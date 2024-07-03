@@ -40,7 +40,10 @@ export default {
         columns: [{ name: "name", label: "oid", width: 100 },
         { name: "value", label: "类型", type: "meta", width: 100 }],
         operation: {
-          actions: [{ name: "delete", label: "删除", icon: "delete", act: this.deleteRow }]
+          actions: [
+            { name: "edit", label: "编辑", icon: "edit", act: this.editRow },
+            { name: "delete", label: "删除", icon: "delete", act: this.deleteRow },
+          ]
         },
       },
       data: [],
@@ -81,16 +84,24 @@ export default {
     confirmAdd() {
       this.$refs.add.validate((valid) => {
         if (valid) {
-          paramService.create(this.add.data).then(res => {
+          let requestMethod = paramService.create;
+          let type = "新增";
+
+          if (this.add.data.id != null) {
+            requestMethod = paramService.edit;
+            type = "编辑"
+          }
+
+          requestMethod(this.add.data).then(res => {
             if (res.status == 200) {
-              this.$success("新增成功");
+              this.$success(`${type}成功`);
               this.$refs.table.reloadData();
               this.closeAdd();
             } else {
-              this.$error("新增失败", res);
+              this.$error(`${type}失败`, res);
             }
           }).catch(err => {
-            this.$error("新增失败", err);
+            this.$error(`${type}失败`, err);
             console.log(err);
           })
         } else {
@@ -159,7 +170,17 @@ export default {
           message: '已取消操作'
         })
       })
-    }
+    },
+    editRow(row) {
+      const { name, value, id } = row;
+      this.add.visible = true;
+      this.add.data = {
+        id,
+        name,
+        value,
+        type: "meta_oid",
+      };
+    },
   },
   watch: {
   }
