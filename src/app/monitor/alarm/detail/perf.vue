@@ -892,7 +892,7 @@
         });
 
         if (resourceStatus === "exist") {
-          this.$toPage({name: 'resourceView', params:{meta: this.form.resourceClass, template: 'resource', id: this.form.resourceId}});
+          this.$toPage({ name: "performanceDetail", params: { meta: this.form.resourceClass, template: 'resource', id: this.form.resourceId} });
         } else if (resourceStatus === "deleted") {
           this.$message.warning("该资源已删除");
         } else if (resourceStatus === "requestFailed") {
