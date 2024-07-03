@@ -316,6 +316,24 @@ export const getTreeData = ({
 export const getTreeDataWithCount = async ({targetTypes = null, excludeAlarmType = null, onlyAlarmOrHistory = null, params = {}} = {}) => {
   const counts = await getAllCount(params);
   const { treeData } = getTreeData({ ...counts, targetTypes, excludeAlarmType, onlyAlarmOrHistory});
-
-  return { treeData, counts };
+  let firstCurrCount = null
+  for(const node of treeData) {
+    if(node.type == 'perf' && counts.perfCurrCount > 0) {
+      firstCurrCount = 'perfCurrCount'
+      break
+    } else if(node.type == 'storm' && counts.netStormCurrCount > 0) {
+      firstCurrCount = 'netStormCurrCount'
+      break
+    } else if(node.type == 'trap' && counts.trapCurrCount > 0) {
+      firstCurrCount = 'trapCurrCount'
+      break
+    } else if(node.type == 'syslog' && counts.syslogCurrCount > 0) {
+      firstCurrCount = 'syslogCurrCount'
+      break
+    } else if(node.type == 'ip' && counts.ipCurrCount > 0) {
+      firstCurrCount = 'ipCurrCount'
+      break
+    }
+  }
+  return { treeData, counts, firstCurrCount };
 };
