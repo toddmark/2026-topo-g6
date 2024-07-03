@@ -13,7 +13,8 @@ export default {
   data() {
     return {
       treeData: [],
-      targetTypes: [],
+      firstCurrCount: null,
+      targetTypes: null,
       defaultProps: {
         children: "children",
         label: "label",
@@ -49,26 +50,9 @@ export default {
         },
         columns: [
           { name: "alarmLabel", label: "告警名称", width: 100, type: "router", router: { name: "alarmDetail", params: "id" } },
-          { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width: 100, widthFixed: true },
+          { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width: 115, widthFixed: true },
           {
-            name: "indicatorLabel", label: "指标名称", type: 'template', width: 100, hidden: () => {
-              return this.currTreeType !== 'perf'
-            }
-          },
-          {
-            name: "_content", label: "日志内容", search: false, hidden: () => {
-              return this.currTreeType !== 'syslog'
-            }
-          },
-          {
-            name: "resourceLabel", label: "资源名称", width: 120, type: "router", router: { name: "resourceShow", params: [{ paramKey: 'meta', key: "resourceClass" }, { template: "resource" }, { paramKey: 'id', key: "resourceId" }] }, hidden: () => {
-              return this.currTreeType !== 'trap'
-            }
-          },
-          {
-            name: "theme", label: "主题", type: "template", width: 180, search: false, sortable: false, hidden: () => {
-              return this.currTreeType !== 'trap'
-            }
+            name: "indicatorLabel", label: "指标名称", type: 'template', width: 100
           },
           { name: "alarmTime", label: "告警时间", type: Date, width: 180, widthFixed: true },
           { name: "duration", label: "持续时长", width: 150, widthFixed: true, search: false, sortable: false },
@@ -96,12 +80,7 @@ export default {
         },
         columns: [
           { name: "alarmLabel", label: "告警名称", width: 100, type: "router", router: { name: "alarmDetail", params: "id" } },
-          { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width: 100, widthFixed: true },
-          {
-            name: "indicatorLabel", label: "指标名称", type: 'template', width: 100, hidden: () => {
-              return this.currTreeType !== 'perf'
-            }
-          },
+          { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width: 115, widthFixed: true },
           {
             name: "_content", label: "日志内容", search: false, hidden: () => {
               return this.currTreeType !== 'syslog'
@@ -164,7 +143,7 @@ export default {
         },
         columns: [
           { name: "alarmLabel", label: "告警规则", width: 200, type: "router", router: { name: "alarmDetail", params: "id" } },
-          { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width: 100, widthFixed: true },
+          { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width: 115, widthFixed: true },
           { name: "alarmTime", label: "告警时间", type: Date, width: 380, widthFixed: true },
           { name: "duration", label: "持续时长", width: 350, widthFixed: true, search: false, sortable: false },
           {
@@ -213,7 +192,7 @@ export default {
         },
         columns:[
           { name: "alarmLabel", label: "告警名称", width:100, type:"router", router: {name: "alarmDetail", params: "id"}},
-          { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:100, widthFixed: true},
+          { name: "alarmLevel", label: "告警等级", type: 'template', enum: "monitor_detector_level", width:115, widthFixed: true},
           { name: "resourceMac", label: "MAC地址", width:100 },
           { name: "alarmTime", label: "告警时间", type: Date, width:180, widthFixed: true},
           { name: "duration", label: "持续时长", width:150, widthFixed: true, search: false, sortable: false },
@@ -236,6 +215,7 @@ export default {
       showTable: true,
       isExport: false,
       source: '',
+      onlyAlarmOrHistory: null // 节点数只显示实时还是历史告警，默认null，都显示
     };
   },
   computed: {
@@ -251,32 +231,45 @@ export default {
   },
   activated() {
     this.isExport = false
-    this.initQueryCondition()
+    this.initQueryCondition().then(() => {
+      this.initTreeSelected()
+    })
     this.$refs.table.reloadData()
   },
   created() {
-    this.initQueryCondition()
-    if(this.$route.query.alarmType != null && this.$route.query.alarmType !== '') {
-      const alarmTypes = this.$route.query.alarmType.split(',')
-      if(!alarmTypes.includes(this.currTreeType)) {
-        for(let data of this.treeData) {
-          if(alarmTypes.includes(data.type)) {
-            this.currTreeType = data.type
-            this.currTreeId = data.id
-            break
-          }
-        }
-      }
-    }
-    this.config.alarmType = this.currTreeType
-    this.config.alarmStatus = this.currTreeId < 0 ? null : this.currTreeId%2 === 1 ? 'ALARM' : 'RECOVER'
-  },
-  mounted() {
-    this.$nextTick(() => {
-      this.$refs.tree.setCurrentKey(this.currTreeId);
+    this.initQueryCondition().then(() => {
+      this.initTreeSelected()
     })
   },
   methods: {
+    initTreeSelected() {
+      if(this.firstCurrCount) {
+        if(this.firstCurrCount === 'perfCurrCount') {
+          this.currTreeType = 'perf'
+          this.currTreeId = 11
+        } else if(this.firstCurrCount === 'netStormCurrCount') {
+          this.currTreeType = 'storm'
+          this.currTreeId = 21
+        } else if(this.firstCurrCount === 'trapCurrCount') {
+          this.currTreeType = 'trap'
+          this.currTreeId = 31
+        } else if(this.firstCurrCount === 'syslogCurrCount') {
+          this.currTreeType = 'syslog'
+          this.currTreeId = 41
+        } else if(this.firstCurrCount === 'ipCurrCount') {
+          this.currTreeType = 'ip'
+          this.currTreeId = 51
+        }
+      } else {
+        this.currTreeType = this.treeData[0].type
+        this.currTreeId = this.treeData[0].id
+      }
+      this.config.alarmType = this.currTreeType
+      this.config.alarmStatus = this.currTreeId < 0 ? null : this.currTreeId % 2 === 1 ? 'ALARM' : 'RECOVER'
+      this.$nextTick(() => {
+        this.$refs.tree.setCurrentKey(this.currTreeId);
+      })
+    },
     addMeta(meta, metaArr) {
       metaArr.push(meta)
       const res = this.__getMetaClass(meta)
@@ -339,12 +332,10 @@ export default {
       }
     },
     initAlarmCount(params) {
-      return getTreeDataWithCount( this.targetTypes, this.excludeAlarmType, params ).then(
-        ({ treeData }) => {
+      return getTreeDataWithCount({targetTypes: this.targetTypes, excludeAlarmType: this.excludeAlarmType, onlyAlarmOrHistory: this.onlyAlarmOrHistory, params }).then(
+        ({ treeData, firstCurrCount}) => {
           this.treeData = treeData;
-          this.$nextTick(() => {
-            this.$refs.tree.setCurrentKey(this.currTreeId);
-          });
+          this.firstCurrCount = firstCurrCount;
         }
       );
     },
@@ -378,7 +369,7 @@ export default {
         this.tableConfigNetstorm.pageNum = 1
       }
       this.config.alarmType = this.currTreeType
-      this.config.alarmStatus = this.currTreeId < 0 ? null : this.currTreeId%2 === 1 ? 'ALARM' : 'RECOVER'
+      this.config.alarmStatus = this.currTreeId < 0 ? null : this.currTreeId % 2 === 1 ? 'ALARM' : 'RECOVER'
       this.isBeeper = false;
       this.showTable = false;
       this.$nextTick(() => {
@@ -497,126 +488,132 @@ export default {
       this.$refs.table.reloadData()
     },
     initQueryCondition() {
-      this.source = this.$route.query.source
-      this.alarmTimeLineConfig = { condition: "AND", filters: [] }
-      if(this.source == 'timeline') { // 如果是实时告警跳过来的，勾选了最近几小时没有勾选告警等级，则只过滤最近几小时
-        if(this.$route.query.alarmLevel != null && this.$route.query.alarmLevel !== '') {
-          const alarmLevelFilter = [
-            this.__newFilter('alarmStatus', 'EQ', 'ALARM', 'AND')
-          ]
-
-          if((this.$route.params.resourceId != null && this.$route.params.resourceId != -1) || (this.$route.query.resourceClass != null && this.$route.query.resourceClass !== '')) {
-            const resourceFilter = []
-            if(this.$route.params.resourceId != null && this.$route.params.resourceId != -1) {
-              resourceFilter.push(
-                this.__newFilter('resourceId', 'IN', this.$route.params.resourceId.split(',').map(ri => parseInt(ri)), 'OR')
-              )
-            }
-            if(this.$route.query.resourceClass != null && this.$route.query.resourceClass !== '') {
-              const metaArr = []
-              const metas = this.$route.query.resourceClass.split(',')
-              metas.forEach(meta => {
-                this.addMeta(meta, metaArr)
-              })
-              resourceFilter.push(
-                this.__newFilter('resourceClass', 'IN', metaArr, 'OR')
-              )
-            }
-            const filters = { condition: "AND", filters: resourceFilter }
-            alarmLevelFilter.push(filters)
-          }
-          if(this.$route.query.alarmType != null && this.$route.query.alarmType !== '') {
-            alarmLevelFilter.push(this.__newFilter('alarmType', 'IN', this.$route.query.alarmType.split(','), 'AND'))
-          }
+      return new Promise((resolve, reject) => {
+        this.source = this.$route.query.source
+        this.alarmTimeLineConfig = { condition: "AND", filters: [] }
+        if(this.source == 'timeline') { // 如果是实时告警跳过来的，勾选了最近几小时没有勾选告警等级，则只过滤最近几小时
           if(this.$route.query.alarmLevel != null && this.$route.query.alarmLevel !== '') {
-            alarmLevelFilter.push(this.__newFilter('alarmLevel', 'IN', this.$route.query.alarmLevel.split(','), 'AND'))
+            const alarmLevelFilter = [
+              this.__newFilter('alarmStatus', 'EQ', 'ALARM', 'AND')
+            ]
+  
+            if((this.$route.params.resourceId != null && this.$route.params.resourceId != -1) || (this.$route.query.resourceClass != null && this.$route.query.resourceClass !== '')) {
+              const resourceFilter = []
+              if(this.$route.params.resourceId != null && this.$route.params.resourceId != -1) {
+                resourceFilter.push(
+                  this.__newFilter('resourceId', 'IN', this.$route.params.resourceId.split(',').map(ri => parseInt(ri)), 'OR')
+                )
+              }
+              if(this.$route.query.resourceClass != null && this.$route.query.resourceClass !== '') {
+                const metaArr = []
+                const metas = this.$route.query.resourceClass.split(',')
+                metas.forEach(meta => {
+                  this.addMeta(meta, metaArr)
+                })
+                resourceFilter.push(
+                  this.__newFilter('resourceClass', 'IN', metaArr, 'OR')
+                )
+              }
+              const filters = { condition: "AND", filters: resourceFilter }
+              alarmLevelFilter.push(filters)
+            }
+            if(this.$route.query.alarmType != null && this.$route.query.alarmType !== '') {
+              alarmLevelFilter.push(this.__newFilter('alarmType', 'IN', this.$route.query.alarmType.split(','), 'AND'))
+            }
+            if(this.$route.query.alarmLevel != null && this.$route.query.alarmLevel !== '') {
+              alarmLevelFilter.push(this.__newFilter('alarmLevel', 'IN', this.$route.query.alarmLevel.split(','), 'AND'))
+            }
+            this.alarmTimeLineConfig.filters = this.__andFilters(alarmLevelFilter, this.alarmTimeLineConfig.filters, 'OR')
           }
-          this.alarmTimeLineConfig.filters = this.__andFilters(alarmLevelFilter, this.alarmTimeLineConfig.filters, 'OR')
-        }
-        if(this.$route.query.recentRecoverInterval != null) {
-          const startTime = new Date().getTime() - this.$route.query.recentRecoverInterval * 3600000
-          const formatStartTime = this.__formatTime(startTime)
-          const recentRecoverIntervalFilter = [
-            this.__newFilter('recoverTime', 'GE', formatStartTime, 'AND'),
-            this.__newFilter('alarmStatus', 'EQ', 'RECOVER', 'AND'),
-          ]
-          if((this.$route.params.resourceId != null && this.$route.params.resourceId != -1) || (this.$route.query.resourceClass != null && this.$route.query.resourceClass !== '')) {
-            const resourceFilter = []
-            if(this.$route.params.resourceId != null && this.$route.params.resourceId != -1) {
-              resourceFilter.push(
-                this.__newFilter('resourceId', 'IN', this.$route.params.resourceId.split(',').map(ri => parseInt(ri)), 'OR')
-              )
+          if(this.$route.query.recentRecoverInterval != null) {
+            const startTime = new Date().getTime() - this.$route.query.recentRecoverInterval * 3600000
+            const formatStartTime = this.__formatTime(startTime)
+            const recentRecoverIntervalFilter = [
+              this.__newFilter('recoverTime', 'GE', formatStartTime, 'AND'),
+              this.__newFilter('alarmStatus', 'EQ', 'RECOVER', 'AND'),
+            ]
+            if((this.$route.params.resourceId != null && this.$route.params.resourceId != -1) || (this.$route.query.resourceClass != null && this.$route.query.resourceClass !== '')) {
+              const resourceFilter = []
+              if(this.$route.params.resourceId != null && this.$route.params.resourceId != -1) {
+                resourceFilter.push(
+                  this.__newFilter('resourceId', 'IN', this.$route.params.resourceId.split(',').map(ri => parseInt(ri)), 'OR')
+                )
+              }
+              if(this.$route.query.resourceClass != null && this.$route.query.resourceClass !== '') {
+                const metaArr = []
+                const metas = this.$route.query.resourceClass.split(',')
+                metas.forEach(meta => {
+                  this.addMeta(meta, metaArr)
+                })
+                resourceFilter.push(
+                  this.__newFilter('resourceClass', 'IN', metaArr, 'OR')
+                )
+              }
+              const filters = { condition: "AND", filters: resourceFilter }
+              recentRecoverIntervalFilter.push(filters)
             }
-            if(this.$route.query.resourceClass != null && this.$route.query.resourceClass !== '') {
-              const metaArr = []
-              const metas = this.$route.query.resourceClass.split(',')
-              metas.forEach(meta => {
-                this.addMeta(meta, metaArr)
-              })
-              resourceFilter.push(
-                this.__newFilter('resourceClass', 'IN', metaArr, 'OR')
-              )
+            if(this.$route.query.alarmType != null && this.$route.query.alarmType !== '') {
+              recentRecoverIntervalFilter.push(this.__newFilter('alarmType', 'IN', this.$route.query.alarmType.split(','), 'AND'))
             }
-            const filters = { condition: "AND", filters: resourceFilter }
-            recentRecoverIntervalFilter.push(filters)
+            this.alarmTimeLineConfig.filters = this.__andFilters(recentRecoverIntervalFilter, this.alarmTimeLineConfig.filters, 'OR')
           }
           if(this.$route.query.alarmType != null && this.$route.query.alarmType !== '') {
-            recentRecoverIntervalFilter.push(this.__newFilter('alarmType', 'IN', this.$route.query.alarmType.split(','), 'AND'))
+            this.targetTypes = this.$route.query.alarmType.split(',')
           }
-          this.alarmTimeLineConfig.filters = this.__andFilters(recentRecoverIntervalFilter, this.alarmTimeLineConfig.filters, 'OR')
-        }
-        if(this.$route.query.alarmType != null && this.$route.query.alarmType !== '') {
-          this.targetTypes = this.$route.query.alarmType.split(',')
-        }
-      } else if(this.source == 'topo') {
-        if(this.$route.params.resourceId != null && this.$route.params.resourceId != -1) {
-          this.alarmTimeLineConfig.filters.push(this.__newFilter('resourceId', 'EQ', this.$route.params.resourceId, 'AND'))
-        }
-        if(this.$route.query.excludeAlarmType != null) {
-          this.excludeAlarmType = this.$route.query.excludeAlarmType;
-        }
-      } else if(this.source == 'alarmDetail') {
-        if(this.$route.params.resourceId != null && this.$route.params.resourceId != -1) {
-          this.alarmTimeLineConfig.filters.push(this.__newFilter('resourceId', 'EQ', this.$route.params.resourceId, 'AND'))
-        }
-        if(this.$route.query.resourceIp != null && this.$route.query.resourceIp !== '') {
-          this.alarmTimeLineConfig.filters.push(this.__newFilter('resourceIp', 'EQ', this.$route.query.resourceIp, 'AND'))
-        }
-        if(this.$route.params.detectorId != null && this.$route.params.detectorId != -1) {
-          this.alarmTimeLineConfig.filters.push(this.__newFilter('detectorId', 'EQ', this.$route.params.detectorId, 'AND'))
-        }
-        if(this.$route.query.alarmType != null && this.$route.query.alarmType !== '') {
-          this.alarmTimeLineConfig.filters.push(this.__newFilter('alarmType', 'EQ', this.$route.query.alarmType, 'AND'))
-          this.targetTypes = [this.$route.query.alarmType];
-        }
-        if(this.$route.query.isOffAlarm != null && this.$route.query.isOffAlarm !== '' && this.$route.query.alarmType != null && this.$route.query.alarmType == 'perf') {
-          const isOffAlarm = this.$route.query.isOffAlarm == 'true'? true: this.$route.query.isOffAlarm == 'false'? false: Boolean(this.$route.query.isOffAlarm)
-          if(isOffAlarm) {
-            this.alarmTimeLineConfig.filters.push(this.__newFilter('indicatorId', 'EQ', -1, 'AND'))
-          } else {
-            this.alarmTimeLineConfig.filters.push(this.__newFilter('indicatorId', 'NE', -1, 'AND'))
+        } else if(this.source == 'topo') { // 从拓扑图跳过来
+          if(this.$route.params.resourceId != null && this.$route.params.resourceId != -1) {
+            this.alarmTimeLineConfig.filters.push(this.__newFilter('resourceId', 'EQ', this.$route.params.resourceId, 'AND'))
+          }
+          if(this.$route.query.excludeAlarmType != null) {
+            this.excludeAlarmType = this.$route.query.excludeAlarmType;
+          }
+        } else if(this.source == 'alarmDetail') { // 从告警详情页的鱼骨图跳过来
+          if(this.$route.params.resourceId != null && this.$route.params.resourceId != -1) {
+            this.alarmTimeLineConfig.filters.push(this.__newFilter('resourceId', 'EQ', this.$route.params.resourceId, 'AND'))
+          }
+          if(this.$route.query.resourceIp != null && this.$route.query.resourceIp !== '') {
+            this.alarmTimeLineConfig.filters.push(this.__newFilter('resourceIp', 'EQ', this.$route.query.resourceIp, 'AND'))
+          }
+          if(this.$route.params.detectorId != null && this.$route.params.detectorId != -1) {
+            this.alarmTimeLineConfig.filters.push(this.__newFilter('detectorId', 'EQ', this.$route.params.detectorId, 'AND'))
+          }
+          if(this.$route.query.alarmType != null && this.$route.query.alarmType !== '') {
+            this.alarmTimeLineConfig.filters.push(this.__newFilter('alarmType', 'EQ', this.$route.query.alarmType, 'AND'))
+            this.targetTypes = [this.$route.query.alarmType];
+          }
+          if(this.$route.query.isOffAlarm != null && this.$route.query.isOffAlarm !== '' && this.$route.query.alarmType != null && this.$route.query.alarmType == 'perf') {
+            const isOffAlarm = this.$route.query.isOffAlarm == 'true'? true: this.$route.query.isOffAlarm == 'false'? false: Boolean(this.$route.query.isOffAlarm)
+            if(isOffAlarm) {
+              this.alarmTimeLineConfig.filters.push(this.__newFilter('indicatorId', 'EQ', -1, 'AND'))
+            } else {
+              this.alarmTimeLineConfig.filters.push(this.__newFilter('indicatorId', 'NE', -1, 'AND'))
+            }
+          }
+        } else {
+          if(this.$route.params.resourceId != null && this.$route.params.resourceId != -1) {
+            this.config.resourceId = this.$route.params.resourceId;
+          }
+          if(this.$route.params.detectorId != null && this.$route.params.detectorId != -1) {
+            this.config.detectorId = this.$route.params.detectorId;
+          }
+          if(this.$route.query.alarmType != null && this.$route.query.alarmType !== '') {
+            this.config.alarmType = this.$route.query.alarmType;
+          }
+          if(this.$route.query.excludeAlarmType != null) {
+            this.excludeAlarmType = this.$route.query.excludeAlarmType;
+          }
+          if (this.config.alarmType) {
+            this.targetTypes = [this.config.alarmType];
           }
         }
-      } else { // 不是从实时告警跳转过来的
-        if(this.$route.params.resourceId != null && this.$route.params.resourceId != -1) {
-          this.config.resourceId = this.$route.params.resourceId;
-        }
-        if(this.$route.params.detectorId != null && this.$route.params.detectorId != -1) {
-          this.config.detectorId = this.$route.params.detectorId;
-        }
-        if(this.$route.query.alarmType != null && this.$route.query.alarmType !== '') {
-          this.config.alarmType = this.$route.query.alarmType;
-        }
-        if(this.$route.query.excludeAlarmType != null) {
-          this.excludeAlarmType = this.$route.query.excludeAlarmType;
-        }
-        if (this.config.alarmType) {
-          this.targetTypes = [this.config.alarmType];
-        }
-      }
-      const { treeData } = getTreeData(this.targetTypes, this.excludeAlarmType);
-      this.treeData = treeData;
-      this.initAlarmCount(this.alarmTimeLineConfig);
+        const { treeData } = getTreeData({ targetTypes: this.targetTypes, excludeAlarmType: this.excludeAlarmType, onlyAlarmOrHistory: this.onlyAlarmOrHistory });
+        this.treeData = treeData;
+        this.initAlarmCount(this.alarmTimeLineConfig).then(() => {
+          resolve()
+        }).catch(() => {
+          reject()
+        })
+      })
     }
   },
 };
