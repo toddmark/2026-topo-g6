@@ -496,6 +496,8 @@ export default {
 
   methods: {
     initTopo() {
+      this.$emit('isBusy', true);
+
       try {
         const node = JSON.parse(window.localStorage.getItem("currentTopoNode"));
         if (this.topologyId) {
@@ -1112,6 +1114,8 @@ export default {
       if (this.changeLoading) {
         this.changeLoading(false);
       }
+
+      this.$emit('isBusy', false);
     },
 
     save(fn) {
@@ -1382,6 +1386,7 @@ export default {
       // if (this.graph) {
       //   this.graph.destroy();
       // }
+      this.renderTopoTool = false;
       this.$refs["topoTool"].isEdit = false;
       this.$refs["topoTool"].showAddList = false;
       this.$refs["rightAttrBox"].drawer = false;
@@ -1424,7 +1429,10 @@ export default {
           }
         }
 
-        if (newModel.id.toString().includes("temp") && item.getType() === "edge") {
+        if (
+          newModel.id.toString().includes("temp") &&
+          item.getType() === "edge"
+        ) {
           const currentNodes = this.graph.getNodes();
           const sourceNode = currentNodes.filter(
             (item) => item.getModel().resourceId.toString() === newModel.source
@@ -1442,6 +1450,9 @@ export default {
     },
 
     changeLabelColor(val) {
+      if (!this.graph) {
+        return;
+      }
       const nodes = this.graph.getNodes();
       const edges = this.graph.getEdges();
       const combos = this.graph.getCombos();
@@ -1541,7 +1552,7 @@ export default {
 
     renderBackgroundImg(backgroundSet) {
       // console.log("🚀 ~ renderBackgroundImg ~ backgroundSet:", backgroundSet)
-      // !该方法的渲染层级逻辑较为繁琐，需要参考DOM节点层级实际情况再修改！注意，层级不是层叠而是节点树。
+      // !该方法的渲染层级逻辑较为繁琐，需要参考DOM节点层级实际情况再修改！注意，层级指的是 dom 节点树。
       // !头都秃了
       if (!this.graph) {
         return;

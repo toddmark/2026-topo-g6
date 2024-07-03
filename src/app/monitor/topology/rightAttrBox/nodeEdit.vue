@@ -799,7 +799,8 @@ export default {
       this.contextMenuBtnEdit = false;
       this.form.config.contextMenuBtnEdit = false;
       this.form.config.contextMenuInfo = [];
-      this.contextMenuTreeData = this.origin.contextMenuTreeData;
+      this.contextMenuTreeData = JSON.parse(JSON.stringify(this.origin.contextMenuTreeData));
+      console.log("🚀 ~ contextMenuReset ~ contextMenuTreeData:", this.contextMenuTreeData)
       this.$refs.contextMenuList?.setCheckedKeys(
         this.origin.contextMenuTreeData
       );

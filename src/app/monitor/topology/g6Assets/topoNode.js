@@ -447,6 +447,7 @@ const TopoNode = (options, unregister) => {
                   y: width / 2,
                   r: width / 10 + width * 0.6,
                   fill: color,
+                  opacity: 0.8,
                 },
                 name: 'performance-circle-shape',
               });

@@ -174,7 +174,7 @@
             <el-tooltip
               content="编辑"
               placement="bottom"
-              v-if="data.isLeaf"
+              v-if="data.isLeaf && data.flag === '1'"
               v-permission="[`topology:id:${data.id}:edit`]"
             >
               <span @click.stop="operateClick('rename', data)" class="item-ope">
@@ -705,10 +705,14 @@ export default {
   .item-ope {
     display: inline-block;
     position: relative;
-    top: 0;
+    top: 15px;
     visibility: hidden;
   }
   .menu-tree {
+    .hite-iconfont {
+      position: relative;
+      top: -8px;
+    }
     .custom-tree-node {
       font-size: 14px;
       display: flex;
@@ -730,7 +734,8 @@ export default {
         display: inline-block;
         overflow: hidden;
         text-overflow: ellipsis;
-        line-height: 1;
+        line-height: 33px;
+
         &.width150 {
           width: 100px;
         }

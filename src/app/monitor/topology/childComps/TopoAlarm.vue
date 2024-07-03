@@ -424,7 +424,6 @@ export default {
             alarmType: current.alarmType,
             alarmStatus: current.alarmStatus,
           };
-          console.log('this',this.current.alarmType);
           this.tableLoaded = true;
           this.isBeeper = true;
         }

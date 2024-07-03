@@ -395,7 +395,9 @@ export default {
 
         case "nodeStyleCard":
           this.graph.getNodes().forEach(item => {
-            item.update({ type: 'topo-node-card' });
+            const model = item.getModel();
+            model.config.fontSize = model.width * 12 / 50;
+            item.update({ ...model, type: 'topo-node-card' });
           })
           // this.rePaint();
           this.config.nodeStyle = "card";

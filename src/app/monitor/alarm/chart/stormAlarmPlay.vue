@@ -48,22 +48,22 @@
           </template>
           <template v-if="data.column.name === 'cpu'">
             <span :class="data.row.cpuException && 'exception-text'">{{
-              data.row.cpu || '--'
+              data.row.cpu || "--"
             }}</span>
           </template>
           <template v-if="data.column.name === 'inPkt'">
             <span :class="data.row.inPktException && 'exception-text'">{{
-              data.row.inPkt|| '--'
+              data.row.inPkt || "--"
             }}</span>
           </template>
           <template v-if="data.column.name === 'outPkt'">
             <span :class="data.row.outPktException && 'exception-text'">{{
-              data.row.outPkt|| '--'
+              data.row.outPkt || "--"
             }}</span>
           </template>
           <template v-if="data.column.name === 'outDiscard'">
             <span :class="data.row.outDiscardException && 'exception-text'">{{
-              data.row.outDiscard|| '--'
+              data.row.outDiscard || "--"
             }}</span>
           </template>
         </template>
@@ -213,13 +213,16 @@ export default {
         this.playlist = this.playlist.concat(this.playlist);
       }
 
-      registryTopoNode({ ref: this });
+      registryTopoNode({
+        ref: this,
+        ALARMLEVEL: this.__getTopoAlarmLevel(),
+      });
       const allResourceId = [];
 
       setTimeout(() => {
         const data = {
           nodes: serverData.deviceList.map((item) => {
-            console.log("🚀 ~ nodes:serverData.deviceList.map ~ item:", item)
+            console.log("🚀 ~ nodes:serverData.deviceList.map ~ item:", item);
             allResourceId.push(item.id);
 
             return {
@@ -231,7 +234,7 @@ export default {
               config: {
                 nodeLabelType: ["labelName"], // 联动配置：a1
                 hasDeleted: !item.existResource,
-                customLabel: item.label // 联动配置：a2
+                customLabel: item.label, // 联动配置：a2
               },
               alarmCount: 0,
               style: {
@@ -326,7 +329,7 @@ export default {
             showMaxLabel: true,
             hideOverlap: false,
             formatter: function (value) {
-            return value.toFixed(2) + '%'; // %
+              return value.toFixed(2) + "%"; // %
             },
           },
         },
@@ -334,6 +337,7 @@ export default {
           {
             data: [],
             type: "line",
+            symbolSize: 0,
           },
         ],
       };
@@ -343,7 +347,7 @@ export default {
 
       this.option.series[0].data = serverData.stormPlayNodeList.map((item) => {
         return item.errorRate;
-      })
+      });
       // this.option.series[0].data = serverData.stormPlayNodeList.map((item) => {
       //   const xaxisList = this.getCurrentTopoAlarmStorm(item);
       //   const sum = xaxisList.reduce((acc, cur) => {
@@ -352,7 +356,7 @@ export default {
 
       //   return sum;
       // });
-
+      this.option.series[0].symbolSize = this.option.series[0].data.length === 1 ? 4 : 0;
       this.myChart.setOption(this.option);
     },
 

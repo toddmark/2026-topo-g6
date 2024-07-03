@@ -127,7 +127,7 @@ export default {
         checks = this.$refs["table"].getSelection();
       }
       this.visible = false;
-      if (checks.length === 0 && !data) {
+      if (checks.length === 0) {
         return;
       }
 

@@ -319,7 +319,7 @@ export default {
       } else if (this.detailPage == 'performance') {
         this.$toPage({ name: "performanceDetail", params: { meta: item.metaClass, template: 'resource', id: item.id } });
       } else {
-        this.$toPage({ name: "resourceShow", params: { meta: item.metaClass, id: item.id } });
+        this.$toPage({ name: "resourceView", params: { meta: item.metaClass, id: item.id } });
       }
     },
     openDetail(item, event) {

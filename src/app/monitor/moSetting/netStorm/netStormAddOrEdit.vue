@@ -1450,6 +1450,7 @@ export default {
     },
 
     samplingSelectChange(id, item) {
+      console.log('!!!',item);
       if (item) {
         this.selectedLabel = item.label;
       }

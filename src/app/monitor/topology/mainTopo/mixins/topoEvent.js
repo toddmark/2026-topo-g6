@@ -99,22 +99,29 @@ export default {
                 if (tipObj[name]) {
                   if (tipObj[name].element === 'ratio') {
                     // render progressbar
-                    const numValue = parseInt(res.data[name]) || '--';
-                    const progressHTML = `<div style="width: 170px;position: absolute; right: 86px; top: -42px;"
-                    class="el-progress el-progress--line is-success el-progress--text-inside"
-                  >
-                    <div class="el-progress-bar">
-                      <div class="el-progress-bar__outer" style="height: 16px; background-color: rgb(235, 238, 245);">
-                        <div class="el-progress-bar__inner"
-                          style="width: ${!isNaN(numValue) ? numValue + '%' : numValue};max-width: 100%;"
+                    let isNumber = !isNaN(parseInt(res.data[name]));
+                    let progressHTML = '';
+                    let numValue = '';
+                    if (isNumber) {
+                      numValue = parseInt(res.data[name]);
+                      progressHTML = `<div style="width: 170px;position: absolute; right: 116px; top: -42px;"
+                          class="el-progress el-progress--line is-success el-progress--text-inside"
                         >
-                          <div class="el-progress-bar__innerText">
-                            ${!isNaN(numValue) ? numValue + '%' : numValue}
+                          <div class="el-progress-bar">
+                            <div class="el-progress-bar__outer" style="height: 16px; background-color: rgb(235, 238, 245);">
+                              <div class="el-progress-bar__inner"
+                                style="width: ${!isNaN(numValue) ? numValue + '%' : numValue};max-width: 100%;"
+                              >
+                                <div class="el-progress-bar__innerText">
+                                  ${!isNaN(numValue) ? numValue + '%' : numValue}
+                                </div>
+                              </div>
+                            </div>
                           </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>`;
+                        </div>`;
+                    } else {
+                      numValue = '--';
+                    }
                     valueDom.innerHTML = progressHTML;
                   } else if (tipObj[name].element === 'meta') {
                     const dict = tipObj[name].dict;
@@ -226,6 +233,7 @@ export default {
             }
             return edge;
           })
+
 
           if (!edgesCollect[item].some(item => item.config.hasParallelEdges)) {
             G6.Util.processParallelEdges(edgesCollect[item], 60, "topo-quadratic");
@@ -463,7 +471,6 @@ export default {
 
       const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
       graph.on("node:mouseleave", (evt) => {
-
         timerMouseLeave();
 
         const { item } = evt;
@@ -869,6 +876,9 @@ export default {
         // this.graph.getCombos()?.forEach(item => {
         //   item.toBack();
         // })
+        if(!this.graph) {
+          return;
+        }
         const combosCount = this.graph.getCombos()?.length;
         if (!this.isDraging && combosCount > 0) {
           this.graph.updateCombos();

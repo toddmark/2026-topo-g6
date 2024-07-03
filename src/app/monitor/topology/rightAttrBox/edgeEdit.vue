@@ -198,7 +198,7 @@
             @change="updateNodeInfo"
             :step="0.1"
             :min="1"
-            :max="4"
+            :max="10"
           ></el-input-number>
         </hite-form-item>
 
@@ -519,10 +519,6 @@ export default {
       }
     },
 
-    contextMenuCheck(data) {
-      this.form.config.contextMenuInfo = data;
-      this.$emit("updateNodeInfo", this.form);
-    },
 
     updateTipInfo(resourceClass) {
       const val = resourceClass;
@@ -561,13 +557,13 @@ export default {
       });
     },
 
-    tipInfoCheck(data) {
-      this.form.config.tipInfo = data;
+    labelReset() {
+      this.form.label = formatEdgeLabel(this.form);
       this.$emit("updateNodeInfo", this.form);
     },
 
-    labelReset() {
-      this.form.label = formatEdgeLabel(this.form);
+    tipInfoCheck(data) {
+      this.form.config.tipInfo = data;
       this.$emit("updateNodeInfo", this.form);
     },
 
@@ -590,14 +586,15 @@ export default {
       // this.$emit("updateNodeInfo", this.form);
     },
 
+    contextMenuCheck(data) {
+      this.form.config.contextMenuInfo = data;
+      this.$emit("updateNodeInfo", this.form);
+    },
+
     contextMenuEdit() {
       this.contextMenuBtnEdit = true;
       this.form.config.contextMenuBtnEdit = true;
-      // this.form.config.contextMenuInfo = [];
-      this.contextMenuTreeData = JSON.parse(JSON.stringify(RIGHT_MENU));
-      this.$refs.contextMenuList?.setCheckedKeys(RIGHT_MENU);
       this.emitUpdateNodeInfo();
-      // this.$emit("updateNodeInfo", this.form);
     },
 
     contextMenuReset() {
@@ -605,7 +602,7 @@ export default {
       this.form.config.contextMenuBtnEdit = false;
       this.form.config.contextMenuInfo = [];
       this.contextMenuTreeData = JSON.parse(JSON.stringify(RIGHT_MENU));
-      this.$refs.contextMenuList?.setCheckedKeys(RIGHT_MENU);
+      this.$refs.contextMenuList?.setCheckedKeys(this.origin.contextMenuTreeData);
       this.emitUpdateNodeInfo();
       // this.$emit("updateNodeInfo", this.form);
     },

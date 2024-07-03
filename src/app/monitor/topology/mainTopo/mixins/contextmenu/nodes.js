@@ -60,7 +60,7 @@ async function contextEvent(mainTopo, type, model) {
       });
       break;
     case "config_detail":
-      //配置详情
+      //资源详情
       mainTopo.$toPage({
         name: "resourceView",
         params: {
