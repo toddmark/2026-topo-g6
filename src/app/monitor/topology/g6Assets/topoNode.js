@@ -488,7 +488,7 @@ const TopoNode = (options, unregister) => {
 
         const mode = ref.graph?.getCurrentMode();
 
-        // alarmCount = 99;
+        alarmCount = 99;
 
         if (
           alarmCount > 0 &&

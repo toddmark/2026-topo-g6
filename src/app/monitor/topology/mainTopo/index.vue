@@ -114,6 +114,8 @@
       "
     />
 
+    <GlobalConfigVue ref="globalConfigDialog" />
+
     <!-- ↓ 右键菜单组件 ↓ -->
     <PingVue v-if="pingConfig && pingConfig.visible" :config="pingConfig" />
     <SnmpConnVue
@@ -202,6 +204,7 @@ import SizeSetVue from "../childComps/setSize.vue";
 import DownLinkDialog from "../childComps/DownLinkDialog/index.vue";
 import CleanDeletedVue from "../childComps/CleanDeleted.vue";
 import SyncDialog from "../childComps/SyncDialog.vue";
+import GlobalConfigVue from "../childComps/GlobalConfig.vue";
 
 import PingVue from "@/app/components/protocols/ping/index.vue";
 import SnmpConnVue from "@/app/components/protocols/snmpConn/index.vue";
@@ -329,6 +332,7 @@ export default {
     CleanDeletedVue,
     DownLinkDialog,
     SyncDialog,
+    GlobalConfigVue,
   },
   computed: {
     isEdit() {
@@ -496,7 +500,7 @@ export default {
 
   methods: {
     initTopo() {
-      this.$emit('isBusy', true);
+      this.$emit("isBusy", true);
 
       try {
         const node = JSON.parse(window.localStorage.getItem("currentTopoNode"));
@@ -560,7 +564,6 @@ export default {
       if (data.syncIp) {
         this.config.syncIp = data.syncIp.split(",") || [];
       }
-      // }
 
       const { syncAll, syncElement, syncLine, syncRule, name } = data;
       this.config.name = name;
@@ -1115,7 +1118,7 @@ export default {
         this.changeLoading(false);
       }
 
-      this.$emit('isBusy', false);
+      this.$emit("isBusy", false);
     },
 
     save(fn) {
@@ -1379,6 +1382,10 @@ export default {
         );
         return num1 - num2;
       });
+    },
+
+    globalConfig() {
+      this.$refs["globalConfigDialog"].visible = true;
     },
 
     changeCurrentTopo(id) {

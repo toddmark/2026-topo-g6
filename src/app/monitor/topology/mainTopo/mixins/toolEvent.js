@@ -115,6 +115,10 @@ export default {
           this.cleanDelete();
           break;
 
+        case "globalConfig":
+          this.globalConfig();
+          break;
+
         case "zoomOut":
           this.graph.zoom(1.1);
           break;
