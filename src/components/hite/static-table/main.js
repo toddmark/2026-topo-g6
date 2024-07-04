@@ -366,16 +366,7 @@ export default {
       return result;
     },
     getCellMetaLabel(name, template) {
-      if (name == null || name == '') {
-        return ''
-      } else {
-        let metaClass = meta.getMetaClass(name, template);
-        if (metaClass != null) {
-          return metaClass.label;
-        } else {
-          return name;
-        }
-      }
+      return this.__getMetaLabel(name, template)
     },
     evalHtml(row, html) {
       try {
