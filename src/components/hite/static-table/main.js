@@ -2,6 +2,7 @@ import Vue from "vue";
 import Sortable from "sortablejs";
 import indicatorService from '@/api/display/indicator';
 import {getArray, getObject} from "@/utils/index";
+import meta from "@/utils/meta.js";
 
 export default {
   name: "HiteStaticTable",
@@ -363,6 +364,18 @@ export default {
         return this.__tFormatUnit({value: result, unit: column.unit, divisor: column.divisor});
       }
       return result;
+    },
+    getCellMetaLabel(name, template) {
+      if (name == null || name == '') {
+        return ''
+      } else {
+        let metaClass = meta.getMetaClass(name, template);
+        if (metaClass != null) {
+          return metaClass.label;
+        } else {
+          return name;
+        }
+      }
     },
     evalHtml(row, html) {
       try {

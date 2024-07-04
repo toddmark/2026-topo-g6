@@ -121,8 +121,8 @@
                 </template>
               </span>
               <span v-else-if="column.type === 'meta'">
-                <template v-if="__isNotEmpty(__getMetaLabel(getCellValue(scope.row, column),column.metaTemplate))">
-                  {{ __getMetaLabel(getCellValue(scope.row, column),column.metaTemplate) }}
+                <template v-if="__isNotEmpty(getCellMetaLabel(getCellValue(scope.row, column),column.metaTemplate))">
+                  {{ getCellMetaLabel(getCellValue(scope.row, column),column.metaTemplate) }}
                 </template>
                 <template v-else>
                   <span class="column-placeholder">--</span>
@@ -235,8 +235,8 @@
                       </template>
                     </span>
                     <span v-else-if="nestColumn.type === 'meta'">
-                      <template v-if="__isNotEmpty(__getMetaLabel(getCellValue(nestScope.row, nestColumn),nestColumn.metaTemplate))">
-                        {{ __getMetaLabel(getCellValue(nestScope.row, nestColumn),nestColumn.metaTemplate) }}
+                      <template v-if="__isNotEmpty(getCellMetaLabel(getCellValue(nestScope.row, nestColumn),nestColumn.metaTemplate))">
+                        {{ getCellMetaLabel(getCellValue(nestScope.row, nestColumn),nestColumn.metaTemplate) }}
                       </template>
                       <template v-else>
                         <span class="column-placeholder">--</span>
