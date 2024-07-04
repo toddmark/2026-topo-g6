@@ -653,8 +653,7 @@ export default {
 
     hasSubnetAuth() {
       return (
-        this.$store.getters.roles.includes("subnetTopology") ||
-        this.$store.getters.roles.includes("administrator")
+        this.$store.getters.roles.includes("subnetTopology")
       );
     },
   },
