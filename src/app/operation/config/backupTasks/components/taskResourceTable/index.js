@@ -110,8 +110,14 @@ export default {
         return idMap;
       }, new Map());
 
-      this.tableData = val.map((item) => {
-        const originResource = idMap.get(item.resourceId) || {};
+      this.tableData = val.reduce((tableData, item) => {
+        const originResource = idMap.get(item.resourceId);
+
+        // peekIds没有查到，那么表示该资源已删除，不再展示
+        if (!originResource) {
+          return tableData;
+        }
+
         const newItem = { ...item, ...originResource };
 
         newItem.ssh = Boolean(newItem.ssh);
@@ -146,8 +152,10 @@ export default {
           );
         }
 
-        return newItem;
-      });
+        tableData.push(newItem);
+
+        return tableData;
+      }, []);
 
       this.setHideAll();
       this.setCheckAllAndIndeterminate();
