@@ -31,7 +31,6 @@
             type="selection"
             align="center"
             fixed="left"
-            :selectable="selectable"
           >
           </el-table-column>
           <el-table-column
