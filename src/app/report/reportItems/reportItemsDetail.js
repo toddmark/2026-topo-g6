@@ -19,7 +19,7 @@ function adjustColumnWidth(table) {
       return;
     }
     const widthList = cells.map((el) => {
-      return el.querySelector(".cell")?.offsetWidth || 0;
+      return el.querySelector(".cell>span")?.offsetWidth || 0;
     });
     const max = Math.max(...widthList);
     colWidth[clsName] = max
@@ -31,7 +31,6 @@ function adjustColumnWidth(table) {
   const len = Object.keys(colWidth).length
   for(let [clsName, max] of Object.entries(colWidth)) {
     let dis = (tableWidth - wholeMax) / len + max
-    console.log('dis:', dis);
     table.querySelectorAll(`col[name=${clsName}]`).forEach((el) => {
       el.setAttribute("width", dis);
     });
