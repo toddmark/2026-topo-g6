@@ -264,7 +264,8 @@ export default {
     if (name == null || name == '') {
       return ''
     } else {
-      let type = this.__getMetaClass(name, template);
+      // let type = this.__getMetaClass(name, template); // 直接多次调用__getMetaClass可能产生卡顿问题
+      let type = meta.getMetaClass(name, template);
       if (type != null) {
         return type.label;
       } else {
