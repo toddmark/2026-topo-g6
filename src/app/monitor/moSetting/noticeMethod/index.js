@@ -81,6 +81,10 @@ export default {
               icon: "edit",
               permission: "monitor:noticeMethod:edit",
               act: this.edit,
+              validate: (row, index) => {
+                const ifSyetem = row.flag === "0";
+                return ifSyetem || row.enable == false;
+              },
             },
             {
               label: "删除",

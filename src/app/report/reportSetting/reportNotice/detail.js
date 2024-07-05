@@ -41,6 +41,11 @@ export default {
     ifSystemFlag() {
       return this.form.flag === "0";
     },
+    ifShowEditBtn() {
+      return (
+        this.ifDetailMode && (this.ifSystemFlag || this.form.enable == false)
+      );
+    },
   },
   created() {
     const defaultForm = getDefaultForm();
