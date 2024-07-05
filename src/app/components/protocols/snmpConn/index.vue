@@ -590,7 +590,8 @@ export default {
           onError: this.onError,
         });
         this.started = true;
-      });
+      })
+      .catch(() => {});
     },
     connected() {
       this.addMessage("开始执行!");

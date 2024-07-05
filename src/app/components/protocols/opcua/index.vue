@@ -255,7 +255,8 @@ export default {
           .finally(() => {
             this.started = false;
           });
-      });
+      })
+      .catch(() => {});
     },
     handleVxtermClose() {
       this.xtermVisiable = false;

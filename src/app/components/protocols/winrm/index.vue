@@ -192,7 +192,8 @@ export default {
           .finally(() => {
             this.started = false;
           });
-      });
+      })
+      .catch(() => {});
     },
   },
 };

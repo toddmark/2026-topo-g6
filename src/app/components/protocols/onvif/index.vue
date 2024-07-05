@@ -249,7 +249,8 @@ export default {
         this.openFlv().finally(() => {
           this.started = false;
         });
-      });
+      })
+      .catch(() => {});
     },
     openFlv() {
       const { samplingId: appId } = this.config.params;
