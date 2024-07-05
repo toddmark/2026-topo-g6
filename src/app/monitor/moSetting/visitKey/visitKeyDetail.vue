@@ -12,6 +12,7 @@
         <hite-button permission="resource:credential:test" v-if="ifShowTestBtn" key="test" @click="openTest"
           >测试</hite-button
         >
+        <hite-button permission="resource:credential:add" key="add" @click="goAdd">新增</hite-button>
       </div>
       <section class="main-content">
         <hite-form

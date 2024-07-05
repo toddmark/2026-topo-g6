@@ -121,6 +121,11 @@ export default {
         }
       }, true)
     },
+    goAdd() {
+      this.$toPage({
+        name: 'visitKeyAdd'
+      });
+    },
     openTest() {
       const name = protocol2Name[this.form.protocol];
       const config = name2Config(name);

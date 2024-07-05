@@ -6,6 +6,7 @@
         <hite-button key="save" :disabled="!unsave" @click="save">保存</hite-button>
         <!-- <hite-button @click="showResource = true">命中清单</hite-button> -->
         <hite-button permission="resource:credential:test" v-if="ifShowTestBtn" key="test" @click="openTest">测试</hite-button>
+        <hite-button permission="resource:credential:add" key="add" @click="goAdd">新增</hite-button>
       </div>
       <section class="main-content">
         <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form"
