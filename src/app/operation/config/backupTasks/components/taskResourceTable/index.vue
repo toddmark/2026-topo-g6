@@ -212,7 +212,7 @@
                   size="mini"
                   type="text"
                   icon="&#xe669;"
-                  label="详情"
+                  label="查看配置"
                   :timeout="1000"
                   class="table-action-button"
                   @click="openConfigFileDialog(scope.row)"
