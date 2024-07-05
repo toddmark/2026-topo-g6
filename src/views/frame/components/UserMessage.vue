@@ -148,6 +148,7 @@ export default {
         this.show = true;
         this.ifLoadingMessage = true;
         try {
+          this.loadTotal()
           await this.loadList();
         } catch(err) {
           console.error(err);
