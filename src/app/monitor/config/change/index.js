@@ -131,12 +131,12 @@ export default {
     },
     diffShotExpored() {
       console.log("exportQueue diffShotExpored");
-      this.exportData.percentage =
-        this.__toFixed({
-          value:
-            this.exportData.exportedCount / this.exportData.selection.length,
-          fixed: 2,
-        }) * 100;
+      this.exportData.percentage = this.__toFixed({
+        value:
+          (this.exportData.exportedCount / this.exportData.selection.length) *
+          100,
+        fixed: 0,
+      });
 
       // 导出最后一条，清空数据
       if (this.exportData.percentage === 100) {
