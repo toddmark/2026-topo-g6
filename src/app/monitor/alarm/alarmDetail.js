@@ -616,6 +616,9 @@ export default {
             noticeMethodId: noticeMethodId
           }
           this.noTrapRule = true
+          this.$nextTick(() => {
+            this.showfilterPanel = true
+          })
         }
       }).finally(() => {
         this.trapRuleDialogLoading = false
