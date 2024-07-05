@@ -243,7 +243,7 @@ export default {
       this.execDialog.loading = true;
       this.execDialog.row = row;
       this.execDialog.showBtn = false;
-      this.execDialog.title = "最近结果";
+      this.execDialog.title = "任务执行日志";
 
       getLastTask(row)
         .then((params) => {
