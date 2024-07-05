@@ -996,6 +996,12 @@ export default {
               radius: 3,
               stroke: "#00B5FF",
             },
+            "card-node-rect-key-shape": {
+              fill: "rgba(0,179,254,0.6)",
+              lineWidth: 2,
+              radius: 3,
+              stroke: "#00B5FF",
+            }
           },
         },
 

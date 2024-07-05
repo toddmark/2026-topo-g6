@@ -41,13 +41,13 @@
               <hite-col :span="12">
                 <hite-form-item label="图元下标" prop="label">
                   <hite-checkbox-group v-model="form.nodeLabelType">
-                    <p v-for="item in nodeLabelOptions">
+                    <span class="checkbox-item" v-for="item in nodeLabelOptions">
                       <hite-checkbox
                         class="topo-tool-check"
                         :label="item.value"
                         >{{ item.label }}</hite-checkbox
                       >
-                    </p>
+                    </span>
                   </hite-checkbox-group>
                 </hite-form-item>
               </hite-col>
@@ -97,7 +97,7 @@ export default {
     return {
       visible: false,
       nodeLabelOptions,
-      form: { nodeSize: 50 },
+      form: { nodeSize: 50, nodeFontSize: 12, nodeLabelType: [] },
     };
   },
 
@@ -115,5 +115,9 @@ export default {
 }
 .content {
   margin-top: 20px;
+}
+.checkbox-item {
+  display: inline-block;
+  line-height: 33px;
 }
 </style>

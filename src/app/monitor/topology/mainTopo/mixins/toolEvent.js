@@ -487,8 +487,9 @@ export default {
 
             textShapes.forEach((text) => {
               const target = text.attr("text");
+              console.log("🚀 ~ textShapes.forEach ~ target:", target)
 
-              if (target.toString().includes(topoToolVue.searchLabel)) {
+              if (target?.toString().includes(topoToolVue.searchLabel)) {
                 result = true;
               }
             });
