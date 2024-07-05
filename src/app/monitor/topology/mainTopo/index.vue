@@ -207,8 +207,7 @@ import {
 import emitToolsClick from "./mixins/toolEvent";
 import topoEvent from "./mixins/topoEvent";
 import contextmenu from "./mixins/contextmenu/index";
-import indexedDB from "./mixins/indexedDB";
-
+import IndexedDB from "./mixins/indexedDB";
 
 import {
   getTopology,
@@ -271,7 +270,7 @@ const originConfigInit = {
 
 export default {
   name: "MainTopoIndex",
-  mixins: [emitToolsClick, topoEvent, contextmenu, indexedDB],
+  mixins: [emitToolsClick, topoEvent, contextmenu],
   props: {
     mode: {
       type: String,
@@ -351,6 +350,7 @@ export default {
       loadTopo: false,
       resizeObserver: null,
       deletedNodes: [],
+      indexedDB: new IndexedDB(),
     };
   },
 
@@ -1530,6 +1530,7 @@ export default {
       }
 
       if (val.topology_alarm) {
+        this.indexedDB.add({ type: "topology_alarm", log: val.topology_alarm });
         const allResource = val.topology_alarm?.reduce((acc, cur, i) => {
           acc[cur.resourceId] = { count: cur.count, maxLevel: cur.maxLevel };
           return acc;
@@ -1541,6 +1542,12 @@ export default {
             resourceId?.toString()
           );
           if (condition) {
+            this.indexedDB.add({
+              type: "update node",
+              id: resourceId,
+              alarmCount: allResource[resourceId].count,
+              maxLevel: allResource[resourceId].maxLevel,
+            });
             item.update({
               alarmCount: allResource[resourceId].count,
               maxLevel: allResource[resourceId].maxLevel,
@@ -1692,9 +1699,11 @@ export default {
       //   ],
       // };
 
-      // console.log("val", val);
-
       if (val.topology_resource_working_state_change) {
+        this.indexedDB.add({
+          type: "topology_resource_working_state_change",
+          log: val.topology_resource_working_state_change,
+        });
         const nodesChange = val.topology_resource_working_state_change?.reduce(
           (acc, cur, i) => {
             acc[cur.resourceId] = cur;
@@ -1715,6 +1724,11 @@ export default {
             if (!config.resourceInfo) {
               config.resourceInfo = {};
             }
+            this.indexedDB.add({
+              type: "update node",
+              workingState: nodesChange[model.resourceId].onOffStatusEnum,
+              resourceId: model.resourceId,
+            });
             item.update({
               config: {
                 ...config,

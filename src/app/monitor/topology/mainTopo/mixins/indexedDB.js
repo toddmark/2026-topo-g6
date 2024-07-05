@@ -1,47 +1,49 @@
-export default {
-  created() {
-    this.initIndexedDB();
-  },
-  methods: {
-    initIndexedDB() {
-      const request = indexedDB.open('hite', 1);
+export default class IndexedDB {
 
-      request.onerror = function (event) {
-        console.error("Database error: " + event.target.errorCode);
-      };
+  constructor() {
+    this.db = null;
+
+    const request = indexedDB.open('hite', 1);
+    request.onupgradeneeded = (event) => {
+      console.log("🚀 ~ initIndexedDB ~ successfully:", event)
+      this.db = event.target.result;
+      // 在这里创建或修改对象存储
+      this.db.createObjectStore("log", { keyPath: "id", autoIncrement: true });
+    };
+
+    request.onerror = (event) => {
+      console.error("Database error: " + event.target.errorCode);
+    };
+
+    request.onsuccess = (event) => {
+      console.log("Database opened successfully");
+      this.db = event.target.result;
+      // 在这里可以进行后续操作，如创建对象存储等
+      console.log('thi', this.db);
+    }
+  }
+
+  add(msg) {
+    if (window.localStorage.getItem('openLog') === 'true') {
+      const tx = this.db.transaction(["log"], "readwrite");
+      const store = tx.objectStore("log");
+
+      if (typeof msg === 'object') {
+        msg = { ...msg, date: new Date().toLocaleString() };
+      } else {
+        msg = { log: msg, date: new Date().toLocaleString() }
+      }
+
+      const request = store.add(msg);
+
 
       request.onsuccess = function (event) {
-        console.log("Database opened successfully");
-        db = event.target.result;
-
-        // 在这里可以进行后续操作，如创建对象存储等
+        console.log("Log added successfully");
       };
 
-      request.onupgradeneeded = function (event) {
-        const db = event.target.result;
-        console.log("🚀 ~ initIndexedDB ~ db:", db.transaction)
-        // 在这里创建或修改对象存储
-        db.createObjectStore("books", { keyPath: "id", autoIncrement: true });
-
-        const tx = db.transaction(["books"], "readwrite");
-        const store = tx.objectStore("books");
-
-        const book = { title: "Quicksilver", author: "Neal Stephenson", year: 1995 };
-        const request = store.add(book);
-
-        request.onsuccess = function (event) {
-          console.log("Book added successfully");
-        };
-
-        request.onerror = function (event) {
-          console.error("Error adding book: " + event.target.errorCode);
-        };
-
+      request.onerror = function (event) {
+        console.error("Error adding log: " + event.target.errorCode);
       };
-
-    },
-    handler() {
-
-    },
-  },
-};
+    }
+  }
+}
