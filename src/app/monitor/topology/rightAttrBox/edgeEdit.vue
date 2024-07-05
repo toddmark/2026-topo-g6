@@ -216,7 +216,7 @@
             @change="updateNodeInfo"
             v-model="form.config.fontSize"
             :min="12"
-            :max="50"
+            :max="20"
             class="edge-edit-form-text-size"
           />
         </hite-form-item>
