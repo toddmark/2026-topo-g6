@@ -121,7 +121,7 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="备份周期" prop="validity">
+                    <hite-form-item label="存储周期" prop="validity">
                       <hite-select
                         v-model="form.validity"
                         :options="backupNumberOptions"
