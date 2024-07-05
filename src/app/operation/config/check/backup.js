@@ -18,6 +18,9 @@ export default {
               icon: "&#xe6c0",
               act: this.setAsBaseLine,
               permission: "configBackup:resource:edit",
+              validate: (row, index) => {
+                return Boolean(row.baseline) === false;
+              },
             },
           ],
         },
@@ -140,8 +143,15 @@ export default {
       this.selectedItem = row;
     },
     async setAsBaseLine(row) {
+      const ifHasBaseline = this.data.some((item) => item.baseline);
+      let confirmText = "请确认是否设置为基线?";
+
+      if (ifHasBaseline) {
+        confirmText = "成功后将覆盖当前基线，是否继续?";
+      }
+
       const { action } = await this.$commonHiteConfirm({
-        text: "成功后将覆盖当前基线，是否继续?",
+        text: confirmText,
       });
       if (action === "cancel") return;
 
