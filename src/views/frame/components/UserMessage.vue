@@ -190,7 +190,7 @@ export default {
         if (this.$store.state.app.supportAutoplayAudio && voiceEnable) {
           if (noticeType === "alarm") {
             this.$refs.alarmAudio.play();
-          } else if (noticeType === "report") {
+          } else {
             this.$refs.reportAudio.play();
           }
         }
