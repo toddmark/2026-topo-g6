@@ -207,6 +207,9 @@ import {
 import emitToolsClick from "./mixins/toolEvent";
 import topoEvent from "./mixins/topoEvent";
 import contextmenu from "./mixins/contextmenu/index";
+import indexedDB from "./mixins/indexedDB";
+
+
 import {
   getTopology,
   topologySave,
@@ -268,7 +271,7 @@ const originConfigInit = {
 
 export default {
   name: "MainTopoIndex",
-  mixins: [emitToolsClick, topoEvent, contextmenu],
+  mixins: [emitToolsClick, topoEvent, contextmenu, indexedDB],
   props: {
     mode: {
       type: String,
