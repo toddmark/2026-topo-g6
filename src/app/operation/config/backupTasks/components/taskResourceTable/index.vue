@@ -36,15 +36,31 @@
           <el-table-column
             prop="label"
             label="资源名称"
+            align="center"
             min-width="150"
           ></el-table-column>
-          <el-table-column prop="ip" label="管理IP" min-width="130">
+          <el-table-column
+            prop="ip"
+            label="管理IP"
+            align="center"
+            min-width="130"
+          >
           </el-table-column>
-          <el-table-column prop="manufacturer" label="厂商" min-width="160">
+          <el-table-column
+            prop="manufacturer"
+            label="厂商"
+            align="center"
+            min-width="160"
+          >
           </el-table-column>
-          <el-table-column prop="model" label="型号" min-width="160">
+          <el-table-column
+            prop="model"
+            label="型号"
+            align="center"
+            min-width="160"
+          >
           </el-table-column>
-          <el-table-column label="SSH" prop="ssh">
+          <el-table-column label="SSH" align="center" prop="ssh">
             <el-table-column prop="ssh" width="88">
               <template slot="header" slot-scope="scope">
                 <el-checkbox
@@ -70,7 +86,7 @@
               </template>
             </el-table-column>
           </el-table-column>
-          <el-table-column label="Telnet">
+          <el-table-column label="Telnet" align="center">
             <el-table-column prop="telnet" width="88">
               <template slot="header" slot-scope="scope">
                 <el-checkbox
@@ -96,7 +112,7 @@
               </template>
             </el-table-column>
           </el-table-column>
-          <el-table-column label="SNMP">
+          <el-table-column label="SNMP" align="center">
             <el-table-column prop="snmp" width="88">
               <template slot="header" slot-scope="scope">
                 <el-checkbox
@@ -122,7 +138,7 @@
               </template>
             </el-table-column>
           </el-table-column>
-          <el-table-column label="存入TFTP">
+          <el-table-column label="存入TFTP" align="center">
             <el-table-column prop="tftp" width="88">
               <template slot="header" slot-scope="scope">
                 <el-checkbox
@@ -153,6 +169,7 @@
           <el-table-column
             prop="channelSuccess"
             label="通道状态"
+            align="center"
             min-width="80"
           >
             <template slot-scope="scope">
@@ -166,7 +183,12 @@
               </template>
             </template>
           </el-table-column>
-          <el-table-column prop="configSuccess" label="配置获取" min-width="80">
+          <el-table-column
+            prop="configSuccess"
+            label="配置获取"
+            align="center"
+            min-width="80"
+          >
             <template slot-scope="scope">
               <template v-if="__isNotEmpty(scope.row.configSuccess)">
                 <span :class="getStatusColor(scope.row.configSuccess)">{{
@@ -178,7 +200,12 @@
               </template>
             </template>
           </el-table-column>
-          <el-table-column fixed="right" label="操作" :width="50">
+          <el-table-column
+            fixed="right"
+            label="操作"
+            align="center"
+            :width="50"
+          >
             <template slot-scope="scope">
               <a v-if="Boolean(scope.row.content)">
                 <hite-button
