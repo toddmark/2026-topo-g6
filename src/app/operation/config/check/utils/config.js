@@ -63,12 +63,12 @@ export const getHistoryTableConfig = (params = {}) => {
   return {
     selectMode: "multi",
     columns: [
-      {
-        name: "resourceLabel",
-        label: "资源名称",
-        type: "template",
-        width: 150,
-      },
+      // {
+      //   name: "resourceLabel",
+      //   label: "资源名称",
+      //   type: "template",
+      //   width: 150,
+      // },
       {
         name: "ip",
         label: "管理IP",
