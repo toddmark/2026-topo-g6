@@ -17,7 +17,7 @@
     </hite-form>
     <el-tabs v-model="category" v-loading="ifLoading" @tab-click="handleTabClick">
       <el-tab-pane :name="USER_MANUAL" :key="USER_MANUAL">
-        <span class="label__customize" slot="label">使用手册</span>
+        <span class="label__customize" slot="label">技术集锦</span>
         <div class="help-center-content">
           <template v-if="manualList.length">
             <div class="cards">
