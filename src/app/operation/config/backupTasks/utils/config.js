@@ -31,7 +31,7 @@ export const cycleOptions = [
 ];
 
 export const backupNumberOptions = (() => {
-  const max = 10;
+  const max = 3;
   const options = [];
 
   for (let i = 1; i <= max; i++) {
