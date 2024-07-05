@@ -19,31 +19,44 @@ export default class IndexedDB {
       console.log("Database opened successfully");
       this.db = event.target.result;
       // 在这里可以进行后续操作，如创建对象存储等
-      console.log('thi', this.db);
     }
   }
 
   add(msg) {
-    if (window.localStorage.getItem('openLog') === 'true') {
-      const tx = this.db.transaction(["log"], "readwrite");
-      const store = tx.objectStore("log");
-
-      if (typeof msg === 'object') {
-        msg = { ...msg, date: new Date().toLocaleString() };
-      } else {
-        msg = { log: msg, date: new Date().toLocaleString() }
-      }
-
-      const request = store.add(msg);
-
-
-      request.onsuccess = function (event) {
-        console.log("Log added successfully");
-      };
-
-      request.onerror = function (event) {
-        console.error("Error adding log: " + event.target.errorCode);
-      };
+    const track = JSON.parse(window.localStorage.getItem('openLog'));
+    if (!track) {
+      return;
     }
+
+    if (!(track instanceof Array)) {
+      return;
+    }
+
+    if(msg.type === 'update node') {
+      console.log('track', track)
+      if (!track.includes(msg.resourceId)) {
+        return;
+      }
+    }
+
+    const tx = this.db.transaction(["log"], "readwrite");
+    const store = tx.objectStore("log");
+
+    if (typeof msg === 'object') {
+      msg = { ...msg, date: new Date().toLocaleString() };
+    } else {
+      msg = { log: msg, date: new Date().toLocaleString() }
+    }
+
+    const request = store.add(msg);
+
+
+    request.onsuccess = function (event) {
+      console.log("Log added successfully");
+    };
+
+    request.onerror = function (event) {
+      console.error("Error adding log: " + event.target.errorCode);
+    };
   }
 }

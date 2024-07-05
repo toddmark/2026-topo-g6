@@ -1544,7 +1544,7 @@ export default {
           if (condition) {
             this.indexedDB.add({
               type: "update node",
-              id: resourceId,
+              resourceId,
               alarmCount: allResource[resourceId].count,
               maxLevel: allResource[resourceId].maxLevel,
             });
