@@ -1,5 +1,5 @@
 <template>
-  <div v-if="ifAllReadOnly">
+  <div v-if="ifAllReadOnly" class="ips-readonly-input-wrapper">
     <hite-input :value="value" ref="readOnlyInput" readonly />
   </div>
    <div v-else class="ips-wrapper">
@@ -192,6 +192,9 @@
   };
 </script>
 <style lang="scss" scoped>
+  .ips-readonly-input-wrapper {
+    height: 32px;
+  }
   .ips-wrapper {
     height: 32px;
     display: flex;
