@@ -487,8 +487,8 @@ export default {
                 const data = res.data || {};
                 const { channelSuccess, configSuccess, content, resourceId } =
                   data;
-                item.channelSuccess = channelSuccess;
-                item.configSuccess = configSuccess;
+                item.channelSuccess = Boolean(channelSuccess);
+                item.configSuccess = Boolean(configSuccess);
                 item.content = content;
 
                 this.refresh();
@@ -594,12 +594,6 @@ export default {
       protocols.forEach((protocol) => {
         this.hideAll[protocol] = hideAll[protocol];
       });
-    },
-    selectable(row) {
-      const _hide = getObject(row._hide);
-      const protocols = Object.keys(_hide);
-
-      return protocols.some((protocol) => !_hide[protocol]);
     },
   },
 };

@@ -179,7 +179,8 @@ export default {
       restoreOidOptions: [],
       showfilterPanel: true,
       noticeMethodOptions: [],
-      trapRuleDialogLoading: false
+      trapRuleDialogLoading: false,
+      noTrapRule: false
     }
   },
   watch: {
@@ -196,7 +197,9 @@ export default {
   },
   created() {
     this.form.id = this.$route.params.id
-    this.getAlarm()
+    this.queryNoticeMethodOptions().then(() => {
+      this.getAlarm()
+    })
   },
   deactivated() {
     // 页面失活，隐藏message弹窗
@@ -224,7 +227,6 @@ export default {
           }
           if(this.form.alarmType === 'trap') {
             this.getTrapSetting()
-            this.queryNoticeMethodOptions()
           } else {
             this.closeTrapRuleDialog()
           }
@@ -581,8 +583,42 @@ export default {
           this.$nextTick(() => {
             this.showfilterPanel = true
           })
+          this.noTrapRule = false
         } else if(res2.status != 404) {
+          this.noTrapRule = false
           this.$errorTip(res2.message)
+        } else {
+          const noticeMethod = this.noticeMethodOptions.find(item => item.flag == '0')
+          let noticeMethodId = null
+          if (noticeMethod) {
+            noticeMethodId = noticeMethod.value;
+          }
+          this.trapRuleForm = {
+            alarmConfig: {
+              filters:[]
+            },
+            enable: true,
+            ip: "",
+            label: "",
+            flag: "1",
+            level: 1,
+            oid: "",
+            alarmSpecific: "",
+            restoreConfig: {
+              filters:[]
+            },
+            trapType: "",
+            restoreTrapType: "",
+            restoreOid: "",
+            restoreCustom: false,
+            restoreSpecific: "",
+            version: "V1",
+            noticeMethodId: noticeMethodId
+          }
+          this.noTrapRule = true
+          this.$nextTick(() => {
+            this.showfilterPanel = true
+          })
         }
       }).finally(() => {
         this.trapRuleDialogLoading = false
@@ -601,7 +637,7 @@ export default {
           if (this.trapRuleForm.noticeMethodId === "") {
             this.trapRuleForm.noticeMethodId = null;
           }
-          if(this.trapRuleForm.flag == '1') { // 自定义类型的告警规则，对应编辑
+          if(this.trapRuleForm.flag == '1' && !this.noTrapRule) { // 自定义类型的告警规则，对应编辑
             trapSettingService.editTrapAlarm(this.trapRuleForm).then(res => {
               if (res.status === 200) {
                 this.closeTrapRuleDialog()
@@ -616,7 +652,7 @@ export default {
 
           } else { //系统类型的告警规则，对应新增
             const params = {...this.trapRuleForm, flag: '1'}
-            trapSettingService.saveTrapAlarm(this.trapRuleForm).then(res => {
+            trapSettingService.saveTrapAlarm(params).then(res => {
               if (res.status === 200) {
                 this.closeTrapRuleDialog()
                 this.$message({
@@ -650,6 +686,7 @@ export default {
               return {
                 label: item.label,
                 value: item.id,
+                flag: item.flag
               };
             }
           );
