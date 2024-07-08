@@ -6,7 +6,7 @@
           <hite-button class="btn" v-permission="['monitor:sampling:add']" @click="addClick">新增</hite-button>
         </div>
         <div class="table-wrapper" ref="tableWrapper">
-          <hite-static-table ref="samplingTable" default-expand-all :config="tableConfig" :value="page" :adaptive="true">
+          <hite-static-table ref="samplingTable" :config="tableConfig" :value="page" :adaptive="true">
             <template v-slot:row="data">
               <span
                 v-if="data.column.name === 'status'"

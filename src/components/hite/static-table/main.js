@@ -3,6 +3,7 @@ import Sortable from "sortablejs";
 import indicatorService from '@/api/display/indicator';
 import {getArray, getObject} from "@/utils/index";
 import meta from "@/utils/meta.js";
+import ExpandRows from "./utils/expandRows";
 
 export default {
   name: "HiteStaticTable",
@@ -70,6 +71,10 @@ export default {
         return false;
       }
     },
+    cacheExpandedRows: {
+      type: Boolean,
+      default: false,
+    },
   },
   data() {
     return {
@@ -88,6 +93,9 @@ export default {
       // tableData是value的copy，目的是可以在内部操作数据，刷新el-table
       tableData: [],
       currentIndex: null,
+      expandRowsIns: new ExpandRows({
+        cacheExpandedRowsKey: this.config.cacheExpandedRowsKey,
+      }),
     };
   },
   created() {
@@ -211,6 +219,9 @@ export default {
       return this.selection;
     },
     expandChange(row, expandedData) {
+      if (this.config.cacheExpandedRows) {
+        this.expandRowsIns.set({ row });
+      }
       this.$emit("expand-change", row, expandedData);
     },
     showDate(v, column) {
@@ -603,6 +614,27 @@ export default {
   watch: {
     value: {
       handler(v) {
+        if (!this.config.cacheExpandedRows || v == null || v.length === 0) {
+          this.expandRowsIns.clear();
+        } else if (this.config.cacheExpandedRows) {
+          const rows = getArray(v);
+          const { defaultExpandAll } = this.config;
+          this.expandRowsIns.init({
+            rows,
+            expandable: defaultExpandAll,
+          });
+
+          this.$nextTick(() => {
+            v.forEach((row) => {
+              const hasRow = this.expandRowsIns.has(row);
+              if (hasRow) {
+                const expandable = this.expandRowsIns.get(row);
+                this.$refs.table.toggleRowExpansion(row, expandable);
+              }
+            });
+          });
+        }
+
         if(v == null) {
           this.tableData = []
           return

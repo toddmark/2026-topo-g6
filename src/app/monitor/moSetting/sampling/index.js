@@ -75,6 +75,8 @@ export default {
             }]
         },
         defaultExpandAll: true,
+        cacheExpandedRows: true,
+        cacheExpandedRowsKey: "id",
       },
       childTableConfig: {
         selectMode: "",
