@@ -39,9 +39,10 @@ export const getLastTask = (row) => {
           const { channel: channelSuccess, content } = record;
           return {
             ...item,
-            channelSuccess,
+            channelSuccess: Boolean(channelSuccess),
             configSuccess: Boolean(content),
             content,
+            _ifHasResult: true,
           };
         } else {
           return { ...item };

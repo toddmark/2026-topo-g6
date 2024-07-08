@@ -8,6 +8,12 @@
     @close="close"
   >
     <div class="dialog-wrapper" v-loading="dialog.loading">
+      <div v-if="ifShowProgress" class="progress-container">
+        <el-progress
+          :stroke-width="4"
+          :percentage="progressData.percentage"
+        ></el-progress>
+      </div>
       <div v-if="dialog.showBtn" class="btns">
         <hite-button
           v-if="ifIdle"
@@ -33,11 +39,21 @@
         />
       </div>
     </div>
+
+    <hite-beeper
+      v-if="ifShowProgress"
+      type="timer"
+      :timeout="5"
+      @beep="fetchResult"
+    ></hite-beeper>
   </hite-dialog>
 </template>
 <script src="./index.js"></script>
 <style lang="scss" scoped>
 .dialog-wrapper {
+  .progress-container {
+    padding: 8px 16px 0;
+  }
   .btns {
     padding: 8px 16px 0;
     .el-button {

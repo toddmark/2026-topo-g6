@@ -233,7 +233,7 @@ export default {
 
       if (ifExcuting) {
         this.execDialog.showSelection = false;
-        this.execDialog.title = "立即终止";
+        this.execDialog.title = "正在执行";
       } else {
         this.execDialog.showSelection = true;
         this.execDialog.title = "立即执行";
@@ -248,14 +248,25 @@ export default {
         });
     },
     execRuleSuccess() {
-      this.execDialog.row.status = "1";
-      this.execDialog.title = "立即终止";
-      this.execDialog.showSelection = false;
+      const row = this.execDialog.row;
+      row.status = "1";
+      this.openExecDialog(row);
     },
     stopRuleSuccess() {
-      this.execDialog.row.status = "0";
-      this.execDialog.title = "立即执行";
-      this.execDialog.showSelection = true;
+      const row = this.execDialog.row;
+      row.status = "0";
+      this.openExecDialog(row);
+    },
+    execCompleted() {
+      this.execDialog.showBtn = false;
+      this.execDialog.title = "执行完成";
+      this.refresh();
+    },
+    fetchResult() {
+      const row = this.execDialog.row;
+      queryExecResourceList(row).then((params) => {
+        this.execDialog.resourceList = params;
+      });
     },
     openLastResult(row) {
       this.execDialog.visible = true;
