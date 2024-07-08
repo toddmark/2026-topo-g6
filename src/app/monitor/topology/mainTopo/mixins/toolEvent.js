@@ -1,7 +1,7 @@
 import G6 from "@antv/g6";
 import { getAlignType, executeAnimation, isFloatImgById, Grid, formatEdgeLabel } from "../../g6Assets/utils";
 import { mode } from "crypto-js";
-import { linkLabelOptions } from "../../constant";
+import { nodeLabelOptions, linkLabelOptions } from "../../constant";
 
 export default {
 
@@ -60,7 +60,7 @@ export default {
             this.unSaveChange = false;
           }
 
-          this.graph.changeData();
+          this.graph.changeData(this.lastSaveData);
           Grid.hide();
           // this.graph.getCombos().forEach(item => {
           //   item.update({});
@@ -413,8 +413,15 @@ export default {
         case "nodeLabel":
           this.graph.getNodes()?.forEach(item => {
             const model = item.getModel();
+            const { config } = model;
+            let showLabel = true;
+            if (config.isVirtualNode) {
+              showLabel = this.config.nodeLabelType.includes(nodeLabelOptions[0].value);
+            } else {
+              showLabel = this.config.nodeLabelType.length > 0;
+            }
             item.update({
-              showLabel: this.config.nodeLabelType.length > 0,
+              showLabel,
               config: {
                 ...model.config,
                 nodeLabelType: this.config.nodeLabelType
@@ -477,29 +484,39 @@ export default {
 
           let items = this.graph.findAll('node', (node) => {
             const model = node.getModel();
-            const textShapes = node.getContainer().getChildren().filter(item => {
-              if (item.get('name')) {
-                return item.get('name').includes('text-shape');
-              }
-              return false;
-            })
-
+            const { config } = model;
+            const { label: resourceInfoLabel, customLabel, metaClass, ip, mac } = config?.resourceInfo || {};
             let result = false;
+            let labels = [];
+            for (let i = 0; i < config.nodeLabelType.length; i++) {
+              const whichLabel = config.nodeLabelType[i];
 
-            textShapes.forEach((text) => {
-              const target = text.attr("text");
-              console.log("🚀 ~ textShapes.forEach ~ target:", target)
-
-              if (target?.toString().includes(topoToolVue.searchLabel)) {
-                result = true;
+              switch (whichLabel) {
+                case nodeLabelOptions[0].value:
+                  labels.push(config.customLabel || customLabel || "");
+                  break;
+                case nodeLabelOptions[1].value:
+                  // resourceName
+                  labels.push(config.resourceInfo?.label || "");
+                  break;
+                case nodeLabelOptions[2].value:
+                  // ip
+                  labels.push(ip || "");
+                  break;
+                case nodeLabelOptions[3].value:
+                  // mac
+                  labels.push(mac || '');
+                  break;
               }
-            });
-
-            if (model.label === topoToolVue.searchLabel) {
-              return true;
             }
 
-            // return node.get('model').label === topoToolVue.searchLabel && node.getModel().showLabel;
+            if (labels.some(item => item.includes(topoToolVue.searchLabel))) {
+              result = true;
+            }
+            if (topoToolVue.searchLabel === '') {
+              result = true;
+            }
+
             return result;
           });
 
@@ -521,7 +538,7 @@ export default {
             return model.label === topoToolVue.searchLabel || topoToolVue.searchLabel === '';
           })
 
-          items = items.concat(tempEdges, tempComboxs);
+          // items = items.concat(tempEdges, tempComboxs);
           if (items.length === 0) {
             this.$message.error("没有找到");
             return;
@@ -547,7 +564,7 @@ export default {
               // })
             })
             this.lastSearchItem = items[0];
-            console.log("🚀 ~ emitToolsClick ~ items[0]:", items[0].getModel().id)
+            // console.log("🚀 ~ emitToolsClick ~ items[0]:", items[0].getModel().id)
             executeAnimation(items[0], this.graph);
           }
           break;

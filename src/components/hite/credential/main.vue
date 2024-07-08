@@ -623,7 +623,7 @@ export default {
 
             if (this.isSnmpV1OrV2({ value: type })) {
               if (this.data[type]?.parameters?.communityRead) {
-                message = "SNMP读测试：成功";
+                message = "SNMP读测试：成功 <br/>";
               }
               if (this.data[type]?.parameters?.communityWrite) {
                 message += "<br/> SNMP写测试：成功";

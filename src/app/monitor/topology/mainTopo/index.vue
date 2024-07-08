@@ -384,6 +384,7 @@ export default {
       deletedNodes: [],
       addResource: null,
       alarmLevel: this.__getTopoAlarmLevel(),
+      lastSaveData: null,
     };
   },
 
@@ -676,7 +677,7 @@ export default {
             AlarmLevel: this.__getTopoAlarmLevel(),
           });
           this.topoData.combos = combosToG6(data.elements, this.config);
-          this.topoData.nodes = nodesToG6(data.elements);
+          this.topoData.nodes = nodesToG6(data.elements, {theme: this.$$theme});
 
           this.$refs["topoTool"].showNodeStyle = data.elements.length < 300;
 
@@ -1125,6 +1126,7 @@ export default {
       }
 
       this.$emit("isBusy", false);
+      this.lastSaveData = this.graph.save();
     },
 
     save(fn) {

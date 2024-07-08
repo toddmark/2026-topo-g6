@@ -44,7 +44,11 @@ const TopoNode = (options, unregister) => {
           color = AlarmLevel[maxLevel]?.color;
         }
 
-        const textTotalHeight = config?.nodeLabelType?.length * height / 3 || height / 3;
+        let textTotalHeight = config?.nodeLabelType?.length * height / 3 || height / 3;
+        if (config.isVirtualNode) {
+          textTotalHeight = config?.nodeLabelType.includes(nodeLabelOptions[0].value) ? height / 3 : 0;
+        }
+
 
         group.addShape('rect', {
           attrs: {
@@ -82,10 +86,18 @@ const TopoNode = (options, unregister) => {
           config.nodeLabelType = [nodeLabelOptions[2].value]
         }
 
-        if (config.nodeLabelType?.length > 0) {
-          showLabel = true;
+        if (config.isVirtualNode) {
+          if (config.nodeLabelType.includes(nodeLabelOptions[0].value)) {
+            showLabel = true;
+          } else {
+            showLabel = false;
+          }
         } else {
-          showLabel = false;
+          if (config.nodeLabelType?.length > 0) {
+            showLabel = true;
+          } else {
+            showLabel = false;
+          }
         }
 
         if (config.hasDeleted) {
@@ -136,7 +148,7 @@ const TopoNode = (options, unregister) => {
 
           } else {
 
-            const { label: resourceInfoLabel, customLabel, metaClass, ip } = config?.resourceInfo || {};
+            const { label: resourceInfoLabel, customLabel, metaClass, ip, mac } = config?.resourceInfo || {};
             let indexHeight = 0;
             for (let i = 0; i < config.nodeLabelType.length; i++) {
               const whichLabel = config.nodeLabelType[i];
@@ -155,7 +167,7 @@ const TopoNode = (options, unregister) => {
                   break;
                 case nodeLabelOptions[3].value:
                   // mac
-                  label = cfg.mac || '';
+                  label = mac || cfg.mac || '';
                   break;
               }
 

@@ -1,5 +1,6 @@
 import formService from "@/api/form/formService";
 import formDataService from "@/api/form/formDataService.js";
+import resourceService from "@/api/cmdb/resourceService";
 import formBody from "@/app/form/running/body.vue";
 import { getObject, isObject } from "@/utils/index";
 
@@ -157,7 +158,7 @@ export default {
           }
         } else {
           if (!this.first) {
-            let id = val == null? null:val.id;
+            let id = val == null ? null : val.id;
             this.$emit("change", id, val);
             this.$parent.$emit('el.form.change')
           } else {
@@ -231,7 +232,7 @@ export default {
 
           formDataService.get(this.formName, val).then(res => {
             if (this.recheck == true) {
-              if(!res.data.metaClass) {
+              if (!res.data.metaClass) {
                 return this.data = { id: val, label: "已删除", __deleted: true };
               }
               let formName = this.__getMetaForm(res.data.metaClass, "RESOURCE", "config");
@@ -312,15 +313,22 @@ export default {
       return false;
     },
     toDetail(item) {
-      if (item.__deleted == true) {
-        if (item.deletedTip) {
-          this.$message.warning(item.deletedTip);
+      // NMS2-4157
+      resourceService.topoPeek([{ resourceId: item.id }]).then(res => {
+        if (res?.data.length > 0) {
+          if (item.__deleted == true) {
+            if (item.deletedTip) {
+              this.$message.warning(item.deletedTip);
+            }
+          } else if (this.detailPage == 'performance') {
+            this.$toPage({ name: "performanceDetail", params: { meta: item.metaClass, template: 'resource', id: item.id } });
+          } else {
+            this.$toPage({ name: "resourceView", params: { meta: item.metaClass, id: item.id } });
+          }
+        } else {
+          this.$errorTip("资源已删除");
         }
-      } else if (this.detailPage == 'performance') {
-        this.$toPage({ name: "performanceDetail", params: { meta: item.metaClass, template: 'resource', id: item.id } });
-      } else {
-        this.$toPage({ name: "resourceView", params: { meta: item.metaClass, id: item.id } });
-      }
+      })
     },
     openDetail(item, event) {
       if (!item.__deleted) {
@@ -356,19 +364,19 @@ export default {
       if (this.value != null) {
         if (Array.isArray(this.value)) {
           if (this.value.length > 0) {
-            filters.push(this.__newFilter({column: "id", comparison: "N_I", params: this.value}));
+            filters.push(this.__newFilter({ column: "id", comparison: "N_I", params: this.value }));
           }
         } else {
-          filters.push(this.__newFilter({column: "id", comparison: "N_I", params: [this.value]}));
+          filters.push(this.__newFilter({ column: "id", comparison: "N_I", params: [this.value] }));
         }
       }
 
       if (this.ignore != null && this.ignore.length > 0) {
-        filters.push(this.__newFilter({column: "metaClass", comparison: "N_I", params: this.ignore}));
+        filters.push(this.__newFilter({ column: "metaClass", comparison: "N_I", params: this.ignore }));
       }
 
       if (this.limited != null && this.limited.length > 0) {
-        filters.push(this.__newFilter({column: "metaClass", comparison: "IN", params: this.limited}));
+        filters.push(this.__newFilter({ column: "metaClass", comparison: "IN", params: this.limited }));
       }
 
       if (this.filters != null) {

@@ -55,7 +55,7 @@ const nodesToServer = (g6NodesData) => {
 }
 
 // 表结构到节点对象
-const nodesToG6 = (serverNodesData) => {
+const nodesToG6 = (serverNodesData, options) => {
   const result = [];
   const allX = [];
   const allY = [];
@@ -91,6 +91,21 @@ const nodesToG6 = (serverNodesData) => {
     if (node.parentId) {
       node.comboId = node.parentId.toString();
     }
+
+    if (options) {
+      if (options.theme) {
+        console.log("🚀 ~ nodesToG6 ~ options.theme:", options.theme, node)
+        if (node?.style?.text?.color) {
+          if (options.theme === 'dark' && node.style.text.color === '#000000') {
+            node.style.text.color = '#ffffff';
+          }
+          if (options.theme === 'light' && node.style.text.color === '#ffffff') {
+            node.style.text.color = '#000000';
+          }
+        }
+
+      }
+    }
     result.push(node);
   });
 
@@ -112,6 +127,7 @@ const nodesToG6 = (serverNodesData) => {
       // item.height = item.height === null ? 50 : item.height;
     })
   }
+
 
   return result;
 }
@@ -194,7 +210,7 @@ const edgesToServer = (g6EdgesData, clearId = true) => {
 // 表结构到链路对象
 const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
   let AlarmLevel = {};
-  if(options) {
+  if (options) {
     AlarmLevel = options.AlarmLevel;
   }
 
@@ -325,7 +341,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
         const start = edge.config.arrow === "left";
         const end = edge.config.arrow === "right";
 
-        const result = formatEdgeColor(edge, {AlarmLevel});
+        const result = formatEdgeColor(edge, { AlarmLevel });
         const currentNodes = graph?.getNodes();
 
         if (isAll || start) {
@@ -705,6 +721,7 @@ const executeAnimation = (node, graph, focus = true) => {
               x: x - diff / 2,
               y: y + diff / 4,
               width: width + diff,
+              height: height + diff / 2,
             };
           },
           {

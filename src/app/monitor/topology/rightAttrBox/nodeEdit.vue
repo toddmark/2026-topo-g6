@@ -8,6 +8,7 @@
   >
     <el-collapse class="collapse" @change="handleChange" v-model="name">
       <el-collapse-item title="基本信息" name="1">
+        <!-- 示意节点 -->
         <hite-form-item label="图元名称" iStyle="." v-if="!form.resourceId">
           <hite-input
             :maxlength="50"

@@ -134,8 +134,8 @@
           <el-slider
             v-model="form.config.curveOffset"
             @change="updateNodeInfo('radian')"
-            :min="-999"
-            :max="999"
+            :min="-60"
+            :max="60"
           />
         </hite-form-item>
         <hite-form-item label="实\虚线" iStyle="." class="edge-edit-line-shape">

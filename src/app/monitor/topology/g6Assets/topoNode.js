@@ -127,7 +127,6 @@ const TopoNode = (options, unregister) => {
         }
 
         if (showLabel) {
-
           if (config.isVirtualNode || config.hasDeleted) {
             // 中文字符
             const regStr = /[\u4e00-\u9fa5]/g;
