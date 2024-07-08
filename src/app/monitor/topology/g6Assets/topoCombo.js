@@ -71,6 +71,7 @@ const TopoCombo = (options, unregister) => {
           name: 'combo-marker-shape',
         });
       }
+
       return rect;
     },
 

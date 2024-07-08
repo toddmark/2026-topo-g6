@@ -281,7 +281,7 @@ export default {
           const selectedNodes = this.graph.findAllByState('node', 'selected');
           if (selectedNodes.length > 1) {
             const layoutItem = layoutConfig[topoToolVue.layoutType];
-            if (topoToolVue.layoutType === 'dagre') {
+            if (false && topoToolVue.layoutType === 'dagre') {
               // 树形不支持局部布局
               this.graph.updateLayout(layoutItem);
             } else {
@@ -310,6 +310,7 @@ export default {
             } else {
               this.graph.updateLayout(layoutConfig[topoToolVue.layoutType]);
             }
+
             this.graph.fitView(20);
             setTimeout(() => {
               this.graph.positionsAnimate();

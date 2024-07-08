@@ -559,19 +559,18 @@ export default {
 
     labelReset() {
       this.form.label = formatEdgeLabel(this.form);
-      this.$emit("updateNodeInfo", this.form);
+      this.emitUpdateNodeInfo();
     },
 
     tipInfoCheck(data) {
       this.form.config.tipInfo = data;
-      this.$emit("updateNodeInfo", this.form);
+      this.emitUpdateNodeInfo();
     },
 
     tipInfoEdit() {
       this.tipInfoBtnEdit = true;
       this.form.config.tipInfoBtnEdit = true;
       this.emitUpdateNodeInfo();
-      // this.$emit("updateNodeInfo", this.form);
     },
 
     tipInfoReset() {
@@ -583,12 +582,11 @@ export default {
       this.$refs.tipInfoList?.setCheckedKeys(this.origin.tipInfo);
 
       this.emitUpdateNodeInfo();
-      // this.$emit("updateNodeInfo", this.form);
     },
 
     contextMenuCheck(data) {
       this.form.config.contextMenuInfo = data;
-      this.$emit("updateNodeInfo", this.form);
+      this.emitUpdateNodeInfo();
     },
 
     contextMenuEdit() {
@@ -604,7 +602,6 @@ export default {
       this.contextMenuTreeData = JSON.parse(JSON.stringify(RIGHT_MENU));
       this.$refs.contextMenuList?.setCheckedKeys(this.origin.contextMenuTreeData);
       this.emitUpdateNodeInfo();
-      // this.$emit("updateNodeInfo", this.form);
     },
 
     getContextMenuInfo(metaClass) {
