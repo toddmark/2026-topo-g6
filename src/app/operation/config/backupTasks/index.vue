@@ -41,6 +41,8 @@
       v-if="execDialog.visible"
       :dialog="execDialog"
       @close="closeExecDialog"
+      @exec-rule-success="execRuleSuccess"
+      @stop-rule-success="stopRuleSuccess"
       @refresh="refresh"
     />
     <hite-beeper

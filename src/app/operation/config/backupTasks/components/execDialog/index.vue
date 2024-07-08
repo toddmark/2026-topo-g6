@@ -9,8 +9,16 @@
   >
     <div class="dialog-wrapper" v-loading="dialog.loading">
       <div v-if="dialog.showBtn" class="btns">
-        <hite-button v-if="ifIdle" :loading="btnLoading" @click="exec">执行</hite-button>
-        <hite-button v-else :loading="btnLoading" @click="pause">终止</hite-button>
+        <hite-button
+          v-if="ifIdle"
+          key="exec"
+          :loading="btnLoading"
+          @click="exec"
+          >执行</hite-button
+        >
+        <hite-button v-else key="pause" :loading="btnLoading" @click="pause"
+          >终止</hite-button
+        >
       </div>
       <div class="dialog-table">
         <task-resource-table

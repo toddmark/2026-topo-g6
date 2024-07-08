@@ -54,7 +54,7 @@ export default {
               message: "执行成功",
               type: "success",
             });
-            this.close();
+            this.$emit("exec-rule-success");
             this.$emit("refresh");
           } else {
             this.$errorTip("执行失败");
@@ -76,7 +76,7 @@ export default {
               message: "终止成功",
               type: "success",
             });
-            this.close();
+            this.$emit("stop-rule-success");
             this.$emit("refresh");
           } else {
             this.$errorTip("终止失败");

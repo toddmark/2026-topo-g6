@@ -247,6 +247,16 @@ export default {
           this.execDialog.loading = false;
         });
     },
+    execRuleSuccess() {
+      this.execDialog.row.status = "1";
+      this.execDialog.title = "立即终止";
+      this.execDialog.showSelection = false;
+    },
+    stopRuleSuccess() {
+      this.execDialog.row.status = "0";
+      this.execDialog.title = "立即执行";
+      this.execDialog.showSelection = true;
+    },
     openLastResult(row) {
       this.execDialog.visible = true;
       this.execDialog.loading = true;
