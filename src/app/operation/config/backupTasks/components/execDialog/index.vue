@@ -19,6 +19,7 @@
           :maxHeight="600"
           :showBtns="false"
           :showHeaderCheckbox="false"
+          :showSelection="dialog.showSelection"
           :disabled="true"
           @selection-change="handleSelectionChange"
         />

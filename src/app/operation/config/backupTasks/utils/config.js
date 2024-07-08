@@ -102,6 +102,7 @@ export const getExecDialog = () => {
     title: "",
     row: null,
     showBtn: true,
+    showSelection: true,
     resourceList: [],
   };
 };

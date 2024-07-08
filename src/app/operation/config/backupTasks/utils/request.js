@@ -12,8 +12,6 @@ const queryOriginResourceList = (row) => {
       params = getArray(data.params).map((item) => {
         return { ...item };
       });
-    } else {
-      this.$errorTip(res.message);
     }
 
     return params;
@@ -49,8 +47,6 @@ export const getLastTask = (row) => {
           return { ...item };
         }
       });
-    } else {
-      this.$errorTip(res.message);
     }
 
     return params;

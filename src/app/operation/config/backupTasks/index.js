@@ -228,7 +228,16 @@ export default {
       this.execDialog.visible = true;
       this.execDialog.loading = true;
       this.execDialog.row = row;
-      this.execDialog.title = "立即执行";
+
+      const ifExcuting = row.status === "1";
+
+      if (ifExcuting) {
+        this.execDialog.showSelection = false;
+        this.execDialog.title = "立即终止";
+      } else {
+        this.execDialog.showSelection = true;
+        this.execDialog.title = "立即执行";
+      }
 
       queryExecResourceList(row)
         .then((params) => {
@@ -243,6 +252,7 @@ export default {
       this.execDialog.loading = true;
       this.execDialog.row = row;
       this.execDialog.showBtn = false;
+      this.execDialog.showSelection = false;
       this.execDialog.title = "任务执行日志";
 
       getLastTask(row)
