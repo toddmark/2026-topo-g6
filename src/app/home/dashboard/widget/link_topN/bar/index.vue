@@ -283,10 +283,10 @@ export default {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-top: 8px;
-    margin-bottom: 4px;
-    margin-right: 8px;
-    margin-left: 20px;
+    padding-top: 8px;
+    padding-bottom: 4px;
+    padding-right: 8px;
+    padding-left: 20px;
     .unit {
       color: var(--basic-font-color);
       font-size: 12px;
