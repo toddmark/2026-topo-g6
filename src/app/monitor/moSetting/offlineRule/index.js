@@ -73,17 +73,16 @@ export default {
         if(this.offlineRuleOptions && this.offlineRuleOptions.length > 0) {
           this.noRule = false
           this.getOfflineRuleDetail(this.offlineRuleOptions[0].value).then(res => {
-            this.$nextTick(() => {
+            setTimeout(() => {
               this.$refs.resourceTree && this.$refs.resourceTree.setCurrentKey(this.form.resourceClass)
               this.$watchPropsChange(['form'] )
-            })
+            }, 0)
           })
         } else {
           this.clearForm(this.form.resourceClass)
-          this.$nextTick(() => {
-            this.$refs.resourceTree && this.$refs.resourceTree.setCurrentKey(this.form.resourceClass)
+          setTimeout(() => {
             this.$watchPropsChange(['form'] )
-          })
+          }, 0)
         }
       })
     },
@@ -145,16 +144,15 @@ export default {
             if(this.offlineRuleOptions && this.offlineRuleOptions.length > 0) {
               this.noRule = false
               this.getOfflineRuleDetail(this.offlineRuleOptions[0].value).then(res => {
-                this.$nextTick(() => {
+                setTimeout(() => {
                   this.unsave = false
                   this.$refs.resourceTree.setCurrentKey(this.form.resourceClass)
-                })
+                }, 0)
               })
             } else {
               this.clearForm(this.form.resourceClass)
               this.$nextTick(() => {
                 this.unsave = false
-                this.$refs.resourceTree.setCurrentKey(this.form.resourceClass)
               })
             }
           })
@@ -175,17 +173,16 @@ export default {
           if(this.offlineRuleOptions && this.offlineRuleOptions.length > 0) {
             this.noRule = false
             this.getOfflineRuleDetail(this.offlineRuleOptions[0].value).then(res => {
-              this.$nextTick(() => {
+              setTimeout(() => {
                 this.unsave = false
                 this.$refs.resourceTree.setCurrentKey(this.form.resourceClass)
-              })
+              }, 0)
             })
           } else {
             this.clearForm(this.form.resourceClass)
-            this.$nextTick(() => {
+            setTimeout(() => {
               this.unsave = false
-              this.$refs.resourceTree.setCurrentKey(this.form.resourceClass)
-            })
+            }, 0)
           }
         })
       }
@@ -206,6 +203,7 @@ export default {
       }
       this.$nextTick(() => {
         this.showOffAlarmConfig = true
+        this.$refs.resourceTree && this.$refs.resourceTree.setCurrentKey(resourceClass)
       })
     },
     offlineRuleChange(id) {
