@@ -29,7 +29,7 @@
                 <hite-row>
                   <hite-col :span="24">
                     <hite-form-item label="资源" prop="resourceId">
-                      <resource-picker v-model="form.resourceId" :meta="root" multiple></resource-picker>
+                      <resource-picker v-model="form.resourceId" :meta="root" multiple ignore="Subnet,macDevice,hubDevice"></resource-picker>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
