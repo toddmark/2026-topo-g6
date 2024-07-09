@@ -74,14 +74,14 @@ export default {
           this.noRule = false
           this.getOfflineRuleDetail(this.offlineRuleOptions[0].value).then(res => {
             this.$nextTick(() => {
-              this.$refs.resourceTree.setCurrentKey(this.form.resourceClass)
+              this.$refs.resourceTree && this.$refs.resourceTree.setCurrentKey(this.form.resourceClass)
               this.$watchPropsChange(['form'] )
             })
           })
         } else {
           this.clearForm(this.form.resourceClass)
           this.$nextTick(() => {
-            this.$refs.resourceTree.setCurrentKey(this.form.resourceClass)
+            this.$refs.resourceTree && this.$refs.resourceTree.setCurrentKey(this.form.resourceClass)
             this.$watchPropsChange(['form'] )
           })
         }
