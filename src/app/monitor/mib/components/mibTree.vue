@@ -331,7 +331,8 @@ export default {
         align-items: center;
         font-size: 14px;
         .node-label {
-          margin-left: 4px;
+          padding-left: 4px;
+          padding-right: 4px;
         }
 
         .node-btns {
