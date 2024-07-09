@@ -74,7 +74,8 @@ export default {
           { required: true, message: '不能为空', trigger: 'change'  }
         ],
       },
-      isExport: false
+      isExport: false,
+      exportResourceLoading: false
     }
   },
   methods: {
@@ -151,7 +152,10 @@ export default {
       } else {
         this.isExport = false
         const config = { metaClass: this.current.name, ...model }
-        resourceService.downloadResource(config)
+        this.exportResourceLoading = true
+        resourceService.downloadResource(config).finally(() => {
+          this.exportResourceLoading = false
+        })
       }
     },
     addClick() {
