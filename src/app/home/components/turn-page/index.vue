@@ -63,61 +63,61 @@
       </div>
     </div>
     <div class="digit_set digit_set_right">
-      <div class="digit" :style="{color: color}" :class="{active: currRightNum == 0, previous: preRightNum == 0}">
+      <div class="digit" :style="{color: color}" :class="{active: currRightNum == 0, previous: preRightNum == 0 && preRightNum !== currRightNum}">
         <div class="digit_top"><span class="digit_wrap">0</span></div>
         <div class="shadow_top"></div>
         <div class="digit_bottom"><span class="digit_wrap">0</span></div>
         <div class="shadow_bottom"></div>
       </div>
-      <div class="digit" :style="{color: color}" :class="{active: currRightNum == 1, previous: preRightNum == 1}">
+      <div class="digit" :style="{color: color}" :class="{active: currRightNum == 1, previous: preRightNum == 1 && preRightNum !== currRightNum}">
         <div class="digit_top"><span class="digit_wrap">1</span></div>
         <div class="shadow_top"></div>
         <div class="digit_bottom"><span class="digit_wrap">1</span></div>
         <div class="shadow_bottom"></div>
       </div>
-      <div class="digit" :style="{color: color}" :class="{active: currRightNum == 2, previous: preRightNum == 2}">
+      <div class="digit" :style="{color: color}" :class="{active: currRightNum == 2, previous: preRightNum == 2 && preRightNum !== currRightNum}">
         <div class="digit_top"><span class="digit_wrap">2</span></div>
         <div class="shadow_top"></div>
         <div class="digit_bottom"><span class="digit_wrap">2</span></div>
         <div class="shadow_bottom"></div>
       </div>
-      <div class="digit" :style="{color: color}" :class="{active: currRightNum == 3, previous: preRightNum == 3}">
+      <div class="digit" :style="{color: color}" :class="{active: currRightNum == 3, previous: preRightNum == 3 && preRightNum !== currRightNum}">
         <div class="digit_top"><span class="digit_wrap">3</span></div>
         <div class="shadow_top"></div>
         <div class="digit_bottom"><span class="digit_wrap">3</span></div>
         <div class="shadow_bottom"></div>
       </div>
-      <div class="digit" :style="{color: color}" :class="{active: currRightNum == 4, previous: preRightNum == 4}">
+      <div class="digit" :style="{color: color}" :class="{active: currRightNum == 4, previous: preRightNum == 4 && preRightNum !== currRightNum}">
         <div class="digit_top"><span class="digit_wrap">4</span></div>
         <div class="shadow_top"></div>
         <div class="digit_bottom"><span class="digit_wrap">4</span></div>
         <div class="shadow_bottom"></div>
       </div>
-      <div class="digit" :style="{color: color}" :class="{active: currRightNum == 5, previous: preRightNum == 5}">
+      <div class="digit" :style="{color: color}" :class="{active: currRightNum == 5, previous: preRightNum == 5 && preRightNum !== currRightNum}">
         <div class="digit_top"><span class="digit_wrap">5</span></div>
         <div class="shadow_top"></div>
         <div class="digit_bottom"><span class="digit_wrap">5</span></div>
         <div class="shadow_bottom"></div>
       </div>
-      <div class="digit" :style="{color: color}" :class="{active: currRightNum == 6, previous: preRightNum == 6}">
+      <div class="digit" :style="{color: color}" :class="{active: currRightNum == 6, previous: preRightNum == 6 && preRightNum !== currRightNum}">
         <div class="digit_top"><span class="digit_wrap">6</span></div>
         <div class="shadow_top"></div>
         <div class="digit_bottom"><span class="digit_wrap">6</span></div>
         <div class="shadow_bottom"></div>
       </div>
-      <div class="digit" :style="{color: color}" :class="{active: currRightNum == 7, previous: preRightNum == 7}">
+      <div class="digit" :style="{color: color}" :class="{active: currRightNum == 7, previous: preRightNum == 7 && preRightNum !== currRightNum}">
         <div class="digit_top"><span class="digit_wrap">7</span></div>
         <div class="shadow_top"></div>
         <div class="digit_bottom"><span class="digit_wrap">7</span></div>
         <div class="shadow_bottom"></div>
       </div>
-      <div class="digit" :style="{color: color}" :class="{active: currRightNum == 8, previous: preRightNum == 8}">
+      <div class="digit" :style="{color: color}" :class="{active: currRightNum == 8, previous: preRightNum == 8 && preRightNum !== currRightNum}">
         <div class="digit_top"><span class="digit_wrap">8</span></div>
         <div class="shadow_top"></div>
         <div class="digit_bottom"><span class="digit_wrap">8</span></div>
         <div class="shadow_bottom"></div>
       </div>
-      <div class="digit" :style="{color: color}" :class="{active: currRightNum == 9, previous: preRightNum == 9}">
+      <div class="digit" :style="{color: color}" :class="{active: currRightNum == 9, previous: preRightNum == 9 && preRightNum !== currRightNum}">
         <div class="digit_top"><span class="digit_wrap">9</span></div>
         <div class="shadow_top"></div>
         <div class="digit_bottom"><span class="digit_wrap">9</span></div>
