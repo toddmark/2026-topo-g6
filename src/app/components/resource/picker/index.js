@@ -112,7 +112,7 @@ export default {
       handler(val) {
         console.log("🚀 ~ handler ~ val:", val)
         let ids = {};
-        if (val != null) {
+        if ((!this.multiple && val != null) || (this.multiple && val != null && val.length > 0)) {
           if (this.multiple) {
             if (val != null && val.length > 0) {
               for (let id of val) {
@@ -150,16 +150,20 @@ export default {
             }
           }
           if (!this.first) {
-            this.$emit("change", res, val);
-            this.$parent.$emit('el.form.change')
+            if(!this.isSame(this.value)) {
+              this.$emit("change", res, val);
+              this.$parent.$emit('el.form.change')
+            }
           } else {
             this.first = false
           }
         } else {
           if (!this.first) {
             let id = val == null? null:val.id;
-            this.$emit("change", id, val);
-            this.$parent.$emit('el.form.change')
+            if(!this.isSame(this.value)) {
+              this.$emit("change", id, val);
+              this.$parent.$emit('el.form.change')
+            }
           } else {
             this.first = false
           }
@@ -305,6 +309,8 @@ export default {
           if (JSON.stringify(val) == JSON.stringify(temp)) {
             return true;
           }
+        } else if((val == null || val.length == 0) && (this.data == null || this.data.length == 0)) {
+          return true
         }
       } else {
         return val == this.data.id
