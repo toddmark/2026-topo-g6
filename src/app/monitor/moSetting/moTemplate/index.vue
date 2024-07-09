@@ -246,6 +246,14 @@
                             <hite-checkbox v-model="newAlarmRuleForm.manualRecover"></hite-checkbox>
                           </hite-form-item>
                         </hite-col>
+                        <hite-col :span="12">
+                          <hite-form-item label="规则状态">
+                            <hite-switch v-model="newAlarmRuleForm.enable"
+                              active-text="启用"
+                              inactive-text="停用">
+                            </hite-switch>
+                          </hite-form-item>
+                        </hite-col>
                       </hite-row>
                       <hite-row>
                         <hite-col>
