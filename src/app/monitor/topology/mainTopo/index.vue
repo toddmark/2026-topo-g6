@@ -1344,6 +1344,7 @@ export default {
       });
 
       if (isDelete) {
+        this.unSaveChange = true;
         this.$message.success("删除成功,请点击【保存】!");
         this.aftercreateedge();
       }

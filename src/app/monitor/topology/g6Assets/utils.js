@@ -94,7 +94,6 @@ const nodesToG6 = (serverNodesData, options) => {
 
     if (options) {
       if (options.theme) {
-        console.log("🚀 ~ nodesToG6 ~ options.theme:", options.theme, node)
         if (node?.style?.text?.color) {
           if (options.theme === 'dark' && node.style.text.color === '#000000') {
             node.style.text.color = '#ffffff';
@@ -426,7 +425,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
 }
 
 const getAlignType = (type, nodeItems) => {
-  const yAxis = ['verticalCenter', 'top', 'bottom', 'verticalAvg'];
+  const yAxis = ['verticalAvg'];
   let sortableX = []
   let sortableY = []
   if (yAxis.includes(type)) {
@@ -439,58 +438,74 @@ const getAlignType = (type, nodeItems) => {
     });
   }
 
+
   let nodes = nodeItems.map(item => item.getModel());
   const allX = nodes.map(item => item.x);
+  const { allMinX, allMaxX, allMinY, allMaxY } = nodeItems.reduce((acc, cur) => {
+    const itemBox = cur.getBBox();
+    acc.allMinX.push(itemBox.minX);
+    acc.allMaxX.push(itemBox.maxX);
+    acc.allMinY.push(itemBox.minY);
+    acc.allMaxY.push(itemBox.maxY);
+    return acc;
+  }, { allMinX: [], allMaxX: [], allMinY: [], allMaxY: [] })
+
   const allY = nodes.map(item => item.y);
-  const minX = Math.min(...allX);
-  const maxX = Math.max(...allX);
-  const minY = Math.min(...allY);
-  const maxY = Math.max(...allY);
+  const minX = Math.min(...allMinX);
+  const maxX = Math.max(...allMaxX);
+  const minY = Math.min(...allMinY);
+  const maxY = Math.max(...allMaxY);
+  const centerItem = nodeItems[0].getBBox();
+  const { centerX, centerY } = centerItem;
   const result = [];
   switch (type) {
     case "left":
-      sortableX.forEach(item => {
-        result.push({ node: item, model: { ...item.getModel(), x: minX } })
+      nodeItems.forEach(item => {
+        result.push({ node: item, model: { ...item.getModel(), x: Math.round(minX) } })
       })
       break;
     case "right":
-      sortableX.forEach(item => {
-        result.push({ node: item, model: { ...item.getModel(), x: maxX } })
+      nodeItems.forEach(item => {
+        const itemBox = item.getBBox();
+        result.push({ node: item, model: { ...item.getModel(), x: Math.round(maxX - itemBox.width) } })
       })
       break;
     case "centerHorizontal":
-      const targetX = (maxX + minX) / 2;
-      sortableX.forEach(item => {
-        result.push({ node: item, model: { ...item.getModel(), x: targetX } })
+      nodeItems.forEach(item => {
+        const itemBox = item.getBBox();
+        result.push({ node: item, model: { ...item.getModel(), x: centerX - itemBox.width / 2 } })
       })
       break;
     case "verticalCenter":
-      const targetY = (maxY + minY) / 2;
-      sortableY.forEach(item => {
-        result.push({ node: item, model: { ...item.getModel(), y: targetY } })
+      nodeItems.forEach(item => {
+        const itemBox = item.getBBox();
+        result.push({ node: item, model: { ...item.getModel(), y: centerY - itemBox.height / 2 } })
       })
       break;
     case "top":
-      sortableY.forEach(item => {
-        result.push({ node: item, model: { ...item.getModel(), y: minY } })
+      nodeItems.forEach(item => {
+        result.push({ node: item, model: { ...item.getModel(), y: Math.round(minY) } })
       })
       break;
     case "bottom":
-      sortableY.forEach(item => {
-        result.push({ node: item, model: { ...item.getModel(), y: maxY } })
+      nodeItems.forEach(item => {
+        const itemBox = item.getBBox();
+        result.push({ node: item, model: { ...item.getModel(), y: Math.round(maxY - itemBox.height) } })
       })
       break;
     case "horizontalAvg":
-      const avgX = (maxX - minX) / (nodes.length - 1);
+      const startX = sortableX[0].getBBox().x;
+      const avgX = (sortableX.at(-1).getBBox().x - startX) / (nodes.length - 1);
       sortableX.forEach((item, index) => {
-        const offX = sortableX[0].getModel().x + index * avgX;
+        const offX = startX + index * avgX;
         result.push({ node: item, model: { ...item.getModel(), x: offX } })
       })
       break;
     case "verticalAvg":
-      const avgY = (maxY - minY) / (nodes.length - 1);
+      const startY = sortableY[0].getBBox().y;
+      const avgY = (sortableY.at(-1).getBBox().y - startY) / (nodes.length - 1);
       sortableY.forEach((item, index) => {
-        const offY = sortableY[0].getModel().y + index * avgY;
+        const offY = startY + index * avgY;
         result.push({ node: item, model: { ...item.getModel(), y: offY } })
       })
       break;

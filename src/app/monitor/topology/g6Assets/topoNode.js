@@ -487,7 +487,7 @@ const TopoNode = (options, unregister) => {
 
         const mode = ref.graph?.getCurrentMode();
 
-        alarmCount = 99;
+        // alarmCount = 99;
 
         if (
           alarmCount > 0 &&
@@ -526,7 +526,7 @@ const TopoNode = (options, unregister) => {
                 y: Math.round(width * 1 / 50),
                 textAlign: 'center',
                 textBaseline: 'middle',
-                text: Number(alarmCount) > 99 ? '99+' : alarmCount,
+                text: Number(alarmCount) > 99 ? 99 : alarmCount,
                 fill: 'white',
                 fontSize: Math.round(width * 12 / 50),
               },
