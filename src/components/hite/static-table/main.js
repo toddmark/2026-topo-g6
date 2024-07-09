@@ -125,6 +125,12 @@ export default {
 
     this.initIndicators();
   },
+  deactivated() {
+    let list = document.getElementsByClassName("el-tooltip__popper");
+    if (list.length > 0) {
+      list[list.length - 1].style.display = "none";
+    }
+  },
   beforeDestroy() {
     if (this.resizeObserver) {
       this.resizeObserver.disconnect();
