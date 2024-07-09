@@ -79,6 +79,10 @@ export default {
       type: Object,
       default: () => ({}),
     },
+    topoConfig: {
+      type: Object,
+      default: () => ({}),
+    },
   },
   created() {
     this.init();
@@ -129,6 +133,10 @@ export default {
       this.config.layoutMap = getLayoutMap(topoData);
       this.config.initParams = {
         layout: this.config.layoutMap.dagre,
+        _customConfig: {
+          labelColor: this.model?.style?.text?.color,
+          backgroundSet: this.topoConfig.backgroundSet,
+        },
       };
       this.config.loading = false;
     },
