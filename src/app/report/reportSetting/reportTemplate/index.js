@@ -201,6 +201,7 @@ export default {
       }
     },
     removeFile() {
+      this.$refs.fileInput.value = ""
       this.importForm.fileName = ""
     },
     confirmImport() {

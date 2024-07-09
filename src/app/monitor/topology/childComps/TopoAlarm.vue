@@ -624,6 +624,7 @@ export default {
       this.getConfig();
     },
     removeFile() {
+      this.$refs.fileInput.value = ""
       this.confirmForm.fileCode = "";
       this.confirmForm.fileName = "";
     },
