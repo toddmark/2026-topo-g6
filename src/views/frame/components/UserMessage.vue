@@ -1,6 +1,6 @@
 <template>
   <div class="user-message-container">
-    <el-badge class="userbar-badge" :value="count" :max="99" v-if="count && count > 0">
+    <el-badge class="userbar-badge" is-dot v-if="count && count > 0">
       <div class="msg-wrapper" @click="setShow">
         <i class="iconfont hite-msg">&#xe6c6;</i>
       </div>
@@ -21,43 +21,35 @@
       </div>
       <div class="msg-body">
         <template v-if="list && list.length > 0">
-          <div class="notice-message" v-for="(item, index) in list" :key="index">
-            <div class="msg-content" :class="getLevelStatusColor(item.level)" v-if="item.type == '1' && item.content.alarmStatus == 'ALARM'">
-              <div class="msg-content-row"  @click="() => clickAlarm(item)">
-                <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-alarm"></svg-icon></div>
-                <div class="msg-content-text">
-                  <div class="msg-content-text-row"><span class="content-label">告警时间：</span><span>{{ item.time }}</span></div>
-                  <div class="msg-content-text-row"><span class="content-label">告警消息：</span><span class="content-info">{{ item.content.content }}</span></div>
+          <div class="notice-message" v-for="item in list" :key="item.id">
+            <div class="msg-content">
+              <div class="msg-content-row" @click="() => clickMsg(item)">
+                <div class="msg-content-icon">
+                  <svg-icon
+                    class="message-icon"
+                    :icon-class="getIconClass(item)"
+                  ></svg-icon>
                 </div>
-              </div>
-              <i class="iconfont msg-close" @click="closeMsg(item)">&#xe63e;</i>
-            </div>
-            <div class="msg-content" :style="theme === 'light'? 'background: rgba(82, 188, 71, 0.15)': 'background: rgba(82, 188, 71, 0.2)'" v-else-if="item.type == '1' && item.content.alarmStatus == 'RECOVER'">
-              <div class="msg-content-row" @click="() => clickAlarm(item)">
-                <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-recover"></svg-icon></div>
                 <div class="msg-content-text">
-                  <div class="msg-content-text-row"><span class="content-label">恢复时间：</span><span>{{ item.time }}</span></div>
-                  <div class="msg-content-text-row"><span class="content-label">告警消息：</span><span class="content-info">{{ item.content.content }}</span></div>
-                </div>
-              </div>
-              <i class="iconfont msg-close" @click="closeMsg(item)">&#xe63e;</i>
-            </div>
-            <div class="msg-content" :style="theme === 'light'? 'background: rgba(82, 188, 71, 0.15)': 'background: rgba(82, 188, 71, 0.2)'" v-else-if="item.type == '2'">
-              <div class="msg-content-row" @click="() => clickReport(item)">
-                <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-report"></svg-icon></div>
-                <div class="msg-content-text">
-                  <div class="msg-content-text-row"><span class="content-label">执行时间：</span><span>{{ item.time }}</span></div>
-                  <div class="msg-content-text-row"><span class="content-label">执行消息：</span><span class="content-info">{{ item.content.content }}</span></div>
-                </div>
-              </div>
-              <i class="iconfont msg-close" @click="closeMsg(item)">&#xe63e;</i>
-            </div>
-            <div class="msg-content" v-else :style="theme === 'light'? 'background: rgba(45, 158, 237, 0.15)': 'background: rgba(45, 158, 237, 0.2)'">
-              <div class="msg-content-row" @click="() => clickAlarm(item)">
-                <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-notice"></svg-icon></div>
-                <div class="msg-content-text">
-                  <div class="msg-content-text-row"><span class="content-label">通知时间：</span><span>{{ item.time }}</span></div>
-                  <div class="msg-content-text-row"><span class="content-label">通知消息：</span><span class="content-info">{{ item.content.content }}</span></div>
+                  <div class="msg-content-text-row">
+                    <span class="content-label"
+                      >{{ getContentLabel(item) }}消息：</span
+                    >
+                    <hite-tooltip
+                      effect="dark"
+                      :content="item.content.content"
+                      placement="top"
+                      popper-class="tooltip-message-content-info"
+                    >
+                      <span class="content-info">{{
+                        item.content.content
+                      }}</span>
+                    </hite-tooltip>
+                  </div>
+                  <div class="msg-content-text-row">
+                    <span class="content-label">消息时间：</span
+                    ><span>{{ item.time }}</span>
+                  </div>
                 </div>
               </div>
               <i class="iconfont msg-close" @click="closeMsg(item)">&#xe63e;</i>
@@ -97,6 +89,24 @@
 <script>
 import userService from "@/api/userService";
 import { getObject, getArray, tryParse } from "@/utils/index";
+
+const ALARM_TYPE = "1";
+const REPORT_TYPE = "2";
+const CONFIG_TYPE = "3";
+const msgTypeMap = {
+  [ALARM_TYPE]: {
+    label: "告警",
+    iconClass: "message-alarm",
+  },
+  [REPORT_TYPE]: {
+    label: "报表",
+    iconClass: "message-report",
+  },
+  [CONFIG_TYPE]: {
+    label: "配置",
+    iconClass: "message-config",
+  },
+};
 
 export default {
   components: {
@@ -233,7 +243,7 @@ export default {
         this.$error("读取资源失败", res);
       }
     },
-    clickAlarm(item) {
+    clickMsg(item) {
       userService
         .readMessage(item.id)
         .then((res) => {
@@ -241,15 +251,12 @@ export default {
             this.show = false;
             this.loadTotal();
 
-            const ifConfigUpdate = item.type === "3";
-
-            if (ifConfigUpdate) {
-              this.handleResourceClick(item.content);
+            if (item.type == REPORT_TYPE) {
+              this.afterClickReportMsg(item);
+            } else if (item.type == CONFIG_TYPE) {
+              this.afterClickConfigMsg(item);
             } else {
-              this.$toPage({
-                name: "alarmDetail",
-                params: { id: item.messageId },
-              });
+              this.afterClickMsg(item);
             }
           } else {
             // this.$message.error("已读消息失败：" + res.message);
@@ -261,22 +268,22 @@ export default {
           console.log(err);
         });
     },
-    clickReport(item) {
-      userService.readMessage(item.id).then(res => {
-        if (res.status == 200) {
-          this.show = false;
-          this.loadTotal()
-          if (item.content.executeOriginalStatus == "2") {
-            this.$toPage({name: 'reportItemsDetail', params:{id: item.messageId}})
-          }
-        } else {
-          // this.$message.error("已读消息失败：" + res.message);
-          this.$errorTip("已读消息失败：" + res.message);
-          console.log(res);
-        }
-      }).catch(err => {
-        console.log(err);
-      })
+    afterClickMsg(item) {
+      this.$toPage({
+        name: "alarmDetail",
+        params: { id: item.messageId },
+      });
+    },
+    afterClickReportMsg(item) {
+      if (item.content.executeOriginalStatus == "2") {
+        this.$toPage({
+          name: "reportItemsDetail",
+          params: { id: item.messageId },
+        });
+      }
+    },
+    afterClickConfigMsg(item) {
+      this.handleResourceClick(item.content);
     },
     readAll(){
       userService.readAllMessage().then(res => {
@@ -295,20 +302,13 @@ export default {
       this.show = false;
       this.$toPage("message");
     },
-    getLevelStatusColor(level) {
-      if (level == "1") {
-        return this.theme === 'light'? "hint-light": "hint-dark"
-      } else if (level == "2") {
-        return this.theme === 'light'? "general-light": "general-dark"
-      } else if (level == "3") {
-        return this.theme === 'light'? "lurgency-light": "lurgency-dark"
-      } else if (level == "4") {
-        return this.theme === 'light'? "senior-light": "senior-dark"
-      } else if (level == "5") {
-        return this.theme === 'light'? "urgency-light": "urgency-dark"
-      }
-
-      return "";
+    getIconClass(item) {
+      const config = msgTypeMap[item.type];
+      return config ? config.iconClass : "message-notice";
+    },
+    getContentLabel(item) {
+      const config = msgTypeMap[item.type];
+      return config ? config.label : "";
     },
     goHomeMessage() {
       this.show = false;
@@ -345,12 +345,13 @@ export default {
 .user-message-container {
   margin-right: 37px;
   .userbar-badge {
-    .el-badge__content.is-fixed {
-      border: 0 none;
-      top: 8px;
-      right: 13px;
-      height: 20px;
-      line-height: 19px;
+    .el-badge__content.is-dot {
+      width: 10px;
+      height: 10px;
+      border: none;
+      top: 6px;
+      right: 8px;
+      background-color: #F84040;
     }
   }
   .msg-wrapper {
@@ -412,6 +413,7 @@ export default {
           padding: 6px 20px;
           border-radius: 2px 2px 2px 2px;
           position: relative;
+          background-color: var(--user-message-content-bg);
           .msg-content-row {
             display: flex;
             justify-content: flex-start;
@@ -442,6 +444,8 @@ export default {
                   word-wrap: break-word;
                   display: block;
                   overflow: hidden;
+                  text-overflow: ellipsis;
+                  white-space: nowrap;
                 }
               }
             }
@@ -497,36 +501,9 @@ export default {
       }
     }
   }
+}
 
-  .urgency-light {
-    background: rgba(248, 64, 64, 0.15) !important;
-  }
-  .senior-light {
-    background: rgba(172, 45, 233, 0.15) !important;
-  }
-  .lurgency-light {
-    background: rgba(248, 130, 64, 0.15) !important;
-  }
-  .general-light {
-    background: rgba(242, 235, 64, 0.15) !important;
-  }
-  .hint-light {
-    background: rgba(68, 178, 255, 0.15) !important;
-  }
-  .urgency-dark {
-    background: rgba(248, 64, 64, 0.2) !important;
-  }
-  .senior-dark {
-    background: rgba(172, 45, 233, 0.2) !important;
-  }
-  .lurgency-dark {
-    background: rgba(248, 130, 64, 0.2) !important;
-  }
-  .general-dark {
-    background: rgba(242, 235, 64, 0.2) !important;
-  }
-  .hint-dark {
-    background: rgba(68, 178, 255, 0.2) !important;
-  }
+.tooltip-message-content-info {
+  z-index: 7010 !important;
 }
 </style>
