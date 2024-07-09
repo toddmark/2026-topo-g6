@@ -311,7 +311,8 @@ export default {
     if (name == null || name == "") {
       return "";
     }
-    let type = this.__getMetaClass(name);
+    // let type = this.__getMetaClass(name);
+    let type = meta.getMetaClass(name);
     if (type != null) {
       let icon = type.icon;
       if (icon == null || icon == "") {
