@@ -85,7 +85,11 @@ export default {
         const currentZoom = graph.getZoom();
 
         if (currentZoom > maxZoom) {
-          graph.zoomTo(maxZoom);
+          const center = {
+            x: graph.getWidth() / 2,
+            y: graph.getHeight() / 2,
+          };
+          graph.zoomTo(maxZoom, center);
         }
 
         graph.off("afterrender");
