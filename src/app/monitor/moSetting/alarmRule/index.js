@@ -124,7 +124,7 @@ export default {
         this.config.resourceClass = data.name
       }
       this.$nextTick(() => {
-        this.$refs.resourceTree.setCurrentKey(this.config.resourceClass)
+        this.$refs.resourceTree && this.$refs.resourceTree.setCurrentKey(this.config.resourceClass)
         this.$refs.table.reloadData()
       })
     },

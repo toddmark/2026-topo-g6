@@ -434,7 +434,7 @@ export default {
       this.getNodeTemplateList()
       this.getOfflineRuleList()
       this.$nextTick(() => {
-        this.$refs.resourceTree.setCurrentKey(data.name)
+        this.$refs.resourceTree && this.$refs.resourceTree.setCurrentKey(data.name)
       })
     },
     getMetricsList() {
