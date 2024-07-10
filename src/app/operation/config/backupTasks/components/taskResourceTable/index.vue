@@ -61,7 +61,7 @@
           >
           </el-table-column>
           <el-table-column label="SSH" align="center" prop="ssh">
-            <el-table-column prop="ssh" width="88">
+            <el-table-column prop="ssh" align="center" width="88">
               <template slot="header" slot-scope="scope">
                 <el-checkbox
                   v-if="!hideAll[scope.column.property]"
@@ -87,7 +87,7 @@
             </el-table-column>
           </el-table-column>
           <el-table-column label="Telnet" align="center">
-            <el-table-column prop="telnet" width="88">
+            <el-table-column prop="telnet" align="center" width="88">
               <template slot="header" slot-scope="scope">
                 <el-checkbox
                   v-if="!hideAll[scope.column.property]"
@@ -113,7 +113,7 @@
             </el-table-column>
           </el-table-column>
           <el-table-column label="SNMP" align="center">
-            <el-table-column prop="snmp" width="88">
+            <el-table-column prop="snmp" align="center" width="88">
               <template slot="header" slot-scope="scope">
                 <el-checkbox
                   v-if="!hideAll[scope.column.property]"
@@ -139,7 +139,7 @@
             </el-table-column>
           </el-table-column>
           <el-table-column label="存入TFTP" align="center">
-            <el-table-column prop="tftp" width="88">
+            <el-table-column prop="tftp" align="center" width="88">
               <template slot="header" slot-scope="scope">
                 <el-checkbox
                   v-if="!hideAll[scope.column.property]"
