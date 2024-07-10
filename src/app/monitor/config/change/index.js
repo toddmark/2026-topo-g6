@@ -74,11 +74,12 @@ export default {
               const sourceContent = sourceData.content;
               const targetTitle = targetData.label;
               const targetContent = targetData.content;
-              const { resourceLabel } = item;
+              const { resourceLabel, ip } = item;
 
               // 将对比结果存储到队列
               this.exportData.exportQueue.push({
                 resourceLabel,
+                ip,
                 sourceTitle,
                 sourceContent,
                 targetTitle,
@@ -117,6 +118,7 @@ export default {
           targetTitle,
           targetContent,
           resourceLabel,
+          ip,
           finishCount,
         } = data;
 
@@ -125,7 +127,7 @@ export default {
         this.exportData.sourceContent = sourceContent;
         this.exportData.targetTitle = targetTitle;
         this.exportData.targetContent = targetContent;
-        this.exportData.fileName = resourceLabel;
+        this.exportData.fileName = resourceLabel || ip;
         this.exportData.exportedCount = finishCount;
       }
     },
