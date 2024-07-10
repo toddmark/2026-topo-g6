@@ -36,7 +36,7 @@
                       <hite-input
                         v-model="form.label"
                         :maxlength="50"
-                        placeholder="请输入"
+                        :placeholder="ifDetailMode? '': '请输入'"
                       ></hite-input>
                     </hite-form-item>
                   </el-col>
@@ -129,7 +129,7 @@
                                   <hite-input
                                     v-model="form.body[optValue].alarmTitle"
                                     :maxlength="50"
-                                    placeholder="请输入"
+                                    :placeholder="ifDetailMode? '': '请输入'"
                                   ></hite-input>
                                 </hite-form-item>
                                 <hite-form-item
@@ -141,7 +141,7 @@
                                   <hite-input
                                     v-model="form.body[optValue].alarmContent"
                                     :maxlength="50"
-                                    placeholder="请输入"
+                                    :placeholder="ifDetailMode? '': '请输入'"
                                     type="textarea"
                                     :autosize="{ minRows: 1 }"
                                   ></hite-input>
@@ -155,7 +155,7 @@
                                   <hite-input
                                     v-model="form.body[optValue].recoverTitle"
                                     :maxlength="50"
-                                    placeholder="请输入"
+                                    :placeholder="ifDetailMode? '': '请输入'"
                                   ></hite-input>
                                 </hite-form-item>
                                 <hite-form-item
@@ -167,7 +167,7 @@
                                   <hite-input
                                     v-model="form.body[optValue].recoverContent"
                                     :maxlength="50"
-                                    placeholder="请输入"
+                                    :placeholder="ifDetailMode? '': '请输入'"
                                     type="textarea"
                                     :autosize="{ minRows: 1 }"
                                   ></hite-input>
@@ -230,7 +230,7 @@
                         <hite-select
                           v-model="form.accountIds"
                           :options="accountOptions"
-                          placeholder="请选择"
+                          :placeholder="ifDetailMode? '': '请选择'"
                           multiple
                           filterable
                           default-first-option
@@ -242,7 +242,7 @@
                         <hite-select
                           v-model="form.accountGroupIds"
                           :options="accountGroupOptions"
-                          placeholder="请选择"
+                          :placeholder="ifDetailMode? '': '请选择'"
                           multiple
                           filterable
                           default-first-option

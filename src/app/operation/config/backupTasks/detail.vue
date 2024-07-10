@@ -44,7 +44,7 @@
                       <hite-input
                         v-model="form.label"
                         :maxlength="50"
-                        placeholder="请输入"
+                        :placeholder="ifDetailMode? '': '请输入'"
                       ></hite-input>
                     </hite-form-item>
                   </hite-col>
@@ -71,7 +71,7 @@
                         type="textarea"
                         :rows="3"
                         maxlength="255"
-                        placeholder="请输入"
+                        :placeholder="ifDetailMode? '': '请输入'"
                       ></hite-input>
                     </hite-form-item>
                   </hite-col>
@@ -103,7 +103,7 @@
                           }"
                           format="HH:mm"
                           value-format="HH:mm"
-                          placeholder="请选择时间"
+                          :placeholder="ifDetailMode? '': '请选择时间'"
                         >
                         </el-time-picker>
                         <el-date-picker
@@ -113,7 +113,7 @@
                           type="datetime"
                           format="yyyy-MM-dd HH:mm"
                           value-format="yyyy-MM-dd HH:mm"
-                          placeholder="请选择时间"
+                          :placeholder="ifDetailMode? '': '请选择时间'"
                           class="time-picker"
                         >
                         </el-date-picker>
@@ -155,7 +155,7 @@
                       <hite-select
                         v-model="form.receiver"
                         :options="accountOptions"
-                        placeholder="请选择"
+                        :placeholder="ifDetailMode? '': '请选择'"
                         multiple
                         filterable
                         default-first-option
