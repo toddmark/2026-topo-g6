@@ -84,7 +84,7 @@
                         prop="parameters.password"
                         key="parameters.password"
                       >
-                        <hite-input-password v-model="form.parameters.password" readonly="readonly"></hite-input-password>
+                        <hite-input-password v-model="form.parameters.password" readonly="readonly" placeholder=""></hite-input-password>
                       </hite-form-item>
                     </hite-col>
                     <hite-col :span="12" v-else>
@@ -120,7 +120,7 @@
                       >
                         <hite-input-password
                           v-model="form.parameters.enablePassword"
-                          placeholder="请输入"
+                          placeholder=""
                           maxlength="255"
                           readonly="readonly"
                         ></hite-input-password>
@@ -160,7 +160,7 @@
                         prop="parameters.authPass"
                         key="parameters.authPass"
                       >
-                        <hite-input-password v-model="form.parameters.authPass" maxlength="255" readonly="readonly"></hite-input-password>
+                        <hite-input-password v-model="form.parameters.authPass" maxlength="255" readonly="readonly" placeholder=""></hite-input-password>
                       </hite-form-item>
                     </hite-col>
                   </template>
@@ -209,7 +209,7 @@
                         prop="parameters.privPass"
                         key="parameters.privPass"
                       >
-                        <hite-input-password v-model="form.parameters.privPass" maxlength="255" readonly="readonly"></hite-input-password>
+                        <hite-input-password v-model="form.parameters.privPass" maxlength="255" readonly="readonly" placeholder=""></hite-input-password>
                       </hite-form-item>
                     </hite-col>
                   </template>
@@ -220,7 +220,7 @@
                         prop="parameters.communityRead"
                         key="parameters.communityRead"
                       >
-                        <hite-input-password v-model="form.parameters.communityRead" maxlength="50" readonly="readonly"></hite-input-password>
+                        <hite-input-password v-model="form.parameters.communityRead" maxlength="50" readonly="readonly" placeholder=""></hite-input-password>
                       </hite-form-item>
                     </hite-col>
                     <hite-col :span="12">
@@ -255,14 +255,14 @@
                         prop="parameters.communityWrite"
                         key="parameters.communityWrite"
                       >
-                        <hite-input-password v-model="form.parameters.communityWrite" maxlength="50" readonly="readonly"></hite-input-password>
+                        <hite-input-password v-model="form.parameters.communityWrite" maxlength="50" readonly="readonly" placeholder=""></hite-input-password>
                       </hite-form-item>
                     </hite-col>
                   </template>
                   <template v-if="form.protocol==='opcua'">
                     <hite-col :span="12">
                       <hite-form-item label="端口" prop="parameters.port" key="parameters.port">
-                        <el-input-number v-model="form.parameters.port" :min="1" :max="8000" :controls="false" placeholder="请输入" style="width:100%;" />
+                        <el-input-number v-model="form.parameters.port" :min="1" :max="8000" :controls="false" placeholder="" style="width:100%;" />
                       </hite-form-item>
                     </hite-col>
 
@@ -286,12 +286,12 @@
 
                     <hite-col :span="12" v-if="form.parameters.opcuaAuthType==2">
                       <hite-form-item label="用户名" prop="parameters.username" key="parameters.username">
-                        <hite-input v-model="form.parameters.username" placeholder="请输入" maxlength="50" readonly></hite-input>
+                        <hite-input v-model="form.parameters.username" placeholder="" maxlength="50" readonly></hite-input>
                       </hite-form-item>
                     </hite-col>
                     <hite-col :span="12" v-if="form.parameters.opcuaAuthType==2">
                       <hite-form-item label="密码" prop="parameters.password" key="parameters.password">
-                        <hite-input-password v-model="form.parameters.password" placeholder="请输入" maxlength="255" readonly></hite-input-password>
+                        <hite-input-password v-model="form.parameters.password" placeholder="" maxlength="255" readonly></hite-input-password>
                       </hite-form-item>
                     </hite-col>
 
