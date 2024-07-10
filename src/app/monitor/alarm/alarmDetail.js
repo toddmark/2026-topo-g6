@@ -3,7 +3,7 @@ import alarmService from '@/api/monitor/alarmService.js'
 import resourcePicker from "@/app/components/resource/picker/index.vue";
 import StormAlarmPlay from "@/app/monitor/alarm/chart/stormAlarmPlay.vue";
 import { getArray } from "@/utils/index.js";
-import { flatTree } from "@/utils/tree";
+import { levelOrderTraversal } from "@/utils/tree";
 import fileService from "@/api/file/fileService.js";
 import kbLabelService from "@/api/kb/kbSetting/kbLabel/kbLabelService";
 import kbTypeService from '@/api/kb/kbSetting/kbType/kbTypeService';
@@ -119,6 +119,12 @@ export default {
         // 标签选项
         tagOptions: [],
         categoryOptions: [],
+        categoryProps: {
+          value: "id",
+          expandTrigger: "hover",
+          checkStrictly: true,
+          emitPath: false,
+        },
       },
       confirmRules: {
         confirmInfo: [
@@ -383,18 +389,16 @@ export default {
     queryCategories() {
       return kbTypeService.getTree().then(res => {
         if (res.status === 200) {
-          const data = getArray(res.data);
-          const categoryOptions = [];
+          const categoryOptions = getArray(res.data);
 
-          flatTree({ tree: data })
-            .map((node) => {
-              const { label, id: value } = node;
-              const option = {
-                label,
-                value,
-              };
-              categoryOptions.push(option);
-            });
+          levelOrderTraversal({
+            root: categoryOptions,
+            cb: ({ node }) => {
+              if (Array.isArray(node.children) && node.children.length === 0) {
+                delete node.children;
+              }
+            },
+          });
 
           this.addKbData.categoryOptions = categoryOptions;
         } else {
@@ -587,7 +591,7 @@ export default {
       }).finally(() => {
         this.trapRuleDialogLoading = false
       })
-      
+
     },
     saveTrapRule() {
       this.trapRuleForm.oid = this.oids?.join(',')
