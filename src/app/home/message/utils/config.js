@@ -1,5 +1,5 @@
 export const getConfigTableConfig = (params = {}) => {
-  const vm = params;
+  const { vm } = params;
 
   const configTableConfig = {
     selectMode: "multi",
