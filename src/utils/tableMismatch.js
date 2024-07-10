@@ -12,37 +12,42 @@ Object.assign(Table.methods, {
     this.bodyWrapper.addEventListener("mousewheel", this.handleBodyMousewheel);
   },
   handleBodyMousewheel(event) {
-    const { fixedWrapper, rightFixedWrapper } = this.$refs;
-    if (fixedWrapper) {
-      const fixedBodyWrapper = fixedWrapper.querySelector(
-        ".el-table__fixed-body-wrapper"
-      );
-      if (fixedBodyWrapper) {
-        event.preventDefault();
-        fixedBodyWrapper.scrollBy({
-          left: event.deltaX,
-          top: event.deltaY,
-        });
-        this.$refs.bodyWrapper.scrollBy({
-          left: event.deltaX,
-          top: event.deltaY,
-        });
+    const { shiftKey } = event;
+
+    // shiftKey为横向滚动
+    if (!shiftKey) {
+      const { fixedWrapper, rightFixedWrapper } = this.$refs;
+      if (fixedWrapper) {
+        const fixedBodyWrapper = fixedWrapper.querySelector(
+          ".el-table__fixed-body-wrapper"
+        );
+        if (fixedBodyWrapper) {
+          event.preventDefault();
+          fixedBodyWrapper.scrollBy({
+            left: event.deltaX,
+            top: event.deltaY,
+          });
+          this.$refs.bodyWrapper.scrollBy({
+            left: event.deltaX,
+            top: event.deltaY,
+          });
+        }
       }
-    }
-    if (rightFixedWrapper) {
-      const fixedBodyWrapper = rightFixedWrapper.querySelector(
-        ".el-table__fixed-body-wrapper"
-      );
-      if (fixedBodyWrapper) {
-        event.preventDefault();
-        fixedBodyWrapper.scrollBy({
-          right: event.deltaX,
-          top: event.deltaY,
-        });
-        this.$refs.bodyWrapper.scrollBy({
-          right: event.deltaX,
-          top: event.deltaY,
-        });
+      if (rightFixedWrapper) {
+        const fixedBodyWrapper = rightFixedWrapper.querySelector(
+          ".el-table__fixed-body-wrapper"
+        );
+        if (fixedBodyWrapper) {
+          event.preventDefault();
+          fixedBodyWrapper.scrollBy({
+            right: event.deltaX,
+            top: event.deltaY,
+          });
+          this.$refs.bodyWrapper.scrollBy({
+            right: event.deltaX,
+            top: event.deltaY,
+          });
+        }
       }
     }
   },
