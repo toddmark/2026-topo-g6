@@ -488,6 +488,12 @@ button.el-picker-panel__icon-btn {
       padding-left: 30px;
     }
   }
+
+  .el-input-group__append, .el-input-group__prepend {
+    background-color: var(--input__inner-disabled-bg);
+    border-color: var(--input__inner-disabled-border);
+    color: var(--input__inner-disabled-color);
+  }
 }
 
 .el-cascader {
