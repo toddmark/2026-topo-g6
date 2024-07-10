@@ -306,7 +306,7 @@ const TopoEdge = (options, unregister) => {
             height: fromPortTextSize.height + 4,
             x: fromPoint.x - fromPortTextSize.width / 2,
             y: fromPoint.y - fromPortTextSize.height / 2 - 3,
-            fill: textColor === '#000000' ? "#f8f8f8" : "#2c303b",
+            fill: '#ccc',
             stroke: result.stroke || '#66bc57',
           },
           name: "fromPortName-text-rect"
@@ -340,7 +340,7 @@ const TopoEdge = (options, unregister) => {
             height: toPointTextSize.height + 4,
             x: toPoint.x - toPointTextSize.width / 2,
             y: toPoint.y - toPointTextSize.height / 2 - 3,
-            fill: textColor === '#000000' ? "#f8f8f8" : "#2c303b",
+            fill: '#ccc',
             stroke: result.stroke || '#66bc57',
           },
           name: "toPortName-text-rect"

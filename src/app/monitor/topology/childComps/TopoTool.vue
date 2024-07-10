@@ -404,18 +404,9 @@
       </el-tooltip>
 
       <!-- 图元下标 -->
-      <el-tooltip key="node-label" content="图元下标" placement="bottom">
+      <!-- <el-tooltip key="node-label" content="图元下标" placement="bottom">
         <span class="tools-item">
           <el-popover placement="bottom-start" trigger="click">
-            <!-- <div class="topo-tools-align-type-style">
-              <p
-                v-for="item in nodeLabelTypes"
-                @click="clickToolItem('nodeLabel', item.value)"
-                :class="toolConfig.nodeLabelType === item.value ? 'active' : ''"
-              >
-                <span class="label">{{ item.label }}</span>
-              </p>
-            </div> -->
             <div class="topo-tools-align-type-style">
               <hite-checkbox-group
                 v-model="nodeLabelType"
@@ -432,21 +423,12 @@
             <hite-svg-theme slot="reference" :icon="'#icon-tuyuanxiabiao'" />
           </el-popover>
         </span>
-      </el-tooltip>
+      </el-tooltip> -->
 
       <!-- 链路下标 -->
-      <el-tooltip key="link-label" content="链路下标" placement="bottom">
+      <!-- <el-tooltip key="link-label" content="链路下标" placement="bottom">
         <span class="tools-item">
           <el-popover placement="bottom-start" trigger="click">
-            <!-- <div class="topo-tools-align-type-style">
-              <p
-                v-for="item in linkLabelOptions"
-                @click="clickToolItem('edgeLabel', item.value)"
-                :class="toolConfig.linkLabelType === item.value ? 'active' : ''"
-              >
-                <span class="label">{{ item.label }}</span>
-              </p>
-            </div> -->
             <div class="topo-tools-align-type-style">
               <hite-checkbox-group
                 v-model="linkLabelType"
@@ -462,7 +444,7 @@
             <hite-svg-theme slot="reference" :icon="'#icon-lianluxiabiao'" />
           </el-popover>
         </span>
-      </el-tooltip>
+      </el-tooltip> -->
 
       <fragment v-if="isEdit && graph">
         <!-- 同步设置 thales版本 -->
@@ -541,19 +523,13 @@
       </fragment>
 
       <!-- 下标（文字）颜色 -->
-      <el-tooltip key="label-color" content="下标颜色" placement="bottom">
+      <!-- <el-tooltip key="label-color" content="下标颜色" placement="bottom">
         <hite-color-picker
           v-model="toolConfig.labelColor"
           @change="activeChangeColor"
           class="topo-color-picker"
         />
-        <!-- <el-color-picker
-            class="color-picker"
-            v-model="toolConfig.labelColor"
-            @change="activeChangeColor"
-            show-alpha
-          ></el-color-picker> -->
-      </el-tooltip>
+      </el-tooltip> -->
 
       <!-- 自动发现 -->
       <el-tooltip
@@ -572,9 +548,12 @@
       </el-tooltip>
 
       <!-- 快捷帮助 -->
-      <el-tooltip key="help-topo" content="快捷帮助" placement="bottom">
+      <el-tooltip v-if="!loadTopo" key="help-topo" content="快捷帮助" placement="bottom">
         <span class="tools-item">
-          <el-popover placement="bottom-start" trigger="click">
+          <el-popover
+            placement="bottom-start"
+            trigger="click"
+          >
             <div class="help-topo">
               <div class="two-columns">
                 <div class="card-panel">
@@ -738,7 +717,6 @@
         v-if="discovery.visible"
         @done="closeDiscovery"
       ></DiscoveryDialog>
-
     </div>
   </div>
 </template>
@@ -763,6 +741,7 @@ export default {
     graph: {},
     currentTopoId: {},
     alarmLevel: {},
+    loadTopo: false,
   },
   data() {
     const alarmOptions = this.__getTopoAlarmLevel();
@@ -1328,7 +1307,6 @@ export default {
     showAddResource(val) {
       this.clickToolItem("addResource", val);
     },
-
   },
 };
 </script>

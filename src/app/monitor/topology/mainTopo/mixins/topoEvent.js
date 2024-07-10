@@ -302,6 +302,7 @@ export default {
           label: "",
         }
       }
+      this.unSaveChange = true;
       this.graph.addItem("node", tempModel);
       return tempModel;
     },

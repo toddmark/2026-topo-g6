@@ -192,7 +192,10 @@ export const getNodes = (mainTopo, item) => {
   let result = [{ label: "" }];
 
   const mode = mainTopo.graph.getCurrentMode();
-  const nodes = mainTopo.graph.findAllByState("node", "selected").filter(item => !item.getModel()?.config.isVirtualNode);
+  const nodes = mainTopo.graph.findAllByState("node", "selected").filter(item => {
+    const model = item.getModel();
+    return !model?.config.isVirtualNode && model.resourceClass !== 'Subnet'
+  });
 
   // 编辑态
   if (nodes.length === 2 && mode !== 'default') {

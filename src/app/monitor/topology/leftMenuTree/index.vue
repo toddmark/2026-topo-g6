@@ -663,6 +663,7 @@ export default {
 <style lang="scss" scoped>
 .tree-menu-container {
   padding-top: 8px;
+  padding-right: 4px;
   padding-bottom: 120px;
   overflow: auto;
   width: 100%;

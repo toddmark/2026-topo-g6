@@ -47,6 +47,13 @@ export default {
           this.deleteLineIds = [];
           this.$refs["rightAttrBox"].toggleVisible(false);
           this.graph.setMode("default");
+
+          const fullCall = () => {
+            Grid.hide();
+            this.renderBackgroundImg();
+            this.sortLayerOrder();
+          }
+
           if (this.unSaveChange) {
             this.$hiteConfirm('是否保存对当前拓扑图所做的更改？', '提示', {
               confirmButtonText: '保存',
@@ -54,19 +61,17 @@ export default {
               type: 'info'
             }).then(() => {
               this.save();
+              const saveData = this.graph.save();
+              this.graph.changeData(saveData);
+              fullCall();
             }).catch(res => {
               this.changeCurrentTopo(this.currentTopoId);
+              this.graph.changeData(this.lastSaveData);
+              fullCall();
             })
             this.unSaveChange = false;
           }
 
-          this.graph.changeData(this.lastSaveData);
-          Grid.hide();
-          // this.graph.getCombos().forEach(item => {
-          //   item.update({});
-          // })
-          this.renderBackgroundImg();
-          this.sortLayerOrder();
           break;
 
         case "edit":
@@ -281,63 +286,43 @@ export default {
           const selectedNodes = this.graph.findAllByState('node', 'selected');
           if (selectedNodes.length > 1) {
             const layoutItem = layoutConfig[topoToolVue.layoutType];
-            if (false && topoToolVue.layoutType === 'dagre') {
-              // 树形不支持局部布局
-              this.graph.updateLayout(layoutItem);
-            } else {
-              const subgraphLayout = new G6.Layout[layoutItem.type](layoutItem);
 
-              subgraphLayout.init({
-                nodes: selectedNodes.filter(item => !item.getModel().config.isLock).map(item => item.getModel()),
-                // edges: selectedEdges,
-              });
-
-
-              // 执行布局
-              subgraphLayout.execute();
-
-              // 图实例根据数据更新节点位置
-              this.graph.positionsAnimate();
-            }
-            return;
-          }
-
-          if (['dagre', 'force'].includes(topoToolVue.layoutType)) {
-            // !布局树形特殊处理 http://192.168.7.24:8585/browse/NMS2-2017
-            if (!layoutConfig[topoToolVue.layoutType]) {
-              layoutConfig = { type: topoToolVue.layoutType };
-              this.graph.updateLayout(layoutConfig);
-            } else {
-              this.graph.updateLayout(layoutConfig[topoToolVue.layoutType]);
-            }
-
-            this.graph.fitView(20);
-            setTimeout(() => {
-              this.graph.positionsAnimate();
-            }, 0)
-
-          } else {
-
-            const subgraphLayout = new G6.Layout[layoutConfig[topoToolVue.layoutType].type](layoutConfig[topoToolVue.layoutType]);
-            const lockedCombos = renderData.combos.filter(item => item.config.isLock).map(item => item.id);
-
-            const renderDataNodes = renderData.nodes.filter(item =>
-              !item.config.isLock &&
-              (item.comboId ? !lockedCombos.includes(item.comboId) : true)
-            );
+            const subgraphLayout = new G6.Layout[layoutItem.type](layoutItem);
 
             subgraphLayout.init({
-              nodes: renderDataNodes,
-              combos: renderData.combos.filter(item => !item.config.isLock),
-              // edges: renderData.edges,
+              nodes: selectedNodes.filter(item => !item.getModel().config.isLock).map(item => item.getModel()),
+              // edges: selectedEdges,
             });
+
 
             // 执行布局
             subgraphLayout.execute();
 
             // 图实例根据数据更新节点位置
             this.graph.positionsAnimate();
+            return;
           }
+
+
+          const subgraphLayout = new G6.Layout[layoutConfig[topoToolVue.layoutType].type](layoutConfig[topoToolVue.layoutType]);
+          const lockedCombos = renderData.combos.filter(item => item.config.isLock).map(item => item.id);
+
+          const renderDataNodes = renderData.nodes.filter(item =>
+            !item.config.isLock &&
+            (item.comboId ? !lockedCombos.includes(item.comboId) : true)
+          );
+
+          subgraphLayout.init({
+            nodes: renderDataNodes,
+            combos: renderData.combos.filter(item => !item.config.isLock),
+            // edges: renderData.edges,
+          });
+
+          // 执行布局
+          subgraphLayout.execute();
+
+          // 图实例根据数据更新节点位置
+          this.graph.positionsAnimate();
 
 
           break;
@@ -354,15 +339,15 @@ export default {
             this.graph.updateItem(item.node, item.model);
           });
 
-          this.$nextTick(() => {
-            // http://192.168.7.24:8585/browse/NMS2-1390?filter=10306
-            const saveData = this.graph.save();
-            this.graph.changeData(saveData);
-            this.sortLayerOrder();
-            nodes.forEach(item => {
-              this.graph.setItemState(item, "selected", true);
-            })
-          });
+          // this.$nextTick(() => {
+          //   // http://192.168.7.24:8585/browse/NMS2-1390?filter=10306
+          //   const saveData = this.graph.save();
+          //   this.graph.changeData(saveData);
+          //   this.sortLayerOrder();
+          //   nodes.forEach(item => {
+          //     this.graph.setItemState(item, "selected", true);
+          //   })
+          // });
           break;
 
         case "labelColor":

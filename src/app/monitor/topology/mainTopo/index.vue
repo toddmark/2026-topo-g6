@@ -9,6 +9,7 @@
       :graph="graph"
       :currentTopoId="currentTopoId"
       :alarmLevel="alarmLevel"
+      :loadTopo="loadTopo"
     />
     <!-- !注意，此DOM层级禁止改动，会影响查看态，编辑态。网格，背景色，背景图等功能正常显示 -->
     <vue-ruler-tool
@@ -114,7 +115,12 @@
       "
     />
 
-    <GlobalConfigVue ref="globalConfigDialog" />
+    <GlobalConfigVue
+      ref="globalConfigDialog"
+      :config="config"
+      :graph="graph"
+      @updateTopoConfig="updateTopoConfig"
+    />
 
     <!-- ↓ 右键菜单组件 ↓ -->
     <PingVue v-if="pingConfig && pingConfig.visible" :config="pingConfig" />
@@ -267,6 +273,8 @@ const originConfigInit = {
     bgStyle: "",
   },
   labelColor:
+    window.localStorage.getItem("theme") === "dark" ? "#ffffff" : "#000000",
+  lineTextColor:
     window.localStorage.getItem("theme") === "dark" ? "#ffffff" : "#000000",
   eagleEye: true,
   topoAlarm: false,
@@ -677,7 +685,9 @@ export default {
             AlarmLevel: this.__getTopoAlarmLevel(),
           });
           this.topoData.combos = combosToG6(data.elements, this.config);
-          this.topoData.nodes = nodesToG6(data.elements, {theme: this.$$theme});
+          this.topoData.nodes = nodesToG6(data.elements, {
+            theme: this.$$theme,
+          });
 
           this.$refs["topoTool"].showNodeStyle = data.elements.length < 300;
 
@@ -708,7 +718,7 @@ export default {
         labelColor: this.config.labelColor,
       });
       registryTopoEdge({
-        labelColor: this.config.labelColor,
+        labelColor: this.config.lineTextColor,
         alarmLevel: this.config.alarmLevel,
         ALARMLEVEL: this.__getTopoAlarmLevel(),
         ref: this,
@@ -932,11 +942,11 @@ export default {
               },
             },
           ],
-          layout: {
-            type: "Grid",
-            unitRadius: 50,
-            center: [500, 300],
-          },
+          // layout: {
+          //   type: "Grid",
+          //   unitRadius: 50,
+          //   center: [500, 300],
+          // },
         },
         defaultNode: {
           type: "topo-node",
@@ -1002,7 +1012,7 @@ export default {
               lineWidth: 2,
               radius: 3,
               stroke: "#00B5FF",
-            }
+            },
           },
         },
 
@@ -1970,6 +1980,12 @@ export default {
 
     updateTopoConfig(name, newVal) {
       if (!name) {
+        if (typeof newVal === "object") {
+          this.config = {
+            ...this.config,
+            ...newVal,
+          };
+        }
         return;
       }
       if (typeof name === "string") {
