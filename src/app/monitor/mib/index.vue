@@ -138,7 +138,7 @@
                   </el-row>
                   <el-row>
                     <el-col :span="12">
-                      <hite-form-item label="地位">
+                      <hite-form-item label="状态">
                         <hite-input v-model="form.status" readonly></hite-input>
                       </hite-form-item>
                     </el-col>
