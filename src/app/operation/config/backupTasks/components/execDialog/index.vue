@@ -9,10 +9,10 @@
   >
     <div class="dialog-wrapper" v-loading="dialog.loading">
       <div v-if="ifShowProgress" class="progress-container">
-        <el-progress
+        <hite-progress
           :stroke-width="4"
           :percentage="progressData.percentage"
-        ></el-progress>
+        ></hite-progress>
       </div>
       <div v-if="dialog.showBtn" class="btns">
         <hite-button

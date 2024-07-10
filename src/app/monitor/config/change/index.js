@@ -131,7 +131,7 @@ export default {
     },
     diffShotExpored() {
       console.log("exportQueue diffShotExpored");
-      this.exportData.percentage = this.__toFixed({
+      this.exportData.percentage = +this.__toFixed({
         value:
           (this.exportData.exportedCount / this.exportData.selection.length) *
           100,
