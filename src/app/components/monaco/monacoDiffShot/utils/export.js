@@ -5,7 +5,7 @@ import { timeoutPromise } from "@/utils/index";
 const exportPdf = (params) => {
   const { canvas } = params;
   const fileName = params.fileName || "导出pdf";
-  // a4纸的正常尺寸是宽592.28，高是841.89，这里针对我自己的项目将宽高调换了
+  // a4纸的正常尺寸是宽592.28，高是841.89
   const pageWidth = 592.28;
   const pageHeight = 841.89;
   // 设置内容的宽高
@@ -24,14 +24,14 @@ const exportPdf = (params) => {
   let PDF = new JsPdf("portrait", "pt", "a4");
   // 当内容不超过a4纸一页的情况下
   if (imageHeight < pageHeight) {
-    PDF.addImage(pageData, "JPEG", 20, 20, imgCanvasWidth, imgCanvasHeight);
+    PDF.addImage(pageData, "JPEG", 0, 0, imgCanvasWidth, imgCanvasHeight);
   } else {
     // 当内容超过a4纸一页的情况下，需要增加一页
     while (imageHeight > 0) {
       PDF.addImage(
         pageData,
         "JPEG",
-        20,
+        0,
         position,
         imgCanvasWidth,
         imgCanvasHeight
