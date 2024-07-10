@@ -593,6 +593,7 @@ export default {
     if (this.graph) {
       this.graph = null;
     }
+    window.removeEventListener("click", this.hideCustomMenu);
   },
   methods: {
     init() {
@@ -1453,7 +1454,7 @@ export default {
       if(menus && menus.length > 0) {
         for(const _menu of menus) {
           if(!_menu.contains(e.target)) {
-            document.body.removeChild(_menu);
+            _menu.parentNode.removeChild(_menu);
           }
         }
       }
