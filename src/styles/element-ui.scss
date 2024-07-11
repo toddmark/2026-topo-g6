@@ -919,6 +919,7 @@ button.el-picker-panel__icon-btn {
   color: var(--basic-font-color);
 }
 
+// ######### el-tooltip start #########
 .el-tooltip__popper {
   max-width: 800px;
   border-radius: 4px 4px 4px 4px;
@@ -928,32 +929,52 @@ button.el-picker-panel__icon-btn {
   padding: 8px;
 
   &.is-dark {
-    background: #373C48;
+    background: var(--el-tooltip-bg);
+    box-shadow: var(--el-tooltip-box-shadow);
+    border: 1px solid var(--el-tooltip-border-color);
     color: #FFFFFF;
 
-    &[x-placement^=right] .popper__arrow::after {
-      border-right-color: #373C48 !important;
+    &[x-placement^=right] .popper__arrow {
+      border-right-color: var(--el-tooltip-border-color);
+      box-shadow: var(--el-tooltip-box-shadow);
+      &::after {
+        border-right-color: var(--el-tooltip-bg) !important;
+      }
     }
 
-    &[x-placement^=top] .popper__arrow::after {
-      border-top-color: #373C48 !important;
+    &[x-placement^=top] .popper__arrow {
+      border-top-color: var(--el-tooltip-border-color);
+      box-shadow: var(--el-tooltip-box-shadow);
+      &::after {
+        border-top-color: var(--el-tooltip-bg) !important;
+      }
     }
   }
 
   &.is-light {
-    background: #373C48;
+    background: var(--el-tooltip-bg);
+    box-shadow: var(--el-tooltip-box-shadow);
+    border: 1px solid var(--el-tooltip-border-color);
     color: #FFFFFF;
 
-    &[x-placement^=right] .popper__arrow::after {
-      border-right-color: #373C48 !important;
+    &[x-placement^=right] .popper__arrow {
+      border-right-color: var(--el-tooltip-border-color);
+      box-shadow: var(--el-tooltip-box-shadow);
+      &::after {
+        border-right-color: var(--el-tooltip-bg) !important;
+      }
     }
 
-    &[x-placement^=top] .popper__arrow::after {
-      border-top-color: #373C48 !important;
+    &[x-placement^=top] .popper__arrow {
+      border-top-color: var(--el-tooltip-border-color);
+      box-shadow: var(--el-tooltip-box-shadow);
+      &::after {
+        border-top-color: var(--el-tooltip-bg) !important;
+      }
     }
   }
 }
-
+// ######### el-tooltip end #########
 
 .el-radio-group {
   .el-radio-button {
