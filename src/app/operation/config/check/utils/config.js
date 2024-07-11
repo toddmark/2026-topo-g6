@@ -3,10 +3,12 @@ export const getManagementTableConfig = (params = {}) => {
 
   return {
     selectMode: "multi",
+    filters: [],
     columns: [
       {
         name: "ruleLabel",
         label: "规则名称",
+        search: false,
         type: "router",
         router: {
           name: "configBackupTasksDetail",
@@ -17,10 +19,12 @@ export const getManagementTableConfig = (params = {}) => {
       {
         name: "resourceLabel",
         label: "资源名称",
+        search: false,
       },
       {
         name: "ip",
         label: "管理IP",
+        type: "router",
       },
       {
         name: "quantity",
@@ -34,6 +38,7 @@ export const getManagementTableConfig = (params = {}) => {
       {
         name: "monitorState",
         label: "配置变更监测",
+        search: false,
         type: "template",
       },
       { name: "backupTime", type: "Date", label: "最近备份时间" },
