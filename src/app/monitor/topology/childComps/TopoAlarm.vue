@@ -191,6 +191,7 @@ export default {
     return {
       tabs: [],
       activeName: "0",
+      changeTab: false,
       tableConfig: {
         selectMode: false,
         refresh: {
@@ -390,6 +391,11 @@ export default {
 
   methods: {
     loadPage(config) {
+      if (this.changeTab) {
+        config.pageNum = 1;
+      }
+
+      this.changeTab = false;
       if (this.activeName) {
         config.filters = [...config.filters];
         this.getTable(this.activeName, config);
@@ -419,7 +425,7 @@ export default {
               this.activeName = this.tabs[0]?.index.toString();
             }
           }
-          const current = this.tabs[0];
+          const current = this.tabs[Number(this.activeName)];
           this.current = {
             alarmType: current.alarmType,
             alarmStatus: current.alarmStatus,
@@ -431,6 +437,8 @@ export default {
     },
 
     handleClick(item, event) {
+      this.changeTab = true;
+      this.activeName = item.index;
       const current = this.tabs.filter((tab) => tab.index == item.index)[0];
       this.isBeeper = false;
       this.tableLoaded = false;

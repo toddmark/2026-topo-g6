@@ -7,7 +7,7 @@ const TopoCombo = (options, unregister) => {
     return;
   }
 
-  const { toolRef, labelColor } = options;
+  const { labelColor } = options;
   let lastImgSrc = "";
 
   const collapseIcon = (x, y, r) => {

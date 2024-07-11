@@ -547,13 +547,22 @@
         </span>
       </el-tooltip>
 
+      <!-- 告警回放 -->
+      <el-tooltip v-if="!isEdit" content="告警回放" placement="bottom">
+        <span @click="clickToolItem('alarmRePlay')" class="tools-item">
+          <hite-svg-theme icon="#icon-gaojinghuifang" />
+        </span>
+      </el-tooltip>
+
       <!-- 快捷帮助 -->
-      <el-tooltip v-if="!loadTopo" key="help-topo" content="快捷帮助" placement="bottom">
+      <el-tooltip
+        v-if="!loadTopo"
+        key="help-topo"
+        content="快捷帮助"
+        placement="bottom"
+      >
         <span class="tools-item">
-          <el-popover
-            placement="bottom-start"
-            trigger="click"
-          >
+          <el-popover placement="bottom-start" trigger="click">
             <div class="help-topo">
               <div class="two-columns">
                 <div class="card-panel">

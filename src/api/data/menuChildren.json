@@ -603,6 +603,14 @@
       "title": "网络风暴规则详情"
     }
   ],
+  "topology": [
+    {
+      "name": "topologyAlarmReplay",
+      "path": "alarmReplay/:id",
+      "url": "monitor/topology/alarmReplay/index.vue",
+      "title": "告警回放"
+    }
+  ],
   "netStorm": [
     {
       "name": "netStormDetail",

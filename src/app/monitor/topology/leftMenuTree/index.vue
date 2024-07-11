@@ -300,7 +300,6 @@ export default {
 
               item.treeId = `${item.id}-${item.isLeaf}`;
               item.level = level;
-              console.log("item", item.alarmCount);
               if (item.alarmCount.length > 0) {
                 const maxLevel = Math.max(
                   ...item.alarmCount.map((item) => item.level)
@@ -309,7 +308,7 @@ export default {
                   (item) => item.level === maxLevel
                 )[0];
                 item.maxAlarmLevel = maxLevel;
-                item.maxAlarmCount = maxCount.count;
+                item.maxAlarmCount = maxCount.count > 99 ? 99 : maxCount.count;
               }
 
               if (

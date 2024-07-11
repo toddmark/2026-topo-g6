@@ -6,6 +6,20 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "41034655",
+      "name": "告警回放",
+      "font_class": "gaojinghuifang",
+      "unicode": "e6ca",
+      "unicode_decimal": 59082
+    },
+    {
+      "icon_id": "41010834",
+      "name": "当前告警",
+      "font_class": "dangqiangaojing",
+      "unicode": "e6c9",
+      "unicode_decimal": 59081
+    },
+    {
       "icon_id": "40960599",
       "name": "全局设置",
       "font_class": "quanjushezhi",

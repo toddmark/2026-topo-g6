@@ -178,8 +178,6 @@ const TopoEdge = (options, unregister) => {
 
       const { fromId, toId } = cfg;
       if (stpStatus === "F") {
-        const fromNode = ref.graph.findById(fromId.toString());
-        const { width } = fromNode.getModel();
         blockPoint = shape.getPoint(pointValue);
         showBlock = true;
       } else if (stpStatus === "T") {
@@ -262,7 +260,7 @@ const TopoEdge = (options, unregister) => {
 
     if (cfg?.config?.resourceInfo) {
       const { fromPortName, toPortName, fromPortAbbr, toPortAbbr } = config.resourceInfo;
-      const result = formatEdgeColor(cfg, {AlarmLevel});
+      const result = formatEdgeColor(cfg, { AlarmLevel });
 
       let pointValue = 0.3;
       if (totalLength <= 300) {

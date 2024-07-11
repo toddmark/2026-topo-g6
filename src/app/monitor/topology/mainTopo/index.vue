@@ -715,7 +715,6 @@ export default {
         ref: this,
       });
       registryTopoCombo({
-        toolRef: this.$refs["topoTool"],
         labelColor: this.config.labelColor,
       });
       registryTopoEdge({
@@ -1135,7 +1134,6 @@ export default {
                 subnetIds.forEach((item) => {
                   if (item.id === topologyId) {
                     const model = item.node.getModel();
-                    console.log("🚀 ~ subnetIds.forEach ~ model:", model);
 
                     item.node.update({
                       alarmCount: maxCount.count,
