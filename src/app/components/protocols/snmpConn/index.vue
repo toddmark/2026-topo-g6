@@ -22,9 +22,13 @@
               <hite-form-item label="IP地址" prop="ipAddress" key="ipAddress">
                 <ip-picker
                   v-model="config.params.ipAddress"
+                  need-fetch-credential
+                  :autoFetchCredential="config.props.autoFetchCredential"
+                  :defaultResourceId="config.props.defaultResourceId"
                   :readonlys="[started, started, started, started]"
                   :meta="config.props.metaClass"
-                  @selection-change="handleIpAddressChange"
+                  :protocols="['snmp']"
+                  @resource-change="ipPickerResourceChange"
                 />
               </hite-form-item>
             </hite-col>
@@ -318,7 +322,6 @@ import credentialService from "@/api/monitor/credentialService";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import ipPicker from "@/app/components/ip-picker/index.vue";
 import { validateIp } from "@/components/hite/ip/rule";
-import { fetchCredential } from "../utils/requestWrapper";
 import { getDefaultConfig } from "../utils/config";
 import { versionOpts } from "../utils/constant";
 import screen from "../screen/index.vue";
@@ -534,18 +537,19 @@ export default {
         );
       }
     },
-    async handleIpAddressChange(selectedItem) {
-      const resourceId = selectedItem.id;
-      const res = await fetchCredential({ resourceId, type: "snmp" });
-
-      if (res) {
-        this.config.props.visitKeyItems = res.data;
+    async handleCredentialSelect(credential) {
+      if (credential) {
+        this.config.props.visitKeyItems = credential;
       } else {
         this.resetVisitKeyItems();
         this.$nextTick(() => {
           this.$refs.form.clearValidate();
         });
       }
+    },
+    ipPickerResourceChange({ credentials }) {
+      const { snmp: credential } = credentials;
+      this.handleCredentialSelect(credential);
     },
     visitKeyLoadPage(config) {
       if (!config) {

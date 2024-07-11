@@ -22,6 +22,12 @@
                 <ip-picker
                   v-model="config.params.ipAddress"
                   :meta="config.props.metaClass"
+                  need-fetch-credential
+                  :autoFetchCredential="config.props.autoFetchCredential"
+                  :defaultResourceId="config.props.defaultResourceId"
+                  :protocols="['telnet']"
+                  :readonlys="[started, started, started, started]"
+                  @resource-change="ipPickerResourceChange"
                 />
               </hite-form-item>
             </hite-col>
@@ -246,11 +252,24 @@ export default {
     openCredencial() {
       this.$refs.credentialSelect.openSelect();
     },
-    handleCredentialSelect(val) {
-      const parameters = getObject(val.parameters);
-      this.config.params.userName = parameters.username;
-      this.config.params.password = parameters.password;
-      this.config.params.port = parameters.port;
+    handleCredentialSelect(credential) {
+      if (credential) {
+        const parameters = getObject(credential.parameters);
+        this.config.params.userName = parameters.username;
+        this.config.params.password = parameters.password;
+        this.config.params.port = parameters.port;
+      } else {
+        this.config.params.username = "";
+        this.config.params.password = "";
+        this.config.params.port = void 0;
+        this.$nextTick(() => {
+          this.$refs.form.clearValidate();
+        });
+      }
+    },
+    ipPickerResourceChange({ credentials }) {
+      const { telnet: credential } = credentials;
+      this.handleCredentialSelect(credential);
     },
   },
 };

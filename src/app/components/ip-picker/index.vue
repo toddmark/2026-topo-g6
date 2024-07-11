@@ -49,6 +49,14 @@ export default {
       type: Boolean,
       default: false,
     },
+    autoFetchCredential: {
+      type: Boolean,
+      default: false,
+    },
+    defaultResourceId: {
+      type: Number,
+      default: 0,
+    },
     protocols: {
       type: Array,
       default: () => [],
@@ -62,7 +70,6 @@ export default {
         config: {},
         page: [],
       },
-      loadingCredential: false,
     }
   },
   computed: {
@@ -91,6 +98,11 @@ export default {
       },
     }
   },
+  created() {
+    if (this.autoFetchCredential && this.defaultResourceId) {
+      this.emitResourceChange({ resourceId: this.defaultResourceId });
+    }
+  },
   methods: {
     loadResourcePage(config) {
       const { meta } = this;
@@ -99,7 +111,6 @@ export default {
       if (formName == null || formName == "") {
         return;
       }
-
 
       let model = JSON.parse(JSON.stringify(config));
       let filters = [this.__newFilter({column: "metaClass", comparison: "N_I", params: "Subnet,Link,hubDevice,macDevice"})];
@@ -158,23 +169,27 @@ export default {
 
       this.currentValue = selection.ip;
 
-      const resourceChangeData = { selection, credentials: {} };
+      await this.emitResourceChange({ resourceId: selection.id });
+
+      this.$emit("selection-change", selection);
+      this.resourceFormVisible = false;
+    },
+    async emitResourceChange({ resourceId }) {
+      const resourceChangeData = { credentials: {} };
 
       if (this.needFetchCredential) {
-        if (this.loadingCredential) return;
-        const resourceId = selection.id;
-        const protocols = this.protocols;
-
-        this.loadingCredential = true;
-        const credentials = await fetchCredential({ resourceId, protocols });
-        this.loadingCredential = false;
-
-        resourceChangeData.credentials = credentials;
+        resourceChangeData.credentials = await this.fetchCredential({
+          resourceId,
+        });
       }
 
       this.$emit("resource-change", resourceChangeData);
-      this.$emit("selection-change", selection);
-      this.resourceFormVisible = false;
+    },
+    async fetchCredential({ resourceId }) {
+      const { protocols } = this;
+      const credentials = await fetchCredential({ resourceId, protocols });
+
+      return credentials;
     },
   }
 }

@@ -22,6 +22,12 @@
                 <ip-picker
                   v-model="config.params.ipAddress"
                   :meta="config.props.metaClass"
+                  need-fetch-credential
+                  :autoFetchCredential="config.props.autoFetchCredential"
+                  :defaultResourceId="config.props.defaultResourceId"
+                  :protocols="['winrm']"
+                  :readonlys="[started, started, started, started]"
+                  @resource-change="ipPickerResourceChange"
                 />
               </hite-form-item>
             </hite-col>
@@ -97,6 +103,7 @@ import toolService from "@/api/operation/toolService.js";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import ipPicker from "@/app/components/ip-picker/index.vue";
 import { validateIp } from "@/components/hite/ip/rule";
+import { getObject } from "@/utils/index";
 import { getDefaultConfig } from "../utils/config";
 
 export default {
@@ -194,6 +201,25 @@ export default {
           });
       })
       .catch(() => {});
+    },
+    handleCredentialSelect(credential) {
+      if (credential) {
+        const parameters = getObject(credential.parameters);
+        this.config.params.userName = parameters.username;
+        this.config.params.password = parameters.password;
+        this.config.params.port = parameters.port;
+      } else {
+        this.config.params.username = "";
+        this.config.params.password = "";
+        this.config.params.port = void 0;
+        this.$nextTick(() => {
+          this.$refs.form.clearValidate();
+        });
+      }
+    },
+    ipPickerResourceChange({ credentials }) {
+      const { winrm: credential } = credentials;
+      this.handleCredentialSelect(credential);
     },
   },
 };
