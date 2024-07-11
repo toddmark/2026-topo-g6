@@ -483,6 +483,7 @@ import credentialService from "@/api/monitor/credentialService.js";
 import credentialSelect from "@/app/components/credential/select/index.vue";
 import resourceMeta from "@/app/components/meta/resource/index.vue";
 import toolService from "@/api/operation/toolService.js";
+import { getObject } from "@/utils/index";
 
 import { snmp2SnmpVersion, opcuaSecurityPolicies, opcuaMessageSecurityModes, opcuaAuthTypes } from "./utils/config";
 
@@ -622,15 +623,42 @@ export default {
             let message = res.message;
 
             if (this.isSnmpV1OrV2({ value: type })) {
-              if (this.data[type]?.parameters?.communityRead) {
+              const data = getObject(res.data);
+              const { read, write } = data;
+
+              if (read) {
                 message = "SNMP读测试：成功";
+              } else {
+                message = "SNMP读测试：失败";
               }
-              if (this.data[type]?.parameters?.communityWrite) {
-                message += "<br/> SNMP写测试：成功";
+
+              if (write) {
+                message += "<br/><br/> SNMP写测试：成功";
+              } else {
+                message += "<br/><br/> SNMP写测试：失败";
               }
+
+              let allSuccess = true;
+              let allFail = true;
+
+              [write, read].forEach((result) => {
+                allSuccess = allSuccess && result;
+                allFail = allFail && !result;
+              });
+
+              const options = { dangerouslyUseHTMLString: true, message };
+
+              if (allSuccess) {
+                this.$success(options);
+              } else if (allFail) {
+                this.$error(options);
+              } else {
+                this.$message.warning(options);
+              }
+            } else {
+              this.$success({ dangerouslyUseHTMLString: true, message });
             }
 
-            this.$success({ dangerouslyUseHTMLString: true, message });
             this.data[type].status = 1;
           } else {
             // this.test.message = "测试失败:" + res.message;
