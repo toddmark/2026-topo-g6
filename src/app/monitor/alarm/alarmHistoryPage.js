@@ -215,7 +215,8 @@ export default {
       showTable: true,
       isExport: false,
       source: '',
-      onlyAlarmOrHistory: null // 节点数只显示实时还是历史告警，默认null，都显示
+      onlyAlarmOrHistory: null, // 节点数只显示实时还是历史告警，默认null，都显示
+      hasTriggedActivated: false // 是否触发过acticated生命周期函数
     };
   },
   computed: {
@@ -230,15 +231,21 @@ export default {
     },
   },
   activated() {
-    this.isExport = false
-    this.initQueryCondition().then(() => {
-      this.initTreeSelected()
-    })
-    this.$refs.table.reloadData()
+    if(!this.hasTriggedActivated) { //首次触发activated生命周期，不查询列表
+      this.hasTriggedActivated = true
+    } else {
+      this.isExport = false
+      this.initQueryCondition().then(() => {
+        this.initTreeSelected()
+        this.$refs.table.reloadData()
+      })
+    }
   },
   created() {
+    this.showTable = false
     this.initQueryCondition().then(() => {
       this.initTreeSelected()
+      this.showTable = true
     })
   },
   methods: {
