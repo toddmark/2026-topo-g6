@@ -7,44 +7,46 @@ export default {
   name: 'healthRuleBase',
   components: {resourcePicker,imgSetting},
   props: ["form", "readonlyList"],
-  reportStyles: [
-    {
-      label: "健康标题",
-      value: "海得工业智能网管软件网络健康检测报告",
-      enable: true,
-      sort: 0
-    },
-    {
-      label: "单位",
-      value: "",
-      enable: false,
-      sort: 1
-    },
-    {
-      label: "水印",
-      value: "上海海得控制系统股份有限公司",
-      enable: true,
-      sort: 2
-    },
-    {
-      label: "技术支持",
-      value: "400-996-7557转4",
-      enable: true,
-      sort: 3
-    },
-    {
-      label: "报告出品",
-      value: "上海海得控制系统股份有限公司",
-      enable: true,
-      sort: 4
-    },
-    {
-      label: "二维码",
-      value: "health_hite_qrcode",
-      enable: true,
-      sort: 5
-    }
-  ],
+  reportStyles: (healthRuleConfig)=>{
+    return [
+      {
+        label: "健康标题",
+        value: healthRuleConfig.title,
+        enable: true,
+        sort: 0
+      },
+      {
+        label: "单位",
+        value: "",
+        enable: false,
+        sort: 1
+      },
+      {
+        label: "水印",
+        value: healthRuleConfig.watermark,
+        enable: !!healthRuleConfig.watermark,
+        sort: 2
+      },
+      {
+        label: "技术支持",
+        value: healthRuleConfig.hotline,
+        enable: !!healthRuleConfig.hotline,
+        sort: 3
+      },
+      {
+        label: "报告出品",
+        value: healthRuleConfig.company,
+        enable: !!healthRuleConfig.company,
+        sort: 4
+      },
+      {
+        label: "二维码",
+        value: healthRuleConfig.qrcode,
+        enable: !!healthRuleConfig.qrcode,
+        sort: 5
+      }
+    ]
+  },
   data() {
     return {
       rules: {
