@@ -32,6 +32,14 @@ const getAlarmCount = (params) => {
   })
 }
 
+// 当前告警数量，告警等级(最高)统计
+const getAlarmStatistic = () => {
+  return monitorRequest({
+    url: '/api/v1/alarm/current/statistic',
+    method: 'get',
+  })
+};
+
 const saveAlarm = (params) => {
   return monitorRequest({
     url: '/api/v1/alarm',
@@ -159,6 +167,7 @@ export default {
   deleteAlarm,
   getAlarm,
   getAlarmCount,
+  getAlarmStatistic,
   saveAlarm,
   confirmAlarm,
   recoverAlarm,

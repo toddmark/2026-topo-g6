@@ -1,5 +1,5 @@
 <template>
-  <div class="monitor-alarm-msg-container" v-show="count > 0">
+  <div class="alarm-statistic-msg-container" v-show="count > 0">
     <el-badge
       class="userbar-badge"
       :class="getClassName()"
@@ -13,6 +13,9 @@
   </div>
 </template>
 <script>
+import alarmService from "@/api/monitor/alarmService";
+import { getObject, getNumber } from "@/utils/index";
+
 const levelMap = {
   5: {
     label: "紧急",
@@ -37,11 +40,11 @@ const levelMap = {
 };
 
 export default {
-  name: "MonitorAlarm",
+  name: "AlarmStatistic",
   data() {
     return {
       count: 0,
-      maxAlarmLevel: 1,
+      maxAlarmLevel: 0,
     };
   },
   created() {
@@ -49,8 +52,16 @@ export default {
   },
   methods: {
     loadTotal() {
-      this.count = 100;
-      this.maxAlarmLevel = 5;
+      alarmService.getAlarmStatistic().then((res) => {
+        if (res.status === 200) {
+          const data = getObject(res.data);
+          const count = getNumber(data.count);
+          const level = getNumber(data.level);
+
+          this.count = count;
+          this.maxAlarmLevel = level;
+        }
+      });
     },
     getClassName() {
       if (this.maxAlarmLevel != null) {
@@ -63,15 +74,16 @@ export default {
       return "";
     },
     toMonitorAlarmPage() {
-      // this.$toPage({
-      //   name: "alarmHistoryPage"
-      // });
+      this.$toPage({
+        name: "alarmHistoryPage",
+        query: { source: "alarmStatistic" },
+      });
     },
   },
 };
 </script>
 <style lang="scss" scoped>
-.monitor-alarm-msg-container {
+.alarm-statistic-msg-container {
   margin-right: 30px;
   .userbar-badge {
     ::v-deep {

@@ -5,7 +5,7 @@
       <i class="iconfont">&#xe683;</i>
     </div>
     <new-device></new-device>
-    <monitor-alarm></monitor-alarm>
+    <alarm-statistic></alarm-statistic>
     <user-message v-show="$$hiteConfig.global.config.userMessage"></user-message>
     <div class="userbar-right">
       <div class="avatar-wraper" @click="openUserInfoDialog">
@@ -198,7 +198,7 @@ import Hamburger from '@/components/element-admin/Hamburger';
 import UserPrefer from './UserPrefer.vue';
 import UserMessage from './UserMessage.vue';
 import NewDevice from './NewDevice.vue';
-import MonitorAlarm from "./MonitorAlarm.vue";
+import AlarmStatistic from "./AlarmStatistic.vue";
 import HelpCenter from "@/app/components/HelpCenter/index.vue";
 import personService from "@/api/systemSetting/person/personService.js";
 import accountService from "@/api/systemSetting/account/accountService";
@@ -214,7 +214,7 @@ export default {
     UserMessage,
     NewDevice,
     HelpCenter,
-    MonitorAlarm,
+    AlarmStatistic,
   },
   data() {
     const checkConfirmPwd = (rule, value, callback) => {
