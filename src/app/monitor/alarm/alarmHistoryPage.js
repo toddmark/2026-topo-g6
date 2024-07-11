@@ -615,6 +615,9 @@ export default {
           }
           this.targetTypes = ['perf'];
           this.onlyAlarmOrHistory = 'ALARM'
+        } else if(this.source == 'alarmStatistic') { // 从导航栏右上角的告警按钮跳过来
+          this.alarmTimeLineConfig.filters.push(this.__newFilter({column: 'alarmStatus', comparison: 'EQ', params: 'ALARM', condition: 'AND'}))
+          this.onlyAlarmOrHistory = 'ALARM'
         } else {
           if(this.$route.params.resourceId != null && this.$route.params.resourceId != -1) {
             this.config.resourceId = this.$route.params.resourceId;
