@@ -96,6 +96,7 @@
       &.static-table-container {
         height: auto;
         .static-table-wrapper {
+          height: auto;
           border-color: var(--static-table-wrapper-border-color);
           .headerRowClassName .cell .table-header-title {
               white-space: nowrap;
