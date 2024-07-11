@@ -117,7 +117,7 @@
               label: '资源名称',
               width: 120,
               type:"router",
-              router: {name: "resourceShow", params: [{ paramKey: 'meta',  key: "resourceClass"} , {template: "resource"}, { paramKey: 'id', key: "resourceId"}]},
+              router: {name: "resourceView", params: [{ paramKey: 'meta',  key: "resourceClass"} , {template: "resource"}, { paramKey: 'id', key: "resourceId"}]},
             })
             if(res.data[0].list != null) {
               this.page = res.data[0].list
