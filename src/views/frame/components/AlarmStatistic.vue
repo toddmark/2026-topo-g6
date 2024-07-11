@@ -76,6 +76,10 @@ export default {
     toMonitorAlarmPage() {
       this.$toPage({
         name: "alarmHistoryPage",
+        params: {
+          resourceId: -1,
+          detectorId: -1,
+        },
         query: { source: "alarmStatistic" },
       });
     },
