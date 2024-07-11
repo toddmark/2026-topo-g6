@@ -90,18 +90,18 @@
                     <el-row>
                       <el-col :span="12" v-for="(item, index) in form.property" :key="item.name">
                         <hite-form-item :label="item.label" :prop="'property.'+index+'.value'">
-                          <hite-input v-model="item.value" :type="item.hidden && !showPwd ? 'password': 'text'" :readonly="mode == 'review'">
-                            <svg-icon
-                              v-if="item.hidden"
-                              :icon-class="!showPwd? 'eye-see': 'eye-hidden'"
-                              :title="!showPwd ? '显示密码' : '隐藏密码'"
-                              slot="suffix"
-                              style="width: 16px; height: 16px"
-                              :class-name="!showPwd? 'eye-see': 'eye-hidden'"
-                              @click="showPwd = !showPwd"
-                            />
-                          </hite-input>
-
+                          <hite-input-password
+                            v-if="item.hidden"
+                            v-model="item.value"
+                            :maxlength="255"
+                            :readonly="mode == 'review'"
+                          ></hite-input-password>
+                          <hite-input
+                            v-else
+                            v-model="item.value"
+                            :maxlength="255"
+                            :readonly="mode == 'review'"
+                          ></hite-input>
                         </hite-form-item>
                       </el-col>
                     </el-row>
