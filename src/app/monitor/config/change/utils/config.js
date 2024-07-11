@@ -7,6 +7,7 @@ export const getManagementTableConfig = (params = {}) => {
       {
         name: "resourceLabel",
         label: "资源名称",
+        search: false,
         type: "template",
         width: 150,
       },
