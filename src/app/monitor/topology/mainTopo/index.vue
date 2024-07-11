@@ -249,6 +249,7 @@ import {
   topologySave,
   countDiff,
   getLineListByResourceId,
+  alarmStatistic,
 } from "@/api/topology";
 import resourceService from "@/api/cmdb/resourceService";
 import { linkLabelOptions, nodeLabelOptions } from "../constant";
@@ -1094,6 +1095,7 @@ export default {
       }
 
       const readyToSort = [];
+      const subnetIds = [];
       this.graph.getNodes()?.forEach((item) => {
         const model = item.getModel();
 
@@ -1102,11 +1104,49 @@ export default {
           item.lock();
         }
 
-        //handle virtual layer
+        // 示意图元层级排序
         if (model.config.nodeLayer) {
           readyToSort.push({ node: item, layer: model.config.nodeLayer });
         }
+
+        // 子图查询统计
+        if (model.config.isVirtualNode) {
+          const { virtualNode } = model.config;
+          if (virtualNode.id) {
+            subnetIds.push({ id: virtualNode.id, node: item });
+          }
+        }
       });
+
+      // 子图查询
+
+      if (subnetIds.length > 0) {
+        alarmStatistic(subnetIds.map((item) => item.id)).then((res) => {
+          if (res.data?.length > 0) {
+            res.data.forEach((item) => {
+              if (item.alarmCount.length > 0) {
+                const maxLevel = Math.max(
+                  ...item.alarmCount.map((item) => item.level)
+                );
+                const maxCount = item.alarmCount.filter(
+                  (item) => item.level === maxLevel
+                )[0];
+                const topologyId = item.topologyId;
+                subnetIds.forEach((item) => {
+                  if (item.id === topologyId) {
+                    const model = item.node.getModel();
+                    console.log("🚀 ~ subnetIds.forEach ~ model:", model);
+
+                    item.node.update({
+                      alarmCount: maxCount.count,
+                    });
+                  }
+                });
+              }
+            });
+          }
+        });
+      }
 
       readyToSort.sort((a, b) => {
         return b.layer - a.layer;
