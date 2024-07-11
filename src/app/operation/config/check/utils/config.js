@@ -24,7 +24,6 @@ export const getManagementTableConfig = (params = {}) => {
       {
         name: "ip",
         label: "管理IP",
-        type: "router",
       },
       {
         name: "quantity",
@@ -32,7 +31,11 @@ export const getManagementTableConfig = (params = {}) => {
         type: "router",
         router: {
           name: "configCheckBackup",
-          params: [{ paramKey: "id", key: "id" }],
+          params: [
+            { paramKey: "id", key: "id" },
+            { paramKey: "ruleLabel", key: "ruleLabel" },
+            { paramKey: "ip", key: "ip" },
+          ],
         },
       },
       {

@@ -1,5 +1,6 @@
 import configBackupRecordService from "@/api/operation/configBackupRecordService";
 import MonacoEditor from "@/app/components/monaco/monacoEditor/index.vue";
+import { getString } from "@/utils/index";
 
 export default {
   name: "ConfigList",
@@ -33,6 +34,17 @@ export default {
     };
   },
   created() {
+    const ip = this.$route.params.ip;
+    const ruleLabel = this.$route.params.ruleLabel;
+
+    if (ip || ruleLabel) {
+      const { path } = this.$route;
+      this.$updateVisitedView({
+        path,
+        subTitle: `${ruleLabel}${ip}`,
+      });
+    }
+
     this.refresh();
   },
   mounted() {
