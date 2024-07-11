@@ -33,7 +33,7 @@ export default {
           if (this.rule.healthReportStyle && this.rule.healthReportStyle.length) {
             this.rule.healthReportStyle.sort((a, b) => a.sort - b.sort);
           } else {
-            this.rule.healthReportStyle = JSON.parse(JSON.stringify(HealthRuleBase.reportStyles));
+            this.rule.healthReportStyle = JSON.parse(JSON.stringify(HealthRuleBase.reportStyles(this.$$hiteConfig.health.config.healthRule)));
             this.rule.healthReportStyle.forEach(item => item.enable = false);
           }
         } else {

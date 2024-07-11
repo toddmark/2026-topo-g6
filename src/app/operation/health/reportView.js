@@ -76,7 +76,7 @@ export default {
           if (this.report.healthReportStyle && this.report.healthReportStyle.length) {
             this.report.healthReportStyle.sort((a, b) => a.sort - b.sort);
           } else {
-            this.report.healthReportStyle = JSON.parse(JSON.stringify(HealthRuleBase.reportStyles));
+            this.report.healthReportStyle = JSON.parse(JSON.stringify(HealthRuleBase.reportStyles(this.$$hiteConfig.health.config.healthRule)));
             this.report.healthReportStyle.forEach(item => item.enable = false);
           }
           this.report.score = Math.ceil(this.report.score);

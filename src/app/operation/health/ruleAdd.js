@@ -16,8 +16,8 @@ export default {
         resourceIdList: [],
         ipList: [],
         flag: "1",
-        healthReportStyle:JSON.parse(JSON.stringify(HealthRuleBase.reportStyles)),
-        title:HealthRuleBase.reportStyles[0].value
+        healthReportStyle:JSON.parse(JSON.stringify(HealthRuleBase.reportStyles(this.$$hiteConfig.health.config.healthRule))),
+        title:HealthRuleBase.reportStyles(this.$$hiteConfig.health.config.healthRule)[0].value
       },
       readonlyList: []
     }
