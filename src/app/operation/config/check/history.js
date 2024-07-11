@@ -15,13 +15,8 @@ export default {
     async queryList(config) {
       const model = JSON.parse(JSON.stringify(config));
 
-      model.filters = [
-        this.__newFilter({
-          column: "delFlag",
-          comparison: "EQ",
-          params: true,
-        }),
-      ];
+      const filters = [this.__newFilter({column: "delFlag", comparison: "EQ", params: true})];
+      model.filters = this.__andFilters(model.filters, filters);
 
       const { resourceList, total } = await requestResourceList({
         config: model,
