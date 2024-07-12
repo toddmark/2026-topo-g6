@@ -80,7 +80,10 @@ export default {
     },
     closeCredential(){
       this.credentialConfig.visible = false;
-    }
+    },
+    toAdd() {
+      this.$toPage({ name: "resourceAdd", params: { meta: this.meta }, query: { form: this.formName } });
+    },
   },
   watch: {
   }

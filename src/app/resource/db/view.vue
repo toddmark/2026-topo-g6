@@ -5,6 +5,7 @@
       <div class="btns-wrapper">
         <hite-button @click="goback">返回</hite-button>
         <hite-button :permission="`cmdb:resource:${meta}:edit`" @click="toEdit">编辑</hite-button>
+        <hite-button v-permission="$ifLikeAdministrator() || [`cmdb:resource:${meta}:add`]" @click="toAdd">新增</hite-button>
         <!-- <hite-button v-if="object.monitorState === '1'" @click="openCredential">访问凭据</hite-button> -->
       </div>
       <section class="main-content">
