@@ -1,14 +1,173 @@
 <template>
   <div>
     <!-- -->
-    <div ref="topoContainer" class="graph-container" id="mountNode"></div>
+    <div class="play-control">
+      <hite-row>
+        <hite-form label-position="right" label-width="90px">
+          <hite-col :span="5">
+            <hite-form-item label="播放控制">
+              <el-button
+                icon="el-icon-arrow-left"
+                circle
+                class="replay-btn"
+                :disabled="!timeRange"
+                :class="!timeRange && 'disabled'"
+                @click.stop="changeOperate('pre')"
+              ></el-button>
+              <el-button
+                icon="el-icon-video-pause"
+                circle
+                v-if="play"
+                class="replay-btn"
+                @click="alarmPlay"
+              ></el-button>
+              <el-button
+                v-else
+                icon="el-icon-video-play"
+                circle
+                class="replay-btn"
+                :disabled="!timeRange"
+                :class="!timeRange && 'disabled'"
+                @click="alarmPlay"
+              ></el-button>
+              <el-button
+                icon="el-icon-arrow-right"
+                circle
+                class="replay-btn"
+                :disabled="!timeRange"
+                :class="!timeRange && 'disabled'"
+                @click="changeOperate('next')"
+              ></el-button>
+            </hite-form-item>
+          </hite-col>
+          <hite-col :span="8">
+            <hite-form-item label="时间范围">
+              <el-date-picker
+                v-model="timeRange"
+                @change="timeRangeChange"
+                type="datetimerange"
+                range-separator="至"
+                start-placeholder="开始日期"
+                end-placeholder="结束日期"
+                value-format="yyyy-MM-dd HH:mm:ss"
+              >
+              </el-date-picker>
+            </hite-form-item>
+          </hite-col>
+
+          <hite-col :span="3">
+            <hite-form-item label="播放频率(秒)">
+              <hite-select
+                v-model="interval"
+                placeholder="请选择"
+                :options="options"
+              >
+              </hite-select>
+            </hite-form-item>
+          </hite-col>
+          <hite-col :span="8">
+            <hite-form-item label="告警类型">
+              <hite-select
+                multiple
+                v-model="alarmType"
+                placeholder="请选择"
+                :options="alarmOptions"
+              >
+              </hite-select>
+            </hite-form-item>
+          </hite-col>
+          <hite-col :span="24">
+            <el-slider
+              class="slider"
+              v-model="slider"
+              :show-tooltip="false"
+              :min="timeRange ? +new Date(timeRange[0]) : 0"
+              :max="timeRange ? +new Date(timeRange[1]) : 0"
+            ></el-slider>
+          </hite-col>
+          <hite-col :span="24">
+            <div class="time">
+              <span>{{ currentTime }}</span>
+              <span>{{ timeRange ? timeRange[1] : "" }}</span>
+            </div>
+          </hite-col>
+        </hite-form>
+      </hite-row>
+    </div>
+    <div class="alarm-container">
+      <div ref="topoContainer" class="graph-container" id="mountNode"></div>
+      <hite-main-table
+        ref="table"
+        v-model="tableConfig"
+        :page="page"
+        :searchBar="false"
+        class="alarm-play-table"
+      >
+        <template v-slot:row="data">
+          <alarm-label
+            v-if="data.column.name === 'alarmLevel'"
+            :value="data.row.alarmLevel"
+          ></alarm-label>
+          <template v-if="data.column.name === 'theme'">
+            {{
+              data.row.alarmValue != null &&
+              data.row.alarmValue != "" &&
+              JSON.parse(data.row.alarmValue).label
+            }}
+          </template>
+          <template v-if="data.column.name === 'indicatorLabel'">
+            {{
+              (data.row.indicatorKey != null && data.row.indicatorKey !== ""
+                ? data.row.indicatorKey.split(":")[1]
+                : "") + data.row.indicatorLabel
+            }}
+          </template>
+          <template v-if="data.column.name == 'resourceLabel'">
+            <a
+              v-if="data.row.alarmType === 'trap'"
+              style="color: #18afff"
+              @click="() => handleTrapResourceClick(data)"
+            >
+              {{ data.row.resourceLabel }}
+            </a>
+            <a
+              v-else
+              @click="
+                data.row.recoverReason != 'RESOURCE_DELETED'
+                  ? $toPage({
+                      name: 'performanceDetail',
+                      params: {
+                        meta: data.row.resourceClass,
+                        template: 'resource',
+                        id: data.row.resourceId,
+                      },
+                    })
+                  : clickTip('资源已删除')
+              "
+              style="color: #18afff"
+            >
+              {{ data.row.resourceLabel }}
+            </a>
+          </template>
+
+          <hite-enum
+            v-if="data.column.name === 'confirmStatus'"
+            :style="'color: ' + getConfirmStatusColor(data.row.confirmStatus)"
+            :value="data.row.confirmStatus"
+            enum="alarm_confirm_status"
+          ></hite-enum>
+        </template>
+      </hite-main-table>
+    </div>
   </div>
 </template>
 
 <script>
 import G6 from "@antv/g6";
 
-import { getTopology } from "@/api/topology";
+import { getTopology, alarmPlayback } from "@/api/topology";
+import AlarmLabel from "@/app/components/alarm/label";
+
 import { nodesToG6, edgesToG6, combosToG6 } from "../g6Assets/utils";
 import registryTopoNode from "../g6Assets/topoNode";
 import registryTopoNodeCard from "../g6Assets/topoNodeCard";
@@ -17,18 +176,103 @@ import registryTopoEdge from "../g6Assets/topoEdge";
 
 export default {
   name: "AlarmReplay",
+  components: {
+    AlarmLabel,
+  },
 
   data() {
     return {
-      name: "",
+      options: [
+        { value: 2, label: "2秒" },
+        { value: 4, label: "4秒" },
+        { value: 6, label: "6秒" },
+        { value: 8, label: "8秒" },
+        { value: 10, label: "10秒" },
+      ],
+      alarmOptions: [
+        { value: "perf", label: "性能告警" },
+        { value: "trap", label: "Trap告警" },
+        { value: "syslog", label: "Syslog告警" },
+        { value: "ip", label: "IP告警" },
+      ],
       topoData: { edges: [], combos: [], nodes: [] },
       graph: null,
+      currentTime: new Date().toLocaleString().replaceAll("/", "-"),
+      timeRange: "",
+      interval: 2,
+      topologyId: "",
+      play: false,
+      slider: 0,
+      alarmType: ["perf"],
+      operate: "",
+      playNextTime: "",
+      tableConfig: {
+        selectMode: false,
+        refresh: {
+          topics: "",
+        },
+        cellStyleFun: ({ row, column, rowIndex, columnIndex }) => {
+          if (
+            column.property == "resourceLabel" ||
+            column.property == "detectorLabel"
+          ) {
+            return { color: "#18AFFF" };
+          }
+        },
+        columns: [
+          {
+            name: "alarmLabel",
+            label: "告警名称",
+            width: 300,
+            type: "router",
+            router: { name: "alarmDetail", params: "id" },
+            widthFixed: true,
+          },
+          {
+            name: "alarmLevel",
+            label: "告警等级",
+            type: "template",
+            enum: "monitor_detector_level",
+            width: 115,
+            widthFixed: true,
+          },
+          {
+            name: "resourceLabel",
+            label: "资源名称",
+            width: 120,
+            type: "router",
+            router: {
+              name: "resourceShow",
+              params: [
+                { paramKey: "meta", key: "resourceClass" },
+                { template: "resource" },
+                { paramKey: "id", key: "resourceId" },
+              ],
+            },
+            hidden: () => {
+              return !this.alarmType.includes("trap");
+            },
+          },
+          {
+            name: "alarmTime",
+            label: "告警时间",
+            type: Date,
+            width: 180,
+          },
+        ],
+        sort: { column: "alarmTime", order: "desc" },
+      },
+      page: [],
     };
   },
   watch: {
     $route(to, from) {
       const { params } = to;
-      if (params.id && !this.graph) {
+      if (params.id) {
+        if (this.graph) {
+          this.graph.destroy();
+          this.graph = null;
+        }
         this.getTopology(params.id);
       }
     },
@@ -47,7 +291,9 @@ export default {
   },
 
   methods: {
+    loadPage(config) {},
     getTopology(id) {
+      this.topologyId = id;
       getTopology(id).then((res) => {
         const { data } = res;
         const { path, params } = this.$route;
@@ -98,13 +344,6 @@ export default {
           },
           defaultEdge: {
             type: "topo-line",
-            labelCfg: { refY: 0 },
-            style: {
-              lineAppendWidth: 16,
-              stroke: "#66bc57",
-              //   endArrow: { path: G6.Arrow.triangle(10, 20, 25), d: 0 },
-              //   startArrow: { path: G6.Arrow.triangle(10, 20, 25), d: 0 },
-            },
           },
           defaultCombo: {
             type: "topo-combo",
@@ -136,8 +375,75 @@ export default {
         this.graph.data(this.topoData);
         // 画布渲染
         this.graph.render();
+
         this.graph.fitView(20);
       });
+    },
+
+    alarmPlay() {
+      this.play = !this.play;
+      if (this.play) {
+        this.operate = "";
+        alarmPlayback({
+          currentTime: this.currentTime,
+          playNextTime: this.playNextTime,
+          rangStartTime: this.timeRange[0],
+          rangEndTime: this.timeRange[1],
+          topologyId: Number(this.topologyId),
+          operate: this.operate,
+          alarmType: this.alarmType.join(","),
+        }).then((res) => {});
+      }
+    },
+
+    changeOperate(type) {
+      this.operate = type;
+      this.play = false;
+
+      if (
+        type === "next" &&
+        +new Date(this.currentTime) > +new Date(this.timeRange[1])
+      ) {
+        this.$errorTip("没有更多数据了");
+        return;
+      }
+      alarmPlayback({
+        currentTime: this.currentTime,
+        playNextTime: null,
+        rangStartTime: this.timeRange[0],
+        rangEndTime: this.timeRange[1],
+        topologyId: Number(this.topologyId),
+        operate: this.operate,
+        alarmType: this.alarmType.join(","),
+      }).then((res) => {
+        const { playNextTime, alarmDataList } = res.data;
+        if (res.data) {
+          if (playNextTime) {
+            this.slider = playNextTime;
+            this.currentTime = new Date(playNextTime)
+              .toLocaleString()
+              .replaceAll("/", "-");
+          } else {
+            this.$errorTip("没有更多数据了");
+          }
+          if (alarmDataList.length > 0) {
+            this.graph.getNodes().forEach((item) => {
+              item.update({
+                alarmCount: 0,
+              });
+            });
+            this.page = alarmDataList;
+          }
+        }
+      });
+    },
+
+    timeRangeChange(val) {
+      if (val) {
+        this.currentTime = val[0];
+      } else {
+        this.currentTime = null;
+      }
     },
   },
 };
@@ -145,7 +451,54 @@ export default {
 
 <style lang="scss" scoped>
 .graph-container {
-  width: 1000px;
-  height: 600px;
+  width: calc(100% - 600px);
+  height: calc(100vh - 120px);
+  border-right: 1px solid var(--basic-border-color);
+  margin-right: -2px;
+}
+.play-control {
+  padding: 8px;
+  border-bottom: 1px solid var(--basic-border-color);
+  .replay-btn {
+    ::v-deep i {
+      font-size: 20px;
+    }
+    cursor: pointer;
+    display: inline-block;
+    position: relative;
+    top: 4px;
+    color: var(--text-color-hover);
+    &:hover {
+      scale: 1.2;
+      transition: all 0.2s;
+    }
+    &.disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      color: #333;
+    }
+  }
+  .current-time {
+  }
+  .slider {
+    width: 95%;
+    margin: 0 auto;
+  }
+}
+.alarm-play-table {
+  width: 600px;
+  height: 100%;
+  background: var(--basic-bg-color);
+}
+.time {
+  padding-left: 20px;
+  padding-right: 20px;
+  font-size: 12px;
+  color: #666;
+  display: flex;
+  justify-content: space-between;
+}
+.alarm-container {
+  display: flex;
 }
 </style>

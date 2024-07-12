@@ -761,8 +761,8 @@ export default {
           border-radius: 50%;
           background: #2d9eed;
           color: #fff;
-          font-size: 12px;
-          line-height: 14px;
+          font-size: 10px;
+          line-height: 17px;
           text-align: center;
           position: absolute;
           top: 1px;

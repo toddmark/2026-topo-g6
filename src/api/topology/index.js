@@ -174,3 +174,12 @@ export const alarmStatistic = (params) => {
     data: params
   })
 }
+
+// 拓扑图告警回放
+export const alarmPlayback = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/topology/alarm/playback',
+    method: 'POST',
+    data: params
+  })
+}

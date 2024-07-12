@@ -690,7 +690,9 @@ export default {
             theme: this.$$theme,
           });
 
-          this.$refs["topoTool"].showNodeStyle = data.elements.length < 300;
+          if (this.$refs["topoTool"]) {
+            this.$refs["topoTool"].showNodeStyle = data.elements.length < 300;
+          }
 
           if (typeof fn === "function") {
             fn();
@@ -1134,7 +1136,6 @@ export default {
                 subnetIds.forEach((item) => {
                   if (item.id === topologyId) {
                     const model = item.node.getModel();
-
                     item.node.update({
                       alarmCount: maxCount.count,
                     });
