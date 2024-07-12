@@ -18,6 +18,7 @@ export default {
   },
   data() {
     return {
+      filterText: "",
       treeProps: { children: 'children', label: (data) => { return data.label + " (" + data.count + ")" } },
       metaTree: null,
       tableLoaded: false,
@@ -222,6 +223,9 @@ export default {
           })
         }
       });
+    },
+    filterText(val) {
+      this.$refs.tree.filter(val);
     },
   }
 };
