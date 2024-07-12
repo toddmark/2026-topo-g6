@@ -61,7 +61,7 @@
               </template>
               <template v-if="data.column.name =='connectedTo.resourceId'">
                 <a
-                  @click="$toPage({name: 'resourceShow', params:{meta: data.row.connectedTo.resourceClass, template: 'resource', id: data.row.connectedTo.resourceId}})"
+                  @click="$toPage({name: 'resourceView', params:{meta: data.row.connectedTo.resourceClass, template: 'resource', id: data.row.connectedTo.resourceId}})"
                   style="color:#18AFFF"
                   v-if="data.row.connectedTo != null"
                   >

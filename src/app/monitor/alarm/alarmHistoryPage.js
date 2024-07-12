@@ -493,7 +493,7 @@ export default {
       });
 
       if (resourceStatus === "exist") {
-        this.$toPage({name: 'resourceShow', params:{meta: data.row.resourceClass, template: 'resource', id: data.row.resourceId}});
+        this.$toPage({name: 'resourceView', params:{meta: data.row.resourceClass, template: 'resource', id: data.row.resourceId}});
       } else if (resourceStatus === "deleted") {
         this.$message.warning("该资源已删除");
       } else if (resourceStatus === "requestFailed") {

@@ -21,7 +21,7 @@ export default {
         columns:[
           { name: "ip", label: "IP", width:120, type:"router", dataType:"IP", router: {name: "ipDesignDetail", params: "ip", query: 'linkId'}}, 
           { name: "mac", label: "MAC地址", width:120},
-          { name: "resourceName", label: "所属资源", width:120, type:"router", router: {name: "resourceShow", params: [{ paramKey: 'meta',  key: "resourceClass"} , {template: "resource"}, { paramKey: 'id', key: "resourceId"}]}},
+          { name: "resourceName", label: "所属资源", width:120, type:"router", router: {name: "resourceView", params: [{ paramKey: 'meta',  key: "resourceClass"} , {template: "resource"}, { paramKey: 'id', key: "resourceId"}]}},
           { name: "resourceClass", label: "资源类型", width:120, type:"meta", metaTemplate: 'resource'},
           { name: "portName", label: "端口", width:60, search: false},
           { name: "portStatus", label: "端口状态", type:"template", width:90, search: false}, 
