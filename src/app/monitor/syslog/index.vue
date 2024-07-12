@@ -25,7 +25,7 @@
             <template v-slot:row="data">
               <template v-if="data.column.name =='manageIp'">
                 <a
-                  @click="$toPage({name: 'resourceView', params:{meta: data.row.resourceClass, template: 'resource', id: data.row.resourceId}})"
+                  @click="toResourceView(data.row)"
                   style="color:#18AFFF" v-if="data.row.manageIp != null && data.row.manageIp !== '' ">
                   {{ data.row.manageIp}}
                 </a>
@@ -330,6 +330,22 @@ export default {
     refreshData() {
       this.refreshTree()
       this.$refs.table.reloadData();
+    },
+    async toResourceView(row) {
+      const formName = this.__getMetaForm(row.resourceClass, "RESOURCE", "config");
+
+      const { resourceStatus, res } = await this.$isResourceDeleted({
+        form: formName,
+        id: row.resourceId,
+      });
+      
+      if (resourceStatus === "exist") {
+        this.$toPage({name: 'resourceView', params:{meta: row.resourceClass, template: 'resource', id: row.resourceId}});
+      } else if (resourceStatus === "deleted") {
+        this.$message.warning("该资源已删除");
+      } else if (resourceStatus === "requestFailed") {
+        this.$error("读取资源失败", res);
+      }
     }
   },
 };

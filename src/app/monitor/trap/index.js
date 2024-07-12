@@ -35,15 +35,8 @@ export default {
           {
             name: "manageIp",
             label: "管理IP",
-            type: "router",
-            width: 180,
-            router: {
-              name: "resourceView",
-              params: [{paramKey: 'meta', key: "resourceClass"}, {template: "resource"}, {
-                paramKey: 'id',
-                key: "resourceId"
-              }]
-            },
+            type: "template",
+            width: 180
           },
           {name: "resourceClass", label: "资源类型", type: "meta", width: 180},
           {name: "collectTime", label: "接收时间", type: Date, width: 180},
@@ -316,6 +309,22 @@ export default {
           this.$errorTip("保存失败:" + res.message);
         }
       })
+    },
+    async toResourceView(row) {
+      const formName = this.__getMetaForm(row.resourceClass, "RESOURCE", "config");
+
+      const { resourceStatus, res } = await this.$isResourceDeleted({
+        form: formName,
+        id: row.resourceId,
+      });
+
+      if (resourceStatus === "exist") {
+        this.$toPage({name: 'resourceView', params:{meta: row.resourceClass, template: 'resource', id: row.resourceId}});
+      } else if (resourceStatus === "deleted") {
+        this.$message.warning("该资源已删除");
+      } else if (resourceStatus === "requestFailed") {
+        this.$error("读取资源失败", res);
+      }
     }
   },
 };
