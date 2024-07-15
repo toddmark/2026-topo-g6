@@ -16,7 +16,7 @@ export default {
       return this.current.abstraction == "0";
     },
     showExport() {
-      if (['network', 'switch'].includes(this.current.name)) {
+      if (['network', 'switch', 'ipDevice'].includes(this.current.name)) {
         return true
       } else if (this.currentNode.level == 2 && ['server', 'webcam', 'plc', 'PhysicalLink'].includes(this.current.name)) {
         return true
