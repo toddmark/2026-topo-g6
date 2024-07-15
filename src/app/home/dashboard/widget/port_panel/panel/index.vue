@@ -1377,10 +1377,10 @@ export default {
     openMenu(item, e) {
       const child = document.body.querySelector('.html-port-detail-tooltip')
       child && document.body.removeChild(child);
-      const portMenu = document.body.querySelector('.port-panel-context-menu')
+      const portMenu = document.body.querySelector('.port-panel-context-menu-custom')
       portMenu && document.body.removeChild(portMenu);
       const div = document.createElement('div')
-      div.className = "port-panel-context-menu";
+      div.className = "port-panel-context-menu-custom";
       const ul = document.createElement('ul')
       ul.className = "port-panel-context-menu-ul"
       const statusLi = document.createElement('li')
@@ -1450,7 +1450,7 @@ export default {
       this.dialogEditDescVisible = true
     },
     hideCustomMenu(e) {
-      const menus = document.body.querySelectorAll(".port-panel-context-menu");
+      const menus = document.body.querySelectorAll(".port-panel-context-menu-custom");
       if(menus && menus.length > 0) {
         for(const _menu of menus) {
           if(!_menu.contains(e.target)) {
@@ -1766,7 +1766,7 @@ export default {
     background: var(--tags-view-custom-menu-ul-bg);
   }
 }
-.port-panel-context-menu {
+.port-panel-context-menu, .port-panel-context-menu-custom {
   width: 140px;
   background: var(--basic-bg-color);
   box-shadow: 0px 0px 6px 0px rgba(0,0,0,0.2);
