@@ -3,6 +3,9 @@ export const getManagementTableConfig = (params = {}) => {
 
   return {
     selectMode: "multi",
+    refresh: {
+      topics: "config_update_log_change"
+    },
     columns: [
       {
         name: "resourceLabel",
