@@ -217,7 +217,7 @@
                   <hite-input v-if="propForm.defaultValue == '${CURRENT_TIMESTAMP}'" v-model="propForm.defaultValue"
                     disabled></hite-input>
                   <el-date-picker v-else v-model="propForm.defaultValue" type="datetime"
-                    value-format="yyyy-MM-dd HH:mm:ss" placeholder="选择日期时间"></el-date-picker>
+                    value-format="yyyy-MM-dd HH:mm:ss" placeholder="选择日期时间" class="time-picker"></el-date-picker>
                 </el-col>
                 <el-col :span="8" style="padding-left: 10px">
                   <el-checkbox v-model="defaultDate">当前时间</el-checkbox></el-col>
@@ -532,5 +532,13 @@
   margin-right: 24px;
   flex: 1;
   overflow: auto;
+}
+.time-picker {
+  width: 100%;
+  ::v-deep {
+    .el-input__prefix {
+      line-height: 32px;
+    }
+  }
 }
 </style>

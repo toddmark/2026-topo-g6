@@ -172,6 +172,11 @@
       .time-picker {
         flex: 1;
       }
+      ::v-deep {
+        .el-input__prefix {
+          line-height: 32px;
+        }
+      }
       .separator {
         color: var(--basic-font-color);
         padding-left: 2px;
