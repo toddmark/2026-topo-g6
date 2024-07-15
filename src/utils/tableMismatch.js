@@ -17,22 +17,23 @@ Object.assign(Table.methods, {
     // shiftKey为横向滚动
     if (!shiftKey) {
       const { fixedWrapper, rightFixedWrapper } = this.$refs;
-      if (fixedWrapper) {
-        const fixedBodyWrapper = fixedWrapper.querySelector(
-          ".el-table__fixed-body-wrapper"
-        );
-        if (fixedBodyWrapper) {
-          event.preventDefault();
-          fixedBodyWrapper.scrollBy({
-            left: event.deltaX,
-            top: event.deltaY,
-          });
-          this.$refs.bodyWrapper.scrollBy({
-            left: event.deltaX,
-            top: event.deltaY,
-          });
-        }
-      }
+
+      // if (fixedWrapper) {
+      //   const fixedBodyWrapper = fixedWrapper.querySelector(
+      //     ".el-table__fixed-body-wrapper"
+      //   );
+      //   if (fixedBodyWrapper) {
+      //     event.preventDefault();
+      //     fixedBodyWrapper.scrollBy({
+      //       left: event.deltaX,
+      //       top: event.deltaY,
+      //     });
+      //     this.$refs.bodyWrapper.scrollBy({
+      //       left: event.deltaX,
+      //       top: event.deltaY,
+      //     });
+      //   }
+      // }
       if (rightFixedWrapper) {
         const fixedBodyWrapper = rightFixedWrapper.querySelector(
           ".el-table__fixed-body-wrapper"
