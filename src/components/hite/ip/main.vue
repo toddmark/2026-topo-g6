@@ -219,6 +219,7 @@
     .native-input {
       flex: 1;
       min-width: 30px;
+      height: 30px;
       border: none;
       background: var(--input-bg-color);
       color: var(--basic-font-color);
@@ -231,7 +232,7 @@
     .dot {
       display: inline-block;
       width: 2px;
-      height: 32px;
+      height: 30px;
       line-height: 30px;
       margin-left: 3px;
       margin-right: 3px;
