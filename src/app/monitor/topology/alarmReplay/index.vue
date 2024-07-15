@@ -87,7 +87,11 @@
           </hite-col>
           <hite-col :span="24">
             <div class="time">
-              <span>{{ currentTime }}</span>
+              <span>{{
+                typeof currentTime === "number"
+                  ? timestampToDate(currentTime)
+                  : currentTime
+              }}</span>
               <span>{{ timeRange ? timeRange[1] : "" }}</span>
             </div>
           </hite-col>
@@ -164,6 +168,7 @@
 
 <script>
 import G6 from "@antv/g6";
+import moment from "moment";
 
 import { getTopology, alarmPlayback } from "@/api/topology";
 import AlarmLabel from "@/app/components/alarm/label";
@@ -197,9 +202,10 @@ export default {
       ],
       topoData: { edges: [], combos: [], nodes: [] },
       graph: null,
-      currentTime: new Date().toLocaleString().replaceAll("/", "-"),
+      currentTime: this.timestampToDate(Date.now()),
       timeRange: "",
       interval: 2,
+      playTimer: null,
       topologyId: "",
       play: false,
       slider: 0,
@@ -276,6 +282,10 @@ export default {
         this.getTopology(params.id);
       }
     },
+
+    page(newVal) {
+      this.updateGraphByAlarmList(newVal);
+    },
   },
 
   mounted() {
@@ -291,6 +301,9 @@ export default {
   },
 
   methods: {
+    timestampToDate(str) {
+      return moment(str).format("YYYY-MM-DD HH:mm:ss");
+    },
     loadPage(config) {},
     getTopology(id) {
       this.topologyId = id;
@@ -382,17 +395,31 @@ export default {
 
     alarmPlay() {
       this.play = !this.play;
+
       if (this.play) {
-        this.operate = "";
-        alarmPlayback({
-          currentTime: this.currentTime,
-          playNextTime: this.playNextTime,
-          rangStartTime: this.timeRange[0],
-          rangEndTime: this.timeRange[1],
-          topologyId: Number(this.topologyId),
-          operate: this.operate,
-          alarmType: this.alarmType.join(","),
-        }).then((res) => {});
+        this.playTimer = setInterval(() => {
+          this.currentTime = +new Date(this.currentTime);
+          this.playNextTime = this.currentTime + this.interval * 1000;
+          this.slider = this.currentTime;
+
+          alarmPlayback({
+            currentTime: this.currentTime,
+            playNextTime: this.playNextTime,
+            rangStartTime: this.timeRange[0],
+            rangEndTime: this.timeRange[1],
+            topologyId: Number(this.topologyId),
+            operate: null,
+            alarmType: this.alarmType.join(","),
+          }).then((res) => {
+            const { playNextTime, alarmDataList } = res.data;
+            if (alarmDataList?.length > 0) {
+              this.page = alarmDataList;
+            }
+          });
+          this.currentTime = this.playNextTime;
+        }, 1000);
+      } else {
+        this.clearPlayTimer();
       }
     },
 
@@ -405,8 +432,12 @@ export default {
         +new Date(this.currentTime) > +new Date(this.timeRange[1])
       ) {
         this.$errorTip("没有更多数据了");
+        if (this.playTimer) {
+          this.clearPlayTimer();
+        }
         return;
       }
+
       alarmPlayback({
         currentTime: this.currentTime,
         playNextTime: null,
@@ -420,13 +451,11 @@ export default {
         if (res.data) {
           if (playNextTime) {
             this.slider = playNextTime;
-            this.currentTime = new Date(playNextTime)
-              .toLocaleString()
-              .replaceAll("/", "-");
+            this.currentTime = this.timestampToDate(playNextTime);
           } else {
             this.$errorTip("没有更多数据了");
           }
-          if (alarmDataList.length > 0) {
+          if (alarmDataList?.length > 0) {
             this.graph.getNodes().forEach((item) => {
               item.update({
                 alarmCount: 0,
@@ -440,10 +469,42 @@ export default {
 
     timeRangeChange(val) {
       if (val) {
+        this.slider = +new Date(val[0]);
         this.currentTime = val[0];
       } else {
         this.currentTime = null;
       }
+      this.clearPlayTimer();
+    },
+
+    clearPlayTimer() {
+      if (this.playTimer) {
+        clearInterval(this.playTimer);
+        this.playTimer = null;
+      }
+    },
+
+    updateGraphByAlarmList(alarmList) {
+      const resourceObj = alarmList.reduce((acc, curr) => {
+        if (!acc[curr.resourceId]) {
+          acc[curr.resourceId] = {
+            alarmLevel: [curr.alarmLevel],
+          };
+        } else {
+          acc[curr.resourceId].alarmLevel.push(curr.alarmLevel);
+        }
+        return acc;
+      }, {});
+      const effectResourceId = Object.keys(resourceObj);
+      this.graph.getNodes().forEach((item) => {
+        const model = item.getModel();
+        if (effectResourceId.includes(model.resourceId?.toString())) {
+          item.update({
+            alarmCount: resourceObj[model.resourceId].alarmLevel.length,
+            maxLevel: Math.max(resourceObj[model.resourceId].alarmLevel),
+          });
+        }
+      });
     },
   },
 };
@@ -481,6 +542,7 @@ export default {
   .current-time {
   }
   .slider {
+    pointer-events: none;
     width: 95%;
     margin: 0 auto;
   }
