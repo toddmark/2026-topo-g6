@@ -293,12 +293,6 @@
       "path": "view/:meta/:id",
       "url": "resource/db/view.vue",
       "title": "资源详情"
-    },
-    {
-      "name": "resourceShow",
-      "path": "show/:meta/:id",
-      "url": "resource/db/show.vue",
-      "title": "资源展示"
     }
   ],
   "assetDB": [

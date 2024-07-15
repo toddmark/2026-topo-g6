@@ -245,7 +245,7 @@ export default {
             width: 120,
             type: "router",
             router: {
-              name: "resourceShow",
+              name: "resourceView",
               params: [
                 { paramKey: "meta", key: "resourceClass" },
                 { template: "resource" },
