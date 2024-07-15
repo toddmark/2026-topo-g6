@@ -446,7 +446,7 @@
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeEditVlanDialog">取消</hite-button>
-        <hite-button @click="confirmEditVlan">确定</hite-button>
+        <hite-button @click="confirmEditVlan" :disabled="editPortForm.currItem == null || (editPortForm.value == editPortForm.currItem.vlan)">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-dialog title="修改端口描述" :visible.sync="dialogEditDescVisible" width="560px" height="336px" @close="closeEditDescDialog">
@@ -462,7 +462,7 @@
       </div>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeEditDescDialog">取消</hite-button>
-        <hite-button @click="confirmEditDesc">确定</hite-button>
+        <hite-button @click="confirmEditDesc" :disabled="editPortForm.currItem == null || (editPortForm.value == editPortForm.currItem.description)">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency"
@@ -557,7 +557,8 @@ export default {
         resourceId: this.settingData.resourceId,
         portIndex: null,
         type: '', // alias 端口描述; vlan vlan; adminStatus 管理状态
-        value: '' 
+        value: '',
+        currItem: null
       },
       editPortRules: {
         value: [
@@ -638,6 +639,7 @@ export default {
             _this.editPortForm.type = 'vlan'
             _this.editPortForm.portIndex = model.portData.index
             _this.editPortForm.value = model.portData.vlan
+            _this.editPortForm.currItem = model.portData
             _this.dialogEditVlanVisible = true
           } else if (opType != null && opType == 'ifAdminStatus') {
             const model = item.getModel()
@@ -651,6 +653,7 @@ export default {
               _this.editPortForm.type = 'adminStatus'
               _this.editPortForm.portIndex = data.index
               _this.editPortForm.value = data.ifAdminStatus == 1? 2: 1
+              _this.editPortForm.currItem = model.portData
               const params = {..._this.editPortForm, indicatorName: 'ifstream'}
               //调用端口禁用/启用接口
               resourceService.updatePort(params).then(res => {
@@ -683,6 +686,7 @@ export default {
             _this.editPortForm.type = 'alias'
             _this.editPortForm.portIndex = model.portData.index
             _this.editPortForm.value = model.portData.description
+            _this.editPortForm.currItem = model.portData
             _this.dialogEditDescVisible = true
           }
         },
@@ -713,6 +717,7 @@ export default {
       this.editPortForm.type = ''
       this.editPortForm.portIndex = null
       this.editPortForm.value = null
+      this.editPortForm.currItem = null
       this.dialogEditVlanVisible = false
     },
     confirmEditVlan() {
@@ -746,6 +751,7 @@ export default {
       this.editPortForm.type = ''
       this.editPortForm.portIndex = null
       this.editPortForm.value = ''
+      this.editPortForm.currItem = null
       this.dialogEditDescVisible = false
     },
     confirmEditDesc() {
@@ -1410,6 +1416,7 @@ export default {
         this.editPortForm.type = 'adminStatus'
         this.editPortForm.portIndex = data.index
         this.editPortForm.value = data.ifAdminStatus == 1? 2: 1
+        this.editPortForm.currItem = data
         const params = {...this.editPortForm, indicatorName: 'ifstream'}
         //调用端口禁用/启用接口
         resourceService.updatePort(params).then(res => {
@@ -1441,12 +1448,14 @@ export default {
       this.editPortForm.type = 'vlan'
       this.editPortForm.portIndex = item.index
       this.editPortForm.value = item.vlan
+      this.editPortForm.currItem = item
       this.dialogEditVlanVisible = true
     },
     opEditDesc(item) {
       this.editPortForm.type = 'alias'
       this.editPortForm.portIndex = item.index
       this.editPortForm.value = item.description
+      this.editPortForm.currItem = item
       this.dialogEditDescVisible = true
     },
     hideCustomMenu(e) {
