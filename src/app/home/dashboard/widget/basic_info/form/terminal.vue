@@ -99,12 +99,12 @@
             <td>{{ form.hwVersion }}</td>
           </hite-tooltip>
         </tr>
-        <tr class="tr">
+        <tr class="tr-auto">
           <th style="border-bottom: 0 none; vertical-align: top;">描述</th>
           <el-tooltip effect="dark" :content="form.systemDesc" :disabled="!showTooltip" placement="top-start">
             <td colspan="3" style="padding-left: 0; padding-right: 0; border-bottom: 0 none;">
               <textarea readonly class="mul-line-textarea" ref="systemDesc"
-                :style="'padding-top:4px;border-bottom: ' + borderBottom + 'px solid transparent;-webkit-line-clamp:' + lineClampNum + ';height:' + remarkTdHeight + 'px;'">
+                :style="'border-bottom: ' + borderBottom + 'px solid transparent;-webkit-line-clamp:' + lineClampNum">
               </textarea>
             </td>
           </el-tooltip>
@@ -153,22 +153,20 @@ export default {
         alarmList: []
       },
       isBeeper: false,
-      lineClampNum: 3,
-      remarkTdHeight: 36,
-      borderBottom: 4,
+      lineClampNum: 1,
+      borderBottom: 0,
       showTooltip: false
     };
   },
   mounted() {
+    this.initRemarkTd()
     this.init();
   },
   methods: {
     init() {
-      this.$nextTick(() => {
-        this.repaintTable().then(() => {
-          this.$watchSizeChanged(this.$refs.tableBody, this.resetRemarkTd, 200);
-          this.isBeeper = true
-        })
+      this.repaintTable().then(() => {
+        this.$watchSizeChanged(this.$refs.tableBody, this.resetRemarkTd, 200);
+        this.isBeeper = true
       })
     },
     repaintTable() {
@@ -188,11 +186,15 @@ export default {
         }
       })
     },
+    initRemarkTd() {
+      const height = this.$refs.systemDesc.offsetHeight
+      this.lineClampNum = parseInt((height - 4) / 26)
+      this.borderBottom = height - 4 - this.lineClampNum * 26
+    },
     resetRemarkTd() {
-      const height = this.$refs.tableBody.offsetHeight
-      this.remarkTdHeight = height - 6 * 37 - 1
-      this.lineClampNum = parseInt(this.remarkTdHeight / 26)
-      this.borderBottom = this.remarkTdHeight - 4 - this.lineClampNum * 26
+      const height = this.$refs.systemDesc.offsetHeight
+      this.lineClampNum = parseInt((height - 4) / 26)
+      this.borderBottom = height - 4 - this.lineClampNum * 26
       this.$nextTick(() => {
         this.measureTextHeight()
       })

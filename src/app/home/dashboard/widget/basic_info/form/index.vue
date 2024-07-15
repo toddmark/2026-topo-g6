@@ -63,6 +63,7 @@ export default {
           height: 100%;
           overflow: hidden;
           .tr {
+            height: 37px;
             >th, >td {
               padding-top: 0;
               padding-bottom: 0;
@@ -101,13 +102,54 @@ export default {
                 border-top: 0 none;
               }
             }
+          }
+          .tr-auto {
+            >th, >td {
+              padding-top: 0;
+              padding-bottom: 0;
+              padding-left: 12px;
+              padding-right: 12px;
+              font-size: 14px;
+              font-weight: 400;
+              color: var(--basic-font-color);
+              vertical-align: middle;
+              border: solid 1px var(--el-collapse-item-border-color);
+            }
+            th {
+              width: 95px;
+              font-weight: 600;
+              line-height: 36px;
+              text-align: left;
+              white-space: nowrap;
+              background: var(--el-collapse-item__header-bg);
+              &:first-of-type {
+                border-left: 0 none;
+              }
+            }
+            td {
+              line-height: 26px;
+              text-align: left;
+              overflow: hidden; 
+              white-space: nowrap;
+              text-overflow: ellipsis;
+              background: var(--basic-bg-color);
+              &:last-of-type {
+                border-right: 0 none;
+              }
+            }
+            &:first-of-type {
+              >th, >td {
+                border-top: 0 none;
+              }
+            }
             .mul-line-textarea {
               display: block;
               margin: 0;
               width: 100%;
-              // height: 70px;
+              height: 100%;
               padding-left: 12px;
               padding-right: 12px;
+              padding-top:4px;
               padding-bottom: 0px;
               line-height: 26px;
               font-size: 14px;
