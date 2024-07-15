@@ -12,11 +12,11 @@
       <div slot="header" class="msg-header">
         <div class="msg-header-item">
           <i class="icon-item iconfont" title="全部已读">&#xe636;</i>
-          <hite-button style="margin-left: 3px; margin-right: 16px;" type="text" @click="readAll">全部已读</hite-button>
+          <hite-button class="operation-btn operation-btn-read-all" type="text" @click="readAll">全部已读</hite-button>
         </div>
         <div class="msg-header-item">
           <i class="icon-item iconfont" title="全部消息">&#xe635;</i>
-          <hite-button style="margin-left: 3px;" type="text" @click="toAll">全部消息</hite-button>
+          <hite-button class="operation-btn operation-btn-message" type="text" @click="toAll">全部消息</hite-button>
         </div>
       </div>
       <div class="msg-body">
@@ -70,12 +70,7 @@
       <div class="more-message" v-if="list && list.length > 0">
         <p>
           <span @click="goHomeMessage" class="more-text">
-            <i class="more-icon el-icon-d-arrow-right"></i><br/>
-            <a
-              style="color:#18AFFF;"
-              >
-              更多
-            </a>
+            <a style="color: #18afff"> 更多 </a>
           </span>
         </p>
       </div>
@@ -372,29 +367,40 @@ export default {
     top: 55px;
     right: 2px;
     z-index: 6000;
-    padding: 8px 16px 8px 16px;
+    padding: 0 16px;
     background: var(--basic-bg-color);
     box-shadow: var(--msg-card-box-shadow);
     border: 1px solid var(--msg-card-border-color);
 
     .el-card__header {
-      padding: 0;
+      padding: 16px 0 8px 0;
       border-bottom: 1px solid var(--msg-card__header_border-bottom);
+    }
+    .el-card__body {
+      padding: 4px 0px 0px !important;
     }
     .msg-header {
       display: flex;
       justify-content: flex-start;
       align-items: center;
       .msg-header-item {
-        height: 38px;
         font-size: 14px;
         font-weight: 400;
         color: var(--msg-header-item-color);
-        line-height: 38px;
         display: flex;
         align-items: center;
+        .operation-btn {
+          margin-left: 3px;
+          padding: 0;
+          height: 22px;
+          line-height: 22px;
+          &.operation-btn-read-all {
+            margin-right: 8px;
+          }
+        }
         .icon-item {
           font-size: 16px;
+          height: 16px;
         }
       }
     }
@@ -410,8 +416,8 @@ export default {
           margin-bottom: 8px;
         }
         .msg-content {
-          padding: 6px 20px;
-          border-radius: 2px 2px 2px 2px;
+          padding: 8px 16px;
+          border-radius: 4px;
           position: relative;
           background-color: var(--user-message-content-bg);
           .msg-content-row {
@@ -420,7 +426,7 @@ export default {
             align-items: center;
             cursor: pointer;
             .msg-content-icon {
-              margin-right: 20px;
+              margin-right: 16px;
               .message-icon {
                 width: 24px;
                 height: 24px;
@@ -430,12 +436,17 @@ export default {
               font-size: 14px;
               font-weight: 400;
               color: var(--basic-font-color);
-              line-height: 26px;
               flex: 1;
               overflow: hidden;
               word-break: break-all;
               .msg-content-text-row {
                 overflow: hidden;
+                height: 22px;
+                line-height: 22px;
+                margin-top: 4px;
+                &:first-child {
+                  margin-top: 0;
+                }
                 .content-label {
                   font-weight: 600;
                   float: left;
@@ -456,6 +467,7 @@ export default {
             right: 6px;
             color: #39ADFF;
             font-size: 12px;
+            height: 12px;
             cursor: pointer;
           }
         }
@@ -483,6 +495,7 @@ export default {
       }
     }
     .more-message {
+      padding: 5px 0;
       p {
         text-align: center;
         .more-text {
