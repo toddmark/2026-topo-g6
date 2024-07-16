@@ -34,7 +34,8 @@
 
 .monaco-diif-lines-info {
   display: flex;
-  margin-top: 4px;
+  padding-top: 4px;
+  background: var(--basic-bg-color);
   .lines-count {
     flex: 1;
     line-height: 22px;

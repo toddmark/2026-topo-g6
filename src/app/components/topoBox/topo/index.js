@@ -1,5 +1,5 @@
 import G6 from "@antv/g6";
-import { timeoutPromise } from "@/utils/index.js";
+import { timeoutPromise, getObject } from "@/utils/index.js";
 import utils from "@/utils/utils";
 import ResizeObserverUtil from "@/utils/resizeObserverUtil.js";
 const { uuid } = utils;
@@ -49,6 +49,9 @@ export default {
       const { topoDom: container, minimapDom: minimapContainer } = this.$refs;
       const width = container.scrollWidth;
       const height = container.scrollHeight || 500;
+      const _customConfig = getObject(this.initParams._customConfig);
+      const { labelColor } = _customConfig;
+      const backgroundSet = getObject(_customConfig.backgroundSet);
       const config = {
         container,
         minimapContainer,
@@ -57,10 +60,11 @@ export default {
         ...this.initParams,
       };
 
-      this.G6UtilIns.regist();
+      const registOptions = { labelColor };
+      this.G6UtilIns.regist(registOptions);
       this.G6UtilIns.init(config);
 
-      const graph = this.G6UtilIns.graph;
+      const graph = this.G6UtilIns.getGraph();
 
       this.initEvents(config);
 
@@ -68,6 +72,8 @@ export default {
 
       graph.data(this.data);
       graph.render();
+
+      this.G6UtilIns.setBg({ backgroundSet });
     },
     initEvents(config) {
       const { maxZoom = 1 } = config;
@@ -85,7 +91,11 @@ export default {
         const currentZoom = graph.getZoom();
 
         if (currentZoom > maxZoom) {
-          graph.zoomTo(maxZoom);
+          const center = {
+            x: graph.getWidth() / 2,
+            y: graph.getHeight() / 2,
+          };
+          graph.zoomTo(maxZoom, center);
         }
 
         graph.off("afterrender");

@@ -22,6 +22,12 @@
                 <ip-picker
                   v-model="config.params.ipAddress"
                   :meta="config.props.metaClass"
+                  need-fetch-credential
+                  :autoFetchCredential="config.props.autoFetchCredential"
+                  :defaultResourceId="config.props.defaultResourceId"
+                  :protocols="['wmic']"
+                  :readonlys="[started, started, started, started]"
+                  @resource-change="ipPickerResourceChange"
                 />
               </hite-form-item>
             </hite-col>
@@ -82,6 +88,7 @@
 import toolService from "@/api/operation/toolService.js";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import ipPicker from "@/app/components/ip-picker/index.vue";
+import { getObject } from "@/utils/index";
 import { validateIp } from "@/components/hite/ip/rule";
 import { getDefaultConfig } from "../utils/config";
 
@@ -178,7 +185,25 @@ export default {
           .finally(() => {
             this.started = false;
           });
-      });
+      })
+      .catch(() => {});
+    },
+    handleCredentialSelect(credential) {
+      if (credential) {
+        const parameters = getObject(credential.parameters);
+        this.config.params.userName = parameters.username;
+        this.config.params.password = parameters.password;
+      } else {
+        this.config.params.userName = "";
+        this.config.params.password = "";
+        this.$nextTick(() => {
+          this.$refs.form.clearValidate();
+        });
+      }
+    },
+    ipPickerResourceChange({ credentials }) {
+      const { wmic: credential } = credentials;
+      this.handleCredentialSelect(credential);
     },
   },
 };

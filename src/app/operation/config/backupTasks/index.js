@@ -228,7 +228,16 @@ export default {
       this.execDialog.visible = true;
       this.execDialog.loading = true;
       this.execDialog.row = row;
-      this.execDialog.title = "立即执行";
+
+      const ifExcuting = row.status === "1";
+
+      if (ifExcuting) {
+        this.execDialog.showSelection = false;
+        this.execDialog.title = "正在执行";
+      } else {
+        this.execDialog.showSelection = true;
+        this.execDialog.title = "立即执行";
+      }
 
       queryExecResourceList(row)
         .then((params) => {
@@ -238,12 +247,34 @@ export default {
           this.execDialog.loading = false;
         });
     },
+    execRuleSuccess() {
+      const row = this.execDialog.row;
+      row.status = "1";
+      this.openExecDialog(row);
+    },
+    stopRuleSuccess() {
+      const row = this.execDialog.row;
+      row.status = "0";
+      this.openExecDialog(row);
+    },
+    execCompleted() {
+      this.execDialog.showBtn = false;
+      this.execDialog.title = "执行完成";
+      this.refresh();
+    },
+    fetchResult() {
+      const row = this.execDialog.row;
+      queryExecResourceList(row).then((params) => {
+        this.execDialog.resourceList = params;
+      });
+    },
     openLastResult(row) {
       this.execDialog.visible = true;
       this.execDialog.loading = true;
       this.execDialog.row = row;
       this.execDialog.showBtn = false;
-      this.execDialog.title = "最近结果";
+      this.execDialog.showSelection = false;
+      this.execDialog.title = "任务执行日志";
 
       getLastTask(row)
         .then((params) => {

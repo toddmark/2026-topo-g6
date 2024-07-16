@@ -4,8 +4,8 @@
       <div class="btns-wrapper">
         <hite-button @click="goback">返回</hite-button>
         <hite-button @click="save" :disabled="!unsave">保存</hite-button>
-        <hite-button permission="monitor:program:add" @click="goAdd">新增</hite-button>
         <hite-button v-if="ifShowTestBtn" key="test" permission="monitor:program:test" @click="openTest">测试</hite-button>
+        <hite-button permission="monitor:program:add" @click="goAdd">新增</hite-button>
       </div>
       <section class="main-content">
         <hite-form

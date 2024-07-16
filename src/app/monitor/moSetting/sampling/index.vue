@@ -2,40 +2,44 @@
   <div class="container">
     <div class="main-wrapper">
       <div class="main-content">
-        <hite-button class="btn" v-permission="['monitor:sampling:add']" @click="addClick">新增</hite-button>
-        <hite-static-table ref="samplingTable" default-expand-all :config="tableConfig" :value="page">
-          <template v-slot:row="data">
-            <span
-              v-if="data.column.name === 'status'"
-              :class="getTramAlarmStatusColor(data.row.status)"
-            >
-              {{ data.row.status === "1" ? "启用" : "停用" }}
-            </span>
-            <span
-              v-if="data.column.name === 'runningStatus'"
-              :class="getTramAlarmStatusColor(data.row.runningStatus)"
-            >
-              {{ data.row.runningStatus === "1" ? "在线" : "离线" }}
-            </span>
-          </template>
-          <template v-slot:expand="expand">
-            <hite-static-table
-              ref="childTable"
-              :config="childTableConfig"
-              :value="getChildTablePage(expand)"
-              no-hover
-            >
-              <template v-slot:row="data">
-                <span
-                  v-if="data.column.name === 'enable'"
-                  :class="getTramEnableColor(data.row)"
-                >
-                  {{ getTramEnableText(data.row) }}
-                </span>
-              </template>
-            </hite-static-table>
-          </template>
-        </hite-static-table>
+        <div>
+          <hite-button class="btn" v-permission="['monitor:sampling:add']" @click="addClick">新增</hite-button>
+        </div>
+        <div class="table-wrapper" ref="tableWrapper">
+          <hite-static-table ref="samplingTable" :config="tableConfig" :value="page" :adaptive="true">
+            <template v-slot:row="data">
+              <span
+                v-if="data.column.name === 'status'"
+                :class="getTramAlarmStatusColor(data.row.status)"
+              >
+                {{ data.row.status === "1" ? "启用" : "停用" }}
+              </span>
+              <span
+                v-if="data.column.name === 'runningStatus'"
+                :class="getTramAlarmStatusColor(data.row.runningStatus)"
+              >
+                {{ data.row.runningStatus === "1" ? "在线" : "离线" }}
+              </span>
+            </template>
+            <template v-slot:expand="expand">
+              <hite-static-table
+                ref="childTable"
+                :config="childTableConfig"
+                :value="getChildTablePage(expand)"
+                no-hover
+              >
+                <template v-slot:row="data">
+                  <span
+                    v-if="data.column.name === 'enable'"
+                    :class="getTramEnableColor(data.row)"
+                  >
+                    {{ getTramEnableText(data.row) }}
+                  </span>
+                </template>
+              </hite-static-table>
+            </template>
+          </hite-static-table>
+        </div>
       </div>
     </div>
     <hite-dialog class="common-dialog" :visible.sync="add.visible" title="新增采集器" width="65%" top="9vh" :show-close="true" @close="closeAdd">
@@ -300,12 +304,20 @@
 </script>
 
 <style lang="scss" scoped>
-.main-content {
-  .btn {
-    height: 32px;
+.container {
+  .main-wrapper {
+    .main-content {
+      .btn {
+        height: 32px;
+      }
+      display: flex;
+      flex-direction: column;
+      .table-wrapper {
+        margin-top: 10px;
+        flex: 1;
+        overflow: hidden;
+      }
+    }
   }
-}
-.static-table-container {
-  margin-top: 10px;
 }
 </style>

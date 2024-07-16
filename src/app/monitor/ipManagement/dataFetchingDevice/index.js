@@ -56,9 +56,10 @@ export default {
             },
           },
           {
-            name: "manufacturer",
+            name: "metaClass",
             label: "厂商",
-            type: "meta",
+            type: "enum",
+            enum: "network_manufacturer",
             width: 131,
             widthFixed: true,
           },

@@ -64,6 +64,8 @@ export const getSnmpConfig = () => {
     props: {
       visitKeyItems: null,
       metaClass: void 0,
+      autoFetchCredential: false,
+      defaultResourceId: void 0,
     },
   };
 };
@@ -88,6 +90,8 @@ export const getSSHConfig = () => {
     },
     props: {
       metaClass: void 0,
+      autoFetchCredential: false,
+      defaultResourceId: void 0,
     },
   };
 };
@@ -111,6 +115,8 @@ export const getOpcUaConfig = () => {
     },
     props: {
       metaClass: void 0,
+      autoFetchCredential: false,
+      defaultResourceId: void 0,
     },
   };
 };
@@ -134,6 +140,8 @@ export const getTelnetConfig = () => {
     },
     props: {
       metaClass: void 0,
+      autoFetchCredential: false,
+      defaultResourceId: void 0,
     },
   };
 };
@@ -160,6 +168,8 @@ export const getOnvifConfig = () => {
       showVideo: true,
       showExcuteResult: false,
       showCredential: true,
+      autoFetchCredential: false,
+      defaultResourceId: void 0,
     },
   };
 };
@@ -196,6 +206,8 @@ export const getSnmpConnConfig = () => {
     props: {
       visitKeyItems: null,
       metaClass: void 0,
+      autoFetchCredential: false,
+      defaultResourceId: void 0,
     },
   };
 };
@@ -235,6 +247,8 @@ export const getWinrmConfig = () => {
     },
     props: {
       metaClass: void 0,
+      autoFetchCredential: false,
+      defaultResourceId: void 0,
     },
   };
 };
@@ -257,6 +271,8 @@ export const getWmicConfig = () => {
     },
     props: {
       metaClass: void 0,
+      autoFetchCredential: false,
+      defaultResourceId: void 0,
     },
   };
 };

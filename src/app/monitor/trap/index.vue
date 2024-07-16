@@ -19,8 +19,8 @@
       <div class="rightsideBody" slot="rightside">
         <div class="right-flexible-wrapper">
           <hite-main-table ref="table" v-model="tableTab" v-if="showTable" :page="page" @load="queryTrapList">
-            <template #headers>     
-              <hite-button @click="settingTrap">设置</hite-button>
+            <template #headers>
+              <!-- <hite-button @click="settingTrap">设置</hite-button> -->
               <hite-button @click="batchDelTrap" permission="monitor:trap:del">删除</hite-button>
             </template>
             <template v-slot:row="data">

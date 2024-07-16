@@ -9,7 +9,13 @@ const defaultConfigDialog = {
     selectMode: "multi",
     columns: [
       { name: "ip", label: "管理IP", width: 160 },
-      { name: "manufacturer", label: "厂商", type: "meta", width: 160 },
+      {
+        name: "metaClass",
+        label: "厂商",
+        type: "enum",
+        enum: "network_manufacturer",
+        width: 160,
+      },
       { name: "model", label: "型号", width: 160 },
     ],
     sort: { column: "id", order: "desc" },
@@ -19,11 +25,12 @@ const defaultConfigDialog = {
   selectedTableConfig: {
     selectMode: "multi",
     columns: [
-      { name: "ip", label: "管理IP", width: 160},
+      { name: "ip", label: "管理IP", width: 160 },
       {
-        name: "manufacturer",
+        name: "metaClass",
         label: "厂商",
-        type: "meta",
+        type: "enum",
+        enum: "network_manufacturer",
         width: 160,
       },
       {

@@ -22,7 +22,12 @@
                 <ip-picker
                   v-model="config.params.ipAddress"
                   :meta="config.props.metaClass"
-                  @selection-change="handleIpAddressChange"
+                  need-fetch-credential
+                  :autoFetchCredential="config.props.autoFetchCredential"
+                  :defaultResourceId="config.props.defaultResourceId"
+                  :protocols="['opcua']"
+                  :readonlys="[started, started, started, started]"
+                  @resource-change="ipPickerResourceChange"
                 />
               </hite-form-item>
             </hite-col>
@@ -57,7 +62,7 @@
               </hite-form-item>
             </hite-col>
             <hite-col :span="12" v-if="config.params.opcuaAuthType==2">
-              <hite-form-item label="用户名" prop="userName" key="userName">
+              <hite-form-item label="用户名" prop="username" key="username">
                 <hite-input
                   v-model="config.params.username"
                   placeholder="请输入"
@@ -128,6 +133,7 @@ import toolService from "@/api/operation/toolService.js";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import ipPicker from "@/app/components/ip-picker/index.vue";
 import { validateIp } from "@/components/hite/ip/rule";
+import { getObject } from "@/utils/index";
 import { fetchCredential } from "../utils/requestWrapper";
 import { getDefaultConfig } from "../utils/config";
 import { protocolOptions,opcuaAuthTypes,opcuaSecurityPolicies,opcuaMessageSecurityModes } from "../utils/constant";
@@ -255,22 +261,32 @@ export default {
           .finally(() => {
             this.started = false;
           });
-      });
+      })
+      .catch(() => {});
     },
     handleVxtermClose() {
       this.xtermVisiable = false;
       this.result = false;
       this.closeTool();
     },
-    async handleIpAddressChange(selectedItem) {
-      const resourceId = selectedItem.id;
-      const res = await fetchCredential({ resourceId, type: "ssh" });
-
-      if (!res) return;
-
-      this.config.params.userName = res.data.parameters.username;
-      this.config.params.password = res.data.parameters.password;
-      this.config.params.port = res.data.parameters.port;
+    handleCredentialSelect(credential) {
+      if (credential) {
+        const parameters = getObject(credential.parameters);
+        this.config.params.username = parameters.username;
+        this.config.params.password = parameters.password;
+        this.config.params.port = parameters.port;
+      } else {
+        this.config.params.username = "";
+        this.config.params.password = "";
+        this.config.params.port = void 0;
+        this.$nextTick(() => {
+          this.$refs.form.clearValidate();
+        });
+      }
+    },
+    ipPickerResourceChange({ credentials }) {
+      const { opcua: credential } = credentials;
+      this.handleCredentialSelect(credential);
     },
   },
 };

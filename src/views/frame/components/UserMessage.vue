@@ -1,6 +1,6 @@
 <template>
   <div class="user-message-container">
-    <el-badge class="userbar-badge" :value="count" :max="99" v-if="count && count > 0">
+    <el-badge class="userbar-badge" is-dot v-if="count && count > 0">
       <div class="msg-wrapper" @click="setShow">
         <i class="iconfont hite-msg">&#xe6c6;</i>
       </div>
@@ -12,52 +12,44 @@
       <div slot="header" class="msg-header">
         <div class="msg-header-item">
           <i class="icon-item iconfont" title="全部已读">&#xe636;</i>
-          <hite-button style="margin-left: 3px; margin-right: 16px;" type="text" @click="readAll">全部已读</hite-button>
+          <hite-button class="operation-btn operation-btn-read-all" type="text" @click="readAll">全部已读</hite-button>
         </div>
         <div class="msg-header-item">
           <i class="icon-item iconfont" title="全部消息">&#xe635;</i>
-          <hite-button style="margin-left: 3px;" type="text" @click="toAll">全部消息</hite-button>
+          <hite-button class="operation-btn operation-btn-message" type="text" @click="toAll">全部消息</hite-button>
         </div>
       </div>
       <div class="msg-body">
         <template v-if="list && list.length > 0">
-          <div class="notice-message" v-for="(item, index) in list" :key="index">
-            <div class="msg-content" :class="getLevelStatusColor(item.level)" v-if="item.type == '1' && item.content.alarmStatus == 'ALARM'">
-              <div class="msg-content-row"  @click="() => clickAlarm(item)">
-                <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-alarm"></svg-icon></div>
-                <div class="msg-content-text">
-                  <div class="msg-content-text-row"><span class="content-label">告警时间：</span><span>{{ item.time }}</span></div>
-                  <div class="msg-content-text-row"><span class="content-label">告警消息：</span><span class="content-info">{{ item.content.content }}</span></div>
+          <div class="notice-message" v-for="item in list" :key="item.id">
+            <div class="msg-content">
+              <div class="msg-content-row" @click="() => clickMsg(item)">
+                <div class="msg-content-icon">
+                  <svg-icon
+                    class="message-icon"
+                    :icon-class="getIconClass(item)"
+                  ></svg-icon>
                 </div>
-              </div>
-              <i class="iconfont msg-close" @click="closeMsg(item)">&#xe63e;</i>
-            </div>
-            <div class="msg-content" :style="theme === 'light'? 'background: rgba(82, 188, 71, 0.15)': 'background: rgba(82, 188, 71, 0.2)'" v-else-if="item.type == '1' && item.content.alarmStatus == 'RECOVER'">
-              <div class="msg-content-row" @click="() => clickAlarm(item)">
-                <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-recover"></svg-icon></div>
                 <div class="msg-content-text">
-                  <div class="msg-content-text-row"><span class="content-label">恢复时间：</span><span>{{ item.time }}</span></div>
-                  <div class="msg-content-text-row"><span class="content-label">告警消息：</span><span class="content-info">{{ item.content.content }}</span></div>
-                </div>
-              </div>
-              <i class="iconfont msg-close" @click="closeMsg(item)">&#xe63e;</i>
-            </div>
-            <div class="msg-content" :style="theme === 'light'? 'background: rgba(82, 188, 71, 0.15)': 'background: rgba(82, 188, 71, 0.2)'" v-else-if="item.type == '2'">
-              <div class="msg-content-row" @click="() => clickReport(item)">
-                <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-report"></svg-icon></div>
-                <div class="msg-content-text">
-                  <div class="msg-content-text-row"><span class="content-label">执行时间：</span><span>{{ item.time }}</span></div>
-                  <div class="msg-content-text-row"><span class="content-label">执行消息：</span><span class="content-info">{{ item.content.content }}</span></div>
-                </div>
-              </div>
-              <i class="iconfont msg-close" @click="closeMsg(item)">&#xe63e;</i>
-            </div>
-            <div class="msg-content" v-else :style="theme === 'light'? 'background: rgba(45, 158, 237, 0.15)': 'background: rgba(45, 158, 237, 0.2)'">
-              <div class="msg-content-row" @click="() => clickAlarm(item)">
-                <div class="msg-content-icon"><svg-icon class="message-icon" icon-class="message-notice"></svg-icon></div>
-                <div class="msg-content-text">
-                  <div class="msg-content-text-row"><span class="content-label">通知时间：</span><span>{{ item.time }}</span></div>
-                  <div class="msg-content-text-row"><span class="content-label">通知消息：</span><span class="content-info">{{ item.content.content }}</span></div>
+                  <div class="msg-content-text-row">
+                    <span class="content-label"
+                      >{{ getContentLabel(item) }}消息：</span
+                    >
+                    <hite-tooltip
+                      effect="dark"
+                      :content="item.content.content"
+                      placement="top"
+                      popper-class="tooltip-message-content-info"
+                    >
+                      <span class="content-info">{{
+                        item.content.content
+                      }}</span>
+                    </hite-tooltip>
+                  </div>
+                  <div class="msg-content-text-row">
+                    <span class="content-label">消息时间：</span
+                    ><span>{{ item.time }}</span>
+                  </div>
                 </div>
               </div>
               <i class="iconfont msg-close" @click="closeMsg(item)">&#xe63e;</i>
@@ -78,12 +70,7 @@
       <div class="more-message" v-if="list && list.length > 0">
         <p>
           <span @click="goHomeMessage" class="more-text">
-            <i class="more-icon el-icon-d-arrow-right"></i><br/>
-            <a
-              style="color:#18AFFF;"
-              >
-              更多
-            </a>
+            <a style="color: #18afff"> 更多 </a>
           </span>
         </p>
       </div>
@@ -97,6 +84,24 @@
 <script>
 import userService from "@/api/userService";
 import { getObject, getArray, tryParse } from "@/utils/index";
+
+const ALARM_TYPE = "1";
+const REPORT_TYPE = "2";
+const CONFIG_TYPE = "3";
+const msgTypeMap = {
+  [ALARM_TYPE]: {
+    label: "告警",
+    iconClass: "message-alarm",
+  },
+  [REPORT_TYPE]: {
+    label: "报表",
+    iconClass: "message-report",
+  },
+  [CONFIG_TYPE]: {
+    label: "配置",
+    iconClass: "message-config",
+  },
+};
 
 export default {
   components: {
@@ -148,6 +153,7 @@ export default {
         this.show = true;
         this.ifLoadingMessage = true;
         try {
+          this.loadTotal()
           await this.loadList();
         } catch(err) {
           console.error(err);
@@ -189,7 +195,7 @@ export default {
         if (this.$store.state.app.supportAutoplayAudio && voiceEnable) {
           if (noticeType === "alarm") {
             this.$refs.alarmAudio.play();
-          } else if (noticeType === "report") {
+          } else {
             this.$refs.reportAudio.play();
           }
         }
@@ -232,7 +238,7 @@ export default {
         this.$error("读取资源失败", res);
       }
     },
-    clickAlarm(item) {
+    clickMsg(item) {
       userService
         .readMessage(item.id)
         .then((res) => {
@@ -240,15 +246,12 @@ export default {
             this.show = false;
             this.loadTotal();
 
-            const ifConfigUpdate = item.type === "3";
-
-            if (ifConfigUpdate) {
-              this.handleResourceClick(item.content);
+            if (item.type == REPORT_TYPE) {
+              this.afterClickReportMsg(item);
+            } else if (item.type == CONFIG_TYPE) {
+              this.afterClickConfigMsg(item);
             } else {
-              this.$toPage({
-                name: "alarmDetail",
-                params: { id: item.messageId },
-              });
+              this.afterClickMsg(item);
             }
           } else {
             // this.$message.error("已读消息失败：" + res.message);
@@ -260,22 +263,22 @@ export default {
           console.log(err);
         });
     },
-    clickReport(item) {
-      userService.readMessage(item.id).then(res => {
-        if (res.status == 200) {
-          this.show = false;
-          this.loadTotal()
-          if (item.content.executeOriginalStatus == "2") {
-            this.$toPage({name: 'reportItemsDetail', params:{id: item.messageId}})
-          }
-        } else {
-          // this.$message.error("已读消息失败：" + res.message);
-          this.$errorTip("已读消息失败：" + res.message);
-          console.log(res);
-        }
-      }).catch(err => {
-        console.log(err);
-      })
+    afterClickMsg(item) {
+      this.$toPage({
+        name: "alarmDetail",
+        params: { id: item.messageId },
+      });
+    },
+    afterClickReportMsg(item) {
+      if (item.content.executeOriginalStatus == "2") {
+        this.$toPage({
+          name: "reportItemsDetail",
+          params: { id: item.messageId },
+        });
+      }
+    },
+    afterClickConfigMsg(item) {
+      this.handleResourceClick(item.content);
     },
     readAll(){
       userService.readAllMessage().then(res => {
@@ -294,20 +297,13 @@ export default {
       this.show = false;
       this.$toPage("message");
     },
-    getLevelStatusColor(level) {
-      if (level == "1") {
-        return this.theme === 'light'? "hint-light": "hint-dark"
-      } else if (level == "2") {
-        return this.theme === 'light'? "general-light": "general-dark"
-      } else if (level == "3") {
-        return this.theme === 'light'? "lurgency-light": "lurgency-dark"
-      } else if (level == "4") {
-        return this.theme === 'light'? "senior-light": "senior-dark"
-      } else if (level == "5") {
-        return this.theme === 'light'? "urgency-light": "urgency-dark"
-      }
-
-      return "";
+    getIconClass(item) {
+      const config = msgTypeMap[item.type];
+      return config ? config.iconClass : "message-notice";
+    },
+    getContentLabel(item) {
+      const config = msgTypeMap[item.type];
+      return config ? config.label : "";
     },
     goHomeMessage() {
       this.show = false;
@@ -344,12 +340,13 @@ export default {
 .user-message-container {
   margin-right: 37px;
   .userbar-badge {
-    .el-badge__content.is-fixed {
-      border: 0 none;
-      top: 8px;
-      right: 13px;
-      height: 20px;
-      line-height: 19px;
+    .el-badge__content.is-dot {
+      width: 10px;
+      height: 10px;
+      border: none;
+      top: 6px;
+      right: 8px;
+      background-color: #F84040;
     }
   }
   .msg-wrapper {
@@ -370,29 +367,40 @@ export default {
     top: 55px;
     right: 2px;
     z-index: 6000;
-    padding: 8px 16px 8px 16px;
+    padding: 0 16px;
     background: var(--basic-bg-color);
     box-shadow: var(--msg-card-box-shadow);
     border: 1px solid var(--msg-card-border-color);
 
     .el-card__header {
-      padding: 0;
+      padding: 16px 0 8px 0;
       border-bottom: 1px solid var(--msg-card__header_border-bottom);
+    }
+    .el-card__body {
+      padding: 4px 0px 0px !important;
     }
     .msg-header {
       display: flex;
       justify-content: flex-start;
       align-items: center;
       .msg-header-item {
-        height: 38px;
         font-size: 14px;
         font-weight: 400;
         color: var(--msg-header-item-color);
-        line-height: 38px;
         display: flex;
         align-items: center;
+        .operation-btn {
+          margin-left: 3px;
+          padding: 0;
+          height: 22px;
+          line-height: 22px;
+          &.operation-btn-read-all {
+            margin-right: 8px;
+          }
+        }
         .icon-item {
           font-size: 16px;
+          height: 16px;
         }
       }
     }
@@ -408,16 +416,17 @@ export default {
           margin-bottom: 8px;
         }
         .msg-content {
-          padding: 6px 20px;
-          border-radius: 2px 2px 2px 2px;
+          padding: 8px 16px;
+          border-radius: 4px;
           position: relative;
+          background-color: var(--user-message-content-bg);
           .msg-content-row {
             display: flex;
             justify-content: flex-start;
             align-items: center;
             cursor: pointer;
             .msg-content-icon {
-              margin-right: 20px;
+              margin-right: 16px;
               .message-icon {
                 width: 24px;
                 height: 24px;
@@ -427,12 +436,17 @@ export default {
               font-size: 14px;
               font-weight: 400;
               color: var(--basic-font-color);
-              line-height: 26px;
               flex: 1;
               overflow: hidden;
               word-break: break-all;
               .msg-content-text-row {
                 overflow: hidden;
+                height: 22px;
+                line-height: 22px;
+                margin-top: 4px;
+                &:first-child {
+                  margin-top: 0;
+                }
                 .content-label {
                   font-weight: 600;
                   float: left;
@@ -441,6 +455,8 @@ export default {
                   word-wrap: break-word;
                   display: block;
                   overflow: hidden;
+                  text-overflow: ellipsis;
+                  white-space: nowrap;
                 }
               }
             }
@@ -451,6 +467,7 @@ export default {
             right: 6px;
             color: #39ADFF;
             font-size: 12px;
+            height: 12px;
             cursor: pointer;
           }
         }
@@ -478,6 +495,7 @@ export default {
       }
     }
     .more-message {
+      padding: 5px 0;
       p {
         text-align: center;
         .more-text {
@@ -496,36 +514,9 @@ export default {
       }
     }
   }
+}
 
-  .urgency-light {
-    background: rgba(248, 64, 64, 0.15) !important;
-  }
-  .senior-light {
-    background: rgba(172, 45, 233, 0.15) !important;
-  }
-  .lurgency-light {
-    background: rgba(248, 130, 64, 0.15) !important;
-  }
-  .general-light {
-    background: rgba(242, 235, 64, 0.15) !important;
-  }
-  .hint-light {
-    background: rgba(68, 178, 255, 0.15) !important;
-  }
-  .urgency-dark {
-    background: rgba(248, 64, 64, 0.2) !important;
-  }
-  .senior-dark {
-    background: rgba(172, 45, 233, 0.2) !important;
-  }
-  .lurgency-dark {
-    background: rgba(248, 130, 64, 0.2) !important;
-  }
-  .general-dark {
-    background: rgba(242, 235, 64, 0.2) !important;
-  }
-  .hint-dark {
-    background: rgba(68, 178, 255, 0.2) !important;
-  }
+.tooltip-message-content-info {
+  z-index: 7010 !important;
 }
 </style>

@@ -79,6 +79,10 @@ export default {
               icon: "edit",
               act: this.edit,
               permission: "configBackup:notice:edit",
+              validate: (row, index) => {
+                const ifSyetem = row.flag === "0";
+                return ifSyetem || row.enable == false;
+              },
             },
             {
               label: "删除",

@@ -74,11 +74,12 @@ export default {
               const sourceContent = sourceData.content;
               const targetTitle = targetData.label;
               const targetContent = targetData.content;
-              const { resourceLabel } = item;
+              const { resourceLabel, ip } = item;
 
               // 将对比结果存储到队列
               this.exportData.exportQueue.push({
                 resourceLabel,
+                ip,
                 sourceTitle,
                 sourceContent,
                 targetTitle,
@@ -117,6 +118,7 @@ export default {
           targetTitle,
           targetContent,
           resourceLabel,
+          ip,
           finishCount,
         } = data;
 
@@ -125,18 +127,18 @@ export default {
         this.exportData.sourceContent = sourceContent;
         this.exportData.targetTitle = targetTitle;
         this.exportData.targetContent = targetContent;
-        this.exportData.fileName = resourceLabel;
+        this.exportData.fileName = resourceLabel || ip;
         this.exportData.exportedCount = finishCount;
       }
     },
     diffShotExpored() {
       console.log("exportQueue diffShotExpored");
-      this.exportData.percentage =
-        this.__toFixed({
-          value:
-            this.exportData.exportedCount / this.exportData.selection.length,
-          fixed: 2,
-        }) * 100;
+      this.exportData.percentage = +this.__toFixed({
+        value:
+          (this.exportData.exportedCount / this.exportData.selection.length) *
+          100,
+        fixed: 0,
+      });
 
       // 导出最后一条，清空数据
       if (this.exportData.percentage === 100) {

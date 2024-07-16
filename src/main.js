@@ -14,6 +14,7 @@ import Hite from "@/components/hite";
 import Template from "@/components/template";
 import keepAlive from "@/components/element-admin/KeepAlive";
 import "@/app/form/material/loader.js";
+import "@/utils/tableMismatch.js";
 
 /** dirctive start **/
 import elDragDialog from "@/directive/el-drag-dialog";

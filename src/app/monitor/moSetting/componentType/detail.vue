@@ -2,9 +2,9 @@
   <div class="container componentTypeDetail-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button @click="goback">返回</hite-button>
-        <hite-button permission="resource:componentType:add" @click="goAdd">新增</hite-button>
-        <hite-button permission="resource:componentType:edit" @click="goEdit" v-if="form.name!== 'Component'">编辑</hite-button>
+        <hite-button key="back" @click="goback">返回</hite-button>
+        <hite-button key="edit" permission="resource:componentType:edit" @click="goEdit" v-if="form.name!== 'Component'">编辑</hite-button>
+        <hite-button key="add" permission="resource:componentType:add" @click="goAdd">新增</hite-button>
       </div>
       <section class="main-content">
         <hite-form
@@ -140,7 +140,7 @@
         </hite-row>
         <hite-row>
           <hite-form-item label="描述" prop="description">
-            <hite-input 
+            <hite-input
               v-model="propDetailData.description"
               type="textarea"
               maxlength="255"

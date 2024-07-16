@@ -12,7 +12,7 @@ export default class MonacoDiffUtil {
   onDidUpdateDiff = () => {};
 
   constructor(props = {}) {
-    const { language = "javascript" } = props;
+    const { language = "shell" } = props;
 
     this.language = language;
   }

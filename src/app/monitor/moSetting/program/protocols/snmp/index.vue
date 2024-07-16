@@ -358,7 +358,8 @@ export default {
               this.started = false;
               this.addMessage("执行完成!");
             });
-        });
+        })
+        .catch(() => {});
     },
     addMessage(message) {
       this.messages.push(message);

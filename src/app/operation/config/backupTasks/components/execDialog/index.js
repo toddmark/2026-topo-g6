@@ -1,6 +1,8 @@
 import configBackupRuleService from "@/api/operation/configBackupRuleService";
+import { getArray } from "@/utils/index";
 import TaskResourceTable from "../taskResourceTable/index.vue";
 import { getExecDialog } from "../../utils/config";
+import { getPercentageFromResourceList, getProgressData } from "./utils/index";
 
 export default {
   name: "ExecDialog",
@@ -15,11 +17,46 @@ export default {
     return {
       selection: [],
       btnLoading: false,
+      progressData: getProgressData(),
+      completed: false,
     };
   },
   computed: {
     ifIdle() {
       return this.dialog.row.status !== "1";
+    },
+    ifShowProgress() {
+      const resourceList = getArray(this.dialog.resourceList);
+      return (
+        this.dialog.showBtn &&
+        !this.ifIdle &&
+        resourceList.length > 0
+      );
+    },
+  },
+  watch: {
+    "dialog.resourceList": {
+      handler(val) {
+        if (this.ifShowProgress) {
+          val = getArray(val);
+          this.progressData.percentage = getPercentageFromResourceList({
+            resourceList: val,
+            vm: this,
+          });
+
+          if (this.progressData.percentage >= 100) {
+            this.$message({
+              message: "执行完成",
+              type: "success",
+            });
+
+            this.completed = true;
+
+            this.$emit("exec-completed");
+          }
+        }
+      },
+      immediate: true,
     },
   },
   created() {},
@@ -50,11 +87,13 @@ export default {
         .execRule({ id, data })
         .then((res) => {
           if (res.status === 200) {
+            this.progressData = getProgressData();
+            this.progressData.loading = true;
             this.$message({
-              message: "执行成功",
+              message: "开始执行",
               type: "success",
             });
-            this.close();
+            this.$emit("exec-rule-success");
             this.$emit("refresh");
           } else {
             this.$errorTip("执行失败");
@@ -72,11 +111,12 @@ export default {
         .stopRule({ id })
         .then((res) => {
           if (res.status === 200) {
+            this.progressData = getProgressData();
             this.$message({
               message: "终止成功",
               type: "success",
             });
-            this.close();
+            this.$emit("stop-rule-success");
             this.$emit("refresh");
           } else {
             this.$errorTip("终止失败");
@@ -85,6 +125,9 @@ export default {
         .finally(() => {
           this.btnLoading = false;
         });
+    },
+    fetchResult() {
+      this.$emit("fetch-result");
     },
   },
 };

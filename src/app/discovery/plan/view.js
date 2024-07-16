@@ -57,7 +57,7 @@ export default {
         params: {
           id: this.id
         }
-      })
+      }, true)
     },
     get(){
       planService.get(this.id).then(res => {

@@ -20,12 +20,12 @@ const defaultScanParametersDialog = {
     },
     {
       label: "IP-MAC变更",
-      displayLabel: "IP-MAC",
+      displayLabel: "IP-MAC变更",
       formKey: "macBinding",
     },
     {
       label: "接入端口变更",
-      displayLabel: "接入端口",
+      displayLabel: "接入端口变更",
       formKey: "portBinding",
     },
   ],

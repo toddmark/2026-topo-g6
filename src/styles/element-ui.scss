@@ -490,6 +490,12 @@ button.el-picker-panel__icon-btn {
       padding-left: 30px;
     }
   }
+
+  .el-input-group__append, .el-input-group__prepend {
+    background-color: var(--input__inner-disabled-bg);
+    border-color: var(--input__inner-disabled-border);
+    color: var(--input__inner-disabled-color);
+  }
 }
 
 .el-cascader {
@@ -923,6 +929,7 @@ button.el-picker-panel__icon-btn {
   color: var(--basic-font-color);
 }
 
+// ######### el-tooltip start #########
 .el-tooltip__popper {
   max-width: 800px;
   border-radius: 4px 4px 4px 4px;
@@ -932,32 +939,52 @@ button.el-picker-panel__icon-btn {
   padding: 8px;
 
   &.is-dark {
-    background: #373C48;
+    background: var(--el-tooltip-bg);
+    box-shadow: var(--el-tooltip-box-shadow);
+    border: 1px solid var(--el-tooltip-border-color);
     color: #FFFFFF;
 
-    &[x-placement^=right] .popper__arrow::after {
-      border-right-color: #373C48 !important;
+    &[x-placement^=right] .popper__arrow {
+      border-right-color: var(--el-tooltip-border-color);
+      box-shadow: var(--el-tooltip-box-shadow);
+      &::after {
+        border-right-color: var(--el-tooltip-bg) !important;
+      }
     }
 
-    &[x-placement^=top] .popper__arrow::after {
-      border-top-color: #373C48 !important;
+    &[x-placement^=top] .popper__arrow {
+      border-top-color: var(--el-tooltip-border-color);
+      box-shadow: var(--el-tooltip-box-shadow);
+      &::after {
+        border-top-color: var(--el-tooltip-bg) !important;
+      }
     }
   }
 
   &.is-light {
-    background: #373C48;
+    background: var(--el-tooltip-bg);
+    box-shadow: var(--el-tooltip-box-shadow);
+    border: 1px solid var(--el-tooltip-border-color);
     color: #FFFFFF;
 
-    &[x-placement^=right] .popper__arrow::after {
-      border-right-color: #373C48 !important;
+    &[x-placement^=right] .popper__arrow {
+      border-right-color: var(--el-tooltip-border-color);
+      box-shadow: var(--el-tooltip-box-shadow);
+      &::after {
+        border-right-color: var(--el-tooltip-bg) !important;
+      }
     }
 
-    &[x-placement^=top] .popper__arrow::after {
-      border-top-color: #373C48 !important;
+    &[x-placement^=top] .popper__arrow {
+      border-top-color: var(--el-tooltip-border-color);
+      box-shadow: var(--el-tooltip-box-shadow);
+      &::after {
+        border-top-color: var(--el-tooltip-bg) !important;
+      }
     }
   }
 }
-
+// ######### el-tooltip end #########
 
 .el-radio-group {
   .el-radio-button {
@@ -1719,72 +1746,91 @@ button.el-picker-panel__icon-btn {
 
 }
 
-.el-cascader-panel {
+div:not(.hite-cascader) {
+  .el-cascader-panel {
 
-  //将el-radio覆盖在label上
-  .el-radio {
-    width: 100%;
-    height: 100%;
-    position: absolute;
-    left: 0px;
-  }
-
-  .el-radio__input,
-  .el-radio__label {
-    display: none;
-  }
-
-  .el-cascader-menu {
-    border-right: 1px solid var(--basic-border-color);
-
-    &:last-child {
-      border-right: none;
+    //将el-radio覆盖在label上
+    .el-radio {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      left: 0px;
     }
 
-    .el-cascader-menu__list {
-      padding-left: 5px;
-      padding-right: 5px;
+    .el-radio__input,
+    .el-radio__label {
+      display: none;
     }
 
-    .el-cascader-node {
-      padding-left: 20px;
-      padding-right: 5px;
-      width: 160px; //http://192.168.7.24:8585/browse/NMS2-2980?filter=10306
-      border-radius: 4px 4px 4px 4px;
-      font-size: 14px;
-      font-weight: 400;
+    .el-cascader-menu {
+      border-right: 1px solid var(--basic-border-color);
+
+      &:last-child {
+        border-right: none;
+      }
+
+      .el-cascader-menu__list {
+        padding-left: 5px;
+        padding-right: 5px;
+      }
+
+      .el-cascader-node {
+        padding-left: 20px;
+        padding-right: 5px;
+        width: 160px; //http://192.168.7.24:8585/browse/NMS2-2980?filter=10306
+        border-radius: 4px 4px 4px 4px;
+        font-size: 14px;
+        font-weight: 400;
+        color: var(--basic-font-color);
+        background-color: var(--select-el-input__inner-bg);
+
+        &:hover {
+          background-color: var(--select-dropdown__item-hover-bg);
+        }
+
+        .el-checkbox {
+          margin-right: 8px;
+        }
+
+        .el-checkbox__inner::after {
+          border-color: var(--select-el-input__inner-bg);
+        }
+
+        .el-cascader-node__prefix {
+          left: 3px;
+        }
+
+        .el-cascader-node__label {
+          padding: 0;
+        }
+
+        // &.is-active {
+        //   .el-cascader-node__label {
+        //     padding-left: 18px;
+        //   }
+        // }
+        label.is-disabled {
+          cursor: no-drop;
+        }
+      }
+    }
+  }
+}
+
+.hite-cascader {
+  .el-cascader-panel {
+    .el-cascader-menu {
+      border-right: 1px solid var(--basic-border-color);
       color: var(--basic-font-color);
-      background-color: var(--select-el-input__inner-bg);
-
-      &:hover {
-        background-color: var(--select-dropdown__item-hover-bg);
-      }
-
-      .el-checkbox {
-        margin-right: 8px;
-      }
-
-      .el-checkbox__inner::after {
-        border-color: var(--select-el-input__inner-bg);
-      }
-
-      .el-cascader-node__prefix {
-        left: 3px;
-      }
-
-      .el-cascader-node__label {
-        padding: 0;
-      }
-
-      // &.is-active {
-      //   .el-cascader-node__label {
-      //     padding-left: 18px;
-      //   }
-      // }
-      label.is-disabled {
-        cursor: no-drop;
-      }
     }
+  }
+  .el-cascader-node:not(.is-disabled) {
+    &:hover, &:focus {
+      background: var(--select-dropdown__item-hover-bg);
+    }
+  }
+  .el-cascader-node.is-selectable.in-active-path {
+    color: var(--text-color);
   }
 }
 

@@ -1,5 +1,5 @@
 export const getConfigTableConfig = (params = {}) => {
-  const vm = params;
+  const { vm } = params;
 
   const configTableConfig = {
     selectMode: "multi",
@@ -13,12 +13,13 @@ export const getConfigTableConfig = (params = {}) => {
       },
       {
         name: "content.resourceLabel",
-        label: "资源名称",
+        label: "消息名称",
+        search: false,
         type: "template",
         className: "router-tool-tip-color",
         width: 150,
       },
-      { name: "time", label: "时间", type: Date, width: 100 },
+      { name: "time", label: "消息时间", type: Date, width: 100 },
       {
         name: "content.currentLabel",
         label: "当前配置名称",
@@ -36,6 +37,7 @@ export const getConfigTableConfig = (params = {}) => {
       {
         name: "content.monitorTime",
         label: "变更检测时间",
+        search: false,
         type: "Date",
         width: 100,
       },

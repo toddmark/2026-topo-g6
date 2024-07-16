@@ -67,8 +67,8 @@ export default {
             width: 170,
             widthFixed: true,
           },
-          { name: "sourceType", 
-            label: "来源", 
+          { name: "sourceType",
+            label: "来源",
             search: false,
             type: "enum",
             options: [{value: 1, label: "新设备发现"}, {value: 2, label: "摄像头嗅探"}],
@@ -83,7 +83,7 @@ export default {
             widthFixed: true,
             search: false,
           }
-        
+
         ],
         operation:{
           width: 80,
@@ -187,7 +187,7 @@ export default {
         this.$message({
           type: 'info',
           message: '已取消操作'
-        })        
+        })
       })
     },
   },
@@ -209,10 +209,12 @@ export default {
   .userbar-badge {
     .el-badge__content.is-fixed {
       border: 0 none;
-      top: 8px;
-      right: 13px;
+      top: 6px;
+      right: 10px;
       height: 20px;
-      line-height: 19px;
+      line-height: 20px;
+      min-width: 20px;
+      padding: 0 4px;
     }
   }
   .msg-wrapper {

@@ -3,7 +3,7 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button key="back" @click="goback">返回</hite-button>
-        <hite-button v-if="ifDetailMode" key="edit" permission="report:reportNotice:edit" @click="goEdit"
+        <hite-button v-if="ifShowEditBtn" key="edit" permission="report:reportNotice:edit" @click="goEdit"
           >编辑</hite-button
         >
         <hite-button
@@ -13,7 +13,7 @@
           :disabled="ifEditMode && !unsave"
           >保存</hite-button
         >
-        <hite-button v-if="ifEditMode" key="add" permission="report:reportNotice:add" @click="goAdd"
+        <hite-button v-if="ifEditMode || ifDetailMode" key="add" permission="report:reportNotice:add" @click="goAdd"
           >新增</hite-button
         >
       </div>

@@ -4,19 +4,32 @@ import formDataService from "@/api/form/formDataService.js";
 import discoveryMixin from "@/app/resource/db/discoveryMixin.js"
 import { getArray } from "@/utils/index";
 import metaResource from "@/app/components/meta/resource/index.vue";
+import UploadExcel from '@/components/element-admin/UploadExcel/index.vue'
+import ImportDialog from "./components/importDialog/index.vue";
+import { getImportDialogConfig } from "./utils/config";
+import { formatList } from "./utils/format";
+import { getByIp } from "./utils/request";
 
 export default {
   props: {},
   mixins: [discoveryMixin],
   components: {
-    metaResource
+    metaResource,
+    UploadExcel,
+    ImportDialog,
   },
   computed: {
     notAbstract() {
       return this.current.abstraction == "0";
     },
+    showImport() {
+      if (['ipDevice'].includes(this.current.name)) {
+        return true
+      }
+      return false
+    },
     showExport() {
-      if (['network', 'switch'].includes(this.current.name)) {
+      if (['network', 'switch', 'ipDevice'].includes(this.current.name)) {
         return true
       } else if (this.currentNode.level == 2 && ['server', 'webcam', 'plc', 'PhysicalLink'].includes(this.current.name)) {
         return true
@@ -75,7 +88,9 @@ export default {
         ],
       },
       isExport: false,
-      exportResourceLoading: false
+      exportResourceLoading: false,
+      importDialogConfig: getImportDialogConfig(),
+      fetchingImportedData: false,
     }
   },
   methods: {
@@ -304,6 +319,30 @@ export default {
       } else {
         this.$errorTip("删除失败:" + dRes.message);
       }
+    },
+    async importSuccess(data) {
+      const results = getArray(data.results);
+      const formatedList = formatList(results);
+      this.fetchingImportedData = true;
+
+      try {
+        const { ipList, res } = await getByIp(formatedList);
+
+        this.importDialogConfig.list = ipList;
+
+        if (res.status === 200) {
+          this.fetchingImportedData = false;
+          this.importDialogConfig.visible = true;
+        } else {
+          this.$errorTip(res.message || "查询失败");
+        }
+
+      } catch(err) {
+        console.error(err);
+      }
+    },
+    closeImportDialog() {
+      this.importDialogConfig = getImportDialogConfig();
     },
     exportResource() {
       this.isExport = true

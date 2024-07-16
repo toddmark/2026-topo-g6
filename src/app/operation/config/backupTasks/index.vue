@@ -41,7 +41,11 @@
       v-if="execDialog.visible"
       :dialog="execDialog"
       @close="closeExecDialog"
+      @exec-rule-success="execRuleSuccess"
+      @stop-rule-success="stopRuleSuccess"
       @refresh="refresh"
+      @fetch-result="fetchResult"
+      @exec-completed="execCompleted"
     />
     <hite-beeper
       type="websocket"

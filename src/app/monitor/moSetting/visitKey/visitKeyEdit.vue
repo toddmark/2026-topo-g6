@@ -6,6 +6,7 @@
         <hite-button key="save" :disabled="!unsave" @click="save">保存</hite-button>
         <!-- <hite-button @click="showResource = true">命中清单</hite-button> -->
         <hite-button permission="resource:credential:test" v-if="ifShowTestBtn" key="test" @click="openTest">测试</hite-button>
+        <hite-button permission="resource:credential:add" key="add" @click="goAdd">新增</hite-button>
       </div>
       <section class="main-content">
         <hite-form :model="form" :rules="rules" label-position="right" label-width="120px" ref="form"
@@ -115,7 +116,7 @@
                     </hite-col>
                   </template>
                   <template
-                    v-if="['ssh', 'snmp', 'jdbc', 'winrm', 'onvif'].includes(form.protocol)">
+                    v-if="['ssh', 'snmp', 'jdbc', 'winrm', 'telnet', 'onvif'].includes(form.protocol)">
                     <hite-col :span="12" v-if="form.protocol === 'snmp' && form.parameters.snmpVersion == '2c'">
                       <hite-form-item label="读共同体名" prop="parameters.communityRead" key="parameters.communityRead">
                         <hite-input-password v-model="form.parameters.communityRead" placeholder="请输入" maxlength="50"></hite-input-password>

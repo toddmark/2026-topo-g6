@@ -41,6 +41,11 @@ export default {
     ifSystemFlag() {
       return this.form.flag === "0";
     },
+    ifShowEditBtn() {
+      return (
+        this.ifDetailMode && (this.ifSystemFlag || this.form.enable == false)
+      );
+    },
   },
   created() {
     const defaultForm = getDefaultForm();
@@ -50,7 +55,7 @@ export default {
     this.form = defaultForm;
 
     this.initNoticeMethodOpts();
-    
+
     if (this.ifEditMode || this.ifDetailMode) {
       this.queryDetail(this.form.id).then(() => {
         this.initAccountOpts();

@@ -1,5 +1,6 @@
 import configBackupRecordService from "@/api/operation/configBackupRecordService";
 import MonacoEditor from "@/app/components/monaco/monacoEditor/index.vue";
+import { getString } from "@/utils/index";
 
 export default {
   name: "ConfigList",
@@ -18,6 +19,9 @@ export default {
               icon: "&#xe6c0",
               act: this.setAsBaseLine,
               permission: "configBackup:resource:edit",
+              validate: (row, index) => {
+                return Boolean(row.baseline) === false;
+              },
             },
           ],
         },
@@ -30,6 +34,17 @@ export default {
     };
   },
   created() {
+    const ip = this.$route.params.ip;
+    const ruleLabel = this.$route.params.ruleLabel;
+
+    if (ip || ruleLabel) {
+      const { path } = this.$route;
+      this.$updateVisitedView({
+        path,
+        subTitle: `${ruleLabel}${ip}`,
+      });
+    }
+
     this.refresh();
   },
   mounted() {
@@ -140,8 +155,15 @@ export default {
       this.selectedItem = row;
     },
     async setAsBaseLine(row) {
+      const ifHasBaseline = this.data.some((item) => item.baseline);
+      let confirmText = "请确认是否设置为基线?";
+
+      if (ifHasBaseline) {
+        confirmText = "成功后将覆盖当前基线，是否继续?";
+      }
+
       const { action } = await this.$commonHiteConfirm({
-        text: "成功后将覆盖当前基线，是否继续?",
+        text: confirmText,
       });
       if (action === "cancel") return;
 
