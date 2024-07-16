@@ -49,7 +49,7 @@
                                         <img-setting v-if="meta.name != null && meta.name != ''" v-model="meta.icon"
                                           :category="'meta.' + meta.name" :auto-commit="true">
                                           <template #blank>
-                                            <svg-icon icon-class="close-white"
+                                            <svg-icon :icon-class="noImageIconClass"
                                               style="transform: rotate(45deg); width: 40px; height: 40px;"></svg-icon>
                                           </template>
                                         </img-setting>
@@ -68,7 +68,7 @@
                                       :readonly="true"></hite-input>
                                   </hite-form-item>
                                 </hite-col>
-                                <hite-col :span="12" v-if="!isLeaf">
+                                <hite-col :span="12" v-if="meta.abstraction === '1'">
                                   <hite-form-item label="隐藏子类型" prop="hidden">
                                     <el-checkbox v-model="meta.settings.hidden"></el-checkbox>
                                   </hite-form-item>
