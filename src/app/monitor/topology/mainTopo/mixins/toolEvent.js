@@ -72,6 +72,7 @@ export default {
             this.unSaveChange = false;
           } else {
             this.graph.changeData(this.lastSaveData);
+            fullCall();
           }
 
           break;

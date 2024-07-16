@@ -140,10 +140,15 @@ const edgesToServer = (g6EdgesData, clearId = true) => {
     let tempLine = {
       ...item.getModel(),
     }
+
+    if (!source || !target) {
+      return;
+    }
+
     // source
     if (!isNaN(parseInt(source))) {
       tempLine.fromId = Number(source);
-    } else if (source.includes('temp')) {
+    } else if (source?.includes('temp')) {
       // 新建的节点还未入库
       tempLine.tempFromId = source;
       if (clearId) {
@@ -154,7 +159,7 @@ const edgesToServer = (g6EdgesData, clearId = true) => {
     // target
     if (!isNaN(parseInt(target))) {
       tempLine.toId = Number(target);
-    } else if (target.includes('temp')) {
+    } else if (target?.includes('temp')) {
       // 新建的节点还未入库
       tempLine.tempToId = target;
       if (clearId) {
