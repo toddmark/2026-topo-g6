@@ -395,19 +395,18 @@
 
         <!-- <el-divider class="tools-divider" direction="vertical"></el-divider> -->
       </fragment>
+
+      <!-- 全局配置 -->
+      <el-tooltip key="global-config" content="全局配置" placement="bottom">
+        <span class="tools-item" @click="clickToolItem('globalConfig')">
+          <hite-svg-theme :icon="'#icon-quanjushezhi'" />
+        </span>
+      </el-tooltip>
+
       <!-- 图元下标 -->
-      <el-tooltip key="node-label" content="图元下标" placement="bottom">
+      <!-- <el-tooltip key="node-label" content="图元下标" placement="bottom">
         <span class="tools-item">
           <el-popover placement="bottom-start" trigger="click">
-            <!-- <div class="topo-tools-align-type-style">
-              <p
-                v-for="item in nodeLabelTypes"
-                @click="clickToolItem('nodeLabel', item.value)"
-                :class="toolConfig.nodeLabelType === item.value ? 'active' : ''"
-              >
-                <span class="label">{{ item.label }}</span>
-              </p>
-            </div> -->
             <div class="topo-tools-align-type-style">
               <hite-checkbox-group
                 v-model="nodeLabelType"
@@ -424,21 +423,12 @@
             <hite-svg-theme slot="reference" :icon="'#icon-tuyuanxiabiao'" />
           </el-popover>
         </span>
-      </el-tooltip>
+      </el-tooltip> -->
 
       <!-- 链路下标 -->
-      <el-tooltip key="link-label" content="链路下标" placement="bottom">
+      <!-- <el-tooltip key="link-label" content="链路下标" placement="bottom">
         <span class="tools-item">
           <el-popover placement="bottom-start" trigger="click">
-            <!-- <div class="topo-tools-align-type-style">
-              <p
-                v-for="item in linkLabelOptions"
-                @click="clickToolItem('edgeLabel', item.value)"
-                :class="toolConfig.linkLabelType === item.value ? 'active' : ''"
-              >
-                <span class="label">{{ item.label }}</span>
-              </p>
-            </div> -->
             <div class="topo-tools-align-type-style">
               <hite-checkbox-group
                 v-model="linkLabelType"
@@ -454,7 +444,7 @@
             <hite-svg-theme slot="reference" :icon="'#icon-lianluxiabiao'" />
           </el-popover>
         </span>
-      </el-tooltip>
+      </el-tooltip> -->
 
       <fragment v-if="isEdit && graph">
         <!-- 同步设置 thales版本 -->
@@ -533,19 +523,13 @@
       </fragment>
 
       <!-- 下标（文字）颜色 -->
-      <el-tooltip key="label-color" content="下标颜色" placement="bottom">
+      <!-- <el-tooltip key="label-color" content="下标颜色" placement="bottom">
         <hite-color-picker
           v-model="toolConfig.labelColor"
           @change="activeChangeColor"
           class="topo-color-picker"
         />
-        <!-- <el-color-picker
-            class="color-picker"
-            v-model="toolConfig.labelColor"
-            @change="activeChangeColor"
-            show-alpha
-          ></el-color-picker> -->
-      </el-tooltip>
+      </el-tooltip> -->
 
       <!-- 自动发现 -->
       <el-tooltip
@@ -563,8 +547,20 @@
         </span>
       </el-tooltip>
 
+      <!-- 告警回放 -->
+      <el-tooltip v-if="!isEdit" content="告警回放" placement="bottom">
+        <span @click="clickToolItem('alarmRePlay')" class="tools-item">
+          <hite-svg-theme icon="#icon-gaojinghuifang" />
+        </span>
+      </el-tooltip>
+
       <!-- 快捷帮助 -->
-      <el-tooltip key="help-topo" content="快捷帮助" placement="bottom">
+      <el-tooltip
+        v-if="!loadTopo"
+        key="help-topo"
+        content="快捷帮助"
+        placement="bottom"
+      >
         <span class="tools-item">
           <el-popover placement="bottom-start" trigger="click">
             <div class="help-topo">
@@ -711,7 +707,6 @@
         :fetch-suggestions="querySearch"
         placeholder="请输入内容"
         @select="handleSelect"
-        @change="handleSelect"
       >
         <template slot-scope="{ item }">
           <span :title="`${item.label}`" :class="getOptionClass(item.value)">{{
@@ -732,62 +727,6 @@
         @done="closeDiscovery"
       ></DiscoveryDialog>
     </div>
-
-    <!-- left -->
-    <!-- <transition name="panel-left">
-      <div class="add-list" v-show="showAddList">
-        <el-tooltip content="图元" placement="right">
-          <span
-            @dragstart="dragStartElement('node')"
-            @dragend="dragEndElement"
-            class="add-item"
-            draggable="true"
-          >
-            <hite-svg-theme :icon="'#icon-tianjiashiyituyuan'" />
-          </span>
-        </el-tooltip>
-
-        <el-divider class="add-item-divider"></el-divider>
-
-        <el-tooltip content="集群" placement="right">
-          <span
-            @dragstart="dragStartElement('cluster')"
-            @dragend="dragEndElement"
-            class="add-item"
-            draggable="true"
-          >
-            <svg class="hite-iconfont">
-              <use xlink:href="#icon-jiqun"></use>
-            </svg>
-          </span>
-        </el-tooltip>
-
-        <el-divider class="add-item-divider"></el-divider>
-
-        <el-tooltip content="组" placement="right">
-          <span
-            @dragstart="dragStartElement('combo')"
-            @dragend="dragEndElement"
-            class="add-item"
-            draggable="true"
-          >
-            <hite-svg-theme :icon="'#icon-zu'" />
-          </span>
-        </el-tooltip>
-
-        <el-divider class="add-item-divider"></el-divider>
-        <el-tooltip content="子图" placement="right">
-          <span
-            @dragstart="dragStartElement('virtualNode')"
-            @dragend="dragEndElement"
-            class="add-item"
-            draggable="true"
-          >
-            <hite-svg-theme :icon="'#icon-jiqun1'" />
-          </span>
-        </el-tooltip>
-      </div>
-    </transition> -->
   </div>
 </template>
 
@@ -802,7 +741,7 @@ import {
   linkLabelOptions,
 } from "../constant.js";
 import { executeAnimation, isWholeNetTopo } from "../g6Assets/utils.js";
-import componentType from "../../moSetting/componentType";
+
 const SPECIAL = "~special~";
 export default {
   name: "TopoTool",
@@ -811,6 +750,7 @@ export default {
     graph: {},
     currentTopoId: {},
     alarmLevel: {},
+    loadTopo: false,
   },
   data() {
     const alarmOptions = this.__getTopoAlarmLevel();

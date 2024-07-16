@@ -69,7 +69,16 @@
             :class="
               $$hiteConfig.topo.config.topoTree.treeWidth > 280 && 'width150'
             "
-            >{{ data.label }}
+          >
+            {{ data.label }}
+            <span
+              v-if="data.maxAlarmCount"
+              class="ring"
+              :style="`background-color: ${__getAlarmLevelColorValue(
+                data.maxAlarmLevel
+              )};`"
+              >{{ data.maxAlarmCount }}</span
+            >
           </span>
         </div>
         <div class="node-operate">
@@ -291,6 +300,16 @@ export default {
 
               item.treeId = `${item.id}-${item.isLeaf}`;
               item.level = level;
+              if (item.alarmCount.length > 0) {
+                const maxLevel = Math.max(
+                  ...item.alarmCount.map((item) => item.level)
+                );
+                const maxCount = item.alarmCount.filter(
+                  (item) => item.level === maxLevel
+                )[0];
+                item.maxAlarmLevel = maxLevel;
+                item.maxAlarmCount = maxCount.count > 99 ? 99 : maxCount.count;
+              }
 
               if (
                 !window.localStorage.getItem("currentTopoNode") &&
@@ -325,6 +344,7 @@ export default {
                 res.data.splice(index, 1);
               }
               if (item.children) {
+                // 子网不允许拓扑图操作
                 item.children = item.children.map((item) => ({
                   ...item,
                   name: "subnet",
@@ -652,9 +672,7 @@ export default {
     },
 
     hasSubnetAuth() {
-      return (
-        this.$store.getters.roles.includes("subnetTopology")
-      );
+      return this.$store.getters.roles.includes("subnetTopology");
     },
   },
 };
@@ -663,6 +681,7 @@ export default {
 <style lang="scss" scoped>
 .tree-menu-container {
   padding-top: 8px;
+  padding-right: 4px;
   padding-bottom: 120px;
   overflow: auto;
   width: 100%;
@@ -729,11 +748,25 @@ export default {
     }
     .node-icon {
       .label-text {
+        position: relative;
         max-width: 150px;
         display: inline-block;
         overflow: hidden;
         text-overflow: ellipsis;
         line-height: 33px;
+        padding-right: 18px;
+        .ring {
+          width: 16px;
+          height: 16px;
+          border-radius: 50%;
+          background: #2d9eed;
+          color: #fff;
+          font-size: 10px;
+          line-height: 17px;
+          text-align: center;
+          position: absolute;
+          top: 1px;
+        }
 
         &.width150 {
           width: 100px;

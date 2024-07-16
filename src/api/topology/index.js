@@ -165,3 +165,21 @@ export const topologyAlarmPage = (topologyId, confId, params) => {
     data: params
   })
 }
+
+// 拓扑图告警统计
+export const alarmStatistic = (params) => {
+  return monitorRequest({
+    url: `/api/v1/monitor/topology/alarm/statistic`,
+    method: 'POST',
+    data: params
+  })
+}
+
+// 拓扑图告警回放
+export const alarmPlayback = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/topology/alarm/playback',
+    method: 'POST',
+    data: params
+  })
+}

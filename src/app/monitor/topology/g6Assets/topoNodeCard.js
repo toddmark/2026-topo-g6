@@ -44,7 +44,11 @@ const TopoNode = (options, unregister) => {
           color = AlarmLevel[maxLevel]?.color;
         }
 
-        const textTotalHeight = config?.nodeLabelType?.length * height / 3 || height / 3;
+        let textTotalHeight = config?.nodeLabelType?.length * height / 3 || height / 3;
+        if (config.isVirtualNode) {
+          textTotalHeight = config?.nodeLabelType.includes(nodeLabelOptions[0].value) ? height / 3 : 0;
+        }
+
 
         group.addShape('rect', {
           attrs: {
@@ -62,7 +66,7 @@ const TopoNode = (options, unregister) => {
 
         const mode = ref.graph.getCurrentMode();
 
-        const keyShape = group.addShape('rect', {
+        group.addShape('rect', {
           attrs: {
             width: width + width,
             height: Math.round(height + height / 6) + textTotalHeight,
@@ -82,10 +86,18 @@ const TopoNode = (options, unregister) => {
           config.nodeLabelType = [nodeLabelOptions[2].value]
         }
 
-        if (config.nodeLabelType?.length > 0) {
-          showLabel = true;
+        if (config.isVirtualNode) {
+          if (config.nodeLabelType.includes(nodeLabelOptions[0].value)) {
+            showLabel = true;
+          } else {
+            showLabel = false;
+          }
         } else {
-          showLabel = false;
+          if (config.nodeLabelType?.length > 0) {
+            showLabel = true;
+          } else {
+            showLabel = false;
+          }
         }
 
         if (config.hasDeleted) {
@@ -136,7 +148,7 @@ const TopoNode = (options, unregister) => {
 
           } else {
 
-            const { label: resourceInfoLabel, customLabel, metaClass, ip } = config?.resourceInfo || {};
+            const { label: resourceInfoLabel, customLabel, metaClass, ip, mac } = config?.resourceInfo || {};
             let indexHeight = 0;
             for (let i = 0; i < config.nodeLabelType.length; i++) {
               const whichLabel = config.nodeLabelType[i];
@@ -155,7 +167,7 @@ const TopoNode = (options, unregister) => {
                   break;
                 case nodeLabelOptions[3].value:
                   // mac
-                  label = cfg.mac || '';
+                  label = mac || cfg.mac || '';
                   break;
               }
 
@@ -210,7 +222,7 @@ const TopoNode = (options, unregister) => {
                 x: width * 2,
                 y: 0,
                 r: width / 5,
-                fill: AlarmLevel[maxLevel].color || "#f00",
+                fill: AlarmLevel[maxLevel]?.color || "#f00",
                 symbol: 'circle',
               },
               // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
@@ -234,7 +246,7 @@ const TopoNode = (options, unregister) => {
 
         }
 
-        group.addShape('image', {
+        const keyShape = group.addShape('image', {
           attrs: {
             x: 0.5 + width / 2,
             y: 0.5 + height / 12,

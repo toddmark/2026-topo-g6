@@ -127,7 +127,6 @@ const TopoNode = (options, unregister) => {
         }
 
         if (showLabel) {
-
           if (config.isVirtualNode || config.hasDeleted) {
             // 中文字符
             const regStr = /[\u4e00-\u9fa5]/g;
@@ -527,7 +526,7 @@ const TopoNode = (options, unregister) => {
                 y: Math.round(width * 1 / 50),
                 textAlign: 'center',
                 textBaseline: 'middle',
-                text: Number(alarmCount) > 99 ? '99+' : alarmCount,
+                text: Number(alarmCount) > 99 ? 99 : alarmCount,
                 fill: 'white',
                 fontSize: Math.round(width * 12 / 50),
               },

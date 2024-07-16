@@ -8,6 +8,7 @@
   >
     <el-collapse class="collapse" @change="handleChange" v-model="name">
       <el-collapse-item title="基本信息" name="1">
+        <!-- 示意节点 -->
         <hite-form-item label="图元名称" iStyle="." v-if="!form.resourceId">
           <hite-input
             :maxlength="50"
@@ -195,7 +196,7 @@
             @change="updateNodeInfo('fontSize')"
             v-model="form.config.fontSize"
             :min="12"
-            :max="50"
+            :max="20"
             class="node-edit-form-text-size"
           />
         </hite-form-item>
@@ -268,7 +269,10 @@
             ></indicator-config>
           </hite-form-item>
         </el-collapse-item>
-        <el-collapse-item v-if="$$hiteConfig.topo.config.node.tooltip && form.resourceId" name="3">
+        <el-collapse-item
+          v-if="$$hiteConfig.topo.config.node.tooltip && form.resourceId"
+          name="3"
+        >
           <template slot="title">
             TIP信息
             <span
@@ -297,7 +301,12 @@
             :disabled="!tipInfoBtnEdit"
           />
         </el-collapse-item>
-        <el-collapse-item v-if="form.resourceId && !$$hiteConfig.topo.config.node.overContextMenu" name="4">
+        <el-collapse-item
+          v-if="
+            form.resourceId && !$$hiteConfig.topo.config.node.overContextMenu
+          "
+          name="4"
+        >
           <template slot="title">
             右键菜单信息
             <span
@@ -662,6 +671,10 @@ export default {
       }
     },
 
+    hasSubnetAuth() {
+      return this.$store.getters.roles.includes("subnetTopology");
+    },
+
     getCategoryTree() {
       getCategoryTree().then((res) => {
         if (res.data.length > 0) {
@@ -680,6 +693,15 @@ export default {
                 item.treeId === `${this.$attrs.currentTopoId}-false`;
             });
           };
+
+          res.data.map((item, index) => {
+            if (item.name === "subnet") {
+              if (!this.hasSubnetAuth()) {
+                // 踢掉没有权限的
+                res.data.splice(index, 1);
+              }
+            }
+          });
           resortTree(res.data, 0);
 
           this.virtualNodeTreeData = res.data;
@@ -799,8 +821,13 @@ export default {
       this.contextMenuBtnEdit = false;
       this.form.config.contextMenuBtnEdit = false;
       this.form.config.contextMenuInfo = [];
-      this.contextMenuTreeData = JSON.parse(JSON.stringify(this.origin.contextMenuTreeData));
-      console.log("🚀 ~ contextMenuReset ~ contextMenuTreeData:", this.contextMenuTreeData)
+      this.contextMenuTreeData = JSON.parse(
+        JSON.stringify(this.origin.contextMenuTreeData)
+      );
+      console.log(
+        "🚀 ~ contextMenuReset ~ contextMenuTreeData:",
+        this.contextMenuTreeData
+      );
       this.$refs.contextMenuList?.setCheckedKeys(
         this.origin.contextMenuTreeData
       );

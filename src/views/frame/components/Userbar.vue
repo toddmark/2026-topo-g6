@@ -316,7 +316,6 @@ export default {
   },
   created() {
     this.userInfo = this.$store.getters.userInfo
-    console.log(this.$$hiteConfig)
   },
   mounted() {
     this.getPersonInfo();

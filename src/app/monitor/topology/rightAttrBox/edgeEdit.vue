@@ -134,8 +134,8 @@
           <el-slider
             v-model="form.config.curveOffset"
             @change="updateNodeInfo('radian')"
-            :min="-999"
-            :max="999"
+            :min="-60"
+            :max="60"
           />
         </hite-form-item>
         <hite-form-item label="实\虚线" iStyle="." class="edge-edit-line-shape">
@@ -216,7 +216,7 @@
             @change="updateNodeInfo"
             v-model="form.config.fontSize"
             :min="12"
-            :max="50"
+            :max="20"
             class="edge-edit-form-text-size"
           />
         </hite-form-item>
@@ -559,19 +559,18 @@ export default {
 
     labelReset() {
       this.form.label = formatEdgeLabel(this.form);
-      this.$emit("updateNodeInfo", this.form);
+      this.emitUpdateNodeInfo();
     },
 
     tipInfoCheck(data) {
       this.form.config.tipInfo = data;
-      this.$emit("updateNodeInfo", this.form);
+      this.emitUpdateNodeInfo();
     },
 
     tipInfoEdit() {
       this.tipInfoBtnEdit = true;
       this.form.config.tipInfoBtnEdit = true;
       this.emitUpdateNodeInfo();
-      // this.$emit("updateNodeInfo", this.form);
     },
 
     tipInfoReset() {
@@ -583,12 +582,11 @@ export default {
       this.$refs.tipInfoList?.setCheckedKeys(this.origin.tipInfo);
 
       this.emitUpdateNodeInfo();
-      // this.$emit("updateNodeInfo", this.form);
     },
 
     contextMenuCheck(data) {
       this.form.config.contextMenuInfo = data;
-      this.$emit("updateNodeInfo", this.form);
+      this.emitUpdateNodeInfo();
     },
 
     contextMenuEdit() {
@@ -604,7 +602,6 @@ export default {
       this.contextMenuTreeData = JSON.parse(JSON.stringify(RIGHT_MENU));
       this.$refs.contextMenuList?.setCheckedKeys(this.origin.contextMenuTreeData);
       this.emitUpdateNodeInfo();
-      // this.$emit("updateNodeInfo", this.form);
     },
 
     getContextMenuInfo(metaClass) {

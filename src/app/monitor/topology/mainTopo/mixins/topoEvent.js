@@ -302,19 +302,20 @@ export default {
           label: "",
         }
       }
+      this.unSaveChange = true;
       this.graph.addItem("node", tempModel);
       return tempModel;
     },
 
     createCombo(evt) {
+      const comboId = `temp_${(Math.random() + 1).toString(36).substring(7)}_${new Date().getSeconds()}`;
       const model = {
-        id: `temp_${(Math.random() + 1).toString(36).substring(7)}_${new Date().getSeconds()}`,
+        id: comboId,
         label: `未命名组_${new Date().toLocaleTimeString().substring(0)}`,
         showLabel: true,
-        x: parseInt(evt.x) - 25,
-        y: parseInt(evt.y) - 25,
+        x: parseInt(evt.x),
+        y: parseInt(evt.y),
         config: {
-          showType: "collapse",
           labelPos: "outer",
           labelDir: "mid-bottom",
           fontSize: 12,
@@ -324,13 +325,8 @@ export default {
         }
       };
 
-      const currentTopoData = this.graph.save();
-      if (!currentTopoData.combos) {
-        currentTopoData.combos = [];
-      }
-
-      currentTopoData.combos.push(model)
-      this.graph.changeData(currentTopoData);
+      this.graph.createCombo(model, []);
+      this.graph.updateCombos();
     },
 
     initTopoEvent() {
@@ -876,7 +872,7 @@ export default {
         // this.graph.getCombos()?.forEach(item => {
         //   item.toBack();
         // })
-        if(!this.graph) {
+        if (!this.graph) {
           return;
         }
         const combosCount = this.graph.getCombos()?.length;

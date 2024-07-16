@@ -48,14 +48,14 @@ export default {
   },
   data() {
     const validateAlarmConfig = (rule, value, callback) => {
-      if(this.trapRuleForm.alarmConfig && this.trapRuleForm.alarmConfig.filters && this.trapRuleForm.alarmConfig.filters.length > 0) {
-        this._filterPanelValidator({expressions: value, columnName: 'OID', comparisonName: '比较符', paramsName: '阈值' } )(rule, value, callback)
+      if (this.trapRuleForm.alarmConfig && this.trapRuleForm.alarmConfig.filters && this.trapRuleForm.alarmConfig.filters.length > 0) {
+        this._filterPanelValidator({ expressions: value, columnName: 'OID', comparisonName: '比较符', paramsName: '阈值' })(rule, value, callback)
       }
       callback();
     };
     const validateRestoreConfig = (rule, value, callback) => {
-      if(this.trapRuleForm.restoreConfig && this.trapRuleForm.restoreConfig.filters && this.trapRuleForm.restoreConfig.filters.length > 0) {
-        this._filterPanelValidator({expressions: value, columnName: 'OID', comparisonName: '比较符', paramsName: '阈值' } )(rule, value, callback)
+      if (this.trapRuleForm.restoreConfig && this.trapRuleForm.restoreConfig.filters && this.trapRuleForm.restoreConfig.filters.length > 0) {
+        this._filterPanelValidator({ expressions: value, columnName: 'OID', comparisonName: '比较符', paramsName: '阈值' })(rule, value, callback)
       }
       callback();
     };
@@ -156,13 +156,13 @@ export default {
           { required: true, message: '不能为空', trigger: 'blur' }
         ],
         version: [
-          { required: true, message: '不能为空', trigger: 'change'  }
+          { required: true, message: '不能为空', trigger: 'change' }
         ],
         alarmConfig: [
-          { required: false, validator: validateAlarmConfig, trigger: 'change'  }
+          { required: false, validator: validateAlarmConfig, trigger: 'change' }
         ],
         restoreConfig: [
-          { required: false, validator: validateRestoreConfig, trigger: 'change'  }
+          { required: false, validator: validateRestoreConfig, trigger: 'change' }
         ],
       },
       oids: [],
@@ -225,16 +225,16 @@ export default {
           } else {
             this.snapshotData = null
           }
-          if(this.form.alarmType === 'trap') {
+          if (this.form.alarmType === 'trap') {
             this.getTrapSetting()
           } else {
             this.closeTrapRuleDialog()
           }
           this.$set(this.form, 'duration', this.__formatDuration(this.form.alarmTime, this.form.recoverTime))
           try {
-            if(res.data.alarmType === "ip") {
+            if (res.data.alarmType === "ip") {
               this.form.alarmValue = res.data.alarmValue != null && res.data.alarmValue != '' ? res.data.alarmValue : {}
-              this.form.alarmValue.variable = this.form.alarmValue.variable != null && this.form.alarmValue.variable != '' ? this.form.alarmValue.variable: {}
+              this.form.alarmValue.variable = this.form.alarmValue.variable != null && this.form.alarmValue.variable != '' ? this.form.alarmValue.variable : {}
             } else {
               this.form.alarmValue = res.data.alarmValue != null && res.data.alarmValue != '' ? JSON.parse(res.data.alarmValue) : {}
               this.form.alarmValue.variable = this.form.alarmValue.variable != null && this.form.alarmValue.variable != '' ? JSON.parse(this.form.alarmValue.variable) : {}
@@ -504,7 +504,10 @@ export default {
       this.addKbData.tinymceLoading = false;
     },
     showStormAlarmPlay() {
-      this.$refs.stormAlarmPlay.showDialog();
+      // this.$refs.stormAlarmPlay.showDialog();
+      this.$toPage({
+        name: "netStormPlay"
+      })
     },
     openLeaveMessageTooltip() {
       if (this.showLeaveMessageTooltip) {
@@ -553,18 +556,18 @@ export default {
       this.restoreOids = []
       this.ips = []
       this.oidOptions = [],
-      this.restoreOidOptions = [],
-      this.noticeMethodOptions = [],
-      this.trapRuleDialogVisible = false
+        this.restoreOidOptions = [],
+        this.noticeMethodOptions = [],
+        this.trapRuleDialogVisible = false
     },
     getTrapSetting() {
       this.showfilterPanel = false
       this.trapRuleDialogLoading = true
       trapSettingService.getTrapAlarm(this.form.detectorId).then(res2 => {
-        if(res2.status == 200) {
+        if (res2.status == 200) {
           this.trapRuleForm = res2.data
-          this.oids = this.trapRuleForm.oid != null && this.trapRuleForm.oid != ''? this.trapRuleForm.oid.split(','): []
-          this.restoreOids = this.trapRuleForm.restoreOid != null && this.trapRuleForm.restoreOid != ''? this.trapRuleForm.restoreOid.split(','): []
+          this.oids = this.trapRuleForm.oid != null && this.trapRuleForm.oid != '' ? this.trapRuleForm.oid.split(',') : []
+          this.restoreOids = this.trapRuleForm.restoreOid != null && this.trapRuleForm.restoreOid != '' ? this.trapRuleForm.restoreOid.split(',') : []
           this.oidOptions = []
           this.oids.forEach(p => {
             this.oidOptions.push({
@@ -579,12 +582,12 @@ export default {
               value: p
             })
           })
-          this.ips = this.trapRuleForm.ip != null && this.trapRuleForm.ip != ''? this.trapRuleForm.ip.split(','): []
+          this.ips = this.trapRuleForm.ip != null && this.trapRuleForm.ip != '' ? this.trapRuleForm.ip.split(',') : []
           this.$nextTick(() => {
             this.showfilterPanel = true
           })
           this.noTrapRule = false
-        } else if(res2.status != 404) {
+        } else if (res2.status != 404) {
           this.noTrapRule = false
           this.$errorTip(res2.message)
         } else {
@@ -595,7 +598,7 @@ export default {
           }
           this.trapRuleForm = {
             alarmConfig: {
-              filters:[]
+              filters: []
             },
             enable: true,
             ip: "",
@@ -605,7 +608,7 @@ export default {
             oid: "",
             alarmSpecific: "",
             restoreConfig: {
-              filters:[]
+              filters: []
             },
             trapType: "",
             restoreTrapType: "",
@@ -623,7 +626,7 @@ export default {
       }).finally(() => {
         this.trapRuleDialogLoading = false
       })
-      
+
     },
     saveTrapRule() {
       this.trapRuleForm.oid = this.oids?.join(',')
@@ -631,13 +634,13 @@ export default {
       this.trapRuleForm.ip = this.ips?.join(',')
       this.$refs.trapRuleForm.validate((valid) => {
         if (valid) {
-          if(!this.trapRuleForm.restoreCustom && this.trapRuleForm.restoreConfig) {
+          if (!this.trapRuleForm.restoreCustom && this.trapRuleForm.restoreConfig) {
             this.trapRuleForm.restoreConfig.filters = []
           }
           if (this.trapRuleForm.noticeMethodId === "") {
             this.trapRuleForm.noticeMethodId = null;
           }
-          if(this.trapRuleForm.flag == '1' && !this.noTrapRule) { // 自定义类型的告警规则，对应编辑
+          if (this.trapRuleForm.flag == '1' && !this.noTrapRule) { // 自定义类型的告警规则，对应编辑
             trapSettingService.editTrapAlarm(this.trapRuleForm).then(res => {
               if (res.status === 200) {
                 this.closeTrapRuleDialog()
@@ -651,7 +654,7 @@ export default {
             })
 
           } else { //系统类型的告警规则，对应新增
-            const params = {...this.trapRuleForm, flag: '1'}
+            const params = { ...this.trapRuleForm, flag: '1' }
             trapSettingService.saveTrapAlarm(params).then(res => {
               if (res.status === 200) {
                 this.closeTrapRuleDialog()
@@ -696,10 +699,10 @@ export default {
       });
     },
     changeOidOptions(param) {
-      if(param != null && param.length > 0) {
+      if (param != null && param.length > 0) {
         param.forEach(p => {
           const index = this.oidOptions.findIndex(po => po.value == p)
-          if(index < 0) {
+          if (index < 0) {
             this.oidOptions.push({
               label: p,
               value: p
@@ -709,10 +712,10 @@ export default {
       }
     },
     changeRestoreOidOptions(param) {
-      if(param != null && param.length > 0) {
+      if (param != null && param.length > 0) {
         param.forEach(p => {
           const index = this.restoreOidOptions.findIndex(po => po.value == p)
-          if(index < 0) {
+          if (index < 0) {
             this.restoreOidOptions.push({
               label: p,
               value: p

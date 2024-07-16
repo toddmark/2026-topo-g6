@@ -178,8 +178,6 @@ const TopoEdge = (options, unregister) => {
 
       const { fromId, toId } = cfg;
       if (stpStatus === "F") {
-        const fromNode = ref.graph.findById(fromId.toString());
-        const { width } = fromNode.getModel();
         blockPoint = shape.getPoint(pointValue);
         showBlock = true;
       } else if (stpStatus === "T") {
@@ -262,7 +260,7 @@ const TopoEdge = (options, unregister) => {
 
     if (cfg?.config?.resourceInfo) {
       const { fromPortName, toPortName, fromPortAbbr, toPortAbbr } = config.resourceInfo;
-      const result = formatEdgeColor(cfg, {AlarmLevel});
+      const result = formatEdgeColor(cfg, { AlarmLevel });
 
       let pointValue = 0.3;
       if (totalLength <= 300) {
@@ -306,7 +304,7 @@ const TopoEdge = (options, unregister) => {
             height: fromPortTextSize.height + 4,
             x: fromPoint.x - fromPortTextSize.width / 2,
             y: fromPoint.y - fromPortTextSize.height / 2 - 3,
-            fill: textColor === '#000000' ? "#f8f8f8" : "#2c303b",
+            fill: '#ccc',
             stroke: result.stroke || '#66bc57',
           },
           name: "fromPortName-text-rect"
@@ -340,7 +338,7 @@ const TopoEdge = (options, unregister) => {
             height: toPointTextSize.height + 4,
             x: toPoint.x - toPointTextSize.width / 2,
             y: toPoint.y - toPointTextSize.height / 2 - 3,
-            fill: textColor === '#000000' ? "#f8f8f8" : "#2c303b",
+            fill: '#ccc',
             stroke: result.stroke || '#66bc57',
           },
           name: "toPortName-text-rect"

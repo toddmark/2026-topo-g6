@@ -1,80 +1,75 @@
 <template>
-  <hite-dialog
+  <!-- <hite-dialog
     title="风暴播放"
     :visible.sync="dialogVisible"
     width="1100px"
     @close="dialogVisible = false"
-  >
-    <div class="dialog-wrapper">
-      <div class="topo-graph">
-        <div ref="mountNode" class="mount-node" id="storm-play-topo"></div>
-      </div>
-      <div class="lineChart-container">
-        <div style="height: 300px" ref="chart" />
-      </div>
-      <div class="play-control">
-        <el-slider
-          class="slider"
-          v-model="sliderValue"
-          :min="0"
-          :max="playlist.length > 0 ? playlist.length - 1 : 1"
-          :format-tooltip="formatTooltip"
-        >
-        </el-slider>
-        <div class="play-buttons">
-          <i class="button el-icon-caret-left" @click="stepClick('left')"></i>
-
-          <i
-            v-if="timer === null"
-            class="button el-icon-video-play"
-            @click="playStorm"
-          ></i>
-          <i v-else class="button el-icon-video-pause" @click="pauseStorm"></i>
-
-          <i class="button el-icon-caret-right" @click="stepClick('right')"></i>
-        </div>
-      </div>
-      <hite-static-table
-        class="storm-timer-table"
-        ref="table"
-        :value="tableList"
-        :config="tableConfig"
-        @sortChange="sortChange"
+  > -->
+  <div class="storm-play-container">
+    <div class="topo-graph">
+      <div ref="mountNode" class="mount-node" id="storm-play-topo"></div>
+    </div>
+    <div class="lineChart-container">
+      <div style="height: 300px" ref="chart" />
+    </div>
+    <div class="play-control">
+      <el-slider
+        class="slider"
+        v-model="sliderValue"
+        :min="0"
+        :max="playlist.length > 0 ? playlist.length - 1 : 1"
+        :format-tooltip="formatTooltip"
       >
-        <template v-slot:row="data">
-          <template v-if="data.column.name === 'connector'">
-            <span v-if="data.row.connector">连通</span>
-            <span v-else class="exception-text">断开</span>
-          </template>
-          <template v-if="data.column.name === 'cpu'">
-            <span :class="data.row.cpuException && 'exception-text'">{{
-              data.row.cpu || "--"
-            }}</span>
-          </template>
-          <template v-if="data.column.name === 'inPkt'">
-            <span :class="data.row.inPktException && 'exception-text'">{{
-              data.row.inPkt || "--"
-            }}</span>
-          </template>
-          <template v-if="data.column.name === 'outPkt'">
-            <span :class="data.row.outPktException && 'exception-text'">{{
-              data.row.outPkt || "--"
-            }}</span>
-          </template>
-          <template v-if="data.column.name === 'outDiscard'">
-            <span :class="data.row.outDiscardException && 'exception-text'">{{
-              data.row.outDiscard || "--"
-            }}</span>
-          </template>
+      </el-slider>
+      <div class="play-buttons">
+        <i class="button el-icon-caret-left" @click="stepClick('left')"></i>
+
+        <i
+          v-if="timer === null"
+          class="button el-icon-video-play"
+          @click="playStorm"
+        ></i>
+        <i v-else class="button el-icon-video-pause" @click="pauseStorm"></i>
+
+        <i class="button el-icon-caret-right" @click="stepClick('right')"></i>
+      </div>
+    </div>
+    <hite-static-table
+      class="storm-timer-table"
+      ref="table"
+      :value="tableList"
+      :config="tableConfig"
+      @sortChange="sortChange"
+    >
+      <template v-slot:row="data">
+        <template v-if="data.column.name === 'connector'">
+          <span v-if="data.row.connector">连通</span>
+          <span v-else class="exception-text">断开</span>
         </template>
-      </hite-static-table>
-    </div>
-    <div slot="footer" class="dialog-footer">
-      <hite-button type="primary" @click="dialogVisible = false"
-        >确定</hite-button
-      >
-    </div>
-  </hite-dialog>
+        <template v-if="data.column.name === 'cpu'">
+          <span :class="data.row.cpuException && 'exception-text'">{{
+            data.row.cpu || "--"
+          }}</span>
+        </template>
+        <template v-if="data.column.name === 'inPkt'">
+          <span :class="data.row.inPktException && 'exception-text'">{{
+            data.row.inPkt || "--"
+          }}</span>
+        </template>
+        <template v-if="data.column.name === 'outPkt'">
+          <span :class="data.row.outPktException && 'exception-text'">{{
+            data.row.outPkt || "--"
+          }}</span>
+        </template>
+        <template v-if="data.column.name === 'outDiscard'">
+          <span :class="data.row.outDiscardException && 'exception-text'">{{
+            data.row.outDiscard || "--"
+          }}</span>
+        </template>
+      </template>
+    </hite-static-table>
+  </div>
+  <!-- </hite-dialog> -->
 </template>
 
 <script>
@@ -98,7 +93,7 @@ export default {
       timer: null,
       tableConfig: {
         selectMode: false,
-        height: 330,
+        height: 630,
         cellStyleFun: ({ row, column, rowIndex, columnIndex }) => {
           if (
             (row.cpuException && column.property === "cpu") ||
@@ -167,7 +162,9 @@ export default {
     };
   },
 
-  mounted() {},
+  mounted() {
+    this.showDialog();
+  },
 
   watch: {
     sliderValue(val) {
@@ -356,7 +353,8 @@ export default {
 
       //   return sum;
       // });
-      this.option.series[0].symbolSize = this.option.series[0].data.length === 1 ? 4 : 0;
+      this.option.series[0].symbolSize =
+        this.option.series[0].data.length === 1 ? 4 : 0;
       this.myChart.setOption(this.option);
     },
 
@@ -511,5 +509,10 @@ export default {
 }
 .exception-text {
   color: #e52626;
+}
+.storm-play-container {
+  overflow: auto;
+  height: calc(100vh - 140px);
+  width: 100%;
 }
 </style>

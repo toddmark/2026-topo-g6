@@ -1,7 +1,7 @@
 import G6 from "@antv/g6";
 import { getAlignType, executeAnimation, isFloatImgById, Grid, formatEdgeLabel } from "../../g6Assets/utils";
 import { mode } from "crypto-js";
-import { linkLabelOptions } from "../../constant";
+import { nodeLabelOptions, linkLabelOptions } from "../../constant";
 
 export default {
 
@@ -47,6 +47,13 @@ export default {
           this.deleteLineIds = [];
           this.$refs["rightAttrBox"].toggleVisible(false);
           this.graph.setMode("default");
+
+          const fullCall = () => {
+            Grid.hide();
+            this.renderBackgroundImg();
+            this.sortLayerOrder();
+          }
+
           if (this.unSaveChange) {
             this.$hiteConfirm('是否保存对当前拓扑图所做的更改？', '提示', {
               confirmButtonText: '保存',
@@ -54,19 +61,17 @@ export default {
               type: 'info'
             }).then(() => {
               this.save();
+              const saveData = this.graph.save();
+              this.graph.changeData(saveData);
+              fullCall();
             }).catch(res => {
               this.changeCurrentTopo(this.currentTopoId);
+              this.graph.changeData(this.lastSaveData);
+              fullCall();
             })
             this.unSaveChange = false;
           }
 
-          this.graph.changeData();
-          Grid.hide();
-          // this.graph.getCombos().forEach(item => {
-          //   item.update({});
-          // })
-          this.renderBackgroundImg();
-          this.sortLayerOrder();
           break;
 
         case "edit":
@@ -87,6 +92,10 @@ export default {
 
         case "find":
           topoToolVue.discovery.visible = true;
+          break;
+
+        case "alarmRePlay":
+          this.$toPage({ name: "topologyAlarmReplay", params: { id: this.currentTopoId } });
           break;
 
         // case "addNode":
@@ -113,6 +122,10 @@ export default {
 
         case "cleanDelete":
           this.cleanDelete();
+          break;
+
+        case "globalConfig":
+          this.globalConfig();
           break;
 
         case "zoomOut":
@@ -200,7 +213,7 @@ export default {
               sortBy: 'x',
               preventOverlap: true,     // 可选，必须配合 nodeSize
               strictRadial: false,       // 可选
-              workerEnabled: false
+              workerEnabled: true
             },
             // label: "辐射",
             "radial": {
@@ -208,7 +221,7 @@ export default {
               nodeSize: 600,
               preventOverlap: true,     // 可选，必须配合 nodeSize
               strictRadial: false,       // 可选
-              workerEnabled: false
+              workerEnabled: true
             },
             // label: "环形",
             "circular": {
@@ -219,6 +232,12 @@ export default {
             "dagre": {
               type: 'dagre',
               rankdir: 'TB'
+              // type: 'circular',
+              // startRadius: 100, // 可选
+              // endRadius: 1000, // 可选
+              // divisions: 50, // 可选
+              // ordering: 'degree', // 可选
+              // angleRatio: 100, // 可选
             },
             // label: "网格",
             "grid": {
@@ -277,26 +296,23 @@ export default {
           const selectedNodes = this.graph.findAllByState('node', 'selected');
           if (selectedNodes.length > 1) {
             const layoutItem = layoutConfig[topoToolVue.layoutType];
-            if (topoToolVue.layoutType === 'dagre') {
-              // 树形不支持局部布局
-              this.graph.updateLayout(layoutItem);
-            } else {
-              const subgraphLayout = new G6.Layout[layoutItem.type](layoutItem);
 
-              subgraphLayout.init({
-                nodes: selectedNodes.filter(item => !item.getModel().config.isLock).map(item => item.getModel()),
-                // edges: selectedEdges,
-              });
+            const subgraphLayout = new G6.Layout[layoutItem.type](layoutItem);
+
+            subgraphLayout.init({
+              nodes: selectedNodes.filter(item => !item.getModel().config.isLock).map(item => item.getModel()),
+              // edges: selectedEdges,
+            });
 
 
-              // 执行布局
-              subgraphLayout.execute();
+            // 执行布局
+            subgraphLayout.execute();
 
-              // 图实例根据数据更新节点位置
-              this.graph.positionsAnimate();
-            }
+            // 图实例根据数据更新节点位置
+            this.graph.positionsAnimate();
             return;
           }
+
 
           if (['dagre', 'force'].includes(topoToolVue.layoutType)) {
             // !布局树形特殊处理 http://192.168.7.24:8585/browse/NMS2-2017
@@ -306,13 +322,13 @@ export default {
             } else {
               this.graph.updateLayout(layoutConfig[topoToolVue.layoutType]);
             }
+
             this.graph.fitView(20);
             setTimeout(() => {
               this.graph.positionsAnimate();
             }, 0)
 
           } else {
-
             const subgraphLayout = new G6.Layout[layoutConfig[topoToolVue.layoutType].type](layoutConfig[topoToolVue.layoutType]);
             const lockedCombos = renderData.combos.filter(item => item.config.isLock).map(item => item.id);
 
@@ -349,15 +365,15 @@ export default {
             this.graph.updateItem(item.node, item.model);
           });
 
-          this.$nextTick(() => {
-            // http://192.168.7.24:8585/browse/NMS2-1390?filter=10306
-            const saveData = this.graph.save();
-            this.graph.changeData(saveData);
-            this.sortLayerOrder();
-            nodes.forEach(item => {
-              this.graph.setItemState(item, "selected", true);
-            })
-          });
+          // this.$nextTick(() => {
+          //   // http://192.168.7.24:8585/browse/NMS2-1390?filter=10306
+          //   const saveData = this.graph.save();
+          //   this.graph.changeData(saveData);
+          //   this.sortLayerOrder();
+          //   nodes.forEach(item => {
+          //     this.graph.setItemState(item, "selected", true);
+          //   })
+          // });
           break;
 
         case "labelColor":
@@ -408,8 +424,15 @@ export default {
         case "nodeLabel":
           this.graph.getNodes()?.forEach(item => {
             const model = item.getModel();
+            const { config } = model;
+            let showLabel = true;
+            if (config.isVirtualNode) {
+              showLabel = this.config.nodeLabelType.includes(nodeLabelOptions[0].value);
+            } else {
+              showLabel = this.config.nodeLabelType.length > 0;
+            }
             item.update({
-              showLabel: this.config.nodeLabelType.length > 0,
+              showLabel,
               config: {
                 ...model.config,
                 nodeLabelType: this.config.nodeLabelType
@@ -472,28 +495,39 @@ export default {
 
           let items = this.graph.findAll('node', (node) => {
             const model = node.getModel();
-            const textShapes = node.getContainer().getChildren().filter(item => {
-              if (item.get('name')) {
-                return item.get('name').includes('text-shape');
-              }
-              return false;
-            })
-
+            const { config } = model;
+            const { label: resourceInfoLabel, customLabel, metaClass, ip, mac } = config?.resourceInfo || {};
             let result = false;
+            let labels = [];
+            for (let i = 0; i < config.nodeLabelType.length; i++) {
+              const whichLabel = config.nodeLabelType[i];
 
-            textShapes.forEach((text) => {
-              const target = text.attr("text");
-
-              if (target.toString().includes(topoToolVue.searchLabel)) {
-                result = true;
+              switch (whichLabel) {
+                case nodeLabelOptions[0].value:
+                  labels.push(config.customLabel || customLabel || "");
+                  break;
+                case nodeLabelOptions[1].value:
+                  // resourceName
+                  labels.push(config.resourceInfo?.label || "");
+                  break;
+                case nodeLabelOptions[2].value:
+                  // ip
+                  labels.push(ip || "");
+                  break;
+                case nodeLabelOptions[3].value:
+                  // mac
+                  labels.push(mac || '');
+                  break;
               }
-            });
-
-            if (model.label === topoToolVue.searchLabel) {
-              return true;
             }
 
-            // return node.get('model').label === topoToolVue.searchLabel && node.getModel().showLabel;
+            if (labels.some(item => item.includes(topoToolVue.searchLabel))) {
+              result = true;
+            }
+            if (topoToolVue.searchLabel === '') {
+              result = true;
+            }
+
             return result;
           });
 
@@ -515,7 +549,7 @@ export default {
             return model.label === topoToolVue.searchLabel || topoToolVue.searchLabel === '';
           })
 
-          items = items.concat(tempEdges, tempComboxs);
+          // items = items.concat(tempEdges, tempComboxs);
           if (items.length === 0) {
             this.$message.error("没有找到");
             return;
@@ -541,7 +575,7 @@ export default {
               // })
             })
             this.lastSearchItem = items[0];
-            console.log("🚀 ~ emitToolsClick ~ items[0]:", items[0].getModel().id)
+            // console.log("🚀 ~ emitToolsClick ~ items[0]:", items[0].getModel().id)
             executeAnimation(items[0], this.graph);
           }
           break;

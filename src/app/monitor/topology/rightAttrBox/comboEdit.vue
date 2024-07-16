@@ -149,7 +149,7 @@ export default {
       name: ["1", "2", "3", "4"],
       form: {
         label: "",
-        config: { showType: "collapse", labelPos: "inner", fontSize: 12 },
+        config: { labelPos: "inner", fontSize: 12 },
         style: {
           fill: "",
           labelColor: "",
