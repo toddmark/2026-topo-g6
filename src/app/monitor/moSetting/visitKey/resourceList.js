@@ -2,6 +2,7 @@ import resourceService from '@/api/cmdb/resourceService.js';
 import credentialService from '@/api/monitor/credentialService.js';
 import toolService from '@/api/operation/toolService.js';
 import Pagination from "@/utils/pagination";
+import { getObject } from "@/utils/index";
 
 export default {
   components: {},
@@ -225,7 +226,14 @@ export default {
       const {id} = row;
       toolService.testConnection(id, this.credential.id).then(res => {
         if (res.status == 200) {
-          if (res.data === true) {
+          let data = res.data;
+
+          if (this.credential.protocol === "snmp") {
+            const result = getObject(res.data);
+            data = result.read && result.write;
+          }
+
+          if (data === true) {
             this.test.result = 1;
             this.test.message = "";
             this.confirmReconnect(row, resolve, reject);
@@ -258,6 +266,7 @@ export default {
           this.$errorTip("设置失败:" + res.message);
         }
       }).catch(err => {
+        console.error(err);
         if (reject) {
           reject();
         }
@@ -290,7 +299,7 @@ export default {
       this.test.resourceId = null;
     },
     refresh() {
-      this.$refs.table.reloadData();
+      this.$refs.table?.reloadData();
       this.loadUsed();
     },
     canSetCredential(row) {
