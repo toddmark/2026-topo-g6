@@ -52,6 +52,7 @@
                         >
                         <template v-slot:row="scope">
                           <hite-checkbox v-if="scope.column.name =='unitConverter'" v-model="scope.row.unitConverter"></hite-checkbox>
+                          <hite-checkbox v-if="scope.column.name =='sortable'" v-model="scope.row.sortable"></hite-checkbox>
                         </template>
                       </hite-static-table>
                     </hite-form-item>

@@ -82,7 +82,7 @@ export default {
         if (this.element.parameters.action.delete === true) {
           actions.push({ name: "delete", label: "删除", icon: "delete", act: this.rowAction, validate: this.actionValidate, hide: true });
         }
-        actions.push({ name: "view", label: "查看", icon: "eye-open", act: this.rowAction });
+        // actions.push({ name: "view", label: "查看", icon: "eye-open", act: this.rowAction });
         let operation = {
           actions: actions
         };

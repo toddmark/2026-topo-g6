@@ -169,19 +169,13 @@
                   // label: metricsItem && metricsItem.unit? metricsItem.label + '('+ metricsItem.unit +')': metricsItem.label,
                   label: label,
                   width: 100,
+                  sortable: metricsItem.sortable,
                   unit: metricsItem.unitConverter? metricsItem.unit: null,
                   type: colInfo && colInfo.dataType === 'enum'? 'enum': 'String',
                   enum: colInfo && colInfo.dict? colInfo.dict: '',
                   divisor: divisor
                 }
 
-              })
-              const unitObj = {}
-              this.settingData.metricsItemsPage.forEach(item => {
-                unitObj[item.name] = {
-                  unitConverter: item.unitConverter,
-                  unit: item.unit
-                }
               })
               if(res.data[0].objectList != null && res.data[0].objectList.length > 0) {
                 this.showLoading = false
