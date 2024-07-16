@@ -48,6 +48,7 @@
       </hite-main-table>
     </el-tab-pane>
     <hite-dialog
+      class="common-dialog"
       title="测试连接"
       :visible.sync="test.visible"
       width="500px"
@@ -81,10 +82,13 @@
         >
       </div>
       <div slot="footer" class="dialog-footer">
-        <hite-button type="default" @click="closeReconnect">取消</hite-button>
-        <hite-button :disabled="test.result != 1" @click="confirmReconnect"
-          >确认</hite-button
-        >
+        <template v-if="test.result === 1">
+          <hite-button key="cancel" type="default" @click="closeReconnect">取消</hite-button>
+          <hite-button key="confirm" @click="confirmReconnect">确认</hite-button>
+        </template>
+        <template v-else>
+          <hite-button key="close" @click="closeReconnect">关闭</hite-button>
+        </template>
       </div>
     </hite-dialog>
   </el-tabs>
