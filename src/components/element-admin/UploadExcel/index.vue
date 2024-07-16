@@ -1,11 +1,14 @@
 <template>
   <div>
     <input ref="excel-upload-input" class="excel-upload-input" type="file" accept=".xlsx, .xls" @change="handleClick">
-    <div class="drop" @drop="handleDrop" @dragover="handleDragover" @dragenter="handleDragover">
+    <div v-if="showDrop" class="drop" @drop="handleDrop" @dragover="handleDragover" @dragenter="handleDragover">
       Drop excel file here or
       <hite-button :loading="loading" style="margin-left:16px;" size="mini" type="primary" @click="handleUpload">
         Browse
       </hite-button>
+    </div>
+    <div v-else @click="handleUpload">
+      <slot></slot>
     </div>
   </div>
 </template>
@@ -16,7 +19,9 @@ import XLSX from 'xlsx'
 export default {
   props: {
     beforeUpload: Function, // eslint-disable-line
-    onSuccess: Function// eslint-disable-line
+    onSuccess: Function,// eslint-disable-line
+    showDrop: Boolean,
+    btnText: String,
   },
   data() {
     return {

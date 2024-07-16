@@ -149,6 +149,23 @@ const topoPeek = (elements) => {
   })
 }
 
+const getByIp = (data) => {
+  return cmdbRequest({
+    url: '/api/v1/resource/object/getByIp',
+    method: 'post',
+    data,
+  })
+}
+
+// 批量更新资源
+const batchUpdate = (data) => {
+  return cmdbRequest({
+    url: '/api/v1/resource/object/batchUpdate',
+    method: 'put',
+    data,
+  })
+}
+
 const getComponentsByIndicator = (data) => {
   return cmdbRequest({
     url: '/api/v1/resource/object/getComponentsByIndicator',
@@ -233,6 +250,8 @@ export default {
   updateTemplate,
   updateStatus,
   topoPeek,
+  getByIp,
+  batchUpdate,
   getComponentsByIndicator,
   group,
   getResourceById,
