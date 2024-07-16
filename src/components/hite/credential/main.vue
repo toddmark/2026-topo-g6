@@ -620,7 +620,7 @@ export default {
               // this.test.message = "测试失败";
             }
 
-            let message = res.message;
+            let message = `${type}连接测试成功`;
 
             if (this.isSnmpV1OrV2({ value: type })) {
               const data = getObject(res.data);
