@@ -118,7 +118,7 @@ export default {
           { name: "dataType", label: "数据类型", width: 100, type:"enum", enum: 'meta_property_type', sortable: false },
           { name: "description", label: "描述", width: 100, sortable: false },
           { name: "notNull", label: "非空", width: 60, widthFixed: true, type: 'template', sortable: false },
-          { name: "defaultValue", label: "默认值", width: 100, sortable: false },
+          { name: "defaultValue", label: "默认值", width: 100, type: 'template', sortable: false },
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true, sortable: false },
           { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true, sortable: false }
         ],

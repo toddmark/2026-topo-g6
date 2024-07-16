@@ -119,6 +119,14 @@
                                           disabled></hite-checkbox>
                                         <hite-link v-if="scope.column.name == 'label'" type="primary"
                                           @click="openPropDialog(scope.row)">{{ scope.row.label }}</hite-link>
+                                        <template v-if="scope.column.name == 'defaultValue'">
+                                          <template v-if="scope.row.dataType === 'BOOLEAN'">
+                                            {{ scope.row.defaultValue == '1'? 'TRUE(1)': 'FALSE(0)' }}
+                                          </template>
+                                          <template v-else>
+                                            {{ (scope.row.defaultValue == null || scope.row.defaultValue === '')? '--': scope.row.defaultValue }}
+                                          </template>
+                                        </template>
                                       </template>
                                     </hite-static-table>
                                   </div>
