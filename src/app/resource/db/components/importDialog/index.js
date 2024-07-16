@@ -21,10 +21,10 @@ export default {
         const res = await batchUpdate(this.dialog.list);
 
         if (res.status === 200) {
-          this.$success("更新成功");
+          this.$success("导入成功");
           this.close();
         } else {
-          this.$errorTip(res.message || "更新失败");
+          this.$errorTip(res.message || "导入失败");
         }
       } catch (err) {
         console.error(err);
