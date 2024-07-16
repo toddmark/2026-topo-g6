@@ -100,10 +100,10 @@
     </div>
     <div class="alarm-container">
       <div ref="topoContainer" class="graph-container" id="mountNode"></div>
-      <hite-main-table
+      <hite-static-table
         ref="table"
-        v-model="tableConfig"
-        :page="page"
+        :config="tableConfig"
+        :value="page"
         :searchBar="false"
         class="alarm-play-table"
       >
@@ -161,7 +161,7 @@
             enum="alarm_confirm_status"
           ></hite-enum>
         </template>
-      </hite-main-table>
+      </hite-static-table>
     </div>
   </div>
 </template>
@@ -301,6 +301,7 @@ export default {
   },
 
   beforeDestroy() {
+    this.clearPlayTimer();
     registryTopoNode({}, true);
     registryTopoNodeCard({}, true);
     registryTopoCombo({}, true);
@@ -436,15 +437,15 @@ export default {
     changeOperate(type) {
       this.operate = type;
       this.play = false;
+      if (this.playTimer) {
+        this.clearPlayTimer();
+      }
 
       if (
         type === "next" &&
         +new Date(this.currentTime) > +new Date(this.timeRange[1])
       ) {
         this.$errorTip("没有更多数据了");
-        if (this.playTimer) {
-          this.clearPlayTimer();
-        }
         return;
       }
 
@@ -457,8 +458,8 @@ export default {
         operate: this.operate,
         alarmType: this.alarmType.join(","),
       }).then((res) => {
-        const { playNextTime, alarmDataList } = res.data;
         if (res.data) {
+          const { playNextTime, alarmDataList } = res.data;
           if (playNextTime) {
             this.slider = playNextTime;
             this.currentTime = this.timestampToDate(playNextTime);
@@ -471,8 +472,17 @@ export default {
                 alarmCount: 0,
               });
             });
+            this.graph.getEdges().forEach((item) => {
+              item.update({
+                alarmCount: 0,
+              });
+            });
             this.page = alarmDataList;
+          } else {
+            this.page = [];
           }
+        } else {
+          this.$errorTip(res.message);
         }
       });
     },
@@ -506,8 +516,18 @@ export default {
         }
         return acc;
       }, {});
+
       const effectResourceId = Object.keys(resourceObj);
       this.graph.getNodes().forEach((item) => {
+        const model = item.getModel();
+        if (effectResourceId.includes(model.resourceId?.toString())) {
+          item.update({
+            alarmCount: resourceObj[model.resourceId].alarmLevel.length,
+            maxLevel: Math.max(resourceObj[model.resourceId].alarmLevel),
+          });
+        }
+      });
+      this.graph.getEdges().forEach((item) => {
         const model = item.getModel();
         if (effectResourceId.includes(model.resourceId?.toString())) {
           item.update({
@@ -562,6 +582,9 @@ export default {
   width: 600px;
   height: 100%;
   background: var(--basic-bg-color);
+  // ::v-deep .el-table {
+  //   transition: all 0s;
+  // }
 }
 .time {
   padding-left: 20px;
