@@ -322,11 +322,20 @@ export default {
           path,
           subTitle: `${data.label}`,
         });
+        let config = data.config;
+        if (!config) {
+          config = {
+            labelColor:
+              window.localStorage.getItem("theme") === "dark"
+                ? "#ffffff"
+                : "#000000",
+          };
+        }
 
-        this.topoData.edges = edgesToG6(data.lines, data.config, this.graph, {
+        this.topoData.edges = edgesToG6(data.lines, config, this.graph, {
           AlarmLevel: this.__getTopoAlarmLevel(),
         });
-        this.topoData.combos = combosToG6(data.elements, data.config);
+        this.topoData.combos = combosToG6(data.elements, config);
         this.topoData.nodes = nodesToG6(data.elements, {
           theme: this.$$theme,
         }).map((item) => {
@@ -334,24 +343,24 @@ export default {
           return item;
         });
         registryTopoNode({
-          labelColor: data.config.labelColor,
-          alarmLevel: data.config.alarmLevel,
+          labelColor: config?.labelColor,
+          alarmLevel: config?.alarmLevel,
           ALARMLEVEL: this.__getTopoAlarmLevel(),
           ref: this,
         });
         registryTopoNodeCard({
-          labelColor: data.config.labelColor,
-          alarmLevel: data.config.alarmLevel,
+          labelColor: config.labelColor,
+          alarmLevel: config.alarmLevel,
           ALARMLEVEL: this.__getTopoAlarmLevel(),
           theme: this.$$theme,
           ref: this,
         });
         registryTopoCombo({
-          labelColor: data.config.labelColor,
+          labelColor: config.labelColor,
         });
         registryTopoEdge({
-          labelColor: data.config.lineTextColor,
-          alarmLevel: data.config.alarmLevel,
+          labelColor: config.lineTextColor,
+          alarmLevel: config.alarmLevel,
           ALARMLEVEL: this.__getTopoAlarmLevel(),
           ref: this,
         });
@@ -465,6 +474,7 @@ export default {
             this.currentTime = this.timestampToDate(playNextTime);
             if (alarmDataList?.length === 0) {
               this.resetTopo();
+              this.page = [];
             }
           } else {
             this.$errorTip("没有更多数据了");
@@ -472,8 +482,6 @@ export default {
           if (alarmDataList?.length > 0) {
             this.resetTopo();
             this.page = alarmDataList;
-          } else {
-            this.page = [];
           }
         } else {
           this.$errorTip(res.message);
