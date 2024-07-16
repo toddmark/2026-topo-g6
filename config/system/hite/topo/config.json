@@ -19,6 +19,6 @@
   },
   "toolbar": {
     "syncDialog": false,
-    "showAddResource": false
+    "showAddResource":true
   }
 }

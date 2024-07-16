@@ -5,7 +5,7 @@
     width="1100px"
     @close="dialogVisible = false"
   > -->
-  <div class="storm-play-container">
+  <div v-loading="loading" class="storm-play-container">
     <div class="topo-graph">
       <div ref="mountNode" class="mount-node" id="storm-play-topo"></div>
     </div>
@@ -85,6 +85,7 @@ export default {
   components: {},
   data() {
     return {
+      loading: true,
       dialogVisible: false,
       graph: null,
       playlist: [],
@@ -164,6 +165,11 @@ export default {
 
   mounted() {
     this.showDialog();
+    const { path, params } = this.$route;
+    this.$updateVisitedView({
+      path,
+      subTitle: params.label,
+    });
   },
 
   watch: {
@@ -219,7 +225,6 @@ export default {
       setTimeout(() => {
         const data = {
           nodes: serverData.deviceList.map((item) => {
-            console.log("🚀 ~ nodes:serverData.deviceList.map ~ item:", item);
             allResourceId.push(item.id);
 
             return {
@@ -290,6 +295,7 @@ export default {
         this.graph.render();
         // this.graph.fitView(10);
         this.playStorm();
+        this.loading = false;
       }, 100);
 
       // init chart

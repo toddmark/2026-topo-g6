@@ -186,6 +186,7 @@ export default {
   watch: {
     "form.alarmLabel": {
       handler: debounce(function (val) {
+        console.log("🚀 ~ val:", val)
         const { path } = this.$route;
         this.$updateVisitedView({
           path,
@@ -506,7 +507,8 @@ export default {
     showStormAlarmPlay() {
       // this.$refs.stormAlarmPlay.showDialog();
       this.$toPage({
-        name: "netStormPlay"
+        name: "netStormPlay",
+        params: {label: this.form.alarmLabel}
       })
     },
     openLeaveMessageTooltip() {
