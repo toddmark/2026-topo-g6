@@ -106,6 +106,7 @@ const testRule = (data = {}) => {
     url: `${baseUrl}/test`,
     method: "put",
     data,
+    timeout: 0,
   });
 };
 
