@@ -6,6 +6,11 @@ export const getImportDialogConfig = () => {
     tableConfig: {
       selectMode: false,
       height: "600px",
+      rowClassName: ({ row }) => {
+        if (!row._hasIpData) {
+          return "el-table__row-no-ip-data";
+        }
+      },
       columns: [
         { name: "ip", label: "管理IP", width: 130 },
         { name: "bizUser", label: "使用人", width: 80 },

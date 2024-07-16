@@ -147,4 +147,9 @@
     margin-left: 8px;
   }
 }
+::v-deep {
+  .el-table__row-no-ip-data {
+    text-decoration: line-through;
+  }
+}
 </style>

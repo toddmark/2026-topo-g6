@@ -245,8 +245,10 @@ export default {
       this.changeMeta.ip = JSON.parse(JSON.stringify(row));
       this.changeMeta.ip.metaClass = "hikcam";
       let model = { metaClass: "Link", pageSize: 100 };
-      model.filters = [this.__newFilter("fromId", "EQ", this.changeMeta.id, "OR"),
-      this.__newFilter("toId", "EQ", this.changeMeta.id)];
+      model.filters = [
+        this.__newFilter({ column: "fromId", comparison: "EQ", params: this.changeMeta.id, condition: "OR" }),
+        this.__newFilter({ column: "toId", comparison: "EQ", params: this.changeMeta.id, condition: "OR" }),
+      ];
 
       resourceService.page(model).then(res => {
         if (res.status == 200) {

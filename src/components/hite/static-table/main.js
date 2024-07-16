@@ -553,6 +553,14 @@ export default {
       if (row[this.rowKey] === this.currentIndex) {
         rowClass += ' hover-row-new';
       }
+
+      if (typeof this.config.rowClassName === "function") {
+        const configRowClass = this.config.rowClassName({ row, rowIndex });
+        if (typeof configRowClass === "string") {
+          rowClass += ` ${configRowClass}`;
+        }
+      }
+
       return rowClass
     }
   },

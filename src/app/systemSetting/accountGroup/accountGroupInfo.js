@@ -16,7 +16,7 @@ export default {
         updatedTime: ""
       },
 
-      //账户selected表      
+      //账户selected表
       currentPageAccount: 1,
       totalCountAccount: 0,
       pageSizesAccount: [15, 30, 50, 100],
@@ -24,12 +24,12 @@ export default {
       tableAccountSelected: [],
       tableConfigAccountSelected: {
         selectMode: "null",
-        columns: [{ name: "name", label: "账户", width: 100, type: "router", router: { name: "accountInfo", params: "id" }, sortable: false },
-        { name: "status", label: "状态", width: 60, type: 'template', enum: "sso_account_status", sortable: false },
-        { name: "mobile", label: "手机号", width: 110, sortable: false },
-        { name: "userName", label: "人员", width: 100, type: "router", router: { name: "personDetail", params: { paramKey: "id", key: "userId" } }, sortable: false },
-        { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true, sortable: false },
-        { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true, sortable: false }],
+        columns: [{ name: "name", label: "账户", width: 100, type: "router", router: { name: "accountInfo", params: "id" } },
+        { name: "status", label: "状态", width: 60, type: 'template', enum: "sso_account_status" },
+        { name: "mobile", label: "手机号", width: 110 },
+        { name: "userName", label: "人员", width: 100, type: "router", router: { name: "personDetail", params: { paramKey: "id", key: "userId" } } },
+        { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true },
+        { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true }],
         sort: { column: 'updatedTime', order: 'desc' },
       },
 

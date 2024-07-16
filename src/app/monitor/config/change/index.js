@@ -193,7 +193,7 @@ export default {
       this.$refs.table.reloadData();
     },
     toDetail(row) {
-      const { recordId: sourceId, compareRecordId: targetId } = row;
+      const { recordId: targetId, compareRecordId: sourceId } = row;
 
       this.$toPage({
         name: "configChangeDetail",

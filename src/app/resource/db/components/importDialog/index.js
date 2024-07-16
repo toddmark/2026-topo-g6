@@ -1,7 +1,7 @@
 import { batchUpdate } from "../../utils/request";
 
 export default {
-  name: "importDialog",
+  name: "ImportDialog",
   props: {
     dialog: {
       type: Object,
