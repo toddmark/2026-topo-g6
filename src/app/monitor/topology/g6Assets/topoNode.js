@@ -157,8 +157,15 @@ const TopoNode = (options, unregister) => {
           } else {
             const { label: resourceInfoLabel, customLabel, metaClass, ip, mac } = config?.resourceInfo || {};
             let indexHeight = 0;
-            for (let i = 0; i < config.nodeLabelType.length; i++) {
-              const whichLabel = config.nodeLabelType[i];
+            const solidOrderLabel = [];
+            nodeLabelOptions.forEach(item => {
+              if (config.nodeLabelType.includes(item.value)) {
+                solidOrderLabel.push(item.value);
+              }
+            })
+
+            for (let i = 0; i < solidOrderLabel.length; i++) {
+              const whichLabel = solidOrderLabel[i];
 
               switch (whichLabel) {
                 case nodeLabelOptions[0].value:

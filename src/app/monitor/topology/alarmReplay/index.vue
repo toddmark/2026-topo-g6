@@ -463,20 +463,14 @@ export default {
           if (playNextTime) {
             this.slider = playNextTime;
             this.currentTime = this.timestampToDate(playNextTime);
+            if (alarmDataList?.length === 0) {
+              this.resetTopo();
+            }
           } else {
             this.$errorTip("没有更多数据了");
           }
           if (alarmDataList?.length > 0) {
-            this.graph.getNodes().forEach((item) => {
-              item.update({
-                alarmCount: 0,
-              });
-            });
-            this.graph.getEdges().forEach((item) => {
-              item.update({
-                alarmCount: 0,
-              });
-            });
+            this.resetTopo();
             this.page = alarmDataList;
           } else {
             this.page = [];
@@ -535,6 +529,20 @@ export default {
             maxLevel: Math.max(resourceObj[model.resourceId].alarmLevel),
           });
         }
+      });
+    },
+
+    resetTopo() {
+      this.graph.getNodes().forEach((item) => {
+        item.update({
+          alarmCount: 0,
+        });
+      });
+      this.graph.getEdges().forEach((item) => {
+        item.update({
+          alarmCount: 0,
+          maxLevel: null,
+        });
       });
     },
   },

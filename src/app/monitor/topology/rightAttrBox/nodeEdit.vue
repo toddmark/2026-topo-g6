@@ -678,6 +678,7 @@ export default {
     getCategoryTree() {
       getCategoryTree().then((res) => {
         if (res.data.length > 0) {
+          let existedTreeId = [];
           const resortTree = (branch, parentId) => {
             branch.forEach((item, index) => {
               if (item.children && item.children.length > 0) {
@@ -685,6 +686,7 @@ export default {
               }
               const { id, isLeaf } = item;
               item.treeId = `${item.id}-${item.isLeaf}`;
+              existedTreeId.push(item.treeId);
               // 相等或者不是拓扑图，均不可选择
               item.disabled =
                 !isLeaf ||
@@ -703,7 +705,12 @@ export default {
             }
           });
           resortTree(res.data, 0);
-
+          const virtualNode = this.form.config;
+          if (
+            !existedTreeId.includes(`${virtualNode.id}-${virtualNode.leaf}`)
+          ) {
+            this.form.config.virtualNode.label = "已删除";
+          }
           this.virtualNodeTreeData = res.data;
         }
       });
@@ -711,10 +718,6 @@ export default {
 
     virtualNodeTreeCheck(data, { checkedNodes, checkedKeys }) {
       const selectedLength = this.$refs.virtualNodeTree.getCheckedKeys().length;
-      console.log(
-        "🚀 ~ virtualNodeTreeCheck ~ selectedLength:",
-        selectedLength
-      );
       if (selectedLength === 0) {
         this.$refs.virtualNodeTree.setCheckedNodes([]);
       } else {
