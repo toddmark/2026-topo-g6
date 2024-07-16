@@ -338,7 +338,7 @@ export default {
 
 <style lang="scss">
 .user-message-container {
-  margin-right: 37px;
+  margin-right: 30px;
   .userbar-badge {
     .el-badge__content.is-dot {
       width: 10px;
