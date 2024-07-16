@@ -876,7 +876,7 @@ const formatEdgeLabel = (edgeModel) => {
 }
 
 const formatEdgeColor = (edgeModel, options) => {
-  const { style, workingState, stpStatus, maxLevel } = edgeModel;
+  let { style, workingState, stpStatus, maxLevel } = edgeModel;
   const { AlarmLevel } = options;
 
   let result = {

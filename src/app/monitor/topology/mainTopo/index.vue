@@ -527,7 +527,7 @@ export default {
 
     async getTopologyData(id, fn) {
       this.loadTopo = true;
-      this.graphTitle = "_拓扑图_" + new Date().toLocaleString();
+      this.graphTitle = "_拓扑图__" + new Date().toLocaleString();
       const { data, status, message } = await getTopology(id);
 
       if (!data) {
@@ -1126,7 +1126,7 @@ export default {
         alarmStatistic(subnetIds.map((item) => item.id)).then((res) => {
           if (res.data?.length > 0) {
             res.data.forEach((item) => {
-              if (item.alarmCount.length > 0) {
+              if (item.alarmCount?.length > 0) {
                 const maxLevel = Math.max(
                   ...item.alarmCount.map((item) => item.level)
                 );

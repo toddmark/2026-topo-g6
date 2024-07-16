@@ -140,7 +140,7 @@ export default {
 
     dialogVisible(newVal, oldVal) {
       if (newVal) {
-        // this.getConfig();
+        this.getConfig();
       }
     },
 
@@ -185,7 +185,7 @@ export default {
               item.alarmType = item.alarmType || "";
               forms.push(item);
             });
-            this.forms = forms;
+            this.forms.dataArray = forms;
           }
         }
       });
