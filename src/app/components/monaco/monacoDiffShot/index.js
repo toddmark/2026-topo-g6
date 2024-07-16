@@ -51,7 +51,7 @@ export default {
     onDidUpdateDiff() {
       setTimeout(() => {
         this.exportAndEmit();
-      }, 1000);
+      }, 1500);
     },
   },
 };

@@ -136,9 +136,7 @@ export default {
           });
           this.started = true;
         })
-        .catch((err) => {
-          console.log(err);
-        });
+        .catch(() => {});
     },
     connected() {
       this.addMessage("开始执行!");

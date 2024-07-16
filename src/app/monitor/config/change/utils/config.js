@@ -3,10 +3,14 @@ export const getManagementTableConfig = (params = {}) => {
 
   return {
     selectMode: "multi",
+    refresh: {
+      topics: "config_update_log_change"
+    },
     columns: [
       {
         name: "resourceLabel",
         label: "资源名称",
+        search: false,
         type: "template",
         width: 150,
       },

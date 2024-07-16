@@ -32,7 +32,7 @@ export const bindFromRouteToNextPageVnode = (params = {}) => {
 };
 // 返回上个页面时，判断是否存在__fromRoute，有则使用该参数跳转
 export const getBackPageParams = (params = {}) => {
-  const { vm: currentVm, to, close, backToFrom = true } = params;
+  const { vm: currentVm, to, close, backup, backToFrom = true } = params;
   const toIsObject = isObject(to);
   const { __fromRoute } = currentVm;
 
@@ -40,6 +40,17 @@ export const getBackPageParams = (params = {}) => {
     const { name, params, query } = __fromRoute;
     return { to: { ...to, name, params, query }, close };
   } else {
-    return { to, close };
+    let targetRoute = { to, close };
+
+    // 使用 router.resolve 获取目标路由信息
+    const resolvedRoute = currentVm.$router.resolve(to);
+
+    // 检查目标路由是否存在以及是否有匹配的组件
+    if (resolvedRoute.route.path === "/" && isObject(backup)) {
+      // 目标路由不存在，不能导航
+      targetRoute = backup;
+    }
+
+    return targetRoute;
   }
 };

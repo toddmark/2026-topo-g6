@@ -7,7 +7,7 @@ export default class MonacoDiffUtil {
   language = null;
 
   constructor(props = {}) {
-    const { language = "javascript" } = props;
+    const { language = "shell" } = props;
 
     this.language = language;
   }

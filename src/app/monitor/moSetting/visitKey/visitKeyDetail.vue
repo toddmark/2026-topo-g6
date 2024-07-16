@@ -12,6 +12,7 @@
         <hite-button permission="resource:credential:test" v-if="ifShowTestBtn" key="test" @click="openTest"
           >测试</hite-button
         >
+        <hite-button permission="resource:credential:add" key="add" @click="goAdd">新增</hite-button>
       </div>
       <section class="main-content">
         <hite-form
@@ -213,7 +214,7 @@
                       </hite-form-item>
                     </hite-col>
                   </template>
-                  <template v-if="['ssh', 'snmp', 'jdbc', 'winrm', 'onvif'].includes(form.protocol)">
+                  <template v-if="['ssh', 'snmp', 'jdbc', 'winrm', 'telnet', 'onvif'].includes(form.protocol)">
                     <hite-col :span="12" v-if="form.protocol === 'snmp' && form.parameters.snmpVersion == '2c'">
                       <hite-form-item
                         label="读共同体名"

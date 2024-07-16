@@ -32,6 +32,14 @@ const getAlarmCount = (params) => {
   })
 }
 
+// 当前告警数量，告警等级(最高)统计
+const getAlarmStatistic = () => {
+  return monitorRequest({
+    url: '/api/v1/alarm/current/statistic',
+    method: 'get',
+  })
+};
+
 const saveAlarm = (params) => {
   return monitorRequest({
     url: '/api/v1/alarm',
@@ -66,6 +74,22 @@ const getTrapBackupList = () => {
   return monitorRequest({
     url: '/api/v1/alarm/getTrapBackupList',
     method: 'get',
+  })
+}
+
+const ensureDelayAlarm = (params) => {
+  return monitorRequest({
+    url: '/api/v1/alarm/ensure/delay/alarm',
+    method: 'post',
+    data: params
+  })
+}
+
+const queryAlarmDealyList = (params) => {
+  return monitorRequest({
+    url: '/api/v1/alarm/delay/list',
+    method: 'post',
+    data: params
   })
 }
 
@@ -159,6 +183,7 @@ export default {
   deleteAlarm,
   getAlarm,
   getAlarmCount,
+  getAlarmStatistic,
   saveAlarm,
   confirmAlarm,
   recoverAlarm,
@@ -166,5 +191,7 @@ export default {
   downloadAlarm,
   getMaxLevel,
   getTrapBackupList,
-  downloadTrapAlarmFile
+  downloadTrapAlarmFile,
+  ensureDelayAlarm,
+  queryAlarmDealyList
 }

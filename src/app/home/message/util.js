@@ -76,7 +76,7 @@ export const getTreeData = ({
 } = {}) => {
   const treeData = [
     {
-      label: "告警",
+      label: "告警消息",
       type: 1,
       count: alarmUnreadCount + alarmReadCount,
       children: [
@@ -95,7 +95,7 @@ export const getTreeData = ({
       ],
     },
     {
-      label: "报表",
+      label: "报表消息",
       type: 2,
       count: noticeUnreadCount + noticeReadCount,
       children: [
@@ -114,7 +114,7 @@ export const getTreeData = ({
       ],
     },
     {
-      label: "配置",
+      label: "配置消息",
       type: 3,
       count: configUnreadCount + configReadCount,
       children: [

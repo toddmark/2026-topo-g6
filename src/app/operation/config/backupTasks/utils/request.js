@@ -12,8 +12,6 @@ const queryOriginResourceList = (row) => {
       params = getArray(data.params).map((item) => {
         return { ...item };
       });
-    } else {
-      this.$errorTip(res.message);
     }
 
     return params;
@@ -41,16 +39,15 @@ export const getLastTask = (row) => {
           const { channel: channelSuccess, content } = record;
           return {
             ...item,
-            channelSuccess,
+            channelSuccess: Boolean(channelSuccess),
             configSuccess: Boolean(content),
             content,
+            _ifHasResult: true,
           };
         } else {
           return { ...item };
         }
       });
-    } else {
-      this.$errorTip(res.message);
     }
 
     return params;

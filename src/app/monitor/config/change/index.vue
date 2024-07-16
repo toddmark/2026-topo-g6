@@ -2,10 +2,10 @@
   <div class="container">
     <div class="main-wrapper">
       <div v-if="exportData.exporting" class="progress-container">
-        <el-progress
+        <hite-progress
           :stroke-width="4"
           :percentage="exportData.percentage"
-        ></el-progress>
+        ></hite-progress>
       </div>
       <div class="main-content">
         <hite-main-table

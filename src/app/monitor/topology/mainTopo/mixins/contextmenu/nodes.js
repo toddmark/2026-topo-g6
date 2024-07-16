@@ -94,42 +94,29 @@ async function contextEvent(mainTopo, type, model) {
       // snmp 测试
       const snmpConnNewConfig = name2Config("snmp_conn");
       snmpConnNewConfig.params.ipAddress = model.config.resourceInfo.ip;
-
-      fetchCredential(model.resourceId, 'snmp', (res) => {
-        snmpConnNewConfig.visible = true;
-        if (res) {
-          snmpConnNewConfig.props.visitKeyItems = JSON.parse(JSON.stringify(res.data));
-        }
-        mainTopo.snmpConnConfig = snmpConnNewConfig;
-      })
+      snmpConnNewConfig.props.autoFetchCredential = true;
+      snmpConnNewConfig.props.defaultResourceId = model.resourceId;
+      snmpConnNewConfig.visible = true;
+      mainTopo.snmpConnConfig = snmpConnNewConfig;
       break;
 
     case "ssh":
       const sshNewConfig = name2Config("ssh");
       sshNewConfig.params.ipAddress = model.config.resourceInfo.ip;
-      fetchCredential(model.resourceId, 'ssh', (res) => {
-        sshNewConfig.visible = true;
-        if (res) {
-          sshNewConfig.params.userName = res.data.parameters.username;
-          sshNewConfig.params.password = res.data.parameters.password;
-          sshNewConfig.params.port = res.data.parameters.port;
-        }
-        mainTopo.sshConfig = sshNewConfig;
-      })
+      sshNewConfig.props.autoFetchCredential = true;
+      sshNewConfig.props.defaultResourceId = model.resourceId;
+      sshNewConfig.visible = true;
+      mainTopo.sshConfig = sshNewConfig;
       break;
 
     case "snmp":
       // snmp
       const snmpNewConfig = name2Config("snmp");
-      fetchCredential(model.resourceId, 'snmp', (res) => {
-        snmpNewConfig.visible = true;
-        if (res) {
-          snmpNewConfig.props.visitKeyItems = JSON.parse(JSON.stringify(res.data));
-          snmpNewConfig.params.ipAddress = model.config.resourceInfo.ip;
-        }
-        mainTopo.snmpConfig = snmpNewConfig;
-      })
-
+      snmpNewConfig.params.ipAddress = model.config.resourceInfo.ip;
+      snmpNewConfig.props.autoFetchCredential = true;
+      snmpNewConfig.props.defaultResourceId = model.resourceId;
+      snmpNewConfig.visible = true;
+      mainTopo.snmpConfig = snmpNewConfig;
       break;
 
     case "web":
@@ -145,24 +132,20 @@ async function contextEvent(mainTopo, type, model) {
     case "telnet":
       const telnetNewConfig = name2Config("telnet");
       telnetNewConfig.params.ipAddress = model.config.resourceInfo.ip;
+      telnetNewConfig.props.autoFetchCredential = true;
+      telnetNewConfig.props.defaultResourceId = model.resourceId;
       telnetNewConfig.visible = true;
       mainTopo.telnetConfig = telnetNewConfig;
       break;
 
     case "onvif":
       const onvifNewConfig = name2Config("onvif");
-      fetchCredential(model.resourceId, 'onvif', (res) => {
-        onvifNewConfig.visible = true;
-        if (res) {
-          onvifNewConfig.params.ipAddress = model.config.resourceInfo.ip;
-          onvifNewConfig.params.username = res.data.parameters.username;
-          onvifNewConfig.params.password = res.data.parameters.password;
-          onvifNewConfig.params.port = res.data.parameters.port;
-          onvifNewConfig.params.credential = res.data.name;
-        }
-        mainTopo.onvifConfig = onvifNewConfig;
-      })
+      onvifNewConfig.params.ipAddress = model.config.resourceInfo.ip;
+      onvifNewConfig.props.autoFetchCredential = true;
+      onvifNewConfig.props.defaultResourceId = model.resourceId;
+      onvifNewConfig.visible = true;
 
+      mainTopo.onvifConfig = onvifNewConfig;
       break;
 
     case "downLinkNode":

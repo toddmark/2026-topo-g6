@@ -136,6 +136,7 @@
       v-if="downLinkConfig.visible"
       :id="downLinkConfig.id"
       :model="downLinkConfig.model"
+      :topoConfig="config"
       @close="handleDownLinkDialogClose"
     ></DownLinkDialog>
     <!-- ↑ 右键菜单组件 ↑ -->

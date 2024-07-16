@@ -24,7 +24,10 @@
                 <hite-button v-permission="$ifLikeAdministrator() || [`cmdb:resource:${current.name}:add`]" @click="addClick">新增</hite-button>
                 <hite-button v-permission="$ifLikeAdministrator() || [`cmdb:resource:${current.name}:del`]" @click="batchDelete">删除</hite-button>
                 <hite-button v-if="hasDiscovery(current.name,true)" @click="openBatchResourceDiscovery(current.name)">刷新</hite-button>
-                <hite-button @click="exportResource" v-if="showExport" :loading="exportResourceLoading">导出</hite-button>
+                <upload-excel class="import-btn" :onSuccess="importSuccess" btnText="导入" v-if="showImport">
+                  <hite-button :loading="fetchingImportedData">导入</hite-button>
+                </upload-excel>
+                <hite-button class="export-btn" @click="exportResource" v-if="showExport" :loading="exportResourceLoading">导出</hite-button>
               </template>
               <template v-slot:row="data">
                 <hite-enum
@@ -40,12 +43,12 @@
       </div>
     </left-right-template>
     <discovery-dialog :plan="discovery.plan" :mode="discovery.mode" v-if="discovery.visible" @done="closeDiscovery" :disableItems="discovery.disableItems"></discovery-dialog>
-    
+
     <hite-dialog :title="'修改类型'" :visible.sync="changeMeta.visible" width="700px" height="50%" :append-to-body="false" @close="closeChange">
       <div class="dialog-wrapper" :v-if="changeMeta.visible">
-        <hite-form label-width="120px" 
+        <hite-form label-width="120px"
           :model="changeMeta"
-          :rules="changeMetaRules" 
+          :rules="changeMetaRules"
           ref="changeMetaForm"
           class="dialog-form">
           <hite-row>
@@ -78,7 +81,7 @@
       <div class="dialog-wrapper" :v-if="selectMetaAdd.visible">
         <hite-form label-width="100px"
           :model="selectMetaAdd"
-          :rules="selectMetaAddRules" 
+          :rules="selectMetaAddRules"
           ref="selectMetaAddForm"
           class="dialog-form"
           >
@@ -95,6 +98,11 @@
       </div>
     </hite-dialog>
     <hite-beeper type="websocket" :topics="['meta_object_resource_create','meta_object_resource_delete']" @beep="refreshTree"></hite-beeper>
+    <import-dialog
+      v-if="importDialogConfig.visible"
+      :dialog="importDialogConfig"
+      @close="closeImportDialog"
+    ></import-dialog>
   </div>
 </template>
 
@@ -132,6 +140,11 @@
         }
       }
     }
+  }
+
+  .import-btn, .export-btn {
+    float: left;
+    margin-left: 8px;
   }
 }
 </style>

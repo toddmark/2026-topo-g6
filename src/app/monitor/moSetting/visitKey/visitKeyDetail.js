@@ -63,6 +63,10 @@ export default {
   watch: {
     "form.resourceClass": {
       handler(val) {
+        if (val == null) {
+          this.form.resourceClass = "Resource";
+          return;
+        }
         let res = this.__getMetaClass(val);
         this.properties.splice(0, this.properties.length);
         if (JSON.stringify(res.properties) == "{}") {
@@ -116,6 +120,11 @@ export default {
           name: this.name
         }
       }, true)
+    },
+    goAdd() {
+      this.$toPage({
+        name: 'visitKeyAdd'
+      });
     },
     openTest() {
       const name = protocol2Name[this.form.protocol];

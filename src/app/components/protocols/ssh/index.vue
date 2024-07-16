@@ -22,7 +22,12 @@
                 <ip-picker
                   v-model="config.params.ipAddress"
                   :meta="config.props.metaClass"
-                  @selection-change="handleIpAddressChange"
+                  need-fetch-credential
+                  :autoFetchCredential="config.props.autoFetchCredential"
+                  :defaultResourceId="config.props.defaultResourceId"
+                  :protocols="['ssh']"
+                  :readonlys="[started, started, started, started]"
+                  @resource-change="ipPickerResourceChange"
                 />
               </hite-form-item>
             </hite-col>
@@ -120,7 +125,7 @@ import toolService from "@/api/operation/toolService.js";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import ipPicker from "@/app/components/ip-picker/index.vue";
 import { validateIp } from "@/components/hite/ip/rule";
-import { fetchCredential } from "../utils/requestWrapper";
+import { getObject } from "@/utils/index";
 import { getDefaultConfig } from "../utils/config";
 import { protocolOptions } from "../utils/constant";
 import vXterm from "../xterm/index.vue";
@@ -230,14 +235,12 @@ export default {
       this.result = false;
       this.closeTool();
     },
-    async handleIpAddressChange(selectedItem) {
-      const resourceId = selectedItem.id;
-      const res = await fetchCredential({ resourceId, type: "ssh" });
-
-      if (res) {
-        this.config.params.userName = res.data.parameters.username;
-        this.config.params.password = res.data.parameters.password;
-        this.config.params.port = res.data.parameters.port;
+    handleCredentialSelect(credential) {
+      if (credential) {
+        const parameters = getObject(credential.parameters);
+        this.config.params.userName = parameters.username;
+        this.config.params.password = parameters.password;
+        this.config.params.port = parameters.port;
       } else {
         this.config.params.userName = "";
         this.config.params.password = "";
@@ -246,6 +249,10 @@ export default {
           this.$refs.form.clearValidate();
         });
       }
+    },
+    ipPickerResourceChange({ credentials }) {
+      const { ssh: credential } = credentials;
+      this.handleCredentialSelect(credential);
     },
   },
 };

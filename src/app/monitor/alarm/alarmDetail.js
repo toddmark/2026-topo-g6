@@ -3,7 +3,7 @@ import alarmService from '@/api/monitor/alarmService.js'
 import resourcePicker from "@/app/components/resource/picker/index.vue";
 import StormAlarmPlay from "@/app/monitor/alarm/chart/stormAlarmPlay.vue";
 import { getArray } from "@/utils/index.js";
-import { flatTree } from "@/utils/tree";
+import { levelOrderTraversal } from "@/utils/tree";
 import fileService from "@/api/file/fileService.js";
 import kbLabelService from "@/api/kb/kbSetting/kbLabel/kbLabelService";
 import kbTypeService from '@/api/kb/kbSetting/kbType/kbTypeService';
@@ -119,6 +119,12 @@ export default {
         // 标签选项
         tagOptions: [],
         categoryOptions: [],
+        categoryProps: {
+          value: "id",
+          expandTrigger: "hover",
+          checkStrictly: true,
+          emitPath: false,
+        },
       },
       confirmRules: {
         confirmInfo: [
@@ -180,7 +186,37 @@ export default {
       showfilterPanel: true,
       noticeMethodOptions: [],
       trapRuleDialogLoading: false,
-      noTrapRule: false
+      noTrapRule: false,
+      ensureRules: {
+
+      },
+      dialogEnsureVisible: false,
+      ensureForm: {
+        alarmIds: [this.$route.params.id],
+        delayTime: 0,
+        confirmData: {
+          confirmInfo: "",
+        }
+      },
+      delayTimeOptions: [{
+        label: "不延迟",
+        value: 0
+      }, {
+        label: "10分钟",
+        value: 600
+      }, {
+        label: "30分钟",
+        value: 1800
+      }, {
+        label: "1小时",
+        value: 3600
+      }, {
+        label: "6小时",
+        value: 21600
+      }, {
+        label: "12小时",
+        value: 43200
+      }],
     }
   },
   watch: {
@@ -386,18 +422,16 @@ export default {
     queryCategories() {
       return kbTypeService.getTree().then(res => {
         if (res.status === 200) {
-          const data = getArray(res.data);
-          const categoryOptions = [];
+          const categoryOptions = getArray(res.data);
 
-          flatTree({ tree: data })
-            .map((node) => {
-              const { label, id: value } = node;
-              const option = {
-                label,
-                value,
-              };
-              categoryOptions.push(option);
-            });
+          levelOrderTraversal({
+            root: categoryOptions,
+            cb: ({ node }) => {
+              if (Array.isArray(node.children) && node.children.length === 0) {
+                delete node.children;
+              }
+            },
+          });
 
           this.addKbData.categoryOptions = categoryOptions;
         } else {
@@ -726,28 +760,33 @@ export default {
         })
       }
     },
+    closeEnsure() {
+      this.dialogEnsureVisible = false
+      this.ensureForm.delayTime = 0
+      this.ensureForm.confirmData.confirmInfo = ""
+    },
     ensureAlarm() {
-      this.$hiteConfirm('确认告警吗?', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'warning'
-      }).then(() => {
-        alarmService.ensureAlarm(this.form.id).then(res => {
-          if (res.status === 200) {
-            this.$message({
-              message: '确认成功',
-              type: 'success',
-            });
-          } else {
-            this.$errorTip(res.message)
-          }
-        })
-      }).catch(() => {
-        this.$message({
-          type: 'info',
-          message: '已取消操作'
-        })
+      this.dialogEnsureVisible = true
+    },
+    confirmEnsureAlarm() {
+      const params = Object.assign({}, this.ensureForm)
+      if(this.currTreeType === 'storm') {
+        Reflect.deleteProperty(params, 'delayTime')
+      } else {
+        params.delayTime = params.delayTime <= 0? null: params.delayTime
+      }
+      alarmService.ensureDelayAlarm(params).then(res => {
+        if (res.status === 200) {
+          this.$message({
+            message: '确认成功',
+            type: 'success',
+          });
+          this.closeEnsure()
+          this.getAlarm()
+        } else {
+          this.$errorTip(res.message)
+        }
       })
-    }
+    },
   },
 };

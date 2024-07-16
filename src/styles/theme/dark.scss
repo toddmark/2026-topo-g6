@@ -137,6 +137,11 @@ body.dark {
   //* reference
   --reference-input-readonly-bg: #21242C;
 
+  //* tooltip
+  --el-tooltip-bg: #2A2B2D;
+  --el-tooltip-border-color: #3D4355;
+  --el-tooltip-box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.4);
+
   //* dialog
   --el-dialog__header-bg: #363A43;
   --el-dialog__headerbtn-el-icon-color: #FFFFFF;
@@ -175,6 +180,9 @@ body.dark {
   --help-center-dialog-card-text-color: #FFFFFF;
   --help-center-dialog-card-bg: #21242C;
   --help-center-dialog-card-border-color: #20242F;
+
+  //* 顶部右侧用户消息
+  --user-message-content-bg: rgba(73, 87, 120, 0.3);
 
   //* img-setting
   --img-setting-bg-popover-bg: #21242C;

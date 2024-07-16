@@ -34,6 +34,10 @@ export default class ResizeObserverUtil {
     this.dom = dom;
     this.condition = condition || this.condition;
     this.resizeHandler = debounce((...args) => {
+      if (this.resizeHandler || this.dom) {
+        return;
+      }
+
       const result = this.condition(...args);
 
       if (result) {

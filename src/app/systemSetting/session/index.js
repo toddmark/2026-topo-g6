@@ -355,13 +355,24 @@ export default {
     ifAdministrator: {
       handler(val) {
         const actions = getArray(this.config.operation.actions);
-        const findDeleteIndex = actions.findIndex((item) => item.name === "delete");
+        const findDeleteIndex = actions.findIndex(
+          (item) => item.name === "delete"
+        );
         const hasDeleteBtn = findDeleteIndex > -1;
         // 如果是系统管理员
         if (val) {
           // 如果没有强退按钮，那么添加强退按钮
           if (!hasDeleteBtn) {
-            this.config.operation.actions.push({ name: "delete", label: "强制退出", icon: "session-exit", act: this.sessionExit });
+            this.config.operation.actions.push({
+              name: "delete",
+              label: "强制退出",
+              icon: "session-exit",
+              act: this.sessionExit,
+              validate: (row) => {
+                const ifSelf = row.id === this.$store.getters.userInfo.id;
+                return !ifSelf;
+              },
+            });
           }
         } else {
           // 如果不是系统管理员，且存在强退按钮，那么删除强退按钮

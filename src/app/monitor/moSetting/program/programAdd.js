@@ -70,6 +70,14 @@ export default {
       },
       back: {},
       rules: {
+        name: [
+          { required: true, message: "请输入程序标识", trigger: "change" },
+          {
+            pattern: /^[a-zA-Z][A-Za-z0-9_]{2,49}/,
+            message: "名称长度3-50，字母开头，包含字母/数字/下划线",
+            trigger: "change",
+          },
+        ],
       },
       baseRules: {
         name: [

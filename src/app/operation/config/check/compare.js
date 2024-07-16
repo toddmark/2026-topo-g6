@@ -62,6 +62,12 @@ export default {
           name: "configCheckBackup",
         },
         close: true,
+        backup: {
+          to: {
+            name: "configCheck",
+          },
+          close: true,
+        },
       });
     },
     async exportResult() {

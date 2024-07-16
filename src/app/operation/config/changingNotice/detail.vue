@@ -4,7 +4,7 @@
       <div class="btns-wrapper">
         <hite-button key="back" @click="goback">返回</hite-button>
         <hite-button
-          v-if="ifDetailMode"
+          v-if="ifShowEditBtn"
           permission="configBackup:notice:edit"
           key="edit"
           @click="goEdit"
@@ -18,7 +18,7 @@
           >保存</hite-button
         >
         <hite-button
-          v-if="ifEditMode"
+          v-if="ifEditMode || ifDetailMode"
           permission="configBackup:notice:add"
           key="add"
           @click="goAdd"

@@ -138,6 +138,10 @@ export default {
   watch: {
     "form.resourceClass": {
       handler(val) {
+        if (val == null) {
+          this.form.resourceClass = "Resource";
+          return;
+        }
         let res = this.__getMetaClass(val);
         this.properties.splice(0, this.properties.length);
         if (JSON.stringify(res.properties) == "{}") {
@@ -214,8 +218,8 @@ export default {
     },
     opcuaAuthTypeChange(val) {
       if (val !== 2) { //不是用户密码模式，则删除用户密码
-        this.form.parameters.username = null;
-        this.form.parameters.password = null;
+        this.$set(this.form.parameters, "username", null);
+        this.$set(this.form.parameters, "password", null);
       }
     },
     opcuaSecurityPolicyChange(val) {

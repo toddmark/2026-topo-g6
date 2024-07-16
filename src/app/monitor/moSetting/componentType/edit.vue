@@ -2,9 +2,9 @@
   <div class="container componentTypeEdit-container">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
-        <hite-button @click="goback">返回</hite-button>
-        <hite-button @click="save" :disabled="!unsave">保存</hite-button>
-        <hite-button @click="goAdd">新增</hite-button>
+        <hite-button key="back" @click="goback">返回</hite-button>
+        <hite-button key="save" @click="save" :disabled="!unsave">保存</hite-button>
+        <hite-button key="add" @click="goAdd">新增</hite-button>
       </div>
       <section class="main-content">
         <hite-form
@@ -152,7 +152,7 @@
         </hite-row>
         <hite-row>
           <hite-form-item label="描述" prop="description">
-            <hite-input 
+            <hite-input
               v-model="propForm.description"
               placeholder="请输入"
               type="textarea"
@@ -241,7 +241,7 @@
         </hite-row>
         <hite-row>
           <hite-form-item label="描述" prop="description">
-            <hite-input 
+            <hite-input
               v-model="propDetailData.description"
               type="textarea"
               maxlength="255"

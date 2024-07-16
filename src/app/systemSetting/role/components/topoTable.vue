@@ -236,8 +236,8 @@ export default {
 .static-table-container .static-table-wrapper {
   ::v-deep {
     .cell {
-      padding-left: 10px;
-      padding-right: 10px;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
     }
   }
 }

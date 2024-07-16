@@ -140,7 +140,8 @@ export default {
             .finally(() => {
               this.started = false;
             });
-        });
+        })
+        .catch(() => {});
     },
     addMessage(message) {
       this.messages.push(message);
@@ -150,7 +151,7 @@ export default {
       const res = await fetchCredential({ resourceId, type: "ssh" });
 
       if (!res) return;
-      
+
       this.config.params.parameters.username = res.data.parameters.username;
       this.config.params.parameters.password = res.data.parameters.password;
       this.config.params.parameters.port = res.data.parameters.port;

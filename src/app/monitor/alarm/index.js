@@ -1,6 +1,5 @@
 import alarmService from '@/api/monitor/alarmService.js'
 import fileService from "@/api/file/fileService.js";
-import formDataService from "@/api/form/formDataService.js";
 import { getString, tryParse, getObject } from "@/utils/index";
 import { getTreeDataWithCount, getTreeData } from "./utils/tree";
 import AlarmLabel from '@/app/components/alarm/label';
@@ -65,13 +64,8 @@ export default {
           width: 70,
           actions: [
             {
-              label: "恢复", icon: "&#xe630;", act: this.recoverAlarm, permission: "monitor:alarm:recover", hide: this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'ensure', validate: (row, index) => {
-                return row.alarmStatus == 'ALARM' && this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'recover';
-              }
-            },
-            {
-              label: "确认", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", hide: this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'recover', validate: (row, index) => {
-                return this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'ensure';
+              label: "确认", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index) => {
+                return row.alarmStatus == 'ALARM' ;
               }
             },
             { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm, permission: "monitor:alarm:message" },
@@ -144,13 +138,8 @@ export default {
           width: 70,
           actions: [
             {
-              label: "恢复", icon: "&#xe630;", act: this.recoverAlarm, permission: "monitor:alarm:recover", hide: this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'ensure', validate: (row, index) => {
-                return row.alarmStatus == 'ALARM' && this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'recover';
-              }
-            },
-            {
-              label: "确认", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", hide: this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'recover', validate: (row, index) => {
-                return this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'ensure';
+              label: "确认", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index) => {
+                return row.alarmStatus == 'ALARM' ;
               }
             },
             { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm, permission: "monitor:alarm:message" },
@@ -209,13 +198,8 @@ export default {
           width: 70,
           actions: [
             {
-              label: "恢复", icon: "&#xe630;", act: this.recoverAlarm, permission: "monitor:alarm:recover", hide: this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'ensure', validate: (row, index) => {
-                return row.alarmStatus == 'ALARM' && this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'recover';
-              }
-            },
-            {
-              label: "确认", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", hide: this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'recover', validate: (row, index) => {
-                return this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'ensure';
+              label: "确认", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index) => {
+                return row.alarmStatus == 'ALARM' ;
               }
             },
             { label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm, permission: "monitor:alarm:message" },
@@ -250,13 +234,8 @@ export default {
           width: 70,
           actions: [
             {
-              label: "恢复", icon: "&#xe630;", act: this.recoverAlarm, permission: "monitor:alarm:recover", hide: this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'ensure', validate: (row, index) => {
-                return row.alarmStatus == 'ALARM' && this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'recover';
-              }
-            },
-            {
-              label: "确认", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", hide: this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'recover', validate: (row, index) => {
-                return this.$$hiteConfig.alarm.config.alarmRecoverEnsure == 'ensure';
+              label: "确认", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index) => {
+                return row.alarmStatus == 'ALARM' ;
               }
             },
             {label: "留言", icon: "&#xe6a4;", act: this.popConfirmAlarm, permission: "monitor:alarm:message"},
@@ -307,7 +286,61 @@ export default {
         },
         sort: { column: 'alarmTime', order: 'desc'},
       },
-      trapBackupPage: []
+      trapBackupPage: [],
+      ensureForm: {
+        alarmIds: [],
+        delayTime: 0,
+        confirmData: {
+          confirmInfo: "",
+        }
+      },
+      ensureRules: {
+      },
+      dialogEnsureVisible: false,
+      dialogDelayAlarmVisible: false,
+      delayTimeOptions: [{
+        label: "不延迟",
+        value: 0
+      }, {
+        label: "10分钟",
+        value: 600
+      }, {
+        label: "30分钟",
+        value: 1800
+      }, {
+        label: "1小时",
+        value: 3600
+      }, {
+        label: "6小时",
+        value: 21600
+      }, {
+        label: "12小时",
+        value: 43200
+      }],
+      delayAlarmConfig: {
+        alarmType: 'perf',
+        filters: []
+      },
+      delayAlarmTableConfig: {
+        selectMode: false,
+        columns:[
+          { name: "alarmLabel", label: "告警名称", width:100},
+          { name: "resourceIp", label: "资源管理IP", type: "ip" ,width:100},
+          { name: "resourceClass", label: "资源类型", type: "meta", width:100},
+          { name: "resourceLabel", label: "资源名称", width:100},
+          { name: "detectorLabel", label: "告警规则名称", width:100},
+          { name: "createdTime", label: "开始时间", type: "Date", width:100, hidden: () => {
+            return this.currTreeType === 'storm'
+          }},
+          { name: "delayTime", label: "结束时间", type: "Date", width:100, hidden: () => {
+            return this.currTreeType === 'storm'
+          }},
+          { name: "createdBy", label: "操作员", width:100},
+        ],
+        sort: { column: 'alarmTime', order: 'desc'},
+      },
+      delayAlarmPage: [],
+      hasDelayAlarm: false
     }
 
   },
@@ -325,6 +358,7 @@ export default {
   created() {
     this.config.alarmStatus = null
     this.initAlarmCount();
+    this.detectDelayAlarm()
   },
   mounted() {
     this.$nextTick(() => {
@@ -364,7 +398,6 @@ export default {
             }
             this.isBeeper = true
           } else {
-            // this.$message.error(res.message);
             this.$errorTip(res.message)
           }
         })
@@ -415,6 +448,7 @@ export default {
       this.config.alarmStatus = this.currTreeId < 0 ? null : this.currTreeId%2 === 1 ? 'ALARM' : 'RECOVER'
       this.isBeeper = false
       this.showTable = false
+      this.detectDelayAlarm()
       this.$nextTick(() => {
         this.showTable = true
       })
@@ -454,7 +488,6 @@ export default {
               });
               this.dialogConfirmVisible = false
             } else {
-              // this.$message.error(res.message);
               this.$errorTip(res.message)
             }
           })
@@ -463,46 +496,15 @@ export default {
         }
       })
     },
-    batchRecoverAlarm() {
-      let selection = this.$refs.table.getSelection();
-      if (selection.length == 0) {
-        this.$message({
-          message: '请至少选择一条记录，再批量恢复',
-          type: 'warning'
-        });
-        return
-      }
-      this.doRecoverAlarm(selection.map(item => item.id).join(','))
-    },
-    recoverAlarm({ id }) {
-      this.doRecoverAlarm(id)
-    },
-    doRecoverAlarm(ids) {
-      this.$hiteConfirm('确认恢复吗?', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'warning'
-      }).then(() => {
-        alarmService.recoverAlarm(ids).then(res => {
-          if (res.status === 200) {
-            this.$message({
-              message: '恢复成功',
-              type: 'success',
-            });
-          } else {
-            // this.$message.error(res.message);
-            this.$errorTip(res.message)
-          }
-        })
-      }).catch(() => {
-        this.$message({
-          type: 'info',
-          message: '已取消操作'
-        })
-      })
+    closeEnsure() {
+      this.dialogEnsureVisible = false
+      this.ensureForm.alarmIds = []
+      this.ensureForm.delayTime = 0
+      this.ensureForm.confirmData.confirmInfo = ""
     },
     ensureAlarm({ id }) {
-      this.doEnsureAlarm(id)
+      this.ensureForm.alarmIds = [id]
+      this.dialogEnsureVisible = true
     },
     batchEnsureAlarm() {
       let selection = this.$refs.table.getSelection();
@@ -513,30 +515,26 @@ export default {
         });
         return
       }
-      this.doEnsureAlarm(selection.map(item => item.id).join(','))
+      this.ensureForm.alarmIds = selection.map(item => item.id)
+      this.dialogEnsureVisible = true
     },
-    doEnsureAlarm(ids) {
-      this.$hiteConfirm('确认告警吗?', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'warning'
-      }).then(() => {
-        alarmService.ensureAlarm(ids).then(res => {
-          if (res.status === 200) {
-            this.$message({
-              message: '确认成功',
-              type: 'success',
-            });
-          } else {
-            // this.$message.error(res.message);
-            this.$errorTip(res.message)
-          }
-        })
-      }).catch(() => {
-        this.$message({
-          type: 'info',
-          message: '已取消操作'
-        })
+    confirmEnsureAlarm() {
+      const params = Object.assign({}, this.ensureForm)
+      if(this.currTreeType === 'storm') {
+        Reflect.deleteProperty(params, 'delayTime')
+      } else {
+        params.delayTime = params.delayTime <= 0? null: params.delayTime
+      }
+      alarmService.ensureDelayAlarm(params).then(res => {
+        if (res.status === 200) {
+          this.$message({
+            message: '确认成功',
+            type: 'success',
+          });
+          this.closeEnsure()
+        } else {
+          this.$errorTip(res.message)
+        }
       })
     },
     uploadFile() {
@@ -561,7 +559,6 @@ export default {
             const pos = this.$refs.fileInput.value.lastIndexOf("\\")
             this.confirmForm.fileName = this.$refs.fileInput.value.substring(pos + 1)
           } else {
-            // this.$message.error(res.message);
             this.$errorTip(res.message)
           }
         })
@@ -681,6 +678,64 @@ export default {
       this.dialogTrapBackupFileLoading = true
       alarmService.downloadTrapAlarmFile(fileName).finally(() => {
         this.dialogTrapBackupFileLoading = false
+      })
+    },
+    detectDelayAlarm() {
+      const config = {
+        alarmType: this.currTreeType,
+        filters: [
+          this.__newFilter({
+            column: 'valid',
+            comparison: 'EQ',
+            params: true,
+            condition: 'AND'
+          })
+        ],
+        pageNum: 1,
+        pageSize: 1
+      }
+      alarmService.queryAlarmDealyList(config).then(res => {
+        if (res.status == 200) {
+          if(res.data.rows && res.data.rows.length > 0) {
+            this.hasDelayAlarm = true
+          } else {
+            this.hasDelayAlarm = false
+          }
+        } else {
+          this.hasDelayAlarm = false
+        }
+      }).catch(() => {
+        this.hasDelayAlarm = false
+      })
+      if(this.dialogDelayAlarmVisible) {
+        this.$refs.delayAlarmTable.reloadData()
+      }
+    },
+    openDelayAlarm() {
+      this.dialogDelayAlarmVisible = true
+    },
+    closeDelayAlarmDialog() {
+      this.dialogDelayAlarmVisible = false
+    },
+    loadDelayAlarmPage(config) {
+      this.delayAlarmConfig.filters = [
+        this.__newFilter({
+          column: 'valid',
+          comparison: 'EQ',
+          params: true,
+          condition: 'AND'
+        })
+      ]
+      config.filters = [...config.filters, ...this.delayAlarmConfig.filters]
+      config.alarmType = this.currTreeType
+      alarmService.queryAlarmDealyList(config).then(res => {
+        if (res.status == 200) {
+          this.delayAlarmPage = res.data.rows
+          this.delayAlarmTableConfig.total = res.data.total
+          this.isBeeper = true
+        } else {
+          this.$errorTip(res.message)
+        }
       })
     }
   },

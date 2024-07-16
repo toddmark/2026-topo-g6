@@ -22,6 +22,8 @@
                 <ip-picker
                   v-model="config.params.ipAddress"
                   need-fetch-credential
+                  :autoFetchCredential="config.props.autoFetchCredential"
+                  :defaultResourceId="config.props.defaultResourceId"
                   :protocols="['onvif']"
                   :readonlys="[started, started, started, started]"
                   :meta="config.props.metaClass || 'webcam'"
@@ -249,7 +251,8 @@ export default {
         this.openFlv().finally(() => {
           this.started = false;
         });
-      });
+      })
+      .catch(() => {});
     },
     openFlv() {
       const { samplingId: appId } = this.config.params;
@@ -373,6 +376,9 @@ export default {
         this.config.params.password = "";
         this.config.params.port = void 0;
         this.config.params.credential = "";
+        this.$nextTick(() => {
+          this.$refs.form.clearValidate();
+        });
       }
     },
     ipPickerResourceChange({ credentials }) {

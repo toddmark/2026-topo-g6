@@ -3,10 +3,12 @@ export const getManagementTableConfig = (params = {}) => {
 
   return {
     selectMode: "multi",
+    filters: [],
     columns: [
       {
         name: "ruleLabel",
         label: "规则名称",
+        search: false,
         type: "router",
         router: {
           name: "configBackupTasksDetail",
@@ -17,6 +19,7 @@ export const getManagementTableConfig = (params = {}) => {
       {
         name: "resourceLabel",
         label: "资源名称",
+        search: false,
       },
       {
         name: "ip",
@@ -28,12 +31,17 @@ export const getManagementTableConfig = (params = {}) => {
         type: "router",
         router: {
           name: "configCheckBackup",
-          params: [{ paramKey: "id", key: "id" }],
+          params: [
+            { paramKey: "id", key: "id" },
+            { paramKey: "ruleLabel", key: "ruleLabel" },
+            { paramKey: "ip", key: "ip" },
+          ],
         },
       },
       {
         name: "monitorState",
         label: "配置变更监测",
+        search: false,
         type: "template",
       },
       { name: "backupTime", type: "Date", label: "最近备份时间" },
@@ -63,12 +71,12 @@ export const getHistoryTableConfig = (params = {}) => {
   return {
     selectMode: "multi",
     columns: [
-      {
-        name: "resourceLabel",
-        label: "资源名称",
-        type: "template",
-        width: 150,
-      },
+      // {
+      //   name: "resourceLabel",
+      //   label: "资源名称",
+      //   type: "template",
+      //   width: 150,
+      // },
       {
         name: "ip",
         label: "管理IP",
@@ -81,8 +89,8 @@ export const getHistoryTableConfig = (params = {}) => {
         router: { name: "configHistoryBackup", params: "id" },
         width: 110,
       },
-      { name: "backupTime", label: "备份转移时间", type: "Date", width: 170 },
       { name: "updatedTime", label: "配置转移时间", type: "Date", width: 170 },
+      { name: "reason", label: "配置转移原因", width: 170 },
     ],
     operation: {
       width: 120,

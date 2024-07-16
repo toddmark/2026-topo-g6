@@ -93,7 +93,7 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="时间" prop="time">
+                    <hite-form-item label="范围" prop="time">
                       <div class="time">
                         <el-time-picker
                           v-if="['day', 'week', 'month'].includes(form.cycle)"
@@ -121,7 +121,7 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="备份周期" prop="validity">
+                    <hite-form-item label="存储周期" prop="validity">
                       <hite-select
                         v-model="form.validity"
                         :options="backupNumberOptions"
