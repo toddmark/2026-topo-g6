@@ -707,6 +707,8 @@ export default {
           resortTree(res.data, 0);
           const virtualNode = this.form.config;
           if (
+            virtualNode &&
+            virtualNode.id &&
             !existedTreeId.includes(`${virtualNode.id}-${virtualNode.leaf}`)
           ) {
             this.form.config.virtualNode.label = "已删除";
