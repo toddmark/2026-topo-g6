@@ -1130,6 +1130,7 @@ export default {
                 const maxLevel = Math.max(
                   ...item.alarmCount.map((item) => item.level)
                 );
+
                 const maxCount = item.alarmCount.filter(
                   (item) => item.level === maxLevel
                 )[0];
@@ -1139,6 +1140,7 @@ export default {
                     const model = item.node.getModel();
                     item.node.update({
                       alarmCount: maxCount.count,
+                      maxLevel: maxCount.level,
                     });
                   }
                 });

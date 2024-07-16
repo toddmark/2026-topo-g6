@@ -260,7 +260,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       target: toId?.toString() || toResourceId?.toString() || tempToId?.toString(),
       style: {
         ...style,
-        lineWidth: style?.lineWidth || 1,
+        lineWidth: style?.lineWidth || 2,
         lineDash: style?.lineDash === 1 ? 1 : [style?.lineDash],
         stroke: "#5dbc50"
       },
@@ -347,7 +347,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
           let fromNode = graph?.findById(edge.source.toString());
           if (!fromNode && currentNodes) {
             fromNode = currentNodes.filter(
-              (item) => item.getModel().resourceId.toString() === edge.source.toString()
+              (item) => item.getModel().resourceId?.toString() === edge.source?.toString()
             )[0];
           }
           let width = 50;
@@ -384,7 +384,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
           let toNode = graph?.findById(edge.target.toString());
           if (!toNode && currentNodes) {
             toNode = currentNodes.filter(
-              (item) => item.getModel().resourceId.toString() === edge.target.toString()
+              (item) => item.getModel().resourceId?.toString() === edge.target?.toString()
             )[0];
           }
           let width = 50;

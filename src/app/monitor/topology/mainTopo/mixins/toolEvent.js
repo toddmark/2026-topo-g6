@@ -54,6 +54,7 @@ export default {
             this.sortLayerOrder();
           }
 
+          const saveData = this.graph.save();
           if (this.unSaveChange) {
             this.$hiteConfirm('是否保存对当前拓扑图所做的更改？', '提示', {
               confirmButtonText: '保存',
@@ -61,7 +62,6 @@ export default {
               type: 'info'
             }).then(() => {
               this.save();
-              const saveData = this.graph.save();
               this.graph.changeData(saveData);
               fullCall();
             }).catch(res => {
@@ -70,6 +70,8 @@ export default {
               fullCall();
             })
             this.unSaveChange = false;
+          } else {
+            this.graph.changeData(this.lastSaveData);
           }
 
           break;

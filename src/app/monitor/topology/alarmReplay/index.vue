@@ -229,7 +229,7 @@ export default {
           {
             name: "alarmLabel",
             label: "告警名称",
-            width: 300,
+            width: 200,
             type: "router",
             router: { name: "alarmDetail", params: "id" },
             widthFixed: true,
@@ -239,8 +239,15 @@ export default {
             label: "告警等级",
             type: "template",
             enum: "monitor_detector_level",
-            width: 115,
+            width: 100,
             widthFixed: true,
+          },
+          {
+            name: "alarmType",
+            label: "告警类型",
+            type: "enum",
+            enum: "monitor_detector_type",
+            width: 90,
           },
           {
             name: "resourceLabel",
@@ -263,7 +270,7 @@ export default {
             name: "alarmTime",
             label: "告警时间",
             type: Date,
-            width: 180,
+            width: 160,
           },
         ],
         sort: { column: "alarmTime", order: "desc" },
@@ -321,6 +328,9 @@ export default {
         this.topoData.combos = combosToG6(data.elements, data.config);
         this.topoData.nodes = nodesToG6(data.elements, {
           theme: this.$$theme,
+        }).map((item) => {
+          item.alarmCount = 0;
+          return item;
         });
         registryTopoNode({
           labelColor: data.config.labelColor,
@@ -475,6 +485,7 @@ export default {
         this.currentTime = null;
       }
       this.clearPlayTimer();
+      this.page = [];
     },
 
     clearPlayTimer() {
