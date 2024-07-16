@@ -648,7 +648,7 @@ aside {
         .el-radio-button__inner {
           border: 0 none;
           border-radius: 4px;
-          background-color: var(--hite-main-table-button-selected-bg-color);
+          background-color: var(--hite-main-table-button-bg-color);
           color: #ffffff;
           font-weight: 400;
           box-shadow: none;
@@ -661,6 +661,11 @@ aside {
 
         &:first-child {
           margin-left: 0;
+        }
+        &.is-active {
+          .el-radio-button__inner {
+            background-color: var(--hite-main-table-button-selected-bg-color);
+          }
         }
       }
     }
