@@ -156,6 +156,23 @@
       </div>
     </hite-dialog>
 
+    <hite-dialog title="告警确认" :visible.sync="dialogEnsureVisible" width="600px" @close="closeEnsure">
+      <hite-form :model="ensureForm" :rules="ensureRules" label-position="right" label-width="100px" ref="ensureForm"
+        class="dialog-form leave-message-entry-form">
+        <hite-form-item label="再次告警提醒" prop="delay" v-if="ensureForm.alarmType !== 'storm'">
+          <hite-radio-group v-model="ensureForm.delayTime" :options="delayTimeOptions">
+          </hite-radio-group>
+        </hite-form-item>
+        <hite-form-item label="确认信息" prop="confirmData.confirmInfo">
+          <hite-input v-model="ensureForm.confirmData.confirmInfo" placeholder="请输入" type="textarea" maxlength="1000" :rows="4"></hite-input>
+        </hite-form-item>
+      </hite-form>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="default" @click="closeEnsure">取消</hite-button>
+        <hite-button @click="confirmEnsureAlarm">确定</hite-button>
+      </div>
+    </hite-dialog>
+
     <hite-beeper
       type="websocket"
       topics="alarm_change"
@@ -304,30 +321,12 @@ export default {
           width: 70,
           actions: [
             {
-              label: "恢复",
-              icon: "&#xe630;",
-              act: this.recoverAlarm,
-              permission: "monitor:alarm:recover",
-              hide:
-                this.$$hiteConfig.alarm.config.alarmRecoverEnsure == "ensure",
-              validate: (row, index) => {
-                return (
-                  row.alarmStatus == "ALARM" &&
-                  this.$$hiteConfig.alarm.config.alarmRecoverEnsure == "recover"
-                );
-              },
-            },
-            {
               label: "确认",
               icon: "&#xe630;",
               act: this.ensureAlarm,
               permission: "monitor:alarm:recover",
-              hide:
-                this.$$hiteConfig.alarm.config.alarmRecoverEnsure == "recover",
               validate: (row, index) => {
-                return (
-                  this.$$hiteConfig.alarm.config.alarmRecoverEnsure == "ensure"
-                );
+                return row.alarmStatus == "ALARM";
               },
             },
             {
@@ -358,6 +357,36 @@ export default {
       },
       isBeeper: false,
       dragY: 0,
+      ensureForm: {
+        alarmIds: [],
+        delayTime: 0,
+        alarmType: "",
+        confirmData: {
+          confirmInfo: "",
+        }
+      },
+      ensureRules: {
+      },
+      dialogEnsureVisible: false,
+      delayTimeOptions: [{
+        label: "不延迟",
+        value: 0
+      }, {
+        label: "10分钟",
+        value: 600
+      }, {
+        label: "30分钟",
+        value: 1800
+      }, {
+        label: "1小时",
+        value: 3600
+      }, {
+        label: "6小时",
+        value: 21600
+      }, {
+        label: "12小时",
+        value: 43200
+      }],
     };
   },
 
@@ -507,64 +536,36 @@ export default {
         return "#339F28";
       }
     },
-
-    recoverAlarm({ id }) {
-      this.doRecoverAlarm(id);
+    closeEnsure() {
+      this.dialogEnsureVisible = false
+      this.ensureForm.alarmIds = []
+      this.ensureForm.delayTime = 0
+      this.ensureForm.alarmType = ""
+      this.ensureForm.confirmData.confirmInfo = ""
     },
-
-    doRecoverAlarm(ids) {
-      this.$hiteConfirm("确认恢复吗?", "提示", {
-        confirmButtonText: "确定",
-        cancelButtonText: "取消",
-        type: "warning",
-      })
-        .then(() => {
-          alarmService.recoverAlarm(ids).then((res) => {
-            if (res.status === 200) {
-              this.$message({
-                message: "恢复成功",
-                type: "success",
-              });
-            } else {
-              // this.$message.error(res.message);
-              this.$errorTip(res.message);
-            }
-          });
-        })
-        .catch(() => {
+    ensureAlarm({ id, alarmType }) {
+      this.ensureForm.alarmIds = [id]
+      this.ensureForm.alarmType = alarmType
+      this.dialogEnsureVisible = true
+    },
+    confirmEnsureAlarm() {
+      const params = Object.assign({}, this.ensureForm)
+      if(this.ensureForm.alarmType === 'storm') {
+        Reflect.deleteProperty(params, 'delayTime')
+      } else {
+        params.delayTime = params.delayTime <= 0? null: params.delayTime
+      }
+      alarmService.ensureDelayAlarm(params).then(res => {
+        if (res.status === 200) {
           this.$message({
-            type: "info",
-            message: "已取消操作",
+            message: '确认成功',
+            type: 'success',
           });
-        });
-    },
-    ensureAlarm({ id }) {
-      this.doEnsureAlarm(id);
-    },
-    doEnsureAlarm(ids) {
-      this.$hiteConfirm("确认告警吗?", "提示", {
-        confirmButtonText: "确定",
-        cancelButtonText: "取消",
-        type: "warning",
+          this.closeEnsure()
+        } else {
+          this.$errorTip(res.message)
+        }
       })
-        .then(() => {
-          alarmService.ensureAlarm(ids).then((res) => {
-            if (res.status === 200) {
-              this.$message({
-                message: "确认成功",
-                type: "success",
-              });
-            } else {
-              this.$errorTip(res.message);
-            }
-          });
-        })
-        .catch(() => {
-          this.$message({
-            type: "info",
-            message: "已取消操作",
-          });
-        });
     },
     popConfirmAlarm({ id }) {
       this.confirmForm.alarmId = id;
