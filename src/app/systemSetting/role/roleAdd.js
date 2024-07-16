@@ -380,6 +380,17 @@ export default {
     },
     renderMenuContent(h, { node, data, store }) {
       let isCheck = node.checked
+      let create = null
+      let update = null
+      if(data.actions && data.actions.length > 0) {
+        for(let action of data.actions) {
+          if(action.label == '新增') {
+            create = action
+          } else if(action.label == '编辑') {
+            update = action
+          }
+        }
+      }
       return (
         <span class="custom-tree-node">
           {/* <hite-tooltip content={node.label} placement="top"> */}
@@ -388,10 +399,12 @@ export default {
           {
             node.isLeaf && isCheck && data.actions && data.actions.length > 0 &&
             <span class="node-btns">
-              <hite-checkbox-group class="check-group" value={this.tableDataBackToRole.permissionIdList} onInput={vs => {this.tableDataBackToRole.permissionIdList=vs.filter(v => v != null && v != '')}}>
+              <hite-checkbox-group class="check-group" value={this.tableDataBackToRole.permissionIdList} onInput={vs => {this.tableDataBackToRole.permissionIdList=vs.filter(v => v != null && v != '')}}
+                onChange={vs => {this.checkCreateCheckbox(vs, create, update)}}
+                >
                 {
                   data.actions.map(action => (
-                    <hite-checkbox label={action.id} key={action.id} disabled={action.id == null || action.id == ''}>{action.label}</hite-checkbox>
+                    <hite-checkbox label={action.id} key={action.id} disabled={action.id == null || action.id == '' || (update && update.id == action.id && create && this.tableDataBackToRole.permissionIdList.includes(create.id))}>{action.label}</hite-checkbox>
                   ))
                 }
               </hite-checkbox-group>
@@ -405,6 +418,17 @@ export default {
     },
     renderResourceContent(h, { node, data, store }) {
       let isCheck = node.checked
+      let create = null
+      let update = null
+      if(data.actions && data.actions.length > 0) {
+        for(let action of data.actions) {
+          if(action.label == '新增') {
+            create = action
+          } else if(action.label == '编辑') {
+            update = action
+          }
+        }
+      }
       return (
         <span class="custom-tree-node">
           {/* <hite-tooltip content={node.label} placement="top"> */}
@@ -413,13 +437,15 @@ export default {
           {
             isCheck && data.actions && data.actions.length > 0 &&
             <span class="node-btns">
-              <hite-checkbox-group class="check-group" value={this.tableDataBackToRole.permissionIdList} onInput={vs => this.handleResourceCheckboxGroupChange({ vs, node, data })}>
+              <hite-checkbox-group class="check-group" value={this.tableDataBackToRole.permissionIdList} onInput={vs => this.handleResourceCheckboxGroupChange({ vs, node, data })}
+                onChange={vs => {this.checkCreateCheckbox(vs, create, update)}}
+                >
                 {
                   data.actions.map((action) => (
                     <hite-checkbox
                       label={action.id}
                       key={action.id}
-                      disabled={action.id == null || action.id == ""}
+                      disabled={action.id == null || action.id == "" || (update && update.id == action.id && create && this.tableDataBackToRole.permissionIdList.includes(create.id))}
                       onChange={(checked) =>
                         this.handleResourceCheckboxChange({ checked, action, node, data })
                       }
@@ -771,5 +797,12 @@ export default {
         }
       })
     },
+    checkCreateCheckbox(vs, create, update) {
+      if(create && update && vs.includes(create.id)) {
+        if(!vs.includes(update.id)) {
+          vs.push(update.id)
+        }
+      }
+    }
   },
 };
