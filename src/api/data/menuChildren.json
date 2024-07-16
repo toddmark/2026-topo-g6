@@ -391,6 +391,12 @@
       "path": "alarmHistoryPage/:resourceId/:detectorId",
       "url": "monitor/alarm/alarmHistoryPage.vue",
       "title": "告警信息"
+    },
+    {
+      "name": "netStormPlay",
+      "path": "alarmDetail/:id/netStormPlay",
+      "url": "monitor/alarm/chart/stormAlarmPlay.vue",
+      "title": "风暴播放"
     }
   ],
   "discoveryScript": [
