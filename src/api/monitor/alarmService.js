@@ -69,6 +69,22 @@ const getTrapBackupList = () => {
   })
 }
 
+const ensureDelayAlarm = (params) => {
+  return monitorRequest({
+    url: '/api/v1/alarm/ensure/delay/alarm',
+    method: 'post',
+    data: params
+  })
+}
+
+const queryAlarmDealyList = (params) => {
+  return monitorRequest({
+    url: '/api/v1/alarm/delay/list',
+    method: 'post',
+    data: params
+  })
+}
+
 const downloadTrapAlarmFile = (fileName) => {
   return new Promise((resovle, reject) => {
     let href = server.getServer().monitor + '/api/v1/alarm/download/trapAlarm/' + fileName
@@ -166,5 +182,7 @@ export default {
   downloadAlarm,
   getMaxLevel,
   getTrapBackupList,
-  downloadTrapAlarmFile
+  downloadTrapAlarmFile,
+  ensureDelayAlarm,
+  queryAlarmDealyList
 }

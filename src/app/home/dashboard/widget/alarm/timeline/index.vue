@@ -111,9 +111,9 @@
                   <div class="head-right">
                     <div class="head-right-item">
                       <template v-if="$hasPermission('monitor:alarm:recover')">
-                        <i class="icon-item icon-item-disabled iconfont" title="恢复"
+                        <i class="icon-item icon-item-disabled iconfont" title="确认"
                            v-if="item.alarmStatus === 'RECOVER'">&#xe630;</i>
-                        <i class="icon-item iconfont" title="恢复" @click="recoverAlarm(item)" v-else>&#xe630;</i>
+                        <i class="icon-item iconfont" title="确认" @click="ensureAlarm(item)" v-else>&#xe630;</i>
                       </template>
                       <i class="icon-item iconfont" title="留言" v-if="$hasPermission('monitor:alarm:message')" @click="popConfirmAlarm(item)">&#xe6a4;</i>
                     </div>
@@ -284,6 +284,22 @@
         <hite-button @click="confirmAlarm">确定</hite-button>
       </div>
     </hite-dialog>
+    <hite-dialog title="告警确认" :visible.sync="dialogEnsureVisible" width="600px" @close="closeEnsure">
+      <hite-form :model="ensureForm" :rules="ensureRules" label-position="right" label-width="100px" ref="ensureForm"
+        class="dialog-form leave-message-entry-form">
+        <hite-form-item label="再次告警提醒" prop="delay" v-if="ensureForm.alarmType !== 'storm'">
+          <hite-radio-group v-model="ensureForm.delayTime" :options="delayTimeOptions">
+          </hite-radio-group>
+        </hite-form-item>
+        <hite-form-item label="确认信息" prop="confirmData.confirmInfo">
+          <hite-input v-model="ensureForm.confirmData.confirmInfo" placeholder="请输入" type="textarea" maxlength="1000" :rows="4"></hite-input>
+        </hite-form-item>
+      </hite-form>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="default" @click="closeEnsure">取消</hite-button>
+        <hite-button @click="confirmEnsureAlarm">确定</hite-button>
+      </div>
+    </hite-dialog>
     <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency"
                  @beep="repaintChart"></hite-beeper>
     <hite-beeper v-if="isBeeper" type="timer" :timeout="1" @beep="refreshDuration"></hite-beeper>
@@ -335,7 +351,37 @@ export default {
       },
       fileCategory: 'alarm',
       alarmType: this.settingData.alarmType.join(','),
-      showMore: false
+      showMore: false,
+      ensureForm: {
+        alarmIds: [],
+        delayTime: 0,
+        alarmType: "",
+        confirmData: {
+          confirmInfo: "",
+        }
+      },
+      ensureRules: {
+      },
+      dialogEnsureVisible: false,
+      delayTimeOptions: [{
+        label: "不延迟",
+        value: 0
+      }, {
+        label: "10分钟",
+        value: 600
+      }, {
+        label: "30分钟",
+        value: 1800
+      }, {
+        label: "1小时",
+        value: 3600
+      }, {
+        label: "6小时",
+        value: 21600
+      }, {
+        label: "12小时",
+        value: 43200
+      }],
     }
   },
   mounted() {
@@ -480,33 +526,35 @@ export default {
         }
       })
     },
-    recoverAlarm(item) {
-      this.doRecoverAlarm(item.id)
+    closeEnsure() {
+      this.dialogEnsureVisible = false
+      this.ensureForm.alarmIds = []
+      this.ensureForm.delayTime = 0
+      this.ensureForm.alarmType = ""
+      this.ensureForm.confirmData.confirmInfo = ""
     },
-    doRecoverAlarm(ids) {
-      this.$hiteConfirm('确认恢复吗?', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'warning'
-      }).then(() => {
-        this.$emit('isBusy', true)
-        alarmService.recoverAlarm(ids).then(res => {
-          if (res.status === 200) {
-            this.$message({
-              message: '恢复成功',
-              type: 'success',
-            });
-          } else {
-            // this.$message.error(res.message);
-            this.$errorTip(res.message)
-          }
-          this.$emit('isBusy', false)
-        })
-      }).catch(() => {
-        this.$message({
-          type: 'info',
-          message: '已取消操作'
-        })
+    ensureAlarm(item) {
+      this.ensureForm.alarmIds = [item.id]
+      this.ensureForm.alarmType = item.alarmType
+      this.dialogEnsureVisible = true
+    },
+    confirmEnsureAlarm() {
+      const params = Object.assign({}, this.ensureForm)
+      if(this.ensureForm.alarmType === 'storm') {
+        Reflect.deleteProperty(params, 'delayTime')
+      } else {
+        params.delayTime = params.delayTime <= 0? null: params.delayTime
+      }
+      alarmService.ensureDelayAlarm(params).then(res => {
+        if (res.status === 200) {
+          this.$message({
+            message: '确认成功',
+            type: 'success',
+          });
+          this.closeEnsure()
+        } else {
+          this.$errorTip(res.message)
+        }
       })
     },
     getLevelStatusColor(level) {

@@ -3,10 +3,9 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button @click="goback">返回</hite-button>
-        <hite-button @click="openConfirmRecoverDialog" permission="monitor:alarm:recover" v-if="form.alarmStatus === 'ALARM' && $$hiteConfig.alarm.config.alarmRecoverEnsure == 'recover'"
-          >恢复</hite-button
+        <hite-button @click="ensureAlarm" permission="monitor:alarm:recover" v-if="form.alarmStatus === 'ALARM'"
+          >确认</hite-button
         >
-        <hite-button @click="ensureAlarm" permission="monitor:alarm:recover" v-if="$$hiteConfig.alarm.config.alarmRecoverEnsure == 'ensure'">确认</hite-button>
         <hite-button
           v-if="form.alarmType === 'storm'"
           type="primary"
@@ -412,6 +411,22 @@
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeTrapRuleDialog">取消</hite-button>
         <hite-button @click="saveTrapRule">保存</hite-button>
+      </div>
+    </hite-dialog>
+    <hite-dialog title="告警确认" :visible.sync="dialogEnsureVisible" width="600px" @close="closeEnsure">
+      <hite-form :model="ensureForm" :rules="ensureRules" label-position="right" label-width="100px" ref="ensureForm"
+        class="dialog-form leave-message-entry-form">
+        <hite-form-item label="再次告警提醒" prop="delay" v-if="form.alarmType !== 'storm'">
+          <hite-radio-group v-model="ensureForm.delayTime" :options="delayTimeOptions">
+          </hite-radio-group>
+        </hite-form-item>
+        <hite-form-item label="确认信息" prop="confirmData.confirmInfo">
+          <hite-input v-model="ensureForm.confirmData.confirmInfo" placeholder="请输入" type="textarea" maxlength="1000" :rows="4"></hite-input>
+        </hite-form-item>
+      </hite-form>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="default" @click="closeEnsure">取消</hite-button>
+        <hite-button @click="confirmEnsureAlarm">确定</hite-button>
       </div>
     </hite-dialog>
     <hite-beeper

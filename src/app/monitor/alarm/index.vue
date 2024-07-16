@@ -21,16 +21,20 @@
         <div class="right-flexible-wrapper">
           <hite-main-table ref="table" :config="whichTable[currTreeType]" v-if="showTable" :page="page" @load="loadPage">
             <template #headers>
-              <hite-button @click="batchRecoverAlarm" v-if="(currTreeId < 0 || (currTreeId > 0 && currTreeId % 2 == 1)) && $$hiteConfig.alarm.config.alarmRecoverEnsure == 'recover' && $hasPermission('monitor:alarm:recover')">恢复</hite-button>
-              <hite-button @click="batchEnsureAlarm" v-if="$$hiteConfig.alarm.config.alarmRecoverEnsure == 'ensure' && $hasPermission('monitor:alarm:recover')">确认</hite-button>
+              <hite-button @click="batchEnsureAlarm" v-if="(currTreeId < 0 || (currTreeId > 0 && currTreeId % 2 == 1)) && $hasPermission('monitor:alarm:recover')">确认</hite-button>
               <hite-button @click="exportAlarm" v-if="currTreeType == 'perf' && currTreeId > 0 && $$hiteConfig.alarm.config.perfExport">导出</hite-button>
               <hite-button @click="fullExportAlarm" v-if="$$hiteConfig.alarm.config.fullExport">导出</hite-button>
               <hite-button @click="openTrapBackupList" v-if="currTreeType == 'trap' && currTreeId < 0 && $$hiteConfig.alarm.config.trapBackupExport">备份告警</hite-button>
+              <hite-button @click="openDelayAlarm" v-if="currTreeType !== 'storm' && (currTreeId < 0 || (currTreeId > 0 && currTreeId % 2 == 1)) && hasDelayAlarm">延迟告警</hite-button>
             </template>
             <template v-slot:row="data">
               <alarm-label v-if="data.column.name === 'alarmLevel'" :value="data.row.alarmLevel"></alarm-label>
               <template v-if="data.column.name === 'theme'">
-                {{ data.row.alarmValue != null && data.row.alarmValue != '' && JSON.parse(data.row.alarmValue).label }}
+                <hite-tooltip :content="data.row.alarmValue != null && data.row.alarmValue != '' && JSON.parse(data.row.alarmValue).label" effect="dark" placement="top">
+                  <span style="display: inline-block; width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;">
+                    {{ data.row.alarmValue != null && data.row.alarmValue != '' && JSON.parse(data.row.alarmValue).label }}
+                  </span>
+                </hite-tooltip>
               </template>
               <template v-if="data.column.name === 'indicatorLabel'">
                 {{ (data.row.indicatorKey != null && data.row.indicatorKey !== ''? data.row.indicatorKey.split(':').slice(1).join(':'): '') + data.row.indicatorLabel }}
@@ -154,7 +158,48 @@
         <hite-button type="default" @click="closeTrapBackupList">取消</hite-button>
       </div>
     </hite-dialog>
+    <hite-dialog title="告警确认" :visible.sync="dialogEnsureVisible" width="600px" @close="closeEnsure">
+      <hite-form :model="ensureForm" :rules="ensureRules" label-position="right" label-width="100px" ref="ensureForm"
+        class="dialog-form leave-message-entry-form">
+        <hite-form-item label="再次告警提醒" prop="delay" v-if="currTreeType !== 'storm'">
+          <hite-radio-group v-model="ensureForm.delayTime" :options="delayTimeOptions">
+          </hite-radio-group>
+        </hite-form-item>
+        <hite-form-item label="确认信息" prop="confirmData.confirmInfo">
+          <hite-input v-model="ensureForm.confirmData.confirmInfo" placeholder="请输入" type="textarea" maxlength="1000" :rows="4"></hite-input>
+        </hite-form-item>
+      </hite-form>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="default" @click="closeEnsure">取消</hite-button>
+        <hite-button @click="confirmEnsureAlarm">确定</hite-button>
+      </div>
+    </hite-dialog>
+    <hite-dialog
+      title="告警延迟"
+      :visible.sync="dialogDelayAlarmVisible"
+      width="80%"
+      @close="closeDelayAlarmDialog"
+    >
+      <div class="dialog-wrapper">
+        <div class="dialog-table">
+          <hite-main-table ref="delayAlarmTable" :config="delayAlarmTableConfig" :page="delayAlarmPage" @load="loadDelayAlarmPage" :searchBar="false">
+            <template v-slot:row="data">
+              <alarm-label v-if="data.column.name === 'level'" :value="data.row.level" />
+              <hite-checkbox v-if="data.column.name == 'manualRecover'" v-model="data.row.manualRecover"
+                disabled></hite-checkbox>
+              <template v-if="data.column.name == 'indicator'">
+                <span v-if="data.row.indicator">{{ data.row.indicator.label }}</span>
+              </template>
+            </template>
+          </hite-main-table>
+        </div>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button @click="closeDelayAlarmDialog">关闭</hite-button>
+      </div>
+    </hite-dialog>
     <hite-beeper type="websocket" topics="alarm_change" @beep="initAlarmCount"></hite-beeper>
+    <hite-beeper type="websocket" topics="alarm_delay_change" @beep="detectDelayAlarm"></hite-beeper>
     <hite-beeper v-if="isBeeper" type="timer" :timeout="1" @beep="refreshDuration"></hite-beeper>
   </div>
 </template>
