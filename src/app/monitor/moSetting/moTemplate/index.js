@@ -836,7 +836,7 @@ export default {
     toCopy() {
       this.copyVisible = true
       this.copyForm.sourceId = this.form.id
-      this.copyForm.label = this.form.label + '复制'
+      this.copyForm.label = (this.form.label + '复制').slice(0, 30)
     },
     goBack() {
       if(this.unsave) {
