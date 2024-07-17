@@ -392,7 +392,7 @@ export default {
         };
 
         const modelNew = {};
-        if(this.needUpdate.includes("lineShape")) {
+        if (this.needUpdate.includes("lineShape")) {
           modelNew.shape = lineShape;
         }
         if (!config.disableLineShape) {
@@ -403,7 +403,14 @@ export default {
           };
         }
 
-        const result = edgesToG6([model], this.form, this.graph)[0];
+        const result = edgesToG6(
+          [model],
+          this.form,
+          this.graph,
+          {
+            AlarmLevel: this.__getTopoAlarmLevel(),
+          }
+        )[0];
         this.graph.updateItem(item, result);
       });
       this.closeDialog();

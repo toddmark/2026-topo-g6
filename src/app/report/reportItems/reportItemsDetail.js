@@ -164,7 +164,7 @@ export default {
           })
           let sum = 20
           for (let i = 0; i < Object.keys(this.pageHeight).length - 1; i++) { // 最后一屏不需要加间隔
-            this.pageHeight[i] += sum
+            this.pageHeight[i] += i > 0 ? this.pageHeight[i - 1] + sum: sum
             sum += 20
           }
           this.elements.forEach((item, index) => {

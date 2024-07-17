@@ -59,6 +59,7 @@ export default {
     if (v == null || v == '') {
       v = this.element.parameters.defaultValue || null;
     }
+    console.log("xxxx");
     this.setCurrentValue(v);
   },
   watch: {
@@ -74,7 +75,11 @@ export default {
   },
   methods: {
     setCurrentValue(val) {
-      this.shell.currentValue = val;
+      if(val == null){
+        this.shell.currentValue = "";
+      }else{
+        this.shell.currentValue = val;
+      }
     },
     onFocus(event) {
       this.$emit("focus", event);

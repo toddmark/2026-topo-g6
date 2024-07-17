@@ -49,7 +49,7 @@
                                         <img-setting v-if="meta.name != null && meta.name != ''" v-model="meta.icon"
                                           :category="'meta.' + meta.name" :auto-commit="true">
                                           <template #blank>
-                                            <svg-icon icon-class="close-white"
+                                            <svg-icon :icon-class="noImageIconClass"
                                               style="transform: rotate(45deg); width: 40px; height: 40px;"></svg-icon>
                                           </template>
                                         </img-setting>
@@ -68,7 +68,7 @@
                                       :readonly="true"></hite-input>
                                   </hite-form-item>
                                 </hite-col>
-                                <hite-col :span="12" v-if="!isLeaf">
+                                <hite-col :span="12" v-if="meta.abstraction === '1'">
                                   <hite-form-item label="隐藏子类型" prop="hidden">
                                     <el-checkbox v-model="meta.settings.hidden"></el-checkbox>
                                   </hite-form-item>
@@ -119,6 +119,14 @@
                                           disabled></hite-checkbox>
                                         <hite-link v-if="scope.column.name == 'label'" type="primary"
                                           @click="openPropDialog(scope.row)">{{ scope.row.label }}</hite-link>
+                                        <template v-if="scope.column.name == 'defaultValue'">
+                                          <template v-if="scope.row.dataType === 'BOOLEAN'">
+                                            {{ scope.row.defaultValue == '1'? 'TRUE(1)': 'FALSE(0)' }}
+                                          </template>
+                                          <template v-else>
+                                            {{ (scope.row.defaultValue == null || scope.row.defaultValue === '')? '--': scope.row.defaultValue }}
+                                          </template>
+                                        </template>
                                       </template>
                                     </hite-static-table>
                                   </div>

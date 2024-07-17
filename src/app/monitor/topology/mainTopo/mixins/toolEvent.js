@@ -72,6 +72,7 @@ export default {
             this.unSaveChange = false;
           } else {
             this.graph.changeData(this.lastSaveData);
+            fullCall();
           }
 
           break;
@@ -196,7 +197,8 @@ export default {
           this.graph.zoomTo(1);
 
           setTimeout(() => {
-            this.graph.downloadFullImage(this.graphTitle, "image/png", {
+            let title = this.graphTitle.split('__')[0] + '__' + new Date().toLocaleString();
+            this.graph.downloadFullImage(title, "image/png", {
               backgroundColor: finalBgcolor,
               padding: [15, 15, 15, 15],
             });

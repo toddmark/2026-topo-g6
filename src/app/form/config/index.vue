@@ -8,6 +8,15 @@
             <hite-button @click="batchDel">删除</hite-button>
             <hite-button @click="openImport">导入</hite-button>
           </template>
+          <template v-slot:row="data">
+            <a
+              v-if="data.column.name == 'label'"
+              style="color:#18AFFF"
+              @click="openPreview(data.row)"
+            >
+              {{ data.row.label }}
+            </a>
+          </template>
         </hite-main-table>
       </div>
     </div>
@@ -38,6 +47,22 @@
         <hite-button @click="closeImport">关闭</hite-button>
         <hite-button :disabled="importConfig.name == ''" @click="confirmImport(true)">导入(删除已有)</hite-button>
         <hite-button :disabled="importConfig.name == ''" @click="confirmImport(false)">导 入</hite-button>
+      </div>
+    </hite-dialog>
+    <hite-dialog title="预览" :visible.sync="dialogPreviewVisible" width="80%" @close="closePreview">
+      <hite-form :model="form" label-position="right" label-width="100px" ref="previewForm"
+        class="dialog-form container">
+        <section class="main-collapse-wrapper">
+          <section class="main-content">
+            <overview
+              :form="form"
+            ></overview>
+          </section>
+
+        </section>
+      </hite-form>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="default" @click="closePreview">关闭</hite-button>
       </div>
     </hite-dialog>
   </div>

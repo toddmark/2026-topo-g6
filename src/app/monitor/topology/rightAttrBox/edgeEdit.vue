@@ -231,7 +231,10 @@
           ></resource-picker>
         </hite-form-item>
       </el-collapse-item>
-      <el-collapse-item v-if="$$hiteConfig.topo.config.edge.tooltip && form.resourceId" name="3">
+      <el-collapse-item
+        v-if="$$hiteConfig.topo.config.edge.tooltip && form.resourceId"
+        name="3"
+      >
         <template slot="title">
           TIP信息
           <span
@@ -256,7 +259,10 @@
           :disabled="!tipInfoBtnEdit"
         />
       </el-collapse-item>
-      <el-collapse-item v-if="form.resourceId && !$$hiteConfig.topo.config.edge.overContextMenu" name="4">
+      <el-collapse-item
+        v-if="form.resourceId && !$$hiteConfig.topo.config.edge.overContextMenu"
+        name="4"
+      >
         <template slot="title">
           右键菜单信息
           <span
@@ -457,7 +463,7 @@ export default {
         }
         if (this.form.config.contextMenuInfo?.length > 0) {
           this.$nextTick(() => {
-            if(this.$refs.contextMenuList) {
+            if (this.$refs.contextMenuList) {
               this.$refs.contextMenuList.setCheckedKeys(config.contextMenuInfo);
             }
           });
@@ -492,7 +498,10 @@ export default {
       const result = edgesToG6(
         [this.form],
         this.topoConfig,
-        this.$attrs.graph
+        this.$attrs.graph,
+        {
+          AlarmLevel: this.__getTopoAlarmLevel(),
+        }
       )[0];
 
       if (type === "radian") {
@@ -518,7 +527,6 @@ export default {
         this.updateNodeInfo();
       }
     },
-
 
     updateTipInfo(resourceClass) {
       const val = resourceClass;
@@ -600,7 +608,9 @@ export default {
       this.form.config.contextMenuBtnEdit = false;
       this.form.config.contextMenuInfo = [];
       this.contextMenuTreeData = JSON.parse(JSON.stringify(RIGHT_MENU));
-      this.$refs.contextMenuList?.setCheckedKeys(this.origin.contextMenuTreeData);
+      this.$refs.contextMenuList?.setCheckedKeys(
+        this.origin.contextMenuTreeData
+      );
       this.emitUpdateNodeInfo();
     },
 
@@ -633,7 +643,10 @@ export default {
       const result = edgesToG6(
         [this.form],
         this.topoConfig,
-        this.$attrs.graph
+        this.$attrs.graph,
+        {
+          AlarmLevel: this.__getTopoAlarmLevel(),
+        }
       )[0];
       this.$emit("updateNodeInfo", result);
     },

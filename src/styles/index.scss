@@ -646,10 +646,10 @@ aside {
     .el-radio-group {
       .el-radio-button {
         .el-radio-button__inner {
-          border: 1px solid var(--basic-border-color);
+          border: 0 none;
           border-radius: 4px;
-          background-color: transparent;
-          color: var(--hite-main-table-button-color);
+          background-color: var(--hite-main-table-button-bg-color);
+          color: #ffffff;
           font-weight: 400;
           box-shadow: none;
         }
@@ -662,11 +662,8 @@ aside {
         &:first-child {
           margin-left: 0;
         }
-
         &.is-active {
           .el-radio-button__inner {
-            border: 0 none;
-            color: #ffffff;
             background-color: var(--hite-main-table-button-selected-bg-color);
           }
         }
@@ -677,8 +674,8 @@ aside {
       display: inline-block;
       width: 1px;
       height: 16px;
-      margin-left: 8px;
-      margin-right: 8px;
+      margin-left: 4px;
+      margin-right: 4px;
       background: var(--leftside-body-border-color);
     }
 
@@ -691,7 +688,7 @@ aside {
       }
 
       .el-button+.el-button {
-        margin-left: 8px;
+        margin-left: 4px;
       }
     }
   }

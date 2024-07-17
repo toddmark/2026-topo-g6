@@ -1,4 +1,5 @@
 import formService from "@/api/form/formService";
+import overview from "./tab/overview.vue";
 
 export default {
   name: 'resourceForm',
@@ -7,6 +8,7 @@ export default {
     name: ""
   },
   components: {
+    overview
   },
   computed: {
   },
@@ -20,7 +22,7 @@ export default {
         },
         selectMode: "multi",
         columns: [{ name: "name", label: "表单标识", width: 100 },
-        { name: "label", label: "表单名称", width: 100, type: "router", router: { name: this.name + "Detail", params: "name" } },
+        { name: "label", label: "表单名称", width: 100, type: "template" },
         { name: "category", label: "表单分类", type: "enum", enum: "form_category", width: 100 },
         { name: "dataSource.name", column:"dataSource", label: "数据来源", type:"meta", metaTemplate: this.category, width: 100 },
         { name: "description", label: "描述", width: 100 },
@@ -43,7 +45,9 @@ export default {
         visible: false,
         text: "",
         name: "",
-      }
+      },
+      dialogPreviewVisible: false,
+      form: {},
     }
   },
   methods: {
@@ -205,5 +209,19 @@ export default {
         };
         reader.readAsText(file.raw, 'UTF-8');
     },
+    closePreview() {
+      this.dialogPreviewVisible = false
+      this.form = {}
+    },
+    openPreview(item) {
+      formService.get(item.name).then(res => {
+        if (res.status === 200) {
+          this.form = res.data ? res.data : {}
+          this.dialogPreviewVisible = true
+        } else {
+          this.$error("读取失败", res.message);
+        }
+      })
+    }
   },
 };

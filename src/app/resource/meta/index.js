@@ -118,7 +118,7 @@ export default {
           { name: "dataType", label: "数据类型", width: 100, type:"enum", enum: 'meta_property_type', sortable: false },
           { name: "description", label: "描述", width: 100, sortable: false },
           { name: "notNull", label: "非空", width: 60, widthFixed: true, type: 'template', sortable: false },
-          { name: "defaultValue", label: "默认值", width: 100, sortable: false },
+          { name: "defaultValue", label: "默认值", width: 100, type: 'template', sortable: false },
           { name: "flag", label: "标记", type: "enum", enum: "system_flag", width: 80, widthFixed: true, sortable: false },
           { name: "updatedTime", label: "更新时间", type: Date, width: 180, widthFixed: true, sortable: false }
         ],
@@ -146,8 +146,7 @@ export default {
         ],
         sort: { column: 'updatedTime',order: 'desc'},
       },
-      componentTypePage: [],
-      isLeaf: false
+      componentTypePage: []
     }
 
   },
@@ -213,19 +212,12 @@ export default {
       return new Promise((resolve, reject) => {
         this.getTreeData().then(() => {
           const name = hasForm? this.meta.name: this.treeData[0].name
-          let metaClass = this.__getMetaClass(name);
-          if(!metaClass || !metaClass.children || metaClass.children.length == 0) {
-            this.isLeaf = true
-          } else {
-            this.isLeaf = false
-          }
           this.toAdd = false
           this.getMeta(name).then(resolve, reject)
         })
       })
     },
     metaChange(data, node) {
-      this.isLeaf = node.isLeaf
       if(this.unsave) {
         this.$hiteConfirm('有数据未保存，要继续吗?', '提示', {
           confirmButtonText: '继续',
@@ -279,7 +271,6 @@ export default {
           if(!Reflect.has(this.meta.settings, 'hidden')) {
             this.$set(this.meta.settings, 'hidden', false)
           }
-          console.log('this.meta:', this.meta);
           const propertiesArray = Object.values(this.meta.properties)
           this.propertiesValues = {}
           let bloods = this.__getMetaBloods(this.meta.name);
@@ -641,6 +632,9 @@ export default {
           this.$set(this.propForm, 'defaultValue', "")
         }
       }
+    },
+    noImageIconClass() {
+      return this.$$theme === 'dark' ? "close-white" : "close";
     }
   }
 };

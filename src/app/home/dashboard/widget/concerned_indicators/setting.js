@@ -85,7 +85,8 @@ export default {
           { name: "name", label: "指标项标识", width: 100, sortable: false },
           { name: "label", label: "指标项名称", width: 100, sortable: false },
           { name: "alias", label: "别名", width:150, type:"input", sortable:false},
-          { name: "unitConverter", label: "单位转换", width: 130, widthFixed:true, type: 'template', sortable: false }
+          { name: "unitConverter", label: "单位转换", width: 130, widthFixed:true, type: 'template', sortable: false },
+          { name: "sortable", label: "排序", width: 100, widthFixed:true, type: 'template', sortable: false },
         ],
         sort: { column: 'updatedTime',order: 'desc'},
       }
@@ -201,6 +202,9 @@ export default {
         if(this.form.indicator == indicator.name && first) { // 初始加载，指标没变
           this.$nextTick(() => {
             this.form.metricsItemsPage.forEach(item => {
+              if(typeof item.sortable === "undefined") {
+                this.$set(item, 'sortable', true)
+              }
               if(this.form.indicatorItem.includes(item.name)) {
                 this.$refs.indicatorItemTable.toggleRowSelection(item, true)
               } else {
@@ -214,6 +218,7 @@ export default {
           this.form.indicatorId = indicator.id
           this.form.metricsItemsPage = indicator.items.map(item => {
             this.$set(item, 'unitConverter', false)
+            this.$set(item, 'sortable', true)
             return item
           })
           this.form.indicatorItem = this.form.metricsItemsPage.map(item => item.name)
