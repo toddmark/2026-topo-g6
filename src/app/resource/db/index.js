@@ -374,6 +374,7 @@ export default {
           formService.get(this.formName).then(res => {
             if (res.status == 200) {
               let operation = {
+                width: this.current.name == 'ipDevice'? 122: 95,
                 actions: [
                   {
                     name: "discovery",
