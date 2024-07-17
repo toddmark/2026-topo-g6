@@ -123,7 +123,7 @@ export default {
   methods: {
     search: debounce(async function () {
       this.searchKnowledge({ category: this.category });
-    }, 500),
+    }, 300),
     searchKnowledge({ category }) {
       const word = getString(this.form.word).trim();
       const category2ListKey = {
