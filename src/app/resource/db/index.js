@@ -373,42 +373,44 @@ export default {
           this.tableLoaded = false;
           formService.get(this.formName).then(res => {
             if (res.status == 200) {
+              const actions = [{
+                name: "discovery",
+                label: "刷新",
+                icon: "&#xe67b;",
+                hide: true,
+                act: this.rowAction,
+                validate: this.validateDiscovery
+              },
+              {
+                name: "edit",
+                label: "编辑",
+                icon: "edit",
+                permission: ({ row }) => this.$ifLikeAdministrator() || `cmdb:resource:${row.metaClass}:edit`,
+                act: this.rowAction
+              },
+              {
+                name: "delete",
+                label: "删除",
+                icon: "delete",
+                permission: ({ row }) => this.$ifLikeAdministrator() || `cmdb:resource:${row.metaClass}:del`,
+                act: this.rowAction
+              }]
+              if(this.current.name == 'ipDevice' || this.current.name == 'device') {
+                actions.splice(2, 0, {
+                  name: "changeMeta",
+                  label: "切换类型",
+                  icon: "&#xe6bf;",
+                  hide: true,
+                  permission: ({ row }) => this.$ifLikeAdministrator() || `cmdb:resource:${row.metaClass}:edit`,
+                  validate: (row, index) => {
+                    return row.metaClass == "ipDevice";
+                  },
+                  act: this.rowAction
+                })
+              }
               let operation = {
                 width: (this.current.name == 'ipDevice' || this.current.name == 'device')? 122: 95,
-                actions: [
-                  {
-                    name: "discovery",
-                    label: "刷新",
-                    icon: "&#xe67b;",
-                    hide: true,
-                    act: this.rowAction,
-                    validate: this.validateDiscovery
-                  },
-                  {
-                    name: "edit",
-                    label: "编辑",
-                    icon: "edit",
-                    permission: ({ row }) => this.$ifLikeAdministrator() || `cmdb:resource:${row.metaClass}:edit`,
-                    act: this.rowAction
-                  },
-                  {
-                    name: "changeMeta",
-                    label: "切换类型",
-                    icon: "&#xe6bf;",
-                    hide: true,
-                    permission: ({ row }) => this.$ifLikeAdministrator() || `cmdb:resource:${row.metaClass}:edit`,
-                    validate: (row, index) => {
-                      return row.metaClass == "ipDevice";
-                    },
-                    act: this.rowAction
-                  },
-                  {
-                    name: "delete",
-                    label: "删除",
-                    icon: "delete",
-                    permission: ({ row }) => this.$ifLikeAdministrator() || `cmdb:resource:${row.metaClass}:del`,
-                    act: this.rowAction
-                  }]
+                actions: actions
               };
               let tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);
               tableConfig.columns.forEach(col => {
