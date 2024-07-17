@@ -1,3 +1,5 @@
+import { getString, getAllSubstrings } from "@/utils/index";
+
 export const  dateFormat = (value) => {
     if (!value) return '';
         let length = value.toString().length;
@@ -6,3 +8,42 @@ export const  dateFormat = (value) => {
     }
     return moment(value).format("YYYY-MM-DD HH:mm:ss");
 }
+
+const defaultReplacement = (match) =>
+  `<font style="color: #39ADFF;">${match}</font>`;
+
+export const fuzzyMatch = (params = {}) => {
+  let { keyword, content, replacement = defaultReplacement } = params;
+
+  keyword = getString(keyword).trim();
+  content = getString(content).trim();
+
+  if (keyword.length === 0 || content.length === 0) {
+    return content;
+  }
+
+  const record = {
+    terms: null,
+    matched: false,
+  };
+  const subKeywordList = getAllSubstrings({ str: keyword, sort: "desc" });
+
+  subKeywordList.find((subKeyword) => {
+    const terms = subKeyword.split("").join(".*?"); // 将输入转换为模糊匹配的正则表达式
+    const regex = new RegExp(terms, "i"); // 不区分大小写
+    const matched = content.match(regex);
+
+    if (matched) {
+      record.matched = true;
+      record.terms = terms;
+    }
+
+    return matched;
+  });
+
+  if (record.matched) {
+    return content.replace(new RegExp(record.terms, "gi"), replacement);
+  } else {
+    return content;
+  }
+};

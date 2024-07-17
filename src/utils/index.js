@@ -145,6 +145,25 @@ export function getString(data, defaultValue = "") {
   return typeof data === "string" ? data : defaultValue;
 }
 
+export function getAllSubstrings({ str, sort }) {
+  const substrings = [];
+  const length = str.length;
+
+  for (let i = 0; i < length; i++) {
+    for (let j = i + 1; j <= length; j++) {
+      substrings.push(str.substring(i, j));
+    }
+  }
+
+  if (sort === "desc") {
+    substrings.sort((a, b) => b.length - a.length);
+  } else if (sort === "asc") {
+    substrings.sort((a, b) => a.length - b.length);
+  }
+
+  return substrings;
+}
+
 export function tryParse(jsonString, defaultValue = {}) {
   try {
     return JSON.parse(jsonString);

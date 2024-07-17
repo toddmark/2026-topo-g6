@@ -1,9 +1,8 @@
 import { getArray } from "@/utils/index";
+import { fuzzyMatch } from "@/utils/filters";
 // 匹配颜色高亮
 const keywordsColorful = (str, key) => {
-  const reg = new RegExp("(" + key + ")", "g");
-  const newstr = str.replace(reg, "<font style='color: #39ADFF;'>$1</font>");
-  return newstr;
+  return fuzzyMatch({ keyword: key, content: str });
 }
 
 export const formatList = ({ list, word, category }) => {
