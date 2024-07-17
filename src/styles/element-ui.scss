@@ -1044,6 +1044,10 @@ button.el-picker-panel__icon-btn {
   }
 }
 
+.el-radio-button:focus:not(.is-focus):not(:active):not(.is-disabled) {
+  box-shadow: none;
+}
+
 .el-date-editor--datetimerange.el-input__inner {
   width: 100%;
 }
