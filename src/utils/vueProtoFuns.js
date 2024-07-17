@@ -17,7 +17,7 @@ export default {
   },
   $errorTip(msg) {
     const h = this.$createElement;
-    this.$msgbox({
+    MessageBox({
       title: '警告',
       message: h('p', { class: 'message-section' }, [
         h('i', { class: 'iconfont', style: 'color: #147BF4; font-size: 24px;', domProps: { innerHTML: '&#xe696;' } }),
@@ -27,7 +27,6 @@ export default {
       customClass: 'hite-error-box',
       showCancelButton: false,
       confirmButtonText: '确定',
-      cancelButtonText: '取消',
     })
   },
   $commonHiteConfirm(params = {}) {
