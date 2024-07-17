@@ -140,8 +140,12 @@ export default {
       }
     },
     windowClickHandler(e) {
-      if (e.target.className === 'msg-wrapper' || e.target.parentNode?.className === 'msg-wrapper' || e.target.parentNode?.parentNode?.className === 'msg-wrapper') {
-        return
+      if (
+        e.target.classList.contains("msg-wrapper") ||
+        e.target.parentNode?.classList.contains("msg-wrapper") ||
+        e.target.parentNode?.parentNode?.classList.contains("msg-wrapper")
+      ) {
+        return;
       }
 
       if (!this.$refs.msgCard.$el.contains(e.target)) {
