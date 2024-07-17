@@ -24,6 +24,9 @@ export default {
       if (res.status == 200) {
         this.form = res.data;
         this.formName = name;
+        setTimeout(() => {
+          this.$watchPropsChange(['form', 'object'] )
+        }, 0)
       } else {
         // this.$message.error("加载表单失败:" + res.message);
         this.$errorTip("加载表单失败:" + res.message);
@@ -35,12 +38,25 @@ export default {
   },
   methods: {
     goback() {
-      this.$toPage("resourceDB", true);
+      if(this.unsave) {
+        this.$hiteConfirm('有数据未保存，要返回吗?', '提示', {
+          confirmButtonText: '继续',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.$backPage({ to: { name: "resourceDB" }, close: true });
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消操作'
+          })
+        })
+      } else {
+        this.$backPage({ to: { name: "resourceDB" }, close: true });
+      }
     },
     save() {
       this.$refs.form.$validate().then(re => {
-        console.log("xx")
-        debugger;
         formDataService.save(this.formName, this.object).then(res => {
           if (res.status == 200) {
             this.$success("保存成功");
