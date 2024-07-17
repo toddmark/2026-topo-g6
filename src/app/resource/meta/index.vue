@@ -371,7 +371,7 @@
         <hite-button @click="confirmComponentType">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-beeper type="websocket" topics="meta_class_resource" @beep="refreshResourceTree(true)"></hite-beeper>
+    <hite-beeper type="websocket" topics="meta_class_resource" @beep="refreshResourceTree"></hite-beeper>
   </div>
 </template>
 

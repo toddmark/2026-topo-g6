@@ -208,10 +208,11 @@ export default {
           this.resourceInfo(item.children, obj);
       })
     },
-    getData(hasForm) {
+    getData() {
       return new Promise((resolve, reject) => {
         this.getTreeData().then(() => {
-          const name = hasForm? this.meta.name: this.treeData[0].name
+          const node = this.$refs.tree.getNode(this.meta.name)
+          const name = node? this.meta.name: this.treeData[0].name
           this.toAdd = false
           this.getMeta(name).then(resolve, reject)
         })
@@ -355,8 +356,8 @@ export default {
       }).then(() => {
         metaService.deleteMeta(data.name).then(res => {
           if(res.status === 200) {
+            this.$refs.tree.remove(data.name)
             this.$deleteInfo(res.data);
-            this.refreshResourceTree()
           } else {
             // this.$message.error(res.message);
             this.$errorTip(res.message)
@@ -411,7 +412,6 @@ export default {
               this.toAdd = false
               this.$nextTick(() => {
                 this.$refs.tree.setCurrentKey(this.tempForm.name) 
-                this.refreshResourceTree(true)
               })
             } else
               // this.$message.error(res.message)
@@ -503,8 +503,8 @@ export default {
         </span>
       );
     },
-    refreshResourceTree(hasForm) {
-      this.getData(hasForm).then(() => {
+    refreshResourceTree() {
+      this.getData().then(() => {
         this.unsave = false
       })
     },
@@ -529,7 +529,6 @@ export default {
                   message: '成功',
                   type: 'success'
                 })
-                this.refreshResourceTree(true)
                 this.tabName = 'overview'
               } else
                 // this.$message.error(res.message)
@@ -542,7 +541,6 @@ export default {
                   message: '成功',
                   type: 'success'
                 })
-                this.refreshResourceTree(true)
                 this.tabName = 'overview'
               } else
                 // this.$message.error(res.message)
