@@ -1751,72 +1751,70 @@ button.el-picker-panel__icon-btn {
 
 }
 
-div:not(.hite-cascader) {
-  .el-cascader-panel {
+.el-cascader-panel {
 
-    //将el-radio覆盖在label上
-    .el-radio {
-      width: 100%;
-      height: 100%;
-      position: absolute;
-      left: 0px;
+  //将el-radio覆盖在label上
+  .el-radio {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    left: 0px;
+  }
+
+  .el-radio__input,
+  .el-radio__label {
+    display: none;
+  }
+
+  .el-cascader-menu {
+    border-right: 1px solid var(--basic-border-color);
+
+    &:last-child {
+      border-right: none;
     }
 
-    .el-radio__input,
-    .el-radio__label {
-      display: none;
+    .el-cascader-menu__list {
+      padding-left: 5px;
+      padding-right: 5px;
     }
 
-    .el-cascader-menu {
-      border-right: 1px solid var(--basic-border-color);
+    .el-cascader-node {
+      padding-left: 20px;
+      padding-right: 5px;
+      width: 160px; //http://192.168.7.24:8585/browse/NMS2-2980?filter=10306
+      border-radius: 4px 4px 4px 4px;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--basic-font-color);
+      background-color: var(--select-el-input__inner-bg);
 
-      &:last-child {
-        border-right: none;
+      &:hover {
+        background-color: var(--select-dropdown__item-hover-bg);
       }
 
-      .el-cascader-menu__list {
-        padding-left: 5px;
-        padding-right: 5px;
+      .el-checkbox {
+        margin-right: 8px;
       }
 
-      .el-cascader-node {
-        padding-left: 20px;
-        padding-right: 5px;
-        width: 160px; //http://192.168.7.24:8585/browse/NMS2-2980?filter=10306
-        border-radius: 4px 4px 4px 4px;
-        font-size: 14px;
-        font-weight: 400;
-        color: var(--basic-font-color);
-        background-color: var(--select-el-input__inner-bg);
+      .el-checkbox__inner::after {
+        border-color: var(--select-el-input__inner-bg);
+      }
 
-        &:hover {
-          background-color: var(--select-dropdown__item-hover-bg);
-        }
+      .el-cascader-node__prefix {
+        left: 3px;
+      }
 
-        .el-checkbox {
-          margin-right: 8px;
-        }
+      .el-cascader-node__label {
+        padding: 0;
+      }
 
-        .el-checkbox__inner::after {
-          border-color: var(--select-el-input__inner-bg);
-        }
-
-        .el-cascader-node__prefix {
-          left: 3px;
-        }
-
-        .el-cascader-node__label {
-          padding: 0;
-        }
-
-        // &.is-active {
-        //   .el-cascader-node__label {
-        //     padding-left: 18px;
-        //   }
-        // }
-        label.is-disabled {
-          cursor: no-drop;
-        }
+      // &.is-active {
+      //   .el-cascader-node__label {
+      //     padding-left: 18px;
+      //   }
+      // }
+      label.is-disabled {
+        cursor: no-drop;
       }
     }
   }
