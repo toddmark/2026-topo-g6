@@ -361,6 +361,9 @@ export default {
         }
       },
       ensureRules: {
+        'confirmData.confirmInfo': [
+          { required: true, message: '不能为空', trigger: 'blur' }
+        ]
       },
       dialogEnsureVisible: false,
       delayTimeOptions: [{
@@ -539,21 +542,29 @@ export default {
       this.dialogEnsureVisible = true
     },
     confirmEnsureAlarm() {
-      const params = Object.assign({}, this.ensureForm)
-      if(this.ensureForm.alarmType === 'storm') {
-        Reflect.deleteProperty(params, 'delayTime')
-      } else {
-        params.delayTime = params.delayTime <= 0? null: params.delayTime
-      }
-      alarmService.ensureDelayAlarm(params).then(res => {
-        if (res.status === 200) {
-          this.$message({
-            message: '确认成功',
-            type: 'success',
-          });
-          this.closeEnsure()
+      this.$refs.ensureForm.validate(valid => {
+        if(valid) {
+          const params = JSON.parse(JSON.stringify(this.ensureForm))
+          if(this.ensureForm.alarmType === 'storm') {
+            Reflect.deleteProperty(params, 'delayTime')
+          } else {
+            params.delayTime = params.delayTime <= 0? null: params.delayTime
+          }
+          const delayLabel = this.delayTimeOptions.find(item => item.value === this.ensureForm.delayTime).label
+          params.confirmData.confirmInfo += '[告警延迟' + delayLabel + ']'
+          alarmService.ensureDelayAlarm(params).then(res => {
+            if (res.status === 200) {
+              this.$message({
+                message: '确认成功',
+                type: 'success',
+              });
+              this.closeEnsure()
+            } else {
+              this.$errorTip(res.message)
+            }
+          })
         } else {
-          this.$errorTip(res.message)
+          return false
         }
       })
     },
