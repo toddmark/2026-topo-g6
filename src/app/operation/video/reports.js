@@ -1,7 +1,7 @@
 import videoReportService from "@/api/operation/videoReportService.js";
 
 export default {
-  name: "healthReports",
+  name: "VideoReports",
   components: {},
   computed: {},
   data() {

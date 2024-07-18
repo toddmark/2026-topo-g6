@@ -11,6 +11,12 @@ import watermark from "@/app/components/watermark";
 import { outputPDF } from "./pdf-print";
 import utils from "@/utils/utils.js";
 
+// const inspect_strategy = "video_inspect_strategy";
+// const inspect_strategy_item = "video_inspect_strategy_item";
+
+const inspect_strategy = "health_category";
+const inspect_strategy_item = "health_category_item";
+
 export default {
   name: "healthReportView",
   components: { imgSetting, watermark },
@@ -55,7 +61,11 @@ export default {
             this.report.healthReportStyle.sort((a, b) => a.sort - b.sort);
           } else {
             this.report.healthReportStyle = JSON.parse(
-              JSON.stringify(HealthRuleBase.reportStyles(this.$$hiteConfig.health.config.healthRule))
+              JSON.stringify(
+                HealthRuleBase.reportStyles(
+                  this.$$hiteConfig.health.config.healthRule
+                )
+              )
             );
             this.report.healthReportStyle.forEach(
               (item) => (item.enable = false)
@@ -167,15 +177,13 @@ export default {
     initReportComputed() {
       //雷达图上顺序为从顶点逆时针一圈，但中国习惯按顺时针排列，所以换下顺序
       let categories =
-        this.$store.getters.dictionaryInfo[
-          "video_inspect_strategy"
-        ].options.slice();
+        this.$store.getters.dictionaryInfo[inspect_strategy].options.slice();
       let last = categories.pop();
       categories.unshift(last);
 
       //计算雷达图上各个category的值，同时统计问题数、指标排序、添加label等
       let items =
-        this.$store.getters.dictionaryInfo["video_inspect_strategy_item"].options;
+        this.$store.getters.dictionaryInfo[inspect_strategy_item].options;
       this.reportComputed.issueCount = 0;
       let chartValues = categories.map((category) => {
         //报告中无此category，则视为满分
@@ -213,7 +221,7 @@ export default {
           //从数据字典中取指标的label
           reportCategory.itemList.forEach((item) => {
             let itemOption = this.$store.getters.dictionaryInfo[
-              "video_inspect_strategy_item"
+              inspect_strategy_item
             ].options.find((i) => i.value === item.name);
             if (itemOption) {
               item.label = itemOption.label;
