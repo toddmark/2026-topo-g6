@@ -163,8 +163,13 @@ async function contextEvent(mainTopo, type, model) {
 
 function showContextMenu() {
   setTimeout(() => {
-    const menuContainer = document.getElementsByClassName("custom-topo-class")[0];
+    const menuContainer = document.getElementsByClassName("custom-topo-context")[0];
     menuContainer.style.opacity = 1;
+    const { bottom, height } = menuContainer.getBoundingClientRect();
+
+    if (bottom > 940) {
+      menuContainer.style.top = 940 - height + 'px';
+    }
   }, 100)
 }
 
@@ -239,8 +244,8 @@ export const getNodes = (mainTopo, item) => {
             })
           }
 
-          const menuContainer = document.getElementsByClassName("custom-topo-class")[0];
-          menuContainer.style.opacity = 1;
+          const menuContainer = document.getElementsByClassName("custom-topo-context")[0];
+          showContextMenu();
           if (menuContainer) {
             const menuBody = menuContainer.firstElementChild;
             let key = Object.keys(menuBody.dataset)[0];
@@ -270,10 +275,7 @@ export const getNodes = (mainTopo, item) => {
 
       // 配置了右键菜单
       if (config.contextMenuInfo?.length > 0 && !config?.hasDeleted) {
-        setTimeout(() => {
-          const menuContainer = document.getElementsByClassName("custom-topo-class")[0];
-          menuContainer.style.opacity = 1;
-        }, 100)
+        showContextMenu();
         config.contextMenuInfo.forEach(item => {
           if (item.checked) {
             result.push({

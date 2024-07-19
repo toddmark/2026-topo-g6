@@ -1348,8 +1348,8 @@ export default {
     &-item {
       display: inline-block;
       margin-top: 3px;
-      margin-left: 4px;
-      margin-right: 4px;
+      margin-left: 2px;
+      margin-right: 2px;
       width: 26px;
       height: 26px;
       transition: all 0.2s;

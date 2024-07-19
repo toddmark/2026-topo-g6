@@ -71,14 +71,6 @@
             "
           >
             {{ data.label }}
-            <span
-              v-if="data.maxAlarmCount"
-              class="ring"
-              :style="`background-color: ${__getAlarmLevelColorValue(
-                data.maxAlarmLevel
-              )};`"
-              >{{ data.maxAlarmCount }}</span
-            >
           </span>
         </div>
         <div class="node-operate">
@@ -120,6 +112,16 @@
               ><span class="font">
                 {{ getNumber(data.alarmCount, 1) }}
               </span></span
+            >
+          </div>
+          <div v-else>
+            <span
+              v-if="data.maxAlarmCount"
+              class="ring"
+              :style="`background-color: ${__getAlarmLevelColorValue(
+                data.maxAlarmLevel
+              )};`"
+              >{{ data.maxAlarmCount }}</span
             >
           </div>
 
@@ -755,18 +757,6 @@ export default {
         text-overflow: ellipsis;
         line-height: 33px;
         padding-right: 18px;
-        .ring {
-          width: 16px;
-          height: 16px;
-          border-radius: 50%;
-          background: #2d9eed;
-          color: #fff;
-          font-size: 10px;
-          line-height: 17px;
-          text-align: center;
-          position: absolute;
-          top: 1px;
-        }
 
         &.width150 {
           width: 100px;
@@ -777,6 +767,19 @@ export default {
       // min-width: 226px;
       position: relative;
       top: 2px;
+      .ring {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #2d9eed;
+        color: #fff;
+        font-size: 10px;
+        line-height: 17px;
+        text-align: center;
+        position: absolute;
+        top: 8px;
+        left: -20px;
+      }
       .level-dot-panel {
         display: inline-block;
         position: absolute;
