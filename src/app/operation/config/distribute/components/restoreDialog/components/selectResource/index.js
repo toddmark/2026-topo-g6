@@ -230,6 +230,16 @@ export default {
         return this.$message.warning("请等待测试完成");
       }
 
+      const ifSomeHasBackupTask = this.data.resourceList.some(
+        (item) => item._hasBackupTask
+      );
+
+      if (!ifSomeHasBackupTask) {
+        return this.$message.warning(
+          "必须存在备份任务的资源才可以执行配置恢复"
+        );
+      }
+
       const ifSomeChannelSuccess = this.data.resourceList.some(
         (item) => item.channelSuccess
       );

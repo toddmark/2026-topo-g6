@@ -38,14 +38,19 @@ export default {
       const prevData = this.steps[currentActiveStep].data;
       this.activeStep++;
       const nextActiveStep = this.activeStep;
-      this.steps[nextActiveStep].data.resourceList = JSON.parse(
-        JSON.stringify(
-          prevData.resourceList.filter((item) => item.channelSuccess)
-        )
-      );
 
-      if (currentActiveStep > 0) {
-        this.steps[nextActiveStep].data.script = prevData.script;
+      if (currentActiveStep === 0) {
+        this.steps[nextActiveStep].data.resourceList = JSON.parse(
+          JSON.stringify(
+            prevData.resourceList.filter(
+              (item) => item.channelSuccess && item._hasBackupTask
+            )
+          )
+        );
+      } else {
+        this.steps[nextActiveStep].data.resourceList = JSON.parse(
+          JSON.stringify(prevData.resourceList)
+        );
       }
     },
   },
