@@ -17,6 +17,16 @@
           ></el-step>
         </el-steps>
       </div>
+      <div v-if="activeStep === 1" class="tip-container">
+        <hite-tip
+          text="仅支持将配置直接恢复到运行配置或当前配置，不支持恢复到启动配置"
+        />
+      </div>
+      <div v-else-if="activeStep === 2" class="tip-container">
+        <hite-tip
+          text="开始恢复配置之前，系统强制备份当前启动配置和运行配置，若备份失败或备份为空的资源，则其配置恢复下发直接跳过。"
+        />
+      </div>
       <div class="content-container">
         <select-resource
           v-if="activeStep === 0"
@@ -69,6 +79,10 @@
         font-size: 14px;
       }
     }
+  }
+
+  .tip-container {
+    padding: 8px 16px;
   }
 }
 
