@@ -2,23 +2,25 @@ import formService from "@/api/form/formService.js";
 import configBackupRuleService from "@/api/operation/configBackupRuleService";
 import { getArray } from "@/utils/index";
 
-const getSelectedResourceIdList = (params = {}) => {
-  let selectedResourceIdList = [];
+export const getSelectedResourceIdList = (params = {}) => {
+  const result = {
+    selectedResourceIdList: [],
+  };
 
   return configBackupRuleService
     .getResourceIdList()
     .then((res) => {
       if (res.status === 200) {
-        selectedResourceIdList = getArray(res.data);
+        result.selectedResourceIdList = getArray(res.data);
       } else {
         throw new Error(res.message);
       }
 
-      return selectedResourceIdList;
+      return result;
     })
     .catch((err) => {
       console.error(err);
-      return selectedResourceIdList;
+      return result;
     });
 };
 

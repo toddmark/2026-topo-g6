@@ -2,6 +2,7 @@ import configDistributeService from "@/api/operation/configDistributeService";
 import formDataService from "@/api/form/formDataService.js";
 import RequestQueue from "@/utils/requestQueue";
 import { timeoutPromise } from "@/utils/index";
+import { getSelectedResourceIdList } from "../../utils/request";
 import { getSelectResourceTableConfig } from "../../utils/config";
 import { getResourceDialog } from "./utils/config";
 import { getColumnsInfo } from "../../utils/request";
@@ -23,6 +24,7 @@ export default {
       resourceDialog: getResourceDialog(),
       requestQueueIns: new RequestQueue({ concurrency: 1 }),
       testing: false,
+      confirmBtnLoading: false,
     };
   },
   mounted() {
@@ -102,15 +104,40 @@ export default {
         }
       });
     },
-    confirmSelect() {
-      const selection = this.$refs.resourceTableInDialog
+    async confirmSelect() {
+      let selection = this.$refs.resourceTableInDialog
         .getSelection()
         .map((item) => {
           item.resourceLabel = item.label;
           return item;
         });
+
+      if (selection.length === 0) {
+        this.$message.warning("请选择资源");
+      }
+
+      this.confirmBtnLoading = true;
+      const { selectedResourceIdList } = await getSelectedResourceIdList();
+      const backupResourceMap = selectedResourceIdList.reduce(
+        (idMap, resourceId) => {
+          idMap.set(resourceId, true);
+          return idMap;
+        },
+        new Map()
+      );
+
+      selection = selection.map((item) => {
+        if (backupResourceMap.has(item.id)) {
+          item._hasBackupTask = true;
+        }
+
+        return item;
+      });
+
+      this.confirmBtnLoading = false;
+
       this.data.resourceList = [...this.data.resourceList, ...selection];
-      console.log(this.data.resourceList);
+
       this.closeSelect();
     },
     closeSelect() {

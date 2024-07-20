@@ -74,6 +74,12 @@ export const getSelectResourceTableConfig = (params = {}) => {
         width: 80,
       },
       {
+        name: "_hasBackupTask",
+        label: "备份任务",
+        width: 80,
+        type: "template",
+      },
+      {
         name: "channelSuccess",
         label: "通道状态",
         width: 80,

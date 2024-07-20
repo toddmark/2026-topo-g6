@@ -25,6 +25,11 @@
             :value="data.row.workingState"
             :enum="data.column.parameters.enum"
           ></hite-enum>
+          <span v-if="data.column.name === '_hasBackupTask'">
+            <span :class="getStatusColor(data.row._hasBackupTask)">{{
+              data.row._hasBackupTask ? "有" : "无"
+            }}</span>
+          </span>
           <span v-if="data.column.name === 'channelSuccess'">
             <template v-if="__isNotEmpty(data.row.channelSuccess)">
               <span :class="getStatusColor(data.row.channelSuccess)">{{
@@ -71,7 +76,9 @@
         element-loading-spinner=" "
       >
         <hite-button type="default" @click="closeSelect">取消</hite-button>
-        <hite-button @click="confirmSelect">确定</hite-button>
+        <hite-button :loading="confirmBtnLoading" @click="confirmSelect"
+          >确定</hite-button
+        >
       </span>
     </hite-dialog>
   </div>
