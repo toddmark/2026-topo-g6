@@ -132,10 +132,11 @@
           class="edge-edit-line-shape"
         >
           <el-slider
+            :disabled="form.config.disableLineShape"
             v-model="form.config.curveOffset"
             @change="updateNodeInfo('radian')"
-            :min="-60"
-            :max="60"
+            :min="-120"
+            :max="120"
           />
         </hite-form-item>
         <hite-form-item label="实\虚线" iStyle="." class="edge-edit-line-shape">
@@ -386,7 +387,7 @@ export default {
         contextMenuTreeData: [],
       },
       topoConfig: {},
-      contextMenuTreeData: RIGHT_MENU,
+      contextMenuTreeData: JSON.parse(JSON.stringify(RIGHT_MENU)),
       tipInfoTreeData: [],
       linkLabelOptions,
     };
@@ -504,10 +505,10 @@ export default {
         }
       )[0];
 
-      if (type === "radian") {
-        // 弧度被调整过了！
-        result.config.hasParallelEdges = true;
-      }
+      // if (type === "radian") {
+      //   // 弧度被调整过了！
+      //   result.config.hasParallelEdges = true;
+      // }
 
       this.$emit("updateNodeInfo", result);
     },

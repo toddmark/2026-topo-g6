@@ -12,7 +12,6 @@ export default {
   mounted() {
     if(!portNodeRegisted) {
       portNodeRegisted = true;
-      const _this = this
       G6.registerNode(
         'port-node',
         {
@@ -24,7 +23,11 @@ export default {
            * 关于 keyShape 可参考文档 核心概念-节点/边/Combo-图形 Shape 与 keyShape
            */
           draw(cfg, group) {
-            let {label, portType, blankNode, direction, portData, pcbSlotWidth, pcbSlotHeight, pcbSlotImg, pcb, slotData} = cfg;
+            let { 
+              label, portType, blankNode, direction, 
+              portData, pcbSlotWidth, pcbSlotHeight, pcbSlotImg, 
+              pcb, slotData, panel 
+            } = cfg;
             let nodeWidth = 0
             let nodeHeight = 0
             let img = ''
@@ -49,21 +52,21 @@ export default {
                   }
                 }
               } else {
-                nodeWidth = portType == 1 ? _this.form.panel.portIcon['electric'].width : portType == 2 ? _this.form.panel.portIcon['optical'].width : _this.form.panel.portIcon['hybrid'].width
-                nodeHeight = portType == 1 ? _this.form.panel.portIcon['electric'].height : portType == 2 ? _this.form.panel.portIcon['optical'].height : _this.form.panel.portIcon['hybrid'].height
+                nodeWidth = portType == 1 ? panel.portIcon['electric'].width : portType == 2 ? panel.portIcon['optical'].width : panel.portIcon['hybrid'].width
+                nodeHeight = portType == 1 ? panel.portIcon['electric'].height : portType == 2 ? panel.portIcon['optical'].height : panel.portIcon['hybrid'].height
                 if (blankNode) { // 空白
-                  img = portType == 1 ? _this.form.panel.portIcon['electric'].blank : portType == 2 ? _this.form.panel.portIcon['optical'].blank : _this.form.panel.portIcon['hybrid'].blank
+                  img = portType == 1 ? panel.portIcon['electric'].blank : portType == 2 ? panel.portIcon['optical'].blank : panel.portIcon['hybrid'].blank
                 } else {
-                  img = portType == 1 ? _this.form.panel.portIcon['electric'].working : portType == 2 ? _this.form.panel.portIcon['optical'].working : _this.form.panel.portIcon['hybrid'].working?.split(",")[0]
+                  img = portType == 1 ? panel.portIcon['electric'].working : portType == 2 ? panel.portIcon['optical'].working : panel.portIcon['hybrid'].working?.split(",")[0]
                   if (portData != null) {
                     if (portData.ifAdminStatus == 1) { // 启用
                       if (portData.ifOperStatus == 1) { // 连接
-                        img = portType == 1 ? _this.form.panel.portIcon['electric'].working : portType == 2 ? _this.form.panel.portIcon['optical'].working : portData.type == '电口' ? _this.form.panel.portIcon['hybrid'].working?.split(",")[0] : _this.form.panel.portIcon['hybrid'].working?.split(",")[1]
+                        img = portType == 1 ? panel.portIcon['electric'].working : portType == 2 ? panel.portIcon['optical'].working : portData.type == '电口' ? panel.portIcon['hybrid'].working?.split(",")[0] : panel.portIcon['hybrid'].working?.split(",")[1]
                       } else if (portData.ifOperStatus == 2) { // 未连接
-                        img = portType == 1 ? _this.form.panel.portIcon['electric'].notWorking : portType == 2 ? _this.form.panel.portIcon['optical'].notWorking : _this.form.panel.portIcon['hybrid'].notWorking
+                        img = portType == 1 ? panel.portIcon['electric'].notWorking : portType == 2 ? panel.portIcon['optical'].notWorking : panel.portIcon['hybrid'].notWorking
                       }
                     } else if (portData.ifAdminStatus == 2) { // 禁用
-                      img = portType == 1 ? _this.form.panel.portIcon['electric'].shutDown : portType == 2 ? _this.form.panel.portIcon['optical'].shutDown : _this.form.panel.portIcon['hybrid'].shutDown
+                      img = portType == 1 ? panel.portIcon['electric'].shutDown : portType == 2 ? panel.portIcon['optical'].shutDown : panel.portIcon['hybrid'].shutDown
                     }
                   }
                 }
@@ -148,7 +151,7 @@ export default {
               }
             }
   
-            if (_this.form.panel.showType != 3 && portType !== 4) {
+            if (panel.showType != 3 && portType !== 4) {
               if(pcb) {
                 const textShape = group.addShape('text', {
                   attrs: {
@@ -180,7 +183,7 @@ export default {
                     textBaseline: 'middle',
                     text: label,
                     fontSize: 14,
-                    fill: _this.form.panel.fontColor ? _this.form.panel.fontColor : '#FFFFFF'
+                    fill: panel.fontColor ? panel.fontColor : '#FFFFFF'
                   },
                   name: 'port-text-shape',
                 });

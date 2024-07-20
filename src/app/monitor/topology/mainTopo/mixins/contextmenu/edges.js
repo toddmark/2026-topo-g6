@@ -80,7 +80,7 @@ export const getNodes = (mainTopo, item) => {
   }
 
   setTimeout(() => {
-    const menuContainer = document.getElementsByClassName("custom-topo-class")[0];
+    const menuContainer = document.getElementsByClassName("custom-topo-context")[0];
     menuContainer.style.opacity = 1;
   }, 100)
 

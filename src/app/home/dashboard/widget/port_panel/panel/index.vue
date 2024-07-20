@@ -840,7 +840,8 @@ export default {
             x: dm.x,
             y: dm.y,
             portType: dm.type,
-            portData: portData
+            portData: portData,
+            panel: this.form.panel
           })
           electricIndex++
         } else if (dm.type == 2 && pureOpticalData && pureOpticalData.length >= opticalIndex + 1) {
@@ -855,7 +856,8 @@ export default {
             x: dm.x,
             y: dm.y,
             portType: dm.type,
-            portData: portData
+            portData: portData,
+            panel: this.form.panel
           })
           opticalIndex++
         } else if (dm.type == 3 && pureHybridData && pureHybridData.length >= hybridIndex + 1) {
@@ -870,7 +872,8 @@ export default {
             x: dm.x,
             y: dm.y,
             portType: dm.type,
-            portData: portData
+            portData: portData,
+            panel: this.form.panel
           })
           hybridIndex++
         } else if (dm.type == 4) {
@@ -893,7 +896,8 @@ export default {
             portType: dm.type,
             pcbSlotImg: img,
             pcbSlotWidth: dm.width,
-            pcbSlotHeight: dm.height
+            pcbSlotHeight: dm.height,
+            panel: this.form.panel
           })
           if(slot && pcb) {
             let pcbElectricIndex = -1
@@ -962,7 +966,8 @@ export default {
                     slotData: dm,
                     portType: portInfo.type,
                     portData: portData,
-                    pcb: pcb
+                    pcb: pcb,
+                    panel: this.form.panel
                   })
                 }
               }

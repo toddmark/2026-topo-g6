@@ -15,6 +15,16 @@ export default {
       dom.style.opacity = 0;
     },
 
+    amendTooltipPos() {
+      const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
+      const height = parseInt(tooltipDom.getBoundingClientRect().height);
+      const top = parseInt(tooltipDom.style.top);
+
+      if (height + top > 770) {
+        tooltipDom.style.top = 770 - height + 'px';
+      }
+    },
+
     getTipInfo(evt) {
       if (!this.isHover) {
         return;
@@ -90,6 +100,9 @@ export default {
           const self = outerSelf;
           const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
           tooltipDom.style.opacity = 1;
+
+          outerSelf.amendTooltipPos();
+
           service.getData(resourceId, params).then((res) => {
             const liItems = tooltipDom.children[0]?.children;
             if (res.data) {
@@ -192,7 +205,7 @@ export default {
             isVirtualEdge: true
           },
           style: {
-            lineWidth: 1,
+            lineWidth: 2,
             lineDash: 1,
           },
         })
@@ -206,6 +219,7 @@ export default {
       }
 
       const edgesCollect = {};
+      // 收集以端点id组成key，包含链路的对象
       edges.forEach((edge, i) => {
         const model = edge;
         const currentKey = `${model.source}-${model.target}`;
@@ -235,9 +249,9 @@ export default {
           })
 
 
-          if (!edgesCollect[item].some(item => item.config.hasParallelEdges)) {
+          // if (!edgesCollect[item].some(item => item.config.hasParallelEdges)) {
             G6.Util.processParallelEdges(edgesCollect[item], 60, "topo-quadratic");
-          }
+          // }
 
         } else if (edgesCollect[item].length === 1 && edgesCollect[item][0].type === 'topo-quadratic') {
           //* item: 资源id ${model.source}-${model.target}
@@ -466,6 +480,10 @@ export default {
       });
 
       const tooltipDom = document.getElementsByClassName('g6-component-tooltip')[0];
+      graph.on("node:mousemove", (evt) => {
+        this.amendTooltipPos();
+      })
+
       graph.on("node:mouseleave", (evt) => {
         timerMouseLeave();
 
