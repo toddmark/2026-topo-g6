@@ -1,0 +1,136 @@
+<template>
+  <div class="config-send-container container">
+    <div class="main-wrapper">
+      <div class="main-content">
+        <hite-main-table
+          ref="table"
+          v-model="tableConfig"
+          :page="page"
+          @load="queryList"
+        >
+          <template #headers>
+            <hite-button key="scriptSend" @click="openDistributeScriptDialog"
+              >脚本下发</hite-button
+            >
+            <hite-button key="configRecover" @click="openRestoreDialog"
+              >配置恢复</hite-button
+            >
+            <hite-tip
+              style="float: left; margin-left: 8px"
+              text="必须存在备份任务的资源才可以执行配置恢复"
+            />
+          </template>
+          <template slot-scope="scope" slot="row">
+            <span
+              v-if="scope.column.name === 'config'"
+              @click="
+                () =>
+                  openConfigFileDialog({
+                    title: scope.column.label,
+                    fileContent: scope.row.config,
+                    row: scope.row,
+                  })
+              "
+            >
+              <i class="iconfont open-dialog-icon" style="color: #18afff"
+                >&#xe698;</i
+              >
+            </span>
+            <span v-else-if="scope.column.name === 'beforeStartup'">
+              <hite-tooltip
+                effect="dark"
+                :content="scope.row.beforeStartup"
+                placement="top"
+              >
+                <a
+                  class="ellipsis-cell"
+                  style="color: #18afff"
+                  @click="
+                    () =>
+                      openConfigFileDialog({
+                        title: scope.column.label,
+                        fileContent: scope.row.beforeStartup,
+                        row: scope.row,
+                      })
+                  "
+                  >{{ scope.row.beforeStartup }}</a
+                >
+              </hite-tooltip>
+            </span>
+            <span v-else-if="scope.column.name === 'beforeRunning'">
+              <hite-tooltip
+                effect="dark"
+                :content="scope.row.beforeRunning"
+                placement="top"
+              >
+                <a
+                  class="ellipsis-cell"
+                  style="color: #18afff"
+                  @click="
+                    () =>
+                      openConfigFileDialog({
+                        title: scope.column.label,
+                        fileContent: scope.row.beforeRunning,
+                        row: scope.row,
+                      })
+                  "
+                  >{{ scope.row.beforeRunning }}</a
+                >
+              </hite-tooltip>
+            </span>
+            <span
+              v-else-if="scope.column.name === 'afterRunning'"
+              @click="
+                () =>
+                  openConfigFileDialog({
+                    title: scope.column.label,
+                    fileContent: scope.row.afterRunning,
+                    row: scope.row,
+                  })
+              "
+            >
+              <i class="iconfont open-dialog-icon" style="color: #18afff"
+                >&#xe698;</i
+              >
+            </span>
+          </template>
+        </hite-main-table>
+      </div>
+    </div>
+    <hite-beeper
+      type="websocket"
+      topics="health_rule_change"
+      @beep="refreshData"
+    ></hite-beeper>
+    <config-file-dialog
+      v-if="configFileDialog.visible"
+      :dialog="configFileDialog"
+      @close="closeConfigFileDialog"
+    ></config-file-dialog>
+    <distribute-script-dialog
+      v-if="distributeScriptDialog.visible"
+      :dialog="distributeScriptDialog"
+      @close="closeDistributeScriptDialog"
+    ></distribute-script-dialog>
+    <restore-dialog
+      v-if="restoreDialog.visible"
+      :dialog="restoreDialog"
+      @close="closeRestoreDialog"
+    ></restore-dialog>
+  </div>
+</template>
+<script src="./index.js"></script>
+<style lang="scss" scoped>
+.config-send-container {
+  .ellipsis-cell {
+    display: inline-block;
+    white-space: nowrap;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .open-dialog-icon {
+    cursor: pointer;
+  }
+}
+</style>
