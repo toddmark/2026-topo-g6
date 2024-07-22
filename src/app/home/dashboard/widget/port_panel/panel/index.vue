@@ -1401,8 +1401,6 @@ export default {
       this.hiddenPortTableData = []
     },
     openMenu(item, e) {
-      const child = document.body.querySelector('.html-port-detail-tooltip')
-      child && child.parentNode.removeChild(child);
       const portMenu = document.body.querySelector('.port-panel-context-menu-custom')
       portMenu && document.body.removeChild(portMenu);
       const div = document.createElement('div')
