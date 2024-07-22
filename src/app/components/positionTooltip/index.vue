@@ -1,13 +1,18 @@
 <template>
-  <portal to="postion-tooltip-portal">
+  <Teleport to="body">
     <div ref="box" class="position-tooltip" v-show="show" :style="computePosition">
       <slot></slot>
     </div>
-  </portal>
+  </Teleport>
 </template>
 <script>
+import Teleport from 'vue2-teleport';
+
 export default {
   name: "PositionTooltip",
+  components: {
+    Teleport
+  },
   props: {
     show: {
       type: Boolean,
@@ -38,7 +43,6 @@ export default {
   },
   watch: {
     show(newVal, oldVal) {
-      console.log('show newVal:', newVal);
       // 此次设置为显示
       if (newVal) {
         // 但是上次没显示

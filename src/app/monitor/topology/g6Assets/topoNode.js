@@ -2,8 +2,8 @@ import G6 from "@antv/g6";
 import { nodeLabelOptions } from "../constant";
 
 
-const TopoNode = (options, unregister) => {
 
+const TopoNode = (options, unregister) => {
   if (unregister) {
     G6.registerNode('topo-node', {}, 'image');
     return;

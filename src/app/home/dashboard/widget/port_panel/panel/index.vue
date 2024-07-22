@@ -314,7 +314,7 @@
               <div :class="['main-col-item', { 'two-items': 2*(colIndex-1) + 2 <= htmlData.length }]" :key="colIndex">
                 <template v-for="(item, index) in htmlData.slice(2*(colIndex-1), 2*(colIndex-1)+2)">
                   <div class="port-node port-node-top" :key="2*(colIndex-1)+ index" v-if="index % 2 == 0"
-                       @mouseover="popTooltip(item, $event)" @mouseout="closeTooltip(item, $event)" @contextmenu.prevent="openMenu(item, $event)">
+                      @mouseenter="popTooltip(item, $event)" @mousemove="tooltipMove(item, $event)" @mouseout="closeTooltip(item, $event)" @contextmenu.prevent="openMenu(item, $event)">
                     <div class="node-index">{{ 2 * (colIndex - 1) + index + 1 }}</div>
                     <div class="node-icon" style="width: 40px; height: 40px;">
                       <svg-icon :icon-class="item.img"
@@ -322,7 +322,7 @@
                     </div>
                   </div>
                   <div class="port-node port-node-bottom" :key="2*(colIndex-1)+ index" v-if="index % 2 != 0"
-                       @mouseover="popTooltip(item, $event)" @mouseout="closeTooltip(item, $event)" @contextmenu.prevent="openMenu(item, $event)">
+                       @mouseover="popTooltip(item, $event)" @mousemove="tooltipMove(item, $event)" @mouseout="closeTooltip(item, $event)" @contextmenu.prevent="openMenu(item, $event)">
                     <div class="node-icon" style="width: 40px; height: 40px; transform: rotate(180deg);">
                       <svg-icon :icon-class="item.img"
                                 style="width: 100%; height: 100%; vertical-align: middle;"></svg-icon>
@@ -468,6 +468,11 @@
     <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency"
                  @beep="repaintChart"></hite-beeper>
     <err-notice ref="errNotice"></err-notice>
+    
+    <position-tooltip :show="show" :x="x" :y="y" :offsetX="offsetX" :offsetY="offsetY">
+      <div class="html-port-detail-tooltip" ref="htmlPortDetailTooltip">
+      </div>
+    </position-tooltip>
   </div>
 </template>
 <script>
@@ -478,11 +483,13 @@ import errNotice from "@/app/home/components/err-notice/index.vue"
 import devicePanelService from "@/api/dev/devicePanelService.js";
 import onThemeChanged from "@/app/home/mixins/onThemeChanged.js"
 import resourceService from "@/api/cmdb/resourceService.js";
+import PositionTooltip from "@/app/components/positionTooltip/index.vue"
 
 export default {
   name: 'panelChart',
   components: {
-    errNotice
+    errNotice,
+    PositionTooltip
   },
   mixins: [portEvent,onThemeChanged],
   props: {
@@ -565,6 +572,11 @@ export default {
           {required: true, message: '不能为空', trigger: 'blur'}
         ]
       },
+      show: false,
+      x: 0,
+      y: 0,
+      offsetX: 0,
+      offsetY: 0
     }
   },
   computed: {
@@ -696,7 +708,7 @@ export default {
         width: this.panelWidth,
         height: this.panelHeight,
         linkCenter: true,
-        plugins: [this.tooltip(), menu],
+        plugins: [menu],
       });
       this.graph.data(this.graphData)
       this.graph.render()
@@ -1154,13 +1166,12 @@ export default {
     },
     popTooltip(item, e) {
       let html = this.getHtmlTooltipText(item)
-      const tooltipDom = document.createElement("div");
-      tooltipDom.className = "html-port-detail-tooltip";
-      tooltipDom.key = item.key
-      tooltipDom.innerHTML = html
-      tooltipDom.style.left = e.clientX + 10 + "px";
-      tooltipDom.style.top = e.clientY + 10 + "px";
-      document.body.appendChild(tooltipDom)
+      this.$refs.htmlPortDetailTooltip.innerHTML = html
+      this.x = e.clientX 
+      this.y = e.clientY 
+      this.offsetX = 10
+      this.offsetY = 10
+      this.show = true
       if (this.timer) clearTimeout(this.timer);
       this.timer = window.setTimeout(() => {
         this.timer = null;
@@ -1239,10 +1250,14 @@ export default {
               }
             }
             html = this.getHtmlTooltipText(portData)
-            tooltipDom.innerHTML = html
+            this.$refs.htmlPortDetailTooltip.innerHTML = html
           }
         })
       }, 5000)
+    },
+    tooltipMove(item, e) {
+      this.x = e.clientX 
+      this.y = e.clientY 
     },
     getHtmlTooltipText(item) {
       let html = ''
@@ -1356,8 +1371,8 @@ export default {
         clearTimeout(this.timer);
         this.timer = null;
       }
-      const child = document.querySelector('.html-port-detail-tooltip')
-      child && document.body.removeChild(child);
+      this.show = false
+      // this.resetPosition()
     },
     openHiddenPortDialog() {
       let electricData = this.form.baseInfo.electric ? this.form.baseInfo.electric : []
@@ -1386,8 +1401,6 @@ export default {
       this.hiddenPortTableData = []
     },
     openMenu(item, e) {
-      const child = document.body.querySelector('.html-port-detail-tooltip')
-      child && document.body.removeChild(child);
       const portMenu = document.body.querySelector('.port-panel-context-menu-custom')
       portMenu && document.body.removeChild(portMenu);
       const div = document.createElement('div')
@@ -1484,6 +1497,12 @@ export default {
         return "red-column";
       }
     },
+    resetPosition() {
+      this.x = 0,
+      this.y = 0,
+      this.offsetX = 0,
+      this.offsetY = 0
+    }
   },
 }
 </script>
@@ -1739,7 +1758,6 @@ export default {
   z-index: 9999;
 
   &.html-port-detail-tooltip {
-    position: fixed;
     display: block;
   }
 

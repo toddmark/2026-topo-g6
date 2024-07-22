@@ -152,7 +152,9 @@ export default {
         value = val.filter((item) => !this.lastCasValue.includes(item))[0];
       } else {
         // minus
-        value = this.lastCasValue.filter((item) => !val.includes(item))[0];
+        if(this.lastCasValue) {
+          value = this.lastCasValue.filter((item) => !val.includes(item))[0];
+        }
       }
 
       // 找到单击的节点树

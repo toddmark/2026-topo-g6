@@ -3,15 +3,20 @@
     <!-- -->
     <div class="play-control">
       <hite-row>
-        <hite-form label-position="right" label-width="90px">
+        <hite-form
+          label-position="right"
+          label-width="90px"
+          :rules="rules"
+          :model="form"
+        >
           <hite-col :span="5">
             <hite-form-item label="播放控制">
               <el-button
                 icon="el-icon-arrow-left"
                 circle
                 class="replay-btn"
-                :disabled="!timeRange"
-                :class="!timeRange && 'disabled'"
+                :disabled="!form.timeRange"
+                :class="!form.timeRange && 'disabled'"
                 @click.stop="changeOperate('pre')"
               ></el-button>
               <el-button
@@ -26,24 +31,24 @@
                 icon="el-icon-video-play"
                 circle
                 class="replay-btn"
-                :disabled="!timeRange"
-                :class="!timeRange && 'disabled'"
+                :disabled="!form.timeRange"
+                :class="!form.timeRange && 'disabled'"
                 @click="alarmPlay"
               ></el-button>
               <el-button
                 icon="el-icon-arrow-right"
                 circle
                 class="replay-btn"
-                :disabled="!timeRange"
-                :class="!timeRange && 'disabled'"
+                :disabled="!form.timeRange"
+                :class="!form.timeRange && 'disabled'"
                 @click="changeOperate('next')"
               ></el-button>
             </hite-form-item>
           </hite-col>
           <hite-col :span="8">
-            <hite-form-item label="时间范围">
+            <hite-form-item label="时间范围" prop="timeRange">
               <el-date-picker
-                v-model="timeRange"
+                v-model="form.timeRange"
                 @change="timeRangeChange"
                 type="datetimerange"
                 range-separator="至"
@@ -56,7 +61,7 @@
           </hite-col>
 
           <hite-col :span="3">
-            <hite-form-item label="播放频率(秒)">
+            <hite-form-item label="播放频率">
               <hite-select
                 v-model="interval"
                 placeholder="请选择"
@@ -81,8 +86,8 @@
               class="slider"
               v-model="slider"
               :show-tooltip="false"
-              :min="timeRange ? +new Date(timeRange[0]) : 0"
-              :max="timeRange ? +new Date(timeRange[1]) : 0"
+              :min="form.timeRange ? +new Date(form.timeRange[0]) : 0"
+              :max="form.timeRange ? +new Date(form.timeRange[1]) : 0"
             ></el-slider>
           </hite-col>
           <hite-col :span="24">
@@ -92,7 +97,7 @@
                   ? timestampToDate(currentTime)
                   : currentTime
               }}</span>
-              <span>{{ timeRange ? timeRange[1] : "" }}</span>
+              <span>{{ form.timeRange ? form.timeRange[1] : "" }}</span>
             </div>
           </hite-col>
         </hite-form>
@@ -175,7 +180,12 @@ import resourceService from "@/api/cmdb/resourceService";
 
 import AlarmLabel from "@/app/components/alarm/label";
 
-import { nodesToG6, edgesToG6, combosToG6, isVirtualNode } from "../g6Assets/utils";
+import {
+  nodesToG6,
+  edgesToG6,
+  combosToG6,
+  isVirtualNode,
+} from "../g6Assets/utils";
 import registryTopoNode from "../g6Assets/topoNode";
 import registryTopoNodeCard from "../g6Assets/topoNodeCard";
 import registryTopoCombo from "../g6Assets/topoCombo";
@@ -205,7 +215,6 @@ export default {
       topoData: { edges: [], combos: [], nodes: [] },
       graph: null,
       currentTime: this.timestampToDate(Date.now()),
-      timeRange: "",
       interval: 2,
       playTimer: null,
       topologyId: "",
@@ -214,6 +223,18 @@ export default {
       alarmType: ["perf"],
       operate: "",
       playNextTime: "",
+      form: {
+        timeRange: "",
+      },
+      rules: {
+        timeRange: [
+          {
+            required: true,
+            message: "请选择时间",
+            trigger: "change",
+          },
+        ],
+      },
       tableConfig: {
         selectMode: false,
         refresh: {
@@ -257,7 +278,7 @@ export default {
             width: 120,
             type: "router",
             router: {
-              name: "resourceShow",
+              name: "resourceView",
               params: [
                 { paramKey: "meta", key: "resourceClass" },
                 { template: "resource" },
@@ -304,10 +325,11 @@ export default {
 
   beforeDestroy() {
     this.clearPlayTimer();
-    registryTopoNode({}, true);
-    registryTopoNodeCard({}, true);
-    registryTopoCombo({}, true);
-    registryTopoEdge({}, true);
+    // !注销并没有意义,反而带来其他问题
+    // registryTopoNode({}, true);
+    // registryTopoNodeCard({}, true);
+    // registryTopoCombo({}, true);
+    // registryTopoEdge({}, true);
   },
 
   methods: {
@@ -500,15 +522,20 @@ export default {
           alarmPlayback({
             currentTime: this.currentTime,
             playNextTime: this.playNextTime,
-            rangStartTime: this.timeRange[0],
-            rangEndTime: this.timeRange[1],
+            rangStartTime: this.form.timeRange[0],
+            rangEndTime: this.form.timeRange[1],
             topologyId: Number(this.topologyId),
             operate: null,
             alarmType: this.alarmType.join(","),
           }).then((res) => {
-            const { playNextTime, alarmDataList } = res.data;
-            if (alarmDataList?.length > 0) {
-              this.page = alarmDataList;
+            if (res.data) {
+              const { playNextTime, alarmDataList } = res.data;
+              if (alarmDataList?.length > 0) {
+                this.page = alarmDataList;
+              }
+            } else {
+              this.$errorTip(res.message);
+              this.clearPlayTimer();
             }
           });
           this.currentTime = this.playNextTime;
@@ -527,7 +554,7 @@ export default {
 
       if (
         type === "next" &&
-        +new Date(this.currentTime) > +new Date(this.timeRange[1])
+        +new Date(this.currentTime) > +new Date(this.form.timeRange[1])
       ) {
         this.$errorTip("没有更多数据了");
         return;
@@ -536,8 +563,8 @@ export default {
       alarmPlayback({
         currentTime: this.currentTime,
         playNextTime: null,
-        rangStartTime: this.timeRange[0],
-        rangEndTime: this.timeRange[1],
+        rangStartTime: this.form.timeRange[0],
+        rangEndTime: this.form.timeRange[1],
         topologyId: Number(this.topologyId),
         operate: this.operate,
         alarmType: this.alarmType.join(","),
@@ -560,6 +587,7 @@ export default {
           }
         } else {
           this.$errorTip(res.message);
+          this.clearPlayTimer();
         }
       });
     },
@@ -573,6 +601,8 @@ export default {
       }
       this.clearPlayTimer();
       this.page = [];
+      this.slider = 0;
+      this.play = false;
     },
 
     clearPlayTimer() {
@@ -664,7 +694,6 @@ export default {
   .current-time {
   }
   .slider {
-    pointer-events: none;
     width: 95%;
     margin: 0 auto;
   }

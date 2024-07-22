@@ -545,7 +545,7 @@ export default {
         if (this.changeLoading) {
           this.changeLoading(false);
         }
-        this.$refs.errNotice.open('拓扑图已被删除');
+        this.$refs.errNotice.open("拓扑图已被删除");
         this.$emit("isBusy", false);
         return;
       }
@@ -1730,18 +1730,26 @@ export default {
           return acc;
         }, {});
 
+        let updateTree = false;
         this.graph?.getNodes()?.forEach((item) => {
           const { resourceId } = item.getModel();
           const condition = Object.keys(allResource).includes(
             resourceId?.toString()
           );
+
           if (condition) {
+            updateTree = true;
             item.update({
               alarmCount: allResource[resourceId].count,
               maxLevel: allResource[resourceId].maxLevel,
             });
           }
         });
+
+        if (updateTree) {
+          // 更新子图告警数量
+
+        }
       }
 
       if (val.topology_indicator) {
