@@ -99,7 +99,7 @@
     </div>
     <hite-beeper
       type="websocket"
-      topics="health_rule_change"
+      topics="config_distribute_change"
       @beep="refreshData"
     ></hite-beeper>
     <config-file-dialog
