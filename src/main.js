@@ -20,8 +20,6 @@ import "@/utils/tableMismatch.js";
 import elDragDialog from "@/directive/el-drag-dialog";
 import permission from "@/directive/permission";
 import filterEmoji from "@/directive/filterEmoji";
-import PortalVue from 'portal-vue'
-Vue.use(PortalVue)
 Vue.use(elDragDialog);
 Vue.use(permission);
 Vue.use(filterEmoji);

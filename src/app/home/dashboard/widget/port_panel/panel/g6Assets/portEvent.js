@@ -264,6 +264,13 @@ export default {
         if (model.portData == null) {
           return
         }
+        const liHtml = this.fetchTooltipMenu(model.portType, model.portData);
+        this.$refs.htmlPortDetailTooltip.innerHTML = liHtml
+        this.x = evt.clientX
+        this.y = evt.clientY
+        this.offsetX = 10
+        this.offsetY = 10
+        this.show = true
 
         if (this.timer) clearTimeout(this.timer);
         this.timer = window.setTimeout(() => {
@@ -348,53 +355,19 @@ export default {
                 }
               }
               const liHtml = this.fetchTooltipMenu(portType, portData);
-              const tooltipDoms = document.getElementsByClassName('port-detail-tooltip')
-              if (tooltipDoms && tooltipDoms.length > 0) {
-                const tooltipDomsLen = tooltipDoms.length
-                let tooltipDom = null
-                for (let i = tooltipDomsLen - 1; i >= 0; i--) {
-                  const ul = tooltipDoms[i].getElementsByTagName("ul")[0]
-                  if (ul == null) {
-                    continue
-                  }
-                  const key = ul.getAttribute("key")
-                  if (key == model.portData.key) {
-                    tooltipDom = tooltipDoms[i]
-                    break
-                  }
-                }
-                if (tooltipDom) {
-                  tooltipDom.innerHTML = liHtml
-                }
-              }
+              this.$refs.htmlPortDetailTooltip.innerHTML = liHtml
+              this.x = evt.clientX
+              this.y = evt.clientY
+              this.offsetX = 10
+              this.offsetY = 10
+              this.show=true
             }
           })
         }, 5000)
       });
       graph.on("node:mousemove", (evt) => {
-        const model = evt.item.getModel()
-        const tooltipDoms = document.getElementsByClassName('port-detail-tooltip')
-        if (tooltipDoms && tooltipDoms.length > 0) {
-          const tooltipDomsLen = tooltipDoms.length
-          let tooltipDom = null
-          for (let i = tooltipDomsLen - 1; i >= 0; i--) {
-            const ul = tooltipDoms[i].getElementsByTagName("ul")[0]
-            if (ul == null) {
-              continue
-            }
-            const key = ul.getAttribute("key")
-            if (key == model.portData.key) {
-              tooltipDom = tooltipDoms[i]
-              break
-            }
-          }
-          if (tooltipDom) {
-            const tooltipClientX = evt.clientX
-            const tooltipClientY = evt.clientY
-            tooltipDom.style.left = tooltipClientX + 10 + 'px'
-            tooltipDom.style.top = tooltipClientY + 10 + 'px'
-          }
-        }
+        this.x = evt.clientX
+        this.y = evt.clientY
       })
 
       graph.on("node:mouseleave", (evt) => {
@@ -402,6 +375,7 @@ export default {
           clearTimeout(this.timer);
           this.timer = null;
         }
+        this.show=false
       });
 
       graph.on("node:dragend", (evt) => {
@@ -411,48 +385,6 @@ export default {
 
       })
 
-    },
-    tooltip() {
-      const container = document.querySelector('body')
-      return new G6.Tooltip({
-        className: 'port-detail-tooltip',
-        container: container,
-        offsetX: 10,
-        offsetY: 10,
-        // the types of items that allow the tooltip show up
-        // 允许出现 tooltip 的 item 类型
-        shouldBegin: (evt) => {
-          const model = evt.item.getModel();
-          if (model.portData == null) {
-            return false
-          }
-
-          return true;
-        },
-        // itemTypes: ['node'],
-        // custom the tooltip's content
-        // 自定义 tooltip 内容
-        getContent: (evt) => {
-          const {item} = evt;
-          const model = item.getModel()
-          if (model.portData == null) {
-            return ''
-          }
-          let portType = null
-          if (model.portType == 1) {
-            portType = 1
-          } else if (model.portType == 2) {
-            portType = 2
-          } else if (model.portType == 3) {
-            if (model.portData.type == '电口') {
-              portType = 1
-            } else if (model.portData.type == '光口') {
-              portType = 2
-            }
-          }
-          return this.fetchTooltipMenu(portType, model.portData);
-        },
-      });
     },
     fetchTooltipMenu(portType, data) {
       if (portType == 1) { // 电口
