@@ -237,7 +237,6 @@
         <hite-button @click="closeSnapshotDataDialog">确定</hite-button>
       </div>
     </hite-dialog>
-    <StormAlarmPlay ref="stormAlarmPlay" />
     <hite-dialog title="Trap告警规则" :visible.sync="trapRuleDialogVisible" width="1700px" @close="closeTrapRuleDialog">
       <div class="dialog-wrapper" v-if="form.alarmType == 'trap'" v-loading="trapRuleDialogLoading">
         <div class="container trapSettingEdit-container">
