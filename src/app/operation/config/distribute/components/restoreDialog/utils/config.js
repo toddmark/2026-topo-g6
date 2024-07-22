@@ -303,6 +303,7 @@ export const getRestoreResultTableConfig = (params = {}) => {
 export const getCompareDialogConfig = (params = {}) => {
   return {
     visible: false,
+    title: "",
     data: null,
   };
 };
