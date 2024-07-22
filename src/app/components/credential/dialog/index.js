@@ -21,7 +21,7 @@ export default {
   methods: {
     async getCredentialOptions() {
       const dictionaryCache = this.$store.getters.dictionaryInfo;
-      const credentialOptions =
+      let credentialOptions =
         dictionaryCache.monitor_credential_protocol.options;
       const { credentials } = await fetchCredentials({
         resourceId: this.resourceId,
@@ -29,7 +29,7 @@ export default {
 
       if (credentials) {
         credentialOptions = credentialOptions.map((opt) => {
-          const credential = credentials[opt.protocol];
+          const credential = credentials[opt.value];
           if (credential) {
             const { credential: name } = credential;
             opt.credentialName = name;

@@ -4,13 +4,12 @@ export const fetchCredentials = async ({ resourceId }) => {
   let result = {
     credentials: null,
   };
-
   try {
     const credentialListRes = await credentialService.getResourceCredential(
       resourceId
     );
 
-    if (credentialListRes.status === 200 && credentialListRes.data == null) {
+    if (credentialListRes.status === 200 && credentialListRes.data) {
       result.credentials = credentialListRes.data;
     }
   } catch (err) {
