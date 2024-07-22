@@ -12,6 +12,7 @@
         </div></el-tooltip
       >
     </el-badge>
+    <hite-beeper type="websocket" topics="alarm_change" @beep="loadTotal"></hite-beeper>
   </div>
 </template>
 <script>
