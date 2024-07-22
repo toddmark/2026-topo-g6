@@ -74,8 +74,13 @@ export default {
       await timeoutPromise();
 
       selection.forEach((item, index) => {
+        const { config, ip, label, metaClass, id } = item;
         const data = {
-          ...item,
+          config,
+          ip,
+          label,
+          metaClass,
+          resourceId: id,
           type: "restore",
         };
         const requestPromiseFactory = () => {
