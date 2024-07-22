@@ -101,9 +101,9 @@ export const getSelectResourceTableConfig = (params = {}) => {
       width: 120,
       actions: [
         {
-          name: "del",
+          name: "credential",
           label: "凭据",
-          icon: "&#xe6aa;",
+          icon: "&#xe6cb;",
           act: vm.singleDel,
         },
         {
@@ -292,13 +292,13 @@ export const getDistributeResultTableConfig = (params = {}) => {
         {
           name: "del",
           label: "对比",
-          icon: "&#xe669;",
+          icon: "&#xe6cc;",
           act: vm.openCompareDialog,
         },
         {
           name: "del",
           label: "保存",
-          icon: "&#xe653;",
+          icon: "&#xe67f;",
           act: vm.singleSave,
         },
       ],

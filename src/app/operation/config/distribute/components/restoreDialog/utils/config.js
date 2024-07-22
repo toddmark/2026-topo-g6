@@ -92,7 +92,7 @@ export const getSelectResourceTableConfig = (params = {}) => {
         {
           name: "del",
           label: "凭据",
-          icon: "&#xe6aa;",
+          icon: "&#xe6cb;",
           act: vm.singleDel,
         },
         {
@@ -161,19 +161,19 @@ export const getUploadFileTableConfig = (params = {}) => {
         {
           name: "upload",
           label: "上传文件",
-          icon: "&#xe65d;",
+          icon: "&#xe6cd;",
           act: vm.openUploadDialog,
         },
         {
           name: "select",
           label: "选择文件",
-          icon: "&#xe693;",
+          icon: "&#xe6ce;",
           act: vm.openBackupDialog,
         },
         {
           name: "show",
           label: "查看文件",
-          icon: "&#xe669;",
+          icon: "&#xe6cf;",
           validate: (row, index) => {
             return Boolean(row.config);
           },
@@ -285,13 +285,13 @@ export const getRestoreResultTableConfig = (params = {}) => {
         {
           name: "del",
           label: "对比",
-          icon: "&#xe669;",
+          icon: "&#xe6cc;",
           act: vm.openCompareDialog,
         },
         {
           name: "del",
           label: "保存",
-          icon: "&#xe653;",
+          icon: "&#xe67f;",
           act: vm.singleSave,
         },
       ],

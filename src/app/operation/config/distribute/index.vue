@@ -32,8 +32,10 @@
                   })
               "
             >
-              <i class="iconfont open-dialog-icon" style="color: #18afff"
-                >&#xe698;</i
+              <i
+                class="iconfont open-dialog-icon"
+                style="color: #18afff; font-size: 16px"
+                >&#xe6cf;</i
               >
             </span>
             <span v-else-if="scope.column.name === 'beforeStartup'">
@@ -89,8 +91,10 @@
                   })
               "
             >
-              <i class="iconfont open-dialog-icon" style="color: #18afff"
-                >&#xe698;</i
+              <i
+                class="iconfont open-dialog-icon"
+                style="color: #18afff; font-size: 16px"
+                >&#xe6cf;</i
               >
             </span>
           </template>
