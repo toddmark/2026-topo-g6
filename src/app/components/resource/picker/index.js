@@ -303,11 +303,12 @@ export default {
     isSame(val) {
       if (this.multiple) {
         if (val != null && val.length > 0 && this.data != null) {
+          let oldVal = [...val];
           let temp = [];
           for (let item of this.data) {
             temp.push(item.id);
           }
-          if (JSON.stringify(val) == JSON.stringify(temp)) {
+          if (JSON.stringify(oldVal.sort()) == JSON.stringify(temp.sort())) {
             return true;
           }
         } else if((val == null || val.length == 0) && (this.data == null || this.data.length == 0)) {
