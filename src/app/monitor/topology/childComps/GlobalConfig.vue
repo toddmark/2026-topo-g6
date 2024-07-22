@@ -30,6 +30,29 @@
                 </hite-form-item>
               </hite-col>
               <hite-col :span="12">
+                <hite-form-item label="图元风格" prop="label">
+                  <el-radio-group
+                    v-model="form.nodeStyle"
+                    @change="updateForm('nodeStyle')"
+                  >
+                    <el-radio
+                      :disabled="!showNodeStyle"
+                      label="normal"
+                      class="node-style"
+                    >
+                      <svg-icon :icon-class="`topo-node-normal-${$$theme}`" />
+                    </el-radio>
+                    <el-radio
+                      :disabled="!showNodeStyle"
+                      label="card"
+                      class="node-style"
+                    >
+                      <svg-icon :icon-class="`topo-node-card-${$$theme}`" />
+                    </el-radio>
+                  </el-radio-group>
+                </hite-form-item>
+              </hite-col>
+              <hite-col :span="12" class="mt10">
                 <hite-form-item label="文本大小" prop="label">
                   <el-input-number
                     controls-position="right"
@@ -233,11 +256,27 @@
 import { nodeLabelOptions, linkLabelOptions } from "../constant";
 import { edgesToG6 } from "../g6Assets/utils";
 
+const initForm = {
+  nodeSize: 50,
+  nodeFontSize: 12,
+  nodeLabelType: [],
+  labelColor: "",
+  lineShape: "topo-line",
+  lineDash: 1,
+  lineArrow: "topo-line",
+  lineWidth: 1,
+  lineFontSize: 12,
+  lineTextColor: "",
+  linkLabelType: [],
+  nodeStyle: "normal",
+};
+
 export default {
   name: "HportalGlobalConfig",
   props: {
     config: {},
     graph: {},
+    topoRef: {},
   },
   data() {
     return {
@@ -262,24 +301,26 @@ export default {
       visible: false,
       nodeLabelOptions,
       linkLabelOptions,
-      form: {
-        nodeSize: 50,
-        nodeFontSize: 12,
-        nodeLabelType: [],
-        labelColor: "",
-        lineShape: "topo-line",
-        lineDash: 1,
-        lineArrow: "topo-line",
-        lineWidth: 1,
-        lineFontSize: 12,
-        lineTextColor: "",
-        linkLabelType: [],
-      },
+      showNodeStyle: true,
+      form: { ...initForm },
       needUpdate: [],
     };
   },
 
   watch: {
+    visible(newVal) {
+      if (newVal) {
+        this.form = {
+          ...initForm,
+          ...this.config,
+        };
+        if (this.graph) {
+          if (this.graph.getNodes().length > 300) {
+            this.showNodeStyle = false;
+          }
+        }
+      }
+    },
     config(newVal) {
       this.form = {
         ...this.form,
@@ -346,10 +387,16 @@ export default {
             height: nodeSize,
           };
         }
+
+        if (this.needUpdate.includes("nodeStyle")) {
+          model.type =
+            this.form.nodeStyle === "normal" ? "topo-node" : "topo-node-card";
+        }
         model = {
           ...model,
           ...modelNew,
         };
+
         this.graph.updateItem(item, model);
       });
 
@@ -403,16 +450,21 @@ export default {
           };
         }
 
-        const result = edgesToG6(
-          [model],
-          this.form,
-          this.graph,
-          {
-            AlarmLevel: this.__getTopoAlarmLevel(),
-          }
-        )[0];
+        const result = edgesToG6([model], this.form, this.graph, {
+          AlarmLevel: this.__getTopoAlarmLevel(),
+        })[0];
         this.graph.updateItem(item, result);
       });
+
+      if (this.needUpdate.includes("nodeStyle")) {
+        this.graph.changeData();
+        this.topoRef.sortLayerOrder();
+      }
+
+      if (this.needUpdate.includes("nodeLabelType")) {
+        this.topoRef.$refs?.topoTool.getTopoSearchResult();
+      }
+
       this.closeDialog();
     },
 
@@ -457,6 +509,27 @@ export default {
     position: absolute;
     top: 4px;
     left: 18px;
+  }
+}
+.node-style {
+  &:first-child {
+    ::v-deep .el-radio__label {
+      margin-left: 5px;
+      padding-left: 30px;
+      margin-right: 30px;
+      svg {
+        scale: 5;
+      }
+    }
+  }
+  &:last-child {
+    ::v-deep .el-radio__label {
+      margin-left: 20px;
+      padding-left: 20px;
+      svg {
+        scale: 3.5;
+      }
+    }
   }
 }
 </style>

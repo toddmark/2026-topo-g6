@@ -121,9 +121,11 @@
     />
 
     <GlobalConfigVue
+      v-if="!loadTopo"
       ref="globalConfigDialog"
       :config="config"
       :graph="graph"
+      :topoRef="this"
       @updateTopoConfig="updateTopoConfig"
     />
 

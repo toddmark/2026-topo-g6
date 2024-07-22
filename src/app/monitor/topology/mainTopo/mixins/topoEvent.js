@@ -911,7 +911,7 @@ export default {
         this.graph.getCombos()?.forEach(item => {
           item.toBack();
         })
-      }, 1000)
+      }, 500)
     }
 
   },
