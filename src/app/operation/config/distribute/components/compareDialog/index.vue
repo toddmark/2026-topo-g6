@@ -2,7 +2,7 @@
   <hite-dialog
     class="common-dialog compare-dialog"
     :visible.sync="dialog.visible"
-    title="脚本对比"
+    :title="dialog.title || '脚本对比'"
     width="1300px"
     top="9vh"
     @close="close"

@@ -81,6 +81,7 @@ export default {
     },
     openCompareDialog(row) {
       this.compareDialogConfig.visible = true;
+      this.compareDialogConfig.title = `${row.ip}脚本对比`;
       this.compareDialogConfig.data = row;
     },
     closeCompareDialog() {
