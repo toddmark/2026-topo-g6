@@ -193,7 +193,8 @@ export default {
 
       selection.forEach((item, index) => {
         const data = {
-          resourceId: item.resourceId,
+          resourceId: item.id,
+          ip: item.ip,
         };
         const requestPromiseFactory = () => {
           return configDistributeService

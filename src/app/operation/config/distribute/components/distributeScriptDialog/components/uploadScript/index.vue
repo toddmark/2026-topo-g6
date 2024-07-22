@@ -40,7 +40,7 @@
     </div>
     <div class="next-btns">
       <hite-button @click="prev">上一步</hite-button>
-      <hite-button @click="next">下一步</hite-button>
+      <hite-button :loading="nextBtnLoading" @click="next">下一步</hite-button>
     </div>
   </div>
 </template>

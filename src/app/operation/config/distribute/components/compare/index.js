@@ -89,7 +89,7 @@ export default {
     this.fileOptions = getFileOptions();
     if (id != null && id != "") {
       this.loading = true;
-      const { data } = await requestDetail({ id });
+      const { data } = await requestDetail(id);
       this.loading = false;
 
       if (data) {

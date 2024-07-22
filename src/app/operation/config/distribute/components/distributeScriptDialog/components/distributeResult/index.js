@@ -53,7 +53,7 @@ export default {
         return "yellow-column";
       }
     },
-    async save(ids) {
+    async save(list) {
       const { action } = await this.$commonHiteConfirm({
         text: "确认写保存吗?",
       });
@@ -61,7 +61,7 @@ export default {
 
       this.executing = true;
       configDistributeService
-        .saveConfig(ids)
+        .saveConfig(list)
         .then((res) => {
           if (res.status === 200) {
             this.$message.success("写保存成功");
@@ -74,13 +74,23 @@ export default {
         });
     },
     async singleSave(row) {
-      this.save([row.id]);
+      const list = [row].map((item) => {
+        const { ip, id: resourceId } = item;
+        return { ip, resourceId };
+      });
+      this.save(list);
     },
     async batchSave() {
-      this.save(this.data.resourceList.map((item) => item.id));
+      this.save(
+        this.data.resourceList.map((item) => {
+          const { ip, id: resourceId } = item;
+          return { ip, resourceId };
+        })
+      );
     },
     openCompareDialog(row) {
       this.compareDialogConfig.visible = true;
+      this.compareDialogConfig.title = `${row.ip}脚本对比`;
       this.compareDialogConfig.data = row;
     },
     closeCompareDialog() {

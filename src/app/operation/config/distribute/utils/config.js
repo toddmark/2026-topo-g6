@@ -77,9 +77,10 @@ export const getIndexTableConfig = (params = {}) => {
       width: 120,
       actions: [
         {
-          name: "del",
+          name: "compare",
           label: "对比",
-          icon: "&#xe669",
+          icon: "&#xe6cc",
+          permission: "config:distribute:view",
           act: vm.toComparePage,
         },
       ],

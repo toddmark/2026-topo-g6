@@ -9,10 +9,16 @@
           @load="queryList"
         >
           <template #headers>
-            <hite-button key="scriptSend" @click="openDistributeScriptDialog"
+            <hite-button
+              v-permission="['config:distribute:script']"
+              key="scriptSend"
+              @click="openDistributeScriptDialog"
               >脚本下发</hite-button
             >
-            <hite-button key="configRecover" @click="openRestoreDialog"
+            <hite-button
+              v-permission="['config:distribute:restore']"
+              key="configRecover"
+              @click="openRestoreDialog"
               >配置恢复</hite-button
             >
             <hite-tip
@@ -32,8 +38,10 @@
                   })
               "
             >
-              <i class="iconfont open-dialog-icon" style="color: #18afff"
-                >&#xe698;</i
+              <i
+                class="iconfont open-dialog-icon"
+                style="color: #18afff; font-size: 16px"
+                >&#xe6cf;</i
               >
             </span>
             <span v-else-if="scope.column.name === 'beforeStartup'">
@@ -89,8 +97,10 @@
                   })
               "
             >
-              <i class="iconfont open-dialog-icon" style="color: #18afff"
-                >&#xe698;</i
+              <i
+                class="iconfont open-dialog-icon"
+                style="color: #18afff; font-size: 16px"
+                >&#xe6cf;</i
               >
             </span>
           </template>
@@ -99,7 +109,7 @@
     </div>
     <hite-beeper
       type="websocket"
-      topics="health_rule_change"
+      topics="config_distribute_change"
       @beep="refreshData"
     ></hite-beeper>
     <config-file-dialog

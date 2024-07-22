@@ -1,4 +1,5 @@
 import MonacoEditor from "@/app/components/monaco/monacoEditor/index.vue";
+import { timeoutPromise } from "@/utils/index";
 import { getUploadScriptTableConfig } from "../../utils/config";
 
 export default {
@@ -15,6 +16,7 @@ export default {
   data() {
     return {
       tableConfig: getUploadScriptTableConfig({ vm: this }),
+      nextBtnLoading: false,
     };
   },
   methods: {
@@ -28,10 +30,15 @@ export default {
     prev() {
       this.$emit("prev");
     },
-    next() {
+    async next() {
       if (!this.data.script.trim()) {
         return this.$message.warning("请在右侧输入脚本");
       }
+
+      // 只为了loading效果
+      this.nextBtnLoading = true;
+      await timeoutPromise({ timeout: 1000 });
+      this.nextBtnLoading = false;
 
       this.$emit("next");
     },

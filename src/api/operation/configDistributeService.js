@@ -31,10 +31,9 @@ const distributeDelete = (data) => {
 
 // 获取通道状态
 const getChannelStatus = (data = {}) => {
-  const { resourceId } = data;
   return monitorRequest({
-    url: `/api/v1/monitor/config/distribute/getChannelStatus/${resourceId}`,
-    method: "put",
+    url: `/api/v1/monitor/config/distribute/getChannelStatus`,
+    method: "post",
     data,
     timeout: 0,
   });
@@ -44,7 +43,7 @@ const getChannelStatus = (data = {}) => {
 const execScript = (data = {}) => {
   return monitorRequest({
     url: `/api/v1/monitor/config/distribute/execScript`,
-    method: "put",
+    method: "post",
     data,
     timeout: 0,
   });
@@ -54,7 +53,7 @@ const execScript = (data = {}) => {
 const saveConfig = (data = {}) => {
   return monitorRequest({
     url: `/api/v1/monitor/config/distribute/saveConfig`,
-    method: "put",
+    method: "post",
     data,
   });
 };

@@ -264,9 +264,9 @@ export default {
           break
         }
       }
-      this.currUnit = this.dataList[this.currentTabIndex].extraColumn.find(c=>c.name===this.config.indicators[this.nextTabIndex].item).unit
+      this.currUnit = this.dataList[this.currentTabIndex].extraColumn.find(c=>c.name===this.config.indicators[this.currentTabIndex].item).unit
       if(minNonZero > 0) {
-        this.targetUnit = this.__getTargetUnit(minNonZero, this.currUnit, this.config.indicators[this.nextTabIndex].name, this.config.indicators[this.nextTabIndex].item)
+        this.targetUnit = this.__getTargetUnit(minNonZero, this.currUnit, this.config.indicators[this.currentTabIndex].name, this.config.indicators[this.currentTabIndex].item)
       } else {
         this.targetUnit = this.currUnit
       }
