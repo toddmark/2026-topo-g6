@@ -1469,6 +1469,7 @@ export default {
       this.renderTopoTool = false;
       this.$refs["topoTool"].isEdit = false;
       this.$refs["topoTool"].showAddList = false;
+      this.$refs["topoTool"].helpVisible = false;
       this.$refs["rightAttrBox"].drawer = false;
       this.deletedNodes = [];
       if (id) {

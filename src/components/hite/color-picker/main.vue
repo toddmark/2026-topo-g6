@@ -53,12 +53,13 @@ export default {
   data() {
     return {
       colors: tinycolor(this.value).toHexString(),
-      inputRGB: "",
+      inputRGB: this.value.replace("#", ""),
     };
   },
 
   watch: {
     value(newVal) {
+      console.log("🚀 ~ value ~ newVal:", newVal)
       this.colors = tinycolor(newVal).toHexString();
       // http://192.168.7.24:8585/browse/NMS2-4039?filter=10306
       this.inputRGB = newVal.replace("#", "").toUpperCase();
