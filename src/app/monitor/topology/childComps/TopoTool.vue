@@ -707,7 +707,6 @@
         :fetch-suggestions="querySearch"
         placeholder="请输入内容"
         @select="handleSelect"
-        @change="handleSelect"
       >
         <template slot-scope="{ item }">
           <span :title="`${item.label}`" :class="getOptionClass(item.value)">{{

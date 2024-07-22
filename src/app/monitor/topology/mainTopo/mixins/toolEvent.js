@@ -496,6 +496,7 @@ export default {
           if (this.lastSearchItem) {
             this.lastSearchItem.setState("selected", false);
           }
+          console.trace('ssss');
 
           let items = this.graph.findAll('node', (node) => {
             const model = node.getModel();
