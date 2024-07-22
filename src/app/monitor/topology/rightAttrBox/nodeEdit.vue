@@ -705,7 +705,8 @@ export default {
             }
           });
           resortTree(res.data, 0);
-          const virtualNode = this.form.config;
+          const { virtualNode } = this.form.config;
+
           if (
             virtualNode &&
             virtualNode.id &&

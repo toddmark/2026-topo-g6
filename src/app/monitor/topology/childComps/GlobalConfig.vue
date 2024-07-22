@@ -64,6 +64,15 @@
                 </hite-form-item>
               </hite-col>
               <hite-col :span="12" class="mt10">
+                <hite-form-item label="文本颜色" prop="label">
+                  <hite-color-picker
+                    v-model="form.labelColor"
+                    @change="updateForm('labelColor')"
+                    class="text-edit-picker"
+                  ></hite-color-picker>
+                </hite-form-item>
+              </hite-col>
+              <hite-col :span="12" class="mt10">
                 <hite-form-item label="图元下标" prop="label">
                   <hite-checkbox-group v-model="form.nodeLabelType">
                     <span
@@ -78,15 +87,6 @@
                       >
                     </span>
                   </hite-checkbox-group>
-                </hite-form-item>
-              </hite-col>
-              <hite-col :span="12" class="mt10">
-                <hite-form-item label="文本颜色" prop="label">
-                  <hite-color-picker
-                    v-model="form.labelColor"
-                    @change="updateForm('labelColor')"
-                    class="text-edit-picker"
-                  ></hite-color-picker>
                 </hite-form-item>
               </hite-col>
             </hite-row>
@@ -260,13 +260,13 @@ const initForm = {
   nodeSize: 50,
   nodeFontSize: 12,
   nodeLabelType: [],
-  labelColor: "",
+  labelColor: "#000",
   lineShape: "topo-line",
   lineDash: 1,
   lineArrow: "topo-line",
   lineWidth: 1,
   lineFontSize: 12,
-  lineTextColor: "",
+  lineTextColor: "#000",
   linkLabelType: [],
   nodeStyle: "normal",
 };

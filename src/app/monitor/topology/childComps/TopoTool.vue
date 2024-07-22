@@ -555,14 +555,9 @@
       </el-tooltip>
 
       <!-- 快捷帮助 -->
-      <el-tooltip
-        v-if="!loadTopo"
-        key="help-topo"
-        content="快捷帮助"
-        placement="bottom"
-      >
+      <el-tooltip key="help-topo" content="快捷帮助" placement="bottom">
         <span class="tools-item">
-          <el-popover placement="bottom-start" trigger="click">
+          <el-popover placement="bottom-start" v-model="helpVisible">
             <div class="help-topo">
               <div class="two-columns">
                 <div class="card-panel">
@@ -808,6 +803,7 @@ export default {
       showNodeStyle: true,
       addResource: null,
       showAlarmSliderTip: true,
+      helpVisible: false,
     };
   },
 
@@ -1307,7 +1303,6 @@ export default {
         }
       });
       if (result.length === 0) {
-        console.log(type, result);
         return;
       }
       return result[0].value;
