@@ -127,6 +127,16 @@
       :dialog="restoreDialog"
       @close="closeRestoreDialog"
     ></restore-dialog>
+    <MonacoDiffShot
+      v-if="ifShowDiffShot"
+      ref="monacoDiffShot"
+      :sourceContent="shotData.leftInfo.content"
+      :targetContent="shotData.rightInfo.content"
+      :sourceTitle="shotData.leftInfo.label"
+      :targetTitle="shotData.rightInfo.label"
+      :fileName="shotData.fileName"
+      @expored="diffShotExpored"
+    />
   </div>
 </template>
 <script src="./index.js"></script>
