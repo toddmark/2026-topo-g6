@@ -57,7 +57,12 @@ export default {
                 message: "新增成功",
                 type: 'success'
               });
-              this.$toPage({ name: this.localName.replace('Add','') }, true)
+              this.$toPage({ 
+                name: this.localName.replace('Add','Edit'),
+                params: {
+                  name: this.form.name
+                }
+              }, true)
             } else
               this.$error("新增失败", res.message)
           })
