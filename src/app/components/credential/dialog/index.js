@@ -1,4 +1,5 @@
 import CredentialSelect from "@/app/components/credential/select/index.vue";
+import { getArray } from "@/utils/index";
 import { fetchCredentials, setResourceCredential } from "./utils/request.js";
 
 export default {
@@ -21,8 +22,11 @@ export default {
   methods: {
     async getCredentialOptions() {
       const dictionaryCache = this.$store.getters.dictionaryInfo;
-      let credentialOptions =
-        dictionaryCache.monitor_credential_protocol.options;
+      let credentialOptions = JSON.parse(
+        JSON.stringify(
+          getArray(dictionaryCache.monitor_credential_protocol.options)
+        )
+      );
       const { credentials } = await fetchCredentials({
         resourceId: this.resourceId,
       });
