@@ -14,10 +14,10 @@ export default class RequestQueue {
   };
 
   dequeue = () => {
-    let { concurrency, current, queue } = this;
+    let { concurrency, queue } = this;
 
-    while (current < concurrency && queue.length) {
-      current++;
+    while (this.current < concurrency && queue.length) {
+      this.current++;
       const requestPromiseFactory = queue.shift(); // 出列
       requestPromiseFactory()
         .then(() => {
@@ -28,7 +28,7 @@ export default class RequestQueue {
           console.log(error);
         })
         .finally(() => {
-          current--;
+          this.current--;
           this.dequeue();
         });
     }

@@ -31,14 +31,15 @@ export default class ResizeObserverUtil {
 
   addResizeListener = (params = {}) => {
     const { dom, handler, condition, timeout = 1000 } = params;
+    const self = this;
     this.dom = dom;
     this.condition = condition || this.condition;
     this.resizeHandler = debounce((...args) => {
-      if (this.resizeHandler || this.dom) {
+      if (!self.resizeHandler || !self.dom) {
         return;
       }
 
-      const result = this.condition(...args);
+      const result = self.condition(...args);
 
       if (result) {
         handler(...args);
