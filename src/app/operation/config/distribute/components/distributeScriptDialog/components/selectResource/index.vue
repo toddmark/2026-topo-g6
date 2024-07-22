@@ -81,6 +81,13 @@
         >
       </span>
     </hite-dialog>
+
+    <credential-dialog
+      v-if="credentialDialog.visible"
+      :visible.sync="credentialDialog.visible"
+      :resourceId="credentialDialog.resourceId"
+      @close="closeCredentialDialog"
+    ></credential-dialog>
   </div>
 </template>
 <script src="./index.js"></script>

@@ -104,7 +104,7 @@ export const getSelectResourceTableConfig = (params = {}) => {
           name: "credential",
           label: "凭据",
           icon: "&#xe6cb;",
-          act: vm.singleDel,
+          act: vm.openCredentialDialog,
         },
         {
           name: "del",

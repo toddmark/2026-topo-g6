@@ -1,14 +1,16 @@
+import CredentialDialog from "@/app/components/credential/dialog/index.vue";
 import configDistributeService from "@/api/operation/configDistributeService";
 import formDataService from "@/api/form/formDataService.js";
 import RequestQueue from "@/utils/requestQueue";
 import { timeoutPromise } from "@/utils/index";
 import { getSelectedResourceIdList } from "../../utils/request";
 import { getSelectResourceTableConfig } from "../../utils/config";
-import { getResourceDialog } from "./utils/config";
+import { getResourceDialog, getCredentialDialog } from "./utils/config";
 import { getColumnsInfo } from "../../utils/request";
 
 export default {
   name: "SelectResource",
+  components: { CredentialDialog },
   props: {
     data: {
       type: Object,
@@ -25,6 +27,7 @@ export default {
       requestQueueIns: new RequestQueue({ concurrency: 1 }),
       testing: false,
       confirmBtnLoading: false,
+      credentialDialog: getCredentialDialog(),
     };
   },
   mounted() {
@@ -145,6 +148,13 @@ export default {
     },
     selectResourceChange(selection) {
       this.data.resourceSelection = selection;
+    },
+    openCredentialDialog(row) {
+      this.credentialDialog.visible = true;
+      this.credentialDialog.resourceId = row.id;
+    },
+    closeCredentialDialog() {
+      this.credentialDialog = getCredentialDialog();
     },
     deleteItem(ids) {
       // const { action } = await this.$commonHiteConfirm({ text: "确认删除吗?" });

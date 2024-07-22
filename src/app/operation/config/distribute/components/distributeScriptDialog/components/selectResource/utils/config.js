@@ -13,3 +13,12 @@ export const getResourceDialog = () => {
 
   return resourceDialog;
 };
+
+export const getCredentialDialog = () => {
+  const credentialDialog = {
+    visible: false,
+    resourceId: null,
+  };
+
+  return credentialDialog;
+};
