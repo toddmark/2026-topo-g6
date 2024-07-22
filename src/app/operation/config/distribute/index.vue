@@ -9,10 +9,16 @@
           @load="queryList"
         >
           <template #headers>
-            <hite-button key="scriptSend" @click="openDistributeScriptDialog"
+            <hite-button
+              v-permission="['config:distribute:script']"
+              key="scriptSend"
+              @click="openDistributeScriptDialog"
               >脚本下发</hite-button
             >
-            <hite-button key="configRecover" @click="openRestoreDialog"
+            <hite-button
+              v-permission="['config:distribute:restore']"
+              key="configRecover"
+              @click="openRestoreDialog"
               >配置恢复</hite-button
             >
             <hite-tip
