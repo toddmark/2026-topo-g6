@@ -498,9 +498,9 @@ const getReport = (id) => {
             enable: true,
             label: "健康标题",
             sort: 0,
-            value: "海得工业智能网管软件网络健康检测报告",
+            value: "海得工业智能网管软件视频质量检测报告",
           },
-          { description: "", enable: false, label: "单位", sort: 1, value: "" },
+          { description: "", enable: true, label: "单位", sort: 1, value: "内蒙古平庄煤业( 集团) 有限责任公司-IT部门" },
           {
             description: "",
             enable: true,

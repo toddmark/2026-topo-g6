@@ -1,9 +1,15 @@
 <template>
   <!-- <div class="userbar"> -->
   <div class="userbar-container">
-    <div v-if="$$hiteConfig.global.config.helpCenter" class="search-wrapper" @click="openHelpCenterDialog">
-      <i class="iconfont">&#xe683;</i>
-    </div>
+    <el-tooltip content="知识搜索" effect="dark" placement="bottom">
+      <div
+        v-if="$$hiteConfig.global.config.helpCenter"
+        class="search-wrapper"
+        @click="openHelpCenterDialog"
+      >
+        <i class="iconfont">&#xe683;</i>
+      </div></el-tooltip
+    >
     <new-device></new-device>
     <alarm-statistic></alarm-statistic>
     <user-message v-show="$$hiteConfig.global.config.userMessage"></user-message>

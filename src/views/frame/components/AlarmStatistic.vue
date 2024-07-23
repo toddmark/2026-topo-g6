@@ -6,9 +6,11 @@
       :value="count"
       :max="99"
     >
-      <div class="msg-wrapper" @click="toMonitorAlarmPage">
-        <i class="iconfont hite-msg">&#xe6c9;</i>
-      </div>
+      <el-tooltip content="当前告警" effect="dark" placement="bottom">
+        <div class="msg-wrapper" @click="toMonitorAlarmPage">
+          <i class="iconfont hite-msg">&#xe6c9;</i>
+        </div></el-tooltip
+      >
     </el-badge>
   </div>
 </template>

@@ -34,10 +34,10 @@
 
 .monaco-diif-lines-info {
   display: flex;
-  padding-top: 4px;
+  padding: 4px 4px 0;
   background: var(--basic-bg-color);
+  justify-content: space-between;
   .lines-count {
-    flex: 1;
     line-height: 22px;
     color: var(--basic-font-color);
     &.modified {

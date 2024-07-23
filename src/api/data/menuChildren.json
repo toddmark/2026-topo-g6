@@ -815,6 +815,14 @@
       "title": "配置变更监测"
     }
   ],
+  "configDistribute": [
+    {
+      "name": "configDistributeDetail",
+      "path": "detail/:id",
+      "url": "operation/config/distribute/detail.vue",
+      "title": "配置比对"
+    }
+  ],
   "configHistory": [
     {
       "name": "configHistoryBackup",

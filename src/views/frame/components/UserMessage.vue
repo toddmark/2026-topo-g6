@@ -1,9 +1,11 @@
 <template>
   <div class="user-message-container">
     <el-badge class="userbar-badge" is-dot v-if="count && count > 0">
-      <div class="msg-wrapper" @click="setShow">
-        <i class="iconfont hite-msg">&#xe6c6;</i>
-      </div>
+      <el-tooltip content="用户消息" effect="dark" placement="bottom">
+        <div class="msg-wrapper" @click="setShow">
+          <i class="iconfont hite-msg">&#xe6c6;</i>
+        </div></el-tooltip
+      >
     </el-badge>
     <div class="msg-wrapper" @click="setShow" v-else>
       <i class="iconfont hite-msg">&#xe6c6;</i>
@@ -138,8 +140,12 @@ export default {
       }
     },
     windowClickHandler(e) {
-      if (e.target.className === 'msg-wrapper' || e.target.parentNode?.className === 'msg-wrapper' || e.target.parentNode?.parentNode?.className === 'msg-wrapper') {
-        return
+      if (
+        e.target.classList.contains("msg-wrapper") ||
+        e.target.parentNode?.classList.contains("msg-wrapper") ||
+        e.target.parentNode?.parentNode?.classList.contains("msg-wrapper")
+      ) {
+        return;
       }
 
       if (!this.$refs.msgCard.$el.contains(e.target)) {

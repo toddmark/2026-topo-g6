@@ -64,21 +64,16 @@
             <use xlink:href="#icon-tu"></use>
           </svg>
           <span
-            :title="data.label"
             class="label-text"
             :class="
               $$hiteConfig.topo.config.topoTree.treeWidth > 280 && 'width150'
             "
           >
-            {{ data.label }}
-            <span
-              v-if="data.maxAlarmCount"
-              class="ring"
-              :style="`background-color: ${__getAlarmLevelColorValue(
-                data.maxAlarmLevel
-              )};`"
-              >{{ data.maxAlarmCount }}</span
-            >
+            <hite-tooltip :content="data.label" placement="top-start" :visible-arrow="true">
+              <span class="tooltip-label">
+                {{ data.label }}
+              </span>
+            </hite-tooltip>
           </span>
         </div>
         <div class="node-operate">
@@ -120,6 +115,16 @@
               ><span class="font">
                 {{ getNumber(data.alarmCount, 1) }}
               </span></span
+            >
+          </div>
+          <div v-else>
+            <span
+              v-if="data.maxAlarmCount"
+              class="ring"
+              :style="`background-color: ${__getAlarmLevelColorValue(
+                data.maxAlarmLevel
+              )};`"
+              >{{ data.maxAlarmCount }}</span
             >
           </div>
 
@@ -729,7 +734,7 @@ export default {
   .menu-tree {
     .hite-iconfont {
       position: relative;
-      top: -8px;
+      top: -3px;
     }
     .custom-tree-node {
       font-size: 14px;
@@ -748,35 +753,42 @@ export default {
     }
     .node-icon {
       .label-text {
-        position: relative;
-        max-width: 150px;
-        display: inline-block;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        line-height: 33px;
-        padding-right: 18px;
-        .ring {
-          width: 16px;
-          height: 16px;
-          border-radius: 50%;
-          background: #2d9eed;
-          color: #fff;
-          font-size: 10px;
-          line-height: 17px;
-          text-align: center;
-          position: absolute;
-          top: 1px;
-        }
+        // position: relative;
+        // width: 150px;
+        // display: inline-block;
+        // overflow: hidden;
+        // text-overflow: ellipsis;
+        // line-height: 33px;
+        // padding-right: 18px;
 
         &.width150 {
           width: 100px;
         }
       }
+      .tooltip-label {
+        width: 150px;
+        display: inline-block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
     }
     .node-operate {
       // min-width: 226px;
       position: relative;
-      top: 2px;
+      top: -8px;
+      .ring {
+        position: absolute;
+        top: 14px;
+        left: -20px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #2d9eed;
+        color: #fff;
+        font-size: 10px;
+        line-height: 17px;
+        text-align: center;
+      }
       .level-dot-panel {
         display: inline-block;
         position: absolute;

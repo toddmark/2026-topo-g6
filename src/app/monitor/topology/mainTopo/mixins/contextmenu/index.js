@@ -4,8 +4,8 @@ import getEdges from "./edges";
 export default {
   methods: {
     onContextmenu(event) {
-      event.preventDefault();
-      event.stopPropagation();
+      // event.preventDefault();
+      // event.stopPropagation();
 
 
       let items = [];
@@ -45,7 +45,7 @@ export default {
         this.$contextmenu({
           items,
           event,
-          customClass: "custom-topo-class",
+          customClass: "custom-topo-context",
           zIndex: 9999,
           minWidth: 230,
         });

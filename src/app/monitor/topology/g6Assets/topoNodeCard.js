@@ -76,6 +76,7 @@ const TopoNode = (options, unregister) => {
             // fill: theme === "dark" ? "#fff" : "#fff",
             fillOpacity: 1,
           },
+          zIndex: 999,
           name: 'card-node-rect-key-shape',
           draggable: true,
         });
@@ -104,18 +105,6 @@ const TopoNode = (options, unregister) => {
           showLabel = true;
         }
 
-        group.addShape('rect', {
-          attrs: {
-            x: 1,
-            y: Math.round(height + height / 6),
-            width: width + width - 2,
-            height: textTotalHeight,
-            fill: color,
-            radius: [0, 0, 4, 4],
-          },
-          name: 'card-node-text-rect-shape',
-          draggable: true,
-        });
 
         if (showLabel) {
 
@@ -123,7 +112,7 @@ const TopoNode = (options, unregister) => {
             // 中文字符
             const regStr = /[\u4e00-\u9fa5]/g;
             let ruleStrLen = regStr.test(label) ? 8 : 15;
-            ruleStrLen = Math.round(width * ruleStrLen / 50);
+            // ruleStrLen = Math.round(width * ruleStrLen / 50);
             let text = config.customLabel?.length > 10 ? (config.customLabel?.substr(0, ruleStrLen)) : config.customLabel;
             if (config.hasDeleted) {
               text = ip;
@@ -133,7 +122,7 @@ const TopoNode = (options, unregister) => {
               attrs: {
                 // ...style,
                 x: (width + width + 2) / 2,
-                y: Math.round(height + height / 2 - 50 / 8),
+                y: Math.round(height + height / 2 - height / 8),
                 // y: Math.round(height + height / 10 + height * 10 / 50 + height / 16),
                 textAlign: 'center',
                 textBaseline: 'middle',
@@ -178,7 +167,7 @@ const TopoNode = (options, unregister) => {
               // 中文字符
               const regStr = /[\u4e00-\u9fa5]/g;
               let ruleStrLen = regStr.test(label) ? 8 : 15;
-              ruleStrLen = Math.round(width * ruleStrLen / 50);
+              // ruleStrLen = Math.round(width * ruleStrLen / 50);
 
               const textShape = group.addShape('text', {
                 attrs: {
@@ -258,6 +247,19 @@ const TopoNode = (options, unregister) => {
           draggable: true,
         });
 
+        group.addShape('rect', {
+          attrs: {
+            x: 1,
+            y: Math.round(height + height / 6),
+            width: width + width - 2,
+            height: textTotalHeight,
+            fill: color,
+            radius: [0, 0, 4, 4],
+          },
+          name: 'card-node-text-rect-shape',
+          draggable: true,
+        });
+
         if (!config.isVirtualNode && config.hasDeleted) {
           // delete icon
           group.addShape('rect', {
@@ -328,6 +330,7 @@ const TopoNode = (options, unregister) => {
             draggable: true,
           });
         }
+
 
         group.sort();
         return keyShape;

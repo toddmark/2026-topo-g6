@@ -555,14 +555,9 @@
       </el-tooltip>
 
       <!-- 快捷帮助 -->
-      <el-tooltip
-        v-if="!loadTopo"
-        key="help-topo"
-        content="快捷帮助"
-        placement="bottom"
-      >
+      <el-tooltip key="help-topo" content="快捷帮助" placement="bottom">
         <span class="tools-item">
-          <el-popover placement="bottom-start" trigger="click">
+          <el-popover placement="bottom-start" v-model="helpVisible">
             <div class="help-topo">
               <div class="two-columns">
                 <div class="card-panel">
@@ -707,7 +702,6 @@
         :fetch-suggestions="querySearch"
         placeholder="请输入内容"
         @select="handleSelect"
-        @change="handleSelect"
       >
         <template slot-scope="{ item }">
           <span :title="`${item.label}`" :class="getOptionClass(item.value)">{{
@@ -809,6 +803,7 @@ export default {
       showNodeStyle: true,
       addResource: null,
       showAlarmSliderTip: true,
+      helpVisible: false,
     };
   },
 
@@ -1308,7 +1303,6 @@ export default {
         }
       });
       if (result.length === 0) {
-        console.log(type, result);
         return;
       }
       return result[0].value;
@@ -1348,8 +1342,8 @@ export default {
     &-item {
       display: inline-block;
       margin-top: 3px;
-      margin-left: 4px;
-      margin-right: 4px;
+      margin-left: 2px;
+      margin-right: 2px;
       width: 26px;
       height: 26px;
       transition: all 0.2s;

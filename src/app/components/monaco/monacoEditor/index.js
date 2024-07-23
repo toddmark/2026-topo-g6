@@ -24,6 +24,7 @@ export default {
   watch: {
     text: {
       handler(text) {
+        if (text === this.editorUtilIns.editor.getValue()) return;
         this.editorUtilIns.setModel({ text });
       },
     },
@@ -56,6 +57,11 @@ export default {
           value: text,
           ...options,
         },
+      });
+
+      this.editorUtilIns.editor.onDidChangeModelContent((event) => {
+        const value = this.editorUtilIns.editor.getValue();
+        this.$emit("update:text", value);
       });
     },
     refreshModel() {

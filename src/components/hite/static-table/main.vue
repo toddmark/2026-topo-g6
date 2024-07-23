@@ -10,7 +10,14 @@
     <div class="table-wrapper" ref="tableWrapper">
       <el-table ref="table" :max-height="config.height"
         :highlight-current-row="config.selectMode == 'single' || highlightCurrentRow"
-        :height="config.tableHeight && config.tableHeight > 0 ? config.tableHeight : undefined" fit
+        :height="
+          config.propHeight != null
+            ? config.propHeight
+            : config.tableHeight && config.tableHeight > 0
+            ? config.tableHeight
+            : undefined
+        "
+        fit
         :stripe="$$theme == 'light' ? true : false" border lazy :data="tableData" :default-sort="config.sort"
         @sort-change="sortChange" @current-change="onSingleSelect" @selection-change="onSelectionChange"
         @select-all="onManualSelectAllChange"

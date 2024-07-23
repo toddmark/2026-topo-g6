@@ -6,6 +6,41 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "41161187",
+      "name": "查看文件",
+      "font_class": "a-ziyuan12",
+      "unicode": "e6cf",
+      "unicode_decimal": 59087
+    },
+    {
+      "icon_id": "41161078",
+      "name": "文件上传",
+      "font_class": "wenjianshangchuan",
+      "unicode": "e6cd",
+      "unicode_decimal": 59085
+    },
+    {
+      "icon_id": "41173769",
+      "name": "选择文件",
+      "font_class": "chakanwenjian-copy",
+      "unicode": "e6d0",
+      "unicode_decimal": 59088
+    },
+    {
+      "icon_id": "41161075",
+      "name": "访问凭据",
+      "font_class": "fangwenpingju",
+      "unicode": "e6cb",
+      "unicode_decimal": 59083
+    },
+    {
+      "icon_id": "41161074",
+      "name": "配置比对",
+      "font_class": "peizhibidui",
+      "unicode": "e6cc",
+      "unicode_decimal": 59084
+    },
+    {
       "icon_id": "41034655",
       "name": "告警回放",
       "font_class": "gaojinghuifang",

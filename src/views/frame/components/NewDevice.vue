@@ -1,9 +1,11 @@
 <template>
   <div class="new-device-msg-container" v-show="count > 0">
     <el-badge class="userbar-badge" :value="count" :max="99">
-      <div class="msg-wrapper" @click="openNewDeviceDialog">
-        <i class="iconfont hite-msg">&#xe6c3;</i>
-      </div>
+      <el-tooltip content="新设备发现" effect="dark" placement="bottom">
+        <div class="msg-wrapper" @click="openNewDeviceDialog">
+          <i class="iconfont hite-msg">&#xe6c3;</i>
+        </div></el-tooltip
+      >
     </el-badge>
     <hite-dialog title="新设备发现" :visible.sync="newDeviceVisible" width="1275px" height="80%" @close="newDeviceVisible = false">
       <div class="dialog-wrapper rule-select" v-if="newDeviceVisible">

@@ -1,5 +1,9 @@
 <template>
-  <div class="main-topo-container" ref="topoContainer">
+  <div
+    class="main-topo-container"
+    :class="mode === 'widget' && 'widget'"
+    ref="topoContainer"
+  >
     <TopoTool
       v-show="mode !== 'widget'"
       ref="topoTool"
@@ -27,22 +31,23 @@
         }"
       >
         <div ref="mountNode" class="mount-node" :id="mountNodeId"></div>
-        <div
-          v-if="!loadTopo && config.topoAlarm && mode !== 'widget'"
-          :class="
-            $$hiteConfig.topo.config.topoAlarm.fixed
-              ? 'topo-alarm-fixed'
-              : 'topo-alarm'
-          "
-        >
-          <TopoAlarm
-            ref="topoAlarm"
-            :topologyId="currentTopoId"
-            :alarmConf="config.alarmConf"
-          />
-        </div>
       </div>
     </vue-ruler-tool>
+    <div
+      v-if="!loadTopo && config.topoAlarm && mode !== 'widget'"
+      :class="
+        $$hiteConfig.topo.config.topoAlarm.fixed
+          ? 'topo-alarm-fixed'
+          : 'topo-alarm'
+      "
+    >
+      <TopoAlarm
+        ref="topoAlarm"
+        :topologyId="currentTopoId"
+        :alarmConf="config.alarmConf"
+      />
+    </div>
+    <err-notice ref="errNotice"></err-notice>
     <RightAttrBox
       ref="rightAttrBox"
       @updateNodeInfo="updateNodeInfo"
@@ -116,9 +121,11 @@
     />
 
     <GlobalConfigVue
+      v-if="!loadTopo"
       ref="globalConfigDialog"
       :config="config"
       :graph="graph"
+      :topoRef="this"
       @updateTopoConfig="updateTopoConfig"
     />
 
@@ -212,6 +219,7 @@ import DownLinkDialog from "../childComps/DownLinkDialog/index.vue";
 import CleanDeletedVue from "../childComps/CleanDeleted.vue";
 import SyncDialog from "../childComps/SyncDialog.vue";
 import GlobalConfigVue from "../childComps/GlobalConfig.vue";
+import errNotice from "@/app/home/components/err-notice/index.vue";
 
 import PingVue from "@/app/components/protocols/ping/index.vue";
 import SnmpConnVue from "@/app/components/protocols/snmpConn/index.vue";
@@ -262,6 +270,7 @@ import {
   getSSHConfig,
   getTelnetConfig,
 } from "@/app/components/protocols/utils/config";
+import { throttle } from "lodash";
 
 const originConfigInit = {
   canvasX: 0,
@@ -282,6 +291,7 @@ const originConfigInit = {
   topoAlarm: false,
   name: "",
   nodeStyle: "normal" || "card",
+  alarmLevel: 0,
   alarmConf: [
     {
       index: "0",
@@ -343,6 +353,7 @@ export default {
     DownLinkDialog,
     SyncDialog,
     GlobalConfigVue,
+    errNotice,
   },
   computed: {
     isEdit() {
@@ -534,7 +545,8 @@ export default {
         if (this.changeLoading) {
           this.changeLoading(false);
         }
-        console.info(message);
+        this.$refs.errNotice.open("拓扑图已被删除");
+        this.$emit("isBusy", false);
         return;
       }
 
@@ -1457,6 +1469,7 @@ export default {
       this.renderTopoTool = false;
       this.$refs["topoTool"].isEdit = false;
       this.$refs["topoTool"].showAddList = false;
+      this.$refs["topoTool"].helpVisible = false;
       this.$refs["rightAttrBox"].drawer = false;
       this.deletedNodes = [];
       if (id) {
@@ -1718,18 +1731,26 @@ export default {
           return acc;
         }, {});
 
+        let updateTree = false;
         this.graph?.getNodes()?.forEach((item) => {
           const { resourceId } = item.getModel();
           const condition = Object.keys(allResource).includes(
             resourceId?.toString()
           );
+
           if (condition) {
+            updateTree = true;
             item.update({
               alarmCount: allResource[resourceId].count,
               maxLevel: allResource[resourceId].maxLevel,
             });
           }
         });
+
+        if (updateTree) {
+          // 更新子图告警数量
+
+        }
       }
 
       if (val.topology_indicator) {
@@ -2084,9 +2105,12 @@ export default {
 
 <style lang="scss" scoped>
 .main-topo-container {
+  &.widget {
+    height: 100%;
+  }
   position: relative;
   width: 100%;
-  height: 100%;
+  height: calc(100vh - 120px);
   overflow: hidden;
   .topo-graph {
     position: relative;
@@ -2105,8 +2129,10 @@ export default {
   }
   .topo-alarm {
     position: absolute;
-    bottom: 6px;
-    width: 1420px;
+    bottom: 0;
+    z-index: 999;
+    width: 100%;
+    height: 300px;
   }
   .topo-alarm-fixed {
     position: fixed;
@@ -2199,7 +2225,7 @@ export default {
   width: 100%;
 }
 
-.contextmenu_menu.menu.custom-topo-class {
+.contextmenu_menu.menu.custom-topo-context {
   opacity: 0;
   background: var(--basic-bg-color);
   .menu_item__available {

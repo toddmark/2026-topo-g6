@@ -98,6 +98,7 @@ export default {
     visible(newVal) {
       if (!newVal) {
         this.page = [];
+        this.tableConfig.pageNum = 1;
       }
     },
   },

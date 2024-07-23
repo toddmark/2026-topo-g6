@@ -489,6 +489,7 @@ export default {
 
 .storm-timer-table {
   padding: 0 50px 20px;
+  height: auto;
 }
 .play-control {
   margin-top: -50px;

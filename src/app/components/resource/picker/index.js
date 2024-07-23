@@ -303,11 +303,12 @@ export default {
     isSame(val) {
       if (this.multiple) {
         if (val != null && val.length > 0 && this.data != null) {
+          let oldVal = [...val];
           let temp = [];
           for (let item of this.data) {
             temp.push(item.id);
           }
-          if (JSON.stringify(val) == JSON.stringify(temp)) {
+          if (JSON.stringify(oldVal.sort()) == JSON.stringify(temp.sort())) {
             return true;
           }
         } else if((val == null || val.length == 0) && (this.data == null || this.data.length == 0)) {
@@ -399,6 +400,8 @@ export default {
         model.filters = this.__andFilters(model.filters, filters);
       }
 
+      // http://192.168.7.24:8585/browse/NMS2-4488
+      this.select.page = [];
       formDataService.page(this.formName, model, this.meta).then(res => {
         if (res.status == 200) {
           this.select.page = res.data.rows;
@@ -408,6 +411,7 @@ export default {
           this.$error("读取失败", res.message);
         }
       })
+
     },
     selectChange(val) {
       this.select.item = val;
