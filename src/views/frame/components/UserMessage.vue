@@ -7,9 +7,11 @@
         </div></el-tooltip
       >
     </el-badge>
-    <div class="msg-wrapper" @click="setShow" v-else>
-      <i class="iconfont hite-msg">&#xe6c6;</i>
-    </div>
+    <el-tooltip v-else content="用户消息" effect="dark" placement="bottom">
+      <div class="msg-wrapper" @click="setShow">
+        <i class="iconfont hite-msg">&#xe6c6;</i>
+      </div>
+    </el-tooltip>
     <el-card v-show="show" class="msg-card" :body-style="{ padding: '10px 0px 0px 0px' }" ref="msgCard" v-loading="ifLoadingMessage">
       <div slot="header" class="msg-header">
         <div class="msg-header-item">
