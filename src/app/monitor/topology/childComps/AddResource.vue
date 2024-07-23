@@ -56,6 +56,13 @@ export default {
         this.init();
       }
     },
+
+    visible(newVal) {
+      if (!newVal) {
+        // close
+        this.form = null;
+      }
+    },
   },
 
   created() {},
@@ -66,7 +73,7 @@ export default {
     closeDialog() {
       this.visible = false;
       this.object = {};
-      this.$emit('closeAddResource');
+      this.$emit("closeAddResource");
     },
 
     init() {
