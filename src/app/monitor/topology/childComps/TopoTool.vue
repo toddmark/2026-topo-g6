@@ -702,6 +702,7 @@
         :fetch-suggestions="querySearch"
         placeholder="请输入内容"
         @select="handleSelect"
+        @keydown.native="onEnterInput"
       >
         <template slot-scope="{ item }">
           <span :title="`${item.label}`" :class="getOptionClass(item.value)">{{
@@ -1007,6 +1008,13 @@ export default {
 
       item.setState("selected", true);
       executeAnimation(item, this.graph);
+    },
+
+    onEnterInput(e) {
+      if (e.keyCode === 13) {
+        // enter
+        this.handleSelect(e);
+      }
     },
 
     formatTooltip(val) {
