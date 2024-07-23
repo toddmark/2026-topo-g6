@@ -271,7 +271,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       },
       labelCfg: {
         style: {
-          fill: style?.text?.color || topoConfig.labelColor,
+          fill: style?.text?.color || topoConfig.lineTextColor,
           fontSize: config?.fontSize || 12,
         },
       },

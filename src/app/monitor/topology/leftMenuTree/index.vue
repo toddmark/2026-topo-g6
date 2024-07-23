@@ -37,7 +37,6 @@
     <el-tree
       class="menu-tree"
       :data="treeData"
-      default-expand-all
       :filter-node-method="
         (value, data, node) => this.$filterNode(value, data, node)
       "
