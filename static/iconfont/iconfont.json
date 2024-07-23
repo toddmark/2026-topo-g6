@@ -20,11 +20,11 @@
       "unicode_decimal": 59085
     },
     {
-      "icon_id": "41161077",
-      "name": "查看文件",
-      "font_class": "chakanwenjian",
-      "unicode": "e6ce",
-      "unicode_decimal": 59086
+      "icon_id": "41173769",
+      "name": "选择文件",
+      "font_class": "chakanwenjian-copy",
+      "unicode": "e6d0",
+      "unicode_decimal": 59088
     },
     {
       "icon_id": "41161075",

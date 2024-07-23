@@ -3,7 +3,6 @@ import MonacoDiff from "@/app/components/monaco/monacoDiff/index.vue";
 import MonacoEditor from "@/app/components/monaco/monacoEditor/index.vue";
 import MonacoHeader from "@/app/components/monaco/monacoHeader/index.vue";
 import MonacoDiffHeader from "@/app/components/monaco/monacoDiffHeader/index.vue";
-import monacoDiffShot from "@/app/components/monaco/monacoDiffShot/index.vue";
 import { getObject } from "@/utils/index";
 import { requestDetail } from "../../utils/request";
 import { getFileOptions } from "../../utils/config";
@@ -14,10 +13,10 @@ export default {
   components: {
     MonacoDiff,
     MonacoDiffHeader,
-    monacoDiffShot,
     MonacoEditor,
     MonacoHeader,
   },
+  inject: ["exportMonacoDiffShot"],
   props: {
     id: {
       type: [Number, String],
@@ -43,9 +42,7 @@ export default {
         left: "beforeRunning",
         right: "afterRunning",
       },
-      fileName: "配置对比详情",
       exporting: false,
-      ifShowDiffShot: false,
       loading: false,
       loaded: false,
     };
@@ -123,11 +120,17 @@ export default {
 
       this.exporting = true;
 
-      this.ifShowDiffShot = true;
+      if (typeof this.exportMonacoDiffShot === "function") {
+        this.exportMonacoDiffShot({
+          leftInfo: this.leftInfo,
+          rightInfo: this.rightInfo,
+          fileName: "配置对比详情",
+          diffShotExpored: this.diffShotExpored,
+        });
+      }
     },
     diffShotExpored() {
       this.exporting = false;
-      this.ifShowDiffShot = false;
     },
     exchangeBothSide() {
       const { left, right } = this.chooseForm;

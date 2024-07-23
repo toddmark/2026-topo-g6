@@ -1,3 +1,4 @@
+import MonacoDiffShot from "@/app/components/monaco/monacoDiffShot/index.vue";
 import ConfigFileDialog from "./components/configFileDialog/index.vue";
 import DistributeScriptDialog from "./components/distributeScriptDialog/index.vue";
 import RestoreDialog from "./components/restoreDialog/index.vue";
@@ -10,8 +11,19 @@ import {
 import { queryListributeList } from "./utils/request";
 
 export default {
-  name: "ConfigSend",
-  components: { ConfigFileDialog, DistributeScriptDialog, RestoreDialog },
+  name: "ConfigDistribute",
+  components: {
+    ConfigFileDialog,
+    DistributeScriptDialog,
+    RestoreDialog,
+    MonacoDiffShot,
+  },
+  provide() {
+    // use function syntax so that we can access `this`
+    return {
+      exportMonacoDiffShot: this.exportMonacoDiffShot,
+    };
+  },
   data() {
     return {
       tableConfig: getIndexTableConfig({ vm: this }),
@@ -19,6 +31,18 @@ export default {
       configFileDialog: getConfigFileDialog({ vm: this }),
       distributeScriptDialog: getDistributeScriptDialog({ vm: this }),
       restoreDialog: getRestoreDialog({ vm: this }),
+      ifShowDiffShot: false,
+      shotData: {
+        leftInfo: {
+          label: "",
+          content: "",
+        },
+        rightInfo: {
+          label: "",
+          content: "",
+        },
+        fileName: "",
+      },
     };
   },
   methods: {
@@ -60,6 +84,16 @@ export default {
     },
     refreshData() {
       this.$refs.table.reloadData();
+    },
+    exportMonacoDiffShot(shotData) {
+      this.ifShowDiffShot = true;
+      this.shotData = shotData;
+    },
+    diffShotExpored() {
+      this.ifShowDiffShot = false;
+      if (typeof this.shotData.diffShotExpored === "function") {
+        this.shotData.diffShotExpored();
+      }
     },
   },
 };

@@ -69,16 +69,6 @@
         </div>
       </div>
     </div>
-    <monacoDiffShot
-      v-if="ifShowDiffShot"
-      ref="monacoDiffShot"
-      :sourceContent="leftInfo.content"
-      :targetContent="rightInfo.content"
-      :sourceTitle="leftInfo.label"
-      :targetTitle="rightInfo.label"
-      :fileName="fileName"
-      @expored="diffShotExpored"
-    />
   </div>
 </template>
 <script src="./index.js"></script>
