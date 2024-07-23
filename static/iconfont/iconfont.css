@@ -1,9 +1,9 @@
 @font-face {
   font-family: "iconfont"; /* Project id 4027779 */
-  src: url('iconfont.woff2?t=1721614720231') format('woff2'),
-       url('iconfont.woff?t=1721614720231') format('woff'),
-       url('iconfont.ttf?t=1721614720231') format('truetype'),
-       url('iconfont.svg?t=1721614720231#iconfont') format('svg');
+  src: url('iconfont.woff2?t=1721698683638') format('woff2'),
+       url('iconfont.woff?t=1721698683638') format('woff'),
+       url('iconfont.ttf?t=1721698683638') format('truetype'),
+       url('iconfont.svg?t=1721698683638#iconfont') format('svg');
 }
 
 .iconfont {
@@ -22,8 +22,8 @@
   content: "\e6cd";
 }
 
-.icon-chakanwenjian:before {
-  content: "\e6ce";
+.icon-chakanwenjian-copy:before {
+  content: "\e6d0";
 }
 
 .icon-fangwenpingju:before {

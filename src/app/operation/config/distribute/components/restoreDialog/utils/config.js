@@ -167,7 +167,7 @@ export const getUploadFileTableConfig = (params = {}) => {
         {
           name: "select",
           label: "选择文件",
-          icon: "&#xe6ce;",
+          icon: "&#xe6d0;",
           act: vm.openBackupDialog,
         },
         {
