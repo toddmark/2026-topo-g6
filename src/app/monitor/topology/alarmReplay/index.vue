@@ -330,6 +330,7 @@ export default {
         sort: { column: "alarmTime", order: "desc" },
       },
       page: [],
+
       pickerOptions: {
         disabledDate(time) {
           return time.getTime() > Date.now();
