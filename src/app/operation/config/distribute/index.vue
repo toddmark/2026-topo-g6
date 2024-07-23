@@ -45,46 +45,42 @@
               >
             </span>
             <span v-else-if="scope.column.name === 'beforeStartup'">
-              <hite-tooltip
-                effect="dark"
-                :content="scope.row.beforeStartup"
-                placement="top"
+              <span
+                v-if="scope.column.name === 'beforeStartup'"
+                @click="
+                  () =>
+                    openConfigFileDialog({
+                      title: scope.column.label,
+                      fileContent: scope.row.beforeStartup,
+                      row: scope.row,
+                    })
+                "
               >
-                <a
-                  class="ellipsis-cell"
-                  style="color: #18afff"
-                  @click="
-                    () =>
-                      openConfigFileDialog({
-                        title: scope.column.label,
-                        fileContent: scope.row.beforeStartup,
-                        row: scope.row,
-                      })
-                  "
-                  >{{ scope.row.beforeStartup }}</a
+                <i
+                  class="iconfont open-dialog-icon"
+                  style="color: #18afff; font-size: 16px"
+                  >&#xe6cf;</i
                 >
-              </hite-tooltip>
+              </span>
             </span>
             <span v-else-if="scope.column.name === 'beforeRunning'">
-              <hite-tooltip
-                effect="dark"
-                :content="scope.row.beforeRunning"
-                placement="top"
+              <span
+                v-if="scope.column.name === 'beforeRunning'"
+                @click="
+                  () =>
+                    openConfigFileDialog({
+                      title: scope.column.label,
+                      fileContent: scope.row.beforeRunning,
+                      row: scope.row,
+                    })
+                "
               >
-                <a
-                  class="ellipsis-cell"
-                  style="color: #18afff"
-                  @click="
-                    () =>
-                      openConfigFileDialog({
-                        title: scope.column.label,
-                        fileContent: scope.row.beforeRunning,
-                        row: scope.row,
-                      })
-                  "
-                  >{{ scope.row.beforeRunning }}</a
+                <i
+                  class="iconfont open-dialog-icon"
+                  style="color: #18afff; font-size: 16px"
+                  >&#xe6cf;</i
                 >
-              </hite-tooltip>
+              </span>
             </span>
             <span
               v-else-if="scope.column.name === 'afterRunning'"
