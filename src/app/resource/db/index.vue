@@ -144,7 +144,7 @@
 
   .import-btn, .export-btn {
     float: left;
-    margin-left: 8px;
+    margin-left: 4px;
   }
 }
 ::v-deep {

@@ -190,7 +190,7 @@ export default {
       this.del(selection.map((item) => item.id));
     },
     refreshData() {
-      this.$refs.table.reloadData();
+      setTimeout(() => this.refreshData(), 1000);
     },
     toDetail(row) {
       const { recordId: targetId, compareRecordId: sourceId } = row;

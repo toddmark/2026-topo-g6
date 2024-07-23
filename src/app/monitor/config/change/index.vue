@@ -35,11 +35,6 @@
             </span>
           </template>
         </hite-main-table>
-        <hite-beeper
-          type="websocket"
-          topics="health_rule_change"
-          @beep="refreshData"
-        ></hite-beeper>
       </div>
     </div>
     <MonacoDiffShot
