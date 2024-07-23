@@ -308,6 +308,7 @@
                   checkedChildren
                   :disabledAbstraction="true"
                   @change="showAddResource"
+                  ignore="Link"
                 ></meta-resource>
               </div>
               <hite-svg-theme icon="#icon-xinzengshebei" slot="reference" />
