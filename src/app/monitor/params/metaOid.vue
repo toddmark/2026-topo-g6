@@ -45,6 +45,7 @@ export default {
             { name: "delete", label: "删除", icon: "delete", act: this.deleteRow },
           ]
         },
+        sort: { column: 'updatedTime',order: 'desc'},
       },
       data: [],
       add: {
