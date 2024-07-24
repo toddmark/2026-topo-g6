@@ -81,57 +81,6 @@
           </span>
         </div>
         <div class="node-operate">
-          <div
-            class="level-dot-panel"
-            v-if="
-              $$hiteConfig.topo.config.topoTree.treeWidth > 280 && data.isLeaf
-            "
-          >
-            <span class="level-dot one"
-              ><span class="font"> {{ getNumber(data.alarmCount, 7) }} </span>
-            </span>
-            <span class="level-dot two"
-              ><span class="font">
-                {{ getNumber(data.alarmCount, 6) }}
-              </span></span
-            >
-            <span class="level-dot three"
-              ><span class="font"
-                >{{ getNumber(data.alarmCount, 5) }}
-              </span></span
-            >
-            <span class="level-dot four"
-              ><span class="font">
-                {{ getNumber(data.alarmCount, 4) }}
-              </span></span
-            >
-            <span class="level-dot five"
-              ><span class="font">
-                {{ getNumber(data.alarmCount, 3) }}
-              </span></span
-            >
-            <span class="level-dot six"
-              ><span class="font">
-                {{ getNumber(data.alarmCount, 2) }}
-              </span></span
-            >
-            <span class="level-dot seven"
-              ><span class="font">
-                {{ getNumber(data.alarmCount, 1) }}
-              </span></span
-            >
-          </div>
-          <div v-else>
-            <span
-              v-if="data.maxAlarmCount"
-              class="ring"
-              :style="`background-color: ${__getAlarmLevelColorValue(
-                data.maxAlarmLevel
-              )};`"
-              >{{ data.maxAlarmCount }}</span
-            >
-          </div>
-
           <fragment v-if="data.name !== 'subnet'">
             <!-- 文件夹操作  -->
             <el-tooltip
@@ -232,6 +181,56 @@
               </span>
             </el-tooltip>
           </fragment>
+          <div
+            class="level-dot-panel"
+            v-if="
+              $$hiteConfig.topo.config.topoTree.treeWidth > 280 && data.isLeaf
+            "
+          >
+            <span class="level-dot one"
+              ><span class="font"> {{ getNumber(data.alarmCount, 7) }} </span>
+            </span>
+            <span class="level-dot two"
+              ><span class="font">
+                {{ getNumber(data.alarmCount, 6) }}
+              </span></span
+            >
+            <span class="level-dot three"
+              ><span class="font"
+                >{{ getNumber(data.alarmCount, 5) }}
+              </span></span
+            >
+            <span class="level-dot four"
+              ><span class="font">
+                {{ getNumber(data.alarmCount, 4) }}
+              </span></span
+            >
+            <span class="level-dot five"
+              ><span class="font">
+                {{ getNumber(data.alarmCount, 3) }}
+              </span></span
+            >
+            <span class="level-dot six"
+              ><span class="font">
+                {{ getNumber(data.alarmCount, 2) }}
+              </span></span
+            >
+            <span class="level-dot seven"
+              ><span class="font">
+                {{ getNumber(data.alarmCount, 1) }}
+              </span></span
+            >
+          </div>
+          <span v-else>
+            <span
+              v-if="data.maxAlarmCount"
+              class="ring"
+              :style="`background-color: ${__getAlarmLevelColorValue(
+                data.maxAlarmLevel
+              )};`"
+              >{{ data.maxAlarmCount }}</span
+            >
+          </span>
         </div>
       </div>
     </el-tree>
@@ -310,7 +309,8 @@ export default {
               item.treeId = `${item.id}-${item.isLeaf}`;
               item.level = level;
               if (item.alarmCount.length > 0) {
-                const maxLevel = Math.max(
+                // !告警等级越小，告警等级越高
+                const maxLevel = Math.min(
                   ...item.alarmCount.map((item) => item.level)
                 );
                 const maxCount = item.alarmCount.filter(
@@ -739,13 +739,15 @@ export default {
   .item-ope {
     display: inline-block;
     position: relative;
-    top: 15px;
+    top: 18px;
     visibility: hidden;
   }
   .menu-tree {
-    .hite-iconfont {
-      position: relative;
-      top: -3px;
+    .node-icon {
+      .hite-iconfont {
+        position: relative;
+        top: 0;
+      }
     }
     .custom-tree-node {
       font-size: 14px;
@@ -761,7 +763,13 @@ export default {
           }
         }
       }
+      .label-text {
+        display: inline-block;
+        position: relative;
+        top: 4px;
+      }
     }
+
     .node-icon {
       .label-text {
         // position: relative;
@@ -777,7 +785,7 @@ export default {
         }
       }
       .tooltip-label {
-        width: 150px;
+        width: 125px;
         display: inline-block;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -785,12 +793,17 @@ export default {
     }
     .node-operate {
       // min-width: 226px;
+      display: block;
       position: relative;
-      top: -8px;
+      top: -13px;
+      left: 0;
+      width: 90px;
+      text-align: right;
       .ring {
-        position: absolute;
-        top: 14px;
-        left: -20px;
+        position: relative;
+        top: 15px;
+        // left: -20px;
+        display: inline-block;
         width: 16px;
         height: 16px;
         border-radius: 50%;

@@ -105,6 +105,7 @@ const TopoEdge = (options, unregister) => {
 
     if (alarmCount > 0 && mode === 'default') {
 
+      // alarmLevel = 0 气泡
       if (alarmLevel) {
         if (maxLevel && maxLevel >= alarmLevel) {
           renderBreathShape(cfg, group);
@@ -284,7 +285,7 @@ const TopoEdge = (options, unregister) => {
         const fromPortText = group.addShape('text', {
           zIndex: 99,
           attrs: {
-            x: fromPoint.x,
+            x: fromPoint.x + 2,
             y: fromPoint.y,
             textAlign: 'center',
             textBaseline: 'middle',
@@ -318,7 +319,7 @@ const TopoEdge = (options, unregister) => {
         const toPointText = group.addShape('text', {
           zIndex: 99,
           attrs: {
-            x: toPoint.x,
+            x: toPoint.x + 2,
             y: toPoint.y,
             textAlign: 'center',
             textBaseline: 'middle',

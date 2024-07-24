@@ -341,6 +341,7 @@ export default {
     confirmDialog() {
       // 数据回填
       this.$emit("updateTopoConfig", null, this.form);
+
       // 拓扑更新
       const {
         nodeSize,
@@ -355,6 +356,7 @@ export default {
         lineTextColor,
         linkLabelType,
       } = this.form;
+
       this.graph.getNodes().forEach((item) => {
         let model = item.getModel();
         const configNew = {};
@@ -453,6 +455,8 @@ export default {
         const result = edgesToG6([model], this.form, this.graph, {
           AlarmLevel: this.__getTopoAlarmLevel(),
         })[0];
+
+        console.log("🚀 ~ this.graph.getEdges ~ result:", result)
         this.graph.updateItem(item, result);
       });
 

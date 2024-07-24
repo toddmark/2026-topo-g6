@@ -86,7 +86,7 @@ export default {
   data() {
     return {
       loading: true,
-      dialogVisible: false,
+      // dialogVisible: false,
       graph: null,
       playlist: [],
       sliderValue: 0,
@@ -199,14 +199,13 @@ export default {
 
   methods: {
     showDialog() {
-      this.dialogVisible = !this.dialogVisible;
-      if (this.dialogVisible) {
-        const id = this.$route.params.id;
-        stormService.playStormAlarmById(id).then((res) => {
+      const id = this.$route.params.id;
+      stormService.playStormAlarmById(id).then((res) => {
+        if (res.data) {
           this.initPlayStorm(res.data);
           this.sliderValue = 0;
-        });
-      }
+        }
+      });
     },
 
     initPlayStorm(serverData) {

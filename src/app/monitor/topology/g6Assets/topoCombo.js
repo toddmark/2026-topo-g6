@@ -109,13 +109,13 @@ const TopoCombo = (options, unregister) => {
       // console.log("🚀 ~ updateLabelText ~ collapsed:", collapsed)
       const { labelDir, labelPos, fontSize } = config;
       const labelText = group.find((ele) => ele.get('name') === 'text-shape');
-      const { height: textHeight, width: textWidth } = labelText.getBBox();
       let x = 0;
       let y = 0;
 
       const fontSizeGap = fontSize / 12 * 18;
 
       if (labelText) {
+        const { height: textHeight, width: textWidth } = labelText.getBBox();
         if (labelPos === 'inner') {
           switch (labelDir) {
             case "left-top":

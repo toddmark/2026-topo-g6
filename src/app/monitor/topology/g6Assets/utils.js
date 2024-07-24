@@ -222,7 +222,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
   const result = [];
   serverEdgesData.forEach(item => {
     let { shape, label, config, style, id, fromId, toId,
-      fromResourceId, toResourceId, tempFromId, tempToId, type } = item;
+      fromResourceId, toResourceId, tempFromId, tempToId, type, source, target } = item;
 
 
     let tempId = "";
@@ -260,10 +260,10 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
     let edge = {
       ...item,
       id: tempId,
-      type: edgeType[shape] || shape, // *此写法是为了兼容老数据，一般情况下只会获取 shape
+      type: edgeType[shape] || shape || "topo-line", // *此写法是为了兼容老数据，一般情况下只会获取 shape
       label,
-      source: fromId?.toString() || fromResourceId?.toString() || tempFromId?.toString(),
-      target: toId?.toString() || toResourceId?.toString() || tempToId?.toString(),
+      source: fromId?.toString() || fromResourceId?.toString() || tempFromId?.toString() || source,
+      target: toId?.toString() || toResourceId?.toString() || tempToId?.toString() || target,
       style: {
         ...style,
         lineWidth: style?.lineWidth || 2,
@@ -641,6 +641,8 @@ const combosToG6 = (serverCombosData, topoConfig) => {
 }
 
 const executeAnimation = (node, graph, focus = true) => {
+
+  graph.get('canvas').set('localRefresh', false)
   // graph.stopAnimate();
   let targetImg = node.get('group').findAll(() => true);
   const { type } = node.getModel();
@@ -741,8 +743,8 @@ const executeAnimation = (node, graph, focus = true) => {
             return {
               x: x - diff / 2,
               y: y + diff / 4,
-              width: width + diff,
-              height: height + diff / 2,
+              width: parseInt(width + diff),
+              height: parseInt(height + diff / 2),
             };
           },
           {
@@ -772,10 +774,10 @@ const executeAnimation = (node, graph, focus = true) => {
           (ratio) => {
             const diff = ratio <= 0.5 ? ratio * 100 : (1 - ratio) * 100;
             return {
-              x: x - diff / 2,
-              y: y - diff / 2,
-              width: width + diff,
-              height: height + diff / sizeRatio,
+              x: parseInt(x - diff / 2),
+              y: parseInt(y - diff / 2),
+              width: parseInt(width + diff),
+              height: parseInt(height + diff / sizeRatio),
             };
           },
           {
@@ -792,6 +794,9 @@ const executeAnimation = (node, graph, focus = true) => {
     })
   }
 
+  setTimeout(() => {
+    graph.get('canvas').set('localRefresh', true);
+  }, 3000)
 };
 
 const isFloatImgById = (id) => {
