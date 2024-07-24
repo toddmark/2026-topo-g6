@@ -86,7 +86,13 @@ export default {
   },
   methods: {
     toPage(data) {
-      this.$toPage({name: data.name})
+      const { enableOpenTab } = data.parameters;
+
+      if (enableOpenTab) {
+        window.open(data.path, "_blank");
+      } else {
+        this.$toPage({name: data.name})
+      }
     },
     showPopoverMenu() {
       this.openSubMenu(this.item.name)
