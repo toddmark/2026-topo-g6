@@ -182,8 +182,13 @@ const queryCategory = async (route, categories, pNavs, pRouteNames) => {
           }
         }
       } else if (category.type === "outer") {
-        subRoute.component = () => import(`@/app/outer/index.vue`);
-        subRoute.meta.url = "http://" + category.path;
+        const { enableOpenTab } = category.parameters; // 是否打开新页签
+
+        // 不打开新页签，使用iframe打开outer url
+        if (!enableOpenTab) {
+          subRoute.component = () => import(`@/app/outer/index.vue`);
+          subRoute.meta.url = category.path;
+        }
       } else if (category.url == null || category.url == "") {
         category.url = "@/views/frame/components/developing.vue";
         subRoute.component = () =>
