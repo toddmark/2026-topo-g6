@@ -1,8 +1,10 @@
 import metaOid from "./metaOid.vue"
+import metaMac from "./metaMac.vue"
 
 export default {
   components: {
-    metaOid
+    metaOid,
+    metaMac
   },
   computed: {
   },
@@ -12,6 +14,9 @@ export default {
       list: [{
         type:"meta_oid",
         label: "sysoid解析"
+      }, {
+        type:"mac",
+        label: "mac识别库"
       }],
     };
   },
