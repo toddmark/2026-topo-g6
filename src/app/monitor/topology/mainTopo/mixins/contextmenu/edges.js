@@ -36,38 +36,14 @@ export const getNodes = (mainTopo, item) => {
             switch (item.id) {
               case 1:
                 // 实时告警
-                mainTopo.$toPage({
-                  name: 'alarmHistoryPage',
-                  params: {
-                    resourceId: model.resourceId,
-                    detectorId: -1,
-                  },
-                  query: { excludeAlarmType: 'storm', source: 'topo' },
-                });
+                toDetail.call(mainTopo, model.resourceId, null, 1)
                 break;
               case 2:
-                mainTopo.$toPage({
-                  name: "performanceDetail",
-                  params: {
-                    meta: model.resourceClass,
-                    id: model.resourceId
-                  }
-                });
+                toDetail.call(mainTopo, model.resourceId, model.resourceClass, 2)
                 break;
               case 3:
-                mainTopo.$toPage({
-                  name: "resourceView",
-                  params: {
-                    meta: model.resourceClass || "PhysicalLink",
-                    template: 'resource',
-                    id: model.resourceId,
-                  }
-                });
-                // {name: 'resourceView',
-                // params:{
-                //   meta: data.row.resourceClass,
-                //   template: 'resource',
-                //   id: data.row.resourceId}}
+                toDetail.call(mainTopo, model.resourceId, model.resourceClass, 3)
+
                 break;
               default:
                 mainTopo.$message.info('click ' + item.label);
@@ -85,6 +61,49 @@ export const getNodes = (mainTopo, item) => {
   }, 100)
 
   return result;
+}
+
+async function toDetail(resourceId, resourceClass, type) {
+  resourceClass = type == 3? (resourceClass || 'PhysicalLink'): (resourceClass || 'Resource')
+  const formName = this.__getMetaForm(resourceClass, "RESOURCE", "config");
+  const { resourceStatus, res } = await this.$isResourceDeleted({
+    form: formName,
+    id: resourceId,
+  });
+
+  if (resourceStatus === "exist") {
+    if(type == 1) {
+      this.$toPage({
+        name: 'alarmHistoryPage',
+        params: {
+          resourceId: resourceId,
+          detectorId: -1,
+        },
+        query: { excludeAlarmType: 'storm', source: 'topo' },
+      })
+    } else if(type == 2) {
+      this.$toPage({
+        name: "performanceDetail",
+        params: {
+          meta: resourceClass,
+          id: resourceId
+        }
+      })
+    } else {
+      this.$toPage({
+        name: "resourceView",
+        params: {
+          meta: resourceClass,
+          template: 'resource',
+          id: resourceId,
+        }
+      });
+    }
+  } else if (resourceStatus === "deleted") {
+    this.$message.warning("该资源已删除");
+  } else if (resourceStatus === "requestFailed") {
+    this.$error("读取资源失败", res);
+  }
 }
 
 export default getNodes;
