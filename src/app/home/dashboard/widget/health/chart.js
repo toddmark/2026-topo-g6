@@ -49,7 +49,8 @@ export default {
         return parseInt(b.value) - parseInt(a.value);
       }),
       fitnessStatusList: JSON.parse(JSON.stringify(this.$store.getters.dictionaryInfo['resource_fitness_status'].options)),
-      errorMsg:"未获取到资源信息"
+      errorMsg:"未获取到资源信息",
+      isBeeper: false,
     }
   },
   created() {
@@ -91,6 +92,7 @@ export default {
             this.errorMsg = res.message;
           }
           this.isBusy(false)
+          this.isBeeper = true
         });
       }
     },

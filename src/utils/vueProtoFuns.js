@@ -508,6 +508,9 @@ export default {
     if (time2 == null) {
       time2 = parseInt(new Date().getTime());
     }
+    if(time2 < time1) {
+      return "0秒"
+    }
     let now = Math.floor((time2 - time1) / 1000);
     let d = 0;
     let h = -1;

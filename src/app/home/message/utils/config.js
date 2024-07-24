@@ -13,7 +13,7 @@ export const getConfigTableConfig = (params = {}) => {
       },
       {
         name: "content.resourceLabel",
-        label: "消息名称",
+        label: "资源名称",
         search: false,
         type: "template",
         className: "router-tool-tip-color",
