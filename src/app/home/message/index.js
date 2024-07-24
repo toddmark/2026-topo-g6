@@ -1,4 +1,6 @@
 import userService from "@/api/userService";
+import alarmService from '@/api/monitor/alarmService.js'
+import reportItemsService from '@/api/report/reportItems/reportItemsService.js';
 import { getTreeDataWithCount, getTreeData } from "./util";
 import { patchResourceInfo } from "./utils/request";
 import { getConfigTableConfig } from "./utils/config";
@@ -294,42 +296,88 @@ export default {
       })
     },
     readAndGoDetail(row) {
-      userService.readMessage(row.id).then(res => {
+      alarmService.getAlarm(row.messageId).then(res => {
         if (res.status == 200) {
-          this.show = false;
-          this.$toPage({ name: "alarmDetail", params: { id: row.messageId } });
+          if(!res.data) {
+            this.$errorTip("消息已删除");
+            return
+          }
+          userService.readMessage(row.id).then(res => {
+            if (res.status == 200) {
+                this.show = false;
+                this.$toPage({ name: "alarmDetail", params: { id: row.messageId } });
+            } else {
+              // this.$message.error("已读消息失败：" + res.message);
+              this.$errorTip("已读消息失败：" + res.message);
+              console.log(res);
+            }
+          }).catch(err => {
+            console.log(err);
+          })
         } else {
-          // this.$message.error("已读消息失败：" + res.message);
-          this.$errorTip("已读消息失败：" + res.message);
-          console.log(res);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
-      }).catch(err => {
-        console.log(err);
       })
     },
-    clickResourceLabel(row) {
+    async clickResourceLabel(row) {
       const { resourceId, metaClass } = row.content;
 
-      this.$toPage({
-        name: "resourceView",
-        params: {
-          meta: metaClass,
-          id: resourceId,
-        },
+      const formName = this.__getMetaForm(metaClass, "RESOURCE", "config");
+
+      const { resourceStatus, res } = await this.$isResourceDeleted({
+        form: formName,
+        id: resourceId,
       });
+      
+      if (resourceStatus === "exist") {
+        userService.readMessage(row.id).then(res => {
+          if (res.status == 200) {
+              this.show = false;
+              this.$toPage({
+                name: "resourceView",
+                params: {
+                  meta: metaClass,
+                  id: resourceId,
+                },
+              });
+          } else {
+            // this.$message.error("已读消息失败：" + res.message);
+            this.$errorTip("已读消息失败：" + res.message);
+            console.log(res);
+          }
+        }).catch(err => {
+          console.log(err);
+        })
+      } else if (resourceStatus === "deleted") {
+        this.$message.warning("该资源已删除");
+      } else if (resourceStatus === "requestFailed") {
+        this.$error("读取资源失败", res);
+      }
     },
     clickReportTitle(row) {
-      userService.readMessage(row.id).then(res => {
+      reportItemsService.queryReportItemsById(row.messageId).then(res => {
         if (res.status == 200) {
-          this.show = false;
-          this.$toPage({name: 'reportItemsDetail', params:{id: row.messageId}})
+          if(!res.data) {
+            this.$errorTip("消息已删除");
+            return
+          }
+          userService.readMessage(row.id).then(res => {
+            if (res.status == 200) {
+              this.show = false;
+              this.$toPage({name: 'reportItemsDetail', params:{id: row.messageId}})
+            } else {
+              // this.$message.error("已读消息失败：" + res.message);
+              this.$errorTip("已读消息失败：" + res.message);
+              console.log(res);
+            }
+          }).catch(err => {
+            console.log(err);
+          })
         } else {
-          // this.$message.error("已读消息失败：" + res.message);
-          this.$errorTip("已读消息失败：" + res.message);
-          console.log(res);
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
         }
-      }).catch(err => {
-        console.log(err);
       })
     },
     getStatusColor(status) {

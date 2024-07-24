@@ -237,7 +237,6 @@
         <hite-button @click="closeSnapshotDataDialog">确定</hite-button>
       </div>
     </hite-dialog>
-    <StormAlarmPlay ref="stormAlarmPlay" />
     <hite-dialog title="Trap告警规则" :visible.sync="trapRuleDialogVisible" width="1700px" @close="closeTrapRuleDialog">
       <div class="dialog-wrapper" v-if="form.alarmType == 'trap'" v-loading="trapRuleDialogLoading">
         <div class="container trapSettingEdit-container">
@@ -820,21 +819,21 @@
   padding: 0;
   background: transparent !important;
   .leave-message-content {
-    padding: 4px 8px;
+    padding: 0px 8px;
     background: var(--alarm-detail-message-tooltip-bg) !important;
     color: var(--basic-font-color) !important;
     width: 584px;
     position: relative;
     box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.16);
     border-radius: 8px;
-    left: -10px;
-    top: -20px;
 
     .leave-message-container {
       .leave-message-title-container {
         display: flex;
         justify-content: space-between;
         align-items: center;
+        height: 30px;
+        line-height: 30px;
         .leave-message-title {
           font-size: 14px;
           font-weight: 600;
@@ -902,9 +901,11 @@
         }
       }
       .leave-message-footer {
-        margin-top: 4px;
         display: flex;
         justify-content: flex-end;
+        height: 40px;
+        line-height: 40px;
+        align-items: center;
         .el-button {
           min-width: 56px !important;
         }

@@ -114,7 +114,7 @@ export default {
               d.date = this.cutTime(reserveFormat, d.date)
               xAxisArr.push(d.date)
               return {
-                value: [d.date, d.value],
+                value: d.value,
                 label: {
                   color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
                   show: d.value != 0 && this.settingData.graphProps.findIndex(p => p === 'showTag') > -1,
@@ -125,7 +125,7 @@ export default {
             if(!xAxisArr.includes(this.beginTime)) {
               xAxisArr.unshift(this.beginTime)
               seriesData.unshift({
-                value: [this.beginTime, null],
+                value: null,
                 label: {
                   color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
                   show: false,
@@ -142,7 +142,7 @@ export default {
                   const dataIndex = data.dataIndex
                   if(dataIndex == 0) { //第一个点
                     if(dataIndex + 1 < seriesData.length) {
-                      if(seriesData[dataIndex + 1].value[1]  == null || seriesData[dataIndex + 1].value[1]  === '') {
+                      if(seriesData[dataIndex + 1].value == null || seriesData[dataIndex + 1].value === '') {
                         return 5
                       }
                       return 0
@@ -151,7 +151,7 @@ export default {
                     }
                   } else if(dataIndex == seriesData.length - 1) { // 最后一个点
                     if(dataIndex - 1 >= 0) {
-                      if(seriesData[dataIndex - 1].value[1]  == null || seriesData[dataIndex - 1].value[1]  === '') {
+                      if(seriesData[dataIndex - 1].value == null || seriesData[dataIndex - 1].value === '') {
                         return 5
                       }
                       return 0
@@ -159,7 +159,7 @@ export default {
                       return 0
                     }
                   } else {
-                    if((seriesData[dataIndex - 1].value[1]  != null && seriesData[dataIndex - 1].value[1]  !== '') || (seriesData[dataIndex + 1].value[1]  != null && seriesData[dataIndex + 1].value[1]  !== '')) {
+                    if((seriesData[dataIndex - 1].value != null && seriesData[dataIndex - 1].value !== '') || (seriesData[dataIndex + 1].value != null && seriesData[dataIndex + 1].value !== '')) {
                       return 0
                     } else {
                       return 5
@@ -195,13 +195,13 @@ export default {
                 }
                 let str = ''
                 params.forEach(param => {
-                  if(param.value[1] != null) {
-                    str += param.marker + param.seriesName + " : " + param.value[1] + "<br />";
+                  if(param.value != null) {
+                    str += param.marker + param.seriesName + " : " + param.value + "<br />";
                   }
                 })
                 if(str) {
                   // str = utils.timestampToString(params[0].value[0], 'MM-dd HH:mm') + "<br />" + str;
-                  str = this.cutFormatterDate(params[0].value[0], reserveFormat) + "<br />" + str;
+                  str = this.cutFormatterDate(xAxisArr[params[0].dataIndex], reserveFormat) + "<br />" + str;
                 }
                 return str;
               }
@@ -235,16 +235,14 @@ export default {
               xAxisIndex: 0,
               labelFormatter: params => {
                 // let str = utils.timestampToString(params, 'MM-dd HH:mm').replace(' ', '\n')
-                let str = this.cutFormatterDate(params, reserveFormat).replace(' ', '\n')
+                let str = this.cutFormatterDate(xAxisArr[params], reserveFormat).replace(' ', '\n')
                 return str
               }
             }],
             xAxis: {
-              type: 'time',
+              type: 'category',
               boundaryGap: false,
               data: xAxisArr,
-              min: this.cutTime(reserveFormat, this.beginTime),
-              max: this.cutTime(reserveFormat, this.endTime),
               axisLine: {
                 "lineStyle": {
                   "color": this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
@@ -254,7 +252,6 @@ export default {
                 color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
                 showMaxLabel: true,
                 formatter: value => {
-                  // return utils.timestampToString(value, 'MM-dd HH:mm')
                   return this.cutFormatterDate(value, reserveFormat)
                 }
               },
