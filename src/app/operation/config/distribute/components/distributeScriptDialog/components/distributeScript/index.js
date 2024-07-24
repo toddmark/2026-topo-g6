@@ -103,6 +103,12 @@ export default {
               item.beforeStartup = beforeStartupConfig || "";
               this.refresh();
             })
+            .catch((err) => {
+              console.error(err);
+              item._backupStatus = "fail";
+              item._sendStatus = "fail";
+              this.refresh();
+            })
             .finally(() => {
               if (index === selection.length - 1) {
                 this.executing = false;

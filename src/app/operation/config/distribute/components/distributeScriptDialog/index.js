@@ -39,18 +39,47 @@ export default {
     },
     next() {
       const currentActiveStep = this.activeStep;
-      const prevData = this.steps[currentActiveStep].data;
-      this.activeStep++;
-      const nextActiveStep = this.activeStep;
-      this.steps[nextActiveStep].data.resourceList = JSON.parse(
-        JSON.stringify(
-          prevData.resourceList.filter((item) => item.channelSuccess)
-        )
-      );
+      const currData = this.steps[currentActiveStep].data;
+      const nextActiveStep = this.activeStep + 1;
+      const nextData = this.steps[nextActiveStep].data;
+
+      if (currentActiveStep === 0) {
+        const condition = (item) => item.channelSuccess;
+        const ifSomeChannelSuccess = currData.resourceList.some(condition);
+
+        if (!ifSomeChannelSuccess) {
+          return this.$message.warning(
+            "请先测试通道状态并且通道状态正常，再进入下一步"
+          );
+        }
+
+        nextData.resourceList = JSON.parse(
+          JSON.stringify(currData.resourceList.filter(condition))
+        );
+      } else if (currentActiveStep === 3) {
+        const condition = (item) =>
+          item._backupStatus === "success" && item._sendStatus === "success";
+        const ifSomeBackupAndSendSuccess = currData.resourceList.some(condition);
+
+        if (!ifSomeBackupAndSendSuccess) {
+          return this.$message.warning(
+            "不存在备份状态是成功且下发状态是完成的资源，无法进入下一步"
+          );
+        }
+        nextData.resourceList = JSON.parse(
+          JSON.stringify(currData.resourceList.filter(condition))
+        );
+      } else {
+        nextData.resourceList = JSON.parse(
+          JSON.stringify(currData.resourceList)
+        );
+      }
 
       if (currentActiveStep > 0) {
-        this.steps[nextActiveStep].data.script = prevData.script;
+        nextData.script = currData.script;
       }
+
+      this.activeStep++;
     },
   },
 };
