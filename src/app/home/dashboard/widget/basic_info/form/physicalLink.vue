@@ -160,7 +160,9 @@ export default {
   methods: {
     init() {
       this.repaintTable().then(() => {
-        this.$watchSizeChanged(this.$refs.tableBody, this.resetRemarkTd, 200);
+        if(this.$refs.tableBody) {
+          this.$watchSizeChanged(this.$refs.tableBody, this.resetRemarkTd, 200);
+        }
         this.isBeeper = true
       })
     },
@@ -175,7 +177,9 @@ export default {
           if(this.form.description == null || this.form.description === '') {
             this.form.description = ''
           }
-          this.$refs.description.innerHTML = this.form.description
+          if(this.$refs.description) {
+            this.$refs.description.innerHTML = this.form.description
+          }
         } else {
           this.$refs.errNotice.open(res.message)
         }
