@@ -25,24 +25,25 @@ export default {
     const { sourceId, targetId } = this.$route.params;
     const promiseList = [];
 
-    promiseList.push(
-      this.queryDetail(sourceId).then((sourceData) => {
+    promiseList.push(this.queryDetail(sourceId));
+    promiseList.push(this.queryDetail(targetId));
+
+    this.loading = true;
+    Promise.all(promiseList)
+      .then(([data1, data2]) => {
+        const sortedData = [data1, data2].sort(
+          (a, b) => a.backupTime - b.backupTime
+        );
+        const [sourceData, targetData] = sortedData;
         this.sourceTitle = sourceData.label;
         this.sourceContent = sourceData.content;
-      })
-    );
-    promiseList.push(
-      this.queryDetail(targetId).then((targetData) => {
         this.targetTitle = targetData.label;
         this.targetContent = targetData.content;
       })
-    );
-
-    this.loading = true;
-    Promise.all(promiseList).finally(() => {
-      this.loading = false;
-      this.loaded = true;
-    });
+      .finally(() => {
+        this.loading = false;
+        this.loaded = true;
+      });
   },
   methods: {
     queryDetail(id) {
