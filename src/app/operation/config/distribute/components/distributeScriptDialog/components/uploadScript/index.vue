@@ -70,7 +70,7 @@
   }
 
   .next-btns {
-    border-top: 1px solid #d9d9d9;
+    border-top: 1px solid var(--basic-border-color);
     padding: 3px 16px;
     display: flex;
     justify-content: flex-end;
