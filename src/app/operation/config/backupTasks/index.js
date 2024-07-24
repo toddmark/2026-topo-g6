@@ -294,6 +294,8 @@ export default {
             message: row.enable ? "停用成功" : "启用成功",
             type: "success",
           });
+
+          this.refresh();
         } else {
           this.$errorTip(
             (row.enable ? "停用失败：" : "启用失败：") + res.message
