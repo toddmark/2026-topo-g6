@@ -3,9 +3,11 @@
     <hite-form-item :label="label" prop="currentValue">
       <hite-radio-group v-if="element.parameters.dataType == 'ENUM'" v-model="shell.currentValue"
         :disabled="localReadonly" @input="onInput" @change="onChange" :enum="element.parameters.enum"
+        :type="element.parameters.type"
         :style="localStyle">
       </hite-radio-group>
       <hite-radio-group v-else v-model="shell.currentValue" :disabled="localReadonly" @input="onInput"
+        :type="element.parameters.type"
         @change="onChange" :options="element.parameters.options" :style="localStyle"></hite-radio-group>
     </hite-form-item>
   </hite-form>

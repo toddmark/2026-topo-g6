@@ -9,6 +9,7 @@ const material = {
     parameters: {
       enum: "",     
       options:[],
+      type: 'radio',
       dataType:"",//string,number,enum
       validator: "none",
       defaultValue: "",

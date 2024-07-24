@@ -3,6 +3,7 @@
     <hite-form-item :label="label">
       <hite-radio-group
         v-if="element.parameters.dataType == 'ENUM'"
+        :type="element.parameters.type"
         v-model="value"
         :enum="element.parameters.enum"
         @click.native="onSelect(element)"
@@ -11,6 +12,7 @@
       <!-- string或者number类型 -->
       <hite-radio-group
         v-else
+        :type="element.parameters.type"
         v-model="value"
         :options="element.parameters.options"
         @click.native="onSelect(element)"
