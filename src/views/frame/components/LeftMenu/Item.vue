@@ -1,5 +1,6 @@
 <template>
-  <el-menu-item :index="item.name" @click="toPage(item)" v-if="showLeft">
+  <el-menu-item :class="{ 'enable-open-tab': item.parameters.enableOpenTab }" :index="item.name" @click="toPage({ item })" v-if="showLeft">
+    <div class="mask" @click="(e) => clickMask({ e, item })"></div>
     <hite-img :code="item.icon" class="menu-text text-svg"
       style="transform: translateX(-200px);"
       :style="item.name === activeName? 'filter: drop-shadow(#39ADFF 200px 0)': 'filter: drop-shadow(#262626 200px 0)'"
@@ -11,7 +12,8 @@
     <span class="menu-text text-title">{{ item.title }}</span>
   </el-menu-item>
   <el-tooltip v-else-if="!showLeft && level === 2" class="item" :effect="$$theme" :content="item.title" placement="right" :enterable="false">
-    <el-menu-item class="el-menu-item-hide-left" :index="item.name" @click="toPage(item)">
+    <el-menu-item :class="{ 'enable-open-tab': item.parameters.enableOpenTab }" class="el-menu-item-hide-left" :index="item.name" @click="toPage({ item })">
+      <div class="mask" @click="(e) => clickMask({ e, item })"></div>
       <hite-img :code="item.icon" class="menu-text text-svg"
         style="transform: translateX(-200px);"
         :style="item.name === activeName? 'filter: drop-shadow(#39ADFF 200px 0)': 'filter: drop-shadow(#262626 200px 0)'"
@@ -56,7 +58,7 @@
 
     },
     methods: {
-      toPage(data) {
+      toPage({ item: data }) {
         if(data.type && data.type==="new_tab" && data.path){
           const {href} = this.$router.resolve({
             path: data.path
@@ -67,6 +69,34 @@
           this.$toPage({name: data.name})
         }
       },
+      clickMask({ e, item: data }) {
+        const { enableOpenTab } = data.parameters;
+
+        if (enableOpenTab) {
+          window.open(data.path, "_blank");
+        }
+
+        e.target.parentNode.blur();
+        e.stopPropagation();
+        e.preventDefault();
+      }
     }
   }
 </script>
+<style lang="scss" scoped>
+.mask {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 11;
+}
+.enable-open-tab {
+  position: relative;
+  .mask {
+    display: block;
+  }
+}
+</style>

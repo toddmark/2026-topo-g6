@@ -87,6 +87,8 @@
 
 <script>
 import userService from "@/api/userService";
+import alarmService from '@/api/monitor/alarmService.js'
+import reportItemsService from '@/api/report/reportItems/reportItemsService.js';
 import { getObject, getArray, tryParse } from "@/utils/index";
 
 const ALARM_TYPE = "1";
@@ -272,18 +274,41 @@ export default {
         });
     },
     afterClickMsg(item) {
-      this.$toPage({
-        name: "alarmDetail",
-        params: { id: item.messageId },
-      });
+      alarmService.getAlarm(item.messageId).then(res => {
+        if (res.status == 200) {
+          if(!res.data) {
+            this.$errorTip("消息已删除");
+            return
+          }
+          this.$toPage({
+            name: "alarmDetail",
+            params: { id: item.messageId },
+          });
+        } else {
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
+        }
+      })
     },
     afterClickReportMsg(item) {
-      if (item.content.executeOriginalStatus == "2") {
-        this.$toPage({
-          name: "reportItemsDetail",
-          params: { id: item.messageId },
-        });
-      }
+      reportItemsService.queryReportItemsById(item.messageId).then(res => {
+        if (res.status == 200) {
+          if(!res.data) {
+            this.$errorTip("消息已删除");
+            return
+          }
+          if (item.content.executeOriginalStatus == "2") {
+            this.$toPage({
+              name: "reportItemsDetail",
+              params: { id: item.messageId },
+            });
+          }
+        } else {
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
+        }
+      })
+
     },
     afterClickConfigMsg(item) {
       this.handleResourceClick(item.content);
@@ -315,7 +340,10 @@ export default {
     },
     goHomeMessage() {
       this.show = false;
-      this.$toPage("message");
+      this.$toPage({
+        name: "message",
+        params: { status: 2 },
+      });
     },
     closeMsg(item) {
       userService.readMessage(item.id).then(res => {

@@ -55,21 +55,6 @@ export default {
       this.$emit("prev");
     },
     async next() {
-      const someItemConfigEmpty = this.data.resourceList.some(
-        (item) => !item.config
-      );
-
-      if (someItemConfigEmpty) {
-        return this.$message.warning(
-          "存在为配置文件的资源，请配置后进行下一步"
-        );
-      }
-
-      const { action } = await this.$commonHiteConfirm({
-        text: "即将对所选设备执行配置恢复，若载入的配置文件不正确，可能会影响设备或者当前业务的正常运行，请确认是否继续执行配置恢复任务？",
-      });
-      if (action === "cancel") return;
-
       this.$emit("next");
     },
     openUploadDialog(row) {

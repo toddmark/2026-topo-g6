@@ -73,7 +73,7 @@
   }
 
   .step-container {
-    background: #f6f6f6;
+    background: var(--step-bg);
     padding: 12px 0;
     ::v-deep {
       .el-step__title {

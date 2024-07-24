@@ -511,7 +511,7 @@ export default {
         protocolInputType[`${option.value}PrivPass`] = "password";
         protocolInputType[`${option.value}AuthPass`] = "password";
       } else if (
-        ["ssh", "jdbc", "wmic", "winrm", "onvif"].includes(option.value)
+        ["ssh", "jdbc", "wmic", "winrm", "onvif", "telnet"].includes(option.value)
       ) {
         protocolInputType[`${option.value}User`] = "password";
         protocolInputType[`${option.value}Pwd`] = "password";

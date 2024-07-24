@@ -65,6 +65,18 @@
                     </hite-col>
                   </hite-row>
                   <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="告警延迟">
+                      <hite-select v-model="form.alarmDelayCount" :options="delayOptions" :disabled="mode === 'review'"></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="恢复延迟" prop="recoverDelayCount">
+                      <hite-select v-model="form.recoverDelayCount" :options="delayOptions" :disabled="mode === 'review'"></hite-select>
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+                  <hite-row>
                     <hite-form-item label="描述">
                       <hite-input type="textarea" :rows="2" :placeholder="mode != 'review' ? '请输入' : ''"
                         v-model="form.description" :readonly="mode == 'review'">

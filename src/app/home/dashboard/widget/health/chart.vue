@@ -50,6 +50,7 @@
     <div class="health-container" v-else>
       <no-data :text="errorMsg" class="resource-empty"></no-data>
     </div>
+    <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="settingData.frequency" @beep="refreshChart" ></hite-beeper>
   </div>
 </template>
 

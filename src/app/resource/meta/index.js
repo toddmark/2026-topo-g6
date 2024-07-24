@@ -358,6 +358,7 @@ export default {
           if(res.status === 200) {
             this.$refs.tree.remove(data.name)
             this.$deleteInfo(res.data);
+            this.refreshResourceTree()
           } else {
             // this.$message.error(res.message);
             this.$errorTip(res.message)
@@ -411,7 +412,8 @@ export default {
               this.propertiesValues = {}
               this.toAdd = false
               this.$nextTick(() => {
-                this.$refs.tree.setCurrentKey(this.tempForm.name) 
+                this.$refs.tree.setCurrentKey(this.tempForm.name)
+                this.refreshResourceTree()
               })
             } else
               // this.$message.error(res.message)
@@ -530,6 +532,7 @@ export default {
                   type: 'success'
                 })
                 this.tabName = 'overview'
+                this.refreshResourceTree()
               } else
                 // this.$message.error(res.message)
                 this.$errorTip(res.message)
@@ -542,6 +545,7 @@ export default {
                   type: 'success'
                 })
                 this.tabName = 'overview'
+                this.refreshResourceTree()
               } else
                 // this.$message.error(res.message)
                 this.$errorTip(res.message)

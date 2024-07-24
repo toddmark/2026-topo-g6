@@ -34,14 +34,13 @@ export default {
     };
   },
   created() {
-    const ip = this.$route.params.ip;
-    const ruleLabel = this.$route.params.ruleLabel;
+    const resourceLabel = this.$route.params.resourceLabel;
 
-    if (ip || ruleLabel) {
+    if (resourceLabel) {
       const { path } = this.$route;
       this.$updateVisitedView({
         path,
-        subTitle: `${ruleLabel}${ip}`,
+        subTitle: `${resourceLabel}`,
       });
     }
 

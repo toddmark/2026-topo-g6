@@ -90,7 +90,7 @@
               >
                 <template v-slot:row="data">
                   <span v-if="data.column.name == 'value'">
-                    {{ data.row.value ? data.row.value : ''  }}
+                    {{ data.row.value ? data.row.value : "" }}
                   </span>
                 </template>
               </hite-static-table>
@@ -98,10 +98,7 @@
           </main>
         </hite-collapse-item>
 
-        <hite-collapse-item
-          title="告警规则"
-          name="3"
-        >
+        <hite-collapse-item title="告警规则" name="3">
           <main class="content">
             <hite-row>
               <div class="net-storm-card clearfix">
@@ -124,7 +121,7 @@
                 <el-col :span="12">
                   <hite-form-item label="Ping状态">
                     <el-checkbox
-                      style="margin-left: 6%;"
+                      style="margin-left: 6%"
                       :disabled="true"
                       v-model="form.detectorExpression.connectedEnable"
                     ></el-checkbox>
@@ -210,7 +207,7 @@
                 <el-col :span="12">
                   <hite-form-item label="采集器">
                     <samplingSelect
-                      style="width: 94%;float: right;"
+                      style="width: 94%; float: right"
                       :disabled="true"
                       v-model="form.detectorExpression.collectorId"
                     ></samplingSelect>
@@ -221,10 +218,7 @@
               <div class="net-storm-card clearfix">
                 <span class="title">风暴触发设置</span>
                 <el-col :span="12">
-                  <hite-form-item
-                    label="风暴触发门限(%)"
-                    class="storm-detect"
-                  >
+                  <hite-form-item label="风暴触发门限(%)" class="storm-detect">
                     <el-input-number
                       class="w95"
                       :disabled="true"
@@ -244,7 +238,11 @@
           name="4"
           class="fishbone-collapse-item"
         >
-          <fishbone-chart :fishboneData="fishboneData" :showMore="showMore" :showEllipsis="showEllipsis"/>
+          <fishbone-chart
+            :fishboneData="fishboneData"
+            :showMore="showMore"
+            :showEllipsis="showEllipsis"
+          />
         </hite-collapse-item>
         <hite-collapse-item title="留言信息" name="5">
           <main
@@ -263,9 +261,7 @@
                     :content="item.account"
                     placement="top"
                   >
-                    <span class="confirm-name"
-                      >留言人：{{ item.account }}</span
-                    >
+                    <span class="confirm-name">留言人：{{ item.account }}</span>
                   </hite-tooltip>
                   <span class="confirm-time"
                     >留言时间：{{ formatterTime(item.time) }}</span
@@ -339,9 +335,7 @@
                     :content="item.account"
                     placement="top"
                   >
-                    <span class="confirm-name"
-                      >留言人：{{ item.account }}</span
-                    >
+                    <span class="confirm-name">留言人：{{ item.account }}</span>
                   </hite-tooltip>
                   <span class="confirm-time"
                     >留言时间：{{ formatterTime(item.time) }}</span
@@ -374,180 +368,209 @@
         </hite-collapse-item>
       </hite-collapse>
     </hite-form>
+    <StormAlarmPlay v-if="form.alarmType == 'storm'" ref="stormAlarmPlay" />
   </section>
 </template>
 
 <script>
-  import fileService from "@/api/file/fileService.js";
-  import moTemplateService from "@/api/monitor/moTemplateService.js";
-  import metricsService from '@/api/monitor/metricsService.js';
-  import { isObject } from "@/utils/index.js";
-  import utils from '@/utils/utils.js'
-  import AlarmLabel from '@/app/components/alarm/label';
-  import samplingSelect from "@/app/components/sampling-select/index.vue";
-  import FishboneChart from "@/app/monitor/alarm/detail/fishbone-chart.vue";
-  import { ensureLineLeftPosition, initFishboneData } from "@/app/monitor/alarm/detail/common.js"
+import fileService from "@/api/file/fileService.js";
+import moTemplateService from "@/api/monitor/moTemplateService.js";
+import metricsService from "@/api/monitor/metricsService.js";
+import { isObject } from "@/utils/index.js";
+import utils from "@/utils/utils.js";
+import AlarmLabel from "@/app/components/alarm/label";
+import samplingSelect from "@/app/components/sampling-select/index.vue";
+import FishboneChart from "@/app/monitor/alarm/detail/fishbone-chart.vue";
+import StormAlarmPlay from "@/app/monitor/alarm/chart/stormAlarmPlay.vue";
 
-  export default {
-    components: {
-      AlarmLabel,
-      samplingSelect,
-      FishboneChart
-    },
-    inject: ['formData'],
-    data() {
-      return {
-        stormAlarmTableConfig: {
-          selectMode: false,
-          height: 330,
-          columns: [
-            { name: "resourceLabel", label: "资源名称", width: 120, sortable: false },
-            { name: "ip", label: "管理IP", width: 120, sortable: false },
-            { name: "portName", label: "端口名称", width: 120, sortable: false },
-            { name: "indicator", label: "指标名称", width: 120, sortable: false },
-            { name: "value", label: "监测值", type: "template", width: 180, sortable: false }
-          ],
-          sort: {},
-        },
-        rules: {},
-        delayOptions: [{ value: 0, label: "0次" }, { value: 1, label: "1次" }, { value: 2, label: "2次" }, { value: 3, label: "3次" }],
-        templateOptions: [],
-        fishboneData: [],
-        variableList: [],
-        showMore: false,
-        showEllipsis: false,
-        isCollectionType: false,
-        columns: [],
-      }
-    },
-    computed: {
-      form() {
-        return this.formData()
+import {
+  ensureLineLeftPosition,
+  initFishboneData,
+} from "@/app/monitor/alarm/detail/common.js";
+
+export default {
+  components: {
+    AlarmLabel,
+    samplingSelect,
+    FishboneChart,
+    StormAlarmPlay,
+  },
+  inject: ["formData"],
+  data() {
+    return {
+      stormAlarmTableConfig: {
+        selectMode: false,
+        height: 330,
+        columns: [
+          {
+            name: "resourceLabel",
+            label: "资源名称",
+            width: 120,
+            sortable: false,
+          },
+          { name: "ip", label: "管理IP", width: 120, sortable: false },
+          { name: "portName", label: "端口名称", width: 120, sortable: false },
+          { name: "indicator", label: "指标名称", width: 120, sortable: false },
+          {
+            name: "value",
+            label: "监测值",
+            type: "template",
+            width: 180,
+            sortable: false,
+          },
+        ],
+        sort: {},
       },
-      stormAlarmTable() {
-        const result = [];
-        this.form.alarmValue.map(item => {
-
-          // console.log("🚀 ~ stormAlarmTable ~ Object.keys(item):", Object.keys(item), item.ip)
-          for (let key of Object.keys(item)) {
-            if (key === 'connector') {
-              const originData = {
-                resourceLabel: item.resourceLabel || item.ip,
-                ip: item.ip,
-                portName: item.portName,
-              }
-              if (item[key]) {
-                //connector: true
-                if (item.cpu && item.cpuException) {
-                  if (!result.map(item => item.ip).includes(item.ip)) {
-                    result.push({
-                      ...originData,
-                      indicator: "CPU平均使用率",
-                      portName: "--",
-                      value: `${item.cpu ? item.cpu + '%' : ''}`
-                    })
-                  }
-                }
-                if (item.inPkt && item.inPktException) {
+      rules: {},
+      delayOptions: [
+        { value: 0, label: "0次" },
+        { value: 1, label: "1次" },
+        { value: 2, label: "2次" },
+        { value: 3, label: "3次" },
+      ],
+      templateOptions: [],
+      fishboneData: [],
+      variableList: [],
+      showMore: false,
+      showEllipsis: false,
+      isCollectionType: false,
+      columns: [],
+    };
+  },
+  computed: {
+    form() {
+      return this.formData();
+    },
+    stormAlarmTable() {
+      const result = [];
+      this.form.alarmValue.map((item) => {
+        // console.log("🚀 ~ stormAlarmTable ~ Object.keys(item):", Object.keys(item), item.ip)
+        for (let key of Object.keys(item)) {
+          if (key === "connector") {
+            const originData = {
+              resourceLabel: item.resourceLabel || item.ip,
+              ip: item.ip,
+              portName: item.portName,
+            };
+            if (item[key]) {
+              //connector: true
+              if (item.cpu && item.cpuException) {
+                if (!result.map((item) => item.ip).includes(item.ip)) {
                   result.push({
                     ...originData,
-                    indicator: "最大进广播包",
-                    value: `${item.inPkt ? item.inPkt : ''}pps`
-                  })
-                }
-                if (item.outPkt && item.outPktException) {
-                  result.push({
-                    ...originData,
-                    indicator: "最大出广播包",
-                    value: `${item.outPkt ? item.outPkt + 'pps' : ''}`
-                  })
-                }
-                if (item.outDiscard && item.outDiscardException) {
-                  result.push({
-                    ...originData,
-                    indicator: "端口出丢包数",
-                    value: `${item.outDiscard ? item.outDiscard + 'pps' : ''}`
-                  })
-                }
-                if (item.inDiscard && item.inDiscardException) {
-                  result.push({
-                    ...originData,
-                    indicator: "端口入丢包数",
-                    value: `${item.inDiscard ? item.inDiscard + 'pps' : ''}`
-                  })
-                }
-              } else {
-                //connector: false
-                if (!result.map(item => item.ip).includes(item.ip)) {
-                  result.push({
-                    ...originData,
+                    indicator: "CPU平均使用率",
                     portName: "--",
-                    indicator: "通断状态",
-                    value: "断开"
-                  })
+                    value: `${item.cpu ? item.cpu + "%" : ""}`,
+                  });
                 }
+              }
+              if (item.inPkt && item.inPktException) {
+                result.push({
+                  ...originData,
+                  indicator: "最大进广播包",
+                  value: `${item.inPkt ? item.inPkt : ""}pps`,
+                });
+              }
+              if (item.outPkt && item.outPktException) {
+                result.push({
+                  ...originData,
+                  indicator: "最大出广播包",
+                  value: `${item.outPkt ? item.outPkt + "pps" : ""}`,
+                });
+              }
+              if (item.outDiscard && item.outDiscardException) {
+                result.push({
+                  ...originData,
+                  indicator: "端口出丢包数",
+                  value: `${item.outDiscard ? item.outDiscard + "pps" : ""}`,
+                });
+              }
+              if (item.inDiscard && item.inDiscardException) {
+                result.push({
+                  ...originData,
+                  indicator: "端口入丢包数",
+                  value: `${item.inDiscard ? item.inDiscard + "pps" : ""}`,
+                });
+              }
+            } else {
+              //connector: false
+              if (!result.map((item) => item.ip).includes(item.ip)) {
+                result.push({
+                  ...originData,
+                  portName: "--",
+                  indicator: "通断状态",
+                  value: "断开",
+                });
               }
             }
           }
-        });
-
-        return result;
-      },
-    },
-    created() {
-      this.init()
-    },
-    methods: {
-      init() {
-        const { showMore, showEllipsis } = initFishboneData(this.fishboneData, this.form)
-        this.showMore = showMore
-        this.showEllipsis = showEllipsis
-        
-        ensureLineLeftPosition(this.fishboneData)
-        this.getNodeTemplateList()
-      },
-      getNodeTemplateList() {
-        if (!this.form.detectorExpression.resourceClass) {
-          this.templateOptions = []
-          return
         }
-        return moTemplateService.queryTemplateList({
+      });
+
+      return result;
+    },
+  },
+  created() {
+    this.init();
+  },
+  methods: {
+    init() {
+      const { showMore, showEllipsis } = initFishboneData(
+        this.fishboneData,
+        this.form
+      );
+      this.showMore = showMore;
+      this.showEllipsis = showEllipsis;
+
+      ensureLineLeftPosition(this.fishboneData);
+      this.getNodeTemplateList();
+    },
+    getNodeTemplateList() {
+      if (!this.form.detectorExpression.resourceClass) {
+        this.templateOptions = [];
+        return;
+      }
+      return moTemplateService
+        .queryTemplateList({
           filters: [],
           pageNum: 1,
           pageSize: 100,
-          resourceClass: this.form.detectorExpression.resourceClass
-        }).then(res => {
+          resourceClass: this.form.detectorExpression.resourceClass,
+        })
+        .then((res) => {
           if (res.status == 200) {
-            const templateList = res.data.rows
-            this.templateOptions = []
-            templateList && templateList.length > 0 && templateList.forEach(item => {
-              this.templateOptions.push({
-                label: item.label,
-                value: item.id,
-                isDefault: item.isDefault,
-              })
-            })
+            const templateList = res.data.rows;
+            this.templateOptions = [];
+            templateList &&
+              templateList.length > 0 &&
+              templateList.forEach((item) => {
+                this.templateOptions.push({
+                  label: item.label,
+                  value: item.id,
+                  isDefault: item.isDefault,
+                });
+              });
           } else {
             // this.$message.error(res.message);
-            this.$errorTip(res.message)
+            this.$errorTip(res.message);
           }
-        })
-      },
-      formatterTime(time) {
-        if (!time) {
-          return ''
-        }
-        return utils.timestampToString(time, 'YYYY-MM-dd HH:mm:ss')
-      },
-      downFile(fileCode) {
-        fileService.download(fileCode)
-      },
-      openAddKbDialog() {
-        this.$emit('openAddKbDialog')
-      },
-      openSearchKbDialog() {
-        this.$emit('openSearchKbDialog')
-      },
-    }
-  }
+        });
+    },
+    formatterTime(time) {
+      if (!time) {
+        return "";
+      }
+      return utils.timestampToString(time, "YYYY-MM-dd HH:mm:ss");
+    },
+    downFile(fileCode) {
+      fileService.download(fileCode);
+    },
+    openAddKbDialog() {
+      this.$emit("openAddKbDialog");
+    },
+    openSearchKbDialog() {
+      this.$emit("openSearchKbDialog");
+    },
+  },
+};
 </script>

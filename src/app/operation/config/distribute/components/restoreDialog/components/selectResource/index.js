@@ -212,8 +212,15 @@ export default {
             .then((res) => {
               if (res.status === 200) {
                 item.channelSuccess = Boolean(res.data);
-                this.refresh();
+              } else {
+                item.channelSuccess = false;
               }
+              this.refresh();
+            })
+            .catch((err) => {
+              item.channelSuccess = false;
+              this.refresh();
+              console.error(err);
             })
             .finally(() => {
               if (index === selection.length - 1) {
@@ -239,26 +246,6 @@ export default {
     next() {
       if (this.testing) {
         return this.$message.warning("请等待测试完成");
-      }
-
-      const ifSomeHasBackupTask = this.data.resourceList.some(
-        (item) => item._hasBackupTask
-      );
-
-      if (!ifSomeHasBackupTask) {
-        return this.$message.warning(
-          "必须存在备份任务的资源才可以执行配置恢复"
-        );
-      }
-
-      const ifSomeChannelSuccess = this.data.resourceList.some(
-        (item) => item.channelSuccess
-      );
-
-      if (!ifSomeChannelSuccess) {
-        return this.$message.warning(
-          "请先测试通道状态并且通道状态正常，再进入下一步"
-        );
       }
 
       this.$emit("next");

@@ -199,13 +199,18 @@ export default {
 
   methods: {
     showDialog() {
-      const id = this.$route.params.id;
-      stormService.playStormAlarmById(id).then((res) => {
-        if (res.data) {
-          this.initPlayStorm(res.data);
-          this.sliderValue = 0;
-        }
-      });
+      this.dialogVisible = !this.dialogVisible;
+      if (this.dialogVisible) {
+        const id = this.$route.params.id;
+        stormService.playStormAlarmById(id).then((res) => {
+          if (res.status === 200) {
+            this.initPlayStorm(res.data);
+            this.sliderValue = 0;
+          } else {
+            this.$errorTip(res.message)
+          }
+        });
+      }
     },
 
     initPlayStorm(serverData) {

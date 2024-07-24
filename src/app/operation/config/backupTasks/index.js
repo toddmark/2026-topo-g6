@@ -59,18 +59,21 @@ export default {
             label: "备份周期",
             type: "template",
             width: 170,
+            search: false,
           },
           {
             name: "nextTime",
             label: "下次更新时间",
             type: "Date",
             width: 170,
+            search: false,
           },
           {
             name: "backupTime",
             label: "最近执行时间",
             type: "Date",
             width: 170,
+            search: false,
           },
           {
             name: "status",
@@ -79,8 +82,15 @@ export default {
             widthFixed: true,
             type: "template",
             sortable: false,
+            search: false,
           },
-          { name: "updatedTime", label: "更新时间", type: "Date", width: 170 },
+          {
+            name: "updatedTime",
+            label: "更新时间",
+            type: "Date",
+            search: false,
+            width: 170,
+          },
         ],
         operation: {
           width: 150,
@@ -294,6 +304,8 @@ export default {
             message: row.enable ? "停用成功" : "启用成功",
             type: "success",
           });
+
+          this.refresh();
         } else {
           this.$errorTip(
             (row.enable ? "停用失败：" : "启用失败：") + res.message

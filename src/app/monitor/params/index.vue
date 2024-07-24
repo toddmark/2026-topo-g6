@@ -13,6 +13,7 @@
       <div slot="rightside" class="rightsideBody">
         <section class="right-flexible-wrapper">
           <meta-oid v-if="type == 'meta_oid'" ref="table" />
+          <meta-mac v-if="type == 'mac'" ref="macTable" />
         </section>
       </div>
     </left-right-template>
