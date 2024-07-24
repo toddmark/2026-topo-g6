@@ -37,7 +37,8 @@ export default {
           if (credential) {
             const { credential: name } = credential;
             opt.credentialName = name;
-            opt.credential = { ...credential, name };
+            const id = credential.credentialId;
+            opt.credential = { ...credential, name, id };
           }
 
           return opt;

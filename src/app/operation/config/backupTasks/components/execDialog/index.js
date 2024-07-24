@@ -45,14 +45,16 @@ export default {
           });
 
           if (this.progressData.percentage >= 100) {
-            this.$message({
-              message: "执行完成",
-              type: "success",
-            });
+            setTimeout(() => {
+              this.$message({
+                message: "执行完成",
+                type: "success",
+              });
 
-            this.completed = true;
+              this.completed = true;
 
-            this.$emit("exec-completed");
+              this.$emit("exec-completed");
+            }, 1000);
           }
         }
       },

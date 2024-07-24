@@ -312,4 +312,10 @@
     padding: 8px;
   }
 }
+::v-deep {
+  .el-checkbox {
+    font-size: 0;
+    line-height: 1;
+  }
+}
 </style>

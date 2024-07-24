@@ -158,9 +158,11 @@
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
-              <!-- <hite-form-item label="保存时间" prop="validity" key="validity">
+              <hite-form-item label="保存时间" prop="validity" key="validity">
                 <hite-select v-model="trapReceiveForm.validity" enum="monitor_trap_validity"></hite-select>
-              </hite-form-item> -->
+              </hite-form-item>
+            </hite-col>
+            <hite-col :span="24">
               <hite-form-item label="侦听端口" prop="port" key="port">
                 <hite-select v-model="trapReceiveForm.port" :options="trapReceivePortOpts" allow-create filterable default-first-option multiple placeholder="请选择"></hite-select>
               </hite-form-item>
