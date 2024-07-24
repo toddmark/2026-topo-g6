@@ -529,7 +529,7 @@ export default {
               result = true;
             }
             if (topoToolVue.searchLabel === '') {
-              result = true;
+              result = false;
             }
 
             return result;
