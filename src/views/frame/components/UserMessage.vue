@@ -288,7 +288,7 @@ export default {
           // this.$message.error(res.message);
           this.$errorTip(res.message)
         }
-      })  
+      })
     },
     afterClickReportMsg(item) {
       reportItemsService.queryReportItemsById(item.messageId).then(res => {
@@ -340,7 +340,10 @@ export default {
     },
     goHomeMessage() {
       this.show = false;
-      this.$toPage("message");
+      this.$toPage({
+        name: "message",
+        params: { status: 2 },
+      });
     },
     closeMsg(item) {
       userService.readMessage(item.id).then(res => {

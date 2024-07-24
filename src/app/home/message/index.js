@@ -1,6 +1,7 @@
 import userService from "@/api/userService";
 import alarmService from '@/api/monitor/alarmService.js'
 import reportItemsService from '@/api/report/reportItems/reportItemsService.js';
+import { levelOrderTraversal } from "@/utils/tree";
 import { getTreeDataWithCount, getTreeData } from "./util";
 import { patchResourceInfo } from "./utils/request";
 import { getConfigTableConfig } from "./utils/config";
@@ -112,6 +113,23 @@ export default {
   },
   created() {
     this.changeRefreshData({ add: true });
+  },
+  mounted() {
+    const { type = this.selectedData.type, status = this.selectedData.status } =
+      this.$route.params;
+    let target = this.selectedData;
+
+    levelOrderTraversal({
+      root: this.treeData,
+      cb: ({ node }) => {
+        if (node.type === type && node.status === status) {
+          target = node;
+          return true;
+        }
+      },
+    });
+
+    this.handleNodeClick(target);
   },
   beforeDestroy() {
     this.changeRefreshData({ remove: true });
@@ -329,7 +347,7 @@ export default {
         form: formName,
         id: resourceId,
       });
-      
+
       if (resourceStatus === "exist") {
         userService.readMessage(row.id).then(res => {
           if (res.status == 200) {
