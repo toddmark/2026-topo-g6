@@ -197,10 +197,11 @@ export default {
           graphNodes.push(node);
         });
 
-        graphNodes.forEach((item) => {
-          const nodeItem = this.graph.findById(item.id);
-          nodeItem.setState("selected", true);
-        });
+        // !http://192.168.7.24:8585/browse/NMS2-4403
+        // graphNodes.forEach((item) => {
+        //   const nodeItem = this.graph.findById(item.id);
+        //   nodeItem.setState("selected", true);
+        // });
 
         this.graph.focusItem(graphNodes.at(-1).id, true, {
           easing: "easeCubic",

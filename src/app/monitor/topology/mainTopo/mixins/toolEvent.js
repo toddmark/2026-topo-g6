@@ -496,7 +496,6 @@ export default {
           if (this.lastSearchItem) {
             this.lastSearchItem.setState("selected", false);
           }
-          console.trace('ssss');
 
           let items = this.graph.findAll('node', (node) => {
             const model = node.getModel();
@@ -530,7 +529,7 @@ export default {
               result = true;
             }
             if (topoToolVue.searchLabel === '') {
-              result = true;
+              result = false;
             }
 
             return result;

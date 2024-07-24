@@ -283,10 +283,8 @@ const originConfigInit = {
     floatImg: { img: "" },
     bgStyle: "",
   },
-  labelColor:
-    window.localStorage.getItem("theme") === "dark" ? "#ffffff" : "#000000",
-  lineTextColor:
-    window.localStorage.getItem("theme") === "dark" ? "#ffffff" : "#000000",
+  labelColor: "#000000",
+  lineTextColor: "#000000",
   eagleEye: true,
   topoAlarm: false,
   name: "",
@@ -1749,7 +1747,6 @@ export default {
 
         if (updateTree) {
           // 更新子图告警数量
-
         }
       }
 

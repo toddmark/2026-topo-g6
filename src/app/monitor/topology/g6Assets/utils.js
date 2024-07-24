@@ -92,19 +92,20 @@ const nodesToG6 = (serverNodesData, options) => {
       node.comboId = node.parentId.toString();
     }
 
-    if (options) {
-      if (options.theme) {
-        if (node?.style?.text?.color) {
-          if (options.theme === 'dark' && node.style.text.color === '#000000') {
-            node.style.text.color = '#ffffff';
-          }
-          if (options.theme === 'light' && node.style.text.color === '#ffffff') {
-            node.style.text.color = '#000000';
-          }
-        }
+    // !http://192.168.7.24:8585/browse/NMS2-4412
+    // if (options) {
+    //   if (options.theme) {
+    //     if (node?.style?.text?.color) {
+    //       if (options.theme === 'dark' && node.style.text.color === '#000000') {
+    //         node.style.text.color = '#ffffff';
+    //       }
+    //       if (options.theme === 'light' && node.style.text.color === '#ffffff') {
+    //         node.style.text.color = '#000000';
+    //       }
+    //     }
 
-      }
-    }
+    //   }
+    // }
     result.push(node);
   });
 
@@ -271,7 +272,7 @@ const edgesToG6 = (serverEdgesData, topoConfig, graph, options) => {
       },
       labelCfg: {
         style: {
-          fill: style?.text?.color || topoConfig.labelColor,
+          fill: style?.text?.color || topoConfig.lineTextColor,
           fontSize: config?.fontSize || 12,
         },
       },

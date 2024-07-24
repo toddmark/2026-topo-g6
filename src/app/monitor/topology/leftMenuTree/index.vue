@@ -37,7 +37,6 @@
     <el-tree
       class="menu-tree"
       :data="treeData"
-      default-expand-all
       :filter-node-method="
         (value, data, node) => this.$filterNode(value, data, node)
       "
@@ -46,6 +45,7 @@
       :allow-drop="allowDrop"
       @node-click="nodeClick"
       @node-drop="nodeDrop"
+      :allow-drag="allowDrag"
       highlight-current
       node-key="treeId"
       :current-node-key="`${currentNode.id}-${currentNode.isLeaf}`"
@@ -69,7 +69,11 @@
               $$hiteConfig.topo.config.topoTree.treeWidth > 280 && 'width150'
             "
           >
-            <hite-tooltip :content="data.label" placement="top-start" :visible-arrow="true">
+            <hite-tooltip
+              :content="data.label"
+              placement="top-start"
+              :visible-arrow="true"
+            >
               <span class="tooltip-label">
                 {{ data.label }}
               </span>
@@ -339,6 +343,7 @@ export default {
               }
             });
           };
+
           resortTree(res.data, 0, 0);
 
           // !特殊处理子网
@@ -651,6 +656,12 @@ export default {
         this.getCategoryTree();
       });
     },
+
+    allowDrag(node) {
+      console.log("🚀 ~ allowDrag ~ node:", node);
+      return true;
+    },
+
     changeSearch() {
       this.$refs.tree.filter(this.filterText);
     },
