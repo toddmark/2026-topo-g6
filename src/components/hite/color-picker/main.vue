@@ -53,7 +53,7 @@ export default {
   data() {
     return {
       colors: tinycolor(this.value).toHexString(),
-      inputRGB: this.value.replace("#", ""),
+      inputRGB: this.value && this.value.replace("#", ""),
     };
   },
 
