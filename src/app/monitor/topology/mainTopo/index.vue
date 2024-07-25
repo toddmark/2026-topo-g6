@@ -146,6 +146,8 @@
       :topoConfig="config"
       @close="handleDownLinkDialogClose"
     ></DownLinkDialog>
+    <DeviceControlVue ref="deviceControl" />
+
     <!-- ↑ 右键菜单组件 ↑ -->
 
     <hite-beeper
@@ -216,6 +218,8 @@ import AddResource from "../childComps/AddResource.vue";
 import BackgroundSetVue from "../childComps/backgroundSet/index.vue";
 import SizeSetVue from "../childComps/setSize.vue";
 import DownLinkDialog from "../childComps/DownLinkDialog/index.vue";
+import DeviceControlVue from "../childComps/DeviceControl.vue";
+
 import CleanDeletedVue from "../childComps/CleanDeleted.vue";
 import SyncDialog from "../childComps/SyncDialog.vue";
 import GlobalConfigVue from "../childComps/GlobalConfig.vue";
@@ -349,6 +353,7 @@ export default {
     OnvifVue,
     CleanDeletedVue,
     DownLinkDialog,
+    DeviceControlVue,
     SyncDialog,
     GlobalConfigVue,
     errNotice,
@@ -510,10 +515,12 @@ export default {
       // this.graph.destroy();
       // this.graph = null;
     }
+
     if (this.resizeObserver) {
       this.resizeObserver.disconnect();
       this.resizeObserver = null;
     }
+
     if (this.$refs.topoAlarm) {
       this.$refs.topoAlarm.$el.parentElement.remove();
     }
