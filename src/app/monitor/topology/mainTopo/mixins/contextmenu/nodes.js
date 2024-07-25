@@ -156,7 +156,7 @@ async function contextEvent(mainTopo, type, model) {
       break;
 
     case "deviceControl":
-      mainTopo.$refs.deviceControl.visible = true;
+      mainTopo.$refs.deviceControl.showDialog(model);
       break;
 
     default:
