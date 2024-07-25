@@ -92,7 +92,7 @@ const TopoEdge = (options, unregister) => {
     const text = group.getChildren()[1];
     const shape = group.get('children')[0];
     // const length = shape.getTotalLength();
-    const mode = ref.graph.getCurrentMode();
+    const mode = ref.graph?.getCurrentMode() || 'default';
 
     let { config, labelCfg, showLabel, stpStatus, workingState,
       alarmCount, maxLevel, style } = cfg;
