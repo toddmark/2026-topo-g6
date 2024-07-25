@@ -400,7 +400,7 @@ export default {
     display: flex;
     flex-direction: column;
     width: 400px;
-    height: 80vh;
+    max-height: 80vh;
     top: 55px;
     right: 2px;
     z-index: 6000;
