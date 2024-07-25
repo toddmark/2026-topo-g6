@@ -397,7 +397,10 @@ export default {
 
   .msg-card {
     position: absolute;
+    display: flex;
+    flex-direction: column;
     width: 400px;
+    height: 80vh;
     top: 55px;
     right: 2px;
     z-index: 6000;
@@ -411,7 +414,12 @@ export default {
       border-bottom: 1px solid var(--msg-card__header_border-bottom);
     }
     .el-card__body {
-      padding: 4px 0px 0px !important;
+      flex: 1;
+      padding: 0px !important;
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
     }
     .msg-header {
       display: flex;
@@ -439,7 +447,7 @@ export default {
       }
     }
     .msg-body {
-      max-height: 462px;
+      height: 100%;
       overflow-y: auto;
       overflow-x: hidden;
       .notice-message {
@@ -450,7 +458,7 @@ export default {
           margin-bottom: 8px;
         }
         .msg-content {
-          padding: 8px 16px;
+          padding: 8px 23px 8px 16px;
           border-radius: 4px;
           position: relative;
           background-color: var(--user-message-content-bg);
@@ -497,8 +505,8 @@ export default {
           }
           .msg-close {
             position: absolute;
-            top: 6px;
-            right: 6px;
+            top: 8px;
+            right: 8px;
             color: #39ADFF;
             font-size: 12px;
             height: 12px;
