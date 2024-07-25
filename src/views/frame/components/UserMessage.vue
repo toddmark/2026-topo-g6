@@ -89,6 +89,7 @@
 import userService from "@/api/userService";
 import alarmService from '@/api/monitor/alarmService.js'
 import reportItemsService from '@/api/report/reportItems/reportItemsService.js';
+import configUpdateLogService from "@/api/operation/configUpdateLogService";
 import { getObject, getArray, tryParse } from "@/utils/index";
 
 const ALARM_TYPE = "1";
@@ -227,27 +228,6 @@ export default {
         this.ifLoadingCount = false;
       })
     },
-    async handleResourceClick(data) {
-      const meta = "Resource";
-      const formName = this.__getMetaForm(meta, "RESOURCE", "config");
-      const { resourceId } = data;
-
-      const { resourceStatus, res } = await this.$isResourceDeleted({
-        form: formName,
-        id: resourceId,
-      });
-
-      if (resourceStatus === "exist") {
-        this.$toPage({
-          name: "resourceView",
-          params: { meta: res.data.metaClass, id: resourceId },
-        });
-      } else if (resourceStatus === "deleted") {
-        this.$message.warning("该资源已删除");
-      } else if (resourceStatus === "requestFailed") {
-        this.$error("读取资源失败", res);
-      }
-    },
     clickMsg(item) {
       userService
         .readMessage(item.id)
@@ -277,7 +257,7 @@ export default {
       alarmService.getAlarm(item.messageId).then(res => {
         if (res.status == 200) {
           if(!res.data) {
-            this.$errorTip("消息已删除");
+            this.$errorTip("告警已删除");
             return
           }
           this.$toPage({
@@ -294,7 +274,7 @@ export default {
       reportItemsService.queryReportItemsById(item.messageId).then(res => {
         if (res.status == 200) {
           if(!res.data) {
-            this.$errorTip("消息已删除");
+            this.$errorTip("报表已删除");
             return
           }
           if (item.content.executeOriginalStatus == "2") {
@@ -311,7 +291,25 @@ export default {
 
     },
     afterClickConfigMsg(item) {
-      this.handleResourceClick(item.content);
+      configUpdateLogService
+        .queryLogDetail({ id: item.messageId })
+        .then((res) => {
+          if (res.status == 200) {
+            if (!res.data) {
+              this.$errorTip("配置变更记录已删除");
+              return;
+            }
+
+            const { recordId: targetId, compareRecordId: sourceId } = res.data;
+
+            this.$toPage({
+              name: "configChangeDetail",
+              params: { targetId, sourceId },
+            });
+          } else {
+            this.$errorTip(res.message);
+          }
+        });
     },
     readAll(){
       userService.readAllMessage().then(res => {
