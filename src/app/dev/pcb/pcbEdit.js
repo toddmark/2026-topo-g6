@@ -186,6 +186,9 @@ export default {
               x: dm.x,
               y: dm.y,
               portType: dm.type,
+              portIcon: this.form.portIcon,
+              showType: this.form.showType,
+              fontColor: this.form.fontColor
             }
           })
 
@@ -289,6 +292,11 @@ export default {
     },
     repaintG6() {
       if (this.graph) {
+        this.graphData.nodes.forEach(node => {
+          node.portIcon = this.form.portIcon
+          node.showType = this.form.showType
+          node.fontColor = this.form.fontColor
+        })
         this.graph.render()
       }
     },

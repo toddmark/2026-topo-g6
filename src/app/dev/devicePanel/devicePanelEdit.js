@@ -244,7 +244,10 @@ export default {
               y: dm.y,
               portType: dm.type,
               width: dm.width,
-              height: dm.height
+              height: dm.height,
+              portIcon: this.form.portIcon,
+              showType: this.form.showType,
+              fontColor: this.form.fontColor
             }
           })
         } else {
@@ -354,6 +357,11 @@ export default {
     },
     repaintG6() {
       if (this.graph) {
+        this.graphData.nodes.forEach(node => {
+          node.portIcon = this.form.portIcon
+          node.showType = this.form.showType
+          node.fontColor = this.form.fontColor
+        })
         this.graph.render()
       }
     },

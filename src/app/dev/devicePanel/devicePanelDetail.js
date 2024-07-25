@@ -151,7 +151,10 @@ export default {
             y: dm.y,
             portType: dm.type,
             width: dm.width,
-            height: dm.height
+            height: dm.height,
+            portIcon: this.form.portIcon,
+            showType: this.form.showType,
+            fontColor: this.form.fontColor
           }))
         } else {
           // this.$message.error(res.message);
@@ -184,11 +187,20 @@ export default {
       this.initPortEvent();
     },
     repaintG6WidthData() {
-      this.graph.data(this.graphData)
-      this.graph.render()
+      if (this.graph) {
+        this.graph.data(this.graphData)
+        this.graph.render()
+      }
     },
     repaintG6() {
-      this.graph.render()
+      if (this.graph) {
+        this.graphData.nodes.forEach(node => {
+          node.portIcon = this.form.portIcon
+          node.showType = this.form.showType
+          node.fontColor = this.form.fontColor
+        })
+        this.graph.render()
+      }
     },
     resizeG6() {
       this.graph.changeSize(this.panelWidth, this.panelHeight)

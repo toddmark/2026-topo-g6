@@ -116,6 +116,9 @@ export default {
             x: dm.x,
             y: dm.y,
             portType: dm.type,
+            portIcon: this.form.portIcon,
+            showType: this.form.showType,
+            fontColor: this.form.fontColor
           }))
         } else {
           // this.$message.error(res.message);
@@ -152,7 +155,14 @@ export default {
       this.graph.render()
     },
     repaintG6() {
-      this.graph.render()
+      if (this.graph) {
+        this.graphData.nodes.forEach(node => {
+          node.portIcon = this.form.portIcon
+          node.showType = this.form.showType
+          node.fontColor = this.form.fontColor
+        })
+        this.graph.render()
+      }
     },
     resizeG6() {
       this.graph.changeSize(this.form.width, this.form.height)
