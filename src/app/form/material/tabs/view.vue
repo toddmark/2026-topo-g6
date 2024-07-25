@@ -1,13 +1,51 @@
 <template>
-  <el-tabs v-if="!localHidden" v-model="ac" :tab-position="tabPosition" :type="element.parameters.type == 'card' ? 'card' : element.parameters.type == 'border-card' ? 'border-card' : undefined" :class="['tabs-view', { 'header-center': !element.parameters.type || element.parameters.type == 'default' }]">
+  <el-tabs
+    v-if="!localHidden"
+    v-model="ac"
+    :tab-position="tabPosition"
+    :type="
+      element.parameters.type == 'card'
+        ? 'card'
+        : element.parameters.type == 'border-card'
+        ? 'border-card'
+        : undefined
+    "
+    :class="[
+      'tabs-view',
+      {
+        'header-center':
+          !element.parameters.type || element.parameters.type == 'default',
+      },
+    ]"
+  >
     <template v-for="(child, index) in element.children">
       <el-tab-pane :key="index" :name="child.name" v-if="child.hidden != true">
         <span class="label__customize" slot="label">{{ child.label }}</span>
-        <form-tab-view :ref="child.name" v-if="ac == child.name" v-model="value" :mode="mode" :element="child"
-          :form="form" :temp="temp" :in-sight="true" :readonly="readonly" @dirty="setDirty">
+        <form-tab-view
+          :ref="child.name"
+          v-if="ac == child.name"
+          v-model="value"
+          :mode="mode"
+          :element="child"
+          :form="form"
+          :temp="temp"
+          :in-sight="true"
+          :readonly="readonly"
+          @dirty="setDirty"
+        >
         </form-tab-view>
-        <form-tab-view :ref="child.name" v-else v-model="value" :mode="mode" :element="child" :form="form" :temp="temp"
-          :in-sight="false" :readonly="readonly" @dirty="setDirty">
+        <form-tab-view
+          :ref="child.name"
+          v-else
+          v-model="value"
+          :mode="mode"
+          :element="child"
+          :form="form"
+          :temp="temp"
+          :in-sight="false"
+          :readonly="readonly"
+          @dirty="setDirty"
+        >
         </form-tab-view>
       </el-tab-pane>
     </template>
@@ -61,7 +99,7 @@ export default {
       shell: {
         currentValue: null,
       },
-      ac: "tab_first"
+      ac: "tab_first",
     };
   },
   created() {
@@ -74,7 +112,7 @@ export default {
     "shell.currentValue": {
       handler(val) {
         this.$emit("change", val);
-      }
+      },
     },
   },
   methods: {
@@ -93,20 +131,23 @@ export default {
         let result = true;
         for (let child of this.element.children) {
           // WTF 官方解释： 当 v-for 用于元素或组件的时候，引用信息将是包含 DOM 节点或组件实例的数组
-          if(child.hidden == true){
-            left --;
-          }else {
+          if (child.hidden == true) {
+            left--;
+          } else {
             let item = this.$refs[child.name][0];
-            item.$validate().then((valid) => {
-              result = result && valid;
-              left--;
-              if (left == 0) {
-                resolve(result);
-              }
-            }).catch((err) => {
-              console.log(err);
-              reject(err);
-            });
+            item
+              .$validate()
+              .then((valid) => {
+                result = result && valid;
+                left--;
+                if (left == 0) {
+                  resolve(result);
+                }
+              })
+              .catch((err) => {
+                console.log(err);
+                reject(err);
+              });
           }
         }
       });
@@ -121,11 +162,21 @@ export default {
   },
   computed: {
     tabPosition() {
-      if (this.element.parameters.position == 'left') {
-        return "left"
+      if (this.element.parameters.position == "left") {
+        return "left";
       }
       return "top";
-    }
+    },
+    localHidden() {
+      if (this.hidden == true) {
+        return true;
+      }
+
+      if (this.element.hidden == true) {
+        return true;
+      }
+      return false;
+    },
   },
 };
 </script>
