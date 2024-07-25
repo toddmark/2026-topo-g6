@@ -368,7 +368,6 @@
         </hite-collapse-item>
       </hite-collapse>
     </hite-form>
-    <StormAlarmPlay v-if="form.alarmType == 'storm'" ref="stormAlarmPlay" />
   </section>
 </template>
 
@@ -381,7 +380,6 @@ import utils from "@/utils/utils.js";
 import AlarmLabel from "@/app/components/alarm/label";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import FishboneChart from "@/app/monitor/alarm/detail/fishbone-chart.vue";
-import StormAlarmPlay from "@/app/monitor/alarm/chart/stormAlarmPlay.vue";
 
 import {
   ensureLineLeftPosition,
@@ -393,7 +391,6 @@ export default {
     AlarmLabel,
     samplingSelect,
     FishboneChart,
-    StormAlarmPlay,
   },
   inject: ["formData"],
   data() {
