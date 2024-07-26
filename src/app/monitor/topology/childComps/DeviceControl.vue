@@ -8,13 +8,14 @@
       top="10vh"
       @close="closeDialog"
     >
-      <hite-collapse v-model="collapseValue">
+      <hite-collapse>
         <hite-collapse-item title="访问凭据" name="1">
-          <el-tabs type="card">
+          <el-tabs class="tabs" type="card" v-model="tabValue">
             <el-tab-pane
-              :key="item"
-              :label="`${item} 访问凭据`"
               v-for="item in ['ssh', 'telnet']"
+              :key="item"
+              :label="`${item === tabValue ? '✅' : ''}${item} 访问凭据`"
+              :name="item"
             >
               <hite-form label-position="right" label-width="120px" ref="form">
                 <hite-row>
@@ -42,7 +43,13 @@
                   </hite-col>
 
                   <hite-col :span="12">
-                    <hite-form-item label=" " prop="name" key="status">
+                    <hite-form-item label=" ">
+                      <hite-button
+                        v-if="showSave"
+                        type="primary"
+                        @click="saveCredential"
+                        >保存</hite-button
+                      >
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
@@ -210,43 +217,281 @@
         </hite-collapse-item>
 
         <hite-collapse-item title="设备管理" name="2">
-          <el-tabs type="card">
-            <el-tab-pane label="开启端口"
-              >开启交换机指定端口，请选择需要开启的交换机端口。</el-tab-pane
+          <el-tabs class="tabs" type="card" v-model="controlTab">
+            <el-tab-pane
+              :label="isCurrent('openPort', '开启端口')"
+              class="control-tab"
+              name="openPort"
             >
-            <el-tab-pane label="关闭端口"
-              >关闭交换机指定端口，请选择需要开启的交换机端口。</el-tab-pane
+              <el-alert
+                class="control-tip"
+                title="开启交换机指定端口，请选择需要开启的交换机端口。"
+                type="info"
+                show-icon
+                :closable="false"
+              >
+              </el-alert>
+
+              <hite-form label-position="right" label-width="120px" ref="form">
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="端口号" key="status">
+                      <hite-select v-model="form.openPort" :options="ports" />
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+              </hite-form>
+            </el-tab-pane>
+
+            <el-tab-pane
+              :label="isCurrent('closePort', '关闭端口')"
+              class="control-tab"
+              name="closePort"
             >
-            <el-tab-pane label="开启STP"
-              >打开交换机指定端口的STP(生成树协议),
-              请选择需要开启的交换机端口。</el-tab-pane
+              <el-alert
+                class="control-tip"
+                title="关闭交换机指定端口，请选择需要开启的交换机端口。"
+                type="info"
+                show-icon
+                :closable="false"
+              >
+              </el-alert>
+
+              <hite-form label-position="right" label-width="120px" ref="form">
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="端口号" key="status">
+                      <hite-select v-model="form.closePort" :options="ports" />
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+              </hite-form>
+            </el-tab-pane>
+
+            <el-tab-pane
+              :label="isCurrent('openStp', '开启STP')"
+              class="control-tab"
+              name="openStp"
             >
-            <el-tab-pane label="关闭STP"
-              >关闭交换机指定端口的STP(生成树协议),
-              请选择需要开启的交换机端口。</el-tab-pane
+              <el-alert
+                class="control-tip"
+                title="打开交换机指定端口的STP(生成树协议), 请选择需要开启的交换机端口。"
+                type="info"
+                show-icon
+                :closable="false"
+              >
+              </el-alert>
+
+              <hite-form label-position="right" label-width="120px" ref="form">
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="端口号" key="status">
+                      <hite-select v-model="form.openStp" :options="ports" />
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+              </hite-form>
+            </el-tab-pane>
+
+            <el-tab-pane
+              :label="isCurrent('closeStp', '关闭STP')"
+              name="closeStp"
+              class="control-tab"
             >
-            <el-tab-pane label="MAC绑定"
-              >将交换机指定端口绑定MAC地址，请选择需要开启的交换机端口，输入对应的MAC地址。</el-tab-pane
+              <el-alert
+                class="control-tip"
+                title="关闭交换机指定端口的STP(生成树协议), 请选择需要开启的交换机端口。"
+                type="info"
+                show-icon
+                :closable="false"
+              >
+              </el-alert>
+
+              <hite-form label-position="right" label-width="120px" ref="form">
+                <hite-row>
+                  <hite-col :span="12">
+                    <hite-form-item label="端口号" key="status">
+                      <hite-select v-model="form.closeStp" :options="ports" />
+                    </hite-form-item>
+                  </hite-col>
+                </hite-row>
+              </hite-form>
+            </el-tab-pane>
+
+            <el-tab-pane
+              :label="isCurrent('MACbind', 'MAC绑定')"
+              name="MACbind"
+              class="control-tab"
             >
-            <el-tab-pane label="路由配置">配置交换机的静态路由。</el-tab-pane>
-            <el-tab-pane label="时钟同步"
-              >配置交换机的时钟同步源，用于同步自身时钟。</el-tab-pane
+              <el-alert
+                class="control-tip"
+                title="将交换机指定端口绑定MAC地址，请选择需要开启的交换机端口，输入对应的MAC地址。"
+                type="info"
+                show-icon
+                :closable="false"
+              >
+              </el-alert>
+
+              <hite-static-table :config="MACbindTable" :value="form.MACbind">
+                <template v-slot:row="scope">
+                  {{ scope.$index }}
+                  <hite-select
+                    v-if="scope.column.name == 'portName'"
+                    v-model="scope.row.port"
+                    :options="ports"
+                  ></hite-select>
+
+                  <hite-input
+                    v-if="scope.column.name == 'bindMac'"
+                    v-model="scope.row.mac"
+                  ></hite-input>
+                </template>
+              </hite-static-table>
+            </el-tab-pane>
+
+            <el-tab-pane
+              :label="isCurrent('routerCfg', '路由配置')"
+              name="routerCfg"
+              class="control-tab"
             >
-            <el-tab-pane label="Trap发送"
-              >配置交换机的Trap接收地址，所产生的SnmpTrap消息将发送到对应的IP。</el-tab-pane
+              <el-alert
+                class="control-tip"
+                title="配置交换机的静态路由。"
+                type="info"
+                show-icon
+              >
+              </el-alert>
+
+              <hite-static-table
+                :config="routerCfgTable"
+                :value="form.routerCfg"
+              >
+                <template v-slot:row="scope">
+                  {{ scope.$index }}
+                  <hite-ip
+                    v-if="scope.column.name == 'targetIp'"
+                    v-model="scope.row.targetIp"
+                  ></hite-ip>
+
+                  <hite-ip
+                    v-if="scope.column.name == 'mask'"
+                    v-model="scope.row.mask"
+                  ></hite-ip>
+
+                  <hite-ip
+                    v-if="scope.column.name == 'gateway'"
+                    v-model="scope.row.gateway"
+                  ></hite-ip>
+                </template>
+              </hite-static-table>
+            </el-tab-pane>
+
+            <el-tab-pane
+              :label="isCurrent('syncNTP', '时钟同步')"
+              name="syncNTP"
+              class="control-tab"
             >
-            <el-tab-pane label="添加管理账号"
-              >为交换机添加管理账号。</el-tab-pane
+              <el-alert
+                class="control-tip"
+                title="配置交换机的时钟同步源，用于同步自身时钟。"
+                type="info"
+                show-icon
+                :closable="false"
+              >
+              </el-alert>
+
+              <hite-static-table :config="syncNTPTable" :value="form.syncNTP">
+                <template v-slot:row="scope">
+                  {{ scope.$index }}
+                  <hite-ip
+                    style="width: 300px"
+                    v-if="scope.column.name == 'ntpServerIp'"
+                    v-model="scope.row.ntpServerIp"
+                    :options="ports"
+                  ></hite-ip>
+                </template>
+              </hite-static-table>
+            </el-tab-pane>
+
+            <el-tab-pane
+              :label="isCurrent('', '')"
+              name=""
+              label="Trap发送"
+              class="control-tab"
             >
-            <el-tab-pane label="添加共同体名"
-              >为交换机添加SNMP共同体名。</el-tab-pane
+              <el-alert
+                class="control-tip"
+                title="配置交换机的Trap接收地址，所产生的SnmpTrap消息将发送到对应的IP。"
+                type="info"
+                show-icon
+                :closable="false"
+              >
+              </el-alert>
+            </el-tab-pane>
+
+            <el-tab-pane
+              :label="isCurrent('', '')"
+              name=""
+              label="添加管理账号"
+              class="control-tab"
             >
-            <el-tab-pane label="QOS转发"
-              >高级QOS,通过标记流量，进行优先级转发</el-tab-pane
+              <el-alert
+                class="control-tip"
+                title="为交换机添加管理账号。"
+                type="info"
+                show-icon
+                :closable="false"
+              >
+              </el-alert>
+            </el-tab-pane>
+
+            <el-tab-pane
+              :label="isCurrent('', '')"
+              name=""
+              label="添加共同体名"
+              class="control-tab"
             >
-            <el-tab-pane label="ACL控制"
-              >定义基于源目IP，源目端口号的ACL控制策略。</el-tab-pane
+              <el-alert
+                class="control-tip"
+                title="为交换机添加SNMP共同体名。"
+                type="info"
+                show-icon
+                :closable="false"
+              >
+              </el-alert>
+            </el-tab-pane>
+
+            <el-tab-pane
+              :label="isCurrent('', '')"
+              name=""
+              label="QOS转发"
+              class="control-tab"
             >
+              <el-alert
+                class="control-tip"
+                title="高级QOS,通过标记流量，进行优先级转发"
+                type="info"
+                show-icon
+                :closable="false"
+              >
+              </el-alert>
+            </el-tab-pane>
+
+            <el-tab-pane
+              :label="isCurrent('', '')"
+              name=""
+              label="ACL控制"
+              class="control-tab"
+            >
+              <el-alert
+                class="control-tip"
+                title="定义基于源目IP，源目端口号的ACL控制策略。"
+                type="info"
+                show-icon
+                :closable="false"
+              >
+              </el-alert>
+            </el-tab-pane>
           </el-tabs>
         </hite-collapse-item>
       </hite-collapse>
@@ -269,8 +514,9 @@
 <script>
 import credentialService from "@/api/monitor/credentialService.js";
 import toolService from "@/api/operation/toolService.js";
-import resourceMeta from "@/app/components/meta/resource/index.vue";
+import resourceService from "@/api/cmdb/resourceService.js";
 
+import resourceMeta from "@/app/components/meta/resource/index.vue";
 import credentialSelect from "@/app/components/credential/select/index.vue";
 
 export default {
@@ -307,12 +553,145 @@ export default {
       }
     }
     return {
+      protocolInputType,
       visible: false,
-      collapseValue: "2",
       model: null,
       credentialData: { ssh: { parameters: {} }, telnet: { parameters: {} } },
       currentClick: {},
-      protocolInputType,
+      showSave: false,
+      tabValue: "ssh",
+      controlTab: "openPort",
+      ports: [],
+      form: {
+        MACbind: [{ portName: "", bindMac: "" }],
+        routerCfg: [{ targetIp: "", mark: "", gateway: "" }],
+        syncNTP: [{ ntpServerIp: "" }],
+      },
+      MACbindTable: {
+        selectMode: false,
+        columns: [
+          {
+            name: "portName",
+            label: "端口号",
+            type: "template",
+            widthFixed: true,
+          },
+          {
+            name: "bindMac",
+            label: "MAC",
+            type: "template",
+            widthFixed: true,
+          },
+        ],
+        operation: {
+          width: 80,
+          actions: [
+            {
+              label: "添加",
+              icon: "el-icon-circle-plus-outline",
+              act: (row, rowIndex) => this.addRow("MACbind", row, rowIndex),
+              hide: true,
+              validate: (row, index) => {
+                return index === 0;
+              },
+            },
+            {
+              label: "删除",
+              icon: "el-icon-remove-outline",
+              act: (row, rowIndex) => this.minusRow("MACbind", row, rowIndex),
+              hide: true,
+              validate: (row, index) => {
+                return index > 0;
+              },
+            },
+          ],
+        },
+      },
+
+      routerCfgTable: {
+        selectMode: false,
+        columns: [
+          {
+            name: "targetIp",
+            label: "目标IP",
+            type: "template",
+            widthFixed: true,
+          },
+          {
+            name: "mask",
+            label: "子网掩码",
+            type: "template",
+            widthFixed: true,
+          },
+          {
+            name: "gateway",
+            label: "下一跳IP",
+            type: "template",
+            widthFixed: true,
+          },
+        ],
+        operation: {
+          width: 80,
+          actions: [
+            {
+              label: "添加",
+              icon: "el-icon-circle-plus-outline",
+              act: (row, rowIndex) => this.addRow("routerCfg", row, rowIndex),
+              hide: true,
+              validate: (row, index) => {
+                return index === 0;
+              },
+            },
+
+            {
+              label: "删除",
+              icon: "el-icon-remove-outline",
+              act: (row, rowIndex) => this.minusRow("routerCfg", row, rowIndex),
+              hide: true,
+              validate: (row, index) => {
+                return index > 0;
+              },
+            },
+          ],
+        },
+      },
+
+      syncNTPTable: {
+        selectMode: false,
+        columns: [
+          {
+            name: "ntpServerIp",
+            label: "目标IP",
+            type: "template",
+            widthFixed: true,
+          },
+        ],
+
+        operation: {
+          width: 80,
+          actions: [
+            {
+              label: "添加",
+              icon: "el-icon-circle-plus-outline",
+              act: (row, rowIndex) => this.addRow("syncNTP", row, rowIndex),
+              hide: true,
+              validate: (row, index) => {
+                return index === 0;
+              },
+            },
+
+            {
+              label: "删除",
+              icon: "el-icon-remove-outline",
+              act: (row, rowIndex) => this.minusRow("syncNTP", row, rowIndex),
+              hide: true,
+              validate: (row, index) => {
+                return index > 0;
+              },
+            },
+          ],
+        },
+      },
     };
   },
 
@@ -335,6 +714,7 @@ export default {
       this.visible = true;
       this.model = model;
       this.getCredential();
+      this.getPorts();
     },
 
     getCredential() {
@@ -356,7 +736,6 @@ export default {
               };
             }
             ["ssh", "telnet"].forEach((key) => {
-              console.log("🚀 ~ .then ~ key:", key);
               credentialService
                 .get(this.credentialData[key].credential)
                 .then((res) => {
@@ -384,6 +763,7 @@ export default {
 
     reconnect({ id, credentialId, type }) {
       this.credentialData[type].status = 0;
+
       toolService
         .testConnection(id, credentialId)
         .then((res) => {
@@ -462,12 +842,65 @@ export default {
     },
 
     onSelect(item) {
-      console.log("🚀 ~ onSelect ~ item:", item);
       this.credentialData[this.currentClick.protocol] = {
         ...item,
         status: 0,
-        resourceId: this.model.id,
+        resourceId: this.model.resourceId,
       };
+      this.showSave = true;
+    },
+
+    saveCredential() {
+      credentialService
+        .setResourceCredential(this.model.resourceId, this.credentialData)
+        .then((res) => {
+          if (res.status === 200) {
+            this.showSave = false;
+            this.$success(res.message);
+          }
+        });
+    },
+
+    getPorts() {
+      resourceService
+        .getResourceById(this.model.resourceId, "ports")
+        .then((res) => {
+          if (res.data) {
+            this.ports = res.data.ports.filter(
+              (item) => item.type != "逻辑端口"
+            );
+          }
+        });
+    },
+
+    isCurrent(field, label) {
+      return this.controlTab === field ? `✅ ${label}` : label;
+    },
+
+    addRow(type, row, rowIndex) {
+      switch (type) {
+        case "MACbind":
+          this.form.MACbind.push({ portName: "", bindMac: "" });
+          break;
+        case "routerCfg":
+          this.form.routerCfg.push({ targetIp: "", mask: "", gateway: "" });
+          break;
+        case "syncNTP":
+          this.form.syncNTP.push({ ntpServerIp: "" });
+          break;
+        case "":
+          break;
+        case "":
+          break;
+        case "":
+          break;
+        case "":
+          break;
+      }
+    },
+
+    minusRow(type, row, rowIndex) {
+      this.form[type].splice(rowIndex, 1);
     },
   },
 };
@@ -479,5 +912,20 @@ export default {
   right: 2px;
   top: 2px;
   cursor: pointer;
+}
+::v-deep .el-tabs__nav-next,
+::v-deep .el-tabs__nav-prev {
+  line-height: 32px;
+}
+.control {
+  &-tab {
+    padding: 4px 8px;
+  }
+  &-tip {
+    margin-bottom: 10px;
+  }
+}
+.tabs {
+  margin-top: 20px;
 }
 </style>
