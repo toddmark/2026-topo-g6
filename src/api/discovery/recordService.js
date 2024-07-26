@@ -69,6 +69,14 @@ const imports = (ids) => {
   })
 }
 
+const importProgress = (params = {}) => {
+  return monitorRequest({
+    url: '/api/v1/discovery/record/getCurrentImportResult',
+    method: 'get',
+    params,
+  })
+}
+
 
 
 export default {
@@ -78,5 +86,6 @@ export default {
   deletes,
   pageRecord,
   getMessages,
-  imports
+  imports,
+  importProgress,
 }

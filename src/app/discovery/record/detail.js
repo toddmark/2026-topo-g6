@@ -2,7 +2,7 @@ import recordService from "@/api/discovery/recordService.js";
 import resourceMeta from '@/app/components/meta/resource/index.vue';
 import discoveryService from "@/api/discovery/discover.js";
 import { filterTree } from "@/utils/tree";
-import { getArray } from "@/utils";
+import { getArray, getObject, getNumber } from "@/utils";
 import planInfo from "./plan.vue";
 import { debounce } from "lodash";
 
@@ -50,6 +50,12 @@ export default {
       page: [],
       messages: [],
       id: this.$route.params.id,
+      importProgressData: {
+        showProgress: false,
+        loading: false,
+        successCount: 0,
+        total: 0,
+      },
     };
   },
   methods: {
@@ -57,6 +63,7 @@ export default {
       this.getMessages()
       await this.getRecord();
       this.getTree();
+      this.getImportProgress();
     },
     getRecord() {
       return recordService.get(this.id).then(res => {
@@ -167,20 +174,53 @@ export default {
         this.$errorTip("数据读取失败:" + err)
       });
     },
+    getImportProgress() {
+      recordService.importProgress()
+        .then(res => {
+          const data = getObject(res.data);
+
+          if (data.status === "processing") {
+            this.importProgressData.showProgress = true;
+            this.importProgressData.loading = true;
+            this.importProgressData.successCount = getNumber(data.success);
+            this.importProgressData.total = getNumber(data.total);
+          } else {
+            const successCount = getNumber(data.success);
+            const total = getNumber(data.total);
+
+            if (this.importProgressData.loading) {
+              this.$success(`入库完成，已成功入库${successCount}个`);
+            }
+
+            this.importProgressData.loading = false;
+            this.importProgressData.successCount = successCount;
+            this.importProgressData.total = total;
+          }
+        });
+    },
     importResult(row, index){
+      if (this.importProgressData.loading) {
+        return this.$warn("请等待当前入库执行完成，再进行操作");
+      }
+      this.importProgressData.loading = true;
       recordService.imports(row.id).then(res => {
         if(res.status == 200){
-          // const successCount = res.data.importCount;
-          // this.$success(`导入成功${successCount}条数据`);
-          this.$success("导入成功");
+          this.$success(`操作成功`);
+          this.getImportProgress();
         }else{
-          this.$error("导入失败", res);
+          this.$errorTip(res.message || "导入失败");
+          this.importProgressData.loading = false;
         }
       }).catch(err => {
+        this.importProgressData.loading = false;
         this.$error("导入失败", err);
-      })
+      });
     },
     batchImport(){
+      if (this.importProgressData.loading) {
+        return this.$warn("请等待当前入库执行完成，再进行操作");
+      }
+
       let selection = this.$refs.table.getSelection();
       let arr = [];
       if(selection.length == 0) {
@@ -190,26 +230,21 @@ export default {
       for(let s of selection){
         arr.push(s.id);
       }
+
+      this.importProgressData.loading = true;
+
       recordService.imports(arr).then(res => {
         if(res.status == 200){
-          // const successCount = res.data.importCount;
-          // const message = this.$operateInfo({
-          //   total: arr.length,
-          //   successCount,
-          // });
-
-          // if (successCount > 0) {
-          //   this.$refs.table.reloadData();
-          // }
-
-          // this.$success(message);
-          this.$success("导入成功");
+          this.$success(`操作成功`);
+          this.getImportProgress();
         }else{
-          this.$error("导入失败", res);
+          this.importProgressData.loading = false;
+          this.$errorTip(res.message || "导入失败");
         }
       }).catch(err => {
+        this.importProgressData.loading = false;
         this.$error("导入失败", err);
-      })
+      });
     },
     showPlan(){
     }
