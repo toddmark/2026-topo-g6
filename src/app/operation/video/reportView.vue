@@ -144,7 +144,7 @@
                 <img-setting
                   ref="imgSetting"
                   v-model="report.styleConfig[5].value"
-                  category="health.qrcode"
+                  category="video.qrcode"
                   auto-commit
                   :imgSize="24"
                   :disabled="true"
