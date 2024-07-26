@@ -44,8 +44,19 @@ export default {
       const nextData = this.steps[nextActiveStep].data;
 
       if (currentActiveStep === 0) {
-        const condition = (item) => item.channelSuccess;
-        const ifSomeChannelSuccess = currData.resourceList.some(condition);
+        const backupCondition = (item) => item._hasBackupTask;
+        const ifSomeHasBackupTask = currData.resourceList.some(backupCondition);
+
+        if (!ifSomeHasBackupTask) {
+          return this.$message.warning(
+            "必须存在有备份任务的资源，才可以进入下一步"
+          );
+        }
+
+        const channelSuccessCondition = (item) => item.channelSuccess;
+        const ifSomeChannelSuccess = currData.resourceList.some(
+          channelSuccessCondition
+        );
 
         if (!ifSomeChannelSuccess) {
           return this.$message.warning(
@@ -54,7 +65,11 @@ export default {
         }
 
         nextData.resourceList = JSON.parse(
-          JSON.stringify(currData.resourceList.filter(condition))
+          JSON.stringify(
+            currData.resourceList.filter(
+              (item) => channelSuccessCondition(item) && backupCondition(item)
+            )
+          )
         );
       } else if (currentActiveStep === 3) {
         const condition = (item) =>
