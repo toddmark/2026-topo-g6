@@ -1,4 +1,4 @@
-import videoDevSettingService from "@/api/operation/videoDevSettingService";
+import videoRuleService from "@/api/operation/videoRuleService";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import { getTableConfig } from "./utils/constant";
 
@@ -21,7 +21,7 @@ export default {
   },
   methods: {
     queryRules(config) {
-      videoDevSettingService.querySettingList(config).then(res => {
+      videoRuleService.queryRuleList(config).then(res => {
         if(res.status == 200) {
           this.page = res.data.rows
           this.tableConfig.total = res.data.total
@@ -54,7 +54,7 @@ export default {
       this.sampling.visible = true;
     },
     async executeRule() {
-      const { status, message } = await videoDevSettingService.executeSetting(this.sampling.id, this.sampling.samplingAppId);
+      const { status, message } = await videoRuleService.executeRule(this.sampling.id, this.sampling.samplingAppId);
       if (status === 200) {
         this.$success("操作成功");
         this.closeSampling();
@@ -72,7 +72,7 @@ export default {
       const { action } = await this.$commonHiteConfirm({ text: "确认删除吗?" });
       if (action === "cancel") return;
 
-      const { status, data, message } = await videoDevSettingService.deleteSetting(ids);
+      const { status, data, message } = await videoRuleService.deleteRule(ids);
 
       if (status === 200) {
         this.$deleteInfo(data);

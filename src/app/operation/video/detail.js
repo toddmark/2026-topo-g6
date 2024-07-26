@@ -2,7 +2,7 @@ import { debounce } from "lodash";
 import resourcePicker from "@/app/components/resource/picker/index.vue";
 import imgSetting from "@/app/components/imgSetting";
 import { getDefaultForm, getRules, getVideoReportStyle } from "./utils/constant";
-import videoDevSettingService from "@/api/operation/videoDevSettingService";
+import videoRuleService from "@/api/operation/videoRuleService";
 
 export default {
   name: "Detail",
@@ -54,7 +54,7 @@ export default {
   },
   methods: {
     queryDetail(id) {
-      return videoDevSettingService.getSetting(id).then((res) => {
+      return videoRuleService.getRule(id).then((res) => {
         if (res.status === 200) {
           this.form = res.data
           if (this.form.styleConfig && this.form.styleConfig.length) {
@@ -99,7 +99,7 @@ export default {
       this.$refs.form.validate(async (valid, unPassFields) => {
         if (valid) {
           if(this.ifAddMode) {
-            videoDevSettingService.saveSetting(this.form).then((res) => {
+            videoRuleService.saveRule(this.form).then((res) => {
               if (res.status === 200) {
                 this.$message({
                   message: "保存成功",
@@ -119,7 +119,7 @@ export default {
               }
             })
           } else {
-            videoDevSettingService.editSetting(this.form).then((res) => {
+            videoRuleService.editRule(this.form).then((res) => {
               if (res.status === 200) {
                 this.$message({
                   message: "保存成功",

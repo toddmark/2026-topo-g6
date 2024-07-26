@@ -2,7 +2,7 @@ import {monitorRequest} from '@/api/restful-api'
 
 const baseUrl = "/api/v1/monitor/camera/inspect/rule";
 
-const querySettingList = (params) => {
+const queryRuleList = (params) => {
   return monitorRequest({
     url: baseUrl + '/page',
     method: 'post',
@@ -10,7 +10,7 @@ const querySettingList = (params) => {
   })
 }
 
-const saveSetting = (params) => {
+const saveRule = (params) => {
   return monitorRequest({
     url: baseUrl,
     method: 'post',
@@ -18,7 +18,7 @@ const saveSetting = (params) => {
   })
 }
 
-const editSetting = (params) => {
+const editRule = (params) => {
   return monitorRequest({
     url: baseUrl + '/' + params.id,
     method: 'put',
@@ -26,7 +26,7 @@ const editSetting = (params) => {
   })
 }
 
-const deleteSetting = (idList) => {
+const deleteRule = (idList) => {
   return monitorRequest({
     url: baseUrl,
     method: 'delete',
@@ -34,14 +34,14 @@ const deleteSetting = (idList) => {
   })
 }
 
-const getSetting = (id) => {
+const getRule = (id) => {
   return monitorRequest({
     url: baseUrl + '/'+id,
     method: 'get',
   })
 }
 
-const executeSetting= (ruleId, appId) => {
+const executeRule= (ruleId, appId) => {
   return monitorRequest({
     url: '/api/v1/monitor/camera/inspect/record/start/' + ruleId + '/'+ appId,
     method: 'post'
@@ -49,10 +49,10 @@ const executeSetting= (ruleId, appId) => {
 }
 
 export default {
-  querySettingList,
-  saveSetting,
-  editSetting,
-  deleteSetting,
-  getSetting,
-  executeSetting
+  queryRuleList,
+  saveRule,
+  editRule,
+  deleteRule,
+  getRule,
+  executeRule
 }
