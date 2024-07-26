@@ -29,7 +29,7 @@
           <template slot-scope="scope" slot="row">
             <span
               v-if="scope.column.name === 'config'"
-              :title="scope.column.label"
+              :title="`查看${scope.column.label}`"
               @click="
                 () =>
                   openConfigFileDialog({
@@ -48,7 +48,7 @@
             <span v-else-if="scope.column.name === 'beforeStartup'">
               <span
                 v-if="scope.column.name === 'beforeStartup'"
-                :title="scope.column.label"
+                :title="`查看${scope.column.label}`"
                 @click="
                   () =>
                     openConfigFileDialog({
@@ -68,7 +68,7 @@
             <span v-else-if="scope.column.name === 'beforeRunning'">
               <span
                 v-if="scope.column.name === 'beforeRunning'"
-                :title="scope.column.label"
+                :title="`查看${scope.column.label}`"
                 @click="
                   () =>
                     openConfigFileDialog({
@@ -87,7 +87,7 @@
             </span>
             <span
               v-else-if="scope.column.name === 'afterRunning'"
-              :title="scope.column.label"
+              :title="`查看${scope.column.label}`"
               @click="
                 () =>
                   openConfigFileDialog({
