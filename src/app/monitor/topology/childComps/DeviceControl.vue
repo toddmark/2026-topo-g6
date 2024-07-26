@@ -269,9 +269,9 @@
             </el-tab-pane>
 
             <el-tab-pane
-              :label="isCurrent('openStp', '开启STP')"
+              :label="isCurrent('openSTP', '开启STP')"
               class="control-tab"
-              name="openStp"
+              name="openSTP"
             >
               <el-alert
                 class="control-tip"
@@ -286,7 +286,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="端口号" key="status">
-                      <hite-select v-model="form.openStp" :options="ports" />
+                      <hite-select v-model="form.openSTP" :options="ports" />
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -294,8 +294,8 @@
             </el-tab-pane>
 
             <el-tab-pane
-              :label="isCurrent('closeStp', '关闭STP')"
-              name="closeStp"
+              :label="isCurrent('closeSTP', '关闭STP')"
+              name="closeSTP"
               class="control-tab"
             >
               <el-alert
@@ -311,7 +311,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="端口号" key="status">
-                      <hite-select v-model="form.closeStp" :options="ports" />
+                      <hite-select v-model="form.closeSTP" :options="ports" />
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -319,8 +319,8 @@
             </el-tab-pane>
 
             <el-tab-pane
-              :label="isCurrent('MACbind', 'MAC绑定')"
-              name="MACbind"
+              :label="isCurrent('portBindMac', 'MAC绑定')"
+              name="portBindMac"
               class="control-tab"
             >
               <el-alert
@@ -332,9 +332,11 @@
               >
               </el-alert>
 
-              <hite-static-table :config="MACbindTable" :value="form.MACbind">
+              <hite-static-table
+                :config="portBindMacTable"
+                :value="form.portBindMac"
+              >
                 <template v-slot:row="scope">
-                  {{ scope.$index }}
                   <hite-select
                     v-if="scope.column.name == 'portName'"
                     v-model="scope.row.port"
@@ -350,8 +352,8 @@
             </el-tab-pane>
 
             <el-tab-pane
-              :label="isCurrent('routerCfg', '路由配置')"
-              name="routerCfg"
+              :label="isCurrent('configStaticRoute', '路由配置')"
+              name="configStaticRoute"
               class="control-tab"
             >
               <el-alert
@@ -363,11 +365,10 @@
               </el-alert>
 
               <hite-static-table
-                :config="routerCfgTable"
-                :value="form.routerCfg"
+                :config="configStaticRouteTable"
+                :value="form.configStaticRoute"
               >
                 <template v-slot:row="scope">
-                  {{ scope.$index }}
                   <hite-ip
                     v-if="scope.column.name == 'targetIp'"
                     v-model="scope.row.targetIp"
@@ -402,7 +403,6 @@
 
               <hite-static-table :config="syncNTPTable" :value="form.syncNTP">
                 <template v-slot:row="scope">
-                  {{ scope.$index }}
                   <hite-ip
                     style="width: 300px"
                     v-if="scope.column.name == 'ntpServerIp'"
@@ -414,9 +414,8 @@
             </el-tab-pane>
 
             <el-tab-pane
-              :label="isCurrent('', '')"
-              name=""
-              label="Trap发送"
+              :label="isCurrent('configTrap', 'Trap发送')"
+              name="configTrap"
               class="control-tab"
             >
               <el-alert
@@ -427,12 +426,25 @@
                 :closable="false"
               >
               </el-alert>
+
+              <hite-static-table
+                :config="configTrapTable"
+                :value="form.configTrap"
+              >
+                <template v-slot:row="scope">
+                  <hite-ip
+                    style="width: 300px"
+                    v-if="scope.column.name == 'trapIp'"
+                    v-model="scope.row.syncNTP"
+                    :options="ports"
+                  ></hite-ip>
+                </template>
+              </hite-static-table>
             </el-tab-pane>
 
             <el-tab-pane
-              :label="isCurrent('', '')"
-              name=""
-              label="添加管理账号"
+              :label="isCurrent('createUser', '添加管理账号')"
+              name="createUser"
               class="control-tab"
             >
               <el-alert
@@ -443,12 +455,29 @@
                 :closable="false"
               >
               </el-alert>
+
+              <hite-static-table
+                :config="createUserTable"
+                :value="form.createUser"
+              >
+                <template v-slot:row="scope">
+                  <hite-input
+                    style="width: 300px"
+                    v-if="scope.column.name == 'username'"
+                    v-model="scope.row.username"
+                  ></hite-input>
+                  <hite-input
+                    style="width: 300px"
+                    v-if="scope.column.name == 'password'"
+                    v-model="scope.row.password"
+                  ></hite-input>
+                </template>
+              </hite-static-table>
             </el-tab-pane>
 
             <el-tab-pane
-              :label="isCurrent('', '')"
-              name=""
-              label="添加共同体名"
+              :label="isCurrent('configSNMP', '添加共同体名')"
+              name="configSNMP"
               class="control-tab"
             >
               <el-alert
@@ -459,12 +488,31 @@
                 :closable="false"
               >
               </el-alert>
+
+              <hite-static-table
+                :config="configSNMPTable"
+                :value="form.configSNMP"
+              >
+                <template v-slot:row="scope">
+                  <hite-input
+                    v-if="scope.column.name == 'community'"
+                    v-model="scope.row.community"
+                  />
+                  <hite-ip
+                    v-if="scope.column.name == 'mask'"
+                    v-model="scope.row.mask"
+                  ></hite-ip>
+                  <hite-ip
+                    v-if="scope.column.name == 'ip'"
+                    v-model="scope.row.ip"
+                  ></hite-ip>
+                </template>
+              </hite-static-table>
             </el-tab-pane>
 
             <el-tab-pane
-              :label="isCurrent('', '')"
-              name=""
-              label="QOS转发"
+              :label="isCurrent('qosControl', 'QOS转发')"
+              name="qosControl"
               class="control-tab"
             >
               <el-alert
@@ -475,12 +523,31 @@
                 :closable="false"
               >
               </el-alert>
+              <hite-static-table
+                :config="qosControlTable"
+                :value="form.qosControl"
+              >
+                <template v-slot:row="scope">
+                  <hite-select
+                    v-if="scope.column.name == 'portName'"
+                    v-model="scope.row.portName"
+                    :options="ports"
+                  />
+                  <hite-input
+                    v-if="scope.column.name == 'limitType'"
+                    v-model="scope.row.limitType"
+                  ></hite-input>
+                  <hite-input
+                    v-if="scope.column.name == 'limitBandwidth'"
+                    v-model="scope.row.limitBandwidth"
+                  ></hite-input>
+                </template>
+              </hite-static-table>
             </el-tab-pane>
 
             <el-tab-pane
-              :label="isCurrent('', '')"
-              name=""
-              label="ACL控制"
+              :label="isCurrent('aclControl', 'ACL控制')"
+              name="aclControl"
               class="control-tab"
             >
               <el-alert
@@ -491,6 +558,38 @@
                 :closable="false"
               >
               </el-alert>
+              <hite-static-table
+                :config="aclControlTable"
+                :value="form.aclControl"
+              >
+                <template v-slot:row="scope">
+                  <hite-select
+                    v-if="scope.column.name == 'portName'"
+                    v-model="scope.row.portName"
+                    :options="ports"
+                  ></hite-select>
+                  <hite-input
+                    v-if="scope.column.name == 'aclNum'"
+                    v-model="scope.row.aclNum"
+                  ></hite-input>
+                  <hite-ip
+                    v-if="scope.column.name == 'startIp'"
+                    v-model="scope.row.startIp"
+                  />
+                  <hite-input
+                    v-if="scope.column.name == 'startPort'"
+                    v-model="scope.row.startPort"
+                  ></hite-input>
+                  <hite-ip
+                    v-if="scope.column.name == 'targetIp'"
+                    v-model="scope.row.targetIp"
+                  />
+                  <hite-input
+                    v-if="scope.column.name == 'targetPort'"
+                    v-model="scope.row.targetPort"
+                  ></hite-input>
+                </template>
+              </hite-static-table>
             </el-tab-pane>
           </el-tabs>
         </hite-collapse-item>
@@ -563,11 +662,25 @@ export default {
       controlTab: "openPort",
       ports: [],
       form: {
-        MACbind: [{ portName: "", bindMac: "" }],
-        routerCfg: [{ targetIp: "", mark: "", gateway: "" }],
+        portBindMac: [{ portName: "", bindMac: "" }],
+        configStaticRoute: [{ targetIp: "", mark: "", gateway: "" }],
         syncNTP: [{ ntpServerIp: "" }],
+        configTrap: [{ trapIp: "" }],
+        createUser: [{ username: "", password: "" }],
+        configSNMP: [{ community: "", mask: "", ip: "" }],
+        qosControl: [{ portName: "", limitType: "", limitBandwidth: "" }],
+        aclControl: [
+          {
+            aclNum: "",
+            startIp: "",
+            startPort: "",
+            targetIp: "",
+            targetPort: "",
+            portName: "",
+          },
+        ],
       },
-      MACbindTable: {
+      portBindMacTable: {
         selectMode: false,
         columns: [
           {
@@ -589,7 +702,7 @@ export default {
             {
               label: "添加",
               icon: "el-icon-circle-plus-outline",
-              act: (row, rowIndex) => this.addRow("MACbind", row, rowIndex),
+              act: (row, rowIndex) => this.addRow("portBindMac", row, rowIndex),
               hide: true,
               validate: (row, index) => {
                 return index === 0;
@@ -598,7 +711,8 @@ export default {
             {
               label: "删除",
               icon: "el-icon-remove-outline",
-              act: (row, rowIndex) => this.minusRow("MACbind", row, rowIndex),
+              act: (row, rowIndex) =>
+                this.minusRow("portBindMac", row, rowIndex),
               hide: true,
               validate: (row, index) => {
                 return index > 0;
@@ -608,7 +722,7 @@ export default {
         },
       },
 
-      routerCfgTable: {
+      configStaticRouteTable: {
         selectMode: false,
         columns: [
           {
@@ -636,7 +750,8 @@ export default {
             {
               label: "添加",
               icon: "el-icon-circle-plus-outline",
-              act: (row, rowIndex) => this.addRow("routerCfg", row, rowIndex),
+              act: (row, rowIndex) =>
+                this.addRow("configStaticRoute", row, rowIndex),
               hide: true,
               validate: (row, index) => {
                 return index === 0;
@@ -646,7 +761,8 @@ export default {
             {
               label: "删除",
               icon: "el-icon-remove-outline",
-              act: (row, rowIndex) => this.minusRow("routerCfg", row, rowIndex),
+              act: (row, rowIndex) =>
+                this.minusRow("configStaticRoute", row, rowIndex),
               hide: true,
               validate: (row, index) => {
                 return index > 0;
@@ -661,7 +777,7 @@ export default {
         columns: [
           {
             name: "ntpServerIp",
-            label: "目标IP",
+            label: "IP",
             type: "template",
             widthFixed: true,
           },
@@ -684,6 +800,256 @@ export default {
               label: "删除",
               icon: "el-icon-remove-outline",
               act: (row, rowIndex) => this.minusRow("syncNTP", row, rowIndex),
+              hide: true,
+              validate: (row, index) => {
+                return index > 0;
+              },
+            },
+          ],
+        },
+      },
+
+      configTrapTable: {
+        selectMode: false,
+        columns: [
+          {
+            name: "trapIp",
+            label: "IP",
+            type: "template",
+            widthFixed: true,
+          },
+        ],
+
+        operation: {
+          width: 80,
+          actions: [
+            {
+              label: "添加",
+              icon: "el-icon-circle-plus-outline",
+              act: (row, rowIndex) => this.addRow("configTrap", row, rowIndex),
+              hide: true,
+              validate: (row, index) => {
+                return index === 0;
+              },
+            },
+
+            {
+              label: "删除",
+              icon: "el-icon-remove-outline",
+              act: (row, rowIndex) =>
+                this.minusRow("configTrap", row, rowIndex),
+              hide: true,
+              validate: (row, index) => {
+                return index > 0;
+              },
+            },
+          ],
+        },
+      },
+
+      createUserTable: {
+        selectMode: false,
+        columns: [
+          {
+            name: "username",
+            label: "账号名称",
+            type: "template",
+            widthFixed: true,
+          },
+          {
+            name: "password",
+            label: "账号密码",
+            type: "template",
+            widthFixed: true,
+          },
+        ],
+
+        operation: {
+          width: 80,
+          actions: [
+            {
+              label: "添加",
+              icon: "el-icon-circle-plus-outline",
+              act: (row, rowIndex) => this.addRow("createUser", row, rowIndex),
+              hide: true,
+              validate: (row, index) => {
+                return index === 0;
+              },
+            },
+
+            {
+              label: "删除",
+              icon: "el-icon-remove-outline",
+              act: (row, rowIndex) =>
+                this.minusRow("createUser", row, rowIndex),
+              hide: true,
+              validate: (row, index) => {
+                return index > 0;
+              },
+            },
+          ],
+        },
+      },
+
+      configSNMPTable: {
+        selectMode: false,
+        columns: [
+          {
+            name: "community",
+            label: "用户名称",
+            type: "template",
+            widthFixed: true,
+          },
+          {
+            name: "ip",
+            label: "IPAddr",
+            type: "template",
+            widthFixed: true,
+          },
+          {
+            name: "mask",
+            label: "IPMask",
+            type: "template",
+            widthFixed: true,
+          },
+        ],
+
+        operation: {
+          width: 80,
+          actions: [
+            {
+              label: "添加",
+              icon: "el-icon-circle-plus-outline",
+              act: (row, rowIndex) => this.addRow("configSNMP", row, rowIndex),
+              hide: true,
+              validate: (row, index) => {
+                return index === 0;
+              },
+            },
+
+            {
+              label: "删除",
+              icon: "el-icon-remove-outline",
+              act: (row, rowIndex) =>
+                this.minusRow("configSNMP", row, rowIndex),
+              hide: true,
+              validate: (row, index) => {
+                return index > 0;
+              },
+            },
+          ],
+        },
+      },
+
+      qosControlTable: {
+        selectMode: false,
+        columns: [
+          {
+            name: "portName",
+            label: "端口号",
+            type: "template",
+            widthFixed: true,
+          },
+          {
+            name: "limitType",
+            label: "限制类型",
+            type: "template",
+            widthFixed: true,
+          },
+          {
+            name: "limitBandwidth",
+            label: "限制的带宽",
+            type: "template",
+            widthFixed: true,
+          },
+        ],
+
+        operation: {
+          width: 80,
+          actions: [
+            {
+              label: "添加",
+              icon: "el-icon-circle-plus-outline",
+              act: (row, rowIndex) => this.addRow("qosControl", row, rowIndex),
+              hide: true,
+              validate: (row, index) => {
+                return index === 0;
+              },
+            },
+
+            {
+              label: "删除",
+              icon: "el-icon-remove-outline",
+              act: (row, rowIndex) =>
+                this.minusRow("qosControl", row, rowIndex),
+              hide: true,
+              validate: (row, index) => {
+                return index > 0;
+              },
+            },
+          ],
+        },
+      },
+
+      aclControlTable: {
+        selectMode: false,
+        columns: [
+          {
+            name: "portName",
+            label: "端口号",
+            type: "template",
+            widthFixed: true,
+          },
+          {
+            name: "aclNum",
+            label: "ACL号",
+            type: "template",
+            widthFixed: true,
+          },
+          {
+            name: "startIp",
+            label: "起始IP",
+            type: "template",
+            widthFixed: true,
+          },
+          {
+            name: "startPort",
+            label: "起始端口号",
+            type: "template",
+            widthFixed: true,
+          },
+          {
+            name: "targetIp",
+            label: "目标",
+            type: "template",
+            widthFixed: true,
+          },
+          {
+            name: "targetPort",
+            label: "目标端口号",
+            type: "template",
+            widthFixed: true,
+          },
+        ],
+
+        operation: {
+          width: 80,
+          actions: [
+            {
+              label: "添加",
+              icon: "el-icon-circle-plus-outline",
+              act: (row, rowIndex) => this.addRow("aclControl", row, rowIndex),
+              hide: true,
+              validate: (row, index) => {
+                return index === 0;
+              },
+            },
+
+            {
+              label: "删除",
+              icon: "el-icon-remove-outline",
+              act: (row, rowIndex) =>
+                this.minusRow("aclControl", row, rowIndex),
               hide: true,
               validate: (row, index) => {
                 return index > 0;
@@ -755,7 +1121,20 @@ export default {
         });
     },
 
-    confirmDialog() {},
+    confirmDialog() {
+      //     "resourceId": 7,
+      // "username": "admin",
+      // "password": "private",
+      // "shellType": "telnet",
+      // "port": 23,
+      // "operate": "aclControl",
+      const params = {
+        resourceId: this.model.resourceId,
+        shellType: this.tabValue,
+        operate: this.controlTab,
+      };
+      console.log("🚀 ~ confirmDialog ~ params:", params);
+    },
 
     closeDialog() {
       this.visible = false;
@@ -879,22 +1258,51 @@ export default {
 
     addRow(type, row, rowIndex) {
       switch (type) {
-        case "MACbind":
-          this.form.MACbind.push({ portName: "", bindMac: "" });
+        case "portBindMac":
+          this.form.portBindMac.push({ portName: "", bindMac: "" });
           break;
-        case "routerCfg":
-          this.form.routerCfg.push({ targetIp: "", mask: "", gateway: "" });
+
+        case "configStaticRoute":
+          this.form.configStaticRoute.push({
+            targetIp: "",
+            mask: "",
+            gateway: "",
+          });
           break;
+
         case "syncNTP":
           this.form.syncNTP.push({ ntpServerIp: "" });
           break;
-        case "":
+
+        case "configTrap":
+          this.form.configTrap.push({ trapIp: "" });
           break;
-        case "":
+
+        case "createUser":
+          this.form.createUser.push({ username: "", password: "" });
           break;
-        case "":
+
+        case "configSNMP":
+          this.form.configSNMP.push({ community: "", mask: "", ip: "" });
           break;
-        case "":
+
+        case "qosControl":
+          this.form.qosControl.push({
+            portName: "",
+            limitType: "",
+            limitBandwidth: "",
+          });
+          break;
+
+        case "aclControl":
+          this.form.aclControl.push({
+            aclNum: "",
+            startIp: "",
+            startPort: "",
+            targetIp: "",
+            targetPort: "",
+            portName: "",
+          });
           break;
       }
     },
