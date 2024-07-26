@@ -5,17 +5,11 @@ import { saveAs } from "file-saver";
 import html2canvas from "html2canvas";
 import JsPdf from "jspdf";
 import { debounce } from "lodash";
-import HealthRuleBase from "@/app/operation/health/ruleBase";
+import { getVideoReportStyle } from "./utils/constant";
 import imgSetting from "@/app/components/imgSetting";
 import watermark from "@/app/components/watermark";
 import { outputPDF } from "./pdf-print";
 import utils from "@/utils/utils.js";
-
-// const inspect_strategy = "video_inspect_strategy";
-// const inspect_strategy_item = "video_inspect_strategy_item";
-
-const inspect_strategy = "health_category";
-const inspect_strategy_item = "health_category_item";
 
 export default {
   name: "healthReportView",
@@ -32,10 +26,22 @@ export default {
         chartValue: [], // y轴坐标值
         issueCount: 0,
       },
+      typeIcon: {
+        signal: "&#xe6b4;", // 信号丢失 
+        block: "&#xe6bd;", //  画面遮挡 
+        brightness: "&#xe6bb;", //  亮度异常 
+        snowNoise: "&#xe6b6;", //  雪花噪点
+        sharpness: "&#xe6b8;", //  图像模糊 
+        jitter: "&#xe6ba;", //  画面抖动 
+        cameraMove: "&#xe6b5;", //  位移偏差 
+        viewFreeze: "&#xe6bc;", //  画面冻结 
+        lineNoise: "&#xe6b9;", //  条纹噪声 
+        color: "&#xe6b7;", //  色度异常 
+      }
     };
   },
   watch: {
-    "report.label": {
+    "report.ruleName": {
       handler: debounce(function (val) {
         const { path } = this.$route;
         this.$updateVisitedView({
@@ -51,33 +57,28 @@ export default {
   },
   methods: {
     getData(id) {
-      videoReportService.getReport(id).then((res) => {
+      videoReportService.getRecord(id).then((res) => {
         if (res.status === 200) {
-          this.report = { ...this.report, ...res.data };
+          this.report = res.data;
           if (
-            this.report.healthReportStyle &&
-            this.report.healthReportStyle.length
+            this.report.styleConfig &&
+            this.report.styleConfig.length
           ) {
-            this.report.healthReportStyle.sort((a, b) => a.sort - b.sort);
+            this.report.styleConfig.sort((a, b) => a.sort - b.sort);
           } else {
-            this.report.healthReportStyle = JSON.parse(
-              JSON.stringify(
-                HealthRuleBase.reportStyles(
-                  this.$$hiteConfig.health.config.healthRule
-                )
-              )
+            this.report.styleConfig = JSON.parse(
+              JSON.stringify(getVideoReportStyle())
             );
-            this.report.healthReportStyle.forEach(
+            this.report.styleConfig.forEach(
               (item) => (item.enable = false)
             );
           }
-          this.report.score = Math.ceil(this.report.score);
           this.report.title =
-            this.report.healthReportStyle &&
-            this.report.healthReportStyle.length &&
-            this.report.healthReportStyle[0].enable &&
-            this.report.healthReportStyle[0].value
-              ? this.report.healthReportStyle[0].value
+            this.report.styleConfig &&
+            this.report.styleConfig.length &&
+            this.report.styleConfig[0].enable &&
+            this.report.styleConfig[0].value
+              ? this.report.styleConfig[0].value
               : "海得工业智能网管软件视频质量检测报告";
           this.updateChart();
         } else {
@@ -89,9 +90,8 @@ export default {
       this.scoreChart = echarts.init(element, "hiteTheme");
       const series = [
         {
-          name: "Direct",
           type: "bar",
-          barWidth: "30%",
+          barWidth: "40%",
           itemStyle: {
             normal: {
               label: {
@@ -123,9 +123,17 @@ export default {
       this.scoreChartOption = {
         grid: {
           left: "3%",
-          right: "4%",
+          right: 0,
           bottom: "3%",
           containLabel: true,
+        },
+        tooltip: {
+          formatter(param) {
+            if (param == null) {
+              return ''
+            }
+            return param.marker + param.name + " : " + param.value
+          },
         },
         xAxis: [
           {
@@ -136,6 +144,8 @@ export default {
             },
             axisLabel: {
               margin: 15,
+              hideOverlap: false,
+              interval: 0,
               textStyle: {
                 fontSize: 14,
               },
@@ -175,74 +185,40 @@ export default {
       }
     },
     initReportComputed() {
-      //雷达图上顺序为从顶点逆时针一圈，但中国习惯按顺时针排列，所以换下顺序
       let categories =
-        this.$store.getters.dictionaryInfo[inspect_strategy].options.slice();
-      let last = categories.pop();
-      categories.unshift(last);
-
-      //计算雷达图上各个category的值，同时统计问题数、指标排序、添加label等
-      let items =
-        this.$store.getters.dictionaryInfo[inspect_strategy_item].options;
+        this.$store.getters.dictionaryInfo["video_inspect_strategy"].options;
+        
       this.reportComputed.issueCount = 0;
       let chartValues = categories.map((category) => {
         //报告中无此category，则视为满分
-        if (!this.report.categoryList) {
-          return 100;
+        if (!this.report.result || !this.report.result.resultList || this.report.result.resultList.length == 0) {
+          return 0;
         }
-        let reportCategory = this.report.categoryList.find(
-          (reportCategory) => reportCategory.name === category.value
+        let reportCategory = this.report.result.resultList.find(
+          (reportCategory) => reportCategory.inspectStrategy === category.value
         );
         if (!reportCategory) {
-          return 100;
+          return 0;
         }
 
         //从数据字典中取category的label和description
-        reportCategory.description = category.description;
         reportCategory.label = category.label;
 
-        //权重为0的category，分数为null（图上不画点），同时忽略其下的所有指标问题
-        if (reportCategory.weight <= 0) {
-          reportCategory.itemList = [];
-          return null;
+        //IP排序
+        if (reportCategory.ipList && reportCategory.ipList.length) {
+          reportCategory.ipList.sort((a, b) => {
+            let _a = utils.ipFillZero(a);
+            let _b = utils.ipFillZero(b);
+            return _a < _b ? -1 : _a > _b ? 1 : 0;
+          });
         }
 
-        if (reportCategory.itemList && reportCategory.itemList.length > 0) {
-          //筛除无问题的指标（方便遍历显示）
-          reportCategory.itemList = reportCategory.itemList.filter(
-            (item) => item.ipList && item.ipList.length > 0
-          );
-          //对指标按照数据字典顺序排序
-          reportCategory.itemList.sort((a, b) => {
-            let itemA = items.find((item) => item.value === a.name);
-            let itemB = items.find((item) => item.value === b.name);
-            return (itemA ? itemA.id : 0) - (itemB ? itemB.id : 0);
-          });
-          //从数据字典中取指标的label
-          reportCategory.itemList.forEach((item) => {
-            let itemOption = this.$store.getters.dictionaryInfo[
-              inspect_strategy_item
-            ].options.find((i) => i.value === item.name);
-            if (itemOption) {
-              item.label = itemOption.label;
-            }
-            //IP排序
-            if (item.ipList && item.ipList.length) {
-              item.ipList.sort((a, b) => {
-                let _a = utils.ipFillZero(a);
-                let _b = utils.ipFillZero(b);
-                return _a < _b ? -1 : _a > _b ? 1 : 0;
-              });
-            }
-          });
-          //统计问题数
-          this.reportComputed.issueCount += reportCategory.itemList.length;
-        }
-        //计算category的分值(按权重还原到百分制，如权重20%满分为20分，但显示时要还原为100分)
-        return Math.ceil((reportCategory.score * 100) / reportCategory.weight);
+        return reportCategory.count;
       });
 
-      //要求雷达图上为null值的category放到一起
+      //统计问题数
+      this.reportComputed.issueCount = this.report.result && this.report.result.resultList? this.report.result.resultList.filter(list => list.ipList && list.ipList.length > 0).length: 0
+
       let chartIndicators = categories.map((category) => {
         return {
           name: category.label,
@@ -251,24 +227,21 @@ export default {
           color: "#262626",
         };
       });
-      let emptyIndicator = [];
-      for (let i = 0; i < 6; i++) {
-        if (chartValues[i] !== null) {
-          this.reportComputed.chartIndicator.push(chartIndicators[i]);
-          this.reportComputed.chartValue.push(chartValues[i]);
-        } else {
-          emptyIndicator.push(chartIndicators[i]);
-        }
+      for (let i = 0; i < chartValues.length; i++) {
+        this.reportComputed.chartIndicator.push(chartIndicators[i]);
+        this.reportComputed.chartValue.push({
+          value: chartValues[i],
+          label: {
+            color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+            show: chartValues[i] != 0
+          }
+        });
       }
-      emptyIndicator.forEach((indicator) => {
-        this.reportComputed.chartIndicator.splice(1, 0, indicator);
-        this.reportComputed.chartValue.splice(1, 0, null);
-      });
     },
     goBack() {
       this.$backPage({
         to: {
-          name: "healthReports",
+          name: "videoReports",
         },
       });
     },
@@ -430,15 +403,6 @@ export default {
         saveAs(blob, filename);
         this.loading = false;
       }, 100);
-    },
-    scoreColor() {
-      if (this.report.score >= 80) {
-        return "color: #52BC47;";
-      } else if (this.report.score < 60) {
-        return "color: #FC3C3C;";
-      } else {
-        return "color: #bba22a;";
-      }
     },
   },
 };

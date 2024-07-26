@@ -1,8 +1,8 @@
 import { debounce } from "lodash";
 import resourcePicker from "@/app/components/resource/picker/index.vue";
 import imgSetting from "@/app/components/imgSetting";
-import { getDefaultForm, getRules } from "./utils/constant";
-import { queryCategoryList, queryDetail, editRule } from "./utils/request";
+import { getDefaultForm, getRules, getVideoReportStyle } from "./utils/constant";
+import videoRuleService from "@/api/operation/videoRuleService";
 
 export default {
   name: "Detail",
@@ -28,7 +28,7 @@ export default {
     },
   },
   watch: {
-    "form.label": {
+    "form.ruleName": {
       handler: debounce(function (val) {
         const { path } = this.$route;
         this.$updateVisitedView({
@@ -40,32 +40,33 @@ export default {
     },
   },
   created() {
-    this.initCategory();
-
     if (this.ifEditMode || this.ifDetailMode) {
       this.queryDetail(this.form.id).then(() => {
         this.$nextTick(() => {
           this.ifEditMode && this.$watchPropsChange(["form"]);
         });
       });
+    } else {
+      this.$nextTick(() => {
+        this.$watchPropsChange(["form"])
+      })
     }
   },
   methods: {
-    async initCategory() {
-      const { categoryList } = await queryCategoryList();
-      this.form.categoryList = categoryList;
-    },
-    async queryDetail(id) {
-      const { status, message, form } = await queryDetail(id);
-
-      if (status === 200) {
-        this.form = {
-          ...this.form,
-          ...form,
-        };
-      } else {
-        this.$errorTip(message);
-      }
+    queryDetail(id) {
+      return videoRuleService.getRule(id).then((res) => {
+        if (res.status === 200) {
+          this.form = res.data
+          if (this.form.styleConfig && this.form.styleConfig.length) {
+            this.form.styleConfig.sort((a, b) => a.sort - b.sort);
+          } else {
+            this.form.styleConfig = JSON.parse(JSON.stringify(getVideoReportStyle()));
+            this.form.styleConfig.forEach((item) => (item.enable = false));
+          }
+        } else {
+          this.$errorTip(res.message)
+        }
+      });
     },
     async goback() {
       if (this.unsave) {
@@ -97,20 +98,42 @@ export default {
     save() {
       this.$refs.form.validate(async (valid, unPassFields) => {
         if (valid) {
-          const { status, message } = await editRule(this.form);
-
-          if (status === 200) {
-            this.$message({
-              message: "保存成功",
-              type: "success",
-            });
-            this.queryDetail(this.form.id).then(() => {
-              this.$nextTick(() => {
-                this.unsave = false;
-              });
-            });
+          if(this.ifAddMode) {
+            videoRuleService.saveRule(this.form).then((res) => {
+              if (res.status === 200) {
+                this.$message({
+                  message: "保存成功",
+                  type: "success",
+                });
+                this.$toPage(
+                  {
+                    name: "videoRuleEdit",
+                    params: {
+                      id: res.data.id,
+                    },
+                  },
+                  true
+                );
+              } else {
+                this.$errorTip(res.message);
+              }
+            })
           } else {
-            this.$errorTip(message);
+            videoRuleService.editRule(this.form).then((res) => {
+              if (res.status === 200) {
+                this.$message({
+                  message: "保存成功",
+                  type: "success",
+                });
+                this.queryDetail(this.form.id).then(() => {
+                  this.$nextTick(() => {
+                    this.unsave = false
+                  })
+                });
+              } else {
+                this.$errorTip(res.message);
+              }
+            })
           }
         }
       });

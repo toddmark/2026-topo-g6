@@ -4,12 +4,14 @@
       <div class="btns-wrapper">
         <hite-button key="back" @click="goback">返回</hite-button>
         <hite-button v-if="ifDetailMode" key="edit" @click="goEdit"
+          permission="video:rule:edit"
           >编辑</hite-button
         >
-        <hite-button v-if="ifAddMode || ifEditMode" key="save" @click="save"
+        <hite-button v-if="ifAddMode || ifEditMode" key="save" :disabled="!unsave" @click="save"
           >保存</hite-button
         >
-        <hite-button v-if="ifEditMode" key="add" @click="goAdd"
+        <hite-button v-if="ifEditMode || ifDetailMode" key="add" @click="goAdd"
+          permission="video:rule:add"
           >新增</hite-button
         >
       </div>
@@ -28,9 +30,9 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="视频诊断规则" prop="label">
+                    <hite-form-item label="视频诊断规则" prop="ruleName">
                       <hite-input
-                        v-model="form.label"
+                        v-model="form.ruleName"
                         placeholder="请输入"
                         maxlength="50"
                       />
@@ -63,9 +65,9 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="资源范围" prop="resourceType">
+                    <hite-form-item label="资源范围" prop="resourceConf.resourceType">
                       <hite-radio-group
-                        v-model="form.resourceType"
+                        v-model="form.resourceConf.resourceType"
                         enum="video_rule_resource_type"
                       />
                     </hite-form-item>
@@ -73,35 +75,33 @@
                 </hite-row>
                 <hite-row>
                   <hite-col :span="24" class="category-list">
-                    <hite-form-item label="诊断策略" prop="categoryList">
-                      <hite-checkbox-group v-model="form.categoryList">
-                        <hite-checkbox
-                          :label="item.value"
-                          v-for="item in $store.getters.dictionaryInfo[
-                            'video_inspect_strategy'
-                          ].options"
-                          :key="item.id"
-                          >{{ item.label }}
+                    <hite-form-item label="诊断策略" prop="inspectStrategy">
+                      <hite-checkbox-group v-model="form.inspectStrategy">
+                        <hite-checkbox v-for="item in $store.getters.dictionaryInfo['video_inspect_strategy'].options"
+                           :label="item.value" :key="item.id">
+                           {{ item.label }}
                         </hite-checkbox>
                       </hite-checkbox-group>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
-                <template v-if="form.resourceType === 'custom'">
+                <template v-if="form.resourceConf.resourceType === 'custom'">
                   <hite-row>
-                    <hite-form-item label="资源名称" prop="resourceIdList">
+                    <hite-form-item label="资源名称" prop="resourceConf.resourceIdList">
                       <resource-picker
-                        v-model="form.resourceIdList"
+                        v-model="form.resourceConf.resourceIdList"
                         :multiple="true"
                         meta="webcam"
+                        :readonly="ifDetailMode"
                       ></resource-picker>
                     </hite-form-item>
                   </hite-row>
                   <hite-row>
-                    <hite-form-item label="管理IP" prop="ipList">
+                    <hite-form-item label="管理IP" prop="resourceConf.ipList">
                       <hite-ip-range
-                        v-model="form.ipList"
+                        v-model="form.resourceConf.ipList"
                         :multiple="true"
+                        :disabled="ifDetailMode"
                       ></hite-ip-range>
                     </hite-form-item>
                   </hite-row>
@@ -115,12 +115,12 @@
                     <div style="display: flex">
                       <hite-checkbox
                         style="margin-right: 5px"
-                        v-model="form.videoReportStyle[0].enable"
+                        v-model="form.styleConfig[0].enable"
                       />
                       <hite-input
                         style="flex-grow: 1"
-                        v-if="form.videoReportStyle[0].enable"
-                        v-model="form.videoReportStyle[0].value"
+                        v-if="form.styleConfig[0].enable"
+                        v-model="form.styleConfig[0].value"
                         maxlength="30"
                       />
                       <hite-input
@@ -139,12 +139,12 @@
                       <div style="display: flex">
                         <hite-checkbox
                           style="margin-right: 5px"
-                          v-model="form.videoReportStyle[1].enable"
+                          v-model="form.styleConfig[1].enable"
                         />
                         <hite-input
                           style="flex-grow: 1"
-                          v-if="form.videoReportStyle[1].enable"
-                          v-model="form.videoReportStyle[1].value"
+                          v-if="form.styleConfig[1].enable"
+                          v-model="form.styleConfig[1].value"
                           maxlength="50"
                         />
                         <hite-input
@@ -161,12 +161,12 @@
                       <div style="display: flex">
                         <hite-checkbox
                           style="margin-right: 5px"
-                          v-model="form.videoReportStyle[2].enable"
+                          v-model="form.styleConfig[2].enable"
                         />
                         <hite-input
                           style="flex-grow: 1"
-                          v-if="form.videoReportStyle[2].enable"
-                          v-model="form.videoReportStyle[2].value"
+                          v-if="form.styleConfig[2].enable"
+                          v-model="form.styleConfig[2].value"
                           maxlength="20"
                         />
                         <hite-input
@@ -187,12 +187,12 @@
                         <div style="display: flex">
                           <hite-checkbox
                             style="margin-right: 5px"
-                            v-model="form.videoReportStyle[3].enable"
+                            v-model="form.styleConfig[3].enable"
                           />
                           <hite-input
                             style="flex-grow: 1"
-                            v-if="form.videoReportStyle[3].enable"
-                            v-model="form.videoReportStyle[3].value"
+                            v-if="form.styleConfig[3].enable"
+                            v-model="form.styleConfig[3].value"
                             maxlength="50"
                           />
                           <hite-input
@@ -209,12 +209,12 @@
                         <div style="display: flex">
                           <hite-checkbox
                             style="margin-right: 5px"
-                            v-model="form.videoReportStyle[4].enable"
+                            v-model="form.styleConfig[4].enable"
                           />
                           <hite-input
                             style="flex-grow: 1"
-                            v-if="form.videoReportStyle[4].enable"
-                            v-model="form.videoReportStyle[4].value"
+                            v-if="form.styleConfig[4].enable"
+                            v-model="form.styleConfig[4].value"
                             maxlength="50"
                           />
                           <hite-input
@@ -232,17 +232,17 @@
                       <div style="display: flex">
                         <hite-checkbox
                           style="margin-right: 5px"
-                          v-model="form.videoReportStyle[5].enable"
+                          v-model="form.styleConfig[5].enable"
                         />
                         <div class="avatar">
                           <img-setting
                             ref="imgSetting"
-                            v-model="form.videoReportStyle[5].value"
+                            v-model="form.styleConfig[5].value"
                             category="health.qrcode"
                             auto-commit
                             :imgSize="24"
                             :disabled="
-                              !form.videoReportStyle[5].enable || ifDetailMode
+                              !form.styleConfig[5].enable || ifDetailMode
                             "
                           >
                             <template #blank>
@@ -252,7 +252,7 @@
                           <div
                             class="avatar-word"
                             v-if="
-                              form.videoReportStyle[5].enable && !ifDetailMode
+                              form.styleConfig[5].enable && !ifDetailMode
                             "
                           >
                             <span>建议大小：100x100</span>
@@ -325,10 +325,6 @@
     }
 
     ::v-deep {
-      .img-cover-box {
-        width: 80px !important;
-        height: 80px !important;
-      }
       .img-noImg {
         border-color: var(--basic-border-color);
       }

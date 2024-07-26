@@ -144,21 +144,21 @@
             <hite-svg-theme :icon="'#icon-beijingshezhi'" />
           </span>
         </el-tooltip>
-
-        <!-- 拓扑告警 -->
-        <el-tooltip key="topoAlarm" content="拓扑告警" placement="bottom">
-          <span
-            v-if="toolConfig.topoAlarm"
-            @click="clickToolItem('topoAlarm')"
-            class="tools-item"
-          >
-            <hite-svg-theme icon="#icon-gaojingliebiaokaiqizhuangtai" />
-          </span>
-          <span v-else @click="clickToolItem('topoAlarm')" class="tools-item">
-            <hite-svg-theme icon="#icon-gaojingliebiaoguanbizhuangtai" />
-          </span>
-        </el-tooltip>
       </fragment>
+
+      <!-- 拓扑告警 -->
+      <el-tooltip key="topoAlarm" content="拓扑告警" placement="bottom">
+        <span
+          v-if="toolConfig.topoAlarm"
+          @click="clickToolItem('topoAlarm')"
+          class="tools-item"
+        >
+          <hite-svg-theme icon="#icon-gaojingliebiaokaiqizhuangtai" />
+        </span>
+        <span v-else @click="clickToolItem('topoAlarm')" class="tools-item">
+          <hite-svg-theme icon="#icon-gaojingliebiaoguanbizhuangtai" />
+        </span>
+      </el-tooltip>
 
       <fragment
         v-if="isEdit && !this.$$hiteConfig.topo.config.topoAlarm.allAlarm"

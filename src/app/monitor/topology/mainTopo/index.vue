@@ -146,6 +146,8 @@
       :topoConfig="config"
       @close="handleDownLinkDialogClose"
     ></DownLinkDialog>
+    <DeviceControlVue ref="deviceControl" />
+
     <!-- ↑ 右键菜单组件 ↑ -->
 
     <hite-beeper
@@ -216,6 +218,8 @@ import AddResource from "../childComps/AddResource.vue";
 import BackgroundSetVue from "../childComps/backgroundSet/index.vue";
 import SizeSetVue from "../childComps/setSize.vue";
 import DownLinkDialog from "../childComps/DownLinkDialog/index.vue";
+import DeviceControlVue from "../childComps/DeviceControl.vue";
+
 import CleanDeletedVue from "../childComps/CleanDeleted.vue";
 import SyncDialog from "../childComps/SyncDialog.vue";
 import GlobalConfigVue from "../childComps/GlobalConfig.vue";
@@ -349,6 +353,7 @@ export default {
     OnvifVue,
     CleanDeletedVue,
     DownLinkDialog,
+    DeviceControlVue,
     SyncDialog,
     GlobalConfigVue,
     errNotice,
@@ -495,22 +500,27 @@ export default {
   },
 
   beforeDestroy() {
+    //! tab 切换会先触发这里，需要再考虑
     //通过重新注册G6空组件的方法，清除G6全局注册的组件
     //这是因为组件注册时将this作为注册方法的全局变量，存放在了注册工厂中，使this得不到释放
     //这些注册的组件一般都放在"../g6Assets/*" , 由this.initG6进行注册
-    registryTopoNode({}, true);
-    registryTopoNodeCard({}, true);
-    registryTopoCombo({}, true);
-    registryTopoEdge({}, true);
+
+    // !注销带来其他问题
+    // registryTopoNode({}, true);
+    // registryTopoNodeCard({}, true);
+    // registryTopoCombo({}, true);
+    // registryTopoEdge({}, true);
 
     if (this.graph) {
-      this.graph.destroy();
-      this.graph = null;
+      // this.graph.destroy();
+      // this.graph = null;
     }
+
     if (this.resizeObserver) {
       this.resizeObserver.disconnect();
       this.resizeObserver = null;
     }
+
     if (this.$refs.topoAlarm) {
       this.$refs.topoAlarm.$el.parentElement.remove();
     }

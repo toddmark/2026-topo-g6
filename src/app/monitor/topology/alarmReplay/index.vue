@@ -362,7 +362,7 @@ export default {
 
   beforeDestroy() {
     this.clearPlayTimer();
-    // !注销并没有意义,反而带来其他问题
+    // !注销带来其他问题
     // registryTopoNode({}, true);
     // registryTopoNodeCard({}, true);
     // registryTopoCombo({}, true);

@@ -196,7 +196,7 @@ export default {
           const models = res.data || [];
           this.modelOptions = models.map(model => ({
             value: model.name,
-            label: model.manufacturer
+            label: model.manufacturer? model.manufacturer: model.name
           }))
         }
       });
