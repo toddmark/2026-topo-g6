@@ -86,6 +86,7 @@
       v-if="credentialDialog.visible"
       :visible.sync="credentialDialog.visible"
       :resourceId="credentialDialog.resourceId"
+      :credentialsSwitch="['ssh', 'telnet']"
       @close="closeCredentialDialog"
     ></credential-dialog>
   </div>

@@ -9,6 +9,10 @@ export default {
     resourceId: {
       type: Number,
     },
+    credentialsSwitch: {
+      type: Array,
+      default: () => [],
+    },
   },
   data() {
     return {
@@ -29,6 +33,16 @@ export default {
       );
       const { credentials } = await fetchCredentials({
         resourceId: this.resourceId,
+      });
+
+      credentialOptions = credentialOptions.filter((opt) => {
+        const ifShowAllCredentials = this.credentialsSwitch.length === 0;
+
+        if (ifShowAllCredentials) {
+          return true;
+        } else {
+          return this.credentialsSwitch.includes(opt.value);
+        }
       });
 
       if (credentials) {
