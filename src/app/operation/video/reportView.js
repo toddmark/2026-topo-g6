@@ -217,10 +217,7 @@ export default {
       });
 
       //统计问题数
-      this.reportComputed.issueCount = this.report.result && this.report.result.resultList? this.report.result.resultList.reduce((sum, item) => {
-        sum += item.count
-        return sum
-      }, 0): 0
+      this.reportComputed.issueCount = this.report.result && this.report.result.resultList? this.report.result.resultList.filter(list => list.ipList && list.ipList.length > 0).length: 0
 
       let chartIndicators = categories.map((category) => {
         return {
