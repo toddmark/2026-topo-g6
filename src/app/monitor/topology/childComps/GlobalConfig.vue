@@ -456,7 +456,6 @@ export default {
           AlarmLevel: this.__getTopoAlarmLevel(),
         })[0];
 
-        console.log("🚀 ~ this.graph.getEdges ~ result:", result)
         this.graph.updateItem(item, result);
       });
 
