@@ -34,7 +34,7 @@ const TopoNode = (options, unregister) => {
         height = height || 50;
         img = img || 'topology_node_default';
 
-        // alarmCount = 88;
+        // alarmCount = 8;
         // maxLevel = 1;
 
         let color = '';
@@ -76,7 +76,7 @@ const TopoNode = (options, unregister) => {
             // fill: theme === "dark" ? "#fff" : "#fff",
             fillOpacity: 1,
           },
-          zIndex: 999,
+          // zIndex: 999,
           name: 'card-node-rect-key-shape',
           draggable: true,
         });
@@ -360,7 +360,6 @@ const TopoNode = (options, unregister) => {
           name: 'card-breath-circle-shape',
         });
 
-        group.sort(); // 排序，根据zIndex 排序
         const delayBase = Math.random() * 2000;
         let zoom = ref?.graph.getZoom();
 
