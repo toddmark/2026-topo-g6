@@ -49,7 +49,6 @@
       </div>
     </div>
     <div class="next-btns">
-      <hite-button :loading="executing" @click="prev">上一步</hite-button>
       <hite-button :loading="executing" @click="next">下一步</hite-button>
     </div>
   </div>

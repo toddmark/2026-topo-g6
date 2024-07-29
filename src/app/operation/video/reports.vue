@@ -9,28 +9,28 @@
           @load="queryReports"
         >
           <template #headers>
-            <hite-button permission="health:report:del" @click="batchDelReports"
+            <hite-button @click="batchDelReports" permission="video:report:del"
               >删除</hite-button
             >
           </template>
           <template slot-scope="scope" slot="row">
             <span
-              :class="changeStatusColor(scope.row.status)"
-              v-if="scope.column.name === 'status'"
+              :class="changeStatusColor(scope.row.progress)"
+              v-if="scope.column.name === 'progress'"
             >
               <hite-enum
-                :value="scope.row.status"
+                :value="scope.row.progress"
                 :options="scope.column.options"
               ></hite-enum>
             </span>
             <span
               class="router-link"
-              v-if="scope.column.name === 'label' && scope.row.status === '1'"
+              v-if="scope.column.name === 'label' && scope.row.progress === 1"
             >
               <span @click="viewReport(scope.row)">{{ scope.row.label }}</span>
             </span>
             <span
-              v-if="scope.column.name === 'label' && scope.row.status !== '1'"
+              v-if="scope.column.name === 'label' && scope.row.progress !== 1"
             >
               <span>{{ scope.row.label }}</span>
             </span>
@@ -38,7 +38,7 @@
         </hite-main-table>
         <hite-beeper
           type="websocket"
-          topics="health_report_change"
+          topics="camera_inspect_record"
           @beep="refreshData"
         ></hite-beeper>
       </div>
