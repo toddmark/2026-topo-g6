@@ -4,7 +4,7 @@ export const getTableConfig = (config = {}) => {
   const tableConfig = {
     selectMode: "multi",
     refresh: {
-      topic: ['camera_inspect_rule']
+      topics: 'camera_inspect_rule'
     },
     columns: [
       {

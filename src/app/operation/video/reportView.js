@@ -36,7 +36,8 @@ export default {
         cameraMove: "&#xe6b5;", //  位移偏差 
         viewFreeze: "&#xe6bc;", //  画面冻结 
         lineNoise: "&#xe6b9;", //  条纹噪声 
-        color: "&#xe6b7;", //  色度异常 
+        color: "&#xe6b7;", //  色度异常
+        unknown: "&#xe6ce;", // 未检测
       }
     };
   },
@@ -54,6 +55,9 @@ export default {
   },
   created() {
     this.getData(this.$route.params.id);
+  },
+  mounted() {
+    window.addEventListener("themeChange", this.themeChange)
   },
   methods: {
     getData(id) {
@@ -88,6 +92,14 @@ export default {
     },
     initChart(element) {
       this.scoreChart = echarts.init(element, "hiteTheme");
+      this.refreshChart()
+    },
+    themeChange() {
+      this.$nextTick(() => {
+        this.refreshChart()
+      })
+    },
+    refreshChart() {
       const series = [
         {
           type: "bar",
@@ -117,7 +129,13 @@ export default {
               opacity: 1,
             },
           },
-          data: this.reportComputed.chartValue,
+          data: this.reportComputed.chartValue.map(i => ({
+            value: i,
+            label: {
+              color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+              show: i != 0
+            }
+          })),
         },
       ];
       this.scoreChartOption = {
@@ -144,11 +162,17 @@ export default {
             },
             axisLabel: {
               margin: 15,
+              color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
               hideOverlap: false,
               interval: 0,
               textStyle: {
                 fontSize: 14,
               },
+            },
+            axisLine: {
+              "lineStyle": {
+                "color": this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+              }
             },
           },
         ],
@@ -157,9 +181,22 @@ export default {
             type: "value",
             axisLabel: {
               margin: 15,
+              color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
               textStyle: {
                 fontSize: 14,
               },
+            },
+            axisTick: {
+              lineStyle: {
+                color: this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+              }
+            },
+            splitLine: {
+              lineStyle: {
+                color: [
+                  this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+                ]
+              }
             },
           },
         ],
@@ -229,13 +266,7 @@ export default {
       });
       for (let i = 0; i < chartValues.length; i++) {
         this.reportComputed.chartIndicator.push(chartIndicators[i]);
-        this.reportComputed.chartValue.push({
-          value: chartValues[i],
-          label: {
-            color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
-            show: chartValues[i] != 0
-          }
-        });
+        this.reportComputed.chartValue.push(chartValues[i]);
       }
     },
     goBack() {
@@ -405,4 +436,7 @@ export default {
       }, 100);
     },
   },
+  beforeDestroy() {
+    window.removeEventListener("themeChange", this.themeChange)
+  }
 };

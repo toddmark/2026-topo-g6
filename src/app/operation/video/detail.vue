@@ -77,7 +77,7 @@
                   <hite-col :span="24" class="category-list">
                     <hite-form-item label="诊断策略" prop="inspectStrategy">
                       <hite-checkbox-group v-model="form.inspectStrategy">
-                        <hite-checkbox v-for="item in $store.getters.dictionaryInfo['video_inspect_strategy'].options"
+                        <hite-checkbox v-for="item in $store.getters.dictionaryInfo['video_inspect_strategy'].options.filter(option => option.value !== 'unknown')"
                            :label="item.value" :key="item.id">
                            {{ item.label }}
                         </hite-checkbox>
@@ -238,7 +238,7 @@
                           <img-setting
                             ref="imgSetting"
                             v-model="form.styleConfig[5].value"
-                            category="health.qrcode"
+                            category="video.qrcode"
                             auto-commit
                             :imgSize="24"
                             :disabled="
