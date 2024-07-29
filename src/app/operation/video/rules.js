@@ -59,7 +59,7 @@ export default {
           this.$success("操作成功");
           this.closeSampling();
         } else {
-          this.$errorTip(`操作失败:${message}`);
+          this.$errorTip(`操作失败:${res.message}`);
         }
       }).catch(e => this.$errorTip(`操作失败:${e}`))
     },
