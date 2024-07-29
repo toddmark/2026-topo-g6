@@ -407,7 +407,6 @@
                     style="width: 300px"
                     v-if="scope.column.name == 'ntpServerIp'"
                     v-model="scope.row.ntpServerIp"
-                    :options="ports"
                   ></hite-ip>
                 </template>
               </hite-static-table>
@@ -435,8 +434,7 @@
                   <hite-ip
                     style="width: 300px"
                     v-if="scope.column.name == 'trapIp'"
-                    v-model="scope.row.syncNTP"
-                    :options="ports"
+                    v-model="scope.row.trapIp"
                   ></hite-ip>
                 </template>
               </hite-static-table>
@@ -663,8 +661,12 @@ export default {
       controlTab: "openPort",
       ports: [],
       form: {
+        openPort: "",
+        closePort: "",
+        closeSTP: "",
+        openSTP: "",
         portBindMac: [{ portName: "", bindMac: "" }],
-        configStaticRoute: [{ targetIp: "", mark: "", gateway: "" }],
+        configStaticRoute: [{ targetIp: "", mask: "", gateway: "" }],
         syncNTP: [{ ntpServerIp: "" }],
         configTrap: [{ trapIp: "" }],
         createUser: [{ username: "", password: "" }],
@@ -1082,6 +1084,29 @@ export default {
       this.model = model;
       this.getCredential();
       this.getPorts();
+      this.form = {
+        openPort: "",
+        closePort: "",
+        closeSTP: "",
+        openSTP: "",
+        portBindMac: [{ portName: "", bindMac: "" }],
+        configStaticRoute: [{ targetIp: "", mask: "", gateway: "" }],
+        syncNTP: [{ ntpServerIp: "" }],
+        configTrap: [{ trapIp: "" }],
+        createUser: [{ username: "", password: "" }],
+        configSNMP: [{ community: "", mask: "", ip: "" }],
+        qosControl: [{ portName: "", limitType: "", limitBandwidth: "" }],
+        aclControl: [
+          {
+            aclNum: "",
+            startIp: "",
+            startPort: "",
+            targetIp: "",
+            targetPort: "",
+            portName: "",
+          },
+        ],
+      };
     },
 
     getCredential() {
@@ -1145,7 +1170,6 @@ export default {
           this.controlTab
         )
       ) {
-        console.log("!!!", this.form[this.controlTab]);
         params.params = [
           {
             portName: this.formatPortName(this.form[this.controlTab]),
@@ -1170,6 +1194,7 @@ export default {
 
       resourceService.securityConfig(params).then((res) => {
         if (res.data) {
+          this.$success(res.message);
         } else {
           this.$errorTip(res.message);
         }

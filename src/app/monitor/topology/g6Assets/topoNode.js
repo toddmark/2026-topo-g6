@@ -52,7 +52,7 @@ const TopoNode = (options, unregister) => {
         let zoom = null;
         if (ref.config) {
           zoom = ref.config.zoom;
-          if (zoom < 0.1) {
+          if (zoom < 5 / (width || 50)) {
             whichImg = zoomImg[0];
           } else {
             whichImg = zoomImg[1];

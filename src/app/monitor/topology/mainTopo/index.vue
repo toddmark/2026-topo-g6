@@ -556,6 +556,8 @@ export default {
         this.$refs.errNotice.open("拓扑图已被删除");
         this.$emit("isBusy", false);
         return;
+      } else {
+        this.$refs.errNotice.close();
       }
 
       const initConfig = {};

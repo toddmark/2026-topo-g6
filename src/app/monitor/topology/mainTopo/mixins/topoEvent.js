@@ -160,7 +160,7 @@ export default {
                       const size = formatBytes(res.data[name]);
                       valueDom.innerHTML = size + '/s';
                     } else {
-                      valueDom.innerHTML = res.data[name];
+                      valueDom.innerHTML = res.data[name] || '--';
                     }
                   }
                   if (['fromId', 'toId'].includes(name)) {
@@ -168,7 +168,7 @@ export default {
                       return item.getModel().resourceId === res.data[name]
                     })
                     if (node.length > 0) {
-                      valueDom.innerHTML = node[0].getModel().config.resourceInfo.label;
+                      valueDom.innerHTML = node[0].getModel().config.resourceInfo.label || '--';
                     }
                   }
                   if (valueDom.innerHTML === "") {
@@ -250,7 +250,7 @@ export default {
 
 
           // if (!edgesCollect[item].some(item => item.config.hasParallelEdges)) {
-            G6.Util.processParallelEdges(edgesCollect[item], 60, "topo-quadratic");
+          G6.Util.processParallelEdges(edgesCollect[item], 60, "topo-quadratic");
           // }
 
         } else if (edgesCollect[item].length === 1 && edgesCollect[item][0].type === 'topo-quadratic') {
@@ -847,7 +847,10 @@ export default {
 
         if (evt.action === "zoom") {
           const currentZoom = this.graph.getZoom();
-          if (currentZoom > 0.1) {
+          let { nodeSize } = this.config;
+          nodeSize = nodeSize || 50;
+
+          if (currentZoom > (5 / nodeSize)) {
             zoomToActual = true;
           } else {
             zoomToActual = false;

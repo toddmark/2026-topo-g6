@@ -555,6 +555,12 @@ export default {
           this.currentTime = +new Date(this.currentTime);
           this.playNextTime = this.currentTime + this.interval * 1000;
           this.slider = this.currentTime;
+          if(this.currentTime > +new Date(this.form.timeRange[1])) {
+            clearInterval(this.playTimer);
+            this.play = false;
+            this.playTimer = null;
+            return;
+          }
 
           alarmPlayback({
             currentTime: this.currentTime,

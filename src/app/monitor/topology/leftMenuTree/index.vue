@@ -658,7 +658,12 @@ export default {
     },
 
     allowDrag(node) {
-      console.log("🚀 ~ allowDrag ~ node:", node);
+      if (node.data.name === "subnet") {
+        return false;
+      }
+      if (node.parent && node.parent.data.name === "subnet") {
+        return false;
+      }
       return true;
     },
 
