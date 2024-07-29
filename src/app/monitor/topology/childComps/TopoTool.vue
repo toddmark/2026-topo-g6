@@ -103,10 +103,10 @@
       ></el-divider>
 
       <!-- 对齐方式 -->
-      <el-tooltip key="alignType" content="对齐方式" placement="bottom">
+      <el-tooltip key="alignType" content="布局方式" placement="bottom">
         <span class="tools-item">
           <el-popover placement="bottom-start" trigger="click">
-            <div class="topo-tools-align-type-style">
+            <div class="topo-tools-align-type-style float-left">
               <p @click="changeAlignType(item)" v-for="item in alignOptions">
                 <span class="icon">
                   <hite-svg-theme :icon="item.icon || '#icon-yingyan'" />
@@ -115,6 +115,15 @@
               </p>
             </div>
             <hite-svg-theme slot="reference" :icon="'#icon-duiqifangshi1'" />
+
+            <div class="topo-tools-align-type-style float-left">
+              <p @click="changeLayoutType(item)" v-for="item in layoutOptions">
+                <span class="icon">
+                  <hite-svg-theme :icon="item.icon || '#icon-yingyan'" />
+                </span>
+                <span class="label"> {{ item.label }} </span>
+              </p>
+            </div>
           </el-popover>
         </span>
       </el-tooltip>
@@ -1471,6 +1480,9 @@ export default {
 <style lang="scss">
 .topo-tools-align-type-style {
   margin: 2px;
+  &.float-left {
+    float: left;
+  }
 
   p {
     padding-left: 12px;
