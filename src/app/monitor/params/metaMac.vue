@@ -38,10 +38,10 @@ export default {
       if(value === null || value === '') {
         callback(new Error('请输入mac'));
       } else {
-        var numReg = /^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$/
+        var numReg = /^([0-9A-Fa-f]{2}[:-]){2}([0-9A-Fa-f]{2})$/
         var numRe = new RegExp(numReg)
         if (!numRe.test(value)) {
-          callback(new Error('请输入正确的mac地址格式!'));
+          callback(new Error('请输入正确的mac识别!'));
         }
       }
       callback();
