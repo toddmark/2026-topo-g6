@@ -34,6 +34,18 @@ export default {
   computed: {
   },
   data() {
+    const validateMac = (rule, value, callback) => {
+      if(value === null || value === '') {
+        callback(new Error('请输入mac'));
+      } else {
+        var numReg = /^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$/
+        var numRe = new RegExp(numReg)
+        if (!numRe.test(value)) {
+          callback(new Error('请输入正确的mac地址格式!'));
+        }
+      }
+      callback();
+    };
     return {
       config: {
         columns: [],
@@ -51,7 +63,7 @@ export default {
         visible: false
       },
       rules: {
-        name: [{ required: true, message: "不能为空", trigger: "blur" }],
+        name: [{ required: true, validator: validateMac, trigger: "blur" }],
         value: [{ required: true, message: "不能为空", trigger: "blur" }],
       },
       modelOptions: [],
