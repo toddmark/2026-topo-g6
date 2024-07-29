@@ -45,11 +45,18 @@
             </hite-col>
             <hite-col :span="12">
               <hite-form-item label="用户名" prop="userName" key="userName">
-                <hite-input
-                  v-model="config.params.userName"
-                  placeholder="请输入"
-                  :maxlength="50"
-                ></hite-input>
+                <div class="credential-container">
+                  <hite-input
+                    v-model="config.params.userName"
+                    placeholder="请输入"
+                    :maxlength="50"
+                  ></hite-input>
+                  <div class="append">
+                    <div class="append-icon">
+                      <i class="iconfont" @click="openCredencial">&#xe693;</i>
+                    </div>
+                  </div>
+                </div>
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
@@ -116,11 +123,20 @@
         <v-xterm ref="vxterm" v-if="xtermVisiable" :config="config"></v-xterm>
       </div>
     </hite-dialog>
+
+    <credential-select
+      hidden
+      ref="credentialSelect"
+      protocol="ssh"
+      style="height: 25px; margin-top: -8px"
+      @select="handleCredentialSelect"
+    ></credential-select>
   </div>
 </template>
 
 <script>
 import { cloneDeep } from "lodash";
+import credentialSelect from "@/app/components/credential/select/index.vue";
 import toolService from "@/api/operation/toolService.js";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import ipPicker from "@/app/components/ip-picker/index.vue";
@@ -132,6 +148,7 @@ import vXterm from "../xterm/index.vue";
 
 export default {
   components: {
+    credentialSelect,
     samplingSelect,
     vXterm,
     ipPicker,
@@ -235,6 +252,9 @@ export default {
       this.result = false;
       this.closeTool();
     },
+    openCredencial() {
+      this.$refs.credentialSelect.openSelect();
+    },
     handleCredentialSelect(credential) {
       if (credential) {
         const parameters = getObject(credential.parameters);
@@ -280,6 +300,54 @@ export default {
 
 .dialog-wrapper {
   padding: 15px;
+}
+
+.credential-container {
+  display: flex;
+  .username-ipt {
+    flex: 1;
+    ::v-deep {
+      .el-input__inner {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+      }
+    }
+  }
+
+  .append {
+    background: transparent;
+    border: 1px solid var(--basic-border-color);
+    border-left: none;
+    color: #909399;
+    vertical-align: middle;
+    display: table-cell;
+    position: relative;
+    border-radius: 0 4px 4px 0;
+    padding: 0 20px 0 20px;
+    white-space: nowrap;
+    .append-icon {
+      margin-left: -20px;
+      margin-right: -20px;
+      padding-left: 12px;
+      padding-right: 12px;
+      height: 30px;
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-align: center;
+      -ms-flex-align: center;
+      align-items: center;
+      -webkit-box-pack: center;
+      -ms-flex-pack: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #39adff;
+      .iconfont {
+        font-size: 16px;
+        color: #39adff;
+      }
+    }
+  }
 }
 </style>
 

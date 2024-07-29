@@ -53,15 +53,15 @@ export default {
       this.sampling.id = row.id;
       this.sampling.visible = true;
     },
-    async executeRule() {
-      const { status, message } = await videoRuleService.executeRule(this.sampling.id, this.sampling.samplingAppId);
-      if (status === 200) {
-        this.$success("操作成功");
-        this.closeSampling();
-        // this.$refs.table.reloadData();
-      } else {
-        this.$errorTip(`操作失败:${message}`);
-      }
+    executeRule() {
+      videoRuleService.executeRule(this.sampling.id, this.sampling.samplingAppId).then(res => {
+        if (res.status === 200) {
+          this.$success("操作成功");
+          this.closeSampling();
+        } else {
+          this.$errorTip(`操作失败:${res.message}`);
+        }
+      }).catch(e => this.$errorTip(`操作失败:${e}`))
     },
     closeSampling() {
       this.sampling.visible = false;

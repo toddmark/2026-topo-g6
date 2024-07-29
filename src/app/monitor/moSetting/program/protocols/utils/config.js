@@ -51,6 +51,11 @@ export const getSSHConfig = () => {
         port: 22,
       },
     },
+    props: {
+      metaClass: void 0,
+      autoFetchCredential: false,
+      defaultResourceId: void 0,
+    },
   };
 };
 

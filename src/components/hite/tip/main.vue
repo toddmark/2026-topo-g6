@@ -3,7 +3,7 @@
     <div class="alert-display-text">
       <i class="el-icon-info"></i>
       <div class="alert-display-word">
-        <span>{{ text }}</span>
+        <slot></slot>
       </div>
     </div>
   </div>

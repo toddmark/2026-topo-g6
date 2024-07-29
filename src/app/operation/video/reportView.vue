@@ -213,7 +213,7 @@
   border-radius: 5px;
   background: var(--basic-bg-color);
   color: #2c3140;
-  width: 1200px;
+  width: 1250px;
   margin: 0 auto;
 }
 .report-header {

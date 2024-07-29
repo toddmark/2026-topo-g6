@@ -41,7 +41,7 @@ export default {
             },
           ],
         },
-        sort: { column: "updatedTime", order: "desc" },
+        sort: { column: "createdTime", order: "desc" },
       },
       page: [],
       multipleSelection: [],

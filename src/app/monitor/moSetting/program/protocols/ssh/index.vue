@@ -6,7 +6,15 @@
           <hite-row :span="24" :gutter="20" style="margin-right: 25px">
             <hite-col :span="12">
               <hite-form-item label="IP地址" prop="ip" key="ip">
-                <ip-picker v-model="config.params.ip" @selection-change="handleIpAddressChange"/>
+                <ip-picker
+                  v-model="config.params.ip"
+                  :meta="config.props.metaClass"
+                  need-fetch-credential
+                  :autoFetchCredential="config.props.autoFetchCredential"
+                  :defaultResourceId="config.props.defaultResourceId"
+                  :protocols="['ssh']"
+                  @resource-change="ipPickerResourceChange"
+                />
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
@@ -17,7 +25,14 @@
             </hite-col>
             <hite-col :span="12">
               <hite-form-item label="用户名" prop="parameters.username" key="parameters.username">
-                <hite-input v-model="config.params.parameters.username" placeholder="请输入" :maxlength="50"></hite-input>
+                <div class="credential-container">
+                  <hite-input v-model="config.params.parameters.username" placeholder="请输入" :maxlength="50"></hite-input>
+                  <div class="append">
+                    <div class="append-icon">
+                      <i class="iconfont" @click="openCredencial">&#xe693;</i>
+                    </div>
+                  </div>
+                </div>
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
@@ -48,20 +63,30 @@
         <hite-button :loading="started" @click="executeTool">执行</hite-button>
       </span>
     </hite-dialog>
+
+    <credential-select
+      hidden
+      ref="credentialSelect"
+      protocol="ssh"
+      style="height: 25px; margin-top: -8px"
+      @select="handleCredentialSelect"
+    ></credential-select>
   </div>
 </template>
 
 <script>
+import credentialSelect from "@/app/components/credential/select/index.vue";
 import programService from "@/api/monitor/programService";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import ipPicker from "@/app/components/ip-picker/index.vue";
 import { validateIp } from "@/components/hite/ip/rule";
-import { fetchCredential } from "@/app/components/protocols/utils/requestWrapper";
+import { getObject } from "@/utils/index";
 import { getDefaultConfig } from "../utils/config";
 import screen from "../screen/index.vue";
 
 export default {
   components: {
+    credentialSelect,
     samplingSelect,
     ipPicker,
     screen,
@@ -146,15 +171,27 @@ export default {
     addMessage(message) {
       this.messages.push(message);
     },
-    async handleIpAddressChange(selectedItem) {
-      const resourceId = selectedItem.id;
-      const res = await fetchCredential({ resourceId, type: "ssh" });
-
-      if (!res) return;
-
-      this.config.params.parameters.username = res.data.parameters.username;
-      this.config.params.parameters.password = res.data.parameters.password;
-      this.config.params.parameters.port = res.data.parameters.port;
+    openCredencial() {
+      this.$refs.credentialSelect.openSelect();
+    },
+    handleCredentialSelect(credential) {
+      if (credential) {
+        const parameters = getObject(credential.parameters);
+        this.config.params.parameters.username = parameters.username;
+        this.config.params.parameters.password = parameters.password;
+        this.config.params.parameters.port = parameters.port;
+      } else {
+        this.config.params.parameters.username = "";
+        this.config.params.parameters.password = "";
+        this.config.params.parameters.port = 22;
+        this.$nextTick(() => {
+          this.$refs.form.clearValidate();
+        });
+      }
+    },
+    ipPickerResourceChange({ credentials }) {
+      const { ssh: credential } = credentials;
+      this.handleCredentialSelect(credential);
     },
   },
 };
@@ -173,5 +210,53 @@ export default {
 
 .dialog-wrapper {
   padding: 15px;
+}
+
+.credential-container {
+  display: flex;
+  .username-ipt {
+    flex: 1;
+    ::v-deep {
+      .el-input__inner {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+      }
+    }
+  }
+
+  .append {
+    background: transparent;
+    border: 1px solid var(--basic-border-color);
+    border-left: none;
+    color: #909399;
+    vertical-align: middle;
+    display: table-cell;
+    position: relative;
+    border-radius: 0 4px 4px 0;
+    padding: 0 20px 0 20px;
+    white-space: nowrap;
+    .append-icon {
+      margin-left: -20px;
+      margin-right: -20px;
+      padding-left: 12px;
+      padding-right: 12px;
+      height: 30px;
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-align: center;
+      -ms-flex-align: center;
+      align-items: center;
+      -webkit-box-pack: center;
+      -ms-flex-pack: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #39adff;
+      .iconfont {
+        font-size: 16px;
+        color: #39adff;
+      }
+    }
+  }
 }
 </style>
