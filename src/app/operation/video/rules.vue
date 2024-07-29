@@ -40,11 +40,11 @@
         <hite-button @click="executeRule">开始执行</hite-button>
       </div>
     </hite-dialog>
-    <hite-beeper
+    <!-- <hite-beeper
       type="websocket"
       topics="camera_inspect_rule"
       @beep="refreshData"
-    ></hite-beeper>
+    ></hite-beeper> -->
   </div>
 </template>
 <script src="./rules.js">

@@ -36,7 +36,8 @@ export default {
         cameraMove: "&#xe6b5;", //  位移偏差 
         viewFreeze: "&#xe6bc;", //  画面冻结 
         lineNoise: "&#xe6b9;", //  条纹噪声 
-        color: "&#xe6b7;", //  色度异常 
+        color: "&#xe6b7;", //  色度异常
+        unknown: "&#xe6ce;", // 未检测
       }
     };
   },
