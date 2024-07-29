@@ -17,10 +17,16 @@
           ></el-step>
         </el-steps>
       </div>
-      <div v-if="[1, 2, 3].includes(activeStep)" class="tip-container">
-        <hite-tip
-          text="脚本下发仅限于配置下发到运行配置和当前配置，不支持将下发脚本写入到启动配置，所以脚本中会屏蔽save、write、copy run start等指令"
-        />
+      <div v-if="[0].includes(activeStep)" class="tip-container">
+        <hite-tip>
+          必须存在备份任务的资源才可执行脚本下发，下一步时，备份任务为无的资源将自动剔除，可返回创建备份任务或后续再单独执行。
+        </hite-tip>
+      </div>
+      <div v-else-if="[1, 2, 3].includes(activeStep)" class="tip-container">
+        <hite-tip>
+          脚本下发仅限于配置下发到运行配置和当前配置，不支持将下发脚本写入到启动配置，所以脚本中会屏蔽save、write、copy
+          run start等指令
+        </hite-tip>
       </div>
       <div class="content-container">
         <select-resource
@@ -73,7 +79,7 @@
   }
 
   .step-container {
-    background: #f6f6f6;
+    background: var(--step-bg);
     padding: 12px 0;
     ::v-deep {
       .el-step__title {

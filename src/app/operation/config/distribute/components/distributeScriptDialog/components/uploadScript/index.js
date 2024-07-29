@@ -42,5 +42,18 @@ export default {
 
       this.$emit("next");
     },
+    uploadFile() {
+      this.$refs.fileInput.click();
+    },
+    fileChange(e) {
+      const file = e.target.files[0];
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const content = e.target.result;
+
+        this.data.script = content;
+      };
+      reader.readAsText(file);
+    },
   },
 };

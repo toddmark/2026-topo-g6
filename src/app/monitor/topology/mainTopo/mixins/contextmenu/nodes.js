@@ -155,13 +155,29 @@ async function contextEvent(mainTopo, type, model) {
       mainTopo.downLinkConfig.model = model;
       break;
 
+    case "deviceControl":
+      mainTopo.$refs.deviceControl.showDialog(model);
+      break;
+
     default:
       // mainTopo.$message.info('click ' + type);
       break;
   }
 }
 
-function showContextMenu() {
+function showContextMenu(menuList, model) {
+  // !前端特殊处理的菜单逻辑
+  if (menuList) {
+    if (model.resourceClass === "hirschmann") {
+      menuList.push({
+        "id": "deviceControl",
+        "label": "设备管控",
+        "name": "deviceControl",
+        "checked": true
+      })
+    }
+  }
+
   setTimeout(() => {
     const menuContainer = document.getElementsByClassName("custom-topo-context")[0];
     menuContainer.style.opacity = 1;
@@ -245,7 +261,7 @@ export const getNodes = (mainTopo, item) => {
           }
 
           const menuContainer = document.getElementsByClassName("custom-topo-context")[0];
-          showContextMenu();
+          showContextMenu(originData, model);
           if (menuContainer) {
             const menuBody = menuContainer.firstElementChild;
             let key = Object.keys(menuBody.dataset)[0];
@@ -275,7 +291,7 @@ export const getNodes = (mainTopo, item) => {
 
       // 配置了右键菜单
       if (config.contextMenuInfo?.length > 0 && !config?.hasDeleted) {
-        showContextMenu();
+        showContextMenu(config.contextMenuInfo, model);
         config.contextMenuInfo.forEach(item => {
           if (item.checked) {
             result.push({
@@ -293,6 +309,7 @@ export const getNodes = (mainTopo, item) => {
       }
     }
   }
+
 
   return result;
 

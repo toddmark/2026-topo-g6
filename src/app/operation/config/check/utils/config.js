@@ -33,8 +33,7 @@ export const getManagementTableConfig = (params = {}) => {
           name: "configCheckBackup",
           params: [
             { paramKey: "id", key: "id" },
-            { paramKey: "ruleLabel", key: "ruleLabel" },
-            { paramKey: "ip", key: "ip" },
+            { paramKey: "resourceLabel", key: "resourceLabel" },
           ],
         },
       },

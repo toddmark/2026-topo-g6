@@ -32,10 +32,23 @@
         </hite-static-table>
       </div>
       <div class="script-container">
-        <MonacoEditor
-          :text.sync="data.script"
-          :options="{ readOnly: false }"
-        ></MonacoEditor>
+        <div class="btns-wrapper">
+          <hite-button @click="uploadFile">上传文件</hite-button>
+          <form ref="fileform" style="display: none">
+            <input
+              type="file"
+              accept=".cfg, .txt, .log, .config"
+              ref="fileInput"
+              @change="fileChange"
+            />
+          </form>
+        </div>
+        <div class="monaco-editor-wrapper">
+          <MonacoEditor
+            :text.sync="data.script"
+            :options="{ readOnly: false }"
+          ></MonacoEditor>
+        </div>
       </div>
     </div>
     <div class="next-btns">
@@ -57,6 +70,8 @@
       flex: 1;
     }
     .script-container {
+      display: flex;
+      flex-direction: column;
       padding: 12px 16px;
       border-left: 1px solid var(--basic-border-color);
       min-width: 500px;
@@ -66,11 +81,15 @@
           background: #f6f6f6;
         }
       }
+
+      .monaco-editor-wrapper {
+        flex: 1;
+      }
     }
   }
 
   .next-btns {
-    border-top: 1px solid #d9d9d9;
+    border-top: 1px solid var(--basic-border-color);
     padding: 3px 16px;
     display: flex;
     justify-content: flex-end;

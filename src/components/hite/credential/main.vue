@@ -511,7 +511,7 @@ export default {
         protocolInputType[`${option.value}PrivPass`] = "password";
         protocolInputType[`${option.value}AuthPass`] = "password";
       } else if (
-        ["ssh", "jdbc", "wmic", "winrm", "onvif"].includes(option.value)
+        ["ssh", "jdbc", "wmic", "winrm", "onvif", "telnet"].includes(option.value)
       ) {
         protocolInputType[`${option.value}User`] = "password";
         protocolInputType[`${option.value}Pwd`] = "password";
@@ -650,16 +650,19 @@ export default {
 
               if (allSuccess) {
                 this.$success(options);
+                this.data[type].status = 1;
               } else if (allFail) {
                 this.$error(options);
+                this.data[type].status = -1;
               } else {
                 this.$message.warning(options);
+                this.data[type].status = 1;
               }
             } else {
               this.$success({ dangerouslyUseHTMLString: true, message });
+              this.data[type].status = 1;
             }
 
-            this.data[type].status = 1;
           } else {
             // this.test.message = "测试失败:" + res.message;
             // this.test.result = -1;

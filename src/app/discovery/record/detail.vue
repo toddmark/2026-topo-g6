@@ -30,7 +30,7 @@
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="开始时间">
-                      <hite-show-time v-model="record.startTime"></hite-show-time>      
+                      <hite-show-time v-model="record.startTime"></hite-show-time>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -68,7 +68,27 @@
                             <hite-main-table ref="table" v-if="tableLoaded" v-model="tableConfig" :page="page"
                               @load="loadPage" style="height: calc(100vh - 480px);">
                               <template #headers>
-                                <hite-button @click="batchImport">入库</hite-button>
+                                <hite-button
+                                  :loading="importProgressData.loading"
+                                  @click="batchImport"
+                                  >入库</hite-button
+                                >
+                                <div
+                                  v-if="importProgressData.showProgress"
+                                  class="import-progress"
+                                >
+                                  <i v-if="importProgressData.loading" class="el-icon-loading"></i>
+                                  <span v-if="importProgressData.total > 0"
+                                    >当前共{{
+                                      importProgressData.total
+                                    }}个资源执行入库，</span
+                                  >
+                                  <span
+                                    >已成功入库{{
+                                      importProgressData.successCount
+                                    }}个</span
+                                  >
+                                </div>
                               </template>
                             </hite-main-table>
                           </el-scrollbar>
@@ -82,7 +102,7 @@
                     :style="$$theme == 'dark' ? { 'background-color': '#171717' } : {}">
                     <div
                       style="height:  calc(100vh - 480px); width: 100%; margin-left:8px; margin-top:8px; overflow:auto;">
-                      <span style="overflow-wrap: break-word; 
+                      <span style="overflow-wrap: break-word;
                         font-size: 14px; text-align: left; line-height: 22px;">
                         <template v-for="(message, index) in messages">
                           <span :style="$$theme == 'dark' ? { 'color': '#FFFFFF' } : {}" :key="index">{{
@@ -113,6 +133,12 @@
       @beep="refresh"></hite-beeper>
     <hite-beeper :id="'discovery_timmer_' + $route.params.id" v-if="this.record.status === 'processing'" :type="'timer'"
       :timeout="1" @beep="refreshCost"></hite-beeper>
+    <hite-beeper
+      v-if="importProgressData.loading"
+      type="timer"
+      :timeout="5"
+      @beep="getImportProgress"
+    ></hite-beeper>
   </div>
 </template>
 
@@ -143,6 +169,23 @@
       height: 32px;
       display: flex;
       align-items: center;
+    }
+  }
+  .import-progress {
+    float: left;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    padding: 5px 10px;
+    margin-left: 4px;
+    background: var(--discoveryRecord-detail-progress-import-tip-bg);
+    color: var(--basic-font-color);
+    border-radius: 4px;
+    .el-icon-loading {
+      font-size: 16px;
+      margin-right: 4px;
     }
   }
 }

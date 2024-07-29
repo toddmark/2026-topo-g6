@@ -11,7 +11,7 @@
       </div>
       <div slot="rightside" class="rightsideBody">
         <section class="right-flexible-wrapper">
-          <hite-main-table ref="table" v-model="tableConfig" v-loading="ifPageLoading" :page="page" @load="loadPage">
+          <hite-main-table ref="table" v-model="tableConfig" v-loading="ifPageLoading" :page="page" @load="loadPage" :immediate="false">
             <template #headers>
               <hite-button v-if="ifShowReadBtn" key="haveRead" @click="batchRead">已读</hite-button>
               <hite-button key="delete" @click="batchDel">删除</hite-button>

@@ -6,6 +6,12 @@
     <el-form-item label="名称">
       <label-setting v-model="element"></label-setting>
     </el-form-item>
+    <el-form-item label="样式">
+      <el-radio-group v-model="element.parameters.type">
+        <el-radio label="radio">默认</el-radio>
+        <el-radio label="button">按钮</el-radio>
+      </el-radio-group>
+    </el-form-item>
     <el-form-item label="权限">
       <el-checkbox v-model="element.readonly">只读</el-checkbox>
       <el-checkbox v-model="element.hidden">隐藏</el-checkbox>

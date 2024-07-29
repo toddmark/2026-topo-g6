@@ -11,12 +11,12 @@
         <div class="outer-line" ref="healthViewReportContent">
           <watermark
             ref="watermark"
-            :input-text="report.healthReportStyle[2].value"
+            :input-text="report.styleConfig[2].value"
             v-if="
-              report.healthReportStyle &&
-              report.healthReportStyle.length &&
-              report.healthReportStyle[2].enable &&
-              report.healthReportStyle[2].value
+              report.styleConfig &&
+              report.styleConfig[2] &&
+              report.styleConfig[2].enable &&
+              report.styleConfig[2].value
             "
           />
           <div class="health-view-report-content">
@@ -30,20 +30,20 @@
                   <div
                     class="report-company"
                     v-if="
-                      report.healthReportStyle &&
-                      report.healthReportStyle.length &&
-                      report.healthReportStyle[1].enable &&
-                      report.healthReportStyle[1].value
+                      report.styleConfig &&
+                      report.styleConfig[1] &&
+                      report.styleConfig[1].enable &&
+                      report.styleConfig[1].value
                     "
                   >
-                    单&emsp;&emsp;位: {{ report.healthReportStyle[1].value }}
+                    单&emsp;&emsp;位: {{ report.styleConfig[1].value }}
                   </div>
                   <div class="report-time">
                     生成时间:
-                    {{ __formatTime(report.reportTime, "YYYY-MM-DD HH:mm:ss") }}
+                    {{ __formatTime(report.createdTime, "YYYY-MM-DD HH:mm:ss") }}
                   </div>
                   <div class="report-count">
-                    共扫描了 {{ report.deviceCount }} 台设备，有&nbsp;<span
+                    共扫描了 {{ report.result && report.result.total }} 台设备，有&nbsp;<span
                       class="low-score"
                       style="color: #fc3c3c"
                       >{{ reportComputed.issueCount }}</span
@@ -72,10 +72,10 @@
               v-if="reportComputed.issueCount > 0"
               style="display: flex; flex-direction: column"
             >
-              <template v-for="category in report.categoryList">
+              <template v-for="category in report.result.resultList">
                 <div
-                  v-if="category.itemList && category.itemList.length"
-                  :key="category.name"
+                  v-if="category.ipList && category.ipList.length"
+                  :key="category.inspectStrategy"
                   class="report-detail"
                 >
                   <div
@@ -86,12 +86,7 @@
                       padding-bottom: 11px;
                     "
                   >
-                    <img
-                      :src="
-                        '/static/images/health/health_' + category.name + '.svg'
-                      "
-                      style="width: 16px; height: 16px"
-                    />
+                    <i class="iconfont" style="font-size: 16px; line-height: 22px; color: #45B1FF;" v-html="typeIcon[category.inspectStrategy]"></i>
                     <span
                       class="category-label"
                       style="
@@ -101,54 +96,32 @@
                         line-height: 22px;
                         padding-left: 8px;
                       "
-                      >{{ category.description }}</span
+                      >{{ category.label }}</span
                     >
                   </div>
-                  <template v-for="item in category.itemList">
-                    <div
-                      v-if="item.ipList && item.ipList.length"
-                      :key="item.name"
-                      class="item"
-                      style="display: flex; padding-bottom: 10px"
+                  <div
+                    :key="category.inspectStrategy"
+                    class="item"
+                    style="display: flex; padding-bottom: 10px"
+                  >
+                    <span
+                      style="
+                        padding-left: 8px;
+                        display: flex;
+                        flex-wrap: wrap;
+                      "
                     >
-                      <img
-                        :src="'/static/images/health/health_point.svg'"
-                        style="
-                          width: 16px;
-                          height: 16px;
-                          padding: 8px 5px 2px 5px;
-                        "
-                      />
-                      <span
-                        style="
-                          padding-left: 8px;
-                          display: flex;
-                          flex-wrap: wrap;
-                        "
-                      >
-                        <span
-                          class="item-label"
-                          style="
-                            display: flex;
-                            font-size: 14px;
-                            font-weight: 400;
-                            color: var(--basic-font-color);
-                            line-height: 22px;
-                          "
-                          >{{ item.label }}：</span
-                        >
-                        <span v-for="ip in item.ipList" :key="ip" class="ip">{{
-                          ip
-                        }}</span>
-                      </span>
-                    </div>
-                  </template>
+                      <span v-for="ip in category.ipList" :key="ip" class="ip">{{
+                        ip
+                      }}</span>
+                    </span>
+                  </div>
                 </div>
               </template>
             </div>
             <div
               class="report-details"
-              v-if="reportComputed.issueCount === 0"
+              v-else-if="reportComputed.issueCount === 0"
               style="display: flex; flex-direction: column; align-items: center"
             >
               <img
@@ -162,16 +135,16 @@
                 class="avatar"
                 style="display: flex; margin-top: 19px; margin-bottom: 5px"
                 v-if="
-                  report.healthReportStyle &&
-                  report.healthReportStyle.length &&
-                  report.healthReportStyle[5].enable &&
-                  report.healthReportStyle[5].value
+                  report.styleConfig &&
+                  report.styleConfig[5] &&
+                  report.styleConfig[5].enable &&
+                  report.styleConfig[5].value
                 "
               >
                 <img-setting
                   ref="imgSetting"
-                  v-model="report.healthReportStyle[5].value"
-                  category="health.qrcode"
+                  v-model="report.styleConfig[5].value"
+                  category="video.qrcode"
                   auto-commit
                   :imgSize="24"
                   :disabled="true"
@@ -180,24 +153,24 @@
               <div
                 class="hotline"
                 v-if="
-                  report.healthReportStyle &&
-                  report.healthReportStyle.length &&
-                  report.healthReportStyle[3].enable &&
-                  report.healthReportStyle[3].value
+                  report.styleConfig &&
+                  report.styleConfig[3] &&
+                  report.styleConfig[3].enable &&
+                  report.styleConfig[3].value
                 "
               >
-                技术支持: {{ report.healthReportStyle[3].value }}
+                技术支持: {{ report.styleConfig[3].value }}
               </div>
               <div
                 class="distributor"
                 v-if="
-                  report.healthReportStyle &&
-                  report.healthReportStyle.length &&
-                  report.healthReportStyle[4].enable &&
-                  report.healthReportStyle[4].value
+                  report.styleConfig &&
+                  report.styleConfig[4] &&
+                  report.styleConfig[4].enable &&
+                  report.styleConfig[4].value
                 "
               >
-                报告出品: {{ report.healthReportStyle[4].value }}
+                报告出品: {{ report.styleConfig[4].value }}
               </div>
             </div>
           </div>
@@ -240,9 +213,8 @@
   border-radius: 5px;
   background: var(--basic-bg-color);
   color: #2c3140;
-  width: 1200px;
+  width: 1250px;
   margin: 0 auto;
-  padding: 0 50px;
 }
 .report-header {
   margin-top: 70px;
@@ -255,15 +227,14 @@
   display: flex;
 }
 .report-title-container {
-  width: 511px;
+  width: 479px;
   display: flex;
   flex-direction: column;
-  margin-left: 19px;
+  margin-left: 51px;
 }
 .report-title-up {
   display: flex;
   flex-direction: column;
-  padding-left: 30px;
   padding-top: 27px;
 }
 .report-title {

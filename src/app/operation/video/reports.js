@@ -1,7 +1,7 @@
 import videoReportService from "@/api/operation/videoReportService.js";
 
 export default {
-  name: "VideoReports",
+  name: "videoReports",
   components: {},
   computed: {},
   data() {
@@ -15,34 +15,33 @@ export default {
             type: "template",
             router: { name: "videoReportView", params: "id" },
           },
-          { name: "healthRuleLabel", label: "健康规则", search: false },
-          { name: "reportTime", label: "生成时间", type: Date },
+          { name: "ruleName", label: "诊断规则", search: false },
+          { name: "createdTime", label: "生成时间", type: Date },
           { name: "duration", label: "总耗时(秒)", search: false },
           {
-            name: "status",
+            name: "progress",
             label: "执行结果",
             type: "template",
             options: [
-              { value: "0", label: "失败" },
-              { value: "1", label: "成功" },
-              { value: "2", label: "执行中" },
+              { value: 0, label: "执行中" },
+              { value: 1, label: "成功" },
+              { value: 2, label: "失败" },
             ],
           },
         ],
         operation: {
           width: 60,
           actions: [
-            // {name: "view", label: "查看", icon: "eye-open", act: this.viewReport},
             {
               name: "del",
               label: "删除",
               icon: "delete",
-              permission: "health:report:del",
+              permission: "video:report:del",
               act: this.delReport,
             },
           ],
         },
-        sort: { column: "updatedTime", order: "desc" },
+        sort: { column: "createdTime", order: "desc" },
       },
       page: [],
       multipleSelection: [],
@@ -51,12 +50,13 @@ export default {
   created() {},
   methods: {
     queryReports(config) {
-      videoReportService.queryReports(config).then((res) => {
-        console.log("🚀 ~ videoReportService.queryReports ~ config:", config);
+      videoReportService.queryRecordList(config).then((res) => {
         if (res.status === 200) {
           res.data.rows.forEach((row) => {
-            if (row.duration <= 0) {
-              row.duration = 1;
+            if(row.endTime && row.createdTime) {
+              this.$set(row, 'duration', parseInt((row.endTime - row.createdTime) / 1000))
+            } else {
+              this.$set(row, 'duration', null)
             }
           });
           this.page = res.data.rows;
@@ -73,7 +73,7 @@ export default {
         type: "warning",
       })
         .then(() => {
-          videoReportService.delReport(ids).then((res) => {
+          videoReportService.deleteRecord(ids).then((res) => {
             if (res.status === 200) {
               this.$deleteInfo(res.data);
               this.$refs.table.reloadData();
@@ -112,12 +112,12 @@ export default {
       });
     },
     changeStatusColor(status) {
-      if (status === "0") {
-        return "failed";
-      } else if (status === "1") {
+      if (status === 0) {
+        return "executing";
+      } else if (status === 1) {
         return "succeed";
       } else {
-        return "executing";
+        return "failed";
       }
     },
     refreshData() {

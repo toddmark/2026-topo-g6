@@ -3,61 +3,106 @@
     <left-right-template :leftWidth="260" height="100%">
       <div class="leftsideBody" slot="leftside">
         <div class="search-wrapper">
-          <hite-input placeholder="关键字查询" v-model="filterText" class="search-input">
+          <hite-input
+            placeholder="关键字查询"
+            v-model="filterText"
+            class="search-input"
+          >
             <div class="search-suffix" slot="suffix">
-              <i class="iconfont" style="width: 14px; height: 14px; opacity: 0.6; filter: alpha(opacity=60);" :style=" $$theme == 'dark'? 'color: #FFFFFF': 'color: #8C8C8C'">&#xe683;</i>
+              <i
+                class="iconfont"
+                style="
+                  width: 14px;
+                  height: 14px;
+                  opacity: 0.6;
+                  filter: alpha(opacity=60);
+                "
+                :style="$$theme == 'dark' ? 'color: #FFFFFF' : 'color: #8C8C8C'"
+                >&#xe683;</i
+              >
             </div>
           </hite-input>
-          <div class="btn-wrapper" title="新增" key="add" v-if="$hasPermission('knowledge:tag:add')" @click="addRootNode">
-            <i class="iconfont" style="width: 16px; height: 16px;"
-              :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'">&#xe623;</i>
-          </div>
-          <div class="btn-wrapper btn-wrapper--save" :class="{disabled: !unsave}" title="保存" key="save" v-if="editable" @click="save"
-            v-loading="editLoading">
-            <i class="iconfont" style="width: 16px; height: 16px;"
-              :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'">&#xe67f;</i>
-          </div>
-          <div class="btn-wrapper" title="返回" key="back" v-if="editable" @click="exitEditing">
-            <i class="iconfont" style="font-size: 16px;width: 16px; height: 16px;"
-              :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'">&#xe68f;</i>
-          </div>
-          <div class="btn-wrapper" title="编辑" key="edit" v-if="!editable && $hasPermission('knowledge:tag:edit')" @click="edit">
-            <i class="iconfont" style="width: 16px; height: 16px;"
-              :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'">&#xe68a;</i>
+          <div
+            class="btn-wrapper"
+            title="新增"
+            key="add"
+            v-if="$hasPermission('knowledge:tag:add')"
+            @click="addRootNode"
+          >
+            <i
+              class="iconfont"
+              style="width: 16px; height: 16px"
+              :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'"
+              >&#xe623;</i
+            >
           </div>
         </div>
         <div class="left-flexible-wrapper">
-          <hite-tree class="filter-tree" node-key="id" default-expand-all :data="treeData" :props="defaultProps"
-            :highlight-current="true" :expand-on-click-node="false" :draggable="editable" :filter-node-method="(value, data, node) => this.$filterNode(value, data, node, defaultProps.label)"
-            :render-content="renderContent" @node-click="beforeGetNodeInfo" ref="tree">
+          <hite-tree
+            class="filter-tree"
+            node-key="id"
+            default-expand-all
+            :data="treeData"
+            :props="defaultProps"
+            :highlight-current="true"
+            :expand-on-click-node="false"
+            :filter-node-method="
+              (value, data, node) =>
+                this.$filterNode(value, data, node, defaultProps.label)
+            "
+            :render-content="renderContent"
+            @node-click="beforeGetNodeInfo"
+            ref="tree"
+          >
           </hite-tree>
         </div>
-
       </div>
       <div v-if="showContent" class="rightsideCollapseBody" slot="rightside">
         <section class="right-flexible-wrapper">
-          <hite-form :model="editForm" :rules="editable ? editRules : null" label-position="right" label-width="120px"
-            ref="editForm" class="content-form">
+          <div class="btns-wrapper">
+            <hite-button @click="save" :disabled="!unsave">保存</hite-button>
+          </div>
+          <hite-form
+            :model="editForm"
+            :rules="editRules"
+            label-position="right"
+            label-width="120px"
+            ref="editForm"
+            class="content-form"
+          >
             <hite-collapse>
               <hite-collapse-item title="基本信息" name="1">
                 <main class="content">
                   <el-row>
                     <el-col :span="12">
                       <hite-form-item label="标签名称" prop="label">
-                        <hite-input v-model="editForm.label" :maxlength="50" disabled></hite-input>
+                        <hite-input
+                          v-model="editForm.label"
+                          :maxlength="50"
+                          disabled
+                        ></hite-input>
                       </hite-form-item>
                     </el-col>
                     <el-col :span="12">
                       <hite-form-item label="标记" prop="flag">
-                        <hite-select v-model="editForm.flag" enum="system_flag" disabled></hite-select>
+                        <hite-select
+                          v-model="editForm.flag"
+                          enum="system_flag"
+                          disabled
+                        ></hite-select>
                       </hite-form-item>
                     </el-col>
                   </el-row>
                   <el-row>
                     <el-col :span="24">
                       <hite-form-item label="描述">
-                        <hite-input type="textarea" :rows="2" :placeholder="editable ? '请输入' : ''"
-                          v-model="editForm.description" :maxlength="500" :readonly="!editable">
+                        <hite-input
+                          type="textarea"
+                          :rows="2"
+                          placeholder="请输入"
+                          v-model="editForm.description"
+                          :maxlength="500"
+                        >
                         </hite-input>
                       </hite-form-item>
                     </el-col>
@@ -71,11 +116,26 @@
     </left-right-template>
 
     <!-- 新增时提示必填项 -->
-    <hite-dialog title="知识标签" :visible.sync="dialogAddVisible" width="30%" @close="cancelDialogAdd">
-      <hite-form :model="addForm" :rules="addRules" label-position="right" label-width="120px" ref="addForm"
-        class="dialog-form">
+    <hite-dialog
+      title="知识标签"
+      :visible.sync="dialogAddVisible"
+      width="30%"
+      @close="cancelDialogAdd"
+    >
+      <hite-form
+        :model="addForm"
+        :rules="addRules"
+        label-position="right"
+        label-width="120px"
+        ref="addForm"
+        class="dialog-form"
+      >
         <hite-form-item label="标签名称" prop="label">
-          <hite-input v-model="addForm.label" :maxlength="50" placeholder="请输入"></hite-input>
+          <hite-input
+            v-model="addForm.label"
+            :maxlength="50"
+            placeholder="请输入"
+          ></hite-input>
         </hite-form-item>
         <!-- <hite-form-item label="标记" prop="flag">
           <hite-select v-model="addForm.flag" enum="system_flag" disabled></hite-select>
@@ -87,21 +147,27 @@
       </hite-form>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="cancelDialogAdd">取消</hite-button>
-        <hite-button @click="saveDialogAdd" :loading="addLoading">保存</hite-button>
+        <hite-button @click="saveDialogAdd" :loading="addLoading"
+          >保存</hite-button
+        >
       </div>
     </hite-dialog>
-    <hite-beeper type="websocket" topics="knowledge_tag_change" @beep="refresh"></hite-beeper>
+    <hite-beeper
+      type="websocket"
+      topics="knowledge_tag_change"
+      @beep="refresh"
+    ></hite-beeper>
   </div>
 </template>
 
-<script src="./index.js">
-</script>
+<script src="./index.js"></script>
 
 <style lang="scss" scoped>
 .org-container {
   .search-wrapper {
     display: flex;
     align-items: center;
+    margin-bottom: 8px;
 
     .search-input {
       flex-grow: 1;

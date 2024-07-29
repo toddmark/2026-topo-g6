@@ -3,9 +3,12 @@ export const getTableConfig = (config = {}) => {
 
   const tableConfig = {
     selectMode: "multi",
+    refresh: {
+      topics: 'camera_inspect_rule'
+    },
     columns: [
       {
-        name: "label",
+        name: "ruleName",
         label: "规则名称",
         type: "router",
         router: { name: "videoRuleDetail", params: "id" },
@@ -15,9 +18,9 @@ export const getTableConfig = (config = {}) => {
         label: "执行状态",
         type: "template",
         options: [
-          { value: "0", label: "执行失败" },
-          { value: "1", label: "未执行" },
-          { value: "2", label: "进行中" },
+          { value: 0, label: "执行失败" },
+          { value: 1, label: "未执行" },
+          { value: 2, label: "执行中" },
         ],
       },
       { name: "flag", label: "标记", type: "enum", enum: "system_flag" },
@@ -30,30 +33,30 @@ export const getTableConfig = (config = {}) => {
           name: "execute",
           label: "执行",
           icon: "&#xe630;",
-          permission: "health:rule:exec",
-          act: vueComp.executeRule,
+          permission: "video:rule:exec",
+          act: vueComp.popExecute,
           validate: (row) => {
-            return row.status !== "2"; //非执行中
+            return row.status !== 2; //非执行中
           },
         },
         {
           name: "edit",
           label: "编辑",
           icon: "edit",
-          permission: "health:rule:edit",
+          permission: "video:rule:edit",
           act: vueComp.editRule,
           validate: (row) => {
-            return row.status !== "2" && row.flag === "1"; //非执行中 且 自定义
+            return row.status !== 2 && row.flag === "1"; //非执行中 且 自定义
           },
         },
         {
           name: "del",
           label: "删除",
           icon: "delete",
-          permission: "health:rule:del",
+          permission: "video:rule:del",
           act: vueComp.delRule,
           validate: (row) => {
-            return row.status !== "2" && row.flag === "1"; //非执行中 且 自定义
+            return row.status !== 2 && row.flag === "1"; //非执行中 且 自定义
           },
         },
       ],
@@ -107,24 +110,26 @@ export const getVideoReportStyle = () => {
 
 export const getDefaultForm = ({ vueIns }) => {
   return {
-    label: "",
+    ruleName: "",
     description: "",
-    resourceType: "all",
-    categoryList: vueIns.$store.getters.dictionaryInfo[
+    resourceConf: {
+      resourceType: "all",
+      resourceIdList: [],
+      ipList: [],
+    },
+    inspectStrategy: vueIns.$store.getters.dictionaryInfo[
       "video_inspect_strategy"
     ].options.map((item) => item.value),
-    resourceIdList: [],
-    ipList: [],
     flag: "1",
-    videoReportStyle: getVideoReportStyle(),
+    styleConfig: getVideoReportStyle(),
   };
 };
 
 const hasResource = ({ form }) => {
   return (
-    form.resourceType !== "custom" ||
-    (form.resourceIdList && form.resourceIdList.length) ||
-    (form.ipList && form.ipList.length)
+    form.resourceConf.resourceType !== "custom" ||
+    (form.resourceConf.resourceIdList && form.resourceConf.resourceIdList.length) ||
+    (form.resourceConf.ipList && form.resourceConf.ipList.length)
   );
 };
 
@@ -143,21 +148,21 @@ const checkResource = ({ vueIns, callback }) => {
 
 export const getRules = ({ vueIns }) => {
   return {
-    label: [{ required: true, message: "不能为空", trigger: "blur" }],
-    resourceIdList: [
+    ruleName: [{ required: true, message: "不能为空", trigger: "blur" }],
+    'resourceConf.resourceIdList': [
       {
         validator: (rule, value, callback) =>
           checkResource({ vueIns, callback }).then(() =>
-            vueIns.$refs.form.clearValidate("ipList")
+            vueIns.$refs.form.clearValidate("resourceConf.ipList")
           ),
         trigger: "change",
       },
     ],
-    ipList: [
+    'resourceConf.ipList': [
       {
         validator: (rule, value, callback) =>
           checkResource({ vueIns, callback }).then(() =>
-            vueIns.$refs.form.clearValidate("resourceIdList")
+            vueIns.$refs.form.clearValidate("resourceConf.resourceIdList")
           ),
         trigger: "change",
       },

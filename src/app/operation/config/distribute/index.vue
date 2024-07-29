@@ -21,14 +21,14 @@
               @click="openRestoreDialog"
               >配置恢复</hite-button
             >
-            <hite-tip
-              style="float: left; margin-left: 8px"
-              text="必须存在备份任务的资源才可以执行配置恢复"
-            />
+            <hite-tip style="float: left; margin-left: 8px">
+              必须存在备份任务的资源才可以执行配置恢复
+            </hite-tip>
           </template>
           <template slot-scope="scope" slot="row">
             <span
               v-if="scope.column.name === 'config'"
+              :title="`查看${scope.column.label}`"
               @click="
                 () =>
                   openConfigFileDialog({
@@ -47,6 +47,7 @@
             <span v-else-if="scope.column.name === 'beforeStartup'">
               <span
                 v-if="scope.column.name === 'beforeStartup'"
+                :title="`查看${scope.column.label}`"
                 @click="
                   () =>
                     openConfigFileDialog({
@@ -66,6 +67,7 @@
             <span v-else-if="scope.column.name === 'beforeRunning'">
               <span
                 v-if="scope.column.name === 'beforeRunning'"
+                :title="`查看${scope.column.label}`"
                 @click="
                   () =>
                     openConfigFileDialog({
@@ -84,6 +86,7 @@
             </span>
             <span
               v-else-if="scope.column.name === 'afterRunning'"
+              :title="`查看${scope.column.label}`"
               @click="
                 () =>
                   openConfigFileDialog({

@@ -126,7 +126,11 @@ export default {
                 message: "保存成功",
                 type: 'success'     
               });
-              this.$toPage({ name: this.localName.replace('Edit','') }, true)
+              this.getData().then(() => {
+                this.$nextTick(() => {
+                  this.unsave = false
+                })
+              })
             } else
               this.$error("更新失败", res.message)
           })

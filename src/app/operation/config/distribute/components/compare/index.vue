@@ -5,10 +5,8 @@
         <div class="main-content">
           <div class="btns">
             <slot name="prev-btns"></slot>
-            <hite-button :loading="exporting" @click="exportResult"
-              >导出对比结果</hite-button
-            >
             <hite-form
+              class="choose-form"
               :model="chooseForm"
               label-width="42px"
               style="padding-left: 10px; overflow: hidden"
@@ -43,6 +41,9 @@
                 ></hite-select>
               </hite-form-item>
             </hite-form>
+            <hite-button class="export-btn" :loading="exporting" @click="exportResult"
+              >导出对比结果</hite-button
+            >
           </div>
           <div v-if="loaded" class="monaco-container">
             <div class="compare-monaco-diff">
@@ -80,10 +81,23 @@
       display: flex;
       flex-direction: column;
       .btns {
+        display: flex;
+        .choose-form {
+          .el-form-item {
+            &:last-child {
+              padding-right: 0 !important;
+              margin-right: 0;
+            }
+          }
+        }
+
+        .export-btn {
+          margin-left: 8px;
+        }
+
         ::v-deep {
           .el-button {
             height: 32px;
-            float: left;
           }
         }
         &::after {

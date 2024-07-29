@@ -217,6 +217,7 @@ export default {
       line-height: 20px;
       min-width: 20px;
       padding: 0 4px;
+      background-color: #F84040;
     }
   }
   .msg-wrapper {

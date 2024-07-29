@@ -246,6 +246,9 @@ body.dark {
   --vcrontab-el-tabs__item-active-after-color: #147BF4;
   --vcrontab-popup-result-bg-color: #424753;
 
+  //* step
+  --step-bg: #4D5260;
+
   //* 面板
   --memory-progress-outer-bg: #5B606D;
   --alarm-alarm-item-body-content-bg: #343844;
@@ -265,6 +268,7 @@ body.dark {
 
   //* 发现结果详情
   --discoveryRecord-detail-progress-outer-bg: #4D5260;
+  --discoveryRecord-detail-progress-import-tip-bg: rgba(20,137,244,0.1);
 
   //* 角色详情页
   --roleinfo-left-tab-bg-color: #414654;

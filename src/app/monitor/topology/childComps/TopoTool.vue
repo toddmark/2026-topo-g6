@@ -89,6 +89,72 @@
         </span>
       </el-tooltip>
 
+      <!-- 快照 -->
+      <el-tooltip key="snapshot" content="快照" placement="bottom">
+        <span @click="clickToolItem('snapshot')" class="tools-item">
+          <hite-svg-theme :icon="'#icon-kuaizhao'" />
+        </span>
+      </el-tooltip>
+
+      <el-divider
+        v-if="isEdit"
+        class="tools-divider"
+        direction="vertical"
+      ></el-divider>
+
+      <!-- 对齐方式 -->
+      <el-tooltip key="alignType" content="布局方式" placement="bottom">
+        <span class="tools-item">
+          <el-popover placement="bottom-start" trigger="click">
+            <div class="topo-tools-align-type-style float-left">
+              <p @click="changeAlignType(item)" v-for="item in alignOptions">
+                <span class="icon">
+                  <hite-svg-theme :icon="item.icon || '#icon-yingyan'" />
+                </span>
+                <span class="label"> {{ item.label }} </span>
+              </p>
+            </div>
+            <hite-svg-theme slot="reference" :icon="'#icon-duiqifangshi1'" />
+
+            <div class="topo-tools-align-type-style float-left">
+              <p @click="changeLayoutType(item)" v-for="item in layoutOptions">
+                <span class="icon">
+                  <hite-svg-theme :icon="item.icon || '#icon-yingyan'" />
+                </span>
+                <span class="label"> {{ item.label }} </span>
+              </p>
+            </div>
+          </el-popover>
+        </span>
+      </el-tooltip>
+
+      <!-- 全局配置 -->
+      <el-tooltip key="global-config" content="全局配置" placement="bottom">
+        <span class="tools-item" @click="clickToolItem('globalConfig')">
+          <hite-svg-theme :icon="'#icon-quanjushezhi'" />
+        </span>
+      </el-tooltip>
+
+      <fragment v-if="isEdit">
+        <!-- 背景设置 -->
+        <el-tooltip key="bgSet" content="背景设置" placement="bottom">
+          <span @click="clickToolItem('bgSet')" class="tools-item">
+            <hite-svg-theme :icon="'#icon-beijingshezhi'" />
+          </span>
+        </el-tooltip>
+        <!-- 设置大小 -->
+        <el-tooltip
+          key="sizeSet"
+          content="尺寸设置"
+          placement="bottom"
+          v-if="false"
+        >
+          <span @click="clickToolItem('sizeSet')" class="tools-item">
+            <hite-svg-theme :icon="'#icon-beijingshezhi'" />
+          </span>
+        </el-tooltip>
+      </fragment>
+
       <!-- 拓扑告警 -->
       <el-tooltip key="topoAlarm" content="拓扑告警" placement="bottom">
         <span
@@ -118,16 +184,9 @@
         </el-tooltip>
       </fragment>
 
-      <!-- 快照 -->
-      <el-tooltip key="snapshot" content="快照" placement="bottom">
-        <span @click="clickToolItem('snapshot')" class="tools-item">
-          <hite-svg-theme :icon="'#icon-kuaizhao'" />
-        </span>
-      </el-tooltip>
-
       <!-- 卡片风格 -->
       <el-tooltip
-        v-if="showNodeStyle"
+        v-if="false && showNodeStyle"
         key="nodeStyleCard"
         content="图元风格"
         placement="bottom"
@@ -183,24 +242,6 @@
       </el-tooltip>
 
       <fragment v-if="isEdit">
-        <!-- 背景设置 -->
-        <el-tooltip key="bgSet" content="背景设置" placement="bottom">
-          <span @click="clickToolItem('bgSet')" class="tools-item">
-            <hite-svg-theme :icon="'#icon-beijingshezhi'" />
-          </span>
-        </el-tooltip>
-        <!-- 设置大小 -->
-        <el-tooltip
-          key="sizeSet"
-          content="尺寸设置"
-          placement="bottom"
-          v-if="false"
-        >
-          <span @click="clickToolItem('sizeSet')" class="tools-item">
-            <hite-svg-theme :icon="'#icon-beijingshezhi'" />
-          </span>
-        </el-tooltip>
-
         <!-- 告警设置 -->
         <el-tooltip key="alarmLevel" content="告警设置" placement="bottom">
           <span class="tools-item">
@@ -245,16 +286,21 @@
             </el-popover>
           </span>
         </el-tooltip>
+
+        <el-divider
+          v-if="isEdit"
+          class="tools-divider"
+          direction="vertical"
+        ></el-divider>
       </fragment>
 
       <!-- 排列方式 -->
-      <el-divider
-        v-if="isEdit"
-        class="tools-divider"
-        direction="vertical"
-      ></el-divider>
-
-      <el-tooltip key="layoutType" content="排列方式" placement="bottom">
+      <el-tooltip
+        v-if="false"
+        key="layoutType"
+        content="排列方式"
+        placement="bottom"
+      >
         <span class="tools-item">
           <el-popover placement="bottom-start" trigger="click">
             <div class="topo-tools-align-type-style">
@@ -266,23 +312,6 @@
               </p>
             </div>
             <hite-svg-theme slot="reference" :icon="'#icon-a-ziyuan2'" />
-          </el-popover>
-        </span>
-      </el-tooltip>
-
-      <!-- 对齐方式 -->
-      <el-tooltip key="alignType" content="对齐方式" placement="bottom">
-        <span class="tools-item">
-          <el-popover placement="bottom-start" trigger="click">
-            <div class="topo-tools-align-type-style">
-              <p @click="changeAlignType(item)" v-for="item in alignOptions">
-                <span class="icon">
-                  <hite-svg-theme :icon="item.icon || '#icon-yingyan'" />
-                </span>
-                <span class="label"> {{ item.label }} </span>
-              </p>
-            </div>
-            <hite-svg-theme slot="reference" :icon="'#icon-duiqifangshi1'" />
           </el-popover>
         </span>
       </el-tooltip>
@@ -308,6 +337,7 @@
                   checkedChildren
                   :disabledAbstraction="true"
                   @change="showAddResource"
+                  ignore="Link"
                 ></meta-resource>
               </div>
               <hite-svg-theme icon="#icon-xinzengshebei" slot="reference" />
@@ -395,13 +425,6 @@
 
         <!-- <el-divider class="tools-divider" direction="vertical"></el-divider> -->
       </fragment>
-
-      <!-- 全局配置 -->
-      <el-tooltip key="global-config" content="全局配置" placement="bottom">
-        <span class="tools-item" @click="clickToolItem('globalConfig')">
-          <hite-svg-theme :icon="'#icon-quanjushezhi'" />
-        </span>
-      </el-tooltip>
 
       <!-- 图元下标 -->
       <!-- <el-tooltip key="node-label" content="图元下标" placement="bottom">
@@ -531,6 +554,13 @@
         />
       </el-tooltip> -->
 
+      <!-- 告警回放 -->
+      <el-tooltip v-if="!isEdit" content="告警回放" placement="bottom">
+        <span @click="clickToolItem('alarmRePlay')" class="tools-item">
+          <hite-svg-theme icon="#icon-gaojinghuifang" />
+        </span>
+      </el-tooltip>
+
       <!-- 自动发现 -->
       <el-tooltip
         v-if="
@@ -544,13 +574,6 @@
       >
         <span @click="clickToolItem('find')" class="tools-item">
           <hite-svg-theme icon="#icon-faxian-tuoputu" />
-        </span>
-      </el-tooltip>
-
-      <!-- 告警回放 -->
-      <el-tooltip v-if="!isEdit" content="告警回放" placement="bottom">
-        <span @click="clickToolItem('alarmRePlay')" class="tools-item">
-          <hite-svg-theme icon="#icon-gaojinghuifang" />
         </span>
       </el-tooltip>
 
@@ -702,6 +725,7 @@
         :fetch-suggestions="querySearch"
         placeholder="请输入内容"
         @select="handleSelect"
+        @keydown.native="onEnterInput"
       >
         <template slot-scope="{ item }">
           <span :title="`${item.label}`" :class="getOptionClass(item.value)">{{
@@ -1007,6 +1031,13 @@ export default {
 
       item.setState("selected", true);
       executeAnimation(item, this.graph);
+    },
+
+    onEnterInput(e) {
+      if (e.keyCode === 13) {
+        // enter
+        this.handleSelect(e);
+      }
     },
 
     formatTooltip(val) {
@@ -1449,6 +1480,9 @@ export default {
 <style lang="scss">
 .topo-tools-align-type-style {
   margin: 2px;
+  &.float-left {
+    float: left;
+  }
 
   p {
     padding-left: 12px;

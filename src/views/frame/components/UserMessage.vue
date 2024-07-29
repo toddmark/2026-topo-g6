@@ -7,9 +7,11 @@
         </div></el-tooltip
       >
     </el-badge>
-    <div class="msg-wrapper" @click="setShow" v-else>
-      <i class="iconfont hite-msg">&#xe6c6;</i>
-    </div>
+    <el-tooltip v-else content="用户消息" effect="dark" placement="bottom">
+      <div class="msg-wrapper" @click="setShow">
+        <i class="iconfont hite-msg">&#xe6c6;</i>
+      </div>
+    </el-tooltip>
     <el-card v-show="show" class="msg-card" :body-style="{ padding: '10px 0px 0px 0px' }" ref="msgCard" v-loading="ifLoadingMessage">
       <div slot="header" class="msg-header">
         <div class="msg-header-item">
@@ -85,7 +87,11 @@
 
 <script>
 import userService from "@/api/userService";
+import alarmService from '@/api/monitor/alarmService.js'
+import reportItemsService from '@/api/report/reportItems/reportItemsService.js';
+import configUpdateLogService from "@/api/operation/configUpdateLogService";
 import { getObject, getArray, tryParse } from "@/utils/index";
+import { hasClassInAncestors } from "@/utils/dom";
 
 const ALARM_TYPE = "1";
 const REPORT_TYPE = "2";
@@ -141,9 +147,7 @@ export default {
     },
     windowClickHandler(e) {
       if (
-        e.target.classList.contains("msg-wrapper") ||
-        e.target.parentNode?.classList.contains("msg-wrapper") ||
-        e.target.parentNode?.parentNode?.classList.contains("msg-wrapper")
+        hasClassInAncestors({ element: e.target, className: "msg-wrapper" })
       ) {
         return;
       }
@@ -223,27 +227,6 @@ export default {
         this.ifLoadingCount = false;
       })
     },
-    async handleResourceClick(data) {
-      const meta = "Resource";
-      const formName = this.__getMetaForm(meta, "RESOURCE", "config");
-      const { resourceId } = data;
-
-      const { resourceStatus, res } = await this.$isResourceDeleted({
-        form: formName,
-        id: resourceId,
-      });
-
-      if (resourceStatus === "exist") {
-        this.$toPage({
-          name: "resourceView",
-          params: { meta: res.data.metaClass, id: resourceId },
-        });
-      } else if (resourceStatus === "deleted") {
-        this.$message.warning("该资源已删除");
-      } else if (resourceStatus === "requestFailed") {
-        this.$error("读取资源失败", res);
-      }
-    },
     clickMsg(item) {
       userService
         .readMessage(item.id)
@@ -270,21 +253,62 @@ export default {
         });
     },
     afterClickMsg(item) {
-      this.$toPage({
-        name: "alarmDetail",
-        params: { id: item.messageId },
-      });
+      alarmService.getAlarm(item.messageId).then(res => {
+        if (res.status == 200) {
+          if(!res.data) {
+            this.$errorTip("告警已删除");
+            return
+          }
+          this.$toPage({
+            name: "alarmDetail",
+            params: { id: item.messageId },
+          });
+        } else {
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
+        }
+      })
     },
     afterClickReportMsg(item) {
-      if (item.content.executeOriginalStatus == "2") {
-        this.$toPage({
-          name: "reportItemsDetail",
-          params: { id: item.messageId },
-        });
-      }
+      reportItemsService.queryReportItemsById(item.messageId).then(res => {
+        if (res.status == 200) {
+          if(!res.data) {
+            this.$errorTip("报表已删除");
+            return
+          }
+          if (item.content.executeOriginalStatus == "2") {
+            this.$toPage({
+              name: "reportItemsDetail",
+              params: { id: item.messageId },
+            });
+          }
+        } else {
+          // this.$message.error(res.message);
+          this.$errorTip(res.message)
+        }
+      })
+
     },
     afterClickConfigMsg(item) {
-      this.handleResourceClick(item.content);
+      configUpdateLogService
+        .queryLogDetail({ id: item.messageId })
+        .then((res) => {
+          if (res.status == 200) {
+            if (!res.data) {
+              this.$errorTip("配置变更记录已删除");
+              return;
+            }
+
+            const { recordId: targetId, compareRecordId: sourceId } = res.data;
+
+            this.$toPage({
+              name: "configChangeDetail",
+              params: { targetId, sourceId },
+            });
+          } else {
+            this.$errorTip(res.message);
+          }
+        });
     },
     readAll(){
       userService.readAllMessage().then(res => {
@@ -313,7 +337,10 @@ export default {
     },
     goHomeMessage() {
       this.show = false;
-      this.$toPage("message");
+      this.$toPage({
+        name: "message",
+        params: { status: 2 },
+      });
     },
     closeMsg(item) {
       userService.readMessage(item.id).then(res => {
@@ -369,7 +396,10 @@ export default {
 
   .msg-card {
     position: absolute;
+    display: flex;
+    flex-direction: column;
     width: 400px;
+    max-height: 80vh;
     top: 55px;
     right: 2px;
     z-index: 6000;
@@ -383,7 +413,12 @@ export default {
       border-bottom: 1px solid var(--msg-card__header_border-bottom);
     }
     .el-card__body {
-      padding: 4px 0px 0px !important;
+      flex: 1;
+      padding: 0px !important;
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
     }
     .msg-header {
       display: flex;
@@ -411,7 +446,7 @@ export default {
       }
     }
     .msg-body {
-      max-height: 462px;
+      height: 100%;
       overflow-y: auto;
       overflow-x: hidden;
       .notice-message {
@@ -422,7 +457,7 @@ export default {
           margin-bottom: 8px;
         }
         .msg-content {
-          padding: 8px 16px;
+          padding: 8px 23px 8px 16px;
           border-radius: 4px;
           position: relative;
           background-color: var(--user-message-content-bg);
@@ -469,8 +504,8 @@ export default {
           }
           .msg-close {
             position: absolute;
-            top: 6px;
-            right: 6px;
+            top: 8px;
+            right: 8px;
             color: #39ADFF;
             font-size: 12px;
             height: 12px;

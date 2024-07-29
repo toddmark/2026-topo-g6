@@ -59,7 +59,7 @@
     },
     watch: {
       value() {
-        if (this.value == null) {
+        if (this.value == null || this.value === "") {
           return;
         }
         const vs = this.value? this.value.split('.'): []

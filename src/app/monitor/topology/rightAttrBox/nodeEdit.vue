@@ -707,11 +707,11 @@ export default {
           resortTree(res.data, 0);
           const { virtualNode } = this.form.config;
 
-          if (
+          let isDelete =
             virtualNode &&
             virtualNode.id &&
-            !existedTreeId.includes(`${virtualNode.id}-${virtualNode.leaf}`)
-          ) {
+            !existedTreeId.includes(`${virtualNode.id}-${virtualNode.isLeaf}`);
+          if (isDelete) {
             this.form.config.virtualNode.label = "已删除";
           }
           this.virtualNodeTreeData = res.data;

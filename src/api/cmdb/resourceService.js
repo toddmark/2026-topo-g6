@@ -244,6 +244,15 @@ const downloadResource = (params) => {
 }
 
 
+const securityConfig = (data) => {
+  return cmdbRequest({
+    url: '/api/v1/resource/object/securityConfig',
+    method: 'put',
+    data: data
+  })
+}
+
+
 export default {
   tree,
   page,
@@ -262,5 +271,6 @@ export default {
   getResourceById,
   fastLink,
   updatePort,
-  downloadResource
+  downloadResource,
+  securityConfig
 }

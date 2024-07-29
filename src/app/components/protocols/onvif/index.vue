@@ -201,6 +201,7 @@ export default {
   },
   beforeDestroy() {
     this.id = null;
+    this.closeTool();
   },
   methods: {
     validate() {
@@ -219,9 +220,9 @@ export default {
         }
       });
     },
-    closeTool() {
+    async closeTool() {
       this.config.visible = false;
-      this.closeFlv();
+      await this.closeFlv();
 
       this.$nextTick(() => {
         this.config.tool = {};
@@ -307,25 +308,32 @@ export default {
       });
     },
     closeFlv() {
-      if (this.currentReqData?.data?.ipAddress) {
-        const reqData = {
-          deviceIp: this.currentReqData?.data?.ipAddress,
-          appId: this.currentReqData?.params?.appId,
-        };
-        toolService.closeCamera({ params: reqData }).then((res) => {
-          if (res.status === 200) {
-            if (this.flvPlayer) {
-              this.flvPlayer.destroy();
-              this.flvPlayer = null;
-            }
-            // const message = res.message || "关闭成功";
-            // this.$message.success(message);
-            this.clearKeepAlive();
-          } else {
-            this.$errorTip(res.message);
-          }
-        });
-      }
+      return new Promise((resolve) => {
+        if (this.currentReqData?.data?.ipAddress) {
+          const reqData = {
+            deviceIp: this.currentReqData?.data?.ipAddress,
+            appId: this.currentReqData?.params?.appId,
+          };
+          toolService
+            .closeCamera({ params: reqData })
+            .then((res) => {
+              if (res.status === 200) {
+                if (this.flvPlayer) {
+                  this.flvPlayer.destroy();
+                  this.flvPlayer = null;
+                }
+                // const message = res.message || "关闭成功";
+                // this.$message.success(message);
+                this.clearKeepAlive();
+              } else {
+                this.$errorTip(res.message);
+              }
+            })
+            .finally(resolve);
+        } else {
+          resolve();
+        }
+      });
     },
     keepAlive({ immediate = false, timeout = 60000 } = {}) {
       const refresh = () => {

@@ -15,6 +15,20 @@
         :page="page"
         @load="queryList"
       >
+      <template v-slot:row="data">
+        <hite-enum
+          v-if="data.column.name === 'monitorState'"
+          :class="getMonitorStateColor(data.row.monitorState)"
+          :value="data.row.monitorState"
+          :enum="data.column.enum"
+        ></hite-enum>
+        <hite-enum
+          v-if="data.column.name === 'workingState'"
+          :class="getWorkingStateColor(data.row.workingState)"
+          :value="data.row.workingState"
+          :enum="data.column.enum"
+        ></hite-enum>
+      </template>
       </hite-main-table>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="visible = false">取消</hite-button>
@@ -64,14 +78,14 @@ export default {
             name: "monitorState",
             label: "管理状态",
             width: 120,
-            type: "enum",
+            type: "template",
             enum: "monitor_state",
           },
           {
             name: "workingState",
             label: "运行状态",
             width: 120,
-            type: "enum",
+            type: "template",
             enum: "monitor_working_state",
           },
           {
@@ -197,10 +211,11 @@ export default {
           graphNodes.push(node);
         });
 
-        graphNodes.forEach((item) => {
-          const nodeItem = this.graph.findById(item.id);
-          nodeItem.setState("selected", true);
-        });
+        // !http://192.168.7.24:8585/browse/NMS2-4403
+        // graphNodes.forEach((item) => {
+        //   const nodeItem = this.graph.findById(item.id);
+        //   nodeItem.setState("selected", true);
+        // });
 
         this.graph.focusItem(graphNodes.at(-1).id, true, {
           easing: "easeCubic",
@@ -325,6 +340,22 @@ export default {
           });
         });
       });
+    },
+    getMonitorStateColor(status) {
+      if (status == "1") {
+        return "green-column"
+      } else {
+        return "red-column"
+      }
+    },
+    getWorkingStateColor(status) {
+      if (status == "online") {
+        return "online-color"
+      } else if (status == "offline") {
+        return "offline-color"
+      } else {
+        return "unknown-color"
+      }
     },
   },
 };

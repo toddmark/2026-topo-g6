@@ -108,10 +108,16 @@
                         </hite-input>
                       </hite-form-item>
                     </hite-col>
+                  </hite-row>
+                  <hite-row v-if="form.type === 'outer'">
                     <hite-col :span="12">
-                      <hite-form-item label="访问路径" prop="path" v-if="form.type === 'outer'">
+                      <hite-form-item label="是否打开标签页" prop="parameters.enableOpenTab">
+                        <hite-checkbox class="enable-open-tab" v-model="form.parameters.enableOpenTab" :disabled="isReadonly"></hite-checkbox>
+                      </hite-form-item>
+                    </hite-col>
+                    <hite-col :span="12">
+                      <hite-form-item label="访问路径" prop="path">
                         <hite-input v-model="form.path" :placeholder="isReadonly ? '' : '请输入'" :readonly="isReadonly">
-                          <template slot="prepend">http://</template>
                           <div class="append-icon" slot="append" @click="toReviewPATH">
                             <svg-icon icon-class="eye-open" style="width: 16px; height: 16px" class-name="eye-open" />
                           </div>
@@ -413,5 +419,8 @@
       filter: drop-shadow(rgb(38, 38, 38) 200px 0px);
     }
   }
+}
+.enable-open-tab {
+  line-height: 32px;
 }
 </style>

@@ -11,38 +11,67 @@
         >
           <hite-col :span="5">
             <hite-form-item label="播放控制">
-              <el-button
-                icon="el-icon-arrow-left"
-                circle
-                class="replay-btn"
-                :disabled="!form.timeRange"
-                :class="!form.timeRange && 'disabled'"
-                @click.stop="changeOperate('pre')"
-              ></el-button>
-              <el-button
-                icon="el-icon-video-pause"
-                circle
+              <el-tooltip
+                class="item"
+                effect="dark"
+                content="上一次"
+                placement="top"
+              >
+                <el-button
+                  icon="el-icon-arrow-left"
+                  circle
+                  class="replay-btn"
+                  :disabled="!form.timeRange"
+                  :class="!form.timeRange && 'disabled'"
+                  @click.stop="changeOperate('pre')"
+                ></el-button>
+              </el-tooltip>
+
+              <el-tooltip
                 v-if="play"
-                class="replay-btn"
-                @click="alarmPlay"
-              ></el-button>
-              <el-button
+                class="item"
+                effect="dark"
+                content="暂停"
+                placement="top"
+              >
+                <el-button
+                  icon="el-icon-video-pause"
+                  circle
+                  class="replay-btn"
+                  @click="alarmPlay"
+                ></el-button>
+              </el-tooltip>
+              <el-tooltip
                 v-else
-                icon="el-icon-video-play"
-                circle
-                class="replay-btn"
-                :disabled="!form.timeRange"
-                :class="!form.timeRange && 'disabled'"
-                @click="alarmPlay"
-              ></el-button>
-              <el-button
-                icon="el-icon-arrow-right"
-                circle
-                class="replay-btn"
-                :disabled="!form.timeRange"
-                :class="!form.timeRange && 'disabled'"
-                @click="changeOperate('next')"
-              ></el-button>
+                class="item"
+                effect="dark"
+                content="播放"
+                placement="top"
+              >
+                <el-button
+                  icon="el-icon-video-play"
+                  circle
+                  class="replay-btn"
+                  :disabled="!form.timeRange"
+                  :class="!form.timeRange && 'disabled'"
+                  @click="alarmPlay"
+                ></el-button>
+              </el-tooltip>
+              <el-tooltip
+                class="item"
+                effect="dark"
+                content="下一次"
+                placement="top"
+              >
+                <el-button
+                  icon="el-icon-arrow-right"
+                  circle
+                  class="replay-btn"
+                  :disabled="!form.timeRange"
+                  :class="!form.timeRange && 'disabled'"
+                  @click="changeOperate('next')"
+                ></el-button>
+              </el-tooltip>
             </hite-form-item>
           </hite-col>
           <hite-col :span="8">
@@ -55,6 +84,7 @@
                 start-placeholder="开始日期"
                 end-placeholder="结束日期"
                 value-format="yyyy-MM-dd HH:mm:ss"
+                :picker-options="pickerOptions"
               >
               </el-date-picker>
             </hite-form-item>
@@ -237,6 +267,7 @@ export default {
       },
       tableConfig: {
         selectMode: false,
+        height: 700,
         refresh: {
           topics: "",
         },
@@ -270,7 +301,7 @@ export default {
             label: "告警类型",
             type: "enum",
             enum: "monitor_detector_type",
-            width: 90,
+            width: 100,
           },
           {
             name: "resourceLabel",
@@ -299,6 +330,12 @@ export default {
         sort: { column: "alarmTime", order: "desc" },
       },
       page: [],
+
+      pickerOptions: {
+        disabledDate(time) {
+          return time.getTime() > Date.now();
+        },
+      },
     };
   },
   watch: {
@@ -325,7 +362,7 @@ export default {
 
   beforeDestroy() {
     this.clearPlayTimer();
-    // !注销并没有意义,反而带来其他问题
+    // !注销带来其他问题
     // registryTopoNode({}, true);
     // registryTopoNodeCard({}, true);
     // registryTopoCombo({}, true);
@@ -518,6 +555,12 @@ export default {
           this.currentTime = +new Date(this.currentTime);
           this.playNextTime = this.currentTime + this.interval * 1000;
           this.slider = this.currentTime;
+          if(this.currentTime > +new Date(this.form.timeRange[1])) {
+            clearInterval(this.playTimer);
+            this.play = false;
+            this.playTimer = null;
+            return;
+          }
 
           alarmPlayback({
             currentTime: this.currentTime,
@@ -557,6 +600,7 @@ export default {
         +new Date(this.currentTime) > +new Date(this.form.timeRange[1])
       ) {
         this.$errorTip("没有更多数据了");
+        this.currentTime = this.form.timeRange[0];
         return;
       }
 
@@ -601,14 +645,14 @@ export default {
       }
       this.clearPlayTimer();
       this.page = [];
-      this.slider = 0;
-      this.play = false;
     },
 
     clearPlayTimer() {
+      this.slider = 0;
       if (this.playTimer) {
         clearInterval(this.playTimer);
         this.playTimer = null;
+        this.play = false;
       }
     },
 
@@ -667,7 +711,7 @@ export default {
   width: calc(100% - 600px);
   height: calc(100vh - 120px);
   border-right: 1px solid var(--basic-border-color);
-  margin-right: -2px;
+  margin-right: -1px;
 }
 .play-control {
   padding: 8px;

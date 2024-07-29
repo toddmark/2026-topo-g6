@@ -7,7 +7,6 @@ export default {
   mounted() {
     if(!portNodeRegisted) {
       portNodeRegisted = true;
-      const _this = this
       G6.registerNode(
         'port-node-design',
         {
@@ -19,7 +18,7 @@ export default {
            * 关于 keyShape 可参考文档 核心概念-节点/边/Combo-图形 Shape 与 keyShape
            */
           draw(cfg, group) {
-            let { label, portType, direction, width, height} = cfg;
+            let { label, portType, direction, width, height, portIcon, showType, fontColor} = cfg;
             let nodeWidth = 0
             let nodeHeight = 0
             let img = ''
@@ -27,8 +26,8 @@ export default {
               nodeWidth = width || 340
               nodeHeight = height || 50
             } else {
-              nodeWidth = portType == 1? _this.form.portIcon['electric'].width: portType == 2? _this.form.portIcon['optical'].width: _this.form.portIcon['hybrid'].width
-              nodeHeight = portType == 1? _this.form.portIcon['electric'].height: portType == 2? _this.form.portIcon['optical'].height: _this.form.portIcon['hybrid'].height
+              nodeWidth = portType == 1? portIcon['electric'].width: portType == 2? portIcon['optical'].width: portIcon['hybrid'].width
+              nodeHeight = portType == 1? portIcon['electric'].height: portType == 2? portIcon['optical'].height: portIcon['hybrid'].height
               img = portType == 1? 'device-panel-electric-rotate.svg': portType == 2? 'device-panel-optical-rotate.svg': 'device-panel-hybrid-rotate.svg'
             }
   
@@ -88,7 +87,7 @@ export default {
               imgShape.setMatrix(newImgShapeMatrix)
             }
   
-            if(_this.form.showType != 3) {
+            if(showType != 3) {
               const textShape = group.addShape('text', {
                 attrs: {
                   x: 0,
@@ -97,7 +96,7 @@ export default {
                   textBaseline: 'middle',
                   text: label,
                   fontSize: 14,
-                  fill: _this.form.fontColor? _this.form.fontColor: '#FFFFFF'
+                  fill: fontColor? fontColor: '#FFFFFF'
                 },
                 name: 'port-text-design-shape',
               });
@@ -205,7 +204,10 @@ export default {
             y: y,
             portType: type,
             width,
-            height
+            height,
+            portIcon: this.form.portIcon,
+            showType: this.form.showType,
+            fontColor: this.form.fontColor
           };
           this.graphData.nodes.push(config)
           graph.data(this.graphData)

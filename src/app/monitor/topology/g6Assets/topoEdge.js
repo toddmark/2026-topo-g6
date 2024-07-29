@@ -92,7 +92,7 @@ const TopoEdge = (options, unregister) => {
     const text = group.getChildren()[1];
     const shape = group.get('children')[0];
     // const length = shape.getTotalLength();
-    const mode = ref.graph.getCurrentMode();
+    const mode = ref.graph?.getCurrentMode() || 'default';
 
     let { config, labelCfg, showLabel, stpStatus, workingState,
       alarmCount, maxLevel, style } = cfg;
@@ -105,6 +105,7 @@ const TopoEdge = (options, unregister) => {
 
     if (alarmCount > 0 && mode === 'default') {
 
+      // alarmLevel = 0 气泡
       if (alarmLevel) {
         if (maxLevel && maxLevel >= alarmLevel) {
           renderBreathShape(cfg, group);
@@ -284,7 +285,7 @@ const TopoEdge = (options, unregister) => {
         const fromPortText = group.addShape('text', {
           zIndex: 99,
           attrs: {
-            x: fromPoint.x,
+            x: fromPoint.x + 2,
             y: fromPoint.y,
             textAlign: 'center',
             textBaseline: 'middle',
@@ -304,7 +305,7 @@ const TopoEdge = (options, unregister) => {
             height: fromPortTextSize.height + 4,
             x: fromPoint.x - fromPortTextSize.width / 2,
             y: fromPoint.y - fromPortTextSize.height / 2 - 3,
-            fill: '#ccc',
+            fill: '#fbfbfb',
             stroke: result.stroke || '#66bc57',
           },
           name: "fromPortName-text-rect"
@@ -318,7 +319,7 @@ const TopoEdge = (options, unregister) => {
         const toPointText = group.addShape('text', {
           zIndex: 99,
           attrs: {
-            x: toPoint.x,
+            x: toPoint.x + 2,
             y: toPoint.y,
             textAlign: 'center',
             textBaseline: 'middle',
@@ -338,7 +339,7 @@ const TopoEdge = (options, unregister) => {
             height: toPointTextSize.height + 4,
             x: toPoint.x - toPointTextSize.width / 2,
             y: toPoint.y - toPointTextSize.height / 2 - 3,
-            fill: '#ccc',
+            fill: '#fbfbfb',
             stroke: result.stroke || '#66bc57',
           },
           name: "toPortName-text-rect"

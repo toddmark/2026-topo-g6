@@ -303,7 +303,6 @@
     <hite-beeper v-if="isBeeper && this.settingData.frequency != -1" type="timer" :timeout="this.settingData.frequency"
                  @beep="repaintChart"></hite-beeper>
     <hite-beeper v-if="isBeeper" type="timer" :timeout="1" @beep="refreshDuration"></hite-beeper>
-    1
     <hite-beeper type="websocket" topics="alarm_change" @beep="repaintChart"></hite-beeper>
   </div>
 </template>

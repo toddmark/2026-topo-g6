@@ -1,7 +1,6 @@
 import { mapActions } from 'vuex'
 import alarmService from '@/api/monitor/alarmService.js'
 import resourcePicker from "@/app/components/resource/picker/index.vue";
-import StormAlarmPlay from "@/app/monitor/alarm/chart/stormAlarmPlay.vue";
 import { getArray } from "@/utils/index.js";
 import { levelOrderTraversal } from "@/utils/tree";
 import fileService from "@/api/file/fileService.js";
@@ -29,7 +28,6 @@ export default {
   components: {
     resourcePicker,
     Tinymce,
-    StormAlarmPlay,
     snapShotTable,
     snapShotForm,
     DetailIp,
@@ -796,7 +794,7 @@ export default {
         } else {
           return false
         }
-      }) 
+      })
     },
   },
 };
