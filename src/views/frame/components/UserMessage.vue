@@ -91,6 +91,7 @@ import alarmService from '@/api/monitor/alarmService.js'
 import reportItemsService from '@/api/report/reportItems/reportItemsService.js';
 import configUpdateLogService from "@/api/operation/configUpdateLogService";
 import { getObject, getArray, tryParse } from "@/utils/index";
+import { hasClassInAncestors } from "@/utils/dom";
 
 const ALARM_TYPE = "1";
 const REPORT_TYPE = "2";
@@ -146,9 +147,7 @@ export default {
     },
     windowClickHandler(e) {
       if (
-        e.target.classList.contains("msg-wrapper") ||
-        e.target.parentNode?.classList.contains("msg-wrapper") ||
-        e.target.parentNode?.parentNode?.classList.contains("msg-wrapper")
+        hasClassInAncestors({ element: e.target, className: "msg-wrapper" })
       ) {
         return;
       }
