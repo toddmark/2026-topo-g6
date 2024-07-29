@@ -339,13 +339,13 @@
                 <template v-slot:row="scope">
                   <hite-select
                     v-if="scope.column.name == 'portName'"
-                    v-model="scope.row.port"
+                    v-model="scope.row.portName"
                     :options="ports"
                   ></hite-select>
 
                   <hite-input
                     v-if="scope.column.name == 'bindMac'"
-                    v-model="scope.row.mac"
+                    v-model="scope.row.bindMac"
                   ></hite-input>
                 </template>
               </hite-static-table>
@@ -617,6 +617,7 @@ import resourceService from "@/api/cmdb/resourceService.js";
 
 import resourceMeta from "@/app/components/meta/resource/index.vue";
 import credentialSelect from "@/app/components/credential/select/index.vue";
+import { param } from "@/utils";
 
 export default {
   name: "HportalDeviceControl",
@@ -1102,32 +1103,28 @@ export default {
               };
             }
             ["ssh", "telnet"].forEach((key) => {
-              credentialService
-                .get(this.credentialData[key].credential)
-                .then((res) => {
-                  if (res.status === 200) {
-                    // this.form = res.data ? res.data : {};
-                    this.credentialData[key] = {
-                      ...this.credentialData[key],
-                      ...res.data,
-                    };
-                  } else {
-                    // this.$message.error(res.message);
-                    this.$errorTip(res.message);
-                  }
-                });
+              if (this.credentialData[key].credential) {
+                credentialService
+                  .get(this.credentialData[key].credential)
+                  .then((res) => {
+                    if (res.status === 200) {
+                      // this.form = res.data ? res.data : {};
+                      this.credentialData[key] = {
+                        ...this.credentialData[key],
+                        ...res.data,
+                      };
+                    } else {
+                      // this.$message.error(res.message);
+                      this.$errorTip(res.message);
+                    }
+                  });
+              }
             });
           }
         });
     },
 
     confirmDialog() {
-      //     "resourceId": 7,
-      // "username": "admin",
-      // "password": "private",
-      // "shellType": "telnet",
-      // "port": 23,
-      // "operate": "aclControl",
       const { parameters } = this.credentialData[this.tabValue];
       const { username, password, port, enablePassword } = parameters;
       const params = {
@@ -1154,6 +1151,21 @@ export default {
             portName: this.formatPortName(this.form[this.controlTab]),
           },
         ];
+      } else {
+        params.params = this.form[`${this.controlTab}`];
+        if (
+          ["portBindMac", "aclControl", "qosControl"].includes(this.controlTab)
+        ) {
+          params.params = params.params.map((portItem) => {
+            if (this.controlTab === "portBindMac") {
+              portItem.vlan = this.ports.filter(
+                (item) => portItem.portName === item.name
+              )[0].vlan;
+            }
+            portItem.portName = this.formatPortName(portItem.portName);
+            return portItem;
+          });
+        }
       }
 
       resourceService.securityConfig(params).then((res) => {
