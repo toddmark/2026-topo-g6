@@ -1128,12 +1128,52 @@ export default {
       // "shellType": "telnet",
       // "port": 23,
       // "operate": "aclControl",
+      const { parameters } = this.credentialData[this.tabValue];
+      const { username, password, port, enablePassword } = parameters;
       const params = {
         resourceId: this.model.resourceId,
         shellType: this.tabValue,
         operate: this.controlTab,
+        username,
+        password,
+        port,
       };
-      console.log("🚀 ~ confirmDialog ~ params:", params);
+
+      if (enablePassword) {
+        params.privilegePassword = enablePassword;
+      }
+
+      if (
+        ["openPort", "closePort", "closeSTP", "openSTP"].includes(
+          this.controlTab
+        )
+      ) {
+        console.log("!!!", this.form[this.controlTab]);
+        params.params = [
+          {
+            portName: this.formatPortName(this.form[this.controlTab]),
+          },
+        ];
+      }
+
+      resourceService.securityConfig(params).then((res) => {
+        if (res.data) {
+        } else {
+          this.$errorTip(res.message);
+        }
+      });
+    },
+
+    formatPortName(str) {
+      if (!str) {
+        return "";
+      }
+      let name = str.split("-");
+      name = name[0];
+      name = name.split("Port:");
+      name[0] = name[0].replace("Module:", "");
+      name = parseInt(name[0]) + "/" + parseInt(name[1]);
+      return name;
     },
 
     closeDialog() {
