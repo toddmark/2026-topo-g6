@@ -116,7 +116,7 @@
       }
 
       .general {
-        color: #90793d;
+        color: #AB8500;
       }
 
       .hint {
