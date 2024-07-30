@@ -214,6 +214,10 @@ export default {
       this.$emit('selectionChange', this.selection);
     },
     onManualSelectAllChange(selection) {
+      if (this.tableData.length === 0) {
+        this.$refs.table.clearSelection();
+      }
+
       this.selection = selection;
       this.$emit('onManualSelectAllChange', this.selection);
     },
