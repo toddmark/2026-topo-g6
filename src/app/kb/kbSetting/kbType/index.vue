@@ -61,7 +61,12 @@
       <div v-if="showContent" class="rightsideCollapseBody" slot="rightside">
         <section class="right-flexible-wrapper">
           <div class="btns-wrapper">
-            <hite-button @click="save" :disabled="!unsave">保存</hite-button>
+            <hite-button
+              :loading="editLoading"
+              @click="save"
+              :disabled="!unsave"
+              >保存</hite-button
+            >
           </div>
           <hite-form
             :model="editForm"
