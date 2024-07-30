@@ -138,7 +138,15 @@ export default {
           })),
         },
       ];
+      const total = this.report.result.total
       this.scoreChartOption = {
+        title: {
+          left: 5,
+          subtext: "数量(台)",
+          subtextStyle: {
+            color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+          },
+        },
         grid: {
           left: "3%",
           right: 0,
@@ -150,7 +158,7 @@ export default {
             if (param == null) {
               return ''
             }
-            return param.marker + param.name + " : " + param.value
+            return param.marker + param.name + " : " + param.value + '(占比 : ' + parseInt(param.value * 10000 / total) / 100 + '%)'
           },
         },
         xAxis: [
@@ -179,6 +187,7 @@ export default {
         yAxis: [
           {
             type: "value",
+            minInterval: 1,
             axisLabel: {
               margin: 15,
               color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
@@ -224,18 +233,29 @@ export default {
     initReportComputed() {
       let categories =
         this.$store.getters.dictionaryInfo["video_inspect_strategy"].options;
+      if(this.report.result && this.report.result.resultList) {
+        categories = categories.filter(cate => this.report.result.resultList.findIndex(r => r.inspectStrategy === cate.value) >= 0 )
+      }  
         
       this.reportComputed.issueCount = 0;
       let chartValues = categories.map((category) => {
         //报告中无此category，则视为满分
         if (!this.report.result || !this.report.result.resultList || this.report.result.resultList.length == 0) {
-          return 0;
+          return {
+            value: 0,
+            strategy: category.value,
+            label: category.label
+          };
         }
         let reportCategory = this.report.result.resultList.find(
           (reportCategory) => reportCategory.inspectStrategy === category.value
         );
         if (!reportCategory) {
-          return 0;
+          return {
+            value: 0,
+            strategy: category.value,
+            label: category.label
+          };
         }
 
         //从数据字典中取category的label和description
@@ -249,14 +269,19 @@ export default {
             return _a < _b ? -1 : _a > _b ? 1 : 0;
           });
         }
-
-        return reportCategory.count;
+        return {
+          value: reportCategory.count,
+          strategy: category.value,
+          label: category.label
+        };
       });
+
+      chartValues.sort((a, b) => b.value - a.value);
 
       //统计问题数
       this.reportComputed.issueCount = this.report.result && this.report.result.resultList? this.report.result.resultList.filter(list => list.ipList && list.ipList.length > 0).length: 0
 
-      let chartIndicators = categories.map((category) => {
+      let chartIndicators = chartValues.map((category) => {
         return {
           name: category.label,
           min: 0,
@@ -266,7 +291,7 @@ export default {
       });
       for (let i = 0; i < chartValues.length; i++) {
         this.reportComputed.chartIndicator.push(chartIndicators[i]);
-        this.reportComputed.chartValue.push(chartValues[i]);
+        this.reportComputed.chartValue.push(chartValues[i].value);
       }
     },
     goBack() {
