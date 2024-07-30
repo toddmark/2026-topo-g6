@@ -537,6 +537,12 @@ aside {
       .cell {
         padding-left: 12px;
         padding-right: 12px;
+        .el-checkbox.is-disabled {
+          cursor: not-allowed;
+          .el-checkbox__input {
+            cursor: not-allowed;
+          }
+        }
 
         &.el-tooltip {
           width: 100% !important;
@@ -598,7 +604,7 @@ aside {
     .el-table__header th:not(.is-hidden):last-child{
       border-left:1px solid var(--header-row-class-name-border-color);
     }
-     
+
     .el-table__header-wrapper tr th:nth-last-child(3){
       border-right:none;
     }
