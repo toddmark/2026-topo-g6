@@ -483,13 +483,6 @@ aside {
           top: 50%;
           transform: translateY(-50%);
         }
-
-        .el-checkbox {
-          height: 0;
-          .el-checkbox__input {
-            height: 14px;
-          }
-        }
       }
 
       &.is-sortable {
@@ -562,13 +555,6 @@ aside {
         i.el-icon,
         i.iconfont {
           color: #39ADFF;
-        }
-      }
-
-      .el-checkbox {
-        height: 0;
-        .el-checkbox__input {
-          height: 14px;
         }
       }
     }
