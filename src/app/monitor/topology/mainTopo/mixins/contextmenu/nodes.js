@@ -181,6 +181,7 @@ function showContextMenu(menuList, model) {
   setTimeout(() => {
     const menuContainer = document.getElementsByClassName("custom-topo-context")[0];
     menuContainer.style.opacity = 1;
+
     const { bottom, height } = menuContainer.getBoundingClientRect();
 
     if (bottom > 940) {
@@ -260,16 +261,17 @@ export const getNodes = (mainTopo, item) => {
             })
           }
 
-          const menuContainer = document.getElementsByClassName("custom-topo-context")[0];
-          showContextMenu(originData, model);
-          if (menuContainer) {
-            const menuBody = menuContainer.firstElementChild;
-            let key = Object.keys(menuBody.dataset)[0];
-            key = `data-v-${key.substring(1)}`;
-            let html = '';
-            originData.forEach(item => {
-              if (item.checked) {
-                html += `
+          setTimeout(() => {
+            const menuContainer = document.getElementsByClassName("custom-topo-context")[0];
+            if (menuContainer) {
+              showContextMenu(originData, model);
+              const menuBody = menuContainer.firstElementChild;
+              let key = Object.keys(menuBody.dataset)[0];
+              key = `data-v-${key.substring(1)}`;
+              let html = '';
+              originData.forEach(item => {
+                if (item.checked) {
+                  html += `
             <div ${key} data-event-type="${item.name}"
               class="contextmenu_menu_item contextmenu_menu_item_clickable menu_item menu_item__available"
             >
@@ -277,15 +279,16 @@ export const getNodes = (mainTopo, item) => {
             <div ${key} class="menu_item_expand_icon"></div>
             </div>
           `;
-              }
-            })
-            menuBody.innerHTML = html;
-            menuBody.addEventListener('click', (evt) => {
-              const type = evt.target.getAttribute('data-event-type');
-              contextEvent(mainTopo, type, model);
-            })
+                }
+              })
+              menuBody.innerHTML = html;
+              menuBody.addEventListener('click', (evt) => {
+                const type = evt.target.getAttribute('data-event-type');
+                contextEvent(mainTopo, type, model);
+              })
 
-          }
+            }
+          }, 100)
         })
       }
 

@@ -103,40 +103,39 @@ const TopoEdge = (options, unregister) => {
     // 告警动画处理
     const alarmCircle = shape.getPoint(0.5);
 
-    if (alarmCount > 0 && mode === 'default') {
+    if (alarmCount >= 0 && mode === 'default') {
 
       // alarmLevel = 0 气泡
-      if (alarmLevel) {
-        if (maxLevel && maxLevel >= alarmLevel) {
-          renderBreathShape(cfg, group);
-        }
-        if (maxLevel >= alarmLevel) {
-          group.addShape('marker', {
-            attrs: {
-              x: alarmCircle.x,
-              y: alarmCircle.y,
-              r: 10,
-              fill: AlarmLevel[maxLevel]?.color || "#f00",
-              symbol: 'circle',
-            },
-            // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
-            name: 'edge-alarm-marker-shape',
-          });
+      if (maxLevel && maxLevel >= alarmLevel) {
+        renderBreathShape(cfg, group);
+      }
 
-          group.addShape('text', {
-            attrs: {
-              x: alarmCircle.x,
-              y: alarmCircle.y + 2,
-              textAlign: 'center',
-              textBaseline: 'middle',
-              text: Number(alarmCount) > 99 ? 99 : alarmCount,
-              fill: 'white',
-              fontSize: 12,
-            },
-            // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
-            name: 'edge-alarm-text-shape',
-          });
-        }
+      if (maxLevel >= alarmLevel && alarmCount !== null) {
+        group.addShape('marker', {
+          attrs: {
+            x: alarmCircle.x,
+            y: alarmCircle.y,
+            r: 10,
+            fill: AlarmLevel[maxLevel]?.color || "#f00",
+            symbol: 'circle',
+          },
+          // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+          name: 'edge-alarm-marker-shape',
+        });
+
+        group.addShape('text', {
+          attrs: {
+            x: alarmCircle.x,
+            y: alarmCircle.y + 2,
+            textAlign: 'center',
+            textBaseline: 'middle',
+            text: Number(alarmCount) > 99 ? 99 : alarmCount,
+            fill: 'white',
+            fontSize: 12,
+          },
+          // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+          name: 'edge-alarm-text-shape',
+        });
       }
     }
 

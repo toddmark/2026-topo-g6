@@ -595,7 +595,9 @@
 
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeDialog">取消</hite-button>
-        <hite-button @click="confirmDialog">确认</hite-button>
+        <hite-button v-loading="btnLoading" @click="confirmDialog"
+          >确认</hite-button
+        >
       </div>
     </hite-dialog>
     <credential-select
@@ -660,6 +662,7 @@ export default {
       tabValue: "ssh",
       controlTab: "openPort",
       ports: [],
+      btnLoading: false,
       form: {
         openPort: "",
         closePort: "",
@@ -1192,7 +1195,9 @@ export default {
         }
       }
 
+      this.btnLoading = true;
       resourceService.securityConfig(params).then((res) => {
+        this.btnLoading = false;
         if (res.data) {
           this.$success(res.message);
         } else {

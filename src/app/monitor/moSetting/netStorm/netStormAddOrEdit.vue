@@ -1056,7 +1056,7 @@ export default {
             if (!this.form.id) {
               this.$toPage(
                 {
-                  name: "stormSettingPreview",
+                  name: "stormSettingEdit",
                   params: {
                     id: res.data.id,
                   },

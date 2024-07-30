@@ -7,7 +7,11 @@
       @closeLeft="closeLeft"
     >
       <div class="leftsideBody" slot="leftside">
-        <LeftMenuTree v-if="loadedUserDetail" ref="leftTree" @changeCurrentTopo="changeCurrentTopo" />
+        <LeftMenuTree
+          v-if="loadedUserDetail"
+          ref="leftTree"
+          @changeCurrentTopo="changeCurrentTopo"
+        />
       </div>
       <div slot="rightside">
         <MainTopo
@@ -61,19 +65,19 @@ export default {
     async refreshUserDetail() {
       this.loadedUserDetail = false;
       try {
-        await this.$store.dispatch("user/getUserInfo")
-      } catch(err) {
+        await this.$store.dispatch("user/getUserInfo");
+      } catch (err) {
         console.error(err);
       }
       this.loadedUserDetail = true;
     },
-    changeCurrentTopo(id) {
+    changeCurrentTopo(id, isSubnet = false) {
       this.time = new Date();
       this.loading = true;
       if (id === null) {
         this.$refs["mainTopo"].graph.destroy();
       }
-      this.$refs["mainTopo"].changeCurrentTopo(id);
+      this.$refs["mainTopo"].changeCurrentTopo(id, isSubnet);
     },
     getLeftTree() {
       return this.$refs.leftTree;

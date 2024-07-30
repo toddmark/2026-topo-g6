@@ -310,7 +310,7 @@ export default {
               item.level = level;
               if (item.alarmCount.length > 0) {
                 // !告警等级越小，告警等级越高
-                const maxLevel = Math.min(
+                const maxLevel = Math.max(
                   ...item.alarmCount.map((item) => item.level)
                 );
                 const maxCount = item.alarmCount.filter(
@@ -615,8 +615,12 @@ export default {
 
         this.$refs.tree.setCurrentKey(`${data.id}-${data.isLeaf}`);
 
+        let isSubnet = false;
+        if (this.currentNode.name === "subnet") {
+          isSubnet = true;
+        }
         // 更新拓扑图的逻辑
-        this.$emit("changeCurrentTopo", data.id);
+        this.$emit("changeCurrentTopo", data.id, isSubnet);
       } else {
         this.$refs.tree.setCurrentKey(
           `${this.currentNode.id}-${this.currentNode.isLeaf}`

@@ -146,6 +146,15 @@ export default {
               item.disabled = !isLeaf && item.children.length === 0;
             });
           };
+
+          res.data.map((item, index) => {
+            if (item.name === "subnet") {
+              if (!this.hasSubnetAuth()) {
+                // 踢掉没有权限的
+                res.data.splice(index, 1);
+              }
+            }
+          });
           resortTree(res.data, 0);
 
           this.treeData = res.data;
@@ -168,6 +177,10 @@ export default {
     treeCheck(val) {
       // this.$refs.topoTree.setCheckedNodes([data]);
       this.form.treeCheck = val;
+    },
+
+    hasSubnetAuth() {
+      return this.$store.getters.roles.includes("subnetTopology");
     },
   },
 };

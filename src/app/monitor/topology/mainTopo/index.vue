@@ -14,6 +14,7 @@
       :currentTopoId="currentTopoId"
       :alarmLevel="alarmLevel"
       :loadTopo="loadTopo"
+      :isSubnet="isSubnet"
     />
     <!-- !注意，此DOM层级禁止改动，会影响查看态，编辑态。网格，背景色，背景图等功能正常显示 -->
     <vue-ruler-tool
@@ -409,6 +410,7 @@ export default {
       addResource: null,
       alarmLevel: this.__getTopoAlarmLevel(),
       lastSaveData: null,
+      isSubnet: false,
     };
   },
 
@@ -1471,11 +1473,12 @@ export default {
       this.$refs["globalConfigDialog"].visible = true;
     },
 
-    changeCurrentTopo(id) {
+    changeCurrentTopo(id, isSubnet) {
       this.currentTopoId = id;
       // if (this.graph) {
       //   this.graph.destroy();
       // }
+      this.isSubnet = isSubnet;
       this.renderTopoTool = false;
       this.$refs["topoTool"].isEdit = false;
       this.$refs["topoTool"].showAddList = false;
@@ -2089,6 +2092,9 @@ export default {
     closeAddResource() {
       this.addResource = null;
       this.$refs.topoTool.addResource = null;
+    },
+    hasSubnetAuth() {
+      return this.$store.getters.roles.includes("subnetTopology");
     },
   },
 

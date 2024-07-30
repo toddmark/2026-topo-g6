@@ -364,7 +364,7 @@ export default {
     this.clearPlayTimer();
     // !注销带来其他问题
     // registryTopoNode({}, true);
-    // registryTopoNodeCard({}, true);
+    // registryT】opoNodeCard({}, true);
     // registryTopoCombo({}, true);
     // registryTopoEdge({}, true);
   },

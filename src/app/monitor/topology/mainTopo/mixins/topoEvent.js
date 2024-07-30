@@ -594,6 +594,10 @@ export default {
             const leftTree = this.$attrs.getLeftTree()
             if (config.virtualNode) {
               const { id, isLeaf } = config.virtualNode;
+              if (!this.hasSubnetAuth()) {
+                this.$errorTip("没有【子网拓扑】权限!")
+                return;
+              }
               if (id) {
                 getTopology(id).then(res => {
                   if (res.status === 200) {
