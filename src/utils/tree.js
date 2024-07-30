@@ -175,7 +175,9 @@ export const filterTree = ({ root, condition = () => true, rootLevel = 1 }) => {
   const stack = []; // 使用一个栈来辅助迭代
   let filteredTree = null;
   const filteredStack = [];
-  arrayRoot.forEach((node) => {
+
+  for (let i = arrayRoot.length - 1; i >= 0; i--) {
+    const node = arrayRoot[i];
     if (condition({ node, level: rootLevel })) {
       // 将根节点和他所对应的层数入队列
       stack.push({ node, level: rootLevel });
@@ -187,22 +189,23 @@ export const filterTree = ({ root, condition = () => true, rootLevel = 1 }) => {
         if (!filteredTree) {
           filteredTree = [];
         }
-        filteredTree.push(filteredNode);
+        filteredTree.unshift(filteredNode);
       } else {
         filteredTree = filteredNode;
       }
     }
-  });
+  }
 
   while (stack.length > 0) {
     let { node, level, parent } = stack.pop();
     let { node: filteredNode } = filteredStack.pop();
 
     if (node?.children?.length) {
-      for (let child of node.children) {
+      for (let i = node.children.length - 1; i >= 0; i--) {
+        const child = node.children[i];
         if (condition({ node: child, level: level + 1, parent: node })) {
           const newChild = copy({ node: child });
-          filteredNode.children.push(newChild);
+          filteredNode.children.unshift(newChild);
           filteredStack.push({
             node: newChild,
             level: level + 1,

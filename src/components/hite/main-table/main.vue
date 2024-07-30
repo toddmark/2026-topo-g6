@@ -23,7 +23,7 @@
             </div>
           </el-form-item>
         </el-form>
-        <div class="split-line" v-if="$slots.headers"></div>
+        <div class="split-line" v-if="$slots.headers && ifShowSplitLine"></div>
         <div class="header-wrapper clearfix">
           <slot name="headers"></slot>
         </div>
