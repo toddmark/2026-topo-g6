@@ -606,6 +606,19 @@ aside {
       }
     }
 
+    .el-table__row td:not(.is-hidden):last-child {
+      border-left:1px solid var(--static-table-wrapper-border-color);
+    }
+    .el-table__header th:not(.is-hidden):last-child{
+      border-left:1px solid var(--header-row-class-name-border-color);
+    }
+     
+    .el-table__header-wrapper tr th:nth-last-child(3){
+      border-right:none;
+    }
+    .el-table__body-wrapper tr td:nth-last-child(2){
+      border-right:none;
+    }
 
   }
 
