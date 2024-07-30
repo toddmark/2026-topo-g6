@@ -314,7 +314,7 @@
               <div :class="['main-col-item', { 'two-items': 2*(colIndex-1) + 2 <= htmlData.length }]" :key="colIndex">
                 <template v-for="(item, index) in htmlData.slice(2*(colIndex-1), 2*(colIndex-1)+2)">
                   <div class="port-node port-node-top" :key="2*(colIndex-1)+ index" v-if="index % 2 == 0"
-                      @mouseenter="popTooltip(item, $event)" @mousemove="tooltipMove(item, $event)" @mouseout="closeTooltip(item, $event)" @contextmenu.prevent="openMenu(item, $event)">
+                      @mouseenter="popTooltip(item, $event)" @mousemove="tooltipMove(item, $event)" @mouseleave="closeTooltip(item, $event)" @contextmenu.prevent="openMenu(item, $event)">
                     <div class="node-index">{{ 2 * (colIndex - 1) + index + 1 }}</div>
                     <div class="node-icon" style="width: 40px; height: 40px;">
                       <svg-icon :icon-class="item.img"
@@ -322,7 +322,7 @@
                     </div>
                   </div>
                   <div class="port-node port-node-bottom" :key="2*(colIndex-1)+ index" v-if="index % 2 != 0"
-                       @mouseover="popTooltip(item, $event)" @mousemove="tooltipMove(item, $event)" @mouseout="closeTooltip(item, $event)" @contextmenu.prevent="openMenu(item, $event)">
+                       @mouseover="popTooltip(item, $event)" @mousemove="tooltipMove(item, $event)" @mouseleave="closeTooltip(item, $event)" @contextmenu.prevent="openMenu(item, $event)">
                     <div class="node-icon" style="width: 40px; height: 40px; transform: rotate(180deg);">
                       <svg-icon :icon-class="item.img"
                                 style="width: 100%; height: 100%; vertical-align: middle;"></svg-icon>
