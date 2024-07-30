@@ -161,40 +161,6 @@
                 : "") + data.row.indicatorLabel
             }}
           </template>
-          <template v-if="data.column.name == 'resourceLabel'">
-            <a
-              v-if="data.row.alarmType === 'trap'"
-              style="color: #18afff"
-              @click="() => handleTrapResourceClick(data)"
-            >
-              {{ data.row.resourceLabel }}
-            </a>
-            <a
-              v-else
-              @click="
-                data.row.recoverReason != 'RESOURCE_DELETED'
-                  ? $toPage({
-                      name: 'performanceDetail',
-                      params: {
-                        meta: data.row.resourceClass,
-                        template: 'resource',
-                        id: data.row.resourceId,
-                      },
-                    })
-                  : clickTip('资源已删除')
-              "
-              style="color: #18afff"
-            >
-              {{ data.row.resourceLabel }}
-            </a>
-          </template>
-
-          <hite-enum
-            v-if="data.column.name === 'confirmStatus'"
-            :style="'color: ' + getConfirmStatusColor(data.row.confirmStatus)"
-            :value="data.row.confirmStatus"
-            enum="alarm_confirm_status"
-          ></hite-enum>
         </template>
       </hite-static-table>
     </div>
@@ -346,7 +312,9 @@ export default {
           this.graph.destroy();
           this.graph = null;
         }
-        this.getTopology(params.id);
+        if(to.name === 'topologyAlarmReplay') {
+          this.getTopology(params.id);
+        }
       }
     },
 
@@ -377,173 +345,178 @@ export default {
     getTopology(id) {
       this.topologyId = id;
       getTopology(id).then((res) => {
-        const { data } = res;
-        const { path, params } = this.$route;
-        this.$updateVisitedView({
-          path,
-          subTitle: `${data.label}`,
-        });
-        let config = data.config;
-        if (!config) {
-          config = {
-            labelColor:
-              window.localStorage.getItem("theme") === "dark"
-                ? "#ffffff"
-                : "#000000",
-          };
-        }
-
-        const nodesResourceIds =
-          data.elements.filter((item) => item.resourceId) || [];
-        const linksResourceIds =
-          data.lines.filter((item) => item.resourceId) || [];
-        resourceService
-          .topoPeek([...nodesResourceIds, ...linksResourceIds])
-          .then((res) => {
-            function rewriteObjectForLabelType(object, item) {
-              const currentObj = object.find(
-                (obj) => obj.resourceId === item.id
-              );
-              if (!currentObj) {
-                return;
-              }
-
-              if (!currentObj.config) {
-                currentObj.config = {};
-              }
-
-              // !要复写原 currentObj.config,不要产生新的
-              currentObj.config.resourceInfo = {
-                ...item,
-              };
-
-              if (item.workingState) {
-                currentObj.workingState = item.workingState;
-              }
-
-              if (item.stpStatus) {
-                currentObj.stpStatus = item.stpStatus;
-              }
-
-              // 如果是默认图片(非用户自定义)，则需要查询上级的图片资源是否更新
-              if (!currentObj.config.hasImged) {
-                if (item.icon) {
-                  currentObj.img = item.icon;
+        const { data, status, message } = res;
+        if(status === 200) {
+          const { path, params } = this.$route;
+          this.$updateVisitedView({
+            path,
+            subTitle: `${data.label}`,
+          });
+          let config = data.config;
+          if (!config) {
+            config = {
+              labelColor:
+                window.localStorage.getItem("theme") === "dark"
+                  ? "#ffffff"
+                  : "#000000",
+            };
+          }
+          const nodesResourceIds =
+            data.elements.filter((item) => item.resourceId) || [];
+          const linksResourceIds =
+            data.lines.filter((item) => item.resourceId) || [];
+          resourceService
+            .topoPeek([...nodesResourceIds, ...linksResourceIds])
+            .then((res) => {
+              function rewriteObjectForLabelType(object, item) {
+                const currentObj = object.find(
+                  (obj) => obj.resourceId === item.id
+                );
+                if (!currentObj) {
+                  return;
                 }
-              }
-            }
-
-            let list = res.data;
-            list = this.__washResourceIcon(list);
-
-            const existedResourceIds = [];
-
-            list.forEach((item) => {
-              if (item.metaClass === "PhysicalLink") {
-                rewriteObjectForLabelType(data.lines, item);
-              } else {
-                rewriteObjectForLabelType(data.elements, item);
-                existedResourceIds.push(item.id);
-              }
-            });
-
-            // handele delete resource
-            data.elements.forEach((element) => {
-              let deleted = false;
-              if (!isVirtualNode(element)) {
-                if (!existedResourceIds.includes(element.resourceId)) {
-                  // 资源被删除
-                  if (!element.config) {
-                    element.config = {
-                      hasDeleted: true,
-                    };
-                  } else {
-                    element.config.hasDeleted = true;
+  
+                if (!currentObj.config) {
+                  currentObj.config = {};
+                }
+  
+                // !要复写原 currentObj.config,不要产生新的
+                currentObj.config.resourceInfo = {
+                  ...item,
+                };
+  
+                if (item.workingState) {
+                  currentObj.workingState = item.workingState;
+                }
+  
+                if (item.stpStatus) {
+                  currentObj.stpStatus = item.stpStatus;
+                }
+  
+                // 如果是默认图片(非用户自定义)，则需要查询上级的图片资源是否更新
+                if (!currentObj.config.hasImged) {
+                  if (item.icon) {
+                    currentObj.img = item.icon;
                   }
                 }
               }
-            });
-          })
-          .finally(() => {
-            this.topoData.edges = edgesToG6(data.lines, config, this.graph, {
-              AlarmLevel: this.__getTopoAlarmLevel(),
-            });
-            this.topoData.combos = combosToG6(data.elements, config);
-            this.topoData.nodes = nodesToG6(data.elements, {
-              theme: this.$$theme,
-            }).map((item) => {
-              item.alarmCount = 0;
-              return item;
-            });
-            registryTopoNode({
-              labelColor: config?.labelColor,
-              alarmLevel: config?.alarmLevel,
-              ALARMLEVEL: this.__getTopoAlarmLevel(),
-              ref: this,
-            });
-            registryTopoNodeCard({
-              labelColor: config.labelColor,
-              alarmLevel: config.alarmLevel,
-              ALARMLEVEL: this.__getTopoAlarmLevel(),
-              theme: this.$$theme,
-              ref: this,
-            });
-            registryTopoCombo({
-              labelColor: config.labelColor,
-            });
-            registryTopoEdge({
-              labelColor: config.lineTextColor,
-              alarmLevel: config.alarmLevel,
-              ALARMLEVEL: this.__getTopoAlarmLevel(),
-              ref: this,
-            });
-            this.graph = new G6.Graph({
-              container: "mountNode", // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
-              width: this.$refs.topoContainer?.clientWidth, // Number，必须，图的宽度
-              height: this.$refs.topoContainer?.clientHeight, // Number，必须，图的高度
-
-              modes: {
-                default: ["zoom-canvas", "drag-canvas"],
-              },
-              defaultNode: {
-                type: "topo-node",
-              },
-              defaultEdge: {
-                type: "topo-line",
-              },
-              defaultCombo: {
-                type: "topo-combo",
-                size: [200, 100], // The minimum size of the Combo
-                padding: [30, 20, 20, 20],
-                style: {
-                  stroke: "#548fed",
-                  fill: "#548fed",
-                  fillOpacity: 0.3,
+  
+              let list = res.data;
+              list = this.__washResourceIcon(list);
+  
+              const existedResourceIds = [];
+  
+              list.forEach((item) => {
+                if (item.metaClass === "PhysicalLink") {
+                  rewriteObjectForLabelType(data.lines, item);
+                } else {
+                  rewriteObjectForLabelType(data.elements, item);
+                  existedResourceIds.push(item.id);
+                }
+              });
+  
+              // handele delete resource
+              data.elements.forEach((element) => {
+                let deleted = false;
+                if (!isVirtualNode(element)) {
+                  if (!existedResourceIds.includes(element.resourceId)) {
+                    // 资源被删除
+                    if (!element.config) {
+                      element.config = {
+                        hasDeleted: true,
+                      };
+                    } else {
+                      element.config.hasDeleted = true;
+                    }
+                  }
+                }
+              });
+            })
+            .finally(() => {
+              this.topoData.edges = edgesToG6(data.lines, config, this.graph, {
+                AlarmLevel: this.__getTopoAlarmLevel(),
+              });
+              this.topoData.combos = combosToG6(data.elements, config);
+              this.topoData.nodes = nodesToG6(data.elements, {
+                theme: this.$$theme,
+              }).map((item) => {
+                item.alarmCount = 0;
+                return item;
+              });
+              registryTopoNode({
+                labelColor: config?.labelColor,
+                alarmLevel: config?.alarmLevel,
+                ALARMLEVEL: this.__getTopoAlarmLevel(),
+                ref: this,
+              });
+              registryTopoNodeCard({
+                labelColor: config.labelColor,
+                alarmLevel: config.alarmLevel,
+                ALARMLEVEL: this.__getTopoAlarmLevel(),
+                theme: this.$$theme,
+                ref: this,
+              });
+              registryTopoCombo({
+                labelColor: config.labelColor,
+              });
+              registryTopoEdge({
+                labelColor: config.lineTextColor,
+                alarmLevel: config.alarmLevel,
+                ALARMLEVEL: this.__getTopoAlarmLevel(),
+                ref: this,
+              });
+              this.graph = new G6.Graph({
+                container: "mountNode", // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
+                width: this.$refs.topoContainer?.clientWidth, // Number，必须，图的宽度
+                height: this.$refs.topoContainer?.clientHeight, // Number，必须，图的高度
+  
+                modes: {
+                  default: ["zoom-canvas", "drag-canvas"],
                 },
-                labelCfg: {
-                  refY: 10,
-                  refX: 10,
+                defaultNode: {
+                  type: "topo-node",
+                },
+                defaultEdge: {
+                  type: "topo-line",
+                },
+                defaultCombo: {
+                  type: "topo-combo",
+                  size: [200, 100], // The minimum size of the Combo
+                  padding: [30, 20, 20, 20],
                   style: {
-                    fill: "#eee",
+                    stroke: "#548fed",
+                    fill: "#548fed",
+                    fillOpacity: 0.3,
                   },
-                  position: "bottom",
+                  labelCfg: {
+                    refY: 10,
+                    refX: 10,
+                    style: {
+                      fill: "#eee",
+                    },
+                    position: "bottom",
+                  },
+                  collapsedSubstituteIcon: {
+                    show: true,
+                    img: "ops/api/v1/icon/download/topology_group_default",
+                    width: 72,
+                    height: 72,
+                  },
                 },
-                collapsedSubstituteIcon: {
-                  show: true,
-                  img: "ops/api/v1/icon/download/topology_group_default",
-                  width: 72,
-                  height: 72,
-                },
-              },
+              });
+  
+              // 数据初始化
+              this.graph.data(this.topoData);
+              // 画布渲染
+              this.graph.render();
+  
+              this.graph.fitView(20);
             });
 
-            // 数据初始化
-            this.graph.data(this.topoData);
-            // 画布渲染
-            this.graph.render();
+        } else {
+          this.$errorTip(message)
+        }
 
-            this.graph.fitView(20);
-          });
       });
     },
 
