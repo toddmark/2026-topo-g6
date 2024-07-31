@@ -116,6 +116,11 @@ async function initConfig () {
 }
 
 async function init() {
+  let req = new XMLHttpRequest();
+  req.open('GET', document.location, false);
+  req.send(null);
+  const myAuth = req.getResponseHeader('myAuth')
+  console.log('myAuth', myAuth)
   await initConfig();
   const token = getToken()
   store.dispatch('app/getSystemInfo');
