@@ -234,6 +234,7 @@ import TelnetVue from "@/app/components/protocols/telnet/index.vue";
 import OnvifVue from "@/app/components/protocols/onvif/index.vue";
 
 // 工具
+import ResizeObserverUtil from "@/utils/resizeObserverUtil.js";
 import registryTopoNode from "../g6Assets/topoNode";
 import registryTopoNodeCard from "../g6Assets/topoNodeCard";
 import registryTopoCombo from "../g6Assets/topoCombo";
@@ -332,6 +333,7 @@ export default {
       type: Number,
     },
     changeLoading: Function,
+    getLeftTree: Function,
   },
   components: {
     TopoTool,
@@ -411,10 +413,15 @@ export default {
       alarmLevel: this.__getTopoAlarmLevel(),
       lastSaveData: null,
       isSubnet: false,
+      observerUtil: new ResizeObserverUtil(),
     };
   },
 
   mounted() {
+    this.observerUtil.addResizeListener({
+      dom: this.$refs.topoContainer,
+      handler: () => this.changeSize(),
+    });
     this.initTopo();
     // setInterval(() => {
     //   const mock = {
@@ -522,6 +529,8 @@ export default {
       this.resizeObserver.disconnect();
       this.resizeObserver = null;
     }
+
+    this.observerUtil.removeResizeListener();
 
     if (this.$refs.topoAlarm) {
       this.$refs.topoAlarm.$el.parentElement.remove();
@@ -1762,6 +1771,7 @@ export default {
 
         if (updateTree) {
           // 更新子图告警数量
+          this.getLeftTree().getCategoryTree();
         }
       }
 
@@ -2010,11 +2020,14 @@ export default {
       if (this.config.width && this.config.height) {
         graph.changeSize(this.config.width, this.config.height);
       } else {
-        const container = document.getElementById("mountNode");
-        if (!container || !container.scrollWidth || !container.scrollHeight)
+        const container = this.$refs.topoContainer;
+        if (!container || !container.clientWidth || !container.clientWidth)
           return;
         this.$nextTick(() => {
-          graph.changeSize(container.scrollWidth, container.scrollHeight);
+          graph.changeSize(container.clientWidth, container.clientHeight);
+          const mountNode = document.getElementById("mountNode");
+          mountNode.style.width = container.clientWidth + "px";
+          mountNode.style.height = container.clientHeight + "px";
         });
       }
     },
