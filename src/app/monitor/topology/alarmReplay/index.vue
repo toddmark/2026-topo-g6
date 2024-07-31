@@ -115,20 +115,13 @@
             <el-slider
               class="slider"
               v-model="slider"
+              :disabled="!form.timeRange"
               :show-tooltip="false"
               :min="form.timeRange ? +new Date(form.timeRange[0]) : 0"
               :max="form.timeRange ? +new Date(form.timeRange[1]) : 0"
+              :marks="marks"
+              @change="sliderChange"
             ></el-slider>
-          </hite-col>
-          <hite-col :span="24">
-            <div class="time">
-              <span>{{
-                typeof currentTime === "number"
-                  ? timestampToDate(currentTime)
-                  : currentTime
-              }}</span>
-              <span>{{ form.timeRange ? form.timeRange[1] : "" }}</span>
-            </div>
           </hite-col>
         </hite-form>
       </hite-row>
@@ -210,7 +203,7 @@ export default {
       ],
       topoData: { edges: [], combos: [], nodes: [] },
       graph: null,
-      currentTime: this.timestampToDate(Date.now()),
+      currentTime: Date.now(),
       interval: 2,
       playTimer: null,
       topologyId: "",
@@ -336,7 +329,26 @@ export default {
     // registryTopoCombo({}, true);
     // registryTopoEdge({}, true);
   },
+  computed: {
+    marks() {
+      if(this.form.timeRange) {
+        let key0 = +new Date(this.form.timeRange[0])
+        let key1 = this.slider
+        let key2 = +new Date(this.form.timeRange[1])
+        if(key0 === key1) {
+          key1 += 1 //防止key重复，key0被覆盖
+        }
+        return {
+          [key0]: this.timestampToDate(key0),
+          [key1]: this.timestampToDate(key1),
+          [key2]: this.timestampToDate(key2),
 
+        }
+      } else {
+        return {}
+      }
+    }
+  },
   methods: {
     timestampToDate(str) {
       return moment(str).format("YYYY-MM-DD HH:mm:ss");
@@ -525,7 +537,6 @@ export default {
 
       if (this.play) {
         this.playTimer = setInterval(() => {
-          this.currentTime = +new Date(this.currentTime);
           this.playNextTime = this.currentTime + this.interval * 1000;
           this.slider = this.currentTime;
           if(this.currentTime > +new Date(this.form.timeRange[1])) {
@@ -570,10 +581,10 @@ export default {
 
       if (
         type === "next" &&
-        +new Date(this.currentTime) > +new Date(this.form.timeRange[1])
+        this.currentTime > +new Date(this.form.timeRange[1])
       ) {
         this.$errorTip("没有更多数据了");
-        this.currentTime = this.form.timeRange[0];
+        this.currentTime = +new Date(this.form.timeRange[0]);
         return;
       }
 
@@ -590,7 +601,7 @@ export default {
           const { playNextTime, alarmDataList } = res.data;
           if (playNextTime) {
             this.slider = playNextTime;
-            this.currentTime = this.timestampToDate(playNextTime);
+            this.currentTime = playNextTime;
             if (alarmDataList?.length === 0) {
               this.resetTopo();
               this.page = [];
@@ -612,14 +623,57 @@ export default {
     timeRangeChange(val) {
       if (val) {
         this.slider = +new Date(val[0]);
-        this.currentTime = val[0];
+        this.currentTime = this.slider;
       } else {
         this.currentTime = null;
       }
       this.clearPlayTimer();
       this.page = [];
     },
+    sliderChange(val) {
+      let beforeDragPlay = this.play
+      if (this.playTimer) {
+        clearInterval(this.playTimer);
+        this.playTimer = null;
+        this.play = false;
+      }
+      this.currentTime = val
+      this.slider = this.currentTime
+      if(beforeDragPlay) {
+        this.play = true
+        this.playTimer = setInterval(() => {
+          this.playNextTime = this.currentTime + this.interval * 1000;
+          this.slider = this.currentTime;
+          if(this.currentTime > +new Date(this.form.timeRange[1])) {
+            clearInterval(this.playTimer);
+            this.play = false;
+            this.playTimer = null;
+            return;
+          }
 
+          alarmPlayback({
+            currentTime: this.currentTime,
+            playNextTime: this.playNextTime,
+            rangStartTime: this.form.timeRange[0],
+            rangEndTime: this.form.timeRange[1],
+            topologyId: Number(this.topologyId),
+            operate: null,
+            alarmType: this.alarmType.join(","),
+          }).then((res) => {
+            if (res.data) {
+              const { playNextTime, alarmDataList } = res.data;
+              if (alarmDataList?.length > 0) {
+                this.page = alarmDataList;
+              }
+            } else {
+              this.$errorTip(res.message);
+              this.clearPlayTimer();
+            }
+          });
+          this.currentTime = this.playNextTime;
+        }, 1000);
+      }
+    },
     clearPlayTimer() {
       this.slider = 0;
       if (this.playTimer) {
@@ -711,8 +765,29 @@ export default {
   .current-time {
   }
   .slider {
-    width: 95%;
+    padding-left: 180px;
+    padding-right: 180px;
     margin: 0 auto;
+    ::v-deep .el-slider__runway {
+      .el-slider__stop {
+        background: transparent;
+      }
+      .el-slider__marks {
+        .el-slider__marks-text {
+          white-space: nowrap;
+          &:first-of-type {
+            margin-top: 0;
+            top: 50%;
+            transform: translate(-150px, -50%);
+          }
+          &:last-of-type {
+            margin-top: 0;
+            top: 50%;
+            transform: translate(10px, -50%);
+          }
+        }
+      }
+    }
   }
 }
 .alarm-play-table {
