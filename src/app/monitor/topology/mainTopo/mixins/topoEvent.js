@@ -620,26 +620,20 @@ export default {
         const { item, target } = evt;
         graph.setItemState(item, "selected", !item.hasState("selected")); // 切换选中
         //! for trigger topoEdge.js@afterDraw
-        item.update({});
       });
 
+
       graph.on("edge:dblclick", (evt) => {
+        // evt.target = circle 删除 = path 打开编辑态
         const { item } = evt;
         const model = item.getModel();
         let { controlPoints = [] } = model;
-        if (this.$refs["topoTool"].isEdit) {
-          if (model.isComboEdge) {
-            this.$message.warning("分组连线不可编辑");
-            return;
-          }
-          const result = edgesToServer([item], false)[0];
-          this.$refs["rightAttrBox"].toggleVisible(result, this.config);
-          this.editId = model.id;
-        }
 
         // get anchor
         const mode = this.graph.getCurrentMode();
+        const targetName = evt.target.get('name');
 
+        // 双击链路的特殊逻辑
         if (model.type.includes("polyline") && mode === 'editNode') {
 
           // 根据实际节点位置更新posindex
@@ -656,32 +650,20 @@ export default {
           })
 
 
-          if (!evt.target.get('name').includes('pointer-anchor')) {
-            //create anchor
-            const anchorShape = group.find(ele => ele.get('name') === "mousemove-anchor")
+          if (targetName === 'edge-shape') {
 
-            if (anchorShape) {
-              const x = anchorShape.attr('x');
-              const y = anchorShape.attr('y');
-              const posIndex = anchorShape.attr('posIndex');
-              const currentPoints = controlPoints || [];
+            const group = item.getContainer();
+            const shape = group.get('children')[0];
+            const posIndex = getPosIndex(evt, shape);
 
-              const sourcePoint = item.getSource().getModel();
-              const targetPoint = item.getTarget().getModel();
+            controlPoints.push({ x: evt.x, y: evt.y, posIndex });
+            controlPoints.sort((a, b) => {
+              return a.posIndex - b.posIndex;
+            })
+            item.update({
+              controlPoints
+            })
 
-              currentPoints.push({ x, y, posIndex });
-              currentPoints.sort((a, b) => {
-                return a.posIndex - b.posIndex;
-              })
-
-              item.update({
-                style: {
-                  ...model.style,
-                  lineDash
-                },
-                controlPoints: currentPoints
-              })
-            }
 
           } else {
             //exist anchor and remove. eg: parseInt("0-pointer-anchor")
@@ -694,8 +676,20 @@ export default {
               },
               controlPoints,
             })
-            console.log("🚀 ~ graph.on ~ controlPoints:", controlPoints)
           }
+
+        }
+
+        // 双击链路的一般逻辑
+        if (this.$refs["topoTool"].isEdit) {
+          // 编辑态
+          if (model.isComboEdge) {
+            this.$message.warning("分组连线不可编辑");
+            return;
+          }
+          const result = edgesToServer([item], false)[0];
+          this.$refs["rightAttrBox"].toggleVisible(result, this.config);
+          this.editId = model.id;
         }
       });
 
@@ -725,10 +719,12 @@ export default {
         const model = item.getModel();
         const mode = this.graph.getCurrentMode();
 
-        if (mode === 'editNode' && this.editId === model.id) {
-          item.update({
-            anchorPos: { x, y },
-          })
+        if (mode === 'editNode'
+          // && this.editId === model.id
+        ) {
+          // item.update({
+          //   anchorPos: { x, y },
+          // })
         }
       })
 

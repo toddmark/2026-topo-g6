@@ -111,7 +111,6 @@ export default {
   watch: {
     value: {
       handler(val) {
-        console.log("🚀 ~ handler ~ val:", val)
         let ids = {};
         if ((!this.multiple && val != null) || (this.multiple && val != null && val.length > 0)) {
           if (this.multiple) {

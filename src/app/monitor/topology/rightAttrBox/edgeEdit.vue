@@ -618,14 +618,15 @@ export default {
     getContextMenuInfo(metaClass) {
       this.origin.contextMenuTreeData = JSON.parse(JSON.stringify(RIGHT_MENU));
       const { config } = this.form;
+
       if (config.contextMenuInfo && config.contextMenuInfo.length > 0) {
         this.contextMenuTreeData = config.contextMenuInfo;
       } else {
-        this.contextMenuTreeData = RIGHT_MENU;
-        this.$nextTick(() => {
-          this.$refs.contextMenuList?.setCheckedKeys(this.contextMenuTreeData);
-        });
+        this.contextMenuTreeData = JSON.parse(JSON.stringify(RIGHT_MENU));
       }
+      this.$nextTick(() => {
+        this.$refs.contextMenuList?.setCheckedKeys(this.contextMenuTreeData);
+      });
     },
 
     changeMultiLabel(type) {

@@ -52,7 +52,7 @@
                       >
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="12">
+                  <hite-col :span="6">
                     <hite-form-item label="凭据标识" prop="name" key="name">
                       <hite-input
                         v-model="credentialData[item].name"
@@ -91,7 +91,7 @@
                     </hite-form-item>
                   </hite-col>
 
-                  <hite-col :span="12" v-if="credentialData[item].id">
+                  <hite-col :span="6" v-if="credentialData[item].id">
                     <hite-form-item label="标记" prop="flag" key="flag">
                       <hite-select
                         v-model="credentialData[item].flag"
@@ -101,7 +101,7 @@
                     </hite-form-item>
                   </hite-col>
 
-                  <hite-col :span="12" v-if="credentialData[item].id">
+                  <hite-col :span="6" v-if="credentialData[item].id">
                     <hite-form-item
                       label="资源类型"
                       prop="resourceClass"
@@ -115,7 +115,7 @@
                     </hite-form-item>
                   </hite-col>
 
-                  <hite-col :span="12" v-if="credentialData[item].id">
+                  <hite-col :span="6" v-if="credentialData[item].id">
                     <hite-form-item
                       label="协议类型"
                       prop="protocol"
@@ -129,7 +129,7 @@
                     </hite-form-item>
                   </hite-col>
 
-                  <hite-col :span="12">
+                  <hite-col :span="6">
                     <hite-form-item
                       label="用户名"
                       prop="parameters.username"
@@ -142,7 +142,7 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col
-                    :span="12"
+                    :span="6"
                     v-if="
                       [
                         'ssh',
@@ -183,7 +183,7 @@
                     </hite-form-item>
                   </hite-col>
 
-                  <hite-col :span="12">
+                  <hite-col :span="6">
                     <hite-form-item
                       label="端口"
                       prop="parameters.port"
@@ -191,21 +191,6 @@
                     >
                       <hite-input
                         v-model="credentialData[item].parameters.port"
-                        readonly="readonly"
-                      ></hite-input>
-                    </hite-form-item>
-                  </hite-col>
-
-                  <hite-col :span="24" v-if="credentialData[item].id">
-                    <hite-form-item
-                      label="描述"
-                      prop="description"
-                      key="description"
-                    >
-                      <hite-input
-                        v-model="credentialData[item].description"
-                        type="textarea"
-                        :rows="3"
                         readonly="readonly"
                       ></hite-input>
                     </hite-form-item>
@@ -250,7 +235,7 @@
             >
               <el-alert
                 class="control-tip"
-                title="关闭交换机指定端口，请选择需要开启的交换机端口。"
+                title="关闭交换机指定端口，请选择需要关闭的交换机端口。"
                 type="info"
                 show-icon
                 :closable="false"
@@ -300,7 +285,7 @@
             >
               <el-alert
                 class="control-tip"
-                title="关闭交换机指定端口的STP(生成树协议), 请选择需要开启的交换机端口。"
+                title="关闭交换机指定端口的STP(生成树协议), 请选择需要关闭的交换机端口。"
                 type="info"
                 show-icon
                 :closable="false"
@@ -710,6 +695,7 @@ export default {
               icon: "el-icon-circle-plus-outline",
               act: (row, rowIndex) => this.addRow("portBindMac", row, rowIndex),
               hide: true,
+              immediate: true,
               validate: (row, index) => {
                 return index === 0;
               },
@@ -720,6 +706,7 @@ export default {
               act: (row, rowIndex) =>
                 this.minusRow("portBindMac", row, rowIndex),
               hide: true,
+              immediate: true,
               validate: (row, index) => {
                 return index > 0;
               },
@@ -759,6 +746,7 @@ export default {
               act: (row, rowIndex) =>
                 this.addRow("configStaticRoute", row, rowIndex),
               hide: true,
+              immediate: true,
               validate: (row, index) => {
                 return index === 0;
               },
@@ -770,6 +758,7 @@ export default {
               act: (row, rowIndex) =>
                 this.minusRow("configStaticRoute", row, rowIndex),
               hide: true,
+              immediate: true,
               validate: (row, index) => {
                 return index > 0;
               },
@@ -797,6 +786,7 @@ export default {
               icon: "el-icon-circle-plus-outline",
               act: (row, rowIndex) => this.addRow("syncNTP", row, rowIndex),
               hide: true,
+              immediate: true,
               validate: (row, index) => {
                 return index === 0;
               },
@@ -807,6 +797,7 @@ export default {
               icon: "el-icon-remove-outline",
               act: (row, rowIndex) => this.minusRow("syncNTP", row, rowIndex),
               hide: true,
+              immediate: true,
               validate: (row, index) => {
                 return index > 0;
               },
@@ -834,6 +825,7 @@ export default {
               icon: "el-icon-circle-plus-outline",
               act: (row, rowIndex) => this.addRow("configTrap", row, rowIndex),
               hide: true,
+              immediate: true,
               validate: (row, index) => {
                 return index === 0;
               },
@@ -845,6 +837,7 @@ export default {
               act: (row, rowIndex) =>
                 this.minusRow("configTrap", row, rowIndex),
               hide: true,
+              immediate: true,
               validate: (row, index) => {
                 return index > 0;
               },
@@ -878,6 +871,7 @@ export default {
               icon: "el-icon-circle-plus-outline",
               act: (row, rowIndex) => this.addRow("createUser", row, rowIndex),
               hide: true,
+              immediate: true,
               validate: (row, index) => {
                 return index === 0;
               },
@@ -889,6 +883,7 @@ export default {
               act: (row, rowIndex) =>
                 this.minusRow("createUser", row, rowIndex),
               hide: true,
+              immediate: true,
               validate: (row, index) => {
                 return index > 0;
               },
@@ -928,6 +923,7 @@ export default {
               icon: "el-icon-circle-plus-outline",
               act: (row, rowIndex) => this.addRow("configSNMP", row, rowIndex),
               hide: true,
+              immediate: true,
               validate: (row, index) => {
                 return index === 0;
               },
@@ -939,6 +935,7 @@ export default {
               act: (row, rowIndex) =>
                 this.minusRow("configSNMP", row, rowIndex),
               hide: true,
+              immediate: true,
               validate: (row, index) => {
                 return index > 0;
               },
@@ -978,6 +975,7 @@ export default {
               icon: "el-icon-circle-plus-outline",
               act: (row, rowIndex) => this.addRow("qosControl", row, rowIndex),
               hide: true,
+              immediate: true,
               validate: (row, index) => {
                 return index === 0;
               },
@@ -989,6 +987,7 @@ export default {
               act: (row, rowIndex) =>
                 this.minusRow("qosControl", row, rowIndex),
               hide: true,
+              immediate: true,
               validate: (row, index) => {
                 return index > 0;
               },
@@ -1046,6 +1045,7 @@ export default {
               icon: "el-icon-circle-plus-outline",
               act: (row, rowIndex) => this.addRow("aclControl", row, rowIndex),
               hide: true,
+              immediate: true,
               validate: (row, index) => {
                 return index === 0;
               },
@@ -1057,6 +1057,7 @@ export default {
               act: (row, rowIndex) =>
                 this.minusRow("aclControl", row, rowIndex),
               hide: true,
+              immediate: true,
               validate: (row, index) => {
                 return index > 0;
               },
@@ -1179,7 +1180,9 @@ export default {
           },
         ];
       } else {
-        params.params = this.form[`${this.controlTab}`];
+        params.params = JSON.parse(
+          JSON.stringify(this.form[`${this.controlTab}`])
+        );
         if (
           ["portBindMac", "aclControl", "qosControl"].includes(this.controlTab)
         ) {

@@ -748,7 +748,7 @@ export default {
   .item-ope {
     display: inline-block;
     position: relative;
-    top: 18px;
+    top: 0;
     visibility: hidden;
   }
   .menu-tree {
@@ -764,6 +764,7 @@ export default {
       justify-content: space-between;
       width: 100%;
       margin-right: 6px;
+      position: relative;
       &:hover {
         .node-operate {
           display: block;
@@ -803,14 +804,14 @@ export default {
     .node-operate {
       // min-width: 226px;
       display: block;
-      position: relative;
-      top: -13px;
-      left: 0;
+      position: absolute;
+      top: 6px;
+      right: 0;
       width: 90px;
       text-align: right;
       .ring {
         position: relative;
-        top: 15px;
+        top: 0;
         // left: -20px;
         display: inline-block;
         width: 16px;

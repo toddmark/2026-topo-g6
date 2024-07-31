@@ -265,7 +265,8 @@
               <hite-button :style="index !== 0 ? 'margin-left:8px' : ''" size="mini" type="text" :icon="action.icon"
                 :disabled="action.disabled" :label="action.label" :timeout="action.immediate ? 0 : 1000"
                 class="table-action-button"
-                @click="onRowAction(scope.row, scope.$index, action.act, action)">
+                @click="onRowAction(scope.row, scope.$index, action.act, action)"
+                >
               </hite-button>
             </a>
           </template>

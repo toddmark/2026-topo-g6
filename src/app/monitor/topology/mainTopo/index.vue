@@ -475,24 +475,24 @@ export default {
       this.resizeObserver.observe(this.$refs.topoTool.$el);
     }
 
-    try {
-      document.addEventListener(
-        "localUpdated",
-        (event) => {
-          if (
-            this.config === null ||
-            ["#ffffff", "#000000"].includes(this.config.labelColor)
-          ) {
-            this.changeLabelColor(
-              event.value === "light" ? "#000000" : "#ffffff"
-            );
-          }
-        },
-        false
-      );
-    } catch (error) {
-      console.error("error", error);
-    }
+    // try {
+    //   document.addEventListener(
+    //     "localUpdated",
+    //     (event) => {
+    //       if (
+    //         this.config === null ||
+    //         ["#ffffff", "#000000"].includes(this.config.labelColor)
+    //       ) {
+    //         this.changeLabelColor(
+    //           event.value === "light" ? "#000000" : "#ffffff"
+    //         );
+    //       }
+    //     },
+    //     false
+    //   );
+    // } catch (error) {
+    //   console.error("error", error);
+    // }
   },
 
   activated() {
@@ -1543,50 +1543,50 @@ export default {
       }
     },
 
-    changeLabelColor(val) {
-      if (!this.graph) {
-        return;
-      }
-      const nodes = this.graph.getNodes();
-      const edges = this.graph.getEdges();
-      const combos = this.graph.getCombos();
-      this.config.labelColor = val;
+    // changeLabelColor(val) {
+    //   if (!this.graph) {
+    //     return;
+    //   }
+    //   const nodes = this.graph.getNodes();
+    //   const edges = this.graph.getEdges();
+    //   const combos = this.graph.getCombos();
+    //   this.config.labelColor = val;
 
-      nodes.forEach((item) => {
-        item.update({ style: { text: { color: val } } });
-      });
-      edges.forEach((item) => {
-        const model = item.getModel();
-        const { config } = model;
+    //   nodes.forEach((item) => {
+    //     item.update({ style: { text: { color: val } } });
+    //   });
+    //   edges.forEach((item) => {
+    //     const model = item.getModel();
+    //     const { config } = model;
 
-        item.update({
-          style: {
-            ...model.style,
-            text: {
-              ...model.style?.text?.color,
-              color: val,
-            },
-          },
-          labelCfg: {
-            style: {
-              fill: val,
-              fontSize: config?.fontSize || 12,
-              // text: { color: val },
-            },
-          },
-        });
-      });
+    //     item.update({
+    //       style: {
+    //         ...model.style,
+    //         text: {
+    //           ...model.style?.text?.color,
+    //           color: val,
+    //         },
+    //       },
+    //       labelCfg: {
+    //         style: {
+    //           fill: val,
+    //           fontSize: config?.fontSize || 12,
+    //           // text: { color: val },
+    //         },
+    //       },
+    //     });
+    //   });
 
-      combos.forEach((item) => {
-        const currentStyle = item.getModel().labelCfg;
-        item.update({
-          labelCfg: {
-            ...currentStyle,
-            style: { fill: val },
-          },
-        });
-      });
-    },
+    //   combos.forEach((item) => {
+    //     const currentStyle = item.getModel().labelCfg;
+    //     item.update({
+    //       labelCfg: {
+    //         ...currentStyle,
+    //         style: { fill: val },
+    //       },
+    //     });
+    //   });
+    // },
 
     // renderFloatImg(item) {
     //   const attrbox = this.$refs["rightAttrBox"].$refs;

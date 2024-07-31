@@ -220,13 +220,14 @@ const TopoEdge = (options, unregister) => {
         let wantPos = getPosIndex(cfg.anchorPos, shape);
 
         const target = shape.getPoint(wantPos / 200);
-        group.addShape('rect', {
+        group.addShape('circle', {
           attrs: {
             width: 4 + style.lineWidth / 2,
             height: 4 + style.lineWidth / 2,
             fill: result.stroke || '#66bc57',
-            x: target.x,
-            y: target.y,
+            x: target.x ,
+            y: target.y ,
+            r: 3,
             cursor: "pointer",
             posIndex: wantPos
           },
@@ -237,7 +238,9 @@ const TopoEdge = (options, unregister) => {
       if (cfg.controlPoints) {
 
         const state = group.cfg.item.hasState("selected");
-        if (state) {
+
+        // 编辑态高亮
+        if (mode ==='editNode') {
 
           for (let i = 0; i < cfg.controlPoints.length; i++) {
             group.addShape('circle', {
@@ -300,7 +303,7 @@ const TopoEdge = (options, unregister) => {
         const textColor = fromPortText.attr('fill');
         group.addShape('rect', {
           attrs: {
-            width: fromPortTextSize.width,
+            width: fromPortTextSize.width + 4,
             height: fromPortTextSize.height + 4,
             x: fromPoint.x - fromPortTextSize.width / 2,
             y: fromPoint.y - fromPortTextSize.height / 2 - 3,
@@ -334,7 +337,7 @@ const TopoEdge = (options, unregister) => {
         const textColor = toPointText.attr('fill');
         group.addShape('rect', {
           attrs: {
-            width: toPointTextSize.width,
+            width: toPointTextSize.width+4,
             height: toPointTextSize.height + 4,
             x: toPoint.x - toPointTextSize.width / 2,
             y: toPoint.y - toPointTextSize.height / 2 - 3,
