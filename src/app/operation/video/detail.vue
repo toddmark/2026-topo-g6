@@ -30,7 +30,7 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="视频诊断规则" prop="ruleName">
+                    <hite-form-item label="规则名称" prop="ruleName">
                       <hite-input
                         v-model="form.ruleName"
                         placeholder="请输入"

@@ -12,7 +12,7 @@
               <main class="content">
                 <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="健康规则" prop="label">
+                    <hite-form-item label="规则名称" prop="label">
                       <hite-input v-model="form.label" placeholder="请输入" maxlength="50"
                                   :readonly="isReadonly('label')"/>
                     </hite-form-item>
@@ -68,8 +68,8 @@
             <hite-collapse-item title="报告样式" name="3">
               <main class="content">
                 <hite-row>
-                  <hite-form-item label="健康标题" prop="title">
-                      <hite-input v-model="form.title" maxlength="30" :readonly="isReadonly('健康标题')"/>
+                  <hite-form-item label="标题" prop="title">
+                      <hite-input v-model="form.title" maxlength="30" :readonly="isReadonly('标题')"/>
                   </hite-form-item>
                 </hite-row>
 

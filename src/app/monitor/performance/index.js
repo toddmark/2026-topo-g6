@@ -187,7 +187,7 @@ export default {
           formService.get(this.formName).then(res => {
             if (res.status == 200) {
               let operation = {
-                width: 95,
+                width: 96,
                 actions: [
                   { name: "config", label: "资源详情", icon: "setting", act: this.rowAction },
                   { name: "start", label: "启用", icon: "start", act: this.rowAction, permission: "monitor:performance:enable", hide: true, validate:(row, index)=>{

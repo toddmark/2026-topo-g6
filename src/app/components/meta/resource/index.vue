@@ -13,7 +13,7 @@
       :disabled="disabled"
       :root="root"
       :placeholder="placeholder"
-      clearable
+      :clearable="clearable"
       :readonly="readonly"
       :props="{
         checkStrictly: true,
@@ -37,7 +37,7 @@
       :disabled="disabled"
       :root="root"
       :placeholder="placeholder"
-      clearable
+      :clearable="clearable"
       :readonly="readonly"
       :props="{
         checkStrictly: true,
@@ -57,12 +57,14 @@
 
 
 <script>
+import { filterNode } from "./util.js";
+
 export default {
   name: "hite-cascader",
   props: {
     clearable: {
       type: Boolean,
-      default: false,
+      default: true,
     },
     disabled: {
       type: Boolean,
@@ -107,6 +109,11 @@ export default {
     },
     checkedChildren: {
       // 选择节点，是否自动选择子孙节点
+      type: Boolean,
+      default: false,
+    },
+    // 是否只展示叶子节点
+    onlyShowLeafNode: {
       type: Boolean,
       default: false,
     },
@@ -279,9 +286,16 @@ export default {
           const childFilterArr = this.childFilter
             .split(",")
             .map((filter) => filter.trim());
-          res.children = res.children.filter((child) =>
-            childFilterArr.includes(child.name)
-          );
+          const { onlyShowLeafNode } = this;
+          const { filteredTree, firstLeafNode } = filterNode({
+            tree: res.children,
+            childFilterArr,
+            onlyShowLeafNode,
+          });
+
+          res.children = filteredTree;
+
+          this.$emit("after-filtered-tree", { filteredTree, firstLeafNode });
         }
         if(this.hideHiddenNode && res.settings.hidden) {
           res.children = []

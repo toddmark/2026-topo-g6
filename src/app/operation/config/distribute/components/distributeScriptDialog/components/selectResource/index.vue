@@ -62,9 +62,24 @@
             v-model="resourceDialog.config"
             ref="resourceTableInDialog"
             :immediate="false"
+            :ifShowSplitLine="false"
             :page="resourceDialog.page"
             @load="loadPage"
           >
+            <template #headers>
+              <hite-form class="resource-form" inline>
+                <hite-form-item label="资源类型" key="metaClass">
+                  <resource-meta
+                    v-model="resourceDialog.metaClass"
+                    only-show-leaf-node
+                    :clearable="false"
+                    childFilter="switch"
+                    @change="handleResourceMetaChange"
+                    @after-filtered-tree="afterFilteredTree"
+                  ></resource-meta>
+                </hite-form-item>
+              </hite-form>
+            </template>
           </hite-main-table>
         </div>
       </div>
@@ -118,6 +133,16 @@
       .el-button {
         height: 30px;
       }
+    }
+  }
+}
+
+.resource-form {
+  margin-left: 4px;
+  .el-form-item {
+    margin-bottom: 0;
+    &:last-child {
+      padding-right: 0 !important;
     }
   }
 }
