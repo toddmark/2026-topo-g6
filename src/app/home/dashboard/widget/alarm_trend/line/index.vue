@@ -127,7 +127,6 @@ export default {
               type: 'line',
               name: this.levelEnumOptions[l],
               symbolSize: (params, data) => {
-                console.log('symbolSize params, data:', params, data);
                 if(params[1] != null && params[1] !== '') {
                   const dataIndex = data.dataIndex
                   if(dataIndex == 0) { //第一个点
