@@ -27,7 +27,7 @@
               :style="$$theme == 'dark' ? 'color: #C7D0E5' : 'color: #39ADFF'">&#xe623;</i>
           </div> -->
         </div>
-        <div class="tree-wrapper">
+        <div class="left-flexible-wrapper">
           <hite-tree
             class="filter-tree"
             :data="treeData"
@@ -264,6 +264,12 @@
 <style lang="scss" scoped>
 .model-manager {
   font-size: 14px;
+
+  .left-flexible-wrapper {
+    .filter-tree {
+      background-color: transparent;
+    }
+  }
 
   .search-wrapper {
     display: flex;
