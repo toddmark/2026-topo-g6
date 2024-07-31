@@ -121,23 +121,13 @@ export default {
                 },
               }
             })
-            // 此处填充查询起点的x轴，并填充一个null点，为了让tooltip能不会自动捕捉到后面较远处的第一个值不为0的点
-            if(!xAxisArr.includes(this.beginTime)) {
-              xAxisArr.unshift(this.beginTime)
-              seriesData.unshift({
-                value: null,
-                label: {
-                  color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
-                  show: false,
-                },
-              })
-            }
             xAxisArr = Array.from(new Set(xAxisArr))
             xAxisArr.sort()
             series.push({
               type: 'line',
               name: this.levelEnumOptions[l],
               symbolSize: (params, data) => {
+                console.log('symbolSize params, data:', params, data);
                 if(params[1] != null && params[1] !== '') {
                   const dataIndex = data.dataIndex
                   if(dataIndex == 0) { //第一个点
