@@ -10,7 +10,13 @@ export default {
   async init() {
     let res = await menuService.queryMenu();
     if (res != null && res.status == 200) {
-      let menu = markNodeLevel({ root: res.data.filter(m=>m.children && m.children.length) });
+      let menu = markNodeLevel({
+        root: res.data.filter((m) => {
+          const ifHasChildren = Boolean(m.children && m.children.length);
+          const ifHasUrl = Boolean(m.url);
+          return ifHasChildren && ifHasUrl;
+        }),
+      });
       // let permissionObj = {}
       // searchPermissionData(menu, permissionObj)
       // store.dispatch('permission/addPermissions', permissionObj)
