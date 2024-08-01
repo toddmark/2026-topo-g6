@@ -18,7 +18,7 @@
     "overContextMenu": false
   },
   "toolbar": {
-    "syncDialog": false,
+    "syncDialog": true,
     "showAddResource":true
   }
 }
