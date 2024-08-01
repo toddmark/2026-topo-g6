@@ -1,4 +1,6 @@
 {
   "userMessage": false,
-  "helpCenter": false
+  "helpCenter": false,
+  "loginMode": "inner",
+  "loginUrl": ""
 }
