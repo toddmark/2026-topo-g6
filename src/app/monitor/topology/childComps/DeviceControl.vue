@@ -2,7 +2,7 @@
   <div>
     <!-- -->
     <hite-dialog
-      title="设备管控"
+      :title="title"
       :visible.sync="visible"
       width="70%"
       top="10vh"
@@ -602,7 +602,7 @@ import resourceService from "@/api/cmdb/resourceService.js";
 
 import resourceMeta from "@/app/components/meta/resource/index.vue";
 import credentialSelect from "@/app/components/credential/select/index.vue";
-import { param } from "@/utils";
+import { getObject, getString } from "@/utils/index";
 
 export default {
   name: "HportalDeviceControl",
@@ -1066,6 +1066,14 @@ export default {
         },
       },
     };
+  },
+
+  computed: {
+    title() {
+      const model = getObject(this.model);
+      const ip = getString(model.ip);
+      return `设备管控${ip}`;
+    },
   },
 
   mounted() {},
