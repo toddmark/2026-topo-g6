@@ -4,7 +4,7 @@
       <div class="btns-wrapper">
         <hite-button @click="goBack">返回</hite-button>
         <hite-button class="exportPDF" @click="exportPdfWithPagingGood"
-          >导出PDF</hite-button
+          >下载PDF</hite-button
         >
       </div>
       <div class="main-content">
