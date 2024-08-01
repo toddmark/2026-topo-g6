@@ -720,6 +720,13 @@ export default {
             AlarmLevel: this.__getTopoAlarmLevel(),
           });
           this.topoData.combos = combosToG6(data.elements, this.config);
+
+          if (data.elements.length > 300) {
+            data.elements = data.elements.map((item) => ({
+              ...item,
+              type: "topo-node",
+            }));
+          }
           this.topoData.nodes = nodesToG6(data.elements, {
             theme: this.$$theme,
           });
@@ -2095,7 +2102,6 @@ export default {
     },
 
     addResourceNode(data) {
-      // !总感觉怪怪的，时间紧，代码就垃圾了
       this.addResource = null;
       this.$refs.topoTool.addResource = null;
       const confirm = this.$refs.addPhyNode.confirm;

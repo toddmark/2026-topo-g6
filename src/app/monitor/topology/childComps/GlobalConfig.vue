@@ -32,24 +32,25 @@
               <hite-col :span="12">
                 <hite-form-item label="图元风格" prop="label">
                   <el-radio-group
+                    :disabled="!showNodeStyle"
                     v-model="form.nodeStyle"
                     @change="updateForm('nodeStyle')"
                   >
-                    <el-radio
-                      :disabled="!showNodeStyle"
-                      label="normal"
-                      class="node-style"
-                    >
+                    <el-radio label="normal" class="node-style">
                       <svg-icon :icon-class="`topo-node-normal-${$$theme}`" />
                     </el-radio>
-                    <el-radio
-                      :disabled="!showNodeStyle"
-                      label="card"
-                      class="node-style"
-                    >
+                    <el-radio label="card" class="node-style">
                       <svg-icon :icon-class="`topo-node-card-${$$theme}`" />
                     </el-radio>
                   </el-radio-group>
+                  <el-popover
+                    placement="top-start"
+                    width="200"
+                    trigger="hover"
+                    content="修改图元风格会对当前拓扑图所有图元生效。"
+                  >
+                    <hite-svg-theme class="node-style-tip-icon" slot="reference" icon="#icon-a-ziyuan1" />
+                  </el-popover>
                 </hite-form-item>
               </hite-col>
               <hite-col :span="12" class="mt10">
@@ -245,6 +246,7 @@
         </hite-form>
       </hite-collapse>
       <div slot="footer" class="dialog-footer">
+        <hite-button type="default" @click="resetForm">恢复至默认</hite-button>
         <hite-button type="default" @click="closeDialog">取消</hite-button>
         <hite-button @click="confirmDialog">确认</hite-button>
       </div>
@@ -259,12 +261,12 @@ import { edgesToG6 } from "../g6Assets/utils";
 const initForm = {
   nodeSize: 50,
   nodeFontSize: 12,
-  nodeLabelType: [],
+  nodeLabelType: [nodeLabelOptions[1].value],
   labelColor: "#000",
   lineShape: "topo-line",
   lineDash: 1,
   lineArrow: "topo-line",
-  lineWidth: 1,
+  lineWidth: 2,
   lineFontSize: 12,
   lineTextColor: "#000",
   linkLabelType: [],
@@ -303,7 +305,6 @@ export default {
       linkLabelOptions,
       showNodeStyle: true,
       form: { ...initForm },
-      needUpdate: [],
     };
   },
 
@@ -332,11 +333,7 @@ export default {
   mounted() {},
 
   methods: {
-    updateForm(type) {
-      if (!this.needUpdate.includes(type)) {
-        this.needUpdate.push(type);
-      }
-    },
+    updateForm(type) {},
 
     confirmDialog() {
       // 数据回填
@@ -357,67 +354,72 @@ export default {
         linkLabelType,
       } = this.form;
 
-      this.graph.getNodes().forEach((item) => {
+      const nodes = this.graph.findAllByState("node", "selected");
+      const edges = this.graph.findAllByState("edge", "selected");
+
+      let isAll = true;
+      if (nodes.length + edges.length > 0) {
+        isAll = false;
+      }
+
+      const allNodes = this.graph.getNodes();
+
+      allNodes.forEach((item) => {
+        const model = item.getModel();
+        model.type =
+          this.form.nodeStyle === "normal" ? "topo-node" : "topo-node-card";
+        this.graph.updateItem(item, model);
+      });
+
+      allNodes.forEach((item) => {
         let model = item.getModel();
+        let isSelect = item.hasState("selected");
         const configNew = {};
-        if (this.needUpdate.includes("nodeFontSize")) {
-          configNew.fontSize = nodeFontSize;
-        }
-        if (this.needUpdate.includes("nodeLabelType")) {
-          configNew.nodeLabelType = nodeLabelType;
-        }
+        configNew.fontSize = nodeFontSize;
+        configNew.nodeLabelType = nodeLabelType;
         model.config = {
           ...model.config,
           ...configNew,
         };
 
         const styleNew = {};
-        if (this.needUpdate.includes("labelColor")) {
-          styleNew.text = {
-            color: labelColor,
-          };
-        }
+        styleNew.text = {
+          color: labelColor,
+        };
         model.style = {
           ...model.style,
           ...styleNew,
         };
 
         let modelNew = {};
-        if (this.needUpdate.includes("nodeSize")) {
-          modelNew = {
-            width: nodeSize,
-            height: nodeSize,
-          };
-        }
+        modelNew = {
+          width: nodeSize,
+          height: nodeSize,
+        };
 
-        if (this.needUpdate.includes("nodeStyle")) {
-          model.type =
-            this.form.nodeStyle === "normal" ? "topo-node" : "topo-node-card";
-        }
         model = {
           ...model,
           ...modelNew,
         };
 
-        this.graph.updateItem(item, model);
+        if (isAll) {
+          this.graph.updateItem(item, model);
+        } else if (isSelect) {
+          this.graph.updateItem(item, model);
+        }
       });
 
       this.graph.getEdges().forEach((item) => {
+        let isSelect = item.hasState("selected");
         let model = item.getModel();
         const { config } = model;
 
         const styleNew = {};
-        if (this.needUpdate.includes("lineDash")) {
-          styleNew.lineDash = lineDash;
-        }
-        if (this.needUpdate.includes("lineWidth")) {
-          styleNew.lineWidth = lineWidth;
-        }
-        if (this.needUpdate.includes("lineTextColor")) {
-          styleNew.text = {
-            color: lineTextColor,
-          };
-        }
+        styleNew.lineDash = lineDash;
+        styleNew.lineWidth = lineWidth;
+        styleNew.text = {
+          color: lineTextColor,
+        };
 
         model.style = {
           ...model.style,
@@ -425,25 +427,17 @@ export default {
         };
 
         const configNew = {};
-        if (this.needUpdate.includes("lineArrow")) {
-          configNew.arrow = lineArrow;
-        }
+        configNew.arrow = lineArrow;
 
-        if (this.needUpdate.includes("lineFontSize")) {
-          configNew.fontSize = lineFontSize;
-        }
-        if (this.needUpdate.includes("linkLabelType")) {
-          configNew.linkLabelType = linkLabelType;
-        }
+        configNew.fontSize = lineFontSize;
+        configNew.linkLabelType = linkLabelType;
         model.config = {
           ...model.config,
           ...configNew,
         };
 
         const modelNew = {};
-        if (this.needUpdate.includes("lineShape")) {
-          modelNew.shape = lineShape;
-        }
+        modelNew.shape = lineShape;
         if (!config.disableLineShape) {
           // 平行线不允许修改线形
           model = {
@@ -456,24 +450,28 @@ export default {
           AlarmLevel: this.__getTopoAlarmLevel(),
         })[0];
 
-        this.graph.updateItem(item, result);
+        if (isAll) {
+          this.graph.updateItem(item, result);
+        } else if (isSelect) {
+          this.graph.updateItem(item, result);
+        }
       });
 
-      if (this.needUpdate.includes("nodeStyle")) {
-        this.graph.changeData();
-        this.topoRef.sortLayerOrder();
-      }
+      this.topoRef.sortLayerOrder();
 
-      if (this.needUpdate.includes("nodeLabelType")) {
-        this.topoRef.$refs?.topoTool.getTopoSearchResult();
-      }
+      this.topoRef.$refs?.topoTool.getTopoSearchResult();
 
       this.closeDialog();
     },
 
     closeDialog() {
       this.visible = false;
-      this.needUpdate = [];
+    },
+
+    resetForm() {
+      this.form = {
+        ...initForm,
+      };
     },
   },
 };
@@ -534,5 +532,12 @@ export default {
       }
     }
   }
+}
+.node-style-tip-icon {
+  position: relative;
+  left: 14px;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
 }
 </style>

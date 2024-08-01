@@ -604,6 +604,30 @@ import resourceMeta from "@/app/components/meta/resource/index.vue";
 import credentialSelect from "@/app/components/credential/select/index.vue";
 import { param } from "@/utils";
 
+const initForm = {
+  openPort: "",
+  closePort: "",
+  closeSTP: "",
+  openSTP: "",
+  portBindMac: [{ portName: "", bindMac: "" }],
+  configStaticRoute: [{ targetIp: "", mask: "255.255.255.0", gateway: "" }],
+  syncNTP: [{ ntpServerIp: "" }],
+  configTrap: [{ trapIp: "" }],
+  createUser: [{ username: "", password: "" }],
+  configSNMP: [{ community: "", mask: "", ip: "" }],
+  qosControl: [{ portName: "", limitType: "", limitBandwidth: "" }],
+  aclControl: [
+    {
+      aclNum: "",
+      startIp: "",
+      startPort: "",
+      targetIp: "",
+      targetPort: "",
+      portName: "",
+    },
+  ],
+};
+
 export default {
   name: "HportalDeviceControl",
 
@@ -611,6 +635,7 @@ export default {
     credentialSelect,
     resourceMeta,
   },
+
   data() {
     const dictionaryCache = this.$store.getters.dictionaryInfo;
     let options = dictionaryCache.monitor_credential_protocol.options;
@@ -648,29 +673,7 @@ export default {
       controlTab: "openPort",
       ports: [],
       btnLoading: false,
-      form: {
-        openPort: "",
-        closePort: "",
-        closeSTP: "",
-        openSTP: "",
-        portBindMac: [{ portName: "", bindMac: "" }],
-        configStaticRoute: [{ targetIp: "", mask: "", gateway: "" }],
-        syncNTP: [{ ntpServerIp: "" }],
-        configTrap: [{ trapIp: "" }],
-        createUser: [{ username: "", password: "" }],
-        configSNMP: [{ community: "", mask: "", ip: "" }],
-        qosControl: [{ portName: "", limitType: "", limitBandwidth: "" }],
-        aclControl: [
-          {
-            aclNum: "",
-            startIp: "",
-            startPort: "",
-            targetIp: "",
-            targetPort: "",
-            portName: "",
-          },
-        ],
-      },
+      form: JSON.parse(JSON.stringify(initForm)),
       portBindMacTable: {
         selectMode: false,
         columns: [
@@ -1088,29 +1091,7 @@ export default {
       this.model = model;
       this.getCredential();
       this.getPorts();
-      this.form = {
-        openPort: "",
-        closePort: "",
-        closeSTP: "",
-        openSTP: "",
-        portBindMac: [{ portName: "", bindMac: "" }],
-        configStaticRoute: [{ targetIp: "", mask: "", gateway: "" }],
-        syncNTP: [{ ntpServerIp: "" }],
-        configTrap: [{ trapIp: "" }],
-        createUser: [{ username: "", password: "" }],
-        configSNMP: [{ community: "", mask: "", ip: "" }],
-        qosControl: [{ portName: "", limitType: "", limitBandwidth: "" }],
-        aclControl: [
-          {
-            aclNum: "",
-            startIp: "",
-            startPort: "",
-            targetIp: "",
-            targetPort: "",
-            portName: "",
-          },
-        ],
-      };
+      this.form = JSON.parse(JSON.stringify(initForm));
     },
 
     getCredential() {
@@ -1240,46 +1221,8 @@ export default {
               // this.test.message = "测试失败";
             }
 
-            let message = `${type}连接测试成功`;
-
-            if (this.isSnmpV1OrV2({ value: type })) {
-              const data = getObject(res.data);
-              const { read, write } = data;
-
-              if (read) {
-                message = "SNMP读测试：成功";
-              } else {
-                message = "SNMP读测试：失败";
-              }
-
-              if (write) {
-                message += "<br/><br/> SNMP写测试：成功";
-              } else {
-                message += "<br/><br/> SNMP写测试：失败";
-              }
-
-              let allSuccess = true;
-              let allFail = true;
-
-              [write, read].forEach((result) => {
-                allSuccess = allSuccess && result;
-                allFail = allFail && !result;
-              });
-
-              const options = { dangerouslyUseHTMLString: true, message };
-
-              if (allSuccess) {
-                this.$success(options);
-                this.credentialData[type].status = 1;
-              } else if (allFail) {
-                this.$error(options);
-                this.credentialData[type].status = -1;
-              } else {
-                this.$message.warning(options);
-                this.credentialData[type].status = 1;
-              }
-            } else {
-              this.$success({ dangerouslyUseHTMLString: true, message });
+            if (res.data.connect) {
+              this.$success({ dangerouslyUseHTMLString: true, message: res.message });
               this.credentialData[type].status = 1;
             }
           } else {
@@ -1416,6 +1359,7 @@ export default {
   }
   &-tip {
     margin-bottom: 10px;
+    background: var(--el-collapse-item__header-bg);
   }
 }
 .tabs {

@@ -236,7 +236,7 @@ export default {
           if (item.id === -1 && item.existResource === false) {
             //这玩意是采集器
             img = "/static/images/topo/collector.svg";
-            console.log("🚀 ~ nodes:serverData.deviceList.map ~ img:", img)
+            console.log("🚀 ~ nodes:serverData.deviceList.map ~ img:", img);
             hasDeleted = false;
           }
 
@@ -356,7 +356,13 @@ export default {
             symbolSize: 0,
           },
         ],
+        tooltip: {
+          show: true,
+          trigger: "axis",
+          formatter: "{c}%"
+        },
       };
+
       this.option.xAxis.data = serverData.stormPlayNodeList.map((item) => {
         return item.collectorTime;
       });

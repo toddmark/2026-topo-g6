@@ -33,6 +33,7 @@ const TopoEdge = (options, unregister) => {
     x = alarmCircle.x;
     y = alarmCircle.y;
 
+
     const circleBg = ['', '#44b2ff', '#f2eb40', '#f88240', '#ac2de9', '#f84040',];
 
     const back1 = group.addShape('circle', {
@@ -98,7 +99,7 @@ const TopoEdge = (options, unregister) => {
       alarmCount, maxLevel, style } = cfg;
 
     // alarmCount = 10;
-    // maxLevel = 1;
+    // maxLevel = 4;
 
     // 告警动画处理
     const alarmCircle = shape.getPoint(0.5);
@@ -145,7 +146,7 @@ const TopoEdge = (options, unregister) => {
       3 用户自定义状态
       优先级 为 1 > 2 > 3
     */
-    const result = formatEdgeColor(cfg, { AlarmLevel });
+    const result = formatEdgeColor(cfg, { AlarmLevel, alarmFilter: alarmLevel });
     path.attrs.stroke = result.stroke;
     // path.attrs.lineDash = [4] || result.lineDash;
 
@@ -263,7 +264,7 @@ const TopoEdge = (options, unregister) => {
 
     if (cfg?.config?.resourceInfo) {
       const { fromPortName, toPortName, fromPortAbbr, toPortAbbr } = config.resourceInfo;
-      const result = formatEdgeColor(cfg, { AlarmLevel });
+      const result = formatEdgeColor(cfg, { AlarmLevel, alarmFilter: alarmLevel });
 
       let pointValue = 0.3;
       if (totalLength <= 300) {
@@ -307,8 +308,9 @@ const TopoEdge = (options, unregister) => {
             height: fromPortTextSize.height + 4,
             x: fromPoint.x - fromPortTextSize.width / 2,
             y: fromPoint.y - fromPortTextSize.height / 2 - 3,
-            fill: '#fbfbfb',
+            fill: '#ffffff',
             stroke: result.stroke || '#66bc57',
+            opacity:0.4
           },
           name: "fromPortName-text-rect"
         })
@@ -341,8 +343,9 @@ const TopoEdge = (options, unregister) => {
             height: toPointTextSize.height + 4,
             x: toPoint.x - toPointTextSize.width / 2,
             y: toPoint.y - toPointTextSize.height / 2 - 3,
-            fill: '#fbfbfb',
+            fill: '#ffffff',
             stroke: result.stroke || '#66bc57',
+            opacity: 0.4,
           },
           name: "toPortName-text-rect"
         })

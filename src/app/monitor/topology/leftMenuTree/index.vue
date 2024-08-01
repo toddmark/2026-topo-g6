@@ -811,7 +811,7 @@ export default {
       text-align: right;
       .ring {
         position: relative;
-        top: 0;
+        top: -4px;
         // left: -20px;
         display: inline-block;
         width: 16px;
