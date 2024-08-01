@@ -396,10 +396,15 @@ export default {
       this.$store.dispatch('app/toggleSideBar')
     },
     async logout() {
-      console.log('Userbar logout');
       await this.$store.dispatch('user/userLogout')
       window.localStorage.removeItem("currentTopoNode");
-      this.$toPage(`/login`)
+      const loginMode = this.$$hiteConfig.global.config.loginMode
+      const loginUrl = this.$$hiteConfig.global.config.loginUrl
+      if(loginMode === 'outer') {
+        window.location.replace(loginUrl)
+      } else {
+        this.$toPage(`/login`)
+      }
     },
     popLogout() {
       this.$hiteConfirm('确认注销吗?', '提示', {
