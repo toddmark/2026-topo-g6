@@ -383,15 +383,14 @@ export default {
           </div>
           {
             <span class="node-btns">
-              {data.flag === "1" &&
-                this.$hasPermission("knowledge:tag:del") && (
-                  <svg-icon
-                    icon-class="delete"
-                    style="width: 28px;height: 32px;padding: 8px 6px;"
-                    class-name="delete"
-                    on-click={(e) => this.deleteNode(e, node, data)}
-                  />
-                )}
+              {data.flag === "1" && (
+                <svg-icon
+                  icon-class="delete"
+                  style="width: 28px;height: 32px;padding: 8px 6px;"
+                  class-name="delete"
+                  on-click={(e) => this.deleteNode(e, node, data)}
+                />
+              )}
             </span>
           }
         </div>

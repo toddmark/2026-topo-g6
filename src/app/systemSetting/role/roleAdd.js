@@ -386,7 +386,7 @@ export default {
         for(let action of data.actions) {
           if(action.label == '新增') {
             create = action
-          } else if(action.label == '编辑') {
+          } else if(['编辑', '修改'].includes(action.label)) {
             update = action
           }
         }

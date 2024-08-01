@@ -121,17 +121,6 @@ export default {
                 },
               }
             })
-            // 此处填充查询起点的x轴，并填充一个null点，为了让tooltip能不会自动捕捉到后面较远处的第一个值不为0的点
-            if(!xAxisArr.includes(this.beginTime)) {
-              xAxisArr.unshift(this.beginTime)
-              seriesData.unshift({
-                value: null,
-                label: {
-                  color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
-                  show: false,
-                },
-              })
-            }
             xAxisArr = Array.from(new Set(xAxisArr))
             xAxisArr.sort()
             series.push({
@@ -237,6 +226,9 @@ export default {
                 // let str = utils.timestampToString(params, 'MM-dd HH:mm').replace(' ', '\n')
                 let str = this.cutFormatterDate(xAxisArr[params], reserveFormat).replace(' ', '\n')
                 return str
+              },
+              textStyle: {
+                color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626"
               }
             }],
             xAxis: {

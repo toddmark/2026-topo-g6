@@ -276,6 +276,9 @@ export default {
           labelFormatter: params => {
             let str = utils.timestampToString(xAxisArr[params], 'MM-dd HH:mm:ss').replace(' ', '\n')
             return str
+          },
+          textStyle: {
+            color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626"
           }
         }],
         grid: {

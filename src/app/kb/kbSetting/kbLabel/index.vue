@@ -26,7 +26,6 @@
             class="btn-wrapper"
             title="新增"
             key="add"
-            v-if="$hasPermission('knowledge:tag:add')"
             @click="addRootNode"
           >
             <i

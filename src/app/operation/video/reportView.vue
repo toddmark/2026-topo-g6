@@ -4,7 +4,7 @@
       <div class="btns-wrapper">
         <hite-button @click="goBack">返回</hite-button>
         <hite-button class="exportPDF" @click="exportPdfWithPagingGood"
-          >导出PDF</hite-button
+          >下载PDF</hite-button
         >
       </div>
       <div class="main-content">
@@ -92,7 +92,7 @@
                       style="
                         font-size: 14px;
                         font-weight: 600;
-                        color: var(--basic-font-color);
+                        color: #262626;
                         line-height: 22px;
                         padding-left: 8px;
                       "
@@ -188,8 +188,6 @@
 }
 .btns-wrapper {
   padding: 5px 8px;
-  background-color: var(--tags-view-bg);
-  border-bottom: 1px solid var(--basic-border-color);
 }
 .exportPDF {
   min-width: 87px !important;
@@ -211,9 +209,10 @@
   position: relative;
   margin-left: 0;
   border-radius: 5px;
-  background: var(--basic-bg-color);
+  background: #FFFFFF;
   color: #2c3140;
-  width: 1250px;
+  padding: 5px 50px;
+  width: 1350px;
   margin: 0 auto;
 }
 .report-header {
@@ -227,10 +226,10 @@
   display: flex;
 }
 .report-title-container {
-  width: 479px;
+  width: 480px;
   display: flex;
   flex-direction: column;
-  margin-left: 51px;
+  margin-left: 50px;
 }
 .report-title-up {
   display: flex;
@@ -242,7 +241,7 @@
   height: 40px;
   font-size: 24px;
   font-weight: 600;
-  color: var(--basic-font-color);
+  color: #262626;
   line-height: 40px;
 }
 .report-company {
@@ -250,7 +249,7 @@
   height: 24px;
   font-size: 16px;
   font-weight: 400;
-  color: var(--basic-font-color);
+  color: #262626;
   line-height: 24px;
   margin-top: 5px;
 }
@@ -259,7 +258,7 @@
   height: 24px;
   font-size: 16px;
   font-weight: 400;
-  color: var(--basic-font-color);
+  color: #262626;
   line-height: 24px;
   margin-top: 8px;
 }
@@ -270,7 +269,7 @@
   padding-top: 4px;
   padding-left: 30px;
   height: 112px;
-  background: var(--left-menu-bg);
+  background: #FBFBFB;
   border-radius: 4px 4px 4px 4px;
   opacity: 1;
 }
@@ -279,7 +278,7 @@
   height: 24px;
   font-size: 16px;
   font-weight: 400;
-  color: var(--basic-font-color);
+  color: #262626;
   line-height: 24px;
   margin-top: 8px;
 }
@@ -293,19 +292,19 @@
   height: 24px;
   font-size: 20px;
   font-weight: 600;
-  color: var(--basic-font-color);
+  color: #262626;
   line-height: 24px;
 }
 .report-summary-line {
   flex-grow: 9999;
-  background-color: var(--basic-border-color);
+  background-color: rgba(217, 217, 217, 1);
   height: 1px;
   margin: 32px 0 28px 0;
 }
 .report-detail {
   display: flex;
   flex-direction: column;
-  background: var(--left-menu-bg);
+  background: #FBFBFB;
   border-radius: 4px 4px 4px 4px;
   margin-top: 5px;
   padding: 16px 45px 1px 45px;
@@ -314,7 +313,7 @@
   display: flex;
   height: 24px;
   font-size: 16px;
-  color: var(--basic-font-color);
+  color: #262626;
   line-height: 24px;
 }
 .report-end {
@@ -328,7 +327,7 @@
   height: 22px;
   font-size: 14px;
   font-weight: 400;
-  color: var(--basic-font-color);
+  color: #262626;
   line-height: 22px;
 }
 .distributor {
@@ -336,20 +335,20 @@
   height: 22px;
   font-size: 14px;
   font-weight: 400;
-  color: var(--basic-font-color);
+  color: #262626;
   line-height: 22px;
 }
 .ip {
   display: flex;
   font-size: 14px;
   font-weight: 400;
-  color: var(--basic-font-color);
-  line-height: 22px;
+  color: #262626;
+  line-height: 20px;
   height: 24px;
-  background: var(--select-el-tag_bg);
+  background: #F4F4F5;
   border-radius: 4px 4px 4px 4px;
   opacity: 1;
-  border: 1px solid var(--select-el-tag_border);
+  border: 1px solid #E9E9EB;
   margin-right: 4px;
   margin-bottom: 10px;
   padding: 1px 8px 1px 8px;

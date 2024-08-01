@@ -688,6 +688,9 @@ export default {
               labelFormatter: params => {
                 let str = utils.timestampToString(params, 'MM-dd HH:mm').replace(' ', '\n')
                 return str
+              },
+              textStyle: {
+                color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626"
               }
             }],
             grid: {

@@ -1,4 +1,5 @@
 import videoReportService from "@/api/operation/videoReportService.js";
+import videoRuleService from "@/api/operation/videoRuleService";
 
 export default {
   name: "videoReports",
@@ -15,7 +16,7 @@ export default {
             type: "template",
             router: { name: "videoReportView", params: "id" },
           },
-          { name: "ruleName", label: "诊断规则", search: false },
+          { name: "ruleName", label: "诊断规则", search: false, type: "template" },
           { name: "createdTime", label: "生成时间", type: Date },
           { name: "duration", label: "总耗时(秒)", search: false },
           {
@@ -123,5 +124,23 @@ export default {
     refreshData() {
       this.$refs.table && this.$refs.table.reloadData();
     },
+    viewRule(row) {
+      videoRuleService.getRule(row.ruleId).then((res) => {
+        if (res.status === 200) {
+          if(res.data) {
+            this.$toPage({
+              name: "videoRuleDetail",
+              params: {
+                id: row.ruleId,
+              },
+            });
+          } else {
+            this.$message.warning("该视频诊断规则已删除");
+          }
+        } else {
+          this.$errorTip(res.message)
+        }
+      });
+    }
   },
 };

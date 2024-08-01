@@ -46,7 +46,7 @@ import "./utils/error-log"; // error log
 import { getQueryObject } from "./utils"; // error log
 
 import * as filters from "./filters"; // global filters
-import { getToken } from '@/utils/auth'
+import { getToken, setToken } from '@/utils/auth'
 import category from "@/api/category.js";
 import server from "@/api/server.js";
 import cacheService from "@/api/cacheService.js";
@@ -122,6 +122,55 @@ async function init() {
   if(token) {
     const res = await userService.ping() // 如果不返回响应，说明响应被拦截，token失效
     if(typeof res === 'undefined' || res.status === -1) {
+      const queryObj= getQueryObject()
+      const authToken = queryObj.token
+      if(!authToken) {
+        Vue.nextTick(() => {
+          new Vue({
+            el: "#app",
+            router,
+            store,
+            render: (h) => h(App),
+          });
+        });
+        store.dispatch('user/resetToken').then(() => {
+          router.push({
+            path: '/login'
+          })
+        })
+      } else {
+        const resAuth = await userService.auth(authToken)
+        const loginMode = store.state.app.config.global.config.loginMode
+        const loginUrl = store.state.app.config.global.config.loginUrl
+        if(resAuth.status == -2 && loginMode === 'outer') { // 跳到客户方的登录页面
+          window.location.replace(loginUrl)
+        } else if(resAuth.status == 200) {
+          store.commit('SET_TOKEN', resAuth.data)
+          setToken(resAuth.data)
+          await tokenPassed()
+        } else { // 跳到本系统的登录页面
+          Vue.nextTick(() => {
+            new Vue({
+              el: "#app",
+              router,
+              store,
+              render: (h) => h(App),
+            });
+          });
+          store.dispatch('user/resetToken').then(() => {
+            router.push({
+              path: '/login'
+            })
+          })
+        }
+      }
+    } else {
+      await tokenPassed()
+    }
+  } else {
+    const queryObj= getQueryObject()
+    const authToken = queryObj.token
+    if(!authToken) {
       Vue.nextTick(() => {
         new Vue({
           el: "#app",
@@ -136,40 +185,57 @@ async function init() {
         })
       })
     } else {
-      const initMenu = category.init()
-      const initCache = cacheService.init();
-      const p4 = store.dispatch('user/getUserInfo')
-      const p5 = accountService.cacheAccountMap()
-      await Promise.all([initMenu, initCache, p4, p5])
-      setInterval(() => {
-        userService.ping()
-      }, 600000)
-      Vue.nextTick(() => {
-        new Vue({
-          el: "#app",
-          router,
-          store,
-          render: (h) => h(App),
+      const resAuth = await userService.auth(authToken)
+      const loginMode = store.state.app.config.global.config.loginMode
+      const loginUrl = store.state.app.config.global.config.loginUrl
+      if(resAuth.status == -2 && loginMode === 'outer') { // 跳到客户方的登录页面
+        window.location.replace(loginUrl)
+      } else if(resAuth.status == 200) {
+        store.commit('SET_TOKEN', resAuth.data)
+        setToken(resAuth.data)
+        await tokenPassed()
+      }  else { // 跳到本系统的登录页面
+        Vue.nextTick(() => {
+          new Vue({
+            el: "#app",
+            router,
+            store,
+            render: (h) => h(App),
+          });
         });
-      });
-      const queryObj= getQueryObject()
-      const hash = location.hash? location.hash.substring(1): '/'
-      const path = queryObj.redirect != null && queryObj.redirect != '' && queryObj.redirect != '/login'? queryObj.redirect: hash != null && hash != ''? hash: '/'
-      router.push({ path: path, query: queryObj? getOtherQuery(queryObj): {}})
+        store.dispatch('user/resetToken').then(() => {
+          router.push({
+            path: '/login'
+          })
+        })
+      }
+
     }
-  } else {
-    Vue.nextTick(() => {
-      new Vue({
-        el: "#app",
-        router,
-        store,
-        render: (h) => h(App),
-      });
-    });
-    store.dispatch('user/resetToken').then(() => {
-      router.push({
-        path: '/login'
-      })
-    })
   }
+}
+
+async function tokenPassed() {
+  const initMenu = category.init()
+  const initCache = cacheService.init();
+  const p4 = store.dispatch('user/getUserInfo')
+  const p5 = accountService.cacheAccountMap()
+  await Promise.all([initMenu, initCache, p4, p5])
+  setInterval(() => {
+    userService.ping()
+  }, 600000)
+  Vue.nextTick(() => {
+    new Vue({
+      el: "#app",
+      router,
+      store,
+      render: (h) => h(App),
+    });
+  });
+  const queryObj= getQueryObject()
+  if(Reflect.has(queryObj, 'token')) {
+    Reflect.deleteProperty(queryObj, 'token')
+  }
+  const hash = location.hash? location.hash.substring(1): '/'
+  const path = queryObj.redirect != null && queryObj.redirect != '' && queryObj.redirect != '/login'? queryObj.redirect: hash != null && hash != ''? hash: '/'
+  router.push({ path: path, query: queryObj? getOtherQuery(queryObj): {}})
 }
