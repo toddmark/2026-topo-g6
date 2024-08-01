@@ -13,7 +13,7 @@
           <hite-collapse>
             <hite-collapse-item title="基本信息" name="1">
               <main class="content">
-                <hite-row>
+                <hite-row v-if="ifLoadBaseInfo">
                   <hite-col :span="12">
                     <hite-form-item label="凭据标识" prop="name" key="name">
                       <hite-input v-model="form.name" placeholder="请输入" maxlength="20"></hite-input>
