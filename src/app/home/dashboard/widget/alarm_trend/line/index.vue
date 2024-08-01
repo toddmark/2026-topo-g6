@@ -226,6 +226,9 @@ export default {
                 // let str = utils.timestampToString(params, 'MM-dd HH:mm').replace(' ', '\n')
                 let str = this.cutFormatterDate(xAxisArr[params], reserveFormat).replace(' ', '\n')
                 return str
+              },
+              textStyle: {
+                color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626"
               }
             }],
             xAxis: {
