@@ -226,10 +226,10 @@
   display: flex;
 }
 .report-title-container {
-  width: 479px;
+  width: 480px;
   display: flex;
   flex-direction: column;
-  margin-left: 51px;
+  margin-left: 50px;
 }
 .report-title-up {
   display: flex;

@@ -121,7 +121,7 @@
                         style="flex-grow: 1"
                         v-if="form.styleConfig[0].enable"
                         v-model="form.styleConfig[0].value"
-                        maxlength="30"
+                        maxlength="20"
                       />
                       <hite-input
                         style="flex-grow: 1"
@@ -145,7 +145,7 @@
                           style="flex-grow: 1"
                           v-if="form.styleConfig[1].enable"
                           v-model="form.styleConfig[1].value"
-                          maxlength="50"
+                          maxlength="25"
                         />
                         <hite-input
                           style="flex-grow: 1"
@@ -193,7 +193,7 @@
                             style="flex-grow: 1"
                             v-if="form.styleConfig[3].enable"
                             v-model="form.styleConfig[3].value"
-                            maxlength="50"
+                            maxlength="30"
                           />
                           <hite-input
                             style="flex-grow: 1"
@@ -215,7 +215,7 @@
                             style="flex-grow: 1"
                             v-if="form.styleConfig[4].enable"
                             v-model="form.styleConfig[4].value"
-                            maxlength="50"
+                            maxlength="30"
                           />
                           <hite-input
                             style="flex-grow: 1"
