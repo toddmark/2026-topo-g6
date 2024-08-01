@@ -65,7 +65,6 @@ export default {
       routes.push(route);
     }
 
-    debugger
     firstChild(routes);
     routes = [
       ...routes,
@@ -137,7 +136,6 @@ const searchPermissionData = (datas, permissionObj) => {
 
 const firstChild = (routes) => {
   if (!homePage) {
-    debugger
     homePage = routes[0].path;
   } else {
     const path = routes[0].path;
