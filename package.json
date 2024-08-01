@@ -9,7 +9,7 @@
     "postinstall": "patch-package",
     "dev": "npm run dev:hot:open",
     "dev:hot:open": "cross-env PORT=18061 server=dev hot=true config=hite webpack-dev-server --run --inline --progress --colors --config build/webpack.dev.conf.js --open chrome",
-    "dev:hot:close": "cross-env PORT=18061 server=dev hot=false config=zhjm webpack-dev-server --run --inline --progress --colors --config build/webpack.dev.conf.js --open chrome",
+    "dev:hot:close": "cross-env PORT=18061 server=dev hot=false config=hite webpack-dev-server --run --inline --progress --colors --config build/webpack.dev.conf.js --open chrome",
     "echo": "cross-env PORT=18060 server=echo config=hite webpack-dev-server --run --inline --progress --colors --config build/webpack.dev.conf.js",
     "emma": "cross-env PORT=18060 server=emma config=hite webpack-dev-server --run --inline --progress --colors --config build/webpack.dev.conf.js",
     "cwt": "cross-env PORT=8081 server=cwt config=hite webpack-dev-server --run --inline --progress --colors --config build/webpack.dev.conf.js --open chrome",
