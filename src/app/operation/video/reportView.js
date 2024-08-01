@@ -56,9 +56,6 @@ export default {
   created() {
     this.getData(this.$route.params.id);
   },
-  mounted() {
-    window.addEventListener("themeChange", this.themeChange)
-  },
   methods: {
     getData(id) {
       videoReportService.getRecord(id).then((res) => {
@@ -94,11 +91,6 @@ export default {
       this.scoreChart = echarts.init(element, "hiteTheme");
       this.refreshChart()
     },
-    themeChange() {
-      this.$nextTick(() => {
-        this.refreshChart()
-      })
-    },
     refreshChart() {
       const series = [
         {
@@ -113,7 +105,7 @@ export default {
                 textStyle: {
                   fontWeight: "bolder",
                   fontSize: "14",
-                  color: this.$$theme == "dark" ? "#FFFFFF" : "#262626",
+                  color: "#262626",
                 },
               },
               color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
@@ -132,7 +124,7 @@ export default {
           data: this.reportComputed.chartValue.map(i => ({
             value: i,
             label: {
-              color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+              color: "#262626",
               show: i != 0
             }
           })),
@@ -144,7 +136,7 @@ export default {
           left: 5,
           subtext: "数量(台)",
           subtextStyle: {
-            color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+            color: "#262626",
           },
         },
         grid: {
@@ -170,7 +162,7 @@ export default {
             },
             axisLabel: {
               margin: 15,
-              color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+              color: "#262626",
               hideOverlap: false,
               interval: 0,
               textStyle: {
@@ -179,7 +171,7 @@ export default {
             },
             axisLine: {
               "lineStyle": {
-                "color": this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+                "color": "#DEDEDE"
               }
             },
           },
@@ -190,20 +182,20 @@ export default {
             minInterval: 1,
             axisLabel: {
               margin: 15,
-              color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+              color: "#262626",
               textStyle: {
                 fontSize: 14,
               },
             },
             axisTick: {
               lineStyle: {
-                color: this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+                color: "#DEDEDE"
               }
             },
             splitLine: {
               lineStyle: {
                 color: [
-                  this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+                  "#DEDEDE"
                 ]
               }
             },
@@ -461,7 +453,4 @@ export default {
       }, 100);
     },
   },
-  beforeDestroy() {
-    window.removeEventListener("themeChange", this.themeChange)
-  }
 };
