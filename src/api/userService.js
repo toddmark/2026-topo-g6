@@ -102,6 +102,13 @@ const setSkin = (skin) => {
   })
 }
 
+const auth = (token) => {
+  return ssoRequest({
+    url: `/api/v1/sso/auth?token=${token}`,
+    method: 'post'
+  })
+}
+
 export default {
   login,
   getInfo,
@@ -116,4 +123,5 @@ export default {
   delMessage,
   queryAllUserInfo,
   setSkin,
+  auth
 }
