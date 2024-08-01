@@ -207,7 +207,7 @@ async function tokenPassed(queryObj) {
   });
   const hash = location.hash? location.hash.substring(1): '/'
   let path = queryObj.redirect != null && queryObj.redirect != '' && queryObj.redirect != '/login'? queryObj.redirect: hash != null && hash != ''? hash: '/'
-  path = path.substring(0, path.lastIndexOf('?'))
+  path = path.substring(0, path.lastIndexOf('?') >=0? path.lastIndexOf('?'): undefined )
   const paramsKeys = Object.keys(queryObj).filter(key => key !=='token' && key !== 'redirect')
   if(queryObj && paramsKeys.length > 0) {
     let params = "?"
