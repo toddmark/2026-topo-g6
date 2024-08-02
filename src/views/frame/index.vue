@@ -165,10 +165,12 @@
   .app_header {
     // width: 100%;
     background: var(--head-menu-bg);
+    display: flex;
   }
   .header-main {
-    width: calc(100% - 170px);
     display: flex;
+    flex: 1;
+    overflow: hidden;
   }
   .left_menu_container {
     position: relative;
@@ -272,6 +274,12 @@
     height: 48px;
     display: flex;
     flex: 1;
+    overflow-y: hidden;
+    overflow-x: auto;
+    &::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+    }
     // margin-left: 15px;
     // justify-content: space-between;
     // div是for循环位置
@@ -279,7 +287,6 @@
       height: 100%;
       padding-left: 30px;
       padding-right: 30px;
-      min-width: 50px;
       cursor: pointer;
       box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.1);
       // span是字体位置

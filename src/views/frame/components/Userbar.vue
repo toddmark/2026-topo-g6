@@ -549,13 +549,12 @@ export default {
 
 <style lang="scss" scoped>
 .userbar-container {
-  position: absolute;
-  right: 2px;
-  top: 3px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   background: var(--head-menu-bg);
+  margin-left: 12px;
+  margin-right: 2px;
 
   .search-wrapper {
     width: 20px;
