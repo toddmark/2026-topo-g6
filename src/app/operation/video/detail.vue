@@ -3,7 +3,7 @@
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button key="back" @click="goback">返回</hite-button>
-        <hite-button v-if="ifDetailMode" key="edit" @click="goEdit"
+        <hite-button v-if="ifDetailMode && form.status !== 2 && form.flag === '1'" key="edit" @click="goEdit"
           permission="video:rule:edit"
           >编辑</hite-button
         >
