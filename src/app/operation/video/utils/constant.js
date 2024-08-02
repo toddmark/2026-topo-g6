@@ -119,7 +119,7 @@ export const getDefaultForm = ({ vueIns }) => {
     },
     inspectStrategy: vueIns.$store.getters.dictionaryInfo[
       "video_inspect_strategy"
-    ].options.map((item) => item.value),
+    ].options.filter(option => option.value !== 'unknown').map((item) => item.value),
     flag: "1",
     styleConfig: getVideoReportStyle(),
   };
@@ -149,6 +149,7 @@ const checkResource = ({ vueIns, callback }) => {
 export const getRules = ({ vueIns }) => {
   return {
     ruleName: [{ required: true, message: "不能为空", trigger: "blur" }],
+    inspectStrategy: [{ required: true, message: "不能为空", trigger: "change" }],
     'resourceConf.resourceIdList': [
       {
         validator: (rule, value, callback) =>
