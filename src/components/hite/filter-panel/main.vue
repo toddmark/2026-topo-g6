@@ -33,7 +33,7 @@
             <!-- 列名 -->
             <div style="flex: 1; overflow: hidden; text-overflow: ellipsis;" :class="{ 'left-border': showHeader }">
               <template v-if="columnType == 'indicator'">
-                <indicator-item :class="{ 'indicator-item-readonly': readonly }" style="width: 100%;" v-model="data.column" :limit="{type: 'struct'}" :meta="meta" @loaded="(params) => indicatorChange(data, params)" :disabled="readonly"></indicator-item>
+                <indicator-item :class="{ 'indicator-item-readonly': readonly }" style="width: 100%;" v-model="data.column" :limit="{type: 'struct'}" :meta="meta" @loaded="(params) => indicatorLoad(data, params)" @change="v=> indicatorChange(data)" :disabled="readonly"></indicator-item>
               </template>
               <template v-else-if="columnType == 'input'">
                 <hite-input v-if="!readonly" v-model="data.column"></hite-input>
@@ -62,9 +62,9 @@
             </div>
             <!-- 参数 -->
             <div style="flex: 2; overflow: hidden; text-overflow: ellipsis;" :class="{ 'left-border': showHeader }">
-              <range-params v-if="data.comparison.toUpperCase() === 'BT'" :column="data.$$column" :comparison="data.comparison" v-model="data.params" :readonly="readonly"
+              <range-params v-if="data.comparison.toUpperCase() === 'BT'" :column="data.$$column" :comparison="data.comparison" v-model="data.params" :readonly="readonly || !data.column"
                 style="width:100%"></range-params>
-              <params v-else :column="data.$$column" :comparison="data.comparison" v-model="data.params" :readonly="readonly"
+              <params v-else :column="data.$$column" :comparison="data.comparison" v-model="data.params" :readonly="readonly || !data.column"
                 style="width:100%"></params>
             </div>
             <!-- 关联条件 -->

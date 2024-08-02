@@ -125,12 +125,15 @@ export default {
       }
       this.$set(data, "$$column", $$column);
     },
-    indicatorChange(data, params){
+    indicatorLoad(data, params){
       if(params != null && params.item != null){
         let col = JSON.parse(JSON.stringify(params.item));
         this.__translateColumn(col);
         this.$set(data, "$$column", col.$$column);
       }
+    },
+    indicatorChange(data) {
+      data.params = null;
     },
     addFilter(data, level) {
       this.cIndex++;
