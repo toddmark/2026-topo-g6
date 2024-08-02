@@ -117,9 +117,8 @@ export const getDefaultForm = ({ vueIns }) => {
       resourceIdList: [],
       ipList: [],
     },
-    inspectStrategy: vueIns.$store.getters.dictionaryInfo[
-      "video_inspect_strategy"
-    ].options.filter(option => option.value !== 'unknown').map((item) => item.value),
+    inspectStrategy: vueIns.$store.getters.dictionaryInfo.video_inspect_strategy.options.filter(option => option.value !== 'unknown').map((item) => item.value),
+    inspectThreshold: {},
     flag: "1",
     styleConfig: getVideoReportStyle(),
   };

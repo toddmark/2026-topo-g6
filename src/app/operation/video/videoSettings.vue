@@ -314,7 +314,7 @@
 <script src="./videoSettings.js">
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
   .videoSettings-container {
     .btns-wrapper {
       margin-bottom: 12px;

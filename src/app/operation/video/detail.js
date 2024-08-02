@@ -3,6 +3,7 @@ import resourcePicker from "@/app/components/resource/picker/index.vue";
 import imgSetting from "@/app/components/imgSetting";
 import { getDefaultForm, getRules, getVideoReportStyle } from "./utils/constant";
 import videoRuleService from "@/api/operation/videoRuleService";
+import videoSettingService from '@/api/operation/videoSettingService.js';
 
 export default {
   name: "Detail",
@@ -14,6 +15,63 @@ export default {
     return {
       form: defaultForm,
       rules: getRules({ vueIns: this }),
+      defaultSettingsConfig: [],
+      settingsForm: {
+        frameRate: null,
+        inspectFrameNum: null,
+        frameStepLength: null,
+        frameWidth: null,
+        frameHeight: null,
+        signalThreshold: null,
+        blockThreshold: null,
+        blockInspectThreshold: null,
+        brightnessThresholdLow: null,
+        brightnessThresholdHigh: null,
+        snowNoiseThreshold: null,
+        snowNoiseKsize: null,
+        sharpnessThreshold: null,
+        sharpnessModel: null,
+        jitterDetectX: null,
+        jitterDetectY: null,
+        cameraMoveThreshold: null,
+        viewFreezeThreshold: null,
+        viewFreezeDetect: null,
+        lineNoiseThreshold: null,
+        lineNoiseDetect: null,
+        colorThreshold: null
+      },
+      tooltipData: {
+        frameRate: null,
+        inspectFrameNum: null,
+        frameStepLength: null,
+        frameWidth: null,
+        frameHeight: null,
+        signalThreshold: null,
+        blockThreshold: null,
+        blockInspectThreshold: null,
+        brightnessThresholdLow: null,
+        brightnessThresholdHigh: null,
+        snowNoiseThreshold: null,
+        snowNoiseKsize: null,
+        sharpnessThreshold: null,
+        sharpnessModel: null,
+        // jitterThreshold: null,
+        jitterDetectX: null,
+        jitterDetectY: null,
+        cameraMoveThreshold: null,
+        // cameraMoveDetectX: null,
+        // cameraMoveDetectY: null,
+        viewFreezeThreshold: null,
+        viewFreezeDetect: null,
+        lineNoiseThreshold: null,
+        lineNoiseDetect: null,
+        colorThreshold: null
+      },
+      settingsRules: {
+      },
+      dialogSettingsVisible: false,
+      strategyFileds: {},
+      showStrategyFileds: []
     };
   },
   computed: {
@@ -51,12 +109,42 @@ export default {
         this.$watchPropsChange(["form"])
       })
     }
+    this.getDefaultSettingConfig()
   },
   methods: {
     queryDetail(id) {
       return videoRuleService.getRule(id).then((res) => {
         if (res.status === 200) {
           this.form = res.data
+          this.settingsForm = {
+            frameRate: null,
+            inspectFrameNum: null,
+            frameStepLength: null,
+            frameWidth: null,
+            frameHeight: null,
+            signalThreshold: null,
+            blockThreshold: null,
+            blockInspectThreshold: null,
+            brightnessThresholdLow: null,
+            brightnessThresholdHigh: null,
+            snowNoiseThreshold: null,
+            snowNoiseKsize: null,
+            sharpnessThreshold: null,
+            sharpnessModel: null,
+            jitterDetectX: null,
+            jitterDetectY: null,
+            cameraMoveThreshold: null,
+            viewFreezeThreshold: null,
+            viewFreezeDetect: null,
+            lineNoiseThreshold: null,
+            lineNoiseDetect: null,
+            colorThreshold: null
+          }
+          if(this.form.inspectThreshold) {
+            for(let key of Object.keys(this.form.inspectThreshold)) {
+              this.settingsForm[key] = this.form.inspectThreshold[key] != null? Number(this.form.inspectThreshold[key]): null
+            }
+          }
           if (this.form.styleConfig && this.form.styleConfig.length) {
             this.form.styleConfig.sort((a, b) => a.sort - b.sort);
           } else {
@@ -143,6 +231,87 @@ export default {
       this.$toPage({
         name: "videoRuleAdd",
       });
+    },
+    async openSettings() {
+      this.showStrategyFileds = []
+      this.form.inspectStrategy.forEach(s => {
+        if(this.strategyFileds[s]) {
+          this.showStrategyFileds.push(...this.strategyFileds[s].map(item => item.name))
+        }
+      })
+      this.defaultSettingsConfig && this.defaultSettingsConfig.forEach(config => {
+        if(this.settingsForm[config.name] == null) {
+          this.settingsForm[config.name] = config.value != null? Number(config.value): null
+        }
+      })
+      this.dialogSettingsVisible = true
+    },
+    closeSettings() {
+      this.settingsForm = {
+        frameRate: null,
+        inspectFrameNum: null,
+        frameStepLength: null,
+        frameWidth: null,
+        frameHeight: null,
+        signalThreshold: null,
+        blockThreshold: null,
+        blockInspectThreshold: null,
+        brightnessThresholdLow: null,
+        brightnessThresholdHigh: null,
+        snowNoiseThreshold: null,
+        snowNoiseKsize: null,
+        sharpnessThreshold: null,
+        sharpnessModel: null,
+        jitterDetectX: null,
+        jitterDetectY: null,
+        cameraMoveThreshold: null,
+        viewFreezeThreshold: null,
+        viewFreezeDetect: null,
+        lineNoiseThreshold: null,
+        lineNoiseDetect: null,
+        colorThreshold: null
+      }
+      if(this.form.inspectThreshold) {
+        for(let key of Object.keys(this.form.inspectThreshold)) {
+          this.settingsForm[key] = this.form.inspectThreshold[key] != null? Number(this.form.inspectThreshold[key]): null
+        }
+      }
+      this.dialogSettingsVisible = false
+    },
+    confirmSettings() {
+      this.$refs.settingsForm.validate((valid) => {
+        if (valid) {
+          this.form.inspectThreshold = {}
+          for(const [k, v] of Object.entries(this.settingsForm)) {
+            this.form.inspectThreshold[k] = v
+          }
+          this.closeSettings()
+        } else {
+          return false;
+        }
+      });
+    },
+    getDefaultSettingConfig() {
+      return videoSettingService.getSetting().then(res => {
+        this.defaultSettingsConfig = res.data
+        this.defaultSettingsConfig && this.defaultSettingsConfig.forEach(config => {
+          this.tooltipData[config.name] = config.description
+        })
+        let categories = this.$store.getters.dictionaryInfo.video_inspect_strategy.options;
+        this.strategyFileds = {}
+        categories.forEach(cate => {
+          this.defaultSettingsConfig.forEach(item => {
+            if(item.strategy === cate.value) {
+              if(!this.strategyFileds[item.strategy]) {
+                this.strategyFileds[item.strategy] = [item]
+              } else {
+                this.strategyFileds[item.strategy].push(item)
+              }
+            }
+          })
+        })
+
+      })
     },
   },
 };

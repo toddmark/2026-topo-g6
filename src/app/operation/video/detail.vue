@@ -75,7 +75,7 @@
                 </hite-row>
                 <hite-row>
                   <hite-col :span="24" class="category-list">
-                    <hite-form-item label="诊断策略" prop="inspectStrategy">
+                    <hite-form-item label="诊断策略" prop="inspectStrategy" style="display: inline-block;">
                       <hite-checkbox-group v-model="form.inspectStrategy">
                         <hite-checkbox v-for="item in $store.getters.dictionaryInfo['video_inspect_strategy'].options.filter(option => option.value !== 'unknown')"
                            :label="item.value" :key="item.id">
@@ -83,6 +83,12 @@
                         </hite-checkbox>
                       </hite-checkbox-group>
                     </hite-form-item>
+                    <el-form :disabled="false" style="display: inline-block;">
+                      <hite-button style="margin-left:8px; color: #39ADFF;" size="mini" type="text" icon="setting"
+                        class="table-action-button" @click="openSettings" :disabled="!form.inspectStrategy || form.inspectStrategy.length === 0"
+                        >
+                      </hite-button>
+                    </el-form>
                   </hite-col>
                 </hite-row>
                 <template v-if="form.resourceConf.resourceType === 'custom'">
@@ -268,6 +274,278 @@
         </hite-form>
       </section>
     </section>
+    <hite-dialog title="视频诊断设置" :visible.sync="dialogSettingsVisible" width="80%" @close="closeSettings">
+      <div class="dialog-wrapper">
+        <div class="container videoSettings-container">
+          <section class="main-collapse-wrapper">
+            <section class="main-content">
+              <hite-form :model="settingsForm" :rules="settingsRules" label-position="right" label-width="180px" ref="settingsForm" class="content-form" :disabled="ifDetailMode">
+                <hite-collapse>
+                  <hite-collapse-item title="基本信息" name="1" v-if="showStrategyFileds.findIndex(f => ['frameRate', 'inspectFrameNum', 'frameWidth', 'frameStepLength', 'frameHeight'].includes(f)) >= 0">
+                    <main class="content">
+                      <el-row>
+                        <el-col :span="12" v-if="showStrategyFileds.includes('frameRate')">
+                          <hite-form-item label="视频帧率" prop="frameRate">
+                            <span slot="label" class="form-item-label">
+                              <label>视频帧率</label>
+                              <el-tooltip effect="dark" :content="tooltipData.frameRate" v-if="tooltipData.frameRate" placement="top-start">
+                                <i class="iconfont label-tip">&#xe6b1;</i>
+                              </el-tooltip>
+                            </span>
+                            <el-input-number v-model="settingsForm.frameRate" :min="0" controls-position="right"></el-input-number>
+                          </hite-form-item>
+                        </el-col>
+                        <el-col :span="12" v-if="showStrategyFileds.includes('inspectFrameNum')">
+                          <hite-form-item label="检测帧数" prop="inspectFrameNum">
+                            <span slot="label" class="form-item-label">
+                              <label>检测帧数</label>
+                              <el-tooltip effect="dark" :content="tooltipData.inspectFrameNum" v-if="tooltipData.inspectFrameNum" placement="top-start">
+                                <i class="iconfont label-tip">&#xe6b1;</i>
+                              </el-tooltip>
+                            </span>
+                            <el-input-number v-model="settingsForm.inspectFrameNum" :min="0" controls-position="right"></el-input-number>
+                          </hite-form-item>
+                        </el-col>
+                        <el-col :span="12" v-if="showStrategyFileds.includes('frameWidth')">
+                          <hite-form-item label="图像尺寸宽" prop="frameWidth">
+                            <span slot="label" class="form-item-label">
+                              <label>图像尺寸宽</label>
+                              <el-tooltip effect="dark" :content="tooltipData.frameWidth" v-if="tooltipData.frameWidth" placement="top-start">
+                                <i class="iconfont label-tip">&#xe6b1;</i>
+                              </el-tooltip>
+                            </span>
+                            <el-input-number v-model="settingsForm.frameWidth" :min="0" controls-position="right"></el-input-number>
+                          </hite-form-item>
+                        </el-col>
+                        <el-col :span="12" v-if="showStrategyFileds.includes('frameStepLength')">
+                          <hite-form-item label="检测间隔帧数" prop="frameStepLength">
+                            <span slot="label" class="form-item-label">
+                              <label>检测间隔帧数</label>
+                              <el-tooltip effect="dark" :content="tooltipData.frameStepLength" v-if="tooltipData.frameStepLength" placement="top-start">
+                                <i class="iconfont label-tip">&#xe6b1;</i>
+                              </el-tooltip>
+                            </span>
+                            <el-input-number v-model="settingsForm.frameStepLength" :min="0" controls-position="right"></el-input-number>
+                          </hite-form-item>
+                        </el-col>
+                        <el-col :span="12" v-if="showStrategyFileds.includes('frameHeight')">
+                          <hite-form-item label="图像尺寸高" prop="frameHeight">
+                            <span slot="label" class="form-item-label">
+                              <label>图像尺寸高</label>
+                              <el-tooltip effect="dark" :content="tooltipData.frameHeight" v-if="tooltipData.frameHeight" placement="top-start">
+                                <i class="iconfont label-tip">&#xe6b1;</i>
+                              </el-tooltip>
+                            </span>
+                            <el-input-number v-model="settingsForm.frameHeight" :min="0" controls-position="right"></el-input-number>
+                          </hite-form-item>
+                        </el-col>
+                      </el-row>
+                    </main>
+                  </hite-collapse-item>
+                  <hite-collapse-item title="参数设置" name="2" v-if="showStrategyFileds.findIndex(f => ['signalThreshold', 'blockThreshold', 'blockInspectThreshold', 'brightnessThresholdHigh', 'brightnessThresholdLow', 'snowNoiseThreshold', 'snowNoiseKsize', 'sharpnessThreshold', 'sharpnessModel', 'lineNoiseThreshold', 'lineNoiseDetect', 'viewFreezeThreshold', 'viewFreezeDetect', 'jitterDetectX', 'jitterDetectY', 'cameraMoveThreshold', 'colorThreshold'].includes(f)) >= 0">
+                    <main class="content">
+                      <el-row>
+                        <el-col :span="12" v-if="showStrategyFileds.includes('signalThreshold')">
+                          <hite-form-item label="信号丢失阈值" prop="signalThreshold">
+                            <span slot="label" class="form-item-label">
+                              <label>信号丢失阈值</label>
+                              <el-tooltip effect="dark" :content="tooltipData.signalThreshold" v-if="tooltipData.signalThreshold" placement="top-start">
+                                <i class="iconfont label-tip">&#xe6b1;</i>
+                              </el-tooltip>
+                            </span>
+                            <el-input-number v-model="settingsForm.signalThreshold" :min="0" controls-position="right"></el-input-number>
+                          </hite-form-item>
+                        </el-col>
+                        <el-col :span="12" v-if="showStrategyFileds.includes('blockThreshold')">
+                          <hite-form-item label="画面遮挡阈值" prop="blockThreshold">
+                            <span slot="label" class="form-item-label">
+                              <label>画面遮挡阈值</label>
+                              <el-tooltip effect="dark" :content="tooltipData.blockThreshold" v-if="tooltipData.blockThreshold" placement="top-start">
+                                <i class="iconfont label-tip">&#xe6b1;</i>
+                              </el-tooltip>
+                            </span>
+                            <el-input-number v-model="settingsForm.blockThreshold" :min="0" controls-position="right"></el-input-number>
+                          </hite-form-item>
+                        </el-col>
+                        <el-col :span="12" v-if="showStrategyFileds.includes('blockInspectThreshold')">
+                          <hite-form-item label="画面遮挡检测阈值" prop="blockInspectThreshold">
+                            <span slot="label" class="form-item-label">
+                              <label>画面遮挡检测阈值</label>
+                              <el-tooltip effect="dark" :content="tooltipData.blockInspectThreshold" v-if="tooltipData.blockInspectThreshold" placement="top-start">
+                                <i class="iconfont label-tip">&#xe6b1;</i>
+                              </el-tooltip>
+                            </span>
+                            <el-input-number v-model="settingsForm.blockInspectThreshold" :min="0" controls-position="right"></el-input-number>
+                          </hite-form-item>
+                        </el-col>
+                        <el-col :span="12" v-if="showStrategyFileds.includes('brightnessThresholdHigh')">
+                          <hite-form-item label="亮度异常阈值上限" prop="brightnessThresholdHigh">
+                            <span slot="label" class="form-item-label">
+                              <label>亮度异常阈值上限</label>
+                              <el-tooltip effect="dark" :content="tooltipData.brightnessThresholdHigh" v-if="tooltipData.brightnessThresholdHigh" placement="top-start">
+                                <i class="iconfont label-tip">&#xe6b1;</i>
+                              </el-tooltip>
+                            </span>
+                            <el-input-number v-model="settingsForm.brightnessThresholdHigh" :min="0" controls-position="right"></el-input-number>
+                          </hite-form-item>
+                        </el-col>
+                        <el-col :span="12" v-if="showStrategyFileds.includes('brightnessThresholdLow')">
+                          <hite-form-item label="亮度异常阈值下限" prop="brightnessThresholdLow">
+                            <span slot="label" class="form-item-label">
+                              <label>亮度异常阈值下限</label>
+                              <el-tooltip effect="dark" :content="tooltipData.brightnessThresholdLow" v-if="tooltipData.brightnessThresholdLow" placement="top-start">
+                                <i class="iconfont label-tip">&#xe6b1;</i>
+                              </el-tooltip>
+                            </span>
+                            <el-input-number v-model="settingsForm.brightnessThresholdLow" :min="0" controls-position="right"></el-input-number>
+                          </hite-form-item>
+                        </el-col>
+                        <el-col :span="12" v-if="showStrategyFileds.includes('snowNoiseThreshold')">
+                          <hite-form-item label="雪花噪点阈值" prop="snowNoiseThreshold">
+                            <span slot="label" class="form-item-label">
+                              <label>雪花噪点阈值</label>
+                              <el-tooltip effect="dark" :content="tooltipData.snowNoiseThreshold" v-if="tooltipData.snowNoiseThreshold" placement="top-start">
+                                <i class="iconfont label-tip">&#xe6b1;</i>
+                              </el-tooltip>
+                            </span>
+                            <el-input-number v-model="settingsForm.snowNoiseThreshold" :min="0" controls-position="right"></el-input-number>
+                          </hite-form-item>
+                        </el-col>
+                        <el-col :span="12" v-if="showStrategyFileds.includes('snowNoiseKsize')">
+                          <hite-form-item label="雪花噪点检测高斯值" prop="snowNoiseKsize">
+                            <span slot="label" class="form-item-label">
+                              <label>雪花噪点检测高斯值</label>
+                              <el-tooltip effect="dark" :content="tooltipData.snowNoiseKsize" v-if="tooltipData.snowNoiseKsize" placement="top-start">
+                                <i class="iconfont label-tip">&#xe6b1;</i>
+                              </el-tooltip>
+                            </span>
+                            <el-input-number v-model="settingsForm.snowNoiseKsize" :min="0" controls-position="right"></el-input-number>
+                          </hite-form-item>
+                        </el-col>
+                        <el-col :span="12" v-if="showStrategyFileds.includes('sharpnessThreshold')">
+                          <hite-form-item label="图像模糊阈值" prop="sharpnessThreshold">
+                            <span slot="label" class="form-item-label">
+                              <label>图像模糊阈值</label>
+                              <el-tooltip effect="dark" :content="tooltipData.sharpnessThreshold" v-if="tooltipData.sharpnessThreshold" placement="top-start">
+                                <i class="iconfont label-tip">&#xe6b1;</i>
+                              </el-tooltip>
+                            </span>
+                            <el-input-number v-model="settingsForm.sharpnessThreshold" :min="0" controls-position="right"></el-input-number>
+                          </hite-form-item>
+                        </el-col>
+                        <el-col :span="12" v-if="showStrategyFileds.includes('sharpnessModel')">
+                          <hite-form-item label="图像模糊检测模型" prop="sharpnessModel">
+                            <span slot="label" class="form-item-label">
+                              <label>图像模糊检测模型</label>
+                              <el-tooltip effect="dark" :content="tooltipData.sharpnessModel" v-if="tooltipData.sharpnessModel" placement="top-start">
+                                <i class="iconfont label-tip">&#xe6b1;</i>
+                              </el-tooltip>
+                            </span>
+                            <el-input-number v-model="settingsForm.sharpnessModel" :min="0" controls-position="right"></el-input-number>
+                          </hite-form-item>
+                        </el-col>
+                        <el-col :span="12" v-if="showStrategyFileds.includes('lineNoiseThreshold')">
+                          <hite-form-item label="条纹噪声阈值" prop="lineNoiseThreshold">
+                            <span slot="label" class="form-item-label">
+                              <label>条纹噪声阈值</label>
+                              <el-tooltip effect="dark" :content="tooltipData.lineNoiseThreshold" v-if="tooltipData.lineNoiseThreshold" placement="top-start">
+                                <i class="iconfont label-tip">&#xe6b1;</i>
+                              </el-tooltip>
+                            </span>
+                            <el-input-number v-model="settingsForm.lineNoiseThreshold" :min="0" controls-position="right"></el-input-number>
+                          </hite-form-item>
+                        </el-col>
+                        <el-col :span="12" v-if="showStrategyFileds.includes('lineNoiseDetect')">
+                          <hite-form-item label="条纹噪声检测亮度阈值" prop="lineNoiseDetect">
+                            <span slot="label" class="form-item-label">
+                              <label>条纹噪声检测亮度阈值</label>
+                              <el-tooltip effect="dark" :content="tooltipData.lineNoiseDetect" v-if="tooltipData.lineNoiseDetect" placement="top-start">
+                                <i class="iconfont label-tip">&#xe6b1;</i>
+                              </el-tooltip>
+                            </span>
+                            <el-input-number v-model="settingsForm.lineNoiseDetect" :min="0" controls-position="right"></el-input-number>
+                          </hite-form-item>
+                        </el-col>
+                        <el-col :span="12" v-if="showStrategyFileds.includes('viewFreezeThreshold')">
+                          <hite-form-item label="画面冻结阈值" prop="viewFreezeThreshold">
+                            <span slot="label" class="form-item-label">
+                              <label>画面冻结阈值</label>
+                              <el-tooltip effect="dark" :content="tooltipData.viewFreezeThreshold" v-if="tooltipData.viewFreezeThreshold" placement="top-start">
+                                <i class="iconfont label-tip">&#xe6b1;</i>
+                              </el-tooltip>
+                            </span>
+                            <el-input-number v-model="settingsForm.viewFreezeThreshold" :min="0" controls-position="right"></el-input-number>
+                          </hite-form-item>
+                        </el-col>
+                        <el-col :span="12" v-if="showStrategyFileds.includes('viewFreezeDetect')">
+                          <hite-form-item label="画面冻结检测冻结像素" prop="viewFreezeDetect">
+                            <span slot="label" class="form-item-label">
+                              <label>画面冻结检测冻结像素</label>
+                              <el-tooltip effect="dark" :content="tooltipData.viewFreezeDetect" v-if="tooltipData.viewFreezeDetect" placement="top-start">
+                                <i class="iconfont label-tip">&#xe6b1;</i>
+                              </el-tooltip>
+                            </span>
+                            <el-input-number v-model="settingsForm.viewFreezeDetect" :min="0" controls-position="right"></el-input-number>
+                          </hite-form-item>
+                        </el-col>
+                        <el-col :span="12" v-if="showStrategyFileds.includes('jitterDetectX')">
+                          <hite-form-item label="画面抖动检测X轴位移" prop="jitterDetectX">
+                            <span slot="label" class="form-item-label">
+                              <label>画面抖动检测X轴位移</label>
+                              <el-tooltip effect="dark" :content="tooltipData.jitterDetectX" v-if="tooltipData.jitterDetectX" placement="top-start">
+                                <i class="iconfont label-tip">&#xe6b1;</i>
+                              </el-tooltip>
+                            </span>
+                            <el-input-number v-model="settingsForm.jitterDetectX" controls-position="right"></el-input-number>
+                          </hite-form-item>
+                        </el-col>
+                        <el-col :span="12" v-if="showStrategyFileds.includes('jitterDetectY')">
+                          <hite-form-item label="画面抖动检测Y轴位移" prop="jitterDetectY">
+                            <span slot="label" class="form-item-label">
+                              <label>画面抖动检测Y轴位移</label>
+                              <el-tooltip effect="dark" :content="tooltipData.jitterDetectY" v-if="tooltipData.jitterDetectY" placement="top-start">
+                                <i class="iconfont label-tip">&#xe6b1;</i>
+                              </el-tooltip>
+                            </span>
+                            <el-input-number v-model="settingsForm.jitterDetectY" controls-position="right"></el-input-number>
+                          </hite-form-item>
+                        </el-col>
+                        <el-col :span="12" v-if="showStrategyFileds.includes('cameraMoveThreshold')">
+                          <hite-form-item label="位移偏差阈值" prop="cameraMoveThreshold">
+                            <span slot="label" class="form-item-label">
+                              <label>位移偏差阈值</label>
+                              <el-tooltip effect="dark" :content="tooltipData.cameraMoveThreshold" v-if="tooltipData.cameraMoveThreshold" placement="top-start">
+                                <i class="iconfont label-tip">&#xe6b1;</i>
+                              </el-tooltip>
+                            </span>
+                            <el-input-number v-model="settingsForm.cameraMoveThreshold" controls-position="right"></el-input-number>
+                          </hite-form-item>
+                        </el-col>
+                        <el-col :span="12" v-if="showStrategyFileds.includes('colorThreshold')">
+                          <hite-form-item label="色度异常检测阈值" prop="colorThreshold">
+                            <span slot="label" class="form-item-label">
+                              <label>色度异常检测阈值</label>
+                              <el-tooltip effect="dark" :content="tooltipData.colorThreshold" v-if="tooltipData.colorThreshold" placement="top-start">
+                                <i class="iconfont label-tip">&#xe6b1;</i>
+                              </el-tooltip>
+                            </span>
+                            <el-input-number v-model="settingsForm.colorThreshold" :min="0" controls-position="right"></el-input-number>
+                          </hite-form-item>
+                        </el-col>
+                      </el-row>
+                    </main>
+                  </hite-collapse-item>
+                </hite-collapse>
+              </hite-form>
+            </section>
+          </section>
+        </div>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <hite-button type="default" @click="closeSettings">取消</hite-button>
+        <hite-button @click="confirmSettings">确定</hite-button>
+      </div>
+    </hite-dialog>
   </div>
 </template>
 <script src="./detail.js"></script>
@@ -330,5 +608,25 @@
       }
     }
   }
+}
+.videoSettings-container {
+  .dialog-wrapper {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+}
+.form-item-label {
+  > label {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 32px;
+  }
+}
+.label-tip {
+  font-size: 18px;
+  line-height: 32px;
+  vertical-align: top;
+  cursor: help;
 }
 </style>

@@ -224,7 +224,7 @@ export default {
     },
     initReportComputed() {
       let categories =
-        this.$store.getters.dictionaryInfo["video_inspect_strategy"].options;
+        this.$store.getters.dictionaryInfo.video_inspect_strategy.options;
       if(this.report.result && this.report.result.resultList) {
         categories = categories.filter(cate => this.report.result.resultList.findIndex(r => r.inspectStrategy === cate.value) >= 0 )
       }  
