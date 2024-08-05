@@ -72,7 +72,7 @@
   }
 
   .step-container {
-    background: var(--step-bg);
+    background: var(--discoveryRecord-detail-progress-outer-bg);
     padding: 12px 0;
     ::v-deep {
       .el-step__title {

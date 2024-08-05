@@ -135,9 +135,6 @@ body.dark {
   --filter-panel-node-label-bg: #20232B;
   --filter-panel-el-tree-node-bg: #272B35;
 
-  //* reference
-  --reference-input-readonly-bg: #21242C;
-
   //* tooltip
   --el-tooltip-bg: #2A2B2D;
   --el-tooltip-border-color: #3D4355;
@@ -158,9 +155,6 @@ body.dark {
   --el-progress-bar-green: #52BC47;
   --el-progress-bar-red: #F84040;
 
-  //* ip-range
-  --ip-range-split-color: rgba(255, 255, 255, 0.6);
-
   //* 滚动条
   --scrollbar-track-bg: #3B3F4B;
   --scrollbar-thumb-bg: #565D6F;
@@ -176,19 +170,8 @@ body.dark {
   --user-setting-border: #3D4355;
   --user-setting-item-hover-bg: #262A35;
 
-  //* 顶部帮助中心搜索弹窗
-  --help-center-dialog-body-bg: #363A43;
-  --help-center-dialog-card-text-color: #FFFFFF;
-  --help-center-dialog-card-bg: #21242C;
-  --help-center-dialog-card-border-color: #20242F;
-
   //* 顶部右侧用户消息
   --user-message-content-bg: rgba(73, 87, 120, 0.3);
-
-  //* img-setting
-  --img-setting-bg-popover-bg: #21242C;
-  --img-setting-bg-popover-border-color: #495778;
-  --img-setting-bg-popover-svg-color: #FFFFFF;
 
   // *中间主体区
   --right-main-section-border-left: #343A45;
@@ -235,19 +218,12 @@ body.dark {
   --dashboard-real-time-chart-loading-center-bg:  rgba(52,58,69,0.9);
 
   //* 工具管理
-  --operation-tool-card-bg: #2C303B;
   --operation-tool-card-border: 1px solid #4A5261;
-  --operation-tool-card-label-color: #FFFFFF;
   --operation-tool-card-description-color: rgba(255,255,255,0.8);
 
   //* vcrontab tabs
   --vcrontab-el-tabs__item-color: rgba(255,255,255,0.6);
-  --vcrontab-el-tabs__item-active-color: #ffffff;
-  --vcrontab-el-tabs__item-active-after-color: #147BF4;
   --vcrontab-popup-result-bg-color: #424753;
-
-  //* step
-  --step-bg: #4D5260;
 
   //* 面板
   --memory-progress-outer-bg: #5B606D;
@@ -272,15 +248,11 @@ body.dark {
 
   //* 角色详情页
   --roleinfo-left-tab-bg-color: #414654;
-  --roleinfo-left-tab-color: #FFFFFF;
   --roleinfo-left-tab-active-bg-color: #2C303B;
-  --roleinfo-left-tab-active-color: #39ADFF;
 
   // IP管理 定位信息
   --ip-address-status-bg-color: #20242F;
   --ip-address-status-item-bg-color: #636775;
-  --ip-address-status-unknown-item-bg-color: #80BBFF;
-  --ip-address-status-progress-outer-bg: #5B606D;
   --ip-unused-url: url(/static/images/ip/ip-unused-dark.svg);
   --ip-start-end-url: url(/static/images/ip/ip-start-end-dark.svg);
 
@@ -300,7 +272,4 @@ body.dark {
 
   // 告警详情
   --alarm-detail-message-tooltip-bg: #363A43;
-
-  // src\app\components\monaco\monacoDiffHeader\index.vue
-  --monaco-diff-header-bg: #414654;
 }

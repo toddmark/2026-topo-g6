@@ -285,7 +285,7 @@
 
       .ip-address-count-item-unknown {
         .example-icon {
-          background: var(--ip-address-status-unknown-item-bg-color);
+          background: #80BBFF;
         }
       }
 

@@ -121,6 +121,7 @@ async function init() {
   const token = getToken()
   store.dispatch('app/getSystemInfo');
   const queryObj= getQueryObject()
+  
   if(token) {
     const res = await userService.ping() // 如果不返回响应，说明响应被拦截，token失效
     if(typeof res === 'undefined' || res.status === -1) {
@@ -129,7 +130,7 @@ async function init() {
       const authToken = queryObj.token
       if(!authToken) {
         if(loginMode === 'outer') {
-          window.location.replace(loginUrl)
+          toSSO(loginUrl, queryObj)
         } else { // 跳到本系统的登录页面
           toLogin()
         }
@@ -140,7 +141,7 @@ async function init() {
           setToken(resAuth.data)
           await tokenPassed(queryObj)
         } else if(resAuth.status == -2 && loginMode === 'outer') { // 跳到客户方的登录页面
-          window.location.replace(loginUrl)
+          toSSO(loginUrl, queryObj)
         } else if(loginMode === 'inner') { // 跳到本系统的登录页面
           toLogin()
         }
@@ -154,7 +155,7 @@ async function init() {
     const authToken = queryObj.token
     if(!authToken) {
       if(loginMode === 'outer') {
-        window.location.replace(loginUrl)
+        toSSO(loginUrl, queryObj)
       } else { // 跳到本系统的登录页面
         toLogin()
       }
@@ -165,7 +166,7 @@ async function init() {
         setToken(resAuth.data)
         await tokenPassed(queryObj)
       } else if(resAuth.status == -2 && loginMode === 'outer') { // 跳到客户方的登录页面
-        window.location.replace(loginUrl)
+        toSSO(loginUrl, queryObj)
       } else if(loginMode === 'inner') { // 跳到本系统的登录页面
         toLogin()
       }
@@ -173,6 +174,7 @@ async function init() {
     }
   }
 }
+//跳到本系统登录页
 function toLogin() {
   Vue.nextTick(() => {
     new Vue({
@@ -187,6 +189,37 @@ function toLogin() {
       path: '/login'
     })
   })
+}
+//跳到单点登录页
+function toSSO(loginUrl, queryObj) {
+  let loginSwitch = sessionStorage.getItem('loginSwitch')
+  if(!loginSwitch) {
+    loginSwitch = queryObj.loginSwitch
+  }
+  if(loginSwitch && loginSwitch.startsWith('inner')) {
+    sessionStorage.setItem('loginSwitch', 'inner')
+    Vue.nextTick(() => {
+      new Vue({
+        el: "#app",
+        router,
+        store,
+        render: (h) => h(App),
+      });
+    });
+    store.dispatch('user/resetToken').then(() => {
+      const queryLogin =  queryObj.loginSwitch
+      // url上有loginSwitch参数，则去掉
+      if(queryLogin && queryLogin.startsWith('inner')) {
+        location.href = location.origin + location.pathname + '#' +'/login'
+      } else {
+        router.push({
+          path: '/login'
+        })
+      }
+    })
+  } else {
+    window.location.replace(loginUrl)
+  }
 }
 
 async function tokenPassed(queryObj) {
@@ -209,7 +242,7 @@ async function tokenPassed(queryObj) {
   const hash = location.hash? location.hash.substring(1): '/'
   let path = queryObj.redirect != null && queryObj.redirect != '' && queryObj.redirect != '/login'? queryObj.redirect: hash != null && hash != ''? hash: '/'
   path = path.substring(0, path.lastIndexOf('?') >=0? path.lastIndexOf('?'): undefined )
-  const paramsKeys = Object.keys(queryObj).filter(key => key !=='token' && key !== 'redirect')
+  const paramsKeys = Object.keys(queryObj).filter(key => key !=='token' && key !== 'loginSwitch' && key !== 'redirect')
   if(queryObj && paramsKeys.length > 0) {
     let params = "?"
     for(let i = 0; i < paramsKeys.length; i++) {

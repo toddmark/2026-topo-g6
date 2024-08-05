@@ -9,7 +9,7 @@
 <style lang="scss" scoped>
 .monaco-header {
   display: flex;
-  background: var(--monaco-diff-header-bg);
+  background: var(--select-el-tag_bg);
   color: var(--basic-font-color);
   .text-container {
     width: calc(50% - 15px);

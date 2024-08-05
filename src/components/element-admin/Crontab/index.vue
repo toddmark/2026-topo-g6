@@ -432,14 +432,14 @@ export default {
           }
 
           &.is-active {
-            color: var(--vcrontab-el-tabs__item-active-color);
+            color: var(--left-menu-item-active-color);
             font-weight: 600;
             background-color: var(--basic-bg-color) !important;
             border-right-color: var(--basic-border-color);
             border-left-color: var(--basic-border-color);
 
             &::after {
-              background-color: var(--vcrontab-el-tabs__item-active-after-color);
+              background-color: var(--text-color-hover);
             }
           }
         }

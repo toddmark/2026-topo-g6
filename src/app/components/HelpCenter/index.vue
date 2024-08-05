@@ -194,7 +194,7 @@ export default {
     .card {
       margin-top: 16px;
       padding-top: 8px;
-      border-top: 1px solid var(--help-center-dialog-card-border-color);
+      border-top: 1px solid var(--el-dialog__header-border-bottom);
 
       &:first-child {
         padding-top: 0;
