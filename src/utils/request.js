@@ -59,7 +59,8 @@ service.interceptors.response.use(
       if (res.status === -1) { // 需要登陆
         const loginMode = store.state.app.config.global.config.loginMode
         const loginUrl = store.state.app.config.global.config.loginUrl
-        if(loginMode === 'outer') {
+        const loginSwitch = sessionStorage.getItem('loginSwitch')
+        if(loginMode === 'outer' && (!loginSwitch || loginSwitch != 'inner')) {
           window.location.replace(loginUrl)
         } else {
           store.dispatch('user/resetToken').then(() => {

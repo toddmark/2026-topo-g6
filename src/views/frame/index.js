@@ -275,7 +275,8 @@ export default {
       await this.$store.dispatch('user/clearOnLogout')
       const loginMode = this.$$hiteConfig.global.config.loginMode
       const loginUrl = this.$$hiteConfig.global.config.loginUrl
-      if(loginMode === 'outer') {
+      const loginSwitch = sessionStorage.getItem('loginSwitch')
+      if(loginMode === 'outer' && (!loginSwitch || loginSwitch != 'inner')) {
         window.location.replace(loginUrl)
       } else {
         this.$toPage(`/login?redirect=${this.$route.fullPath}`)
@@ -286,7 +287,8 @@ export default {
       await this.$store.dispatch('user/userLogout')
       const loginMode = this.$$hiteConfig.global.config.loginMode
       const loginUrl = this.$$hiteConfig.global.config.loginUrl
-      if(loginMode === 'outer') {
+      const loginSwitch = sessionStorage.getItem('loginSwitch')
+      if(loginMode === 'outer' && (!loginSwitch || loginSwitch != 'inner')) {
         window.location.replace(loginUrl)
       } else {
         this.$toPage(`/login?redirect=${this.$route.fullPath}`)

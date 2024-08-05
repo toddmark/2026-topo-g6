@@ -400,7 +400,8 @@ export default {
       window.localStorage.removeItem("currentTopoNode");
       const loginMode = this.$$hiteConfig.global.config.loginMode
       const loginUrl = this.$$hiteConfig.global.config.loginUrl
-      if(loginMode === 'outer') {
+      const loginSwitch = sessionStorage.getItem('loginSwitch')
+      if(loginMode === 'outer' && (!loginSwitch || loginSwitch != 'inner')) {
         window.location.replace(loginUrl)
       } else {
         this.$toPage(`/login`)
@@ -435,7 +436,14 @@ export default {
               });
               this.dialogResetPasswordVisible = false
               await this.$store.dispatch('user/userLogout')
-              this.$toPage(`/login?redirect=${this.$route.fullPath}`)
+              const loginMode = store.state.app.config.global.config.loginMode
+              const loginUrl = store.state.app.config.global.config.loginUrl
+              const loginSwitch = sessionStorage.getItem('loginSwitch')
+              if(loginMode === 'outer' && (!loginSwitch || loginSwitch != 'inner')) {
+                window.location.replace(loginUrl)
+              } else {
+                this.$toPage(`/login?redirect=${this.$route.fullPath}`)
+              }
             } else if (res.status === 2000) {
               this.form.oldWrongPwd = this.form.old;
               this.$refs.passform.validate(()=>{});
