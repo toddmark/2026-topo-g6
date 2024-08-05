@@ -5,6 +5,7 @@
       <el-checkbox-button
         v-for="(item, index) in options"
         :label="item.value"
+        :key="item.value"
         >{{ item.value }}</el-checkbox-button
       >
     </hite-checkbox-group>
