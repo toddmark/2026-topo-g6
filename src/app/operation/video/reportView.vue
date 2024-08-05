@@ -115,7 +115,7 @@
                         <template slot="content">
                           <div>
                             <div v-for="threshold in strategyThreshold[category.inspectStrategy]" :key="threshold.label">
-                              {{ threshold.label }}: {{ ipObj[threshold.name] }}
+                              {{ threshold.label.replace('阈值', '检测值') }}: {{ ipObj[threshold.name] }}
                             </div>
                           </div>
                         </template>
