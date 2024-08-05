@@ -163,7 +163,7 @@ export default {
         if (valid) {
           const params = JSON.parse(JSON.stringify(this.forms.dataArray));
           params.map((item) => {
-            item.alarmType = item.alarmType ? [item.alarmType] : [];
+            item.alarmType = item.alarmType instanceof Array ? item.alarmType : [item.alarmType];
             item.topologyId = this.topologyId;
           });
 

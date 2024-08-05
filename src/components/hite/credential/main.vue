@@ -1,5 +1,13 @@
+
 <template>
   <section>
+    <hite-checkbox-group class="check-list" v-if="ifEditMode" v-model="checkList">
+      <el-checkbox-button
+        v-for="(item, index) in options"
+        :label="item.value"
+        >{{ item.value }}</el-checkbox-button
+      >
+    </hite-checkbox-group>
     <hite-form
       label-position="right"
       label-width="120px"
@@ -12,7 +20,7 @@
           v-for="(item, index) in options"
           :title="`${item.value} 访问凭据`"
           :name="index.toString()"
-          :style="`display: ${showTab(data[item.value].id)}`"
+          :style="`display: ${showTab(item.value)}`"
         >
           <!-- {{ data[data[item.value].protocol] }} -->
           <main class="content">
@@ -649,17 +657,18 @@ export default {
       data: data,
       currentClick: {},
       protocolInputType,
+      checkList: [],
     };
   },
 
   computed: {
-    showOptions() {
-      let result = [];
-      result = this.options.filter((item) => {
-        return this.data[item.value].id;
-      });
-      return result;
-    },
+    // showOptions() {
+    //   let result = [];
+    //   result = this.options.filter((item) => {
+    //     return this.data[item.value].id;
+    //   });
+    //   return result;
+    // },
     ifEditMode() {
       return this.$route.name.includes("Edit");
     },
@@ -672,8 +681,8 @@ export default {
   mounted() {},
 
   methods: {
-    showTab(id) {
-      return (id || this.ifEditMode) ? "block;" : "none;";
+    showTab(type) {
+      return this.checkList.includes(type) ? "block;" : "none";
     },
     getCredential() {
       credentialService
@@ -684,6 +693,9 @@ export default {
               for (let key in res.data) {
                 this.$set(this.set, key, true);
                 this.$set(this.data, key, { ...res.data[key], parameters: {} });
+                if (res.data[key].id) {
+                  this.checkList.push(key);
+                }
                 const credentialObj = res.data[key];
                 credentialService.get(credentialObj.credential).then((res) => {
                   if (res.status === 200) {
@@ -862,5 +874,9 @@ export default {
 }
 .test-btn {
   margin-right: 4px;
+}
+.check-list {
+  margin-top: 5px;
+  margin-bottom: 10px;
 }
 </style>

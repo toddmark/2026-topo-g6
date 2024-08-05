@@ -710,8 +710,8 @@ export default {
                 this.minusRow("portBindMac", row, rowIndex),
               hide: true,
               immediate: true,
-              validate: (row, index) => {
-                return index > 0;
+              validate: (row, index ) => {
+                return this.form.portBindMac.length > 1;
               },
             },
           ],
@@ -763,7 +763,7 @@ export default {
               hide: true,
               immediate: true,
               validate: (row, index) => {
-                return index > 0;
+                return this.form.configStaticRoute.length > 1;
               },
             },
           ],
@@ -802,7 +802,7 @@ export default {
               hide: true,
               immediate: true,
               validate: (row, index) => {
-                return index > 0;
+                return this.form.syncNTP.length > 1;
               },
             },
           ],
@@ -842,7 +842,7 @@ export default {
               hide: true,
               immediate: true,
               validate: (row, index) => {
-                return index > 0;
+                return this.form.configTrap.length > 1;
               },
             },
           ],
@@ -888,7 +888,7 @@ export default {
               hide: true,
               immediate: true,
               validate: (row, index) => {
-                return index > 0;
+                return this.form.createUser.length > 1;
               },
             },
           ],
@@ -940,7 +940,7 @@ export default {
               hide: true,
               immediate: true,
               validate: (row, index) => {
-                return index > 0;
+                return this.form.configSNMP.length > 1;
               },
             },
           ],
@@ -992,7 +992,7 @@ export default {
               hide: true,
               immediate: true,
               validate: (row, index) => {
-                return index > 0;
+                return this.form.qosControl.length > 1;
               },
             },
           ],
@@ -1062,7 +1062,7 @@ export default {
               hide: true,
               immediate: true,
               validate: (row, index) => {
-                return index > 0;
+                return this.form.aclControl.length > 1;
               },
             },
           ],
