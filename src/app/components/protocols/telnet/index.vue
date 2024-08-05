@@ -259,7 +259,7 @@ export default {
         this.config.params.password = parameters.password;
         this.config.params.port = parameters.port;
       } else {
-        this.config.params.username = "";
+        this.config.params.userName = "";
         this.config.params.password = "";
         this.config.params.port = void 0;
         this.$nextTick(() => {

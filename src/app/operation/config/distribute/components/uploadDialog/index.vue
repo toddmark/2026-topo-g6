@@ -79,6 +79,7 @@
     line-height: 32px;
     .el-icon-document {
       line-height: 32px;
+      color: var(--basic-font-color);
     }
     .file-name {
       flex: 1;
@@ -86,6 +87,7 @@
       white-space: nowrap;
       text-overflow: ellipsis;
       margin-right: 2px;
+      color: var(--basic-font-color);
     }
     .file-success,
     .file-remove {
@@ -97,7 +99,7 @@
     }
     .file-remove {
       display: none;
-      color: #606266;
+      color: var(--basic-font-color);
       cursor: pointer;
     }
     &:hover {

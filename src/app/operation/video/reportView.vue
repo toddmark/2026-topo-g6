@@ -111,9 +111,16 @@
                         flex-wrap: wrap;
                       "
                     >
-                      <span v-for="ip in category.ipList" :key="ip" class="ip">{{
-                        ip
-                      }}</span>
+                      <el-tooltip effect="dark" placement="top-start" v-for="ipObj in category.ipList" :key="ipObj.ip">
+                        <template slot="content">
+                          <div>
+                            <div v-for="threshold in strategyThreshold[category.inspectStrategy]" :key="threshold.label">
+                              {{ threshold.label.replace('阈值', '检测值') }}: {{ ipObj[threshold.name] }}
+                            </div>
+                          </div>
+                        </template>
+                        <span class="ip">{{ ipObj.ip }}</span>
+                      </el-tooltip>
                     </span>
                   </div>
                 </div>

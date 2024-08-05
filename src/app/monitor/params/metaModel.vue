@@ -81,10 +81,10 @@ export default {
     this.getTreeData().then(() => {
       this.config.columns = [
         { name: "name", label: "型号", width: 100 },
-        { name: "metaClass", label: "配置类型", type: 'meta', width: 100 },
-        // { name: "sysObjectId", label: "sysObjectId", width: 100 },
-        { name: "productOid", label: "productOid", width: 100 },
-        { name: "productId", label: "productId", width: 100 },
+        { name: "metaClass", label: "配置类型", type: 'meta', sortable: false, search: false, width: 100 },
+        // { name: "sysObjectId", label: "sysObjectId", sortable: false, search: false, width: 100 },
+        { name: "productOid", label: "productOid", sortable: false, search: false, width: 100 },
+        { name: "productId", label: "productId", sortable: false, search: false, width: 100 },
       ]
       this.showTable = true
     })

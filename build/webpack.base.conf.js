@@ -3,7 +3,7 @@ const path = require('path')
 const utils = require('./utils')
 const config = require('../config')
 const { VueLoaderPlugin } = require('vue-loader')
-const MonacoWebpackPlugin = require('monaco-editor-webpack-plugin')
+const MonacoWebpackEsmPlugin = require('monaco-editor-esm-webpack-plugin') //使用require,esm版本
 const vueLoaderConfig = require('./vue-loader.conf')
 const HappyPack = require('happypack')
 require('babel-polyfill')
@@ -54,6 +54,12 @@ module.exports = {
           resolve('/node_modules/_vue-image-crop-upload@2.5.0@vue-image-crop-upload'),
         ],
         exclude: path.resolve(__dirname, 'node_modules'),
+      },
+      {
+        test: /\.js/,
+        enforce: 'pre',
+        include: /node_modules[\\\/]monaco-editor[\\\/]esm/,
+        use: MonacoWebpackEsmPlugin.loader,
       },
       {
         test: /\.svg$/,
@@ -109,7 +115,7 @@ module.exports = {
     ]
   },
   plugins: [
-    new MonacoWebpackPlugin(),
+    new MonacoWebpackEsmPlugin(),
 
     new HappyPack({
       // 用唯一的标识符 id 来代表当前的 HappyPack 是用来处理一类特定的文件

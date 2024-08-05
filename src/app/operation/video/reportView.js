@@ -1,4 +1,5 @@
 import videoReportService from "@/api/operation/videoReportService.js";
+import videoSettingService from '@/api/operation/videoSettingService.js';
 import * as echarts from "echarts";
 import htmlDocx from "html-docx-js/dist/html-docx";
 import { saveAs } from "file-saver";
@@ -38,7 +39,8 @@ export default {
         lineNoise: "&#xe6b9;", //  条纹噪声 
         color: "&#xe6b7;", //  色度异常
         unknown: "&#xe6ce;", // 未检测
-      }
+      },
+      strategyThreshold: {},
     };
   },
   watch: {
@@ -55,6 +57,7 @@ export default {
   },
   created() {
     this.getData(this.$route.params.id);
+    this.getDefaultSettingConfig()
   },
   methods: {
     getData(id) {
@@ -256,8 +259,8 @@ export default {
         //IP排序
         if (reportCategory.ipList && reportCategory.ipList.length) {
           reportCategory.ipList.sort((a, b) => {
-            let _a = utils.ipFillZero(a);
-            let _b = utils.ipFillZero(b);
+            let _a = utils.ipFillZero(a.ip);
+            let _b = utils.ipFillZero(b.ip);
             return _a < _b ? -1 : _a > _b ? 1 : 0;
           });
         }
@@ -451,6 +454,25 @@ export default {
         saveAs(blob, filename);
         this.loading = false;
       }, 100);
+    },
+    getDefaultSettingConfig() {
+      return videoSettingService.getSetting().then(res => {
+        const defaultSettingsConfig = res.data
+        let categories = this.$store.getters.dictionaryInfo.video_inspect_strategy.options;
+        this.strategyThreshold = {}
+        categories.forEach(cate => {
+          defaultSettingsConfig.forEach(item => {
+            if(item.strategy === cate.value) {
+              if(!this.strategyThreshold[item.strategy]) {
+                this.strategyThreshold[item.strategy] = [item]
+              } else {
+                this.strategyThreshold[item.strategy].push(item)
+              }
+            }
+          })
+        })
+
+      })
     },
   },
 };

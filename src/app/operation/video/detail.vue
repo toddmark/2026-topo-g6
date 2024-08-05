@@ -118,24 +118,10 @@
               <main class="content">
                 <hite-row>
                   <hite-form-item label="标题">
-                    <div style="display: flex">
-                      <hite-checkbox
-                        style="margin-right: 5px"
-                        v-model="form.styleConfig[0].enable"
-                      />
                       <hite-input
-                        style="flex-grow: 1"
-                        v-if="form.styleConfig[0].enable"
                         v-model="form.styleConfig[0].value"
                         maxlength="20"
                       />
-                      <hite-input
-                        style="flex-grow: 1"
-                        v-else
-                        readonly
-                        value="不显示"
-                      />
-                    </div>
                   </hite-form-item>
                 </hite-row>
 
