@@ -273,12 +273,24 @@ export default {
     async logoutOnTokenExpired() {
       this.tokenExpiredVisible = false;
       await this.$store.dispatch('user/clearOnLogout')
-      this.$toPage(`/login?redirect=${this.$route.fullPath}`)
+      const loginMode = this.$$hiteConfig.global.config.loginMode
+      const loginUrl = this.$$hiteConfig.global.config.loginUrl
+      if(loginMode === 'outer') {
+        window.location.replace(loginUrl)
+      } else {
+        this.$toPage(`/login?redirect=${this.$route.fullPath}`)
+      }
     },
     async toLogout() {
       this.accountChangeVisible = false;
       await this.$store.dispatch('user/userLogout')
-      this.$toPage(`/login?redirect=${this.$route.fullPath}`)
+      const loginMode = this.$$hiteConfig.global.config.loginMode
+      const loginUrl = this.$$hiteConfig.global.config.loginUrl
+      if(loginMode === 'outer') {
+        window.location.replace(loginUrl)
+      } else {
+        this.$toPage(`/login?redirect=${this.$route.fullPath}`)
+      }
     },
     registerTheme() {
       echarts.registerTheme('hiteTheme', {
