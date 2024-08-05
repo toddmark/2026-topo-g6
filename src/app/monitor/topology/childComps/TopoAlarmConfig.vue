@@ -182,7 +182,7 @@ export default {
           } else {
             const forms = [];
             res.data.map((item) => {
-              item.alarmType = item.alarmType || "";
+              item.alarmType = item.alarmType[0] || "";
               forms.push(item);
             });
             this.forms.dataArray = forms;
