@@ -180,9 +180,7 @@ function toLogin() {
     });
   });
   store.dispatch('user/resetToken').then(() => {
-    router.push({
-      path: '/login'
-    })
+    location.href = location.origin + location.pathname + '#' +'/login'
   })
 }
 //跳到单点登录页
@@ -203,14 +201,7 @@ function toSSO(loginUrl, queryObj) {
     });
     store.dispatch('user/resetToken').then(() => {
       const queryLogin =  queryObj.loginSwitch
-      // url上有loginSwitch参数，则去掉
-      if(queryLogin && queryLogin.startsWith('inner')) {
-        location.href = location.origin + location.pathname + '#' +'/login'
-      } else {
-        router.push({
-          path: '/login'
-        })
-      }
+      location.href = location.origin + location.pathname + '#' +'/login'
     })
   } else {
     window.location.replace(loginUrl)
