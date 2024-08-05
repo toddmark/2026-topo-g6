@@ -1,4 +1,4 @@
-import * as monaco from "monaco-editor";
+const monaco = require("monaco-editor/esm/vs/editor/editor.api");
 
 export default class RangesRecorder {
   editor = null;

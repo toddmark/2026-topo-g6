@@ -1,4 +1,4 @@
-import * as monaco from "monaco-editor";
+const monaco = require("monaco-editor/esm/vs/editor/editor.api");
 import { calculateLinesInfo } from "./index";
 import { getDefaultDiffOptions } from "./config";
 import LinesOperation from "./linesOperation";
