@@ -28,7 +28,7 @@ export default {
 </script>
 <style lang="scss" scoped>
 .manual-card {
-  color: var(--help-center-dialog-card-text-color);
+  color: var(--basic-font-color);
 
   .title {
     height: 22px;
@@ -41,7 +41,7 @@ export default {
     .manual-card-item {
       margin-top: 8px;
       padding: 10px;
-      background: var(--help-center-dialog-card-bg);
+      background: var(--input-bg-color);
       box-shadow: 0px 2px 6px 0px rgba(0, 0, 0, 0.1);
       border-radius: 4px;
       opacity: 1;

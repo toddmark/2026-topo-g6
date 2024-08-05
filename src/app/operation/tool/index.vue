@@ -47,12 +47,12 @@
 
   .card {
     border-radius: 8px;
-    background: var(--operation-tool-card-bg);
+    background: var(--basic-bg-color);
     border: var(--operation-tool-card-border);
   }
 
   .card_select {
-    background: var(--operation-tool-card-bg);
+    background: var(--basic-bg-color);
     border: 1px solid #46A0FC;
   }
 
@@ -110,7 +110,7 @@
     width: 49px;
     height: 28px;
     overflow-wrap: break-word;
-    color: var(--operation-tool-card-label-color);
+    color: var(--basic-font-color);
     font-size: 20px;
     font-family: PingFang SC-Semibold;
     font-weight: 600;

@@ -824,7 +824,7 @@ div.helper-center-dialog__userbar {
 
   .el-dialog__body {
     border-radius: 0 0 8px 8px;
-    background: var(--help-center-dialog-body-bg);
+    background: var(--el-dialog__body-bg);
   }
 }
 .userbar-userInfo-dialog {

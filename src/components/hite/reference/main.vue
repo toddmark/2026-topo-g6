@@ -273,12 +273,6 @@ export default {
   }
   .input-box {
     display: inline-table;
-    ::v-deep {
-      .el-input__inner[readonly] {
-        // 统一禁用底色
-        // background: var(--reference-input-readonly-bg);
-      }
-    }
   }
 }
 </style>
