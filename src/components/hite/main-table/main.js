@@ -49,6 +49,11 @@ export default {
         return false;
       }
     },
+    ifShowSplitLine: {
+      // 是否显示操作列
+      type: Boolean,
+      default: true,
+    },
     showOperation: { // 是否显示操作列
       type: Boolean,
       default() {
@@ -237,7 +242,7 @@ export default {
                 const dictionaryCache = this.$store.getters.dictionaryInfo;
                 const options = dictionaryCache[col.enumName].options;
                 const ks = []
-                
+
                 if(col.enumMultiple) {
                   const keywordsArr = this.search.keywords.split(',')
                   keywordsArr.forEach(keywords => {

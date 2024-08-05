@@ -109,6 +109,19 @@ export default {
         }
       })
     },
+    refreshDetail() {
+      this.handleItem(this.activeId)
+    },
+    refreshDashboardList() {
+      this.getDashboardList().then(() => {
+        if (this.dashboardList && this.dashboardList.length > 0) {
+          if(this.dashboardList.findIndex(db => db.id === this.activeId) < 0) {
+            this.handleItem(this.dashboardList[0].id)
+            this.state = 'view'
+          }
+        }
+      })
+    },
     getItem(id) {
       if (this.beChanged) {
         this.$hiteConfirm('有数据未保存，确认继续吗?', '提示', {
@@ -341,15 +354,6 @@ export default {
               message: '删除成功',
               type: 'success'
             });
-            this.getDashboardList().then(() => {
-              if (this.dashboardList && this.dashboardList.length > 0) {
-                this.handleItem(this.dashboardList[0].id)
-              } else {
-                this.currItem = null
-                this.activeId = null
-                this.widgets = []
-              }
-            })
           } else {
             // this.$message({
             //   message: '删除失败:'+res.message,

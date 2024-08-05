@@ -111,7 +111,6 @@ export default {
       } else {
         this.ratio = offsetHeight / 420
       }
-      console.log('this.ratio:', this.ratio);
       if(this.ratio > 1.6) {
         this.ratio = 1.6
       }

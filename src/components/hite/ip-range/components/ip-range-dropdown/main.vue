@@ -119,7 +119,7 @@
         line-height: 32px;
         margin-left: 4px;
         margin-right: 4px;
-        color: var(--ip-range-split-color);
+        color: var(--date-picker-range-disabled-color);
       }
     }
   }

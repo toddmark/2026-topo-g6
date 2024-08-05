@@ -6,6 +6,11 @@
             <template #headers>
               <hite-button @click="openSetting">参数</hite-button>
             </template>
+            <template v-slot:row="data">
+              <span v-if="data.column.name === 'state'">
+                {{ data.row.state == 'ON'? '连接': data.row.state == 'OFF'? '断开': data.row.state == 'UK'? '未知': data.row.state }}
+              </span>
+            </template>
         </hite-main-table>
       </div>
     </div>
@@ -81,9 +86,9 @@ export default {
         selectMode: "none",
         columns: [
           { name: "ip", label: "IP地址", width: 120, type: "IP", },
-          { name: "enabled", label: "开启", type: "enum", options:[{value:true, label: "是"},{value:false, label: "否"}], width: 100, },
           { name: "sources", label: "来源", width: 200, search: false, },
-          { name: "state", label: "状态", width: 100, search: false, },
+          { name: "state", label: "状态", type: "template", width: 100, search: false, },
+          { name: "enabled", label: "启用", type: "enum", options:[{value:true, label: "是"},{value:false, label: "否"}], width: 100, },
           { "name": "updatedTime", "label": "更新时间", "type": "Date" }
         ],
         sort: { column: "updatedTime", order: "desc" },

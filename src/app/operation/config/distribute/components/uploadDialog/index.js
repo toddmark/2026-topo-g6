@@ -23,7 +23,13 @@ export default {
       this.$emit("close");
     },
     confirm() {
-      this.$emit("confirm", this.form);
+      this.$refs.confirmForm.validate((valid) => {
+        if (valid) {
+          this.$emit("confirm", this.form);
+        } else {
+          return false;
+        }
+      });
     },
     uploadFile() {
       this.$refs.fileInput.click();
@@ -41,6 +47,10 @@ export default {
       };
       reader.readAsText(file);
     },
-    removeFile() {},
+    removeFile() {
+      this.$refs.fileInput.value = "";
+      this.form.config = "";
+      this.form.fileName = "";
+    },
   },
 };

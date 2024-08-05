@@ -396,10 +396,16 @@ export default {
       this.$store.dispatch('app/toggleSideBar')
     },
     async logout() {
-      console.log('Userbar logout');
       await this.$store.dispatch('user/userLogout')
       window.localStorage.removeItem("currentTopoNode");
-      this.$toPage(`/login`)
+      const loginMode = this.$$hiteConfig.global.config.loginMode
+      const loginUrl = this.$$hiteConfig.global.config.loginUrl
+      const loginSwitch = sessionStorage.getItem('loginSwitch')
+      if(loginMode === 'outer' && (!loginSwitch || loginSwitch != 'inner')) {
+        window.location.replace(loginUrl)
+      } else {
+        this.$toPage(`/login`)
+      }
     },
     popLogout() {
       this.$hiteConfirm('确认注销吗?', '提示', {
@@ -430,7 +436,14 @@ export default {
               });
               this.dialogResetPasswordVisible = false
               await this.$store.dispatch('user/userLogout')
-              this.$toPage(`/login?redirect=${this.$route.fullPath}`)
+              const loginMode = store.state.app.config.global.config.loginMode
+              const loginUrl = store.state.app.config.global.config.loginUrl
+              const loginSwitch = sessionStorage.getItem('loginSwitch')
+              if(loginMode === 'outer' && (!loginSwitch || loginSwitch != 'inner')) {
+                window.location.replace(loginUrl)
+              } else {
+                this.$toPage(`/login?redirect=${this.$route.fullPath}`)
+              }
             } else if (res.status === 2000) {
               this.form.oldWrongPwd = this.form.old;
               this.$refs.passform.validate(()=>{});
@@ -544,13 +557,12 @@ export default {
 
 <style lang="scss" scoped>
 .userbar-container {
-  position: absolute;
-  right: 2px;
-  top: 3px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   background: var(--head-menu-bg);
+  margin-left: 12px;
+  margin-right: 2px;
 
   .search-wrapper {
     width: 20px;
@@ -812,7 +824,7 @@ div.helper-center-dialog__userbar {
 
   .el-dialog__body {
     border-radius: 0 0 8px 8px;
-    background: var(--help-center-dialog-body-bg);
+    background: var(--el-dialog__body-bg);
   }
 }
 .userbar-userInfo-dialog {

@@ -12,7 +12,7 @@
 <style lang="scss" scoped>
 .monaco-diff-header {
   display: flex;
-  background: var(--monaco-diff-header-bg);
+  background: var(--select-el-tag_bg);
   color: var(--basic-font-color);
   .left {
     width: calc(50% - 15px);

@@ -53,6 +53,19 @@ export default {
           );
         }
 
+        const channelSuccessEmptyCondition = (item) =>
+          item.channelSuccess == null;
+        // 还未测试
+        const ifSomeChannelSuccessEmpty = currData.resourceList.some(
+          channelSuccessEmptyCondition
+        );
+
+        if (ifSomeChannelSuccessEmpty) {
+          return this.$message.warning(
+            "存在还未进行测试的资源，请先测试通道状态，再进入下一步"
+          );
+        }
+
         const channelSuccessCondition = (item) => item.channelSuccess;
         const ifSomeChannelSuccess = currData.resourceList.some(
           channelSuccessCondition
@@ -74,7 +87,8 @@ export default {
       } else if (currentActiveStep === 3) {
         const condition = (item) =>
           item._backupStatus === "success" && item._sendStatus === "success";
-        const ifSomeBackupAndSendSuccess = currData.resourceList.some(condition);
+        const ifSomeBackupAndSendSuccess =
+          currData.resourceList.some(condition);
 
         if (!ifSomeBackupAndSendSuccess) {
           return this.$message.warning(

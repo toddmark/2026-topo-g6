@@ -23,17 +23,26 @@
                 :options="scope.column.options"
               ></hite-enum>
             </span>
-            <span
-              class="router-link"
-              v-if="scope.column.name === 'label' && scope.row.progress === 1"
-            >
-              <span @click="viewReport(scope.row)">{{ scope.row.label }}</span>
-            </span>
-            <span
-              v-if="scope.column.name === 'label' && scope.row.progress !== 1"
-            >
-              <span>{{ scope.row.label }}</span>
-            </span>
+            <template v-if="scope.column.name === 'label'">
+              <span
+                class="router-link"
+                v-if="scope.row.progress === 1"
+              >
+                <span @click="viewReport(scope.row)">{{ scope.row.label }}</span>
+              </span>
+              <span
+                v-if="scope.row.progress !== 1"
+              >
+                <span>{{ scope.row.label }}</span>
+              </span>
+            </template>
+            <template v-if="scope.column.name === 'ruleName'">
+              <span
+                class="router-link"
+              >
+                <span @click="viewRule(scope.row)">{{ scope.row.ruleName }}</span>
+              </span>
+            </template>
           </template>
         </hite-main-table>
         <hite-beeper

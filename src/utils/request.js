@@ -57,11 +57,18 @@ service.interceptors.response.use(
       //   return Promise.reject(new Error(res.message || 'Error'));
       // }
       if (res.status === -1) { // 需要登陆
-        store.dispatch('user/resetToken').then(() => {
-          router.push({
-            path: '/login'
+        const loginMode = store.state.app.config.global.config.loginMode
+        const loginUrl = store.state.app.config.global.config.loginUrl
+        const loginSwitch = sessionStorage.getItem('loginSwitch')
+        if(loginMode === 'outer' && (!loginSwitch || loginSwitch != 'inner')) {
+          window.location.replace(loginUrl)
+        } else {
+          store.dispatch('user/resetToken').then(() => {
+            router.push({
+              path: '/login'
+            })
           })
-        })
+        }
       }
       return res;
     } else {

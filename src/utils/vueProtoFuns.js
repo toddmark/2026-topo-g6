@@ -27,6 +27,8 @@ export default {
       customClass: 'hite-error-box',
       showCancelButton: false,
       confirmButtonText: '确定',
+    }).catch(res => {
+      console.info('msg cancel',res);
     })
   },
   $commonHiteConfirm(params = {}) {

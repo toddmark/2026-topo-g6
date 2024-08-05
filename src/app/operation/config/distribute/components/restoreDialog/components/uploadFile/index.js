@@ -84,6 +84,7 @@ export default {
     },
     confirmBackupDialog(data) {
       this.backupDialogConfig.data.config = data.content;
+      this.backupDialogConfig.data.fileName = "";
       this.refresh();
       this.closeBackupDialog();
     },

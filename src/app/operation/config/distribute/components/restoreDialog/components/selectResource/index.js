@@ -1,4 +1,5 @@
 import CredentialDialog from "@/app/components/credential/dialog/index.vue";
+import resourceMeta from "@/app/components/meta/resource/index.vue";
 import configDistributeService from "@/api/operation/configDistributeService";
 import formDataService from "@/api/form/formDataService.js";
 import RequestQueue from "@/utils/requestQueue";
@@ -10,7 +11,7 @@ import { getColumnsInfo } from "../../utils/request";
 
 export default {
   name: "SelectResource",
-  components: { CredentialDialog },
+  components: { CredentialDialog, resourceMeta },
   props: {
     data: {
       type: Object,
@@ -29,6 +30,15 @@ export default {
       confirmBtnLoading: false,
       credentialDialog: getCredentialDialog(),
     };
+  },
+  computed: {
+    selectedMetaClass() {
+      if (this.data.resourceList.length === 0) {
+        return "";
+      } else {
+        return this.data.resourceList[0].metaClass;
+      }
+    },
   },
   mounted() {
     this.refresh();
@@ -72,6 +82,14 @@ export default {
         currentSelectedResourceIds,
       })
         .then(() => {
+          this.resourceDialog.config.columns =
+            this.resourceDialog.config.columns.map((column) => {
+              if (column.name === "metaClass") {
+                column.search = false;
+              }
+
+              return column;
+            });
           this.$refs.resourceTableInDialog.reloadData();
         })
         .catch((err) => {
@@ -98,6 +116,12 @@ export default {
         params: currentSelectedResourceIds,
       });
 
+      model.filters = this.__andFilter(model.filters, {
+        column: "metaClass",
+        comparison: "EQ",
+        params: this.resourceDialog.metaClass,
+      });
+
       formDataService.page(formName, model, meta).then((res) => {
         if (res.status == 200) {
           this.resourceDialog.page = res.data.rows;
@@ -116,7 +140,7 @@ export default {
         });
 
       if (selection.length === 0) {
-        this.$message.warning("请选择资源");
+        return this.$message.warning("请选择资源");
       }
 
       this.confirmBtnLoading = true;
@@ -155,6 +179,25 @@ export default {
     },
     closeCredentialDialog() {
       this.credentialDialog = getCredentialDialog();
+    },
+    async handleResourceMetaChange(val) {
+      if (this.selectedMetaClass && this.selectedMetaClass != val) {
+        this.$warn("仅限同一资源类型，不支持跨资源类型选择");
+        this.$nextTick(() => {
+          this.resourceDialog.metaClass = this.selectedMetaClass;
+        });
+      } else {
+        this.$refs.resourceTableInDialog.reloadData();
+      }
+    },
+    afterFilteredTree({ firstLeafNode }) {
+      if (firstLeafNode == null) return;
+
+      if (this.selectedMetaClass) {
+        this.resourceDialog.metaClass = this.selectedMetaClass;
+      } else {
+        this.resourceDialog.metaClass = firstLeafNode.name;
+      }
     },
     deleteItem(ids) {
       // const { action } = await this.$commonHiteConfirm({ text: "确认删除吗?" });

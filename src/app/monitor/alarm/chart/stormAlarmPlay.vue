@@ -207,7 +207,7 @@ export default {
             this.initPlayStorm(res.data);
             this.sliderValue = 0;
           } else {
-            this.$errorTip(res.message)
+            this.$errorTip(res.message);
           }
         });
       }
@@ -226,81 +226,90 @@ export default {
       });
       const allResourceId = [];
 
-      setTimeout(() => {
-        const data = {
-          nodes: serverData.deviceList.map((item) => {
-            allResourceId.push(item.id);
+      // setTimeout(() => {
+      const data = {
+        nodes: serverData.deviceList.map((item) => {
+          allResourceId.push(item.id);
 
+          let img = this.__getMetaIcon(item.metaClass);
+          let hasDeleted = !item.existResource;
+          if (item.id === -1 && item.existResource === false) {
+            //这玩意是采集器
+            img = "/static/images/topo/collector.svg";
+            console.log("🚀 ~ nodes:serverData.deviceList.map ~ img:", img);
+            hasDeleted = false;
+          }
+
+          return {
+            id: item.id.toString(),
+            label: item.ip || item.label,
+            ip: item.ip || item.label,
+            img,
+            width: 50,
+            config: {
+              nodeLabelType: ["labelName"], // 联动配置：a1
+              hasDeleted,
+              customLabel: item.label, // 联动配置：a2
+            },
+            alarmCount: 0,
+            style: {
+              text: {
+                color: this.$$theme === "dark" ? "#fff" : "#000",
+              },
+            },
+          };
+        }),
+
+        edges: serverData.linkInstanceList
+          .filter(
+            (item) =>
+              allResourceId.includes(item.fromId) &&
+              allResourceId.includes(item.toId)
+          )
+          .map((item) => {
             return {
               id: item.id.toString(),
-              label: item.ip || item.label,
-              ip: item.ip || item.label,
-              img: this.__getMetaIcon(item.metaClass),
-              width: 50,
-              config: {
-                nodeLabelType: ["labelName"], // 联动配置：a1
-                hasDeleted: !item.existResource,
-                customLabel: item.label, // 联动配置：a2
-              },
-              alarmCount: 0,
-              style: {
-                text: {
-                  color: this.$$theme === "dark" ? "#fff" : "#000",
-                },
-              },
+              source: item.fromId.toString(),
+              target: item.toId.toString(),
             };
           }),
+      };
 
-          edges: serverData.linkInstanceList
-            .filter(
-              (item) =>
-                allResourceId.includes(item.fromId) &&
-                allResourceId.includes(item.toId)
-            )
-            .map((item) => {
-              return {
-                id: item.id.toString(),
-                source: item.fromId.toString(),
-                target: item.toId.toString(),
-              };
-            }),
-        };
+      if (this.graph) {
+        this.graph.destroy();
+        this.graph = null;
+      }
 
-        if (this.graph) {
-          this.graph.destroy();
-          this.graph = null;
-        }
+      this.graph = new G6.Graph({
+        container: "storm-play-topo",
+        width: 800,
+        height: 400,
+        linkCenter: true,
+        layout: {
+          type: "grid",
+        },
+        defaultNode: {
+          type: "topo-node",
+        },
+        defaultEdge: {
+          type: "line",
+          style: {
+            stroke: "#66bc57",
+          },
+        },
+        modes: {
+          default: [""],
+        },
+        fitViewPadding: 40,
+        fitCenter: true,
+      });
 
-        this.graph = new G6.Graph({
-          container: "storm-play-topo",
-          width: 800,
-          height: 400,
-          linkCenter: true,
-          layout: {
-            type: "grid",
-          },
-          defaultNode: {
-            type: "topo-node",
-          },
-          defaultEdge: {
-            type: "line",
-            style: {
-              stroke: "#66bc57",
-            },
-          },
-          modes: {
-            default: [""],
-          },
-          fitViewPadding: 40,
-          fitCenter: true,
-        });
-
-        this.graph.data(data);
-        this.graph.render();
-        // this.graph.fitView(10);
-        this.playStorm();
-        this.loading = false;
-      }, 100);
+      this.graph.data(data);
+      this.graph.render();
+      // this.graph.fitView(10);
+      this.playStorm();
+      this.loading = false;
+      // }, 100);
 
       // init chart
       this.myChart = echarts.init(this.$refs.chart, "hiteTheme");
@@ -347,7 +356,13 @@ export default {
             symbolSize: 0,
           },
         ],
+        tooltip: {
+          show: true,
+          trigger: "axis",
+          formatter: "{c}%"
+        },
       };
+
       this.option.xAxis.data = serverData.stormPlayNodeList.map((item) => {
         return item.collectorTime;
       });

@@ -1,4 +1,5 @@
 import videoReportService from "@/api/operation/videoReportService.js";
+import videoSettingService from '@/api/operation/videoSettingService.js';
 import * as echarts from "echarts";
 import htmlDocx from "html-docx-js/dist/html-docx";
 import { saveAs } from "file-saver";
@@ -38,7 +39,8 @@ export default {
         lineNoise: "&#xe6b9;", //  条纹噪声 
         color: "&#xe6b7;", //  色度异常
         unknown: "&#xe6ce;", // 未检测
-      }
+      },
+      strategyThreshold: {},
     };
   },
   watch: {
@@ -55,9 +57,7 @@ export default {
   },
   created() {
     this.getData(this.$route.params.id);
-  },
-  mounted() {
-    window.addEventListener("themeChange", this.themeChange)
+    this.getDefaultSettingConfig()
   },
   methods: {
     getData(id) {
@@ -94,11 +94,6 @@ export default {
       this.scoreChart = echarts.init(element, "hiteTheme");
       this.refreshChart()
     },
-    themeChange() {
-      this.$nextTick(() => {
-        this.refreshChart()
-      })
-    },
     refreshChart() {
       const series = [
         {
@@ -113,7 +108,7 @@ export default {
                 textStyle: {
                   fontWeight: "bolder",
                   fontSize: "14",
-                  color: this.$$theme == "dark" ? "#FFFFFF" : "#262626",
+                  color: "#262626",
                 },
               },
               color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
@@ -132,13 +127,21 @@ export default {
           data: this.reportComputed.chartValue.map(i => ({
             value: i,
             label: {
-              color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+              color: "#262626",
               show: i != 0
             }
           })),
         },
       ];
+      const total = this.report.result.total
       this.scoreChartOption = {
+        title: {
+          left: 5,
+          subtext: "数量(台)",
+          subtextStyle: {
+            color: "#262626",
+          },
+        },
         grid: {
           left: "3%",
           right: 0,
@@ -150,7 +153,7 @@ export default {
             if (param == null) {
               return ''
             }
-            return param.marker + param.name + " : " + param.value
+            return param.marker + param.name + " : " + param.value + '(占比 : ' + parseInt(param.value * 10000 / total) / 100 + '%)'
           },
         },
         xAxis: [
@@ -162,7 +165,7 @@ export default {
             },
             axisLabel: {
               margin: 15,
-              color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+              color: "#262626",
               hideOverlap: false,
               interval: 0,
               textStyle: {
@@ -171,7 +174,7 @@ export default {
             },
             axisLine: {
               "lineStyle": {
-                "color": this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+                "color": "#DEDEDE"
               }
             },
           },
@@ -179,22 +182,23 @@ export default {
         yAxis: [
           {
             type: "value",
+            minInterval: 1,
             axisLabel: {
               margin: 15,
-              color: this.$$theme == 'dark' ? "#FFFFFF" : "#262626",
+              color: "#262626",
               textStyle: {
                 fontSize: 14,
               },
             },
             axisTick: {
               lineStyle: {
-                color: this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+                color: "#DEDEDE"
               }
             },
             splitLine: {
               lineStyle: {
                 color: [
-                  this.$$theme == 'dark' ? "#555B67" : "#DEDEDE"
+                  "#DEDEDE"
                 ]
               }
             },
@@ -223,19 +227,30 @@ export default {
     },
     initReportComputed() {
       let categories =
-        this.$store.getters.dictionaryInfo["video_inspect_strategy"].options;
+        this.$store.getters.dictionaryInfo.video_inspect_strategy.options;
+      if(this.report.result && this.report.result.resultList) {
+        categories = categories.filter(cate => this.report.result.resultList.findIndex(r => r.inspectStrategy === cate.value) >= 0 )
+      }  
         
       this.reportComputed.issueCount = 0;
       let chartValues = categories.map((category) => {
         //报告中无此category，则视为满分
         if (!this.report.result || !this.report.result.resultList || this.report.result.resultList.length == 0) {
-          return 0;
+          return {
+            value: 0,
+            strategy: category.value,
+            label: category.label
+          };
         }
         let reportCategory = this.report.result.resultList.find(
           (reportCategory) => reportCategory.inspectStrategy === category.value
         );
         if (!reportCategory) {
-          return 0;
+          return {
+            value: 0,
+            strategy: category.value,
+            label: category.label
+          };
         }
 
         //从数据字典中取category的label和description
@@ -244,19 +259,24 @@ export default {
         //IP排序
         if (reportCategory.ipList && reportCategory.ipList.length) {
           reportCategory.ipList.sort((a, b) => {
-            let _a = utils.ipFillZero(a);
-            let _b = utils.ipFillZero(b);
+            let _a = utils.ipFillZero(a.ip);
+            let _b = utils.ipFillZero(b.ip);
             return _a < _b ? -1 : _a > _b ? 1 : 0;
           });
         }
-
-        return reportCategory.count;
+        return {
+          value: reportCategory.count,
+          strategy: category.value,
+          label: category.label
+        };
       });
+
+      chartValues.sort((a, b) => b.value - a.value);
 
       //统计问题数
       this.reportComputed.issueCount = this.report.result && this.report.result.resultList? this.report.result.resultList.filter(list => list.ipList && list.ipList.length > 0).length: 0
 
-      let chartIndicators = categories.map((category) => {
+      let chartIndicators = chartValues.map((category) => {
         return {
           name: category.label,
           min: 0,
@@ -266,7 +286,7 @@ export default {
       });
       for (let i = 0; i < chartValues.length; i++) {
         this.reportComputed.chartIndicator.push(chartIndicators[i]);
-        this.reportComputed.chartValue.push(chartValues[i]);
+        this.reportComputed.chartValue.push(chartValues[i].value);
       }
     },
     goBack() {
@@ -435,8 +455,24 @@ export default {
         this.loading = false;
       }, 100);
     },
+    getDefaultSettingConfig() {
+      return videoSettingService.getSetting().then(res => {
+        const defaultSettingsConfig = res.data
+        let categories = this.$store.getters.dictionaryInfo.video_inspect_strategy.options;
+        this.strategyThreshold = {}
+        categories.forEach(cate => {
+          defaultSettingsConfig.forEach(item => {
+            if(item.strategy === cate.value) {
+              if(!this.strategyThreshold[item.strategy]) {
+                this.strategyThreshold[item.strategy] = [item]
+              } else {
+                this.strategyThreshold[item.strategy].push(item)
+              }
+            }
+          })
+        })
+
+      })
+    },
   },
-  beforeDestroy() {
-    window.removeEventListener("themeChange", this.themeChange)
-  }
 };

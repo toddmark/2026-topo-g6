@@ -298,7 +298,7 @@ export default {
           // console.log("🚀 ~ emitToolsClick ~ renderData:", renderData)
 
           const selectedNodes = this.graph.findAllByState('node', 'selected');
-          if (selectedNodes.length > 1) {
+          if (selectedNodes.length > 1 && !['dagre'].includes(topoToolVue.layoutType)) {
             const layoutItem = layoutConfig[topoToolVue.layoutType];
 
             const subgraphLayout = new G6.Layout[layoutItem.type](layoutItem);

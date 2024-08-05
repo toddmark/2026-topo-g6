@@ -14,7 +14,7 @@ export default {
         ipList: [],
         healthReportStyle:[{},{},{},{},{},{}]
       },
-      readonlyList: ["label","description","resourceType","ipList","resourceIdList","健康标题","单位","水印","技术支持","报告出品","二维码"]
+      readonlyList: ["label","description","resourceType","ipList","resourceIdList","标题","单位","水印","技术支持","报告出品","二维码"]
     }
   },
   mounted() {

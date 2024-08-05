@@ -235,18 +235,6 @@ const TopoNode = (options, unregister) => {
 
         }
 
-        const keyShape = group.addShape('image', {
-          attrs: {
-            x: 0.5 + width / 2,
-            y: 0.5 + height / 12,
-            width: width - 1,
-            height: height - 1,
-            img: 'ops/api/v1/icon/download/' + img,
-          },
-          name: 'card-node-image-shape',
-          draggable: true,
-        });
-
         group.addShape('rect', {
           attrs: {
             x: 1,
@@ -259,6 +247,19 @@ const TopoNode = (options, unregister) => {
           name: 'card-node-text-rect-shape',
           draggable: true,
         });
+
+        const keyShape = group.addShape('image', {
+          attrs: {
+            x: 0.5 + width / 2,
+            y: 0.5 + height / 12,
+            width: width - 1,
+            height: height - 1,
+            img: 'ops/api/v1/icon/download/' + img,
+          },
+          name: 'card-node-image-shape',
+          draggable: true,
+        });
+
 
         if (!config.isVirtualNode && config.hasDeleted) {
           // delete icon

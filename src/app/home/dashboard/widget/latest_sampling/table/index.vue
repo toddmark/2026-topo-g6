@@ -38,6 +38,10 @@
                       {{ scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.lastValue != null && scope.row.lastValue !== ''? changeUnit(scope.row.lastValue, scope.row): scope.row.lastValue || '--' }}
                     </template>
                   </template>
+                  <template v-if="scope.column.name == 'operation'">
+                    <i class="iconfont" title="历史数据" style="width: 16px; height: 16px; font-size: 16px; color: #39ADFF; cursor: pointer;" @click="showHistoryChart(scope.row)" v-if="scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && (scope.row.indicatorName != 'host_info' || (scope.row.indicatorName == 'host_info' && scope.row.itemName != 'uptime')) && (scope.row.indicatorName != 'system' || (scope.row.indicatorName == 'system' && scope.row.itemName != 'upTime'))">&#xe633;</i>
+                    <i class="iconfont" title="实时数据" style="width: 16px; height: 16px; font-size: 16px; color: #39ADFF; cursor: pointer;" @click="showRealTimeChart(scope.row)" v-if="scope.row.dataType != 'string' && scope.row.dataType != 'enum' && !scope.row.isKey && scope.row.dataType != 'timetick' && scope.row.indicatorName != 'ip_status' && scope.row.indicatorName != 'dev_status' && settingData.resourceClass != 'Link' && settingData.resourceClass != 'PhysicalLink' && (scope.row.indicatorName != 'host_info' || (scope.row.indicatorName == 'host_info' && scope.row.itemName != 'uptime'))  && (scope.row.indicatorName != 'system' || (scope.row.indicatorName == 'system' && scope.row.itemName != 'upTime'))">&#xe632;</i>
+                  </template>
                 </template>
               </hite-static-table>
             </div>
@@ -133,22 +137,8 @@ export default {
           {name: "label", label: "指标项名称", width: 130},
           {name: "preValue", label: "上一次取值", width: 100, type: "template"},
           {name: "lastValue", label: "最近采集值", width: 100, type: "template"},
+          {name: "operation", label: "操作", width: 80, widthFixed: true, type: "template"}
         ],
-        operation: {
-          width: 80,
-          actions: [
-            {
-              label: "历史数据", icon: "&#xe633;", act: this.showHistoryChart, hide: true, validate: (row, index) => {
-                return row.dataType != 'string' && row.dataType != 'enum' && !row.isKey && row.dataType != 'timetick' && (row.indicatorName != 'host_info' || (row.indicatorName == 'host_info' && row.itemName != 'uptime')) && (row.indicatorName != 'system' || (row.indicatorName == 'system' && row.itemName != 'upTime'));
-              }
-            },
-            {
-              label: "实时数据", icon: "&#xe632;", act: this.showRealTimeChart, hide: true, validate: (row, index) => {
-                return row.dataType != 'string' && row.dataType != 'enum' && !row.isKey && row.dataType != 'timetick' && row.indicatorName != 'ip_status' && row.indicatorName != 'dev_status' && this.settingData.resourceClass != 'Link' && this.settingData.resourceClass != 'PhysicalLink' && (row.indicatorName != 'host_info' || (row.indicatorName == 'host_info' && row.itemName != 'uptime'))  && (row.indicatorName != 'system' || (row.indicatorName == 'system' && row.itemName != 'upTime'));
-              }
-            }
-          ]
-        },
         sort: {},
       },
       indicatorItemsChartForm: {

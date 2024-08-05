@@ -3,6 +3,7 @@ export const getResourceDialog = () => {
     show: false,
     loading: false,
     selectedResourceIds: [],
+    metaClass: "",
     config: {
       selectMode: "multi",
       columns: [],

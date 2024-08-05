@@ -85,6 +85,17 @@ export default {
             label: "管理IP",
             type: "template",
             width: 120,
+            hidden: () => {
+              return !this.config.resourceClass
+            }
+          },
+          {
+            name: "ip",
+            label: "IP",
+            width: 180,
+            hidden: () => {
+              return this.config.resourceClass
+            }
           },
           {
             name: "resourceClass",
@@ -311,11 +322,17 @@ export default {
         this.config.resourceClass = []
         this.config.filters = []
         this.addMetaClass(data.name, this.config.resourceClass)
-        this.$refs.table.reloadData();
+        this.showTable = false;
+        this.$nextTick(() => {
+          this.showTable = true;
+        });
       } else if(data.name == "-1") {
         this.config.resourceClass = null
         this.config.filters = [filterUtils.newFilter({column: "resourceClass", comparison: "IS_N"})]
-        this.$refs.table.reloadData();
+        this.showTable = false;
+        this.$nextTick(() => {
+          this.showTable = true;
+        });
       }
     },
     addMetaClass(name, arr) {

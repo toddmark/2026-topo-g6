@@ -1,5 +1,14 @@
+
 <template>
   <section>
+    <hite-checkbox-group class="check-list" v-if="ifEditMode" v-model="checkList">
+      <el-checkbox-button
+        v-for="(item, index) in options"
+        :label="item.value"
+        :key="item.value"
+        >{{ item.value }}</el-checkbox-button
+      >
+    </hite-checkbox-group>
     <hite-form
       label-position="right"
       label-width="120px"
@@ -12,6 +21,7 @@
           v-for="(item, index) in options"
           :title="`${item.value} 访问凭据`"
           :name="index.toString()"
+          :style="`display: ${showTab(item.value)}`"
         >
           <!-- {{ data[data[item.value].protocol] }} -->
           <main class="content">
@@ -136,9 +146,14 @@
                 <hite-col
                   :span="12"
                   v-if="
-                    ['ssh', 'jdbc', 'winrm', 'wmic', 'onvif', 'telnet'].includes(
-                      data[item.value].protocol
-                    )
+                    [
+                      'ssh',
+                      'jdbc',
+                      'winrm',
+                      'wmic',
+                      'onvif',
+                      'telnet',
+                    ].includes(data[item.value].protocol)
                   "
                 >
                   <hite-form-item
@@ -146,10 +161,15 @@
                     prop="parameters.password"
                     key="parameters.password"
                   >
-                    <hite-input-password v-if="protocolInputType[`${data[item.value].protocol}Pwd`] === 'password'"
-                        v-model="data[item.value].parameters.password"
-                        readonly="readonly"
-                        :ref="`${data[item.value].protocol}-pwd`"></hite-input-password>
+                    <hite-input-password
+                      v-if="
+                        protocolInputType[`${data[item.value].protocol}Pwd`] ===
+                        'password'
+                      "
+                      v-model="data[item.value].parameters.password"
+                      readonly="readonly"
+                      :ref="`${data[item.value].protocol}-pwd`"
+                    ></hite-input-password>
                     <hite-input
                       v-else
                       :type="
@@ -234,11 +254,17 @@
                     prop="parameters.authPass"
                     key="parameters.authPass"
                   >
-                    <hite-input-password v-if="protocolInputType[`${data[item.value].protocol}AuthPass`] === 'password'"
+                    <hite-input-password
+                      v-if="
+                        protocolInputType[
+                          `${data[item.value].protocol}AuthPass`
+                        ] === 'password'
+                      "
                       v-model="data[item.value].parameters.authPass"
                       maxlength="255"
                       readonly="readonly"
-                      :ref="`${data[item.value].protocol}-authPass`"></hite-input-password>
+                      :ref="`${data[item.value].protocol}-authPass`"
+                    ></hite-input-password>
                     <hite-input
                       v-else
                       v-model="data[item.value].parameters.authPass"
@@ -299,11 +325,17 @@
                     prop="parameters.privPass"
                     key="parameters.privPass"
                   >
-                    <hite-input-password v-if="protocolInputType[`${data[item.value].protocol}PrivPass`] === 'password'"
+                    <hite-input-password
+                      v-if="
+                        protocolInputType[
+                          `${data[item.value].protocol}PrivPass`
+                        ] === 'password'
+                      "
                       v-model="data[item.value].parameters.privPass"
                       maxlength="255"
                       readonly="readonly"
-                      :ref="`${data[item.value].protocol}-privPass`"></hite-input-password>
+                      :ref="`${data[item.value].protocol}-privPass`"
+                    ></hite-input-password>
                     <hite-input
                       v-else
                       v-model="data[item.value].parameters.privPass"
@@ -340,11 +372,17 @@
                     prop="parameters.communityRead"
                     key="parameters.communityRead"
                   >
-                    <hite-input-password v-if="protocolInputType[`${data[item.value].protocol}Read`] === 'password'"
+                    <hite-input-password
+                      v-if="
+                        protocolInputType[
+                          `${data[item.value].protocol}Read`
+                        ] === 'password'
+                      "
                       v-model="data[item.value].parameters.communityRead"
                       maxlength="50"
                       readonly="readonly"
-                      ref="snmpRef"></hite-input-password>
+                      ref="snmpRef"
+                    ></hite-input-password>
                     <hite-input
                       v-else
                       :type="
@@ -379,11 +417,17 @@
                     prop="parameters.communityWrite"
                     key="parameters.communityWrite"
                   >
-                    <hite-input-password v-if="protocolInputType[`${data[item.value].protocol}Write`] === 'password'"
+                    <hite-input-password
+                      v-if="
+                        protocolInputType[
+                          `${data[item.value].protocol}Write`
+                        ] === 'password'
+                      "
                       v-model="data[item.value].parameters.communityWrite"
                       maxlength="50"
                       readonly="readonly"
-                      ref="snmpWriteRef"></hite-input-password>
+                      ref="snmpWriteRef"
+                    ></hite-input-password>
                     <hite-input
                       v-else
                       v-model="data[item.value].parameters.communityWrite"
@@ -410,43 +454,103 @@
                 </hite-col>
               </template>
 
-
               <template v-if="data[item.value].protocol === 'opcua'">
                 <hite-col :span="12">
-                  <hite-form-item label="端口" prop="parameters.port" key="parameters.port">
-                    <el-input-number v-model="data[item.value].parameters.port" :min="1" :max="8000" :controls="false" placeholder="请输入" disabled style="width:100%;" />
+                  <hite-form-item
+                    label="端口"
+                    prop="parameters.port"
+                    key="parameters.port"
+                  >
+                    <el-input-number
+                      v-model="data[item.value].parameters.port"
+                      :min="1"
+                      :max="8000"
+                      :controls="false"
+                      placeholder="请输入"
+                      disabled
+                      style="width: 100%"
+                    />
                   </hite-form-item>
                 </hite-col>
 
                 <hite-col :span="12">
-                  <hite-form-item label="安全策略" prop="parameters.opcuaSecurityPolicy" key="parameters.opcuaSecurityPolicy">
-                    <hite-select v-model="data[item.value].parameters.opcuaSecurityPolicy" :options="opcuaSecurityPolicies" disabled></hite-select>
+                  <hite-form-item
+                    label="安全策略"
+                    prop="parameters.opcuaSecurityPolicy"
+                    key="parameters.opcuaSecurityPolicy"
+                  >
+                    <hite-select
+                      v-model="data[item.value].parameters.opcuaSecurityPolicy"
+                      :options="opcuaSecurityPolicies"
+                      disabled
+                    ></hite-select>
                   </hite-form-item>
                 </hite-col>
 
                 <hite-col :span="12">
-                  <hite-form-item label="消息安全模式" prop="parameters.opcuaMessageSecurityMode" key="parameters.opcuaMessageSecurityMode">
-                    <hite-select v-model="data[item.value].parameters.opcuaMessageSecurityMode" :options="opcuaMessageSecurityModes" disabled></hite-select>
+                  <hite-form-item
+                    label="消息安全模式"
+                    prop="parameters.opcuaMessageSecurityMode"
+                    key="parameters.opcuaMessageSecurityMode"
+                  >
+                    <hite-select
+                      v-model="
+                        data[item.value].parameters.opcuaMessageSecurityMode
+                      "
+                      :options="opcuaMessageSecurityModes"
+                      disabled
+                    ></hite-select>
                   </hite-form-item>
                 </hite-col>
 
                 <hite-col :span="12">
-                  <hite-form-item label="认证方式" prop="parameters.opcuaAuthType" key="parameters.opcuaAuthType">
-                    <hite-select v-model="data[item.value].parameters.opcuaAuthType" :options="opcuaAuthTypes" disabled></hite-select>
+                  <hite-form-item
+                    label="认证方式"
+                    prop="parameters.opcuaAuthType"
+                    key="parameters.opcuaAuthType"
+                  >
+                    <hite-select
+                      v-model="data[item.value].parameters.opcuaAuthType"
+                      :options="opcuaAuthTypes"
+                      disabled
+                    ></hite-select>
                   </hite-form-item>
                 </hite-col>
 
-                <hite-col :span="12" v-if="data[item.value].parameters.opcuaAuthType==2">
-                  <hite-form-item label="用户名" prop="parameters.username" key="parameters.username">
-                    <hite-input v-model="data[item.value].parameters.username" placeholder="请输入" maxlength="50" readonly></hite-input>
+                <hite-col
+                  :span="12"
+                  v-if="data[item.value].parameters.opcuaAuthType == 2"
+                >
+                  <hite-form-item
+                    label="用户名"
+                    prop="parameters.username"
+                    key="parameters.username"
+                  >
+                    <hite-input
+                      v-model="data[item.value].parameters.username"
+                      placeholder="请输入"
+                      maxlength="50"
+                      readonly
+                    ></hite-input>
                   </hite-form-item>
                 </hite-col>
-                <hite-col :span="12" v-if="data[item.value].parameters.opcuaAuthType==2">
-                  <hite-form-item label="密码" prop="parameters.password" key="parameters.password">
-                    <hite-input-password v-model="data[item.value].parameters.password" placeholder="请输入" maxlength="255" readonly></hite-input-password>
+                <hite-col
+                  :span="12"
+                  v-if="data[item.value].parameters.opcuaAuthType == 2"
+                >
+                  <hite-form-item
+                    label="密码"
+                    prop="parameters.password"
+                    key="parameters.password"
+                  >
+                    <hite-input-password
+                      v-model="data[item.value].parameters.password"
+                      placeholder="请输入"
+                      maxlength="255"
+                      readonly
+                    ></hite-input-password>
                   </hite-form-item>
                 </hite-col>
-
               </template>
               <hite-col :span="24" v-if="data[item.value].id">
                 <hite-form-item
@@ -485,7 +589,12 @@ import resourceMeta from "@/app/components/meta/resource/index.vue";
 import toolService from "@/api/operation/toolService.js";
 import { getObject } from "@/utils/index";
 
-import { snmp2SnmpVersion, opcuaSecurityPolicies, opcuaMessageSecurityModes, opcuaAuthTypes } from "./utils/config";
+import {
+  snmp2SnmpVersion,
+  opcuaSecurityPolicies,
+  opcuaMessageSecurityModes,
+  opcuaAuthTypes,
+} from "./utils/config";
 
 export default {
   name: "HiteCredential",
@@ -511,7 +620,9 @@ export default {
         protocolInputType[`${option.value}PrivPass`] = "password";
         protocolInputType[`${option.value}AuthPass`] = "password";
       } else if (
-        ["ssh", "jdbc", "wmic", "winrm", "onvif", "telnet"].includes(option.value)
+        ["ssh", "jdbc", "wmic", "winrm", "onvif", "telnet"].includes(
+          option.value
+        )
       ) {
         protocolInputType[`${option.value}User`] = "password";
         protocolInputType[`${option.value}Pwd`] = "password";
@@ -519,6 +630,23 @@ export default {
         protocolInputType[option.value] = "password";
       }
     }
+    // // 排个序
+    let tempOptions = JSON.parse(JSON.stringify(options));
+    let sshItem = tempOptions.findIndex((item) => item.value === "ssh");
+    if (sshItem > -1) {
+      const sshIndex = sshItem;
+      sshItem = tempOptions.slice(sshItem, sshItem + 1);
+      tempOptions.splice(sshIndex, 1);
+    }
+    let telnetItem = tempOptions.findIndex((item) => item.value === "telnet");
+    if (telnetItem > -1) {
+      const telnetIndex = telnetItem;
+      telnetItem = tempOptions.slice(telnetItem, telnetItem + 1);
+      tempOptions.splice(telnetIndex, 1);
+    }
+
+    options = [...sshItem, ...telnetItem, ...tempOptions];
+
     return {
       options,
       snmp2SnmpVersion,
@@ -530,17 +658,18 @@ export default {
       data: data,
       currentClick: {},
       protocolInputType,
+      checkList: [],
     };
   },
 
   computed: {
-    showOptons() {
-      let result = [];
-      result = this.options.filter((item) => {
-        return this.data[item.value].id;
-      });
-      return result;
-    },
+    // showOptions() {
+    //   let result = [];
+    //   result = this.options.filter((item) => {
+    //     return this.data[item.value].id;
+    //   });
+    //   return result;
+    // },
     ifEditMode() {
       return this.$route.name.includes("Edit");
     },
@@ -553,6 +682,9 @@ export default {
   mounted() {},
 
   methods: {
+    showTab(type) {
+      return this.checkList.includes(type) ? "block;" : "none";
+    },
     getCredential() {
       credentialService
         .getResourceCredential(this.mode.id)
@@ -562,6 +694,9 @@ export default {
               for (let key in res.data) {
                 this.$set(this.set, key, true);
                 this.$set(this.data, key, { ...res.data[key], parameters: {} });
+                if (res.data[key].id) {
+                  this.checkList.push(key);
+                }
                 const credentialObj = res.data[key];
                 credentialService.get(credentialObj.credential).then((res) => {
                   if (res.status === 200) {
@@ -576,7 +711,6 @@ export default {
                   }
                 });
               }
-              console.log("data", this.data);
             }
           } else {
           }
@@ -662,7 +796,6 @@ export default {
               this.$success({ dangerouslyUseHTMLString: true, message });
               this.data[type].status = 1;
             }
-
           } else {
             // this.test.message = "测试失败:" + res.message;
             // this.test.result = -1;
@@ -742,5 +875,9 @@ export default {
 }
 .test-btn {
   margin-right: 4px;
+}
+.check-list {
+  margin-top: 5px;
+  margin-bottom: 10px;
 }
 </style>

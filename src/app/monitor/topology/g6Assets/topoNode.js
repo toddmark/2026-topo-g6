@@ -46,7 +46,7 @@ const TopoNode = (options, unregister) => {
 
         const zoomImg = [
           '/static/images/topo/node_default.png',
-          `ops/api/v1/icon/download/${img}`
+          `${img.includes('/static') ? img : `ops/api/v1/icon/download/${img}`} `
         ];
         let whichImg = zoomImg[1];
         let zoom = null;

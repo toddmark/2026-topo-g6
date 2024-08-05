@@ -328,18 +328,18 @@ export default {
 
 .imgSetting-container {
   padding: 8px !important;
-  background: var(--img-setting-bg-popover-bg) !important;
-  border: 1px solid var(--img-setting-bg-popover-border-color) !important;
+  background: var(--input-bg-color) !important;
+  border: 1px solid var(--basic-border-color) !important;
 
   &[x-placement^="top"] {
     margin-bottom: 8px;
 
     .popper__arrow {
-      border-top-color: var(--img-setting-bg-popover-border-color);
+      border-top-color: var(--basic-border-color);
     }
 
     .popper__arrow::after {
-      border-top-color: var(--img-setting-bg-popover-bg);
+      border-top-color: var(--input-bg-color);
     }
   }
 
@@ -348,12 +348,12 @@ export default {
 
     .popper__arrow {
       border-bottom-color: var(
-        --img-setting-bg-popover-border-color
+        --basic-border-color
       ) !important;
     }
 
     .popper__arrow::after {
-      border-bottom-color: var(--img-setting-bg-popover-bg) !important;
+      border-bottom-color: var(--input-bg-color) !important;
     }
   }
 
@@ -408,7 +408,7 @@ export default {
           > img {
             color: var(--basic-font-color);
             filter: drop-shadow(
-              var(--img-setting-bg-popover-svg-color) 100000px 0px
+              var(--basic-font-color) 100000px 0px
             );
             transform: translateX(-100000px);
           }

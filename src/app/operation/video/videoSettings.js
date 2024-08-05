@@ -22,12 +22,39 @@ export default {
           snowNoiseKsize: null,
           sharpnessThreshold: null,
           sharpnessModel: null,
-          jitterThreshold: null,
+          // jitterThreshold: null,
           jitterDetectX: null,
           jitterDetectY: null,
           cameraMoveThreshold: null,
-          cameraMoveDetectX: null,
-          cameraMoveDetectY: null,
+          // cameraMoveDetectX: null,
+          // cameraMoveDetectY: null,
+          viewFreezeThreshold: null,
+          viewFreezeDetect: null,
+          lineNoiseThreshold: null,
+          lineNoiseDetect: null,
+          colorThreshold: null
+        },
+        tooltipData: {
+          frameRate: null,
+          inspectFrameNum: null,
+          frameStepLength: null,
+          frameWidth: null,
+          frameHeight: null,
+          signalThreshold: null,
+          blockThreshold: null,
+          blockInspectThreshold: null,
+          brightnessThresholdLow: null,
+          brightnessThresholdHigh: null,
+          snowNoiseThreshold: null,
+          snowNoiseKsize: null,
+          sharpnessThreshold: null,
+          sharpnessModel: null,
+          // jitterThreshold: null,
+          jitterDetectX: null,
+          jitterDetectY: null,
+          cameraMoveThreshold: null,
+          // cameraMoveDetectX: null,
+          // cameraMoveDetectY: null,
           viewFreezeThreshold: null,
           viewFreezeDetect: null,
           lineNoiseThreshold: null,
@@ -77,9 +104,9 @@ export default {
           sharpnessModel: [
             { required: true, message: '不能为空', trigger: 'blur' }
           ],
-          jitterThreshold: [
-            { required: true, message: '不能为空', trigger: 'blur' }
-          ],
+          // jitterThreshold: [
+          //   { required: true, message: '不能为空', trigger: 'blur' }
+          // ],
           jitterDetectX: [
             { required: true, message: '不能为空', trigger: 'blur' }
           ],
@@ -89,12 +116,12 @@ export default {
           cameraMoveThreshold: [
             { required: true, message: '不能为空', trigger: 'blur' }
           ],
-          cameraMoveDetectX: [
-            { required: true, message: '不能为空', trigger: 'blur' }
-          ],
-          cameraMoveDetectY: [
-            { required: true, message: '不能为空', trigger: 'blur' }
-          ],
+          // cameraMoveDetectX: [
+          //   { required: true, message: '不能为空', trigger: 'blur' }
+          // ],
+          // cameraMoveDetectY: [
+          //   { required: true, message: '不能为空', trigger: 'blur' }
+          // ],
           viewFreezeThreshold: [
             { required: true, message: '不能为空', trigger: 'blur' }
           ],
@@ -132,6 +159,7 @@ export default {
           this.configs = res.data
           this.configs && this.configs.forEach(config => {
             this.form[config.name] = config.value != null? Number(config.value): null
+            this.tooltipData[config.name] = config.description
           })
         })
       },

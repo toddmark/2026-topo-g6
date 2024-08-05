@@ -310,7 +310,7 @@ export default {
               item.level = level;
               if (item.alarmCount.length > 0) {
                 // !告警等级越小，告警等级越高
-                const maxLevel = Math.min(
+                const maxLevel = Math.max(
                   ...item.alarmCount.map((item) => item.level)
                 );
                 const maxCount = item.alarmCount.filter(
@@ -615,8 +615,12 @@ export default {
 
         this.$refs.tree.setCurrentKey(`${data.id}-${data.isLeaf}`);
 
+        let isSubnet = false;
+        if (this.currentNode.name === "subnet") {
+          isSubnet = true;
+        }
         // 更新拓扑图的逻辑
-        this.$emit("changeCurrentTopo", data.id);
+        this.$emit("changeCurrentTopo", data.id, isSubnet);
       } else {
         this.$refs.tree.setCurrentKey(
           `${this.currentNode.id}-${this.currentNode.isLeaf}`
@@ -744,7 +748,7 @@ export default {
   .item-ope {
     display: inline-block;
     position: relative;
-    top: 18px;
+    top: 0;
     visibility: hidden;
   }
   .menu-tree {
@@ -760,6 +764,7 @@ export default {
       justify-content: space-between;
       width: 100%;
       margin-right: 6px;
+      position: relative;
       &:hover {
         .node-operate {
           display: block;
@@ -799,14 +804,14 @@ export default {
     .node-operate {
       // min-width: 226px;
       display: block;
-      position: relative;
-      top: -13px;
-      left: 0;
+      position: absolute;
+      top: 6px;
+      right: 0;
       width: 90px;
       text-align: right;
       .ring {
         position: relative;
-        top: 15px;
+        top: -4px;
         // left: -20px;
         display: inline-block;
         width: 16px;

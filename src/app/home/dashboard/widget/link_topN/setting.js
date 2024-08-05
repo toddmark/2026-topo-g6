@@ -273,7 +273,7 @@ export default {
           this.linkTableLoaded = true;
         }
       }).catch(err => {
-        console.log(err);
+        this.$errorTip(err);
       })
     },
     loadLinkPage(config) {

@@ -14,6 +14,7 @@
       :currentTopoId="currentTopoId"
       :alarmLevel="alarmLevel"
       :loadTopo="loadTopo"
+      :isSubnet="isSubnet"
     />
     <!-- !注意，此DOM层级禁止改动，会影响查看态，编辑态。网格，背景色，背景图等功能正常显示 -->
     <vue-ruler-tool
@@ -233,6 +234,7 @@ import TelnetVue from "@/app/components/protocols/telnet/index.vue";
 import OnvifVue from "@/app/components/protocols/onvif/index.vue";
 
 // 工具
+import ResizeObserverUtil from "@/utils/resizeObserverUtil.js";
 import registryTopoNode from "../g6Assets/topoNode";
 import registryTopoNodeCard from "../g6Assets/topoNodeCard";
 import registryTopoCombo from "../g6Assets/topoCombo";
@@ -331,6 +333,7 @@ export default {
       type: Number,
     },
     changeLoading: Function,
+    getLeftTree: Function,
   },
   components: {
     TopoTool,
@@ -409,10 +412,16 @@ export default {
       addResource: null,
       alarmLevel: this.__getTopoAlarmLevel(),
       lastSaveData: null,
+      isSubnet: false,
+      observerUtil: new ResizeObserverUtil(),
     };
   },
 
   mounted() {
+    this.observerUtil.addResizeListener({
+      dom: this.$refs.topoContainer,
+      handler: () => this.changeSize(),
+    });
     this.initTopo();
     // setInterval(() => {
     //   const mock = {
@@ -473,24 +482,24 @@ export default {
       this.resizeObserver.observe(this.$refs.topoTool.$el);
     }
 
-    try {
-      document.addEventListener(
-        "localUpdated",
-        (event) => {
-          if (
-            this.config === null ||
-            ["#ffffff", "#000000"].includes(this.config.labelColor)
-          ) {
-            this.changeLabelColor(
-              event.value === "light" ? "#000000" : "#ffffff"
-            );
-          }
-        },
-        false
-      );
-    } catch (error) {
-      console.error("error", error);
-    }
+    // try {
+    //   document.addEventListener(
+    //     "localUpdated",
+    //     (event) => {
+    //       if (
+    //         this.config === null ||
+    //         ["#ffffff", "#000000"].includes(this.config.labelColor)
+    //       ) {
+    //         this.changeLabelColor(
+    //           event.value === "light" ? "#000000" : "#ffffff"
+    //         );
+    //       }
+    //     },
+    //     false
+    //   );
+    // } catch (error) {
+    //   console.error("error", error);
+    // }
   },
 
   activated() {
@@ -520,6 +529,8 @@ export default {
       this.resizeObserver.disconnect();
       this.resizeObserver = null;
     }
+
+    this.observerUtil.removeResizeListener();
 
     if (this.$refs.topoAlarm) {
       this.$refs.topoAlarm.$el.parentElement.remove();
@@ -709,6 +720,13 @@ export default {
             AlarmLevel: this.__getTopoAlarmLevel(),
           });
           this.topoData.combos = combosToG6(data.elements, this.config);
+
+          if (data.elements.length > 300) {
+            data.elements = data.elements.map((item) => ({
+              ...item,
+              type: "topo-node",
+            }));
+          }
           this.topoData.nodes = nodesToG6(data.elements, {
             theme: this.$$theme,
           });
@@ -1471,11 +1489,12 @@ export default {
       this.$refs["globalConfigDialog"].visible = true;
     },
 
-    changeCurrentTopo(id) {
+    changeCurrentTopo(id, isSubnet) {
       this.currentTopoId = id;
       // if (this.graph) {
       //   this.graph.destroy();
       // }
+      this.isSubnet = isSubnet;
       this.renderTopoTool = false;
       this.$refs["topoTool"].isEdit = false;
       this.$refs["topoTool"].showAddList = false;
@@ -1540,50 +1559,50 @@ export default {
       }
     },
 
-    changeLabelColor(val) {
-      if (!this.graph) {
-        return;
-      }
-      const nodes = this.graph.getNodes();
-      const edges = this.graph.getEdges();
-      const combos = this.graph.getCombos();
-      this.config.labelColor = val;
+    // changeLabelColor(val) {
+    //   if (!this.graph) {
+    //     return;
+    //   }
+    //   const nodes = this.graph.getNodes();
+    //   const edges = this.graph.getEdges();
+    //   const combos = this.graph.getCombos();
+    //   this.config.labelColor = val;
 
-      nodes.forEach((item) => {
-        item.update({ style: { text: { color: val } } });
-      });
-      edges.forEach((item) => {
-        const model = item.getModel();
-        const { config } = model;
+    //   nodes.forEach((item) => {
+    //     item.update({ style: { text: { color: val } } });
+    //   });
+    //   edges.forEach((item) => {
+    //     const model = item.getModel();
+    //     const { config } = model;
 
-        item.update({
-          style: {
-            ...model.style,
-            text: {
-              ...model.style?.text?.color,
-              color: val,
-            },
-          },
-          labelCfg: {
-            style: {
-              fill: val,
-              fontSize: config?.fontSize || 12,
-              // text: { color: val },
-            },
-          },
-        });
-      });
+    //     item.update({
+    //       style: {
+    //         ...model.style,
+    //         text: {
+    //           ...model.style?.text?.color,
+    //           color: val,
+    //         },
+    //       },
+    //       labelCfg: {
+    //         style: {
+    //           fill: val,
+    //           fontSize: config?.fontSize || 12,
+    //           // text: { color: val },
+    //         },
+    //       },
+    //     });
+    //   });
 
-      combos.forEach((item) => {
-        const currentStyle = item.getModel().labelCfg;
-        item.update({
-          labelCfg: {
-            ...currentStyle,
-            style: { fill: val },
-          },
-        });
-      });
-    },
+    //   combos.forEach((item) => {
+    //     const currentStyle = item.getModel().labelCfg;
+    //     item.update({
+    //       labelCfg: {
+    //         ...currentStyle,
+    //         style: { fill: val },
+    //       },
+    //     });
+    //   });
+    // },
 
     // renderFloatImg(item) {
     //   const attrbox = this.$refs["rightAttrBox"].$refs;
@@ -1759,6 +1778,7 @@ export default {
 
         if (updateTree) {
           // 更新子图告警数量
+          this.getLeftTree().getCategoryTree();
         }
       }
 
@@ -2007,11 +2027,14 @@ export default {
       if (this.config.width && this.config.height) {
         graph.changeSize(this.config.width, this.config.height);
       } else {
-        const container = document.getElementById("mountNode");
-        if (!container || !container.scrollWidth || !container.scrollHeight)
+        const container = this.$refs.topoContainer;
+        if (!container || !container.clientWidth || !container.clientWidth)
           return;
         this.$nextTick(() => {
-          graph.changeSize(container.scrollWidth, container.scrollHeight);
+          graph.changeSize(container.clientWidth, container.clientHeight);
+          const mountNode = document.getElementById("mountNode");
+          mountNode.style.width = container.clientWidth + "px";
+          mountNode.style.height = container.clientHeight + "px";
         });
       }
     },
@@ -2079,7 +2102,6 @@ export default {
     },
 
     addResourceNode(data) {
-      // !总感觉怪怪的，时间紧，代码就垃圾了
       this.addResource = null;
       this.$refs.topoTool.addResource = null;
       const confirm = this.$refs.addPhyNode.confirm;
@@ -2089,6 +2111,9 @@ export default {
     closeAddResource() {
       this.addResource = null;
       this.$refs.topoTool.addResource = null;
+    },
+    hasSubnetAuth() {
+      return this.$store.getters.roles.includes("subnetTopology");
     },
   },
 

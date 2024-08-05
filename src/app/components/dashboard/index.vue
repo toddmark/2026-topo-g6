@@ -71,7 +71,7 @@
         </span>
       </p>
     </div>
-    <hite-beeper type="websocket" topics="dashboard_change" @beep="init"></hite-beeper>
+    <hite-beeper type="websocket" :topics="'dashboard_change_' + dashboardId" @beep="init"></hite-beeper>
   </div>
 </template>
 

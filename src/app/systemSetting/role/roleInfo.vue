@@ -219,11 +219,11 @@
         height: 36px;
         line-height: 36px;
         font-size: 14px;
-        color: var(--roleinfo-left-tab-color);
+        color: var(--basic-font-color);
         &.active {
           background: var(--roleinfo-left-tab-active-bg-color);
-          border-left: 2px solid var(--roleinfo-left-tab-active-color);
-          color: var(--roleinfo-left-tab-active-color);
+          border-left: 2px solid var(--el-tree-node__content-active-color);
+          color: var(--el-tree-node__content-active-color);
         }
       }
     }

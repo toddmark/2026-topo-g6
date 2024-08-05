@@ -15,6 +15,7 @@ import Template from "@/components/template";
 import keepAlive from "@/components/element-admin/KeepAlive";
 import "@/app/form/material/loader.js";
 import "@/utils/tableMismatch.js";
+import "@/app/components/monaco/utils/zh-hans.js";
 
 /** dirctive start **/
 import elDragDialog from "@/directive/el-drag-dialog";
@@ -46,7 +47,7 @@ import "./utils/error-log"; // error log
 import { getQueryObject } from "./utils"; // error log
 
 import * as filters from "./filters"; // global filters
-import { getToken } from '@/utils/auth'
+import { getToken, setToken } from '@/utils/auth'
 import category from "@/api/category.js";
 import server from "@/api/server.js";
 import cacheService from "@/api/cacheService.js";
@@ -119,45 +120,84 @@ async function init() {
   await initConfig();
   const token = getToken()
   store.dispatch('app/getSystemInfo');
+  const queryObj= getQueryObject()
+  
   if(token) {
     const res = await userService.ping() // 如果不返回响应，说明响应被拦截，token失效
     if(typeof res === 'undefined' || res.status === -1) {
-      Vue.nextTick(() => {
-        new Vue({
-          el: "#app",
-          router,
-          store,
-          render: (h) => h(App),
-        });
-      });
-      store.dispatch('user/resetToken').then(() => {
-        router.push({
-          path: '/login'
-        })
-      })
+      const loginMode = store.state.app.config.global.config.loginMode
+      const loginUrl = store.state.app.config.global.config.loginUrl
+      const authToken = queryObj.token
+      if(!authToken) {
+        if(loginMode === 'outer') {
+          toSSO(loginUrl, queryObj)
+        } else { // 跳到本系统的登录页面
+          toLogin()
+        }
+      } else {
+        const resAuth = await userService.auth(authToken)
+        if(resAuth.status == 200) {
+          store.commit('SET_TOKEN', resAuth.data)
+          setToken(resAuth.data)
+          await tokenPassed(queryObj)
+        } else if(resAuth.status == -2 && loginMode === 'outer') { // 跳到客户方的登录页面
+          toSSO(loginUrl, queryObj)
+        } else if(loginMode === 'inner') { // 跳到本系统的登录页面
+          toLogin()
+        }
+      }
     } else {
-      const initMenu = category.init()
-      const initCache = cacheService.init();
-      const p4 = store.dispatch('user/getUserInfo')
-      const p5 = accountService.cacheAccountMap()
-      await Promise.all([initMenu, initCache, p4, p5])
-      setInterval(() => {
-        userService.ping()
-      }, 600000)
-      Vue.nextTick(() => {
-        new Vue({
-          el: "#app",
-          router,
-          store,
-          render: (h) => h(App),
-        });
-      });
-      const queryObj= getQueryObject()
-      const hash = location.hash? location.hash.substring(1): '/'
-      const path = queryObj.redirect != null && queryObj.redirect != '' && queryObj.redirect != '/login'? queryObj.redirect: hash != null && hash != ''? hash: '/'
-      router.push({ path: path, query: queryObj? getOtherQuery(queryObj): {}})
+      await tokenPassed(queryObj)
     }
   } else {
+    const loginMode = store.state.app.config.global.config.loginMode
+    const loginUrl = store.state.app.config.global.config.loginUrl
+    const authToken = queryObj.token
+    if(!authToken) {
+      if(loginMode === 'outer') {
+        toSSO(loginUrl, queryObj)
+      } else { // 跳到本系统的登录页面
+        toLogin()
+      }
+    } else {
+      const resAuth = await userService.auth(authToken)
+      if(resAuth.status == 200) {
+        store.commit('SET_TOKEN', resAuth.data)
+        setToken(resAuth.data)
+        await tokenPassed(queryObj)
+      } else if(resAuth.status == -2 && loginMode === 'outer') { // 跳到客户方的登录页面
+        toSSO(loginUrl, queryObj)
+      } else if(loginMode === 'inner') { // 跳到本系统的登录页面
+        toLogin()
+      }
+
+    }
+  }
+}
+//跳到本系统登录页
+function toLogin() {
+  Vue.nextTick(() => {
+    new Vue({
+      el: "#app",
+      router,
+      store,
+      render: (h) => h(App),
+    });
+  });
+  store.dispatch('user/resetToken').then(() => {
+    router.push({
+      path: '/login'
+    })
+  })
+}
+//跳到单点登录页
+function toSSO(loginUrl, queryObj) {
+  let loginSwitch = sessionStorage.getItem('loginSwitch')
+  if(!loginSwitch) {
+    loginSwitch = queryObj.loginSwitch
+  }
+  if(loginSwitch && loginSwitch.startsWith('inner')) {
+    sessionStorage.setItem('loginSwitch', 'inner')
     Vue.nextTick(() => {
       new Vue({
         el: "#app",
@@ -167,9 +207,51 @@ async function init() {
       });
     });
     store.dispatch('user/resetToken').then(() => {
-      router.push({
-        path: '/login'
-      })
+      const queryLogin =  queryObj.loginSwitch
+      // url上有loginSwitch参数，则去掉
+      if(queryLogin && queryLogin.startsWith('inner')) {
+        location.href = location.origin + location.pathname + '#' +'/login'
+      } else {
+        router.push({
+          path: '/login'
+        })
+      }
     })
+  } else {
+    window.location.replace(loginUrl)
   }
+}
+
+async function tokenPassed(queryObj) {
+  const initMenu = category.init()
+  const initCache = cacheService.init();
+  const p4 = store.dispatch('user/getUserInfo')
+  const p5 = accountService.cacheAccountMap()
+  await Promise.all([initMenu, initCache, p4, p5])
+  setInterval(() => {
+    userService.ping()
+  }, 600000)
+  Vue.nextTick(() => {
+    new Vue({
+      el: "#app",
+      router,
+      store,
+      render: (h) => h(App),
+    });
+  });
+  const hash = location.hash? location.hash.substring(1): '/'
+  let path = queryObj.redirect != null && queryObj.redirect != '' && queryObj.redirect != '/login'? queryObj.redirect: hash != null && hash != ''? hash: '/'
+  path = path.substring(0, path.lastIndexOf('?') >=0? path.lastIndexOf('?'): undefined )
+  const paramsKeys = Object.keys(queryObj).filter(key => key !=='token' && key !== 'loginSwitch' && key !== 'redirect')
+  if(queryObj && paramsKeys.length > 0) {
+    let params = "?"
+    for(let i = 0; i < paramsKeys.length; i++) {
+      params += (paramsKeys[i] + '=' + queryObj[paramsKeys[i]])
+      if(i < paramsKeys.length - 1) {
+        params += '&'
+      }
+    }
+    path += params
+  }
+  location.replace(location.origin + location.pathname + '#' +path)
 }

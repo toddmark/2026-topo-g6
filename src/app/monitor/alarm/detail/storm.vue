@@ -451,42 +451,42 @@ export default {
             };
             if (item[key]) {
               //connector: true
-              if (item.cpu && item.cpuException) {
+              if ( item.cpuException) {
                 if (!result.map((item) => item.ip).includes(item.ip)) {
                   result.push({
                     ...originData,
                     indicator: "CPU平均使用率",
                     portName: "--",
-                    value: `${item.cpu ? item.cpu + "%" : ""}`,
+                    value: `${item.cpu ? item.cpu + "%" : "--"}`,
                   });
                 }
               }
-              if (item.inPkt && item.inPktException) {
+              if ( item.inPktException) {
                 result.push({
                   ...originData,
                   indicator: "最大进广播包",
-                  value: `${item.inPkt ? item.inPkt : ""}pps`,
+                  value: `${item.inPkt ? item.inPkt + 'pps' : "--"}`,
                 });
               }
-              if (item.outPkt && item.outPktException) {
+              if ( item.outPktException) {
                 result.push({
                   ...originData,
                   indicator: "最大出广播包",
-                  value: `${item.outPkt ? item.outPkt + "pps" : ""}`,
+                  value: `${item.outPkt ? item.outPkt + "pps" : "--"}`,
                 });
               }
-              if (item.outDiscard && item.outDiscardException) {
+              if ( item.outDiscardException) {
                 result.push({
                   ...originData,
                   indicator: "端口出丢包数",
-                  value: `${item.outDiscard ? item.outDiscard + "pps" : ""}`,
+                  value: `${item.outDiscard ? item.outDiscard + "pps" : "--"}`,
                 });
               }
-              if (item.inDiscard && item.inDiscardException) {
+              if ( item.inDiscardException) {
                 result.push({
                   ...originData,
                   indicator: "端口入丢包数",
-                  value: `${item.inDiscard ? item.inDiscard + "pps" : ""}`,
+                  value: `${item.inDiscard ? item.inDiscard + "pps" : "--"}`,
                 });
               }
             } else {

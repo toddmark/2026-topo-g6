@@ -32,6 +32,7 @@ export default {
       boardName: this.dashboardName,
       dashboardMetaId: this.randomName(12),
       showWdList: true,
+      dashboardId: null
     }
   },
   activated() {
@@ -91,6 +92,7 @@ export default {
         if (res.status == 200) {
           if (res.data) {
             this.currItem = res.data
+            this.dashboardId = res.data.id
             if (this.currItem && this.currItem.widgets) {
               this.widgets = this.currItem.widgets
               for (let w of this.widgets) {

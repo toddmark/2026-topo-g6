@@ -409,7 +409,7 @@ export default {
                 })
               }
               let operation = {
-                width: (this.current.name == 'ipDevice' || this.current.name == 'device')? 122: 95,
+                width: (this.current.name == 'ipDevice' || this.current.name == 'device')? 123: 96,
                 actions: actions
               };
               let tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);

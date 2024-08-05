@@ -186,7 +186,9 @@
         <hite-button @click="confirmSettingWidget">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-beeper type="websocket" topics="dashboard_change" @beep="getDashboardList"></hite-beeper>
+    <hite-beeper type="websocket" :topics="'dashboard_change_' + activeId" @beep="refreshDetail"></hite-beeper>
+    <hite-beeper type="websocket" topics="dashboard_delete" @beep="refreshDashboardList"></hite-beeper>
+    <hite-beeper type="websocket" topics="dashboard_label_change" @beep="getDashboardList"></hite-beeper>
   </div>
 </template>
 

@@ -120,7 +120,8 @@ export default {
       // showResource: false,
       opcuaAuthTypes,
       opcuaSecurityPolicies,
-      opcuaMessageSecurityModes
+      opcuaMessageSecurityModes,
+      ifLoadBaseInfo: true,
     }
   },
   computed: {
@@ -276,6 +277,13 @@ export default {
         this.form.parameters.port = void 0
       }
       this.root = root;
+      this.reloadBaseInfo();
+    },
+    reloadBaseInfo() {
+      this.ifLoadBaseInfo = false;
+      this.$nextTick(() => {
+        this.ifLoadBaseInfo = true;
+      });
     },
     openTest() {
       const name = protocol2Name[this.form.protocol];

@@ -1,4 +1,4 @@
-import * as monaco from "monaco-editor";
+const monaco = require("monaco-editor/esm/vs/editor/editor.api");
 import { getEditorOptions } from "./config";
 
 export default class MonacoDiffUtil {

@@ -319,7 +319,7 @@
       <!-- 添加资源 -->
       <fragment v-if="isEdit">
         <el-tooltip
-          v-if="$$hiteConfig.topo.config.toolbar.showAddResource"
+          v-if="$$hiteConfig.topo.config.toolbar.showAddResource && !isSubnet"
           key="addResource"
           content="添加资源"
           placement="bottom"
@@ -346,6 +346,7 @@
         </el-tooltip>
 
         <el-tooltip
+          v-if="!isSubnet"
           key="addPhyNode"
           content="点击添加物理图元"
           placement="bottom"
@@ -770,6 +771,7 @@ export default {
     currentTopoId: {},
     alarmLevel: {},
     loadTopo: false,
+    isSubnet: false,
   },
   data() {
     const alarmOptions = this.__getTopoAlarmLevel();

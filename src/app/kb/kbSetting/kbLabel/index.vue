@@ -26,7 +26,6 @@
             class="btn-wrapper"
             title="新增"
             key="add"
-            v-if="$hasPermission('knowledge:tag:add')"
             @click="addRootNode"
           >
             <i
@@ -60,7 +59,12 @@
       <div v-if="showContent" class="rightsideCollapseBody" slot="rightside">
         <section class="right-flexible-wrapper">
           <div class="btns-wrapper">
-            <hite-button @click="save" :disabled="!unsave">保存</hite-button>
+            <hite-button
+              :loading="editLoading"
+              @click="save"
+              :disabled="!unsave"
+              >保存</hite-button
+            >
           </div>
           <hite-form
             :model="editForm"

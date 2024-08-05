@@ -1,0 +1,24 @@
+{
+  "topoTree": {
+    "treeWidth": 280
+  },
+  "topoAlarm": {
+    "fixed": false,
+    "show": false,
+    "allAlarm": false
+  },
+  "node": {
+    "tooltip": true,
+    "showHalo": true,
+    "overContextMenu": false,
+    "createStorm": true
+  },
+  "edge": {
+    "tooltip": true,
+    "overContextMenu": false
+  },
+  "toolbar": {
+    "syncDialog": false,
+    "showAddResource":true
+  }
+}

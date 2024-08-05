@@ -914,22 +914,22 @@ export default {
           }
         }
       }
-      for (let i = 0; i < data.length; i++) {
-        // 第二列
-        if (i === 0) {
-          this.spanArr2.push(1);
-          this.pos2 = 0;
-        } else {
-          // 判断当前元素与上一个元素是否相同
-          if (data[i].resourceIp === data[i - 1].resourceIp) {
-            this.spanArr2[this.pos2] += 1;
-            this.spanArr2.push(0);
-          } else {
-            this.spanArr2.push(1);
-            this.pos2 = i;
-          }
-        }
-      }
+      // for (let i = 0; i < data.length; i++) {
+      //   // 第二列
+      //   if (i === 0) {
+      //     this.spanArr2.push(1);
+      //     this.pos2 = 0;
+      //   } else {
+      //     // 判断当前元素与上一个元素是否相同
+      //     if (data[i].resourceIp === data[i - 1].resourceIp) {
+      //       this.spanArr2[this.pos2] += 1;
+      //       this.spanArr2.push(0);
+      //     } else {
+      //       this.spanArr2.push(1);
+      //       this.pos2 = i;
+      //     }
+      //   }
+      // }
       // console.log("span", this.spanArr1, this.spanArr2, this.linksTable);
     },
     queryNoticeMethodOptions() {
@@ -1056,7 +1056,7 @@ export default {
             if (!this.form.id) {
               this.$toPage(
                 {
-                  name: "stormSettingPreview",
+                  name: "stormSettingEdit",
                   params: {
                     id: res.data.id,
                   },

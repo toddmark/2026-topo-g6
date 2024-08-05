@@ -16,20 +16,8 @@
         class="content-form"
       >
         <main class="content">
-          <hite-col :span="12">
-            <hite-form-item
-              label="资源类型"
-              prop="resourceClass"
-              key="resourceClass"
-            >
-              <meta-resource
-                v-model="form.syncResourceClass"
-                :multiple="true"
-              ></meta-resource>
-            </hite-form-item>
-          </hite-col>
           <hite-col :span="24">
-            <hite-form-item label="IP范围">
+            <hite-form-item label="网段同步">
               <hite-ip-range
                 ref="syncIpNetwork"
                 v-model="form.syncIp"
@@ -37,6 +25,20 @@
                 :inputMaxWidth="222"
                 :modes="['subnet', 'range']"
               ></hite-ip-range>
+            </hite-form-item>
+          </hite-col>
+          <hite-col :span="24">
+            <hite-form-item
+              label="类型同步"
+              prop="resourceClass"
+              key="resourceClass"
+            >
+              <meta-resource
+                v-model="form.syncResourceClass"
+                :multiple="true"
+                :panelMode="true"
+                checkedChildren
+              ></meta-resource>
             </hite-form-item>
           </hite-col>
         </main>
@@ -81,8 +83,7 @@ export default {
     },
   },
 
-  mounted() {
-  },
+  mounted() {},
 
   methods: {
     confirmSync() {
@@ -99,6 +100,6 @@ export default {
 <style lang="scss" scoped>
 .content {
   padding: 20px;
-  height: 200px;
+  height: 400px;
 }
 </style>

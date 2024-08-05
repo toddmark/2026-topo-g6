@@ -737,14 +737,17 @@ const executeAnimation = (node, graph, focus = true) => {
 
       if (name.includes("card-node-text-rect-shape")) {
         // 卡片模式文字底图色块
+        const textHeight = item.attr('height');
+
         item.animate(
           (ratio) => {
             const diff = ratio <= 0.5 ? ratio * 100 : (1 - ratio) * 100;
+            const sizeRatio = width / height;
             return {
               x: x - diff / 2,
               y: y + diff / 4,
               width: parseInt(width + diff),
-              height: parseInt(height + diff / 2),
+              height: parseInt(textHeight + diff * 0.8 / sizeRatio),
             };
           },
           {
@@ -888,7 +891,7 @@ const formatEdgeLabel = (edgeModel) => {
 
 const formatEdgeColor = (edgeModel, options) => {
   let { style, workingState, stpStatus, maxLevel } = edgeModel;
-  const { AlarmLevel } = options;
+  let { AlarmLevel, alarmFilter } = options;
 
   let result = {
     stroke: "#5dbc50",
@@ -906,8 +909,13 @@ const formatEdgeColor = (edgeModel, options) => {
     result.stroke = "#5dbc50"; // green
   }
 
+  if (!alarmFilter) {
+    alarmFilter = 1;
+  }
+
   if (
     AlarmLevel[maxLevel]?.color
+    && maxLevel >= alarmFilter
   ) {
     result.stroke = AlarmLevel[maxLevel]?.color;
   }

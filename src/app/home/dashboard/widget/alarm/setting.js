@@ -78,7 +78,6 @@ export default {
         this.form.recentRecoverInterval = this.localData.config.recentRecoverInterval
         this.form.showRecentRecoverInterval = this.localData.config.showRecentRecoverInterval
       } else {
-        console.log('this.form:', this.form);
         this.form.id = this.localData.config.id
         this.form.label = this.localData.label
       }
