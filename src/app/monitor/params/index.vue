@@ -14,6 +14,7 @@
         <section class="right-flexible-wrapper">
           <meta-oid v-if="type == 'meta_oid'" ref="table" />
           <meta-mac v-if="type == 'mac'" ref="macTable" />
+          <meta-model v-if="type == 'productId'" ref="productIdTable" />
         </section>
       </div>
     </left-right-template>
