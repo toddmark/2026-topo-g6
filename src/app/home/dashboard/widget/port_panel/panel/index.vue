@@ -595,6 +595,10 @@ export default {
       }
     },
   },
+  deactivated() {
+    const portMenu = document.body.querySelector('.port-panel-context-menu-custom')
+    portMenu && document.body.removeChild(portMenu);
+  },
   mounted() {
     this.init()
   },
