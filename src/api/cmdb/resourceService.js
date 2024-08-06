@@ -157,6 +157,14 @@ const getByIp = (data) => {
   })
 }
 
+const getByMainIp = (data) => {
+  return cmdbRequest({
+    url: '/api/v1/resource/object/getByMainIp',
+    method: 'post',
+    data,
+  })
+}
+
 // 批量更新资源
 const batchUpdate = (data) => {
   return cmdbRequest({
@@ -265,6 +273,7 @@ export default {
   updateStatus,
   topoPeek,
   getByIp,
+  getByMainIp,
   batchUpdate,
   getComponentsByIndicator,
   group,
