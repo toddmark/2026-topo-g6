@@ -20,7 +20,7 @@
                           <i class="iconfont label-tip">&#xe6b1;</i>
                         </el-tooltip>
                       </span>
-                      <el-input-number v-model="form.frameRate" :min="0" controls-position="right" :disabled="mode == 'review'"></el-input-number>
+                      <el-input-number v-model="form.frameRate" :min="0" :max="1000000000000000" controls-position="right" :disabled="mode == 'review'"></el-input-number>
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
@@ -31,7 +31,7 @@
                           <i class="iconfont label-tip">&#xe6b1;</i>
                         </el-tooltip>
                       </span>
-                      <el-input-number v-model="form.inspectFrameNum" :min="0" controls-position="right" :disabled="mode == 'review'"></el-input-number>
+                      <el-input-number v-model="form.inspectFrameNum" :min="0" :max="1000000000000000" controls-position="right" :disabled="mode == 'review'"></el-input-number>
                     </hite-form-item>
                   </el-col>
                 </el-row>
@@ -44,7 +44,7 @@
                           <i class="iconfont label-tip">&#xe6b1;</i>
                         </el-tooltip>
                       </span>
-                      <el-input-number v-model="form.frameWidth" :min="0" controls-position="right" :disabled="mode == 'review'"></el-input-number>
+                      <el-input-number v-model="form.frameWidth" :min="0" :max="1000000000000000" controls-position="right" :disabled="mode == 'review'"></el-input-number>
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
@@ -55,7 +55,7 @@
                           <i class="iconfont label-tip">&#xe6b1;</i>
                         </el-tooltip>
                       </span>
-                      <el-input-number v-model="form.frameStepLength" :min="0" controls-position="right" :disabled="mode == 'review'"></el-input-number>
+                      <el-input-number v-model="form.frameStepLength" :min="0" :max="1000000000000000" controls-position="right" :disabled="mode == 'review'"></el-input-number>
                     </hite-form-item>
                   </el-col>
                 </el-row>
@@ -68,7 +68,7 @@
                           <i class="iconfont label-tip">&#xe6b1;</i>
                         </el-tooltip>
                       </span>
-                      <el-input-number v-model="form.frameHeight" :min="0" controls-position="right" :disabled="mode == 'review'"></el-input-number>
+                      <el-input-number v-model="form.frameHeight" :min="0" :max="1000000000000000" controls-position="right" :disabled="mode == 'review'"></el-input-number>
                     </hite-form-item>
                   </el-col>
                 </el-row>
@@ -85,7 +85,7 @@
                           <i class="iconfont label-tip">&#xe6b1;</i>
                         </el-tooltip>
                       </span>
-                      <el-input-number v-model="form.signalThreshold" :min="0" controls-position="right" :disabled="mode == 'review'"></el-input-number>
+                      <el-input-number v-model="form.signalThreshold" :min="0" :max="1000000000000000" controls-position="right" :disabled="mode == 'review'"></el-input-number>
                     </hite-form-item>
                   </el-col>
                 </el-row>
@@ -98,7 +98,7 @@
                           <i class="iconfont label-tip">&#xe6b1;</i>
                         </el-tooltip>
                       </span>
-                      <el-input-number v-model="form.blockThreshold" :min="0" controls-position="right" :disabled="mode == 'review'"></el-input-number>
+                      <el-input-number v-model="form.blockThreshold" :min="0" :max="1000000000000000" controls-position="right" :disabled="mode == 'review'"></el-input-number>
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
@@ -109,7 +109,7 @@
                           <i class="iconfont label-tip">&#xe6b1;</i>
                         </el-tooltip>
                       </span>
-                      <el-input-number v-model="form.blockInspectThreshold" :min="0" controls-position="right" :disabled="mode == 'review'"></el-input-number>
+                      <el-input-number v-model="form.blockInspectThreshold" :min="0" :max="1000000000000000" controls-position="right" :disabled="mode == 'review'"></el-input-number>
                     </hite-form-item>
                   </el-col>
                 </el-row>
@@ -122,7 +122,7 @@
                           <i class="iconfont label-tip">&#xe6b1;</i>
                         </el-tooltip>
                       </span>
-                      <el-input-number v-model="form.brightnessThresholdHigh" :min="0" controls-position="right" :disabled="mode == 'review'"></el-input-number>
+                      <el-input-number v-model="form.brightnessThresholdHigh" :min="0" :max="1000000000000000" controls-position="right" :disabled="mode == 'review'"></el-input-number>
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
@@ -133,7 +133,7 @@
                           <i class="iconfont label-tip">&#xe6b1;</i>
                         </el-tooltip>
                       </span>
-                      <el-input-number v-model="form.brightnessThresholdLow" :min="0" controls-position="right" :disabled="mode == 'review'"></el-input-number>
+                      <el-input-number v-model="form.brightnessThresholdLow" :min="0" :max="1000000000000000" controls-position="right" :disabled="mode == 'review'"></el-input-number>
                     </hite-form-item>
                   </el-col>
                 </el-row>
@@ -146,7 +146,7 @@
                           <i class="iconfont label-tip">&#xe6b1;</i>
                         </el-tooltip>
                       </span>
-                      <el-input-number v-model="form.snowNoiseThreshold" :min="0" controls-position="right" :disabled="mode == 'review'"></el-input-number>
+                      <el-input-number v-model="form.snowNoiseThreshold" :min="0" :max="1000000000000000" controls-position="right" :disabled="mode == 'review'"></el-input-number>
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
@@ -157,7 +157,7 @@
                           <i class="iconfont label-tip">&#xe6b1;</i>
                         </el-tooltip>
                       </span>
-                      <el-input-number v-model="form.snowNoiseKsize" :min="0" controls-position="right" :disabled="mode == 'review'"></el-input-number>
+                      <el-input-number v-model="form.snowNoiseKsize" :min="0" :max="1000000000000000" controls-position="right" :disabled="mode == 'review'"></el-input-number>
                     </hite-form-item>
                   </el-col>
                 </el-row>
@@ -170,7 +170,7 @@
                           <i class="iconfont label-tip">&#xe6b1;</i>
                         </el-tooltip>
                       </span>
-                      <el-input-number v-model="form.sharpnessThreshold" :min="0" controls-position="right" :disabled="mode == 'review'"></el-input-number>
+                      <el-input-number v-model="form.sharpnessThreshold" :min="0" :max="1000000000000000" controls-position="right" :disabled="mode == 'review'"></el-input-number>
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
@@ -181,7 +181,7 @@
                           <i class="iconfont label-tip">&#xe6b1;</i>
                         </el-tooltip>
                       </span>
-                      <el-input-number v-model="form.sharpnessModel" :min="0" controls-position="right" :disabled="mode == 'review'"></el-input-number>
+                      <el-input-number v-model="form.sharpnessModel" :min="0" :max="1000000000000000" controls-position="right" :disabled="mode == 'review'"></el-input-number>
                     </hite-form-item>
                   </el-col>
                 </el-row>
@@ -194,7 +194,7 @@
                           <i class="iconfont label-tip">&#xe6b1;</i>
                         </el-tooltip>
                       </span>
-                      <el-input-number v-model="form.lineNoiseThreshold" :min="0" controls-position="right" :disabled="mode == 'review'"></el-input-number>
+                      <el-input-number v-model="form.lineNoiseThreshold" :min="0" :max="1000000000000000" controls-position="right" :disabled="mode == 'review'"></el-input-number>
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
@@ -205,7 +205,7 @@
                           <i class="iconfont label-tip">&#xe6b1;</i>
                         </el-tooltip>
                       </span>
-                      <el-input-number v-model="form.lineNoiseDetect" :min="0" controls-position="right" :disabled="mode == 'review'"></el-input-number>
+                      <el-input-number v-model="form.lineNoiseDetect" :min="0" :max="1000000000000000" controls-position="right" :disabled="mode == 'review'"></el-input-number>
                     </hite-form-item>
                   </el-col>
                 </el-row>
@@ -218,7 +218,7 @@
                           <i class="iconfont label-tip">&#xe6b1;</i>
                         </el-tooltip>
                       </span>
-                      <el-input-number v-model="form.viewFreezeThreshold" :min="0" controls-position="right" :disabled="mode == 'review'"></el-input-number>
+                      <el-input-number v-model="form.viewFreezeThreshold" :min="0" :max="1000000000000000" controls-position="right" :disabled="mode == 'review'"></el-input-number>
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
@@ -229,14 +229,14 @@
                           <i class="iconfont label-tip">&#xe6b1;</i>
                         </el-tooltip>
                       </span>
-                      <el-input-number v-model="form.viewFreezeDetect" :min="0" controls-position="right" :disabled="mode == 'review'"></el-input-number>
+                      <el-input-number v-model="form.viewFreezeDetect" :min="0" :max="1000000000000000" controls-position="right" :disabled="mode == 'review'"></el-input-number>
                     </hite-form-item>
                   </el-col>
                 </el-row>
                 <!-- <el-row>
                   <el-col :span="12">
                     <hite-form-item label="画面抖动阈值" prop="jitterThreshold">
-                      <el-input-number v-model="form.jitterThreshold" :min="0" controls-position="right" :disabled="mode == 'review'"></el-input-number>
+                      <el-input-number v-model="form.jitterThreshold" :min="0" :max="1000000000000000" controls-position="right" :disabled="mode == 'review'"></el-input-number>
                     </hite-form-item>
                   </el-col>
                   
@@ -250,12 +250,12 @@
                           <i class="iconfont label-tip">&#xe6b1;</i>
                         </el-tooltip>
                       </span>
-                      <el-input-number v-model="form.jitterDetectX" controls-position="right" :disabled="mode == 'review'"></el-input-number>
+                      <el-input-number v-model="form.jitterDetectX" :max="1000000000000000" controls-position="right" :disabled="mode == 'review'"></el-input-number>
                     </hite-form-item>
                   </el-col>
                   <!-- <el-col :span="12">
                     <hite-form-item label="位移偏差检测X轴位移" prop="cameraMoveDetectX">
-                      <el-input-number v-model="form.cameraMoveDetectX" controls-position="right" :disabled="mode == 'review'"></el-input-number>
+                      <el-input-number v-model="form.cameraMoveDetectX" :max="1000000000000000" controls-position="right" :disabled="mode == 'review'"></el-input-number>
                     </hite-form-item>
                   </el-col> -->
                 <!-- </el-row>
@@ -268,12 +268,12 @@
                           <i class="iconfont label-tip">&#xe6b1;</i>
                         </el-tooltip>
                       </span>
-                      <el-input-number v-model="form.jitterDetectY" controls-position="right" :disabled="mode == 'review'"></el-input-number>
+                      <el-input-number v-model="form.jitterDetectY" :max="1000000000000000" controls-position="right" :disabled="mode == 'review'"></el-input-number>
                     </hite-form-item>
                   </el-col>
                   <!-- <el-col :span="12">
                     <hite-form-item label="位移偏差检测Y轴位移" prop="cameraMoveDetectY">
-                      <el-input-number v-model="form.cameraMoveDetectY" controls-position="right" :disabled="mode == 'review'"></el-input-number>
+                      <el-input-number v-model="form.cameraMoveDetectY" :max="1000000000000000" controls-position="right" :disabled="mode == 'review'"></el-input-number>
                     </hite-form-item>
                   </el-col> -->
                 </el-row>
@@ -287,7 +287,7 @@
                           <i class="iconfont label-tip">&#xe6b1;</i>
                         </el-tooltip>
                       </span>
-                      <el-input-number v-model="form.cameraMoveThreshold" controls-position="right" :disabled="mode == 'review'"></el-input-number>
+                      <el-input-number v-model="form.cameraMoveThreshold" :max="1000000000000000" controls-position="right" :disabled="mode == 'review'"></el-input-number>
                     </hite-form-item>
                   </el-col>
                   <el-col :span="12">
@@ -298,7 +298,7 @@
                           <i class="iconfont label-tip">&#xe6b1;</i>
                         </el-tooltip>
                       </span>
-                      <el-input-number v-model="form.colorThreshold" :min="0" controls-position="right" :disabled="mode == 'review'"></el-input-number>
+                      <el-input-number v-model="form.colorThreshold" :min="0" :max="1000000000000000" controls-position="right" :disabled="mode == 'review'"></el-input-number>
                     </hite-form-item>
                   </el-col>
                 </el-row>
