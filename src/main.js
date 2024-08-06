@@ -126,51 +126,46 @@ async function init() {
     const res = await userService.ping() // 如果不返回响应，说明响应被拦截，token失效
     if(typeof res === 'undefined' || res.status === -1) {
       const loginMode = store.state.app.config.global.config.loginMode
-      const loginUrl = store.state.app.config.global.config.loginUrl
-      const authToken = queryObj.token
-      if(!authToken) {
-        if(loginMode === 'outer') {
+      if(loginMode === 'outer') {
+        const loginUrl = store.state.app.config.global.config.loginUrl
+        const authToken = queryObj.token
+        if(!authToken) {
           toSSO(loginUrl, queryObj)
-        } else { // 跳到本系统的登录页面
-          toLogin()
+        } else {
+          const resAuth = await userService.auth(authToken)
+          if(resAuth.status == 200) {
+            store.commit('SET_TOKEN', resAuth.data)
+            setToken(resAuth.data)
+            await tokenPassed(queryObj)
+          } else if(resAuth.status == -2) { // 跳到客户方的登录页面
+            toSSO(loginUrl, queryObj)
+          }
         }
       } else {
-        const resAuth = await userService.auth(authToken)
-        if(resAuth.status == 200) {
-          store.commit('SET_TOKEN', resAuth.data)
-          setToken(resAuth.data)
-          await tokenPassed(queryObj)
-        } else if(resAuth.status == -2 && loginMode === 'outer') { // 跳到客户方的登录页面
-          toSSO(loginUrl, queryObj)
-        } else if(loginMode === 'inner') { // 跳到本系统的登录页面
-          toLogin()
-        }
+        toLogin()
       }
     } else {
       await tokenPassed(queryObj)
     }
   } else {
     const loginMode = store.state.app.config.global.config.loginMode
-    const loginUrl = store.state.app.config.global.config.loginUrl
-    const authToken = queryObj.token
-    if(!authToken) {
-      if(loginMode === 'outer') {
+    if(loginMode === 'outer') {
+      const loginUrl = store.state.app.config.global.config.loginUrl
+      const authToken = queryObj.token
+      if(!authToken) {
         toSSO(loginUrl, queryObj)
-      } else { // 跳到本系统的登录页面
-        toLogin()
+      } else {
+        const resAuth = await userService.auth(authToken)
+        if(resAuth.status == 200) {
+          store.commit('SET_TOKEN', resAuth.data)
+          setToken(resAuth.data)
+          await tokenPassed(queryObj)
+        } else if(resAuth.status == -2) { // 跳到客户方的登录页面
+          toSSO(loginUrl, queryObj)
+        }
       }
     } else {
-      const resAuth = await userService.auth(authToken)
-      if(resAuth.status == 200) {
-        store.commit('SET_TOKEN', resAuth.data)
-        setToken(resAuth.data)
-        await tokenPassed(queryObj)
-      } else if(resAuth.status == -2 && loginMode === 'outer') { // 跳到客户方的登录页面
-        toSSO(loginUrl, queryObj)
-      } else if(loginMode === 'inner') { // 跳到本系统的登录页面
-        toLogin()
-      }
-
+      toLogin()
     }
   }
 }
@@ -185,9 +180,7 @@ function toLogin() {
     });
   });
   store.dispatch('user/resetToken').then(() => {
-    router.push({
-      path: '/login'
-    })
+    location.href = location.origin + location.pathname + '#' +'/login'
   })
 }
 //跳到单点登录页
@@ -208,14 +201,7 @@ function toSSO(loginUrl, queryObj) {
     });
     store.dispatch('user/resetToken').then(() => {
       const queryLogin =  queryObj.loginSwitch
-      // url上有loginSwitch参数，则去掉
-      if(queryLogin && queryLogin.startsWith('inner')) {
-        location.href = location.origin + location.pathname + '#' +'/login'
-      } else {
-        router.push({
-          path: '/login'
-        })
-      }
+      location.href = location.origin + location.pathname + '#' +'/login'
     })
   } else {
     window.location.replace(loginUrl)
