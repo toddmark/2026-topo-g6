@@ -595,10 +595,6 @@ export default {
       }
     },
   },
-  deactivated() {
-    const portMenu = document.body.querySelector('.port-panel-context-menu-custom')
-    portMenu && document.body.removeChild(portMenu);
-  },
   mounted() {
     this.init()
   },
@@ -609,6 +605,12 @@ export default {
     }
     if (this.graph) {
       this.graph = null;
+    }
+    const menus = document.body.querySelectorAll(".port-panel-context-menu-custom");
+    if(menus && menus.length > 0) {
+      for(const _menu of menus) {
+        _menu.parentNode.removeChild(_menu);
+      }
     }
     window.removeEventListener("click", this.hideCustomMenu);
   },
