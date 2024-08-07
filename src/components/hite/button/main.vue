@@ -1,6 +1,6 @@
 <template>
   <el-button v-if="icon && visible" :nativeType="nativeType" type="text" :loading="loading" :disabled="disabled"
-    :autofocus="autofocus" @click="handleClick">
+    :autofocus="autofocus" @click="handleClick" :circle="circle">
     <i v-if="icon.startsWith('el-')" :title="label" :class="{ [icon]: true, 'el-icon-disabled': disabled }" class="el-icon"
       style="width: 16px; height: 16px; font-size: 16px;" :style="{ opacity: disabled ? '0.6' : '1' }" />
     <i v-else-if="icon.startsWith('&\#x')" :title="label" :class="{ iconfont: true, 'iconfont-disabled': disabled }"
