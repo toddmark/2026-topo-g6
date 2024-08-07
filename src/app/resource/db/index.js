@@ -293,12 +293,14 @@ export default {
       let dRes = await resourceService.deletes(this.changeMeta.id);
       if (dRes.status == 200) {
         this.changeMeta.ip.id = null;
+        this.changeMeta.ip.name = null;
         let cRes = await resourceService.create(this.changeMeta.ip);
         if (cRes.status == 200) {
           let id = cRes.data.id;
           for (let link of this.changeMeta.links) {
             let data = JSON.parse(JSON.stringify(link));
             data.id = null;
+            data.name = null;
             if (data.fromId == this.changeMeta.id) {
               data.fromId = id;
               data.fromClass = cRes.metaClass;
