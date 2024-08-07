@@ -51,6 +51,7 @@ export default {
         resolve: null,
         reject: null,
       },
+      systemLogoWidth: 38
     }
   },
   mixins: [ResizeMixin],
@@ -58,7 +59,13 @@ export default {
     ...mapGetters(["token", "leftMenuSwitch"]),
     ...mapState({
       systemName: state => state.app.systemName,
-      systemLogo: state => state.app.systemLogo,
+      systemLogo(state) {
+        const systemLogo = state.app.systemLogo
+        if(systemLogo) {
+          this.measureSystemLogoWidth(systemLogo)
+        }
+        return systemLogo
+      },
     }),
     categories() {
       const data = JSON.parse(localStorage.getItem("menu"));
@@ -498,6 +505,15 @@ export default {
         },
       });
     },
+    measureSystemLogoWidth(systemLogo) {
+      let image = new Image();
+      image.onload = () => {
+        const w = image.width
+        const h = image.height
+        this.systemLogoWidth = w / h * 39
+      };
+      image.src = 'ops/api/v1/icon/download/' + systemLogo;
+    }
   },
   beforeCreate() {
     let menu = { data: JSON.parse(localStorage.getItem("menu")), childrenMenus: {} }
