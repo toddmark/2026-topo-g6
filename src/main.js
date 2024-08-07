@@ -21,9 +21,11 @@ import "@/app/components/monaco/utils/zh-hans.js";
 import elDragDialog from "@/directive/el-drag-dialog";
 import permission from "@/directive/permission";
 import filterEmoji from "@/directive/filterEmoji";
+import removeAria from "@/directive/removeAria";
 Vue.use(elDragDialog);
 Vue.use(permission);
 Vue.use(filterEmoji);
+Vue.use(removeAria);
 /** dirctive end **/
 
 import "@/utils/checkAutoplaySupport";
