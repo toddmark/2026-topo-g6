@@ -400,14 +400,21 @@ export default {
         .getTree()
         .then((res) => {
           if (res.status === 200) {
-            const resData = res.data.map((tag) => {
-              return {
-                ...tag,
-                value: tag.label,
-              };
+            let alarmsOptionsMap = tagOptions.reduce((map, opt) => {
+              map.set(opt.value, true);
+              return map;
+            }, new Map());
+
+            res.data.forEach((tag) => {
+              if (!alarmsOptionsMap.has(tag.label)) {
+                tagOptions.push({
+                  ...tag,
+                  value: tag.label,
+                });
+              }
             });
 
-            tagOptions = [...tagOptions, ...resData];
+            alarmsOptionsMap = null;
           } else {
             this.$errorTip(res.message);
           }
@@ -487,6 +494,7 @@ export default {
 
       await Promise.allSettled(PromiseList);
 
+      this.addKbData.addkbForm.tags = alarmTags.map((item) => item.value);
       this.addKbData.addKbFormLoading = false;
     },
     confirmAddKbDialog() {
