@@ -26,5 +26,5 @@ export const label2Key = {
   ["管理IP"]: "ip",
   ["使用人"]: "bizUser",
   ["使用部门"]: "bizDepartment",
-  ["业务"]: "bizBusiness",
+  ["业务系统"]: "bizBusiness",
 };
