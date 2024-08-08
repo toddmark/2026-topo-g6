@@ -84,10 +84,12 @@
                       </hite-checkbox-group>
                     </hite-form-item>
                     <el-form :disabled="false" style="display: inline-block;">
-                      <hite-button style="margin-left:8px; color: #39ADFF;" size="mini" type="text" icon="setting"
-                        class="table-action-button" @click="openSettings" :disabled="!form.inspectStrategy || form.inspectStrategy.length === 0"
-                        >
-                      </hite-button>
+                      <el-tooltip effect="dark" content="高级设置" placement="top-start">
+                        <hite-button style="margin-left:8px; color: #39ADFF;" size="mini" type="text" icon="setting"
+                          class="table-action-button" @click="openSettings" :disabled="!form.inspectStrategy || form.inspectStrategy.length === 0"
+                          >
+                        </hite-button>
+                      </el-tooltip>
                     </el-form>
                   </hite-col>
                 </hite-row>
