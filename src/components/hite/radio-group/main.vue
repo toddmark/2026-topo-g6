@@ -5,6 +5,7 @@
     :fill="fill"
     :textColor="textColor"
     :disabled="disabled"
+    v-hite-remove-aria
     @change="changeHandle"
   >
   <template v-if="type=='button'">

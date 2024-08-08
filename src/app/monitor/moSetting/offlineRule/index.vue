@@ -66,13 +66,15 @@
                   </hite-row>
                   <hite-row>
                   <hite-col :span="12">
-                    <hite-form-item label="告警延迟">
-                      <hite-select v-model="form.alarmDelayCount" :options="delayOptions" :disabled="mode === 'review'"></hite-select>
+                    <hite-form-item label="告警延迟(次)">
+                      <!-- <hite-select v-model="form.alarmDelayCount" :options="delayOptions" :disabled="mode === 'review'"></hite-select> -->
+                      <el-input-number v-model="form.alarmDelayCount" :min="0" :max="30" :step="1" step-strictly controls-position="right" :disabled="mode === 'review'"></el-input-number>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="恢复延迟" prop="recoverDelayCount">
-                      <hite-select v-model="form.recoverDelayCount" :options="delayOptions" :disabled="mode === 'review'"></hite-select>
+                    <hite-form-item label="恢复延迟(次)" prop="recoverDelayCount">
+                      <!-- <hite-select v-model="form.recoverDelayCount" :options="delayOptions" :disabled="mode === 'review'"></hite-select> -->
+                      <el-input-number v-model="form.recoverDelayCount" :min="0" :max="30" :step="1" step-strictly controls-position="right" :disabled="mode === 'review'"></el-input-number>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

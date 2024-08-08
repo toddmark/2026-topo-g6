@@ -10,7 +10,7 @@ export const getByIp = async (list) => {
     return reqData;
   }, []);
 
-  const res = await resourceService.getByIp(reqData);
+  const res = await resourceService.getByMainIp(reqData);
   let ipList = [];
 
   if (res.status === 200) {

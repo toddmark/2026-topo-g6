@@ -3,7 +3,7 @@
     <div class="login-logo">
       <img
         v-if="systemLogo"
-        style="width: 44px; height: 45px; vertical-align: middle"
+        :style="'width: '+ systemLogoWidth +'px; height: 45px; vertical-align: middle;'"
         :src="'ops/api/v1/icon/download/' + systemLogo"
       />
       <svg-icon
@@ -250,12 +250,19 @@ export default {
         fileName: "",
       },
       certificateSuccess: false,
+      systemLogoWidth: 44
     };
   },
   computed: {
     ...mapState({
       systemName: (state) => state.app.systemName,
-      systemLogo: (state) => state.app.systemLogo,
+      systemLogo(state) {
+        const systemLogo = state.app.systemLogo
+        if(systemLogo) {
+          this.measureSystemLogoWidth(systemLogo)
+        }
+        return systemLogo
+      },
       systemAuthorization: (state) => state.app.systemAuthorization,
     }),
   },
@@ -273,7 +280,6 @@ export default {
   },
   created() {
     const token = getToken();
-    console.log("token:", token);
     if (token) {
       this.$toPage({ path: "/" });
       return;
@@ -468,6 +474,15 @@ export default {
           this.cfmBtnLoading = false;
         });
     },
+    measureSystemLogoWidth(systemLogo) {
+      let image = new Image();
+      image.onload = () => {
+        const w = image.width
+        const h = image.height
+        this.systemLogoWidth = w / h * 45
+      };
+      image.src = 'ops/api/v1/icon/download/' + systemLogo;
+    }
   },
 };
 </script>

@@ -319,5 +319,16 @@ export default {
     refreshTable() {
       this.$refs.table.reloadData();
     },
+    getIpStatusClass(ipStatus) {
+      if (ipStatus === "1") {
+        return "online-color";
+      } else if (ipStatus === "0") {
+        return "offline-color";
+      } else if (ipStatus === "-1") {
+        return "unknown-color";
+      } else {
+        return "";
+      }
+    },
   },
 };
