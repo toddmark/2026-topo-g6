@@ -470,7 +470,7 @@
         </span>
       </el-tooltip> -->
 
-      <fragment v-if="isEdit && graph">
+      <fragment v-if="isEdit && graph && !isSubnet">
         <!-- 同步设置 thales版本 -->
         <fragment
           v-if="$$hiteConfig.topo.config.toolbar.syncDialog"

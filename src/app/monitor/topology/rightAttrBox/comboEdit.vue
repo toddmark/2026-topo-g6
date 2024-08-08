@@ -9,7 +9,7 @@
     <el-collapse class="collapse" v-model="name">
       <el-collapse-item title="基本信息" name="1">
         <hite-form-item label="组名称" iStyle=".">
-          <el-input @blur="updateNodeInfo" v-model="form.label"></el-input>
+          <el-input maxlength="20" @blur="updateNodeInfo" v-model="form.label"></el-input>
         </hite-form-item>
         <hite-form-item label="图元logo" iStyle=".">
           <img-setting
@@ -54,7 +54,7 @@
             @change="updateNodeInfo"
             v-model="form.config.fontSize"
             :min="12"
-            :max="50"
+            :max="20"
           />
         </hite-form-item>
 

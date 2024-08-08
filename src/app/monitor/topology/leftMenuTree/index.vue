@@ -36,6 +36,7 @@
     </div>
     <el-tree
       class="menu-tree"
+      :default-expanded-keys="expandedTree"
       :data="treeData"
       :filter-node-method="
         (value, data, node) => this.$filterNode(value, data, node)
@@ -45,6 +46,8 @@
       :allow-drop="allowDrop"
       @node-click="nodeClick"
       @node-drop="nodeDrop"
+      @node-expand="nodeExpand"
+      @node-collapse="nodeCollapse"
       :allow-drag="allowDrag"
       highlight-current
       node-key="treeId"
@@ -268,6 +271,7 @@ export default {
       currentNode: JSON.parse(
         window.localStorage.getItem("currentTopoNode")
       ) || { id: null, isLeaf: null },
+      expandedTree: [],
     };
   },
   watch: {
@@ -281,6 +285,9 @@ export default {
   updated() {},
   methods: {
     allowDrop(draggingNode, dropNode, type) {
+      if (dropNode.data.name === "subnet") {
+        return false;
+      }
       // 拓扑图不可作为目录添加子节点
       if (type === "inner") {
         return !dropNode.data.isLeaf;
@@ -658,6 +665,20 @@ export default {
 
       categorySort(result).then((res) => {
         this.getCategoryTree();
+      });
+    },
+
+    nodeExpand(data) {
+      const id = `${data.id}-${data.isLeaf}`;
+      if (!this.expandedTree.includes(id)) {
+        this.expandedTree.push(id);
+      }
+    },
+
+    nodeCollapse(data) {
+      const id = `${data.id}-${data.isLeaf}`;
+      this.expandedTree = this.expandedTree.filter((item) => {
+        return item !== id;
       });
     },
 

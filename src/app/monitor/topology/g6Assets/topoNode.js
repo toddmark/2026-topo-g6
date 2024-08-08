@@ -59,6 +59,12 @@ const TopoNode = (options, unregister) => {
           }
         }
 
+        // const image = new Image();
+        // image.src = whichImg;
+        // image.onload = () => {
+        //   this.updateImageSize(cfg, group);
+        // }
+
         const keyShape = group.addShape('image', {
           attrs: {
             x: 0.5,
@@ -355,7 +361,7 @@ const TopoNode = (options, unregister) => {
 
         group.sort(); // 排序，根据zIndex 排序
         const delayBase = Math.random() * 2000;
-        let zoom = ref?.graph.getZoom();
+        let zoom = ref?.graph?.getZoom();
 
         if (zoom < 0.5) {
           zoom = 1 / zoom / 4;
@@ -577,6 +583,10 @@ const TopoNode = (options, unregister) => {
        * @return {Array|null} 锚点（相关边的连入点）的数组,如果为 null，则没有控制点
        */
       // getAnchorPoints(cfg) { },
+      // updateImageSize(cfg, group) {
+      //   const keyShape = group.find(item => item.get('name') == 'node-image-shape');
+      //   console.log("🚀 ~ updateImageSize ~ keyShape:", keyShape)
+      // }
     },
     // 继承内置节点类型的名字，例如基类 'single-node'，或 'circle', 'rect' 等
     // 当不指定该参数则代表不继承任何内置节点类型

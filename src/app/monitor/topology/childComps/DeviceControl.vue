@@ -481,14 +481,6 @@
                     v-if="scope.column.name == 'community'"
                     v-model="scope.row.community"
                   />
-                  <hite-ip
-                    v-if="scope.column.name == 'mask'"
-                    v-model="scope.row.mask"
-                  ></hite-ip>
-                  <hite-ip
-                    v-if="scope.column.name == 'ip'"
-                    v-model="scope.row.ip"
-                  ></hite-ip>
                 </template>
               </hite-static-table>
             </el-tab-pane>
@@ -580,7 +572,7 @@
 
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeDialog">取消</hite-button>
-        <hite-button v-loading="btnLoading" @click="confirmDialog"
+        <hite-button :loading="btnLoading" @click="confirmDialog"
           >确认</hite-button
         >
       </div>
@@ -614,7 +606,7 @@ const initForm = {
   syncNTP: [{ ntpServerIp: "" }],
   configTrap: [{ trapIp: "" }],
   createUser: [{ username: "", password: "" }],
-  configSNMP: [{ community: "", mask: "", ip: "" }],
+  configSNMP: [{ community: "" }],
   qosControl: [{ portName: "", limitType: "", limitBandwidth: "" }],
   aclControl: [
     {
@@ -710,7 +702,7 @@ export default {
                 this.minusRow("portBindMac", row, rowIndex),
               hide: true,
               immediate: true,
-              validate: (row, index ) => {
+              validate: (row, index) => {
                 return this.form.portBindMac.length > 1;
               },
             },
@@ -901,18 +893,6 @@ export default {
           {
             name: "community",
             label: "用户名称",
-            type: "template",
-            widthFixed: true,
-          },
-          {
-            name: "ip",
-            label: "IPAddr",
-            type: "template",
-            widthFixed: true,
-          },
-          {
-            name: "mask",
-            label: "IPMask",
             type: "template",
             widthFixed: true,
           },
@@ -1154,6 +1134,8 @@ export default {
         port,
       };
 
+      let validateMac = true;
+
       if (enablePassword) {
         params.privilegePassword = enablePassword;
       }
@@ -1180,11 +1162,20 @@ export default {
               portItem.vlan = this.ports.filter(
                 (item) => portItem.portName === item.name
               )[0].vlan;
+              const regMac = /^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$/;
+              if (!regMac.test(portItem.bindMac)) {
+                validateMac = false;
+              }
             }
             portItem.portName = this.formatPortName(portItem.portName);
             return portItem;
           });
         }
+      }
+
+      if (!validateMac) {
+        this.$errorTip("MAC 地址不合法！");
+        return;
       }
 
       this.btnLoading = true;
@@ -1230,7 +1221,10 @@ export default {
             }
 
             if (res.data.connect) {
-              this.$success({ dangerouslyUseHTMLString: true, message: res.message });
+              this.$success({
+                dangerouslyUseHTMLString: true,
+                message: res.message,
+              });
               this.credentialData[type].status = 1;
             }
           } else {
@@ -1319,7 +1313,7 @@ export default {
           break;
 
         case "configSNMP":
-          this.form.configSNMP.push({ community: "", mask: "", ip: "" });
+          this.form.configSNMP.push({ community: "" });
           break;
 
         case "qosControl":

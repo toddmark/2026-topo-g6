@@ -591,7 +591,7 @@ export default {
           this.editId = id;
         } else {
           if (config?.isVirtualNode) {
-            const leftTree = this.$attrs.getLeftTree()
+            const leftTree = this.getLeftTree()
             if (config.virtualNode) {
               const { id, isLeaf } = config.virtualNode;
               if (!this.hasSubnetAuth()) {

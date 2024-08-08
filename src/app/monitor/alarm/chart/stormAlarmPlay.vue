@@ -224,16 +224,18 @@ export default {
         ref: this,
         ALARMLEVEL: this.__getTopoAlarmLevel(),
       });
+
+      const findCollectorId = this.playlist[0]?.stormDataList.find(item => item.server).resourceId;
+
       const allResourceId = [];
 
-      // setTimeout(() => {
       const data = {
         nodes: serverData.deviceList.map((item) => {
           allResourceId.push(item.id);
 
           let img = this.__getMetaIcon(item.metaClass);
           let hasDeleted = !item.existResource;
-          if (item.id === -1 && item.existResource === false) {
+          if (findCollectorId === item.id ||item.id === -1) {
             //这玩意是采集器
             img = "/static/images/topo/collector.svg";
             console.log("🚀 ~ nodes:serverData.deviceList.map ~ img:", img);
@@ -309,7 +311,6 @@ export default {
       // this.graph.fitView(10);
       this.playStorm();
       this.loading = false;
-      // }, 100);
 
       // init chart
       this.myChart = echarts.init(this.$refs.chart, "hiteTheme");

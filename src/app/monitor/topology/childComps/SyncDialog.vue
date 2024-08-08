@@ -38,6 +38,7 @@
                 :multiple="true"
                 :panelMode="true"
                 checkedChildren
+                class="sync-setting-resource"
               ></meta-resource>
             </hite-form-item>
           </hite-col>
@@ -101,5 +102,10 @@ export default {
 .content {
   padding: 20px;
   height: 400px;
+}
+.sync-setting-resource {
+  ::v-deep .el-cascader-menu__wrap {
+    height: 304px;
+  }
 }
 </style>
