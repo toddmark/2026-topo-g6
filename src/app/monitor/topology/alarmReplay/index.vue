@@ -301,10 +301,10 @@ export default {
     $route(to, from) {
       const { params } = to;
       if (params.id) {
-        if (this.graph) {
-          this.graph.destroy();
-          this.graph = null;
-        }
+        // if (this.graph) {
+          // this.graph.destroy();
+          // this.graph = null;
+        // }
         if(to.name === 'topologyAlarmReplay') {
           this.getTopology(params.id);
         }
@@ -387,24 +387,24 @@ export default {
                 if (!currentObj) {
                   return;
                 }
-  
+
                 if (!currentObj.config) {
                   currentObj.config = {};
                 }
-  
+
                 // !要复写原 currentObj.config,不要产生新的
                 currentObj.config.resourceInfo = {
                   ...item,
                 };
-  
+
                 if (item.workingState) {
                   currentObj.workingState = item.workingState;
                 }
-  
+
                 if (item.stpStatus) {
                   currentObj.stpStatus = item.stpStatus;
                 }
-  
+
                 // 如果是默认图片(非用户自定义)，则需要查询上级的图片资源是否更新
                 if (!currentObj.config.hasImged) {
                   if (item.icon) {
@@ -412,12 +412,12 @@ export default {
                   }
                 }
               }
-  
+
               let list = res.data;
               list = this.__washResourceIcon(list);
-  
+
               const existedResourceIds = [];
-  
+
               list.forEach((item) => {
                 if (item.metaClass === "PhysicalLink") {
                   rewriteObjectForLabelType(data.lines, item);
@@ -426,7 +426,7 @@ export default {
                   existedResourceIds.push(item.id);
                 }
               });
-  
+
               // handele delete resource
               data.elements.forEach((element) => {
                 let deleted = false;
@@ -481,7 +481,7 @@ export default {
                 container: "mountNode", // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
                 width: this.$refs.topoContainer?.clientWidth, // Number，必须，图的宽度
                 height: this.$refs.topoContainer?.clientHeight, // Number，必须，图的高度
-  
+
                 modes: {
                   default: ["zoom-canvas", "drag-canvas"],
                 },
@@ -516,12 +516,12 @@ export default {
                   },
                 },
               });
-  
+
               // 数据初始化
               this.graph.data(this.topoData);
               // 画布渲染
               this.graph.render();
-  
+
               this.graph.fitView(20);
             });
 

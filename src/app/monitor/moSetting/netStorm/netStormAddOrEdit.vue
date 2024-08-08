@@ -779,7 +779,7 @@ export default {
         },
       },
       noticeMethodOptions: [],
-      selectedLabel: "",
+      selectedLabel: "系统默认采集器",
       linkLabelSort: false,
     };
   },
@@ -914,22 +914,22 @@ export default {
           }
         }
       }
-      // for (let i = 0; i < data.length; i++) {
-      //   // 第二列
-      //   if (i === 0) {
-      //     this.spanArr2.push(1);
-      //     this.pos2 = 0;
-      //   } else {
-      //     // 判断当前元素与上一个元素是否相同
-      //     if (data[i].resourceIp === data[i - 1].resourceIp) {
-      //       this.spanArr2[this.pos2] += 1;
-      //       this.spanArr2.push(0);
-      //     } else {
-      //       this.spanArr2.push(1);
-      //       this.pos2 = i;
-      //     }
-      //   }
-      // }
+      for (let i = 0; i < data.length; i++) {
+        // 第二列
+        if (i === 0) {
+          this.spanArr2.push(1);
+          this.pos2 = 0;
+        } else {
+          // 判断当前元素与上一个元素是否相同
+          if (data[i].resourceIp === data[i - 1].resourceIp) {
+            this.spanArr2[this.pos2] += 1;
+            this.spanArr2.push(0);
+          } else {
+            this.spanArr2.push(1);
+            this.pos2 = i;
+          }
+        }
+      }
       // console.log("span", this.spanArr1, this.spanArr2, this.linksTable);
     },
     queryNoticeMethodOptions() {
@@ -967,29 +967,59 @@ export default {
     },
     getDetail() {
       return new Promise((resolve, reject) => {
-        const id = this.$route.params.id;
-        if (id) {
-          stormService.getInfo(id).then((res) => {
-            if (res.status === 200) {
-              this.form = res.data;
-              console.log("wowoowowo", this.form.collectorId);
-              this.renderLinkTable(res.data.stormNodeConfigList);
-              resolve();
+        stormService
+          .getNodeInfo({ linkIds: [], resourceIds: [] })
+          .then((res) => {
+            const nodeData = res.data;
+            const nodeDataTableIds = res.data.map(
+              (item) => item.linkId + "-" + item.portIndex
+            );
+            const id = this.$route.params.id;
+            if (id) {
+              stormService.getInfo(id).then((res) => {
+                if (res.status === 200) {
+                  this.form = res.data;
+                  const newLinkTable = res.data.stormNodeConfigList;
+                  const savedId = res.data.stormNodeConfigList.map(
+                    (item) => item.linkId + "-" + item.portIndex
+                  );
+
+                  const effectLinkTable = newLinkTable.filter((item, index) => {
+                    const existId = item.linkId + "-" + item.portIndex;
+                    if (nodeDataTableIds.includes(existId)) {
+                      // 保存的数据已采集中，啥也不做
+                      return true;
+                    } else {
+                      // 未采集，要删除
+                      return false;
+                    }
+                  });
+
+                  nodeData.forEach((item) => {
+                    const existId = item.linkId + "-" + item.portIndex;
+                    if (savedId.includes(existId)) {
+                      // 采集的数据都已经保存，啥也不做
+                    } else {
+                      // 新设备，要加入
+                      effectLinkTable.push({
+                        ...item,
+                      });
+                    }
+                  });
+
+                  this.renderLinkTable(effectLinkTable);
+                  resolve();
+                } else {
+                  reject();
+                  this.$errorTip(res.message);
+                }
+              });
             } else {
-              reject();
-              this.$errorTip(res.message);
-            }
-          });
-        } else {
-          stormService
-            .getNodeInfo({ linkIds: [], resourceIds: [] })
-            .then((res) => {
-              const nodeData = res.data;
               if (nodeData) {
                 this.renderLinkTable(nodeData, true);
               }
-            });
-        }
+            }
+          });
       });
     },
 
@@ -1317,7 +1347,7 @@ export default {
         return;
       }
       const selection = this.$refs.portsTable.getSelection();
-      if(selection.length ===0) {
+      if (selection.length === 0) {
         this.$errorTip("请选择端口");
         return;
       }

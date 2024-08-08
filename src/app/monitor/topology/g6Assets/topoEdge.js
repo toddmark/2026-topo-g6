@@ -52,7 +52,7 @@ const TopoEdge = (options, unregister) => {
 
     group.sort(); // 排序，根据zIndex 排序
     const delayBase = Math.random() * 2000;
-    let zoom = ref?.graph.getZoom();
+    let zoom = ref?.graph?.getZoom();
 
     if (zoom < 0.5) {
       zoom = 1 / zoom / 4;

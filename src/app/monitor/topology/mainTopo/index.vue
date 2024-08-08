@@ -423,6 +423,7 @@ export default {
       handler: () => this.changeSize(),
     });
     this.initTopo();
+
     // setInterval(() => {
     //   const mock = {
     //     topology_alarm: [

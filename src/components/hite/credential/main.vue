@@ -1,7 +1,11 @@
 
 <template>
   <section>
-    <hite-checkbox-group class="check-list" v-if="ifEditMode" v-model="checkList">
+    <hite-checkbox-group
+      class="check-list"
+      v-if="ifEditMode"
+      v-model="checkList"
+    >
       <el-checkbox-button
         v-for="(item, index) in options"
         :label="item.value"
@@ -879,5 +883,14 @@ export default {
 .check-list {
   margin-top: 5px;
   margin-bottom: 10px;
+  ::v-deep .el-checkbox-button.is-focus .el-checkbox-button__inner {
+    border-color: var(--basic-border-color);
+  }
+
+  ::v-deep .el-checkbox-button__inner {
+    color: var(--basic-font-color);
+    background: var(--basic-bg-color);
+    border-color: var(--basic-border-color);
+  }
 }
 </style>
