@@ -109,14 +109,18 @@ const tagsView = {
       });
     },
     REPLACE_VISITED_VIEW: (state, views) => {
-      state.visitedViews.splice(0, state.visitedViews.length)
-      views.forEach(view => {
-        state.visitedViews.push(
-          Object.assign({}, view, {
-            title: view.meta.title || 'NO-NAME'
-          })
-        )
-      })
+      try {
+        state.visitedViews.splice(0, state.visitedViews.length)
+        views.forEach(view => {
+          state.visitedViews.push(
+            Object.assign({}, view, {
+              title: view.meta.title || 'NO-NAME'
+            })
+          )
+        })
+      } catch(err) {
+        console.error(err);
+      }
     },
 
   },
