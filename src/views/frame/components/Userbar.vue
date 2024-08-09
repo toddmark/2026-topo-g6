@@ -436,8 +436,8 @@ export default {
               });
               this.dialogResetPasswordVisible = false
               await this.$store.dispatch('user/userLogout')
-              const loginMode = store.state.app.config.global.config.loginMode
-              const loginUrl = store.state.app.config.global.config.loginUrl
+              const loginMode = this.$store.state.app.config.global.config.loginMode
+              const loginUrl = this.$store.state.app.config.global.config.loginUrl
               const loginSwitch = sessionStorage.getItem('loginSwitch')
               if(loginMode === 'outer' && (!loginSwitch || loginSwitch != 'inner')) {
                 window.location.replace(loginUrl)
