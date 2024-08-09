@@ -552,11 +552,8 @@ export default {
             operate: null,
             alarmType: this.alarmType.join(","),
           }).then((res) => {
-            if (res.data) {
-              const { playNextTime, alarmDataList } = res.data;
-              if (alarmDataList?.length > 0) {
-                this.page = alarmDataList;
-              }
+            if (res.status == 200) {
+              this.page = res.data.alarmDataList? res.data.alarmDataList: []
             } else {
               this.$errorTip(res.message);
               this.clearPlayTimer();
@@ -594,21 +591,20 @@ export default {
         operate: this.operate,
         alarmType: this.alarmType.join(","),
       }).then((res) => {
-        if (res.data) {
+        if (res.status == 200) {
           const { playNextTime, alarmDataList } = res.data;
           if (playNextTime) {
             this.slider = playNextTime;
             this.currentTime = playNextTime;
-            if (alarmDataList?.length === 0) {
-              this.resetTopo();
-              this.page = [];
-            }
           } else {
             this.$errorTip("没有更多数据了");
           }
           if (alarmDataList?.length > 0) {
             this.resetTopo();
             this.page = alarmDataList;
+          } else {
+            this.resetTopo();
+            this.page = [];
           }
         } else {
           this.$errorTip(res.message);
@@ -657,11 +653,8 @@ export default {
             operate: null,
             alarmType: this.alarmType.join(","),
           }).then((res) => {
-            if (res.data) {
-              const { playNextTime, alarmDataList } = res.data;
-              if (alarmDataList?.length > 0) {
-                this.page = alarmDataList;
-              }
+            if (res.status == 200) {
+              this.page = res.data.alarmDataList? res.data.alarmDataList: []
             } else {
               this.$errorTip(res.message);
               this.clearPlayTimer();
