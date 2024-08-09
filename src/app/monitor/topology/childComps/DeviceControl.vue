@@ -773,32 +773,32 @@ export default {
           },
         ],
 
-        operation: {
-          width: 80,
-          actions: [
-            {
-              label: "添加",
-              icon: "el-icon-circle-plus-outline",
-              act: (row, rowIndex) => this.addRow("syncNTP", row, rowIndex),
-              hide: true,
-              immediate: true,
-              validate: (row, index) => {
-                return index === 0;
-              },
-            },
+        // operation: {
+        //   width: 80,
+        //   actions: [
+        //     {
+        //       label: "添加",
+        //       icon: "el-icon-circle-plus-outline",
+        //       act: (row, rowIndex) => this.addRow("syncNTP", row, rowIndex),
+        //       hide: true,
+        //       immediate: true,
+        //       validate: (row, index) => {
+        //         return index === 0;
+        //       },
+        //     },
 
-            {
-              label: "删除",
-              icon: "el-icon-remove-outline",
-              act: (row, rowIndex) => this.minusRow("syncNTP", row, rowIndex),
-              hide: true,
-              immediate: true,
-              validate: (row, index) => {
-                return this.form.syncNTP.length > 1;
-              },
-            },
-          ],
-        },
+        //     {
+        //       label: "删除",
+        //       icon: "el-icon-remove-outline",
+        //       act: (row, rowIndex) => this.minusRow("syncNTP", row, rowIndex),
+        //       hide: true,
+        //       immediate: true,
+        //       validate: (row, index) => {
+        //         return this.form.syncNTP.length > 1;
+        //       },
+        //     },
+        //   ],
+        // },
       },
 
       configTrapTable: {
@@ -1080,6 +1080,8 @@ export default {
       this.getCredential();
       this.getPorts();
       this.form = JSON.parse(JSON.stringify(initForm));
+      this.tabValue = "ssh";
+      this.controlTab = "openPort";
     },
 
     getCredential() {
@@ -1193,11 +1195,15 @@ export default {
       if (!str) {
         return "";
       }
-      let name = str.split("-");
-      name = name[0];
-      name = name.split("Port:");
-      name[0] = name[0].replace("Module:", "");
-      name = parseInt(name[0]) + "/" + parseInt(name[1]);
+      let name = str;
+      if (name.includes("Module")) {
+        name = str.split("-");
+        name = name[0];
+        name = name.split("Port:");
+        name[0] = name[0].replace("Module:", "");
+        name = parseInt(name[0]) + "/" + parseInt(name[1]);
+      } else {
+      }
       return name;
     },
 

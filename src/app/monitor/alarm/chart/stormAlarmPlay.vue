@@ -94,7 +94,7 @@ export default {
       timer: null,
       tableConfig: {
         selectMode: false,
-        height: 630,
+        height: 590,
         cellStyleFun: ({ row, column, rowIndex, columnIndex }) => {
           if (
             (row.cpuException && column.property === "cpu") ||
