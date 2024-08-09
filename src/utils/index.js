@@ -201,6 +201,11 @@ export function joinArray({ data, symbol = ",", filterEmpty = false } = {}) {
   return data.join(symbol);
 }
 
+export function copySampleArray(data) {
+  data = getArray(data);
+  return JSON.parse(JSON.stringify(data));
+}
+
 /**
  * @param {Array} actual
  * @returns {Array}
