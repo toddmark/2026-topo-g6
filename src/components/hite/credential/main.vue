@@ -6,11 +6,11 @@
       v-if="ifEditMode"
       v-model="checkList"
     >
-      <el-checkbox-button
+      <el-checkbox
         v-for="(item, index) in options"
         :label="item.value"
         :key="item.value"
-        >{{ item.value }}</el-checkbox-button
+        >{{ item.value }}</el-checkbox
       >
     </hite-checkbox-group>
     <hite-form
@@ -454,6 +454,23 @@
                       v-model="data[item.value].parameters.port"
                       readonly="readonly"
                     ></hite-input>
+                  </hite-form-item>
+                </hite-col>
+
+                <hite-col
+                  :span="12"
+                >
+                  <hite-form-item
+                    label="特权模式密码"
+                    prop="parameters.enablePassword"
+                    key="parameters.enablePassword"
+                  >
+                    <hite-input-password
+                      v-model="data[item.value].parameters.enablePassword"
+                      placeholder=""
+                      maxlength="255"
+                      readonly="readonly"
+                    ></hite-input-password>
                   </hite-form-item>
                 </hite-col>
               </template>

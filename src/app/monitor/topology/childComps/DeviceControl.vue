@@ -60,10 +60,13 @@
                       ></hite-input>
                       <div class="show-button">
                         <hite-button-group>
-                          <el-tooltip content="测试" placement="bottom">
+                          <el-tooltip
+                            content="测试"
+                            placement="bottom"
+                            v-if="credentialData[item].id"
+                          >
                             <hite-button
                               class="test-btn"
-                              v-if="credentialData[item].id"
                               @click="
                                 reconnect({
                                   id: model.resourceId,
