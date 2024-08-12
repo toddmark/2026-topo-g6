@@ -276,6 +276,16 @@
                 </hite-row> -->
                 <hite-row>
                   <hite-col :span="24">
+                    <div class="header-show">
+                      <span class="detect-info">总计</span>
+                      <span class="detect-info">设备: {{ this.device }}</span>
+                      <span class="detect-info">端口: {{ this.port }}</span>
+                      <span class="detect-info">VLAN: {{ this.vlan }}</span>
+                    </div>
+                  </hite-col>
+                </hite-row>
+                <hite-row>
+                  <hite-col :span="24">
                     <hite-form-item label="监测点" class="storm-table-top">
                       <el-button
                         type="text"
@@ -301,11 +311,6 @@
                         v-if="!ifDetailMode"
                         >停用</el-button
                       >
-                      <div class="header-show">
-                        <span class="detect-info">设备: {{ this.device }}</span>
-                        <span class="detect-info">端口: {{ this.port }}</span>
-                        <span class="detect-info">VLAN: {{ this.vlan }}</span>
-                      </div>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="24">
