@@ -93,8 +93,31 @@
               <main class="content">
                 <hite-row>
                   <div class="net-storm-card clearfix">
+                    <span class="title">指标选择</span>
+                    <hite-col :span="24">
+                      <hite-form-item
+                        label="设备指标"
+                        class="el-form-item-with-ckb el-form-item-checkboxs"
+                      >
+                        <hite-checkbox
+                          v-for="item in indicatorCheckList"
+                          :label="item.label"
+                          :key="item.key"
+                          :disabled="ifDetailMode"
+                          v-model="form[item.key]"
+                        >
+                          <span class="checkbox-label" :title="item.label">{{
+                            item.label
+                          }}</span>
+                        </hite-checkbox>
+                      </hite-form-item>
+                    </hite-col>
+                  </div>
+                </hite-row>
+                <hite-row v-show="ifShowResourceIndicator">
+                  <div class="net-storm-card clearfix">
                     <span class="title">设备指标</span>
-                    <hite-col :span="12">
+                    <hite-col v-show="form.cpuEnable" :span="12">
                       <hite-form-item
                         label="CPU平均使用率(%)"
                         class="el-form-item-with-ckb"
@@ -113,15 +136,7 @@
                         ></el-input-number>
                       </hite-form-item>
                     </hite-col>
-                    <hite-col :span="12">
-                      <hite-form-item label="Ping状态">
-                        <el-checkbox
-                          :disabled="ifDetailMode"
-                          v-model="form.connectedEnable"
-                        ></el-checkbox>
-                      </hite-form-item>
-                    </hite-col>
-                    <hite-col :span="12">
+                    <hite-col v-show="form.inPktEnable" :span="12">
                       <hite-form-item
                         label="端口入广播包(pps)"
                         class="el-form-item-with-ckb"
@@ -140,7 +155,7 @@
                         ></el-input-number>
                       </hite-form-item>
                     </hite-col>
-                    <hite-col :span="12">
+                    <hite-col v-show="form.outPktEnable" :span="12">
                       <hite-form-item
                         label="端口出广播包(pps)"
                         class="el-form-item-with-ckb"
@@ -159,7 +174,7 @@
                         ></el-input-number>
                       </hite-form-item>
                     </hite-col>
-                    <hite-col :span="12">
+                    <hite-col v-show="form.inDiscardEnable" :span="12">
                       <hite-form-item
                         label="端口入丢包数(pps)"
                         class="el-form-item-with-ckb"
@@ -178,7 +193,7 @@
                         ></el-input-number>
                       </hite-form-item>
                     </hite-col>
-                    <hite-col :span="12">
+                    <hite-col v-show="form.outDiscardEnable" :span="12">
                       <hite-form-item
                         label="端口出丢包数(pps)"
                         class="el-form-item-with-ckb"
@@ -202,7 +217,7 @@
                 <hite-row>
                   <div class="net-storm-card clearfix">
                     <span class="title">采集器指标</span>
-                    <hite-col :span="12">
+                    <hite-col v-show="form.collectorInPktEnable" :span="12">
                       <hite-form-item label="接收广播包(pps)">
                         <el-input-number
                           :disabled="ifDetailMode"
@@ -560,6 +575,7 @@ import resourceService from "@/api/cmdb/resourceService";
 import noticeMethodService from "@/api/monitor/noticeMethodService";
 import server from "@/api/server";
 import AlarmInput from "@/app/components/alarm/input";
+import { getIndicatorCheckList, resourceIndicatorKeys } from "./utils/config";
 
 export default {
   name: "HportalNetStomAddOrEdit",
@@ -781,6 +797,7 @@ export default {
       noticeMethodOptions: [],
       selectedLabel: "系统默认采集器",
       linkLabelSort: false,
+      indicatorCheckList: getIndicatorCheckList(),
     };
   },
 
@@ -844,6 +861,9 @@ export default {
     // 是否是详情只读模式
     ifDetailMode() {
       return this.$route.name.includes("Preview");
+    },
+    ifShowResourceIndicator() {
+      return resourceIndicatorKeys.some((key) => Boolean(this.form[key]));
     },
   },
 
@@ -1559,6 +1579,11 @@ export default {
       .el-input-number {
         width: 100% !important;
       }
+    }
+  }
+  .el-form-item-checkboxs {
+    .el-form-item__content {
+      height: 32px;
     }
   }
 }
