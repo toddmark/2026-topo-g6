@@ -185,6 +185,43 @@
                       ></hite-input>
                     </hite-form-item>
                   </hite-col>
+                  <hite-col
+                    :span="6"
+                    v-if="
+                      [
+                        'ssh',
+                        'telnet',
+                      ].includes(credentialData[item].protocol)
+                    "
+                  >
+                    <hite-form-item
+                      label="特权模式密码"
+                      prop="parameters.enablePassword"
+                      key="parameters.enablePassword"
+                    >
+                      <hite-input-password
+                        v-if="
+                          protocolInputType[
+                            `${credentialData[item].protocol}EnablePwd`
+                          ] === 'password'
+                        "
+                        v-model="credentialData[item].parameters.enablePassword"
+                        readonly="readonly"
+                        :ref="`${credentialData[item].protocol}-enablePassword`"
+                      ></hite-input-password>
+                      <hite-input
+                        v-else
+                        :type="
+                          protocolInputType[
+                            `${credentialData[item].protocol}EnablePwd`
+                          ]
+                        "
+                        v-model="credentialData[item].parameters.enablePassword"
+                        readonly="readonly"
+                        :ref="`${credentialData[item].protocol}-enablePassword`"
+                      ></hite-input>
+                    </hite-form-item>
+                  </hite-col>
 
                   <hite-col :span="6">
                     <hite-form-item
@@ -653,6 +690,11 @@ export default {
       ) {
         protocolInputType[`${option.value}User`] = "password";
         protocolInputType[`${option.value}Pwd`] = "password";
+        if(["ssh", "telnet"].includes(
+          option.value
+        )) {
+          protocolInputType[`${option.value}EnablePwd`] = "password";
+        }
       } else {
         protocolInputType[option.value] = "password";
       }
