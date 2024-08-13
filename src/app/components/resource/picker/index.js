@@ -2,10 +2,11 @@ import formService from "@/api/form/formService";
 import formDataService from "@/api/form/formDataService.js";
 import resourceService from "@/api/cmdb/resourceService";
 import formBody from "@/app/form/running/body.vue";
+import formList from "../list/index.vue";
 import { getObject, isObject } from "@/utils/index";
 
 export default {
-  components: { formBody },
+  components: { formBody,formList },
   model: {
     prop: ["value"],
     event: ["change"],
@@ -19,10 +20,6 @@ export default {
     ignore: {
       require: false,
       default: "Subnet,device"
-    },
-    limited: {
-      require: false,
-      default: ""
     },
     filters: {
       required: false,
@@ -379,10 +376,6 @@ export default {
 
       if (this.ignore != null && this.ignore.length > 0) {
         filters.push(this.__newFilter({ column: "metaClass", comparison: "N_I", params: this.ignore }));
-      }
-
-      if (this.limited != null && this.limited.length > 0) {
-        filters.push(this.__newFilter({ column: "metaClass", comparison: "IN", params: this.limited }));
       }
 
       if (this.filters != null) {
