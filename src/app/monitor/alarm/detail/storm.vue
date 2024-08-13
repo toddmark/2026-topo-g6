@@ -95,6 +95,9 @@
                 </template>
               </hite-static-table>
             </hite-form-item>
+            <hite-form-item label="">
+              <guess :alarm="form"></guess>
+            </hite-form-item>
           </main>
         </hite-collapse-item>
 
@@ -380,6 +383,7 @@ import utils from "@/utils/utils.js";
 import AlarmLabel from "@/app/components/alarm/label";
 import samplingSelect from "@/app/components/sampling-select/index.vue";
 import FishboneChart from "@/app/monitor/alarm/detail/fishbone-chart.vue";
+import guess from "./guess.vue";
 
 import {
   ensureLineLeftPosition,
@@ -391,6 +395,7 @@ export default {
     AlarmLabel,
     samplingSelect,
     FishboneChart,
+    guess,
   },
   inject: ["formData"],
   data() {
