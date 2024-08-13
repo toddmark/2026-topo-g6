@@ -223,7 +223,7 @@ export default {
       },
       tableConfig: {
         selectMode: false,
-        height: 700,
+        tableHeight: undefined,
         refresh: {
           topics: "",
         },
@@ -525,7 +525,7 @@ export default {
         } else {
           this.$errorTip(message)
         }
-
+        this.tableConfig.tableHeight = this.$refs.topoContainer?.clientHeight
       });
     },
 
@@ -725,9 +725,14 @@ export default {
 
 <style lang="scss" scoped>
 .alarm-replay {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
   .graph-container {
-    width: calc(100% - 600px);
-    height: calc(100vh - 120px);
+    // width: calc(100% - 600px);
+    // height: calc(100vh - 120px);
+    height: 100%;
+    flex: 1;
     border-right: 1px solid var(--basic-border-color);
     margin-right: -1px;
   }
@@ -818,6 +823,8 @@ export default {
     justify-content: space-between;
   }
   .alarm-container {
+    flex: 1;
+    overflow: hidden;
     display: flex;
   }
 }
