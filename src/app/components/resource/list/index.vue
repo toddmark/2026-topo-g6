@@ -1,10 +1,15 @@
 <template>
-  <hite-main-table ref="table" v-model="config" :page="page" @load="loadPage" :readonly="readonly"
-    @selectionChange="selectionChange">
+  <hite-main-table
+    ref="table"
+    v-model="config"
+    :page="page"
+    @load="loadPage"
+    :readonly="readonly"
+    @selectionChange="selectionChange"
+  >
   </hite-main-table>
 </template>
-<script src="./index.js">
-</script>
+<script src="./index.js"></script>
 
 <style lang="scss" scoped>
 .resource-picker {

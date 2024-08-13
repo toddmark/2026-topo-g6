@@ -206,6 +206,14 @@ export function copySampleArray(data) {
   return JSON.parse(JSON.stringify(data));
 }
 
+export function list2Map({ list, key }) {
+  return list.reduce((map, item) => {
+    map.set(item[key], item);
+    return map;
+  }, new Map());
+}
+
+
 /**
  * @param {Array} actual
  * @returns {Array}
