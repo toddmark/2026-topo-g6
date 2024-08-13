@@ -237,9 +237,10 @@ export default {
         config.visible = true;
         this.act = config;
       } else if (name === "ssh") {
-        const { username: userName, password, port, protocol } = row.parameters;
+        const { username: userName, password, enablePassword, port, protocol } = row.parameters;
         config.params.userName = userName;
         config.params.password = password;
+        config.params.enablePassword = enablePassword;
         config.params.port = port;
         config.params.protocol = protocol;
 
