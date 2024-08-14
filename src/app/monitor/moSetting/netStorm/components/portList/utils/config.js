@@ -6,6 +6,7 @@ export const getPortTableConfig = ({ vm }) => {
       {
         name: "portLabel",
         label: "端口",
+        width: 140,
         sortable: false,
       },
       {
@@ -16,7 +17,11 @@ export const getPortTableConfig = ({ vm }) => {
       {
         name: "_peerIp",
         label: "对端IP",
-        widthFixed: true,
+      },
+      {
+        name: "_peerResCls",
+        label: "对端设备类型",
+        type: "meta",
       },
     ],
     operation: {

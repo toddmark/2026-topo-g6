@@ -183,6 +183,11 @@ export function splitString({ data, symbol = ",", defaultValue = [] } = {}) {
   return data;
 }
 
+export function trimString(data) {
+  data = getString(data);
+  return data.trim();
+}
+
 export function callFunction(func, defaultValue) {
   if (typeof func === "function") {
     defaultValue = func();

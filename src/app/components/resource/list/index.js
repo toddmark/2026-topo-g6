@@ -60,6 +60,7 @@ export default {
           } else {
             this.config.selectMode = "single";
           }
+          this.$refs.table.reloadData();
         } else {
           this.$error("加载表单失败", res);
         }

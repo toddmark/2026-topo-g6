@@ -4,6 +4,7 @@
     class="add-port-dialog common-dialog"
     :visible.sync="visible"
     width="60%"
+    top="6vh"
     @close="close"
   >
     <div class="dialog-content" v-loading="loading">

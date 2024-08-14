@@ -12,13 +12,13 @@ import AlarmInput from "@/app/components/alarm/input";
 import { formatStormNodeConfigList } from "./utils/format";
 
 import ResourceTabs from "./components/resourceTabs/index.vue";
-
 import {
   getDefaultForm,
   getIndicatorCheckList,
   getTestResultTable,
   resourceIndicatorKeys,
 } from "./utils/config";
+import { getDevice, getPort, getAllVlanList } from "./utils/index";
 
 export default {
   name: "NetStormAddOrEdit",
@@ -49,39 +49,25 @@ export default {
       testBeeperResult: "",
       testResultForm: {},
       testResultTable: getTestResultTable(),
+      resourceId: this.$route.params.resourceId,
+      id: this.$route.params.id,
     };
   },
   computed: {
     device() {
-      const enableDevice = this.stormNodeConfigList.filter(
-        (item) => item.enable
-      );
-      const trueDevice = Array.from(
-        new Set(enableDevice.map((item) => item.resourceId))
-      );
-      return trueDevice.length;
+      const { stormNodeConfigList, form } = this;
+      return getDevice({ stormNodeConfigList, form });
     },
     port() {
-      const enableDevice = this.stormNodeConfigList.filter(
-        (item) => item.enable && item.portLabel
-      );
-      return enableDevice.length;
+      const { stormNodeConfigList, form } = this;
+      return getPort({ stormNodeConfigList, form });
+    },
+    allVlanList() {
+      const { stormNodeConfigList } = this;
+      return getAllVlanList({ stormNodeConfigList });
     },
     vlan() {
-      const enableDevice = this.stormNodeConfigList.filter(
-        (item) => item.enable && item.portVlan
-      );
-
-      let allVlan = [];
-      enableDevice.forEach((item) => {
-        if (item.portVlan.includes(",")) {
-          allVlan = allVlan.concat(item.portVlan.split(","));
-        } else {
-          allVlan.push(item.portVlan);
-        }
-      });
-
-      return new Set(allVlan).size;
+      return this.allVlanList.length;
     },
     // 是否是新增模式
     ifAddMode() {
@@ -128,9 +114,7 @@ export default {
     }
   },
   mounted() {
-    const { resourceId } = this.$route.params;
-
-    if (resourceId) {
+    if (this.resourceId) {
       this.form.label = "拓扑快捷创建";
       // todo ...request resource
     } else {
@@ -181,8 +165,7 @@ export default {
       });
     },
     getDetail() {
-      const id = this.$route.params.id;
-      return stormService.getInfo(id).then(async (res) => {
+      return stormService.getInfo(this.id).then(async (res) => {
         if (res.status === 200) {
           this.form = res.data;
           const { stormNodeConfigList, resourceLinks } =
@@ -225,23 +208,24 @@ export default {
             message: "保存成功",
             type: "success",
           });
-          this.getDetail().then(() => {
-            this.$nextTick(() => {
-              this.unsave = false;
+
+          if (this.ifEditMode) {
+            this.getDetail().then(() => {
+              this.$nextTick(() => {
+                this.unsave = false;
+              });
             });
-          });
-          if (res.data) {
-            if (!this.form.id) {
-              this.$toPage(
-                {
-                  name: "stormSettingEdit",
-                  params: {
-                    id: res.data.id,
-                  },
+          } else {
+            // after add successfully
+            this.$toPage(
+              {
+                name: "stormSettingEdit",
+                params: {
+                  id: res.data.id,
                 },
-                true
-              );
-            }
+              },
+              true
+            );
           }
         } else {
           // this.$message.error(res.message);

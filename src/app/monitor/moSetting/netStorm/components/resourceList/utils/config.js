@@ -19,12 +19,14 @@ export const getResourceTableConfig = ({ vm }) => {
       {
         name: "portLabel",
         label: "端口",
+        width: 300,
         type: "template",
         sortable: false,
       },
       {
         name: "portVlan",
         label: "Vlan",
+        width: 100,
         type: "template",
         sortable: false,
       },
