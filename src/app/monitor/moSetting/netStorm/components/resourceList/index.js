@@ -40,13 +40,17 @@ export default {
     },
     joinValues({ portList, key }) {
       const list = [];
+      let record = new Map();
 
       portList.forEach((item) => {
         const value = item[key];
-        if (value != null && value != "") {
+        if (value != null && value != "" && !record.has(value)) {
           list.push(value);
+          record.set(value, true);
         }
       });
+
+      record = null;
 
       return list.join(", ");
     },

@@ -22,11 +22,16 @@ export const queryPortList = async ({ vm, resourceId, selected = {} }) => {
       if (res.status == 200) {
         const rows = getArray(res.data.rows);
         const resource = getObject(rows[0]);
-        const portList = getArray(resource.ports).map((item) => {
-          item.portLabel = item.name;
-          item.portVlan = item.vlan;
-          return item;
-        });
+        const portList = getArray(resource.ports)
+          .filter((item) => {
+            return item.type !== "逻辑端口";
+          })
+          .map((item) => {
+            item.portLabel = item.name;
+            item.portVlan = item.vlan;
+            item.portIndex = item.index;
+            return item;
+          });
         result.list = portList.filter((port) => !selected.includes(port.id));
         result.res = res;
       } else {
