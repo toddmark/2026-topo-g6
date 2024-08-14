@@ -26,6 +26,22 @@ const page = (config) => {
   })
 }
 
+const pageObject = (args = {}) => {
+  const { data = {}, query = {} } = args;
+  const url = new URL(`http://localhost/api/v1/resource/object/page`);
+  
+  Object.keys(query).forEach((key) => {
+    const value = query[key];
+    url.searchParams.set(key, value);
+  });
+
+  return cmdbRequest({
+    url: `${url.pathname}${url.search}`,
+    method: 'post',
+    data,
+  })
+};
+
 const create = (data) => {
   return cmdbRequest({
     url: '/api/v1/resource/object',
@@ -264,6 +280,7 @@ const securityConfig = (data) => {
 export default {
   tree,
   page,
+  pageObject,
   create,
   update,
   deletes,
