@@ -12,13 +12,13 @@ import AlarmInput from "@/app/components/alarm/input";
 import { formatStormNodeConfigList } from "./utils/format";
 
 import ResourceTabs from "./components/resourceTabs/index.vue";
-
 import {
   getDefaultForm,
   getIndicatorCheckList,
   getTestResultTable,
   resourceIndicatorKeys,
 } from "./utils/config";
+import { getDevice, getPort, getAllVlanList } from "./utils/index";
 
 export default {
   name: "NetStormAddOrEdit",
@@ -55,29 +55,19 @@ export default {
   },
   computed: {
     device() {
-      return this.stormNodeConfigList.length;
+      const { stormNodeConfigList, form } = this;
+      return getDevice({ stormNodeConfigList, form });
     },
     port() {
-      const enableDevice = this.stormNodeConfigList.filter(
-        (item) => item.enable && item.portLabel
-      );
-      return enableDevice.length;
+      const { stormNodeConfigList, form } = this;
+      return getPort({ stormNodeConfigList, form });
+    },
+    allVlanList() {
+      const { stormNodeConfigList } = this;
+      return getAllVlanList({ stormNodeConfigList });
     },
     vlan() {
-      const enableDevice = this.stormNodeConfigList.filter(
-        (item) => item.enable && item.portVlan
-      );
-
-      let allVlan = [];
-      enableDevice.forEach((item) => {
-        if (item.portVlan.includes(",")) {
-          allVlan = allVlan.concat(item.portVlan.split(","));
-        } else {
-          allVlan.push(item.portVlan);
-        }
-      });
-
-      return new Set(allVlan).size;
+      return this.allVlanList.length;
     },
     // 是否是新增模式
     ifAddMode() {

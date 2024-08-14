@@ -64,7 +64,7 @@ export const queryPortListWithPeerIp = async ({ vm, resourceId, selected }) => {
       } else if (link.toId === resourceId) {
         if (portMap.has(link.toIndex)) {
           portMap.get(link.toIndex)._peerIp = link.fromIp;
-          portMap.get(link.fromIndex)._peerResCls = link.fromClass;
+          portMap.get(link.toIndex)._peerResCls = link.fromClass;
         }
       }
     });
