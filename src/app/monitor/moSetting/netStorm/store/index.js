@@ -1,7 +1,7 @@
 // 引入vue
 import Vue from "vue";
 
-import { list2Map } from "@/utils/index";
+import { getArray, list2Map } from "@/utils/index";
 import { findResource } from "../utils/storeUtil";
 
 // 创建state对象，使用observable让state对象可响应
@@ -15,7 +15,7 @@ export const resourceMutations = {
   },
   add({ list }) {
     list.forEach((item) => {
-      item.portList = [];
+      item.portList = getArray(item.portList);
       state.resourceList.push(item);
     });
   },
