@@ -23,8 +23,15 @@
       element-loading-text=" "
       element-loading-spinner=" "
     >
-      <hite-button type="default" @click="close">取消</hite-button>
-      <hite-button @click="confirm">确定</hite-button>
+      <hite-button type="default" @click="close"
+        >取消</hite-button
+      >
+      <hite-button :loading="btnLoading" @click="addSwitchAndPorts"
+        >添加交换机和互联端口</hite-button
+      >
+      <hite-button @click="addSwitch"
+        >添加交换机</hite-button
+      >
     </div>
   </hite-dialog>
 </template>

@@ -1,4 +1,4 @@
-import { state, resourceMutations } from "../../store/index";
+import { state, resourceMutations, linkMutations } from "../../store/index";
 import PortList from "../portList/index.vue";
 import AddResourceDialog from "../addResourceDialog/index.vue";
 import { getResourceTableConfig } from "./utils/config";
@@ -27,8 +27,9 @@ export default {
     openAddResourceDialog() {
       this.addResourceDialogVisible = true;
     },
-    addResource(list) {
-      resourceMutations.add({ list });
+    addResource({ resourceList, resourceLinks }) {
+      resourceMutations.add({ list: resourceList });
+      linkMutations.add({ list: resourceLinks });
     },
     singleDeleteResource(row) {
       resourceMutations.delete({ list: [row] });

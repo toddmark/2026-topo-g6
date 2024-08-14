@@ -260,7 +260,10 @@
                   </hite-col>
                 </hite-row>
                 <hite-row>
-                  <resource-tabs :resourceList="stormNodeConfigList" />
+                  <resource-tabs
+                    :resourceList="stormNodeConfigList"
+                    :resourceLinks="resourceLinks"
+                  />
                 </hite-row>
               </main>
             </hite-collapse-item>

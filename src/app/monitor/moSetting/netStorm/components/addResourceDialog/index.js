@@ -1,4 +1,5 @@
 import ResourceList from "@/app/components/resource/list/index.vue";
+import { queryLinkData } from "./utils/request";
 
 export default {
   name: "AddResourceDialog",
@@ -30,6 +31,7 @@ export default {
   data() {
     return {
       loading: false,
+      btnLoading: false,
       selection: [],
     };
   },
@@ -37,8 +39,33 @@ export default {
     close() {
       this.visible = false;
     },
-    confirm() {
-      const selection = this.selection.map((item) => {
+    async addSwitchAndPorts() {
+      if (this.selection.length === 0) return;
+
+      this.btnLoading = true;
+
+      let { list: resourceList, linkList: resourceLinks } = await queryLinkData(
+        {
+          selection: this.selection,
+          vm: this,
+        }
+      );
+
+      this.btnLoading = false;
+
+      if (resourceList.length === 0) {
+        return;
+      }
+
+      this.$emit("confirm", { resourceList, resourceLinks });
+      this.close();
+    },
+    async addSwitch() {
+      if (this.selection.length === 0) return;
+
+      this.btnLoading = true;
+
+      const stormNodeConfigList = this.selection.map((item) => {
         item = { ...item };
         item.resourceLabel = item.label;
         item.resourceIp = item.ip;
@@ -47,7 +74,16 @@ export default {
         item.resourceClass = item.metaClass;
         return item;
       });
-      this.$emit("confirm", selection);
+
+      const { stormNodeConfigList: resourceList, resourceLinks } =
+        await formatStormNodeConfigList({
+          stormNodeConfigList,
+          vm,
+        });
+
+      this.btnLoading = false;
+
+      this.$emit("confirm", { resourceList, resourceLinks });
       this.close();
     },
     selectionChange(selection) {
