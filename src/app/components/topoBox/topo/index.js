@@ -77,6 +77,7 @@ export default {
     },
     initEvents(config) {
       const { maxZoom = 1 } = config;
+      const event = this.$attrs.event;
 
       const graph = this.G6UtilIns.graph;
       const beforeLayoutHandler = () => {
@@ -102,9 +103,15 @@ export default {
         this.$emit("afterFirstRender");
       };
 
+
+
       graph.on("beforelayout", beforeLayoutHandler);
       graph.on("afterlayout", afterLayoutHanlder);
       graph.on("afterrender", afterRenderHanlder);
+
+      if (typeof event.nodeDblClick === 'function') {
+        graph.on("node:dblclick", event.nodeDblClick);
+      }
     },
     async changeSize() {
       const { rootDom, topoDom } = this.$refs;

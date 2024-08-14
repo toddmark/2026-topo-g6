@@ -8,7 +8,7 @@
       />
     </div>
     <div class="topo-container">
-      <Topo ref="topo" :data="{ edges, nodes }" />
+      <Topo ref="topo" :data="{ edges, nodes }" :event="topoEvent()" />
     </div>
 
     <div class="loading" v-show="loading">
@@ -19,6 +19,8 @@
         <div class="loading-text">{{ loadingText }}</div>
       </div>
     </div>
+
+    <port-list />
   </div>
 </template>
 <script src="./index.js"></script>
