@@ -6,6 +6,7 @@ export const getPortTableConfig = ({ vm }) => {
       {
         name: "portLabel",
         label: "端口",
+        width: 140,
         sortable: false,
       },
       {

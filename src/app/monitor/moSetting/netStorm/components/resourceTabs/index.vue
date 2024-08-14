@@ -3,7 +3,12 @@
     <el-tab-pane label="资源列表" name="resourceList" key="resourceList">
       <ResourceList />
     </el-tab-pane>
-    <el-tab-pane label="图表" name="resourceTopo" key="resourceTopo">
+    <el-tab-pane
+      v-if="resourceList.length > 0"
+      label="拓扑图"
+      name="resourceTopo"
+      key="resourceTopo"
+    >
       <ResourceTopo v-if="activeTab === 'resourceTopo'" />
     </el-tab-pane>
   </el-tabs>

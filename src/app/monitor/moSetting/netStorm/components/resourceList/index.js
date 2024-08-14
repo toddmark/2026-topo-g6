@@ -1,3 +1,4 @@
+import { trimString } from "@/utils/index";
 import { state, resourceMutations, linkMutations } from "../../store/index";
 import PortList from "../portList/index.vue";
 import AddResourceDialog from "../addResourceDialog/index.vue";
@@ -43,8 +44,8 @@ export default {
       let record = new Map();
 
       portList.forEach((item) => {
-        const value = item[key];
-        if (value != null && value != "" && !record.has(value)) {
+        const value = trimString(item[key]);
+        if (value != "" && !record.has(value)) {
           list.push(value);
           record.set(value, true);
         }
@@ -52,7 +53,7 @@ export default {
 
       record = null;
 
-      return list.join(", ");
+      return list.join("，");
     },
   },
 };
