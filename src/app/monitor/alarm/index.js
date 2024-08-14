@@ -61,7 +61,7 @@ export default {
             }
           }],
         operation: {
-          width: 70,
+          width: 72,
           actions: [
             {
               label: "确认", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index) => {
@@ -135,7 +135,7 @@ export default {
             }
           }],
         operation: {
-          width: 70,
+          width: 72,
           actions: [
             {
               label: "确认", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index) => {
@@ -195,7 +195,7 @@ export default {
           },
         ],
         operation: {
-          width: 70,
+          width: 72,
           actions: [
             {
               label: "确认", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index) => {
@@ -231,7 +231,7 @@ export default {
           }},
         ],
         operation:{
-          width: 70,
+          width: 72,
           actions: [
             {
               label: "确认", icon: "&#xe630;", act: this.ensureAlarm, permission: "monitor:alarm:recover", validate: (row, index) => {
