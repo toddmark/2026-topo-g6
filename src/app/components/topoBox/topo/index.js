@@ -17,6 +17,14 @@ export default {
       type: Object,
       default: () => ({}),
     },
+    labelColor: {
+      type: String,
+      default: "",
+    },
+    backgroundSet: {
+      type: Object,
+      default: () => {},
+    },
   },
   data() {
     return {
@@ -49,9 +57,7 @@ export default {
       const { topoDom: container, minimapDom: minimapContainer } = this.$refs;
       const width = container.scrollWidth;
       const height = container.scrollHeight || 500;
-      const _customConfig = getObject(this.initParams._customConfig);
-      const { labelColor } = _customConfig;
-      const backgroundSet = getObject(_customConfig.backgroundSet);
+      const { labelColor, backgroundSet } = this;
       const config = {
         container,
         minimapContainer,
@@ -103,13 +109,11 @@ export default {
         this.$emit("afterFirstRender");
       };
 
-
-
       graph.on("beforelayout", beforeLayoutHandler);
       graph.on("afterlayout", afterLayoutHanlder);
       graph.on("afterrender", afterRenderHanlder);
 
-      if (event && typeof event.nodeDblClick === 'function') {
+      if (event && typeof event.nodeDblClick === "function") {
         graph.on("node:dblclick", event.nodeDblClick);
       }
     },
