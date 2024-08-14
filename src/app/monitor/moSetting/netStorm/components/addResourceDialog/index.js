@@ -1,5 +1,5 @@
 import ResourceList from "@/app/components/resource/list/index.vue";
-import { queryLinkData } from "./utils/request";
+import { queryLinkData } from "../../utils/request";
 
 export default {
   name: "AddResourceDialog",
@@ -46,7 +46,7 @@ export default {
 
       let { list: resourceList, linkList: resourceLinks } = await queryLinkData(
         {
-          selection: this.selection,
+          resourceIds: this.selection.map((item) => item.id),
           vm: this,
         }
       );

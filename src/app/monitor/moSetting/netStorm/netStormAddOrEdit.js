@@ -10,6 +10,7 @@ import SamplingSelect from "@/app/components/sampling-select/index.vue";
 import AlarmInput from "@/app/components/alarm/input";
 
 import { formatStormNodeConfigList } from "./utils/format";
+import { queryLinkData } from "./utils/request";
 
 import ResourceTabs from "./components/resourceTabs/index.vue";
 import {
@@ -66,6 +67,11 @@ export default {
       const { stormNodeConfigList } = this;
       return getAllVlanList({ stormNodeConfigList });
     },
+    allVlanString() {
+      return this.allVlanList.length > 0
+        ? `(${this.allVlanList.join("、")})`
+        : "";
+    },
     vlan() {
       return this.allVlanList.length;
     },
@@ -116,7 +122,7 @@ export default {
   mounted() {
     if (this.resourceId) {
       this.form.label = "拓扑快捷创建";
-      // todo ...request resource
+      this.getQuickAddDetail();
     } else {
       if (this.ifDetailMode || this.ifEditMode) {
         this.getDetail().then(() => {
@@ -163,6 +169,16 @@ export default {
           this.$errorTip(res.message);
         }
       });
+    },
+    async getQuickAddDetail() {
+      const { list: stormNodeConfigList, linkList: resourceLinks } =
+        await queryLinkData({
+          resourceIds: this.resourceId,
+          vm: this,
+        });
+
+      this.stormNodeConfigList = stormNodeConfigList;
+      this.resourceLinks = resourceLinks;
     },
     getDetail() {
       return stormService.getInfo(this.id).then(async (res) => {

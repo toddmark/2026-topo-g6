@@ -255,7 +255,9 @@
                       <span class="detect-info">总计</span>
                       <span class="detect-info">设备: {{ this.device }}</span>
                       <span class="detect-info">端口: {{ this.port }}</span>
-                      <span class="detect-info">VLAN: {{ this.vlan }}</span>
+                      <span class="detect-info"
+                        >VLAN: {{ this.vlan }}{{ this.allVlanString }}</span
+                      >
                     </div>
                   </hite-col>
                 </hite-row>

@@ -49,9 +49,9 @@ export const getPort = ({ stormNodeConfigList, form }) => {
 };
 
 export const getAllVlanList = ({ stormNodeConfigList }) => {
-  const allVlanList = stormNodeConfigList.reduce((allVlanList, resource) => {
-    let record = new Map();
+  let record = new Map();
 
+  const allVlanList = stormNodeConfigList.reduce((allVlanList, resource) => {
     resource.portList.forEach((item) => {
       const value = trimString(item.portVlan);
       if (value != "" && !record.has(value)) {
@@ -60,10 +60,10 @@ export const getAllVlanList = ({ stormNodeConfigList }) => {
       }
     });
 
-    record = null;
-
     return allVlanList;
   }, []);
+
+  record = null;
 
   return allVlanList;
 };

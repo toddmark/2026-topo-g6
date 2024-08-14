@@ -1,5 +1,7 @@
 import resourceService from "@/api/cmdb/resourceService.js";
+import stormService from "@/api/monitor/netStormSetting.js";
 import { getArray } from "@/utils/index";
+import { formatStormNodeConfigList } from "./format";
 
 export const queryPhysicalLink = async ({ vm, resourceIds = [] }) => {
   const model = {
@@ -43,6 +45,49 @@ export const queryPhysicalLink = async ({ vm, resourceIds = [] }) => {
     .catch((err) => {
       this.$error("读取失败", err);
     });
+
+  return result;
+};
+
+export const queryLinkData = async ({ resourceIds, vm }) => {
+  const result = {
+    list: [],
+    linkList: [],
+    res: null,
+  };
+
+  try {
+    const res = await stormService.linkData({ resourceIds });
+
+    if (res.status === 200) {
+      let resourceList = getArray(res.data).reduce((list, item) => {
+        if (resourceIds.includes(item.resourceId)) {
+          // format item of portList
+          item.portList = getArray(item.portList).map((port) => {
+            port.portLabel = port.name;
+            port.portVlan = port.vlan;
+            port.portIndex = port.index;
+
+            return port;
+          });
+          list.push(item);
+        }
+
+        return list;
+      }, []);
+
+      const { stormNodeConfigList, resourceLinks } =
+        await formatStormNodeConfigList({
+          stormNodeConfigList: resourceList,
+          vm,
+        });
+
+      result.list = stormNodeConfigList;
+      result.linkList = resourceLinks;
+    }
+  } catch (err) {
+    console.error(err);
+  }
 
   return result;
 };
