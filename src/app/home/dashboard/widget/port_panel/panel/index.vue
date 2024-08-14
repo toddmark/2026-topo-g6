@@ -1005,7 +1005,8 @@ export default {
               y: dm.y,
               blankNode: true,
               portType: dm.type,
-              portData: null
+              portData: null,
+              panel: this.form.panel
             })
           }
         }
