@@ -19,8 +19,7 @@
         <div class="loading-text">{{ loadingText }}</div>
       </div>
     </div>
-
-    <port-list />
+    <portListDialog ref="portListDialog" />
   </div>
 </template>
 <script src="./index.js"></script>

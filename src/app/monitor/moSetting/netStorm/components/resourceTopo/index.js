@@ -6,16 +6,14 @@ import {
 } from "@/app/components/topoBox/utils/index";
 import Tool from "../topoTool/index.vue";
 import Topo from "@/app/components/topoBox/topo/index.vue";
-import PortList from "../portList";
 
 import { state } from "../../store/index";
 import { edgesToG6, nodesToG6 } from "./utils/index";
-
-
+import portListDialog from "../portListDialog/index.vue";
 
 export default {
   name: "ResourceTopo",
-  components: { Tool, Topo, PortList },
+  components: { Tool, Topo, portListDialog },
   data() {
     return {
       loading: false,
@@ -96,9 +94,8 @@ export default {
     topoEvent() {
       return {
         nodeDblClick: () => {
-          console.log('ggg',this.$refs.portList);
-          this.$refs.portList.openAddResourceDialog();
-          console.log("🚀 ~ topoEvent ~ this.$refs.portList:", this.$refs.portList)
+          console.log('!!',this.$refs.portListDialog);
+          this.$refs.portListDialog.toggleVisible();
         }
       }
     }
