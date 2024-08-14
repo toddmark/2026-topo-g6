@@ -6,13 +6,23 @@ export default {
   data() {
     return {
       visible: false,
+      list: [],
+      resourceId: null,
     }
   },
   methods: {
-    confirm() { },
-    close() { },
-    toggleVisible() {
+    confirm() {
+      this.toggleVisible();
+    },
+    close() {
+      this.toggleVisible();
+    },
+    toggleVisible(data) {
       this.visible = !this.visible;
+      if (this.visible && data) {
+        this.list = data.list;
+        this.resourceId = data.resourceId;
+      }
     }
   }
 };

@@ -8,7 +8,11 @@
     @close="close"
   >
     <div class="dialog-content">
-      <port-list ref="portList" />
+      <port-list
+        ref="portList"
+        :list="list"
+        :resourceId="resourceId"
+      />
     </div>
     <div
       slot="footer"
