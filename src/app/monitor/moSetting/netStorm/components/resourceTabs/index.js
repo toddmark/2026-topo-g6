@@ -1,4 +1,4 @@
-import { resourceMutations } from "../../store/index";
+import { resourceMutations, linkMutations } from "../../store/index";
 
 import ResourceList from "../resourceList/index.vue";
 import ResourceTopo from "../resourceTopo/index.vue";
@@ -11,11 +11,21 @@ export default {
       type: Array,
       default: () => [],
     },
+    resourceLinks: {
+      type: Array,
+      default: () => [],
+    },
   },
   watch: {
     resourceList: {
       handler(val) {
         resourceMutations.set(val);
+      },
+      immediate: true,
+    },
+    resourceLinks: {
+      handler(val) {
+        linkMutations.set(val);
       },
       immediate: true,
     },

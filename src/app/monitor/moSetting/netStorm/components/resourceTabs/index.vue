@@ -4,7 +4,7 @@
       <ResourceList />
     </el-tab-pane>
     <el-tab-pane label="图表" name="resourceTopo" key="resourceTopo">
-      <ResourceTopo />
+      <ResourceTopo v-if="activeTab === 'resourceTopo'" />
     </el-tab-pane>
   </el-tabs>
 </template>

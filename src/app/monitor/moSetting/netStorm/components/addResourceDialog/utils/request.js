@@ -5,6 +5,7 @@ import { getArray } from "@/utils/index";
 export const queryLinkData = async ({ selection, vm }) => {
   const result = {
     list: [],
+    linkList: [],
     res: null,
   };
 
@@ -30,10 +31,14 @@ export const queryLinkData = async ({ selection, vm }) => {
         return list;
       }, []);
 
-      result.list = await formatStormNodeConfigList({
-        stormNodeConfigList: resourceList,
-        vm,
-      });
+      const { stormNodeConfigList, resourceLinks } =
+        await formatStormNodeConfigList({
+          stormNodeConfigList: resourceList,
+          vm,
+        });
+
+      result.list = stormNodeConfigList;
+      result.linkList = resourceLinks;
     }
   } catch (err) {
     console.error(err);

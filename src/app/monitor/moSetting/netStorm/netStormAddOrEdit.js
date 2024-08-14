@@ -43,6 +43,7 @@ export default {
         jsonData,
       },
       stormNodeConfigList: [],
+      resourceLinks: [],
       testLoading: false,
       testResult: false,
       testBeeperResult: "",
@@ -184,10 +185,14 @@ export default {
       return stormService.getInfo(id).then(async (res) => {
         if (res.status === 200) {
           this.form = res.data;
-          this.stormNodeConfigList = await formatStormNodeConfigList({
-            stormNodeConfigList: this.form.stormNodeConfigList,
-            vm: this,
-          });
+          const { stormNodeConfigList, resourceLinks } =
+            await formatStormNodeConfigList({
+              stormNodeConfigList: this.form.stormNodeConfigList,
+              vm: this,
+            });
+
+          this.stormNodeConfigList = stormNodeConfigList;
+          this.resourceLinks = resourceLinks;
         } else {
           this.$errorTip(res.message);
         }

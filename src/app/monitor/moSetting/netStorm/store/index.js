@@ -7,6 +7,7 @@ import { findResource } from "../utils/storeUtil";
 // 创建state对象，使用observable让state对象可响应
 export const state = Vue.observable({
   resourceList: [],
+  resourceLinks: [],
 });
 
 export const resourceMutations = {
@@ -64,5 +65,16 @@ export const portMutations = {
     }
 
     deleteIdsMap = null;
+  },
+};
+
+export const linkMutations = {
+  set(list = []) {
+    state.resourceLinks = list;
+  },
+  add({ list }) {
+    list.forEach((item) => {
+      state.resourceLinks.push(item);
+    });
   },
 };

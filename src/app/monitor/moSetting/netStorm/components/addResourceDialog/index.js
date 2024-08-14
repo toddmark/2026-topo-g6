@@ -40,12 +40,16 @@ export default {
       this.visible = false;
     },
     async addSwitchAndPorts() {
+      if (this.selection.length === 0) return;
+
       this.btnLoading = true;
 
-      let { list: resourceList } = await queryLinkData({
-        selection: this.selection,
-        vm: this,
-      });
+      let { list: resourceList, linkList: resourceLinks } = await queryLinkData(
+        {
+          selection: this.selection,
+          vm: this,
+        }
+      );
 
       this.btnLoading = false;
 
@@ -53,11 +57,15 @@ export default {
         return;
       }
 
-      this.$emit("confirm", resourceList);
+      this.$emit("confirm", { resourceList, resourceLinks });
       this.close();
     },
-    addSwitch() {
-      const resourceList = this.selection.map((item) => {
+    async addSwitch() {
+      if (this.selection.length === 0) return;
+
+      this.btnLoading = true;
+
+      const stormNodeConfigList = this.selection.map((item) => {
         item = { ...item };
         item.resourceLabel = item.label;
         item.resourceIp = item.ip;
@@ -66,7 +74,16 @@ export default {
         item.resourceClass = item.metaClass;
         return item;
       });
-      this.$emit("confirm", resourceList);
+
+      const { stormNodeConfigList: resourceList, resourceLinks } =
+        await formatStormNodeConfigList({
+          stormNodeConfigList,
+          vm,
+        });
+
+      this.btnLoading = false;
+
+      this.$emit("confirm", { resourceList, resourceLinks });
       this.close();
     },
     selectionChange(selection) {
