@@ -93,9 +93,13 @@ export default {
 
     topoEvent() {
       return {
-        nodeDblClick: () => {
-          console.log('!!',this.$refs.portListDialog);
-          this.$refs.portListDialog.toggleVisible();
+        nodeDblClick: (evt) => {
+          const { item } = evt;
+          const model = item.getModel();
+          this.$refs.portListDialog.toggleVisible({
+            list: model.portList,
+            resourceId: model.resourceId,
+          });
         }
       }
     }
