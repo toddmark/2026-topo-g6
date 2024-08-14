@@ -878,6 +878,28 @@ export default {
         this.changeLoading(false);
       })
 
+      let updatingHull = false;
+      graph.on('afterupdateitem', (e) => {
+        if (this.currentHull && !updatingHull) {
+          setTimeout(() => {
+            updatingHull = false;
+            this.graph.removeHulls();
+            this.currentHull = this.graph.createHull({
+              id: "storm-hull",
+              type: "bubble",
+              members: this.currentHull.members,
+              padding: 10,
+              style: {
+                fill: "rgba(248, 64, 64, 0.1)",
+                stroke: "#F84040",
+              },
+            });
+          }, 200);
+
+          updatingHull = true;
+        }
+      });
+
       window.onresize = () => {
         if (!graph || graph.get('destroyed')) return;
         const container = document.getElementById("mountNode");
