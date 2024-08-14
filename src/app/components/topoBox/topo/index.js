@@ -22,7 +22,7 @@ export default {
     return {
       id: `topo-${uuid()}`,
       G6UtilIns: new G6Util(),
-      ifShowMinimap: false,
+      ifShowMinimap: true,
       topoResizeObserverUtil: new ResizeObserverUtil(),
     };
   },
@@ -109,7 +109,7 @@ export default {
       graph.on("afterlayout", afterLayoutHanlder);
       graph.on("afterrender", afterRenderHanlder);
 
-      if (typeof event.nodeDblClick === 'function') {
+      if (event && typeof event.nodeDblClick === 'function') {
         graph.on("node:dblclick", event.nodeDblClick);
       }
     },
