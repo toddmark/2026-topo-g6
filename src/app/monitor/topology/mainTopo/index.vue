@@ -196,6 +196,11 @@
       topics="topology_resource_working_state_change"
       @beep="listenNodeState"
     ></hite-beeper>
+    <hite-beeper
+      type="websocket"
+      topics="storm_topology_change"
+      @beep="socketGraphChange"
+    ></hite-beeper>
   </div>
 </template>
 
@@ -414,6 +419,7 @@ export default {
       lastSaveData: null,
       isSubnet: false,
       observerUtil: new ResizeObserverUtil(),
+      currentHull: null,
     };
   },
 
@@ -465,11 +471,14 @@ export default {
     //         workingState: "offline",
     //       },
     //     ],
+    //     storm_topology_change: [66, 67, 68, 563],
     //   };
     //   // this.listenWebsocket(mock);
     //   // this.listenLineColorStyle(mock);
-    //   this.listenLineDashStyle(mock);
+    //   // this.listenLineDashStyle(mock);
+    //   this.socketGraphChange(mock);
     // }, 4000);
+
     const isFixed = this.$$hiteConfig.topo.config.topoAlarm.fixed;
     if (!isFixed) {
       this.resizeObserver = new ResizeObserver((entries) => {
@@ -1915,6 +1924,35 @@ export default {
 
     socketGraphChange(val) {
       // console.log("🚀 ~ socketGraphChange ~ val:", val);
+      if (val.storm_topology_change) {
+        this.graph.removeHulls();
+        if (val.storm_topology_change.length > 0) {
+          const resourceIds = val.storm_topology_change;
+          const nodesIds = this.graph
+            .getNodes()
+            .filter((item) => {
+              const model = item.getModel();
+              if (resourceIds.includes(model.resourceId)) {
+                return true;
+              }
+            })
+            .map((item) => {
+              const model = item.getModel();
+              return model.id;
+            });
+
+          this.currentHull = this.graph.createHull({
+            id: "leafNode-hull1",
+            type: "bubble",
+            members: nodesIds,
+            padding: 10,
+            style: {
+              fill: "rgba(248, 64, 64, 0.1)",
+              stroke: "#F84040",
+            },
+          });
+        }
+      }
     },
 
     listenNodeState(val) {
