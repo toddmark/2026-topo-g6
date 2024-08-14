@@ -22,6 +22,7 @@ export const queryLinkData = async ({ selection, vm }) => {
           item.portList = getArray(item.portList).map((port) => {
             port.portLabel = port.name;
             port.portVlan = port.vlan;
+            port.portIndex = port.index;
 
             return port;
           });
