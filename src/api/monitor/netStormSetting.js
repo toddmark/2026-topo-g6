@@ -87,6 +87,15 @@ const playStormAlarmById = (alarmId) => {
   })
 }
 
+// 获取交换机互联端口
+const linkData = (data) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/storm/node/link/data',
+    method: 'post',
+    data,
+  })
+};
+
 export default {
   create,
   edit,
@@ -99,4 +108,5 @@ export default {
   stormAlarmPage,
   stormAlarmById,
   playStormAlarmById,
+  linkData,
 }
