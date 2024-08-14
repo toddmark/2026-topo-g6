@@ -62,18 +62,26 @@
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
+              <hite-form-item label="密码" prop="password" key="password">
+                <hite-input-password
+                  v-model="config.params.password"
+                  type="password"
+                  placeholder="请输入"
+                  :maxlength="255"
+                ></hite-input-password>
+              </hite-form-item>
+            </hite-col>
+            <hite-col :span="12">
               <hite-form-item label="采集器" prop="samplingId" key="samplingId">
                 <sampling-select
                   v-model="config.params.samplingId"
                 ></sampling-select>
               </hite-form-item>
             </hite-col>
-          </hite-row>
-          <hite-row :span="24" :gutter="20" style="margin-right: 25px">
             <hite-col :span="12">
-              <hite-form-item label="密码" prop="password" key="password">
+              <hite-form-item label="特权模式密码" prop="enablePassword" key="enablePassword">
                 <hite-input-password
-                  v-model="config.params.password"
+                  v-model="config.params.enablePassword"
                   type="password"
                   placeholder="请输入"
                   :maxlength="255"
@@ -257,10 +265,12 @@ export default {
         const parameters = getObject(credential.parameters);
         this.config.params.userName = parameters.username;
         this.config.params.password = parameters.password;
+        this.config.params.enablePassword = parameters.enablePassword;
         this.config.params.port = parameters.port;
       } else {
         this.config.params.userName = "";
         this.config.params.password = "";
+        this.config.params.enablePassword = "";
         this.config.params.port = void 0;
         this.$nextTick(() => {
           this.$refs.form.clearValidate();

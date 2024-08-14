@@ -552,6 +552,7 @@ export default {
           { name: "index", label: "端口索引", width: 100 },
           { name: "name", label: "端口名称", width: 100 },
           { name: "portType", label: "端口类型", type: 'enum', options: [{label: '电口', value: 1}, {label: '光口', value: 2},{label: '广电混合', value: 3}], width: 100 },
+          { name: "vlan", label: "VLAN", width: 100 },
           { name: "slotIndex", label: "插槽", width: 100 },
           { name: "ifAdminStatus", label: "管理状态", type: "template", enum: "port_admin_status", width: 100 },
           { name: "ifOperStatus", label: "运行状态", type: "template", enum: "port_status", width: 100 },
