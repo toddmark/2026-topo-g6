@@ -27,19 +27,23 @@ export default class G6Util {
     this.container = container;
     this.minimapContainer = minimapContainer;
 
+    const plugins = [];
     const grid = new G6.Grid({
       img: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIwIDBIMVYxSDIwVjBaIiBmaWxsPSIjREZERkRGIiBmaWxsLW9wYWNpdHk9IjAuNSIvPgo8cGF0aCBkPSJNMSAyMEwxIDBMMi4wMjY1NmUtMDYgMEwyLjAyNjU2ZS0wNiAyMEgxWiIgZmlsbD0iI0RGREZERiIgZmlsbC1vcGFjaXR5PSIwLjUiLz4KPC9zdmc+Cg==",
     });
-    const minimap = new G6.Minimap({
-      size: [200, 150],
-      container: minimapContainer,
-    });
+    plugins.push(grid);
+
+    if (minimapContainer) {
+      const minimap = new G6.Minimap({
+        size: [200, 150],
+        container: minimapContainer,
+      });
+      plugins.push(minimap);
+    }
 
     if (this.graph) {
       this.graph.destroy();
     }
-
-    const plugins = [grid, minimap];
 
     // 在组件挂载时创建图实例
     this.graph = new G6.Graph({
@@ -96,7 +100,11 @@ export default class G6Util {
       }
     }
 
-    this.container.style = containerStyle;
-    this.minimapContainer.style = minimapContainerStyle;
+    if (this.container) {
+      this.container.style = containerStyle;
+    }
+    if (this.minimapContainer) {
+      this.minimapContainer.style = minimapContainerStyle;
+    }
   };
 }

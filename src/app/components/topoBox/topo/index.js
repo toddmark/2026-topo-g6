@@ -25,6 +25,10 @@ export default {
       type: Object,
       default: () => {},
     },
+    miniMapSwitch: {
+      type: Boolean,
+      default: true,
+    },
   },
   data() {
     return {

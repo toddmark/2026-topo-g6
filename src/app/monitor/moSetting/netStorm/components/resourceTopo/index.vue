@@ -8,7 +8,12 @@
       />
     </div>
     <div class="topo-container">
-      <Topo ref="topo" :data="{ edges, nodes }" :event="topoEvent()" />
+      <Topo
+        ref="topo"
+        :data="{ edges, nodes }"
+        :miniMapSwitch="false"
+        :event="topoEvent()"
+      />
     </div>
 
     <div class="loading" v-show="loading">

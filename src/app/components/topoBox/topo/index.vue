@@ -2,6 +2,7 @@
   <div class="topo" ref="rootDom">
     <div :id="id" class="topo-canvas-container" ref="topoDom"></div>
     <div
+      v-if="miniMapSwitch"
       v-show="ifShowMinimap"
       id="minimap"
       class="minimap"
