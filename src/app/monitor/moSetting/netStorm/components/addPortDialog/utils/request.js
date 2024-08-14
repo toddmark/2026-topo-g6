@@ -53,16 +53,18 @@ export const queryPortListWithPeerIp = async ({ vm, resourceId, selected }) => {
 
   await Promise.all(promList).then((resList) => {
     const [{ list: phyLinkList }, { list: portList }] = resList;
-    let portMap = list2Map({ list: portList, key: "index" });
+    let portMap = list2Map({ list: portList, key: "portIndex" });
 
     phyLinkList.forEach((link) => {
       if (link.fromId === resourceId) {
         if (portMap.has(link.fromIndex)) {
           portMap.get(link.fromIndex)._peerIp = link.toIp;
+          portMap.get(link.fromIndex)._peerResCls = link.toClass;
         }
       } else if (link.toId === resourceId) {
         if (portMap.has(link.toIndex)) {
           portMap.get(link.toIndex)._peerIp = link.fromIp;
+          portMap.get(link.fromIndex)._peerResCls = link.fromClass;
         }
       }
     });

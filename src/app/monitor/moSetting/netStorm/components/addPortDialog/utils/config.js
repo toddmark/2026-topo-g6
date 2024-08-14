@@ -19,6 +19,11 @@ export const getPortTableConfig = ({ vm }) => {
         label: "对端IP",
         widthFixed: true,
       },
+      {
+        name: "_peerResCls",
+        label: "对端设备类型",
+        type: "meta",
+      },
     ],
   };
 };

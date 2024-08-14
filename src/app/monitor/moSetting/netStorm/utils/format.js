@@ -14,7 +14,7 @@ export const formatStormNodeConfigList = async ({
     return allPortList;
   }, []);
 
-  let portMap = list2Map({ list: allPortList, key: "index" });
+  let portMap = list2Map({ list: allPortList, key: "portIndex" });
   const resourceLinks = [];
 
   stormNodeConfigList.forEach((resource) => {
@@ -24,11 +24,13 @@ export const formatStormNodeConfigList = async ({
       if (link.fromId === resourceId) {
         if (portMap.has(link.fromIndex)) {
           portMap.get(link.fromIndex)._peerIp = link.toIp;
+          portMap.get(link.fromIndex)._peerResCls = link.toClass;
         }
         resourceLinks.push(link);
       } else if (link.toId === resourceId) {
         if (portMap.has(link.toIndex)) {
           portMap.get(link.toIndex)._peerIp = link.fromIp;
+          portMap.get(link.fromIndex)._peerResCls = link.fromClass;
         }
         resourceLinks.push(link);
       }
