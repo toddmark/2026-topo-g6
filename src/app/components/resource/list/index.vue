@@ -5,6 +5,7 @@
     :page="page"
     @load="loadPage"
     :readonly="readonly"
+    :immediate="false"
     @selectionChange="selectionChange"
   >
   </hite-main-table>
