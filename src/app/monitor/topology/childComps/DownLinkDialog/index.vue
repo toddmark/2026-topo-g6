@@ -18,6 +18,8 @@
           :data="config.topoData"
           :layoutMap="config.layoutMap"
           :initParams="config.initParams"
+          :labelColor="config.labelColor"
+          :backgroundSet="config.backgroundSet"
           @afterFirstLayout="afterFirstLayout"
           @toolClick="handleToolClick"
         />
@@ -133,11 +135,9 @@ export default {
       this.config.layoutMap = getLayoutMap(topoData);
       this.config.initParams = {
         layout: this.config.layoutMap.dagre,
-        _customConfig: {
-          labelColor: this.model?.style?.text?.color,
-          backgroundSet: this.topoConfig.backgroundSet,
-        },
       };
+      this.config.labelColor = this.model?.style?.text?.color;
+      this.config.backgroundSet = this.topoConfig.backgroundSet;
       this.config.loading = false;
     },
     dialogCloseHandler() {

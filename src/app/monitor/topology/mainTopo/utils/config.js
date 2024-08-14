@@ -5,6 +5,8 @@ export const getDownLinkConfig = () => {
     topoData: null,
     model: null,
     timeStamp: null,
+    labelColor: "",
+    backgroundSet: null,
   };
 
   return defaultDownLinkConfig;
