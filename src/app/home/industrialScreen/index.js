@@ -6,6 +6,7 @@ import IndustrialScreenHealth from "@/app/home/industrialScreen/health/index.vue
 import IndustrialScreenAlarm from "@/app/home/industrialScreen/alarm/index.vue";
 import IndustrialScreenTopo from "@/app/home/industrialScreen/topo/index.vue";
 import IndustrialScreenTopoRef from "@/app/home/industrialScreen/topoRef/index.vue";
+import IndustrialScreenTopoGt from "@/app/home/industrialScreen/topoGt/index.vue";
 import industrialScreenService from '@/api/home/industrialScreenService.js';
 import { debounce } from "lodash";
 
@@ -29,7 +30,8 @@ export default {
     IndustrialScreenAlarm7d,
     industrialScreenResourceCount,
     industrialScreenPerformanceTop5,
-    industrialScreenPerformance2Top10
+    industrialScreenPerformance2Top10,
+    IndustrialScreenTopoGt
   },
   computed: {},
   data() {

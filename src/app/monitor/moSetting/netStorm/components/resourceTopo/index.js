@@ -1,24 +1,22 @@
 import loadingJSON from "@/app/monitor/topology/g6Assets/loading.json";
 import { timeoutPromise } from "@/utils/index";
-import {
-  snapshot,
-  changeArrangementMode,
-} from "@/app/components/topoBox/utils/index";
-import Tool from "../topoTool/index.vue";
 import Topo from "@/app/components/topoBox/topo/index.vue";
 
-import { state } from "../../store/index";
+import { state, resourceMutations, linkMutations } from "../../store/index";
+import Tool from "../topoTool/index.vue";
+import PortListDialog from "../portListDialog/index.vue";
+import AddResourceDialog from "../addResourceDialog/index.vue";
 import { edgesToG6, nodesToG6 } from "./utils/index";
-import portListDialog from "../portListDialog/index.vue";
 
 export default {
   name: "ResourceTopo",
-  components: { Tool, Topo, portListDialog },
+  components: { Tool, Topo, PortListDialog, AddResourceDialog },
   data() {
     return {
       loading: false,
       lottieOptions: { jsonData: loadingJSON },
       loadingText: "",
+      addResourceDialogVisible: false,
     };
   },
   computed: {
@@ -29,17 +27,13 @@ export default {
       return state.resourceLinks;
     },
     edges() {
-      return edgesToG6(state.resourceLinks);
+      return edgesToG6({ edges: state.resourceLinks });
     },
     nodes() {
-      state.resourceList = state.resourceList.map(item => {
-        item.metaClass = item.resourceClass;
-        return {
-          ...item,
-          img: this.__getResourceIcon(item)
-        }
-      })
-      return nodesToG6(state.resourceList);
+      return nodesToG6({ nodes: state.resourceList, vm: this });
+    },
+    selected() {
+      return this.resourceList.map((item) => item.resourceId);
     },
   },
   methods: {
@@ -64,6 +58,9 @@ export default {
           break;
         case "fullscreen":
           topo.$refs.rootDom.requestFullscreen();
+          break;
+        case "addPhyNode":
+          this.addResourceDialogVisible = true;
           break;
         default:
           break;
@@ -100,8 +97,24 @@ export default {
             list: model.portList,
             resourceId: model.resourceId,
           });
-        }
-      }
-    }
+        },
+      };
+    },
+
+    addResource({ resourceList, resourceLinks }) {
+      resourceMutations.add({ list: resourceList });
+      linkMutations.add({ list: resourceLinks });
+
+      const newNodes = nodesToG6({ nodes: resourceList, vm: this });
+      const newEdges = edgesToG6({ edges: resourceLinks });
+
+      newNodes.forEach((node) => {
+        this.$refs.topo.G6UtilIns.graph.addItem("node", node);
+      });
+
+      newEdges.forEach((edge) => {
+        this.$refs.topo.G6UtilIns.graph.addItem("edge", edge);
+      });
+    },
   },
 };

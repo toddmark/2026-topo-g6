@@ -12,6 +12,8 @@
         ref="portList"
         :list="list"
         :resourceId="resourceId"
+        @add-port="addPort"
+        @delete-port="deletePort"
       />
     </div>
     <div
@@ -26,4 +28,8 @@
   </hite-dialog>
 </template>
 <script src="./index.js"></script>
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.dialog-content {
+  padding: 16px;
+}
+</style>

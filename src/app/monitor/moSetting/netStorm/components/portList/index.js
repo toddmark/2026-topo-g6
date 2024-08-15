@@ -1,4 +1,3 @@
-import { portMutations } from "../../store/index";
 import AddPortDialog from "../addPortDialog/index.vue";
 import { getPortTableConfig } from "./utils/config";
 
@@ -30,14 +29,17 @@ export default {
       this.addPortDialogVisible = true;
     },
     singleDeletePort(row) {
-      portMutations.delete({ resourceId: this.resourceId, list: [row] });
+      this.$emit("delete-port", { resourceId: this.resourceId, list: [row] });
     },
     batchDeletePort() {
       const selection = this.$refs.portTable.getSelection();
-      portMutations.delete({ resourceId: this.resourceId, list: selection });
+      this.$emit("delete-port", {
+        resourceId: this.resourceId,
+        list: selection,
+      });
     },
     addPort(list) {
-      portMutations.add({ resourceId: this.resourceId, list });
+      this.$emit("add-port", { resourceId: this.resourceId, list });
     },
   },
 };

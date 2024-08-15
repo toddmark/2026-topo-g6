@@ -24,7 +24,13 @@
         <div class="loading-text">{{ loadingText }}</div>
       </div>
     </div>
-    <portListDialog ref="portListDialog" />
+    <PortListDialog ref="portListDialog" />
+    <AddResourceDialog
+      v-if="addResourceDialogVisible"
+      v-model="addResourceDialogVisible"
+      :selected="selected"
+      @confirm="addResource"
+    />
   </div>
 </template>
 <script src="./index.js"></script>
@@ -36,7 +42,9 @@
   position: relative;
   border: 1px solid var(--basic-border-color);
   .topo-container {
+    border: 1px solid var(--basic-border-color);
     flex: 1;
+    overflow: hidden;
   }
   .loading {
     position: absolute;
