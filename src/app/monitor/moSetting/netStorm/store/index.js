@@ -54,17 +54,17 @@ export const portMutations = {
       return console.error("resource is not exist");
     }
 
-    let deleteIdsMap = list2Map({ list, key: "id" });
+    let deleteIndexMap = list2Map({ list, key: "portIndex" });
 
     // 倒序删除，使用splice方法触发vue更新
     for (let i = resource.portList.length - 1; i > -1; i--) {
       const item = resource.portList[i];
-      if (deleteIdsMap.get(item.id)) {
+      if (deleteIndexMap.get(item.portIndex)) {
         resource.portList.splice(i, 1);
       }
     }
 
-    deleteIdsMap = null;
+    deleteIndexMap = null;
   },
 };
 
