@@ -21,7 +21,7 @@
         <template v-slot:expand="expand">
           <port-list
             :list="expand.row.portList"
-            :resourceId="expand.row.resourceId"
+            :resource="expand.row"
             v-on="$listeners"
           />
         </template>

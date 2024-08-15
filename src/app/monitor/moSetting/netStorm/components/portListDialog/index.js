@@ -1,6 +1,6 @@
 import { portMutations } from "../../store/index";
 import PortList from "../portList/index.vue";
-import { list2Map } from "@/utils/index";
+import { list2Map, getObject } from "@/utils/index";
 
 export default {
   name: "portListDialog",
@@ -9,13 +9,19 @@ export default {
     return {
       visible: false,
       list: [],
-      resourceId: null,
+      model: null,
     };
+  },
+  computed: {
+    resourceId () {
+      const model = getObject(this.model);
+      return model.resourceId;
+    }
   },
   methods: {
     confirm() {
-      const { resourceId, list } = this;
-      portMutations.set({ resourceId, list });
+      const { model, list } = this;
+      this.$emit("confirm", { model, list });
       this.close();
     },
     close() {
@@ -25,7 +31,7 @@ export default {
       this.visible = !this.visible;
       if (this.visible && data) {
         this.list = JSON.parse(JSON.stringify(data.list));
-        this.resourceId = data.resourceId;
+        this.model = data.model;
       }
     },
     addPort({ list }) {

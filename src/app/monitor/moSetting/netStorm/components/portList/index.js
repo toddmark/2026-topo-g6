@@ -1,3 +1,4 @@
+import { getObject } from "@/utils/index";
 import AddPortDialog from "../addPortDialog/index.vue";
 import { getPortTableConfig } from "./utils/config";
 
@@ -9,8 +10,9 @@ export default {
       type: Array,
       default: () => [],
     },
-    resourceId: {
-      type: Number,
+    resource: {
+      type: Object,
+      default: () => ({}),
     },
   },
   data() {
@@ -23,13 +25,20 @@ export default {
     selected() {
       return this.list.map((item) => item.id);
     },
+    resourceId() {
+      const resource = getObject(this.resource);
+      return resource.resourceId;
+    },
   },
   methods: {
     openAddPortDialog() {
       this.addPortDialogVisible = true;
     },
     singleDeletePort(row) {
-      this.$emit("delete-port", { resourceId: this.resourceId, list: [row] });
+      this.$emit("delete-port", {
+        resourceId: this.resourceId,
+        list: [row],
+      });
     },
     batchDeletePort() {
       const selection = this.$refs.portTable.getSelection();
@@ -39,7 +48,10 @@ export default {
       });
     },
     addPort(list) {
-      this.$emit("add-port", { resourceId: this.resourceId, list });
+      this.$emit("add-port", {
+        resourceId: this.resourceId,
+        list,
+      });
     },
   },
 };

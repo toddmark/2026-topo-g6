@@ -24,7 +24,7 @@ export default {
     editor,
   },
   props: {
-    alarm: {
+    alarm: { 
       require: true
     }
   },
@@ -72,38 +72,21 @@ export default {
       this.showSC = false;
     },
     run(alarm, storm) {
-      let result = "";
+      let result = null;
       try {
         let scriptText = localStorage.getItem("storm");
         result = new Function("alarm", "storm", scriptText)(alarm, storm);
       } catch (err) {
         console.warn("run error", err);
       }
-      if (result == null || result == "") {
-        result = "溯源失败！"
-      }
-      this.result = "网络风暴疑似监测点:" + result;
-    },
-    test(alarm, storm) {
-      let result = "";
-      let list = storm.stormPlayNodeList;
-      if (list == null || list.length < 10) {
-        let idx = (alarm.alarmStatus == "RECOVER" && alarm.recoverReson == "AUTO_RECOVER") ? (list.length - 2) : (list.length - 1)
-        let point = list[idx];
-        result = getRes(point)
+      if (result == null) {
+        this.result = "溯源失败！";
+      } else if (result.status != 200) {
+        this.result = "溯源失败！" + (result.message || '');
       } else {
-
+        this.result = "网络风暴疑似触发点: " + result.data.join(", ");
       }
-      return result;
-      function getRes(point) {
-        debugger;
-        return "";
-
-      }
-      function eq(first, second) {
-
-      }
-    }
+    },
   },
 };
 </script>

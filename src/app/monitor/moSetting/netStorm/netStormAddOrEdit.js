@@ -8,9 +8,7 @@ import jsonData from "@/app/monitor/topology/g6Assets/loading.json";
 import ResourcePicker from "@/app/components/resource/picker/index.vue";
 import SamplingSelect from "@/app/components/sampling-select/index.vue";
 import AlarmInput from "@/app/components/alarm/input";
-
-import { formatStormNodeConfigList } from "./utils/format";
-import { queryLinkData } from "./utils/request";
+import { getObject } from "@/utils/index";
 
 import ResourceTabs from "./components/resourceTabs/index.vue";
 import {
@@ -20,6 +18,9 @@ import {
   resourceIndicatorKeys,
 } from "./utils/config";
 import { getDevice, getPort, getAllVlanList } from "./utils/index";
+import { formatStormNodeConfigList } from "./utils/format";
+import { queryLinkData } from "./utils/request";
+import { getZoom, getTranslate, getAllPositions } from "./utils/index";
 
 export default {
   name: "NetStormAddOrEdit",
@@ -262,6 +263,34 @@ export default {
           if (form.noticeMethodId === "") {
             form.noticeMethodId = null;
           }
+
+          const stormTopologyData = getObject(form.stormTopologyData);
+          const topology = getObject(stormTopologyData.topology);
+
+          stormTopologyData.topology = {
+            zoom: topology.zoom || null,
+            translate: topology.translate || null,
+            positions: topology.positions || null,
+          };
+
+          const refResourceTopo = this.$refs.resourceTabs.$refs.resourceTopo;
+
+          // 如果拓扑图已渲染
+          if (refResourceTopo) {
+            const { graph } = refResourceTopo.$refs.topo.G6UtilIns;
+            const zoom = getZoom({ graph });
+            const translate = getTranslate({ graph });
+            const positions = getAllPositions({ graph });
+
+            stormTopologyData.topology.zoom = zoom;
+            stormTopologyData.topology.translate = translate;
+            stormTopologyData.topology.positions = positions;
+          }
+
+          form.stormTopologyData =
+            Object.keys(stormTopologyData).length === 0
+              ? null
+              : stormTopologyData;
 
           if (form.id) {
             stormService.edit(form).then((res) => {

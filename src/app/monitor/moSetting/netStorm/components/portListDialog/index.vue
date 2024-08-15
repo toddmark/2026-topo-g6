@@ -11,7 +11,7 @@
       <port-list
         ref="portList"
         :list="list"
-        :resourceId="resourceId"
+        :resource="model"
         @add-port="addPort"
         @delete-port="deletePort"
       />

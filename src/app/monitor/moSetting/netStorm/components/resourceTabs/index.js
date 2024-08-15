@@ -1,4 +1,5 @@
 import {
+  state,
   resourceMutations,
   linkMutations,
   portMutations,
@@ -101,11 +102,32 @@ export default {
         }
       }, 0);
     },
+    updateGraphItem(params) {
+      // 等待渲染完成
+      setTimeout(() => {
+        if (this.$refs.resourceTopo) {
+          const { resourceId } = params;
+          const { graph } = this.$refs.resourceTopo.$refs.topo.G6UtilIns;
+          const resource = resourceMutations.get({ resourceId });
+          const item = graph.findById(getNodeId({ node: resource }));
+          const newNodes = nodesToG6({ nodes: [resource], vm: this });
+
+          newNodes.forEach((node) => {
+            this.$refs.resourceTopo.$refs.topo.G6UtilIns.graph.updateItem(
+              item,
+              node
+            );
+          });
+        }
+      });
+    },
     addPort(params) {
       portMutations.add(params);
+      this.updateGraphItem(params);
     },
     deletePort(params) {
       portMutations.delete(params);
+      this.updateGraphItem(params);
     },
   },
 };

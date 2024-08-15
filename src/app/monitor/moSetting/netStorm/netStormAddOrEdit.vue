@@ -241,6 +241,7 @@
                 </div>
                 <hite-row>
                   <resource-tabs
+                    ref="resourceTabs"
                     :resourceList="stormNodeConfigList"
                     :resourceLinks="resourceLinks"
                   />
