@@ -381,5 +381,8 @@ export default {
         });
       }
     },
+    handleNodeDragStart() {
+      this.unsave = true;
+    },
   },
 };

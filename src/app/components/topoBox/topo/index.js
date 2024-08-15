@@ -136,6 +136,10 @@ export default {
       if (event && typeof event.nodeDblClick === "function") {
         graph.on("node:dblclick", event.nodeDblClick);
       }
+
+      if (event && typeof event.nodeDragStart === "function") {
+        graph.on("node:dragstart", event.nodeDragStart);
+      }
     },
     setInitialView() {
       const graph = this.G6UtilIns.getGraph();

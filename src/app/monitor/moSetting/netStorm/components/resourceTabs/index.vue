@@ -25,6 +25,7 @@
         v-if="ifResourceTopoShown || activeTab === 'resourceTopo'"
         ref="resourceTopo"
         :topology="topology"
+        @node-drag-start="handleNodeDragStart"
       />
     </el-tab-pane>
   </el-tabs>

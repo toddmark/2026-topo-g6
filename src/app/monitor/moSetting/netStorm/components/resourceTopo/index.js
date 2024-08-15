@@ -115,6 +115,9 @@ export default {
             model,
           });
         },
+        nodeDragStart: (evt) => {
+          this.$emit("node-drag-start", evt);
+        },
       };
     },
 
