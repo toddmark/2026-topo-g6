@@ -33,4 +33,10 @@
   </div>
 </template>
 <script src="./index.js"></script>
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.btns {
+  border-left: 1px solid var(--basic-border-color);
+  border-right: 1px solid var(--basic-border-color);
+  padding: 0 12px;
+}
+</style>

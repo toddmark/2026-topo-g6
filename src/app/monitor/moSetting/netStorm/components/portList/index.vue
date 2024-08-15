@@ -22,4 +22,10 @@
   </div>
 </template>
 <script src="./index.js"></script>
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.btns {
+  border: 1px solid var(--basic-border-color);
+  border-bottom: none;
+  padding: 0 12px;
+}
+</style>

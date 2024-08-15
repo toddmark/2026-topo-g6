@@ -1,5 +1,5 @@
 <template>
-  <el-tabs v-model="activeTab" type="card">
+  <el-tabs class="resource-tabs" v-model="activeTab" type="card">
     <el-tab-pane label="资源列表" name="resourceList" key="resourceList">
       <ResourceList />
     </el-tab-pane>
@@ -14,4 +14,19 @@
   </el-tabs>
 </template>
 <script src="./index.js"></script>
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.resource-tabs {
+  ::v-deep {
+    .el-tabs__header {
+      margin-bottom: 0;
+    }
+  }
+  &.el-tabs.el-tabs--card {
+    ::v-deep {
+      .el-tabs__header .el-tabs__item.is-active {
+        border-bottom-color: var(--basic-border-color);
+      }
+    }
+  }
+}
+</style>

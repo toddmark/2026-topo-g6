@@ -94,173 +94,151 @@
             <hite-collapse-item title="参数设置" name="2">
               <main class="content">
                 <hite-row>
-                  <div class="net-storm-card clearfix">
-                    <span class="title">指标选择</span>
-                    <hite-col :span="24">
-                      <hite-form-item
-                        label="设备指标"
-                        class="el-form-item-with-ckb el-form-item-checkboxs"
+                  <hite-col :span="12">
+                    <hite-form-item
+                      label="风暴触发门限(%)"
+                      class="el-form-item-with-ckb"
+                    >
+                      <el-input-number
+                        :disabled="ifDetailMode"
+                        controls-position="right"
+                        :min="1"
+                        :max="100"
+                        v-model="form.stormRate"
+                      />
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="采集器">
+                      <samplingSelect
+                        @change="samplingSelectChange"
+                        :disabled="ifDetailMode"
+                        v-model="form.collectorId"
+                      ></samplingSelect>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="24">
+                    <hite-form-item
+                      label="设备指标"
+                      class="el-form-item-with-ckb el-form-item-checkboxs"
+                    >
+                      <hite-checkbox
+                        v-for="item in indicatorCheckList"
+                        :label="item.label"
+                        :key="item.key"
+                        :disabled="ifDetailMode"
+                        v-model="form[item.key]"
                       >
-                        <hite-checkbox
-                          v-for="item in indicatorCheckList"
-                          :label="item.label"
-                          :key="item.key"
-                          :disabled="ifDetailMode"
-                          v-model="form[item.key]"
-                        >
-                          <span class="checkbox-label" :title="item.label">{{
-                            item.label
-                          }}</span>
-                        </hite-checkbox>
-                      </hite-form-item>
-                    </hite-col>
-                  </div>
-                </hite-row>
-                <hite-row v-show="ifShowResourceIndicator">
-                  <div class="net-storm-card clearfix">
-                    <span class="title">设备指标</span>
-                    <hite-col v-show="form.cpuEnable" :span="12">
-                      <hite-form-item
-                        label="CPU平均使用率(%)"
-                        class="el-form-item-with-ckb"
-                      >
-                        <!-- <el-checkbox
+                        <span class="checkbox-label" :title="item.label">{{
+                          item.label
+                        }}</span>
+                      </hite-checkbox>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col v-show="form.inPktEnable" :span="12">
+                    <hite-form-item
+                      label="端口入广播包(pps)"
+                      class="el-form-item-with-ckb"
+                    >
+                      <el-input-number
+                        class="w95"
+                        controls-position="right"
+                        :disabled="ifDetailMode"
+                        v-model="form.inPkt"
+                        :min="0"
+                        :max="99999999"
+                      ></el-input-number>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col v-show="form.outPktEnable" :span="12">
+                    <hite-form-item
+                      label="端口出广播包(pps)"
+                      class="el-form-item-with-ckb"
+                    >
+                      <el-input-number
+                        class="w95"
+                        controls-position="right"
+                        :disabled="ifDetailMode"
+                        v-model="form.outPkt"
+                        :min="0"
+                        :max="99999999"
+                      ></el-input-number>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col v-show="form.inDiscardEnable" :span="12">
+                    <hite-form-item
+                      label="端口入丢包数(pps)"
+                      class="el-form-item-with-ckb"
+                    >
+                      <el-input-number
+                        class="w95"
+                        controls-position="right"
+                        :disabled="ifDetailMode"
+                        v-model="form.inDiscard"
+                        :min="0"
+                        :max="99999999"
+                      ></el-input-number>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col v-show="form.outDiscardEnable" :span="12">
+                    <hite-form-item
+                      label="端口出丢包数(pps)"
+                      class="el-form-item-with-ckb"
+                    >
+                      <el-input-number
+                        class="w95"
+                        controls-position="right"
+                        :disabled="ifDetailMode"
+                        v-model="form.outDiscard"
+                        :min="0"
+                        :max="99999999"
+                      ></el-input-number>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col v-show="form.cpuEnable" :span="12">
+                    <hite-form-item
+                      label="CPU平均使用率(%)"
+                      class="el-form-item-with-ckb"
+                    >
+                      <!-- <el-checkbox
                           :disabled="ifDetailMode"
                           v-model="form.cpuEnable"
                         ></el-checkbox> -->
-                        <el-input-number
-                          class="w95"
-                          controls-position="right"
-                          :disabled="ifDetailMode"
-                          v-model="form.cpu"
-                          :min="0"
-                          :max="100"
-                        ></el-input-number>
-                      </hite-form-item>
-                    </hite-col>
-                    <hite-col v-show="form.inPktEnable" :span="12">
-                      <hite-form-item
-                        label="端口入广播包(pps)"
-                        class="el-form-item-with-ckb"
-                      >
-                        <el-input-number
-                          class="w95"
-                          controls-position="right"
-                          :disabled="ifDetailMode"
-                          v-model="form.inPkt"
-                          :min="0"
-                          :max="99999999"
-                        ></el-input-number>
-                      </hite-form-item>
-                    </hite-col>
-                    <hite-col v-show="form.outPktEnable" :span="12">
-                      <hite-form-item
-                        label="端口出广播包(pps)"
-                        class="el-form-item-with-ckb"
-                      >
-                        <el-input-number
-                          class="w95"
-                          controls-position="right"
-                          :disabled="ifDetailMode"
-                          v-model="form.outPkt"
-                          :min="0"
-                          :max="99999999"
-                        ></el-input-number>
-                      </hite-form-item>
-                    </hite-col>
-                    <hite-col v-show="form.inDiscardEnable" :span="12">
-                      <hite-form-item
-                        label="端口入丢包数(pps)"
-                        class="el-form-item-with-ckb"
-                      >
-                        <el-input-number
-                          class="w95"
-                          controls-position="right"
-                          :disabled="ifDetailMode"
-                          v-model="form.inDiscard"
-                          :min="0"
-                          :max="99999999"
-                        ></el-input-number>
-                      </hite-form-item>
-                    </hite-col>
-                    <hite-col v-show="form.outDiscardEnable" :span="12">
-                      <hite-form-item
-                        label="端口出丢包数(pps)"
-                        class="el-form-item-with-ckb"
-                      >
-                        <el-input-number
-                          class="w95"
-                          controls-position="right"
-                          :disabled="ifDetailMode"
-                          v-model="form.outDiscard"
-                          :min="0"
-                          :max="99999999"
-                        ></el-input-number>
-                      </hite-form-item>
-                    </hite-col>
-                  </div>
-                </hite-row>
-                <hite-row>
-                  <div class="net-storm-card clearfix">
-                    <span class="title">采集器指标</span>
-                    <hite-col v-show="form.collectorInPktEnable" :span="12">
-                      <hite-form-item label="接收广播包(pps)">
-                        <el-input-number
-                          :disabled="ifDetailMode"
-                          controls-position="right"
-                          v-model="form.collectorInPkt"
-                          :readonly="ifDetailMode"
-                          :min="0"
-                          :max="99999999"
-                        ></el-input-number>
-                      </hite-form-item>
-                    </hite-col>
-                    <hite-col :span="12">
-                      <hite-form-item label="采集器">
-                        <samplingSelect
-                          @change="samplingSelectChange"
-                          :disabled="ifDetailMode"
-                          v-model="form.collectorId"
-                        ></samplingSelect>
-                      </hite-form-item>
-                    </hite-col>
-                  </div>
-                </hite-row>
-                <hite-row>
-                  <div class="net-storm-card clearfix">
-                    <span class="title">风暴触发设置</span>
-                    <hite-col :span="12">
-                      <hite-form-item
-                        label="风暴触发门限(%)"
-                        class="el-form-item-with-ckb"
-                      >
-                        <el-input-number
-                          :disabled="ifDetailMode"
-                          controls-position="right"
-                          :min="1"
-                          :max="100"
-                          v-model="form.stormRate"
-                        />
-                      </hite-form-item>
-                    </hite-col>
-                  </div>
+                      <el-input-number
+                        class="w95"
+                        controls-position="right"
+                        :disabled="ifDetailMode"
+                        v-model="form.cpu"
+                        :min="0"
+                        :max="100"
+                      ></el-input-number>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col v-show="form.collectorInPktEnable" :span="12">
+                    <hite-form-item label="接收广播包(pps)">
+                      <el-input-number
+                        :disabled="ifDetailMode"
+                        controls-position="right"
+                        v-model="form.collectorInPkt"
+                        :readonly="ifDetailMode"
+                        :min="0"
+                        :max="99999999"
+                      ></el-input-number>
+                    </hite-form-item>
+                  </hite-col>
                 </hite-row>
               </main>
             </hite-collapse-item>
-            <hite-collapse-item title="资源设置" name="3">
-              <main class="content">
-                <hite-row>
-                  <hite-col :span="24">
-                    <div class="header-show">
-                      <span class="detect-info">总计</span>
-                      <span class="detect-info">设备: {{ this.device }}</span>
-                      <span class="detect-info">端口: {{ this.port }}</span>
-                      <span class="detect-info"
-                        >VLAN: {{ this.vlan }}{{ this.allVlanString }}</span
-                      >
-                    </div>
-                  </hite-col>
-                </hite-row>
+            <hite-collapse-item title="资源监测" name="3">
+              <main class="content" style="padding-left: 86px">
+                <div class="header-show">
+                  <span class="detect-info detect-info-total">合计</span>
+                  <span class="detect-info">设备：{{ this.device }}</span>
+                  <span class="detect-info">端口：{{ this.port }}</span>
+                  <span class="detect-info"
+                    >VLAN：{{ this.vlan }}{{ this.allVlanString }}</span
+                  >
+                </div>
                 <hite-row>
                   <resource-tabs
                     :resourceList="stormNodeConfigList"
@@ -484,7 +462,13 @@
 
 .detect-info {
   color: var(--basic-font-color);
-  margin-right: 15px;
+  margin-right: 16px;
+  font-size: 14px;
+  line-height: 22px;
+  display: inline-block;
+}
+.detect-info-total {
+  margin-right: 14px;
 }
 .loading-icon {
   margin: 0 auto;
@@ -527,9 +511,15 @@
     .el-form-item__content {
       display: flex;
       .el-checkbox {
-        margin-right: 4px;
+        margin-right: 19px;
         display: flex;
         align-items: center;
+        .el-checkbox__input {
+          font-size: 0;
+        }
+        .el-checkbox__label {
+          line-height: 1;
+        }
       }
       .el-input-number {
         width: 100% !important;
@@ -590,7 +580,7 @@
 }
 .header-show {
   display: inline-block;
-  margin-left: 15px;
+  font-size: 0;
 }
 .operate-btn {
   cursor: pointer;
