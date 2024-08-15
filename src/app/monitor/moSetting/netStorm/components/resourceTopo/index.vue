@@ -24,7 +24,7 @@
         <div class="loading-text">{{ loadingText }}</div>
       </div>
     </div>
-    <PortListDialog ref="portListDialog" />
+    <PortListDialog ref="portListDialog" @confirm="changePort" />
     <AddResourceDialog
       v-if="addResourceDialogVisible"
       v-model="addResourceDialogVisible"

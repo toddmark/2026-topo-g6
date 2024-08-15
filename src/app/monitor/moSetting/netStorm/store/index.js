@@ -33,6 +33,10 @@ export const resourceMutations = {
 
     deleteIdsMap = null;
   },
+  get({ resourceId }) {
+    const resource = findResource(resourceId);
+    return resource;
+  },
 };
 
 export const portMutations = {

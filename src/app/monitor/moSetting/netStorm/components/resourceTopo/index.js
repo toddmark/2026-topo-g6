@@ -2,7 +2,12 @@ import loadingJSON from "@/app/monitor/topology/g6Assets/loading.json";
 import { timeoutPromise } from "@/utils/index";
 import Topo from "@/app/components/topoBox/topo/index.vue";
 
-import { state, resourceMutations, linkMutations } from "../../store/index";
+import {
+  state,
+  resourceMutations,
+  linkMutations,
+  portMutations,
+} from "../../store/index";
 import Tool from "../topoTool/index.vue";
 import PortListDialog from "../portListDialog/index.vue";
 import AddResourceDialog from "../addResourceDialog/index.vue";
@@ -95,7 +100,7 @@ export default {
           const model = item.getModel();
           this.$refs.portListDialog.toggleVisible({
             list: model.portList,
-            resourceId: model.resourceId,
+            model,
           });
         },
       };
@@ -115,6 +120,19 @@ export default {
       newEdges.forEach((edge) => {
         this.$refs.topo.G6UtilIns.graph.addItem("edge", edge);
       });
+    },
+
+    changePort({ model, list }) {
+      const { resourceId } = model;
+
+      // 更新store
+      portMutations.set({ resourceId, list });
+
+      // 更新拓扑图
+      const { graph } = this.$refs.topo.G6UtilIns;
+      const item = graph.findById(model.id);
+      model.portList = list;
+      graph.updateItem(item, model);
     },
   },
 };
