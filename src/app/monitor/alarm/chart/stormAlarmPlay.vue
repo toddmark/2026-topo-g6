@@ -144,6 +144,7 @@ import G6 from "@antv/g6";
 import utils from "@/utils/utils.js";
 
 import stormService from "@/api/monitor/netStormSetting.js";
+import resourceService from "@/api/cmdb/resourceService.js";
 import alarmService from "@/api/monitor/alarmService";
 import registryTopoNode from "@/app/monitor/topology/g6Assets/topoNode.js";
 
@@ -153,7 +154,10 @@ import {
   nodeLabelOptions,
   linkLabelOptions,
 } from "../../topology/constant.js";
-import { getAlignType } from "../../topology/g6Assets/utils.js";
+import {
+  formatEdgeLabel,
+  getAlignType,
+} from "../../topology/g6Assets/utils.js";
 
 export default {
   name: "HportalStormAlarmPlay",
@@ -241,6 +245,11 @@ export default {
       layoutType: "",
       alignType: "",
       topoData: null,
+      topoConfig: {
+        canvasX: 0,
+        canvasY: 0,
+        zoom: 1,
+      },
     };
   },
 
@@ -274,7 +283,7 @@ export default {
             node.update({
               stormAlarmCount: item.alarmCount,
               detectorSum: this.detectorSum,
-              stormConnector:item.connector
+              stormConnector: item.connector,
             });
           }
         });
@@ -301,6 +310,21 @@ export default {
         });
       });
     },
+
+    getTopoData() {
+      const { path, params } = this.$route;
+      alarmService.getTopologyData(Number(params.id)).then((res) => {
+        if (res.data.topology) {
+          const { zoom, canvasX, canvasY } = res.data.topology;
+          if (zoom || canvasX || canvasY) {
+            this.graph.zoom(zoom);
+            this.graph.translate(canvasX, canvasY);
+          }
+        }
+        this.createLink();
+      });
+    },
+
     changeLayoutType(item) {
       this.layoutType = item.value;
       this.clickToolItem("layoutType");
@@ -312,6 +336,16 @@ export default {
     clickToolItem(type) {
       switch (type) {
         case "save":
+          const { path, params } = this.$route;
+          const saveData = this.graph.save();
+          alarmService
+            .stormSaveTopology({
+              alarmId: Number(params.id),
+              topology: { ...this.topoConfig, nodes: saveData.nodes },
+            })
+            .then((res) => {
+              this.$message.success(res.message);
+            });
           break;
         case "zoomOut":
           this.graph.zoom(1.1);
@@ -551,12 +585,12 @@ export default {
           if (findCollectorId === item.id || item.id === -1) {
             //这玩意是采集器
             img = "/static/images/topo/collector.svg";
-            console.log("🚀 ~ nodes:serverData.deviceList.map ~ img:", img);
             hasDeleted = false;
           }
 
           return {
             id: item.id.toString(),
+            resourceId: item.id,
             label: item.ip || item.label,
             ip: item.ip || item.label,
             img,
@@ -575,19 +609,7 @@ export default {
           };
         }),
 
-        edges: serverData.linkInstanceList
-          .filter(
-            (item) =>
-              allResourceId.includes(item.fromId) &&
-              allResourceId.includes(item.toId)
-          )
-          .map((item) => {
-            return {
-              id: item.id.toString(),
-              source: item.fromId.toString(),
-              target: item.toId.toString(),
-            };
-          }),
+        edges: [],
       };
 
       if (this.graph) {
@@ -646,12 +668,27 @@ export default {
           },
         },
         fitViewPadding: 40,
-        fitCenter: true,
       });
 
       this.graph.data(this.topoData);
       this.graph.render();
       // this.graph.fitView(10);
+
+      this.graph.on("viewportchange", (evt) => {
+        let matrix = evt.matrix;
+        this.topoConfig.zoom = matrix[0];
+        this.topoConfig.canvasX = matrix[6];
+        this.topoConfig.canvasY = matrix[7];
+      });
+
+      this.graph.on("aftercreateedge", (evt) => {
+        G6.Util.processParallelEdges(this.topoData.edges, 60, "topo-quadratic");
+      });
+
+      setTimeout(() => {
+        this.getTopoData();
+      }, 100);
+
       this.playStorm();
       this.loading = false;
 
@@ -798,7 +835,7 @@ export default {
         result.push({
           id: item.resourceId.toString(),
           alarmCount,
-          connector: item.connector
+          connector: item.connector,
         });
       });
 
@@ -933,7 +970,6 @@ export default {
             newModel.label = formatEdgeLabel(newModel);
 
             this.graph.addItem("edge", newModel);
-            this.graph.emit("aftercreateedge");
           });
         });
       });
