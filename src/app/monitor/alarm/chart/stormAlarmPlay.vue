@@ -6,6 +6,72 @@
     @close="dialogVisible = false"
   > -->
   <div v-loading="loading" class="storm-play-container">
+    <div class="header-tools">
+      <el-tooltip key="save" content="保存" placement="bottom">
+        <span @click="clickToolItem('save')" class="tools-item">
+          <hite-svg-theme icon="#icon-baocun" />
+        </span>
+      </el-tooltip>
+
+      <el-divider class="tools-divider" direction="vertical"></el-divider>
+      <!-- 整图放大 -->
+      <el-tooltip key="zoomOut" content="放大" placement="bottom">
+        <span @click="clickToolItem('zoomOut')" class="tools-item">
+          <hite-svg-theme icon="#icon-zhengtufangda" />
+        </span>
+      </el-tooltip>
+      <!-- 整图缩小 -->
+      <el-tooltip key="zoomIn" content="缩小" placement="bottom">
+        <span @click="clickToolItem('zoomIn')" class="tools-item">
+          <hite-svg-theme icon="#icon-zhengtusuoxiao" />
+        </span>
+      </el-tooltip>
+      <!-- 自适应 -->
+      <el-tooltip key="adjust" content="自适应" placement="bottom">
+        <span @click="clickToolItem('adjust')" class="tools-item">
+          <hite-svg-theme icon="#icon-zishiying" />
+        </span>
+      </el-tooltip>
+      <!-- 还原 -->
+      <el-tooltip key="restore" content="实际大小" placement="bottom">
+        <span @click="clickToolItem('restore')" class="tools-item">
+          <hite-svg-theme icon="#icon-huanyuan" />
+        </span>
+      </el-tooltip>
+      <!-- 全屏 -->
+      <el-tooltip key="fullscreen" content="全屏" placement="bottom">
+        <span @click="clickToolItem('fullscreen')" class="tools-item">
+          <hite-svg-theme :icon="'#icon-quanping-1'" />
+        </span>
+      </el-tooltip>
+
+      <!-- 对齐方式 -->
+      <el-tooltip key="alignType" content="布局方式" placement="bottom">
+        <span class="tools-item">
+          <el-popover placement="bottom-start" trigger="click">
+            <div class="topo-tools-align-type-style float-left">
+              <p @click="changeAlignType(item)" v-for="item in alignOptions">
+                <span class="icon">
+                  <hite-svg-theme :icon="item.icon || '#icon-yingyan'" />
+                </span>
+                <span class="label"> {{ item.label }} </span>
+              </p>
+            </div>
+            <hite-svg-theme slot="reference" :icon="'#icon-duiqifangshi1'" />
+
+            <div class="topo-tools-align-type-style float-left">
+              <p @click="changeLayoutType(item)" v-for="item in layoutOptions">
+                <span class="icon">
+                  <hite-svg-theme :icon="item.icon || '#icon-yingyan'" />
+                </span>
+                <span class="label"> {{ item.label }} </span>
+              </p>
+            </div>
+          </el-popover>
+        </span>
+      </el-tooltip>
+    </div>
+
     <div class="topo-graph">
       <div ref="mountNode" class="mount-node" id="storm-play-topo"></div>
     </div>
@@ -78,7 +144,16 @@ import G6 from "@antv/g6";
 import utils from "@/utils/utils.js";
 
 import stormService from "@/api/monitor/netStormSetting.js";
+import alarmService from "@/api/monitor/alarmService";
 import registryTopoNode from "@/app/monitor/topology/g6Assets/topoNode.js";
+
+import {
+  alignOptions,
+  layoutOptions,
+  nodeLabelOptions,
+  linkLabelOptions,
+} from "../../topology/constant.js";
+import { getAlignType } from "../../topology/g6Assets/utils.js";
 
 export default {
   name: "HportalStormAlarmPlay",
@@ -160,29 +235,46 @@ export default {
         sort: {},
       },
       tableList: [],
+      detectorExpression: null,
+      alignOptions,
+      layoutOptions,
+      layoutType: "",
+      alignType: "",
+      topoData: null,
     };
+  },
+
+  computed: {
+    detectorSum() {
+      const allDetectors = Object.keys(this.detectorExpression).filter(
+        (item) => {
+          return item.includes("Enable");
+        }
+      );
+
+      allDetectors.splice("collectorInPktEnable", 1);
+      return allDetectors.length;
+    },
   },
 
   mounted() {
     this.showDialog();
-    const { path, params } = this.$route;
-    this.$updateVisitedView({
-      path,
-      subTitle: params.label,
-    });
+    this.initParams();
   },
 
   watch: {
     sliderValue(val) {
       if (val < this.playlist.length) {
-        const topoData = this.getCurrentTopoAlarmStorm(this.playlist[val]);
+        const topoList = this.getCurrentTopoAlarmStorm(this.playlist[val]);
         this.tableList = this.playlist[val].stormDataList;
 
-        topoData.forEach((item) => {
+        topoList.forEach((item) => {
           const node = this.graph.findById(item.id);
           if (node) {
             node.update({
-              alarmCount: item.alarmCount,
+              stormAlarmCount: item.alarmCount,
+              detectorSum: this.detectorSum,
+              stormConnector:item.connector
             });
           }
         });
@@ -198,6 +290,225 @@ export default {
   },
 
   methods: {
+    initParams() {
+      const { path, params } = this.$route;
+      alarmService.getAlarm(params.id).then((res) => {
+        const { detectorExpression, alarmLabel } = res.data;
+        this.detectorExpression = detectorExpression;
+        this.$updateVisitedView({
+          path,
+          subTitle: alarmLabel,
+        });
+      });
+    },
+    changeLayoutType(item) {
+      this.layoutType = item.value;
+      this.clickToolItem("layoutType");
+    },
+    changeAlignType(item) {
+      this.alignType = item.value;
+      this.clickToolItem("alignType");
+    },
+    clickToolItem(type) {
+      switch (type) {
+        case "save":
+          break;
+        case "zoomOut":
+          this.graph.zoom(1.1);
+          break;
+        case "zoomIn":
+          this.graph.zoom(0.9);
+          break;
+        case "restore":
+          this.graph.zoomTo(1);
+          this.graph.fitCenter();
+          break;
+        case "adjust":
+          this.graph.fitView([20, 20, 200, 20]);
+          break;
+        case "fullscreen":
+          document.getElementById("storm-play-topo").requestFullscreen();
+        case "layoutType":
+          const renderData = this.graph.save();
+          let layoutConfig = {
+            // label: "同心圆",
+            concentric: {
+              type: "concentric",
+              nodeSize: 100, // 可选
+              sortBy: "x",
+              preventOverlap: true, // 可选，必须配合 nodeSize
+              strictRadial: false, // 可选
+              workerEnabled: true,
+            },
+            // label: "辐射",
+            radial: {
+              type: "radial",
+              nodeSize: 600,
+              preventOverlap: true, // 可选，必须配合 nodeSize
+              strictRadial: false, // 可选
+              workerEnabled: true,
+            },
+            // label: "环形",
+            circular: {
+              type: "circular",
+              radius: this.topoData.nodes.length * 10 + 100,
+            },
+            // label: "树形",
+            dagre: {
+              type: "dagre",
+              rankdir: "TB",
+              // type: 'circular',
+              // startRadius: 100, // 可选
+              // endRadius: 1000, // 可选
+              // divisions: 50, // 可选
+              // ordering: 'degree', // 可选
+              // angleRatio: 100, // 可选
+            },
+            // label: "网格",
+            grid: {
+              // center: [0, 0],
+              type: "grid",
+              begin: [0, 0],
+              nodeSize: 150,
+              preventOverlap: true,
+              preventOverlapPadding: 600,
+            },
+            // label: "弹力",
+            force: {
+              type: "force",
+              linkDistance: 150,
+              nodeStrength: 100,
+              edgeStrength: 1,
+              preventOverlap: true,
+              nodeSize: 600,
+            },
+            // "force2": {
+            //   type: 'force2',
+            //   linkDistance: 150,
+            //   nodeStrength: 100,
+            //   edgeStrength: 1,
+            //   preventOverlap: true,
+            //   nodeSize: 600,
+            //   animate: true,
+            //   gravity: 100
+            // },
+            // "forceAtlas2": {
+            //   type: 'forceAtlas2',
+            // },
+            // "gForce": {
+            //   type: 'forceAtlas2',
+            // },
+            // "mds": {
+            //   type: 'mds',
+            // },
+            // "mds": {
+            //   type: 'mds',
+            //   linkDistance: 200
+            // },
+            // "fruchterman": {
+            //   type: 'fruchterman',
+            //   gravity: 1,
+            //   speed: 10,
+            //   gpuEnabled: true
+            // },
+          };
+          //
+          if (renderData.nodes.length > 200) {
+            this.changeLoading(true, "拓扑布局中...");
+          }
+          // console.log("🚀 ~ emitToolsClick ~ renderData:", renderData)
+
+          const selectedNodes = this.graph.findAllByState("node", "selected");
+          if (
+            selectedNodes.length > 1 &&
+            !["dagre"].includes(this.layoutType)
+          ) {
+            const layoutItem = layoutConfig[this.layoutType];
+
+            const subgraphLayout = new G6.Layout[layoutItem.type](layoutItem);
+
+            subgraphLayout.init({
+              nodes: selectedNodes
+                .filter((item) => !item.getModel().config.isLock)
+                .map((item) => item.getModel()),
+              // edges: selectedEdges,
+            });
+
+            // 执行布局
+            subgraphLayout.execute();
+
+            // 图实例根据数据更新节点位置
+            this.graph.positionsAnimate();
+            return;
+          }
+
+          if (["dagre", "force"].includes(this.layoutType)) {
+            // !布局树形特殊处理 http://192.168.7.24:8585/browse/NMS2-2017
+            if (!layoutConfig[this.layoutType]) {
+              layoutConfig = { type: this.layoutType };
+              this.graph.updateLayout(layoutConfig);
+            } else {
+              this.graph.updateLayout(layoutConfig[this.layoutType]);
+            }
+
+            this.graph.fitView(20);
+            setTimeout(() => {
+              this.graph.positionsAnimate();
+            }, 0);
+          } else {
+            const subgraphLayout = new G6.Layout[
+              layoutConfig[this.layoutType].type
+            ](layoutConfig[this.layoutType]);
+            const lockedCombos = renderData.combos
+              .filter((item) => item.config.isLock)
+              .map((item) => item.id);
+
+            const renderDataNodes = renderData.nodes.filter(
+              (item) =>
+                !item.config.isLock &&
+                (item.comboId ? !lockedCombos.includes(item.comboId) : true)
+            );
+
+            subgraphLayout.init({
+              nodes: renderDataNodes,
+              combos: renderData.combos.filter((item) => !item.config.isLock),
+              // edges: renderData.edges,
+            });
+
+            // 执行布局
+            subgraphLayout.execute();
+
+            // 图实例根据数据更新节点位置
+            this.graph.positionsAnimate();
+          }
+
+          break;
+
+        case "alignType":
+          const nodes = this.graph.findAllByState("node", "selected");
+          if (nodes.length < 2) {
+            this.$message.warning("请选中至少两个节点");
+            return;
+          }
+          const updateNodes = getAlignType(this.alignType, nodes);
+
+          updateNodes.map((item) => {
+            this.graph.updateItem(item.node, item.model);
+          });
+
+          // this.$nextTick(() => {
+          //   // http://192.168.7.24:8585/browse/NMS2-1390?filter=10306
+          //   const saveData = this.graph.save();
+          //   this.graph.changeData(saveData);
+          //   this.sortLayerOrder();
+          //   nodes.forEach(item => {
+          //     this.graph.setItemState(item, "selected", true);
+          //   })
+          // });
+          break;
+      }
+    },
+
     showDialog() {
       this.dialogVisible = !this.dialogVisible;
       if (this.dialogVisible) {
@@ -225,17 +536,19 @@ export default {
         ALARMLEVEL: this.__getTopoAlarmLevel(),
       });
 
-      const findCollectorId = this.playlist[0]?.stormDataList.find(item => item.server).resourceId;
+      const findCollectorId = this.playlist[0]?.stormDataList.find(
+        (item) => item.server
+      ).resourceId;
 
       const allResourceId = [];
 
-      const data = {
+      this.topoData = {
         nodes: serverData.deviceList.map((item) => {
           allResourceId.push(item.id);
 
           let img = this.__getMetaIcon(item.metaClass);
           let hasDeleted = !item.existResource;
-          if (findCollectorId === item.id ||item.id === -1) {
+          if (findCollectorId === item.id || item.id === -1) {
             //这玩意是采集器
             img = "/static/images/topo/collector.svg";
             console.log("🚀 ~ nodes:serverData.deviceList.map ~ img:", img);
@@ -282,10 +595,13 @@ export default {
         this.graph = null;
       }
 
+      const container = this.$refs.mountNode;
+      const { width } = container.getBoundingClientRect();
+
       this.graph = new G6.Graph({
         container: "storm-play-topo",
-        width: 800,
-        height: 400,
+        width: width,
+        height: 500,
         linkCenter: true,
         layout: {
           type: "grid",
@@ -300,13 +616,40 @@ export default {
           },
         },
         modes: {
-          default: [""],
+          default: [
+            "zoom-canvas",
+            "drag-canvas",
+            "drag-node",
+            "brush-select",
+            {
+              type: "click-select",
+              multiple: true,
+              trigger: "ctrl",
+            },
+          ],
+        },
+
+        nodeStateStyles: {
+          selected: {
+            "node-rect-shape": {
+              fill: "rgba(0,179,254,0.6)",
+              lineWidth: 2,
+              radius: 3,
+              stroke: "#00B5FF",
+            },
+            "card-node-rect-key-shape": {
+              fill: "rgba(0,179,254,0.6)",
+              lineWidth: 2,
+              radius: 3,
+              stroke: "#00B5FF",
+            },
+          },
         },
         fitViewPadding: 40,
         fitCenter: true,
       });
 
-      this.graph.data(data);
+      this.graph.data(this.topoData);
       this.graph.render();
       // this.graph.fitView(10);
       this.playStorm();
@@ -360,7 +703,7 @@ export default {
         tooltip: {
           show: true,
           trigger: "axis",
-          formatter: "{c}%"
+          formatter: "{c}%",
         },
       };
 
@@ -455,6 +798,7 @@ export default {
         result.push({
           id: item.resourceId.toString(),
           alarmCount,
+          connector: item.connector
         });
       });
 
@@ -495,6 +839,105 @@ export default {
       //   });
       // }
     },
+
+    createLink() {
+      const allNodes = this.graph.getNodes();
+      const resourceIds = allNodes
+        ?.filter((item) => item.getModel().resourceId)
+        .map((item) => item.getModel().resourceId);
+
+      const allEdgesResourceIds = this.graph
+        .getEdges()
+        ?.filter((item) => item.getModel().resourceId)
+        .map((item) => item.getModel().resourceId);
+
+      //* 根据资源 id 查找资源上的链路
+      resourceService.listResourceLinks(resourceIds).then((res) => {
+        const allLinks = res.data.rows;
+        let createEdge = [];
+        allLinks.forEach((item) => {
+          if (
+            resourceIds.includes(item.toId) &&
+            resourceIds.includes(item.fromId)
+          ) {
+            // 资源都存在于拓扑图中，就可以划线
+
+            let edge = {
+              ...item,
+              id: `temp_${item.id}`,
+              config: { resourceInfo: null, arrow: "topo-line" },
+              source: "",
+              target: "",
+              label: item.label,
+              resourceClass: item.metaClass,
+              resourceId: item.id,
+              style: {},
+              labelCfg: {
+                style: {
+                  fill: this.topoConfig.labelColor,
+                },
+              },
+              fromResourceId: item.fromId,
+              toResourceId: item.toId,
+            };
+            const source = allNodes.filter(
+              (node) => node.getModel().resourceId === item.fromId
+            )[0];
+            const target = allNodes.filter(
+              (node) => node.getModel().resourceId === item.toId
+            )[0];
+            edge.source = source.getModel().id;
+            edge.target = target.getModel().id;
+
+            let isExist = this.graph.findById(edge.id);
+            if (allEdgesResourceIds.includes(item.id)) {
+              isExist = true;
+            }
+
+            if (!isExist) {
+              createEdge.push(edge);
+            }
+          }
+        });
+
+        const edgesResourceIds = createEdge.map((item) => ({
+          resourceId: item.resourceId,
+        }));
+
+        const newEdgeId = edgesResourceIds.map((item) => item.resourceId);
+
+        // 获取资源当前最大告警
+        // alarmService.getMaxLevel(newEdgeId).then((res) => {
+        //   console.log("🚀 ~ alarmService.getMaxLevel ~ res:", res);
+        //   createEdge = createEdge.map((item) => {
+        //     item.alarmLevel = 123;
+        //     return item;
+        //   });
+        // });
+
+        if (edgesResourceIds.length === 0) {
+          return;
+        }
+        resourceService.topoPeek(edgesResourceIds).then((res) => {
+          createEdge.forEach((item) => {
+            const newModel = { ...item };
+            const resourceInfo =
+              res.data.filter((dItem) => dItem.id === item.resourceId)[0] || {};
+            newModel.config.resourceInfo = { ...resourceInfo };
+            if (resourceInfo.stpStatus) {
+              newModel.stpStatus = resourceInfo.stpStatus;
+            }
+
+            // 默认链路名称处理
+            newModel.config.linkLabelType = this.topoConfig.linkLabelType;
+            newModel.label = formatEdgeLabel(newModel);
+
+            this.graph.addItem("edge", newModel);
+            this.graph.emit("aftercreateedge");
+          });
+        });
+      });
+    },
   },
 };
 </script>
@@ -503,6 +946,7 @@ export default {
 .topo-graph {
   padding: 4px;
   .mount-node {
+    background: #f2f3f5;
     text-align: center;
   }
 }
@@ -541,5 +985,96 @@ export default {
   overflow: auto;
   height: calc(100vh - 140px);
   width: 100%;
+}
+
+.header-tools {
+  position: relative;
+
+  .tools {
+    &-item {
+      display: inline-block;
+      margin-top: 3px;
+      margin-left: 2px;
+      margin-right: 2px;
+      width: 26px;
+      height: 26px;
+      transition: all 0.2s;
+      text-align: center;
+      line-height: 26px;
+
+      &:hover {
+        cursor: pointer;
+        transform: scale(1.5);
+      }
+    }
+
+    &-divider {
+      margin: 0;
+      vertical-align: baseline;
+      height: 22px;
+      background-color: var(--leftside-body-border-color);
+    }
+  }
+}
+
+.topo-tools-align-type-style {
+  margin: 2px;
+  &.float-left {
+    float: left;
+  }
+
+  p {
+    padding-left: 12px;
+    width: 140px;
+    height: 34px;
+    line-height: 34px;
+    color: var(--basic-font-color);
+    font-size: 14px;
+    cursor: pointer;
+
+    &.active,
+    &:hover {
+      color: var(--text-color-hover);
+      background: var(--text-color-hover20);
+    }
+
+    .icon {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+    }
+
+    .label {
+      vertical-align: super;
+    }
+  }
+
+  .node-style {
+    padding-top: 5px;
+    width: 200px;
+    height: 60px;
+
+    .icon {
+      width: 70px;
+      height: 50px;
+
+      svg {
+        width: 100%;
+        height: 100%;
+      }
+    }
+    .label {
+      position: relative;
+      top: -10px;
+    }
+  }
+
+  .el-cascader-panel {
+    .el-cascader-menu {
+      .el-cascader-node {
+        background-color: var(--basic-bg-color);
+      }
+    }
+  }
 }
 </style>

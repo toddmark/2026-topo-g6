@@ -487,6 +487,44 @@ const TopoNode = (options, unregister) => {
         }
 
       },
+
+      renderStormAlarm(cfg, group) {
+        let {
+          id, width, height, img, label,
+          showLabel, showHalo, style, resourceId, x, y,
+          alarmCount, performanceValue, config, maxLevel, stormAlarmCount, detectorSum, stormConnector
+        } = cfg;
+        height = width;
+
+        const alarmWidth = Math.round(width * (stormAlarmCount / detectorSum));
+        group.addShape('rect', {
+          attrs: {
+            x: 0,
+            y: 0,
+            width: alarmWidth,
+            height,
+            fill: "#FF4040",
+            fillOpacity: 0.8,
+          },
+          name: 'node-storm-alarm-rect',
+        });
+
+        if (!stormConnector || stormAlarmCount === detectorSum) {
+          group.addShape('image', {
+            attrs: {
+              x: (width - width / 50 * 25) / 2,
+              y: (height - width / 50 * 25) / 2,
+              width: width / 50 * 25,
+              height: width / 50 * 25,
+              img: '/static/images/topo/lighting.svg',
+            },
+            name: 'node-storm-alarm-connector-rect',
+          });
+
+        }
+
+      },
+
       /**
        * 绘制后的附加操作，默认没有任何操作
        * @param  {Object} cfg 节点的配置项
@@ -551,6 +589,9 @@ const TopoNode = (options, unregister) => {
         }
 
         // this.afterUpdate(cfg, group);
+        if (cfg.stormAlarmCount > 0 && cfg.detectorSum > 0) {
+          this.renderStormAlarm(cfg, group);
+        }
       },
       /**
        * 更新节点，包含文本

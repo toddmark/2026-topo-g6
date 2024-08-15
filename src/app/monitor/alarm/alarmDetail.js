@@ -548,9 +548,10 @@ export default {
     },
     showStormAlarmPlay() {
       // this.$refs.stormAlarmPlay.showDialog();
+
       this.$toPage({
         name: "netStormPlay",
-        params: {label: this.form.alarmLabel}
+        params: { label: this.form.alarmLabel }
       })
     },
     openLeaveMessageTooltip() {
@@ -778,12 +779,12 @@ export default {
     },
     confirmEnsureAlarm() {
       this.$refs.ensureForm.validate(valid => {
-        if(valid) {
+        if (valid) {
           const params = JSON.parse(JSON.stringify(this.ensureForm))
-          if(this.currTreeType === 'storm') {
+          if (this.currTreeType === 'storm') {
             Reflect.deleteProperty(params, 'delayTime')
           } else {
-            params.delayTime = params.delayTime <= 0? null: params.delayTime
+            params.delayTime = params.delayTime <= 0 ? null : params.delayTime
           }
           const delayLabel = this.delayTimeOptions.find(item => item.value === this.ensureForm.delayTime).label
           params.confirmData.confirmInfo += '[告警延迟' + delayLabel + ']'

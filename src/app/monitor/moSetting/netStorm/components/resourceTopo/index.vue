@@ -34,6 +34,7 @@
   display: flex;
   flex-direction: column;
   position: relative;
+  border: 1px solid var(--basic-border-color);
   .topo-container {
     flex: 1;
   }
