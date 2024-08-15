@@ -60,6 +60,10 @@
     watch: {
       value() {
         if (this.value == null || this.value === "") {
+          this.ip1 = ''
+          this.ip2 = ''
+          this.ip3 = ''
+          this.ip4 = ''
           return;
         }
         const vs = this.value? this.value.split('.'): []

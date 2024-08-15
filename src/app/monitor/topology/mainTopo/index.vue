@@ -258,6 +258,7 @@ import {
   Grid,
   formatEdgeLabel,
   isWholeNetTopo,
+  renderHull,
 } from "../g6Assets/utils";
 
 // mixins
@@ -270,8 +271,12 @@ import {
   countDiff,
   getLineListByResourceId,
   alarmStatistic,
+  getTopologyAlarmConf,
 } from "@/api/topology";
+
 import resourceService from "@/api/cmdb/resourceService";
+import alarmService from "@/api/monitor/alarmService";
+
 import { linkLabelOptions, nodeLabelOptions } from "../constant";
 import {
   getOnvifConfig,
@@ -471,7 +476,7 @@ export default {
     //         workingState: "offline",
     //       },
     //     ],
-    //     storm_topology_change: [66, 67, 68, 563],
+    //     storm_topology_change: ["{\"alarmResourceIds\":[544,100,101,102,103,72,104,105,75,107,108,77,78,79,80,81,83,84,539,540,541,542,543]}"],
     //   };
     //   // this.listenWebsocket(mock);
     //   // this.listenLineColorStyle(mock);
@@ -1204,13 +1209,6 @@ export default {
         return b.layer - a.layer;
       });
 
-      //! this is a stupid code, but can't find a better solution.
-      setTimeout(() => {
-        readyToSort.forEach((item) => {
-          item.node.toBack();
-        });
-      }, 1000);
-
       // render minimap
       if (this.config.backgroundSet) {
         const miniMapDom =
@@ -1229,6 +1227,31 @@ export default {
 
       this.$emit("isBusy", false);
       this.lastSaveData = this.graph.save();
+
+      alarmService.getTopologyAlarm().then((res) => {
+        const resourceIds = res.data;
+        const nodesIds = this.graph
+          .getNodes()
+          .filter((item) => {
+            const model = item.getModel();
+            if (resourceIds.includes(model.resourceId)) {
+              return true;
+            }
+          })
+          .map((item) => {
+            const model = item.getModel();
+            return model.id;
+          });
+
+        this.currentHull = renderHull(this.graph, nodesIds);
+      });
+
+      //! this is a stupid code, but can't find a better solution.
+      setTimeout(() => {
+        readyToSort.forEach((item) => {
+          item.node.toBack();
+        });
+      }, 1000);
     },
 
     save(fn) {
@@ -1925,9 +1948,11 @@ export default {
     socketGraphChange(val) {
       // console.log("🚀 ~ socketGraphChange ~ val:", val);
       if (val.storm_topology_change) {
-        this.graph.removeHulls();
-        if (val.storm_topology_change.length > 0) {
-          const resourceIds = val.storm_topology_change;
+        const stormList = JSON.parse(
+          val.storm_topology_change[0]
+        ).alarmResourceIds;
+        if (stormList.length > 0) {
+          const resourceIds = stormList;
           const nodesIds = this.graph
             .getNodes()
             .filter((item) => {
@@ -1941,16 +1966,7 @@ export default {
               return model.id;
             });
 
-          this.currentHull = this.graph.createHull({
-            id: "leafNode-hull1",
-            type: "bubble",
-            members: nodesIds,
-            padding: 10,
-            style: {
-              fill: "rgba(248, 64, 64, 0.1)",
-              stroke: "#F84040",
-            },
-          });
+          this.currentHull = renderHull(this.graph, nodesIds);
         }
       }
     },

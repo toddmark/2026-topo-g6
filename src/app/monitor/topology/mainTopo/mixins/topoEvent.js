@@ -1,7 +1,7 @@
 import G6 from "@antv/g6";
 import service from "@/api/display/indicator.js";
 import { topoNodeData } from "../../constant";
-import { edgesToServer, formatBytes, getPosIndex, isFloatImgById, isVirtualNode } from "../../g6Assets/utils";
+import { edgesToServer, formatBytes, getPosIndex, isFloatImgById, isVirtualNode, renderHull } from "../../g6Assets/utils";
 import { debounce, throttle } from "lodash";
 import { getTopology } from "@/api/topology";
 
@@ -883,18 +883,8 @@ export default {
         if (this.currentHull && !updatingHull) {
           setTimeout(() => {
             updatingHull = false;
-            this.graph.removeHulls();
-            this.currentHull = this.graph.createHull({
-              id: "storm-hull",
-              type: "bubble",
-              members: this.currentHull.members,
-              padding: 10,
-              style: {
-                fill: "rgba(248, 64, 64, 0.1)",
-                stroke: "#F84040",
-              },
-            });
-          }, 200);
+            this.currentHull = renderHull(this.graph, this.currentHull.members);
+          }, 50);
 
           updatingHull = true;
         }

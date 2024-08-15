@@ -131,11 +131,11 @@ const downloadTrapAlarmFile = (fileName) => {
 const downloadAlarm = (params, all, withDuration) => {
   return new Promise((resovle, reject) => {
     let href = server.getServer().monitor + '/api/v1/alarm/export'
-    if(all != null) {
+    if (all != null) {
       href += '?all=' + all
     }
-    if(withDuration != null) {
-      href += (all != null? '&withDuration=' + withDuration: '?withDuration=' + withDuration)
+    if (withDuration != null) {
+      href += (all != null ? '&withDuration=' + withDuration : '?withDuration=' + withDuration)
     }
     let xhr = new XMLHttpRequest()
     xhr.open('POST', href, true)
@@ -178,6 +178,15 @@ const getMaxLevel = (params) => {
   })
 }
 
+
+const getTopologyAlarm = (id) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/storm/alarm/topology/alarm',
+    method: 'get',
+  })
+}
+
+
 export default {
   queryAlarmList,
   deleteAlarm,
@@ -193,5 +202,6 @@ export default {
   getTrapBackupList,
   downloadTrapAlarmFile,
   ensureDelayAlarm,
-  queryAlarmDealyList
+  queryAlarmDealyList,
+  getTopologyAlarm,
 }
