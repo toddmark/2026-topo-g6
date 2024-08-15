@@ -2,7 +2,7 @@
   <div class="industrial-screen-container-wrapper" ref="containerWrapper">
     <div class="industrial-screen-container" ref="container"
          :style="{width:'100%',height:containerHeight+'px','padding-left':containerMarginLeft+'px','padding-right':containerMarginLeft+'px'}">
-      <div class="real-industrial-screen-container" ref="realContainer"
+      <div :class="['real-industrial-screen-container', {'real-industrial-screen-container-gt': config.topoGtConfig && config.topoGtConfig.active}]" ref="realContainer"
            :style="{transform:'scaleX('+containerScaleX+') scaleY('+containerScaleY+')'}" v-if="config" :key="refreshKey">
         <span class="industrial-screen-title" :data-text="config.title">{{ config.title }}</span>
         <span class="industrial-screen-date">{{ date }}</span>
@@ -17,10 +17,10 @@
         <div class="industrial-screen-mid-top-image">
           <hite-lottie :options="imageJson.midTopImage"/>
         </div>
-        <div class="industrial-screen-mid-left-image">
+        <div class="industrial-screen-mid-left-image" v-if="!config.topoGtConfig || !config.topoGtConfig.active">
           <hite-lottie :options="imageJson.midLeftImage"/>
         </div>
-        <div class="industrial-screen-mid-right-image">
+        <div class="industrial-screen-mid-right-image" v-if="!config.topoGtConfig || !config.topoGtConfig.active">
           <hite-lottie :options="imageJson.midRightImage"/>
         </div>
   
@@ -46,9 +46,10 @@
           <industrial-screen-alarm7d :config="config.alarm7dConfig" />
         </div>
   
-        <div class="industrial-screen-topo-container">
+        <div :class="['industrial-screen-topo-container', , {'industrial-screen-topo-container-gt': config.topoGtConfig && config.topoGtConfig.active}]">
           <industrial-screen-topo-ref :config="config.topoRefConfig" v-if="config.topoRefConfig && config.topoRefConfig.active" />
-          <industrial-screen-topo :config="config.topoConfig" v-else />
+          <industrial-screen-topo :config="config.topoConfig" v-else-if="config.topoConfig && config.topoConfig.active" />
+          <industrial-screen-topo-gt :config="config.topoGtConfig" v-else-if="config.topoGtConfig && config.topoGtConfig.active" />
         </div>
         <hite-beeper type="timer" :timeout="1" @beep="updateDate"></hite-beeper>
         <hite-beeper v-if="config" type="timer" :timeout="config.pageRefreshSeconds" @beep="forceRefreshPage"></hite-beeper>
@@ -76,6 +77,9 @@
   background: url('/static/images/industrialScreen/bg@2.png') no-repeat;
   background-size: 100% auto;
   transform-origin: 0 0;
+  &.real-industrial-screen-container-gt {
+    background: url('/static/images/industrialScreen/bg-gt.png') no-repeat;
+  }
 
   .industrial-screen-title {
     position: absolute;
@@ -223,8 +227,12 @@
     position: absolute;
     width: 800px;
     height:560px;
-    top:140px;
+    top: 140px;
     left:560px;
+    &.industrial-screen-topo-container-gt {
+      width: 930px;
+      left: 490px;
+    }
   }
 
 }
