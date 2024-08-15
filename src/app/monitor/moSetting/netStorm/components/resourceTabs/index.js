@@ -7,6 +7,8 @@ import {
 import ResourceList from "../resourceList/index.vue";
 import ResourceTopo from "../resourceTopo/index.vue";
 
+import { edgesToG6, nodesToG6, getNodeId } from "../resourceTopo/utils/index";
+
 export default {
   name: "ResourceTabs",
   components: { ResourceList, ResourceTopo },
@@ -49,12 +51,55 @@ export default {
     },
     addResource(params) {
       resourceMutations.add(params);
+
+      // 等待渲染完成
+      setTimeout(() => {
+        if (this.$refs.resourceTopo) {
+          const { list } = params;
+          const newNodes = nodesToG6({ nodes: list, vm: this });
+
+          newNodes.forEach((node) => {
+            this.$refs.resourceTopo.$refs.topo.G6UtilIns.graph.addItem(
+              "node",
+              node
+            );
+          });
+        }
+      }, 0);
     },
     deleteResource(params) {
       resourceMutations.delete(params);
+
+      // 等待渲染完成
+      setTimeout(() => {
+        if (this.$refs.resourceTopo) {
+          const { graph } = this.$refs.resourceTopo.$refs.topo.G6UtilIns;
+          const { list } = params;
+
+          list.forEach((node) => {
+            const item = graph.findById(getNodeId({ node }));
+            graph.removeItem(item, false);
+          });
+        }
+      }, 0);
     },
     addLink(params) {
       linkMutations.add(params);
+
+      // 等待渲染完成
+      setTimeout(() => {
+        if (this.$refs.resourceTopo) {
+          const { list } = params;
+          const newEdges = edgesToG6({ edges: list });
+
+          newEdges.forEach((edge) => {
+            this.$refs.resourceTopo.$refs.topo.G6UtilIns.graph.addItem(
+              "edge",
+              edge
+            );
+          });
+        }
+      }, 0);
     },
     addPort(params) {
       portMutations.add(params);

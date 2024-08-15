@@ -10,12 +10,16 @@ export const edgesToG6 = ({ edges }) => {
   });
 };
 
+export const getNodeId = ({ node }) => {
+  return node.resourceIp == null ? `${node.resourceId}` : node.resourceIp;
+};
+
 export const nodesToG6 = ({ nodes, vm }) => {
   return nodes.map((node) => {
     node.type = TOPO_NODE;
     node.metaClass = node.resourceClass;
     node.img = vm.__getResourceIcon(node);
-    node.id = node.resourceIp == null ? `${node.resourceId}` : node.resourceIp; // G6使用id作为target和source的值，而link的source和target的值为ip值
+    node.id = getNodeId({ node });
     node.label = node.resourceIp || node.resourceLabel; // 使用ip作为label
 
     return node;

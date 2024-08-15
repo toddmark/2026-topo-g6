@@ -104,6 +104,17 @@ export default {
     addResource({ resourceList, resourceLinks }) {
       resourceMutations.add({ list: resourceList });
       linkMutations.add({ list: resourceLinks });
+
+      const newNodes = nodesToG6({ nodes: resourceList, vm: this });
+      const newEdges = edgesToG6({ edges: resourceLinks });
+
+      newNodes.forEach((node) => {
+        this.$refs.topo.G6UtilIns.graph.addItem("node", node);
+      });
+
+      newEdges.forEach((edge) => {
+        this.$refs.topo.G6UtilIns.graph.addItem("edge", edge);
+      });
     },
   },
 };

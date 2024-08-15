@@ -23,6 +23,7 @@
     >
       <ResourceTopo
         v-if="ifResourceTopoShown || activeTab === 'resourceTopo'"
+        ref="resourceTopo"
       />
     </el-tab-pane>
   </el-tabs>
