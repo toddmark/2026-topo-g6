@@ -4,26 +4,28 @@
       <el-button type="text" @click="openAddResourceDialog">增加</el-button>
       <el-button @click="batchDeleteResource" type="text">删除</el-button>
     </div>
-    <hite-static-table
-      ref="resourceTable"
-      :config="resourceTableConfig"
-      :value="resourceList"
-    >
-      <template v-slot:row="scope">
-        <template v-if="scope.column.name == 'portLabel'">
-          {{ joinValues({ portList: scope.row.portList, key: "portLabel" }) }}
+    <div class="resource-table-container">
+      <hite-static-table
+        ref="resourceTable"
+        :config="resourceTableConfig"
+        :value="resourceList"
+      >
+        <template v-slot:row="scope">
+          <template v-if="scope.column.name == 'portLabel'">
+            {{ joinValues({ portList: scope.row.portList, key: "portLabel" }) }}
+          </template>
+          <template v-else-if="scope.column.name == 'portVlan'">
+            {{ joinValues({ portList: scope.row.portList, key: "portVlan" }) }}
+          </template>
         </template>
-        <template v-else-if="scope.column.name == 'portVlan'">
-          {{ joinValues({ portList: scope.row.portList, key: "portVlan" }) }}
+        <template v-slot:expand="expand">
+          <port-list
+            :list="expand.row.portList"
+            :resourceId="expand.row.resourceId"
+          />
         </template>
-      </template>
-      <template v-slot:expand="expand">
-        <port-list
-          :list="expand.row.portList"
-          :resourceId="expand.row.resourceId"
-        />
-      </template>
-    </hite-static-table>
+      </hite-static-table>
+    </div>
     <add-resource-dialog
       v-if="addResourceDialogVisible"
       v-model="addResourceDialogVisible"
@@ -35,9 +37,12 @@
 <script src="./index.js"></script>
 <style lang="scss" scoped>
 .btns {
-  border-left: 1px solid var(--basic-border-color);
-  border-right: 1px solid var(--basic-border-color);
+  border: 1px solid var(--basic-border-color);
+  border-bottom: none;
   padding: 3px 12px;
   font-size: 0;
+}
+.resource-table-container {
+  height: 424px;
 }
 </style>

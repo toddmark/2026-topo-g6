@@ -1,19 +1,16 @@
 import loadingJSON from "@/app/monitor/topology/g6Assets/loading.json";
 import { timeoutPromise } from "@/utils/index";
-import {
-  snapshot,
-  changeArrangementMode,
-} from "@/app/components/topoBox/utils/index";
-import Tool from "../topoTool/index.vue";
 import Topo from "@/app/components/topoBox/topo/index.vue";
 
 import { state } from "../../store/index";
+import Tool from "../topoTool/index.vue";
+import PortListDialog from "../portListDialog/index.vue";
+import ResourceListDialog from "../resourceListDialog/index.vue";
 import { edgesToG6, nodesToG6 } from "./utils/index";
-import portListDialog from "../portListDialog/index.vue";
 
 export default {
   name: "ResourceTopo",
-  components: { Tool, Topo, portListDialog },
+  components: { Tool, Topo, PortListDialog, ResourceListDialog },
   data() {
     return {
       loading: false,
@@ -32,13 +29,13 @@ export default {
       return edgesToG6(state.resourceLinks);
     },
     nodes() {
-      state.resourceList = state.resourceList.map(item => {
+      state.resourceList = state.resourceList.map((item) => {
         item.metaClass = item.resourceClass;
         return {
           ...item,
-          img: this.__getResourceIcon(item)
-        }
-      })
+          img: this.__getResourceIcon(item),
+        };
+      });
       return nodesToG6(state.resourceList);
     },
   },
@@ -64,6 +61,9 @@ export default {
           break;
         case "fullscreen":
           topo.$refs.rootDom.requestFullscreen();
+          break;
+        case "addPhyNode":
+          this.$refs.resourceListDialog.toggleVisible();
           break;
         default:
           break;
@@ -100,8 +100,8 @@ export default {
             list: model.portList,
             resourceId: model.resourceId,
           });
-        }
-      }
-    }
+        },
+      };
+    },
   },
 };

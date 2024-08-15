@@ -27,18 +27,13 @@
   ::v-deep {
     .el-tabs__header {
       margin-bottom: 0;
+      border-bottom: none;
       .el-tabs__item {
         height: 36px;
         line-height: 36px;
         min-width: unset !important;
         padding: 0 16px !important;
-      }
-    }
-  }
-  &.el-tabs.el-tabs--card {
-    ::v-deep {
-      .el-tabs__header .el-tabs__item.is-active {
-        border-bottom-color: var(--basic-border-color);
+        border-bottom: none;
       }
     }
   }

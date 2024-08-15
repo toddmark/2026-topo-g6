@@ -24,7 +24,8 @@
         <div class="loading-text">{{ loadingText }}</div>
       </div>
     </div>
-    <portListDialog ref="portListDialog" />
+    <PortListDialog ref="portListDialog" />
+    <ResourceListDialog ref="resourceListDialog" />
   </div>
 </template>
 <script src="./index.js"></script>
@@ -34,9 +35,8 @@
   display: flex;
   flex-direction: column;
   position: relative;
-  border: 1px solid var(--basic-border-color);
-  border-top: none;
   .topo-container {
+    border: 1px solid var(--basic-border-color);
     flex: 1;
     overflow: hidden;
   }

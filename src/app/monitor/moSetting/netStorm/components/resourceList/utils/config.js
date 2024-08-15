@@ -1,6 +1,7 @@
 export const getResourceTableConfig = ({ vm }) => {
   return {
     selectMode: "multi",
+    propHeight: "100%",
     rowKey: "resourceId",
     columns: [
       { name: "arrow", label: "", type: "expand", sortable: false, width: 50 },

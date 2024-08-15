@@ -12,10 +12,10 @@ export default {
   },
   methods: {
     confirm() {
-      this.toggleVisible();
+      this.close();
     },
     close() {
-      this.toggleVisible();
+      this.visible = false;
     },
     toggleVisible(data) {
       this.visible = !this.visible;

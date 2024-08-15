@@ -30,6 +30,11 @@
         <hite-svg-theme :icon="'#icon-quanping-1'" />
       </span>
     </el-tooltip>
+    <el-tooltip key="addPhyNode" content="点击添加物理图元" placement="bottom">
+      <span @click="clickToolItem({ type: 'addPhyNode' })" class="tools-item">
+        <hite-svg-theme icon="#icon-tianjiajiedian" />
+      </span>
+    </el-tooltip>
   </div>
 </template>
 <script src="./index.js"></script>
@@ -39,7 +44,8 @@
   background-color: var(--left-menu-bg);
   padding: 5px 16px;
   justify-content: center;
-  border-bottom: 1px solid var(--basic-border-color);
+  border: 1px solid var(--basic-border-color);
+  border-bottom: none;
   .tools-item {
     display: inline-block;
     margin-top: 3px;
