@@ -1,5 +1,10 @@
 <template>
-  <el-tabs class="resource-tabs" v-model="activeTab" type="card">
+  <el-tabs
+    class="resource-tabs"
+    v-model="activeTab"
+    type="card"
+    @tab-click="handleTabClick"
+  >
     <el-tab-pane label="资源列表" name="resourceList" key="resourceList">
       <ResourceList />
     </el-tab-pane>
@@ -9,16 +14,25 @@
       name="resourceTopo"
       key="resourceTopo"
     >
-      <ResourceTopo v-if="activeTab === 'resourceTopo'" />
+      <ResourceTopo
+        v-if="ifResourceTopoShown || activeTab === 'resourceTopo'"
+      />
     </el-tab-pane>
   </el-tabs>
 </template>
 <script src="./index.js"></script>
 <style lang="scss" scoped>
 .resource-tabs {
+  user-select: none;
   ::v-deep {
     .el-tabs__header {
       margin-bottom: 0;
+      .el-tabs__item {
+        height: 36px;
+        line-height: 36px;
+        min-width: unset !important;
+        padding: 0 16px !important;
+      }
     }
   }
   &.el-tabs.el-tabs--card {

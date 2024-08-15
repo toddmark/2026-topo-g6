@@ -37,8 +37,9 @@
 .terminal-topo-tool {
   display: flex;
   background-color: var(--left-menu-bg);
-  padding: 2px 16px;
+  padding: 5px 16px;
   justify-content: center;
+  border-bottom: 1px solid var(--basic-border-color);
   .tools-item {
     display: inline-block;
     margin-top: 3px;

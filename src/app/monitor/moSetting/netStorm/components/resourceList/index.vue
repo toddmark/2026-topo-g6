@@ -37,6 +37,7 @@
 .btns {
   border-left: 1px solid var(--basic-border-color);
   border-right: 1px solid var(--basic-border-color);
-  padding: 0 12px;
+  padding: 3px 12px;
+  font-size: 0;
 }
 </style>

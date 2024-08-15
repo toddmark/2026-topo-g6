@@ -38,6 +38,7 @@
   border-top: none;
   .topo-container {
     flex: 1;
+    overflow: hidden;
   }
   .loading {
     position: absolute;

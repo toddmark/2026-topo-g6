@@ -33,6 +33,13 @@ export default {
   data() {
     return {
       activeTab: "resourceList",
+      ifResourceTopoShown: false,
     };
+  },
+  methods: {
+    handleTabClick(ins) {
+      this.ifResourceTopoShown =
+        this.ifResourceTopoShown || ins.name === "resourceTopo";
+    },
   },
 };

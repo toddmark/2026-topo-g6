@@ -8,7 +8,7 @@ export default {
       visible: false,
       list: [],
       resourceId: null,
-    }
+    };
   },
   methods: {
     confirm() {
@@ -23,6 +23,6 @@ export default {
         this.list = data.list;
         this.resourceId = data.resourceId;
       }
-    }
-  }
+    },
+  },
 };

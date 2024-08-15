@@ -8,11 +8,7 @@
     @close="close"
   >
     <div class="dialog-content">
-      <port-list
-        ref="portList"
-        :list="list"
-        :resourceId="resourceId"
-      />
+      <port-list ref="portList" :list="list" :resourceId="resourceId" />
     </div>
     <div
       slot="footer"
@@ -26,4 +22,8 @@
   </hite-dialog>
 </template>
 <script src="./index.js"></script>
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.dialog-content {
+  padding: 16px;
+}
+</style>

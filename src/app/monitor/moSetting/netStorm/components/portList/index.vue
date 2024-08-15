@@ -26,6 +26,7 @@
 .btns {
   border: 1px solid var(--basic-border-color);
   border-bottom: none;
-  padding: 0 12px;
+  padding: 3px 12px;
+  font-size: 0;
 }
 </style>
