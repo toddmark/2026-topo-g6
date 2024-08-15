@@ -36,6 +36,42 @@ export const resourceMutations = {
 };
 
 export const portMutations = {
+  set({ resourceId, list }) {
+    const resource = findResource(resourceId);
+
+    if (!resource) {
+      return console.error("resource is not exist");
+    }
+
+    let originIndexMap = list2Map({
+      list: resource.portList,
+      key: "portIndex",
+    });
+    let currentIndexMap = list2Map({ list: list, key: "portIndex" });
+    const deletedPortList = [];
+    const addedPortList = [];
+
+    list.forEach((port) => {
+      const { portIndex } = port;
+      const ifAdded = !originIndexMap.has(portIndex);
+
+      if (ifAdded) {
+        addedPortList.push(port);
+      }
+    });
+
+    resource.portList.forEach((port) => {
+      const { portIndex } = port;
+      const ifDeleted = !currentIndexMap.has(portIndex);
+
+      if (ifDeleted) {
+        deletedPortList.push(port);
+      }
+    });
+
+    portMutations.delete({ resourceId, list: deletedPortList });
+    portMutations.add({ resourceId, list: addedPortList });
+  },
   add({ resourceId, list }) {
     const resource = findResource(resourceId);
 
