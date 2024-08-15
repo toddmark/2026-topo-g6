@@ -42,8 +42,10 @@ export default {
   },
   methods: {
     handleTabClick(ins) {
+      const ifSelectResourceTopo = ins.name === "resourceTopo";
+
       this.ifResourceTopoShown =
-        this.ifResourceTopoShown || ins.name === "resourceTopo";
+        this.ifResourceTopoShown || ifSelectResourceTopo;
     },
     addResource(params) {
       resourceMutations.add(params);

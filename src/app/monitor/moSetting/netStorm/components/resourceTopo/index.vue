@@ -25,7 +25,12 @@
       </div>
     </div>
     <PortListDialog ref="portListDialog" />
-    <ResourceListDialog ref="resourceListDialog" />
+    <AddResourceDialog
+      v-if="addResourceDialogVisible"
+      v-model="addResourceDialogVisible"
+      :selected="selected"
+      @confirm="addResource"
+    />
   </div>
 </template>
 <script src="./index.js"></script>

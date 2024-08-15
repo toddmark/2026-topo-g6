@@ -10,6 +10,7 @@
         :list="resourceList"
         @add-resource="addResource"
         @delete-resource="deleteResource"
+        @add-link="addLink"
         @add-port="addPort"
         @delete-port="deletePort"
       />
