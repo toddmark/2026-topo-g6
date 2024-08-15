@@ -16,6 +16,12 @@ import { edgesToG6, nodesToG6 } from "./utils/index";
 export default {
   name: "ResourceTopo",
   components: { Tool, Topo, PortListDialog, AddResourceDialog },
+  props: {
+    topology: {
+      type: Object,
+      default: () => ({}),
+    },
+  },
   data() {
     return {
       loading: false,
@@ -39,6 +45,12 @@ export default {
     },
     selected() {
       return this.resourceList.map((item) => item.resourceId);
+    },
+    zoom() {
+      return this.topology.zoom;
+    },
+    translate() {
+      return this.topology.translate;
     },
   },
   methods: {

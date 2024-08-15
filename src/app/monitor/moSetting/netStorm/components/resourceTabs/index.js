@@ -22,6 +22,10 @@ export default {
       type: Array,
       default: () => [],
     },
+    topology: {
+      type: Object,
+      default: () => ({}),
+    },
   },
   watch: {
     resourceList: {

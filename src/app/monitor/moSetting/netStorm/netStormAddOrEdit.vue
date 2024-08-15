@@ -244,6 +244,7 @@
                     ref="resourceTabs"
                     :resourceList="stormNodeConfigList"
                     :resourceLinks="resourceLinks"
+                    :topology="topology"
                   />
                 </hite-row>
               </main>

@@ -24,6 +24,7 @@
       <ResourceTopo
         v-if="ifResourceTopoShown || activeTab === 'resourceTopo'"
         ref="resourceTopo"
+        :topology="topology"
       />
     </el-tab-pane>
   </el-tabs>
