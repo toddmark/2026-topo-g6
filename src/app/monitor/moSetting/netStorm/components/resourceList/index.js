@@ -1,5 +1,4 @@
 import { trimString } from "@/utils/index";
-import { state, resourceMutations, linkMutations } from "../../store/index";
 import PortList from "../portList/index.vue";
 import AddResourceDialog from "../addResourceDialog/index.vue";
 import { getResourceTableConfig } from "./utils/config";
@@ -10,12 +9,15 @@ export default {
     PortList,
     AddResourceDialog,
   },
-  computed: {
-    resourceList() {
-      return state.resourceList;
+  props: {
+    list: {
+      type: Array,
+      default: () => [],
     },
+  },
+  computed: {
     selected() {
-      return this.resourceList.map((item) => item.resourceId);
+      return this.list.map((item) => item.resourceId);
     },
   },
   data() {
@@ -29,15 +31,15 @@ export default {
       this.addResourceDialogVisible = true;
     },
     addResource({ resourceList, resourceLinks }) {
-      resourceMutations.add({ list: resourceList });
-      linkMutations.add({ list: resourceLinks });
+      this.$emit("add-resource", { list: resourceList });
+      this.$emit("add-link", { list: resourceLinks });
     },
     singleDeleteResource(row) {
-      resourceMutations.delete({ list: [row] });
+      this.$emit("delete-resource", { list: [row] });
     },
     batchDeleteResource() {
       const selection = this.$refs.resourceTable.getSelection();
-      resourceMutations.delete({ list: selection });
+      this.$emit("delete-resource", { list: selection });
     },
     joinValues({ portList, key }) {
       const list = [];

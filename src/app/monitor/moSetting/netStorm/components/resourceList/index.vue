@@ -8,7 +8,7 @@
       <hite-static-table
         ref="resourceTable"
         :config="resourceTableConfig"
-        :value="resourceList"
+        :value="list"
       >
         <template v-slot:row="scope">
           <template v-if="scope.column.name == 'portLabel'">
@@ -22,6 +22,7 @@
           <port-list
             :list="expand.row.portList"
             :resourceId="expand.row.resourceId"
+            v-on="$listeners"
           />
         </template>
       </hite-static-table>

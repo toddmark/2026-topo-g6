@@ -1,4 +1,8 @@
-import { resourceMutations, linkMutations } from "../../store/index";
+import {
+  resourceMutations,
+  linkMutations,
+  portMutations,
+} from "../../store/index";
 
 import ResourceList from "../resourceList/index.vue";
 import ResourceTopo from "../resourceTopo/index.vue";
@@ -40,6 +44,21 @@ export default {
     handleTabClick(ins) {
       this.ifResourceTopoShown =
         this.ifResourceTopoShown || ins.name === "resourceTopo";
+    },
+    addResource(params) {
+      resourceMutations.add(params);
+    },
+    deleteResource(params) {
+      resourceMutations.delete(params);
+    },
+    addLink(params) {
+      linkMutations.add(params);
+    },
+    addPort(params) {
+      portMutations.add(params);
+    },
+    deletePort(params) {
+      portMutations.delete(params);
     },
   },
 };

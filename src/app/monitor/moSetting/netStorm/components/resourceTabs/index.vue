@@ -6,7 +6,13 @@
     @tab-click="handleTabClick"
   >
     <el-tab-pane label="资源列表" name="resourceList" key="resourceList">
-      <ResourceList />
+      <ResourceList
+        :list="resourceList"
+        @add-resource="addResource"
+        @delete-resource="deleteResource"
+        @add-port="addPort"
+        @delete-port="deletePort"
+      />
     </el-tab-pane>
     <el-tab-pane
       v-if="resourceList.length > 0"
