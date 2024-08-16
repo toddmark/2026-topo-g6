@@ -11,8 +11,8 @@ export default function registryNode(options = {}, unregister) {
   const labelColor = options.labelColor
     ? options.labelColor
     : store.getters.theme === "dark"
-    ? "#ffffff"
-    : "#262626";
+      ? "#ffffff"
+      : "#262626";
 
   G6.registerNode(
     TOPO_NODE,
@@ -34,6 +34,7 @@ export default function registryNode(options = {}, unregister) {
           style,
           config = {},
           ip,
+          portList,
         } = cfg;
         width = width || 50;
         height = height || 50;
@@ -219,6 +220,34 @@ export default function registryNode(options = {}, unregister) {
             },
             name: "rm-device-node-image-shape",
             draggable: true,
+          });
+        }
+
+        if (portList) {
+          group.addShape('marker', {
+            attrs: {
+              x: width,
+              y: 0,
+              r: portList.length > 99 ? width / 4 : width / 5,
+              fill: "#3DB25E",
+              symbol: 'circle',
+            },
+            // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+            name: 'alarm-marker-shape',
+          });
+
+          group.addShape('text', {
+            attrs: {
+              x: width,
+              y: Math.round(width * 1 / 50),
+              textAlign: 'center',
+              textBaseline: 'middle',
+              text: portList.length > 99 ? 99 : portList.length,
+              fill: 'white',
+              fontSize: Math.round(width * 12 / 50),
+            },
+            // 在 G6 3.3 及之后的版本中，必须指定 name，可以是任意字符串，但需要在同一个自定义元素类型中保持唯一性
+            name: 'alarm-text-shape',
           });
         }
 
