@@ -28,9 +28,12 @@
   display: flex;
   padding: 10px;
   padding-right: 25px;
-  border-radius: 6px;
+  border-top-left-radius: 6px;
+  border-bottom-left-radius: 6px;
   transform: translateX(calc(100% - 68px));
   transition: transform 500ms;
+  box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--basic-border-color);
   &.guess-storm-source-show {
     transform: translateX(0);
   }
