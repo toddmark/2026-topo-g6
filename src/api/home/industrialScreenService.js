@@ -1,5 +1,5 @@
-import {monitorRequest, opsRequest} from '@/api/restful-api'
-
+import {monitorRequest, opsRequest,cmdbRequest} from '@/api/restful-api'
+import filterUtils from "@/utils/filterUtils";
 
 const queryResourceCount = function(params) {
   return opsRequest({
@@ -74,6 +74,22 @@ const getTopoTree = function() {
     method: 'get'
   })
 }
+const queryLinksByFromIpsAndToIps = (fromIps, toIps) => {
+  let model = {
+    metaClass: "PhysicalLink",
+    filters: [],
+    pageNum: 1,
+    pageSize: 9999
+  }
+  model.filters.push(filterUtils.newFilter({column: "fromIp", comparison: "IN", params: fromIps, condition: "AND"}));
+  model.filters.push(filterUtils.newFilter({column: "toIp", comparison: "IN", params: toIps, condition: "AND"}));
+
+  return cmdbRequest({
+    url: '/api/v1/resource/object/page',
+    method: 'post',
+    data: model
+  })
+}
 
 export default {
   getTopoTree,
@@ -84,5 +100,6 @@ export default {
   queryAlarmDayN,
   queryHealthCount,
   queryIpCount,
-  getSettings
+  getSettings,
+  queryLinksByFromIpsAndToIps
 }

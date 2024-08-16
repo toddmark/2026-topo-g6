@@ -552,6 +552,7 @@ export default {
           { name: "index", label: "端口索引", width: 100 },
           { name: "name", label: "端口名称", width: 100 },
           { name: "portType", label: "端口类型", type: 'enum', options: [{label: '电口', value: 1}, {label: '光口', value: 2},{label: '广电混合', value: 3}], width: 100 },
+          { name: "vlan", label: "VLAN", width: 100 },
           { name: "slotIndex", label: "插槽", width: 100 },
           { name: "ifAdminStatus", label: "管理状态", type: "template", enum: "port_admin_status", width: 100 },
           { name: "ifOperStatus", label: "运行状态", type: "template", enum: "port_status", width: 100 },
@@ -595,10 +596,6 @@ export default {
       }
     },
   },
-  deactivated() {
-    const portMenu = document.body.querySelector('.port-panel-context-menu-custom')
-    portMenu && document.body.removeChild(portMenu);
-  },
   mounted() {
     this.init()
   },
@@ -609,6 +606,12 @@ export default {
     }
     if (this.graph) {
       this.graph = null;
+    }
+    const menus = document.body.querySelectorAll(".port-panel-context-menu-custom");
+    if(menus && menus.length > 0) {
+      for(const _menu of menus) {
+        _menu.parentNode.removeChild(_menu);
+      }
     }
     window.removeEventListener("click", this.hideCustomMenu);
   },
@@ -1002,7 +1005,8 @@ export default {
               y: dm.y,
               blankNode: true,
               portType: dm.type,
-              portData: null
+              portData: null,
+              panel: this.form.panel
             })
           }
         }

@@ -1,7 +1,7 @@
 import G6 from "@antv/g6";
 import service from "@/api/display/indicator.js";
 import { topoNodeData } from "../../constant";
-import { edgesToServer, formatBytes, getPosIndex, isFloatImgById, isVirtualNode } from "../../g6Assets/utils";
+import { edgesToServer, formatBytes, getPosIndex, isFloatImgById, isVirtualNode, renderHull } from "../../g6Assets/utils";
 import { debounce, throttle } from "lodash";
 import { getTopology } from "@/api/topology";
 
@@ -591,7 +591,7 @@ export default {
           this.editId = id;
         } else {
           if (config?.isVirtualNode) {
-            const leftTree = this.$attrs.getLeftTree()
+            const leftTree = this.getLeftTree()
             if (config.virtualNode) {
               const { id, isLeaf } = config.virtualNode;
               if (!this.hasSubnetAuth()) {
@@ -877,6 +877,18 @@ export default {
         this.graph.fitView(20, false, true);
         this.changeLoading(false);
       })
+
+      let updatingHull = false;
+      graph.on('afterupdateitem', (e) => {
+        if (this.currentHull && !updatingHull) {
+          setTimeout(() => {
+            updatingHull = false;
+            this.currentHull = renderHull(this.graph, this.currentHull.members);
+          }, 50);
+
+          updatingHull = true;
+        }
+      });
 
       window.onresize = () => {
         if (!graph || graph.get('destroyed')) return;

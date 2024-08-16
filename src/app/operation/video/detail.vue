@@ -84,10 +84,12 @@
                       </hite-checkbox-group>
                     </hite-form-item>
                     <el-form :disabled="false" style="display: inline-block;">
-                      <hite-button style="margin-left:8px; color: #39ADFF;" size="mini" type="text" icon="setting"
-                        class="table-action-button" @click="openSettings" :disabled="!form.inspectStrategy || form.inspectStrategy.length === 0"
-                        >
-                      </hite-button>
+                      <el-tooltip effect="dark" content="高级设置" placement="top-start">
+                        <hite-button style="margin-left:8px; color: #39ADFF;" size="mini" type="text" icon="setting"
+                          class="table-action-button" @click="openSettings" :disabled="!form.inspectStrategy || form.inspectStrategy.length === 0"
+                          >
+                        </hite-button>
+                      </el-tooltip>
                     </el-form>
                   </hite-col>
                 </hite-row>
@@ -278,7 +280,7 @@
                                 <i class="iconfont label-tip">&#xe6b1;</i>
                               </el-tooltip>
                             </span>
-                            <el-input-number v-model="settingsForm.frameRate" :min="0" controls-position="right"></el-input-number>
+                            <el-input-number v-model="settingsForm.frameRate" :min="0" :max="1000000000000000" controls-position="right"></el-input-number>
                           </hite-form-item>
                         </el-col>
                         <el-col :span="12" v-if="showStrategyFileds.includes('inspectFrameNum')">
@@ -289,7 +291,7 @@
                                 <i class="iconfont label-tip">&#xe6b1;</i>
                               </el-tooltip>
                             </span>
-                            <el-input-number v-model="settingsForm.inspectFrameNum" :min="0" controls-position="right"></el-input-number>
+                            <el-input-number v-model="settingsForm.inspectFrameNum" :min="0" :max="1000000000000000" controls-position="right"></el-input-number>
                           </hite-form-item>
                         </el-col>
                         <el-col :span="12" v-if="showStrategyFileds.includes('frameWidth')">
@@ -300,7 +302,7 @@
                                 <i class="iconfont label-tip">&#xe6b1;</i>
                               </el-tooltip>
                             </span>
-                            <el-input-number v-model="settingsForm.frameWidth" :min="0" controls-position="right"></el-input-number>
+                            <el-input-number v-model="settingsForm.frameWidth" :min="0" :max="1000000000000000" controls-position="right"></el-input-number>
                           </hite-form-item>
                         </el-col>
                         <el-col :span="12" v-if="showStrategyFileds.includes('frameStepLength')">
@@ -311,7 +313,7 @@
                                 <i class="iconfont label-tip">&#xe6b1;</i>
                               </el-tooltip>
                             </span>
-                            <el-input-number v-model="settingsForm.frameStepLength" :min="0" controls-position="right"></el-input-number>
+                            <el-input-number v-model="settingsForm.frameStepLength" :min="0" :max="1000000000000000" controls-position="right"></el-input-number>
                           </hite-form-item>
                         </el-col>
                         <el-col :span="12" v-if="showStrategyFileds.includes('frameHeight')">
@@ -322,7 +324,7 @@
                                 <i class="iconfont label-tip">&#xe6b1;</i>
                               </el-tooltip>
                             </span>
-                            <el-input-number v-model="settingsForm.frameHeight" :min="0" controls-position="right"></el-input-number>
+                            <el-input-number v-model="settingsForm.frameHeight" :min="0" :max="1000000000000000" controls-position="right"></el-input-number>
                           </hite-form-item>
                         </el-col>
                       </el-row>
@@ -339,7 +341,7 @@
                                 <i class="iconfont label-tip">&#xe6b1;</i>
                               </el-tooltip>
                             </span>
-                            <el-input-number v-model="settingsForm.signalThreshold" :min="0" controls-position="right"></el-input-number>
+                            <el-input-number v-model="settingsForm.signalThreshold" :min="0" :max="1000000000000000" controls-position="right"></el-input-number>
                           </hite-form-item>
                         </el-col>
                         <el-col :span="12" v-if="showStrategyFileds.includes('blockThreshold')">
@@ -350,7 +352,7 @@
                                 <i class="iconfont label-tip">&#xe6b1;</i>
                               </el-tooltip>
                             </span>
-                            <el-input-number v-model="settingsForm.blockThreshold" :min="0" controls-position="right"></el-input-number>
+                            <el-input-number v-model="settingsForm.blockThreshold" :min="0" :max="1000000000000000" controls-position="right"></el-input-number>
                           </hite-form-item>
                         </el-col>
                         <el-col :span="12" v-if="showStrategyFileds.includes('blockInspectThreshold')">
@@ -361,7 +363,7 @@
                                 <i class="iconfont label-tip">&#xe6b1;</i>
                               </el-tooltip>
                             </span>
-                            <el-input-number v-model="settingsForm.blockInspectThreshold" :min="0" controls-position="right"></el-input-number>
+                            <el-input-number v-model="settingsForm.blockInspectThreshold" :min="0" :max="1000000000000000" controls-position="right"></el-input-number>
                           </hite-form-item>
                         </el-col>
                         <el-col :span="12" v-if="showStrategyFileds.includes('brightnessThresholdHigh')">
@@ -372,7 +374,7 @@
                                 <i class="iconfont label-tip">&#xe6b1;</i>
                               </el-tooltip>
                             </span>
-                            <el-input-number v-model="settingsForm.brightnessThresholdHigh" :min="0" controls-position="right"></el-input-number>
+                            <el-input-number v-model="settingsForm.brightnessThresholdHigh" :min="0" :max="1000000000000000" controls-position="right"></el-input-number>
                           </hite-form-item>
                         </el-col>
                         <el-col :span="12" v-if="showStrategyFileds.includes('brightnessThresholdLow')">
@@ -383,7 +385,7 @@
                                 <i class="iconfont label-tip">&#xe6b1;</i>
                               </el-tooltip>
                             </span>
-                            <el-input-number v-model="settingsForm.brightnessThresholdLow" :min="0" controls-position="right"></el-input-number>
+                            <el-input-number v-model="settingsForm.brightnessThresholdLow" :min="0" :max="1000000000000000" controls-position="right"></el-input-number>
                           </hite-form-item>
                         </el-col>
                         <el-col :span="12" v-if="showStrategyFileds.includes('snowNoiseThreshold')">
@@ -394,7 +396,7 @@
                                 <i class="iconfont label-tip">&#xe6b1;</i>
                               </el-tooltip>
                             </span>
-                            <el-input-number v-model="settingsForm.snowNoiseThreshold" :min="0" controls-position="right"></el-input-number>
+                            <el-input-number v-model="settingsForm.snowNoiseThreshold" :min="0" :max="1000000000000000" controls-position="right"></el-input-number>
                           </hite-form-item>
                         </el-col>
                         <el-col :span="12" v-if="showStrategyFileds.includes('snowNoiseKsize')">
@@ -405,7 +407,7 @@
                                 <i class="iconfont label-tip">&#xe6b1;</i>
                               </el-tooltip>
                             </span>
-                            <el-input-number v-model="settingsForm.snowNoiseKsize" :min="0" controls-position="right"></el-input-number>
+                            <el-input-number v-model="settingsForm.snowNoiseKsize" :min="0" :max="1000000000000000" controls-position="right"></el-input-number>
                           </hite-form-item>
                         </el-col>
                         <el-col :span="12" v-if="showStrategyFileds.includes('sharpnessThreshold')">
@@ -416,7 +418,7 @@
                                 <i class="iconfont label-tip">&#xe6b1;</i>
                               </el-tooltip>
                             </span>
-                            <el-input-number v-model="settingsForm.sharpnessThreshold" :min="0" controls-position="right"></el-input-number>
+                            <el-input-number v-model="settingsForm.sharpnessThreshold" :min="0" :max="1000000000000000" controls-position="right"></el-input-number>
                           </hite-form-item>
                         </el-col>
                         <el-col :span="12" v-if="showStrategyFileds.includes('sharpnessModel')">
@@ -427,7 +429,7 @@
                                 <i class="iconfont label-tip">&#xe6b1;</i>
                               </el-tooltip>
                             </span>
-                            <el-input-number v-model="settingsForm.sharpnessModel" :min="0" controls-position="right"></el-input-number>
+                            <el-input-number v-model="settingsForm.sharpnessModel" :min="0" :max="1000000000000000" controls-position="right"></el-input-number>
                           </hite-form-item>
                         </el-col>
                         <el-col :span="12" v-if="showStrategyFileds.includes('lineNoiseThreshold')">
@@ -438,7 +440,7 @@
                                 <i class="iconfont label-tip">&#xe6b1;</i>
                               </el-tooltip>
                             </span>
-                            <el-input-number v-model="settingsForm.lineNoiseThreshold" :min="0" controls-position="right"></el-input-number>
+                            <el-input-number v-model="settingsForm.lineNoiseThreshold" :min="0" :max="1000000000000000" controls-position="right"></el-input-number>
                           </hite-form-item>
                         </el-col>
                         <el-col :span="12" v-if="showStrategyFileds.includes('lineNoiseDetect')">
@@ -449,7 +451,7 @@
                                 <i class="iconfont label-tip">&#xe6b1;</i>
                               </el-tooltip>
                             </span>
-                            <el-input-number v-model="settingsForm.lineNoiseDetect" :min="0" controls-position="right"></el-input-number>
+                            <el-input-number v-model="settingsForm.lineNoiseDetect" :min="0" :max="1000000000000000" controls-position="right"></el-input-number>
                           </hite-form-item>
                         </el-col>
                         <el-col :span="12" v-if="showStrategyFileds.includes('viewFreezeThreshold')">
@@ -460,7 +462,7 @@
                                 <i class="iconfont label-tip">&#xe6b1;</i>
                               </el-tooltip>
                             </span>
-                            <el-input-number v-model="settingsForm.viewFreezeThreshold" :min="0" controls-position="right"></el-input-number>
+                            <el-input-number v-model="settingsForm.viewFreezeThreshold" :min="0" :max="1000000000000000" controls-position="right"></el-input-number>
                           </hite-form-item>
                         </el-col>
                         <el-col :span="12" v-if="showStrategyFileds.includes('viewFreezeDetect')">
@@ -471,7 +473,7 @@
                                 <i class="iconfont label-tip">&#xe6b1;</i>
                               </el-tooltip>
                             </span>
-                            <el-input-number v-model="settingsForm.viewFreezeDetect" :min="0" controls-position="right"></el-input-number>
+                            <el-input-number v-model="settingsForm.viewFreezeDetect" :min="0" :max="1000000000000000" controls-position="right"></el-input-number>
                           </hite-form-item>
                         </el-col>
                         <el-col :span="12" v-if="showStrategyFileds.includes('jitterDetectX')">
@@ -482,7 +484,7 @@
                                 <i class="iconfont label-tip">&#xe6b1;</i>
                               </el-tooltip>
                             </span>
-                            <el-input-number v-model="settingsForm.jitterDetectX" controls-position="right"></el-input-number>
+                            <el-input-number v-model="settingsForm.jitterDetectX" :max="1000000000000000" controls-position="right"></el-input-number>
                           </hite-form-item>
                         </el-col>
                         <el-col :span="12" v-if="showStrategyFileds.includes('jitterDetectY')">
@@ -493,7 +495,7 @@
                                 <i class="iconfont label-tip">&#xe6b1;</i>
                               </el-tooltip>
                             </span>
-                            <el-input-number v-model="settingsForm.jitterDetectY" controls-position="right"></el-input-number>
+                            <el-input-number v-model="settingsForm.jitterDetectY" :max="1000000000000000" controls-position="right"></el-input-number>
                           </hite-form-item>
                         </el-col>
                         <el-col :span="12" v-if="showStrategyFileds.includes('cameraMoveThreshold')">
@@ -504,7 +506,7 @@
                                 <i class="iconfont label-tip">&#xe6b1;</i>
                               </el-tooltip>
                             </span>
-                            <el-input-number v-model="settingsForm.cameraMoveThreshold" controls-position="right"></el-input-number>
+                            <el-input-number v-model="settingsForm.cameraMoveThreshold" :max="1000000000000000" controls-position="right"></el-input-number>
                           </hite-form-item>
                         </el-col>
                         <el-col :span="12" v-if="showStrategyFileds.includes('colorThreshold')">
@@ -515,7 +517,7 @@
                                 <i class="iconfont label-tip">&#xe6b1;</i>
                               </el-tooltip>
                             </span>
-                            <el-input-number v-model="settingsForm.colorThreshold" :min="0" controls-position="right"></el-input-number>
+                            <el-input-number v-model="settingsForm.colorThreshold" :min="0" :max="1000000000000000" controls-position="right"></el-input-number>
                           </hite-form-item>
                         </el-col>
                       </el-row>

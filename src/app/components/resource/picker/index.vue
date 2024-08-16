@@ -12,9 +12,11 @@
         <div class="dialog-table">
           <hite-form>
             <hite-form-item class="empty-form-item" label="" prop="">
-              <hite-main-table ref="table" v-if="select.visible" v-model="select.config" :page="select.page" @load="loadPage"
+              <!-- <hite-main-table ref="table" v-if="select.visible" v-model="select.config" :page="select.page" @load="loadPage"
                 @selectionChange="selectChange">
-              </hite-main-table>
+              </hite-main-table> -->
+              <form-list ref="table" v-if="select.visible" :form="form" :multiple="multiple" :filters="filters" :ignore="ignore" :readonly="readonly"
+              @selectionChange="selectChange"></form-list>
             </hite-form-item>
           </hite-form>
         </div>

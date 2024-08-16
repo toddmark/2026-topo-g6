@@ -196,6 +196,11 @@
       topics="topology_resource_working_state_change"
       @beep="listenNodeState"
     ></hite-beeper>
+    <hite-beeper
+      type="websocket"
+      topics="storm_topology_change"
+      @beep="socketGraphChange"
+    ></hite-beeper>
   </div>
 </template>
 
@@ -253,6 +258,7 @@ import {
   Grid,
   formatEdgeLabel,
   isWholeNetTopo,
+  renderHull,
 } from "../g6Assets/utils";
 
 // mixins
@@ -265,8 +271,12 @@ import {
   countDiff,
   getLineListByResourceId,
   alarmStatistic,
+  getTopologyAlarmConf,
 } from "@/api/topology";
+
 import resourceService from "@/api/cmdb/resourceService";
+import alarmService from "@/api/monitor/alarmService";
+
 import { linkLabelOptions, nodeLabelOptions } from "../constant";
 import {
   getOnvifConfig,
@@ -414,6 +424,7 @@ export default {
       lastSaveData: null,
       isSubnet: false,
       observerUtil: new ResizeObserverUtil(),
+      currentHull: null,
     };
   },
 
@@ -423,6 +434,7 @@ export default {
       handler: () => this.changeSize(),
     });
     this.initTopo();
+
     // setInterval(() => {
     //   const mock = {
     //     topology_alarm: [
@@ -464,11 +476,14 @@ export default {
     //         workingState: "offline",
     //       },
     //     ],
+    //     storm_topology_change: ["{\"alarmResourceIds\":[544,100,101,102,103,72,104,105,75,107,108,77,78,79,80,81,83,84,539,540,541,542,543]}"],
     //   };
     //   // this.listenWebsocket(mock);
     //   // this.listenLineColorStyle(mock);
-    //   this.listenLineDashStyle(mock);
+    //   // this.listenLineDashStyle(mock);
+    //   this.socketGraphChange(mock);
     // }, 4000);
+
     const isFixed = this.$$hiteConfig.topo.config.topoAlarm.fixed;
     if (!isFixed) {
       this.resizeObserver = new ResizeObserver((entries) => {
@@ -1194,13 +1209,6 @@ export default {
         return b.layer - a.layer;
       });
 
-      //! this is a stupid code, but can't find a better solution.
-      setTimeout(() => {
-        readyToSort.forEach((item) => {
-          item.node.toBack();
-        });
-      }, 1000);
-
       // render minimap
       if (this.config.backgroundSet) {
         const miniMapDom =
@@ -1219,6 +1227,31 @@ export default {
 
       this.$emit("isBusy", false);
       this.lastSaveData = this.graph.save();
+
+      alarmService.getTopologyAlarm().then((res) => {
+        const resourceIds = res.data;
+        const nodesIds = this.graph
+          .getNodes()
+          .filter((item) => {
+            const model = item.getModel();
+            if (resourceIds.includes(model.resourceId)) {
+              return true;
+            }
+          })
+          .map((item) => {
+            const model = item.getModel();
+            return model.id;
+          });
+
+        this.currentHull = renderHull(this.graph, nodesIds);
+      });
+
+      //! this is a stupid code, but can't find a better solution.
+      setTimeout(() => {
+        readyToSort.forEach((item) => {
+          item.node.toBack();
+        });
+      }, 1000);
     },
 
     save(fn) {
@@ -1914,6 +1947,32 @@ export default {
 
     socketGraphChange(val) {
       // console.log("🚀 ~ socketGraphChange ~ val:", val);
+      if (val.storm_topology_change) {
+        const stormList = JSON.parse(
+          val.storm_topology_change[0]
+        ).alarmResourceIds;
+        if (stormList.length > 0) {
+          const resourceIds = stormList;
+          const nodesIds = this.graph
+            .getNodes()
+            .filter((item) => {
+              const model = item.getModel();
+              if (resourceIds.includes(model.resourceId)) {
+                return true;
+              }
+            })
+            .map((item) => {
+              const model = item.getModel();
+              return model.id;
+            });
+
+          this.currentHull = renderHull(this.graph, nodesIds);
+        } else {
+          if (this.currentHull) {
+            this.graph.removeHulls();
+          }
+        }
+      }
     },
 
     listenNodeState(val) {

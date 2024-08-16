@@ -26,6 +26,22 @@ const page = (config) => {
   })
 }
 
+const pageObject = (args = {}) => {
+  const { data = {}, query = {} } = args;
+  const url = new URL(`http://localhost/api/v1/resource/object/page`);
+  
+  Object.keys(query).forEach((key) => {
+    const value = query[key];
+    url.searchParams.set(key, value);
+  });
+
+  return cmdbRequest({
+    url: `${url.pathname}${url.search}`,
+    method: 'post',
+    data,
+  })
+};
+
 const create = (data) => {
   return cmdbRequest({
     url: '/api/v1/resource/object',
@@ -157,6 +173,14 @@ const getByIp = (data) => {
   })
 }
 
+const getByMainIp = (data) => {
+  return cmdbRequest({
+    url: '/api/v1/resource/object/getByMainIp',
+    method: 'post',
+    data,
+  })
+}
+
 // 批量更新资源
 const batchUpdate = (data) => {
   return cmdbRequest({
@@ -256,6 +280,7 @@ const securityConfig = (data) => {
 export default {
   tree,
   page,
+  pageObject,
   create,
   update,
   deletes,
@@ -265,6 +290,7 @@ export default {
   updateStatus,
   topoPeek,
   getByIp,
+  getByMainIp,
   batchUpdate,
   getComponentsByIndicator,
   group,

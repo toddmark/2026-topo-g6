@@ -964,6 +964,25 @@ const formatBytes = (bytes, decimals = 2) => {
   return `${parseFloat((bytes / Math.pow(k, i)).toFixed(dm))} ${sizes[i]}`
 }
 
+const renderHull = (graph, nodesIds) => {
+  graph.removeHulls();
+
+  if (nodesIds.length === 0 || !nodesIds) {
+    return;
+  }
+
+  return graph.createHull({
+    id: "storm-hull",
+    type: "bubble",
+    members: nodesIds,
+    padding: 10,
+    style: {
+      fill: "#FF4F4F",
+      stroke: "#FF0000",
+    },
+  });
+}
+
 export {
   nodesToServer,
   nodesToG6,
@@ -981,4 +1000,5 @@ export {
   getPosIndex,
   isWholeNetTopo,
   formatBytes,
+  renderHull,
 }

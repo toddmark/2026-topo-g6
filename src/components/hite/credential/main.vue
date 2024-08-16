@@ -1,12 +1,16 @@
 
 <template>
   <section>
-    <hite-checkbox-group class="check-list" v-if="ifEditMode" v-model="checkList">
-      <el-checkbox-button
+    <hite-checkbox-group
+      class="check-list"
+      v-if="ifEditMode"
+      v-model="checkList"
+    >
+      <el-checkbox
         v-for="(item, index) in options"
         :label="item.value"
         :key="item.value"
-        >{{ item.value }}</el-checkbox-button
+        >{{ item.value }}</el-checkbox
       >
     </hite-checkbox-group>
     <hite-form
@@ -452,6 +456,23 @@
                     ></hite-input>
                   </hite-form-item>
                 </hite-col>
+
+                <hite-col
+                  :span="12"
+                >
+                  <hite-form-item
+                    label="特权模式密码"
+                    prop="parameters.enablePassword"
+                    key="parameters.enablePassword"
+                  >
+                    <hite-input-password
+                      v-model="data[item.value].parameters.enablePassword"
+                      placeholder=""
+                      maxlength="255"
+                      readonly="readonly"
+                    ></hite-input-password>
+                  </hite-form-item>
+                </hite-col>
               </template>
 
               <template v-if="data[item.value].protocol === 'opcua'">
@@ -879,5 +900,14 @@ export default {
 .check-list {
   margin-top: 5px;
   margin-bottom: 10px;
+  ::v-deep .el-checkbox-button.is-focus .el-checkbox-button__inner {
+    border-color: var(--basic-border-color);
+  }
+
+  ::v-deep .el-checkbox-button__inner {
+    color: var(--basic-font-color);
+    background: var(--basic-bg-color);
+    border-color: var(--basic-border-color);
+  }
 }
 </style>

@@ -400,14 +400,21 @@ export default {
         .getTree()
         .then((res) => {
           if (res.status === 200) {
-            const resData = res.data.map((tag) => {
-              return {
-                ...tag,
-                value: tag.label,
-              };
+            let alarmsOptionsMap = tagOptions.reduce((map, opt) => {
+              map.set(opt.value, true);
+              return map;
+            }, new Map());
+
+            res.data.forEach((tag) => {
+              if (!alarmsOptionsMap.has(tag.label)) {
+                tagOptions.push({
+                  ...tag,
+                  value: tag.label,
+                });
+              }
             });
 
-            tagOptions = [...tagOptions, ...resData];
+            alarmsOptionsMap = null;
           } else {
             this.$errorTip(res.message);
           }
@@ -487,6 +494,7 @@ export default {
 
       await Promise.allSettled(PromiseList);
 
+      this.addKbData.addkbForm.tags = alarmTags.map((item) => item.value);
       this.addKbData.addKbFormLoading = false;
     },
     confirmAddKbDialog() {
@@ -540,9 +548,10 @@ export default {
     },
     showStormAlarmPlay() {
       // this.$refs.stormAlarmPlay.showDialog();
+
       this.$toPage({
         name: "netStormPlay",
-        params: {label: this.form.alarmLabel}
+        params: { label: this.form.alarmLabel }
       })
     },
     openLeaveMessageTooltip() {
@@ -770,12 +779,12 @@ export default {
     },
     confirmEnsureAlarm() {
       this.$refs.ensureForm.validate(valid => {
-        if(valid) {
+        if (valid) {
           const params = JSON.parse(JSON.stringify(this.ensureForm))
-          if(this.currTreeType === 'storm') {
+          if (this.currTreeType === 'storm') {
             Reflect.deleteProperty(params, 'delayTime')
           } else {
-            params.delayTime = params.delayTime <= 0? null: params.delayTime
+            params.delayTime = params.delayTime <= 0 ? null : params.delayTime
           }
           const delayLabel = this.delayTimeOptions.find(item => item.value === this.ensureForm.delayTime).label
           params.confirmData.confirmInfo += '[告警延迟' + delayLabel + ']'

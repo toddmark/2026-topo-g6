@@ -9,10 +9,10 @@
         >
       </div>
     </div>
-    <div class="static-table-container">
+    <div class="custom-table-container">
       <div class="table-wrapper">
         <el-table
-          class="static-table-wrapper"
+          class="custom-table-wrapper"
           ref="resourceTable"
           :data="tableData"
           header-row-class-name="headerRowClassName"

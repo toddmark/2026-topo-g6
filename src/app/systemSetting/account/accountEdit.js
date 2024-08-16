@@ -1,7 +1,9 @@
+import { debounce } from "lodash";
 import roleService from "@/api/systemSetting/role/roleService";
 import accountService from "@/api/systemSetting/account/accountService";
 import personService from "@/api/systemSetting/person/personService";
-import { debounce } from "lodash";
+import { isSelectedRolesChange } from "./utils/index";
+
 export default {
   name: 'accountEdit',
   data() {
@@ -25,6 +27,8 @@ export default {
         role: "",
         tableRoleSelected: [],
       },
+
+      originalTableRoleSelected: [],
 
       tableDataBackToAccount:
       {
@@ -150,6 +154,10 @@ export default {
         return selectedRoleMap;
       }, {});
     },
+    ifSelfAcount() {
+      const ifSelfAcount = this.form.id === this.$store.getters.userInfo.id;
+      return ifSelfAcount;
+    },
   },
   created() {
     this.getData().then(() => {
@@ -254,6 +262,9 @@ export default {
             for (let i = 0; i < res.data.length; i++)
               this.form.tableRoleSelected.push(res.data[i])
             this.totalCountSelected = this.form.tableRoleSelected.length
+            this.originalTableRoleSelected = JSON.parse(
+              JSON.stringify(res.data)
+            );
 
           } else {
             // this.$message.error(res.message);
@@ -343,7 +354,7 @@ export default {
         this.tableDataBackToAccount["roleIdList"].push(this.form.tableRoleSelected[i].id)
       }
 
-      this.$refs.form.validate((valid) => {
+      this.$refs.form.validate(async (valid) => {
         if (!valid) return;
 
         const ifRoleEmpty = this.tableDataBackToAccount["roleIdList"].length == 0;
@@ -355,6 +366,36 @@ export default {
           })
         }
 
+        const { originalTableRoleSelected } = this;
+        const currentTableRoleSelected = this.form.tableRoleSelected;
+        const ifSelectedRolesChange = isSelectedRolesChange({
+          originalTableRoleSelected,
+          currentTableRoleSelected,
+        });
+
+        if (!this.ifSelfAcount && ifSelectedRolesChange) {
+          try {
+            const h = this.$createElement;
+            const message = h("p", null, [
+              h("p", null, "指定账户角色权限已更改，账户需要重新登录生效。"),
+              h("p", null, "确定：保存更改。"),
+              h("p", null, "取消：放弃更改。"),
+            ]);
+            const title = "提示";
+            await this.$hiteConfirm(message, title, {
+              confirmButtonText: "确定",
+              cancelButtonText: "取消",
+              type: "warning",
+            });
+          } catch (err) {
+            console.log(err);
+            return this.$message({
+              type: "info",
+              message: "已取消操作",
+            });
+          }
+        }
+        
         accountService.editAccount(this.tableDataBackToAccount).then(res => {
           if (res.status === 200) {
             this.$message({

@@ -362,7 +362,7 @@ const TopoNode = (options, unregister) => {
         });
 
         const delayBase = Math.random() * 2000;
-        let zoom = ref?.graph.getZoom();
+        let zoom = ref?.graph?.getZoom();
 
         if (zoom < 0.5) {
           zoom = 1 / zoom / 4;

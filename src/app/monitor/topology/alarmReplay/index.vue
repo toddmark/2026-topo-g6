@@ -1,130 +1,127 @@
 <template>
-  <div>
-    <!-- -->
+  <div class="alarm-replay">
     <div class="play-control">
-      <hite-row>
-        <hite-form
-          label-position="right"
-          label-width="90px"
-          :rules="rules"
-          :model="form"
-        >
-          <hite-col :span="5">
-            <hite-form-item label="播放控制">
-              <el-tooltip
-                class="item"
-                effect="dark"
-                content="上一次"
-                placement="top"
+      <div class="play-control-header">
+        <div class="play-control-item">
+          <label>播放控制</label>
+          <div class="item-content">
+            <el-tooltip
+              class="item"
+              effect="dark"
+              content="上一次"
+              placement="top"
+            >
+              <hite-button
+                icon="&#xe6d1;"
+                circle
+                class="replay-btn"
+                :disabled="!form.timeRange"
+                @click.stop="changeOperate('pre')"
               >
-                <el-button
-                  icon="el-icon-arrow-left"
-                  circle
-                  class="replay-btn"
-                  :disabled="!form.timeRange"
-                  :class="!form.timeRange && 'disabled'"
-                  @click.stop="changeOperate('pre')"
-                ></el-button>
-              </el-tooltip>
-
-              <el-tooltip
-                v-if="play"
-                class="item"
-                effect="dark"
-                content="暂停"
-                placement="top"
+              </hite-button>
+            </el-tooltip>
+            <el-tooltip
+              v-if="play"
+              class="item"
+              effect="dark"
+              content="暂停"
+              placement="top"
+            >
+              <hite-button
+                icon="&#xe6d4;"
+                circle
+                class="replay-btn"
+                @click="alarmPlay"
               >
-                <el-button
-                  icon="el-icon-video-pause"
-                  circle
-                  class="replay-btn"
-                  @click="alarmPlay"
-                ></el-button>
-              </el-tooltip>
-              <el-tooltip
-                v-else
-                class="item"
-                effect="dark"
-                content="播放"
-                placement="top"
+              </hite-button>
+            </el-tooltip>
+            <el-tooltip
+              v-else
+              class="item"
+              effect="dark"
+              content="播放"
+              placement="top"
+            >
+              <hite-button
+                icon="&#xe6d3;"
+                circle
+                class="replay-btn"
+                :disabled="!form.timeRange"
+                @click="alarmPlay"
               >
-                <el-button
-                  icon="el-icon-video-play"
-                  circle
-                  class="replay-btn"
-                  :disabled="!form.timeRange"
-                  :class="!form.timeRange && 'disabled'"
-                  @click="alarmPlay"
-                ></el-button>
-              </el-tooltip>
-              <el-tooltip
-                class="item"
-                effect="dark"
-                content="下一次"
-                placement="top"
+              </hite-button>
+            </el-tooltip>
+            <el-tooltip
+              class="item"
+              effect="dark"
+              content="下一次"
+              placement="top"
+            >
+              <hite-button
+                icon="&#xe6d2;"
+                circle
+                class="replay-btn"
+                :disabled="!form.timeRange"
+                @click="changeOperate('next')"
               >
-                <el-button
-                  icon="el-icon-arrow-right"
-                  circle
-                  class="replay-btn"
-                  :disabled="!form.timeRange"
-                  :class="!form.timeRange && 'disabled'"
-                  @click="changeOperate('next')"
-                ></el-button>
-              </el-tooltip>
-            </hite-form-item>
-          </hite-col>
-          <hite-col :span="8">
-            <hite-form-item label="时间范围" prop="timeRange">
-              <el-date-picker
-                v-model="form.timeRange"
-                @change="timeRangeChange"
-                type="datetimerange"
-                range-separator="至"
-                start-placeholder="开始日期"
-                end-placeholder="结束日期"
-                value-format="yyyy-MM-dd HH:mm:ss"
-                :picker-options="pickerOptions"
-              >
-              </el-date-picker>
-            </hite-form-item>
-          </hite-col>
-
-          <hite-col :span="3">
-            <hite-form-item label="播放频率">
-              <hite-select
-                v-model="interval"
-                placeholder="请选择"
-                :options="options"
-              >
-              </hite-select>
-            </hite-form-item>
-          </hite-col>
-          <hite-col :span="8">
-            <hite-form-item label="告警类型">
-              <hite-select
-                multiple
-                v-model="alarmType"
-                placeholder="请选择"
-                :options="alarmOptions"
-              >
-              </hite-select>
-            </hite-form-item>
-          </hite-col>
-          <hite-col :span="24">
-            <el-slider
-              class="slider"
-              v-model="slider"
-              :disabled="!form.timeRange"
-              :show-tooltip="false"
-              :min="form.timeRange ? +new Date(form.timeRange[0]) : 0"
-              :max="form.timeRange ? +new Date(form.timeRange[1]) : 0"
-              :marks="marks"
-              @change="sliderChange"
-            ></el-slider>
-          </hite-col>
-        </hite-form>
-      </hite-row>
+              </hite-button>
+            </el-tooltip>
+          </div>
+        </div>
+        <div class="play-control-item">
+          <label>时间范围</label>
+          <div class="item-content">
+            <el-date-picker
+              v-model="form.timeRange"
+              @change="timeRangeChange"
+              type="datetimerange"
+              range-separator="至"
+              start-placeholder="开始日期"
+              end-placeholder="结束日期"
+              value-format="yyyy-MM-dd HH:mm:ss"
+              :picker-options="pickerOptions"
+            >
+            </el-date-picker>
+          </div>
+        </div>
+        <div class="play-control-item">
+          <label>播放频率</label>
+          <div class="item-content">
+            <hite-select
+              v-model="interval"
+              placeholder="请选择"
+              :options="options"
+            >
+            </hite-select>
+          </div>
+        </div>
+        <div class="play-control-item" style="flex: 1;">
+          <label>告警类型</label>
+          <div class="item-content">
+            <hite-select
+              multiple
+              v-model="alarmType"
+              placeholder="请选择"
+              :options="alarmOptions"
+            >
+            </hite-select>
+          </div>
+        </div>
+      </div>
+      <div class="play-control-footer">
+        <div class="play-control-item">
+          <el-slider
+            class="slider"
+            v-model="slider"
+            :disabled="!form.timeRange"
+            :show-tooltip="false"
+            :min="form.timeRange ? +new Date(form.timeRange[0]) : 0"
+            :max="form.timeRange ? +new Date(form.timeRange[1]) : 0"
+            :marks="marks"
+            @change="sliderChange"
+          ></el-slider>
+        </div>
+      </div>
     </div>
     <div class="alarm-container">
       <div ref="topoContainer" class="graph-container" id="mountNode"></div>
@@ -226,7 +223,7 @@ export default {
       },
       tableConfig: {
         selectMode: false,
-        height: 700,
+        tableHeight: undefined,
         refresh: {
           topics: "",
         },
@@ -301,10 +298,10 @@ export default {
     $route(to, from) {
       const { params } = to;
       if (params.id) {
-        if (this.graph) {
-          this.graph.destroy();
-          this.graph = null;
-        }
+        // if (this.graph) {
+          // this.graph.destroy();
+          // this.graph = null;
+        // }
         if(to.name === 'topologyAlarmReplay') {
           this.getTopology(params.id);
         }
@@ -387,24 +384,24 @@ export default {
                 if (!currentObj) {
                   return;
                 }
-  
+
                 if (!currentObj.config) {
                   currentObj.config = {};
                 }
-  
+
                 // !要复写原 currentObj.config,不要产生新的
                 currentObj.config.resourceInfo = {
                   ...item,
                 };
-  
+
                 if (item.workingState) {
                   currentObj.workingState = item.workingState;
                 }
-  
+
                 if (item.stpStatus) {
                   currentObj.stpStatus = item.stpStatus;
                 }
-  
+
                 // 如果是默认图片(非用户自定义)，则需要查询上级的图片资源是否更新
                 if (!currentObj.config.hasImged) {
                   if (item.icon) {
@@ -412,12 +409,12 @@ export default {
                   }
                 }
               }
-  
+
               let list = res.data;
               list = this.__washResourceIcon(list);
-  
+
               const existedResourceIds = [];
-  
+
               list.forEach((item) => {
                 if (item.metaClass === "PhysicalLink") {
                   rewriteObjectForLabelType(data.lines, item);
@@ -426,7 +423,7 @@ export default {
                   existedResourceIds.push(item.id);
                 }
               });
-  
+
               // handele delete resource
               data.elements.forEach((element) => {
                 let deleted = false;
@@ -478,10 +475,11 @@ export default {
                 ref: this,
               });
               this.graph = new G6.Graph({
+                linkCenter: true,
                 container: "mountNode", // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
                 width: this.$refs.topoContainer?.clientWidth, // Number，必须，图的宽度
                 height: this.$refs.topoContainer?.clientHeight, // Number，必须，图的高度
-  
+
                 modes: {
                   default: ["zoom-canvas", "drag-canvas"],
                 },
@@ -516,19 +514,19 @@ export default {
                   },
                 },
               });
-  
+
               // 数据初始化
               this.graph.data(this.topoData);
               // 画布渲染
               this.graph.render();
-  
+
               this.graph.fitView(20);
             });
 
         } else {
           this.$errorTip(message)
         }
-
+        this.tableConfig.tableHeight = this.$refs.topoContainer?.clientHeight
       });
     },
 
@@ -555,11 +553,8 @@ export default {
             operate: null,
             alarmType: this.alarmType.join(","),
           }).then((res) => {
-            if (res.data) {
-              const { playNextTime, alarmDataList } = res.data;
-              if (alarmDataList?.length > 0) {
-                this.page = alarmDataList;
-              }
+            if (res.status == 200) {
+              this.page = res.data.alarmDataList? res.data.alarmDataList: []
             } else {
               this.$errorTip(res.message);
               this.clearPlayTimer();
@@ -597,21 +592,20 @@ export default {
         operate: this.operate,
         alarmType: this.alarmType.join(","),
       }).then((res) => {
-        if (res.data) {
+        if (res.status == 200) {
           const { playNextTime, alarmDataList } = res.data;
           if (playNextTime) {
             this.slider = playNextTime;
             this.currentTime = playNextTime;
-            if (alarmDataList?.length === 0) {
-              this.resetTopo();
-              this.page = [];
-            }
           } else {
             this.$errorTip("没有更多数据了");
           }
           if (alarmDataList?.length > 0) {
             this.resetTopo();
             this.page = alarmDataList;
+          } else {
+            this.resetTopo();
+            this.page = [];
           }
         } else {
           this.$errorTip(res.message);
@@ -660,11 +654,8 @@ export default {
             operate: null,
             alarmType: this.alarmType.join(","),
           }).then((res) => {
-            if (res.data) {
-              const { playNextTime, alarmDataList } = res.data;
-              if (alarmDataList?.length > 0) {
-                this.page = alarmDataList;
-              }
+            if (res.status == 200) {
+              this.page = res.data.alarmDataList? res.data.alarmDataList: []
             } else {
               this.$errorTip(res.message);
               this.clearPlayTimer();
@@ -734,79 +725,108 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.graph-container {
-  width: calc(100% - 600px);
-  height: calc(100vh - 120px);
-  border-right: 1px solid var(--basic-border-color);
-  margin-right: -1px;
-}
-.play-control {
-  padding: 8px;
-  border-bottom: 1px solid var(--basic-border-color);
-  .replay-btn {
-    ::v-deep i {
-      font-size: 20px;
-    }
-    cursor: pointer;
-    display: inline-block;
-    position: relative;
-    top: 4px;
-    color: var(--text-color-hover);
-    &:hover {
-      scale: 1.2;
-      transition: all 0.2s;
-    }
-    &.disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-      color: #333;
-    }
+.alarm-replay {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  .graph-container {
+    // width: calc(100% - 600px);
+    // height: calc(100vh - 120px);
+    height: 100%;
+    flex: 1;
+    border-right: 1px solid var(--basic-border-color);
+    margin-right: -1px;
   }
-  .current-time {
-  }
-  .slider {
-    padding-left: 180px;
-    padding-right: 180px;
-    margin: 0 auto;
-    ::v-deep .el-slider__runway {
-      .el-slider__stop {
-        background: transparent;
+  .play-control {
+    padding: 10px 118px 20px 30px;
+    border-bottom: 1px solid var(--basic-border-color);
+    .replay-btn {
+      line-height: 22px;
+      ::v-deep i {
+        display: inline-block;
+        font-size: 14px !important;
+        line-height: 22px;
+        height: 22px !important;
+        width: 22px !important;
       }
-      .el-slider__marks {
-        .el-slider__marks-text {
-          white-space: nowrap;
-          &:first-of-type {
-            margin-top: 0;
-            top: 50%;
-            transform: translate(-150px, -50%);
-          }
-          &:last-of-type {
-            margin-top: 0;
-            top: 50%;
-            transform: translate(10px, -50%);
+      border-color: var(--basic-border-color);
+      padding: 0;
+      &:hover {
+        scale: 1.2;
+        transition: all 0.2s;
+      }
+    }
+    .slider {
+      padding-left: 150px;
+      padding-right: 150px;
+      margin: 0 auto;
+      ::v-deep .el-slider__runway {
+        .el-slider__stop {
+          background: transparent;
+        }
+        .el-slider__marks {
+          .el-slider__marks-text {
+            white-space: nowrap;
+            &:first-of-type {
+              margin-top: 0;
+              top: 50%;
+              transform: translate(-150px, -50%);
+            }
+            &:last-of-type {
+              margin-top: 0;
+              top: 50%;
+              transform: translate(10px, -50%);
+            }
           }
         }
       }
     }
+    .play-control-header {
+      display: flex;
+      .play-control-item {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        font-size: 14px;
+        height: 32px;
+        line-height: 32px;
+        >label {
+          font-weight: 400;
+          color: var(--basic-font-color);
+          margin-right: 8px;
+        }
+        .item-content {
+          flex: 1;
+        }
+        &:nth-child(n + 2) {
+          margin-left: 30px;
+        }
+      }
+    }
+    .play-control-footer {
+
+    }
   }
-}
-.alarm-play-table {
-  width: 600px;
-  height: 100%;
-  background: var(--basic-bg-color);
-  // ::v-deep .el-table {
-  //   transition: all 0s;
-  // }
-}
-.time {
-  padding-left: 20px;
-  padding-right: 20px;
-  font-size: 12px;
-  color: #666;
-  display: flex;
-  justify-content: space-between;
-}
-.alarm-container {
-  display: flex;
+  .alarm-play-table {
+    width: 600px;
+    height: 100%;
+    background: var(--basic-bg-color);
+    // ::v-deep .el-table {
+    //   transition: all 0s;
+    // }
+  }
+  .time {
+    padding-left: 20px;
+    padding-right: 20px;
+    font-size: 12px;
+    color: #666;
+    display: flex;
+    justify-content: space-between;
+  }
+  .alarm-container {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+  }
 }
 </style>

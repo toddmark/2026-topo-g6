@@ -68,7 +68,7 @@ export default {
       },
       rules: {
         name: [{ required: true, message: "不能为空", trigger: "blur" }],
-        metaClass: [{ required: true, message: "不能为空", trigger: "blur" }],
+        metaClass: [{ required: true, message: "不能为空", trigger: "change" }],
         // sysObjectId: [{ required: true, message: "不能为空", trigger: "blur" }],
         // productOid: [{ required: true, message: "不能为空", trigger: "blur" }],
         productId: [{ required: true, message: "不能为空", trigger: "blur" }],

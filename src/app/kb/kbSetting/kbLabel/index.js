@@ -80,11 +80,6 @@ export default {
      */
     // 保存
     async save() {
-      const { action } = await this.$commonHiteConfirm({
-        text: "确认保存吗?",
-      });
-      if (action === "cancel") return;
-
       if (!this.unsave) return;
       if (this.editLoading) return;
 
@@ -97,6 +92,7 @@ export default {
             .then(() => {
               this.editLoading = false;
               this.unsave = false;
+              this.$success("保存成功");
               // 刷新左侧树
               return this.init({ selectedId: this.editForm.id });
             })

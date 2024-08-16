@@ -53,42 +53,42 @@ module.exports = {
         }
       },
       '/echo_ops/ws/notify': {
-        target: 'http://127.0.0.1:8082/ws/notify',
+        target: 'http://192.168.7.28:8082/ws/notify',
         ws: true,
         pathRewrite: {
           '^/echo_ops/ws/notify': ''
         }
       },
       '/echo_monitor/ws/tool': {
-        target: 'http://127.0.0.1:8082/ws/tool',
+        target: 'http://192.168.7.28:8082/ws/tool',
         ws: true,
         pathRewrite: {
           '^/echo_monitor/ws/tool': ''
         }
       },
       '/echo_ops': {
-        target: 'http://127.0.0.1:8082/',
+        target: 'http://192.168.7.28:8082/',
         changeOrigin: true,
         pathRewrite: {
           '^/echo_ops': ''
         }
       },
       '/echo_sso': {
-        target: 'http://127.0.0.1:8082/',
+        target: 'http://192.168.7.28:8082/',
         changeOrigin: true,
         pathRewrite: {
           '^/echo_sso': ''
         }
       },
       '/echo_monitor': {
-        target: 'http://127.0.0.1:8082/',
+        target: 'http://192.168.7.28:8082/',
         changeOrigin: true,
         pathRewrite: {
           '^/echo_monitor': ''
         }
       },
       '/echo_cmdb': {
-        target: 'http://127.0.0.1:8082/',
+        target: 'http://192.168.7.28:8082/',
         changeOrigin: true,
         pathRewrite: {
           '^/echo_cmdb': ''

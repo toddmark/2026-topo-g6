@@ -394,7 +394,10 @@
         this.$emit('openSearchKbDialog')
       },
       async toPerformanceDetail() {
-        const formName = this.__getMetaForm(this.form.resourceClass, "RESOURCE", "config");
+        if(!this.form.resourceLabel) {
+          return
+        }
+        const formName = this.__getMetaForm(this.form.resourceClass, "RESOURCE", "performance");
         const { resourceStatus, res } = await this.$isResourceDeleted({
           form: formName,
           id: this.form.resourceId,

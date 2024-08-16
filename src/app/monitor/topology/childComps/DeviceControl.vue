@@ -60,10 +60,13 @@
                       ></hite-input>
                       <div class="show-button">
                         <hite-button-group>
-                          <el-tooltip content="测试" placement="bottom">
+                          <el-tooltip
+                            content="测试"
+                            placement="bottom"
+                            v-if="credentialData[item].id"
+                          >
                             <hite-button
                               class="test-btn"
-                              v-if="credentialData[item].id"
                               @click="
                                 reconnect({
                                   id: model.resourceId,
@@ -179,6 +182,43 @@
                         v-model="credentialData[item].parameters.password"
                         readonly="readonly"
                         :ref="`${credentialData[item].protocol}-pwd`"
+                      ></hite-input>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col
+                    :span="6"
+                    v-if="
+                      [
+                        'ssh',
+                        'telnet',
+                      ].includes(credentialData[item].protocol)
+                    "
+                  >
+                    <hite-form-item
+                      label="特权模式密码"
+                      prop="parameters.enablePassword"
+                      key="parameters.enablePassword"
+                    >
+                      <hite-input-password
+                        v-if="
+                          protocolInputType[
+                            `${credentialData[item].protocol}EnablePwd`
+                          ] === 'password'
+                        "
+                        v-model="credentialData[item].parameters.enablePassword"
+                        readonly="readonly"
+                        :ref="`${credentialData[item].protocol}-enablePassword`"
+                      ></hite-input-password>
+                      <hite-input
+                        v-else
+                        :type="
+                          protocolInputType[
+                            `${credentialData[item].protocol}EnablePwd`
+                          ]
+                        "
+                        v-model="credentialData[item].parameters.enablePassword"
+                        readonly="readonly"
+                        :ref="`${credentialData[item].protocol}-enablePassword`"
                       ></hite-input>
                     </hite-form-item>
                   </hite-col>
@@ -481,14 +521,6 @@
                     v-if="scope.column.name == 'community'"
                     v-model="scope.row.community"
                   />
-                  <hite-ip
-                    v-if="scope.column.name == 'mask'"
-                    v-model="scope.row.mask"
-                  ></hite-ip>
-                  <hite-ip
-                    v-if="scope.column.name == 'ip'"
-                    v-model="scope.row.ip"
-                  ></hite-ip>
                 </template>
               </hite-static-table>
             </el-tab-pane>
@@ -580,7 +612,7 @@
 
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="closeDialog">取消</hite-button>
-        <hite-button v-loading="btnLoading" @click="confirmDialog"
+        <hite-button :loading="btnLoading" @click="confirmDialog"
           >确认</hite-button
         >
       </div>
@@ -614,7 +646,7 @@ const initForm = {
   syncNTP: [{ ntpServerIp: "" }],
   configTrap: [{ trapIp: "" }],
   createUser: [{ username: "", password: "" }],
-  configSNMP: [{ community: "", mask: "", ip: "" }],
+  configSNMP: [{ community: "" }],
   qosControl: [{ portName: "", limitType: "", limitBandwidth: "" }],
   aclControl: [
     {
@@ -658,6 +690,11 @@ export default {
       ) {
         protocolInputType[`${option.value}User`] = "password";
         protocolInputType[`${option.value}Pwd`] = "password";
+        if(["ssh", "telnet"].includes(
+          option.value
+        )) {
+          protocolInputType[`${option.value}EnablePwd`] = "password";
+        }
       } else {
         protocolInputType[option.value] = "password";
       }
@@ -710,7 +747,7 @@ export default {
                 this.minusRow("portBindMac", row, rowIndex),
               hide: true,
               immediate: true,
-              validate: (row, index ) => {
+              validate: (row, index) => {
                 return this.form.portBindMac.length > 1;
               },
             },
@@ -781,32 +818,32 @@ export default {
           },
         ],
 
-        operation: {
-          width: 80,
-          actions: [
-            {
-              label: "添加",
-              icon: "el-icon-circle-plus-outline",
-              act: (row, rowIndex) => this.addRow("syncNTP", row, rowIndex),
-              hide: true,
-              immediate: true,
-              validate: (row, index) => {
-                return index === 0;
-              },
-            },
+        // operation: {
+        //   width: 80,
+        //   actions: [
+        //     {
+        //       label: "添加",
+        //       icon: "el-icon-circle-plus-outline",
+        //       act: (row, rowIndex) => this.addRow("syncNTP", row, rowIndex),
+        //       hide: true,
+        //       immediate: true,
+        //       validate: (row, index) => {
+        //         return index === 0;
+        //       },
+        //     },
 
-            {
-              label: "删除",
-              icon: "el-icon-remove-outline",
-              act: (row, rowIndex) => this.minusRow("syncNTP", row, rowIndex),
-              hide: true,
-              immediate: true,
-              validate: (row, index) => {
-                return this.form.syncNTP.length > 1;
-              },
-            },
-          ],
-        },
+        //     {
+        //       label: "删除",
+        //       icon: "el-icon-remove-outline",
+        //       act: (row, rowIndex) => this.minusRow("syncNTP", row, rowIndex),
+        //       hide: true,
+        //       immediate: true,
+        //       validate: (row, index) => {
+        //         return this.form.syncNTP.length > 1;
+        //       },
+        //     },
+        //   ],
+        // },
       },
 
       configTrapTable: {
@@ -901,18 +938,6 @@ export default {
           {
             name: "community",
             label: "用户名称",
-            type: "template",
-            widthFixed: true,
-          },
-          {
-            name: "ip",
-            label: "IPAddr",
-            type: "template",
-            widthFixed: true,
-          },
-          {
-            name: "mask",
-            label: "IPMask",
             type: "template",
             widthFixed: true,
           },
@@ -1100,6 +1125,8 @@ export default {
       this.getCredential();
       this.getPorts();
       this.form = JSON.parse(JSON.stringify(initForm));
+      this.tabValue = "ssh";
+      this.controlTab = "openPort";
     },
 
     getCredential() {
@@ -1154,6 +1181,8 @@ export default {
         port,
       };
 
+      let validateMac = true;
+
       if (enablePassword) {
         params.privilegePassword = enablePassword;
       }
@@ -1180,12 +1209,21 @@ export default {
               portItem.vlan = this.ports.filter(
                 (item) => portItem.portName === item.name
               )[0].vlan;
+              const regMac = /^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$/;
+              // if (!regMac.test(portItem.bindMac)) {
+              //   validateMac = false;
+              // }
             }
             portItem.portName = this.formatPortName(portItem.portName);
             return portItem;
           });
         }
       }
+
+      // if (!validateMac) {
+      //   this.$errorTip("MAC 地址不合法！");
+      //   return;
+      // }
 
       this.btnLoading = true;
       resourceService.securityConfig(params).then((res) => {
@@ -1202,11 +1240,15 @@ export default {
       if (!str) {
         return "";
       }
-      let name = str.split("-");
-      name = name[0];
-      name = name.split("Port:");
-      name[0] = name[0].replace("Module:", "");
-      name = parseInt(name[0]) + "/" + parseInt(name[1]);
+      let name = str;
+      if (name.includes("Module")) {
+        name = str.split("-");
+        name = name[0];
+        name = name.split("Port:");
+        name[0] = name[0].replace("Module:", "");
+        name = parseInt(name[0]) + "/" + parseInt(name[1]);
+      } else {
+      }
       return name;
     },
 
@@ -1230,7 +1272,10 @@ export default {
             }
 
             if (res.data.connect) {
-              this.$success({ dangerouslyUseHTMLString: true, message: res.message });
+              this.$success({
+                dangerouslyUseHTMLString: true,
+                message: res.message,
+              });
               this.credentialData[type].status = 1;
             }
           } else {
@@ -1319,7 +1364,7 @@ export default {
           break;
 
         case "configSNMP":
-          this.form.configSNMP.push({ community: "", mask: "", ip: "" });
+          this.form.configSNMP.push({ community: "" });
           break;
 
         case "qosControl":

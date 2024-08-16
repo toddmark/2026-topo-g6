@@ -183,6 +183,11 @@ export function splitString({ data, symbol = ",", defaultValue = [] } = {}) {
   return data;
 }
 
+export function trimString(data) {
+  data = getString(data);
+  return data.trim();
+}
+
 export function callFunction(func, defaultValue) {
   if (typeof func === "function") {
     defaultValue = func();
@@ -200,6 +205,19 @@ export function joinArray({ data, symbol = ",", filterEmpty = false } = {}) {
 
   return data.join(symbol);
 }
+
+export function copySampleArray(data) {
+  data = getArray(data);
+  return JSON.parse(JSON.stringify(data));
+}
+
+export function list2Map({ list, key }) {
+  return list.reduce((map, item) => {
+    map.set(item[key], item);
+    return map;
+  }, new Map());
+}
+
 
 /**
  * @param {Array} actual

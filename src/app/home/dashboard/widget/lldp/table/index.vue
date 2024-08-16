@@ -60,7 +60,7 @@
         },
         linkColumns: [
           { name: "leftPortName", label: "本端连接端口", width: 100 },
-          { name: "rightResourceName", label: "远端设备名称", width: 100 },
+          { name: "rightResourceLabel", label: "远端设备名称", width: 100 },
           { name: "rightIp", label: "远端管理IP", width: 100 },
           { name: "rightResourceMac", label: "远端MAC地址", width: 110 },
           { name: "rightPortName", label: "远端连接端口", width: 100 },

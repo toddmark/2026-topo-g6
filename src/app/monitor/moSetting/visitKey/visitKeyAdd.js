@@ -273,6 +273,8 @@ export default {
         this.form.parameters.opcuaMessageSecurityMode = 1
       } else if (val === 'onvif') {
         this.form.parameters.port = void 0
+      } else if (val === 'telnet') {
+        this.form.parameters.port = '23'
       } else {
         this.form.parameters.port = void 0
       }

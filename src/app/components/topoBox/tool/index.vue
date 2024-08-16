@@ -38,14 +38,14 @@
         @click="clickToolItem({ type: 'eagleEye' })"
         class="tools-item"
       >
-        <hite-svg-theme icon="#icon-yingyan-kai" />
+        <hite-svg-theme icon="#icon-yingyan-guan" />
       </span>
       <span
         v-else
         @click="clickToolItem({ type: 'eagleEye' })"
         class="tools-item"
       >
-        <hite-svg-theme icon="#icon-yingyan-guan" />
+        <hite-svg-theme icon="#icon-yingyan-kai" />
       </span>
     </el-tooltip>
     <!-- 快照 -->

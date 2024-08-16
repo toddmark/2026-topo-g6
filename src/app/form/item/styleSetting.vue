@@ -16,7 +16,7 @@
           <svg-icon
             icon-class="delete"
             class-name="delete"
-            style="width: 16px; height: 16px; margin-left: 8px;"
+            style="width: 20px; height: 20px; margin-left: 4px;"
             @click="deleteKey(key)"
           />
         </div>
@@ -93,16 +93,20 @@ export default {
     }
     .style-main {
       .style-item {
+        display: flex;
+        &:nth-child(n + 2) {
+          margin-top: 4px;
+        }
         .style-name {
-          height: 20px;
+          height: 32px;
           font-size: 14px;
           font-weight: 400;
-          color: #FFFFFF;
-          line-height: 20px;
-          margin-top: 8px;
-          margin-bottom: 4px;
+          color: var(--basic-font-color);
+          line-height: 32px;
+          margin-right: 4px;
         }
         .style-value {
+          flex: 1;
           display: flex;
           justify-content: space-between;
           align-items: center;
