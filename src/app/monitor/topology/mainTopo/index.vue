@@ -1967,6 +1967,10 @@ export default {
             });
 
           this.currentHull = renderHull(this.graph, nodesIds);
+        } else {
+          if (this.currentHull) {
+            this.graph.removeHulls();
+          }
         }
       }
     },
