@@ -1,4 +1,3 @@
-import { portMutations } from "../../store/index";
 import PortList from "../portList/index.vue";
 import { list2Map, getObject } from "@/utils/index";
 

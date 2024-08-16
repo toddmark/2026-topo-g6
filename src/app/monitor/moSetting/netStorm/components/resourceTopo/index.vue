@@ -11,7 +11,13 @@
     <div class="topo-container" @click="changeUnsaveTrue">
       <Topo
         ref="topo"
-        :data="{ edges, nodes }"
+        :data="{
+          edges: edgesToG6({
+            edges: resourceLinks,
+            nodes: resourceList,
+          }),
+          nodes: nodesToG6({ nodes: resourceList, vm: this }),
+        }"
         :miniMapSwitch="false"
         :zoom="zoom"
         :translate="translate"
