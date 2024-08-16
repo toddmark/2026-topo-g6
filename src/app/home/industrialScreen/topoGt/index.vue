@@ -1,11 +1,11 @@
 <template>
   <div class="topo-container">
-    <div class="topo-title">{{topos.title}}</div>
+    <div class="topo-title">{{config.topos.title}}</div>
     <div class="topo-data">
-      <industrial-screen-topo-link :link="link" v-for="link in topos.links" :key="'link_'+link.seq" />
-      <industrial-screen-topo-node :node="node" v-for="node in topos.nodes" :key="'node_'+node.seq" />
+      <industrial-screen-topo-link :link="link" v-for="link in topoData.links" :key="'link_'+link.seq" />
+      <industrial-screen-topo-node :node="node" v-for="node in topoData.nodes" :key="'node_'+node.seq" />
     </div>
-    <hite-beeper type="timer" :timeout="config.dataRefreshSeconds" @beep="loadData"></hite-beeper>
+    <hite-beeper type="websocket" topics="alarm_change" @beep="tryLoadData"></hite-beeper>
   </div>
 </template>
 
