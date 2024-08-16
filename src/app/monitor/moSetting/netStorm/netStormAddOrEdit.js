@@ -17,7 +17,13 @@ import {
   getTestResultTable,
   resourceIndicatorKeys,
 } from "./utils/config";
-import { getDevice, getPort, getAllVlanList } from "./utils/index";
+import {
+  getDevice,
+  getPort,
+  getRealDeviceNum,
+  getRealPortNum,
+  getAllVlanList,
+} from "./utils/index";
 import { formatStormNodeConfigList } from "./utils/format";
 import { queryLinkData } from "./utils/request";
 import { getZoom, getTranslate, getAllPositions } from "./utils/index";
@@ -57,6 +63,14 @@ export default {
     };
   },
   computed: {
+    realDeviceNum() {
+      const { stormNodeConfigList } = this;
+      return getRealDeviceNum({ stormNodeConfigList });
+    },
+    realPortNum() {
+      const { stormNodeConfigList } = this;
+      return getRealPortNum({ stormNodeConfigList });
+    },
     device() {
       const { stormNodeConfigList, form } = this;
       return getDevice({ stormNodeConfigList, form });
