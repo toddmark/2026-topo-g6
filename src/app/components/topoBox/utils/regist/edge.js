@@ -30,7 +30,7 @@ export default function registryEdge(options = {}, unregister) {
 
     const centerImage = shape.getPoint(0.5);
     let { ifShowQuestMark } = cfg;
-    if (true || ifShowQuestMark) {
+    if (ifShowQuestMark) {
       group.addShape('image', {
         attrs: {
           x: centerImage.x - 10,
