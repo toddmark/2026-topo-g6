@@ -1,0 +1,95 @@
+export const alignOptions = [
+  {
+    value: "left",
+    label: "左对齐",
+    icon: "#icon-duiqifangshi-zuoduiqi1",
+  },
+  {
+    value: "right",
+    label: "右对齐",
+    icon: "#icon-duiqifangshi-youduiqi1",
+  },
+  {
+    value: "centerHorizontal",
+    label: "水平居中",
+    icon: "#icon-duiqifangshi-shuipingjuzhong1",
+  },
+  {
+    value: "verticalCenter",
+    label: "垂直居中",
+    icon: "#icon-duiqifangshi-chuizhijuzhong1",
+  },
+  {
+    value: "top",
+    label: "顶部对齐",
+    icon: "#icon-duiqifangshi-dingbuduiqi1",
+  },
+  {
+    value: "bottom",
+    label: "底部对齐",
+    icon: "#icon-duiqifangshi-dibuduiqi1",
+  },
+  {
+    value: "horizontalAvg",
+    label: "水平平均分布",
+    icon: "#icon-duiqifangshi-shuipingpingjunfenbu1",
+  },
+  {
+    value: "verticalAvg",
+    label: "垂直平均分布",
+    icon: "#icon-duiqifangshi-chuizhipingjunfenbu1",
+  },
+];
+
+export const layoutOptions = [
+  {
+    value: "dagre",
+    label: "树形",
+    icon: "#icon-a-ziyuan2",
+  },
+  {
+    value: "radial",
+    label: "辐射",
+    icon: "#icon-fushe1",
+  },
+  {
+    value: "grid",
+    label: "网格",
+    icon: "#icon-bujufangshi-wangge1",
+  },
+  {
+    value: "circular",
+    label: "环形",
+    icon: "#icon-bujufangshi-huanxing1",
+  },
+  {
+    value: "concentric",
+    label: "同心圆",
+    icon: "#icon-bujufangshi-tongxinyuan1",
+  },
+  // {
+  //   value: "force",
+  //   label: "弹力",
+  //   icon: '#icon-bujufangshi-huanxing1',
+  // },
+  // {
+  //   value: "force2",
+  //   label: "force2",
+  //   icon: { dark: '#icon-bujufangshi-huanxing2', light: '#icon-bujufangshi-huanxing1' },
+  // },
+  // {
+  //   value: "forceAtlas2",
+  //   label: "forceAtlas2",
+  //   icon: { dark: '#icon-bujufangshi-huanxing2', light: '#icon-bujufangshi-huanxing1' },
+  // },
+  // {
+  //   value: "gForce",
+  //   label: "gForce",
+  //   icon: { dark: '#icon-bujufangshi-huanxing2', light: '#icon-bujufangshi-huanxing1' },
+  // },
+  // {
+  //   value: "fruchterman",
+  //   label: "fruchterman",
+  //   icon: { dark: '#icon-bujufangshi-huanxing2', light: '#icon-bujufangshi-huanxing1' },
+  // },
+];
