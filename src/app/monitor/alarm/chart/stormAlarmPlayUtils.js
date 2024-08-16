@@ -6,18 +6,25 @@ const tooltip = () => {
     itemTypes: ["node"],
     shouldBegin: (evt) => {
       const model = evt.item.getModel();
+      const { resourceInfo, stormAlarmInfo } = model;
       if (model.server) {
+        return false;
+      }
+      if (!stormAlarmInfo) {
         return false;
       }
       return true;
     },
     getContent: (e) => {
       const model = e.item.getModel();
+      const { resourceInfo, stormAlarmInfo } = model;
       if (model.server) {
         return "<span></span>";
       }
-      console.log("🚀 ~ initG6 ~ config:", model);
-      const { resourceInfo, stormAlarmInfo } = model;
+      if (!stormAlarmInfo) {
+        return "<span></span>";
+      }
+
       const originAlarmInfo = stormAlarmInfo.originItem;
       const { cpu,
         inPkt, inPktException,
@@ -68,12 +75,13 @@ const tooltip = () => {
           case "outPkt":
           case "inDiscard":
           case "outDiscard":
+          case "vlan":
             if (originAlarmInfo[item.label + "Enable"]) {
               label = `<span class="green-value">${originAlarmInfo[item.label]}pps</span>`;
             } else if (originAlarmInfo[item.label + "Enable"] === false) {
               label = `<span class="red-value">${originAlarmInfo[item.label]}pps</span>`;
             } else {
-              label = `<span>${originAlarmInfo[item.label]}pps</span>`;
+              label = `<span>${originAlarmInfo[item.label]}</span>`;
             }
             break;
 
