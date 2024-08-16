@@ -1,22 +1,58 @@
 <template>
-  <el-alert type="info" show-icon :closable="false" :title="title">
-    <span v-if="high"><a @click="showScript">高预估: {{ high }}</a><br /></span>
-    <span v-if="mid"><a @click="showScript">中预估: {{ mid }}</a><br /></span>
-    <span v-if="low"><a @click="showScript">低预估: {{ low }}</a></span>
-    <hite-dialog title="编辑算法" :visible.sync="showSC" width="1275px" height="80%" @close="close">
-      <editor v-model="sc" @init="editorInit" :lang="'javascript'" theme="chrome" min-width="500" height="700"
-        :options="{ enableBasicAutocompletion: true, enableSnippets: true, enableLiveAutocompletion: true, tabSize: 2 }">
+  <div class="guess-alert">
+    <div class="row-title">
+      <div class="prefix-icon">
+        <img
+          src="/static/images/topo/lighting.svg"
+          width="100%"
+          height="100%"
+        />
+      </div>
+      <div class="text">{{ title }}</div>
+    </div>
+    <div v-if="high" class="row row-high">
+      <div class="prefix-flag"></div>
+      <div class="text" @click="showScript">高预估：{{ high }}</div>
+    </div>
+    <div v-if="mid" class="row row-mid">
+      <div class="prefix-flag"></div>
+      <div class="text" @click="showScript">中预估：{{ mid }}</div>
+    </div>
+    <div v-if="low" class="row row-low">
+      <div class="prefix-flag"></div>
+      <div class="text" @click="showScript">低预估：{{ low }}</div>
+    </div>
+    <hite-dialog
+      title="编辑算法"
+      :visible.sync="showSC"
+      width="1275px"
+      height="80%"
+      @close="close"
+    >
+      <editor
+        v-model="sc"
+        @init="editorInit"
+        :lang="'javascript'"
+        theme="chrome"
+        min-width="500"
+        height="700"
+        :options="{
+          enableBasicAutocompletion: true,
+          enableSnippets: true,
+          enableLiveAutocompletion: true,
+          tabSize: 2,
+        }"
+      >
       </editor>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="close">取消</hite-button>
         <hite-button @click="confirm">确定</hite-button>
       </div>
     </hite-dialog>
-  </el-alert>
+  </div>
 </template>
 
 <script>
-
 import stormService from "@/api/monitor/netStormSetting.js";
 import settingService from "@/api/monitor/settingService.js";
 import editor from "vue2-ace-editor";
@@ -26,22 +62,21 @@ export default {
     editor,
   },
   props: {
-    alarm: { 
-      require: true
-    }
+    alarm: {
+      require: true,
+    },
   },
   data() {
     return {
       title: "分析中......",
       high: "",
-      mid:"",
-      low:"",
+      mid: "",
+      low: "",
       showSC: false,
-      sc: ""
+      sc: "",
     };
   },
-  computed: {
-  },
+  computed: {},
   created() {
     this.calculate();
   },
@@ -51,8 +86,8 @@ export default {
       require("brace/theme/chrome");
       require("brace/mode/javascript");
       require("brace/snippets/javascript");
-      require('brace/mode/html');
-      require('brace/snippets/html');
+      require("brace/mode/html");
+      require("brace/snippets/html");
     },
     calculate() {
       const id = this.$route.params.id;
@@ -66,7 +101,10 @@ export default {
       });
     },
     showScript() {
-      if(sessionStorage.getItem('devMode') != null && sessionStorage.getItem('devMode') == 'devManager'){
+      if (
+        sessionStorage.getItem("devMode") != null &&
+        sessionStorage.getItem("devMode") == "devManager"
+      ) {
         this.sc = localStorage.getItem("storm");
         this.showSC = true;
       }
@@ -90,9 +128,9 @@ export default {
       if (result == null) {
         this.title = "分析失败！";
       } else if (result.status != 200) {
-        this.title = "分析失败！" + (result.message || '');
+        this.title = "分析失败！" + (result.message || "");
       } else {
-        this.title = "经分析网络风暴疑似来源:"
+        this.title = "经分析网络风暴疑似来源：";
         this.high = result.data.high.join(", ");
         this.mid = result.data.mid.join(", ");
         this.low = result.data.low.join(", ");
@@ -101,3 +139,61 @@ export default {
   },
 };
 </script>
+<style lang="scss" scoped>
+.guess-alert {
+  background: rgba(20, 137, 244, 0.1);
+  border-radius: 4px;
+  padding: 5px 9px;
+  font-size: 14px;
+  color: var(--basic-font-color);
+  .row {
+    display: flex;
+    align-items: flex-start;
+    margin-top: 4px;
+    &:first-child {
+      margin-top: 0;
+    }
+    .prefix-flag {
+      width: 12px;
+      height: 12px;
+      border-radius: 6px;
+      margin-left: 2px;
+      margin-top: 5px;
+    }
+    .text {
+      margin-left: 6px;
+      flex: 1;
+      word-break: break-all;
+      line-height: 22px;
+    }
+  }
+  .row-high {
+    .prefix-flag {
+      background: #f84040;
+    }
+  }
+  .row-mid {
+    .prefix-flag {
+      background: #ffa439;
+    }
+  }
+  .row-low {
+    .prefix-flag {
+      background: #5cbbff;
+    }
+  }
+  .row-title {
+    display: flex;
+    align-items: center;
+    .prefix-icon {
+      width: 16px;
+      height: 16px;
+      font-size: 0;
+    }
+    .text {
+      margin-left: 4px;
+      line-height: 22px;
+    }
+  }
+}
+</style>

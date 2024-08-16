@@ -9,7 +9,10 @@ export default {
   },
   data() {
     return {
-      result: "",
+      title: "分析中......",
+      high: "",
+      mid: "",
+      low: "",
       ifShow: false,
     };
   },
@@ -37,11 +40,14 @@ export default {
         console.warn("run error", err);
       }
       if (result == null) {
-        this.result = "分析失败！";
+        this.title = "分析失败！";
       } else if (result.status != 200) {
-        this.result = "分析失败！" + (result.message || "");
+        this.title = "分析失败！" + (result.message || "");
       } else {
-        this.result = "疑似来源:" + result.data.join(", ");
+        this.title = "经分析网络风暴疑似来源：";
+        this.high = result.data.high.join(", ");
+        this.mid = result.data.mid.join(", ");
+        this.low = result.data.low.join(", ");
       }
     },
     handleImageClick() {

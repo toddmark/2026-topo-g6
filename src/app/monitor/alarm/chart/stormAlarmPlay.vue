@@ -166,6 +166,7 @@ import {
 } from "../../topology/g6Assets/utils.js";
 
 import GuessStormSource from "./components/guessStormSource/index.vue";
+import { tooltip } from "./stormAlarmPlayUtils.js";
 
 export default {
   name: "HportalStormAlarmPlay",
@@ -293,7 +294,9 @@ export default {
     sliderValue(val) {
       if (val < this.playlist.length) {
         let lastTopoList = null;
-        lastTopoList = this.getCurrentTopoAlarmStorm(this.playlist[val - 1]);
+        if(this.playlist[val - 1]) {
+          lastTopoList = this.getCurrentTopoAlarmStorm(this.playlist[val - 1]);
+        }
         const topoList = this.getCurrentTopoAlarmStorm(this.playlist[val]);
         this.tableList = this.playlist[val].stormDataList;
         topoList.forEach((item, index) => {
@@ -312,6 +315,7 @@ export default {
               stormAlarmCount: item.alarmCount,
               detectorSum: this.detectorSum,
               stormConnector: item.connector,
+              stormAlarmInfo: item,
             });
           }
         });
@@ -643,6 +647,7 @@ export default {
           resourceId: item.id,
           label: item.ip || item.label,
           ip: item.ip || item.label,
+          resourceInfo: item,
           x,
           y,
           img,
@@ -694,6 +699,7 @@ export default {
           y: maxY + 10,
           img,
           width: 50,
+          server: true,
           config: {
             nodeLabelType: ["labelName"], // 联动配置：a1
             customLabel: collectorNode.label, // 联动配置：a2
@@ -706,8 +712,13 @@ export default {
           },
         });
       } else {
-        const collector = this.topoData.nodes.find(item => item.id === collectorNode.id.toString());
-        collector.img = img;
+        const collector = this.topoData.nodes.find(
+          (item) => item.id === collectorNode.id.toString()
+        );
+        if (collector) {
+          collector.img = img;
+          collector.server = true;
+        }
       }
       // this.topoData.nodes = serverData.deviceList.map((item) => {
       //   allResourceId.push(item.id);
@@ -794,6 +805,7 @@ export default {
           },
         },
         fitViewPadding: 40,
+        plugins: [tooltip()],
       });
 
       this.graph.data(this.topoData);
@@ -933,7 +945,13 @@ export default {
     getCurrentTopoAlarmStorm(timeObj) {
       // 统计任意时间节点下，当前拓扑中错误数量
       const result = [];
+      const portList = {};
       timeObj.stormDataList.map((item) => {
+        if (!portList[item.resourceId]) {
+          portList[item.resourceId] = [item.portName];
+        } else {
+          portList[item.resourceId].push(item.portName);
+        }
         let alarmCount = 0;
         const keys = [
           "connector",
@@ -960,6 +978,8 @@ export default {
           id: item.resourceId.toString(),
           alarmCount,
           connector: item.connector,
+          originItem: item,
+          portList: portList[item.resourceId],
         });
       });
 
@@ -1234,6 +1254,66 @@ export default {
       .el-cascader-node {
         background-color: var(--basic-bg-color);
       }
+    }
+  }
+}
+</style>
+<style lang="scss">
+.g6-component-tooltip {
+  padding: 10px;
+  width: 316px;
+  background-color: var(--basic-bg-color);
+  box-shadow: 2px 2px 10px 0px rgba(0, 0, 0, 0.25);
+  border-radius: 4px 4px 4px 4px;
+  border: 1px solid #cdcdcd;
+  ul {
+    margin: 0;
+    padding: 0;
+    .tip-item {
+      margin: 0;
+      margin-top: 5px;
+      margin-bottom: 5px;
+      padding: 0;
+      display: flex;
+      // justify-content: space-between;
+      font-size: 14px;
+      // color: #262626;
+      color: var(--basic-font-color);
+      position: relative;
+      height: 20px;
+      justify-content: flex-start;
+      .label {
+        display: inline-block;
+        white-space: pre;
+        text-align: right;
+        width: 110px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .value {
+        text-align: left;
+        margin-left: 10px;
+        width: 150px;
+        text-overflow: ellipsis;
+        white-space: pre;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        .green-value {
+          color: #52bc47;
+        }
+        .red-value {
+          color: #ec3f3f;
+        }
+      }
+      .tooltip-loading {
+        position: absolute;
+        right: 0;
+        top: 0;
+      }
+    }
+    .el-progress-bar__innerText {
+      // color: var(--basic-font-color);
+      color: #000;
     }
   }
 }
