@@ -80,11 +80,11 @@ export default {
         console.warn("run error", err);
       }
       if (result == null) {
-        this.result = "溯源失败！";
+        this.result = "分析失败！";
       } else if (result.status != 200) {
-        this.result = "溯源失败！" + (result.message || '');
+        this.result = "分析失败！" + (result.message || '');
       } else {
-        this.result = "网络风暴疑似触发点: " + result.data.join(", ");
+        this.result = "经分析网络风暴疑似来源: " + result.data.join(", ");
       }
     },
   },
