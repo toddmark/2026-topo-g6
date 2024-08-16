@@ -106,7 +106,12 @@ export default {
 
       this.initEvents(config);
 
-      G6.Util.processParallelEdges(this.data.edges, 60, TOPO_QUADRATIC, TOPO_EDGE);
+      G6.Util.processParallelEdges(
+        this.data.edges,
+        60,
+        TOPO_QUADRATIC,
+        TOPO_EDGE
+      );
 
       graph.data(this.data);
       graph.render();
@@ -162,15 +167,15 @@ export default {
     },
     setInitialView() {
       const graph = this.G6UtilIns.getGraph();
-      const { zoom, translate } = this;
-      const ifSetZoom = typeof zoom === "number";
-      const ifSetTranslate = Boolean(translate);
+      const { innerZoom, innerTranslate } = this;
+      const ifSetZoom = typeof innerZoom === "number";
+      const ifSetTranslate = Boolean(innerTranslate);
 
       if (ifSetZoom || ifSetTranslate) {
-        ifSetZoom && graph.zoomTo(zoom);
+        ifSetZoom && graph.zoomTo(innerZoom);
 
         if (ifSetTranslate) {
-          const [x, y] = translate;
+          const [x, y] = innerTranslate;
           graph.translate(x, y);
         }
       } else if (this.fitView) {
