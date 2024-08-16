@@ -18,3 +18,11 @@
 </template>
 
 <script src="./index.js"></script>
+
+<style lang="scss" scoped>
+  .logRule-container {
+    .rightsideBody {
+      padding: 0;
+    }
+  }
+</style>
