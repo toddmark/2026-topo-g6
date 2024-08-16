@@ -6,6 +6,7 @@ const { uuid } = utils;
 
 import G6Util from "../utils/G6Util.js";
 import { TOPO_QUADRATIC } from "../utils/constant.js";
+import { getZoom, getTranslate } from "../utils/index";
 
 export default {
   name: "Topo",
@@ -51,12 +52,25 @@ export default {
       G6UtilIns: new G6Util(),
       ifShowMinimap: true,
       topoResizeObserverUtil: new ResizeObserverUtil(),
+      innerZoom: this.zoom,
+      innerTranslate: this.tranlate,
     };
   },
   watch: {
     data: {
-      handler(data) {
-        this.G6UtilIns.graph.data(data);
+      handler() {
+        this.G6UtilIns.cleanUp();
+        this.initG6();
+      },
+    },
+    zoom: {
+      handler(val) {
+        this.innerZoom = val;
+      },
+    },
+    translate: {
+      handler(val) {
+        this.innerTranslate = val;
       },
     },
   },
@@ -98,7 +112,6 @@ export default {
       graph.data(this.data);
       graph.render();
 
-
       this.setInitialView();
 
       this.G6UtilIns.setBg({ backgroundSet });
@@ -134,6 +147,11 @@ export default {
       graph.on("beforelayout", beforeLayoutHandler);
       graph.on("afterlayout", afterLayoutHanlder);
       graph.on("afterrender", afterRenderHanlder);
+      graph.on("viewportchange", (evt) => {
+        const matrix = evt.matrix;
+        this.innerZoom = matrix[0];
+        this.innerTranslate = [parseInt(matrix[6]), parseInt(matrix[7])];
+      });
 
       if (event && typeof event.nodeDblClick === "function") {
         graph.on("node:dblclick", event.nodeDblClick);
