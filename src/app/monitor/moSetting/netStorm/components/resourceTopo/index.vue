@@ -8,7 +8,7 @@
         @toolClick="handleToolClick"
       />
     </div>
-    <div class="topo-container">
+    <div class="topo-container" @click="changeUnsaveTrue">
       <Topo
         ref="topo"
         :data="{ edges, nodes }"

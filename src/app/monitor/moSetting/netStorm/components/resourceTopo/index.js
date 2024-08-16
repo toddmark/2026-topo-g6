@@ -90,7 +90,7 @@ export default {
           topo.$refs.rootDom.requestFullscreen();
           break;
         case "layoutType":
-          this.$emit("change-unsave-true");
+          this.changeUnsaveTrue();
           changeArrangementMode({ params, topoBox: this });
           break;
         case "addPhyNode":
@@ -134,9 +134,6 @@ export default {
             model,
           });
         };
-        events.nodeDragStart = (evt) => {
-          this.$emit("node-drag-start", evt);
-        };
       }
 
       return events;
@@ -169,6 +166,10 @@ export default {
       const item = graph.findById(model.id);
       model.portList = list;
       graph.updateItem(item, model);
+    },
+
+    changeUnsaveTrue() {
+      this.$emit("change-unsave-true");
     },
   },
 };
