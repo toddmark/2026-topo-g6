@@ -337,7 +337,7 @@
                   checkedChildren
                   :disabledAbstraction="true"
                   @change="showAddResource"
-                  ignore="Link"
+                  ignore="Link,Subnet"
                 ></meta-resource>
               </div>
               <hite-svg-theme icon="#icon-xinzengshebei" slot="reference" />
