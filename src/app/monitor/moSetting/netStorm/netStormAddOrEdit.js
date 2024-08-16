@@ -296,6 +296,9 @@ export default {
             zoom: topology.zoom || null,
             translate: topology.translate || null,
             positions: topology.positions || null,
+            resourceIds: this.form.stormNodeConfigList.map(
+              (item) => item.resourceId
+            ),
           };
 
           const refResourceTopo = this.$refs.resourceTabs.$refs.resourceTopo;

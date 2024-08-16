@@ -11,7 +11,12 @@ import {
 import Tool from "../topoTool/index.vue";
 import PortListDialog from "../portListDialog/index.vue";
 import AddResourceDialog from "../addResourceDialog/index.vue";
-import { edgesToG6, nodesToG6 } from "./utils/index";
+import {
+  edgesToG6,
+  nodesToG6,
+  changeArrangementMode,
+  getLayoutMap,
+} from "./utils/index";
 
 export default {
   name: "ResourceTopo",
@@ -28,6 +33,7 @@ export default {
       lottieOptions: { jsonData: loadingJSON },
       loadingText: "",
       addResourceDialogVisible: false,
+      layoutMap: getLayoutMap(),
     };
   },
   computed: {
@@ -75,6 +81,9 @@ export default {
           break;
         case "fullscreen":
           topo.$refs.rootDom.requestFullscreen();
+          break;
+        case "layoutType":
+          changeArrangementMode({ params, topoBox: this });
           break;
         case "addPhyNode":
           this.addResourceDialogVisible = true;
