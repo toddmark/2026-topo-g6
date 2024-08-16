@@ -683,26 +683,32 @@ export default {
       const maxX = Math.max(...this.topoData.nodes.map((item) => item.x));
       const maxY = Math.max(...this.topoData.nodes.map((item) => item.y));
 
-      this.topoData.nodes.push({
-        id: collectorNode.id.toString(),
-        resourceId: collectorNode.id,
-        label: collectorNode.ip || collectorNode.label,
-        ip: collectorNode.ip || collectorNode.label,
-        x: maxX,
-        y: maxY + 10,
-        img,
-        width: 50,
-        config: {
-          nodeLabelType: ["labelName"], // 联动配置：a1
-          customLabel: collectorNode.label, // 联动配置：a2
-        },
-        alarmCount: 0,
-        style: {
-          text: {
-            color: this.$$theme === "dark" ? "#fff" : "#000",
+      if (!resTopoData.nodes) {
+        // 保存过的不再继续加入
+        this.topoData.nodes.push({
+          id: collectorNode.id.toString(),
+          resourceId: collectorNode.id,
+          label: collectorNode.ip || collectorNode.label,
+          ip: collectorNode.ip || collectorNode.label,
+          x: maxX,
+          y: maxY + 10,
+          img,
+          width: 50,
+          config: {
+            nodeLabelType: ["labelName"], // 联动配置：a1
+            customLabel: collectorNode.label, // 联动配置：a2
           },
-        },
-      });
+          alarmCount: 0,
+          style: {
+            text: {
+              color: this.$$theme === "dark" ? "#fff" : "#000",
+            },
+          },
+        });
+      } else {
+        const collector = this.topoData.nodes.find(item => item.id === collectorNode.id.toString());
+        collector.img = img;
+      }
       // this.topoData.nodes = serverData.deviceList.map((item) => {
       //   allResourceId.push(item.id);
 
