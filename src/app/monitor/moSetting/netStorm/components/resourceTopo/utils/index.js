@@ -1,5 +1,5 @@
 import { TOPO_EDGE, TOPO_NODE } from "@/app/components/topoBox/utils/constant";
-import { list2Map } from "@/utils/index";
+import { list2Map, getArray } from "@/utils/index";
 
 const isIndexInResourcePortList = ({ index, resource }) => {
   return resource.portList.some((port) => port.portIndex === index);
@@ -12,7 +12,7 @@ export const edgesToG6 = ({ edges, nodes }) => {
     edge.label = "";
     edge.type = TOPO_EDGE;
 
-    let resourceIdMap = list2Map({ list: nodes, key: "resourceId" });
+    let resourceIdMap = list2Map({ list: getArray(nodes), key: "resourceId" });
     const fromResource = resourceIdMap.get(edge.fromId);
     const toResource = resourceIdMap.get(edge.toId);
 
@@ -28,9 +28,7 @@ export const edgesToG6 = ({ edges, nodes }) => {
       });
 
       // 如果两端资源都不存在对应的端口，那么打问号
-      if (!ifHasFromIndex && !ifHasToIndex) {
-        edge.ifShowQuestMark = true;
-      }
+      edge.ifShowQuestMark = !ifHasFromIndex && !ifHasToIndex;
     }
 
     resourceIdMap = null;
