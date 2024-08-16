@@ -5,6 +5,7 @@ import ResizeObserverUtil from "@/utils/resizeObserverUtil.js";
 const { uuid } = utils;
 
 import G6Util from "../utils/G6Util.js";
+import { TOPO_QUADRATIC } from "../utils/constant.js";
 
 export default {
   name: "Topo",
@@ -92,10 +93,11 @@ export default {
 
       this.initEvents(config);
 
-      G6.Util.processParallelEdges(this.data.edges, 60, "quadratic");
+      G6.Util.processParallelEdges(this.data.edges, 60, TOPO_QUADRATIC);
 
       graph.data(this.data);
       graph.render();
+
 
       this.setInitialView();
 

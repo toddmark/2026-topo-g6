@@ -1,4 +1,4 @@
-import { TOPO_NODE } from "@/app/components/topoBox/utils/constant";
+import { TOPO_EDGE, TOPO_NODE } from "@/app/components/topoBox/utils/constant";
 import { list2Map } from "@/utils/index";
 
 const isIndexInResourcePortList = ({ index, resource }) => {
@@ -10,6 +10,7 @@ export const edgesToG6 = ({ edges, nodes }) => {
     edge.source = String(edge.fromId);
     edge.target = String(edge.toId);
     edge.label = "";
+    edge.type = TOPO_EDGE;
 
     let resourceIdMap = list2Map({ list: nodes, key: "resourceId" });
     const fromResource = resourceIdMap.get(edge.fromId);

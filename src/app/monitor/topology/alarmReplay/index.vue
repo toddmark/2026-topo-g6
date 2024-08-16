@@ -475,6 +475,7 @@ export default {
                 ref: this,
               });
               this.graph = new G6.Graph({
+                linkCenter: true,
                 container: "mountNode", // String | HTMLElement，必须，在 Step 1 中创建的容器 id 或容器本身
                 width: this.$refs.topoContainer?.clientWidth, // Number，必须，图的宽度
                 height: this.$refs.topoContainer?.clientHeight, // Number，必须，图的高度

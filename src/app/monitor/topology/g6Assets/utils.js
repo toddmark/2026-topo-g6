@@ -965,11 +965,12 @@ const formatBytes = (bytes, decimals = 2) => {
 }
 
 const renderHull = (graph, nodesIds) => {
+  graph.removeHulls();
+
   if (nodesIds.length === 0 || !nodesIds) {
     return;
   }
 
-  graph.removeHulls();
   return graph.createHull({
     id: "storm-hull",
     type: "bubble",

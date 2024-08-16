@@ -179,9 +179,27 @@ const getMaxLevel = (params) => {
 }
 
 
+//获取拓扑图中风暴异常的资源点
 const getTopologyAlarm = (id) => {
   return monitorRequest({
     url: '/api/v1/monitor/storm/alarm/topology/alarm',
+    method: 'get',
+  })
+}
+
+//风暴告警拓扑图数据保存
+const stormSaveTopology = (params) => {
+  return monitorRequest({
+    url: '/api/v1/monitor/storm/alarm/save/topology/data',
+    method: 'post',
+    data: params
+  })
+}
+
+// 获取风暴告警拓扑图数据
+const getTopologyData = (id) => {
+  return monitorRequest({
+    url: `/api/v1/monitor/storm/alarm/topology/data/${id}`,
     method: 'get',
   })
 }
@@ -204,4 +222,6 @@ export default {
   ensureDelayAlarm,
   queryAlarmDealyList,
   getTopologyAlarm,
+  stormSaveTopology,
+  getTopologyData,
 }
