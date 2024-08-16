@@ -79,10 +79,13 @@ export default {
       } catch (err) {
         console.warn("run error", err);
       }
-      if (result == null || result.status != 200) {
-        this.result = "溯源失败！" + result.message;
+      if (result == null) {
+        this.result = "溯源失败！";
+      } else if (result.status != 200) {
+        this.result = "溯源失败！" + (result.message || '');
+      } else {
+        this.result = "网络风暴疑似触发点: " + result.data.join(", ");
       }
-      this.result = "网络风暴疑似触发点: " + result.data.join(", ");
     },
   },
 };

@@ -300,6 +300,8 @@ export default {
       this.locationDialog.layoutMap = getLayoutMap(topoData);
       this.locationDialog.initParams = {
         layout: this.locationDialog.layoutMap.dagre,
+        fitView: true,
+        fitViewPadding: 20,
       };
 
       this.locationDialog.topoData = topoData;

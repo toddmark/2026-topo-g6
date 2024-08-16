@@ -135,6 +135,8 @@ export default {
       this.config.layoutMap = getLayoutMap(topoData);
       this.config.initParams = {
         layout: this.config.layoutMap.dagre,
+        fitView: true,
+        fitViewPadding: 20,
       };
       this.config.labelColor = this.model?.style?.text?.color;
       this.config.backgroundSet = this.topoConfig.backgroundSet;

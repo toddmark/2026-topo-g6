@@ -8,9 +8,7 @@ import jsonData from "@/app/monitor/topology/g6Assets/loading.json";
 import ResourcePicker from "@/app/components/resource/picker/index.vue";
 import SamplingSelect from "@/app/components/sampling-select/index.vue";
 import AlarmInput from "@/app/components/alarm/input";
-
-import { formatStormNodeConfigList } from "./utils/format";
-import { queryLinkData } from "./utils/request";
+import { getObject, list2Map } from "@/utils/index";
 
 import ResourceTabs from "./components/resourceTabs/index.vue";
 import {
@@ -20,6 +18,9 @@ import {
   resourceIndicatorKeys,
 } from "./utils/config";
 import { getDevice, getPort, getAllVlanList } from "./utils/index";
+import { formatStormNodeConfigList } from "./utils/format";
+import { queryLinkData } from "./utils/request";
+import { getZoom, getTranslate, getAllPositions } from "./utils/index";
 
 export default {
   name: "NetStormAddOrEdit",
@@ -45,6 +46,7 @@ export default {
       },
       stormNodeConfigList: [],
       resourceLinks: [],
+      topology: { zoom: null, tranlate: null },
       testLoading: false,
       testResult: false,
       testBeeperResult: "",
@@ -192,6 +194,30 @@ export default {
 
           this.stormNodeConfigList = stormNodeConfigList;
           this.resourceLinks = resourceLinks;
+
+          const stormTopologyData = getObject(this.form.stormTopologyData);
+          const topology = getObject(stormTopologyData.topology);
+          this.topology = topology;
+
+          if (topology.positions) {
+            const positionMap = list2Map({
+              list: topology.positions,
+              key: "resourceId",
+            });
+
+            this.stormNodeConfigList = this.stormNodeConfigList.map(
+              (resource) => {
+                const { resourceId } = resource;
+                if (positionMap.has(resourceId)) {
+                  const position = positionMap.get(resourceId);
+                  resource.x = position.x;
+                  resource.y = position.y;
+                }
+
+                return resource;
+              }
+            );
+          }
         } else {
           this.$errorTip(res.message);
         }
@@ -263,6 +289,37 @@ export default {
             form.noticeMethodId = null;
           }
 
+          const stormTopologyData = getObject(form.stormTopologyData);
+          const topology = getObject(stormTopologyData.topology);
+
+          stormTopologyData.topology = {
+            zoom: topology.zoom || null,
+            translate: topology.translate || null,
+            positions: topology.positions || null,
+            resourceIds: this.form.stormNodeConfigList.map(
+              (item) => item.resourceId
+            ),
+          };
+
+          const refResourceTopo = this.$refs.resourceTabs.$refs.resourceTopo;
+
+          // 如果拓扑图已渲染
+          if (refResourceTopo) {
+            const { graph } = refResourceTopo.$refs.topo.G6UtilIns;
+            const zoom = getZoom({ graph });
+            const translate = getTranslate({ graph });
+            const positions = getAllPositions({ graph });
+
+            stormTopologyData.topology.zoom = zoom;
+            stormTopologyData.topology.translate = translate;
+            stormTopologyData.topology.positions = positions;
+          }
+
+          form.stormTopologyData =
+            Object.keys(stormTopologyData).length === 0
+              ? null
+              : stormTopologyData;
+
           if (form.id) {
             stormService.edit(form).then((res) => {
               saveCallBack(res);
@@ -326,6 +383,9 @@ export default {
           type: "success",
         });
       }
+    },
+    handleNodeDragStart() {
+      this.unsave = true;
     },
   },
 };

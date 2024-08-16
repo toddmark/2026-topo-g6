@@ -67,3 +67,32 @@ export const getAllVlanList = ({ stormNodeConfigList }) => {
 
   return allVlanList;
 };
+
+export const getZoom = ({ graph }) => {
+  return graph.getZoom();
+};
+
+export const getTranslate = ({ graph }) => {
+  // 获取位移矩阵
+  const matrix = graph.get("group").getMatrix();
+  // 从矩阵中提取平移和缩放信息
+  const translateX = matrix[6];
+  const translateY = matrix[7];
+  const translate = [translateX, translateY];
+
+  return translate;
+};
+
+export const getAllPositions = ({ graph }) => {
+  const nodes = graph.getNodes();
+  const positions = nodes.map((node) => {
+    const model = node.getModel();
+    return {
+      resourceId: model.resourceId,
+      x: model.x,
+      y: model.y,
+    };
+  });
+
+  return positions;
+};
