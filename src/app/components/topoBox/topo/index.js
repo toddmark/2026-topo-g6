@@ -59,8 +59,7 @@ export default {
   watch: {
     data: {
       handler() {
-        this.G6UtilIns.cleanUp();
-        this.initG6();
+        this.refresh();
       },
     },
     zoom: {
@@ -207,6 +206,10 @@ export default {
     },
     toggleMinimap() {
       this.ifShowMinimap = !this.ifShowMinimap;
+    },
+    refresh() {
+      this.G6UtilIns.cleanUp();
+      this.initG6();
     },
   },
 };
