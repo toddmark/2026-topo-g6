@@ -233,7 +233,9 @@
               <main class="content" style="padding-left: 86px">
                 <div class="header-show">
                   <span class="detect-info detect-info-total">合计</span>
-                  <span class="detect-info">设备：{{ this.realDeviceNum }}</span>
+                  <span class="detect-info"
+                    >设备：{{ this.realDeviceNum }}</span
+                  >
                   <span class="detect-info">端口：{{ this.realPortNum }}</span>
                   <span class="detect-info"
                     >VLAN：{{ this.vlan }}{{ this.allVlanString }}</span
@@ -245,8 +247,8 @@
                     :resourceList="stormNodeConfigList"
                     :resourceLinks="resourceLinks"
                     :topology="topology"
-                    @node-drag-start="handleNodeDragStart"
                     :readonly="ifDetailMode"
+                    @change-unsave-true="changeUnsaveTrue"
                   />
                 </hite-row>
               </main>

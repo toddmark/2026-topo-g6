@@ -398,7 +398,7 @@ export default {
         });
       }
     },
-    handleNodeDragStart() {
+    changeUnsaveTrue() {
       this.unsave = true;
     },
   },
