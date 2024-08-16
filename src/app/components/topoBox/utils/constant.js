@@ -2,6 +2,7 @@ import utils from "@/utils/utils";
 const { uuid } = utils;
 export const TOPO_NODE = `topo-node-${uuid()}`;
 export const TOPO_EDGE = `topo-edge-${uuid()}`;
+export const TOPO_QUADRATIC = `topo-quadratic-${uuid()}`;
 
 export const layoutOptions = [
   {

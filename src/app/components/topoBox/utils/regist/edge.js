@@ -1,10 +1,10 @@
 import G6 from "@antv/g6";
-import { nodeLabelOptions, TOPO_EDGE } from "../constant";
+import { nodeLabelOptions, TOPO_EDGE, TOPO_QUADRATIC } from "../constant";
 import store from "@/store/index";
 
 export default function registryEdge(options = {}, unregister) {
   if (unregister) {
-    G6.registerNode(TOPO_NODE, {}, "image");
+    G6.registerEdge(TOPO_NODE, {}, "image");
     return;
   }
 
@@ -63,16 +63,15 @@ export default function registryEdge(options = {}, unregister) {
     group.toBack();
   }
 
-  G6.registerEdge(
-    TOPO_EDGE,
-    {
-      labelAutoRotate: true,
-      afterDraw,
-      update: undefined,
+  G6.registerEdge(TOPO_EDGE, {
+    labelAutoRotate: true,
+    afterDraw,
+    update: undefined,
+  }, "line");
 
-    },
-    // 继承内置节点类型的名字，例如基类 'single-node'，或 'circle', 'rect' 等
-    // 当不指定该参数则代表不继承任何内置节点类型
-    "line"
-  );
+  G6.registerEdge(TOPO_QUADRATIC, {
+    labelAutoRotate: true,
+    afterDraw,
+    update: undefined,
+  }, 'quadratic',);
 }
