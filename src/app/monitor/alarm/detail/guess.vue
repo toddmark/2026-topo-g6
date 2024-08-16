@@ -1,7 +1,8 @@
 <template>
-  <el-alert type="warning" show-icon :closable="false">
-    <a @click="showScript">{{ result }}</a>
-
+  <el-alert type="info" show-icon :closable="false" :title="title">
+    <span v-if="high"><a @click="showScript">高预估: {{ high }}</a><br /></span>
+    <span v-if="mid"><a @click="showScript">中预估: {{ mid }}</a><br /></span>
+    <span v-if="low"><a @click="showScript">低预估: {{ low }}</a></span>
     <hite-dialog title="编辑算法" :visible.sync="showSC" width="1275px" height="80%" @close="close">
       <editor v-model="sc" @init="editorInit" :lang="'javascript'" theme="chrome" min-width="500" height="700"
         :options="{ enableBasicAutocompletion: true, enableSnippets: true, enableLiveAutocompletion: true, tabSize: 2 }">
@@ -31,7 +32,10 @@ export default {
   },
   data() {
     return {
-      result: "",
+      title: "分析中......",
+      high: "",
+      mid:"",
+      low:"",
       showSC: false,
       sc: ""
     };
@@ -62,8 +66,10 @@ export default {
       });
     },
     showScript() {
-      this.sc = localStorage.getItem("storm");
-      this.showSC = true;
+      if(sessionStorage.getItem('devMode') != null && sessionStorage.getItem('devMode') == 'devManager'){
+        this.sc = localStorage.getItem("storm");
+        this.showSC = true;
+      }
     },
     confirm() {
       localStorage.setItem("storm", this.sc);
@@ -82,11 +88,14 @@ export default {
         console.warn("run error", err);
       }
       if (result == null) {
-        this.result = "分析失败！";
+        this.title = "分析失败！";
       } else if (result.status != 200) {
-        this.result = "分析失败！" + (result.message || '');
+        this.title = "分析失败！" + (result.message || '');
       } else {
-        this.result = "经分析网络风暴疑似来源: " + result.data.join(", ");
+        this.title = "经分析网络风暴疑似来源:"
+        this.high = result.data.high.join(", ");
+        this.mid = result.data.mid.join(", ");
+        this.low = result.data.low.join(", ");
       }
     },
   },
