@@ -290,8 +290,8 @@ export default {
             let maxValue = 0
             series.forEach(seri => {
               seri.data && seri.data.forEach(d => {
-                if (maxValue < d.value[1]) {
-                  maxValue = d.value[1]
+                if (maxValue < d.value) {
+                  maxValue = d.value
                 }
               })
             })
