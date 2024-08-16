@@ -244,7 +244,7 @@ export default {
       layoutOptions,
       layoutType: "",
       alignType: "",
-      topoData: null,
+      topoData: { nodes: [], edges: [] },
       topoConfig: {
         canvasX: 0,
         canvasY: 0,
@@ -311,17 +311,14 @@ export default {
       });
     },
 
-    getTopoData() {
+    getTopoData(fn) {
       const { path, params } = this.$route;
-      alarmService.getTopologyData(Number(params.id)).then((res) => {
-        if (res.data.topology) {
-          const { zoom, canvasX, canvasY } = res.data.topology;
-          if (zoom || canvasX || canvasY) {
-            this.graph.zoom(zoom);
-            this.graph.translate(canvasX, canvasY);
+      return new Promise((resolve, reject) => {
+        alarmService.getTopologyData(Number(params.id)).then((res) => {
+          if (res.data.topology) {
+            resolve(res.data.topology);
           }
-        }
-        this.createLink();
+        });
       });
     },
 
@@ -549,7 +546,7 @@ export default {
         const id = this.$route.params.id;
         stormService.playStormAlarmById(id).then((res) => {
           if (res.status === 200) {
-            this.initPlayStorm(res.data);
+            this.initG6(res.data);
             this.sliderValue = 0;
           } else {
             this.$errorTip(res.message);
@@ -558,59 +555,99 @@ export default {
       }
     },
 
-    initPlayStorm(serverData) {
+    async initG6(serverData) {
       this.playlist = serverData.stormPlayNodeList;
       if (this.playlist.length === 1) {
         //! 什么是特殊时刻，这就是
         this.playlist = this.playlist.concat(this.playlist);
       }
 
+      // 从规则取数
+      const { zoom, translate, positions } = await this.getTopoData();
+      const nodeResourceIds = positions.map((item) => ({
+        resourceId: item.resourceId,
+      }));
+
+      // 根据规则结果取资源详情
+      const res = await resourceService.topoPeek(nodeResourceIds);
+      const originNodeData = res.data;
+      const createdNodes = [];
+
+      originNodeData.forEach((item) => {
+        const { x, y } = positions.filter(
+          (posItem) => posItem.resourceId === item.id
+        )[0];
+        let img = this.__getMetaIcon(item.metaClass);
+        createdNodes.push({
+          id: item.id.toString(),
+          resourceId: item.id,
+          label: item.ip || item.label,
+          ip: item.ip || item.label,
+          x,
+          y,
+          img,
+          width: 50,
+          config: {
+            nodeLabelType: ["labelName"], // 联动配置：a1
+            customLabel: item.label, // 联动配置：a2
+          },
+          alarmCount: 0,
+          style: {
+            text: {
+              color: this.$$theme === "dark" ? "#fff" : "#000",
+            },
+          },
+        });
+      });
+
+      this.topoData.nodes = createdNodes;
+      this.topoData.edges = await this.createLink(nodeResourceIds);
+      console.log("🚀 ~ initG6 ~ this.topoData.edges:", this.topoData.edges);
+
+      G6.Util.processParallelEdges(this.topoData.edges);
+
       registryTopoNode({
         ref: this,
         ALARMLEVEL: this.__getTopoAlarmLevel(),
       });
 
-      const findCollectorId = this.playlist[0]?.stormDataList.find(
-        (item) => item.server
-      ).resourceId;
+      // const findCollectorId = this.playlist[0]?.stormDataList.find(
+      //   (item) => item.server
+      // ).resourceId;
 
-      const allResourceId = [];
+      // const allResourceId = [];
 
-      this.topoData = {
-        nodes: serverData.deviceList.map((item) => {
-          allResourceId.push(item.id);
+      // this.topoData.nodes = serverData.deviceList.map((item) => {
+      //   allResourceId.push(item.id);
 
-          let img = this.__getMetaIcon(item.metaClass);
-          let hasDeleted = !item.existResource;
-          if (findCollectorId === item.id || item.id === -1) {
-            //这玩意是采集器
-            img = "/static/images/topo/collector.svg";
-            hasDeleted = false;
-          }
+      //   let img = this.__getMetaIcon(item.metaClass);
+      //   let hasDeleted = !item.existResource;
+      //   if (findCollectorId === item.id || item.id === -1) {
+      //     //这玩意是采集器
+      //     img = "/static/images/topo/collector.svg";
+      //     hasDeleted = false;
+      //   }
 
-          return {
-            id: item.id.toString(),
-            resourceId: item.id,
-            label: item.ip || item.label,
-            ip: item.ip || item.label,
-            img,
-            width: 50,
-            config: {
-              nodeLabelType: ["labelName"], // 联动配置：a1
-              hasDeleted,
-              customLabel: item.label, // 联动配置：a2
-            },
-            alarmCount: 0,
-            style: {
-              text: {
-                color: this.$$theme === "dark" ? "#fff" : "#000",
-              },
-            },
-          };
-        }),
-
-        edges: [],
-      };
+      //   return {
+      //     id: item.id.toString(),
+      //     resourceId: item.id,
+      //     label: item.ip || item.label,
+      //     ip: item.ip || item.label,
+      //     img,
+      //     width: 50,
+      //     config: {
+      //       nodeLabelType: ["labelName"], // 联动配置：a1
+      //       hasDeleted,
+      //       customLabel: item.label, // 联动配置：a2
+      //     },
+      //     alarmCount: 0,
+      //     style: {
+      //       text: {
+      //         color: this.$$theme === "dark" ? "#fff" : "#000",
+      //       },
+      //     },
+      //   };
+      // });
 
       if (this.graph) {
         this.graph.destroy();
@@ -625,9 +662,6 @@ export default {
         width: width,
         height: 500,
         linkCenter: true,
-        layout: {
-          type: "grid",
-        },
         defaultNode: {
           type: "topo-node",
         },
@@ -670,9 +704,20 @@ export default {
         fitViewPadding: 40,
       });
 
+      console.log(
+        "🚀 ~ this.getTopoData ~ this.topoData:",
+        this.topoData.edges
+      );
+
       this.graph.data(this.topoData);
       this.graph.render();
+
       // this.graph.fitView(10);
+      if (zoom || translate) {
+        this.graph.zoom(zoom);
+        this.graph.translate(translate[0], translate[1]);
+        console.log("🚀 ~ initG6 ~ zoom:", zoom);
+      }
 
       this.graph.on("viewportchange", (evt) => {
         let matrix = evt.matrix;
@@ -681,17 +726,13 @@ export default {
         this.topoConfig.canvasY = matrix[7];
       });
 
-      this.graph.on("aftercreateedge", (evt) => {
-        G6.Util.processParallelEdges(this.topoData.edges, 60, "topo-quadratic");
-      });
-
-      setTimeout(() => {
-        this.getTopoData();
-      }, 100);
-
       this.playStorm();
       this.loading = false;
 
+      this.initEcharts(serverData);
+    },
+
+    initEcharts(serverData) {
       // init chart
       this.myChart = echarts.init(this.$refs.chart, "hiteTheme");
       this.option = {
@@ -877,101 +918,101 @@ export default {
       // }
     },
 
-    createLink() {
-      const allNodes = this.graph.getNodes();
-      const resourceIds = allNodes
-        ?.filter((item) => item.getModel().resourceId)
-        .map((item) => item.getModel().resourceId);
+    createLink(resourceNodes) {
+      // const allNodes = this.graph.getNodes();
+      // const resourceIds = allNodes
+      //   ?.filter((item) => item.getModel().resourceId)
+      //   .map((item) => item.getModel().resourceId);
 
-      const allEdgesResourceIds = this.graph
-        .getEdges()
-        ?.filter((item) => item.getModel().resourceId)
-        .map((item) => item.getModel().resourceId);
+      // const allEdgesResourceIds = this.graph
+      //   .getEdges()
+      //   ?.filter((item) => item.getModel().resourceId)
+      //   .map((item) => item.getModel().resourceId);
 
-      //* 根据资源 id 查找资源上的链路
-      resourceService.listResourceLinks(resourceIds).then((res) => {
-        const allLinks = res.data.rows;
-        let createEdge = [];
-        allLinks.forEach((item) => {
-          if (
-            resourceIds.includes(item.toId) &&
-            resourceIds.includes(item.fromId)
-          ) {
-            // 资源都存在于拓扑图中，就可以划线
+      return new Promise((resolve) => {
+        //* 根据资源 id 查找资源上的链路
+        const resourceIds = resourceNodes.map((item) => item.resourceId);
+        resourceService.listResourceLinks(resourceIds).then((res) => {
+          const allLinks = res.data.rows;
+          let createEdge = [];
+          allLinks.forEach((item) => {
+            if (
+              resourceIds.includes(item.toId) &&
+              resourceIds.includes(item.fromId)
+            ) {
+              // 资源都存在于拓扑图中，就可以划线
 
-            let edge = {
-              ...item,
-              id: `temp_${item.id}`,
-              config: { resourceInfo: null, arrow: "topo-line" },
-              source: "",
-              target: "",
-              label: item.label,
-              resourceClass: item.metaClass,
-              resourceId: item.id,
-              style: {},
-              labelCfg: {
-                style: {
-                  fill: this.topoConfig.labelColor,
+              let edge = {
+                ...item,
+                id: `temp_${item.id}`,
+                config: { resourceInfo: null, arrow: "topo-line" },
+                source: "",
+                target: "",
+                label: item.label,
+                resourceClass: item.metaClass,
+                resourceId: item.id,
+                style: {},
+                labelCfg: {
+                  style: {
+                    fill: this.topoConfig.labelColor,
+                  },
                 },
-              },
-              fromResourceId: item.fromId,
-              toResourceId: item.toId,
-            };
-            const source = allNodes.filter(
-              (node) => node.getModel().resourceId === item.fromId
-            )[0];
-            const target = allNodes.filter(
-              (node) => node.getModel().resourceId === item.toId
-            )[0];
-            edge.source = source.getModel().id;
-            edge.target = target.getModel().id;
+                fromResourceId: item.fromId,
+                toResourceId: item.toId,
+              };
+              const source = resourceNodes.filter(
+                (node) => node.resourceId === item.fromId
+              )[0];
+              const target = resourceNodes.filter(
+                (node) => node.resourceId === item.toId
+              )[0];
+              // edge.source = source.resourceId;
+              // edge.target = target.resourceId;
 
-            let isExist = this.graph.findById(edge.id);
-            if (allEdgesResourceIds.includes(item.id)) {
-              isExist = true;
-            }
-
-            if (!isExist) {
               createEdge.push(edge);
             }
-          }
-        });
-
-        const edgesResourceIds = createEdge.map((item) => ({
-          resourceId: item.resourceId,
-        }));
-
-        const newEdgeId = edgesResourceIds.map((item) => item.resourceId);
-
-        // 获取资源当前最大告警
-        // alarmService.getMaxLevel(newEdgeId).then((res) => {
-        //   console.log("🚀 ~ alarmService.getMaxLevel ~ res:", res);
-        //   createEdge = createEdge.map((item) => {
-        //     item.alarmLevel = 123;
-        //     return item;
-        //   });
-        // });
-
-        if (edgesResourceIds.length === 0) {
-          return;
-        }
-        resourceService.topoPeek(edgesResourceIds).then((res) => {
-          createEdge.forEach((item) => {
-            const newModel = { ...item };
-            const resourceInfo =
-              res.data.filter((dItem) => dItem.id === item.resourceId)[0] || {};
-            newModel.config.resourceInfo = { ...resourceInfo };
-            if (resourceInfo.stpStatus) {
-              newModel.stpStatus = resourceInfo.stpStatus;
-            }
-
-            // 默认链路名称处理
-            newModel.config.linkLabelType = this.topoConfig.linkLabelType;
-            newModel.label = formatEdgeLabel(newModel);
-
-            this.graph.addItem("edge", newModel);
           });
+
+          resolve(createEdge);
         });
+
+
+        // const edgesResourceIds = createEdge.map((item) => ({
+        //   resourceId: item.resourceId,
+        // }));
+
+        // const newEdgeId = edgesResourceIds.map((item) => item.resourceId);
+
+        // // 获取资源当前最大告警
+        // // alarmService.getMaxLevel(newEdgeId).then((res) => {
+        // //   console.log("🚀 ~ alarmService.getMaxLevel ~ res:", res);
+        // //   createEdge = createEdge.map((item) => {
+        // //     item.alarmLevel = 123;
+        // //     return item;
+        // //   });
+        // // });
+
+        // if (edgesResourceIds.length === 0) {
+        //   return;
+        // }
+        // resourceService.topoPeek(edgesResourceIds).then((res) => {
+        //   createEdge.forEach((item) => {
+        //     const newModel = { ...item };
+        //     const resourceInfo =
+        //       res.data.filter((dItem) => dItem.id === item.resourceId)[0] || {};
+        //     newModel.config.resourceInfo = { ...resourceInfo };
+        //     if (resourceInfo.stpStatus) {
+        //       newModel.stpStatus = resourceInfo.stpStatus;
+        //     }
+
+        //     // 默认链路名称处理
+        //     newModel.config.linkLabelType = this.topoConfig.linkLabelType;
+        //     newModel.label = formatEdgeLabel(newModel);
+
+        //     this.graph.addItem("edge", newModel);
+        //   });
+        //   this.graph.emit("aftercreateedge");
+        // });
       });
     },
   },
