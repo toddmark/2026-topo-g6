@@ -1,6 +1,6 @@
 import resourceService from "@/api/cmdb/resourceService.js";
 import stormService from "@/api/monitor/netStormSetting.js";
-import { getArray } from "@/utils/index";
+import { getArray, list2Map } from "@/utils/index";
 import { formatStormNodeConfigList } from "./format";
 
 export const queryPhysicalLink = async ({ vm, resourceIds = [] }) => {
@@ -37,6 +37,12 @@ export const queryPhysicalLink = async ({ vm, resourceIds = [] }) => {
     .pageObject({ data: model })
     .then((res) => {
       if (res.status == 200) {
+        // const rows = getArray(res.data.rows);
+        // let linkIdMap = list2Map({ list: rows, key: "id" });
+        // const links = Array.from(linkIdMap.values());
+        // linkIdMap = null;
+        // console.log(links)
+
         result.list = getArray(res.data.rows);
       } else {
         this.$error("读取失败", res);

@@ -44,7 +44,10 @@ export default {
       return state.resourceLinks;
     },
     edges() {
-      return edgesToG6({ edges: state.resourceLinks });
+      return edgesToG6({
+        edges: state.resourceLinks,
+        nodes: state.resourceList,
+      });
     },
     nodes() {
       return nodesToG6({ nodes: state.resourceList, vm: this });

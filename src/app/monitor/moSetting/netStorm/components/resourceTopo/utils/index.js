@@ -1,17 +1,45 @@
 import { TOPO_NODE } from "@/app/components/topoBox/utils/constant";
+import { list2Map } from "@/utils/index";
 
-export const edgesToG6 = ({ edges }) => {
+const isIndexInResourcePortList = ({ index, resource }) => {
+  return resource.portList.some((port) => port.portIndex === index);
+};
+
+export const edgesToG6 = ({ edges, nodes }) => {
   return edges.map((edge) => {
-    edge.source = edge.fromIp == null ? `${edge.fromId}` : edge.fromIp; // 优先使用fromIp，fromId兜底
-    edge.target = edge.toIp == null ? `${edge.toId}` : edge.toIp; // 优先使用toIp，toId兜底
+    edge.source = String(edge.fromId);
+    edge.target = String(edge.toId);
     edge.label = "";
+
+    let resourceIdMap = list2Map({ list: nodes, key: "resourceId" });
+    const fromResource = resourceIdMap.get(edge.fromId);
+    const toResource = resourceIdMap.get(edge.toId);
+
+    if (fromResource && toResource) {
+      const { fromIndex, toIndex } = edge;
+      const ifHasFromIndex = isIndexInResourcePortList({
+        index: fromIndex,
+        resource: fromResource,
+      });
+      const ifHasToIndex = isIndexInResourcePortList({
+        index: toIndex,
+        resource: toResource,
+      });
+
+      // 如果两端资源都不存在对应的端口，那么打问号
+      if (!ifHasFromIndex && !ifHasToIndex) {
+        edge.ifShowQuestMark = true;
+      }
+    }
+
+    resourceIdMap = null;
 
     return edge;
   });
 };
 
 export const getNodeId = ({ node }) => {
-  return node.resourceIp == null ? `${node.resourceId}` : node.resourceIp;
+  return String(node.resourceId);
 };
 
 export const nodesToG6 = ({ nodes, vm }) => {
