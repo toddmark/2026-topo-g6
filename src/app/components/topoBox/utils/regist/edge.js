@@ -1,0 +1,78 @@
+import G6 from "@antv/g6";
+import { nodeLabelOptions, TOPO_EDGE } from "../constant";
+import store from "@/store/index";
+
+export default function registryEdge(options = {}, unregister) {
+  if (unregister) {
+    G6.registerNode(TOPO_NODE, {}, "image");
+    return;
+  }
+
+  const labelColor = options.labelColor
+    ? options.labelColor
+    : store.getters.theme === "dark"
+      ? "#ffffff"
+      : "#262626";
+
+  function afterDraw(cfg, group) {
+    console.log("🚀 ~ afterDraw ~ cfg:", cfg)
+    const path = group.getChildren()[0];
+    const text = group.getChildren()[1];
+    const shape = group.get('children')[0];
+    // const length = shape.getTotalLength();
+    const mode = 'default';
+
+    let { config, labelCfg, showLabel, stpStatus, workingState,
+      alarmCount, maxLevel, style } = cfg;
+
+    // alarmCount = 10;
+    // maxLevel = 4;
+
+    const centerImage = shape.getPoint(0.5);
+    let { ifShowQuestMark } = cfg;
+    if (true || ifShowQuestMark) {
+      group.addShape('image', {
+        attrs: {
+          x: centerImage.x - 10,
+          y: centerImage.y - 10,
+          width: 20,
+          height: 20,
+          img: '/static/images/topo/question.svg',
+        },
+        name: "block-port-shape"
+      })
+    }
+
+
+    /* 链路颜色逻辑处理
+      1 workingState 链路通断
+      2 stpStatus 阻塞状态
+      3 用户自定义状态
+      优先级 为 1 > 2 > 3
+    */
+    // path.attrs.lineDash = [4] || result.lineDash;
+
+    let blockPoint = shape.getPoint(0.2);
+    let showBlock = false;
+
+    const totalLength = shape.getTotalLength();
+
+
+
+    // toBack 非常重要 @antv/g6-pc/es/behavior/create-edge.js 130 行，因为groupByTypes = false,创建边的时候，需要将边放在最底部
+    group.toBack();
+  }
+
+  G6.registerEdge(
+    TOPO_EDGE,
+    {
+      labelAutoRotate: true,
+      afterDraw,
+      update: undefined,
+
+    },
+    // 继承内置节点类型的名字，例如基类 'single-node'，或 'circle', 'rect' 等
+    // 当不指定该参数则代表不继承任何内置节点类型
+    "line"
+  );
+}

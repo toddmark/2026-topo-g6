@@ -3,7 +3,8 @@ import G6 from "@antv/g6";
 import { getObject } from "@/utils/index";
 
 import registNode from "./regist/node";
-import { TOPO_NODE } from "./constant";
+import registEdge from "./regist/edge";
+import { TOPO_NODE, TOPO_EDGE } from "./constant";
 
 export default class G6Util {
   graph = null;
@@ -14,6 +15,7 @@ export default class G6Util {
 
   regist = (options = {}) => {
     registNode({ G6UtilIns: this, ...options });
+    registEdge({ G6UtilIns: this, ...options });
   };
 
   unregist = () => {
@@ -48,7 +50,7 @@ export default class G6Util {
     // 在组件挂载时创建图实例
     this.graph = new G6.Graph({
       modes: {
-        default: ["drag-canvas", "zoom-canvas", "drag-node", TOPO_NODE],
+        default: ["drag-canvas", "zoom-canvas", "drag-node", TOPO_NODE, TOPO_EDGE],
       },
       nodeStateStyles: {
         selected: {

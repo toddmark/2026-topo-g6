@@ -92,10 +92,11 @@ export default {
 
       this.initEvents(config);
 
-      G6.Util.processParallelEdges(this.data.edges, 60, "quadratic");
+      // G6.Util.processParallelEdges(this.data.edges, 60, "quadratic");
 
       graph.data(this.data);
       graph.render();
+
 
       this.setInitialView();
 
