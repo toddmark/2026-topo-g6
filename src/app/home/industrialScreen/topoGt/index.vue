@@ -17,11 +17,11 @@
   position: absolute;
   width: 930px;
   height: 560px;
-  left:-12px;
+  left: -8px;
 
   .topo-title {
     position: absolute;
-    left: 17px;
+    left: 12px;
     top: 15px;
     width: 100%;
     height: 24px;

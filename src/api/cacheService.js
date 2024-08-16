@@ -2,9 +2,11 @@ import dictionaryService from './systemSetting/dictionary/dictionaryService.js';
 import metaService from './cmdb/metaService.js';
 import assetService from "@/api/cmdb/assetService";
 import userService from "@/api/userService.js";
+import settingService from "@/api/monitor/settingService.js";
 import store from "@/store/index.js";
 
 const init = () => {
+  loadStorm();
   return new Promise((resolve, reject) => {
     Promise.all([loadDictionary(), loadResourceMeta(), loadComponentMeta(), loadAssetMeta()], loadAllUserInfo(), loadMM()).then(res => {
       resolve(res)
@@ -99,6 +101,16 @@ const loadComponentMeta = () => {
     }).catch(err => {
       reject(err);
     });
+  });
+}
+
+const loadStorm = () => {
+  settingService.get("storm").then(res => {
+    if (res.status == 200 && res.data != null && res.data != "") {
+      localStorage.setItem("storm", res.data);
+    } else {
+    }
+  }).catch(err => {
   });
 }
 
