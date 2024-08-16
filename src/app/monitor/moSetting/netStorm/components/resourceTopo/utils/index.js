@@ -47,7 +47,7 @@ export const nodesToG6 = ({ nodes, vm }) => {
     node.metaClass = node.resourceClass;
     node.img = vm.__getResourceIcon(node);
     node.id = getNodeId({ node });
-    node.label = node.resourceIp || node.resourceLabel; // 使用ip作为label
+    node.label = [node.resourceLabel, node.resourceIp].join("\n");
 
     return node;
   });
