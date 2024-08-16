@@ -294,7 +294,9 @@ export default {
     sliderValue(val) {
       if (val < this.playlist.length) {
         let lastTopoList = null;
-        lastTopoList = this.getCurrentTopoAlarmStorm(this.playlist[val - 1]);
+        if(this.playlist[val - 1]) {
+          lastTopoList = this.getCurrentTopoAlarmStorm(this.playlist[val - 1]);
+        }
         const topoList = this.getCurrentTopoAlarmStorm(this.playlist[val]);
         this.tableList = this.playlist[val].stormDataList;
         topoList.forEach((item, index) => {
