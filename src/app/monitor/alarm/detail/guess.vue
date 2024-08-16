@@ -1,5 +1,5 @@
 <template>
-  <div class="guess-alert">
+  <div class="guess-alert" @click="showScript">
     <div class="row-title">
       <div class="prefix-icon">
         <img
@@ -12,15 +12,15 @@
     </div>
     <div v-if="high" class="row row-high">
       <div class="prefix-flag"></div>
-      <div class="text" @click="showScript">高预估：{{ high }}</div>
+      <div class="text">高预估：{{ high }}</div>
     </div>
     <div v-if="mid" class="row row-mid">
       <div class="prefix-flag"></div>
-      <div class="text" @click="showScript">中预估：{{ mid }}</div>
+      <div class="text">中预估：{{ mid }}</div>
     </div>
     <div v-if="low" class="row row-low">
       <div class="prefix-flag"></div>
-      <div class="text" @click="showScript">低预估：{{ low }}</div>
+      <div class="text">低预估：{{ low }}</div>
     </div>
     <hite-dialog
       title="编辑算法"
