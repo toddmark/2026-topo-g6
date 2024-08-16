@@ -8,9 +8,11 @@
     </div>
     <div class="main">
       <div class="title">经分析网络风暴疑似来源:</div>
-      <div class="content" :title="result">
-        {{ result }}
-      </div>
+      <hite-tooltip effect="dark" :content="result" placement="bottom-start">
+        <div class="content">
+          {{ result }}
+        </div></hite-tooltip
+      >
     </div>
     <i class="el-icon-close" @click="handleClose"></i>
   </div>
@@ -40,6 +42,8 @@
   .lighting-image {
     font-size: 0;
     cursor: pointer;
+    width: 48px;
+    height: 48px;
   }
   .main {
     margin-left: 10px;

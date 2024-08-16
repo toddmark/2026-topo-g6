@@ -134,7 +134,7 @@
         </template>
       </template>
     </hite-static-table>
-    <GuessStormSource />
+    <GuessStormSource v-if="alarmData" :alarm="alarmData" />
   </div>
   <!-- </hite-dialog> -->
 </template>
@@ -253,6 +253,7 @@ export default {
         canvasY: 0,
         zoom: 1,
       },
+      alarmData: null,
     };
   },
 
@@ -306,6 +307,7 @@ export default {
       const { path, params } = this.$route;
       alarmService.getAlarm(params.id).then((res) => {
         const { detectorExpression, alarmLabel } = res.data;
+        this.alarmData = res.data;
         this.detectorExpression = detectorExpression;
         this.$updateVisitedView({
           path,

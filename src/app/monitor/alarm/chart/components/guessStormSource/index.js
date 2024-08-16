@@ -2,6 +2,11 @@ import stormService from "@/api/monitor/netStormSetting.js";
 
 export default {
   name: "GuessStormSource",
+  props: {
+    alarm: {
+      require: true,
+    },
+  },
   data() {
     return {
       result: "",
@@ -36,7 +41,7 @@ export default {
       } else if (result.status != 200) {
         this.result = "分析失败！" + (result.message || "");
       } else {
-        this.result = "经分析网络风暴疑似来源: " + result.data.join(", ");
+        this.result = result.data.join(", ");
       }
     },
     handleImageClick() {
@@ -44,6 +49,6 @@ export default {
     },
     handleClose() {
       this.ifShow = false;
-    }
+    },
   },
 };
