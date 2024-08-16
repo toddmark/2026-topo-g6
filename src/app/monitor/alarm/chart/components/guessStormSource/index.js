@@ -41,7 +41,7 @@ export default {
       } else if (result.status != 200) {
         this.result = "分析失败！" + (result.message || "");
       } else {
-        this.result = result.data.join(", ");
+        this.result = "疑似来源:" + result.data.join(", ");
       }
     },
     handleImageClick() {
