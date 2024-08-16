@@ -888,7 +888,10 @@
           return
         }
         const formName = this.__getMetaForm(this.form.resourceClass, "RESOURCE", "performance");
-
+        if(formName === 'perf_default') {
+          this.$message.warning(this.__getMetaLabel(this.form.resourceClass) + "不可跳转性能详情页")
+          return
+        }
         const { resourceStatus, res } = await this.$isResourceDeleted({
           form: formName,
           id: this.form.resourceId,
