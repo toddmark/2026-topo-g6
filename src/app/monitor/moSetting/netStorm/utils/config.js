@@ -58,6 +58,7 @@ export const getDefaultForm = () => {
     interval: 5,
     collectorId: null,
     collectorInPkt: "1500",
+    collectorInPktEnable: true,
     inPkt: "1500",
     inPktEnable: true,
     outPkt: "1500",

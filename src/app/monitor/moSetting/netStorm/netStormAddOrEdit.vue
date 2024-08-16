@@ -233,8 +233,8 @@
               <main class="content" style="padding-left: 86px">
                 <div class="header-show">
                   <span class="detect-info detect-info-total">合计</span>
-                  <span class="detect-info">设备：{{ this.device }}</span>
-                  <span class="detect-info">端口：{{ this.port }}</span>
+                  <span class="detect-info">设备：{{ this.realDeviceNum }}</span>
+                  <span class="detect-info">端口：{{ this.realPortNum }}</span>
                   <span class="detect-info"
                     >VLAN：{{ this.vlan }}{{ this.allVlanString }}</span
                   >

@@ -19,13 +19,27 @@ export const countTrue = ({ data, keys }) => {
   }, 0);
 };
 
+export const getRealDeviceNum = ({ stormNodeConfigList }) => {
+  return stormNodeConfigList.length;
+};
+
 export const getDevice = ({ stormNodeConfigList, form }) => {
   const openedItemsNum = countTrue({
     data: form,
     keys: [CPU_ENABLE, CONNECTED_ENABLE],
   });
 
-  return stormNodeConfigList.length * openedItemsNum;
+  return getRealDeviceNum({ stormNodeConfigList }) * openedItemsNum;
+};
+
+export const getRealPortNum = ({ stormNodeConfigList }) => {
+  const allPortList = stormNodeConfigList.reduce((allPortList, resource) => {
+    allPortList = [...allPortList, ...resource.portList];
+
+    return allPortList;
+  }, []);
+
+  return allPortList.length;
 };
 
 export const getPort = ({ stormNodeConfigList, form }) => {
@@ -39,13 +53,7 @@ export const getPort = ({ stormNodeConfigList, form }) => {
     ],
   });
 
-  const allPortList = stormNodeConfigList.reduce((allPortList, resource) => {
-    allPortList = [...allPortList, ...resource.portList];
-
-    return allPortList;
-  }, []);
-
-  return allPortList.length * openedItemsNum;
+  return getRealPortNum({ stormNodeConfigList }) * openedItemsNum;
 };
 
 export const getAllVlanList = ({ stormNodeConfigList }) => {
