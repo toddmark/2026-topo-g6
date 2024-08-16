@@ -134,6 +134,7 @@
         </template>
       </template>
     </hite-static-table>
+    <GuessStormSource v-if="alarmData" :alarm="alarmData" />
   </div>
   <!-- </hite-dialog> -->
 </template>
@@ -159,9 +160,11 @@ import {
   getAlignType,
 } from "../../topology/g6Assets/utils.js";
 
+import GuessStormSource from "./components/guessStormSource/index.vue";
+
 export default {
   name: "HportalStormAlarmPlay",
-  components: {},
+  components: { GuessStormSource },
   data() {
     return {
       loading: true,
@@ -249,6 +252,7 @@ export default {
         translate: [0, 0],
         zoom: 1,
       },
+      alarmData: null,
     };
   },
 
@@ -312,6 +316,7 @@ export default {
       const { path, params } = this.$route;
       alarmService.getAlarm(params.id).then((res) => {
         const { detectorExpression, alarmLabel } = res.data;
+        this.alarmData = res.data;
         this.detectorExpression = detectorExpression;
         this.$updateVisitedView({
           path,
@@ -1079,6 +1084,7 @@ export default {
   overflow: auto;
   height: calc(100vh - 140px);
   width: 100%;
+  position: relative;
 }
 
 .header-tools {
