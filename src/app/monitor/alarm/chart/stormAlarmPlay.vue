@@ -249,8 +249,7 @@ export default {
       alignType: "",
       topoData: { nodes: [], edges: [] },
       topoConfig: {
-        canvasX: 0,
-        canvasY: 0,
+        translate: [0, 0],
         zoom: 1,
       },
       alarmData: null,
@@ -278,12 +277,22 @@ export default {
   watch: {
     sliderValue(val) {
       if (val < this.playlist.length) {
+        let lastTopoList = null;
+        lastTopoList = this.getCurrentTopoAlarmStorm(this.playlist[val - 1]);
         const topoList = this.getCurrentTopoAlarmStorm(this.playlist[val]);
         this.tableList = this.playlist[val].stormDataList;
-
-        topoList.forEach((item) => {
+        topoList.forEach((item, index) => {
           const node = this.graph.findById(item.id);
-          if (node) {
+          let update = true;
+          if (lastTopoList) {
+            let lastNode = lastTopoList[index];
+            if (val > 1) {
+              // 第一次更新不用判断，必须走
+              update = item.alarmCount !== lastNode.alarmCount;
+            }
+          }
+
+          if (node && update) {
             node.update({
               stormAlarmCount: item.alarmCount,
               detectorSum: this.detectorSum,
@@ -320,8 +329,10 @@ export default {
       const { path, params } = this.$route;
       return new Promise((resolve, reject) => {
         alarmService.getTopologyData(Number(params.id)).then((res) => {
-          if (res.data.topology) {
+          if (res.data && res.data.topology) {
             resolve(res.data.topology);
+          } else {
+            reject("拓扑数据丢失！");
           }
         });
       });
@@ -568,7 +579,22 @@ export default {
       }
 
       // 从规则取数
-      const { zoom, translate, positions } = await this.getTopoData();
+      let resTopoData;
+      try {
+        resTopoData = await this.getTopoData();
+      } catch (error) {
+        this.$errorTip(error);
+        this.loading = false;
+        return;
+      }
+      let { zoom, translate, positions } = resTopoData;
+      if (!positions) {
+        positions = resTopoData.nodes;
+      }
+      if (!translate) {
+        translate = [resTopoData.canvasX, resTopoData.canvasY];
+      }
+
       const nodeResourceIds = positions.map((item) => ({
         resourceId: item.resourceId,
       }));
@@ -607,7 +633,6 @@ export default {
 
       this.topoData.nodes = createdNodes;
       this.topoData.edges = await this.createLink(nodeResourceIds);
-      console.log("🚀 ~ initG6 ~ this.topoData.edges:", this.topoData.edges);
 
       G6.Util.processParallelEdges(this.topoData.edges);
 
@@ -709,11 +734,6 @@ export default {
         fitViewPadding: 40,
       });
 
-      console.log(
-        "🚀 ~ this.getTopoData ~ this.topoData:",
-        this.topoData.edges
-      );
-
       this.graph.data(this.topoData);
       this.graph.render();
 
@@ -721,14 +741,12 @@ export default {
       if (zoom || translate) {
         this.graph.zoom(zoom);
         this.graph.translate(translate[0], translate[1]);
-        console.log("🚀 ~ initG6 ~ zoom:", zoom);
       }
 
       this.graph.on("viewportchange", (evt) => {
         let matrix = evt.matrix;
         this.topoConfig.zoom = matrix[0];
-        this.topoConfig.canvasX = matrix[6];
-        this.topoConfig.canvasY = matrix[7];
+        this.topoConfig.translate = [matrix[6], matrix[7]];
       });
 
       this.playStorm();
@@ -953,7 +971,7 @@ export default {
                 config: { resourceInfo: null, arrow: "topo-line" },
                 source: "",
                 target: "",
-                label: item.label,
+                label: "",
                 resourceClass: item.metaClass,
                 resourceId: item.id,
                 style: {},
@@ -971,8 +989,8 @@ export default {
               const target = resourceNodes.filter(
                 (node) => node.resourceId === item.toId
               )[0];
-              // edge.source = source.resourceId;
-              // edge.target = target.resourceId;
+              edge.source = source.resourceId.toString();
+              edge.target = target.resourceId.toString();
 
               createEdge.push(edge);
             }

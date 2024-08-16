@@ -5,7 +5,7 @@ import ResizeObserverUtil from "@/utils/resizeObserverUtil.js";
 const { uuid } = utils;
 
 import G6Util from "../utils/G6Util.js";
-import { TOPO_QUADRATIC } from "../utils/constant.js";
+import { TOPO_EDGE, TOPO_QUADRATIC } from "../utils/constant.js";
 import { getZoom, getTranslate } from "../utils/index";
 
 export default {
@@ -106,7 +106,7 @@ export default {
 
       this.initEvents(config);
 
-      G6.Util.processParallelEdges(this.data.edges, 60, TOPO_QUADRATIC);
+      G6.Util.processParallelEdges(this.data.edges, 60, TOPO_QUADRATIC, TOPO_EDGE);
 
       graph.data(this.data);
       graph.render();
