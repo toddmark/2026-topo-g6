@@ -304,7 +304,7 @@ export default {
           let update = true;
           if (lastTopoList) {
             let lastNode = lastTopoList[index];
-            if (val > 1) {
+            if (val > 1 && lastNode) {
               // 第一次更新不用判断，必须走
               update = item.alarmCount !== lastNode.alarmCount;
             }
