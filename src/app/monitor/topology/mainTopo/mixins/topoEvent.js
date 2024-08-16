@@ -188,9 +188,7 @@ export default {
               self.mouseLeaveForTip(tooltipDom);
             }
           });
-
         }
-
       }
     },
 

@@ -507,6 +507,7 @@ const TopoNode = (options, unregister) => {
             fillOpacity: 0.8,
           },
           name: 'node-storm-alarm-rect',
+          draggable: true,
         });
 
         if (!stormConnector || stormAlarmCount === detectorSum) {
@@ -519,6 +520,7 @@ const TopoNode = (options, unregister) => {
               img: '/static/images/topo/lighting.svg',
             },
             name: 'node-storm-alarm-connector-rect',
+            draggable: true,
           });
 
         }
