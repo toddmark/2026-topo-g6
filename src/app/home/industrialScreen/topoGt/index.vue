@@ -38,7 +38,7 @@
     position: absolute;
     width: 930px;
     height:500px;
-    top: 80px;
+    top: 70px;
     left: 4px;
   }
 }
