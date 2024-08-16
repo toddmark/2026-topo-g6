@@ -304,7 +304,7 @@
                   />
                 </hite-form-item>
               </hite-col>
-              <hite-col :span="12">
+              <hite-col v-show="form.cpuEnable" :span="12">
                 <hite-form-item label="最大CPU使用率(%)">
                   <hite-col :span="4">
                     <hite-input :readonly="true" v-model="testResultForm.cpu" />
@@ -318,7 +318,7 @@
                 </hite-form-item>
               </hite-col>
 
-              <hite-col :span="12">
+              <hite-col v-show="form.inPktEnable" :span="12">
                 <hite-form-item label="最大进广播包(pps)">
                   <hite-col :span="4">
                     <hite-input
@@ -335,7 +335,7 @@
                 </hite-form-item>
               </hite-col>
 
-              <hite-col :span="12">
+              <hite-col v-show="form.outPktEnable" :span="12">
                 <hite-form-item label="最大出广播包(pps)">
                   <hite-col :span="4">
                     <hite-input
@@ -352,7 +352,7 @@
                 </hite-form-item>
               </hite-col>
 
-              <hite-col :span="12">
+              <hite-col v-show="form.inDiscardEnable" :span="12">
                 <hite-form-item label="最大进丢包数(pps)">
                   <hite-col :span="4">
                     <hite-input
@@ -369,7 +369,7 @@
                 </hite-form-item>
               </hite-col>
 
-              <hite-col :span="12">
+              <hite-col v-show="form.outDiscardEnable" :span="12">
                 <hite-form-item label="最大出丢包数(pps)">
                   <hite-col :span="4">
                     <hite-input
@@ -386,7 +386,7 @@
                 </hite-form-item>
               </hite-col>
 
-              <hite-col :span="12">
+              <hite-col v-show="form.collectorInPktEnable" :span="12">
                 <hite-form-item label="采集器进广播包(pps)">
                   <hite-input
                     class="float-collect"
@@ -416,7 +416,7 @@
                 </hite-form-item>
               </hite-col>
 
-              <hite-col :span="24">
+              <hite-col v-show="form.connectedEnable" :span="24">
                 <hite-form-item label="未连通设备">
                   <hite-static-table
                     :readonly="true"
