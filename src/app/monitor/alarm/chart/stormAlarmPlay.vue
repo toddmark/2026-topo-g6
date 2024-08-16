@@ -587,12 +587,26 @@ export default {
         this.loading = false;
         return;
       }
-      let { zoom, translate, positions } = resTopoData;
+      let { zoom, translate, positions, resourceIds } = resTopoData;
       if (!positions) {
         positions = resTopoData.nodes;
       }
       if (!translate) {
         translate = [resTopoData.canvasX, resTopoData.canvasY];
+      }
+
+      if (resourceIds) {
+        const rectSize = Math.ceil(Math.sqrt(resourceIds.length));
+
+        positions = resourceIds.map((item, index) => {
+          const row = Math.floor(index / rectSize);
+          const col = (index % rectSize) + 1;
+          return {
+            resourceId: item,
+            x: 125 * col,
+            y: 100 * row,
+          };
+        });
       }
 
       const nodeResourceIds = positions.map((item) => ({
@@ -651,8 +665,8 @@ export default {
       // const allResourceId = [];
 
       let img = "/static/images/topo/collector.svg";
-      const minX = Math.min(...this.topoData.nodes.map(item => item.x));
-      const minY = Math.min(...this.topoData.nodes.map(item => item.y));
+      const minX = Math.min(...this.topoData.nodes.map((item) => item.x));
+      const minY = Math.min(...this.topoData.nodes.map((item) => item.y));
 
       this.topoData.nodes.push({
         id: collectorNode.id.toString(),
@@ -765,10 +779,8 @@ export default {
       this.graph.render();
 
       // this.graph.fitView(10);
-      if (zoom || translate) {
-        this.graph.zoom(zoom);
-        this.graph.translate(translate[0], translate[1]);
-      }
+      this.graph.zoom(zoom || 1);
+      this.graph.translate(translate[0] || 0, translate[1] || 0);
 
       this.graph.on("viewportchange", (evt) => {
         let matrix = evt.matrix;
