@@ -131,8 +131,8 @@ export default {
       })
     },
     loadLinksByIP() {
-      const fromIps = this.config.topos.links.map(topo => topo.fromIp)
-      const toIps = this.config.topos.links.map(topo => topo.toIp)
+      const fromIps = Array.from(new Set(this.config.topos.links.filter(topo => topo.fromIp !== null && topo.fromIp !== '').map(topo => topo.fromIp)))
+      const toIps = Array.from(new Set(this.config.topos.links.filter(topo => topo.toIp !== null && topo.toIp !== '').map(topo => topo.toIp)))
       return industrialScreenService.queryLinksByFromIpsAndToIps(fromIps, toIps).then(res => {
         if(res.status === 200) {
           const rows = res.data.rows
