@@ -133,6 +133,33 @@ import json25_5 from "./25-5.json"
 import json26_5 from "./26-5.json"
 import json27_5 from "./27-5.json"
 import json28_5 from "./28-5.json"
+//6
+import json1_6 from "./1-6.json"
+import json2_6 from "./2-6.json"
+import json3_6 from "./3-6.json"
+import json4_6 from "./4-6.json"
+import json5_6 from "./5-6.json"
+import json6_6 from "./6-6.json"
+import json7_6 from "./7-6.json"
+import json8_6 from "./8-6.json"
+import json9_6 from "./9-6.json"
+import json10_6 from "./10-6.json"
+import json11_6 from "./11-6.json"
+import json13_6 from "./13-6.json"
+import json14_6 from "./14-6.json"
+import json15_6 from "./15-6.json"
+import json16_6 from "./16-6.json"
+import json17_6 from "./17-6.json"
+import json18_6 from "./18-6.json"
+import json20_6 from "./20-6.json"
+import json21_6 from "./21-6.json"
+import json22_6 from "./22-6.json"
+import json23_6 from "./23-6.json"
+import json24_6 from "./24-6.json"
+import json25_6 from "./25-6.json"
+import json26_6 from "./26-6.json"
+import json27_6 from "./27-6.json"
+import json28_6 from "./28-6.json"
 
 
 export const jsonData = [
@@ -141,5 +168,6 @@ export const jsonData = [
   [json1_3, json2_3, json3_3, json4_3, json5_3, json6_3, json7_3, json8_3, json9_3, json10_3, json11_3, json13_3, json14_3, json15_3, json16_3, json17_3, json18_3, json20_3, json21_3, json22_3, json23_3, json24_3, json25_3, json26_3, json27_3, json28_3],
   [json1_4, json2_4, json3_4, json4_4, json5_4, json6_4, json7_4, json8_4, json9_4, json10_4, json11_4, json13_4, json14_4, json15_4, json16_4, json17_4, json18_4, json20_4, json21_4, json22_4, json23_4, json24_4, json25_4, json26_4, json27_4, json28_4],
   [json1_5, json2_5, json3_5, json4_5, json5_5, json6_5, json7_5, json8_5, json9_5, json10_5, json11_5, json13_5, json14_5, json15_5, json16_5, json17_5, json18_5, json20_5, json21_5, json22_5, json23_5, json24_5, json25_5, json26_5, json27_5, json28_5],
+  [json1_6, json2_6, json3_6, json4_6, json5_6, json6_6, json7_6, json8_6, json9_6, json10_6, json11_6, json13_6, json14_6, json15_6, json16_6, json17_6, json18_6, json20_6, json21_6, json22_6, json23_6, json24_6, json25_6, json26_6, json27_6, json28_6],
 ];
 
