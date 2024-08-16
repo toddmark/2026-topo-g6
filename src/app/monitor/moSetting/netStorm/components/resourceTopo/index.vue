@@ -12,6 +12,8 @@
         ref="topo"
         :data="{ edges, nodes }"
         :miniMapSwitch="false"
+        :zoom="zoom"
+        :translate="translate"
         :event="topoEvent()"
       />
     </div>

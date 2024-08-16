@@ -244,6 +244,8 @@
                     ref="resourceTabs"
                     :resourceList="stormNodeConfigList"
                     :resourceLinks="resourceLinks"
+                    :topology="topology"
+                    @node-drag-start="handleNodeDragStart"
                   />
                 </hite-row>
               </main>

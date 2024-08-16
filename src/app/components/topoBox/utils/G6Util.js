@@ -61,8 +61,6 @@ export default class G6Util {
       plugins,
       linkCenter: true,
       animate: true,
-      fitView: true,
-      fitViewPadding: 20,
       defaultEdge: {
         style: {
           stroke: "#66bc57", // 默认边颜色

@@ -29,6 +29,20 @@ export default {
       type: Boolean,
       default: true,
     },
+    zoom: {
+      type: Number,
+    },
+    translate: {
+      type: Array,
+    },
+    fitView: {
+      type: Boolean,
+      default: true,
+    },
+    fitViewPadding: {
+      type: Number,
+      default: 20,
+    },
   },
   data() {
     return {
@@ -83,6 +97,8 @@ export default {
       graph.data(this.data);
       graph.render();
 
+      this.setInitialView();
+
       this.G6UtilIns.setBg({ backgroundSet });
     },
     initEvents(config) {
@@ -119,6 +135,27 @@ export default {
 
       if (event && typeof event.nodeDblClick === "function") {
         graph.on("node:dblclick", event.nodeDblClick);
+      }
+
+      if (event && typeof event.nodeDragStart === "function") {
+        graph.on("node:dragstart", event.nodeDragStart);
+      }
+    },
+    setInitialView() {
+      const graph = this.G6UtilIns.getGraph();
+      const { zoom, translate } = this;
+      const ifSetZoom = typeof zoom === "number";
+      const ifSetTranslate = Boolean(translate);
+
+      if (ifSetZoom || ifSetTranslate) {
+        ifSetZoom && graph.zoomTo(zoom);
+
+        if (ifSetTranslate) {
+          const [x, y] = translate;
+          graph.translate(x, y);
+        }
+      } else if (this.fitView) {
+        graph.fitView(this.fitViewPadding);
       }
     },
     async changeSize() {

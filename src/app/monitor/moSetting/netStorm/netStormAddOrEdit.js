@@ -8,7 +8,7 @@ import jsonData from "@/app/monitor/topology/g6Assets/loading.json";
 import ResourcePicker from "@/app/components/resource/picker/index.vue";
 import SamplingSelect from "@/app/components/sampling-select/index.vue";
 import AlarmInput from "@/app/components/alarm/input";
-import { getObject } from "@/utils/index";
+import { getObject, list2Map } from "@/utils/index";
 
 import ResourceTabs from "./components/resourceTabs/index.vue";
 import {
@@ -46,6 +46,7 @@ export default {
       },
       stormNodeConfigList: [],
       resourceLinks: [],
+      topology: { zoom: null, tranlate: null },
       testLoading: false,
       testResult: false,
       testBeeperResult: "",
@@ -193,6 +194,30 @@ export default {
 
           this.stormNodeConfigList = stormNodeConfigList;
           this.resourceLinks = resourceLinks;
+
+          const stormTopologyData = getObject(this.form.stormTopologyData);
+          const topology = getObject(stormTopologyData.topology);
+          this.topology = topology;
+
+          if (topology.positions) {
+            const positionMap = list2Map({
+              list: topology.positions,
+              key: "resourceId",
+            });
+
+            this.stormNodeConfigList = this.stormNodeConfigList.map(
+              (resource) => {
+                const { resourceId } = resource;
+                if (positionMap.has(resourceId)) {
+                  const position = positionMap.get(resourceId);
+                  resource.x = position.x;
+                  resource.y = position.y;
+                }
+
+                return resource;
+              }
+            );
+          }
         } else {
           this.$errorTip(res.message);
         }
@@ -355,6 +380,9 @@ export default {
           type: "success",
         });
       }
+    },
+    handleNodeDragStart() {
+      this.unsave = true;
     },
   },
 };

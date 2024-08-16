@@ -22,6 +22,10 @@ export default {
       type: Array,
       default: () => [],
     },
+    topology: {
+      type: Object,
+      default: () => ({}),
+    },
   },
   watch: {
     resourceList: {
@@ -128,6 +132,9 @@ export default {
     deletePort(params) {
       portMutations.delete(params);
       this.updateGraphItem(params);
+    },
+    handleNodeDragStart(evt) {
+      this.$emit("node-drag-start", evt);
     },
   },
 };
