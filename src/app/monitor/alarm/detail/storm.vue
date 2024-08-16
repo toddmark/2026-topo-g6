@@ -106,7 +106,7 @@
             <hite-row>
               <div class="net-storm-card clearfix">
                 <span class="title">设备指标</span>
-                <el-col :span="12">
+                <el-col :span="12" v-if="form.detectorExpression.cpuEnable">
                   <hite-form-item
                     label="CPU平均使用率(%)"
                     class="el-form-item-with-ckb"
@@ -121,7 +121,10 @@
                     ></el-input-number>
                   </hite-form-item>
                 </el-col>
-                <el-col :span="12">
+                <el-col
+                  :span="12"
+                  v-if="form.detectorExpression.connectedEnable"
+                >
                   <hite-form-item label="Ping状态">
                     <el-checkbox
                       style="margin-left: 6%"
@@ -130,7 +133,7 @@
                     ></el-checkbox>
                   </hite-form-item>
                 </el-col>
-                <el-col :span="12">
+                <el-col :span="12" v-if="form.detectorExpression.inPktEnable">
                   <hite-form-item
                     label="端口接收广播包(pps)"
                     class="el-form-item-with-ckb"
@@ -145,7 +148,7 @@
                     ></el-input-number>
                   </hite-form-item>
                 </el-col>
-                <el-col :span="12">
+                <el-col :span="12" v-if="form.detectorExpression.outPktEnable">
                   <hite-form-item
                     label="端口出广播包(pps)"
                     class="el-form-item-with-ckb"
@@ -160,7 +163,10 @@
                     ></el-input-number>
                   </hite-form-item>
                 </el-col>
-                <el-col :span="12">
+                <el-col
+                  :span="12"
+                  v-if="form.detectorExpression.inDiscardEnable"
+                >
                   <hite-form-item
                     label="端口入丢包数(pps)"
                     class="el-form-item-with-ckb"
@@ -175,7 +181,10 @@
                     ></el-input-number>
                   </hite-form-item>
                 </el-col>
-                <el-col :span="12">
+                <el-col
+                  :span="12"
+                  v-if="form.detectorExpression.outDiscardEnable"
+                >
                   <hite-form-item
                     label="端口出丢包数(pps)"
                     class="el-form-item-with-ckb"
@@ -192,7 +201,10 @@
                 </el-col>
               </div>
 
-              <div class="net-storm-card clearfix">
+              <div
+                class="net-storm-card clearfix"
+                v-if="form.detectorExpression.collectorInPktEnable"
+              >
                 <span class="title">采集器指标</span>
                 <el-col :span="12">
                   <hite-form-item label="接收广播包(pps)">
@@ -456,7 +468,7 @@ export default {
             };
             if (item[key]) {
               //connector: true
-              if ( item.cpuException) {
+              if (item.cpuException) {
                 if (!result.map((item) => item.ip).includes(item.ip)) {
                   result.push({
                     ...originData,
@@ -466,28 +478,28 @@ export default {
                   });
                 }
               }
-              if ( item.inPktException) {
+              if (item.inPktException) {
                 result.push({
                   ...originData,
                   indicator: "最大进广播包",
-                  value: `${item.inPkt ? item.inPkt + 'pps' : "--"}`,
+                  value: `${item.inPkt ? item.inPkt + "pps" : "--"}`,
                 });
               }
-              if ( item.outPktException) {
+              if (item.outPktException) {
                 result.push({
                   ...originData,
                   indicator: "最大出广播包",
                   value: `${item.outPkt ? item.outPkt + "pps" : "--"}`,
                 });
               }
-              if ( item.outDiscardException) {
+              if (item.outDiscardException) {
                 result.push({
                   ...originData,
                   indicator: "端口出丢包数",
                   value: `${item.outDiscard ? item.outDiscard + "pps" : "--"}`,
                 });
               }
-              if ( item.inDiscardException) {
+              if (item.inDiscardException) {
                 result.push({
                   ...originData,
                   indicator: "端口入丢包数",

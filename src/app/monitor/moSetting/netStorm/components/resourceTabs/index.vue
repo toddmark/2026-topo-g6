@@ -25,6 +25,7 @@
       <ResourceTopo
         v-if="ifResourceTopoShown || activeTab === 'resourceTopo'"
         ref="resourceTopo"
+        :uuid="uuid"
         :topology="topology"
         :readonly="readonly"
         @change-unsave-true="changeUnsaveTrue"
