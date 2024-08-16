@@ -3,6 +3,12 @@ import { alignOptions } from "./utils/config";
 
 export default {
   name: "Tool",
+  props: {
+    readonly: {
+      type: Boolean,
+      default: false,
+    },
+  },
   data() {
     return {
       layoutOptions,

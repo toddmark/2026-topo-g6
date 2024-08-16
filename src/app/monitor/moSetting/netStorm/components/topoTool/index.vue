@@ -50,7 +50,12 @@
         </el-popover>
       </span>
     </el-tooltip>
-    <el-tooltip key="addPhyNode" content="点击添加物理图元" placement="bottom">
+    <el-tooltip
+      v-if="!readonly"
+      key="addPhyNode"
+      content="点击添加物理图元"
+      placement="bottom"
+    >
       <span @click="clickToolItem({ type: 'addPhyNode' })" class="tools-item">
         <hite-svg-theme icon="#icon-tianjiajiedian" />
       </span>

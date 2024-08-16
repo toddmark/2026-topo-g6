@@ -26,6 +26,10 @@ export default {
       type: Object,
       default: () => ({}),
     },
+    readonly: {
+      type: Boolean,
+      default: false,
+    },
   },
   watch: {
     resourceList: {

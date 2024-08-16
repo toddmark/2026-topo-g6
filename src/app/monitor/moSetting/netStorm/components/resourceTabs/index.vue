@@ -13,6 +13,7 @@
         @add-link="addLink"
         @add-port="addPort"
         @delete-port="deletePort"
+        :readonly="readonly"
       />
     </el-tab-pane>
     <el-tab-pane
@@ -25,6 +26,7 @@
         v-if="ifResourceTopoShown || activeTab === 'resourceTopo'"
         ref="resourceTopo"
         :topology="topology"
+        :readonly="readonly"
         @node-drag-start="handleNodeDragStart"
       />
     </el-tab-pane>

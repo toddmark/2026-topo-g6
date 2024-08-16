@@ -1,6 +1,6 @@
 <template>
   <div class="port-list">
-    <div class="btns">
+    <div class="btns" v-if="!readonly">
       <el-button type="text" @click="openAddPortDialog">增加</el-button>
       <el-button @click="batchDeletePort" type="text">删除</el-button>
     </div>
@@ -9,6 +9,7 @@
         ref="portTable"
         :config="portTableConfig"
         :value="list"
+        :readonly="readonly"
         no-hover
       ></hite-static-table>
     </div>

@@ -1,6 +1,6 @@
 <template>
   <div class="resource-list">
-    <div class="btns">
+    <div v-if="!readonly" class="btns">
       <el-button type="text" @click="openAddResourceDialog">增加</el-button>
       <el-button @click="batchDeleteResource" type="text">删除</el-button>
     </div>
@@ -9,6 +9,7 @@
         ref="resourceTable"
         :config="resourceTableConfig"
         :value="list"
+        :readonly="readonly"
       >
         <template v-slot:row="scope">
           <template v-if="scope.column.name == 'portLabel'">
@@ -22,6 +23,7 @@
           <port-list
             :list="expand.row.portList"
             :resource="expand.row"
+            :readonly="readonly"
             v-on="$listeners"
           />
         </template>

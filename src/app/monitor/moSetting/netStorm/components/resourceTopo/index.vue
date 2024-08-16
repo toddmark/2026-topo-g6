@@ -4,6 +4,7 @@
       <Tool
         ref="tool"
         :showCreateLinkBtn="false"
+        :readonly="readonly"
         @toolClick="handleToolClick"
       />
     </div>

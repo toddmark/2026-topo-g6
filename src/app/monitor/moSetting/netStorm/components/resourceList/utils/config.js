@@ -1,5 +1,5 @@
 export const getResourceTableConfig = ({ vm }) => {
-  return {
+  const tableConfig = {
     selectMode: "multi",
     propHeight: "100%",
     rowKey: "resourceId",
@@ -32,7 +32,10 @@ export const getResourceTableConfig = ({ vm }) => {
         sortable: false,
       },
     ],
-    operation: {
+  };
+
+  if (!vm.readonly) {
+    tableConfig.operation = {
       width: 80,
       actions: [
         {
@@ -41,6 +44,8 @@ export const getResourceTableConfig = ({ vm }) => {
           act: vm.singleDeleteResource,
         },
       ],
-    },
-  };
+    };
+  }
+
+  return tableConfig;
 };

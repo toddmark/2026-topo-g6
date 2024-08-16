@@ -246,6 +246,7 @@
                     :resourceLinks="resourceLinks"
                     :topology="topology"
                     @node-drag-start="handleNodeDragStart"
+                    :readonly="ifDetailMode"
                   />
                 </hite-row>
               </main>

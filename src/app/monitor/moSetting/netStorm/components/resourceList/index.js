@@ -14,6 +14,10 @@ export default {
       type: Array,
       default: () => [],
     },
+    readonly: {
+      type: Boolean,
+      default: false,
+    },
   },
   computed: {
     selected() {

@@ -26,6 +26,10 @@ export default {
       type: Object,
       default: () => ({}),
     },
+    readonly: {
+      type: Boolean,
+      default: false,
+    },
   },
   data() {
     return {
@@ -118,19 +122,23 @@ export default {
     },
 
     topoEvent() {
-      return {
-        nodeDblClick: (evt) => {
+      const events = {};
+
+      if (!this.readonly) {
+        events.nodeDblClick = (evt) => {
           const { item } = evt;
           const model = item.getModel();
           this.$refs.portListDialog.toggleVisible({
             list: model.portList,
             model,
           });
-        },
-        nodeDragStart: (evt) => {
+        };
+        events.nodeDragStart = (evt) => {
           this.$emit("node-drag-start", evt);
-        },
-      };
+        };
+      }
+
+      return events;
     },
 
     addResource({ resourceList, resourceLinks }) {

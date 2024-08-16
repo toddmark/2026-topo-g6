@@ -1,5 +1,5 @@
 export const getPortTableConfig = ({ vm }) => {
-  return {
+  const tableConfig = {
     selectMode: "multi",
     rowKey: "id",
     columns: [
@@ -24,7 +24,10 @@ export const getPortTableConfig = ({ vm }) => {
         type: "meta",
       },
     ],
-    operation: {
+  };
+
+  if (!vm.readonly) {
+    tableConfig.operation = {
       width: 80,
       actions: [
         {
@@ -33,6 +36,8 @@ export const getPortTableConfig = ({ vm }) => {
           act: vm.singleDeletePort,
         },
       ],
-    },
-  };
+    };
+  }
+
+  return tableConfig;
 };
