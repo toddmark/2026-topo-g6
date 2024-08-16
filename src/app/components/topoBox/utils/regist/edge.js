@@ -15,7 +15,6 @@ export default function registryEdge(options = {}, unregister) {
       : "#262626";
 
   function afterDraw(cfg, group) {
-    console.log("🚀 ~ afterDraw ~ cfg:", cfg)
     const path = group.getChildren()[0];
     const text = group.getChildren()[1];
     const shape = group.get('children')[0];
