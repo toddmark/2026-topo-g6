@@ -90,6 +90,7 @@ export default {
           topo.$refs.rootDom.requestFullscreen();
           break;
         case "layoutType":
+          this.$emit("change-unsave-true");
           changeArrangementMode({ params, topoBox: this });
           break;
         case "addPhyNode":

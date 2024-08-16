@@ -27,7 +27,8 @@
         ref="resourceTopo"
         :topology="topology"
         :readonly="readonly"
-        @node-drag-start="handleNodeDragStart"
+        @node-drag-start="changeUnsaveTrue"
+        @change-unsave-true="changeUnsaveTrue"
       />
     </el-tab-pane>
   </el-tabs>

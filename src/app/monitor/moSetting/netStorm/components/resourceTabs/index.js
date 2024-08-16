@@ -137,8 +137,8 @@ export default {
       portMutations.delete(params);
       this.updateGraphItem(params);
     },
-    handleNodeDragStart(evt) {
-      this.$emit("node-drag-start", evt);
+    changeUnsaveTrue(evt) {
+      this.$emit("change-unsave-true", evt);
     },
   },
 };
