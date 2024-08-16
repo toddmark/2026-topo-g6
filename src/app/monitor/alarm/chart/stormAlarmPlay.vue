@@ -134,6 +134,7 @@
         </template>
       </template>
     </hite-static-table>
+    <GuessStormSource />
   </div>
   <!-- </hite-dialog> -->
 </template>
@@ -159,9 +160,11 @@ import {
   getAlignType,
 } from "../../topology/g6Assets/utils.js";
 
+import GuessStormSource from "./components/guessStormSource/index.vue";
+
 export default {
   name: "HportalStormAlarmPlay",
-  components: {},
+  components: { GuessStormSource },
   data() {
     return {
       loading: true,
@@ -976,7 +979,6 @@ export default {
           resolve(createEdge);
         });
 
-
         // const edgesResourceIds = createEdge.map((item) => ({
         //   resourceId: item.resourceId,
         // }));
@@ -1062,6 +1064,7 @@ export default {
   overflow: auto;
   height: calc(100vh - 140px);
   width: 100%;
+  position: relative;
 }
 
 .header-tools {
