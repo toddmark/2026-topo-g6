@@ -15,7 +15,7 @@
                 icon="&#xe6d1;"
                 circle
                 class="replay-btn"
-                :disabled="!form.timeRange"
+                :disabled="!form.timeRange || form.timeRange[0] === form.timeRange[1]"
                 @click.stop="changeOperate('pre')"
               >
               </hite-button>
@@ -46,7 +46,7 @@
                 icon="&#xe6d3;"
                 circle
                 class="replay-btn"
-                :disabled="!form.timeRange"
+                :disabled="!form.timeRange || form.timeRange[0] === form.timeRange[1]"
                 @click="alarmPlay"
               >
               </hite-button>
@@ -61,7 +61,7 @@
                 icon="&#xe6d2;"
                 circle
                 class="replay-btn"
-                :disabled="!form.timeRange"
+                :disabled="!form.timeRange || form.timeRange[0] === form.timeRange[1]"
                 @click="changeOperate('next')"
               >
               </hite-button>
@@ -339,7 +339,6 @@ export default {
           [key0]: this.timestampToDate(key0),
           [key1]: this.timestampToDate(key1),
           [key2]: this.timestampToDate(key2),
-
         }
       } else {
         return {}
@@ -616,9 +615,17 @@ export default {
 
     timeRangeChange(val) {
       if (val) {
-        this.slider = +new Date(val[0]);
-        this.currentTime = this.slider;
+        if(val[0] == val[1]) {
+          this.$errorTip("时间范围不能选择同一时间点")
+          this.form.timeRange = ""
+          this.slider = 0
+          this.currentTime = null;
+        } else {
+          this.slider = +new Date(val[0]);
+          this.currentTime = this.slider;
+        }
       } else {
+        this.slider = 0
         this.currentTime = null;
       }
       this.clearPlayTimer();
