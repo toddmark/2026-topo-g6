@@ -665,16 +665,16 @@ export default {
       // const allResourceId = [];
 
       let img = "/static/images/topo/collector.svg";
-      const minX = Math.min(...this.topoData.nodes.map((item) => item.x));
-      const minY = Math.min(...this.topoData.nodes.map((item) => item.y));
+      const maxX = Math.max(...this.topoData.nodes.map((item) => item.x));
+      const maxY = Math.max(...this.topoData.nodes.map((item) => item.y));
 
       this.topoData.nodes.push({
         id: collectorNode.id.toString(),
         resourceId: collectorNode.id,
         label: collectorNode.ip || collectorNode.label,
         ip: collectorNode.ip || collectorNode.label,
-        x: minX,
-        y: minY - 50,
+        x: maxX,
+        y: maxY + 10,
         img,
         width: 50,
         config: {
