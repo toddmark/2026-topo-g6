@@ -53,7 +53,7 @@ export default {
       ifShowMinimap: true,
       topoResizeObserverUtil: new ResizeObserverUtil(),
       innerZoom: this.zoom,
-      innerTranslate: this.tranlate,
+      innerTranslate: this.translate,
     };
   },
   watch: {
