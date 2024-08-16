@@ -8,11 +8,42 @@
     </div>
     <div class="main">
       <div class="title">经分析网络风暴疑似来源:</div>
+      <div v-if="high" class="row row-high">
+        <div class="prefix-flag"></div>
+        <hite-tooltip
+          effect="dark"
+          :content="`高预估：${high}`"
+          placement="bottom-start"
+        >
+          <div class="text">高预估：{{ high }}</div></hite-tooltip
+        >
+      </div>
+      <div v-if="mid" class="row row-mid">
+        <div class="prefix-flag"></div>
+        <hite-tooltip
+          effect="dark"
+          :content="`中预估：${mid}`"
+          placement="bottom-start"
+        >
+          <div class="text">中预估：{{ mid }}</div></hite-tooltip
+        >
+      </div>
+      <div v-if="low" class="row row-low">
+        <div class="prefix-flag"></div>
+        <hite-tooltip
+          effect="dark"
+          :content="`低预估：${low}`"
+          placement="bottom-start"
+        >
+          <div class="text">低预估：{{ low }}</div></hite-tooltip
+        >
+      </div>
+      <!-- <div class="title">经分析网络风暴疑似来源:</div>
       <hite-tooltip effect="dark" :content="result" placement="bottom-start">
         <div class="content">
           {{ result }}
         </div></hite-tooltip
-      >
+      > -->
     </div>
     <i class="el-icon-close" @click="handleClose"></i>
   </div>
@@ -28,6 +59,7 @@
   color: var(--basic-font-color);
   background: var(--basic-bg-color);
   display: flex;
+  align-items: center;
   padding: 10px;
   padding-right: 25px;
   border-top-left-radius: 6px;
@@ -50,15 +82,49 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
+    max-width: 500px;
     .title {
       font-weight: 600;
+      line-height: 22px;
     }
-    .content {
-      margin-top: 10px;
-      max-width: 400px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+    .row {
+      display: flex;
+      align-items: flex-start;
+      margin-top: 4px;
+      &:first-child {
+        margin-top: 0;
+      }
+      .prefix-flag {
+        width: 12px;
+        height: 12px;
+        border-radius: 6px;
+        margin-left: 2px;
+        margin-top: 5px;
+      }
+      .text {
+        margin-left: 6px;
+        flex: 1;
+        word-break: break-all;
+        line-height: 22px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+    .row-high {
+      .prefix-flag {
+        background: #f84040;
+      }
+    }
+    .row-mid {
+      .prefix-flag {
+        background: #ffa439;
+      }
+    }
+    .row-low {
+      .prefix-flag {
+        background: #5cbbff;
+      }
     }
   }
   .el-icon-close {

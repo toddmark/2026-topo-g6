@@ -5,22 +5,37 @@ import { getArray, list2Map } from "@/utils/index";
 import { findResource } from "../utils/storeUtil";
 
 // 创建state对象，使用observable让state对象可响应
-export const state = Vue.observable({
-  resourceList: [],
-  resourceLinks: [],
-});
+export const root = Vue.observable({});
+
+export const rootMutaion = {
+  init({ uuid }) {
+    const state = {
+      resourceList: [],
+      resourceLinks: [],
+    };
+    root[uuid] = state;
+  },
+  destory({ uuid }) {
+    root[uuid] = null;
+  },
+};
 
 export const resourceMutations = {
-  set(list = []) {
+  set({ uuid, list = [] }) {
+    const state = root[uuid];
     state.resourceList = list;
   },
-  add({ list }) {
+  add({ uuid, list }) {
+    const state = root[uuid];
+
     list.forEach((item) => {
       item.portList = getArray(item.portList);
       state.resourceList.push(item);
     });
   },
-  delete({ list = [] }) {
+  delete({ uuid, list = [] }) {
+    const state = root[uuid];
+
     let deleteIdsMap = list2Map({ list, key: "resourceId" });
 
     // 倒序删除，使用splice方法触发vue更新
@@ -33,15 +48,15 @@ export const resourceMutations = {
 
     deleteIdsMap = null;
   },
-  get({ resourceId }) {
-    const resource = findResource(resourceId);
+  get({ uuid, resourceId }) {
+    const resource = findResource({ uuid, resourceId });
     return resource;
   },
 };
 
 export const portMutations = {
-  set({ resourceId, list }) {
-    const resource = findResource(resourceId);
+  set({ uuid, resourceId, list }) {
+    const resource = findResource({ uuid, resourceId });
 
     if (!resource) {
       return console.error("resource is not exist");
@@ -73,11 +88,11 @@ export const portMutations = {
       }
     });
 
-    portMutations.delete({ resourceId, list: deletedPortList });
-    portMutations.add({ resourceId, list: addedPortList });
+    portMutations.delete({ uuid, resourceId, list: deletedPortList });
+    portMutations.add({ uuid, resourceId, list: addedPortList });
   },
-  add({ resourceId, list }) {
-    const resource = findResource(resourceId);
+  add({ uuid, resourceId, list }) {
+    const resource = findResource({ uuid, resourceId });
 
     if (!resource) {
       return console.error("resource is not exist");
@@ -87,8 +102,8 @@ export const portMutations = {
       resource.portList.push(item);
     });
   },
-  delete({ resourceId, list = [] }) {
-    const resource = findResource(resourceId);
+  delete({ uuid, resourceId, list = [] }) {
+    const resource = findResource({ uuid, resourceId });
 
     if (!resource) {
       return console.error("resource is not exist");
@@ -109,10 +124,12 @@ export const portMutations = {
 };
 
 export const linkMutations = {
-  set(list = []) {
+  set({ uuid, list = [] }) {
+    const state = root[uuid];
     state.resourceLinks = list;
   },
-  add({ list }) {
+  add({ uuid, list }) {
+    const state = root[uuid];
     list.forEach((item) => {
       state.resourceLinks.push(item);
     });

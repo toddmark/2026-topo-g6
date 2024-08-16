@@ -1,4 +1,4 @@
-import { state } from "../store/index";
+import { root } from "../store/index";
 
-export const findResource = (resourceId) =>
-  state.resourceList.find((item) => resourceId === item.resourceId);
+export const findResource = ({ uuid, resourceId }) =>
+  root[uuid].resourceList.find((item) => resourceId === item.resourceId);

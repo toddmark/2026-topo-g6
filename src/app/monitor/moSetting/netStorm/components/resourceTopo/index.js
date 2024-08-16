@@ -3,7 +3,7 @@ import { timeoutPromise } from "@/utils/index";
 import Topo from "@/app/components/topoBox/topo/index.vue";
 
 import {
-  state,
+  root,
   resourceMutations,
   linkMutations,
   portMutations,
@@ -30,6 +30,10 @@ export default {
       type: Boolean,
       default: false,
     },
+    uuid: {
+      type: String,
+      default: "",
+    },
   },
   data() {
     return {
@@ -41,20 +45,14 @@ export default {
     };
   },
   computed: {
+    state() {
+      return root[this.uuid]
+    },
     resourceList() {
-      return state.resourceList;
+      return this.state.resourceList;
     },
     resourceLinks() {
-      return state.resourceLinks;
-    },
-    edges() {
-      return edgesToG6({
-        edges: state.resourceLinks,
-        nodes: state.resourceList,
-      });
-    },
-    nodes() {
-      return nodesToG6({ nodes: state.resourceList, vm: this });
+      return this.state.resourceLinks;
     },
     selected() {
       return this.resourceList.map((item) => item.resourceId);
@@ -67,6 +65,8 @@ export default {
     },
   },
   methods: {
+    edgesToG6,
+    nodesToG6,
     handleToolClick(params = {}) {
       const { type } = params;
       const { topo } = this.$refs;
@@ -140,8 +140,8 @@ export default {
     },
 
     addResource({ resourceList, resourceLinks }) {
-      resourceMutations.add({ list: resourceList });
-      linkMutations.add({ list: resourceLinks });
+      resourceMutations.add({ uuid: this.uuid, list: resourceList });
+      linkMutations.add({ uuid: this.uuid, list: resourceLinks });
 
       const newNodes = nodesToG6({ nodes: resourceList, vm: this });
       const newEdges = edgesToG6({ edges: resourceLinks });
@@ -159,7 +159,7 @@ export default {
       const { resourceId } = model;
 
       // 更新store
-      portMutations.set({ resourceId, list });
+      portMutations.set({ uuid: this.uuid, resourceId, list });
 
       // 更新拓扑图
       const { graph } = this.$refs.topo.G6UtilIns;

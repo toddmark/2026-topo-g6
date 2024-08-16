@@ -52,9 +52,9 @@
                         :disabled="ifDetailMode"
                         v-model="form.enable"
                       />
-                      <span v-if="!form.enable" class="green-column">启用</span>
+                      <span v-if="!form.enable" class="green-column">停用</span>
                       <span v-else-if="form.enable" class="red-column"
-                        >停用</span
+                        >启用</span
                       >
                     </hite-form-item>
                   </hite-col>
