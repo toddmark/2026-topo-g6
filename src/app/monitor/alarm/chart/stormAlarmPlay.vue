@@ -132,6 +132,11 @@
             data.row.outDiscard || "--"
           }}</span>
         </template>
+        <template v-if="data.column.name === 'inDiscard'">
+          <span :class="data.row.inDiscardException && 'exception-text'">{{
+            data.row.inDiscard || "--"
+          }}</span>
+        </template>
       </template>
     </hite-static-table>
     <GuessStormSource v-if="alarmData" :alarm="alarmData" />
@@ -235,6 +240,16 @@ export default {
             sortable: true,
             sortMethod: (a, b) => {
               return Number(a.outDiscard) - Number(b.outDiscard);
+            },
+          },
+          {
+            name: "inDiscard",
+            type: "template",
+            label: "入丢包数(pps)",
+            width: 120,
+            sortable: true,
+            sortMethod: (a, b) => {
+              return Number(a.inDiscard) - Number(b.inDiscard);
             },
           },
           { name: "vlan", label: "vlan", sortable: true },
