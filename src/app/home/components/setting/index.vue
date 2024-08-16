@@ -4,7 +4,7 @@
       <hite-row>
         <hite-col :span="12">
           <hite-form-item label="面板名称" prop="label">
-            <hite-input v-model="form.label" maxlength="50"></hite-input>
+            <hite-input v-model="form.label" maxlength="40"></hite-input>
           </hite-form-item>
         </hite-col>
         <hite-col :span="12">
