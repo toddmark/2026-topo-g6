@@ -45,7 +45,7 @@ export default {
       }
     },
     handleImageClick() {
-      this.ifShow = true;
+      this.ifShow = !this.ifShow;
     },
     handleClose() {
       this.ifShow = false;
