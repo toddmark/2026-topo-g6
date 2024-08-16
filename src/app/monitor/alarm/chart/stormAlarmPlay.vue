@@ -641,12 +641,39 @@ export default {
         ALARMLEVEL: this.__getTopoAlarmLevel(),
       });
 
-      // const findCollectorId = this.playlist[0]?.stormDataList.find(
-      //   (item) => item.server
-      // ).resourceId;
+      const findCollectorId = this.playlist[0]?.stormDataList.find(
+        (item) => item.server
+      ).resourceId;
+      const collectorNode = serverData.deviceList.find((item) => {
+        return findCollectorId === item.id || item.id === -1;
+      });
 
       // const allResourceId = [];
 
+      let img = "/static/images/topo/collector.svg";
+      const minX = Math.min(...this.topoData.nodes.map(item => item.x));
+      const minY = Math.min(...this.topoData.nodes.map(item => item.y));
+
+      this.topoData.nodes.push({
+        id: collectorNode.id.toString(),
+        resourceId: collectorNode.id,
+        label: collectorNode.ip || collectorNode.label,
+        ip: collectorNode.ip || collectorNode.label,
+        x: minX,
+        y: minY - 50,
+        img,
+        width: 50,
+        config: {
+          nodeLabelType: ["labelName"], // 联动配置：a1
+          customLabel: collectorNode.label, // 联动配置：a2
+        },
+        alarmCount: 0,
+        style: {
+          text: {
+            color: this.$$theme === "dark" ? "#fff" : "#000",
+          },
+        },
+      });
       // this.topoData.nodes = serverData.deviceList.map((item) => {
       //   allResourceId.push(item.id);
 
