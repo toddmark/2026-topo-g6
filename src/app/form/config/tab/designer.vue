@@ -104,17 +104,15 @@
       </el-main>
     </el-container>
     <el-card class="right-side" shadow="never">
-      <div slot="header">
-        <span>{{selectElement != null? elementLabel + ' - 设置': '页面设置'}}</span>
-        <hite-button v-if="selectElement != null" style="float: right; padding: 3px 0" type="text" @click="toFormSetting">返回</hite-button>
-      </div>
-      <el-scrollbar>
-        <div>
-          <setting v-if="selectElement != null" v-model="selectElement" :meta-class="form.dataSource.name" :meta-template="form.category">
-          </setting>
-          <form-setting v-else v-model="form"></form-setting>
-        </div>
-      </el-scrollbar>
+      <template slot="header">
+        <span class="header-title">{{selectElement != null? elementLabel + ' - 设置': '页面设置'}}</span>
+        <hite-button v-if="selectElement != null" style="float: right; height: 40px; line-height: 40px; padding: 0 8px;" type="text" @click="toFormSetting">返回</hite-button>
+      </template>
+      <template>
+        <setting v-if="selectElement != null" v-model="selectElement" :meta-class="form.dataSource.name" :meta-template="form.category">
+        </setting>
+        <form-setting v-else v-model="form"></form-setting>
+      </template>
     </el-card>
 
   </div>
@@ -225,6 +223,9 @@
         font-weight: 600;
         color: var(--basic-font-color);
         border: 0 none;
+        .header-title {
+          line-height: 40px;
+        }
       }
       .el-card__body {
         padding: 0;

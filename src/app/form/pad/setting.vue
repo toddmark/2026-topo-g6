@@ -1,13 +1,16 @@
 <template>
   <el-tabs v-model="activeName" class="pad-setting">
-    <el-tab-pane :label="metaClass" name="basic">
+    <el-tab-pane name="basic">
+      <span slot="label" class="tab-pane-text">{{ metaClass }}</span>
       <component :is="setting" :element="value" :meta-class="metaClass" :meta-template="metaTemplate"></component>
     </el-tab-pane>
-    <el-tab-pane label="样式" name="style">
+    <el-tab-pane name="style">
+      <span slot="label" class="tab-pane-text">样式</span>
       <style-setting v-model="value.style">
       </style-setting>
     </el-tab-pane>
-    <el-tab-pane label="脚本" name="scripts">
+    <el-tab-pane name="scripts">
+      <span slot="label" class="tab-pane-text">脚本</span>
       <script-setting v-model="value.scripts" :type="value.type">
       </script-setting>
     </el-tab-pane>
@@ -65,6 +68,10 @@ export default {
         color: #FFFFFF;
         &.is-active {
           color: #39ADFF;
+        }
+        .tab-pane-text {
+          padding-left: 12px;
+          padding-right: 12px;
         }
       }
     }
