@@ -5,45 +5,19 @@ import { timeoutPromise } from "@/utils/index";
 const exportPdf = (params) => {
   const { canvas } = params;
   const fileName = params.fileName || "导出pdf";
-  // a4纸的正常尺寸是宽592.28，高是841.89
-  const pageWidth = 592.28;
-  const pageHeight = 841.89;
   // 设置内容的宽高
   const contentWidth = canvas.width;
   const contentHeight = canvas.height;
-  // 默认的偏移量
-  let position = 0;
   // 设置生成图片的宽高
-  const imgCanvasWidth = pageWidth;
-  const imgCanvasHeight = (pageWidth / contentWidth) * contentHeight;
-  let imageHeight = imgCanvasHeight;
-  // 生成canvas截图，1表示生成的截图质量（0-1）
   let pageData = canvas.toDataURL("image/jpeg", 1);
-  // new JsPDF接收三个参数，landscape表示横向，（默认不填是纵向），打印单位和纸张尺寸
-  // let PDF = new JsPdf("landscape", "pt", "a4");
-  let PDF = new JsPdf("portrait", "pt", "a4");
-  // 当内容不超过a4纸一页的情况下
-  if (imageHeight < pageHeight) {
-    PDF.addImage(pageData, "JPEG", 0, 0, imgCanvasWidth, imgCanvasHeight);
-  } else {
-    // 当内容超过a4纸一页的情况下，需要增加一页
-    while (imageHeight > 0) {
-      PDF.addImage(
-        pageData,
-        "JPEG",
-        0,
-        position,
-        imgCanvasWidth,
-        imgCanvasHeight
-      );
-      imageHeight -= pageHeight;
-      position -= pageHeight;
-      // 避免添加空白页
-      if (imageHeight > 0) {
-        PDF.addPage();
-      }
-    }
-  }
+
+  // 设置 PDF 的宽度和高度
+  const pdfWidth = (contentWidth / 2) * 0.75;
+  const pdfHeight = (contentHeight / 2) * 0.75;
+
+  // 创建 PDF 实例并添加图像
+  const PDF = new JsPdf("p", "pt", [pdfWidth, pdfHeight]);
+  PDF.addImage(pageData, "JPEG", 0, 0, pdfWidth, pdfHeight);
   // 调用save方法生成pdf文件
   PDF.save(fileName + ".pdf");
 };
