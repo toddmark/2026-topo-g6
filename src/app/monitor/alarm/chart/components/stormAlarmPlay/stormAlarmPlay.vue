@@ -153,20 +153,16 @@ import stormService from "@/api/monitor/netStormSetting.js";
 import resourceService from "@/api/cmdb/resourceService.js";
 import alarmService from "@/api/monitor/alarmService";
 import registryTopoNode from "@/app/monitor/topology/g6Assets/topoNode.js";
+import GuessStormSource from "../guessStormSource/index.vue";
 
+import { tooltip } from "./utils";
 import {
   alignOptions,
   layoutOptions,
   nodeLabelOptions,
   linkLabelOptions,
-} from "../../topology/constant.js";
-import {
-  formatEdgeLabel,
-  getAlignType,
-} from "../../topology/g6Assets/utils.js";
-
-import GuessStormSource from "./components/guessStormSource/index.vue";
-import { tooltip } from "./stormAlarmPlayUtils.js";
+} from "@/app/monitor/topology/constant.js";
+import { formatEdgeLabel, getAlignType } from '@/app/monitor/topology/g6Assets/utils';
 
 export default {
   name: "HportalStormAlarmPlay",
@@ -294,7 +290,7 @@ export default {
     sliderValue(val) {
       if (val < this.playlist.length) {
         let lastTopoList = null;
-        if(this.playlist[val - 1]) {
+        if (this.playlist[val - 1]) {
           lastTopoList = this.getCurrentTopoAlarmStorm(this.playlist[val - 1]);
         }
         const topoList = this.getCurrentTopoAlarmStorm(this.playlist[val]);
