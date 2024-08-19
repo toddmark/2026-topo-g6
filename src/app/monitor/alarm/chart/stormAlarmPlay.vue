@@ -614,7 +614,7 @@ export default {
         translate = [resTopoData.canvasX, resTopoData.canvasY];
       }
 
-      if (resourceIds) {
+      if (resourceIds && !positions) {
         const rectSize = Math.ceil(Math.sqrt(resourceIds.length));
 
         positions = resourceIds.map((item, index) => {
