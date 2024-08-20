@@ -714,9 +714,11 @@ export default {
           },
         });
       } else {
-        const collector = this.topoData.nodes.find(
-          (item) => item.id === collectorNode.id.toString()
-        );
+        const collector = collectorNode
+          ? this.topoData.nodes.find(
+              (item) => item.id === collectorNode.id.toString()
+            )
+          : null;
         if (collector) {
           collector.img = img;
           collector.server = true;
