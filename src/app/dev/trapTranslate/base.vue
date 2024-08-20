@@ -31,11 +31,6 @@
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
-                    <hite-form-item label="版本" prop="version">
-                      <hite-select v-model="form.version" :disabled="isReadonly('version')" :options="[{label: 'V1',value: 'V1'}, {label: 'V2C',value: 'V2C'}]" />
-                    </hite-form-item>
-                  </hite-col>
-                  <hite-col :span="12">
                     <hite-form-item label="企业OID" prop="enterprise">
                       <hite-input v-model="form.enterprise" placeholder="请输入" maxlength="255" :readonly="isReadonly('enterprise')"/>
                     </hite-form-item>
@@ -43,6 +38,11 @@
                   <hite-col :span="12">
                     <hite-form-item label="企业特殊码" prop="specificTrap">
                       <hite-input-number v-model="form.specificTrap" controls-position="right" placeholder="请输入" style="width:100%;" :disabled="isReadonly('specificTrap')"/>
+                    </hite-form-item>
+                  </hite-col>
+                  <hite-col :span="12">
+                    <hite-form-item label="版本" prop="version">
+                      <hite-select v-model="form.version" :disabled="isReadonly('version')" :options="[{label: 'V1',value: 'V1'}, {label: 'V2C',value: 'V2C'}]" />
                     </hite-form-item>
                   </hite-col>
                 </hite-row>

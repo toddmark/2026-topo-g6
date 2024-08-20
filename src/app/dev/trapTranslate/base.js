@@ -10,9 +10,6 @@ export default {
       rules: {
         label: [
           {required: true, message: '不能为空', trigger: 'blur'}
-        ],
-        oid: [
-          {required: true, message: '不能为空', trigger: 'blur'}
         ]
       }
     }
