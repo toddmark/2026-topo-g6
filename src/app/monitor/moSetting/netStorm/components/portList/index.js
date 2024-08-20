@@ -27,7 +27,7 @@ export default {
   },
   computed: {
     selected() {
-      return this.list.map((item) => item.id);
+      return this.list.map((item) => item.portIndex);
     },
     resourceId() {
       const resource = getObject(this.resource);
