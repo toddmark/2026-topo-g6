@@ -2,9 +2,9 @@
   <el-tabs v-model="activeName" class="form-setting">
     <el-tab-pane name="basic">
       <span slot="label" class="tab-pane-text">基本信息</span>
-      <el-form label-width="60px">
+      <el-form label-width="65px">
         <el-form-item label="标签宽度">
-          <el-slider v-model="value.parameters.labelWidth" :step="10" :min="120" :max="200"></el-slider>
+          <el-slider v-model="value.parameters.labelWidth" :step="10" :min="120" :max="200" style="margin-left: 8px;"></el-slider>
         </el-form-item>
       </el-form>
     </el-tab-pane>
