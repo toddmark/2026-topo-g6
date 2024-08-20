@@ -16,6 +16,9 @@ export default {
           },
           {name: "oid", label: "OID"},
           {name: "value", label: "值"},
+          {name: "version", label: "版本"},
+          {name: "enterprise", label: "企业OID"},
+          {name: "specificTrap", label: "企业特殊码"},
           {name: "flag", label: "标记", type: "enum", enum: "system_flag", sortable: false, search: false}
         ],
         operation: {

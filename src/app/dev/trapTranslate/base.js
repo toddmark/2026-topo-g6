@@ -1,8 +1,9 @@
 import {debounce} from "lodash";
+import HiteSelect from "@/components/hite/select/main.vue";
 
 export default {
   name: 'trapTranslateBase',
-  components: {},
+  components: {HiteSelect},
   props: ["form", "readonlyList"],
   data() {
     return {
