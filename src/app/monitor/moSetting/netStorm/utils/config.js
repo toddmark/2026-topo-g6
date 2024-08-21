@@ -25,7 +25,7 @@ export const getIndicatorCheckList = () => {
       key: OUT_DISCARD_ENABLE,
     },
     {
-      label: "通断",
+      label: "Ping状态",
       key: CONNECTED_ENABLE,
     },
     {
