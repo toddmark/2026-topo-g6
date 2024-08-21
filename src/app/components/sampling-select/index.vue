@@ -32,33 +32,40 @@ export default {
     };
   },
   created() {
-    appAccoutService.page({ pageSize: 100, type: "sampling" }).then((res) => {
-      if (res.status == 200) {
-        for (let row of res.data.rows) {
-          if (row.ip != null && row.ip != "" && row.lastTime != null) {
-            this.items.push({
-              value: row.appId,
-              label: row.label,
-              description: row.description,
-            });
-          }
-        }
-
-        if(!this.currentValue) {
-          this.currentValue = this.items[0].value;
-        }
-        if (this.items.length == 1) {
-          // this.stateDisabled = true;
-        }
-      } else {
-        this.$error("查询失败", res);
-      }
-      if (this.disabled !== undefined) {
-        this.stateDisabled = this.disabled;
-      }
-    });
+    this.querySamplings();
   },
-  methods: {},
+  updated() {
+    this.querySamplings();
+  },
+  methods: {
+    querySamplings() {
+      appAccoutService.page({ pageSize: 100, type: "sampling" }).then((res) => {
+        if (res.status == 200) {
+          for (let row of res.data.rows) {
+            if (row.ip != null && row.ip != "" && row.lastTime != null) {
+              this.items.push({
+                value: row.appId,
+                label: row.label,
+                description: row.description,
+              });
+            }
+          }
+
+          if(!this.currentValue) {
+            this.currentValue = this.items[0].value;
+          }
+          if (this.items.length == 1) {
+            // this.stateDisabled = true;
+          }
+        } else {
+          this.$error("查询失败", res);
+        }
+        if (this.disabled !== undefined) {
+          this.stateDisabled = this.disabled;
+        }
+      });
+    },
+  },
   watch: {
     value: {
       handler(v) {
