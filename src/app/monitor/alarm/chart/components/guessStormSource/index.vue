@@ -52,9 +52,9 @@
 <script src="./index.js"></script>
 <style lang="scss" scoped>
 .guess-storm-source {
-  position: absolute;
+  position: fixed;
   right: 0;
-  top: 40px;
+  top: 180px;
   font-size: 14px;
   color: var(--basic-font-color);
   background: var(--basic-bg-color);

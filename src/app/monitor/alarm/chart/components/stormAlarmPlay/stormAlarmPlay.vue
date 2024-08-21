@@ -215,7 +215,7 @@ export default {
           {
             name: "inPkt",
             type: "template",
-            label: "进广播包(pps)",
+            label: "入广播包(pps)",
             width: 120,
             sortable: true,
             sortMethod: (a, b) => {
@@ -854,6 +854,8 @@ export default {
           },
         },
         yAxis: {
+          name: "异常比例",
+          nameTextStyle: { align: "right" },
           type: "value",
           axisLine: {
             lineStyle: {
@@ -880,7 +882,7 @@ export default {
         tooltip: {
           show: true,
           trigger: "axis",
-          formatter: "{c}%",
+          formatter: "异常比例：{c}%",
         },
       };
 

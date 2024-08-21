@@ -964,11 +964,25 @@ const formatBytes = (bytes, decimals = 2) => {
   return `${parseFloat((bytes / Math.pow(k, i)).toFixed(dm))} ${sizes[i]}`
 }
 
-const renderHull = (graph, nodesIds) => {
+const renderHull = (graph, nodesIds, combosId = []) => {
   graph.removeHulls();
 
   if (nodesIds.length === 0 || !nodesIds) {
     return;
+  }
+
+  if (combosId.length > 0) {
+    Array.from(new Set(combosId)).forEach(item => {
+      const combo = graph.findById(item);
+      const model = combo.getModel();
+      graph.updateItem(combo, {
+        config: {
+          ...model.config,
+          isLock: true
+        }
+      })
+      graph.expandCombo(combo);
+    })
   }
 
   return graph.createHull({

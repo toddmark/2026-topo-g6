@@ -878,10 +878,11 @@ export default {
 
       let updatingHull = false;
       graph.on('afterupdateitem', (e) => {
+        console.log("🚀 ~ graph.on ~ e:", e)
         if (this.currentHull && !updatingHull) {
           setTimeout(() => {
-            updatingHull = false;
             this.currentHull = renderHull(this.graph, this.currentHull.members);
+            updatingHull = false;
           }, 50);
 
           updatingHull = true;

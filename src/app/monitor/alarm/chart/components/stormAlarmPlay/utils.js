@@ -1,5 +1,6 @@
 import G6 from "@antv/g6";
 const tooltip = () => {
+
   return new G6.Tooltip({
     offsetX: 10,
     offsetY: 10,

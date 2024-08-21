@@ -85,15 +85,15 @@ export default {
     },
     // 是否是新增模式
     ifAddMode() {
-      return this.$route.name.includes("Add");
+      return this.$route.name?.includes("Add");
     },
     // 是否是编辑模式
     ifEditMode() {
-      return this.$route.name.includes("Edit");
+      return this.$route.name?.includes("Edit");
     },
     // 是否是详情只读模式
     ifDetailMode() {
-      return this.$route.name.includes("Preview");
+      return this.$route.name?.includes("Preview");
     },
     ifShowResourceIndicator() {
       return resourceIndicatorKeys.some((key) => Boolean(this.form[key]));
