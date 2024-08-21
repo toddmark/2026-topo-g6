@@ -683,11 +683,15 @@
             this.getMetrics();
           }
         }
-        resourceService.getResourceById(this.form.resourceId).then(res => {
-          if (res.status == 200) {
-            this.resourceDeleted = false
-          } else {
+        const formName = this.__getMetaForm(this.form.resourceClass, "RESOURCE", "performance");
+        this.$isResourceDeleted({
+          form: formName,
+          id: this.form.resourceId,
+        }).then(({ resourceStatus, res }) => {
+          if (resourceStatus === "deleted") {
             this.resourceDeleted = true
+          } else {
+            this.resourceDeleted = false
           }
         })
 
