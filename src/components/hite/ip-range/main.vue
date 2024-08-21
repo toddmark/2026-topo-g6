@@ -106,7 +106,6 @@ export default {
     if (!Array.isArray(modes)) {
       modes = modes.split(",");
     }
-    let end = this.defaultMode == "subnet" ? "24" : "";
     let data = [];
     if (this.value != null && this.value != "") {
       if (this.multiple) {
@@ -119,7 +118,7 @@ export default {
       data: data,
       add: {
         begin: "",
-        end: end,
+        end: this.getDefaultEnd(),
         mode: this.defaultMode,
       },
       inputWidth: 0,
@@ -191,6 +190,9 @@ export default {
         }
       }
     },
+    getDefaultEnd() {
+      return this.defaultMode == "subnet" ? "24" : "";
+    },
     remove(index) {
       this.data.splice(index, 1);
     },
@@ -238,6 +240,10 @@ export default {
       } else {
         this.$set(this.data, 0, r);
       }
+
+      // 点击确认后，清空当前缓存的数据
+      this.add.begin = "";
+      this.add.end = this.getDefaultEnd();
 
       this.$nextTick(() => {
         this.$emit("confirm");
