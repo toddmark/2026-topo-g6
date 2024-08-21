@@ -28,6 +28,8 @@
         :uuid="uuid"
         :topology="topology"
         :readonly="readonly"
+        :resourceList="resourceList"
+        :resourceLinks="resourceLinks"
         @change-unsave-true="changeUnsaveTrue"
       />
     </el-tab-pane>

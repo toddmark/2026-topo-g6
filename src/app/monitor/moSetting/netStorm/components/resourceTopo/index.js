@@ -34,6 +34,14 @@ export default {
       type: String,
       default: "",
     },
+    resourceList: {
+      type: Array,
+      default: () => [],
+    },
+    resourceLinks: {
+      type: Array,
+      default: () => [],
+    },
   },
   data() {
     return {
@@ -45,15 +53,6 @@ export default {
     };
   },
   computed: {
-    state() {
-      return root[this.uuid]
-    },
-    resourceList() {
-      return this.state.resourceList;
-    },
-    resourceLinks() {
-      return this.state.resourceLinks;
-    },
     selected() {
       return this.resourceList.map((item) => item.resourceId);
     },

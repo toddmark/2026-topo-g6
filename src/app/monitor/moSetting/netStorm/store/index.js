@@ -7,6 +7,8 @@ import { findResource } from "../utils/storeUtil";
 // 创建state对象，使用observable让state对象可响应
 export const root = Vue.observable({});
 
+// window.root = root;
+
 export const rootMutaion = {
   init({ uuid }) {
     const state = {
@@ -17,6 +19,7 @@ export const rootMutaion = {
   },
   destory({ uuid }) {
     root[uuid] = null;
+    delete root[uuid];
   },
 };
 
