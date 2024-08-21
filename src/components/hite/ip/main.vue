@@ -60,7 +60,9 @@
     },
     watch: {
       value() {
-        if (this.innerValue === this.value) {
+        const ifInnerValueEmpty = this.__isEmptyStrOrNull(this.innerValue);
+        const ifValueEmpty = this.__isEmptyStrOrNull(this.value);
+        if (ifInnerValueEmpty && ifValueEmpty) {
           return;
         }
 
