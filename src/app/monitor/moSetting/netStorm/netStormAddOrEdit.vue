@@ -49,7 +49,7 @@
                   <hite-col :span="12">
                     <hite-form-item label="规则状态">
                       <hite-switch
-                        :disabled="ifDetailMode"
+                        :disabled="ifDetailMode || ifEditMode"
                         v-model="form.enable"
                       />
                       <span v-if="!form.enable" class="red-column">停用</span>
