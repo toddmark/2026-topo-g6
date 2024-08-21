@@ -234,7 +234,7 @@
                 <div class="header-show">
                   <span class="detect-info detect-info-total">合计</span>
                   <span class="detect-info"
-                    >设备：{{ this.realDeviceNum }}</span
+                    >资源：{{ this.realDeviceNum }}</span
                   >
                   <span class="detect-info">端口：{{ this.realPortNum }}</span>
                   <span class="detect-info"
