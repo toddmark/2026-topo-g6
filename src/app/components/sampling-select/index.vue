@@ -23,6 +23,10 @@ export default {
       type: Boolean,
       value: undefined,
     },
+    ifUseDefaultValue: {
+      type: Boolean,
+      default: true,
+    },
   },
   data() {
     return {
@@ -32,9 +36,6 @@ export default {
     };
   },
   created() {
-    this.querySamplings();
-  },
-  updated() {
     this.querySamplings();
   },
   methods: {
@@ -69,6 +70,13 @@ export default {
   watch: {
     value: {
       handler(v) {
+        // 如果没值，那么在nextTick里修改currentValue的值，这才会触发watcher
+        if (this.ifUseDefaultValue && !v) {
+          this.$nextTick(() => {
+            this.currentValue = this.items[0]?.value;
+          });
+        }
+
         this.currentValue = v;
       },
       immediate: true,
