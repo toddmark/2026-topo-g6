@@ -1,7 +1,6 @@
 import formService from "@/api/form/formService.js";
 import formDataService from "@/api/form/formDataService.js";
 import formBody from "@/app/form/running/body.vue";
-import { debounce } from "lodash";
 
 export default {
   components: {
@@ -106,6 +105,13 @@ export default {
         this.$errorTip("保存失败");
         console.log(err);
       })
-    }
+    },
+    onDirty() {
+      if (this.ifAfterFirstTimeDirty) {
+        this.unsave = true;
+      } else {
+        this.ifAfterFirstTimeDirty = true;
+      }
+    },
   },
 };
