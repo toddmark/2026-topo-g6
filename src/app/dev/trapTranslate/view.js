@@ -11,7 +11,7 @@ export default {
       form: {
 
       },
-      readonlyList: ["label","value","oid"]
+      readonlyList: ["label","value","oid","version","enterprise","specificTrap"]
     }
   },
   mounted() {
