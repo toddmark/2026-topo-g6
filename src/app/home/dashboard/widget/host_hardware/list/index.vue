@@ -61,7 +61,6 @@ export default {
     .hardware-list {
       min-width: 440px;
       .hardware-row {
-        border-bottom: 1px solid var(--static-table-wrapper-border-color);
         padding-top: 10px;
         padding-bottom: 10px;
         &::after {
@@ -71,6 +70,9 @@ export default {
           content: " ";
           clear: both;
           height: 0;
+        }
+        &:nth-child(n + 2) {
+          border-top: 1px solid var(--static-table-wrapper-border-color);
         }
         .hardware-item {
           float: left;

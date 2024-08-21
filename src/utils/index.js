@@ -474,7 +474,29 @@ export function exitFullscreen() {
 export function timeoutPromise(params = {}) {
   const { timeout = 0 } = params;
 
-  return new Promise((resolve) => setTimeout(resolve, timeout));
+  return new Promise((resolve) => {
+    let timer = setTimeout(() => {
+      resolve();
+      clearTimeout(timer);
+      timer = null;
+    }, timeout);
+  });
+}
+
+export function waitEventLoop(fn) {
+  let isFirstEventLoop = false;
+
+  timeoutPromise().then(() => {
+    isFirstEventLoop = true;
+  });
+
+  return function (...args) {
+    const context = this;
+
+    if (isFirstEventLoop) {
+      fn.apply(context, args);
+    }
+  };
 }
 
 export function removeEmoji(str) {

@@ -252,6 +252,9 @@ export default {
 
     return value != null && value !== "";
   },
+  __isEmptyStrOrNull(value) {
+    return value == null || value === "";
+  },
 
   __getMetaClass(name, template) {
     let metaClass = meta.getMetaClass(name, template);
