@@ -85,9 +85,6 @@ export default {
           graph.zoomTo(1);
           graph.fitCenter();
           break;
-        case "fullscreen":
-          topo.$refs.rootDom.requestFullscreen();
-          break;
         case "layoutType":
           this.changeUnsaveTrue();
           changeArrangementMode({ params, topoBox: this });
