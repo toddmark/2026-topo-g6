@@ -41,7 +41,8 @@ export default {
       formInstance: null,
       currentValue: {},
       temp: {},
-      bodyMode: this.mode
+      bodyMode: this.mode,
+      myName: "formBody",
     };
   },
   async created() {
@@ -127,6 +128,13 @@ export default {
     onDirty() {
       this.$pageDirty = true;
       this.$emit("dirty", true);
+    },
+    resetValidateForm() {
+      for (let element of this.formInstance.elements) {
+        let arr = this.$refs[element.name];
+        let item = arr[0];
+        item.$validate()
+      }
     },
   },
   watch: {

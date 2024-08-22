@@ -149,6 +149,19 @@ export default {
     }
     return
   },
+  findFormBody(vc) {
+    if(vc && vc.myName === 'formBody') {
+      return vc
+    }
+    if(!vc.$parent) {
+      return
+    }
+    return this.findFormBody(vc.$parent)
+  },
+  revalidateBodyForm() {
+    const formBody = this.findFormBody(this)
+    formBody.resetValidateForm()
+  },
   dispatch(componentName, eventName, params) {
     var parent = this.$parent || this.$root;
     var name = parent.$options.componentName;

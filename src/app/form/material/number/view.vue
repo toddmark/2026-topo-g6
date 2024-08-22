@@ -13,6 +13,7 @@
 <script>
 import viewMixins from "@/app/form/material/viewMixins.js";
 import mixins from "@/app/form/material/mixins.js";
+import scriptUtils from "@/app/form/service/scriptUtils";
 
 export default {
   mixins: [mixins, viewMixins],
@@ -97,14 +98,26 @@ export default {
               reject(info);
             }
           })
-            .catch((err) => {
-              reject(err);
-            });
         } else {
           resolve(true);
         }
       });
     },
+    selectValidate(rule, value, callback) {
+      if(this.element.scripts && this.element.scripts["validate"] && this.element.scripts["validate"].script) {
+        const p = new Promise((resolve, reject) => {
+          new Function("value", "form", "formValue", "mode", "utils", "resolve", "reject",
+          this.element.scripts["validate"].script)(this.shell.currentValue, this.form, this.data, this.mode, scriptUtils.getUtils(), resolve, reject)
+        })
+        p.then(() => {
+          callback()
+        }).catch(e => {
+          callback(new Error(e));
+        })
+      } else {
+        callback()
+      }
+    }
   },
   computed: {
     rules() {
@@ -117,6 +130,15 @@ export default {
         if (this.localParameters.required) {
           rules.currentValue[0].required = true;
         }
+      }
+      if(this.element.scripts && this.element.scripts["validate"] && this.element.scripts["validate"].script) {
+        if(!rules.currentValue) {
+          rules.currentValue = []
+        }
+        rules.currentValue.push({
+          validator: this.selectValidate,
+          trigger: 'change'
+        })
       }
       return rules;
     },

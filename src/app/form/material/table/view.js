@@ -4,6 +4,7 @@ import mixins from "@/app/form/material/mixins.js";
 import formService from '@/api/form/formService';
 import formBody from "@/app/form/running/body.vue";
 import objectPick from "@/app/form/running/pick.vue";
+import scriptUtils from "@/app/form/service/scriptUtils";
 
 export default {
   components: { formBody, objectPick },
@@ -226,14 +227,26 @@ export default {
               reject(info);
             }
           })
-            .catch((res, info) => {
-              reject(res);
-            });
         } else {
           resolve(true);
         }
       });
     },
+    selectValidate(rule, value, callback) {
+      if(this.element.scripts && this.element.scripts["validate"] && this.element.scripts["validate"].script) {
+        const p = new Promise((resolve, reject) => {
+          new Function("value", "form", "formValue", "mode", "utils", "resolve", "reject",
+          this.element.scripts["validate"].script)(this.shell.currentValue, this.form, this.data, this.mode, scriptUtils.getUtils(), resolve, reject)
+        })
+        p.then(() => {
+          callback()
+        }).catch(e => {
+          callback(new Error(e));
+        })
+      } else {
+        callback()
+      }
+    }
   },
   computed: {
     autosize() {
@@ -244,6 +257,15 @@ export default {
         if (this.localParameters.required) {
           rules.currentValue[0].required = true;
         }
+      }
+      if(this.element.scripts && this.element.scripts["validate"] && this.element.scripts["validate"].script) {
+        if(!rules.currentValue) {
+          rules.currentValue = []
+        }
+        rules.currentValue.push({
+          validator: this.selectValidate,
+          trigger: 'change'
+        })
       }
       return rules;
     },
