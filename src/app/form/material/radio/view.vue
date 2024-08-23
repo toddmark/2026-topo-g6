@@ -55,16 +55,16 @@ export default {
     },
   },
   data() {
-    let v = this.value;
-    if (v == "" || v == undefined)
-      v = this.element.parameters.defaultValue;
     return {
       shell: {
-        currentValue: v,
+        currentValue: this.value,
       },
     };
   },
   created() {
+    if (this.value == null || this.value === '') {
+      this.shell.currentValue = this.element.parameters.defaultValue;
+    }
   },
   watch: {
     value(val) {
