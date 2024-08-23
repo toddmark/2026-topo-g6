@@ -755,6 +755,46 @@
       "title": "板卡详情"
     }
   ],
+  "securityControlRule": [
+    {
+      "name": "securityControlRuleAdd",
+      "path": "add",
+      "url": "dev/securityControlRule/detail.vue",
+      "title": "新增设备管控规则"
+    },
+    {
+      "name": "securityControlRuleEdit",
+      "path": "edit/:id",
+      "url": "dev/securityControlRule/detail.vue",
+      "title": "编辑设备管控规则"
+    },
+    {
+      "name": "securityControlRuleDetail",
+      "path": "detail/:id",
+      "url": "dev/securityControlRule/detail.vue",
+      "title": "设备管控规则详情"
+    }
+  ],
+  "securityControlScript": [
+    {
+      "name": "securityControlScriptAdd",
+      "path": "add",
+      "url": "dev/securityControlScript/detail.vue",
+      "title": "新增设备管控脚本"
+    },
+    {
+      "name": "securityControlScriptEdit",
+      "path": "edit/:id",
+      "url": "dev/securityControlScript/detail.vue",
+      "title": "编辑设备管控脚本"
+    },
+    {
+      "name": "securityControlScriptDetail",
+      "path": "detail/:id",
+      "url": "dev/securityControlScript/detail.vue",
+      "title": "设备管控脚本详情"
+    }
+  ],
   "configChangingNotice": [
     {
       "name": "configChangingNoticeAdd",
