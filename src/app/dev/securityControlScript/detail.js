@@ -54,13 +54,13 @@ export default {
   created() {
     this.form.id = this.$route.params.id;
 
-    if (this.ifDetailMode || this.ifEditMode) {
-      this.getInfo().then(() => {
-        this.ifEditMode && this.$watchPropsChange(["form"]);
-      });
-    }
-
-    this.queryRuleOptions();
+    this.queryRuleOptions().then(() => {
+      if (this.ifDetailMode || this.ifEditMode) {
+        this.getInfo().then(() => {
+          this.ifEditMode && this.$watchPropsChange(["form"]);
+        });
+      }
+    });
   },
   methods: {
     editorInit: function () {
@@ -146,23 +146,31 @@ export default {
     queryRuleOptions() {
       const config = { filters: [], pageNum: 1, pageSize: 10000 };
 
-      ruleSvc.page(config).then((res) => {
-        if (res.status == 200) {
-          const rows = getArray(res.data?.rows);
-          this.ruleOptions = rows.map((row) => {
-            return {
-              label: row.name,
-              value: row.id,
-              row,
-            };
-          });
-        } else {
-          this.$errorTip(res.message);
-        }
-      });
+      return ruleSvc
+        .page(config)
+        .then((res) => {
+          if (res.status == 200) {
+            const rows = getArray(res.data?.rows);
+            this.ruleOptions = rows.map((row) => {
+              return {
+                label: row.name,
+                value: row.id,
+                row,
+              };
+            });
+          } else {
+            this.$errorTip(res.message);
+          }
+        })
+        .catch((err) => {
+          console.error(err);
+        });
     },
     configChange(val) {
       const rule = this.ruleOptions.find((rule) => rule.value === val);
+
+      if (!rule) return;
+
       const { row } = rule;
 
       this.form.configId = row.id;
