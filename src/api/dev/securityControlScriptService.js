@@ -47,7 +47,7 @@ const detail = ({ id }) => {
 export default {
   page,
   create,
-  deleteRules,
+  remove,
   update,
   detail,
 };
