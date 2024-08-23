@@ -5,9 +5,9 @@
         <!-- add form-item because of NMS2-2748 -->
         <el-form class="btn-group-form" @submit.native.prevent>
           <el-form-item label="" style="margin-bottom: 0;" key="search.mode">
-            <hite-radio-group v-model="search.mode" size="small">
-              <hite-radio-button :label="'keywords'" :border="false">模糊搜索</hite-radio-button>
-              <hite-radio-button :label="'advanced'" :border="false">高级搜索</hite-radio-button>
+            <hite-radio-group v-model="search.mode" size="small" class="search-header">
+              <hite-radio-button :label="'keywords'">模糊搜索</hite-radio-button>
+              <hite-radio-button :label="'advanced'">高级搜索</hite-radio-button>
             </hite-radio-group>
           </el-form-item>
         </el-form>
