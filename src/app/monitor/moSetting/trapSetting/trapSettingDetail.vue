@@ -34,7 +34,7 @@
                 <hite-row>
                   <hite-col :span="12">
                     <hite-form-item label="告警等级">
-                      <alarm-input  v-model="form.level" />
+                      <alarm-input  v-model="form.level" disabled/>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
