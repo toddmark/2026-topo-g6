@@ -92,17 +92,16 @@ export default {
               })
             })
           } else {
-            // this.$message.error(res.message);
-            this.$errorTip(res.message)
+            this.$errorTip("保存失败:" +res.message);
           }
         }).catch(err => {
-          // this.$message.error("保存失败");
-          this.$errorTip("保存失败");
+          this.$errorTip("保存失败：" + err);
           console.log(err);
         })
       }).catch(err => {
-        // this.$message.error("保存失败");
-        this.$errorTip("保存失败");
+        if(typeof err === 'object' && err.noticeMode && err.noticeMode === 'form') {
+          this.$errorTip("保存失败：" + err.message);
+        }
         console.log(err);
       })
     },
