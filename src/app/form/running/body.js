@@ -67,34 +67,47 @@ export default {
     },
     $validate(action) {
       return new Promise((resolve, reject) => {
-        let mode = this.getMode(action);
-        scriptUtils.formValidate(this.formInstance, this.currentValue, mode).then(v => {
-          let left = this.formInstance.elements.length;
-          let result = true;
-          if (this.formInstance.elements == null || this.formInstance.elements.length == 0) {
-            resolve(true);
-          } else {
-            for (let element of this.formInstance.elements) {
-              // WTF
-              // 官方解释： 当 v-for 用于元素或组件的时候，引用信息将是包含 DOM 节点或组件实例的数组
-              let arr = this.$refs[element.name];
-              let item = arr[0];
-              item.$validate().then((valid) => {
-                result = result && valid;
-                left--;
-                if (left == 0) {
-                  resolve(result);
+        let left = this.formInstance.elements.length;
+        let result = true;
+        if (this.formInstance.elements == null || this.formInstance.elements.length == 0) {
+          let mode = this.getMode(action);
+          scriptUtils.formValidate(this.formInstance, this.currentValue, mode).then(() => {
+            resolve()
+          }).catch((e) => {
+            reject({
+              noticeMode: 'form',
+              message: e
+            });
+          })
+        } else {
+          for (let element of this.formInstance.elements) {
+            // WTF
+            // 官方解释： 当 v-for 用于元素或组件的时候，引用信息将是包含 DOM 节点或组件实例的数组
+            let arr = this.$refs[element.name];
+            let item = arr[0];
+            item.$validate().then((valid) => {
+              result = result && valid;
+              left--;
+              if (left == 0) {
+                if(result) {
+                  let mode = this.getMode(action);
+                  scriptUtils.formValidate(this.formInstance, this.currentValue, mode).then(() => {
+                    resolve()
+                  }).catch((e) => {
+                    reject({
+                      noticeMode: 'form',
+                      message: e
+                    });
+                  })
+                } else {
+                  reject(err)
                 }
-              })
-                .catch((err) => {
-                  reject(err);
-                });
-            }
+              }
+            }).catch((err) => {
+                reject(err);
+              });
           }
-        })
-          .catch((e) => {
-            reject(e);
-          });
+        }
       });
     },
     beforeSubmit(action) {
