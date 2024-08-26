@@ -53,21 +53,30 @@
                 </hite-row>
               </main>
             </hite-collapse-item>
-            <hite-collapse-item title="脚本" name="2">
+            <hite-collapse-item
+              title="脚本"
+              name="2"
+              class="el-collapse-item-script"
+            >
               <main class="content">
                 <hite-row>
                   <hite-col :span="24">
                     <hite-form-item label="脚本" prop="script">
-                      <editor
-                        v-model="form.script"
-                        @init="editorInit"
-                        lang="java"
-                        theme="eclipse"
-                        min-width="1000"
-                        height="600"
-                        :options="{ tabSize: 2 }"
+                      <div
+                        style="
+                          height: 600px;
+                          border: 1px solid var(--basic-border-color);
+                        "
                       >
-                      </editor>
+                        <MonacoEditor
+                          :text.sync="form.script"
+                          :options="{
+                            tabSize: 2,
+                            readOnly: ifDetailMode,
+                            language: 'shell',
+                          }"
+                        ></MonacoEditor>
+                      </div>
                     </hite-form-item>
                   </hite-col>
                 </hite-row>
@@ -80,4 +89,12 @@
   </div>
 </template>
 <script src="./detail.js"></script>
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.el-collapse-item-script {
+  ::v-deep {
+    .el-collapse-item__wrap {
+      overflow: visible;
+    }
+  }
+}
+</style>
