@@ -25,7 +25,7 @@ export default {
         this.form = res.data;
         this.formName = name;
         setTimeout(() => {
-          this.$watchPropsChange(['form', 'object'] )
+          this.$watchPropsChange(['object'] )
         }, 0)
       } else {
         // this.$message.error("加载表单失败:" + res.message);
