@@ -62,7 +62,12 @@
                 <hite-row>
                   <hite-col :span="24">
                     <hite-form-item label="脚本" prop="script">
-                      <div style="height: 600px">
+                      <div
+                        style="
+                          height: 600px;
+                          border: 1px solid var(--basic-border-color);
+                        "
+                      >
                         <MonacoEditor
                           :text.sync="form.script"
                           :options="{
