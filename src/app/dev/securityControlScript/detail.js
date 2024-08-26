@@ -57,7 +57,9 @@ export default {
     this.queryRuleOptions().then(() => {
       if (this.ifDetailMode || this.ifEditMode) {
         this.getInfo().then(() => {
-          this.ifEditMode && this.$watchPropsChange(["form"]);
+          if (this.ifEditMode) {
+            this.$watchPropsChange(["form"]);
+          }
         });
       }
     });

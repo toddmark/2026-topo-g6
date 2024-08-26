@@ -42,8 +42,7 @@ export default {
       this.$emit("close");
     },
     async confirm() {
-      const { name, resourceClass, sysOidPre, swVersionPre } = this.form;
-      const data = { name, resourceClass, sysOidPre, swVersionPre };
+      const data = this.form;
 
       this.cfmBtnLoading = true;
 
@@ -57,6 +56,7 @@ export default {
           });
           
           this.$emit("success");
+          this.close();
         } else {
           this.$errorTip(res.message);
         }

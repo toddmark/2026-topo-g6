@@ -6,7 +6,11 @@
         <hite-button v-if="ifDetailMode" key="edit" @click="goEdit"
           >编辑</hite-button
         >
-        <hite-button v-if="ifAddMode || ifEditMode" key="save" @click="save"
+        <hite-button
+          v-if="ifAddMode || ifEditMode"
+          key="save"
+          :disabled="ifEditMode && !unsave"
+          @click="save"
           >保存</hite-button
         >
         <hite-button v-if="ifEditMode" key="add" @click="goAdd"

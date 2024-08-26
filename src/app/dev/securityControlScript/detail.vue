@@ -6,7 +6,11 @@
         <hite-button v-if="ifDetailMode" key="edit" @click="goEdit"
           >编辑</hite-button
         >
-        <hite-button v-if="ifAddMode || ifEditMode" key="save" @click="save"
+        <hite-button
+          v-if="ifAddMode || ifEditMode"
+          key="save"
+          :disabled="ifEditMode && !unsave"
+          @click="save"
           >保存</hite-button
         >
         <hite-button v-if="ifEditMode" key="add" @click="goAdd"
@@ -31,15 +35,17 @@
                         v-model="form.operate"
                         placeholder="请输入"
                         maxlength="50"
+                        :disabled="ifEditMode || ifDetailMode"
                       ></hite-input>
                     </hite-form-item>
                   </hite-col>
                   <hite-col :span="12">
                     <hite-form-item label="规则标识" prop="configId">
                       <hite-select
-                        :value="form.configId"
                         placeholder="请选择"
+                        :value="form.configId"
                         :options="ruleOptions"
+                        :disabled="ifEditMode || ifDetailMode"
                         @change="configChange"
                       />
                     </hite-form-item>

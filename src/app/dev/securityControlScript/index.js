@@ -9,6 +9,9 @@ export default {
       page: [],
     };
   },
+  activated() {
+    this.refresh();
+  },
   methods: {
     loadPage(config) {
       scriptSvc.page(config).then((res) => {

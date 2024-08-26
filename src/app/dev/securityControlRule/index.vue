@@ -6,6 +6,7 @@
           ref="table"
           v-model="tableConfig"
           :page="page"
+          :immediate="false"
           @load="loadPage"
         >
           <template #headers>

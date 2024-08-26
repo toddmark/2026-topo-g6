@@ -44,3 +44,31 @@ export const getCopyDialog = () => {
 
   return copyDialog;
 };
+
+export const getDetailForm = () => {
+  return {
+    name: "",
+    resourceClass: "",
+    sysOidPre: "",
+    swVersionPre: "",
+  };
+};
+
+export const getDetailFormRules = () => {
+  return {
+    name: [
+      {
+        required: true,
+        message: "不能为空",
+        trigger: "change",
+      },
+    ],
+    resourceClass: [
+      {
+        required: true,
+        message: "不能为空",
+        trigger: "change",
+      },
+    ],
+  };
+};
