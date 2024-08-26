@@ -49,19 +49,15 @@ export default {
     },
   },
   data() {
-    return {
-      shell: {
-        currentValue: null
-      },
-    };
-  },
-  created() {
     let v = this.value;
     if (v == null || v == '') {
       v = this.element.parameters.defaultValue || null;
     }
-    console.log("xxxx");
-    this.setCurrentValue(v);
+    return {
+      shell: {
+        currentValue: v == null? "": v
+      },
+    };
   },
   watch: {
     value(val) {

@@ -416,6 +416,7 @@ export default {
             this.data.push(JSON.parse(JSON.stringify(im)));
           }
         })
+        this.$emit("confirm", this.data.id, this.data);
       } else {
         if (this.recheck) {
           let id = this.select.item.id
@@ -423,14 +424,15 @@ export default {
           formDataService.get(formName, id).then(res => {
             this.setData(res, id);
             this.$emit("load", this.data)
+            this.$emit("confirm", this.data.id, this.data);
           }).catch(err => { })
         } else {
           this.data = JSON.parse(JSON.stringify(this.select.item));
           this.$emit("load", this.data);
+          this.$emit("confirm", this.data.id, this.data);
         }
       }
       this.closeSelect();
-      this.$emit("confirm", this.data.id, this.data);
     },
     closeSelect() {
       this.select.item = null;

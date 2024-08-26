@@ -24,7 +24,7 @@ export default {
     this.id = this.$route.params.id;
     this.getDetail().then(() => {
       this.$nextTick(() => {
-        this.$watchPropsChange(['form', 'object'] )
+        this.$watchPropsChange(['object'] )
       })
     })
   },
