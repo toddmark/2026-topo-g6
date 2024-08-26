@@ -1,5 +1,5 @@
 import { debounce } from "lodash";
-import editor from "vue2-ace-editor";
+import MonacoEditor from "@/app/components/monaco/monacoEditor/index.vue";
 import ruleSvc from "@/api/dev/securityControlRuleService";
 import scriptSvc from "@/api/dev/securityControlScriptService";
 import { getObject, getArray } from "@/utils/index";
@@ -7,7 +7,7 @@ import { getObject, getArray } from "@/utils/index";
 export default {
   name: "SecurityControlScriptDetail",
   components: {
-    editor,
+    MonacoEditor,
   },
   data() {
     return {
@@ -65,14 +65,6 @@ export default {
     });
   },
   methods: {
-    editorInit: function () {
-      require("brace/ext/language_tools");
-      require("brace/theme/chrome");
-      require("brace/mode/javascript");
-      require("brace/snippets/javascript");
-      require("brace/mode/html");
-      require("brace/snippets/html");
-    },
     goback() {
       this.$backPage({ to: { name: "securityControlScript" }, close: true });
     },
