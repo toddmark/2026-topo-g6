@@ -71,7 +71,8 @@ export default {
   .level-radios {
     display: flex;
     align-items: center;
-    padding-right: 20px;
+    justify-content: space-between;
+    // padding-right: 20px;
   
     ::v-deep {
       .el-radio {
@@ -81,6 +82,10 @@ export default {
         align-items: center;
         &:last-of-type {
           margin-right: 0;
+        }
+        .el-radio__input {
+          display: flex;
+          align-items: center;
         }
         .el-radio__label {
           flex: 1;
