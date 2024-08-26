@@ -1,12 +1,16 @@
 <template>
-  <div class="container security-control-script-detail">
+  <div class="container security-control-rule-detail">
     <section class="main-collapse-wrapper">
       <div class="btns-wrapper">
         <hite-button key="back" @click="goback">返回</hite-button>
         <hite-button v-if="ifDetailMode" key="edit" @click="goEdit"
           >编辑</hite-button
         >
-        <hite-button v-if="ifAddMode || ifEditMode" key="save" @click="save"
+        <hite-button
+          v-if="ifAddMode || ifEditMode"
+          key="save"
+          :disabled="ifEditMode && !unsave"
+          @click="save"
           >保存</hite-button
         >
         <hite-button v-if="ifEditMode" key="add" @click="goAdd"
@@ -29,6 +33,7 @@
                     <hite-form-item label="规则名称" prop="name">
                       <hite-input
                         v-model="form.name"
+                        :disabled="ifEditMode || ifDetailMode"
                         placeholder="请输入"
                         maxlength="50"
                       ></hite-input>

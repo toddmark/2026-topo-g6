@@ -3,13 +3,15 @@ import ruleSvc from "@/api/dev/securityControlRuleService";
 import MetaResource from "@/app/components/meta/resource/index.vue";
 import { getObject } from "@/utils/index";
 
+import { getDetailForm, getDetailFormRules } from "./utils/config";
+
 export default {
   name: "SecurityControlRuleDetail",
   components: { MetaResource },
   data() {
     return {
-      form: {},
-      rules: {},
+      form: getDetailForm(),
+      rules: getDetailFormRules(),
     };
   },
   computed: {
@@ -43,7 +45,9 @@ export default {
 
     if (this.ifDetailMode || this.ifEditMode) {
       this.getInfo().then(() => {
-        this.ifEditMode && this.$watchPropsChange(["form"]);
+        if (this.ifEditMode) {
+          this.$watchPropsChange(["form"]);
+        }
       });
     }
   },

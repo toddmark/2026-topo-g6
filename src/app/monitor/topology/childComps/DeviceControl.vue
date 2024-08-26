@@ -1249,6 +1249,10 @@ export default {
 
     closeDialog() {
       this.visible = false;
+      this.credentialData = {
+        ssh: { parameters: {} },
+        telnet: { parameters: {} },
+      };
     },
 
     reconnect({ id, credentialId, type }) {

@@ -12,6 +12,9 @@ export default {
       copyDialogData: getCopyDialog(),
     };
   },
+  activated() {
+    this.refresh();
+  },
   methods: {
     loadPage(config) {
       ruleSvc.page(config).then((res) => {
