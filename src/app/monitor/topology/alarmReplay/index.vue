@@ -15,7 +15,9 @@
                 icon="&#xe6d1;"
                 circle
                 class="replay-btn"
-                :disabled="!form.timeRange || form.timeRange[0] === form.timeRange[1]"
+                :disabled="
+                  !form.timeRange || form.timeRange[0] === form.timeRange[1]
+                "
                 @click.stop="changeOperate('pre')"
               >
               </hite-button>
@@ -46,7 +48,9 @@
                 icon="&#xe6d3;"
                 circle
                 class="replay-btn"
-                :disabled="!form.timeRange || form.timeRange[0] === form.timeRange[1]"
+                :disabled="
+                  !form.timeRange || form.timeRange[0] === form.timeRange[1]
+                "
                 @click="alarmPlay"
               >
               </hite-button>
@@ -61,7 +65,9 @@
                 icon="&#xe6d2;"
                 circle
                 class="replay-btn"
-                :disabled="!form.timeRange || form.timeRange[0] === form.timeRange[1]"
+                :disabled="
+                  !form.timeRange || form.timeRange[0] === form.timeRange[1]
+                "
                 @click="changeOperate('next')"
               >
               </hite-button>
@@ -95,16 +101,20 @@
             </hite-select>
           </div>
         </div>
-        <div class="play-control-item" style="flex: 1;">
+        <div class="play-control-item" style="flex: 1">
           <label>告警类型</label>
           <div class="item-content">
-            <hite-select
-              multiple
+            <hite-checkbox-group
+              class="check-list"
               v-model="alarmType"
-              placeholder="请选择"
-              :options="alarmOptions"
             >
-            </hite-select>
+              <el-checkbox
+                v-for="(item, index) in alarmOptions"
+                :label="item.value"
+                :key="item.value"
+                >{{ item.label }}</el-checkbox
+              >
+            </hite-checkbox-group>
           </div>
         </div>
       </div>
@@ -299,10 +309,10 @@ export default {
       const { params } = to;
       if (params.id) {
         // if (this.graph) {
-          // this.graph.destroy();
-          // this.graph = null;
+        // this.graph.destroy();
+        // this.graph = null;
         // }
-        if(to.name === 'topologyAlarmReplay') {
+        if (to.name === "topologyAlarmReplay") {
           this.getTopology(params.id);
         }
       }
@@ -328,22 +338,22 @@ export default {
   },
   computed: {
     marks() {
-      if(this.form.timeRange) {
-        let key0 = +new Date(this.form.timeRange[0])
-        let key1 = this.slider
-        let key2 = +new Date(this.form.timeRange[1])
-        if(key0 === key1) {
-          key1 += 1 //防止key重复，key0被覆盖
+      if (this.form.timeRange) {
+        let key0 = +new Date(this.form.timeRange[0]);
+        let key1 = this.slider;
+        let key2 = +new Date(this.form.timeRange[1]);
+        if (key0 === key1) {
+          key1 += 1; //防止key重复，key0被覆盖
         }
         return {
           [key0]: this.timestampToDate(key0),
           [key1]: this.timestampToDate(key1),
           [key2]: this.timestampToDate(key2),
-        }
+        };
       } else {
-        return {}
+        return {};
       }
-    }
+    },
   },
   methods: {
     timestampToDate(str) {
@@ -354,7 +364,7 @@ export default {
       this.topologyId = id;
       getTopology(id).then((res) => {
         const { data, status, message } = res;
-        if(status === 200) {
+        if (status === 200) {
           const { path, params } = this.$route;
           this.$updateVisitedView({
             path,
@@ -521,11 +531,10 @@ export default {
 
               this.graph.fitView(20);
             });
-
         } else {
-          this.$errorTip(message)
+          this.$errorTip(message);
         }
-        this.tableConfig.tableHeight = this.$refs.topoContainer?.clientHeight
+        this.tableConfig.tableHeight = this.$refs.topoContainer?.clientHeight;
       });
     },
 
@@ -536,7 +545,7 @@ export default {
         this.playTimer = setInterval(() => {
           this.playNextTime = this.currentTime + this.interval * 1000;
           this.slider = this.currentTime;
-          if(this.currentTime > +new Date(this.form.timeRange[1])) {
+          if (this.currentTime > +new Date(this.form.timeRange[1])) {
             clearInterval(this.playTimer);
             this.play = false;
             this.playTimer = null;
@@ -553,7 +562,7 @@ export default {
             alarmType: this.alarmType.join(","),
           }).then((res) => {
             if (res.status == 200) {
-              this.page = res.data.alarmDataList? res.data.alarmDataList: []
+              this.page = res.data.alarmDataList ? res.data.alarmDataList : [];
             } else {
               this.$errorTip(res.message);
               this.clearPlayTimer();
@@ -615,37 +624,37 @@ export default {
 
     timeRangeChange(val) {
       if (val) {
-        if(val[0] == val[1]) {
-          this.$errorTip("时间范围不能选择同一时间点")
-          this.form.timeRange = ""
-          this.slider = 0
+        if (val[0] == val[1]) {
+          this.$errorTip("时间范围不能选择同一时间点");
+          this.form.timeRange = "";
+          this.slider = 0;
           this.currentTime = null;
         } else {
           this.slider = +new Date(val[0]);
           this.currentTime = this.slider;
         }
       } else {
-        this.slider = 0
+        this.slider = 0;
         this.currentTime = null;
       }
       this.clearPlayTimer();
       this.page = [];
     },
     sliderChange(val) {
-      let beforeDragPlay = this.play
+      let beforeDragPlay = this.play;
       if (this.playTimer) {
         clearInterval(this.playTimer);
         this.playTimer = null;
         this.play = false;
       }
-      this.currentTime = val
-      this.slider = this.currentTime
-      if(beforeDragPlay) {
-        this.play = true
+      this.currentTime = val;
+      this.slider = this.currentTime;
+      if (beforeDragPlay) {
+        this.play = true;
         this.playTimer = setInterval(() => {
           this.playNextTime = this.currentTime + this.interval * 1000;
           this.slider = this.currentTime;
-          if(this.currentTime > +new Date(this.form.timeRange[1])) {
+          if (this.currentTime > +new Date(this.form.timeRange[1])) {
             clearInterval(this.playTimer);
             this.play = false;
             this.playTimer = null;
@@ -662,7 +671,7 @@ export default {
             alarmType: this.alarmType.join(","),
           }).then((res) => {
             if (res.status == 200) {
-              this.page = res.data.alarmDataList? res.data.alarmDataList: []
+              this.page = res.data.alarmDataList ? res.data.alarmDataList : [];
             } else {
               this.$errorTip(res.message);
               this.clearPlayTimer();
@@ -797,7 +806,7 @@ export default {
         font-size: 14px;
         height: 32px;
         line-height: 32px;
-        >label {
+        > label {
           font-weight: 400;
           color: var(--basic-font-color);
           margin-right: 8px;
@@ -811,7 +820,10 @@ export default {
       }
     }
     .play-control-footer {
-
+    }
+    .check-list {
+      position: relative;
+      top: 2px;
     }
   }
   .alarm-play-table {

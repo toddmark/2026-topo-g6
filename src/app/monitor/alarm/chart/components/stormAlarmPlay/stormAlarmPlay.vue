@@ -38,12 +38,6 @@
           <hite-svg-theme icon="#icon-huanyuan" />
         </span>
       </el-tooltip>
-      <!-- 全屏 -->
-      <el-tooltip key="fullscreen" content="全屏" placement="bottom">
-        <span @click="clickToolItem('fullscreen')" class="tools-item">
-          <hite-svg-theme :icon="'#icon-quanping-1'" />
-        </span>
-      </el-tooltip>
 
       <!-- 对齐方式 -->
       <el-tooltip key="alignType" content="布局方式" placement="bottom">
@@ -661,7 +655,7 @@ export default {
           alarmCount: 0,
           style: {
             text: {
-              color: this.$$theme === "dark" ? "#fff" : "#000",
+              color: "#000",
             },
           },
         });
@@ -766,8 +760,8 @@ export default {
 
       this.graph = new G6.Graph({
         container: "storm-play-topo",
-        width: width,
-        height: 500,
+        width: width - 100,
+        height: 430,
         linkCenter: true,
         defaultNode: {
           type: "topo-node",
@@ -1142,12 +1136,12 @@ export default {
 }
 .play-control {
   margin-top: -50px;
-  padding: 0 50px 20px;
   .slider {
     width: 87%;
-    margin-left: 87px;
+    margin-left: 140px;
   }
   .play-buttons {
+    margin-bottom: 20px;
     text-align: center;
     color: var(--basic-font-color);
     font-size: 24px;
