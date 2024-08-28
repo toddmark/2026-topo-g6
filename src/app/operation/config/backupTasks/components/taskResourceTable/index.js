@@ -298,11 +298,19 @@ export default {
         return;
       }
 
-      model.filters = this.__andFilter(model.filters, {
-        column: "id",
-        comparison: "N_I",
-        params: this.resourceDialog.selectedResourceIds,
-      });
+      const filters = [
+        this.__newFilter({
+          column: "id",
+          comparison: "N_I",
+          params: this.resourceDialog.selectedResourceIds,
+        }),
+        this.__newFilter({
+          column: "monitorState",
+          comparison: "EQ",
+          params: "1",
+        }),
+      ];
+      model.filters = this.__andFilters(model.filters, filters);
 
       formDataService.page(formName, model, meta).then((res) => {
         if (res.status == 200) {

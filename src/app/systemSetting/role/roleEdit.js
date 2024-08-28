@@ -548,9 +548,7 @@ export default {
           {
             isCheck && data.actions && data.actions.length > 0 &&
             <span class="node-btns">
-              <hite-checkbox-group class="check-group" value={this.tableDataBackToRole.permissionIdList} onInput={vs => this.handleResourceCheckboxGroupChange({ vs, node, data })}
-                onChange={vs => {this.checkCreateCheckbox(vs, create, update)}}
-                >
+              <hite-checkbox-group class="check-group" value={this.tableDataBackToRole.permissionIdList} onInput={vs => this.handleResourceCheckboxGroupChange({ vs, node, data })}>
                 {
                   data.actions.map((action) => (
                     <hite-checkbox
@@ -576,17 +574,25 @@ export default {
       this.tableDataBackToRole.permissionIdList = vs.filter(v => v != null && v != '');
     },
     handleResourceCheckboxChange({ checked, action, node, data }) {
-      const { type: changeActionType } = action;
+      const { type: actionType } = action;
+      const actionTypesToChange = [ actionType ]; // changeActionType 当前点击的类型
+
+      if (actionType === "add") { // 点击新增同时勾选编辑
+        actionTypesToChange.push("edit");
+      }
+
       const actionIds = [];
 
+      // 收集子节点的所有actionId
       preorderTraversal({
-        root: data.children,
+        root: data,
         cb: ({ node }) => {
           const actions = getArray(node.actions);
 
           actions.forEach((action) => {
             const { type, id } = action;
-            if (changeActionType === type && id != null && id !== "") {
+            // 收集当前点击类型的 actionId
+            if (actionTypesToChange.includes(type) && id != null && id !== "") {
               actionIds.push(id);
             }
           });
@@ -594,6 +600,7 @@ export default {
       });
 
       if (actionIds.length > 0) {
+        // array转set
         const permissionIdSet = new Set(this.tableDataBackToRole.permissionIdList);
 
         actionIds.forEach((actionId) => {

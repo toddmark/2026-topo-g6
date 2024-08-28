@@ -229,6 +229,9 @@ export default {
             } else {
               this.$error("上传失败", res);
             }
+          })
+          .finally(() => {
+            this.$refs.fileInput.value = "";
           });
       }
     },

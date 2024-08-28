@@ -44,11 +44,25 @@ export default {
       });
     }
 
-    this.refresh();
+    const ifOpenFromListPage = Boolean(this.$route.params.resourceLabel);
+
+    // 只在点击tab的刷新按钮时调用refresh
+    if (!ifOpenFromListPage) {
+      this.refresh();
+    }
   },
   mounted() {
     this.tableConfig.tableHeight = this.$refs.tableContainer.offsetHeight;
     this.tableLoaded = true;
+  },
+  activated() {
+    // params中的字段如果在url的路径中不存在，那么只会在跳转的时候传递过来，如果刷新页面就获取不到了
+    // 因此resourceLabel可以用来判断是否由列表页点击跳转过来
+    const ifOpenFromListPage = Boolean(this.$route.params.resourceLabel);
+
+    if (ifOpenFromListPage) {
+      this.refresh();
+    }
   },
   methods: {
     queryList({ id }) {
@@ -184,12 +198,12 @@ export default {
 
       this.queryList({ id }).then(() => {
         let selectedRow = null;
-
-        if (
+        const selectedItem =
           this.selectedItem &&
-          this.data.find((item) => item.id === this.selectedItem.id)
-        ) {
-          selectedRow = this.selectedItem;
+          this.data.find((item) => item.id === this.selectedItem.id);
+
+        if (selectedItem) {
+          selectedRow = selectedItem;
         } else {
           selectedRow = this.data[0];
         }
