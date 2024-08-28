@@ -502,6 +502,14 @@ export default {
                 this.refresh();
               }
             })
+            .catch((err) => {
+              console.error(err);
+              item.channelSuccess = false;
+              item.configSuccess = false;
+              item.content = "";
+
+              this.refresh();
+            })
             .finally(() => {
               if (index === selection.length - 1) {
                 this.testing = false;
