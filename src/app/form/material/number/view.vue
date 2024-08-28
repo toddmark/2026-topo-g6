@@ -55,7 +55,7 @@ export default {
     },
   },
   data() {
-    let v = this.value;
+    let v = this.value == null? undefined: this.value;
     if (v == null && this.element.parameters.defaultValue != null && this.element.parameters.defaultValue != '') {
       v = this.element.parameters.defaultValue;
       v = Number(v);
