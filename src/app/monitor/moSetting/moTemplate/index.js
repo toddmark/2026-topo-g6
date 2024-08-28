@@ -344,7 +344,7 @@ export default {
     delAlarmRule(row) {
       let findIndex = this.form.detectors.findIndex(item => {
         // if(typeof row.id != 'undefined') {
-          return row.id = item.id
+          return row.id === item.id
         // } else {
         //   return row.ruleId = item.ruleId
         // }
@@ -355,7 +355,7 @@ export default {
       if(this.alarmRulePage[row.indicator.name] && this.alarmRulePage[row.indicator.name].length > 0 ) {
         findIndex = this.alarmRulePage[row.indicator.name].findIndex(item => {
           // if(typeof row.id != 'undefined') {
-            return row.id = item.id
+            return row.id === item.id
           // } else {
           //   return row.ruleId = item.ruleId
           // }
