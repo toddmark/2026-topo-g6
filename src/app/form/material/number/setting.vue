@@ -56,6 +56,9 @@
     <el-form-item label="提示信息" v-if="element.parameters.validator == 'pattern'">
       <el-input textType="textarea" v-model="element.rules.currentValue[1].message" autosize></el-input>
     </el-form-item>
+    <el-form-item label="单位">
+      <el-input v-model="element.parameters.unit"></el-input>
+    </el-form-item>
   </el-form>
 </template>
 

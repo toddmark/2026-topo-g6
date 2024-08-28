@@ -1,11 +1,14 @@
 <template>
   <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
     <hite-form-item :label="label" prop="currentValue">
+      <el-input :value="formatValue" :max="element.parameters.max" :min="element.parameters.min"
+        disabled @focus="onFocus" @blur="onBlur" @change="onChange" :style="localStyle"
+        style="width:100%" v-if="localReadonly"></el-input>
       <el-input-number v-model="shell.currentValue" :max="element.parameters.max" :min="element.parameters.min"
         :step="element.parameters.step" :precision="element.parameters.precision"
         :controls="element.parameters.controls" :controls-position="element.parameters.controlsPosition"
-        :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange" :style="localStyle"
-        style="width:100%"></el-input-number>
+        @focus="onFocus" @blur="onBlur" @change="onChange" :style="localStyle"
+        style="width:100%" v-else></el-input-number>
     </hite-form-item>
   </hite-form>
 </template>
@@ -142,6 +145,28 @@ export default {
       }
       return rules;
     },
+    label() {
+      if (this.labelPosition == "hidden") {
+        return "";
+      } else {
+        if(this.localReadonly) {
+          return this.element.label
+        } else {
+          return this.element.parameters.unit != null && this.element.parameters.unit !== ''? this.element.label + '('+ this.element.parameters.unit +')': this.element.label;
+        }
+      }
+    },
+    formatValue() {
+      if(this.localReadonly) {
+        if(this.element.parameters.unit != null && this.element.parameters.unit !== '' && this.shell.currentValue != null && this.shell.currentValue !== '') {
+          return this.__tFormatUnit({value: this.shell.currentValue, unit: this.element.parameters.unit})
+        } else {
+          return this.shell.currentValue
+        }
+      } else {
+        return this.shell.currentValue
+      }
+    }
   },
 };
 </script>

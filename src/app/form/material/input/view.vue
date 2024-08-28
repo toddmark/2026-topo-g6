@@ -8,7 +8,9 @@
       <el-input v-else-if="localParameters.inputType == 'password'" v-model="shell.currentValue"
         :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange" :style="localStyle"
         :maxlength="maxlength" show-password></el-input>
-      <el-input v-else v-model="shell.currentValue" :disabled="localReadonly" @focus="onFocus" @blur="onBlur"
+      <el-input v-else-if="localReadonly" :value="formatValue" disabled @focus="onFocus" @blur="onBlur"
+        @change="onChange" :style="localStyle" :maxlength="maxlength"></el-input>
+      <el-input v-else v-model="shell.currentValue" @focus="onFocus" @blur="onBlur"
         @change="onChange" :style="localStyle" :maxlength="maxlength"></el-input>
     </hite-form-item>
   </hite-form>
@@ -144,6 +146,28 @@ export default {
         return this.localParameters.max;
       }
       return null;
+    },
+    label() {
+      if (this.labelPosition == "hidden") {
+        return "";
+      } else {
+        if(this.localReadonly) {
+          return this.element.label
+        } else {
+          return this.element.parameters.unit != null && this.element.parameters.unit !== ''? this.element.label + '('+ this.element.parameters.unit +')': this.element.label;
+        }
+      }
+    },
+    formatValue() {
+      if(this.localReadonly) {
+        if(this.element.parameters.unit != null && this.element.parameters.unit !== '' && this.shell.currentValue != null && this.shell.currentValue !== '') {
+          return this.__tFormatUnit({value: this.shell.currentValue, unit: this.element.parameters.unit})
+        } else {
+          return this.shell.currentValue
+        }
+      } else {
+        return this.shell.currentValue
+      }
     }
   },
 };
