@@ -3,7 +3,7 @@
     <p>
       <hite-button plain @click="closeSSHInfo">清除</hite-button>
       <hite-button plain @click="exportSSHInfo">导出</hite-button>
-      <hite-button plain @click="reconnect()">重连</hite-button>
+      <hite-button plain :loading="reconnecting" @click="reconnect()">重连</hite-button>
     </p>
     <div class="window" id="windowCmd">
       <div class="xterm-cmd">
@@ -13,9 +13,10 @@
   </div>
 </template>
 <script>
-import ToolExecutor from '@/api/operation/toolExecutor.js';
 import { Terminal } from "xterm";
 import "xterm/css/xterm.css";
+import ToolExecutor from '@/api/operation/toolExecutor.js';
+import { timeoutPromise } from "@/utils/index";
 
 export default {
   name: "Xterm",
@@ -24,6 +25,7 @@ export default {
       term: null,
       client: null,
       sshText: null,
+      reconnecting: false,
     };
   },
   props: {
@@ -96,16 +98,16 @@ export default {
     },
     disconnected() {
       //连接关闭回调
-      this.term.write("\rconnection closed");
+      this.term?.write("\rconnection closed");
       console.log("\rconnection closed");
     },
     onMsg(data) {
       //收到数据时回调
-      this.term.write(data);
+      this.term?.write(data);
       console.log("onMsg", data);
     },
     onError({ content: data }) {
-      this.term.write("\r\nError: " + data);
+      this.term?.write("\r\nError: " + data);
       console.log("onError", data);
     },
     termDispose() {
@@ -153,10 +155,12 @@ export default {
     },
     closeAll() {
       this.termDispose();
-      this.clientClose();
     },
-    reconnect() {
+    async reconnect() {
       this.closeAll();
+      this.reconnecting = true;
+      await timeoutPromise({ timeout: 2000 });
+      this.reconnecting = false;
       this.openTerminal();
     },
   },
