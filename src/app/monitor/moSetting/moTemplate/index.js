@@ -746,8 +746,14 @@ export default {
         }
 
       }
+      console.log('this.activeIndicator:', this.activeIndicator);
+      const indicatorRow = this.indicatorPage.find(item => item.indicator === this.activeIndicator)
+      let catInterval = 15
+      if(indicatorRow && indicatorRow.interval < catInterval) {
+        catInterval = indicatorRow.interval
+      }
       selection.forEach(item => {
-        item.catInterval = 15
+        item.catInterval = catInterval
         this.alarmRulePage[this.activeIndicator].push(item)
       })
       // const indicatorRow = this.indicatorPage.find(ip => ip.indicator == this.activeIndicator)
