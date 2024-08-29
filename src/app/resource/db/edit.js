@@ -15,13 +15,15 @@ export default {
       formName: "",
       meta: "",
       form: {},
-      object: null
+      object: null,
+      isNetWork: false
     };
   },
   created() {
     this.meta = this.$route.params.meta
     this.formName = this.__getMetaForm(this.meta, "RESOURCE", "config");
     this.id = this.$route.params.id;
+    this.isNetWork = this.__isMeta(this.meta, 'network')? true: false
     this.getDetail().then(() => {
       this.$nextTick(() => {
         this.$watchPropsChange(['object'] )
