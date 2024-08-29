@@ -266,11 +266,14 @@ export default {
         const menu = new G6.Menu({
           className: 'port-context-menu',
           offsetX: 6,
-          offsetY: 6,
+          offsetY: -20,
           itemTypes: ['node'],
           getContent(e) {
             return `<ul class="port-context-menu-ul">
-              <li data-op-type="rotate">旋转</li>
+              <li data-op-type="top">朝上</li>
+              <li data-op-type="right">朝右</li>
+              <li data-op-type="down">朝下</li>
+              <li data-op-type="left">朝左</li>
               <li data-op-type="del">删除</li>
             </ul>`
           },
@@ -283,20 +286,44 @@ export default {
                 _this.graphData.nodes.splice(index, 1)
               }
               _this.repaintG6WidthData()
-            } else if (opType != null && opType == 'rotate') {
+            } else if(opType != null) {
               const model = item.getModel()
               const node = _this.graphData.nodes.find(node => node.id === model.id)
               if (node) {
-                node.direction++
-                if (node.direction >= 5) {
-                  node.direction = 1
+                let direction = 1
+                switch(opType) {
+                  case 'top':
+                    direction = 1
+                    break
+                  case 'right':
+                    direction = 2
+                    break
+                  case 'down':
+                    direction = 3
+                    break
+                  case 'left':
+                    direction = 4
+                    break
+                  default:
+                    direction = 1
+                    break
                 }
                 _this.graph.get('canvas').set('localRefresh', false)
-                item.update(node)
+                if(!_this.selectedItems || _this.selectedItems.length == 0 || _this.selectedItems.findIndex(ele => ele.getModel().id === node.id) < 0) { // 没框选或者不在框选元素中
+                  node.direction = direction
+                  item.update(node)
+                } else { // 框选多个元素，选择任何一个旋转，则一起旋转
+                  _this.selectedItems.forEach(ele => {
+                    const eleModel = ele.getModel()
+                    eleModel.direction = direction
+                    ele.update(eleModel)
+                  })
+                }
                 setTimeout(() => {
                   _this.graph.get('canvas').set('localRefresh', true)
                 }, 0)
               }
+
             }
           },
         });
