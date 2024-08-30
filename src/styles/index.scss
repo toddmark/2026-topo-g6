@@ -400,14 +400,14 @@ aside {
         > .el-table__body > tbody > tr.hover-row.current-row>td:not(.el-table__expanded-cell),
         > .el-table__body > tbody > tr.hover-row.el-table__row--striped>td:not(.el-table__expanded-cell),
         > .el-table__body > tbody > tr.hover-row.el-table__row--striped.current-row>td:not(.el-table__expanded-cell) {
-          background-color: inherit;
-        }
-        > .el-table__body > tbody > tr.hover-row-new>td:not(.el-table__expanded-cell),
-        > .el-table__body > tbody > tr.hover-row-new.current-row>td:not(.el-table__expanded-cell),
-        > .el-table__body > tbody > tr.hover-row-new.el-table__row--striped>td:not(.el-table__expanded-cell),
-        > .el-table__body > tbody > tr.hover-row-new.el-table__row--striped.current-row>td:not(.el-table__expanded-cell) {
           background-color: var(--el-table__body-tr-hover-td-bg);
         }
+        // > .el-table__body > tbody > tr.hover-row-new>td:not(.el-table__expanded-cell),
+        // > .el-table__body > tbody > tr.hover-row-new.current-row>td:not(.el-table__expanded-cell),
+        // > .el-table__body > tbody > tr.hover-row-new.el-table__row--striped>td:not(.el-table__expanded-cell),
+        // > .el-table__body > tbody > tr.hover-row-new.el-table__row--striped.current-row>td:not(.el-table__expanded-cell) {
+        //   background-color: var(--el-table__body-tr-hover-td-bg);
+        // }
       }
     }
 
@@ -424,14 +424,14 @@ aside {
       .el-table__body tr.hover-row.current-row>td,
       .el-table__body tr.hover-row.el-table__row--striped>td,
       .el-table__body tr.hover-row.el-table__row--striped.current-row>td {
-        background-color: inherit;
-      }
-      .el-table__body tr.hover-row-new>td,
-      .el-table__body tr.hover-row-new.current-row>td,
-      .el-table__body tr.hover-row-new.el-table__row--striped>td,
-      .el-table__body tr.hover-row-new.el-table__row--striped.current-row>td {
         background-color: var(--basic-bg-color);
       }
+      // .el-table__body tr.hover-row-new>td,
+      // .el-table__body tr.hover-row-new.current-row>td,
+      // .el-table__body tr.hover-row-new.el-table__row--striped>td,
+      // .el-table__body tr.hover-row-new.el-table__row--striped.current-row>td {
+      //   background-color: var(--basic-bg-color);
+      // }
     }
 
     .el-table__body tr.current-row>td {
@@ -682,14 +682,14 @@ aside {
         > .el-table__body > tbody > tr.hover-row.current-row>td:not(.el-table__expanded-cell),
         > .el-table__body > tbody > tr.hover-row.el-table__row--striped>td:not(.el-table__expanded-cell),
         > .el-table__body > tbody > tr.hover-row.el-table__row--striped.current-row>td:not(.el-table__expanded-cell) {
-          background-color: inherit;
-        }
-        > .el-table__body > tbody > tr.hover-row-new>td:not(.el-table__expanded-cell),
-        > .el-table__body > tbody > tr.hover-row-new.current-row>td:not(.el-table__expanded-cell),
-        > .el-table__body > tbody > tr.hover-row-new.el-table__row--striped>td:not(.el-table__expanded-cell),
-        > .el-table__body > tbody > tr.hover-row-new.el-table__row--striped.current-row>td:not(.el-table__expanded-cell) {
           background-color: var(--el-table__body-tr-hover-td-bg);
         }
+        // > .el-table__body > tbody > tr.hover-row-new>td:not(.el-table__expanded-cell),
+        // > .el-table__body > tbody > tr.hover-row-new.current-row>td:not(.el-table__expanded-cell),
+        // > .el-table__body > tbody > tr.hover-row-new.el-table__row--striped>td:not(.el-table__expanded-cell),
+        // > .el-table__body > tbody > tr.hover-row-new.el-table__row--striped.current-row>td:not(.el-table__expanded-cell) {
+        //   background-color: var(--el-table__body-tr-hover-td-bg);
+        // }
       }
     }
 
@@ -706,14 +706,14 @@ aside {
       .el-table__body tr.hover-row.current-row>td,
       .el-table__body tr.hover-row.el-table__row--striped>td,
       .el-table__body tr.hover-row.el-table__row--striped.current-row>td {
-        background-color: inherit;
-      }
-      .el-table__body tr.hover-row-new>td,
-      .el-table__body tr.hover-row-new.current-row>td,
-      .el-table__body tr.hover-row-new.el-table__row--striped>td,
-      .el-table__body tr.hover-row-new.el-table__row--striped.current-row>td {
         background-color: var(--basic-bg-color);
       }
+      // .el-table__body tr.hover-row-new>td,
+      // .el-table__body tr.hover-row-new.current-row>td,
+      // .el-table__body tr.hover-row-new.el-table__row--striped>td,
+      // .el-table__body tr.hover-row-new.el-table__row--striped.current-row>td {
+      //   background-color: var(--basic-bg-color);
+      // }
     }
 
     .el-table__body tr.current-row>td {

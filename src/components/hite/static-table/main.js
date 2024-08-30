@@ -352,19 +352,23 @@ export default {
         let name = column.name;
         // 如果name的组成形式是 A.B，则先要判断row.A是否为null，否则直接获取，容易报错Cannot read properties of null
         const ns = name.split('.')
+        let result = null
         if (ns.length > 1) {
           let nsJoint = ns[0]
-          if (eval("row." + nsJoint) == null) {
+          result = row[nsJoint]
+          if (result== null) {
             return
           }
           for (let i = 1; i < ns.length - 1; i++) {
-            nsJoint += '.' + ns[i]
-            if (eval("row." + nsJoint) == null) {
+            result = result[ns[i]]
+            if (result== null) {
               return
             }
           }
+          result = result[ns[ns.length - 1]];
+        } else {
+          result = row[name];
         }
-        let result = eval("row." + name);
         if (result != null) {
           if(column.unit != null && column.unit != ""){
             return this.__tFormatUnit({value: result, unit: column.unit, divisor: column.divisor});
@@ -547,16 +551,30 @@ export default {
       }
     },
     handleCellMouseEnter(row, column, cell, event) {
-      this.currentIndex = row[this.rowKey];
+      // const trEle = this.findParentEle(event.target, 'TR')
+      // if(trEle && !trEle.classList.contains("hover-row-new")) {
+      //   trEle.classList.add('hover-row-new')
+      // }
     },
     handleCellMouseLeave(row, column, cell, event) {
-      this.currentIndex = null;
+      // const trEle = this.findParentEle(event.target, 'TR')
+      // if(trEle && trEle.classList.contains("hover-row-new")) {
+      //   trEle.classList.remove('hover-row-new')
+      // }
+    },
+    findParentEle(node, target) {
+      if(!node) {
+        return null
+      } else if(node.tagName === target) {
+        return node
+      }
+      return this.findParentEle(node.parentNode, target)
     },
     tableRowClassName({ row, rowIndex }) {
       let rowClass = this.config.selectMode == 'single' ? 'rowClassNameCursorPoint' : 'rowClassName'
-      if (row[this.rowKey] === this.currentIndex) {
-        rowClass += ' hover-row-new';
-      }
+      // if (row[this.rowKey] === this.currentIndex) { // currentIndex变化会引起列表重新渲染，引起卡顿
+      //   rowClass += ' hover-row-new';
+      // }
 
       if (typeof this.config.rowClassName === "function") {
         const configRowClass = this.config.rowClassName({ row, rowIndex });
@@ -584,12 +602,13 @@ export default {
       let res = 80;
       if (this.config.operation != null) {
         let operation = this.config.operation;
-        if (operation.actions != null && operation.actions.length > 2) {
-          res = (35 * operation.actions.length);
-        }
-
+        
         if (operation.width != null) {
           res = operation.width
+        } else {
+          if (operation.actions != null && operation.actions.length > 2) {
+            res = (35 * operation.actions.length);
+          }
         }
       }
       return res;
