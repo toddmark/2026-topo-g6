@@ -742,6 +742,13 @@ export default {
     confirmEditVlan() {
       this.$refs.editVlanForm.validate(valid => {
         if (valid) {
+          if(this.editPortForm.value.split(',').length > 1 || this.editPortForm.value.split('，').length > 1) {
+            this.$message({
+              message: '不支持多Vlan',
+              type: 'warning'
+            });
+            return
+          }
           resourceService.updatePort(this.editPortForm).then(res => {
             if (res.status === 200) {
               this.closeEditVlanDialog()
