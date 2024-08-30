@@ -396,7 +396,7 @@ export default {
           </hite-tooltip>
           {
             <span class="node-btns">
-              {this.$hasPermission("knowledge:category:add") && (
+              {(
                 <svg-icon
                   icon-class="add"
                   title="新建"
@@ -406,7 +406,7 @@ export default {
                 />
               )}
               {data.flag === "1" &&
-                this.$hasPermission("knowledge:category:del") && (
+                (
                   <svg-icon
                     icon-class="delete"
                     style="width: 28px;height: 32px;padding: 8px 6px;"
