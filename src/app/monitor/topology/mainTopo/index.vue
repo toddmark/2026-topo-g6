@@ -2142,7 +2142,8 @@ export default {
 
     updateTopoConfig(name, newVal) {
       if (!name) {
-        if (typeof newVal === "object") {
+        const nodes = this.graph.findAllByState("node", "selected");
+        if (typeof newVal === "object" && nodes.length === 0) {
           this.config = {
             ...this.config,
             ...newVal,

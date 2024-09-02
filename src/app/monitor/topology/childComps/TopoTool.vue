@@ -1563,7 +1563,7 @@ export default {
       position: absolute;
       top: -25px;
       font-size: 14px;
-      color: #262626;
+      color: var(--basic-font-color);
       border-top: 1px solid #e0e3ea;
       opacity: 0.7;
       width: 80%;
@@ -1588,6 +1588,12 @@ export default {
   .type-MACaddress {
     &::before {
       content: "MAC地址";
+    }
+  }
+  li {
+    color: var(--basic-font-color);
+    &:hover {
+      background-color: var(--topo-search-hover-bg);
     }
   }
 }
