@@ -24,7 +24,6 @@ function beforeLoad(form, data, mode) {
 
 function onLoad(form, data, mode, cb) {
   let scriptText = getScriptText("onLoad", form.scripts, form.scripts);
-  console.log(scriptText);
   if (scriptText != null) {
     try {
       (new Function("form", "data", "mode", "sysServices", "utils",
@@ -180,4 +179,5 @@ export default {
   beforeSubmit,
   elementScript: elementScript,
   validate: validate,
+  getUtils: getUtils,
 }

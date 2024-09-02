@@ -306,9 +306,9 @@ export default {
       getCategoryTree().then((res) => {
         if (res.data.length > 0) {
           const resortTree = (branch, parentId, level) => {
+            level++;
             branch.forEach((item, index) => {
               if (item.children && item.children.length > 0) {
-                level++;
                 resortTree(item.children, item.id, level);
               }
               const { id, isLeaf } = item;

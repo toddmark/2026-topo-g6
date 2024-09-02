@@ -1229,6 +1229,7 @@ export default {
       this.lastSaveData = this.graph.save();
 
       alarmService.getTopologyAlarm().then((res) => {
+        const combosId = [];
         const resourceIds = res.data;
         const nodesIds = this.graph
           .getNodes()
@@ -1240,10 +1241,13 @@ export default {
           })
           .map((item) => {
             const model = item.getModel();
+            if (model.parentId > 0) {
+              combosId.push(model.parentId);
+            }
             return model.id;
           });
 
-        this.currentHull = renderHull(this.graph, nodesIds);
+        this.currentHull = renderHull(this.graph, nodesIds, combosId);
       });
 
       //! this is a stupid code, but can't find a better solution.
@@ -1953,6 +1957,7 @@ export default {
         ).alarmResourceIds;
         if (stormList.length > 0) {
           const resourceIds = stormList;
+          const combosId = [];
           const nodesIds = this.graph
             .getNodes()
             .filter((item) => {
@@ -1963,10 +1968,13 @@ export default {
             })
             .map((item) => {
               const model = item.getModel();
+              if (model.parentId > 0) {
+                combosId.push(model.parentId);
+              }
               return model.id;
             });
 
-          this.currentHull = renderHull(this.graph, nodesIds);
+          this.currentHull = renderHull(this.graph, nodesIds, combosId);
         } else {
           if (this.currentHull) {
             this.graph.removeHulls();
@@ -2134,7 +2142,8 @@ export default {
 
     updateTopoConfig(name, newVal) {
       if (!name) {
-        if (typeof newVal === "object") {
+        const nodes = this.graph.findAllByState("node", "selected");
+        if (typeof newVal === "object" && nodes.length === 0) {
           this.config = {
             ...this.config,
             ...newVal,

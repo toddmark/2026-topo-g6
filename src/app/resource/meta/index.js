@@ -506,7 +506,7 @@ export default {
       );
     },
     refreshResourceTree() {
-      this.getData().then(() => {
+      return this.getData().then(() => {
         this.unsave = false
       })
     },
@@ -532,7 +532,9 @@ export default {
                   type: 'success'
                 })
                 this.tabName = 'overview'
-                this.refreshResourceTree()
+                this.refreshResourceTree().then(() => {
+                  this.$refs.tree.filter(this.filterText)
+                })
               } else
                 // this.$message.error(res.message)
                 this.$errorTip(res.message)
@@ -545,7 +547,9 @@ export default {
                   type: 'success'
                 })
                 this.tabName = 'overview'
-                this.refreshResourceTree()
+                this.refreshResourceTree().then(() => {
+                  this.$refs.tree.filter(this.filterText)
+                })
               } else
                 // this.$message.error(res.message)
                 this.$errorTip(res.message)

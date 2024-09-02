@@ -110,7 +110,9 @@ export default {
     getManufacturerOptions() {
       return modelService.queryMetaClasses().then((res) => {
         if (res.status == 200) {
-          this.resourceClassOptions = res.data.map(item => ({
+          const networkArr = []
+          this.addMetaClass('network', networkArr)
+          this.resourceClassOptions = res.data.filter(item => networkArr.includes(item.name)).map(item => ({
             label: item.label,
             value: item.name
           }))
@@ -120,6 +122,15 @@ export default {
     resourceChange(params, params2) {
       this.resourceMetaArr = params2 && params2.length > 0? params2.map(param => param.metaClass): []
       this.form.resourceIds = params.join(',')
-    }
+    },
+    addMetaClass(name, arr) {
+      arr.push(name)
+      let meta = this.__getMetaClass(name)
+      if (meta && meta.children && meta.children.length > 0) {
+        for (let item of meta.children) {
+          this.addMetaClass(item.name, arr)
+        }
+      }
+    },
   },
 };

@@ -7,6 +7,11 @@
           :value="form"
           :config="tableConfig"
         >
+          <template v-slot:row="data">
+            <span v-if="data.column.name === 'offlineRate'">
+              {{ data.row.offlineRate + (data.row.offlineRate !=='--'? '%': '') }}
+            </span>
+          </template>
         </hite-static-table>
       </div>
     </div>
@@ -40,7 +45,7 @@
             { name: "workingState", label: "在线数量", width:100 },
             { name: "offline", label: "离线数量", width:100 },
             { name: "unknown", label: "未知数量", width:100 },
-            { name: "offlineRate", label: "在线率", width:100 },
+            { name: "offlineRate", type: 'template', label: "在线率", width:100 },
           ],
           tableHeight: undefined,
           showIndex: true,
@@ -72,7 +77,7 @@
             this.form = res.data
             if(this.form && this.form.length > 0) {
               this.form.forEach(item => {
-                this.$set(item, 'offlineRate', item.count === 0 ? '--': (parseInt(item.workingState * 10000 / item.count) / 100 ) + '%')
+                this.$set(item, 'offlineRate', item.count === 0 ? '--': parseInt(item.workingState * 10000 / item.count) / 100 )
               })
             }
           } else {

@@ -23,6 +23,10 @@ export default {
       type: Boolean,
       value: undefined,
     },
+    ifUseDefaultValue: {
+      type: Boolean,
+      default: true,
+    },
   },
   data() {
     return {
@@ -32,36 +36,47 @@ export default {
     };
   },
   created() {
-    appAccoutService.page({ pageSize: 100, type: "sampling" }).then((res) => {
-      if (res.status == 200) {
-        for (let row of res.data.rows) {
-          if (row.ip != null && row.ip != "" && row.lastTime != null) {
-            this.items.push({
-              value: row.appId,
-              label: row.label,
-              description: row.description,
-            });
-          }
-        }
-
-        if(!this.currentValue) {
-          this.currentValue = this.items[0].value;
-        }
-        if (this.items.length == 1) {
-          // this.stateDisabled = true;
-        }
-      } else {
-        this.$error("查询失败", res);
-      }
-      if (this.disabled !== undefined) {
-        this.stateDisabled = this.disabled;
-      }
-    });
+    this.querySamplings();
   },
-  methods: {},
+  methods: {
+    querySamplings() {
+      appAccoutService.page({ pageSize: 100, type: "sampling" }).then((res) => {
+        if (res.status == 200) {
+          for (let row of res.data.rows) {
+            if (row.ip != null && row.ip != "" && row.lastTime != null) {
+              this.items.push({
+                value: row.appId,
+                label: row.label,
+                description: row.description,
+              });
+            }
+          }
+
+          if(!this.currentValue) {
+            this.currentValue = this.items[0].value;
+          }
+          if (this.items.length == 1) {
+            // this.stateDisabled = true;
+          }
+        } else {
+          this.$error("查询失败", res);
+        }
+        if (this.disabled !== undefined) {
+          this.stateDisabled = this.disabled;
+        }
+      });
+    },
+  },
   watch: {
     value: {
       handler(v) {
+        // 如果没值，那么在nextTick里修改currentValue的值，这才会触发watcher
+        if (this.ifUseDefaultValue && !v) {
+          this.$nextTick(() => {
+            this.currentValue = this.items[0]?.value;
+          });
+        }
+
         this.currentValue = v;
       },
       immediate: true,

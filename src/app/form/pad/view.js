@@ -80,14 +80,16 @@ export default {
       scriptUtils.elementScript(this.element, this.form, "blur", "", event, this.form.scripts, this.currentValue, this.getMode());
     },
     onChange(val, content) {
-      scriptUtils.elementScript(this.element, this.form, "change", val, content, this.form.scripts, this.currentValue, this.getMode());
-      console.log("change dirty", this.element.name);
+      let mode = this.getMode() // mode中有revalidateBodyForm这个选项，且为真，则change触发后，会重新校验表单
+      scriptUtils.elementScript(this.element, this.form, "change", val, content, this.form.scripts, this.currentValue, mode);
+      if(mode && mode.revalidateBodyForm) {
+        this.revalidateBodyForm()
+      }
       this.$emit("dirty", val);
     },
     onDirty() {
         this.$pageDirty = true;
         this.$emit("dirty", true);
-        console.log("bubble dirty", this.element.name);
     },
     $validate() {
       if (this.$refs.viewpad != null && this.$refs.viewpad.$validate != null && this.localHidden != true) {

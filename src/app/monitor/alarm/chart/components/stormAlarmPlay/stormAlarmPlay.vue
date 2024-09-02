@@ -38,12 +38,6 @@
           <hite-svg-theme icon="#icon-huanyuan" />
         </span>
       </el-tooltip>
-      <!-- 全屏 -->
-      <el-tooltip key="fullscreen" content="全屏" placement="bottom">
-        <span @click="clickToolItem('fullscreen')" class="tools-item">
-          <hite-svg-theme :icon="'#icon-quanping-1'" />
-        </span>
-      </el-tooltip>
 
       <!-- 对齐方式 -->
       <el-tooltip key="alignType" content="布局方式" placement="bottom">
@@ -153,20 +147,19 @@ import stormService from "@/api/monitor/netStormSetting.js";
 import resourceService from "@/api/cmdb/resourceService.js";
 import alarmService from "@/api/monitor/alarmService";
 import registryTopoNode from "@/app/monitor/topology/g6Assets/topoNode.js";
+import GuessStormSource from "../guessStormSource/index.vue";
 
+import { tooltip } from "./utils";
 import {
   alignOptions,
   layoutOptions,
   nodeLabelOptions,
   linkLabelOptions,
-} from "../../topology/constant.js";
+} from "@/app/monitor/topology/constant.js";
 import {
   formatEdgeLabel,
   getAlignType,
-} from "../../topology/g6Assets/utils.js";
-
-import GuessStormSource from "./components/guessStormSource/index.vue";
-import { tooltip } from "./stormAlarmPlayUtils.js";
+} from "@/app/monitor/topology/g6Assets/utils";
 
 export default {
   name: "HportalStormAlarmPlay",
@@ -216,7 +209,7 @@ export default {
           {
             name: "inPkt",
             type: "template",
-            label: "进广播包(pps)",
+            label: "入广播包(pps)",
             width: 120,
             sortable: true,
             sortMethod: (a, b) => {
@@ -294,7 +287,7 @@ export default {
     sliderValue(val) {
       if (val < this.playlist.length) {
         let lastTopoList = null;
-        if(this.playlist[val - 1]) {
+        if (this.playlist[val - 1]) {
           lastTopoList = this.getCurrentTopoAlarmStorm(this.playlist[val - 1]);
         }
         const topoList = this.getCurrentTopoAlarmStorm(this.playlist[val]);
@@ -628,6 +621,15 @@ export default {
         });
       }
 
+      //用户自己的数据，使用用户自己保存的
+      if (!positions && resTopoData.nodes) {
+        positions = resTopoData.nodes;
+      }
+
+      if (!translate) {
+        translate = [resTopoData.canvasX, resTopoData.canvasY];
+      }
+
       const nodeResourceIds = positions.map((item) => ({
         resourceId: item.resourceId,
       }));
@@ -659,7 +661,7 @@ export default {
           alarmCount: 0,
           style: {
             text: {
-              color: this.$$theme === "dark" ? "#fff" : "#000",
+              color: "#000",
             },
           },
         });
@@ -677,7 +679,7 @@ export default {
 
       const findCollectorId = this.playlist[0]?.stormDataList.find(
         (item) => item.server
-      ).resourceId;
+      )?.resourceId;
       const collectorNode = serverData.deviceList.find((item) => {
         return findCollectorId === item.id || item.id === -1;
       });
@@ -688,7 +690,7 @@ export default {
       const maxX = Math.max(...this.topoData.nodes.map((item) => item.x));
       const maxY = Math.max(...this.topoData.nodes.map((item) => item.y));
 
-      if (!resTopoData.nodes) {
+      if (!resTopoData.nodes && collectorNode) {
         // 保存过的不再继续加入
         this.topoData.nodes.push({
           id: collectorNode.id.toString(),
@@ -712,9 +714,11 @@ export default {
           },
         });
       } else {
-        const collector = this.topoData.nodes.find(
-          (item) => item.id === collectorNode.id.toString()
-        );
+        const collector = collectorNode
+          ? this.topoData.nodes.find(
+              (item) => item.id === collectorNode.id.toString()
+            )
+          : null;
         if (collector) {
           collector.img = img;
           collector.server = true;
@@ -762,8 +766,8 @@ export default {
 
       this.graph = new G6.Graph({
         container: "storm-play-topo",
-        width: width,
-        height: 500,
+        width: width - 100,
+        height: 430,
         linkCenter: true,
         defaultNode: {
           type: "topo-node",
@@ -850,6 +854,8 @@ export default {
           },
         },
         yAxis: {
+          name: "异常比例",
+          nameTextStyle: { align: "right" },
           type: "value",
           axisLine: {
             lineStyle: {
@@ -876,7 +882,7 @@ export default {
         tooltip: {
           show: true,
           trigger: "axis",
-          formatter: "{c}%",
+          formatter: "异常比例：{c}%",
         },
       };
 
@@ -1136,12 +1142,12 @@ export default {
 }
 .play-control {
   margin-top: -50px;
-  padding: 0 50px 20px;
   .slider {
     width: 87%;
-    margin-left: 87px;
+    margin-left: 140px;
   }
   .play-buttons {
+    margin-bottom: 20px;
     text-align: center;
     color: var(--basic-font-color);
     font-size: 24px;

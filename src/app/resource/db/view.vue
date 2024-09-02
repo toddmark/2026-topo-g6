@@ -8,7 +8,7 @@
         <hite-button v-permission="$ifLikeAdministrator() || [`cmdb:resource:${meta}:add`]" @click="toAdd">新增</hite-button>
         <!-- <hite-button v-if="object.monitorState === '1'" @click="openCredential">访问凭据</hite-button> -->
       </div>
-      <section class="main-content">
+      <section :class="['main-content', {'hide-meta': isNetWork}]">
         <form-body v-model="object" :form="form" :mode="mode" ref="form" :readonly="true"></form-body>
       </section>
     </section>
@@ -35,6 +35,15 @@
     height: 100%;
     ::v-deep .header-center {
       height: 100%;
+    }
+    &.hide-meta {
+      ::v-deep .header-center >.el-tabs__header.is-top {
+        .el-tabs__nav.is-top {
+          .el-tabs__item.is-top:last-of-type {
+            display: none;
+          }
+        }
+      }
     }
   }
 }

@@ -34,7 +34,7 @@
       <el-input textType="textarea" v-model="element.parameters.defaultValue" autosize></el-input>
     </el-form-item>
     <el-form-item label="长度">
-      <el-input-number v-model="element.parameters.max" :controls="true" :min="0" :max="Infinity"></el-input-number>
+      <el-input-number v-model="element.parameters.max" controls-position="right" :min="0" :max="Infinity"></el-input-number>
     </el-form-item>
     <el-form-item label="校验">
       <el-select v-model="element.parameters.validator" placeholder="请选择">
@@ -48,6 +48,9 @@
     </el-form-item>
     <el-form-item label="提示信息" v-if="element.parameters.validator == 'pattern'">
       <el-input textType="textarea" v-model="element.rules.currentValue[1].message" autosize></el-input>
+    </el-form-item>
+    <el-form-item label="单位">
+      <el-input v-model="element.parameters.unit"></el-input>
     </el-form-item>
   </el-form>
 </template>

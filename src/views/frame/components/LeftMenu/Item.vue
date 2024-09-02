@@ -1,5 +1,5 @@
 <template>
-  <el-menu-item :class="{ 'enable-open-tab': item.parameters.enableOpenTab }" :index="item.name" @click="toPage({ item })" v-if="showLeft">
+  <el-menu-item :class="{ 'enable-open-tab': enableOpenTab }" :index="item.name" @click="toPage({ item })" v-if="showLeft">
     <div class="mask" @click="(e) => clickMask({ e, item })"></div>
     <hite-img :code="item.icon" class="menu-text text-svg"
       style="transform: translateX(-200px);"
@@ -12,7 +12,7 @@
     <span class="menu-text text-title">{{ item.title }}</span>
   </el-menu-item>
   <el-tooltip v-else-if="!showLeft && level === 2" class="item" :effect="$$theme" :content="item.title" placement="right" :enterable="false">
-    <el-menu-item :class="{ 'enable-open-tab': item.parameters.enableOpenTab }" class="el-menu-item-hide-left" :index="item.name" @click="toPage({ item })">
+    <el-menu-item :class="{ 'enable-open-tab': enableOpenTab }" class="el-menu-item-hide-left" :index="item.name" @click="toPage({ item })">
       <div class="mask" @click="(e) => clickMask({ e, item })"></div>
       <hite-img :code="item.icon" class="menu-text text-svg"
         style="transform: translateX(-200px);"
@@ -50,7 +50,11 @@
     computed: {
       showLeft() {
         return store.getters.showLeftMenu
-      }
+      },
+      enableOpenTab() {
+        const { item } = this;
+        return item.type === "outer" && item.parameters.enableOpenTab;
+      },
     },
     watch:{
     },

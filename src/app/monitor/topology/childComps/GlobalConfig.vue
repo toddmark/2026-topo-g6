@@ -49,7 +49,11 @@
                     trigger="hover"
                     content="修改图元风格会对当前拓扑图所有图元生效。"
                   >
-                    <hite-svg-theme class="node-style-tip-icon" slot="reference" icon="#icon-a-ziyuan1" />
+                    <hite-svg-theme
+                      class="node-style-tip-icon"
+                      slot="reference"
+                      icon="#icon-a-ziyuan1"
+                    />
                   </el-popover>
                 </hite-form-item>
               </hite-col>
@@ -374,10 +378,15 @@ export default {
       allNodes.forEach((item) => {
         let model = item.getModel();
         let isSelect = item.hasState("selected");
+        const modelNew = {
+          width: nodeSize,
+          height: nodeSize,
+        };
         const configNew = {};
         configNew.fontSize = nodeFontSize;
         configNew.nodeLabelType = nodeLabelType;
-        model.config = {
+
+        modelNew.config = {
           ...model.config,
           ...configNew,
         };
@@ -386,32 +395,28 @@ export default {
         styleNew.text = {
           color: labelColor,
         };
-        model.style = {
+        modelNew.style = {
           ...model.style,
           ...styleNew,
         };
 
-        let modelNew = {};
-        modelNew = {
-          width: nodeSize,
-          height: nodeSize,
-        };
-
-        model = {
-          ...model,
-          ...modelNew,
-        };
-
-        if (isAll) {
-          this.graph.updateItem(item, model);
-        } else if (isSelect) {
-          this.graph.updateItem(item, model);
+        if (isAll || isSelect) {
+          model = {
+            ...model,
+            ...modelNew,
+          };
+          if (isAll) {
+            this.graph.updateItem(item, model);
+          } else if (isSelect) {
+            this.graph.updateItem(item, model);
+          }
         }
       });
 
       this.graph.getEdges().forEach((item) => {
         let isSelect = item.hasState("selected");
         let model = item.getModel();
+        const modelNew = {};
         const { config } = model;
 
         const styleNew = {};
@@ -421,7 +426,7 @@ export default {
           color: lineTextColor,
         };
 
-        model.style = {
+        modelNew.style = {
           ...model.style,
           ...styleNew,
         };
@@ -431,29 +436,30 @@ export default {
 
         configNew.fontSize = lineFontSize;
         configNew.linkLabelType = linkLabelType;
-        model.config = {
+        modelNew.config = {
           ...model.config,
           ...configNew,
         };
 
-        const modelNew = {};
         modelNew.shape = lineShape;
-        if (!config.disableLineShape) {
-          // 平行线不允许修改线形
-          model = {
-            ...model,
-            ...modelNew,
-          };
-        }
+        if (isAll || isSelect) {
+          if (!config.disableLineShape) {
+            // 平行线不允许修改线形
+            model = {
+              ...model,
+              ...modelNew,
+            };
+          }
 
-        const result = edgesToG6([model], this.form, this.graph, {
-          AlarmLevel: this.__getTopoAlarmLevel(),
-        })[0];
+          const result = edgesToG6([model], this.form, this.graph, {
+            AlarmLevel: this.__getTopoAlarmLevel(),
+          })[0];
 
-        if (isAll) {
-          this.graph.updateItem(item, result);
-        } else if (isSelect) {
-          this.graph.updateItem(item, result);
+          if (isAll) {
+            this.graph.updateItem(item, result);
+          } else if (isSelect) {
+            this.graph.updateItem(item, result);
+          }
         }
       });
 

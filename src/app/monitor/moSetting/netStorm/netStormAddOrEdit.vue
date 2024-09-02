@@ -49,7 +49,7 @@
                   <hite-col :span="12">
                     <hite-form-item label="规则状态">
                       <hite-switch
-                        :disabled="ifDetailMode"
+                        :disabled="ifDetailMode || ifEditMode"
                         v-model="form.enable"
                       />
                       <span v-if="!form.enable" class="red-column">停用</span>
@@ -234,7 +234,7 @@
                 <div class="header-show">
                   <span class="detect-info detect-info-total">合计</span>
                   <span class="detect-info"
-                    >设备：{{ this.realDeviceNum }}</span
+                    >资源：{{ this.realDeviceNum }}</span
                   >
                   <span class="detect-info">端口：{{ this.realPortNum }}</span>
                   <span class="detect-info"
@@ -321,7 +321,7 @@
               </hite-col>
 
               <hite-col v-show="form.inPktEnable" :span="12">
-                <hite-form-item label="最大进广播包(pps)">
+                <hite-form-item label="最大入广播包(pps)">
                   <hite-col :span="4">
                     <hite-input
                       :readonly="true"
@@ -355,7 +355,7 @@
               </hite-col>
 
               <hite-col v-show="form.inDiscardEnable" :span="12">
-                <hite-form-item label="最大进丢包数(pps)">
+                <hite-form-item label="最大入丢包数(pps)">
                   <hite-col :span="4">
                     <hite-input
                       :readonly="true"
@@ -389,7 +389,7 @@
               </hite-col>
 
               <hite-col v-show="form.collectorInPktEnable" :span="12">
-                <hite-form-item label="采集器进广播包(pps)">
+                <hite-form-item label="采集器入广播包(pps)">
                   <hite-input
                     class="float-collect"
                     v-model="testResultForm.collectorServerInPkt"

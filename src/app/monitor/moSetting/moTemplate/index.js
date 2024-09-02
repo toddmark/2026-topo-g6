@@ -344,7 +344,7 @@ export default {
     delAlarmRule(row) {
       let findIndex = this.form.detectors.findIndex(item => {
         // if(typeof row.id != 'undefined') {
-          return row.id = item.id
+          return row.id === item.id
         // } else {
         //   return row.ruleId = item.ruleId
         // }
@@ -355,7 +355,7 @@ export default {
       if(this.alarmRulePage[row.indicator.name] && this.alarmRulePage[row.indicator.name].length > 0 ) {
         findIndex = this.alarmRulePage[row.indicator.name].findIndex(item => {
           // if(typeof row.id != 'undefined') {
-            return row.id = item.id
+            return row.id === item.id
           // } else {
           //   return row.ruleId = item.ruleId
           // }
@@ -746,8 +746,14 @@ export default {
         }
 
       }
+      console.log('this.activeIndicator:', this.activeIndicator);
+      const indicatorRow = this.indicatorPage.find(item => item.indicator === this.activeIndicator)
+      let catInterval = 15
+      if(indicatorRow && indicatorRow.interval < catInterval) {
+        catInterval = indicatorRow.interval
+      }
       selection.forEach(item => {
-        item.catInterval = 15
+        item.catInterval = catInterval
         this.alarmRulePage[this.activeIndicator].push(item)
       })
       // const indicatorRow = this.indicatorPage.find(ip => ip.indicator == this.activeIndicator)

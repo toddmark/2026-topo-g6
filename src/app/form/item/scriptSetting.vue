@@ -57,6 +57,7 @@ export default {
           if (val == "form") {
             this.methods.push("beforeLoad");
             this.methods.push("onLoad");
+            this.methods.push("validate");
           } else {
             let config = warehouse.getConfig(val);
             let ks = config.scripts;

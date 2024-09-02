@@ -21,13 +21,11 @@
             <template #headers>
               <hite-button
                 key="add"
-                permission="knowledge:content:add"
                 @click="addPerson"
                 >新增</hite-button
               >
               <hite-button
                 key="delete"
-                permission="knowledge:content:del"
                 @click="batchDelPerson"
                 >删除</hite-button
               >

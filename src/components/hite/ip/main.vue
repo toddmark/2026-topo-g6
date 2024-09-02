@@ -47,7 +47,8 @@
         ip1: '',
         ip2: '',
         ip3: '',
-        ip4: ''
+        ip4: '',
+        innerValue: "",
       }
     },
     created() {
@@ -59,13 +60,14 @@
     },
     watch: {
       value() {
-        if (this.value == null || this.value === "") {
-          this.ip1 = ''
-          this.ip2 = ''
-          this.ip3 = ''
-          this.ip4 = ''
+        const ifInnerValueEmpty = this.__isEmptyStrOrNull(this.innerValue);
+        const ifValueEmpty = this.__isEmptyStrOrNull(this.value);
+        if (ifInnerValueEmpty && ifValueEmpty) {
           return;
         }
+
+        this.innerValue = this.value;
+
         const vs = this.value? this.value.split('.'): []
         this.ip1 = vs[0]||''
         this.ip2 = vs[1]||''
@@ -141,6 +143,8 @@
         } else {
           val = null;
         }
+
+        this.innerValue = val;
 
         this.$emit("change", val);
         this.validateOnChange(val);

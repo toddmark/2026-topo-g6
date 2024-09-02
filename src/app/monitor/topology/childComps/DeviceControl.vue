@@ -188,10 +188,7 @@
                   <hite-col
                     :span="6"
                     v-if="
-                      [
-                        'ssh',
-                        'telnet',
-                      ].includes(credentialData[item].protocol)
+                      ['ssh', 'telnet'].includes(credentialData[item].protocol)
                     "
                   >
                     <hite-form-item
@@ -690,9 +687,7 @@ export default {
       ) {
         protocolInputType[`${option.value}User`] = "password";
         protocolInputType[`${option.value}Pwd`] = "password";
-        if(["ssh", "telnet"].includes(
-          option.value
-        )) {
+        if (["ssh", "telnet"].includes(option.value)) {
           protocolInputType[`${option.value}EnablePwd`] = "password";
         }
       } else {
@@ -1254,6 +1249,10 @@ export default {
 
     closeDialog() {
       this.visible = false;
+      this.credentialData = {
+        ssh: { parameters: {} },
+        telnet: { parameters: {} },
+      };
     },
 
     reconnect({ id, credentialId, type }) {
@@ -1406,13 +1405,14 @@ export default {
 ::v-deep .el-tabs__nav-prev {
   line-height: 32px;
 }
+
 .control {
   &-tab {
     padding: 4px 8px;
-  }
-  &-tip {
-    margin-bottom: 10px;
-    background: var(--el-collapse-item__header-bg);
+    .control-tip {
+      margin-bottom: 10px;
+      background: var(--el-collapse-item__header-bg);
+    }
   }
 }
 .tabs {

@@ -71,14 +71,6 @@ export default {
       const { stormNodeConfigList } = this;
       return getRealPortNum({ stormNodeConfigList });
     },
-    device() {
-      const { stormNodeConfigList, form } = this;
-      return getDevice({ stormNodeConfigList, form });
-    },
-    port() {
-      const { stormNodeConfigList, form } = this;
-      return getPort({ stormNodeConfigList, form });
-    },
     allVlanList() {
       const { stormNodeConfigList } = this;
       return getAllVlanList({ stormNodeConfigList });
@@ -93,15 +85,15 @@ export default {
     },
     // 是否是新增模式
     ifAddMode() {
-      return this.$route.name.includes("Add");
+      return this.$route.name?.includes("Add");
     },
     // 是否是编辑模式
     ifEditMode() {
-      return this.$route.name.includes("Edit");
+      return this.$route.name?.includes("Edit");
     },
     // 是否是详情只读模式
     ifDetailMode() {
-      return this.$route.name.includes("Preview");
+      return this.$route.name?.includes("Preview");
     },
     ifShowResourceIndicator() {
       return resourceIndicatorKeys.some((key) => Boolean(this.form[key]));
@@ -289,10 +281,10 @@ export default {
         }
       };
 
-      this.form.collectorCount = this.device + this.port;
+      this.form.collectorCount = this.realDeviceNum + this.realPortNum;
       this.form.stormNodeConfigList = this.stormNodeConfigList;
-      this.form.deviceCount = this.device;
-      this.form.portCount = this.port;
+      this.form.deviceCount = this.realDeviceNum;
+      this.form.portCount = this.realPortNum;
       this.form.vlanCount = this.vlan;
 
       this.$refs.form.validate((valid) => {

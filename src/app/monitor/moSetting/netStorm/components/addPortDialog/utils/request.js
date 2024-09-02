@@ -32,7 +32,9 @@ export const queryPortList = async ({ vm, resourceId, selected = {} }) => {
             item.portIndex = item.index;
             return item;
           });
-        result.list = portList.filter((port) => !selected.includes(port.id));
+        result.list = portList.filter(
+          (port) => !selected.includes(port.portIndex)
+        );
         result.res = res;
       } else {
         this.$error("读取失败", res);

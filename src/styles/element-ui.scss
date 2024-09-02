@@ -1633,7 +1633,7 @@ button.el-picker-panel__icon-btn {
         background: transparent;
       }
 
-      &.btn-quicknext {
+      &.btn-quicknext, &.btn-quickprev {
         height: 32px;
         line-height: 32px;
       }

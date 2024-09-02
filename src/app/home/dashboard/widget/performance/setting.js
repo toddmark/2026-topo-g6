@@ -90,7 +90,6 @@ export default {
         timeRange: '1',
         fewHours: 1,
         dateTimeRange: [],
-        pk: null,
         indicatorPageSelected: []
       },
       rules: {
@@ -131,16 +130,8 @@ export default {
         resourceId: null
       },
       pickerOptions: {
-        onPick: ({ maxDate, minDate }) => {
-          this.pk = minDate;
-        },
-        disabledDate: (time) => {
-          if (!this.pk == null) {
-            return false;
-          } else if ((time - this.pk) > 3 * 24 * 60 * 60 * 1000) {
-            return true;
-          }
-          return false;
+        disabledDate(time) {
+          return time.getTime() > Date.now();
         },
       },
       resource: {

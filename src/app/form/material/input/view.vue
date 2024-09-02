@@ -8,7 +8,9 @@
       <el-input v-else-if="localParameters.inputType == 'password'" v-model="shell.currentValue"
         :disabled="localReadonly" @focus="onFocus" @blur="onBlur" @change="onChange" :style="localStyle"
         :maxlength="maxlength" show-password></el-input>
-      <el-input v-else v-model="shell.currentValue" :disabled="localReadonly" @focus="onFocus" @blur="onBlur"
+      <el-input v-else-if="localReadonly" :value="formatValue" disabled @focus="onFocus" @blur="onBlur"
+        @change="onChange" :style="localStyle" :maxlength="maxlength"></el-input>
+      <el-input v-else v-model="shell.currentValue" @focus="onFocus" @blur="onBlur"
         @change="onChange" :style="localStyle" :maxlength="maxlength"></el-input>
     </hite-form-item>
   </hite-form>
@@ -17,6 +19,7 @@
 <script>
 import viewMixins from "@/app/form/material/viewMixins.js";
 import mixins from "@/app/form/material/mixins.js";
+import scriptUtils from "@/app/form/service/scriptUtils";
 
 export default {
   mixins: [mixins, viewMixins],
@@ -89,14 +92,26 @@ export default {
               reject(info);
             }
           })
-            .catch((res, info) => {
-              reject(res);
-            });
         } else {
           resolve(true);
         }
       });
     },
+    selectValidate(rule, value, callback) {
+      if(this.element.scripts && this.element.scripts["validate"] && this.element.scripts["validate"].script) {
+        const p = new Promise((resolve, reject) => {
+          new Function("value", "form", "formValue", "mode", "utils", "resolve", "reject",
+          this.element.scripts["validate"].script)(this.shell.currentValue, this.form, this.data, this.mode, scriptUtils.getUtils(), resolve, reject)
+        })
+        p.then(() => {
+          callback()
+        }).catch(e => {
+          callback(new Error(e));
+        })
+      } else {
+        callback()
+      }
+    }
   },
   computed: {
     autosize() {
@@ -115,6 +130,15 @@ export default {
           rules.currentValue[0].required = true;
         }
       }
+      if(this.element.scripts && this.element.scripts["validate"] && this.element.scripts["validate"].script) {
+        if(!rules.currentValue) {
+          rules.currentValue = []
+        }
+        rules.currentValue.push({
+          validator: this.selectValidate,
+          trigger: 'change'
+        })
+      }
       return rules;
     },
     maxlength() {
@@ -122,6 +146,28 @@ export default {
         return this.localParameters.max;
       }
       return null;
+    },
+    label() {
+      if (this.labelPosition == "hidden") {
+        return "";
+      } else {
+        if(this.localReadonly) {
+          return this.element.label
+        } else {
+          return this.element.parameters.unit != null && this.element.parameters.unit !== ''? this.element.label + '('+ this.element.parameters.unit +')': this.element.label;
+        }
+      }
+    },
+    formatValue() {
+      if(this.localReadonly) {
+        if(this.element.parameters.unit != null && this.element.parameters.unit !== '' && this.shell.currentValue != null && this.shell.currentValue !== '') {
+          return this.__tFormatUnit({value: this.shell.currentValue, unit: this.element.parameters.unit})
+        } else {
+          return this.shell.currentValue
+        }
+      } else {
+        return this.shell.currentValue
+      }
     }
   },
 };

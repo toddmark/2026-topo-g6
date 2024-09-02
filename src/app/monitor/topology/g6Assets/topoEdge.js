@@ -104,7 +104,7 @@ const TopoEdge = (options, unregister) => {
     // 告警动画处理
     const alarmCircle = shape.getPoint(0.5);
 
-    if (alarmCount >= 0 && mode === 'default') {
+    if (alarmCount > 0 && mode === 'default') {
 
       // alarmLevel = 0 气泡
       if (maxLevel && maxLevel >= alarmLevel) {

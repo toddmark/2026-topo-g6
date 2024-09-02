@@ -481,7 +481,7 @@ export default {
               if (item.inPktException) {
                 result.push({
                   ...originData,
-                  indicator: "最大进广播包",
+                  indicator: "最大入广播包",
                   value: `${item.inPkt ? item.inPkt + "pps" : "--"}`,
                 });
               }

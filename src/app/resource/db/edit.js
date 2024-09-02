@@ -1,7 +1,6 @@
 import formService from "@/api/form/formService.js";
 import formDataService from "@/api/form/formDataService.js";
 import formBody from "@/app/form/running/body.vue";
-import { debounce } from "lodash";
 
 export default {
   components: {
@@ -16,16 +15,18 @@ export default {
       formName: "",
       meta: "",
       form: {},
-      object: null
+      object: null,
+      isNetWork: false
     };
   },
   created() {
     this.meta = this.$route.params.meta
     this.formName = this.__getMetaForm(this.meta, "RESOURCE", "config");
     this.id = this.$route.params.id;
+    this.isNetWork = this.__isMeta(this.meta, 'network')? true: false
     this.getDetail().then(() => {
       this.$nextTick(() => {
-        this.$watchPropsChange(['form', 'object'] )
+        this.$watchPropsChange(['object'] )
       })
     })
   },
@@ -93,19 +94,25 @@ export default {
               })
             })
           } else {
-            // this.$message.error(res.message);
-            this.$errorTip(res.message)
+            this.$errorTip("保存失败:" +res.message);
           }
         }).catch(err => {
-          // this.$message.error("保存失败");
-          this.$errorTip("保存失败");
+          this.$errorTip("保存失败：" + err);
           console.log(err);
         })
       }).catch(err => {
-        // this.$message.error("保存失败");
-        this.$errorTip("保存失败");
+        if(typeof err === 'object' && err.noticeMode && err.noticeMode === 'form') {
+          this.$errorTip("保存失败：" + err.message);
+        }
         console.log(err);
       })
-    }
+    },
+    onDirty() {
+      if (this.ifAfterFirstTimeDirty) {
+        this.unsave = true;
+      } else {
+        this.ifAfterFirstTimeDirty = true;
+      }
+    },
   },
 };

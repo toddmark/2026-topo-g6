@@ -25,7 +25,7 @@ export default {
         this.form = res.data;
         this.formName = name;
         setTimeout(() => {
-          this.$watchPropsChange(['form', 'object'] )
+          this.$watchPropsChange(['object'] )
         }, 0)
       } else {
         // this.$message.error("加载表单失败:" + res.message);
@@ -64,12 +64,14 @@ export default {
           }else{
             this.$errorTip("保存失败:" +res.message);
           }
-          debugger;
         }).catch(err => {
-          this.$errorTip("保存失败");
+          this.$errorTip("保存失败：" + err);
           console.log(err);
         })
       }).catch(err => {
+        if(typeof err === 'object' && err.noticeMode && err.noticeMode === 'form') {
+          this.$errorTip("保存失败：" + err.message);
+        }
         console.log(err);
       })
     }

@@ -1,4 +1,5 @@
 import stormService from "@/api/monitor/netStormSetting.js";
+import { timeoutPromise } from "@/utils/index";
 
 export default {
   name: "GuessStormSource",
@@ -14,6 +15,7 @@ export default {
       mid: "",
       low: "",
       ifShow: false,
+      duration: 500,
     };
   },
   created() {
@@ -50,11 +52,26 @@ export default {
         this.low = result.data.low.join(", ");
       }
     },
+    show() {
+      this.ifShow = true;
+    },
+    async close() {
+      this.ifShow = false;
+
+      // 等待动画完成
+      await timeoutPromise({ timeout: this.duration });
+      const domContent = this.$refs.content;
+      domContent.scrollTop = 0;
+    },
     handleImageClick() {
-      this.ifShow = !this.ifShow;
+      if (this.ifShow) {
+        this.close();
+      } else {
+        this.show();
+      }
     },
     handleClose() {
-      this.ifShow = false;
+      this.close();
     },
   },
 };

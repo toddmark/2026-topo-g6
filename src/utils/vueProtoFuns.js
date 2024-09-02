@@ -149,6 +149,19 @@ export default {
     }
     return
   },
+  findFormBody(vc) {
+    if(vc && vc.myName === 'formBody') {
+      return vc
+    }
+    if(!vc.$parent) {
+      return
+    }
+    return this.findFormBody(vc.$parent)
+  },
+  revalidateBodyForm() {
+    const formBody = this.findFormBody(this)
+    formBody.resetValidateForm()
+  },
   dispatch(componentName, eventName, params) {
     var parent = this.$parent || this.$root;
     var name = parent.$options.componentName;
@@ -251,6 +264,9 @@ export default {
     }
 
     return value != null && value !== "";
+  },
+  __isEmptyStrOrNull(value) {
+    return value == null || value === "";
   },
 
   __getMetaClass(name, template) {
@@ -510,7 +526,7 @@ export default {
     if (time2 == null) {
       time2 = parseInt(new Date().getTime());
     }
-    if(time2 < time1) {
+    if(time2 <= time1) {
       return "0秒"
     }
     let now = Math.ceil((time2 - time1) / 1000); // 测试要求秒往上取整

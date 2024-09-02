@@ -93,9 +93,6 @@ export default {
               reject(info);
             }
           })
-            .catch((res, info) => {
-              reject(res);
-            });
         } else {
           resolve(true);
         }

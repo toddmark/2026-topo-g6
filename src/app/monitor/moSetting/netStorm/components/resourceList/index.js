@@ -1,4 +1,4 @@
-import { trimString } from "@/utils/index";
+import { splitString, trimString } from "@/utils/index";
 import PortList from "../portList/index.vue";
 import AddResourceDialog from "../addResourceDialog/index.vue";
 import { getResourceTableConfig } from "./utils/config";
@@ -55,6 +55,25 @@ export default {
           list.push(value);
           record.set(value, true);
         }
+      });
+
+      record = null;
+
+      return list.join("，");
+    },
+    joinVlanValues({ portList, key }) {
+      const list = [];
+      let record = new Map();
+
+      portList.forEach((item) => {
+        const vlans = splitString({ data: trimString(item[key]) });
+
+        vlans.forEach((vlan) => {
+          if (vlan != "" && !record.has(vlan)) {
+            list.push(vlan);
+            record.set(vlan, true);
+          }
+        });
       });
 
       record = null;

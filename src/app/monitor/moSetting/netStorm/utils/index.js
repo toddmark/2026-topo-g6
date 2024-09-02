@@ -1,4 +1,4 @@
-import { trimString } from "@/utils/index";
+import { splitString, trimString } from "@/utils/index";
 import {
   IN_PKT_ENABLE,
   OUT_PKT_ENABLE,
@@ -61,11 +61,14 @@ export const getAllVlanList = ({ stormNodeConfigList }) => {
 
   const allVlanList = stormNodeConfigList.reduce((allVlanList, resource) => {
     resource.portList.forEach((item) => {
-      const value = trimString(item.portVlan);
-      if (value != "" && !record.has(value)) {
-        allVlanList.push(value);
-        record.set(value, true);
-      }
+      const vlans = splitString({ data: trimString(item.portVlan) });
+
+      vlans.forEach((vlan) => {
+        if (vlan != "" && !record.has(vlan)) {
+          allVlanList.push(vlan);
+          record.set(vlan, true);
+        }
+      });
     });
 
     return allVlanList;

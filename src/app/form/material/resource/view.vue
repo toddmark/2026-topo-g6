@@ -96,9 +96,6 @@ export default {
               reject(info);
             }
           })
-            .catch((res, info) => {
-              reject(res);
-            });
         } else {
           console.log("yyyy")
           resolve(true);

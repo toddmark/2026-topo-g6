@@ -16,7 +16,9 @@
             {{ joinValues({ portList: scope.row.portList, key: "portLabel" }) }}
           </template>
           <template v-else-if="scope.column.name == 'portVlan'">
-            {{ joinValues({ portList: scope.row.portList, key: "portVlan" }) }}
+            {{
+              joinVlanValues({ portList: scope.row.portList, key: "portVlan" })
+            }}
           </template>
         </template>
         <template v-slot:expand="expand">

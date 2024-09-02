@@ -64,34 +64,32 @@
                     <div class="rightsideBody" slot="rightside">
                       <section class="right-flexible-wrapper">
                         <div class="form-wrapper" v-if="current != null">
-                          <el-scrollbar>
-                            <hite-main-table ref="table" v-if="tableLoaded" v-model="tableConfig" :page="page"
-                              @load="loadPage" style="height: calc(100vh - 480px);">
-                              <template #headers>
-                                <hite-button
-                                  :loading="importProgressData.loading"
-                                  @click="batchImport"
-                                  >入库</hite-button
+                          <hite-main-table ref="table" v-if="tableLoaded" v-model="tableConfig" :page="page"
+                            @load="loadPage" style="height: calc(100vh - 480px);">
+                            <template #headers>
+                              <hite-button
+                                :loading="importProgressData.loading"
+                                @click="batchImport"
+                                >入库</hite-button
+                              >
+                              <div
+                                v-if="importProgressData.showProgress"
+                                class="import-progress"
+                              >
+                                <i v-if="importProgressData.loading" class="el-icon-loading"></i>
+                                <span v-if="importProgressData.total > 0"
+                                  >当前共{{
+                                    importProgressData.total
+                                  }}个资源执行入库，</span
                                 >
-                                <div
-                                  v-if="importProgressData.showProgress"
-                                  class="import-progress"
+                                <span
+                                  >已成功入库{{
+                                    importProgressData.successCount
+                                  }}个</span
                                 >
-                                  <i v-if="importProgressData.loading" class="el-icon-loading"></i>
-                                  <span v-if="importProgressData.total > 0"
-                                    >当前共{{
-                                      importProgressData.total
-                                    }}个资源执行入库，</span
-                                  >
-                                  <span
-                                    >已成功入库{{
-                                      importProgressData.successCount
-                                    }}个</span
-                                  >
-                                </div>
-                              </template>
-                            </hite-main-table>
-                          </el-scrollbar>
+                              </div>
+                            </template>
+                          </hite-main-table>
                         </div>
                       </section>
                     </div>

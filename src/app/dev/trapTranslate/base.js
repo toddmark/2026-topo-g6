@@ -1,16 +1,14 @@
 import {debounce} from "lodash";
+import HiteSelect from "@/components/hite/select/main.vue";
 
 export default {
   name: 'trapTranslateBase',
-  components: {},
+  components: {HiteSelect},
   props: ["form", "readonlyList"],
   data() {
     return {
       rules: {
         label: [
-          {required: true, message: '不能为空', trigger: 'blur'}
-        ],
-        oid: [
           {required: true, message: '不能为空', trigger: 'blur'}
         ]
       }

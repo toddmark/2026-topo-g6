@@ -12,15 +12,31 @@
         <i class="iconfont hite-msg">&#xe6c6;</i>
       </div>
     </el-tooltip>
-    <el-card v-show="show" class="msg-card" :body-style="{ padding: '10px 0px 0px 0px' }" ref="msgCard" v-loading="ifLoadingMessage">
+    <el-card
+      v-show="show"
+      class="msg-card"
+      :body-style="{ padding: '10px 0px 0px 0px' }"
+      ref="msgCard"
+      v-loading="ifLoadingMessage"
+    >
       <div slot="header" class="msg-header">
         <div class="msg-header-item">
           <i class="icon-item iconfont" title="全部已读">&#xe636;</i>
-          <hite-button class="operation-btn operation-btn-read-all" type="text" @click="readAll">全部已读</hite-button>
+          <hite-button
+            class="operation-btn operation-btn-read-all"
+            type="text"
+            @click="readAll"
+            >全部已读</hite-button
+          >
         </div>
         <div class="msg-header-item">
           <i class="icon-item iconfont" title="全部消息">&#xe635;</i>
-          <hite-button class="operation-btn operation-btn-message" type="text" @click="toAll">全部消息</hite-button>
+          <hite-button
+            class="operation-btn operation-btn-message"
+            type="text"
+            @click="toAll"
+            >全部消息</hite-button
+          >
         </div>
       </div>
       <div class="msg-body">
@@ -29,16 +45,10 @@
             <div class="msg-content">
               <div class="msg-content-row" @click="() => clickMsg(item)">
                 <div class="msg-content-icon">
-                  <svg-icon
-                    class="message-icon"
-                    :icon-class="getIconClass(item)"
-                  ></svg-icon>
+                  <i class="iconfont" v-html="getIconUnicode(item)"></i>
                 </div>
                 <div class="msg-content-text">
                   <div class="msg-content-text-row">
-                    <span class="content-label"
-                      >{{ getContentLabel(item) }}消息：</span
-                    >
                     <hite-tooltip
                       effect="dark"
                       :content="item.content.content"
@@ -51,8 +61,7 @@
                     </hite-tooltip>
                   </div>
                   <div class="msg-content-text-row">
-                    <span class="content-label">消息时间：</span
-                    ><span>{{ item.time }}</span>
+                    <span>{{ item.time }}</span>
                   </div>
                 </div>
               </div>
@@ -65,9 +74,7 @@
             <div class="no-msg-icon">
               <svg-icon class="no-new-msg" icon-class="no-new-msg"></svg-icon>
             </div>
-            <div class="no-msg-text">
-              没有新消息
-            </div>
+            <div class="no-msg-text">没有新消息</div>
           </div>
         </div>
       </div>
@@ -79,16 +86,30 @@
         </p>
       </div>
     </el-card>
-    <audio ref="alarmAudio" :loop="false" src="/static/media/alarm-baritone.mp3" preload="auto"></audio>
-    <audio ref="reportAudio" :loop="false" src="/static/media/ding.mp3" preload="auto"></audio>
-    <hite-beeper type="websocket" :topics="topic" @beep="loadTotal"></hite-beeper>
+    <audio
+      ref="alarmAudio"
+      :loop="false"
+      src="/static/media/alarm-baritone.mp3"
+      preload="auto"
+    ></audio>
+    <audio
+      ref="reportAudio"
+      :loop="false"
+      src="/static/media/ding.mp3"
+      preload="auto"
+    ></audio>
+    <hite-beeper
+      type="websocket"
+      :topics="topic"
+      @beep="loadTotal"
+    ></hite-beeper>
   </div>
 </template>
 
 <script>
 import userService from "@/api/userService";
-import alarmService from '@/api/monitor/alarmService.js'
-import reportItemsService from '@/api/report/reportItems/reportItemsService.js';
+import alarmService from "@/api/monitor/alarmService.js";
+import reportItemsService from "@/api/report/reportItems/reportItemsService.js";
 import configUpdateLogService from "@/api/operation/configUpdateLogService";
 import { getObject, getArray, tryParse } from "@/utils/index";
 import { hasClassInAncestors } from "@/utils/dom";
@@ -99,50 +120,48 @@ const CONFIG_TYPE = "3";
 const msgTypeMap = {
   [ALARM_TYPE]: {
     label: "告警",
-    iconClass: "message-alarm",
+    unicode: "&#xe6d8;",
   },
   [REPORT_TYPE]: {
     label: "报表",
-    iconClass: "message-report",
+    unicode: "&#xe61e;",
   },
   [CONFIG_TYPE]: {
     label: "配置",
-    iconClass: "message-config",
+    unicode: "&#xe6d9;",
   },
 };
 
 export default {
-  components: {
-  },
+  components: {},
   data() {
     return {
       show: false,
       list: [],
       count: 0,
       topic: "notice_message_" + this.$store.getters.userInfo.id,
-      theme: 'dark',
+      theme: "dark",
       ifLoadingCount: false,
       ifLoadingMessage: false,
-    }
+    };
   },
-  computed: {
-  },
+  computed: {},
   created() {
     this.loadTotal();
   },
   mounted() {
-    this.theme = window.localStorage.getItem('theme') || 'light'
-    window.addEventListener("themeChange", this.setItemEventHandler)
-    window.addEventListener('click', this.windowClickHandler)
+    this.theme = window.localStorage.getItem("theme") || "light";
+    window.addEventListener("themeChange", this.setItemEventHandler);
+    window.addEventListener("click", this.windowClickHandler);
   },
   beforeDestroy() {
-    window.removeEventListener("themeChange", this.setItemEventHandler)
-    window.removeEventListener('click', this.windowClickHandler)
+    window.removeEventListener("themeChange", this.setItemEventHandler);
+    window.removeEventListener("click", this.windowClickHandler);
   },
   methods: {
     setItemEventHandler(e) {
       if (e.key === "theme") {
-        this.theme = e.newValue
+        this.theme = e.newValue;
       }
     },
     windowClickHandler(e) {
@@ -153,7 +172,7 @@ export default {
       }
 
       if (!this.$refs.msgCard.$el.contains(e.target)) {
-        this.show = false
+        this.show = false;
       }
     },
     async setShow() {
@@ -163,36 +182,44 @@ export default {
         this.show = true;
         this.ifLoadingMessage = true;
         try {
-          this.loadTotal()
+          this.loadTotal();
           await this.loadList();
-        } catch(err) {
+        } catch (err) {
           console.error(err);
         }
         this.ifLoadingMessage = false;
       }
     },
-    loadList(){
-      let params = { pageNum: 1, pageSize: 100, status:"2", sort: { column: "updatedTime", order: "desc" } };
-      return userService.pageMessage(params).then(res => {
-        if (res.status == 200) {
-          for(let row of res.data.rows){
-            let content = {};
-            try{
-              content = JSON.parse(row.content);
-            }catch(ex){
-              console.log(ex);
+    loadList() {
+      let params = {
+        pageNum: 1,
+        pageSize: 100,
+        status: "2",
+        sort: { column: "updatedTime", order: "desc" },
+      };
+      return userService
+        .pageMessage(params)
+        .then((res) => {
+          if (res.status == 200) {
+            for (let row of res.data.rows) {
+              let content = {};
+              try {
+                content = JSON.parse(row.content);
+              } catch (ex) {
+                console.log(ex);
+              }
+              row.content = content;
             }
-            row.content = content;
+            this.list = res.data.rows;
+          } else {
+            // this.$message.error("读取消息失败：" + res.message);
+            this.$errorTip("读取消息失败：" + res.message);
+            console.log(res);
           }
-          this.list = res.data.rows;
-        } else {
-          // this.$message.error("读取消息失败：" + res.message);
-          this.$errorTip("读取消息失败：" + res.message);
-          console.log(res);
-        }
-      }).catch(err => {
-        console.log(err);
-      })
+        })
+        .catch((err) => {
+          console.log(err);
+        });
     },
     loadTotal(data) {
       if (data) {
@@ -215,17 +242,21 @@ export default {
 
       this.ifLoadingCount = true;
 
-      userService.getMessageCount().then(res => {
-        if (res.status == 200) {
-          this.count = res.data;
-        } else {
-          console.log(res);
-        }
-      }).catch(err => {
-        console.log(err);
-      }).finally(() => {
-        this.ifLoadingCount = false;
-      })
+      userService
+        .getMessageCount()
+        .then((res) => {
+          if (res.status == 200) {
+            this.count = res.data;
+          } else {
+            console.log(res);
+          }
+        })
+        .catch((err) => {
+          console.log(err);
+        })
+        .finally(() => {
+          this.ifLoadingCount = false;
+        });
     },
     clickMsg(item) {
       userService
@@ -253,11 +284,11 @@ export default {
         });
     },
     afterClickMsg(item) {
-      alarmService.getAlarm(item.messageId).then(res => {
+      alarmService.getAlarm(item.messageId).then((res) => {
         if (res.status == 200) {
-          if(!res.data) {
+          if (!res.data) {
             this.$errorTip("告警已删除");
-            return
+            return;
           }
           this.$toPage({
             name: "alarmDetail",
@@ -265,16 +296,16 @@ export default {
           });
         } else {
           // this.$message.error(res.message);
-          this.$errorTip(res.message)
+          this.$errorTip(res.message);
         }
-      })
+      });
     },
     afterClickReportMsg(item) {
-      reportItemsService.queryReportItemsById(item.messageId).then(res => {
+      reportItemsService.queryReportItemsById(item.messageId).then((res) => {
         if (res.status == 200) {
-          if(!res.data) {
+          if (!res.data) {
             this.$errorTip("报表已删除");
-            return
+            return;
           }
           if (item.content.executeOriginalStatus == "2") {
             this.$toPage({
@@ -284,10 +315,9 @@ export default {
           }
         } else {
           // this.$message.error(res.message);
-          this.$errorTip(res.message)
+          this.$errorTip(res.message);
         }
-      })
-
+      });
     },
     afterClickConfigMsg(item) {
       configUpdateLogService
@@ -310,26 +340,29 @@ export default {
           }
         });
     },
-    readAll(){
-      userService.readAllMessage().then(res => {
-        if (res.status == 200) {
-          this.count = 0;
-        } else {
-          // this.$message.error("全部已读失败：" + res.message);
-          this.$errorTip("全部已读失败：" + res.message);
-          console.log(res);
-        }
-      }).catch(err => {
-        console.log(err);
-      })
+    readAll() {
+      userService
+        .readAllMessage()
+        .then((res) => {
+          if (res.status == 200) {
+            this.count = 0;
+          } else {
+            // this.$message.error("全部已读失败：" + res.message);
+            this.$errorTip("全部已读失败：" + res.message);
+            console.log(res);
+          }
+        })
+        .catch((err) => {
+          console.log(err);
+        });
     },
-    toAll(){
+    toAll() {
       this.show = false;
       this.$toPage("message");
     },
-    getIconClass(item) {
+    getIconUnicode(item) {
       const config = msgTypeMap[item.type];
-      return config ? config.iconClass : "message-notice";
+      return config ? config.unicode : "";
     },
     getContentLabel(item) {
       const config = msgTypeMap[item.type];
@@ -343,30 +376,33 @@ export default {
       });
     },
     closeMsg(item) {
-      userService.readMessage(item.id).then(res => {
-        if (res.status == 200) {
-          this.loadTotal()
-          this.loadList()
-        } else {
-          // this.$message.error("已读消息失败：" + res.message);
-          this.$errorTip("已读消息失败：" + res.message);
-          console.log(res);
-        }
-      }).catch(err => {
-        console.log(err);
-      })
-    }
+      userService
+        .readMessage(item.id)
+        .then((res) => {
+          if (res.status == 200) {
+            this.loadTotal();
+            this.loadList();
+          } else {
+            // this.$message.error("已读消息失败：" + res.message);
+            this.$errorTip("已读消息失败：" + res.message);
+            console.log(res);
+          }
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+    },
   },
   watch: {
     count: {
-      handler(val){
+      handler(val) {
         if (val === 0) {
           this.list = [];
         }
-      }
-    }
-  }
-}
+      },
+    },
+  },
+};
 </script>
 
 <style lang="scss">
@@ -379,7 +415,7 @@ export default {
       border: none;
       top: 6px;
       right: 8px;
-      background-color: #F84040;
+      background-color: #f84040;
     }
   }
   .msg-wrapper {
@@ -390,7 +426,7 @@ export default {
     cursor: pointer;
     .hite-msg {
       font-size: 20px;
-      color: #FFFFFF;
+      color: #ffffff;
     }
   }
 
@@ -431,7 +467,7 @@ export default {
         display: flex;
         align-items: center;
         .operation-btn {
-          margin-left: 3px;
+          margin-left: 2px;
           padding: 0;
           height: 22px;
           line-height: 22px;
@@ -457,7 +493,7 @@ export default {
           margin-bottom: 8px;
         }
         .msg-content {
-          padding: 8px 23px 8px 16px;
+          padding: 8px 23px 8px 7px;
           border-radius: 4px;
           position: relative;
           background-color: var(--user-message-content-bg);
@@ -467,10 +503,17 @@ export default {
             align-items: center;
             cursor: pointer;
             .msg-content-icon {
-              margin-right: 16px;
-              .message-icon {
-                width: 24px;
-                height: 24px;
+              margin-right: 7px;
+              width: 30px;
+              height: 30px;
+              background: rgba(143, 172, 200, 0.2);
+              border-radius: 50%;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              .iconfont {
+                font-size: 16px;
+                color: var(--basic-font-color);
               }
             }
             .msg-content-text {
@@ -506,9 +549,9 @@ export default {
             position: absolute;
             top: 8px;
             right: 8px;
-            color: #39ADFF;
-            font-size: 12px;
-            height: 12px;
+            color: #39adff;
+            font-size: 8.5px;
+            height: 8.5px;
             cursor: pointer;
           }
         }
@@ -547,7 +590,7 @@ export default {
           text-align: center;
           cursor: pointer;
           .more-icon {
-            color:#18AFFF;
+            color: #18afff;
             margin-bottom: 4px;
             transform: rotate(90deg);
           }

@@ -8,27 +8,27 @@ export const formatStormNodeConfigList = async ({
   stormNodeConfigList = getArray(stormNodeConfigList);
   const resourceIds = stormNodeConfigList.map((item) => item.resourceId);
   const { list: phyLinkList } = await queryPhysicalLink({ resourceIds, vm });
-  const allPortList = stormNodeConfigList.reduce((allPortList, resource) => {
-    allPortList = [...allPortList, ...resource.portList];
-
-    return allPortList;
-  }, []);
-
-  let portMap = list2Map({ list: allPortList, key: "portIndex" });
-  let stormNodeConfigMap = list2Map({
-    list: stormNodeConfigList,
-    key: "resourceId",
-  });
+  let stormNodeConfigMap = stormNodeConfigList.reduce((map, resource) => {
+    map.set(
+      resource.resourceId,
+      list2Map({ list: resource.portList, key: "portIndex" })
+    );
+    return map;
+  }, new Map());
   const resourceLinks = [];
 
   phyLinkList.forEach((link) => {
     if (stormNodeConfigMap.has(link.fromId)) {
+      const portMap = stormNodeConfigMap.get(link.fromId);
       if (portMap.has(link.fromIndex)) {
         portMap.get(link.fromIndex)._peerIp = link.toIp;
         portMap.get(link.fromIndex)._peerResCls = link.toClass;
       }
       resourceLinks.push(link);
-    } else if (stormNodeConfigMap.has(link.toId)) {
+    }
+
+    if (stormNodeConfigMap.has(link.toId)) {
+      const portMap = stormNodeConfigMap.get(link.toId);
       if (portMap.has(link.toIndex)) {
         portMap.get(link.toIndex)._peerIp = link.fromIp;
         portMap.get(link.toIndex)._peerResCls = link.fromClass;
@@ -37,7 +37,6 @@ export const formatStormNodeConfigList = async ({
     }
   });
 
-  portMap = null;
   stormNodeConfigMap = null;
 
   return { stormNodeConfigList, resourceLinks };
