@@ -8,7 +8,7 @@
         <hite-button v-permission="$ifLikeAdministrator() || [`cmdb:resource:${meta}:add`]" @click="toAdd">新增</hite-button>
         <!-- <hite-button v-if="object.monitorState === '1'" @click="openCredential">访问凭据</hite-button> -->
       </div>
-      <section :class="['main-content', {'hide-meta': isNetWork}]">
+      <section class="main-content">
         <form-body v-model="object" :form="form" :mode="mode" ref="form" :readonly="true"></form-body>
       </section>
     </section>
