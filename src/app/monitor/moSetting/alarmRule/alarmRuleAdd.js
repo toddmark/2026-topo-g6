@@ -32,7 +32,7 @@ export default {
         templates: null,
         // interval: 300,
         // catInterval: 0,
-        manualRecover: false,
+        // manualRecover: false,
         expressions: {},
         indicator: null,
         snapshotIndicator: null,
