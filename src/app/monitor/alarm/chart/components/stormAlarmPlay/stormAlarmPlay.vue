@@ -188,6 +188,7 @@ export default {
         },
         columns: [
           { name: "resourceLabel", label: "设备", width: 140, sortable: true },
+          { name: "ip", label: "ip", width: 140, sortable: true },
           {
             name: "connector",
             label: "连通状态",
@@ -291,7 +292,23 @@ export default {
           lastTopoList = this.getCurrentTopoAlarmStorm(this.playlist[val - 1]);
         }
         const topoList = this.getCurrentTopoAlarmStorm(this.playlist[val]);
-        this.tableList = this.playlist[val].stormDataList;
+        this.tableList = this.playlist[val].stormDataList.filter((item) => {
+          console.log("item", item);
+          let isExcept = false;
+          if (!item.connector) {
+            isExcept = true;
+          }
+          if (
+            item.cpuException ||
+            item.inDiscardException ||
+            item.inPktException ||
+            item.outDiscardException ||
+            item.outPktException
+          ) {
+            isExcept = true;
+          }
+          return isExcept;
+        });
         topoList.forEach((item, index) => {
           const node = this.graph.findById(item.id);
           let update = true;
