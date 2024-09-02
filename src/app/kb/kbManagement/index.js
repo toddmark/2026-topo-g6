@@ -72,14 +72,12 @@ export default {
               name: "edit",
               label: "编辑",
               icon: "edit",
-              permission: "knowledge:content:edit",
               act: this.knowledgeEdit,
             },
             {
               name: "del",
               label: "删除",
               icon: "delete",
-              permission: "knowledge:content:del",
               act: this.delPerson,
               validate: (row, index) => {
                 return row.flag === "1";

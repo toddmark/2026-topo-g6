@@ -704,6 +704,13 @@ export default {
           });
           return
         }
+        if(!selection.ip) {
+          this.$message({
+            message: '选择的资源地址为空，请重新选择',
+            type: 'warning'
+          });
+          return
+        }
         this.testForm.ipAddress = selection.ip
         this.resourceFormVisible = false
       }
