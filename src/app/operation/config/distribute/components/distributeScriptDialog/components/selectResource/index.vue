@@ -71,7 +71,6 @@
                 <hite-form-item label="资源类型" key="metaClass">
                   <resource-meta
                     v-model="resourceDialog.metaClass"
-                    only-show-leaf-node
                     :clearable="false"
                     childFilter="switch"
                     @change="handleResourceMetaChange"
