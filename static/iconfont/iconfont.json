@@ -6,6 +6,41 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "41699535",
+      "name": "消息-告警",
+      "font_class": "xiaoxi-gaojing",
+      "unicode": "e6d8",
+      "unicode_decimal": 59096
+    },
+    {
+      "icon_id": "41699534",
+      "name": "消息-配置",
+      "font_class": "xiaoxi-peizhi",
+      "unicode": "e6d9",
+      "unicode_decimal": 59097
+    },
+    {
+      "icon_id": "41570236",
+      "name": "恢复告警",
+      "font_class": "huifugaojing",
+      "unicode": "e6d6",
+      "unicode_decimal": 59094
+    },
+    {
+      "icon_id": "41570235",
+      "name": "确认告警",
+      "font_class": "querengaojing",
+      "unicode": "e6d7",
+      "unicode_decimal": 59095
+    },
+    {
+      "icon_id": "41447168",
+      "name": "添加端口",
+      "font_class": "tianjiaduankou",
+      "unicode": "e6d5",
+      "unicode_decimal": 59093
+    },
+    {
       "icon_id": "41370257",
       "name": "暂停",
       "font_class": "zanting",
