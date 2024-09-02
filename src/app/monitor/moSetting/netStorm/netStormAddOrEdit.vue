@@ -298,25 +298,29 @@
           <hite-row :gutter="10">
             <hite-form label-position="right" label-width="140px">
               <hite-col :span="12">
+                <hite-form-item label="当前值">
+                  <hite-col :span="4">
+                    <hite-input
+                      :readonly="true"
+                      :value="`${testResultForm.errorRate}%`"
+                    />
+                  </hite-col>
+                  <hite-col :span="20">
+                    <hite-input
+                      :readonly="true"
+                      :value="`${testResultForm.errorCount}/${testResultForm.stormCount}`"
+                    />
+                  </hite-col>
+                </hite-form-item>
+              </hite-col>
+
+              <hite-col :span="12">
                 <hite-form-item label="总耗时(ms)">
                   <hite-input
                     style="padding: 0 5px"
                     :readonly="true"
                     v-model="testResultForm.interval"
                   />
-                </hite-form-item>
-              </hite-col>
-              <hite-col v-show="form.cpuEnable" :span="12">
-                <hite-form-item label="最大CPU使用率(%)">
-                  <hite-col :span="4">
-                    <hite-input :readonly="true" v-model="testResultForm.cpu" />
-                  </hite-col>
-                  <hite-col :span="20">
-                    <hite-input
-                      :readonly="true"
-                      v-model="testResultForm.cpuLabel"
-                    />
-                  </hite-col>
                 </hite-form-item>
               </hite-col>
 
@@ -383,6 +387,20 @@
                     <hite-input
                       :readonly="true"
                       v-model="testResultForm.outDiscardLabel"
+                    />
+                  </hite-col>
+                </hite-form-item>
+              </hite-col>
+
+              <hite-col v-show="form.cpuEnable" :span="12">
+                <hite-form-item label="最大CPU使用率(%)">
+                  <hite-col :span="4">
+                    <hite-input :readonly="true" v-model="testResultForm.cpu" />
+                  </hite-col>
+                  <hite-col :span="20">
+                    <hite-input
+                      :readonly="true"
+                      v-model="testResultForm.cpuLabel"
                     />
                   </hite-col>
                 </hite-form-item>
