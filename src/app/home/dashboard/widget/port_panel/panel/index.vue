@@ -1,5 +1,5 @@
 <template>
-  <div :class="['panelChart-container', {'html-container': form.panel == null}]">
+  <div :class="['panelChart-container', {'html-container': form.panel == null}]" v-loading="loading">
     <div class="panel-wrapper">
       <section class="designer-content" ref="designerContent" v-if="form.panel != null">
         <div class="canvas"
@@ -577,7 +577,13 @@ export default {
       x: 0,
       y: 0,
       offsetX: 0,
-      offsetY: 0
+      offsetY: 0,
+      loading: false,
+      loadingTimer: {
+        timer: null,
+        lock: false,
+        count: 0
+      }
     }
   },
   computed: {
@@ -604,6 +610,7 @@ export default {
       clearTimeout(this.timer);
       this.timer = null;
     }
+    this.resetLoadingTimer()
     if (this.graph) {
       this.graph = null;
     }
@@ -651,7 +658,8 @@ export default {
             '</ul>'
           return ul
         },
-        handleMenuClick(target, item) {
+        handleMenuClick(target, item)  {
+          const portType = item.getModel().portType
           const opType = target.dataset['opType']
           if (opType != null && opType == 'editVlan') {
             const model = item.getModel()
@@ -675,21 +683,46 @@ export default {
               _this.editPortForm.currItem = model.portData
               const params = {..._this.editPortForm, indicatorName: 'ifstream'}
               //调用端口禁用/启用接口
+              _this.loading = true
               resourceService.updatePort(params).then(res => {
                 if (res.status === 200) {
-                  _this.$message({
-                    message: '端口' + title + '成功',
-                    type: 'success'
-                  });
-                  _this.getPortPanelData().then(() => {
-                    if (_this.form.panel != null) {
-                      _this.processPanelData()
-                      _this.repaintG6WidthData()
+                  _this.comparePortStatus(_this.editPortForm.portIndex, _this.editPortForm.value, portType).then(ret => {
+                    if(!ret) {
+                      _this.resetLoadingTimer()
+                      _this.loadingTimer.timer = setInterval(() => {
+                        if(!_this.loadingTimer.lock && _this.loadingTimer.count < 60) {
+                          _this.comparePortStatus(_this.editPortForm.portIndex, _this.editPortForm.value, portType, _this.loadingTimer).then(ret => {
+                            if(ret) {
+                              _this.resetLoadingTimer()
+                              if (_this.form.panel != null) {
+                                _this.processPanelData()
+                                _this.repaintG6WidthData()
+                              } else {
+                                _this.processHtmlData()
+                              }
+                              _this.loading = false
+                            }
+                          }).catch(() => {
+                            _this.resetLoadingTimer()
+                            _this.loading = false
+                          })
+                        } else if(_this.loadingTimer.count >= 60) {
+                          _this.resetLoadingTimer()
+                          _this.loading = false
+                        }
+                      }, 1000)
                     } else {
-                      _this.processHtmlData()
+                      if (_this.form.panel != null) {
+                        _this.processPanelData()
+                        _this.repaintG6WidthData()
+                      } else {
+                        _this.processHtmlData()
+                      }
+                      _this.loading = false
                     }
                   })
                 } else {
+                  _this.loading = false
                   _this.$errorTip('端口' + title + '失败:' + res.message);
                 }
               })
@@ -732,6 +765,52 @@ export default {
         }
       })
     },
+    resetLoadingTimer() {
+      if (this.loadingTimer.timer) {
+        clearTimeout(this.loadingTimer.timer);
+      }
+      this.loadingTimer.timer = null
+      this.lock = false
+      this.count = 0
+    },
+    comparePortStatus(portIndex, value, portType, loadingTimer) {
+      return new Promise((resolve, reject) => {
+        if(loadingTimer) {
+          loadingTimer.lock = true
+          loadingTimer.count++
+        }
+        this.getPortPanelData().then(() => {
+          if(loadingTimer) {
+            loadingTimer.lock = false
+          }
+          if(portType == 1) {
+            const ele = this.form.baseInfo.electric.find(ele => ele.index === portIndex)
+            if(ele && ele.index === portIndex) {
+              if(ele.ifAdminStatus === value) {
+                resolve(true)
+              }
+            }
+          } else if(portType == 2) {
+            const ele = this.form.baseInfo.optical.find(ele => ele.index === portIndex)
+            if(ele && ele.index === portIndex) {
+              if(ele.ifAdminStatus === value) {
+                resolve(true)
+              }
+            }
+          } else if(portType == 3) {
+            const ele = this.form.baseInfo.hybrid.find(ele => ele.index === portIndex)
+            if(ele && ele.index === portIndex) {
+              if(ele.ifAdminStatus === value) {
+                resolve(true)
+              }
+            }
+          }
+          resolve(false)
+        }).catch((err) => {
+          reject(err)
+        })
+      })
+    },
     closeEditVlanDialog() {
       this.editPortForm.type = ''
       this.editPortForm.portIndex = null
@@ -756,14 +835,7 @@ export default {
                 message: '修改Vlan成功',
                 type: 'success'
               });
-              this.getPortPanelData().then(() => {
-                if (this.form.panel != null) {
-                  this.processPanelData()
-                  this.repaintG6WidthData()
-                } else {
-                  this.processHtmlData()
-                }
-              })
+              this.repaintChart()
             } else {
               this.$errorTip('修改Vlan失败:' + res.message);
             }
@@ -790,14 +862,7 @@ export default {
                 message: '修改端口描述成功',
                 type: 'success'
               });
-              this.getPortPanelData().then(() => {
-                if (this.form.panel != null) {
-                  this.processPanelData()
-                  this.repaintG6WidthData()
-                } else {
-                  this.processHtmlData()
-                }
-              })
+              this.repaintChart()
             } else {
               this.$errorTip('修改端口描述失败:' + res.message);
             }
@@ -1452,21 +1517,47 @@ export default {
         this.editPortForm.currItem = data
         const params = {...this.editPortForm, indicatorName: 'ifstream'}
         //调用端口禁用/启用接口
+        this.loading = true
         resourceService.updatePort(params).then(res => {
           if (res.status === 200) {
-            this.$message({
-              message: '端口' + title + '成功',
-              type: 'success'
-            });
-            this.getPortPanelData().then(() => {
-              if (this.form.panel != null) {
-                this.processPanelData()
-                this.repaintG6WidthData()
+            this.comparePortStatus(this.editPortForm.portIndex, this.editPortForm.value, data.typeKey).then(ret => {
+              if(!ret) {
+                this.resetLoadingTimer()
+                this.loadingTimer.timer = setInterval(() => {
+                  if(!this.loadingTimer.lock && this.loadingTimer.count < 60) {
+                    this.comparePortStatus(this.editPortForm.portIndex, this.editPortForm.value, data.typeKey, this.loadingTimer).then(ret => {
+                      if(ret) {
+                        this.resetLoadingTimer()
+                        if (this.form.panel != null) {
+                          this.processPanelData()
+                          this.repaintG6WidthData()
+                        } else {
+                          this.processHtmlData()
+                        }
+                        this.loading = false
+                      }
+                    }).catch(() => {
+                      this.resetLoadingTimer()
+                      this.loading = false
+                    })
+
+                  } else if(this.loadingTimer.count >= 60) {
+                    this.resetLoadingTimer()
+                    this.loading = false
+                  }
+                }, 1000)
               } else {
-                this.processHtmlData()
+                if (this.form.panel != null) {
+                  this.processPanelData()
+                  this.repaintG6WidthData()
+                } else {
+                  this.processHtmlData()
+                }
+                this.loading = false
               }
             })
           } else {
+            this.loading = false
             this.$errorTip('端口' + title + '失败:' + res.message);
           }
         })
