@@ -62,13 +62,11 @@
                       <hite-select v-model="form.templates" :options="templateOptions" multiple disabled></hite-select>
                     </hite-form-item>
                   </hite-col>
-                  <hite-col :span="12">
+                  <!-- <hite-col :span="12">
                     <hite-form-item label="人工恢复" prop="manualRecover">
                       <hite-checkbox v-model="form.manualRecover" disabled></hite-checkbox>
                     </hite-form-item>
-                  </hite-col>
-                </hite-row>
-                <hite-row>
+                  </hite-col> -->
                   <hite-col :span="12">
                     <hite-form-item label="规则状态">
                       <hite-switch v-model="form.enable"

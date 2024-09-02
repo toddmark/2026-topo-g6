@@ -34,7 +34,7 @@ export default {
         templates: null,
         // interval: 0,
         // catInterval: 0,
-        manualRecover: false,
+        // manualRecover: false,
         expressions: {},
         indicator: "",
         snapshotIndicator: null,
