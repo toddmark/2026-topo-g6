@@ -680,9 +680,16 @@ export default {
       currentClick: {},
       protocolInputType,
       checkList: [],
+      finishInitData: false
     };
   },
-
+  watch: {
+    data() {
+      if(this.finishInitData) {
+        this.$emit("dirty", true);
+      }
+    }
+  },
   computed: {
     // showOptions() {
     //   let result = [];
@@ -712,6 +719,7 @@ export default {
         .then((res) => {
           if (res.status == 200) {
             if (res.data != null) {
+              const len = res.data.length
               for (let key in res.data) {
                 this.$set(this.set, key, true);
                 this.$set(this.data, key, { ...res.data[key], parameters: {} });
@@ -720,6 +728,7 @@ export default {
                 }
                 const credentialObj = res.data[key];
                 credentialService.get(credentialObj.credential).then((res) => {
+                  len--
                   if (res.status === 200) {
                     // this.form = res.data ? res.data : {};
                     this.$set(this.data, key, {
@@ -730,10 +739,16 @@ export default {
                     // this.$message.error(res.message);
                     this.$errorTip(res.message);
                   }
+                  if(len === 0) {
+                    this.finishInitData = true
+                  }
                 });
               }
+            } else {
+              this.finishInitData = true
             }
           } else {
+            this.finishInitData = true
           }
         })
         .catch((err) => {});
