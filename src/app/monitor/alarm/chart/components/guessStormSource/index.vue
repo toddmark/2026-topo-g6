@@ -56,6 +56,7 @@
   position: fixed;
   right: 0;
   top: 166px;
+  z-index: 1003;
   font-size: 14px;
   color: var(--basic-font-color);
   background: var(--basic-bg-color);
