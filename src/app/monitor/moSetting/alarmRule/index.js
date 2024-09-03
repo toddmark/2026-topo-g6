@@ -97,10 +97,10 @@ export default {
         operation: {
           width: 100,
           actions: [
-            {label: "启用", icon: "start", act: this.enDisableAlarmRule, hide: true, validate:(row, index)=>{
+            {label: "启用", icon: "start", permission: "monitor:alarmRule:enable", act: this.enDisableAlarmRule, hide: true, validate:(row, index)=>{
               return row.enable == false;
             }},
-            {label: "停用", icon: "stop", act: this.enDisableAlarmRule, hide: true, validate:(row, index)=>{
+            {label: "停用", icon: "stop", permission: "monitor:alarmRule:enable", act: this.enDisableAlarmRule, hide: true, validate:(row, index)=>{
               return row.enable == true;
             }},
             {name: "edit", label: "编辑", icon: "edit", permission: "monitor:alarmRule:edit", act: this.alarmRuleEdit, validate:(row, index)=>{
