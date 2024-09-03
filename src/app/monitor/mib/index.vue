@@ -198,7 +198,7 @@
         </section>
       </div>
     </left-right-template>
-    <hite-dialog title="测试" :visible.sync="dialogTestVisible" width="1000px" height="336px" :close-on-click-modal="false" @close="closeTestDialog" :close-on-press-escape="false" :append-to-body="false">
+    <hite-dialog title="测试" class="common-dialog" :visible.sync="dialogTestVisible" width="1000px" height="336px" :close-on-click-modal="false" @close="closeTestDialog" :close-on-press-escape="false" :append-to-body="false">
       <div class="dialog-wrapper">
         <hite-form :model="testForm" :rules="testRules" label-position="right" label-width="80px" ref="testForm" :disabled="started" class="dialog-form">
           <hite-row>
@@ -215,12 +215,8 @@
           </hite-row>
           <hite-row>
             <el-col :span="12">
-              <hite-form-item label="IP地址" prop="ipAddress">
-                <hite-input v-model="testForm.ipAddress" placeholder="请输入">
-                  <div class="append-icon" slot="append" @click="openResourceDialog">
-                    <i class="iconfont" style="font-size: 16px; color: #39ADFF;">&#xe693;</i>
-                  </div>
-                </hite-input>
+              <hite-form-item label="IP地址" prop="ipAddress" key="ipAddress">
+                <ip-picker v-model="testForm.ipAddress" />
               </hite-form-item>
             </el-col>
             <el-col :span="12">
@@ -418,7 +414,7 @@
         <hite-button :disabled="started" @click="test">执行</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="访问凭据" :visible.sync="dialogVisitKeyVisible" width="90%" height="80%" @close="dialogVisitKeyVisible = false">
+    <hite-dialog title="访问凭据" class="common-dialog" :visible.sync="dialogVisitKeyVisible" width="90%" height="80%" @close="dialogVisitKeyVisible = false">
       <div class="dialog-wrapper">
         <div class="dialog-table">
           <hite-main-table
@@ -435,7 +431,7 @@
         <hite-button @click="confirmVisitKey">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="导入" :visible.sync="dialogImportVisible" width="30%" @close="dialogImportVisible = false" v-loading="importMibLoading">
+    <hite-dialog title="导入" class="common-dialog" :visible.sync="dialogImportVisible" width="30%" @close="dialogImportVisible = false" v-loading="importMibLoading">
       <hite-form
         :model="importForm"
         :rules="importRules"
@@ -474,18 +470,6 @@
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="dialogImportVisible = false">取消</hite-button>
         <hite-button @click="confirmImport">确定</hite-button>
-      </div>
-    </hite-dialog>
-    <hite-dialog title="选择资源" :visible.sync="resourceFormVisible" width="1100px" @close="closeResourceDialog">
-      <div class="dialog-wrapper">
-        <div class="dialog-table">
-          <hite-main-table ref="resourceTable" v-if="resourceFormVisible" v-model="resource.config" :page="resource.page" @load="loadResourcePage">
-          </hite-main-table>
-        </div>
-      </div>
-      <div slot="footer" class="dialog-footer">
-        <hite-button type="default" @click="closeResourceDialog">取消</hite-button>
-        <hite-button @click="confirmResource">确定</hite-button>
       </div>
     </hite-dialog>
   </div>

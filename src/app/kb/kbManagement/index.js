@@ -73,6 +73,9 @@ export default {
               label: "编辑",
               icon: "edit",
               act: this.knowledgeEdit,
+              validate: (row, index) => {
+                return row.flag === "1";
+              },
             },
             {
               name: "del",
