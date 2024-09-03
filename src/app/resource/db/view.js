@@ -22,7 +22,6 @@ export default {
       credentialConfig: {
         visible: false,
       },
-      isNetWork: false
     };
   },
   computed: {
@@ -35,7 +34,6 @@ export default {
       formName = this.__getMetaForm(this.meta, "RESOURCE", "config");
     }
     this.formName = formName;
-    this.isNetWork = this.__isMeta(this.meta, 'network')? true: false
 
     let res = await formService.get(this.formName);
     if (res.status == 200) {

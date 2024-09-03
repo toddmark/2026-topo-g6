@@ -188,11 +188,11 @@ export default {
         },
         columns: [
           { name: "resourceLabel", label: "设备", width: 140, sortable: true },
-          { name: "ip", label: "ip", width: 140, sortable: true },
+          { name: "ip", label: "IP", width: 120, sortable: true },
           {
             name: "connector",
             label: "连通状态",
-            width: 90,
+            width: 70,
             sortable: true,
             type: "template",
           },
@@ -200,18 +200,18 @@ export default {
             name: "cpu",
             type: "template",
             label: "CPU使用率(%)",
-            width: 130,
+            width: 100,
             sortable: true,
             sortMethod: (a, b) => {
               return Number(a.cpu) - Number(b.cpu);
             },
           },
-          { name: "portName", label: "端口", width: 100, sortable: true },
+          { name: "portName", label: "端口", width: 150, sortable: true },
           {
             name: "inPkt",
             type: "template",
             label: "入广播包(pps)",
-            width: 120,
+            width: 100,
             sortable: true,
             sortMethod: (a, b) => {
               return Number(a.inPkt) - Number(b.inPkt);
@@ -221,7 +221,7 @@ export default {
             name: "outPkt",
             type: "template",
             label: "出广播包(pps)",
-            width: 120,
+            width: 100,
             sortable: true,
             sortMethod: (a, b) => {
               return Number(a.outPkt) - Number(b.outPkt);
@@ -231,7 +231,7 @@ export default {
             name: "outDiscard",
             type: "template",
             label: "出丢包数(pps)",
-            width: 120,
+            width: 100,
             sortable: true,
             sortMethod: (a, b) => {
               return Number(a.outDiscard) - Number(b.outDiscard);
@@ -241,13 +241,13 @@ export default {
             name: "inDiscard",
             type: "template",
             label: "入丢包数(pps)",
-            width: 120,
+            width: 100,
             sortable: true,
             sortMethod: (a, b) => {
               return Number(a.inDiscard) - Number(b.inDiscard);
             },
           },
-          { name: "vlan", label: "vlan", sortable: true },
+          { name: "vlan", label: "vlan", width: 60, sortable: true },
         ],
         sort: {},
       },
