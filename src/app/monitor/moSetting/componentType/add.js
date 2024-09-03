@@ -248,17 +248,44 @@ export default {
       this.propDetailVisible = true
     },
     dataTypeChange() {
-      if(this.propForm.dataType !== 'COMPONENT') {
-        if(!Reflect.has(this.propForm, 'length')) {
-          this.$set(this.propForm, 'length', 255)
+      if(!Reflect.has(this.propForm, 'length')) {
+        this.$set(this.propForm, 'length', 255)
+      }
+      if(!Reflect.has(this.propForm, 'decimals')) {
+        this.$set(this.propForm, 'decimals', 2)
+      }
+      if(!Reflect.has(this.propForm, 'defaultValue')) {
+        this.$set(this.propForm, 'defaultValue', "")
+      } else {
+        this.propForm.defaultValue = ""
+      }
+      if(this.propForm.dataType === 'BOOLEAN'){
+        this.$set(this.propForm, 'defaultValue', "0")
+      }
+      if(this.propForm.dataType === 'TIMESTAMP'){
+        this.$set(this.propForm, 'defaultValue', "${CURRENT_TIMESTAMP}")
+      }
+      if(this.propForm.dataType === 'ENUM' && (!Reflect.has(this.propForm, 'settings') || this.propForm.settings == null)){
+        this.$set(this.propForm, 'settings', {})
+      }
+    },
+  },
+  computed: {
+    defaultDate:{
+      get(){
+        if(this.propForm.defaultValue == "${CURRENT_TIMESTAMP}"){
+          return true;
+        }else{
+          return false;
         }
-        if(!Reflect.has(this.propForm, 'decimals')) {
-          this.$set(this.propForm, 'decimals', 2)
-        }
-        if(!Reflect.has(this.propForm, 'defaultValue')) {
+      },
+      set(val){
+        if(val){
+          this.$set(this.propForm, 'defaultValue', "${CURRENT_TIMESTAMP}")
+        }else{
           this.$set(this.propForm, 'defaultValue', "")
         }
       }
     },
-  },
+  }
 };

@@ -127,27 +127,44 @@
                 v-model="propForm.dataType"
                 enum="meta_property_type"
                 @change="dataTypeChange"
+                :ignore="['COMPONENT']"
               ></hite-select>
             </hite-form-item>
           </hite-col>
-          <hite-col :span="12" v-if="propForm.dataType !== 'COMPONENT'">
-            <hite-form-item label="字符长度" prop="length">
-              <el-input-number v-model="propForm.length" :min="0" controls-position="right"></el-input-number>
+          <hite-col :span="12">
+            <hite-form-item label="默认值" prop="defaultValue" v-if="propForm.dataType == 'STRING'">
+              <hite-input v-model="propForm.defaultValue" placeholder="请输入"></hite-input>
             </hite-form-item>
-            <hite-form-item label="字典" prop="meta.relationType" v-if="propForm.dataType == 'ENUM'">
-              <enum-select v-model="propForm.settings.enum" placeholder="请选择"></enum-select>
+            <hite-form-item label="默认值" prop="defaultValue" v-if="propForm.dataType == 'BOOLEAN'">
+              <hite-radio-group v-model="propForm.defaultValue"
+                :options="[{ value: '0', label: 'FALSE(0)' }, { value: '1', label: 'TRUE(1)' }]"></hite-radio-group>
             </hite-form-item>
-          </hite-col>
-        </hite-row>
-        <hite-row v-if="propForm.dataType !== 'COMPONENT'">
-          <hite-col :span="12" v-if="propForm.dataType === 'FLOAT' || propForm.dataType === 'DOUBLE'">
-            <hite-form-item label="小数位数" prop="decimals">
-              <el-input-number v-model="propForm.decimals" :min="0" controls-position="right"></el-input-number>
+            <hite-form-item label="默认值" prop="defaultValue" v-if="propForm.dataType == 'IP'">
+              <hite-ip v-model="propForm.defaultValue"></hite-ip>
+            </hite-form-item>
+            <hite-form-item label="默认值" prop="defaultValue" v-if="propForm.dataType == 'TIMESTAMP'">
+              <el-row>
+                <el-col :span="16">
+                  <hite-input v-if="propForm.defaultValue == '${CURRENT_TIMESTAMP}'" v-model="propForm.defaultValue"
+                    disabled></hite-input>
+                  <el-date-picker v-else v-model="propForm.defaultValue" type="datetime"
+                    value-format="yyyy-MM-dd HH:mm:ss" placeholder="选择日期时间" class="time-picker"></el-date-picker>
+                </el-col>
+                <el-col :span="8" style="padding-left: 10px">
+                  <el-checkbox v-model="defaultDate">当前时间</el-checkbox></el-col>
+              </el-row>
             </hite-form-item>
           </hite-col>
           <hite-col :span="12">
-            <hite-form-item label="默认值" prop="defaultValue">
-              <hite-input v-model="propForm.defaultValue" placeholder="请输入"></hite-input>
+            <hite-form-item label="字符长度" prop="length" v-if="propForm.dataType == 'STRING'">
+              <hite-input v-model="propForm.length" placeholder="请输入"></hite-input>
+            </hite-form-item>
+            <hite-form-item label="小数位数" prop="decimals"
+              v-if="propForm.dataType === 'FLOAT' || propForm.dataType === 'DOUBLE'">
+              <hite-input v-model="propForm.decimals" placeholder="请输入"></hite-input>
+            </hite-form-item>
+            <hite-form-item label="字典" prop="meta.relationType" v-if="propForm.dataType == 'ENUM'">
+              <enum-select v-model="propForm.settings.enum" placeholder="请选择"></enum-select>
             </hite-form-item>
           </hite-col>
         </hite-row>
@@ -219,24 +236,40 @@
               ></hite-select>
             </hite-form-item>
           </hite-col>
-          <hite-col :span="12" v-if="propDetailData.dataType !== 'COMPONENT'">
-            <hite-form-item label="字符长度" prop="length">
-              <el-input-number v-model="propDetailData.length" controls-position="right" disabled></el-input-number>
+          <hite-col :span="12">
+            <hite-form-item label="默认值" v-if="propDetailData.dataType == 'STRING'">
+              <hite-input v-model="propDetailData.defaultValue" :readonly="true"></hite-input>
             </hite-form-item>
-            <hite-form-item label="字典" prop="meta.relationType" v-if="propDetailData.dataType == 'ENUM'">
-              <enum-select v-model="propDetailData.settings.enum" placeholder="请选择" disabled></enum-select>
+            <hite-form-item label="默认值" v-if="propDetailData.dataType == 'BOOLEAN'">
+              <hite-radio-group v-model="propDetailData.defaultValue"
+                :options="[{ value: '0', label: 'FALSE(0)' }, { value: '1', label: 'TRUE(1)' }]" disabled></hite-radio-group>
             </hite-form-item>
-          </hite-col>
-        </hite-row>
-        <hite-row v-if="propDetailData.dataType !== 'COMPONENT'">
-          <hite-col :span="12" v-if="propForm.dataType === 'FLOAT' || propForm.dataType === 'DOUBLE'">
-            <hite-form-item label="小数位数" prop="decimals">
-              <el-input-number v-model="propDetailData.decimals" controls-position="right" disabled></el-input-number>
+            <hite-form-item label="默认值" v-if="propDetailData.dataType == 'IP'">
+              <hite-ip v-model="propDetailData.defaultValue" :readonlys="[true, true, true, true]"></hite-ip>
+            </hite-form-item>
+            <hite-form-item label="默认值" v-if="propDetailData.dataType == 'TIMESTAMP'">
+              <hite-row>
+                <hite-col :span="16">
+                  <hite-input v-if="propDetailData.defaultValue == '${CURRENT_TIMESTAMP}'" v-model="propDetailData.defaultValue"
+                    disabled></hite-input>
+                  <el-date-picker v-else v-model="propDetailData.defaultValue" type="datetime"
+                    value-format="yyyy-MM-dd HH:mm:ss" :readonly="true" disabled></el-date-picker>
+                </hite-col>
+                <hite-col :span="8" style="padding-left: 10px">
+                  <hite-checkbox v-model="defaultDate" disabled>当前时间</hite-checkbox></hite-col>
+              </hite-row>
             </hite-form-item>
           </hite-col>
           <hite-col :span="12">
-            <hite-form-item label="默认值" prop="defaultValue">
-              <hite-input v-model="propDetailData.defaultValue" readonly></hite-input>
+            <hite-form-item label="字符长度" prop="length" v-if="propForm.dataType == 'STRING'">
+              <hite-input v-model="propForm.length" readonly></hite-input>
+            </hite-form-item>
+            <hite-form-item label="小数位数" prop="decimals"
+              v-if="propForm.dataType === 'FLOAT' || propForm.dataType === 'DOUBLE'">
+              <hite-input v-model="propForm.decimals" readonly></hite-input>
+            </hite-form-item>
+            <hite-form-item label="字典" prop="meta.relationType" v-if="propForm.dataType == 'ENUM'">
+              <enum-select v-model="propForm.settings.enum" disabled></enum-select>
             </hite-form-item>
           </hite-col>
         </hite-row>
