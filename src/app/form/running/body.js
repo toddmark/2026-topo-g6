@@ -71,8 +71,8 @@ export default {
         let result = true;
         if (this.formInstance.elements == null || this.formInstance.elements.length == 0) {
           let mode = this.getMode(action);
-          scriptUtils.formValidate(this.formInstance, this.currentValue, mode).then(() => {
-            resolve()
+          scriptUtils.formValidate(this.formInstance, this.currentValue, mode).then((v) => {
+            resolve(v)
           }).catch((e) => {
             reject({
               noticeMode: 'form',
@@ -91,8 +91,8 @@ export default {
               if (left == 0) {
                 if(result) {
                   let mode = this.getMode(action);
-                  scriptUtils.formValidate(this.formInstance, this.currentValue, mode).then(() => {
-                    resolve()
+                  scriptUtils.formValidate(this.formInstance, this.currentValue, mode).then((v) => {
+                    resolve(v)
                   }).catch((e) => {
                     reject({
                       noticeMode: 'form',
