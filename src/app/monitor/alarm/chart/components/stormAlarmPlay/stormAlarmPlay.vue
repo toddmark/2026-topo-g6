@@ -400,7 +400,7 @@ export default {
           this.graph.fitCenter();
           break;
         case "adjust":
-          this.graph.fitView([20, 20, 200, 20]);
+          this.graph.fitView(20);
           break;
         case "fullscreen":
           document.getElementById("storm-play-topo").requestFullscreen();
