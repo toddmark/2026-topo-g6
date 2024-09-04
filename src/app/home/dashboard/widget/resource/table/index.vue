@@ -9,7 +9,7 @@
         >
           <template v-slot:row="data">
             <span v-if="data.column.name === 'offlineRate'">
-              {{ data.row.offlineRate + (data.row.offlineRate !=='--'? '%': '') }}
+              {{ data.row.offlineRate == null? '--': data.row.offlineRate + '%' }}
             </span>
           </template>
         </hite-static-table>
@@ -77,7 +77,7 @@
             this.form = res.data
             if(this.form && this.form.length > 0) {
               this.form.forEach(item => {
-                this.$set(item, 'offlineRate', item.count === 0 ? '--': parseInt(item.workingState * 10000 / item.count) / 100 )
+                this.$set(item, 'offlineRate', item.count === 0 ? null: parseInt(item.workingState * 10000 / item.count) / 100 )
               })
             }
           } else {
