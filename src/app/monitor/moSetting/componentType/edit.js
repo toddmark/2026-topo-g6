@@ -227,7 +227,6 @@ export default {
         dataType: "STRING",
         propForm: this.form.name,
         length: 255,
-        decimals: 2,
         notNull: false,
         defaultValue: "",
         description: "",
@@ -270,7 +269,7 @@ export default {
             this.propForm.label = this.propForm.name
           }
           this.form.properties[this.propForm.name] = this.propForm
-          this.addPropertiesVisible = false
+          this.dialogPropertiesDel()
         } else {
           return false
         }
