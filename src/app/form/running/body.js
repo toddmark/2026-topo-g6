@@ -146,7 +146,9 @@ export default {
       for (let element of this.formInstance.elements) {
         let arr = this.$refs[element.name];
         let item = arr[0];
-        item.$validate()
+        item.$validate().catch((err) => {
+          console.log(err);
+        });
       }
     },
   },
