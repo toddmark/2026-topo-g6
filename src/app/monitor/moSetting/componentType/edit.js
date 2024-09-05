@@ -227,6 +227,7 @@ export default {
         dataType: "STRING",
         propForm: this.form.name,
         length: 255,
+        decimals: 2,
         notNull: false,
         defaultValue: "",
         description: "",
