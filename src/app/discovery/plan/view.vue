@@ -17,9 +17,9 @@
                     <hite-form-item label="发现名称" prop="label">
                       <hite-input v-model="plan.label" maxlength="50" placeholder="请输入" disabled />
                     </hite-form-item>
-                    <!-- <hite-form-item label="发现模式">
+                    <hite-form-item label="发现模式">
                       <hite-radio-group v-model="plan.mode" :enum="'discovery_mode'" disabled />
-                    </hite-form-item> -->
+                    </hite-form-item>
                     <hite-form-item label="入库方式">
                       <hite-radio-group v-model="plan.importMode" :enum="'discovery_import_mode'" disabled />
                     </hite-form-item>
