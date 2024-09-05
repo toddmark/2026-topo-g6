@@ -57,14 +57,11 @@ export default {
   data() {
     return {
       shell: {
-        currentValue: this.value,
+        currentValue: (this.value == null || this.value === '')? this.element.parameters.defaultValue: this.value,
       },
     };
   },
   created() {
-    if (this.value == null || this.value === '') {
-      this.shell.currentValue = this.element.parameters.defaultValue;
-    }
   },
   watch: {
     value(val) {
