@@ -32,6 +32,7 @@ export default {
             label: "管理IP",
             width: 162,
             widthFixed: true,
+            type: "IP",
             // type: "router",
             // dataType: "IP",
             // router: {
