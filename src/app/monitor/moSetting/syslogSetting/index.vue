@@ -63,6 +63,14 @@ export default {
             router: { name: "syslogSettingDetail", params: "id" },
           },
           {
+            name: "alarmLevel",
+            label: "告警等级",
+            type: "template",
+            enum: "monitor_detector_level",
+            width:115, 
+            widthFixed: true
+          },
+          {
             name: "enable",
             label: "规则状态",
             type: "template",
@@ -71,14 +79,6 @@ export default {
               { value: 0, label: "停用" },
             ],
             width: 80,
-          },
-          {
-            name: "alarmLevel",
-            label: "告警等级",
-            type: "template",
-            enum: "monitor_detector_level",
-            width:115, 
-            widthFixed: true
           },
           { 
             name: "flag", 
