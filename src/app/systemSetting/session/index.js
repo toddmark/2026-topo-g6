@@ -346,6 +346,7 @@ export default {
       handler(val) {
         if (val == "keywords") {
           this.search.filters.splice(0, this.search.filters.length);
+          this.onKeywordSearch();
         } else {
           this.search.filters.push({ column: "", comparison: "EQ", params: "", condition: "AND" });
           this.search.keywords = "";
