@@ -58,12 +58,12 @@ export default {
           { name: "duration", label: "持续时长", width: 150, widthFixed: true, search: false, sortable: false },
           {
             name: "recoverTime", label: "恢复时间", type: Date, width: 180, widthFixed: true, hidden: () => {
-              return this.config.alarmStatus == 'ALARM'
+              return this.config.alarmStatus == 'ALARM' || this.source == 'alarmStatistic'
             }
           },
           {
             name: "recoverReason", label: "恢复原因", type: 'enum', enum: "alarm_recover_reason", width: 100, widthFixed: true, hidden: () => {
-              return this.config.alarmStatus == 'ALARM'
+              return this.config.alarmStatus == 'ALARM' || this.source == 'alarmStatistic'
             }
           }],
         sort: { column: 'alarmTime', order: 'desc' },
@@ -100,7 +100,7 @@ export default {
           { name: "duration", label: "持续时长", width: 150, widthFixed: true, search: false, sortable: false },
           {
             name: "recoverTime", label: "恢复时间", type: Date, width: 180, widthFixed: true, hidden: () => {
-              return this.config.alarmStatus == 'ALARM'
+              return this.config.alarmStatus == 'ALARM' || this.source == 'alarmStatistic'
             }
           },
           {
@@ -126,7 +126,7 @@ export default {
               label: '资源删除',
               value: 'RESOURCE_DELETED'
             }], width: 100, widthFixed: true, hidden: () => {
-              return this.config.alarmStatus == 'ALARM'
+              return this.config.alarmStatus == 'ALARM' || this.source == 'alarmStatistic'
             }
           }],
         sort: { column: 'alarmTime', order: 'desc' },
@@ -148,7 +148,7 @@ export default {
           { name: "duration", label: "持续时长", width: 350, widthFixed: true, search: false, sortable: false },
           {
             name: "recoverTime", label: "恢复时间", type: Date, width: 180, widthFixed: true, hidden: () => {
-              return this.config.alarmStatus == 'ALARM'
+              return this.config.alarmStatus == 'ALARM' || this.source == 'alarmStatistic'
             }
           },
           {
@@ -174,7 +174,7 @@ export default {
               label: '资源删除',
               value: 'RESOURCE_DELETED'
             }], width: 100, widthFixed: true, hidden: () => {
-              return this.config.alarmStatus == 'ALARM'
+              return this.config.alarmStatus == 'ALARM' || this.source == 'alarmStatistic'
             }
           },
         ],
@@ -197,10 +197,10 @@ export default {
           { name: "alarmTime", label: "告警时间", type: Date, width:180, widthFixed: true},
           { name: "duration", label: "持续时长", width:150, widthFixed: true, search: false, sortable: false },
           { name: "recoverTime", label: "恢复时间", type: Date, width:180, widthFixed: true, hidden: () => {
-            return this.config.alarmStatus == 'ALARM'
+            return this.config.alarmStatus == 'ALARM' || this.source == 'alarmStatistic'
           }},
           { name: "recoverReason", label: "恢复原因", type: 'enum', enum: "alarm_recover_reason", width:100, widthFixed: true, hidden: () => {
-            return this.config.alarmStatus == 'ALARM'
+            return this.config.alarmStatus == 'ALARM' || this.source == 'alarmStatistic'
           }},
         ],
         sort: { column: 'alarmTime', order: 'desc'},
@@ -299,6 +299,8 @@ export default {
       } else if(this.source == 'alarmDetail') {
         model.filters = this.__andFilters(model.filters, this.alarmTimeLineConfig.filters)
       } else if(this.source == 'offline_alarm') {
+        model.filters = this.__andFilters(model.filters, this.alarmTimeLineConfig.filters)
+      } else if(this.source == 'alarmStatistic') {
         model.filters = this.__andFilters(model.filters, this.alarmTimeLineConfig.filters)
       }
       if(!this.isExport) {
