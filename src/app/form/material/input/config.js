@@ -12,7 +12,8 @@ const material = {
       rows: 3,
       defaultValue: "",
       max: 200,
-      unit: null
+      unit: null,
+      unitConvert: false
     },
     style: {
     },

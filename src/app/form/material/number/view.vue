@@ -1,14 +1,19 @@
 <template>
   <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
     <hite-form-item :label="label" prop="currentValue">
-      <el-input :value="formatValue" :max="element.parameters.max" :min="element.parameters.min"
-        disabled @focus="onFocus" @blur="onBlur" @change="onChange" :style="localStyle"
-        style="width:100%" v-if="localReadonly"></el-input>
-      <el-input-number v-model="shell.currentValue" :max="element.parameters.max" :min="element.parameters.min"
-        :step="element.parameters.step" :precision="element.parameters.precision"
-        :controls="element.parameters.controls" :controls-position="element.parameters.controlsPosition"
-        @focus="onFocus" @blur="onBlur" @change="onChange" :style="localStyle"
-        style="width:100%" v-else></el-input-number>
+      <div style="display: flex;">
+        <el-input :value="formatValue" :max="element.parameters.max" :min="element.parameters.min"
+          disabled @focus="onFocus" @blur="onBlur" @change="onChange" :style="localStyle" style="flex: 1;"
+          v-if="localReadonly || showConvertValue"></el-input>
+        <el-input-number v-model="shell.currentValue" :max="element.parameters.max" :min="element.parameters.min"
+          :step="element.parameters.step" :precision="element.parameters.precision"
+          :controls="element.parameters.controls" :controls-position="element.parameters.controlsPosition"
+          @focus="onFocus" @blur="onBlur" @change="onChange" :style="localStyle" style="flex: 1;"
+          v-else></el-input-number>
+        <div class="convertBtn" v-if="element.parameters.unitConvert && !localReadonly" :title="showConvertValue? '显示原始值': '显示转换值'" @click="showConvertValue = !showConvertValue">
+          <i class="iconfont" style="font-size: 16px; line-height: 30px;">{{showConvertValue? '&#xe6db;': '&#xe6dc;'}}</i>
+        </div>  
+      </div>
     </hite-form-item>
   </hite-form>
 </template>
@@ -64,6 +69,7 @@ export default {
       shell: {
         currentValue: v,
       },
+      showConvertValue: false,
     };
   },
   created() {
@@ -149,7 +155,7 @@ export default {
       if (this.labelPosition == "hidden") {
         return "";
       } else {
-        if(this.localReadonly) {
+        if(this.localReadonly || this.showConvertValue) {
           return this.element.label
         } else {
           return this.element.parameters.unit != null && this.element.parameters.unit !== ''? this.element.label + '('+ this.element.parameters.unit +')': this.element.label;
@@ -157,7 +163,7 @@ export default {
       }
     },
     formatValue() {
-      if(this.localReadonly) {
+      if(this.localReadonly || this.showConvertValue) {
         if(this.element.parameters.unit != null && this.element.parameters.unit !== '' && this.shell.currentValue != null && this.shell.currentValue !== '') {
           return this.__tFormatUnit({value: this.shell.currentValue, unit: this.element.parameters.unit})
         } else {
@@ -170,3 +176,15 @@ export default {
   },
 };
 </script>
+<style lang="scss" scoped>
+  .convertBtn {
+    margin-left: 4px;
+    cursor: pointer;
+    height: 32px;
+    text-align: center;
+    padding-left: 12px;
+    padding-right: 12px;
+    border-radius: 4px;
+    border: 1px solid var(--basic-border-color);
+  }
+</style>

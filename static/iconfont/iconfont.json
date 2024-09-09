@@ -6,6 +6,27 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "41782650",
+      "name": "转换-关闭",
+      "font_class": "zhuanhuan-guanbi",
+      "unicode": "e6db",
+      "unicode_decimal": 59099
+    },
+    {
+      "icon_id": "41782648",
+      "name": "转换-开启",
+      "font_class": "zhuanhuan-kaiqi",
+      "unicode": "e6dc",
+      "unicode_decimal": 59100
+    },
+    {
+      "icon_id": "41699625",
+      "name": "消息-报表",
+      "font_class": "xiaoxi-baobiao",
+      "unicode": "e6da",
+      "unicode_decimal": 59098
+    },
+    {
       "icon_id": "41699535",
       "name": "消息-告警",
       "font_class": "xiaoxi-gaojing",
