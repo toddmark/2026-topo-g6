@@ -3,18 +3,32 @@ import metaService from './cmdb/metaService.js';
 import assetService from "@/api/cmdb/assetService";
 import userService from "@/api/userService.js";
 import settingService from "@/api/monitor/settingService.js";
+import orgService from '@/api/systemSetting/org/orgService';
 import store from "@/store/index.js";
+import { markNodeLevel } from "@/utils/tree.js";
 
 const init = () => {
   loadStorm();
   return new Promise((resolve, reject) => {
-    Promise.all([loadDictionary(), loadResourceMeta(), loadComponentMeta(), loadAssetMeta()], loadAllUserInfo(), loadMM()).then(res => {
-      resolve(res)
-    }).catch(err => {
-      reject(err);
-    });
+    Promise.all(
+      [
+        loadDictionary(),
+        loadResourceMeta(),
+        loadComponentMeta(),
+        loadAssetMeta(),
+        loadDepartment(),
+      ],
+      loadAllUserInfo(),
+      loadMM(),
+    )
+      .then((res) => {
+        resolve(res);
+      })
+      .catch((err) => {
+        reject(err);
+      });
   });
-}
+};
 
 const loadDictionary = () => {
   return new Promise((resolve, reject) => {
@@ -153,6 +167,25 @@ const loadAllUserInfo = () => {
   });
 }
 
+const loadDepartment = () => {
+  return new Promise((resolve, reject) => {
+    orgService
+      .queryOrgTree()
+      .then((res) => {
+        if (res.status == 200) {
+          const treeData = markNodeLevel({ root: res.data });
+          store.dispatch("department/setDepartmentTree", treeData);
+          resolve(true);
+        } else {
+          reject(res.message);
+        }
+      })
+      .catch((err) => {
+        reject(err);
+      });
+  });
+};
+
 export default {
   init,
   loadDictionary,
@@ -161,4 +194,5 @@ export default {
   loadAssetMeta,
   loadAllUserInfo,
   loadMM,
+  loadDepartment,
 }

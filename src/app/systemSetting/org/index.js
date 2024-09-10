@@ -1,4 +1,5 @@
 import orgService from '@/api/systemSetting/org/orgService';
+import cacheService from '@/api/cacheService';
 import personService from '@/api/systemSetting/person/personService.js';
 import { markNodeLevel } from "@/utils/tree";
 import imgSetting from '@/app/components/imgSetting'
@@ -372,6 +373,8 @@ export default {
                 this.edite = false
                 this.refreshOrgTree()
                 this.$store.dispatch('app/getSystemInfo');
+                // 更新store中的部门信息
+                cacheService.loadDepartment();
               } else {
                 // this.$message.error(res.message);
                 this.$errorTip(res.message)
