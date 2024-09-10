@@ -719,7 +719,7 @@ export default {
         .then((res) => {
           if (res.status == 200) {
             if (res.data != null) {
-              const len = res.data.length
+              let len = res.data.length
               for (let key in res.data) {
                 this.$set(this.set, key, true);
                 this.$set(this.data, key, { ...res.data[key], parameters: {} });
@@ -880,8 +880,14 @@ export default {
     },
 
     $afterSave() {
+      console.log('!!!',this.data,this.checkList);
+      const paramsData = {};
+      this.checkList.forEach(item => {
+        paramsData[item] = this.data[item];
+      })
+      console.log("🚀 ~ $afterSave ~ paramsData:", paramsData)
       credentialService
-        .setResourceCredential(this.mode.id, this.data)
+        .setResourceCredential(this.mode.id, paramsData)
         .then((res) => {});
     },
 
