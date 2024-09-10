@@ -170,7 +170,7 @@
         <hite-button @click="confirmAccount">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-beeper type="websocket" topics="department_change" @beep="getData"></hite-beeper>
+    <hite-beeper type="websocket" topics="department_change" @beep="orgChange"></hite-beeper>
   </div>
 </template>
 

@@ -183,6 +183,11 @@ export default {
           }
         })
       },
+      orgChange() {
+        this.getData()
+        // 更新store中的部门信息
+        cacheService.loadDepartment();
+      },
       getData() {
         return orgService.queryOrgTree().then(res => {
           if(res.status === 200) {
@@ -373,8 +378,6 @@ export default {
                 this.edite = false
                 this.refreshOrgTree()
                 this.$store.dispatch('app/getSystemInfo');
-                // 更新store中的部门信息
-                cacheService.loadDepartment();
               } else {
                 // this.$message.error(res.message);
                 this.$errorTip(res.message)
