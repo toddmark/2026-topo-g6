@@ -2,6 +2,7 @@
   <div class="hite-department">
     <el-cascader
       v-bind="$attrs"
+      v-model="calValue"
       v-on="$listeners"
       :options="departmentTree"
       :props="compProps"
@@ -16,6 +17,9 @@ import { mapState } from "vuex";
 export default {
   name: "HiteDepartment",
   props: {
+    value: {
+      type: [String, Number]
+    },
     clearable: {
       type: Boolean,
       default: false,
@@ -25,8 +29,15 @@ export default {
       default: () => ({}),
     },
   },
+  watch: {
+    calValue(v) {
+      this.$emit('change', v)
+    }
+  },
   data() {
-    return {};
+    return {
+      calValue: this.value != null && this.value !== ''? parseInt(this.value): null
+    };
   },
   computed: {
     ...mapState({
@@ -37,6 +48,7 @@ export default {
         checkStrictly: true,
         label: "name",
         value: "id",
+        emitPath: false,
         ...this.props,
       };
     },
