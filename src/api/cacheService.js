@@ -5,7 +5,8 @@ import userService from "@/api/userService.js";
 import settingService from "@/api/monitor/settingService.js";
 import orgService from '@/api/systemSetting/org/orgService';
 import store from "@/store/index.js";
-import { markNodeLevel } from "@/utils/tree.js";
+import { getArray } from "@/utils/index";
+import { levelOrderTraversal } from "@/utils/tree.js";
 
 const init = () => {
   loadStorm();
@@ -173,7 +174,17 @@ const loadDepartment = () => {
       .queryOrgTree()
       .then((res) => {
         if (res.status == 200) {
-          const treeData = markNodeLevel({ root: res.data });
+          const treeData = levelOrderTraversal({
+            root: res.data,
+            cb: ({ node, level }) => {
+              node.level = level;
+              const children = getArray(node.children);
+
+              if (children.length === 0) {
+                delete node.children;
+              }
+            },
+          });
           store.dispatch("department/setDepartmentTree", treeData);
           resolve(true);
         } else {
