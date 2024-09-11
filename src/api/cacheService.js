@@ -17,7 +17,7 @@ const init = () => {
         loadResourceMeta(),
         loadComponentMeta(),
         loadAssetMeta(),
-        loadDepartment(),
+        loadOrganization(),
       ],
       loadAllUserInfo(),
       loadMM(),
@@ -168,7 +168,7 @@ const loadAllUserInfo = () => {
   });
 }
 
-const loadDepartment = () => {
+const loadOrganization = () => {
   return new Promise((resolve, reject) => {
     orgService
       .queryOrgTree()
@@ -185,7 +185,7 @@ const loadDepartment = () => {
               }
             },
           });
-          store.dispatch("department/setDepartmentTree", treeData);
+          store.dispatch("organization/setOrganizationTree", treeData);
           resolve(true);
         } else {
           reject(res.message);
@@ -205,5 +205,5 @@ export default {
   loadAssetMeta,
   loadAllUserInfo,
   loadMM,
-  loadDepartment,
+  loadOrganization,
 }

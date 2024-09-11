@@ -186,7 +186,7 @@ export default {
       orgChange() {
         this.getData()
         // 更新store中的部门信息
-        cacheService.loadDepartment();
+        cacheService.loadOrganization();
       },
       getData() {
         return orgService.queryOrgTree().then(res => {

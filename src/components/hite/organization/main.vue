@@ -1,9 +1,9 @@
 <template>
-  <div class="hite-department">
+  <div class="hite-organization">
     <el-cascader
       v-bind="$attrs"
       v-on="$listeners"
-      :options="departmentTree"
+      :options="organizationTree"
       :props="compProps"
       :clearable="clearable"
     ></el-cascader>
@@ -14,7 +14,7 @@
 import { mapState } from "vuex";
 
 export default {
-  name: "HiteDepartment",
+  name: "HiteOrganization",
   props: {
     clearable: {
       type: Boolean,
@@ -30,7 +30,7 @@ export default {
   },
   computed: {
     ...mapState({
-      departmentTree: (state) => state.department.departmentTree,
+      organizationTree: (state) => state.organization.organizationTree,
     }),
     compProps() {
       return {
