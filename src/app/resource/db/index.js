@@ -23,10 +23,17 @@ export default {
       return this.current.abstraction == "0";
     },
     showImport() {
-      if (['ipDevice'].includes(this.current.name)) {
-        return true
+      let ifExcludeResourceClass = false;
+
+      if (
+        ["hubDevice", "macDevice", "device"].includes(this.current.name) ||
+        this.__isMeta(this.current.name, "Link") ||
+        this.__isMeta(this.current.name, "Subnet")
+      ) {
+        ifExcludeResourceClass = true;
       }
-      return false
+
+      return !ifExcludeResourceClass;
     },
     showExport() {
       if (['network', 'switch', 'ipDevice'].includes(this.current.name)) {

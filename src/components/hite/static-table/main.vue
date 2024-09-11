@@ -143,6 +143,16 @@
                   <span class="column-placeholder">--</span>
                 </template>
               </span>
+              <span v-else-if="column.type === 'organization'">
+                <template v-if="__isNotEmpty(getCellValue(scope.row, column))">
+                  <hite-organization-name
+                    :value="getCellValue(scope.row, column)"
+                  ></hite-organization-name>
+                </template>
+                <template v-else>
+                  <span class="column-placeholder">--</span>
+                </template>
+              </span>
               <span v-else>
                 <template v-if="__isNotEmpty(getCellValue(scope.row, column))">
                   {{ getCellValue(scope.row, column) }}
