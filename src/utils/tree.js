@@ -98,17 +98,27 @@ export const preorderTraversal = ({ root, cb, rootLevel = 1 } = {}) => {
   for (let i = arrayRoot.length - 1; i >= 0; i--) {
     const node = arrayRoot[i];
     // 将根节点和他所对应的层数入队列
-    stack.push({ node, level: rootLevel });
+    stack.push({ node, level: rootLevel, parent: null, parentList: [] });
   }
 
   while (stack.length > 0) {
-    const { node, level, parent } = stack.pop();
-    typeof cb === "function" && cb({ node, level, parent });
+    const { node, level, parent, parentList } = stack.pop();
+    const breakLoop =
+      typeof cb === "function" && cb({ node, level, parent, parentList });
+
+    if (breakLoop) break;
+
     const children = Array.isArray(node.children) ? node.children : [];
     // 将当前节点的子节点逆序压入栈中
     for (let i = children.length - 1; i >= 0; i--) {
+      const parent = node;
       const child = children[i];
-      stack.push({ node: child, level: level + 1, parent: node });
+      stack.push({
+        node: child,
+        level: level + 1,
+        parent,
+        parentList: [...parentList, parent],
+      });
     }
   }
 

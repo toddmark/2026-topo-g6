@@ -841,6 +841,17 @@ export default {
     }
     return value;
   },
+  _getEnumValueByLabel(name, label) {
+    let dict = this.__getEnum(name);
+    if (label != null && dict != null && dict.options != null) {
+      for (let op of dict.options) {
+        if (label === op.label) {
+          return op.value;
+        }
+      }
+    }
+    return;
+  },
   __getOptions(name) {
     let em = this.__getEnum(name);
     if (em == null) {
