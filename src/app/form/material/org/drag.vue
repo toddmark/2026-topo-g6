@@ -1,7 +1,7 @@
 <template>
   <hite-form ref="control_view" :label-width="labelWidth" :labelPosition="labelPosition">
     <hite-form-item :label="label">
-      <hite-department v-model="value" readonly></hite-department>
+      <hite-organization v-model="value" readonly></hite-organization>
     </hite-form-item>
   </hite-form>
 </template>
