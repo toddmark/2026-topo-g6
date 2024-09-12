@@ -12,7 +12,6 @@
         </div>
       </div>
     </div>
-    <hite-beeper type="websocket" topics="meta_class_resource" @beep="getList"></hite-beeper>
   </div>
 </template>
 
