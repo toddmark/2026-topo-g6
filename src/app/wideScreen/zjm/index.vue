@@ -18,6 +18,7 @@
           <div class="list">
             <el-tooltip
               v-for="(item, index) in boardInfo.indicators"
+              :key="item.name"
               class="item"
               effect="dark"
               :content="`【${item.label}】 ${item.tip}`"
@@ -35,8 +36,34 @@
         </div>
       </div>
       <div class="center">
+        <div class="left-brack">
+          <hite-lottie :options="brackLeftLottieOptions" />
+        </div>
+        <div class="right-brack">
+          <hite-lottie :options="brackRightLottieOptions" />
+        </div>
         <div class="title">考核周期: 2024年8月15日-2024年9月15日</div>
         <section class="center-text">
+          <div class="earth">
+            <video autoplay loop>
+              <source
+                src="/static/images/custom/zjm/earth-1.webm"
+                type="video/webm"
+              />
+            </video>
+            <video autoplay loop>
+              <source
+                src="/static/images/custom/zjm/earth-2.webm"
+                type="video/webm"
+              />
+            </video>
+            <video autoplay loop>
+              <source
+                src="/static/images/custom/zjm/earth-3.webm"
+                type="video/webm"
+              />
+            </video>
+          </div>
           <p class="p1">
             {{ boardInfo.score }}/<span class="small">{{
               boardInfo.fullScore
@@ -44,13 +71,77 @@
           </p>
           <p>考核得分</p>
         </section>
+        <div class="card center-card">
+          <div class="img">
+            <img
+              class="img-element"
+              src="/static/images/custom/zjm/cloud.svg"
+            />
+            <div class="halo-scan">
+              <hite-lottie :options="haloScanLottieOptions" />
+            </div>
+          </div>
+          <div class="info">
+            <div class="title">
+              <img src="/static/images/custom/zjm/icon-big.svg" />{{
+                cloud.label
+              }}
+            </div>
+            <hite-row>
+              <hite-col :span="24">
+                <div class="item">
+                  <span class="icon"
+                    ><img src="/static/images/custom/zjm/icon-small.svg"
+                  /></span>
+                  <span class="label">得分</span>
+                  <span class="value">{{ cloud.score }}</span>
+                </div>
+              </hite-col>
+              <hite-col :span="12" v-for="item in cloud.items" :key="item.name">
+                <div class="item">
+                  <span class="icon"
+                    ><img src="/static/images/custom/zjm/icon-small.svg"
+                  /></span>
+                  <span class="label">{{ item.label }}</span>
+                  <span class="value">{{ item.value }}{{ item.unit }}</span>
+                </div>
+              </hite-col>
+            </hite-row>
+          </div>
+        </div>
       </div>
       <div class="right">
-        <div class="card">
+        <div class="card" v-for="item in rightList" :key="item.name">
           <div class="img">
+            <img
+              class="img-element"
+              :src="`/static/images/custom/zjm/${item.name}.svg`"
+            />
+            <div class="halo-scan">
+              <hite-lottie :options="haloScanLottieOptions" />
+            </div>
             <img />
           </div>
-          <div class="info"></div>
+          <div class="info">
+            <div class="title">
+              <img src="/static/images/custom/zjm/icon-big.svg" />{{ item.label
+              }}{{ item.name }}
+            </div>
+            <div class="item">
+              <span class="icon"
+                ><img src="/static/images/custom/zjm/icon-small.svg"
+              /></span>
+              <span class="label">得分</span>
+              <span class="value">{{ item.score }}</span>
+            </div>
+            <div class="item" v-for="item in item.items" :key="item.name">
+              <span class="icon"
+                ><img src="/static/images/custom/zjm/icon-small.svg"
+              /></span>
+              <span class="label">{{ item.label }}</span>
+              <span class="value">{{ item.value }}{{ item.unit }}</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -61,6 +152,9 @@
 <script>
 import ConfigDialogVue from "./ConfigDialog.vue";
 import { getBoard } from "@/api/customized/zjm";
+import brackLeftJSON from "/static/images/custom/zjm/brack-left.json";
+import brackRightJSON from "/static/images/custom/zjm/brack-right.json";
+import haloScanJSON from "/static/images/custom/zjm/halo-scan.json";
 
 export default {
   name: "zjmWideScreen",
@@ -69,14 +163,45 @@ export default {
   },
   data() {
     return {
+      brackLeftLottieOptions: {
+        jsonData: brackLeftJSON,
+      },
+      brackRightLottieOptions: {
+        jsonData: brackRightJSON,
+      },
+      haloScanLottieOptions: {
+        jsonData: haloScanJSON,
+      },
       boardInfo: {},
+      cloud: {},
     };
+  },
+
+  computed: {
+    rightList() {
+      const content = [
+        "baseStation",
+        "coreSwitch",
+        "networkSecurityDevices",
+        "video",
+      ];
+      const temp = [];
+      this.boardInfo?.indicators?.forEach((item) => {
+        if (content.includes(item.name)) {
+          temp.push(item);
+        }
+      });
+      return temp;
+    },
   },
 
   mounted() {
     getBoard().then((res) => {
       if (res.status === 200) {
         this.boardInfo = res.data;
+        this.cloud = this.boardInfo.indicators.find(
+          (item) => item.name === "cloud"
+        );
       }
     });
   },
@@ -92,7 +217,11 @@ export default {
 <style lang="scss" scoped>
 .container {
   color: #fff;
-  background-color: #060712;
+  background-image: url("/static/images/custom/zjm/background.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+
   .header {
     position: relative;
     padding-top: 40px;
@@ -122,7 +251,7 @@ export default {
     display: flex;
     justify-content: space-between;
     .left {
-      padding-top: 30px;
+      padding-top: 5vh;
       width: 490px;
       .title {
         font-size: 22px;
@@ -172,23 +301,133 @@ export default {
       }
     }
     .center {
+      position: relative;
+      .left-brack {
+        position: absolute;
+        left: -100px;
+        width: 200px;
+        top: 150px;
+      }
+      .right-brack {
+        position: absolute;
+        right: -60px;
+        width: 200px;
+        top: 150px;
+      }
       .title {
         font-size: 20px;
+        text-align: center;
       }
       .center-text {
-        margin-top: 150px;
+        position: relative;
+        margin-top: 200px;
         font-size: 40px;
         text-align: center;
+        p {
+          position: relative;
+        }
         .p1 {
           margin-bottom: 20px;
+        }
+        .earth {
+          position: absolute;
+          top: -150px;
+          left: -50px;
+          video {
+            position: absolute;
+          }
         }
       }
       .small {
         font-size: 30px;
       }
+      &-card {
+        width: 720px;
+        margin-top: 32vh;
+        padding-left: 40px;
+        &.card {
+          .img {
+            position: relative;
+            left: 40px;
+            top: 40px;
+            &-element {
+              position: relative;
+              top: 25px;
+              left: 25px;
+            }
+          }
+          .info {
+            width: 500px;
+            margin-left: 100px;
+            .item {
+              width: 200px;
+              margin-bottom: 8px;
+            }
+          }
+        }
+      }
     }
     .right {
+      margin-top: 6vh;
       width: 490px;
+      padding-left: 120px;
+    }
+    .halo-scan {
+      position: absolute;
+      width: 120px;
+    }
+    .card {
+      display: flex;
+      margin-bottom: 20px;
+      position: relative;
+      .img {
+        position: absolute;
+        top: 30px;
+        left: -80px;
+        &-element {
+          position: relative;
+          top: 25px;
+          left: 25px;
+        }
+        .halo-scan {
+          top: 0;
+        }
+      }
+      .info {
+        padding-left: 50px;
+        .title {
+          margin-bottom: 15px;
+          text-align: left;
+          font-size: 20px;
+          img {
+            vertical-align: text-bottom;
+          }
+        }
+        .item {
+          background: linear-gradient(
+            90deg,
+            rgba(28, 187, 255, 0) 0%,
+            rgba(64, 131, 210, 0.3) 100%
+          );
+          height: 30px;
+          line-height: 30px;
+          margin-bottom: 4px;
+          width: 320px;
+          .icon {
+            img {
+              vertical-align: text-bottom;
+            }
+          }
+          .label {
+          }
+          .value {
+            width: 50px;
+            text-align: left;
+            float: right;
+            margin-right: 10px;
+          }
+        }
+      }
     }
   }
 }
