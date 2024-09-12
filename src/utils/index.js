@@ -471,6 +471,10 @@ export function exitFullscreen() {
   }
 }
 
+export function isEmptyStrOrNull(value) {
+  return value == null || value === "";
+};
+
 export function timeoutPromise(params = {}) {
   const { timeout = 0 } = params;
 

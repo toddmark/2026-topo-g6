@@ -1,0 +1,173 @@
+import PositionTooltip from "@/app/components/positionTooltip/index.vue";
+import ScanTip from "../scanTip/index.vue";
+import IpAllocateDialog from "../ipAllocateDialog/index.vue";
+import Description from "../description/index.vue";
+import { getGroupName } from "./utils/index";
+import {
+  ONLINE_STATUS,
+  OFFLINE_STATUS,
+  UNKNOWN_STATUS,
+  getIpAllocateDialogConfig,
+} from "./utils/config";
+import { querySubnetIp } from "./utils/request";
+
+export default {
+  name: "Checkerboard",
+  components: { ScanTip, PositionTooltip, IpAllocateDialog, Description },
+  props: {
+    node: {
+      type: Object,
+      default: () => ({}),
+    },
+    ifOpenAutoScan: {
+      type: Boolean,
+      default: false,
+    },
+  },
+  data() {
+    return {
+      ipList: [],
+      counts: {
+        online: { used: 0, unused: 0 },
+        offline: { used: 0, unused: 0 },
+        unknown: { used: 0, unused: 0 },
+      },
+      ONLINE_STATUS,
+      OFFLINE_STATUS,
+      UNKNOWN_STATUS,
+      groupName: getGroupName(),
+      loading: false,
+      ipAllocateDialogConfig: getIpAllocateDialogConfig(),
+      contextMenuItem: null,
+      menuProps: {
+        visible: false,
+        x: 0,
+        y: 0,
+      },
+    };
+  },
+  computed: {
+    subnet() {
+      return this.node.subnet;
+    },
+    subNetPrefix() {
+      if (!this.subnet) return "";
+
+      const flag = ".0/";
+      const flagIndex = this.subnet.indexOf(flag);
+
+      if (flagIndex > -1) {
+        return this.subnet.slice(0, flagIndex);
+      } else {
+        return "";
+      }
+    },
+    subNetGroup() {
+      return this.groupName.map((item) => {
+        const { start, end } = item;
+
+        return {
+          label: `${this.subNetPrefix}.${start}-${end}`,
+          id: `${start}-${end}`,
+        };
+      });
+    },
+  },
+  created() {
+    this.querySubnetIp();
+  },
+  mounted() {
+    // 添加点击其他地方时关闭菜单的事件监听
+    document.addEventListener("click", this.handleOutsideClick);
+  },
+  beforeDestroy() {
+    // 组件销毁时移除事件监听
+    document.removeEventListener("click", this.handleOutsideClick);
+  },
+  methods: {
+    async querySubnetIp() {
+      this.loading = true;
+
+      const { ipList, counts } = await querySubnetIp({
+        data: { subnet: this.subnet },
+        vm: this,
+      });
+
+      this.ipList = ipList;
+      this.counts = counts;
+
+      this.loading = false;
+    },
+    reload() {
+      console.log("checkerboard reload");
+      this.querySubnetIp();
+    },
+    getItemClass(item) {
+      const itemClass = {};
+
+      // 在线
+      if (item.ipStatus === this.ONLINE_STATUS) {
+        // 判断是否已分配
+        if (item._used) {
+          itemClass["ip-address-status-item-online-used"] = true;
+        } else {
+          itemClass["ip-address-status-item-online"] = true;
+        }
+      } else if (item.ipStatus === this.OFFLINE_STATUS) {
+        // 判断是否已分配
+        if (item._used) {
+          itemClass["ip-address-status-item-offline-used"] = true;
+        } else {
+          itemClass["ip-address-status-item-offline"] = true;
+        }
+      } else if (item.ipStatus === this.UNKNOWN_STATUS) {
+        // 判断是否已分配
+        if (item._used) {
+          itemClass["ip-address-status-item-unknown-used"] = true;
+        } else {
+          itemClass["ip-address-status-item-unknown"] = true;
+        }
+      }
+
+      return itemClass;
+    },
+    getItemWhitelistedClass(item) {
+      const className = [];
+      const { whitelisted, ipStatus } = item;
+
+      if (whitelisted) {
+        if (ipStatus === this.ONLINE_STATUS) {
+          className.push("ip-address-status-item-online-whitelisted");
+        } else if (ipStatus === this.OFFLINE_STATUS) {
+          className.push("ip-address-status-item-offline-whitelisted");
+        } else if (ipStatus === this.UNKNOWN_STATUS) {
+          className.push("ip-address-status-item-unknown-whitelisted");
+        }
+      }
+
+      return className;
+    },
+    showContextMenu({ e, item }) {
+      // 阻止默认右键菜单
+      e.preventDefault();
+
+      this.contextMenuItem = item;
+
+      // 显示自定义菜单
+      this.menuProps.visible = true;
+      this.menuProps.x = e.clientX;
+      this.menuProps.y = e.clientY;
+    },
+    handleOutsideClick() {
+      // 点击其他地方时隐藏菜单
+      this.menuProps.visible = false;
+    },
+    async openIpAllocateDialog() {
+      this.ipAllocateDialogConfig.visible = true;
+      this.ipAllocateDialogConfig.list = [this.contextMenuItem];
+    },
+    closeIpAllocateDialog() {
+      this.ipAllocateDialogConfig.visible = false;
+    },
+  },
+};

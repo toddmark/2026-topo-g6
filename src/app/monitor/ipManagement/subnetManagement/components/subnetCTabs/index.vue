@@ -1,0 +1,65 @@
+<template>
+  <div class="subnet-c-tabs-container">
+    <el-tabs
+      v-if="ifShowTabs"
+      v-model="activeTab"
+      class="subnet-c-tabs"
+      @tab-click="handleTabClick"
+    >
+      <el-tab-pane label="棋盘格" name="checkerboard" key="checkerboard">
+        <span class="label__customize" slot="label">棋盘格</span>
+        <checkerboard
+          ref="checkerboard"
+          :node="node"
+          :ifOpenAutoScan="ifOpenAutoScan"
+        />
+      </el-tab-pane>
+      <el-tab-pane label="列表" name="list" key="list">
+        <span class="label__customize" slot="label">列表</span>
+        <subnet-c-list
+          v-if="ifListShown || activeTab === 'list'"
+          :node="node"
+          :ifOpenAutoScan="ifOpenAutoScan"
+          ref="subnetCList"
+        />
+      </el-tab-pane>
+    </el-tabs>
+  </div>
+</template>
+<script src="./index.js"></script>
+<style lang="scss" scoped>
+.subnet-c-tabs-container {
+  height: 100%;
+  .subnet-c-tabs {
+    user-select: none;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    ::v-deep {
+      .el-tabs__header {
+        margin-bottom: 0;
+        border-bottom: none;
+        .el-tabs__item {
+          height: 36px;
+          line-height: 36px;
+          min-width: unset !important;
+          padding: 0 !important;
+          border-bottom: none;
+          .label__customize {
+            display: inline-block;
+            font-weight: 400 !important;
+            padding: 0 16px;
+          }
+        }
+      }
+
+      .el-tabs__content {
+        flex: 1;
+        & > .el-tab-pane {
+          height: 100%;
+        }
+      }
+    }
+  }
+}
+</style>

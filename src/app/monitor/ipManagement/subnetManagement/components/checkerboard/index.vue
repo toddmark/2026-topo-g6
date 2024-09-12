@@ -1,0 +1,594 @@
+<template>
+  <div class="ip-address-container" v-loading="loading">
+    <div class="ip-address-statistics">
+      <div class="ip-address-count">
+        <div class="ip-address-count-item ip-address-count-item-online">
+          <div class="ip-address-count-desc">在线</div>
+          <div class="ip-address-count-detail">
+            （
+            <div class="ip-address-count-used">
+              <div class="ip-address-count-icon"></div>
+              <div class="ip-address-count-text">已分配</div>
+              <div class="ip-address-count-num">{{ counts.online.used }}</div>
+            </div>
+            <div class="ip-address-count-unused">
+              <div class="ip-address-count-icon"></div>
+              <div class="ip-address-count-text">未分配</div>
+              <div class="ip-address-count-num">
+                {{ counts.online.unused }}
+              </div>
+            </div>
+            ）
+          </div>
+        </div>
+        <div class="ip-address-count-item ip-address-count-item-offline">
+          <div class="ip-address-count-desc">离线</div>
+          <div class="ip-address-count-detail">
+            （
+            <div class="ip-address-count-used">
+              <div class="ip-address-count-icon"></div>
+              <div class="ip-address-count-text">已分配</div>
+              <div class="ip-address-count-num">{{ counts.offline.used }}</div>
+            </div>
+            <div class="ip-address-count-unused">
+              <div class="ip-address-count-icon"></div>
+              <div class="ip-address-count-text">未分配</div>
+              <div class="ip-address-count-num">
+                {{ counts.offline.unused }}
+              </div>
+            </div>
+            ）
+          </div>
+        </div>
+        <div class="ip-address-count-item ip-address-count-item-unknown">
+          <div class="ip-address-count-desc">未检测</div>
+          <div class="ip-address-count-detail">
+            （
+            <div class="ip-address-count-used">
+              <div class="ip-address-count-icon"></div>
+              <div class="ip-address-count-text">已分配</div>
+              <div class="ip-address-count-num">{{ counts.unknown.used }}</div>
+            </div>
+            <div class="ip-address-count-unused">
+              <div class="ip-address-count-icon"></div>
+              <div class="ip-address-count-text">未分配</div>
+              <div class="ip-address-count-num">
+                {{ counts.unknown.unused }}
+              </div>
+            </div>
+            ）
+          </div>
+        </div>
+      </div>
+      <scan-tip :node="node" :ifOpenAutoScan="ifOpenAutoScan"></scan-tip>
+    </div>
+    <div class="ip-address-status-list-container" v-if="ipList.length > 0">
+      <div class="ip-address-status-list-wrapper">
+        <div class="ip-address-status-list">
+          <div
+            class="ip-address-status-item-container"
+            v-for="(item, index) in ipList"
+            :key="index"
+          >
+            <hite-tooltip
+              popper-class="common-tooltip ip-address-tooltip"
+              :key="item.ip"
+              :disabled="item.disabled"
+              placement="bottom-start"
+              visibleArrow
+            >
+              <div slot="content">
+                <div class="tooltip-form">
+                  <div class="tooltip-form-item">
+                    <div class="tooltip-form-label">IP地址：</div>
+                    <div class="tooltip-form-value">{{ item.ip }}</div>
+                  </div>
+                  <div class="tooltip-form-item">
+                    <div class="tooltip-form-label">MAC地址：</div>
+                    <div class="tooltip-form-value">{{ item.mac }}</div>
+                  </div>
+                  <div class="tooltip-form-item">
+                    <div class="tooltip-form-label">资源类型：</div>
+                    <div class="tooltip-form-value">
+                      {{ __getMetaLabel(item.metaClass) }}
+                    </div>
+                  </div>
+                  <div class="tooltip-form-item">
+                    <div class="tooltip-form-label">资源名称：</div>
+                    <div class="tooltip-form-value">
+                      {{ item.resourceLabel }}
+                    </div>
+                  </div>
+                  <div class="tooltip-form-item">
+                    <div class="tooltip-form-label">接入设备：</div>
+                    <div class="tooltip-form-value">{{ item.linkIp }}</div>
+                  </div>
+                  <div class="tooltip-form-item">
+                    <div class="tooltip-form-label">接入端口：</div>
+                    <div class="tooltip-form-value">{{ item.linkPort }}</div>
+                  </div>
+                  <div class="tooltip-form-item">
+                    <div class="tooltip-form-label">接入Vlan：</div>
+                    <div class="tooltip-form-value">{{ item.linkVlan }}</div>
+                  </div>
+                  <div class="tooltip-form-item">
+                    <div class="tooltip-form-label">准入：</div>
+                    <div
+                      class="tooltip-form-value"
+                      :class="{
+                        'tooltip-form-value-green': item.whitelisted,
+                        'tooltip-form-value-red': !item.whitelisted,
+                      }"
+                    >
+                      {{ item.whitelisted ? "是" : "否" }}
+                    </div>
+                  </div>
+                  <div class="tooltip-form-item">
+                    <div class="tooltip-form-label">在线状态：</div>
+                    <div
+                      class="tooltip-form-value"
+                      :class="{
+                        'tooltip-form-value-green':
+                          item.ipStatus === ONLINE_STATUS,
+                        'tooltip-form-value-red':
+                          item.ipStatus === OFFLINE_STATUS,
+                      }"
+                    >
+                      {{
+                        item.ipStatus === ONLINE_STATUS
+                          ? "在线"
+                          : item.ipStatus === OFFLINE_STATUS
+                          ? "离线"
+                          : ""
+                      }}
+                    </div>
+                  </div>
+                  <div class="tooltip-form-item">
+                    <div class="tooltip-form-label">业务分类：</div>
+                    <div class="tooltip-form-value">
+                      <span
+                        v-if="
+                          !__isEmptyStrOrNull(
+                            __translateByEnum('business_type', item.bizBusiness)
+                          )
+                        "
+                        >{{
+                          __translateByEnum("business_type", item.bizBusiness)
+                        }}</span
+                      >
+                      <span v-else>--</span>
+                    </div>
+                  </div>
+                  <div class="tooltip-form-item">
+                    <div class="tooltip-form-label">使用部门：</div>
+                    <div class="tooltip-form-value">
+                      <span v-if="!__isEmptyStrOrNull(item.bizDepartment)">{{
+                        item.bizDepartment
+                      }}</span>
+                      <span v-else>--</span>
+                    </div>
+                  </div>
+                  <div class="tooltip-form-item">
+                    <div class="tooltip-form-label">使用人员：</div>
+                    <div class="tooltip-form-value">
+                      <span v-if="!__isEmptyStrOrNull(item.bizUser)">{{
+                        item.bizUser
+                      }}</span>
+                      <span v-else>--</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <template v-if="index === 0">
+                <div
+                  class="ip-address-status-item ip-address-status-item-broadcasting"
+                >
+                  <div class="ip-address-status-item-label">{{ index }}</div>
+                </div>
+              </template>
+              <template v-else-if="index === 255">
+                <div class="ip-address-status-item ip-address-status-item-net">
+                  <div class="ip-address-status-item-label">{{ index }}</div>
+                </div>
+              </template>
+              <template v-else>
+                <div
+                  class="ip-address-status-item"
+                  :class="getItemClass(item)"
+                  @contextmenu.prevent="(e) => showContextMenu({ e, item })"
+                >
+                  <div class="ip-address-status-item-label">{{ index }}</div>
+                  <div
+                    class="ip-address-status-item-whitelisted"
+                    :class="getItemWhitelistedClass(item)"
+                  ></div>
+                </div>
+              </template>
+            </hite-tooltip>
+          </div>
+        </div>
+      </div>
+      <div class="ip-address-status-list-sidebar">
+        <div
+          class="ip-address-status-list-sidebar-label"
+          v-for="sidebarItem in subNetGroup"
+          :key="sidebarItem.id"
+        >
+          {{ sidebarItem.label }}
+        </div>
+      </div>
+    </div>
+    <description v-show="!loading" />
+    <ip-allocate-dialog
+      v-if="ipAllocateDialogConfig.visible"
+      :visible="ipAllocateDialogConfig.visible"
+      :list="ipAllocateDialogConfig.list"
+      @close="closeIpAllocateDialog"
+    ></ip-allocate-dialog>
+
+    <position-tooltip
+      :show="menuProps.visible"
+      :x="menuProps.x"
+      :y="menuProps.y"
+      :offsetX="5"
+      :offsetY="10"
+    >
+      <div class="custom-menus">
+        <ul>
+          <li @click="openIpAllocateDialog">IP分配</li>
+        </ul>
+      </div>
+    </position-tooltip>
+  </div>
+</template>
+<script src="./index.js"></script>
+<style lang="scss" scoped>
+.ip-address-container {
+  overflow: auto;
+  height: 100%;
+
+  .ip-address-statistics {
+    display: flex;
+    margin-top: 12px;
+    margin-left: 24px;
+    font-size: 14px;
+    color: var(--basic-font-color);
+    white-space: nowrap;
+
+    .ip-address-count {
+      display: flex;
+
+      .ip-address-count-item {
+        display: flex;
+        align-items: center;
+        margin-left: 8px;
+
+        &:first-child {
+          margin-left: 0;
+        }
+
+        .ip-address-count-desc {
+          white-space: nowrap;
+        }
+
+        .ip-address-count-detail {
+          display: flex;
+
+          .ip-address-count-used,
+          .ip-address-count-unused {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+          }
+
+          .ip-address-count-used {
+            margin-left: 5px;
+          }
+
+          .ip-address-count-unused {
+            margin-left: 8px;
+          }
+
+          .ip-address-count-num {
+            margin-left: 2px;
+          }
+
+          .ip-address-count-text {
+            margin-left: 2px;
+          }
+        }
+
+        .ip-address-count-icon {
+          width: 21px;
+          height: 14px;
+          background-size: 100% 100%;
+          background-repeat: no-repeat;
+        }
+      }
+
+      .ip-address-count-item-online {
+        .ip-address-count-desc {
+          color: var(--el-progress-bar-green);
+        }
+        .ip-address-count-used {
+          .ip-address-count-icon {
+            background-image: url(/static/images/ip/ip-online-used.svg);
+          }
+        }
+        .ip-address-count-unused {
+          .ip-address-count-icon {
+            background-image: url(/static/images/ip/ip-online.svg);
+          }
+        }
+      }
+
+      .ip-address-count-item-offline {
+        .ip-address-count-desc {
+          color: var(--el-progress-bar-red);
+        }
+        .ip-address-count-used {
+          .ip-address-count-icon {
+            background-image: url(/static/images/ip/ip-offline-used.svg);
+          }
+        }
+        .ip-address-count-unused {
+          .ip-address-count-icon {
+            background-image: url(/static/images/ip/ip-offline.svg);
+          }
+        }
+      }
+
+      .ip-address-count-item-unknown {
+        .ip-address-count-desc {
+          color: #467fee;
+        }
+        .ip-address-count-used {
+          .ip-address-count-icon {
+            background-image: url(/static/images/ip/ip-unknown-used.svg);
+          }
+        }
+        .ip-address-count-unused {
+          .ip-address-count-icon {
+            background-image: url(/static/images/ip/ip-unknown.svg);
+          }
+        }
+      }
+    }
+
+    .divide-line {
+      width: 1px;
+      height: 20px;
+      background: var(--leftside-body-border-color);
+      margin: 0 24px;
+    }
+
+    .ip-address-process-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+
+      .ip-address-process {
+        flex: 1;
+        max-width: 600px;
+        min-width: 200px;
+        background: var(--ip-address-status-progress-outer-bg);
+        height: 16px;
+        border-radius: 4px;
+        position: relative;
+        overflow: hidden;
+
+        .ip-address-process-online {
+          position: absolute;
+          left: 0;
+          top: 0;
+          bottom: 0;
+          z-index: 2;
+          background: var(--el-progress-bar-green);
+        }
+
+        .ip-address-process-offline {
+          position: absolute;
+          left: 0;
+          top: 0;
+          bottom: 0;
+          z-index: 1;
+          background: var(--el-progress-bar-red);
+        }
+      }
+    }
+  }
+
+  .ip-address-status-list-container {
+    display: flex;
+    margin-top: 8px;
+    margin-left: 24px;
+    margin-bottom: 16px;
+    width: fit-content;
+
+    .ip-address-status-list-sidebar {
+      display: grid;
+      grid-template-rows: repeat(13, 1fr);
+      grid-gap: 10px 10px;
+      font-size: 14px;
+
+      .ip-address-status-list-sidebar-label {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        color: var(--basic-font-color);
+        white-space: nowrap;
+      }
+    }
+
+    .ip-address-status-list-wrapper {
+      margin-right: 13px;
+    }
+
+    .ip-address-status-list {
+      display: grid;
+      grid-gap: 10px 10px;
+      grid-template-columns: repeat(21, 1fr);
+      grid-template-rows: repeat(13, 1fr);
+      transform: translateZ(0);
+
+      .ip-address-status-item-container {
+        width: 50px;
+        height: 34px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .ip-address-status-item {
+          width: 100%;
+          height: 34px;
+          background: var(--ip-unused-url) no-repeat;
+          background-size: cover;
+          color: var(--basic-font-color);
+          border-radius: 4px;
+          display: flex;
+          align-items: flex-start;
+          justify-content: center;
+          position: relative;
+
+          &.ip-address-status-item-online {
+            background: url(/static/images/ip/ip-online.svg) no-repeat;
+          }
+
+          &.ip-address-status-item-online-used {
+            background: url(/static/images/ip/ip-online-used.svg) no-repeat;
+          }
+
+          &.ip-address-status-item-offline {
+            background: url(/static/images/ip/ip-offline.svg) no-repeat;
+            color: #ffffff;
+          }
+
+          &.ip-address-status-item-offline-used {
+            background: url(/static/images/ip/ip-offline-used.svg) no-repeat;
+          }
+
+          &.ip-address-status-item-unknown {
+            background: url(/static/images/ip/ip-unknown.svg) no-repeat;
+          }
+
+          &.ip-address-status-item-unknown-used {
+            background: url(/static/images/ip/ip-unknown-used.svg) no-repeat;
+          }
+
+          &.ip-address-status-item-broadcasting {
+            background: var(--ip-start-end-url) no-repeat;
+          }
+
+          &.ip-address-status-item-net {
+            background: var(--ip-start-end-url) no-repeat;
+          }
+
+          .ip-address-status-item-label {
+            height: 30px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+
+          .ip-address-status-item-whitelisted {
+            display: none;
+            position: absolute;
+            z-index: 1;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            top: 0;
+
+            &.ip-address-status-item-online-whitelisted {
+              display: block;
+              background: url(/static/images/ip/ip-online-whitelisted.svg)
+                no-repeat;
+            }
+
+            &.ip-address-status-item-offline-whitelisted {
+              display: block;
+              background: url(/static/images/ip/ip-offline-whitelisted.svg)
+                no-repeat;
+            }
+
+            &.ip-address-status-item-unknown-whitelisted {
+              display: block;
+              background: url(/static/images/ip/ip-unknown-whitelisted.svg)
+                no-repeat;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+/* 自定义右键菜单 */
+.custom-menus {
+  width: 150px;
+  box-shadow: var(--tags-view-custom-menu-box-shadow);
+  border-radius: 4px;
+  background-color: var(--tags-view-custom-menu-bg);
+  &:hover ul {
+    background: var(--tags-view-custom-menu-ul-bg);
+    border-radius: 4px;
+  }
+  ul {
+    padding-left: 0;
+    margin: 0;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+  li {
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 400;
+    padding: 12px;
+    color: var(--tags-view-custom-menu-ul-li-color);
+    cursor: pointer;
+    list-style-type: none;
+  }
+}
+
+.tooltip-form {
+  width: 300px;
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 12px 18px;
+
+  .tooltip-form-item {
+    display: flex;
+    line-height: 22px;
+    margin-top: 8px;
+
+    &:first-child {
+      margin-top: 0;
+    }
+
+    .tooltip-form-label {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .tooltip-form-value {
+      word-break: break-all;
+
+      &.tooltip-form-value-green {
+        color: var(--el-progress-bar-green);
+      }
+
+      &.tooltip-form-value-red {
+        color: var(--el-progress-bar-red);
+      }
+    }
+  }
+}
+</style>
+
+<style lang="scss">
+.ip-address-tooltip {
+  padding: 0;
+}
+</style>

@@ -1,0 +1,64 @@
+import Checkerboard from "../checkerboard/index.vue";
+import SubnetCList from "../subnetCList/index.vue";
+import { getScanStatus } from "./utils/request";
+
+const defaultActiveTab = "checkerboard";
+
+export default {
+  name: "SubnetCTabs",
+  components: { Checkerboard, SubnetCList },
+  props: {
+    node: {
+      type: Object,
+      default: () => ({}),
+    },
+  },
+  data() {
+    return {
+      activeTab: defaultActiveTab,
+      ifShowTabs: false,
+      ifListShown: false,
+      ifOpenAutoScan: false,
+    };
+  },
+  watch: {
+    node: {
+      handler(val) {
+        this.$nextTick(() => {
+          console.log("subnet refreshTabs");
+          this.refreshTabs();
+        });
+      },
+      immediate: true,
+    },
+  },
+  created() {
+    this.getScanStatus();
+  },
+  methods: {
+    refreshTabs() {
+      this.ifShowTabs = false;
+      this.activeTab = defaultActiveTab;
+
+      this.$nextTick(() => {
+        this.ifShowTabs = true;
+      });
+    },
+    reload() {
+      if (this.activeTab === "checkerboard") {
+        this.$refs.checkerboard.reload();
+      } else {
+        this.$refs.subnetCList.reload();
+      }
+    },
+    handleTabClick(ins) {
+      const ifSelectList = ins.name === "list";
+
+      this.ifListShown = this.ifListShown || ifSelectList;
+    },
+    async getScanStatus() {
+      const { result } = await getScanStatus({ id: this.node.id, vm: this });
+      this.ifOpenAutoScan = result;
+    },
+  },
+};

@@ -10,7 +10,7 @@ export const formatList = (list) => {
     const labels = Object.keys(label2Key);
     labels.forEach((label) => {
       const { key, getValue } = label2Key[label];
-      const originalValue = getString(item[label]).trim();
+      const originalValue = String(item[label]).trim();
       const value =
         typeof getValue === "function"
           ? getValue({ originalValue })

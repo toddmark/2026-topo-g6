@@ -1,6 +1,6 @@
 import { cmdbRequest } from "@/api/restful-api";
-import server from '@/api/server.js'
-import { getToken } from '@/utils/auth'
+import server from "@/api/server.js";
+import { getToken } from "@/utils/auth";
 
 // 获取子网列表
 const querySubnet = (params) => {
@@ -138,34 +138,126 @@ const downLinkTopology = (data) => {
 };
 
 const downloadIpManager = (params) => {
-  const href = server.getServer().cmdb + '/api/v1/ip/manager/export'
-  let xhr = new XMLHttpRequest()
-  xhr.open('POST', href, true)
-  xhr.setRequestHeader("token", getToken())
-  xhr.responseType ='blob'
-  xhr.timeout = 30000
-  xhr.onload = function (e){
-    if(this.status == 200){
-      let fileName = null
-      let contentDisposition = xhr.getResponseHeader('Content-disposition')
-      if(contentDisposition) {
-        fileName = window.decodeURI(contentDisposition.split('=')[1], 'UTF-8')
-        if(fileName.indexOf(';')>=0)
-          fileName = fileName.substring(0, fileName.indexOf(';'))
+  const href = server.getServer().cmdb + "/api/v1/ip/manager/export";
+  let xhr = new XMLHttpRequest();
+  xhr.open("POST", href, true);
+  xhr.setRequestHeader("token", getToken());
+  xhr.responseType = "blob";
+  xhr.timeout = 30000;
+  xhr.onload = function (e) {
+    if (this.status == 200) {
+      let fileName = null;
+      let contentDisposition = xhr.getResponseHeader("Content-disposition");
+      if (contentDisposition) {
+        fileName = window.decodeURI(contentDisposition.split("=")[1], "UTF-8");
+        if (fileName.indexOf(";") >= 0)
+          fileName = fileName.substring(0, fileName.indexOf(";"));
       }
-      let blob = this.response
-      let a = document.createElement('a')
-      let url = URL.createObjectURL(blob)
-      a.href = url
-      a.target = "_blank"
-      fileName && (a.download = fileName)
-      a.click()
-      window.URL.revokeObjectURL(url)
+      let blob = this.response;
+      let a = document.createElement("a");
+      let url = URL.createObjectURL(blob);
+      a.href = url;
+      a.target = "_blank";
+      fileName && (a.download = fileName);
+      a.click();
+      window.URL.revokeObjectURL(url);
     }
-  }
+  };
   //发送请求
-  xhr.send(JSON.stringify(params))
-}
+  xhr.send(JSON.stringify(params));
+};
+
+// 获取子网树
+const getSubnetTree = () => {
+  return cmdbRequest({
+    url: "api/v1/ip/subnet/tree",
+    method: "get",
+  });
+};
+
+// 获取子网范围内子网列表
+const getSubnetList = (data) => {
+  return cmdbRequest({
+    url: "api/v1/ip/subnet/page",
+    method: "post",
+    data,
+  });
+};
+
+// 添加子网, 同资源中心添加子网
+const addSubnet = (data) => {
+  return cmdbRequest({
+    url: "api/v1/ip/subnet",
+    method: "post",
+    data,
+  });
+};
+
+// 查询扫描状态
+const getScanStatus = ({ id }) => {
+  return cmdbRequest({
+    url: `api/v1/ip/subnet/scan/status/${id}`,
+    method: "put",
+  });
+};
+
+// 更新扫描状态
+const updateScanStatus = (data) => {
+  return cmdbRequest({
+    url: "api/v1/ip/subnet/scan/status",
+    method: "put",
+    data,
+  });
+};
+
+// 导入IP分配信息
+const importIpUse = (data) => {
+  return cmdbRequest({
+    url: "api/v1/ip/manager/importIpUse",
+    method: "put",
+    data,
+  });
+};
+
+// IP-label信息导出
+const exportIp = (params) => {
+  const href = server.getServer().cmdb + "/api/v1/ip/manager/ip/export";
+  let xhr = new XMLHttpRequest();
+  xhr.open("POST", href, true);
+  xhr.setRequestHeader("token", getToken());
+  xhr.responseType = "blob";
+  xhr.timeout = 30000;
+  xhr.onload = function (e) {
+    if (this.status == 200) {
+      let fileName = null;
+      let contentDisposition = xhr.getResponseHeader("Content-disposition");
+      if (contentDisposition) {
+        fileName = window.decodeURI(contentDisposition.split("=")[1], "UTF-8");
+        if (fileName.indexOf(";") >= 0)
+          fileName = fileName.substring(0, fileName.indexOf(";"));
+      }
+      let blob = this.response;
+      let a = document.createElement("a");
+      let url = URL.createObjectURL(blob);
+      a.href = url;
+      a.target = "_blank";
+      fileName && (a.download = fileName);
+      a.click();
+      window.URL.revokeObjectURL(url);
+    }
+  };
+  //发送请求
+  xhr.send(JSON.stringify(params));
+};
+
+// IP-label信息导入
+const importIp = (data) => {
+  return cmdbRequest({
+    url: "api/v1/ip/manager/ip/import",
+    method: "post",
+    data,
+  });
+};
 
 export default {
   querySubnet,
@@ -184,4 +276,14 @@ export default {
   downloadIpManager,
   upLinkTopology,
   downLinkTopology,
+  // 子网管理 start
+  getSubnetTree,
+  getSubnetList,
+  addSubnet,
+  getScanStatus,
+  updateScanStatus,
+  importIpUse,
+  exportIp,
+  importIp,
+  // 子网管理 end
 };
