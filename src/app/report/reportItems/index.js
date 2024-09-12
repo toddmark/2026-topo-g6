@@ -58,11 +58,14 @@ export default {
           { name: "operator", label: "执行人", width:100}],
         operation:{
           actions: [
-            {name: "downloadWord", label: "下载Word",  permission: "report:record:download", icon: "&#xe6a9;", act: this.downloadWord, validate:(row, index)=>{
-              return row.status == "2";
+            {name: "downloadWord", label: "下载Word",  permission: "report:record:download", icon: "&#xe6a9;", act: this.downloadWord, hide: true, validate:(row, index)=>{
+              return row.status == "2" && row.reportType.includes('WORD');
             }},
-            {name: "downloadPdf", label: "下载PDF", permission: "report:record:download", icon: "&#xe6a8;", act: this.downloadPdf, validate:(row, index)=>{
-              return row.status == "2";
+            {name: "downloadPdf", label: "下载PDF", permission: "report:record:download", icon: "&#xe6a8;", act: this.downloadPdf, hide: true, validate:(row, index)=>{
+              return row.status == "2" && row.reportType.includes('PDF');
+            }},
+            {name: "downloadExcel", label: "下载Excel", permission: "report:record:download", icon: "&#xe6dd;", act: this.downloadExcel, hide: true, validate:(row, index)=>{
+              return row.status == "2" && row.reportType.includes('EXCEL');
             }},
             {name: "del", label: "删除", icon: "delete", permission: "report:record:del", act: this.delReportItems},
           ]
@@ -252,6 +255,9 @@ export default {
     },
     downloadPdf({id}) {
       this.download(id, 'PDF')
+    },
+    downloadExcel({id}) {
+      this.download(id, 'EXCEL')
     },
     download(id, type) {
       reportItemsService.downloadRecord(id, type)

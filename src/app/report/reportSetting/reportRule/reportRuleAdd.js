@@ -256,6 +256,11 @@ export default {
           } else {
             this.form.mode = '2'
           }
+          if(this.selectedTemplate.fileCode === 'report_zjm_appraise') {
+            this.form.reportType = 'WORD,EXCEL,HTML'
+          } else {
+            this.form.reportType = ''
+          }
           reportRuleService.addReportRule(this.form).then(res => {
             if(res.status === 200) {
               this.$message({
