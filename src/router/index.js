@@ -45,6 +45,11 @@ const createRouter = () => {
       path: '/industrial-screen',
       component: () => import('@/app/home/industrialScreen/index.vue'),
       hidden: true
+    },
+    {
+      path: '/widesreen/zjm',
+      component: () => import('@/app/wideScreen/zjm/index.vue'),
+      hidden: true
     }
   ]
 

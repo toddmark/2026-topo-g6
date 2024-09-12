@@ -457,9 +457,7 @@
                   </hite-form-item>
                 </hite-col>
 
-                <hite-col
-                  :span="12"
-                >
+                <hite-col :span="12">
                   <hite-form-item
                     label="特权模式密码"
                     prop="parameters.enablePassword"
@@ -680,15 +678,18 @@ export default {
       currentClick: {},
       protocolInputType,
       checkList: [],
-      finishInitData: false
+      finishInitData: false,
     };
   },
   watch: {
     data() {
-      if(this.finishInitData) {
+      if (this.finishInitData) {
         this.$emit("dirty", true);
       }
-    }
+    },
+    checkList() {
+      this.$emit("dirty");
+    },
   },
   computed: {
     // showOptions() {
@@ -719,7 +720,7 @@ export default {
         .then((res) => {
           if (res.status == 200) {
             if (res.data != null) {
-              let len = res.data.length
+              let len = res.data.length;
               for (let key in res.data) {
                 this.$set(this.set, key, true);
                 this.$set(this.data, key, { ...res.data[key], parameters: {} });
@@ -728,7 +729,7 @@ export default {
                 }
                 const credentialObj = res.data[key];
                 credentialService.get(credentialObj.credential).then((res) => {
-                  len--
+                  len--;
                   if (res.status === 200) {
                     // this.form = res.data ? res.data : {};
                     this.$set(this.data, key, {
@@ -739,16 +740,16 @@ export default {
                     // this.$message.error(res.message);
                     this.$errorTip(res.message);
                   }
-                  if(len === 0) {
-                    this.finishInitData = true
+                  if (len === 0) {
+                    this.finishInitData = true;
                   }
                 });
               }
             } else {
-              this.finishInitData = true
+              this.finishInitData = true;
             }
           } else {
-            this.finishInitData = true
+            this.finishInitData = true;
           }
         })
         .catch((err) => {});
@@ -880,12 +881,10 @@ export default {
     },
 
     $afterSave() {
-      console.log('!!!',this.data,this.checkList);
       const paramsData = {};
-      this.checkList.forEach(item => {
+      this.checkList.forEach((item) => {
         paramsData[item] = this.data[item];
-      })
-      console.log("🚀 ~ $afterSave ~ paramsData:", paramsData)
+      });
       credentialService
         .setResourceCredential(this.mode.id, paramsData)
         .then((res) => {});
