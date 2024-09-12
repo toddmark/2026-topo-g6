@@ -4,8 +4,9 @@
       <div class="btns-wrapper">
         <hite-button @click="goback">返回</hite-button>
         <template v-if="ifShowDownloadBtn">
-          <hite-button permission="report:record:download"  @click="download('WORD')">下载Word</hite-button>
-          <hite-button permission="report:record:download"  @click="download('PDF')">下载PDF</hite-button>
+          <hite-button permission="report:record:download"  @click="download('WORD')" v-if="reportType.includes('WORD')">下载Word</hite-button>
+          <hite-button permission="report:record:download"  @click="download('PDF')" v-if="reportType.includes('PDF')">下载PDF</hite-button>
+          <hite-button permission="report:record:download"  @click="download('EXCEL')" v-if="reportType.includes('EXCEL')">下载Excel</hite-button>
         </template>
       </div>
       <section class="main-content">
