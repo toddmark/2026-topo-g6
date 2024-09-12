@@ -63,6 +63,11 @@
       overflow: auto;
       .filter-tree {
         background-color: transparent;
+        .el-tree-node {
+          .el-tree-node__content {
+            max-width: 100%;
+          }
+        }
       }
     }
     .report-name-cell {
