@@ -93,7 +93,7 @@ export default {
     async exportResource() {
       this.exportResourceLoading = true;
 
-      await exportResource();
+      await exportResource({ data: { subnet: this.subnet } });
 
       this.exportResourceLoading = false;
     },

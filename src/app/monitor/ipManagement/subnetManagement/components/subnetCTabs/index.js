@@ -45,9 +45,11 @@ export default {
       });
     },
     reload() {
-      if (this.activeTab === "checkerboard") {
+      if (this.$refs.checkerboard) {
         this.$refs.checkerboard.reload();
-      } else {
+      }
+
+      if (this.$refs.subnetCList) {
         this.$refs.subnetCList.reload();
       }
     },
