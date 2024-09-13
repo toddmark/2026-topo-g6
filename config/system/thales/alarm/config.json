@@ -19,6 +19,7 @@
   },
   "alarmRecoverEnsure": "ensure",
   "trap_alarm_validity": 3,
+  "trap_validity": 31,
   "perfExport": false,
   "fullExport": true,
   "fullExportAlarmTypes": ["perf", "trap"],

@@ -90,20 +90,18 @@ export default {
         if (nodeOnTheTree) {
           // 在树上重新设置一下选中
           this.$refs.tree.setCurrentKey(nodeOnTheTree.id);
-        } else {
-          // 不存在设置第一个节点
-          const firstNode = this.tree[0];
-          this.setCurrentNode(firstNode);
-        }
 
-        // 刷新子组件
-        this.$nextTick(() => {
+          // 刷新子组件
           if (this.ifSubnetC) {
             this.$refs.subnetCTabs.reload();
           } else {
             this.$refs.subnetTable.reload();
           }
-        });
+        } else {
+          // 不存在设置第一个节点
+          const firstNode = this.tree[0];
+          this.setCurrentNode(firstNode);
+        }
       });
     },
   },

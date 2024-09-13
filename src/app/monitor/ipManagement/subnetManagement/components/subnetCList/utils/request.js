@@ -28,13 +28,14 @@ export const queryList = async (config) => {
   return result;
 };
 
-export const exportResource = async () => {
+export const exportResource = async ({ data }) => {
   const config = {
     pageNum: 1,
     pageSize: 100000,
     filters: [],
     order: "",
     sort: { column: "updatedTime", order: "desc" },
+    ...data,
   };
 
   try {

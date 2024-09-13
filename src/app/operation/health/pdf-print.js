@@ -147,8 +147,6 @@ export async function outputPDF({
   // 距离PDF 页眉和页脚的间距， 留白留空
   const baseY = 50;
 
-  const lastTop = [0];
-
   // 除去页头、页眉、还有内容与两者之间的间距后 每页内容的实际高度
   const originalPageHeight =
     A4_HEIGHT - tFooterHeight - tHeaderHeight - 2 * baseY;
@@ -220,13 +218,7 @@ export async function outputPDF({
     if (
       top - (pages.length > 0 ? pages[pages.length - 1] : 0) >= originalPageHeight
     ) {
-      // pages.push(
-      //   (pages.length > 0 ? pages[pages.length - 1] : 0) + originalPageHeight
-      // );
-      pages.push(lastTop[0])
-    }
-    if(top>lastTop[0]){
-      lastTop[0] = top
+      pages.push((pages.length > 0 ? pages[pages.length - 1] : 0) + originalPageHeight)
     }
   }
 

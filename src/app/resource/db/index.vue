@@ -61,7 +61,7 @@
           <hite-row>
             <hite-col :span="12">
               <hite-form-item label="转换类型" prop="ip.metaClass">
-                <meta-resource v-model="changeMeta.ip.metaClass" :root="'webcam'"></meta-resource>
+                <meta-resource v-model="changeMeta.ip.metaClass" :root="'webcam'" :ignore="resourceMetaIgnore"></meta-resource>
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">

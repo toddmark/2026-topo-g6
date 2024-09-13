@@ -2,7 +2,7 @@ import resourceService from '@/api/cmdb/resourceService.js';
 import formService from '@/api/form/formService.js';
 import formDataService from "@/api/form/formDataService.js";
 import discoveryMixin from "@/app/resource/db/discoveryMixin.js"
-import { getArray } from "@/utils/index";
+import { getArray, getObject, getString } from "@/utils/index";
 import metaResource from "@/app/components/meta/resource/index.vue";
 import UploadExcel from '@/components/element-admin/UploadExcel/index.vue'
 import ImportDialog from "./components/importDialog/index.vue";
@@ -44,7 +44,21 @@ export default {
         return true
       }
       return false
-    }
+    },
+    resourceMetaIgnore() {
+      const row = getObject(this.changeMeta.ip);
+      const metaClass = getString(row._originalMetaClass);
+
+      if (!metaClass) return "";
+
+      const ifMetaClassExtendWebCam = this.__isMeta(metaClass, "webcam");
+
+      if (ifMetaClassExtendWebCam) {
+        return metaClass;
+      } else {
+        return "";
+      }
+    },
   },
   created() {
   },
@@ -250,6 +264,7 @@ export default {
     changeMetaAction(row) {
       this.changeMeta.id = row.id;
       this.changeMeta.ip = JSON.parse(JSON.stringify(row));
+      this.changeMeta.ip._originalMetaClass = this.changeMeta.ip.metaClass;
       this.changeMeta.ip.metaClass = "hikcam";
       let model = { metaClass: "Link", pageSize: 100 };
       model.filters = [
@@ -404,7 +419,10 @@ export default {
                 permission: ({ row }) => this.$ifLikeAdministrator() || `cmdb:resource:${row.metaClass}:del`,
                 act: this.rowAction
               }]
-              if(this.current.name == 'ipDevice' || this.current.name == 'device') {
+
+              const ifHasChangeMeta = ['ipDevice', 'device', 'webcam', 'unknownCam'].includes(this.current.name);
+
+              if(ifHasChangeMeta) {
                 actions.splice(2, 0, {
                   name: "changeMeta",
                   label: "切换类型",
@@ -412,13 +430,13 @@ export default {
                   hide: true,
                   permission: ({ row }) => this.$ifLikeAdministrator() || `cmdb:resource:${row.metaClass}:edit`,
                   validate: (row, index) => {
-                    return row.metaClass == "ipDevice";
+                    return ["ipDevice", "unknownCam"].includes(row.metaClass);
                   },
                   act: this.rowAction
                 })
               }
               let operation = {
-                width: (this.current.name == 'ipDevice' || this.current.name == 'device')? 123: 96,
+                width: ifHasChangeMeta ? 123: 96,
                 actions: actions
               };
               let tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);

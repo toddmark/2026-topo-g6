@@ -56,11 +56,13 @@ export default {
       page: [],
       dialogSettingTrapVisible: false,
       settingTrapForm: {
-        trap_alarm_validity: this.$$hiteConfig.alarm.config.trap_alarm_validity
+        trap_alarm_validity: this.$$hiteConfig.alarm.config.trap_alarm_validity,
+        trap_validity: this.$$hiteConfig.alarm.config.trap_validity,
       },
       settingTrapFormLoading: false,
       settingTrapRules: {
         trap_alarm_validity: { required: true, message: "不能为空", trigger: "change" },
+        trap_validity: { required: true, message: "不能为空", trigger: "change" },
       }
     }
   },
@@ -201,6 +203,11 @@ export default {
           } else {
             this.settingTrapForm.trap_alarm_validity = res.data.trap_alarm_validity
           }
+          if(res.data.trap_validity == null) {
+            this.settingTrapForm.trap_validity = this.$$hiteConfig.alarm.config.trap_validity
+          } else {
+            this.settingTrapForm.trap_validity = res.data.trap_validity
+          }
         } else {
           this.$errorTip(res.message)
         }
@@ -209,6 +216,7 @@ export default {
     closeSettingTrapDialog() {
       this.dialogSettingTrapVisible = false
       this.settingTrapForm.trap_alarm_validity = this.$$hiteConfig.alarm.config.trap_alarm_validity
+      this.settingTrapForm.trap_validity = this.$$hiteConfig.alarm.config.trap_validity
     },
     confirmSettingTrap() {
       trapSettingService.updateSetting(this.settingTrapForm).then(res => {
