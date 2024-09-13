@@ -259,6 +259,14 @@ const importIp = (data) => {
   });
 };
 
+// 手动扫描
+const manualScan = ({ id }) => {
+  return cmdbRequest({
+    url: `api/v1/ip/subnet/scan/${id}`,
+    method: "put",
+  });
+};
+
 export default {
   querySubnet,
   queryPage,
@@ -285,5 +293,6 @@ export default {
   importIpUse,
   exportIp,
   importIp,
+  manualScan,
   // 子网管理 end
 };
