@@ -1,27 +1,28 @@
 <template>
-  <div class="container">
+  <div class="container" ref="containerWrapper">
     <!-- -->
-    <div class="header">
-      <h1 class="title">{{ boardInfo.title }}</h1>
-      <span class="set" @click="openSet"
-        ><img src="/static/images/custom/zjm/config-btn.svg"
-      /></span>
-      <div class="header-bg">
-        <hite-lottie :options="headerBgLottieOptions" />
+    <div class="scale-layer" ref="scaleLayer">
+      <div class="header">
+        <h1 class="title">{{ boardInfo.title }}</h1>
+        <span class="set" @click="openSet"
+          ><img src="/static/images/custom/zjm/config-btn.svg"
+        /></span>
+        <div class="header-bg">
+          <hite-lottie :options="headerBgLottieOptions" />
+        </div>
       </div>
-    </div>
-    <div class="main-content">
-      <div class="left">
-        <div class="title">常态化运行指标评分表</div>
-        <div class="table">
-          <div class="header">
-            <span class="number">序号</span>
-            <span class="label">考核项</span>
-            <span class="fullScore">分值</span>
-            <span class="score">得分</span>
-          </div>
-          <div class="list">
-            <!-- <el-tooltip
+      <div class="main-content">
+        <div class="left">
+          <div class="title">常态化运行指标评分表</div>
+          <div class="table">
+            <div class="header">
+              <span class="number">序号</span>
+              <span class="label">考核项</span>
+              <span class="fullScore">分值</span>
+              <span class="score">得分</span>
+            </div>
+            <div class="list">
+              <!-- <el-tooltip
               :key="item.name"
               class="item"
               effect="dark"
@@ -29,149 +30,154 @@
               placement="bottom"
               popper-class="zjm-label-tip"
             > -->
-            <div
-              class="list-item"
-              :class="index % 2 ? 'even' : 'odd'"
-              v-for="(item, index) in boardInfo.indicators"
-            >
-              <span class="number">{{ index + 1 }}</span>
-              <span class="label">{{ item.label }}</span>
-              <span class="fullScore">{{ item.fullScore }}</span>
-              <span class="score">{{ item.score }}</span>
-            </div>
-            <!-- </el-tooltip> -->
-          </div>
-        </div>
-      </div>
-      <div class="center">
-        <div class="left-brack">
-          <hite-lottie :options="brackLeftLottieOptions" />
-        </div>
-        <div class="right-brack">
-          <hite-lottie :options="brackRightLottieOptions" />
-        </div>
-        <div class="title">
-          <img src="/static/images/custom/zjm/left-wing.svg" />
-          考核周期: {{ titleCycle }}
-          <img src="/static/images/custom/zjm/right-wing.svg" />
-        </div>
-        <section class="center-text">
-          <div class="earth">
-            <video autoplay loop>
-              <source
-                src="/static/images/custom/zjm/earth-1.webm"
-                type="video/webm"
-              />
-            </video>
-            <video autoplay loop>
-              <source
-                src="/static/images/custom/zjm/earth-2.webm"
-                type="video/webm"
-              />
-            </video>
-            <video autoplay loop>
-              <source
-                src="/static/images/custom/zjm/earth-3.webm"
-                type="video/webm"
-              />
-            </video>
-          </div>
-          <p class="p1">
-            {{ boardInfo.score }}/<span class="small">{{
-              boardInfo.fullScore
-            }}</span>
-          </p>
-          <p>考核得分</p>
-        </section>
-        <div class="card center-card">
-          <div class="img">
-            <img
-              class="img-element"
-              src="/static/images/custom/zjm/cloud.svg"
-            />
-            <div class="halo-scan">
-              <hite-lottie :options="haloScanLottieOptions" />
-            </div>
-          </div>
-          <div class="info">
-            <div class="title">
-              <img src="/static/images/custom/zjm/icon-big.svg" />{{
-                cloud.label
-              }}
-
-              <el-tooltip
-                effect="dark"
-                :content="`【${cloud.label}】 ${cloud.tip}`"
-                placement="bottom"
-                popper-class="zjm-label-tip"
+              <div
+                class="list-item"
+                :class="index % 2 ? 'even' : 'odd'"
+                v-for="(item, index) in boardInfo.indicators"
               >
-                <hite-svg-theme class="tips" icon="#icon-a-tishi3" />
-              </el-tooltip>
+                <span class="number">{{ index + 1 }}</span>
+                <span class="label">{{ item.label }}</span>
+                <span class="fullScore">{{ item.fullScore }}</span>
+                <span class="score">{{ item.score }}</span>
+              </div>
+              <!-- </el-tooltip> -->
             </div>
-            <hite-row>
-              <hite-col :span="24">
-                <div class="item">
-                  <span class="icon"
-                    ><img src="/static/images/custom/zjm/icon-small.svg"
-                  /></span>
-                  <span class="label">得分</span>
-                  <span class="value">{{ cloud.score }}</span>
-                </div>
-              </hite-col>
-              <hite-col :span="12" v-for="item in cloud.items" :key="item.name">
-                <div class="item">
-                  <span class="icon"
-                    ><img src="/static/images/custom/zjm/icon-small.svg"
-                  /></span>
-                  <span class="label">{{ item.label }}</span>
-                  <span class="value">{{ item.value }}{{ item.unit }}</span>
-                </div>
-              </hite-col>
-            </hite-row>
           </div>
         </div>
-      </div>
-      <div class="right">
-        <div class="card" v-for="item in rightList" :key="item.name">
-          <div class="img">
-            <img
-              class="img-element"
-              :src="`/static/images/custom/zjm/${item.name}.svg`"
-            />
-            <div class="halo-scan">
-              <hite-lottie :options="haloScanLottieOptions" />
-            </div>
-            <img />
+        <div class="center">
+          <div class="left-brack">
+            <hite-lottie :options="brackLeftLottieOptions" />
           </div>
-          <div class="info">
-            <div class="title">
-              <img src="/static/images/custom/zjm/icon-big.svg" />{{
-                item.label
-              }}
-
-              <el-tooltip
-                effect="dark"
-                :content="`【${item.label}】 ${item.tip}`"
-                placement="bottom"
-                popper-class="zjm-label-tip"
-              >
-                <hite-svg-theme class="tips" icon="#icon-a-tishi3" />
-              </el-tooltip>
+          <div class="right-brack">
+            <hite-lottie :options="brackRightLottieOptions" />
+          </div>
+          <div class="title">
+            <img src="/static/images/custom/zjm/left-wing.svg" />
+            考核周期: {{ titleCycle }}
+            <img src="/static/images/custom/zjm/right-wing.svg" />
+          </div>
+          <section class="center-text">
+            <div class="earth">
+              <video autoplay loop>
+                <source
+                  src="/static/images/custom/zjm/earth-1.webm"
+                  type="video/webm"
+                />
+              </video>
+              <video autoplay loop>
+                <source
+                  src="/static/images/custom/zjm/earth-2.webm"
+                  type="video/webm"
+                />
+              </video>
+              <video autoplay loop>
+                <source
+                  src="/static/images/custom/zjm/earth-3.webm"
+                  type="video/webm"
+                />
+              </video>
             </div>
-
-            <div class="item">
-              <span class="icon"
-                ><img src="/static/images/custom/zjm/icon-small.svg"
-              /></span>
-              <span class="label">得分</span>
-              <span class="value">{{ item.score }}</span>
+            <p class="p1">
+              {{ boardInfo.score }}/<span class="small">{{
+                boardInfo.fullScore
+              }}</span>
+            </p>
+            <p>考核得分</p>
+          </section>
+          <div class="card center-card">
+            <div class="img">
+              <img
+                class="img-element"
+                src="/static/images/custom/zjm/cloud.svg"
+              />
+              <div class="halo-scan">
+                <hite-lottie :options="haloScanLottieOptions" />
+              </div>
             </div>
-            <div class="item" v-for="item in item.items" :key="item.name">
-              <span class="icon"
-                ><img src="/static/images/custom/zjm/icon-small.svg"
-              /></span>
-              <span class="label">{{ item.label }}</span>
-              <span class="value">{{ item.value }}{{ item.unit }}</span>
+            <div class="info">
+              <div class="title">
+                <img src="/static/images/custom/zjm/icon-big.svg" />{{
+                  cloud.label
+                }}
+
+                <el-tooltip
+                  effect="dark"
+                  :content="`【${cloud.label}】 ${cloud.tip}`"
+                  placement="bottom"
+                  popper-class="zjm-label-tip"
+                >
+                  <hite-svg-theme class="tips" icon="#icon-a-tishi3" />
+                </el-tooltip>
+              </div>
+              <hite-row>
+                <hite-col :span="24">
+                  <div class="item">
+                    <span class="icon"
+                      ><img src="/static/images/custom/zjm/icon-small.svg"
+                    /></span>
+                    <span class="label">得分</span>
+                    <span class="value">{{ cloud.score }}</span>
+                  </div>
+                </hite-col>
+                <hite-col
+                  :span="12"
+                  v-for="item in cloud.items"
+                  :key="item.name"
+                >
+                  <div class="item">
+                    <span class="icon"
+                      ><img src="/static/images/custom/zjm/icon-small.svg"
+                    /></span>
+                    <span class="label">{{ item.label }}</span>
+                    <span class="value">{{ item.value }}{{ item.unit }}</span>
+                  </div>
+                </hite-col>
+              </hite-row>
+            </div>
+          </div>
+        </div>
+        <div class="right">
+          <div class="card" v-for="item in rightList" :key="item.name">
+            <div class="img">
+              <img
+                class="img-element"
+                :src="`/static/images/custom/zjm/${item.name}.svg`"
+              />
+              <div class="halo-scan">
+                <hite-lottie :options="haloScanLottieOptions" />
+              </div>
+              <img />
+            </div>
+            <div class="info">
+              <div class="title">
+                <img src="/static/images/custom/zjm/icon-big.svg" />{{
+                  item.label
+                }}
+
+                <el-tooltip
+                  effect="dark"
+                  :content="`【${item.label}】 ${item.tip}`"
+                  placement="bottom"
+                  popper-class="zjm-label-tip"
+                >
+                  <hite-svg-theme class="tips" icon="#icon-a-tishi3" />
+                </el-tooltip>
+              </div>
+
+              <div class="item">
+                <span class="icon"
+                  ><img src="/static/images/custom/zjm/icon-small.svg"
+                /></span>
+                <span class="label">得分</span>
+                <span class="value">{{ item.score }}</span>
+              </div>
+              <div class="item" v-for="item in item.items" :key="item.name">
+                <span class="icon"
+                  ><img src="/static/images/custom/zjm/icon-small.svg"
+                /></span>
+                <span class="label">{{ item.label }}</span>
+                <span class="value">{{ item.value }}{{ item.unit }}</span>
+              </div>
             </div>
           </div>
         </div>
@@ -189,6 +195,7 @@ import brackLeftJSON from "/static/images/custom/zjm/brack-left.json";
 import brackRightJSON from "/static/images/custom/zjm/brack-right.json";
 import haloScanJSON from "/static/images/custom/zjm/halo-scan.json";
 import headerBgJSON from "/static/images/custom/zjm/header-bg.json";
+import { debounce } from "lodash";
 
 export default {
   name: "zjmWideScreen",
@@ -211,6 +218,7 @@ export default {
       },
       boardInfo: {},
       cloud: {},
+      resizeObserver: null,
     };
   },
 
@@ -269,14 +277,40 @@ export default {
         this.cloud = this.boardInfo.indicators.find(
           (item) => item.name === "cloud"
         );
+
+        this.resizeObserver = new ResizeObserver((items) => {
+          items.forEach(() => {
+            this.handleResize();
+          });
+        });
+        this.resizeObserver.observe(this.$refs.containerWrapper);
       }
     });
+  },
+
+  beforeDestroy() {
+    // window.removeEventListener('resize', this.handleResize);
+    if (this.resizeObserver) {
+      this.resizeObserver.disconnect();
+      this.resizeObserver = null;
+    }
   },
 
   methods: {
     openSet() {
       this.$refs.config.visible = true;
     },
+
+    handleResize: debounce(function () {
+      const designWidth = 1920;
+      const designHeight = 1080;
+      let nowWidth = this.$refs.containerWrapper.offsetWidth;
+      let nowHeight = this.$refs.containerWrapper.offsetHeight;
+      const scale = Math.min(nowWidth / designWidth, nowHeight / designHeight);
+      this.$refs.scaleLayer.style.transform = `scale(${scale}) translateY(-${
+        ((1 - scale) * designHeight) / 2
+      }px)`;
+    }, 200),
   },
 };
 </script>
@@ -325,7 +359,7 @@ export default {
     display: flex;
     justify-content: space-between;
     .left {
-      padding-top: 5vh;
+      padding-top: 50px;
       width: 490px;
       .title {
         font-size: 22px;
@@ -390,7 +424,7 @@ export default {
       }
       .title {
         position: relative;
-        top: 5vh;
+        top: 0;
         font-size: 20px;
         text-align: center;
         img {
@@ -423,7 +457,7 @@ export default {
       }
       &-card {
         width: 720px;
-        margin-top: 32vh;
+        margin-top: 300px;
         padding-left: 40px;
         &.card {
           .img {
@@ -458,7 +492,7 @@ export default {
       }
     }
     .right {
-      margin-top: 6vh;
+      margin-top: 60px;
       width: 490px;
       padding-left: 120px;
     }
