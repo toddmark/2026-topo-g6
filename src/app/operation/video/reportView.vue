@@ -111,7 +111,7 @@
                         flex-wrap: wrap;
                       "
                     >
-                      <el-tooltip effect="dark" placement="top-start" v-for="ipObj in category.ipList" :key="ipObj.ip">
+                      <el-tooltip effect="dark" placement="top-start" :disabled="category.inspectStrategy === 'unknown'" v-for="ipObj in category.ipList" :key="ipObj.ip">
                         <template slot="content">
                           <div>
                             <div v-for="threshold in strategyThreshold[category.inspectStrategy]" :key="threshold.label">
