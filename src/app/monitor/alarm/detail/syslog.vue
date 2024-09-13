@@ -35,7 +35,7 @@
                   <hite-input v-model="form.resourceIp" :readonly="true"></hite-input>
                 </hite-form-item>
                 <hite-form-item v-else label="资源名称" prop="resourceId">
-                  <hite-input v-model="form.resourceLabel" :readonly="true" class="router-input" @click.native="toPerformanceDetail"></hite-input>
+                  <hite-input v-model="form.resourceLabel" :readonly="true" :class="{'router-input': form.resourceLabel}" @click.native="toPerformanceDetail"></hite-input>
                 </hite-form-item>
               </hite-col>
               <hite-col :span="12">
