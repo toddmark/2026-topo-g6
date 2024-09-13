@@ -28,7 +28,7 @@ export const queryCategory = async ({ useCache }) => {
 
           return categoryList;
         }, [])
-        .slice(0, 3);
+        .slice(0, 4);
 
       categoryList = JSON.parse(JSON.stringify(result.categoryList));
     }
