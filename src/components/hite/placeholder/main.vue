@@ -29,4 +29,9 @@ export default {
   },
 };
 </script>
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.hite-placeholder-value,
+.hite-placeholder-text {
+  color: var(--basic-font-color);
+}
+</style>
