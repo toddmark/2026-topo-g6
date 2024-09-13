@@ -7,7 +7,7 @@ export const querySubnetIp = async ({ data, vm }) => {
     filters: [],
     pageNum: 1,
     pageSize: 10000,
-    sort: { column: "updatedTime", order: "desc" },
+    sort: { column: "ip", order: "asc", type: "IP" },
     ...data,
   };
   const result = {

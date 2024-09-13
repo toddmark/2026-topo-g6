@@ -94,7 +94,7 @@ export const getTableConfig = (params = {}) => {
         },
       ],
     },
-    sort: { column: "updatedTime", order: "desc" },
+    sort: { column: "ip", order: "asc", type: "IP" },
   };
 };
 
