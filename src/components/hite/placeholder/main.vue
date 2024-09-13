@@ -1,5 +1,5 @@
 <template>
-  <div class="hite-placeholder">
+  <span class="hite-placeholder">
     <template v-if="!__isEmptyStrOrNull(value)">
       <template v-if="useDefaultSlot">
         <slot></slot>
@@ -11,7 +11,7 @@
     <template v-else>
       <span class="hite-placeholder-text">{{ placeholder }}</span>
     </template>
-  </div>
+  </span>
 </template>
 <script>
 export default {
