@@ -25,7 +25,13 @@ export const querySubnetIp = async ({ data, vm }) => {
 
     if (res.status === 200) {
       const data = getObject(res.data);
-      const rows = getArray(data.rows);
+      let rows = getArray(data.rows);
+
+      if (rows.length > 0) {
+        // 补 0 和 255
+        rows = [{}, ...rows, {}];
+      }
+
       rows.forEach((item, index) => {
         const ifStartOrEnd = [0, 255].includes(index);
 
