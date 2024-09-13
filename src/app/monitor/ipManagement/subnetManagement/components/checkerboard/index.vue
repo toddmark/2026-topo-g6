@@ -81,100 +81,103 @@
                 <div class="tooltip-form">
                   <div class="tooltip-form-item">
                     <div class="tooltip-form-label">IP地址：</div>
-                    <div class="tooltip-form-value">{{ item.ip }}</div>
+                    <div class="tooltip-form-value">
+                      <hite-placeholder :value="item.ip" />
+                    </div>
                   </div>
                   <div class="tooltip-form-item">
                     <div class="tooltip-form-label">MAC地址：</div>
-                    <div class="tooltip-form-value">{{ item.mac }}</div>
+                    <div class="tooltip-form-value">
+                      <hite-placeholder :value="item.mac" />
+                    </div>
                   </div>
                   <div class="tooltip-form-item">
                     <div class="tooltip-form-label">资源类型：</div>
                     <div class="tooltip-form-value">
-                      {{ __getMetaLabel(item.metaClass) }}
+                      <hite-placeholder
+                        :value="__getMetaLabel(item.metaClass)"
+                      />
                     </div>
                   </div>
                   <div class="tooltip-form-item">
                     <div class="tooltip-form-label">资源名称：</div>
                     <div class="tooltip-form-value">
-                      {{ item.resourceLabel }}
+                      <hite-placeholder :value="item.resourceLabel" />
                     </div>
                   </div>
                   <div class="tooltip-form-item">
                     <div class="tooltip-form-label">接入设备：</div>
-                    <div class="tooltip-form-value">{{ item.linkIp }}</div>
+                    <div class="tooltip-form-value">
+                      <hite-placeholder :value="item.linkIp" />
+                    </div>
                   </div>
                   <div class="tooltip-form-item">
                     <div class="tooltip-form-label">接入端口：</div>
-                    <div class="tooltip-form-value">{{ item.linkPort }}</div>
+                    <div class="tooltip-form-value">
+                      <hite-placeholder :value="item.linkPort" />
+                    </div>
                   </div>
                   <div class="tooltip-form-item">
                     <div class="tooltip-form-label">接入Vlan：</div>
-                    <div class="tooltip-form-value">{{ item.linkVlan }}</div>
+                    <div class="tooltip-form-value">
+                      <hite-placeholder :value="item.linkVlan" />
+                    </div>
                   </div>
                   <div class="tooltip-form-item">
                     <div class="tooltip-form-label">准入：</div>
-                    <div
-                      class="tooltip-form-value"
-                      :class="{
-                        'tooltip-form-value-green': item.whitelisted,
-                        'tooltip-form-value-red': !item.whitelisted,
-                      }"
+                    <hite-placeholder
+                      :value="item.whitelisted"
+                      use-default-slot
                     >
-                      {{ item.whitelisted ? "是" : "否" }}
-                    </div>
+                      <div
+                        class="tooltip-form-value"
+                        :class="{
+                          'tooltip-form-value-green': item.whitelisted,
+                          'tooltip-form-value-red': !item.whitelisted,
+                        }"
+                      >
+                        {{ item.whitelisted ? "是" : "否" }}
+                      </div>
+                    </hite-placeholder>
                   </div>
                   <div class="tooltip-form-item">
                     <div class="tooltip-form-label">在线状态：</div>
-                    <div
-                      class="tooltip-form-value"
-                      :class="{
-                        'tooltip-form-value-green':
-                          item.ipStatus === ONLINE_STATUS,
-                        'tooltip-form-value-red':
-                          item.ipStatus === OFFLINE_STATUS,
-                      }"
+                    <hite-placeholder
+                      :value="
+                        __translateByEnum('ip_monitor_status', item.ipStatus)
+                      "
+                      use-default-slot
                     >
-                      {{
-                        item.ipStatus === ONLINE_STATUS
-                          ? "在线"
-                          : item.ipStatus === OFFLINE_STATUS
-                          ? "离线"
-                          : ""
-                      }}
-                    </div>
+                      <div
+                        class="tooltip-form-value"
+                        :class="getTooltipIpStatusCls(item)"
+                      >
+                        {{
+                          __translateByEnum("ip_monitor_status", item.ipStatus)
+                        }}
+                      </div>
+                    </hite-placeholder>
                   </div>
                   <div class="tooltip-form-item">
                     <div class="tooltip-form-label">业务分类：</div>
                     <div class="tooltip-form-value">
-                      <span
-                        v-if="
-                          !__isEmptyStrOrNull(
-                            __translateByEnum('business_type', item.bizBusiness)
-                          )
+                      <hite-placeholder
+                        :value="
+                          __translateByEnum('business_type', item.bizBusiness)
                         "
-                        >{{
-                          __translateByEnum("business_type", item.bizBusiness)
-                        }}</span
-                      >
-                      <span v-else>--</span>
+                      />
                     </div>
                   </div>
                   <div class="tooltip-form-item">
                     <div class="tooltip-form-label">使用部门：</div>
                     <div class="tooltip-form-value">
-                      <span v-if="!__isEmptyStrOrNull(item.bizDepartment)">{{
-                        item.bizDepartment
-                      }}</span>
-                      <span v-else>--</span>
+                      <hite-placeholder :value="item.bizDepartment" />
                     </div>
                   </div>
                   <div class="tooltip-form-item">
                     <div class="tooltip-form-label">使用人员：</div>
                     <div class="tooltip-form-value">
-                      <span v-if="!__isEmptyStrOrNull(item.bizUser)">{{
-                        item.bizUser
-                      }}</span>
-                      <span v-else>--</span>
+                      <hite-placeholder :value="item.bizUser" />
                     </div>
                   </div>
                 </div>
@@ -581,6 +584,10 @@
 
       &.tooltip-form-value-red {
         color: var(--el-progress-bar-red);
+      }
+
+      &.tooltip-form-value-unknown {
+        color: #467fee;
       }
     }
   }

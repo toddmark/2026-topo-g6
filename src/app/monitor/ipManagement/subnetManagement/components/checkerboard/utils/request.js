@@ -32,9 +32,7 @@ export const querySubnetIp = async ({ data, vm }) => {
         if (ifStartOrEnd) {
           item.disabled = true;
         } else {
-          item.disabled = ![ONLINE_STATUS, OFFLINE_STATUS].includes(
-            item.ipStatus
-          );
+          item.disabled = false;
 
           item._used =
             !isEmptyStrOrNull(item.bizDepartment) ||

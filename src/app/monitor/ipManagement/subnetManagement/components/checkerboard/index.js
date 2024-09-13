@@ -147,6 +147,20 @@ export default {
 
       return className;
     },
+    getTooltipIpStatusCls(item) {
+      const className = [];
+      const { ipStatus } = item;
+
+      if (ipStatus === this.ONLINE_STATUS) {
+        className.push("tooltip-form-value-green");
+      } else if (ipStatus === this.OFFLINE_STATUS) {
+        className.push("tooltip-form-value-red");
+      } else if (ipStatus === this.UNKNOWN_STATUS) {
+        className.push("tooltip-form-value-unknown");
+      }
+
+      return className;
+    },
     showContextMenu({ e, item }) {
       // 阻止默认右键菜单
       e.preventDefault();
