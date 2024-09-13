@@ -21,22 +21,25 @@
             <span class="score">得分</span>
           </div>
           <div class="list">
-            <el-tooltip
-              v-for="(item, index) in boardInfo.indicators"
+            <!-- <el-tooltip
               :key="item.name"
               class="item"
               effect="dark"
               :content="`【${item.label}】 ${item.tip}`"
               placement="bottom"
               popper-class="zjm-label-tip"
+            > -->
+            <div
+              class="list-item"
+              :class="index % 2 ? 'even' : 'odd'"
+              v-for="(item, index) in boardInfo.indicators"
             >
-              <div class="list-item" :class="index % 2 ? 'even' : 'odd'">
-                <span class="number">{{ index + 1 }}</span>
-                <span class="label">{{ item.label }}</span>
-                <span class="fullScore">{{ item.fullScore }}</span>
-                <span class="score">{{ item.score }}</span>
-              </div>
-            </el-tooltip>
+              <span class="number">{{ index + 1 }}</span>
+              <span class="label">{{ item.label }}</span>
+              <span class="fullScore">{{ item.fullScore }}</span>
+              <span class="score">{{ item.score }}</span>
+            </div>
+            <!-- </el-tooltip> -->
           </div>
         </div>
       </div>
@@ -95,6 +98,15 @@
               <img src="/static/images/custom/zjm/icon-big.svg" />{{
                 cloud.label
               }}
+
+              <el-tooltip
+                effect="dark"
+                :content="`【${cloud.label}】 ${cloud.tip}`"
+                placement="bottom"
+                popper-class="zjm-label-tip"
+              >
+                <hite-svg-theme class="tips" icon="#icon-a-tishi3" />
+              </el-tooltip>
             </div>
             <hite-row>
               <hite-col :span="24">
@@ -136,7 +148,17 @@
               <img src="/static/images/custom/zjm/icon-big.svg" />{{
                 item.label
               }}
+
+              <el-tooltip
+                effect="dark"
+                :content="`【${item.label}】 ${item.tip}`"
+                placement="bottom"
+                popper-class="zjm-label-tip"
+              >
+                <hite-svg-theme class="tips" icon="#icon-a-tishi3" />
+              </el-tooltip>
             </div>
+
             <div class="item">
               <span class="icon"
                 ><img src="/static/images/custom/zjm/icon-small.svg"
@@ -419,6 +441,13 @@ export default {
             margin-left: 100px;
             .title {
               top: 0;
+              .tips {
+                cursor: pointer;
+                position: relative;
+                top: -2px;
+                width: 18px;
+                height: 18px;
+              }
             }
             .item {
               width: 200px;
@@ -463,6 +492,13 @@ export default {
           font-size: 20px;
           img {
             vertical-align: text-bottom;
+          }
+          .tips {
+            cursor: pointer;
+            position: relative;
+            top: -2px;
+            width: 18px;
+            height: 18px;
           }
         }
         .item {
