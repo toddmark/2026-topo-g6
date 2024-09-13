@@ -3,7 +3,12 @@
     <!-- -->
     <div class="header">
       <h1 class="title">{{ boardInfo.title }}</h1>
-      <span class="set" @click="openSet">set</span>
+      <span class="set" @click="openSet"
+        ><img src="/static/images/custom/zjm/config-btn.svg"
+      /></span>
+      <div class="header-bg">
+        <hite-lottie :options="headerBgLottieOptions" />
+      </div>
     </div>
     <div class="main-content">
       <div class="left">
@@ -42,7 +47,11 @@
         <div class="right-brack">
           <hite-lottie :options="brackRightLottieOptions" />
         </div>
-        <div class="title">考核周期: 2024年8月15日-2024年9月15日</div>
+        <div class="title">
+          <img src="/static/images/custom/zjm/left-wing.svg" />
+          考核周期: {{ titleCycle }}
+          <img src="/static/images/custom/zjm/right-wing.svg" />
+        </div>
         <section class="center-text">
           <div class="earth">
             <video autoplay loop>
@@ -124,8 +133,9 @@
           </div>
           <div class="info">
             <div class="title">
-              <img src="/static/images/custom/zjm/icon-big.svg" />{{ item.label
-              }}{{ item.name }}
+              <img src="/static/images/custom/zjm/icon-big.svg" />{{
+                item.label
+              }}
             </div>
             <div class="item">
               <span class="icon"
@@ -150,11 +160,13 @@
 </template>
 
 <script>
+import moment from "moment";
 import ConfigDialogVue from "./ConfigDialog.vue";
 import { getBoard } from "@/api/customized/zjm";
 import brackLeftJSON from "/static/images/custom/zjm/brack-left.json";
 import brackRightJSON from "/static/images/custom/zjm/brack-right.json";
 import haloScanJSON from "/static/images/custom/zjm/halo-scan.json";
+import headerBgJSON from "/static/images/custom/zjm/header-bg.json";
 
 export default {
   name: "zjmWideScreen",
@@ -171,6 +183,9 @@ export default {
       },
       haloScanLottieOptions: {
         jsonData: haloScanJSON,
+      },
+      headerBgLottieOptions: {
+        jsonData: headerBgJSON,
       },
       boardInfo: {},
       cloud: {},
@@ -192,6 +207,36 @@ export default {
         }
       });
       return temp;
+    },
+
+    titleCycle() {
+      let time = "";
+      const formatStr = "YYYY-MM-DD HH:mm:ss";
+      switch (this.boardInfo.period) {
+        case "DAY":
+          const formatDay = moment().format("YYYY-MM-DD");
+          time = `${formatDay} 00:00:00-${formatDay} 23:59:59`;
+          break;
+        case "WEEK":
+          time =
+            moment().startOf("week").format(formatStr) +
+            "-" +
+            moment().endOf("week").format(formatStr);
+          break;
+        case "MONTH":
+          time =
+            moment().startOf("month").format(formatStr) +
+            "-" +
+            moment().endOf("month").format(formatStr);
+          break;
+        case "CUSTOM":
+          time =
+            moment(this.boardInfo.beginTime).format(formatStr) +
+            "-" +
+            moment(this.boardInfo.endTime).format(formatStr);
+          break;
+      }
+      return time;
     },
   },
 
@@ -225,7 +270,14 @@ export default {
   .header {
     position: relative;
     padding-top: 40px;
+    &-bg {
+      position: absolute;
+      width: 100%;
+      top: 0;
+    }
     .title {
+      position: relative;
+      z-index: 1;
       font-size: 36px;
       text-align: center;
       margin: 0;
@@ -241,8 +293,8 @@ export default {
     }
     .set {
       position: absolute;
-      top: 0;
-      right: 0;
+      top: 10px;
+      right: 10px;
       cursor: pointer;
     }
   }
@@ -315,8 +367,14 @@ export default {
         top: 150px;
       }
       .title {
+        position: relative;
+        top: 5vh;
         font-size: 20px;
         text-align: center;
+        img {
+          position: relative;
+          top: 5px;
+        }
       }
       .center-text {
         position: relative;
@@ -359,6 +417,9 @@ export default {
           .info {
             width: 500px;
             margin-left: 100px;
+            .title {
+              top: 0;
+            }
             .item {
               width: 200px;
               margin-bottom: 8px;
@@ -388,6 +449,7 @@ export default {
           position: relative;
           top: 25px;
           left: 25px;
+          z-index: 2;
         }
         .halo-scan {
           top: 0;
