@@ -267,6 +267,22 @@ const manualScan = ({ subnet }) => {
   });
 };
 
+// 获取全局扫描状态,ON/OFF
+const getConfigStatus = () => {
+  return cmdbRequest({
+    url: `api/v1/ip/manager/config/status`,
+    method: "get",
+  });
+};
+
+// 设置全局扫描状态,ON/OFF
+const updateConfigStatus = ({ status }) => {
+  return cmdbRequest({
+    url: `api/v1/ip/manager/config/status/${status}`,
+    method: "put",
+  });
+};
+
 export default {
   querySubnet,
   queryPage,
@@ -294,5 +310,7 @@ export default {
   exportIp,
   importIp,
   manualScan,
+  getConfigStatus,
+  updateConfigStatus,
   // 子网管理 end
 };

@@ -16,11 +16,11 @@
         class="dialog-form"
       >
         <hite-row>
-          <hite-form-item label="IP扫描" prop="enable" key="enable">
+          <hite-form-item label="IP扫描" prop="status" key="status">
             <hite-switch
-              v-model="form.enable"
-              :active-value="true"
-              :inactive-value="false"
+              v-model="form.status"
+              active-value="ON"
+              inactive-value="OFF"
               active-text="启用"
               inactive-text="停用"
             >

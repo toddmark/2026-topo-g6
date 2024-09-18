@@ -1,30 +1,36 @@
-export const queryIpScan = async () => {
-  const result = { res: null, result: false, message: "查询IP扫描开关失败" };
+import ipManagementService from "@/api/monitor/ipManagementService.js";
+import { getString } from "@/utils/index";
+
+export const queryIpScan = async (params = {}) => {
+  const { vm } = params;
+  const result = {
+    result: "OFF",
+    res: null,
+  };
 
   try {
-    const res = await Promise.resolve({ status: 200, data: [] });
+    const res = await ipManagementService.getConfigStatus();
+
     if (res.status === 200) {
-      result.result = true;
+      const data = getString(res.data, "OFF");
+      result.result = data;
     } else {
-      throw new Error(res.message);
+      vm.$errorTip(res.message);
     }
 
     result.res = res;
   } catch (err) {
     console.error(err);
-    if (err) {
-      result.message += `：${err}`;
-    }
   }
 
   return result;
 };
 
-export const save = async () => {
+export const save = async (params = {}) => {
   const result = { res: null, result: false, message: "保存失败" };
 
   try {
-    const res = await Promise.resolve({ status: 200, data: [] });
+    const res = await ipManagementService.updateConfigStatus(params);
     if (res.status === 200) {
       result.result = true;
     } else {

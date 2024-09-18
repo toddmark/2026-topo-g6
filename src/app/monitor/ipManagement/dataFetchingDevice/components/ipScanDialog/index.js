@@ -11,7 +11,7 @@ export default {
   data() {
     return {
       form: {
-        enable: false,
+        status: "OFF",
       },
       rules: {},
       loading: false,
@@ -24,8 +24,8 @@ export default {
   methods: {
     async init() {
       this.loading = true;
-      const { result } = await queryIpScan();
-      this.form.enable = result;
+      const { result } = await queryIpScan({ vm: this });
+      this.form.status = result;
       this.loading = false;
     },
     close() {
