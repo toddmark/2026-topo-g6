@@ -216,7 +216,13 @@
           <hite-row>
             <el-col :span="12">
               <hite-form-item label="IP地址" prop="ipAddress" key="ipAddress">
-                <ip-picker v-model="testForm.ipAddress" />
+                <ip-picker
+                  v-model="testForm.ipAddress"
+                  need-fetch-credential
+                  auto-fetch-credential
+                  :protocols="['snmp']"
+                  @resource-change="ipPickerResourceChange"
+                />
               </hite-form-item>
             </el-col>
             <el-col :span="12">
