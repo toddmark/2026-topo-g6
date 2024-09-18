@@ -369,18 +369,18 @@ export default {
           display: inline-block;
         }
         .number {
-          width: 50px;
+          width: 10%;
           text-align: center;
         }
         .label {
-          width: 250px;
+          width: 60%;
         }
         .fullScore {
-          width: 60px;
+          width: 11%;
           text-align: center;
         }
         .score {
-          width: 60px;
+          width: 11%;
           text-align: center;
         }
         .header {
