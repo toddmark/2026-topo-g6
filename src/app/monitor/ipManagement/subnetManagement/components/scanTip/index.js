@@ -17,6 +17,11 @@ export default {
       manualScanLoading: false,
     };
   },
+  computed: {
+    subnet() {
+      return this.node.subnet;
+    },
+  },
   methods: {
     async manualScan() {
       try {
@@ -29,8 +34,7 @@ export default {
         this.manualScanLoading = true;
 
         const { result, message } = await manualScan({
-          id: this.node.id,
-          scanning: true,
+          subnet: this.subnet,
         });
 
         this.manualScanLoading = false;

@@ -194,10 +194,10 @@ const addSubnet = (data) => {
 };
 
 // 查询扫描状态
-const getScanStatus = ({ id }) => {
+const getScanStatus = ({ subnet }) => {
   return cmdbRequest({
-    url: `api/v1/ip/subnet/scan/status/${id}`,
-    method: "put",
+    url: `api/v1/ip/subnet/scan/status?subnet=${encodeURIComponent(subnet)}`,
+    method: "get",
   });
 };
 
@@ -260,9 +260,9 @@ const importIp = (data) => {
 };
 
 // 手动扫描
-const manualScan = ({ id }) => {
+const manualScan = ({ subnet }) => {
   return cmdbRequest({
-    url: `api/v1/ip/subnet/scan/${id}`,
+    url: `api/v1/ip/subnet/scan?subnet=${encodeURIComponent(subnet)}`,
     method: "put",
   });
 };

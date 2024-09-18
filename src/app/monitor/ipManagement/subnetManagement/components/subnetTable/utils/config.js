@@ -37,7 +37,6 @@ export const getTableConfig = (params = {}) => {
         name: "scanning",
         label: "扫描状态",
         type: "template",
-        enum: "ip_monitor_status",
         width: 95,
         search: false,
         sortable: false,
@@ -67,6 +66,6 @@ export const getTableConfig = (params = {}) => {
         },
       ],
     },
-    sort: { column: "updatedTime", order: "desc" },
+    sort: {},
   };
 };

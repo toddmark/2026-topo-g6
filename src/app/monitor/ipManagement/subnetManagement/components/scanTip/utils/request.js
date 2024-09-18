@@ -1,11 +1,10 @@
 import ipManagementService from "@/api/monitor/ipManagementService.js";
 
 export const manualScan = async (params = {}) => {
-  const { id } = params;
   const result = { res: null, result: false, message: "手动扫描失败" };
 
   try {
-    const res = await ipManagementService.manualScan({ id });
+    const res = await ipManagementService.manualScan(params);
 
     if (res.status === 200) {
       result.result = true;
