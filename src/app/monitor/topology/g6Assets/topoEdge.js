@@ -148,7 +148,10 @@ const TopoEdge = (options, unregister) => {
     */
     const result = formatEdgeColor(cfg, { AlarmLevel, alarmFilter: alarmLevel });
     path.attrs.stroke = result.stroke;
-    // path.attrs.lineDash = [4] || result.lineDash;
+    // 在编辑折线时某些情况会出现 虚线变实线，在最后输出的地方拦截处理
+    if (result.lineDash === 4) {
+      path.attrs.lineDash = [4];
+    }
 
     let blockPoint = shape.getPoint(0.2);
     let showBlock = false;
@@ -226,8 +229,8 @@ const TopoEdge = (options, unregister) => {
             width: 4 + style.lineWidth / 2,
             height: 4 + style.lineWidth / 2,
             fill: result.stroke || '#66bc57',
-            x: target.x ,
-            y: target.y ,
+            x: target.x,
+            y: target.y,
             r: 3,
             cursor: "pointer",
             posIndex: wantPos
@@ -241,7 +244,7 @@ const TopoEdge = (options, unregister) => {
         const state = group.cfg.item.hasState("selected");
 
         // 编辑态高亮
-        if (mode ==='editNode') {
+        if (mode === 'editNode') {
 
           for (let i = 0; i < cfg.controlPoints.length; i++) {
             group.addShape('circle', {
@@ -310,7 +313,7 @@ const TopoEdge = (options, unregister) => {
             y: fromPoint.y - fromPortTextSize.height / 2 - 3,
             fill: '#ffffff',
             stroke: result.stroke || '#66bc57',
-            opacity:0.4
+            opacity: 0.4
           },
           name: "fromPortName-text-rect"
         })
@@ -339,7 +342,7 @@ const TopoEdge = (options, unregister) => {
         const textColor = toPointText.attr('fill');
         group.addShape('rect', {
           attrs: {
-            width: toPointTextSize.width+4,
+            width: toPointTextSize.width + 4,
             height: toPointTextSize.height + 4,
             x: toPoint.x - toPointTextSize.width / 2,
             y: toPoint.y - toPointTextSize.height / 2 - 3,
