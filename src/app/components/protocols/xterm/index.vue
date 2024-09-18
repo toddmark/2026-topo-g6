@@ -3,7 +3,9 @@
     <p>
       <hite-button plain @click="closeSSHInfo">清除</hite-button>
       <hite-button plain @click="exportSSHInfo">导出</hite-button>
-      <hite-button plain :loading="reconnecting" @click="reconnect()">重连</hite-button>
+      <hite-button plain :loading="reconnecting" @click="reconnect()"
+        >重连</hite-button
+      >
     </p>
     <div class="window" id="windowCmd">
       <div class="xterm-cmd">
@@ -15,7 +17,7 @@
 <script>
 import { Terminal } from "xterm";
 import "xterm/css/xterm.css";
-import ToolExecutor from '@/api/operation/toolExecutor.js';
+import ToolExecutor from "@/api/operation/toolExecutor.js";
 import { timeoutPromise } from "@/utils/index";
 
 export default {
@@ -69,7 +71,7 @@ export default {
       this.term.open(document.getElementById("terminal"));
 
       this.term.focus();
-      const eleDiv = document.getElementById('terminal');
+      const eleDiv = document.getElementById("terminal");
       eleDiv.scrollTo(0, 99999999);
       //在页面上显示连接中...
       this.term.write("Connecting...");
@@ -93,7 +95,7 @@ export default {
         ipAddress,
         userName,
         password,
-        port
+        port,
       });
     },
     disconnected() {
@@ -154,6 +156,7 @@ export default {
       document.body.removeChild(element);
     },
     closeAll() {
+      this.clientClose();
       this.termDispose();
     },
     async reconnect() {
