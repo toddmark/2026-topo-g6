@@ -59,7 +59,10 @@ export default {
       this.ifListShown = this.ifListShown || ifSelectList;
     },
     async getScanStatus() {
-      const { result } = await getScanStatus({ id: this.node.id, vm: this });
+      const { result } = await getScanStatus({
+        subnet: this.node.subnet,
+        vm: this,
+      });
       this.ifOpenAutoScan = result;
     },
   },

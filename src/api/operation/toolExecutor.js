@@ -57,17 +57,21 @@ export default class ToolExecutor {
       this.sock.onclose = (e) => {
         console.log('onclose');
         console.log(e);
+
+        if (this.stomp) {
+          this.stomp.disconnect();
+          this.stomp = null;
+        }
+
         onClose(e);
       };
     });
   }
 
   disconnect = () => {
-    if (this.stomp != null) {
+    if (this.sock) {
       this.sock.close();
-      this.stomp.disconnect();
       this.sock = null;
-      this.stomp = null;
     }
   }
 }

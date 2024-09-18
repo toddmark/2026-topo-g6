@@ -4,7 +4,7 @@ import SamplingSelect from "@/app/components/sampling-select/index.vue";
 import mibService from "@/api/monitor/mibService.js";
 import ToolExecutor from '@/api/operation/toolExecutor.js';
 import OidSelect from '@/app/components/oid/select/index.vue'
-import ipPicker from "@/app/components/ip-picker/index.vue";
+import IpPicker from "@/app/components/ip-picker/index.vue";
 
 export default {
     name: "mib",
@@ -12,7 +12,7 @@ export default {
       MibTree,
       SamplingSelect,
       OidSelect,
-      ipPicker,
+      IpPicker,
     },
     data(){
       return {
@@ -617,22 +617,8 @@ export default {
           });
           return
         }
-        this.visitKeyItems = selectedVisitKey
-        if(this.visitKeyItems.protocol == 'snmp') {
-          this.testForm.version = 2
-          this.testForm.port = this.visitKeyItems.parameters.port
-          this.testForm.readCommunity = this.visitKeyItems.parameters.communityRead
-          this.testForm.writeCommunity = this.visitKeyItems.parameters.communityWrite
-        } else if(this.visitKeyItems.protocol == 'snmpv3') {
-          this.testForm.version = 3
-          this.testForm.port = this.visitKeyItems.parameters.port
-          this.testForm.snmpV3Param.userName = this.visitKeyItems.parameters.username
-          this.testForm.snmpV3Param.security = this.visitKeyItems.parameters.security
-          this.testForm.snmpV3Param.authType = this.visitKeyItems.parameters.authType
-          this.testForm.snmpV3Param.authPass = this.visitKeyItems.parameters.authPass
-          this.testForm.snmpV3Param.privType = this.visitKeyItems.parameters.privType
-          this.testForm.snmpV3Param.privPass = this.visitKeyItems.parameters.privPass
-        }
+        
+        this.setVisitKey(selectedVisitKey);
         this.dialogVisitKeyVisible = false
       },
       visitKeyLoadPage(config) {
@@ -649,6 +635,36 @@ export default {
             this.$errorTip(res.message)
           }
         })
+      },
+      setVisitKey(selectedVisitKey) {
+        if (selectedVisitKey) {
+          this.visitKeyItems = selectedVisitKey
+  
+          if(this.visitKeyItems.protocol == 'snmp') {
+            this.testForm.version = 2
+            this.testForm.port = this.visitKeyItems.parameters.port
+            this.testForm.readCommunity = this.visitKeyItems.parameters.communityRead
+            this.testForm.writeCommunity = this.visitKeyItems.parameters.communityWrite
+          } else if(this.visitKeyItems.protocol == 'snmpv3') {
+            this.testForm.version = 3
+            this.testForm.port = this.visitKeyItems.parameters.port
+            this.testForm.snmpV3Param.userName = this.visitKeyItems.parameters.username
+            this.testForm.snmpV3Param.security = this.visitKeyItems.parameters.security
+            this.testForm.snmpV3Param.authType = this.visitKeyItems.parameters.authType
+            this.testForm.snmpV3Param.authPass = this.visitKeyItems.parameters.authPass
+            this.testForm.snmpV3Param.privType = this.visitKeyItems.parameters.privType
+            this.testForm.snmpV3Param.privPass = this.visitKeyItems.parameters.privPass
+          }
+        } else {
+          this.closeVisitKey();
+          this.$nextTick(() => {
+            this.$refs.testForm.clearValidate();
+          });
+        }
+      },
+      ipPickerResourceChange({ credentials }) {
+        const { snmp: credential } = credentials;
+        this.setVisitKey(credential);
       },
     },
   };

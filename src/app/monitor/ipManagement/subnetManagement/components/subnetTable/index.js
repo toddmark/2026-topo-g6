@@ -66,10 +66,10 @@ export default {
 
       this.btnLoading = true;
 
-      const { id } = row;
+      const { subnet } = row;
 
       ipManagementService
-        .updateScanStatus({ id, scanning: true })
+        .updateScanStatus({ subnet, scanning: true })
         .then((res) => {
           if (res.status == 200) {
             this.$success("开启成功");
@@ -89,10 +89,10 @@ export default {
 
       this.btnLoading = true;
 
-      const { id } = row;
+      const { subnet } = row;
 
       ipManagementService
-        .updateScanStatus({ id, scanning: false })
+        .updateScanStatus({ subnet, scanning: false })
         .then((res) => {
           if (res.status == 200) {
             this.$success("关闭成功");

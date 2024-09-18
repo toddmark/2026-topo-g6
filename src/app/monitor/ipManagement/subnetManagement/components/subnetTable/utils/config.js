@@ -17,30 +17,37 @@ export const getTableConfig = (params = {}) => {
         label: "在线率",
         width: 156,
         type: "template",
+        sortable: false,
+        search: false,
       },
       {
         name: "onlineCount",
         label: "在线",
         width: 169,
+        sortable: false,
+        search: false,
       },
       {
         name: "offlineCount",
         label: "离线",
         width: 169,
+        sortable: false,
+        search: false,
       },
       {
         name: "unknownCount",
         label: "未检测",
         width: 169,
+        sortable: false,
+        search: false,
       },
       {
         name: "scanning",
         label: "扫描状态",
         type: "template",
-        enum: "ip_monitor_status",
         width: 95,
-        search: false,
         sortable: false,
+        search: false,
       },
     ],
     operation: {
@@ -67,6 +74,6 @@ export const getTableConfig = (params = {}) => {
         },
       ],
     },
-    sort: { column: "updatedTime", order: "desc" },
+    sort: {},
   };
 };

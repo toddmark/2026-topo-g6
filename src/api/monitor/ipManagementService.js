@@ -194,10 +194,10 @@ const addSubnet = (data) => {
 };
 
 // 查询扫描状态
-const getScanStatus = ({ id }) => {
+const getScanStatus = ({ subnet }) => {
   return cmdbRequest({
-    url: `api/v1/ip/subnet/scan/status/${id}`,
-    method: "put",
+    url: `api/v1/ip/subnet/scan/status?subnet=${encodeURIComponent(subnet)}`,
+    method: "get",
   });
 };
 
@@ -259,6 +259,30 @@ const importIp = (data) => {
   });
 };
 
+// 手动扫描
+const manualScan = ({ subnet }) => {
+  return cmdbRequest({
+    url: `api/v1/ip/subnet/scan?subnet=${encodeURIComponent(subnet)}`,
+    method: "put",
+  });
+};
+
+// 获取全局扫描状态,ON/OFF
+const getConfigStatus = () => {
+  return cmdbRequest({
+    url: `api/v1/ip/manager/config/status`,
+    method: "get",
+  });
+};
+
+// 设置全局扫描状态,ON/OFF
+const updateConfigStatus = ({ status }) => {
+  return cmdbRequest({
+    url: `api/v1/ip/manager/config/status/${status}`,
+    method: "put",
+  });
+};
+
 export default {
   querySubnet,
   queryPage,
@@ -285,5 +309,8 @@ export default {
   importIpUse,
   exportIp,
   importIp,
+  manualScan,
+  getConfigStatus,
+  updateConfigStatus,
   // 子网管理 end
 };

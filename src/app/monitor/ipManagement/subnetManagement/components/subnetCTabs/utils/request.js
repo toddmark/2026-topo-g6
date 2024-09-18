@@ -2,14 +2,14 @@ import ipManagementService from "@/api/monitor/ipManagementService.js";
 import { getObject } from "@/utils/index";
 
 export const getScanStatus = async (params = {}) => {
-  const { vm, id } = params;
+  const { vm, ...data } = params;
   const result = {
     result: false,
     res: null,
   };
 
   try {
-    const res = await ipManagementService.getScanStatus({ id });
+    const res = await ipManagementService.getScanStatus(data);
 
     if (res.status === 200) {
       const data = getObject(res.data);

@@ -13,6 +13,11 @@ export const querySubnet = async (params) => {
 
     if (res.status === 200) {
       const data = res.data ? [res.data] : [];
+      const firstNode = data[0]
+      if (firstNode && firstNode.id == null) {
+        firstNode.id = -1;
+      }
+
       result.tree = markNodeLevel({ root: data });
     } else {
       vm.$errorTip(res.message);
