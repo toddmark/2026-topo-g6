@@ -198,10 +198,11 @@ export default {
         config.visible = true;
         this.act = config;
       } else if (name === "mongodb") {
-        const {username: username, password, port} = this.form.parameters;
+        const {username: username, password, port, database} = this.form.parameters;
         config.params.username = username;
         config.params.password = password;
         config.params.port = port;
+        config.params.database = database;
 
         config.visible = true;
         this.act = config;
@@ -239,10 +240,11 @@ export default {
         config.visible = true;
         this.act = config;
       } else if (name === "jdbc") {
-        const {username: username, password, port, resource} = this.form.parameters;
+        const {username: username, password, port, database, resource} = this.form.parameters;
         config.params.username = username;
         config.params.password = password;
         config.params.port = port;
+        config.params.database = database;
         config.params.resource = resource;
 
         config.visible = true;

@@ -72,7 +72,16 @@
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
-              <hite-form-item label="数据库" prop="resource" key="resource">
+              <hite-form-item label="数据库" prop="database" key="database">
+                <hite-input
+                  v-model="config.params.database"
+                  placeholder="请输入"
+                  maxlength="50"
+                />
+              </hite-form-item>
+            </hite-col>
+            <hite-col :span="12">
+              <hite-form-item label="数据库类型" prop="resource" key="resource">
                 <hite-select
                   v-model="config.params.resource"
                   enum="credential_jdbc_type"
@@ -137,6 +146,20 @@ export default {
           },
         ],
         username: [
+          {
+            required: true,
+            message: "不能为空",
+            trigger: "change",
+          },
+        ],
+        database: [
+          {
+            required: true,
+            message: "不能为空",
+            trigger: "change",
+          },
+        ],
+        resource: [
           {
             required: true,
             message: "不能为空",
@@ -217,11 +240,13 @@ export default {
         this.config.params.username = parameters.username;
         this.config.params.password = parameters.password;
         this.config.params.port = parameters.port;
+        this.config.params.database = parameters.database;
         this.config.params.resource = parameters.resource;
       } else {
         this.config.params.username = "";
         this.config.params.password = "";
         this.config.params.port = void 0;
+        this.config.params.database = "";
         this.config.params.resource = "";
         this.$nextTick(() => {
           this.$refs.form.clearValidate();
