@@ -5,8 +5,8 @@ import discoveryMixin from "@/app/resource/db/discoveryMixin.js"
 import { getArray, getObject, getString } from "@/utils/index";
 import metaResource from "@/app/components/meta/resource/index.vue";
 import UploadExcel from '@/components/element-admin/UploadExcel/index.vue'
-import ImportDialog from "./components/importDialog/index.vue";
-import { getImportDialogConfig } from "./utils/config";
+import ImportInfoDialog from "./components/importInfoDialog/index.vue";
+import { getImportInfoDialogConfig } from "./utils/config";
 import { formatList } from "./utils/format";
 import { getByIp } from "./utils/request";
 
@@ -16,7 +16,7 @@ export default {
   components: {
     metaResource,
     UploadExcel,
-    ImportDialog,
+    ImportInfoDialog,
   },
   computed: {
     notAbstract() {
@@ -110,7 +110,7 @@ export default {
       },
       isExport: false,
       exportResourceLoading: false,
-      importDialogConfig: getImportDialogConfig(),
+      importInfoDialogConfig: getImportInfoDialogConfig(),
       fetchingImportedData: false,
     }
   },
@@ -354,11 +354,11 @@ export default {
       try {
         const { ipList, res } = await getByIp(formatedList);
 
-        this.importDialogConfig.list = ipList;
+        this.importInfoDialogConfig.list = ipList;
 
         if (res.status === 200) {
           this.fetchingImportedData = false;
-          this.importDialogConfig.visible = true;
+          this.importInfoDialogConfig.visible = true;
         } else {
           this.$errorTip(res.message || "查询失败");
         }
@@ -368,7 +368,7 @@ export default {
       }
     },
     closeImportDialog() {
-      this.importDialogConfig = getImportDialogConfig();
+      this.importInfoDialogConfig = getImportInfoDialogConfig();
     },
     exportResource() {
       this.isExport = true

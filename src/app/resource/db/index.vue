@@ -98,11 +98,11 @@
       </div>
     </hite-dialog>
     <hite-beeper type="websocket" :topics="['meta_object_resource_create','meta_object_resource_delete']" @beep="refreshTree"></hite-beeper>
-    <import-dialog
-      v-if="importDialogConfig.visible"
-      :dialog="importDialogConfig"
+    <import-info-dialog
+      v-if="importInfoDialogConfig.visible"
+      :dialog="importInfoDialogConfig"
       @close="closeImportDialog"
-    ></import-dialog>
+    ></import-info-dialog>
   </div>
 </template>
 

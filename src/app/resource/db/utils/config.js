@@ -4,7 +4,7 @@ import { preorderTraversal } from "@/utils/tree";
 
 const BUSSINESS_TYPE = "bussiness_type";
 
-export const getImportDialogConfig = () => {
+export const getImportInfoDialogConfig = () => {
   return {
     visible: false,
     loading: false,
