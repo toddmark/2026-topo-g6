@@ -9,6 +9,7 @@ import {
   isShowTestBtn,
   snmp2SnmpVersion,
   hasUsernameProtocols,
+  requireUsernameProtocols,
   hasPasswordProtocols,
   hasEnablePasswordProtocols,
   opcuaAuthTypes,
@@ -38,7 +39,7 @@ export default {
       }
     }
     const checkParamsUsername = (rule, value, callback) => {
-      if (hasUsernameProtocols.includes(this.form.protocol) || (this.form.protocol === 'snmp' && this.form.parameters.snmpVersion == '3') || (this.form.protocol === 'opcua' && this.form.parameters.opcuaAuthType == 2)) {
+      if (requireUsernameProtocols.includes(this.form.protocol) || (this.form.protocol === 'snmp' && this.form.parameters.snmpVersion == '3') || (this.form.protocol === 'opcua' && this.form.parameters.opcuaAuthType == 2)) {
         if (value == null || value == '') {
           callback(new Error('请输入用户名'));
         } else {
@@ -73,6 +74,7 @@ export default {
       },
       hasUsernameProtocols,
       hasPasswordProtocols,
+      requireUsernameProtocols,
       hasEnablePasswordProtocols,
       requirePortProtocols,
       back: {},
@@ -95,7 +97,7 @@ export default {
         //   { required: true, message: '不能为空', trigger: 'blur' }
         // ],
         'parameters.username': [
-          {required: true, validator: checkParamsUsername, trigger: 'blur'}
+          {validator: checkParamsUsername, trigger: 'change'}
         ],
         'parameters.port': [
           { validator: checkParamsPort, trigger: 'change'}
@@ -110,6 +112,9 @@ export default {
           {required: true, message: '不能为空', trigger: 'change'}
         ],
         'parameters.opcuaMessageSecurityMode': [
+          {required: true, message: '不能为空', trigger: 'change'}
+        ],
+        'parameters.database': [
           {required: true, message: '不能为空', trigger: 'change'}
         ],
         'parameters.resource': [
@@ -373,10 +378,11 @@ export default {
         config.visible = true;
         this.act = config;
       } else if (name === "mongodb") {
-        const {username: username, password, port} = this.form.parameters;
+        const {username: username, password, port, database} = this.form.parameters;
         config.params.username = username;
         config.params.password = password;
         config.params.port = port;
+        config.params.database = database;
 
         config.visible = true;
         this.act = config;
@@ -414,10 +420,11 @@ export default {
         config.visible = true;
         this.act = config;
       } else if (name === "jdbc") {
-        const {username: username, password, port, resource} = this.form.parameters;
+        const {username: username, password, port, database, resource} = this.form.parameters;
         config.params.username = username;
         config.params.password = password;
         config.params.port = port;
+        config.params.database = database;
         config.params.resource = resource;
 
         config.visible = true;

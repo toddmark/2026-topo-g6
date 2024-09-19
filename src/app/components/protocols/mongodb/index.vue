@@ -71,6 +71,15 @@
                 ></hite-input-password>
               </hite-form-item>
             </hite-col>
+            <hite-col :span="12">
+              <hite-form-item label="数据库" prop="database" key="database">
+                <hite-input
+                  v-model="config.params.database"
+                  placeholder="请输入"
+                  maxlength="50"
+                />
+              </hite-form-item>
+            </hite-col>
           </hite-row>
           <hite-row
             v-if="result"
@@ -136,6 +145,13 @@ export default {
           },
         ],
         password: [
+          {
+            required: true,
+            message: "不能为空",
+            trigger: "change",
+          },
+        ],
+        database: [
           {
             required: true,
             message: "不能为空",
@@ -212,10 +228,12 @@ export default {
         this.config.params.username = parameters.username;
         this.config.params.password = parameters.password;
         this.config.params.port = parameters.port;
+        this.config.params.database = parameters.database;
       } else {
         this.config.params.username = "";
         this.config.params.password = "";
         this.config.params.port = void 0;
+        this.config.params.database = void 0;
         this.$nextTick(() => {
           this.$refs.form.clearValidate();
         });

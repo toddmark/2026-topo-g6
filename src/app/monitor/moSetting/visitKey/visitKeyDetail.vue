@@ -245,13 +245,18 @@
                         ></hite-select>
                       </hite-form-item>
                     </hite-col>
+                    <hite-col :span="12" v-if="['jdbc', 'mongodb'].includes(form.protocol)" key="database">
+                      <hite-form-item label="数据库" prop="parameters.database" key="parameters.database">
+                        <hite-input v-model="form.parameters.database" placeholder="请输入" maxlength="50" readonly="readonly" />
+                      </hite-form-item>
+                    </hite-col>
                     <hite-col :span="12" v-if="form.protocol === 'jdbc'" key="jdbcResource">
-                      <hite-form-item label="数据库" prop="parameters.resource" key="parameters.resource">
+                      <hite-form-item label="数据库类型" prop="parameters.resource" key="parameters.resource">
                         <hite-select v-model="form.parameters.resource" enum="credential_jdbc_type" disabled></hite-select>
                       </hite-form-item>
                     </hite-col>
-                    <hite-col :span="12" v-else-if="form.protocol === 'http'" key="httpResource">
-                      <hite-form-item label="数据库" prop="parameters.resource" key="parameters.resource">
+                    <hite-col :span="12" v-if="form.protocol === 'http'" key="httpResource">
+                      <hite-form-item label="资源类型" prop="parameters.resource" key="parameters.resource">
                         <hite-select v-model="form.parameters.resource" enum="credential_http_type" disabled></hite-select>
                       </hite-form-item>
                     </hite-col>

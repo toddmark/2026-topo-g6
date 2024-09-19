@@ -4,7 +4,7 @@ import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
 import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
 import { protocolOptions } from "@/app/components/protocols/utils/constant";
 import resourceList from './resourceList.vue';
-import { protocol2Name, isShowTestBtn, snmp2SnmpVersion, hasUsernameProtocols, hasPasswordProtocols, hasEnablePasswordProtocols, opcuaAuthTypes,opcuaSecurityPolicies,opcuaMessageSecurityModes, requirePortProtocols } from "./utils/config";
+import { protocol2Name, isShowTestBtn, snmp2SnmpVersion, hasUsernameProtocols, requireUsernameProtocols, hasPasswordProtocols, hasEnablePasswordProtocols, opcuaAuthTypes,opcuaSecurityPolicies,opcuaMessageSecurityModes, requirePortProtocols } from "./utils/config";
 import { debounce } from "lodash";
 
 export default {
@@ -28,7 +28,7 @@ export default {
       }
     }
     const checkParamsUsername = (rule, value, callback) => {
-      if(hasUsernameProtocols.includes(this.form.protocol) || (this.form.protocol === 'snmp' && this.form.parameters.snmpVersion == '3') || (this.form.protocol === 'opcua' && this.form.parameters.opcuaAuthType == 2)) {
+      if(requireUsernameProtocols.includes(this.form.protocol) || (this.form.protocol === 'snmp' && this.form.parameters.snmpVersion == '3') || (this.form.protocol === 'opcua' && this.form.parameters.opcuaAuthType == 2)) {
         if (value == null || value == '') {
           callback(new Error('请输入用户名'));
         } else {
@@ -64,6 +64,7 @@ export default {
         resourceClass: ""
       },
       hasUsernameProtocols,
+      requireUsernameProtocols,
       hasPasswordProtocols,
       hasEnablePasswordProtocols,
       requirePortProtocols,
@@ -82,7 +83,7 @@ export default {
         //   { required: true, message: '不能为空', trigger: 'blur' }
         // ],
         'parameters.username': [
-          { required: true, validator: checkParamsUsername,trigger: 'blur' }
+          { validator: checkParamsUsername,trigger: 'change' }
         ],
         'parameters.port': [
           { validator: checkParamsPort, trigger: 'change' }
@@ -97,6 +98,9 @@ export default {
           {required: true, message: '不能为空', trigger: 'change'}
         ],
         'parameters.opcuaMessageSecurityMode': [
+          {required: true, message: '不能为空', trigger: 'change'}
+        ],
+        'parameters.database': [
           {required: true, message: '不能为空', trigger: 'change'}
         ],
         'parameters.resource': [
@@ -332,10 +336,11 @@ export default {
         config.visible = true;
         this.act = config;
       } else if (name === "mongodb") {
-        const {username: username, password, port} = this.form.parameters;
+        const {username: username, password, database, port} = this.form.parameters;
         config.params.username = username;
         config.params.password = password;
         config.params.port = port;
+        config.params.database = database;
 
         config.visible = true;
         this.act = config;
@@ -373,10 +378,11 @@ export default {
         config.visible = true;
         this.act = config;
       } else if (name === "jdbc") {
-        const {username: username, password, port, resource} = this.form.parameters;
+        const {username: username, password, port, database, resource} = this.form.parameters;
         config.params.username = username;
         config.params.password = password;
         config.params.port = port;
+        config.params.database = database;
         config.params.resource = resource;
 
         config.visible = true;
