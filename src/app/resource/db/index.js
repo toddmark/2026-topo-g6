@@ -22,7 +22,7 @@ export default {
     notAbstract() {
       return this.current.abstraction == "0";
     },
-    showImport() {
+    showImportInfoBtn() {
       let ifExcludeResourceClass = false;
 
       if (
@@ -346,7 +346,7 @@ export default {
         this.$errorTip("删除失败:" + dRes.message);
       }
     },
-    async importSuccess(data) {
+    async importInfoSuccess(data) {
       const results = getArray(data.results);
       const formatedList = formatList(results);
       this.fetchingImportedData = true;
