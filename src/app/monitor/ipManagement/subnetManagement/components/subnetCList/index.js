@@ -1,5 +1,7 @@
+import ipManagementService from "@/api/monitor/ipManagementService.js";
 import { getArray } from "@/utils/index";
 import UploadExcel from "@/components/element-admin/UploadExcel/index.vue";
+import TopoBox from "@/app/components/topoBox/index.vue";
 import ScanTip from "../scanTip/index.vue";
 import ImportDialog from "../importDialog/index.vue";
 import IpAllocateDialog from "../ipAllocateDialog/index.vue";
@@ -7,13 +9,22 @@ import {
   getTableConfig,
   getImportDialogConfig,
   getIpAllocateDialogConfig,
+  getDefaultIpHistoryDialog,
+  getDefaultLocationDialog,
+  edgesToG6,
+  nodesToG6,
 } from "./utils/config";
-import { queryList, exportResource } from "./utils/request";
+import {
+  queryList,
+  exportResource,
+  queryUpLinkTopology,
+} from "./utils/request";
 import { formatList } from "./utils/index";
+import { getLayoutMap } from "./utils/constant";
 
 export default {
   name: "SubnetCList",
-  components: { ScanTip, UploadExcel, ImportDialog, IpAllocateDialog },
+  components: { ScanTip, UploadExcel, ImportDialog, IpAllocateDialog, TopoBox },
   props: {
     node: {
       type: Object,
@@ -32,6 +43,8 @@ export default {
       importResourceLoading: false,
       importDialogConfig: getImportDialogConfig(),
       ipAllocateDialogConfig: getIpAllocateDialogConfig(),
+      ipHistoryDialog: getDefaultIpHistoryDialog(),
+      locationDialog: getDefaultLocationDialog(),
     };
   },
   computed: {
@@ -135,6 +148,173 @@ export default {
       }
 
       this.openIpAllocateDialog(selection);
+    },
+    addSelectionToWhiteList() {
+      const selection = this.$refs.table.getSelection();
+
+      if (selection.length == 0) {
+        this.$message({
+          message: "请至少选择一条数据，再准入授权",
+          type: "warning",
+        });
+
+        return;
+      }
+
+      this.$hiteConfirm("确认准入授权吗?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          // const ipList = selection.map((item) => item.ip);
+          this.moveIn(selection);
+        })
+        .catch(() => {
+          this.$message({
+            type: "info",
+            message: "已取消操作",
+          });
+        });
+    },
+    moveIn(data) {
+      return ipManagementService.addWhiteList(data).then((res) => {
+        if (res.status === 200) {
+          this.$message({
+            message: "准入授权成功",
+            type: "success",
+          });
+
+          this.$refs.table.reloadData();
+        } else {
+          this.$errorTip("准入授权失败:" + res.message);
+        }
+      });
+    },
+    handleMoveInClick(row) {
+      this.$hiteConfirm("确认准入授权吗?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          // this.moveIn([row.ip]);
+          this.moveIn([row]);
+        })
+        .catch(() => {});
+    },
+    handleHistoryIconClick(row) {
+      const { id, ip } = row;
+      this.ipHistoryDialog.form.id = id;
+      this.ipHistoryDialog.form.ip = ip;
+      this.ipHistoryDialog.visible = true;
+    },
+    handleHistoryDialogCancel() {
+      this.ipHistoryDialog.visible = false;
+    },
+    historyDialogClose() {
+      this.ipHistoryDialog = getDefaultIpHistoryDialog();
+    },
+    queryHistoryList(config) {
+      console.log("queryHistoryList");
+      const model = JSON.parse(JSON.stringify(config));
+      model.filters = this.__andFilter(model.filters, {
+        column: "ip",
+        comparison: "EQ",
+        params: this.ipHistoryDialog.form.ip,
+      });
+
+      this.ipHistoryDialog.loading = true;
+
+      ipManagementService
+        .queryHistoryPage(model)
+        .then((res) => {
+          if (res.status == 200) {
+            this.ipHistoryDialog.page = res.data.rows;
+            this.ipHistoryDialog.tableConfig.total = res.data.total;
+          } else {
+            this.$errorTip(res.message);
+          }
+        })
+        .finally(() => {
+          this.ipHistoryDialog.loading = false;
+        });
+    },
+    async handleLocationClick(row) {
+      if (this.locationDialog.loading) {
+        return;
+      }
+
+      this.locationDialog.loading = true;
+
+      if (row.linkIp && row.linkIp.length) {
+        const { status, res } = await this.$isIpDeleted({
+          ips: JSON.stringify(row.linkIp.split(";")),
+        });
+
+        if (status === "deleted") {
+          this.locationDialog.loading = false;
+          this.$message.warning("接入设备已删除");
+          return;
+        } else if (status === "requestFailed") {
+          this.locationDialog.loading = false;
+          this.$error("读取资源失败", res);
+          return;
+        }
+      }
+
+      this.locationDialog.visible = true;
+
+      const { ip, resourceId, metaClass, linkIp, linkPort, linkPortIndex } =
+        row;
+      const data = {
+        ip,
+        resourceId,
+        metaClass,
+        linkIp,
+        linkPort,
+        linkPortIndex,
+      };
+
+      const timeStamp = Date.now();
+      this.locationDialog.timeStamp = timeStamp;
+
+      const { nodeList, linkList } = await queryUpLinkTopology(data, this);
+
+      if (timeStamp !== this.locationDialog.timeStamp) return; // 防止接口过慢时，重复打开dialog，回显上次请求的数据
+
+      const topoData = {
+        edges: edgesToG6(linkList),
+        nodes: nodesToG6(nodeList),
+      };
+
+      this.locationDialog.layoutMap = getLayoutMap(topoData);
+      this.locationDialog.initParams = {
+        layout: this.locationDialog.layoutMap.dagre,
+        fitView: true,
+        fitViewPadding: 20,
+      };
+
+      this.locationDialog.topoData = topoData;
+      this.locationDialog.row = row;
+      this.locationDialog.loading = false;
+    },
+    locationDialogClose() {
+      this.locationDialog = getDefaultLocationDialog();
+    },
+    afterLocationFirstLayout() {
+      const { topoBox } = this.$refs;
+      const { topo } = topoBox.$refs;
+      const { graph } = topo.G6UtilIns;
+
+      const { ip } = this.locationDialog.row;
+      const target = graph.findById(ip);
+
+      if (target) {
+        // 精确点击
+        target.setState("selected", true);
+        executeAnimation({ node: target, graph });
+      }
     },
   },
 };

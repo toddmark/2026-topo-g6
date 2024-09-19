@@ -1,6 +1,27 @@
 import ipManagementService from "@/api/monitor/ipManagementService.js";
 import { getObject, getArray, getNumber } from "@/utils/index";
 
+export const queryUpLinkTopology = (data, vDom) => {
+  return ipManagementService
+    .upLinkTopology(data)
+    .then(async (res) => {
+      if (res.status === 200) {
+        const data = getObject(res.data);
+        data.nodeList = getArray(data.nodeList);
+        data.linkList = getArray(data.linkList);
+
+        const { nodeList, linkList } = await queryTopoPeek(data, vDom);
+
+        return { nodeList, linkList };
+      } else {
+        throw new Error("queryUpLinkTopology status is not 200");
+      }
+    })
+    .catch(() => {
+      return { nodeList: [], linkList: [] };
+    });
+};
+
 export const queryList = async (config) => {
   const result = {
     list: [],

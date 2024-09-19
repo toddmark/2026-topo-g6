@@ -28,6 +28,9 @@
           @click="batchAllocate"
           >IP分配</hite-button
         >
+        <hite-button type="primary" @click="addSelectionToWhiteList"
+          >准入授权</hite-button
+        >
 
         <scan-tip :node="node" :ifOpenAutoScan="ifOpenAutoScan"></scan-tip>
       </template>
@@ -88,12 +91,70 @@
       :list="importDialogConfig.list"
       @close="closeImportDialog"
     ></import-dialog>
+
     <ip-allocate-dialog
       v-if="ipAllocateDialogConfig.visible"
       :visible="ipAllocateDialogConfig.visible"
       :list="ipAllocateDialogConfig.list"
       @close="closeIpAllocateDialog"
     ></ip-allocate-dialog>
+
+    <hite-dialog
+      class="common-dialog ip-management-history-dialog"
+      :visible.sync="ipHistoryDialog.visible"
+      :title="ipHistoryDialog.form.ip + '变更记录'"
+      width="1000px"
+      height="80%"
+      top="7vh"
+      :show-close="true"
+      @close="historyDialogClose"
+    >
+      <div class="dialog-wrapper" v-loading="ipHistoryDialog.loading">
+        <hite-main-table
+          v-if="ipHistoryDialog.visible"
+          ref="ipHistoryTable"
+          v-model="ipHistoryDialog.tableConfig"
+          :page="ipHistoryDialog.page"
+          @load="queryHistoryList"
+        >
+          <template v-slot:row="data">
+            <template v-if="data.column.name == 'status'">
+              <div
+                :class="
+                  data.row.status === 'normal' ? 'green-column' : 'red-column'
+                "
+              >
+                <hite-enum
+                  :value="data.row.status"
+                  :enum="'ip_manager_status'"
+                ></hite-enum>
+              </div>
+            </template>
+          </template>
+        </hite-main-table>
+      </div>
+    </hite-dialog>
+
+    <hite-dialog
+      class="common-dialog location-dialog"
+      :visible.sync="locationDialog.visible"
+      title="定位"
+      width="80%"
+      top="7vh"
+      :show-close="true"
+      @close="locationDialogClose"
+    >
+      <div class="dialog-wrapper" v-loading="locationDialog.loading">
+        <TopoBox
+          v-if="locationDialog.visible && !locationDialog.loading"
+          ref="topoBox"
+          :data="locationDialog.topoData"
+          :layoutMap="locationDialog.layoutMap"
+          :initParams="locationDialog.initParams"
+          @afterFirstLayout="afterLocationFirstLayout"
+        />
+      </div>
+    </hite-dialog>
   </div>
 </template>
 <script src="./index.js"></script>
@@ -127,5 +188,63 @@
 
 .unknown-column {
   color: #467fee;
+}
+
+::v-deep {
+  .el-dialog {
+    border-radius: 8px;
+
+    .el-dialog__body {
+      border-bottom-left-radius: 8px;
+      border-bottom-right-radius: 8px;
+    }
+  }
+}
+
+.dialog-wrapper {
+  padding: 16px 24px 8px;
+
+  .hite-form .el-form-item {
+    margin-bottom: 8px;
+    padding-right: 36px !important;
+  }
+
+  .main-table-container {
+    ::v-deep {
+      .el-radio-button .el-radio-button__inner {
+        padding: 0 8px;
+      }
+
+      .filter-group {
+        .el-row {
+          margin-top: 0 !important;
+        }
+      }
+
+      .table-content {
+        border-bottom: none;
+      }
+    }
+  }
+}
+
+.location-dialog {
+  ::v-deep {
+    .el-dialog {
+      height: 86vh;
+      display: flex;
+      flex-direction: column;
+      .el-dialog__header {
+        min-height: 36px;
+      }
+      .el-dialog__body {
+        flex: 1;
+        .dialog-wrapper {
+          height: 100%;
+          padding: 0;
+        }
+      }
+    }
+  }
 }
 </style>
