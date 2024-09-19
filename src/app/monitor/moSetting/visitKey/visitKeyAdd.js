@@ -112,6 +112,9 @@ export default {
         'parameters.opcuaMessageSecurityMode': [
           {required: true, message: '不能为空', trigger: 'change'}
         ],
+        'parameters.resource': [
+          {required: true, message: '不能为空', trigger: 'change'}
+        ],
       },
       initialData: null,
       act: getDefaultConfig(),
@@ -258,7 +261,7 @@ export default {
         this.form.parameters.snmpVersion = '2c';
         this.form.resourceClass = 'Resource'
       } else if (val === 'jdbc') {
-        root = "database";
+        root = "resource";
         // this.form.resourceClass = "";
         this.form.parameters.port = '3306'
       } else if (val === 'wmi') {
@@ -275,6 +278,16 @@ export default {
         this.form.parameters.port = void 0
       } else if (val === 'telnet') {
         this.form.parameters.port = '23'
+      } else if (val === 'mongodb') {
+        this.form.parameters.port = '27017'
+      } else if (val === 'http') {
+        this.form.parameters.port = '8086'
+      } else if (val === 'jedis') {
+        this.form.parameters.port = '6379'
+      } else if (val === 'jmx') {
+        this.form.parameters.port = '9092'
+      } else if (val === 'mqtt') {
+        this.form.parameters.port = '1883'
       } else {
         this.form.parameters.port = void 0
       }
@@ -356,6 +369,56 @@ export default {
         config.params.userName = username;
         config.params.password = password;
         config.params.port = port;
+
+        config.visible = true;
+        this.act = config;
+      } else if (name === "mongodb") {
+        const {username: username, password, port} = this.form.parameters;
+        config.params.username = username;
+        config.params.password = password;
+        config.params.port = port;
+
+        config.visible = true;
+        this.act = config;
+      } else if (name === "http") {
+        const {username: username, password, port, resource} = this.form.parameters;
+        config.params.username = username;
+        config.params.password = password;
+        config.params.port = port;
+        config.params.resource = resource;
+        
+        config.visible = true;
+        this.act = config;
+      } else if (name === "jedis") {
+        const {username: username, password, port} = this.form.parameters;
+        config.params.username = username;
+        config.params.password = password;
+        config.params.port = port;
+
+        config.visible = true;
+        this.act = config;
+      } else if (name === "jmx") {
+        const {username: username, password, port} = this.form.parameters;
+        config.params.username = username;
+        config.params.password = password;
+        config.params.port = port;
+
+        config.visible = true;
+        this.act = config;
+      } else if (name === "mqtt") {
+        const {username: username, password, port} = this.form.parameters;
+        config.params.username = username;
+        config.params.password = password;
+        config.params.port = port;
+
+        config.visible = true;
+        this.act = config;
+      } else if (name === "jdbc") {
+        const {username: username, password, port, resource} = this.form.parameters;
+        config.params.username = username;
+        config.params.password = password;
+        config.params.port = port;
+        config.params.resource = resource;
 
         config.visible = true;
         this.act = config;

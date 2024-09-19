@@ -277,6 +277,158 @@ export const getWmicConfig = () => {
   };
 };
 
+export const getMongoDBConfig = () => {
+  return {
+    tool: {
+      name: "mongodb",
+      type: "mongodb",
+      label: "MongoDB连接",
+    },
+    params: {
+      ipAddress: "",
+      username: "",
+      password: "",
+      // ipAddress: "192.168.7.26",
+      // username: "root",
+      // password: "Centos76",
+      port: 27017,
+      samplingId: null,
+    },
+    props: {
+      metaClass: void 0,
+      autoFetchCredential: false,
+      defaultResourceId: void 0,
+    },
+  };
+};
+
+export const getHttpConfig = () => {
+  return {
+    tool: {
+      name: "http",
+      type: "http",
+      label: "HTTP连接",
+    },
+    params: {
+      ipAddress: "",
+      username: "",
+      password: "",
+      // ipAddress: "192.168.7.26",
+      // username: "root",
+      // password: "Centos76",
+      resource: "",
+      port: 8086,
+      samplingId: null,
+    },
+    props: {
+      metaClass: void 0,
+      autoFetchCredential: false,
+      defaultResourceId: void 0,
+    },
+  };
+};
+
+export const getJedisConfig = () => {
+  return {
+    tool: {
+      name: "jedis",
+      type: "jedis",
+      label: "JEDIS连接",
+    },
+    params: {
+      ipAddress: "",
+      username: "",
+      password: "",
+      // ipAddress: "192.168.7.26",
+      // username: "root",
+      // password: "Centos76",
+      port: 6379,
+      samplingId: null,
+    },
+    props: {
+      metaClass: void 0,
+      autoFetchCredential: false,
+      defaultResourceId: void 0,
+    },
+  };
+};
+
+export const getJmxConfig = () => {
+  return {
+    tool: {
+      name: "jmx",
+      type: "jmx",
+      label: "JMX连接",
+    },
+    params: {
+      ipAddress: "",
+      username: "",
+      password: "",
+      // ipAddress: "192.168.7.26",
+      // username: "root",
+      // password: "Centos76",
+      port: 6379,
+      samplingId: null,
+    },
+    props: {
+      metaClass: void 0,
+      autoFetchCredential: false,
+      defaultResourceId: void 0,
+    },
+  };
+};
+
+export const getMqttConfig = () => {
+  return {
+    tool: {
+      name: "mqtt",
+      type: "mqtt",
+      label: "MQTT连接",
+    },
+    params: {
+      ipAddress: "",
+      username: "",
+      password: "",
+      // ipAddress: "192.168.7.26",
+      // username: "root",
+      // password: "Centos76",
+      port: 6379,
+      samplingId: null,
+    },
+    props: {
+      metaClass: void 0,
+      autoFetchCredential: false,
+      defaultResourceId: void 0,
+    },
+  };
+};
+
+export const getJdbcConfig = () => {
+  return {
+    tool: {
+      name: "jdbc",
+      type: "jdbc",
+      label: "JDBC连接",
+    },
+    params: {
+      ipAddress: "",
+      username: "",
+      password: "",
+      // ipAddress: "192.168.7.26",
+      // username: "root",
+      // password: "Centos76",
+      resource: "",
+      port: 6379,
+      samplingId: null,
+    },
+    props: {
+      metaClass: void 0,
+      autoFetchCredential: false,
+      defaultResourceId: void 0,
+    },
+  };
+};
+
 export const getConfigMap = () => {
   const configMap = {
     ping: getPingConfig(),
@@ -288,7 +440,13 @@ export const getConfigMap = () => {
     web: getWebConfig(),
     winrm: getWinrmConfig(),
     wmic: getWmicConfig(),
-    opcua: getOpcUaConfig()
+    opcua: getOpcUaConfig(),
+    mongodb: getMongoDBConfig(),
+    http: getHttpConfig(),
+    jedis: getJedisConfig(),
+    jmx: getJmxConfig(),
+    mqtt: getMqttConfig(),
+    jdbc: getJdbcConfig(),
   };
 
   return configMap;

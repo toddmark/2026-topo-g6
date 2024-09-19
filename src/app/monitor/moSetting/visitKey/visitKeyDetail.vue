@@ -214,7 +214,7 @@
                       </hite-form-item>
                     </hite-col>
                   </template>
-                  <template v-if="['ssh', 'snmp', 'jdbc', 'winrm', 'telnet', 'onvif'].includes(form.protocol)">
+                  <template v-if="['ssh', 'snmp', 'jdbc', 'winrm', 'telnet', 'onvif', 'mongodb', 'http', 'jedis', 'jmx', 'mqtt'].includes(form.protocol)">
                     <hite-col :span="12" v-if="form.protocol === 'snmp' && form.parameters.snmpVersion == '2c'">
                       <hite-form-item
                         label="读共同体名"
@@ -245,9 +245,14 @@
                         ></hite-select>
                       </hite-form-item>
                     </hite-col>
-                    <hite-col :span="12" v-if="form.protocol === 'jdbc'">
-                      <hite-form-item label="数据库" prop="parameters.database" key="parameters.database">
-                        <hite-input v-model="form.parameters.database" maxlength="50" readonly="readonly" />
+                    <hite-col :span="12" v-if="form.protocol === 'jdbc'" key="jdbcResource">
+                      <hite-form-item label="数据库" prop="parameters.resource" key="parameters.resource">
+                        <hite-select v-model="form.parameters.resource" enum="credential_jdbc_type" disabled></hite-select>
+                      </hite-form-item>
+                    </hite-col>
+                    <hite-col :span="12" v-else-if="form.protocol === 'http'" key="httpResource">
+                      <hite-form-item label="数据库" prop="parameters.resource" key="parameters.resource">
+                        <hite-select v-model="form.parameters.resource" enum="credential_http_type" disabled></hite-select>
                       </hite-form-item>
                     </hite-col>
                     <hite-col :span="12" v-if="form.protocol === 'snmp' && form.parameters.snmpVersion == '2c'">
