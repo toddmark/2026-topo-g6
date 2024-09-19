@@ -24,8 +24,8 @@
                 <hite-button v-permission="$ifLikeAdministrator() || [`cmdb:resource:${current.name}:add`]" @click="addClick">新增</hite-button>
                 <hite-button v-permission="$ifLikeAdministrator() || [`cmdb:resource:${current.name}:del`]" @click="batchDelete">删除</hite-button>
                 <hite-button v-if="hasDiscovery(current.name,true)" @click="openBatchResourceDiscovery(current.name)">刷新</hite-button>
-                <upload-excel class="import-btn" :onSuccess="importInfoSuccess" btnText="导入业务信息" v-if="showImportInfoBtn">
-                  <hite-button :loading="fetchingImportedData">导入业务信息</hite-button>
+                <upload-excel class="import-btn" :onSuccess="importInfoSuccess" btnText="导入管理信息" v-if="showImportInfoBtn">
+                  <hite-button :loading="fetchingImportedData">导入管理信息</hite-button>
                 </upload-excel>
                 <hite-button class="export-btn" @click="exportResource" v-if="showExport" :loading="exportResourceLoading">导出</hite-button>
               </template>
