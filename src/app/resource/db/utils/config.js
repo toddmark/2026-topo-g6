@@ -8,7 +8,7 @@ export const getImportInfoDialogConfig = () => {
   return {
     visible: false,
     loading: false,
-    title: "导入",
+    title: "导入管理信息",
     tableConfig: {
       selectMode: false,
       height: "600px",
