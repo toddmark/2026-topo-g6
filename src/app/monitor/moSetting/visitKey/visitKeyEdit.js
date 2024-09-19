@@ -4,7 +4,7 @@ import toolsDialog from "@/app/components/protocols/toolsDialog/index.vue";
 import { getDefaultConfig, name2Config } from "@/app/components/protocols/utils/config";
 import { protocolOptions } from "@/app/components/protocols/utils/constant";
 import resourceList from './resourceList.vue';
-import { protocol2Name, isShowTestBtn, snmp2SnmpVersion, hasUsernameProtocols, requireUsernameProtocols, hasPasswordProtocols, hasEnablePasswordProtocols, opcuaAuthTypes,opcuaSecurityPolicies,opcuaMessageSecurityModes, requirePortProtocols } from "./utils/config";
+import { protocol2Name, isShowTestBtn, snmp2SnmpVersion, hasUsernameProtocols, requireUsernameProtocols, isUsernameRequired, hasPasswordProtocols, hasEnablePasswordProtocols, opcuaAuthTypes,opcuaSecurityPolicies,opcuaMessageSecurityModes, requirePortProtocols } from "./utils/config";
 import { debounce } from "lodash";
 
 export default {
@@ -28,7 +28,7 @@ export default {
       }
     }
     const checkParamsUsername = (rule, value, callback) => {
-      if(requireUsernameProtocols.includes(this.form.protocol) || (this.form.protocol === 'snmp' && this.form.parameters.snmpVersion == '3') || (this.form.protocol === 'opcua' && this.form.parameters.opcuaAuthType == 2)) {
+      if(isUsernameRequired({ form: this.form })) {
         if (value == null || value == '') {
           callback(new Error('请输入用户名'));
         } else {
@@ -388,6 +388,9 @@ export default {
         config.visible = true;
         this.act = config;
       }
+    },
+    getUsernameRequired() {
+      return isUsernameRequired({ form: this.form });
     },
   },
 };

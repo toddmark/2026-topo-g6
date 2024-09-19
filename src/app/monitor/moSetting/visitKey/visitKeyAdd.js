@@ -10,6 +10,7 @@ import {
   snmp2SnmpVersion,
   hasUsernameProtocols,
   requireUsernameProtocols,
+  isUsernameRequired,
   hasPasswordProtocols,
   hasEnablePasswordProtocols,
   opcuaAuthTypes,
@@ -39,7 +40,7 @@ export default {
       }
     }
     const checkParamsUsername = (rule, value, callback) => {
-      if (requireUsernameProtocols.includes(this.form.protocol) || (this.form.protocol === 'snmp' && this.form.parameters.snmpVersion == '3') || (this.form.protocol === 'opcua' && this.form.parameters.opcuaAuthType == 2)) {
+      if (isUsernameRequired({ form: this.form })) {
         if (value == null || value == '') {
           callback(new Error('请输入用户名'));
         } else {
@@ -430,6 +431,9 @@ export default {
         config.visible = true;
         this.act = config;
       }
+    },
+    getUsernameRequired() {
+      return isUsernameRequired({ form: this.form });
     },
   },
 };

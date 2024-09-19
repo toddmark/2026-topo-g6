@@ -37,7 +37,7 @@
                   </hite-col>
                   <template v-if="hasUsernameProtocols.includes(form.protocol) || (form.protocol === 'snmp' && form.parameters.snmpVersion == '3')">
                     <hite-col :span="12">
-                      <hite-form-item label="用户名" prop="parameters.username" key="parameters.username" :required="requireUsernameProtocols.includes(form.protocol)">
+                      <hite-form-item label="用户名" prop="parameters.username" key="parameters.username" :required="getUsernameRequired()">
                         <hite-input v-model="form.parameters.username" placeholder="请输入" maxlength="50"></hite-input>
                       </hite-form-item>
                     </hite-col>
