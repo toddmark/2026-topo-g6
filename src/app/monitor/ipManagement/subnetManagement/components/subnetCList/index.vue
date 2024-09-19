@@ -49,19 +49,36 @@
           </div>
         </template>
         <template v-if="data.column.name == 'resourceLabel'">
-          <a
-            v-if="
-              data.row.metaClass &&
-              !['ipDevice', 'unknownSwitch'].includes(data.row.metaClass)
-            "
-            @click="() => handleResourceLabelClick(data)"
-            style="color: #18afff"
+          <hite-tooltip
+            effect="dark"
+            :content="data.row.resourceLabel"
+            placement="top-start"
           >
-            {{ data.row.resourceLabel }}
-          </a>
-          <span v-else style="color: var(--basic-font-color)">{{
-            data.row.resourceLabel || "--"
-          }}</span>
+            <span
+              style="
+                display: inline-block;
+                width: 100%;
+                overflow: hidden;
+                white-space: nowrap;
+                text-overflow: ellipsis;
+                vertical-align: middle;
+              "
+            >
+              <a
+                v-if="
+                  data.row.metaClass &&
+                  !['ipDevice', 'unknownSwitch'].includes(data.row.metaClass)
+                "
+                @click="() => handleResourceLabelClick(data)"
+                style="color: #18afff"
+              >
+                {{ data.row.resourceLabel }}
+              </a>
+              <span v-else style="color: var(--basic-font-color)">{{
+                data.row.resourceLabel || "--"
+              }}</span>
+            </span>
+          </hite-tooltip>
         </template></template
       >
     </hite-main-table>
