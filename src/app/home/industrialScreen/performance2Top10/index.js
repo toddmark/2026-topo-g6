@@ -226,13 +226,17 @@ export default {
       });
     },
     loadData() {
+      let indicator = this.config.indicators[this.nextTabIndex];
+      let showItems = {};
+      showItems[indicator.name] = indicator.item;
       return industrialScreenService.queryLinkPerformanceTopN({
         resourceClass: this.config.resourceClass,
-        indicator: this.config.indicators[this.nextTabIndex].name,
-        indicatorItem: this.indicatorFullName(this.config.indicators[this.nextTabIndex]),
+        indicator: indicator.name,
+        indicatorItem: this.indicatorFullName(indicator),
         topN: 10,
-        orderItem: this.indicatorFullName(this.config.indicators[this.nextTabIndex]),
-        orderType: 'desc'
+        orderItem: this.indicatorFullName(indicator),
+        orderType: 'desc',
+        showItems: showItems
       }).then(res => {
         if (res.status === 200) {
           this.dataList[this.nextTabIndex] = res.data[0];

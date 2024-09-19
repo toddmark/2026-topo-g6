@@ -16,7 +16,8 @@ const material = {
       validator: "none",
       defaultValue: 0,
       labelWidth: 120,
-      unit: null
+      unit: null,
+      unitConvert: false
     },
     style: {
     },

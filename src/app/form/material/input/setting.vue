@@ -52,6 +52,9 @@
     <el-form-item label="单位">
       <el-input v-model="element.parameters.unit"></el-input>
     </el-form-item>
+    <el-form-item label="单位转换">
+      <hite-checkbox v-model="element.parameters.unitConvert"></hite-checkbox>
+    </el-form-item>
   </el-form>
 </template>
 

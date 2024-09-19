@@ -2,11 +2,11 @@ import resourceService from '@/api/cmdb/resourceService.js';
 import formService from '@/api/form/formService.js';
 import formDataService from "@/api/form/formDataService.js";
 import discoveryMixin from "@/app/resource/db/discoveryMixin.js"
-import { getArray } from "@/utils/index";
+import { getArray, getObject, getString } from "@/utils/index";
 import metaResource from "@/app/components/meta/resource/index.vue";
 import UploadExcel from '@/components/element-admin/UploadExcel/index.vue'
-import ImportDialog from "./components/importDialog/index.vue";
-import { getImportDialogConfig } from "./utils/config";
+import ImportInfoDialog from "./components/importInfoDialog/index.vue";
+import { getImportInfoDialogConfig } from "./utils/config";
 import { formatList } from "./utils/format";
 import { getByIp } from "./utils/request";
 
@@ -16,17 +16,24 @@ export default {
   components: {
     metaResource,
     UploadExcel,
-    ImportDialog,
+    ImportInfoDialog,
   },
   computed: {
     notAbstract() {
       return this.current.abstraction == "0";
     },
-    showImport() {
-      if (['ipDevice'].includes(this.current.name)) {
-        return true
+    showImportInfoBtn() {
+      let ifExcludeResourceClass = false;
+
+      if (
+        ["hubDevice", "macDevice", "device"].includes(this.current.name) ||
+        this.__isMeta(this.current.name, "Link") ||
+        this.__isMeta(this.current.name, "Subnet")
+      ) {
+        ifExcludeResourceClass = true;
       }
-      return false
+
+      return !ifExcludeResourceClass;
     },
     showExport() {
       if (['network', 'switch', 'ipDevice'].includes(this.current.name)) {
@@ -37,7 +44,21 @@ export default {
         return true
       }
       return false
-    }
+    },
+    resourceMetaIgnore() {
+      const row = getObject(this.changeMeta.ip);
+      const metaClass = getString(row._originalMetaClass);
+
+      if (!metaClass) return "";
+
+      const ifMetaClassExtendWebCam = this.__isMeta(metaClass, "webcam");
+
+      if (ifMetaClassExtendWebCam) {
+        return metaClass;
+      } else {
+        return "";
+      }
+    },
   },
   created() {
   },
@@ -89,7 +110,7 @@ export default {
       },
       isExport: false,
       exportResourceLoading: false,
-      importDialogConfig: getImportDialogConfig(),
+      importInfoDialogConfig: getImportInfoDialogConfig(),
       fetchingImportedData: false,
     }
   },
@@ -243,6 +264,7 @@ export default {
     changeMetaAction(row) {
       this.changeMeta.id = row.id;
       this.changeMeta.ip = JSON.parse(JSON.stringify(row));
+      this.changeMeta.ip._originalMetaClass = this.changeMeta.ip.metaClass;
       this.changeMeta.ip.metaClass = "hikcam";
       let model = { metaClass: "Link", pageSize: 100 };
       model.filters = [
@@ -324,7 +346,7 @@ export default {
         this.$errorTip("删除失败:" + dRes.message);
       }
     },
-    async importSuccess(data) {
+    async importInfoSuccess(data) {
       const results = getArray(data.results);
       const formatedList = formatList(results);
       this.fetchingImportedData = true;
@@ -332,11 +354,11 @@ export default {
       try {
         const { ipList, res } = await getByIp(formatedList);
 
-        this.importDialogConfig.list = ipList;
+        this.importInfoDialogConfig.list = ipList;
 
         if (res.status === 200) {
           this.fetchingImportedData = false;
-          this.importDialogConfig.visible = true;
+          this.importInfoDialogConfig.visible = true;
         } else {
           this.$errorTip(res.message || "查询失败");
         }
@@ -346,7 +368,7 @@ export default {
       }
     },
     closeImportDialog() {
-      this.importDialogConfig = getImportDialogConfig();
+      this.importInfoDialogConfig = getImportInfoDialogConfig();
     },
     exportResource() {
       this.isExport = true
@@ -397,7 +419,10 @@ export default {
                 permission: ({ row }) => this.$ifLikeAdministrator() || `cmdb:resource:${row.metaClass}:del`,
                 act: this.rowAction
               }]
-              if(this.current.name == 'ipDevice' || this.current.name == 'device') {
+
+              const ifHasChangeMeta = ['ipDevice', 'device', 'webcam', 'unknownCam'].includes(this.current.name);
+
+              if(ifHasChangeMeta) {
                 actions.splice(2, 0, {
                   name: "changeMeta",
                   label: "切换类型",
@@ -405,13 +430,13 @@ export default {
                   hide: true,
                   permission: ({ row }) => this.$ifLikeAdministrator() || `cmdb:resource:${row.metaClass}:edit`,
                   validate: (row, index) => {
-                    return row.metaClass == "ipDevice";
+                    return ["ipDevice", "unknownCam"].includes(row.metaClass);
                   },
                   act: this.rowAction
                 })
               }
               let operation = {
-                width: (this.current.name == 'ipDevice' || this.current.name == 'device')? 123: 96,
+                width: ifHasChangeMeta ? 123: 96,
                 actions: actions
               };
               let tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);

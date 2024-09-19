@@ -1,0 +1,58 @@
+<template>
+  <div class="subnet-table">
+    <hite-main-table
+      v-model="tableConfig"
+      ref="table"
+      :page="page"
+      :immediate="false"
+      @load="loadPage"
+    >
+      <template #headers>
+        <hite-button key="add" @click="openAddDialog">新增子网</hite-button>
+      </template>
+      <template v-slot:row="data">
+        <template v-if="data.column.name == 'subnet'">
+          <a
+            v-if="data.row.subnet"
+            @click="() => handleSubnetClick(data)"
+            style="color: #18afff"
+          >
+            {{ data.row.subnet }}
+          </a>
+          <span v-else style="color: var(--basic-font-color)">--</span>
+        </template>
+        <template v-else-if="data.column.name == 'scanning'">
+          <template v-if="typeof data.row.scanning === 'boolean'">
+            <div :class="getScanStatusCls(data)">
+              <span>{{ data.row.scanning ? "开启" : "关闭" }}</span>
+            </div>
+          </template>
+          <template v-else>-</template>
+        </template>
+        <template v-else-if="data.column.name == 'whitelisted'">
+          <div :class="data.row.whitelisted ? 'green-column' : 'red-column'">
+            {{ data.row.whitelisted ? "是" : "否" }}
+          </div>
+        </template>
+        <hite-progress
+          v-else-if="data.column.name == 'onlineRate'"
+          :stroke-width="14"
+          :percentage="getPercentage(data.row[data.column.name])"
+        ></hite-progress>
+      </template>
+    </hite-main-table>
+    <AddSubnetDialog
+      v-if="addDialogVisible"
+      :visible="addDialogVisible"
+      :node="node"
+      @close="closeAddDialog"
+    />
+  </div>
+</template>
+<script src="./index.js"></script>
+<style lang="scss" scoped>
+.subnet-table {
+  height: 100%;
+  padding: 8px 8px 0;
+}
+</style>

@@ -1,4 +1,5 @@
 import orgService from '@/api/systemSetting/org/orgService';
+import cacheService from '@/api/cacheService';
 import personService from '@/api/systemSetting/person/personService.js';
 import { markNodeLevel } from "@/utils/tree";
 import imgSetting from '@/app/components/imgSetting'
@@ -181,6 +182,11 @@ export default {
             })
           }
         })
+      },
+      orgChange() {
+        this.getData()
+        // 更新store中的部门信息
+        cacheService.loadOrganization();
       },
       getData() {
         return orgService.queryOrgTree().then(res => {

@@ -93,7 +93,12 @@
               </div>
             </td>
           </hite-tooltip>
-          
+        </tr>
+        <tr class="tr">
+          <th>业务分类</th>
+          <hite-tooltip effect="dark" :content="form.bizBusiness" :disabled="form.bizBusiness == null || form.bizBusiness == ''" placement="top-start">
+            <td>{{ form.bizBusiness }}</td>
+          </hite-tooltip>
         </tr>
         <tr class="tr-auto">
           <th style="border-bottom: 0 none; vertical-align: top;">描述</th>

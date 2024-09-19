@@ -145,4 +145,22 @@ export default {
       this.propDetailVisible = true
     },
   },
+  computed: {
+    defaultDate:{
+      get(){
+        if(this.propForm.defaultValue == "${CURRENT_TIMESTAMP}"){
+          return true;
+        }else{
+          return false;
+        }
+      },
+      set(val){
+        if(val){
+          this.$set(this.propForm, 'defaultValue', "${CURRENT_TIMESTAMP}")
+        }else{
+          this.$set(this.propForm, 'defaultValue', "")
+        }
+      }
+    },
+  }
 };

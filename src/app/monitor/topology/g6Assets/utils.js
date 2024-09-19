@@ -184,7 +184,11 @@ const edgesToServer = (g6EdgesData, clearId = true) => {
       if (style.lineDash instanceof Array) {
         style.lineDash = style.lineDash[0] || 1;
       } else {
-        style.lineDash = 1;
+        if (style.lineDash !== 1) {
+          style.lineDash = style.lineDash;
+        } else {
+          style.lineDash = 1;
+        }
       }
     }
 

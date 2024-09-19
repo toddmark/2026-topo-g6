@@ -1548,8 +1548,6 @@ export default {
 }
 
 .topo-search-suggestion {
-  border: 1px solid var(--topo-search-suggestion-border);
-  background: var(--topo-search-suggestion-bg);
   .type-labelName,
   .type-resourceName,
   .type-manageIP,
@@ -1590,10 +1588,14 @@ export default {
       content: "MAC地址";
     }
   }
-  li {
-    color: var(--basic-font-color);
-    &:hover {
-      background-color: var(--topo-search-hover-bg);
+  &.el-autocomplete-suggestion {
+    border: 1px solid var(--topo-search-suggestion-border);
+    background: var(--topo-search-suggestion-bg);
+    li {
+      color: var(--basic-font-color);
+      &:hover {
+        background-color: var(--topo-search-hover-bg);
+      }
     }
   }
 }

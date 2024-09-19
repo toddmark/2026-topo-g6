@@ -1,6 +1,6 @@
 {
   "name": "hportal",
-  "version": "2.2.9",
+  "version": "2.2.10",
   "releaseTime": "2024-05-14",
   "description": "Nothing to say",
   "license": "nolicense",
@@ -34,7 +34,7 @@
     "driver.js": "0.9.5",
     "dropzone": "5.5.1",
     "echarts": "^5.5.0",
-    "element-ui": "2.13.2",
+    "element-ui": "2.15.12",
     "file-saver": "2.0.1",
     "flv.js": "^1.6.2",
     "fuse.js": "3.4.4",

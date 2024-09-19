@@ -6,6 +6,12 @@ export const protocol2Name = {
   onvif: "onvif",
   opcua:"opcua",
   telnet: "telnet",
+  mongodb: "mongodb",
+  http: "http",
+  jedis: "jedis",
+  jmx: "jmx",
+  mqtt: "mqtt",
+  jdbc: "jdbc",
 };
 
 export const couldTestProtocols = Object.keys(protocol2Name);
@@ -40,7 +46,7 @@ export const opcuaMessageSecurityModes = [
   {value: 3, label: "签名且加密"},
 ];
 
-export const hasUsernameProtocols = ['ssh', 'jdbc', 'wmi', 'onvif', 'winrm', 'wmic', 'telnet'];
-export const hasPasswordProtocols = ['ssh', 'jdbc', 'wmi', 'onvif', 'winrm', 'wmic', 'telnet'];
-export const requirePortProtocols = ['ssh', 'snmp', 'jdbc', 'opcua', 'telnet'];
+export const hasUsernameProtocols = ['ssh', 'jdbc', 'wmi', 'onvif', 'winrm', 'wmic', 'telnet', 'mongodb', 'http', 'jedis', 'jmx', 'mqtt'];
+export const hasPasswordProtocols = ['ssh', 'jdbc', 'wmi', 'onvif', 'winrm', 'wmic', 'telnet', 'mongodb', 'http', 'jedis', 'jmx', 'mqtt'];
+export const requirePortProtocols = ['ssh', 'snmp', 'jdbc', 'opcua', 'telnet', 'mongodb', 'http', 'jedis', 'jmx', 'mqtt'];
 export const hasEnablePasswordProtocols = ['ssh', 'telnet'];

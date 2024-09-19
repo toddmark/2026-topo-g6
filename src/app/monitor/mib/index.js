@@ -4,15 +4,15 @@ import SamplingSelect from "@/app/components/sampling-select/index.vue";
 import mibService from "@/api/monitor/mibService.js";
 import ToolExecutor from '@/api/operation/toolExecutor.js';
 import OidSelect from '@/app/components/oid/select/index.vue'
-import formDataService from "@/api/form/formDataService.js";
-import formService from "@/api/form/formService";
+import IpPicker from "@/app/components/ip-picker/index.vue";
 
 export default {
     name: "mib",
     components: {
       MibTree,
       SamplingSelect,
-      OidSelect
+      OidSelect,
+      IpPicker,
     },
     data(){
       return {
@@ -72,7 +72,7 @@ export default {
             { required: true, message: '不能为空', trigger: 'blur' }
           ],
           ipAddress: [
-            { required: true, message: '不能为空', trigger: 'blur' }
+            { required: true, message: '不能为空', trigger: ['blur', 'change'] }
           ],
           readCommunity: [
             { required: true, message: '不能为空', trigger: 'blur' }
@@ -129,11 +129,6 @@ export default {
           columns: [],
           tableHeight: 400,
         },
-        resource: {
-          config: {},
-          page: [],
-        },
-        resourceFormVisible: false,
         importMibLoading: false,
       }
 
@@ -622,22 +617,8 @@ export default {
           });
           return
         }
-        this.visitKeyItems = selectedVisitKey
-        if(this.visitKeyItems.protocol == 'snmp') {
-          this.testForm.version = 2
-          this.testForm.port = this.visitKeyItems.parameters.port
-          this.testForm.readCommunity = this.visitKeyItems.parameters.communityRead
-          this.testForm.writeCommunity = this.visitKeyItems.parameters.communityWrite
-        } else if(this.visitKeyItems.protocol == 'snmpv3') {
-          this.testForm.version = 3
-          this.testForm.port = this.visitKeyItems.parameters.port
-          this.testForm.snmpV3Param.userName = this.visitKeyItems.parameters.username
-          this.testForm.snmpV3Param.security = this.visitKeyItems.parameters.security
-          this.testForm.snmpV3Param.authType = this.visitKeyItems.parameters.authType
-          this.testForm.snmpV3Param.authPass = this.visitKeyItems.parameters.authPass
-          this.testForm.snmpV3Param.privType = this.visitKeyItems.parameters.privType
-          this.testForm.snmpV3Param.privPass = this.visitKeyItems.parameters.privPass
-        }
+        
+        this.setVisitKey(selectedVisitKey);
         this.dialogVisitKeyVisible = false
       },
       visitKeyLoadPage(config) {
@@ -655,64 +636,35 @@ export default {
           }
         })
       },
-      openResourceDialog() {
-        this.indicatorResourceClassChange()
-        this.resourceFormVisible = true
-      },
-      indicatorResourceClassChange() {
-        let meta = 'Resource'
-        let formName = this.__getMetaForm(meta, "RESOURCE", "config");
-        if (formName == null || formName == "") {
-          return;
-        }
-        formService.get(formName).then(res => {
-          if (res.status == 200) {
-            this.resource.config = this.__parseTableConfig(res.data.tableConfig, {});
-            this.resource.config.selectMode = 'single'
-            this.$refs.resourceTable.reloadData()
-          } else {
-            this.$error("加载表单失败", res);
+      setVisitKey(selectedVisitKey) {
+        if (selectedVisitKey) {
+          this.visitKeyItems = selectedVisitKey
+  
+          if(this.visitKeyItems.protocol == 'snmp') {
+            this.testForm.version = 2
+            this.testForm.port = this.visitKeyItems.parameters.port
+            this.testForm.readCommunity = this.visitKeyItems.parameters.communityRead
+            this.testForm.writeCommunity = this.visitKeyItems.parameters.communityWrite
+          } else if(this.visitKeyItems.protocol == 'snmpv3') {
+            this.testForm.version = 3
+            this.testForm.port = this.visitKeyItems.parameters.port
+            this.testForm.snmpV3Param.userName = this.visitKeyItems.parameters.username
+            this.testForm.snmpV3Param.security = this.visitKeyItems.parameters.security
+            this.testForm.snmpV3Param.authType = this.visitKeyItems.parameters.authType
+            this.testForm.snmpV3Param.authPass = this.visitKeyItems.parameters.authPass
+            this.testForm.snmpV3Param.privType = this.visitKeyItems.parameters.privType
+            this.testForm.snmpV3Param.privPass = this.visitKeyItems.parameters.privPass
           }
-        }).catch(err => {
-          this.$error("加载表单失败", err);
-        });
-      },
-      loadResourcePage(config) {
-        let meta = 'Resource'
-        let formName = this.__getMetaForm(meta, "RESOURCE", "config");
-        if (formName == null || formName == "") {
-          return;
-        }
-        formDataService.page(formName, config, meta).then(res => {
-          if (res.status == 200) {
-            this.resource.page = res.data.rows;
-            this.resource.config.total = res.data.total;
-          } else {
-            this.$error("读取失败", res.message);
-          }
-        })
-      },
-      closeResourceDialog() {
-        this.resourceFormVisible = false
-      },
-      confirmResource() {
-        let selection = this.$refs.resourceTable.getSelection();
-        if (selection == null) {
-          this.$message({
-            message: '请选择资源',
-            type: 'warning'
+        } else {
+          this.closeVisitKey();
+          this.$nextTick(() => {
+            this.$refs.testForm.clearValidate();
           });
-          return
         }
-        if(!selection.ip) {
-          this.$message({
-            message: '选择的资源地址为空，请重新选择',
-            type: 'warning'
-          });
-          return
-        }
-        this.testForm.ipAddress = selection.ip
-        this.resourceFormVisible = false
-      }
+      },
+      ipPickerResourceChange({ credentials }) {
+        const { snmp: credential } = credentials;
+        this.setVisitKey(credential);
+      },
     },
   };

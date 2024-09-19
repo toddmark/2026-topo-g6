@@ -60,7 +60,7 @@
 import { filterNode } from "./util.js";
 
 export default {
-  name: "hite-cascader",
+  name: "ResourceMeta",
   props: {
     clearable: {
       type: Boolean,
@@ -311,11 +311,11 @@ export default {
       let res = [];
       for (var i = 0; i < data.length; i++) {
         if(ignore.indexOf("," + data[i].name + ",") >= 0 || this.hideHiddenNode && (data[i].settings && data[i].settings.hidden)) {
-          data[i].children = []
-          //http://192.168.7.24:8585/browse/NMS2-4601
-          this.$set(data[i], 'disabled', true)
-          res.push(data[i]);
           continue
+          // data[i].children = []
+          // //http://192.168.7.24:8585/browse/NMS2-4601
+          // this.$set(data[i], 'disabled', true)
+          // res.push(data[i]);
         }
         if(this.disabledAbstraction && data[i].abstraction == '1') {
           this.$set(data[i], 'disabled', true)

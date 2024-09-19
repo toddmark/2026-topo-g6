@@ -65,41 +65,35 @@
                 <slot name="expand" v-bind:row="scope.row" v-bind:column="column" v-bind:index="scope.rowIndex" />
               </template>
               <span v-else-if="column.type === Date || column.type === 'Date'">
-                <template v-if="__isNotEmpty(showDate(getCellValue(scope.row,column),column))">
-                  {{ showDate(getCellValue(scope.row,column),column) }}
-                </template>
-                <template v-else>
-                  <span class="column-placeholder">--</span>
-                </template>
+                <hite-placeholder
+                  :value="showDate(getCellValue(scope.row, column), column)"
+                />
               </span>
               <span v-else-if="column.type === 'enum'">
-                <template v-if="__isNotEmpty(getCellValue(scope.row, column))">
+                <hite-placeholder
+                  :value="getCellValue(scope.row, column)"
+                  use-default-slot
+                >
                   <hite-enum :value="getCellValue(scope.row, column)" :enum="column.enum"
                     :options="column.options"></hite-enum>
-                </template>
-                <template v-else>
-                  <span class="column-placeholder">--</span>
-                </template>
+                </hite-placeholder>
               </span>
               <span v-else-if="column.type === 'router'">
-                <template v-if="__isNotEmpty(getCellValue(scope.row, column))">
+                <hite-placeholder
+                  :value="getCellValue(scope.row, column)"
+                  use-default-slot
+                >
                   <span class="router-link" @click="linkClick(scope.row, column)">{{ getCellValue(scope.row,column) }}</span>
-                </template>
-                <template v-else>
-                  <span class="column-placeholder">--</span>
-                </template>
+                </hite-placeholder>
               </span>
               <template v-else-if="column.type === 'template'">
                 <slot name="row" v-bind:row="scope.row" v-bind:column="column"
                   v-bind:cell="getCellValue(scope.row, column)" v-bind:index="scope.rowIndex"></slot>
               </template>
               <span v-else-if="column.type === 'eval'">
-                <template v-if="__isNotEmpty(evalCell(scope.row, scope.rowIndex, column.eval, scope))">
-                  {{ evalCell(scope.row, scope.rowIndex, column.eval, scope) }}
-                </template>
-                <template v-else>
-                  <span class="column-placeholder">--</span>
-                </template>
+                <hite-placeholder
+                  :value="evalCell(scope.row, scope.rowIndex, column.eval, scope)"
+                />
               </span>
               <span v-else-if="column.type === 'html'">
                 <span v-html="evalHtml(scope.row, column.html)"></span>
@@ -108,48 +102,44 @@
                 <span :id="column.name + scope.$index">{{ evalVue(scope.row, column, scope.$index) }}</span>
               </template>
               <template v-else-if="column.type === 'perf'">
-                <template v-if="__isNotEmpty(getPerfCellValue(scope.row, column))">
+                <hite-placeholder
+                  :value="getPerfCellValue(scope.row, column)"
+                  use-default-slot
+                >
                   <hite-progress v-if="column.progress" :stroke-width="14" :percentage="getPerfCellValue(scope.row, column)"></hite-progress>
                   <span v-else>{{ getPerfCellValue(scope.row, column) }}</span>
-                </template>
-                <template v-else>
-                  <span class="column-placeholder">--</span>
-                </template>
+                </hite-placeholder>
               </template>
               <span v-else-if="column.type === 'input'">
                 <el-input :readonly="readonly" v-model="scope.row[column.name]" :maxlength="column.maxlength || 255"></el-input>
               </span>
               <span v-else-if="column.type === 'person'">
-                <template v-if="__isNotEmpty(getPersonName(getCellValue(scope.row, column)))">
-                  {{ getPersonName(getCellValue(scope.row, column)) }}
-                </template>
-                <template v-else>
-                  <span class="column-placeholder">--</span>
-                </template>
+                <hite-placeholder
+                  :value="getPersonName(getCellValue(scope.row, column))"
+                />
               </span>
               <span v-else-if="column.type === 'meta'">
-                <template v-if="__isNotEmpty(getCellMetaLabel(getCellValue(scope.row, column),column.metaTemplate))">
-                  {{ getCellMetaLabel(getCellValue(scope.row, column),column.metaTemplate) }}
-                </template>
-                <template v-else>
-                  <span class="column-placeholder">--</span>
-                </template>
+                <hite-placeholder
+                  :value="getCellMetaLabel(getCellValue(scope.row, column),column.metaTemplate)"
+                />
               </span>
               <span v-else-if="column.type === 'text'">
-                <template v-if="__isNotEmpty(getCellValue(scope.row, column))">
-                  {{ getCellValue(scope.row, column) }}
-                </template>
-                <template v-else>
-                  <span class="column-placeholder">--</span>
-                </template>
+                <hite-placeholder
+                  :value="getCellValue(scope.row, column)"
+                />
+              </span>
+              <span v-else-if="column.type === 'organization'">
+                <hite-placeholder
+                  :value="getCellValue(scope.row, column)"
+                  use-default-slot
+                >
+                  <hite-organization-name
+                    :value="getCellValue(scope.row, column)"
+                  ></hite-organization-name>
+                </hite-placeholder>
               </span>
               <span v-else>
-                <template v-if="__isNotEmpty(getCellValue(scope.row, column))">
-                  {{ getCellValue(scope.row, column) }}
-                </template>
-                <template v-else>
-                  <span class="column-placeholder">--</span>
-                </template>
+                <hite-placeholder :value="getCellValue(scope.row, column)" />
               </span>
             </template>
             <template v-if="column.type == 'nest'">
@@ -171,41 +161,35 @@
                       <slot name="expand" v-bind:row="nestScope.row" v-bind:column="nestColumn" v-bind:index="nestScope.rowIndex" />
                     </template>
                     <span v-if="nestColumn.type === Date || nestColumn.type === 'Date'">
-                      <template v-if="__isNotEmpty(showDate(getCellValue(nestScope.row,nestColumn),nestColumn))">
-                        {{ showDate(getCellValue(nestScope.row,nestColumn),nestColumn) }}
-                      </template>
-                      <template v-else>
-                        <span class="column-placeholder">--</span>
-                      </template>
+                      <hite-placeholder
+                        :value="showDate(getCellValue(nestScope.row,nestColumn),nestColumn)"
+                      />
                     </span>
                     <span v-else-if="nestColumn.type === 'enum'">
-                      <template v-if="__isNotEmpty(getCellValue(nestScope.row, nestColumn))">
+                      <hite-placeholder
+                        :value="getCellValue(nestScope.row, nestColumn)"
+                        use-default-slot
+                      >
                         <hite-enum :value="getCellValue(nestScope.row, nestColumn)" :enum="nestColumn.enum"
                           :options="nestColumn.options"></hite-enum>
-                      </template>
-                      <template v-else>
-                        <span class="column-placeholder">--</span>
-                      </template>
+                      </hite-placeholder>
                     </span>
                     <span v-else-if="nestColumn.type === 'router'">
-                      <template v-if="__isNotEmpty(getCellValue(nestScope.row, nestColumn))">
+                      <hite-placeholder
+                        :value="getCellValue(nestScope.row,nestColumn)"
+                        use-default-slot
+                      >
                         <span class="router-link" @click="linkClick(nestScope.row, nestColumn)">{{ getCellValue(nestScope.row,nestColumn) }}</span>
-                      </template>
-                      <template v-else>
-                        <span class="column-placeholder">--</span>
-                      </template>
+                      </hite-placeholder>
                     </span>
                     <span v-else-if="nestColumn.type === 'template'" class="col-template" style="white-space: nowrap">
                       <slot name="row" v-bind:row="nestScope.row" v-bind:column="nestColumn"
                         v-bind:cell="getCellValue(nestScope.row, nestColumn)" v-bind:index="nestScope.rowIndex"></slot>
                     </span>
                     <span v-else-if="nestColumn.type === 'eval'">
-                      <template v-if="__isNotEmpty(evalCell(nestScope.row, nestScope.rowIndex, nestColumn.eval, nestScope))">
-                        {{ evalCell(nestScope.row, nestScope.rowIndex, nestColumn.eval, nestScope) }}
-                      </template>
-                      <template v-else>
-                        <span class="column-placeholder">--</span>
-                      </template>
+                      <hite-placeholder
+                        :value="evalCell(nestScope.row, nestScope.rowIndex, nestColumn.eval, nestScope)"
+                      />
                     </span>
                     <span v-else-if="nestColumn.type === 'html'">
                       <span v-html="evalHtml(nestScope.row, nestColumn.html)"></span>
@@ -214,42 +198,37 @@
                       <span :id="nestColumn.name + nestScope.$index">{{ evalVue(nestScope.row, nestColumn, nestScope.$index) }}</span>
                     </template>
                     <span v-else-if="nestColumn.type === 'text'">
-                      <template v-if="__isNotEmpty(getCellValue(nestScope.row, nestColumn))">
-                        {{ getCellValue(nestScope.row, nestColumn) }}
-                      </template>
-                      <template v-else>
-                        <span class="column-placeholder">--</span>
-                      </template>
+                      <hite-placeholder
+                        :value="getCellValue(nestScope.row, nestColumn)"
+                      />
                     </span>
                     <template v-else-if="nestColumn.type === 'perf'">
-                      <template v-if="__isNotEmpty(getPerfCellValue(nestScope.row, nestColumn))">
+                      <hite-placeholder
+                        :value="getPerfCellValue(nestScope.row, nestColumn)"
+                        use-default-slot
+                      >
                         <hite-progress v-if="nestColumn.progress" :stroke-width="14" :percentage="getPerfCellValue(nestScope.row, nestColumn)"></hite-progress>
                         <span v-else>{{ getPerfCellValue(nestScope.row, nestColumn) }}</span>
-                      </template>
-                      <template v-else>
-                        <span class="column-placeholder">--</span>
-                      </template>
+                      </hite-placeholder>
                     </template>
                     <span v-else-if="nestColumn.type === 'input'">
                       <el-input :readonly="readonly" v-model="nestScope.row[nestColumn.name]" :maxlength="nestColumn.maxlength || 255"></el-input>
                     </span>
                     <span v-else-if="nestColumn.type === 'person'">
-                      <template v-if="__isNotEmpty(getPersonName(getCellValue(nestScope.row, nestColumn)))">
-                        {{ getPersonName(getCellValue(nestScope.row, nestColumn)) }}
-                      </template>
-                      <template v-else>
-                        <span class="column-placeholder">--</span>
-                      </template>
+                      <hite-placeholder
+                        :value="getPersonName(getCellValue(nestScope.row, nestColumn))"
+                      />
                     </span>
                     <span v-else-if="nestColumn.type === 'meta'">
-                      <template v-if="__isNotEmpty(getCellMetaLabel(getCellValue(nestScope.row, nestColumn),nestColumn.metaTemplate))">
-                        {{ getCellMetaLabel(getCellValue(nestScope.row, nestColumn),nestColumn.metaTemplate) }}
-                      </template>
-                      <template v-else>
-                        <span class="column-placeholder">--</span>
-                      </template>
+                      <hite-placeholder
+                        :value="getCellMetaLabel(getCellValue(nestScope.row, nestColumn),nestColumn.metaTemplate)"
+                      />
                     </span>
-                    <span v-else>{{ __isNotEmpty(getCellValue(nestScope.row, nestColumn)) ? getCellValue(nestScope.row, nestColumn) : "--" }}</span>
+                    <span v-else>
+                      <hite-placeholder
+                        :value="getCellValue(nestScope.row, nestColumn)"
+                      />
+                    </span>
                   </template>
                 </el-table-column>
               </template>

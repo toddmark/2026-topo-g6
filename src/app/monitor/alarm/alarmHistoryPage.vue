@@ -26,7 +26,11 @@
             <template v-slot:row="data">
               <alarm-label v-if="data.column.name === 'alarmLevel'" :value="data.row.alarmLevel"></alarm-label>
               <template v-if="data.column.name === 'theme'">
-                {{ data.row.alarmValue != null && data.row.alarmValue != '' && JSON.parse(data.row.alarmValue).label }}
+                <hite-tooltip :content="data.row.alarmValue != null && data.row.alarmValue != '' && JSON.parse(data.row.alarmValue).label" effect="dark" placement="top">
+                  <span style="display: inline-block; width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;">
+                    {{ data.row.alarmValue != null && data.row.alarmValue != '' && JSON.parse(data.row.alarmValue).label }}
+                  </span>
+                </hite-tooltip>
               </template>
               <template v-if="data.column.name === 'indicatorLabel'">
                 {{ (data.row.indicatorKey != null && data.row.indicatorKey !== ''? data.row.indicatorKey.split(':').slice(1).join(':'): '') + data.row.indicatorLabel }}

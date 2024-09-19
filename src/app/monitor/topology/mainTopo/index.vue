@@ -1214,7 +1214,7 @@ export default {
         const miniMapDom =
           document.getElementsByClassName("topo-tools-minimap")[0];
         const { usePureColor, color } = this.config.backgroundSet;
-        if (usePureColor) {
+        if (usePureColor && miniMapDom) {
           miniMapDom.style.backgroundColor = color;
         }
       }
@@ -1725,7 +1725,9 @@ export default {
       if (currentMode === "default") {
         if (backgroundSet.usePureColor) {
           this.$refs.mountNode.style = `background-color: ${backgroundSet.color};`;
-          miniMapDom.style.backgroundColor = backgroundSet.color;
+          if (miniMapDom) {
+            miniMapDom.style.backgroundColor = backgroundSet.color;
+          }
         } else if (backgroundSet.bgImg) {
           const imgUrl = `background-image: url(ops/api/v1/icon/download/${backgroundSet.bgImg});`;
           const { bgStyle, bgImg } = backgroundSet;

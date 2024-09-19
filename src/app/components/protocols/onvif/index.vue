@@ -113,6 +113,7 @@
                     muted
                     controls
                     autoplay
+                    preload="none"
                     width="100%"
                     height="100%"
                   ></video>
@@ -283,11 +284,16 @@ export default {
 
               this.flvPlayer = flvjs.createPlayer({
                 type: "flv",
-                isLive: true,
                 // hasAudio: true,
                 url: `http://${flv_url}`,
                 // url: "http://192.168.7.25:8082/flv?port=1935&app=live&stream=694debed-9ddc-4d49-8e82-3ff93ab5be49",
                 // url: "http://1011.hlsplay.aodianyun.com/demo/game.flv",
+              }, {
+                isLive: true,                       // 确认是直播流
+                autoCleanupSourceBuffer: false, // 禁用自动缓存清理
+                autoCleanupMaxBackwardDuration: 0, // 禁用历史缓存
+                lazyLoad: false, // 禁用懒加载
+                lazyLoadMaxDuration: 0, // 禁用缓存
               });
 
               this.flvPlayer.attachMediaElement(videoElement);
@@ -415,6 +421,10 @@ export default {
 .video-result {
   & > video {
     border-radius: 4px;
+
+    // &::-webkit-media-controls-timeline {
+    //   display: none;
+    // }
   }
 }
 

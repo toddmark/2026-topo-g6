@@ -30,6 +30,7 @@ export default {
         { value: 'vue', label: 'vue' },
         { value: 'ip', label: 'ip' },
         { value: 'perf', label: '指标' },
+        { value: 'organization', label: '组织' },
       ],
       rules: {},
       form: {

@@ -3,6 +3,8 @@
 // see http://vuejs-templates.github.io/webpack for documentation.
 
 const path = require('path')
+const proxyOrigin = 'http://192.168.7.25:8082'
+// const proxyOrigin = 'http://192.168.7.28:8082'
 
 module.exports = {
   dev: {
@@ -11,42 +13,42 @@ module.exports = {
     assetsPublicPath: '/',
     proxyTable: {
       '/ops/ws/notify': {
-        target: 'http://192.168.7.25:8082/ws/notify',
+        target: `${proxyOrigin}/ws/notify`,
         ws: true,
         pathRewrite: {
           '^/ops/ws/notify': ''
         }
       },
       '/monitor/ws/tool': {
-        target: 'http://192.168.7.25:8082/ws/tool',
+        target: `${proxyOrigin}/ws/tool`,
         ws: true,
         pathRewrite: {
           '^/monitor/ws/tool': ''
         }
       },
       '/ops': {
-        target: 'http://192.168.7.25:8082/',
+        target: `${proxyOrigin}/`,
         changeOrigin: true,
         pathRewrite: {
           '^/ops': ''
         }
       },
       '/sso': {
-        target: 'http://192.168.7.25:8082/',
+        target: `${proxyOrigin}/`,
         changeOrigin: true,
         pathRewrite: {
           '^/sso': ''
         }
       },
       '/monitor': {
-        target: 'http://192.168.7.25:8082/',
+        target: `${proxyOrigin}/`,
         changeOrigin: true,
         pathRewrite: {
           '^/monitor': ''
         }
       },
       '/cmdb': {
-        target: 'http://192.168.7.25:8082/',
+        target: `${proxyOrigin}/`,
         changeOrigin: true,
         pathRewrite: {
           '^/cmdb': ''

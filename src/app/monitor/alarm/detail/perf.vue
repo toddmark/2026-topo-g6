@@ -32,7 +32,7 @@
             <hite-row>
               <hite-col :span="12">
                 <hite-form-item label="资源名称" prop="resourceId">
-                  <hite-input v-model="form.resourceLabel" :readonly="true" class="router-input" @click.native="toPerformanceDetail"></hite-input>
+                  <hite-input v-model="form.resourceLabel" :readonly="true" :class="{'router-input': form.resourceLabel}" @click.native="toPerformanceDetail"></hite-input>
                 </hite-form-item>
               </hite-col>
               <hite-col :span="12">
@@ -432,16 +432,14 @@
                             ></hite-select>
                           </hite-form-item>
                         </hite-col>
-                        <hite-col :span="12">
+                        <!-- <hite-col :span="12">
                           <hite-form-item label="人工恢复" prop="manualRecover">
                             <hite-checkbox
                               v-model="form.detectorExpression.manualRecover"
                               disabled
                             ></hite-checkbox>
                           </hite-form-item>
-                        </hite-col>
-                      </hite-row>
-                      <hite-row>
+                        </hite-col> -->
                         <hite-col :span="12">
                           <hite-form-item label="规则状态">
                             <hite-switch v-model="form.detectorExpression.enable"

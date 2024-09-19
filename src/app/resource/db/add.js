@@ -23,6 +23,7 @@ export default {
     formService.get(name).then(res => {
       if (res.status == 200) {
         this.form = res.data;
+        this.initObjectValue(this.object, this.form.elements)
         this.formName = name;
         setTimeout(() => {
           this.$watchPropsChange(['object'] )
@@ -74,6 +75,16 @@ export default {
         }
         console.log(err);
       })
+    },
+    initObjectValue(object, elements) {
+      if(elements && elements.length > 0) {
+        elements.forEach(ele => {
+          if(ele.property != null && ele.property !== '' && ele.property != 'metaClass') {
+            this.$set(object, ele.property, null)
+          }
+          this.initObjectValue(object, ele.children)
+        })
+      }
     }
   },
   watch: {},

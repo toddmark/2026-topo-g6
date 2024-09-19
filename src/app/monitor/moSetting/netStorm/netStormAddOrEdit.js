@@ -77,7 +77,9 @@ export default {
     },
     allVlanString() {
       return this.allVlanList.length > 0
-        ? `(${this.allVlanList.join("、")})`
+        ? `(${this.allVlanList
+            .sort((a, b) => Number(a) - Number(b))
+            .join("、")})`
         : "";
     },
     vlan() {

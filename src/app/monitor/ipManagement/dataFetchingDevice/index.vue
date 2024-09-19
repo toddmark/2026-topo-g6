@@ -2,17 +2,36 @@
   <div class="container ipManagement-container">
     <div class="main-wrapper">
       <div class="main-content">
-        <hite-main-table ref="table" v-model="tableConfig" :page="page" @load="queryIpList">
+        <hite-main-table
+          ref="table"
+          v-model="tableConfig"
+          :page="page"
+          @load="queryIpList"
+        >
           <template #headers>
-            <hite-button type="primary" @click="openConfigDialog" permission="monitor:dataFetchingDevice:config">配置</hite-button>
-            <hite-button type="primary" @click="moveSelectionOut" permission="monitor:dataFetchingDevice:config">移出</hite-button>
+            <hite-button
+              type="primary"
+              @click="openIpScanDialog"
+              permission="monitor:dataFetchingDevice:config"
+              >IP扫描</hite-button
+            >
           </template>
           <template v-slot:row="data">
             <template v-if="data.column.name == 'devStatus'">
               <template v-if="data.row.devStatus">
                 <div
-                  :class="data.row.devStatus === 'normal' ? 'green-column' : data.row.devStatus === 'error' ? 'red-column' : ''">
-                  <hite-enum :value="data.row.devStatus" enum="dev_status"></hite-enum>
+                  :class="
+                    data.row.devStatus === 'normal'
+                      ? 'green-column'
+                      : data.row.devStatus === 'error'
+                      ? 'red-column'
+                      : ''
+                  "
+                >
+                  <hite-enum
+                    :value="data.row.devStatus"
+                    enum="dev_status"
+                  ></hite-enum>
                 </div>
               </template>
               <template v-else>-</template>
@@ -20,63 +39,49 @@
             <template v-else-if="data.column.name == 'ipStatus'">
               <template v-if="data.row.ipStatus">
                 <div
-                  :class="data.row.ipStatus === '1' ? 'green-column' : data.row.ipStatus === '0' ? 'red-column' : ''">
-                  <hite-enum :value="data.row.ipStatus" enum="ip_monitor_status"></hite-enum>
+                  :class="
+                    data.row.ipStatus === '1'
+                      ? 'green-column'
+                      : data.row.ipStatus === '0'
+                      ? 'red-column'
+                      : ''
+                  "
+                >
+                  <hite-enum
+                    :value="data.row.ipStatus"
+                    enum="ip_monitor_status"
+                  ></hite-enum>
                 </div>
               </template>
               <template v-else>-</template>
             </template>
             <template v-else-if="data.column.name == 'refreshTime'">
-              {{ data.row.refreshTime ? __formatTime(data.row.refreshTime, "YYYY-MM-DD HH:mm:ss") : '-' }}
+              {{
+                data.row.refreshTime
+                  ? __formatTime(data.row.refreshTime, "YYYY-MM-DD HH:mm:ss")
+                  : "-"
+              }}
             </template>
           </template>
         </hite-main-table>
       </div>
     </div>
-    <hite-dialog class="common-dialog coll-management-config-dialog" :visible.sync="configDialog.visible" title="取数设备"
-      width="1200px" height="80%" :show-close="true" @closed="configDialogClosed">
-      <div class="dialog-content" v-loading="configDialog.loading">
-        <div class="sync-left">
-          <div class="sync-body">
-            <div class="body-title">待选资源</div>
-            <hite-main-table ref="toBeSelectedTable" v-model="configDialog.toBeSelectedTableConfig"
-              v-if="configDialog.visible" :pagination-brief="true" :immediate="false"
-              :page="configDialog.toBeSelectedPage" @load="queryToBeSelectedList" @selectionChange="toBeSelectedChange">
-            </hite-main-table>
-          </div>
-        </div>
-        <div class="sync-middle">
-          <hite-button class="sync-middle-btn" :disabled="moveToRightBtnDisabled" @click="addResource"><i
-              class="el-icon-arrow-right"></i></hite-button>
-          <hite-button class="sync-middle-btn" :disabled="moveToLeftBtnDisabled" @click="batchDelSelResource"><i
-              class="el-icon-arrow-left"></i></hite-button>
-        </div>
-        <div class="sync-right">
-          <div class="sync-body">
-            <div class="body-title">已选资源</div>
-            <div class="right-table-container">
-              <hite-main-table ref="selectedTable" :pagination-brief="true" :searchBar="false" :immediate="false"
-                :config="configDialog.selectedTableConfig" :page="configDialog.selectedPage" @load="querySelectedList"
-                @selectionChange="selectedChange">
-              </hite-main-table>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div slot="footer" class="dialog-footer" v-loading="configDialog.loading" element-loading-text=" "
-        element-loading-spinner=" ">
-        <hite-button type="default" @click="cancelConfigDialog">取消</hite-button>
-        <hite-button :loading="configDialog.confirmBtnLoading" @click="confirmConfigDialog">保存</hite-button>
-      </div>
-    </hite-dialog>
-    <hite-beeper type="websocket" topics="ip_scan_switch_config" @beep="refresh"></hite-beeper>
+    <ip-scan-dialog
+      v-if="ipScanDialogVisible"
+      :visible="ipScanDialogVisible"
+      @close="closeIpScanDialog"
+    ></ip-scan-dialog>
+    <hite-beeper
+      type="websocket"
+      topics="ip_scan_switch_config"
+      @beep="refresh"
+    ></hite-beeper>
   </div>
 </template>
 
 <script src="./index.js"></script>
 
-<style lang="scss" scoped>
-</style>
+<style lang="scss" scoped></style>
 
 <style lang="scss" scoped>
 .dialog-content {
@@ -159,7 +164,7 @@
       padding: 0;
     }
 
-    .el-button+.el-button {
+    .el-button + .el-button {
       margin-left: 0;
       margin-top: 4px;
     }
@@ -241,7 +246,7 @@
         border-right: 1px solid var(--static-table-wrapper-border-color);
         border-left: 1px solid var(--static-table-wrapper-border-color);
 
-        &>.el-row {
+        & > .el-row {
           margin-left: 0 !important;
           margin-right: 0 !important;
         }

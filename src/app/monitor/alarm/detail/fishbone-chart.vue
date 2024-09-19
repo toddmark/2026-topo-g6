@@ -11,7 +11,6 @@
       />
       <svg-icon
         v-if="hasMenu.ifHasKbManagementMenu"
-        v-permission="[`knowledge:content:add`]"
         :icon-class="
           $$theme == 'dark'
             ? 'fishbone-add-kb-dark'
@@ -199,7 +198,6 @@
               ifHasKbManagementMenu || node.name === "kbManagement";
           },
         });
-
         return { ifHasKnowledgeMenu, ifHasKbManagementMenu };
       },
     },

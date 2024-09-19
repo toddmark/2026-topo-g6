@@ -294,6 +294,56 @@ export default {
 
         config.visible = true;
         this.act = config;
+      } else if (name === "mongodb") {
+        const {username: username, password, port} = row.parameters;
+        config.params.username = username;
+        config.params.password = password;
+        config.params.port = port;
+
+        config.visible = true;
+        this.act = config;
+      } else if (name === "http") {
+        const {username: username, password, port, resource} = row.parameters;
+        config.params.username = username;
+        config.params.password = password;
+        config.params.port = port;
+        config.params.resource = resource;
+
+        config.visible = true;
+        this.act = config;
+      } else if (name === "jedis") {
+        const {username: username, password, port} = row.parameters;
+        config.params.username = username;
+        config.params.password = password;
+        config.params.port = port;
+
+        config.visible = true;
+        this.act = config;
+      } else if (name === "jmx") {
+        const {username: username, password, port} = row.parameters;
+        config.params.username = username;
+        config.params.password = password;
+        config.params.port = port;
+
+        config.visible = true;
+        this.act = config;
+      } else if (name === "mqtt") {
+        const {username: username, password, port} = row.parameters;
+        config.params.username = username;
+        config.params.password = password;
+        config.params.port = port;
+
+        config.visible = true;
+        this.act = config;
+      } else if (name === "jdbc") {
+        const {username: username, password, port, resource} = row.parameters;
+        config.params.username = username;
+        config.params.password = password;
+        config.params.port = port;
+        config.params.resource = resource;
+
+        config.visible = true;
+        this.act = config;
       }
     },
   },

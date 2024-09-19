@@ -118,9 +118,9 @@ export default {
               let sourceCN = ""
               sources.forEach(source => {
                 if(source && source.toUpperCase() === 'IP') {
-                  sourceCN += '，IP设备'
+                  sourceCN += '，IP管理'
                 } else if(source && source.toUpperCase() === 'RESOURCE') {
-                  sourceCN += '，资源'
+                  sourceCN += '，资源管理'
                 }
               })
               item.sources = sourceCN.slice(1)
