@@ -1,13 +1,13 @@
 import { getString, getAllSubstrings } from "@/utils/index";
 
-export const  dateFormat = (value) => {
-    if (!value) return '';
-        let length = value.toString().length;
-    if (length <= 10) {
-        return moment(value * 1000).format("YYYY-MM-DD HH:mm:ss");
-    }
-    return moment(value).format("YYYY-MM-DD HH:mm:ss");
-}
+export const dateFormat = (value) => {
+  if (!value) return "";
+  let length = value.toString().length;
+  if (length <= 10) {
+    return moment(value * 1000).format("YYYY-MM-DD HH:mm:ss");
+  }
+  return moment(value).format("YYYY-MM-DD HH:mm:ss");
+};
 
 const defaultReplacement = (match) =>
   `<font style="color: #39ADFF;">${match}</font>`;
@@ -46,4 +46,30 @@ export const fuzzyMatch = (params = {}) => {
   } else {
     return content;
   }
+};
+
+export const strictMatch = (params = {}) => {
+  let { keyword, content, replacement = defaultReplacement } = params;
+
+  keyword = getString(keyword).trim();
+  content = getString(content).trim();
+
+  if (keyword.length === 0 || content.length === 0) {
+    return content;
+  }
+
+  const result = {
+    matched: false,
+    content,
+  };
+
+  const strictRegex = new RegExp(keyword, "i");
+
+  // 尝试精确匹配
+  if (strictRegex.test(content)) {
+    result.content = content.replace(strictRegex, replacement);
+    result.matched = true;
+  }
+
+  return result;
 };
