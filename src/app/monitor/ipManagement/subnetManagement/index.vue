@@ -33,7 +33,7 @@
             default-expand-all
             :filter-node-method="
               (value, data, node) =>
-                this.$filterNode(value, data, node, 'label')
+                this.$filterNode(value, data, node, 'subnet')
             "
             :render-content="renderContent"
             @current-change="nodeClick"
