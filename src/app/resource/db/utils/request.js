@@ -1,5 +1,5 @@
 import resourceService from "@/api/cmdb/resourceService";
-import { getObject, getArray } from "@/utils/index";
+import { getObject } from "@/utils/index";
 
 export const getByIp = async (list) => {
   const reqData = list.reduce((reqData, item) => {
@@ -29,22 +29,4 @@ export const getByIp = async (list) => {
   }
 
   return { res, ipList };
-};
-
-export const batchUpdate = async (data) => {
-  data = getArray(data);
-  const ipList = data.reduce((ipList, item) => {
-    if (item._hasIpData) {
-      const { ip } = item;
-      const newItem = { ...item };
-      delete newItem._hasIpData;
-      ipList.push(newItem);
-    }
-
-    return ipList;
-  }, []);
-
-  const res = await resourceService.batchUpdate(ipList);
-
-  return res;
 };

@@ -1,4 +1,5 @@
-import { batchUpdate } from "../../utils/request";
+import { batchUpdate } from "./utils/request";
+import { getArray } from "@/utils/index";
 
 export default {
   name: "ImportInfoDialog",
@@ -16,9 +17,15 @@ export default {
       this.$emit("close");
     },
     async confirm() {
+      const list = getArray(this.dialog.list);
+
+      if (list.length === 0) {
+        return this.$warn("请上传文件");
+      }
+
       this.updating = true;
       try {
-        const res = await batchUpdate(this.dialog.list);
+        const res = await batchUpdate(list);
 
         if (res.status === 200) {
           this.$success("导入成功");
