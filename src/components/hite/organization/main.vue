@@ -6,6 +6,7 @@
       v-on="$listeners"
       :options="organizationTree"
       :props="compProps"
+      :placeholder="$attrs.disabled || props.disabled? '':'请选择'"
       :clearable="clearable"
     ></el-cascader>
   </div>
