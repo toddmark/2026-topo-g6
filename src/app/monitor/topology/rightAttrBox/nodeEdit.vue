@@ -132,6 +132,9 @@
             v-model="form.img"
             :wh="32"
             :category="imgCategory"
+            :uploadCategory="
+              imgCategory.length > 1 ? imgCategory[1] : imgCategory[0]
+            "
             :popoverWidth="290"
             @select="updateNodeInfo('imgSelect')"
           >
@@ -501,11 +504,11 @@ export default {
 
   computed: {
     imgCategory() {
-      // return this.form.resourceClass : `meta.${this.form.resourceClass}` ? 'topology.node';
       if (this.form.resourceClass) {
-        return `meta.${this.form.resourceClass}`;
+        return ["topology.node", `meta.${this.form.resourceClass}`];
       } else {
-        return "topology.node";
+        //! form.resourceClass, 有默认值. 这里不会走到，只是以防万一
+        return ["topology.node"];
       }
     },
   },

@@ -15,20 +15,20 @@
         :page="page"
         @load="queryList"
       >
-      <template v-slot:row="data">
-        <hite-enum
-          v-if="data.column.name === 'monitorState'"
-          :class="getMonitorStateColor(data.row.monitorState)"
-          :value="data.row.monitorState"
-          :enum="data.column.enum"
-        ></hite-enum>
-        <hite-enum
-          v-if="data.column.name === 'workingState'"
-          :class="getWorkingStateColor(data.row.workingState)"
-          :value="data.row.workingState"
-          :enum="data.column.enum"
-        ></hite-enum>
-      </template>
+        <template v-slot:row="data">
+          <hite-enum
+            v-if="data.column.name === 'monitorState'"
+            :class="getMonitorStateColor(data.row.monitorState)"
+            :value="data.row.monitorState"
+            :enum="data.column.enum"
+          ></hite-enum>
+          <hite-enum
+            v-if="data.column.name === 'workingState'"
+            :class="getWorkingStateColor(data.row.workingState)"
+            :value="data.row.workingState"
+            :enum="data.column.enum"
+          ></hite-enum>
+        </template>
       </hite-main-table>
       <div slot="footer" class="dialog-footer">
         <hite-button type="default" @click="visible = false">取消</hite-button>
@@ -103,6 +103,8 @@ export default {
         sort: { column: "updatedTime", order: "desc" },
       },
       page: [],
+      addNewHost: [],
+      addNewSoftware: [],
     };
   },
 
@@ -168,7 +170,12 @@ export default {
 
       const createNodes = [];
       const nodesResourceIds = [];
+
+      this.addNewHost = [];
+      this.addNewSoftware = [];
+
       checks.forEach((item, index) => {
+        console.log("🚀 ~ checks.forEach ~ item:", item);
         const row = Math.floor(index / rectSize);
         const col = (index % rectSize) + 1;
         const addModel = {
@@ -186,6 +193,16 @@ export default {
           x: startPoint.x + 125 * col,
           y: startPoint.y + 100 * row,
         };
+
+        if (item.hostId) {
+          // config 支持前端自定义存储
+          addModel.config.hostId = item.hostId;
+          this.addNewSoftware.push(addModel);
+        }
+
+        if (this.__isMeta(item.metaClass, "host")) {
+          this.addNewHost.push(addModel);
+        }
 
         if (this.topoConfig?.nodeLabelType) {
           addModel.config.nodeLabelType = this.topoConfig.nodeLabelType;
@@ -224,6 +241,7 @@ export default {
 
         // render link
         this.createLink();
+        this.createHostToSoftwareLink();
 
         // 检查是否选中唯一combo
         const combos = this.graph.getCombos().filter((item) => {
@@ -341,20 +359,112 @@ export default {
         });
       });
     },
+
+    createHostToSoftwareLink() {
+      // *该方法创建的均为示意链路，表示主机与软件之间的关联关系
+      // *无需考虑重复划线。因为基于新建图元的处理
+      const allNodes = this.graph.getNodes();
+
+      let edge = {
+        config: {
+          resourceInfo: null,
+          arrow: "topo-line",
+          isVirtualEdge: true,
+        },
+        source: "",
+        target: "",
+        label: "",
+        resourceClass: "",
+        style: { lineDash: [4] },
+        labelCfg: {
+          style: {
+            fill: this.topoConfig.labelColor,
+          },
+        },
+      };
+
+      if (this.addNewSoftware.length > 0) {
+        // 根据 hostId 查找 host（resourceId）并画线
+        this.addNewSoftware.forEach((softwareItem) => {
+          const currentHostId = softwareItem.config.hostId;
+          const sourceNode = allNodes?.filter(
+            (item) => item.getModel().resourceId === softwareItem.resourceId
+          )[0];
+          const targetNode = allNodes?.filter(
+            (item) => item.getModel().resourceId === currentHostId
+          )[0];
+
+          if (sourceNode && targetNode) {
+            const model = targetNode.getModel();
+            edge.source = sourceNode.getModel().id;
+            edge.target = targetNode.getModel().id;
+            edge.id = `temp_${(Math.random() + 1)
+              .toString(36)
+              .substring(7)}_${new Date().getSeconds()}`;
+            this.graph.addItem("edge", edge);
+          }
+        });
+      }
+
+      if (this.addNewHost.length > 0) {
+        this.addNewHost.forEach((softwareItem) => {
+          const currentHostId = softwareItem.resourceId;
+          const sourceNode = allNodes?.filter(
+            (item) => item.getModel().resourceId === softwareItem.resourceId
+          )[0];
+          const targetNode = allNodes?.filter(
+            (item) => item.getModel().config.hostId === currentHostId
+          );
+
+          if (sourceNode && targetNode.length > 0) {
+            targetNode.forEach((targetItem) => {
+              // !crazy: 这个地方一定要用新对象，因为g6 的 getModel 竟然依赖创建前的新对象
+              let edge = {
+                config: {
+                  resourceInfo: null,
+                  arrow: "topo-line",
+                  isVirtualEdge: true,
+                },
+                source: "",
+                target: "",
+                label: "",
+                resourceClass: "",
+                style: { lineDash: [4] },
+                labelCfg: {
+                  style: {
+                    fill: this.topoConfig.labelColor,
+                  },
+                },
+              };
+              edge.source = sourceNode.getModel().id;
+              edge.target = targetItem.getModel().id;
+              edge.id = `temp_${(Math.random() + 1)
+                .toString(36)
+                .substring(7)}_${new Date().getSeconds()}`;
+
+              this.graph.addItem("edge", edge);
+            });
+          }
+        });
+      }
+
+      this.graph.emit("aftercreateedge");
+    },
+
     getMonitorStateColor(status) {
       if (status == "1") {
-        return "green-column"
+        return "green-column";
       } else {
-        return "red-column"
+        return "red-column";
       }
     },
     getWorkingStateColor(status) {
       if (status == "online") {
-        return "online-color"
+        return "online-color";
       } else if (status == "offline") {
-        return "offline-color"
+        return "offline-color";
       } else {
-        return "unknown-color"
+        return "unknown-color";
       }
     },
   },
