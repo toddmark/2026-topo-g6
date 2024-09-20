@@ -38,6 +38,12 @@
                   :value="data.row.workingState"
                   :enum="data.column.parameters.enum"
                 ></hite-enum>
+                <template v-if="data.column.name == 'hostId'">
+                  <hite-tooltip effect="dark" :content="data.row.hostLabel" placement="top">
+                    <a @click="$toPage({name: 'performanceDetail', params:{meta: data.row.hostMetaClass, template: 'resource', id: data.row.hostId}})" class="report-name-cell" style="color:#18AFFF;" v-if="data.row.hostLabel != null && data.row.hostLabel !== ''">{{ data.row.hostLabel }}</a>
+                    <span v-else>--</span>
+                  </hite-tooltip>
+                </template>
               </template>
             </hite-main-table>
           </div>
@@ -63,6 +69,14 @@
       height: 100%;
     }
   }
+
+  .report-name-cell {
+    display: inline-block;
+    white-space: nowrap;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  } 
   
   ::v-deep {
     .custom-tree-node {
