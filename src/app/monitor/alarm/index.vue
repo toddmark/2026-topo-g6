@@ -88,7 +88,7 @@
         </div>
       </div>
     </left-right-template>
-    <hite-dialog title="留言" :visible.sync="dialogConfirmVisible" width="30%" @close="dialogConfirmVisible = false">
+    <hite-dialog class="common-dialog" title="留言" :visible.sync="dialogConfirmVisible" width="30%" @close="dialogConfirmVisible = false">
       <hite-form :model="confirmForm" :rules="confirmRules" label-position="right" label-width="80px" ref="confirmForm"
         class="dialog-form leave-message-entry-form">
         <hite-form-item label="留言" prop="confirmInfo">
@@ -116,7 +116,7 @@
         <hite-button @click="confirmAlarm">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="导出" :visible.sync="dialogFullExportVisible" width="680px" @close="closeFullExportDialog" v-loading="fullExportLoading">
+    <hite-dialog class="common-dialog" title="导出" :visible.sync="dialogFullExportVisible" width="680px" @close="closeFullExportDialog" v-loading="fullExportLoading">
       <div class="dialog-wrapper">
         <hite-form :model="fullExportForm" :rules="fullExportRules" label-position="left" label-width="80px" ref="fullExportForm"
           class="dialog-form">
@@ -147,7 +147,7 @@
         <hite-button @click="confirmFullExport">确定</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="告警备份文件" :visible.sync="dialogTrapBackupFileVisible" width="480px" @close="closeTrapBackupList">
+    <hite-dialog class="common-dialog" title="告警备份文件" :visible.sync="dialogTrapBackupFileVisible" width="480px" @close="closeTrapBackupList">
       <div class="dialog-wrapper" v-loading="dialogTrapBackupFileLoading">
         <div class="dialog-table trap-backup-file-dialog">
           <hite-static-table ref="trapBackupFileTable" :config="trapBackupFileTableConfig" v-model="trapBackupPage">
@@ -158,7 +158,7 @@
         <hite-button type="default" @click="closeTrapBackupList">取消</hite-button>
       </div>
     </hite-dialog>
-    <hite-dialog title="告警确认" :visible.sync="dialogEnsureVisible" width="600px" @close="closeEnsure">
+    <hite-dialog class="common-dialog" title="告警确认" :visible.sync="dialogEnsureVisible" width="600px" @close="closeEnsure">
       <hite-form :model="ensureForm" :rules="ensureRules" label-position="right" label-width="100px" ref="ensureForm"
         class="dialog-form leave-message-entry-form">
         <hite-form-item label="再次告警提醒" prop="delay" v-if="currTreeType !== 'storm'">
@@ -175,6 +175,7 @@
       </div>
     </hite-dialog>
     <hite-dialog
+      class="common-dialog"
       title="告警延迟"
       :visible.sync="dialogDelayAlarmVisible"
       width="80%"
