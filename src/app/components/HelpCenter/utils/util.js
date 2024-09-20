@@ -1,9 +1,19 @@
 import { getArray } from "@/utils/index";
-import { fuzzyMatch } from "@/utils/filters";
+import { fuzzyMatch, strictMatch } from "@/utils/filters";
 // 匹配颜色高亮
 const keywordsColorful = (str, key) => {
-  return fuzzyMatch({ keyword: key, content: str });
-}
+  const { matched: strictMatched, content: strictMatchedContent } = strictMatch(
+    { keyword: key, content: str }
+  );
+
+  // 精确匹配命中，返回精确匹配的结果
+  if (strictMatched) {
+    return strictMatchedContent;
+  } else {
+    // 否则返回模糊匹配的结果
+    return fuzzyMatch({ keyword: key, content: str });
+  }
+};
 
 export const formatList = ({ list, word, category }) => {
   list = getArray(list);
@@ -35,7 +45,12 @@ export const formatList = ({ list, word, category }) => {
     }
 
     if (typeof content === "string") {
-      const child = { title: keywordsColorful(subTitle, word), category, content: keywordsColorful(content, word), _data: item };
+      const child = {
+        title: keywordsColorful(subTitle, word),
+        category,
+        content: keywordsColorful(content, word),
+        _data: item,
+      };
       formattedItem.children.push(child);
     }
   });
