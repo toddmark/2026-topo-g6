@@ -139,6 +139,11 @@ export default {
       }).catch(err => {
       })
     },
+    refreshPage() {
+      this.cacheHosts().then(() => {
+        this.$refs.table.reloadData()
+      })
+    },
     paintTree(data) {
       let arr = data[0].children;
       let ps = this.$store.getters.permissions;
@@ -482,7 +487,6 @@ export default {
                   col.type = 'template'
                 }
               })
-              tableConfig.refresh = { topics: "meta_object_resource_change" };
               this.tableConfig = tableConfig;
               this.tableLoaded = true;
             }

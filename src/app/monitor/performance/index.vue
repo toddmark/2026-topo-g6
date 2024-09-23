@@ -51,7 +51,8 @@
       </div>
     </left-right-template>
     <discovery-dialog :plan="discovery.plan" :mode="discovery.mode" v-if="discovery.visible" @done="closeDiscovery" :disableItems="discovery.disableItems"></discovery-dialog>
-    <hite-beeper type="websocket" :topics="['meta_object_resource_change']" @beep="refreshTree"></hite-beeper>
+    <hite-beeper type="websocket" :topics="['meta_object_resource_create','meta_object_resource_delete']" @beep="refreshTree"></hite-beeper>
+    <hite-beeper type="websocket" topics="meta_object_resource_change" @beep="refreshPage"></hite-beeper>
   </div>
 </template>
 
