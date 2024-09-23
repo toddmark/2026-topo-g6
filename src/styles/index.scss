@@ -1159,6 +1159,15 @@ div.common-tooltip {
         border-bottom-color: var(--basic-bg-color);
       }
     }
+
+    &[x-placement^=top] .popper__arrow {
+      border-top-color: var(--basic-bg-color) !important;
+      box-shadow: none;
+
+      &::after {
+        border-top-color: var(--basic-bg-color) !important;
+      }
+    }
   }
 }
 
