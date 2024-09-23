@@ -168,7 +168,7 @@ async function contextEvent(mainTopo, type, model) {
 function showContextMenu(menuList, model) {
   // !前端特殊处理的菜单逻辑
   if (menuList) {
-    if (model.resourceClass === "hirschmann") {
+    if (model.resourceClass === "hirschmann" || model.resourceClass === "hiscom") {
       menuList.push({
         "id": "deviceControl",
         "label": "设备管控",

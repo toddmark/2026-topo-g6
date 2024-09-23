@@ -53,6 +53,11 @@ export default {
       }).catch(err => {
       })
     },
+    refreshPage() {
+      this.cacheHosts().then(() => {
+        this.$refs.table.reloadData()
+      })
+    },
     paintTree(data){
       let arr = data[0].children;
       let ps = this.$store.getters.permissions;
@@ -246,7 +251,6 @@ export default {
               };
               let tableConfig = this.__parseTableConfig(res.data.tableConfig, operation);
               tableConfig.sort =  { column: "label", order: "asc" };
-              tableConfig.refresh = {topics: "meta_object_resource_change"};
               tableConfig.columns.forEach(col => {
                 if(col.name === 'monitorState' || col.name === 'workingState' || col.name === 'hostId') {
                   col.type = 'template'
