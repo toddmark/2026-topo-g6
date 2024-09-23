@@ -5,6 +5,7 @@
       class="check-list"
       v-if="ifEditMode"
       v-model="checkList"
+      @change="checkListChange"
     >
       <el-checkbox
         v-for="(item, index) in options"
@@ -879,7 +880,13 @@ export default {
 
       this.$emit("dirty");
     },
-
+    checkListChange(val) {
+      for(const key of Object.keys(this.data)) {
+        if(!val.includes(key)) {
+          this.data[key] = {}
+        }
+      }
+    },
     $afterSave() {
       const paramsData = {};
       this.checkList.forEach((item) => {
