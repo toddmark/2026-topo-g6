@@ -1,3 +1,4 @@
+import { mutations } from "../../utils/store";
 import { manualScan } from "./utils/request";
 
 export default {
@@ -13,9 +14,7 @@ export default {
     },
   },
   data() {
-    return {
-      manualScanLoading: false,
-    };
+    return { manualScanLoading: false };
   },
   computed: {
     subnet() {
@@ -32,12 +31,14 @@ export default {
         });
 
         this.manualScanLoading = true;
+        mutations.showManualScanDialog();
 
         const { result, message } = await manualScan({
           subnet: this.subnet,
         });
 
         this.manualScanLoading = false;
+        mutations.hideManualScanDialog();
 
         if (result) {
           this.$success("手动扫描成功！");

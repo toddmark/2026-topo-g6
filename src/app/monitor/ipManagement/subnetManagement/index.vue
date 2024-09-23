@@ -52,6 +52,14 @@
         />
       </div>
     </left-right-template>
+    <div class="loading" v-show="ifShowManualScanDialog">
+      <div class="loading-container">
+        <div class="loading-icon">
+          <hite-lottie :options="lottieOptions" />
+        </div>
+        <div class="loading-text">IP信息手动扫描中...</div>
+      </div>
+    </div>
     <hite-beeper
       type="websocket"
       :topics="['ip_scan_subnet', 'ip_scan']"
@@ -63,6 +71,35 @@
 <style lang="scss" scoped>
 .ipManagement-container {
   font-size: 14px;
+  position: relative;
+
+  .loading {
+    position: absolute;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(#e5e5e5, 0.5);
+    &-container {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      margin-left: -150px;
+      margin-top: -70px;
+      width: 300px;
+      height: 140px;
+      background: #fff;
+      border-radius: 8px;
+    }
+    &-icon {
+      width: 100%;
+      height: 90px;
+    }
+    &-text {
+      text-align: center;
+    }
+  }
 }
 
 .search-wrapper {
