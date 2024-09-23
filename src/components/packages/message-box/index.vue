@@ -1,6 +1,7 @@
 <template>
   <hite-dialog
     class="common-dialog message-box-dialog"
+    :class="dialogClass"
     :visible.sync="visible"
     :title="title"
     v-bind="this"
@@ -70,6 +71,7 @@ export default {
       type: "",
       iconClass: "",
       customClass: "",
+      dialogClass: "",
       showInput: false,
       inputValue: null,
       inputPlaceholder: "",
