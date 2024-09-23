@@ -151,13 +151,6 @@ export default {
             trigger: "change",
           },
         ],
-        database: [
-          {
-            required: true,
-            message: "不能为空",
-            trigger: "change",
-          },
-        ],
       },
       result: false,
       started: false,
