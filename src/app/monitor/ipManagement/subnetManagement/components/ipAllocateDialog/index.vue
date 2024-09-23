@@ -25,6 +25,7 @@
               <hite-select
                 v-model="form.bizBusiness"
                 enum="bussiness_type"
+                clearable
               ></hite-select>
             </hite-form-item>
           </hite-col>
