@@ -17,7 +17,7 @@ export default {
   },
   $errorTip(msg) {
     const h = this.$createElement;
-    MessageBox({
+    return MessageBox({
       title: '警告',
       message: h('p', { class: 'message-section' }, [
         h('i', { class: 'iconfont', style: 'color: #147BF4; font-size: 24px;', domProps: { innerHTML: '&#xe696;' } }),

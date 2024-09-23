@@ -286,8 +286,9 @@ export default {
       );
 
       if (!res || res.status !== 200) {
-        this.$errorTip(message);
-        return this.locationDialogClose();
+        return this.$errorTip(message).finally(() =>
+          this.locationDialogClose()
+        );
       }
 
       if (timeStamp !== this.locationDialog.timeStamp) return; // 防止接口过慢时，重复打开dialog，回显上次请求的数据
