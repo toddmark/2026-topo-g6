@@ -34,11 +34,15 @@
             {{ data.row.whitelisted ? "是" : "否" }}
           </div>
         </template>
-        <hite-progress
+        <div
+          class="progress-container"
           v-else-if="data.column.name == 'onlineRate'"
-          :stroke-width="14"
-          :percentage="getPercentage(data.row[data.column.name])"
-        ></hite-progress>
+        >
+          <hite-progress
+            :stroke-width="14"
+            :percentage="getPercentage(data.row[data.column.name])"
+          ></hite-progress>
+        </div>
       </template>
     </hite-main-table>
     <AddSubnetDialog
@@ -54,5 +58,12 @@
 .subnet-table {
   height: 100%;
   padding: 8px 8px 0;
+}
+
+.progress-container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 </style>
