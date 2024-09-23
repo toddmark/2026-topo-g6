@@ -10,13 +10,6 @@ export default {
   async init() {
     let res = await menuService.queryMenu();
     if (res != null && res.status == 200) {
-      res.data[1].children[3].children.unshift({
-        id: 99999,
-        name: "terminalLocation",
-        title: "终端",
-        url: "monitor/ipManagement/terminalLocation/index.vue",
-      });
-
       let menu = markNodeLevel({
         root: res.data.filter((m) => {
           const ifHasChildren = Boolean(m.children && m.children.length);
