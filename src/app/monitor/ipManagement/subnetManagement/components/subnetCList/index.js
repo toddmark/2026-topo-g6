@@ -2,6 +2,7 @@ import ipManagementService from "@/api/monitor/ipManagementService.js";
 import { getArray } from "@/utils/index";
 import UploadExcel from "@/components/element-admin/UploadExcel/index.vue";
 import TopoBox from "@/app/components/topoBox/index.vue";
+import { executeAnimation } from "@/app/components/topoBox/utils/index";
 import ScanTip from "../scanTip/index.vue";
 import ImportDialog from "../importDialog/index.vue";
 import IpAllocateDialog from "../ipAllocateDialog/index.vue";
@@ -279,7 +280,15 @@ export default {
       const timeStamp = Date.now();
       this.locationDialog.timeStamp = timeStamp;
 
-      const { nodeList, linkList } = await queryUpLinkTopology(data, this);
+      const { nodeList, linkList, res, message } = await queryUpLinkTopology(
+        data,
+        this
+      );
+
+      if (!res || res.status !== 200) {
+        this.$errorTip(message);
+        return this.locationDialogClose();
+      }
 
       if (timeStamp !== this.locationDialog.timeStamp) return; // 防止接口过慢时，重复打开dialog，回显上次请求的数据
 

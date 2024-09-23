@@ -10,6 +10,13 @@ export default {
   async init() {
     let res = await menuService.queryMenu();
     if (res != null && res.status == 200) {
+      res.data[1].children[3].children.unshift({
+        id: 99999,
+        name: "terminalLocation",
+        title: "终端",
+        url: "monitor/ipManagement/terminalLocation/index.vue",
+      });
+
       let menu = markNodeLevel({
         root: res.data.filter((m) => {
           const ifHasChildren = Boolean(m.children && m.children.length);
@@ -60,7 +67,7 @@ export default {
           item.children,
           route.meta.navs,
           route.meta.routeNames
-        )
+        );
       }
       routes.push(route);
     }
@@ -102,8 +109,7 @@ const setLevel1Route = ({ route, category }) => {
   route.children = [
     {
       path: "index",
-      component: (resolve) =>
-        require([`@/app/${category.url}`], resolve),
+      component: (resolve) => require([`@/app/${category.url}`], resolve),
       name: category.name,
       alwaysShow: true,
       meta: {
@@ -117,7 +123,7 @@ const setLevel1Route = ({ route, category }) => {
       },
       children: [],
     },
-  ]
+  ];
 
   return route;
 };
