@@ -2137,9 +2137,9 @@ export default {
       edge.source = source.getModel().id;
       edge.target = target.getModel().id;
       this.graph.addItem("edge", edge);
-      this.save(() => {
-        // this.getTopologyData(this.currentTopoId);
-      });
+      // this.save(() => {
+      //  // this.getTopologyData(this.currentTopoId);
+      // });
     },
 
     updateTopoConfig(name, newVal) {
