@@ -6,8 +6,9 @@ import { getArray, getObject, getString } from "@/utils/index";
 import metaResource from "@/app/components/meta/resource/index.vue";
 import UploadExcel from '@/components/element-admin/UploadExcel/index.vue'
 import ImportInfoDialog from "./components/importInfoDialog/index.vue";
-import { getImportInfoDialogConfig } from "./utils/config";
-import { formatList } from "./utils/format";
+import ImportDialog from "./components/importDialog/index.vue";
+import { getImportInfoDialogConfig, getImportDialogConfig } from "./utils/config";
+import { formatList, formatImportList } from "./utils/format";
 import { getByIp } from "./utils/request";
 
 export default {
@@ -17,6 +18,7 @@ export default {
     metaResource,
     UploadExcel,
     ImportInfoDialog,
+    ImportDialog,
   },
   computed: {
     notAbstract() {
@@ -35,12 +37,31 @@ export default {
 
       return !ifExcludeResourceClass;
     },
+    showImportBtn() {
+      let ifIncludeResourceClass = false;
+
+      if (
+        ["database", "middleware"].some((resourceClass) =>
+          this.__isMeta(this.current.name, resourceClass)
+        )
+      ) {
+        ifIncludeResourceClass = true;
+      }
+
+      return ifIncludeResourceClass;
+    },
     showExport() {
       if (['network', 'switch', 'ipDevice'].includes(this.current.name)) {
         return true
       } else if (this.currentNode.level == 2 && ['server', 'webcam', 'plc', 'PhysicalLink'].includes(this.current.name)) {
         return true
       } else if (this.currentNode.level == 3 && this.currentNode.parent && ['switch', 'server', 'webcam', 'plc', 'PhysicalLink'].includes(this.currentNode.parent.data.name)) {
+        return true
+      } else if (
+        ["database", "middleware"].some((resourceClass) =>
+          this.__isMeta(this.current.name, resourceClass)
+        )
+      ) {
         return true
       }
       return false
@@ -114,7 +135,9 @@ export default {
       exportResourceLoading: false,
       importInfoDialogConfig: getImportInfoDialogConfig(),
       fetchingImportedData: false,
-      hosts: {}
+      hosts: {},
+      importBtnLoading: false,
+      importDialogConfig: getImportDialogConfig(),
     }
   },
   methods: {
@@ -383,8 +406,31 @@ export default {
         console.error(err);
       }
     },
-    closeImportDialog() {
+    closeImportInfoDialog() {
       this.importInfoDialogConfig = getImportInfoDialogConfig();
+    },
+    async importSuccess(data) {
+      const results = getArray(data.results);
+      const formatedList = formatImportList(results);
+      this.importBtnLoading = true;
+
+      try {
+        const { ipList, res } = await getByIp(formatedList);
+
+        this.importDialogConfig.list = ipList;
+
+        if (res.status === 200) {
+          this.importBtnLoading = false;
+          this.importDialogConfig.visible = true;
+        } else {
+          this.$errorTip(res.message || "查询失败");
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    },
+    closeImportDialog() {
+      this.importDialogConfig = getImportDialogConfig();
     },
     exportResource() {
       this.isExport = true

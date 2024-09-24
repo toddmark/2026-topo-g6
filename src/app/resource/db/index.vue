@@ -27,6 +27,9 @@
                 <upload-excel class="import-btn" :onSuccess="importInfoSuccess" btnText="导入管理信息" v-if="showImportInfoBtn">
                   <hite-button :loading="fetchingImportedData">导入管理信息</hite-button>
                 </upload-excel>
+                <upload-excel class="import-btn" :onSuccess="importSuccess" btnText="导入" v-if="showImportBtn">
+                  <hite-button :loading="importBtnLoading">导入</hite-button>
+                </upload-excel>
                 <hite-button class="export-btn" @click="exportResource" v-if="showExport" :loading="exportResourceLoading">导出</hite-button>
               </template>
               <template v-slot:row="data">
@@ -108,8 +111,13 @@
     <import-info-dialog
       v-if="importInfoDialogConfig.visible"
       :dialog="importInfoDialogConfig"
-      @close="closeImportDialog"
+      @close="closeImportInfoDialog"
     ></import-info-dialog>
+    <import-dialog
+      v-if="importDialogConfig.visible"
+      :dialog="importDialogConfig"
+      @close="closeImportDialog"
+    ></import-dialog>
   </div>
 </template>
 
