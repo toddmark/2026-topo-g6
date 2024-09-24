@@ -1,7 +1,7 @@
 <template>
   <hite-form ref="control_view" :model="shell" :rules="rules" :label-width="labelWidth" :labelPosition="labelPosition">
     <hite-form-item :label="label" prop="currentValue">
-      <hite-organization v-model="shell.currentValue" @change="onChange" :disabled="localReadonly">
+      <hite-organization v-model="shell.currentValue" @change="onChange" :disabled="localReadonly" clearable>
       </hite-organization>
     </hite-form-item>
   </hite-form>
