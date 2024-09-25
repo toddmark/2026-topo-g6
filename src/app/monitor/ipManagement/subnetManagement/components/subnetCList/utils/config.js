@@ -94,6 +94,13 @@ export const getTableConfig = (params = {}) => {
         label: "使用人",
         width: 100,
       },
+      {
+        name: "updatedTime",
+        label: "更新时间",
+        type: Date,
+        width: 180,
+        widthFixed: true,
+      },
     ],
     operation: {
       width: 130,
