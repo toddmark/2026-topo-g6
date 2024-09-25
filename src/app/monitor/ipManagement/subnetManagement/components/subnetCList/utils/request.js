@@ -153,7 +153,7 @@ export const exportResource = async ({ config }) => {
   };
 
   try {
-    await ipManagementService.exportIp(config);
+    await ipManagementService.downloadIpManager(config);
   } catch (err) {
     console.error(err);
   }
