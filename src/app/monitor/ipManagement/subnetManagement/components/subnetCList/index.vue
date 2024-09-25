@@ -19,7 +19,7 @@
           :onSuccess="importSuccess"
         >
           <hite-button :loading="importResourceLoading" key="importResource"
-            >导入</hite-button
+            >更新资产信息</hite-button
           >
         </upload-excel>
         <hite-button
