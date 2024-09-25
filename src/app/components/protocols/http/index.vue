@@ -140,13 +140,6 @@ export default {
             validator: validateIp,
           },
         ],
-        password: [
-          {
-            required: true,
-            message: "不能为空",
-            trigger: "change",
-          },
-        ],
         resource: [
           {
             required: true,
