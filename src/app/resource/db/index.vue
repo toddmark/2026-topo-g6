@@ -24,9 +24,7 @@
                 <hite-button v-permission="$ifLikeAdministrator() || [`cmdb:resource:${current.name}:add`]" @click="addClick">新增</hite-button>
                 <hite-button v-permission="$ifLikeAdministrator() || [`cmdb:resource:${current.name}:del`]" @click="batchDelete">删除</hite-button>
                 <hite-button v-if="hasDiscovery(current.name,true)" @click="openBatchResourceDiscovery(current.name)">刷新</hite-button>
-                <upload-excel class="import-btn" :onSuccess="importInfoSuccess" btnText="导入管理信息" v-if="showImportInfoBtn">
-                  <hite-button :loading="fetchingImportedData">导入管理信息</hite-button>
-                </upload-excel>
+                <hite-button v-if="showImportManagementInfoBtn" @click="openImportManagementInfoDialog">导入管理信息</hite-button>
                 <upload-excel class="import-btn" :onSuccess="importSuccess" btnText="导入" v-if="showImportBtn">
                   <hite-button :loading="importBtnLoading">导入</hite-button>
                 </upload-excel>
@@ -108,11 +106,13 @@
     </hite-dialog>
     <hite-beeper type="websocket" :topics="['meta_object_resource_create','meta_object_resource_delete']" @beep="refreshTree"></hite-beeper>
     <hite-beeper type="websocket" topics="meta_object_resource_change" @beep="refreshPage"></hite-beeper>
-    <import-info-dialog
-      v-if="importInfoDialogConfig.visible"
-      :dialog="importInfoDialogConfig"
-      @close="closeImportInfoDialog"
-    ></import-info-dialog>
+    <import-management-info-dialog
+      v-if="importManagementInfoDialogConfig.visible"
+      v-model="importManagementInfoDialogConfig.visible"
+      :model="currentSearchModel"
+      :resourceClass="current.name"
+      @close="closeImportManagementInfoDialog"
+    />
     <import-dialog
       v-if="importDialogConfig.visible"
       :dialog="importDialogConfig"

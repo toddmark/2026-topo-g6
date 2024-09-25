@@ -1,0 +1,75 @@
+import Vue from "vue";
+import store from "@/store/index";
+import { preorderTraversal } from "@/utils/tree";
+
+const BUSSINESS_TYPE = "bussiness_type";
+
+export const getTableConfig = ({ vm }) => {
+  return {
+    selectMode: false,
+    rowClassName: ({ row }) => {
+      if (!row._hasIpData) {
+        return "el-table__row-no-ip-data";
+      }
+    },
+    columns: [
+      { name: "ip", label: "管理IP", width: 130 },
+      { name: "bizUser", label: "使用人", width: 80 },
+      { name: "bizDepartment", label: "使用部门", type: "organization" },
+      {
+        name: "bizBusiness",
+        label: "业务分类",
+        type: "enum",
+        enum: BUSSINESS_TYPE,
+      },
+    ],
+  };
+};
+
+export const label2Key = {
+  ["IP地址"]: {
+    key: "ip",
+  },
+  ["使用人"]: {
+    key: "bizUser",
+  },
+  ["使用部门"]: {
+    key: "bizDepartment",
+    getValue: (params = {}) => {
+      let value = "";
+      const { originalValue } = params;
+      if (!originalValue) return value;
+
+      preorderTraversal({
+        root: store.state.organization.organizationTree,
+        cb: ({ node, parentList }) => {
+          // excel中的部门名称可以是一个路径，如：总公司/部门1/部门1.1
+          const pathname = parentList.map((node) => node.name).join("/");
+
+          if ([pathname, node.name].includes(originalValue)) {
+            value = node.id;
+            return true;
+          }
+        },
+      });
+
+      return value;
+    },
+  },
+  ["业务分类"]: {
+    key: "bizBusiness",
+    getValue: (params = {}) => {
+      let value = "";
+      const { originalValue } = params;
+      if (!originalValue) return value;
+
+      let vueIns = new Vue();
+      const label = vueIns._getEnumValueByLabel(BUSSINESS_TYPE, originalValue);
+
+      value = label == null ? "" : label;
+
+      vueIns = null;
+      return value;
+    },
+  },
+};
