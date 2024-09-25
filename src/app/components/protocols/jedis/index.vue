@@ -128,6 +128,13 @@ export default {
             validator: validateIp,
           },
         ],
+        port: [
+          {
+            required: true,
+            message: "不能为空",
+            trigger: "change",
+          },
+        ],
       },
       result: false,
       started: false,

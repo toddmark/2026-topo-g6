@@ -47,7 +47,7 @@ export const opcuaMessageSecurityModes = [
 ];
 
 export const hasUsernameProtocols = ['ssh', 'jdbc', 'wmi', 'onvif', 'winrm', 'wmic', 'telnet', 'mongodb', 'http', 'jedis', 'jmx', 'mqtt'];
-export const requireUsernameProtocols = ['ssh', 'jdbc', 'wmi', 'onvif', 'winrm', 'wmic', 'telnet', 'mongodb', 'jmx', 'mqtt'];
+export const requireUsernameProtocols = ['ssh', 'jdbc', 'wmi', 'onvif', 'winrm', 'wmic', 'telnet', 'mongodb', 'mqtt'];
 
 export const isUsernameRequired = ({ form }) => {
   const ifInRequire = requireUsernameProtocols.includes(form.protocol);

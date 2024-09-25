@@ -128,14 +128,7 @@ export default {
             validator: validateIp,
           },
         ],
-        username: [
-          {
-            required: true,
-            message: "不能为空",
-            trigger: "change",
-          },
-        ],
-        password: [
+        port: [
           {
             required: true,
             message: "不能为空",

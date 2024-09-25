@@ -76,7 +76,7 @@
               </hite-form-item>
             </hite-col>
             <hite-col :span="12">
-              <hite-form-item label="数据库" prop="resource" key="resource">
+              <hite-form-item label="资源类型" prop="resource" key="resource">
                 <hite-select
                   v-model="config.params.resource"
                   enum="credential_http_type"
@@ -141,6 +141,13 @@ export default {
           },
         ],
         resource: [
+          {
+            required: true,
+            message: "不能为空",
+            trigger: "change",
+          },
+        ],
+        port: [
           {
             required: true,
             message: "不能为空",
