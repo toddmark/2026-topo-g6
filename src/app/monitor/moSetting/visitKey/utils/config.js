@@ -51,15 +51,12 @@ export const requireUsernameProtocols = ['ssh', 'jdbc', 'wmi', 'onvif', 'winrm',
 
 export const isUsernameRequired = ({ form }) => {
   const ifInRequire = requireUsernameProtocols.includes(form.protocol);
-  const ifHttpRequire =
-    form.protocol === "http" &&
-    !["Nginx", "Nacos"].includes(form.parameters.resource);
   const ifSnmp3 =
     form.protocol === "snmp" && form.parameters.snmpVersion == "3";
   const ifOpcua2 =
     form.protocol === "opcua" && form.parameters.opcuaAuthType == 2;
 
-  return ifInRequire || ifHttpRequire || ifSnmp3 || ifOpcua2;
+  return ifInRequire || ifSnmp3 || ifOpcua2;
 };
 
 export const hasPasswordProtocols = ['ssh', 'jdbc', 'wmi', 'onvif', 'winrm', 'wmic', 'telnet', 'mongodb', 'http', 'jedis', 'jmx', 'mqtt'];
