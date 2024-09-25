@@ -1,8 +1,10 @@
-import { mutations } from "../../utils/store";
+import ScanDialog from "../../components/scanDialog/index.vue";
 import { manualScan } from "./utils/request";
+import { getScanDialogConfig } from "./utils/config";
 
 export default {
   name: "ScanTip",
+  components: { ScanDialog },
   props: {
     node: {
       type: Object,
@@ -14,7 +16,10 @@ export default {
     },
   },
   data() {
-    return { manualScanLoading: false };
+    return {
+      manualScanLoading: false,
+      scanDialogConfig: getScanDialogConfig(),
+    };
   },
   computed: {
     subnet() {
@@ -31,23 +36,28 @@ export default {
         });
 
         this.manualScanLoading = true;
-        mutations.showManualScanDialog();
 
-        const { result, message } = await manualScan({
+        const { result, message, data } = await manualScan({
           subnet: this.subnet,
         });
 
         this.manualScanLoading = false;
-        mutations.hideManualScanDialog();
 
         if (result) {
-          this.$success("手动扫描成功！");
+          this.showScanDialog({ topics: data });
         } else {
           this.$error(message);
         }
       } catch (err) {
         console.error(err);
       }
+    },
+    showScanDialog({ topics }) {
+      this.scanDialogConfig.visible = true;
+      this.scanDialogConfig.topics = topics;
+    },
+    closeScanDialog() {
+      this.scanDialogConfig = getScanDialogConfig();
     },
   },
 };

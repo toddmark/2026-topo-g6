@@ -18,6 +18,12 @@
       @click="manualScan"
       >手动扫描</hite-button
     >
+    <scan-dialog
+      v-if="scanDialogConfig.visible"
+      :visible="scanDialogConfig.visible"
+      :topics="scanDialogConfig.topics"
+      @close="closeScanDialog"
+    ></scan-dialog>
   </fragment>
 </template>
 <script src="./index.js"></script>

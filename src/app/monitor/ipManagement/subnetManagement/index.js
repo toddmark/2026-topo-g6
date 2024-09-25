@@ -1,8 +1,6 @@
 import { getArray, getObject } from "@/utils/index.js";
 import { levelOrderTraversal } from "@/utils/tree";
-import loadingJSON from "@/app/monitor/topology/g6Assets/loading.json";
 import { querySubnet } from "./utils/request";
-import { root } from "./utils/store";
 import SubnetTable from "./components/subnetTable/index.vue";
 import SubnetCTabs from "./components/subnetCTabs/index.vue";
 
@@ -15,7 +13,6 @@ export default {
       tree: [],
       // 选中的节点
       selectedData: null,
-      lottieOptions: { jsonData: loadingJSON },
     };
   },
   computed: {
@@ -24,9 +21,6 @@ export default {
       const children = getArray(data.children);
       const ifSubnetC = children.length === 0;
       return ifSubnetC;
-    },
-    ifShowManualScanDialog() {
-      return root.ifShowManualScanDialog;
     },
   },
   watch: {
