@@ -26,6 +26,14 @@ export default {
         columns: [
           { name: "ip", label: "IP地址", width: 150, widthFixed: true },
           { name: "label", label: "资源名称", width: 260 },
+          { name: "bizUser", label: "使用人", width: 80 },
+          { name: "bizDepartment", label: "使用部门", type: "organization" },
+          {
+            name: "bizBusiness",
+            label: "业务分类",
+            type: "enum",
+            enum: "bussiness_type",
+          },
         ],
       },
     };
