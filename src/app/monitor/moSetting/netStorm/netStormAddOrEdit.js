@@ -341,7 +341,7 @@ export default {
       });
     },
     testEvent() {
-      const checked = this.indicatorCheckList.some(item => this.form[item])
+      const checked = this.indicatorCheckList.some(item => this.form[item.key])
       if(!checked) {
         this.$message({
           message: "请勾选设备指标",
