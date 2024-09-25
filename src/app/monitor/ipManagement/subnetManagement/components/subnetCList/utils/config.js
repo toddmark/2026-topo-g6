@@ -37,6 +37,12 @@ export const getTableConfig = (params = {}) => {
         widthFixed: true,
       },
       {
+        name: "macManufacturer",
+        label: "MAC地址厂商",
+        width: 156,
+        widthFixed: true,
+      },
+      {
         name: "resourceLabel",
         label: "资源名称",
         width: 170,
