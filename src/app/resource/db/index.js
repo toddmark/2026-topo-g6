@@ -5,10 +5,10 @@ import discoveryMixin from "@/app/resource/db/discoveryMixin.js"
 import { getArray, getObject, getString } from "@/utils/index";
 import metaResource from "@/app/components/meta/resource/index.vue";
 import UploadExcel from '@/components/element-admin/UploadExcel/index.vue'
-import ImportInfoDialog from "./components/importInfoDialog/index.vue";
 import ImportDialog from "./components/importDialog/index.vue";
-import { getImportInfoDialogConfig, getImportDialogConfig } from "./utils/config";
-import { formatList, formatImportList } from "./utils/format";
+import ImportManagementInfoDialog from "./components/importManagementInfoDialog/index.vue";
+import { getImportDialogConfig, getImportManagementInfoDialogConfig } from "./utils/config";
+import { formatImportList } from "./utils/format";
 import { getByIp } from "./utils/request";
 
 export default {
@@ -17,14 +17,14 @@ export default {
   components: {
     metaResource,
     UploadExcel,
-    ImportInfoDialog,
     ImportDialog,
+    ImportManagementInfoDialog,
   },
   computed: {
     notAbstract() {
       return this.current.abstraction == "0";
     },
-    showImportInfoBtn() {
+    showImportManagementInfoBtn() {
       let ifExcludeResourceClass = false;
 
       if (
@@ -133,11 +133,11 @@ export default {
       },
       isExport: false,
       exportResourceLoading: false,
-      importInfoDialogConfig: getImportInfoDialogConfig(),
-      fetchingImportedData: false,
       hosts: {},
       importBtnLoading: false,
       importDialogConfig: getImportDialogConfig(),
+      importManagementInfoDialogConfig: getImportManagementInfoDialogConfig(),
+      currentSearchModel: {},
     }
   },
   methods: {
@@ -203,6 +203,8 @@ export default {
       this.currentNode = node
     },
     loadPage(model) {
+      this.currentSearchModel = JSON.parse(JSON.stringify(model));
+
       if (!this.isExport) {
         formDataService.page(this.formName, model, this.current.name).then(res => {
           if (res.status == 200) {
@@ -385,30 +387,6 @@ export default {
         this.$errorTip("删除失败:" + dRes.message);
       }
     },
-    async importInfoSuccess(data) {
-      const results = getArray(data.results);
-      const formatedList = formatList(results);
-      this.fetchingImportedData = true;
-
-      try {
-        const { ipList, res } = await getByIp(formatedList);
-
-        this.importInfoDialogConfig.list = ipList;
-
-        if (res.status === 200) {
-          this.fetchingImportedData = false;
-          this.importInfoDialogConfig.visible = true;
-        } else {
-          this.$errorTip(res.message || "查询失败");
-        }
-
-      } catch(err) {
-        console.error(err);
-      }
-    },
-    closeImportInfoDialog() {
-      this.importInfoDialogConfig = getImportInfoDialogConfig();
-    },
     async importSuccess(data) {
       const results = getArray(data.results);
       const formatedList = formatImportList(results);
@@ -473,7 +451,13 @@ export default {
       }).catch(() => {
         this.hosts = {}
       })
-    }
+    },
+    openImportManagementInfoDialog() {
+      this.importManagementInfoDialogConfig.visible = true;
+    },
+    closeImportManagementInfoDialog() {
+      this.importManagementInfoDialogConfig = getImportManagementInfoDialogConfig();
+    },
   },
   watch: {
     current(val) {
