@@ -46,6 +46,7 @@ export default {
       ipAllocateDialogConfig: getIpAllocateDialogConfig(),
       ipHistoryDialog: getDefaultIpHistoryDialog(),
       locationDialog: getDefaultLocationDialog(),
+      loadPageConfig: null,
     };
   },
   computed: {
@@ -57,6 +58,7 @@ export default {
     async loadPage(config) {
       config = JSON.parse(JSON.stringify(config));
       config.subnet = this.subnet;
+      this.loadPageConfig = JSON.parse(JSON.stringify(config));
 
       const { list, total } = await queryList(config);
 
@@ -107,7 +109,9 @@ export default {
     async exportResource() {
       this.exportResourceLoading = true;
 
-      await exportResource({ data: { subnet: this.subnet } });
+      await exportResource({
+        config: this.loadPageConfig,
+      });
 
       this.exportResourceLoading = false;
     },
