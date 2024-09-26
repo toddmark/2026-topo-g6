@@ -1,7 +1,7 @@
 import kbTypeService from "@/api/kb/kbSetting/kbType/kbTypeService";
 import kbKnowledgeService from "@/api/kb/kbKnowledge/kbKnowledgeService";
-import { getArray, getObject } from "@/utils/index";
-import { label2Value } from "./config";
+import { getArray } from "@/utils/index";
+import { getValueByLabel } from "./config";
 import { formatList } from "./util";
 
 let categoryList = [];
@@ -15,12 +15,14 @@ export const queryCategory = async ({ useCache }) => {
     const res = await kbTypeService.getTree();
 
     if (res.status === 200) {
-      result.categoryList = getArray(res.data)
+      const data = getArray(res.data);
+
+      result.categoryList = data
+        // 过滤使用系统内置
         .filter((item) => item.flag === "0")
         .reduce((categoryList, item) => {
-          const { label } = item;
-          const config = getObject(label2Value[label]);
-          const { value } = config;
+          const { label, id } = item;
+          const value = getValueByLabel({ label });
 
           if (value) {
             categoryList.push({ label, value, list: [] });
@@ -29,6 +31,15 @@ export const queryCategory = async ({ useCache }) => {
           return categoryList;
         }, [])
         .slice(0, 4);
+
+      const allKnowledgeLabel = "全部知识";
+      const allKnowledgeValue = getValueByLabel({ label: allKnowledgeLabel });
+
+      result.categoryList.unshift({
+        label: allKnowledgeLabel,
+        value: allKnowledgeValue,
+        list: [],
+      });
 
       categoryList = JSON.parse(JSON.stringify(result.categoryList));
     }
@@ -41,9 +52,9 @@ export const queryCategory = async ({ useCache }) => {
   return result;
 };
 
-export const search = async ({ word, category }) => {
+export const search = async ({ word, categoryList = [] }) => {
   const reqData = {
-    categoryList: [category],
+    categoryList,
     tagList: [],
     word,
     size: 5,
@@ -55,7 +66,7 @@ export const search = async ({ word, category }) => {
 
     if (res.status === 200) {
       const data = getArray(res.data);
-      result.list = formatList({ list: data, word, category });
+      result.list = formatList({ list: data, word });
     }
 
     result.res = res;

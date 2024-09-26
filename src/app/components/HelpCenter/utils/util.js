@@ -15,7 +15,7 @@ const keywordsColorful = (str, key) => {
   }
 };
 
-export const formatList = ({ list, word, category }) => {
+export const formatList = ({ list, word }) => {
   list = getArray(list);
 
   // 记录索引
@@ -47,7 +47,6 @@ export const formatList = ({ list, word, category }) => {
     if (typeof content === "string") {
       const child = {
         title: keywordsColorful(subTitle, word),
-        category,
         content: keywordsColorful(content, word),
         _data: item,
       };

@@ -1,14 +1,13 @@
 import ipManagementService from "@/api/monitor/ipManagementService.js";
-import { getArray } from "@/utils/index";
 import UploadExcel from "@/components/element-admin/UploadExcel/index.vue";
 import TopoBox from "@/app/components/topoBox/index.vue";
 import { executeAnimation } from "@/app/components/topoBox/utils/index";
 import ScanTip from "../scanTip/index.vue";
-import ImportDialog from "../importDialog/index.vue";
 import IpAllocateDialog from "../ipAllocateDialog/index.vue";
+import ImportResInfoDialog from "../importResInfoDialog/index.vue";
 import {
   getTableConfig,
-  getImportDialogConfig,
+  getImportResInfoDialogConfig,
   getIpAllocateDialogConfig,
   getDefaultIpHistoryDialog,
   getDefaultLocationDialog,
@@ -20,12 +19,17 @@ import {
   exportResource,
   queryUpLinkTopology,
 } from "./utils/request";
-import { formatList } from "./utils/index";
 import { getLayoutMap } from "./utils/constant";
 
 export default {
   name: "SubnetCList",
-  components: { ScanTip, UploadExcel, ImportDialog, IpAllocateDialog, TopoBox },
+  components: {
+    ScanTip,
+    UploadExcel,
+    IpAllocateDialog,
+    ImportResInfoDialog,
+    TopoBox,
+  },
   props: {
     node: {
       type: Object,
@@ -41,12 +45,12 @@ export default {
       tableConfig: getTableConfig({ vm: this }),
       page: [],
       exportResourceLoading: false,
-      importResourceLoading: false,
-      importDialogConfig: getImportDialogConfig(),
+      importResInfoLoading: false,
+      importResInfoDialogConfig: getImportResInfoDialogConfig(),
       ipAllocateDialogConfig: getIpAllocateDialogConfig(),
       ipHistoryDialog: getDefaultIpHistoryDialog(),
       locationDialog: getDefaultLocationDialog(),
-      loadPageConfig: null,
+      currentSearchModel: null,
     };
   },
   computed: {
@@ -58,7 +62,7 @@ export default {
     async loadPage(config) {
       config = JSON.parse(JSON.stringify(config));
       config.subnet = this.subnet;
-      this.loadPageConfig = JSON.parse(JSON.stringify(config));
+      this.currentSearchModel = JSON.parse(JSON.stringify(config));
 
       const { list, total } = await queryList(config);
 
@@ -110,26 +114,16 @@ export default {
       this.exportResourceLoading = true;
 
       await exportResource({
-        config: this.loadPageConfig,
+        config: this.currentSearchModel,
       });
 
       this.exportResourceLoading = false;
     },
-    async importSuccess(data) {
-      const results = getArray(data.results);
-      const formatedList = formatList(results);
-
-      if (formatedList.length === 0) {
-        return this.$warn("至少存在1条设置资源名称的数据");
-      }
-
-      this.importResourceLoading = true;
-      this.importDialogConfig.list = formatedList;
-      this.importDialogConfig.visible = true;
-      this.importResourceLoading = false;
+    openImportResInfoDialog() {
+      this.importResInfoDialogConfig.visible = true;
     },
-    closeImportDialog() {
-      this.importDialogConfig = getImportDialogConfig();
+    closeImportResInfoDialog() {
+      this.importResInfoDialogConfig = getImportResInfoDialogConfig();
     },
     async openIpAllocateDialog(list) {
       this.ipAllocateDialogConfig.visible = true;

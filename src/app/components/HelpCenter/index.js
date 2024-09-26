@@ -2,6 +2,7 @@ import { debounce } from "lodash";
 import { getString } from "@/utils/index";
 import ManualCard from "./ManualCard/index.vue";
 import { queryCategory, search } from "./utils/request";
+import { ALL_KNOWLEDGE, getAllCategoryList } from "./utils/config";
 
 export default {
   components: {
@@ -15,6 +16,10 @@ export default {
     keyword: {
       type: String,
       value: "",
+    },
+    searchOnFirstTime: {
+      type: Boolean,
+      default: false,
     },
   },
   data() {
@@ -86,7 +91,15 @@ export default {
         return;
       }
 
-      const { list } = await search({ word, category: selectedCategory });
+      // 全部知识，category传空字符串
+      const categoryList =
+        selectedCategory === ALL_KNOWLEDGE
+          ? getAllCategoryList({ categoryList: this.categoryList })
+          : [selectedCategory];
+      const { list } = await search({
+        word,
+        categoryList,
+      });
 
       targetCategory.list = list;
       this.categoryList.splice(targetCategoryIndex, 1, { ...targetCategory });

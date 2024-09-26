@@ -138,10 +138,9 @@ export const getTableConfig = (params = {}) => {
   };
 };
 
-export const getImportDialogConfig = () => {
+export const getImportResInfoDialogConfig = () => {
   return {
     visible: false,
-    list: [],
   };
 };
 

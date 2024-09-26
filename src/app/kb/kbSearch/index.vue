@@ -6,7 +6,7 @@
     </div>
   </div>
 </template>
-<script src="./index"></script>
+<script src="./index.js"></script>
 <style lang="scss" scoped>
 .kb-search {
   height: 100%;
