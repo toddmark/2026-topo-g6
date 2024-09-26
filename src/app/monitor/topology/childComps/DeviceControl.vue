@@ -453,11 +453,8 @@
                 :value="form.configTrap"
               >
                 <template v-slot:row="scope">
-                  <hite-ip
-                    style="width: 300px"
-                    v-if="scope.column.name == 'trapIp'"
-                    v-model="scope.row.trapIp"
-                  ></hite-ip>
+                  <hite-ip style="width: 300px" v-if="scope.column.name === 'trapIp'" v-model="scope.row.trapIp" />
+                  <hite-input style="width: 300px" v-if="scope.column.name === 'securityName'" v-model="scope.row.securityName" />
                 </template>
               </hite-static-table>
             </el-tab-pane>
@@ -641,7 +638,7 @@ const initForm = {
   portBindMac: [{ portName: "", bindMac: "" }],
   configStaticRoute: [{ targetIp: "", mask: "255.255.255.0", gateway: "" }],
   syncNTP: [{ ntpServerIp: "" }],
-  configTrap: [{ trapIp: "" }],
+  configTrap: [{ trapIp: "",  securityName: ""}],
   createUser: [{ username: "", password: "" }],
   configSNMP: [{ community: "" }],
   qosControl: [{ portName: "", limitType: "", limitBandwidth: "" }],
@@ -698,7 +695,7 @@ export default {
       protocolInputType,
       visible: false,
       model: null,
-      credentialData: { ssh: { parameters: {} }, telnet: { parameters: {} } },
+      credentialData: { ssh: { parameters: {} }, telnet: { parameters: {}}, snmp: { parameters: {} } },
       currentClick: {},
       showSave: false,
       tabValue: "ssh",
@@ -847,6 +844,12 @@ export default {
           {
             name: "trapIp",
             label: "IP",
+            type: "template",
+            widthFixed: true,
+          },
+          {
+            name: "securityName",
+            label: "读共同体名",
             type: "template",
             widthFixed: true,
           },
@@ -1129,7 +1132,7 @@ export default {
         .getResourceCredential(this.model.resourceId)
         .then((res) => {
           if (res.data) {
-            const { ssh, telnet } = res.data;
+            const { ssh, telnet, snmp } = res.data;
             if (ssh) {
               this.credentialData.ssh = {
                 ...this.credentialData.ssh,
@@ -1142,7 +1145,13 @@ export default {
                 ...telnet,
               };
             }
-            ["ssh", "telnet"].forEach((key) => {
+            if (snmp) {
+              this.credentialData.snmp = {
+                ...this.credentialData.snmp,
+                ...snmp,
+              };
+            }
+            ["ssh", "telnet", "snmp"].forEach((key) => {
               if (this.credentialData[key].credential) {
                 credentialService
                   .get(this.credentialData[key].credential)
@@ -1153,6 +1162,9 @@ export default {
                         ...this.credentialData[key],
                         ...res.data,
                       };
+                      if(key==='snmp'){
+                        this.form.configTrap.forEach(row => row.securityName = this.credentialData?.snmp?.parameters?.communityRead || 'public')
+                      }
                     } else {
                       // this.$message.error(res.message);
                       this.$errorTip(res.message);
@@ -1355,7 +1367,7 @@ export default {
           break;
 
         case "configTrap":
-          this.form.configTrap.push({ trapIp: "" });
+          this.form.configTrap.push({ trapIp: "",securityName: this.credentialData?.snmp?.parameters?.communityRead || 'public' });
           break;
 
         case "createUser":
