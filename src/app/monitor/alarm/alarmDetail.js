@@ -575,6 +575,15 @@ export default {
       this.$refs.addkbForm.resetFields();
     },
     openSearchKbDialog() {
+      if (this.form.alarmType === "perf") {
+        this.setPerfKeywords();
+      } else if (this.form.alarmType === "storm") {
+        this.setStormKeyswords();
+      }
+
+      this.openHelpCenterDialog();
+    },
+    setPerfKeywords() {
       const form = this.$refs.detail.form;
       const detectorLabel = form.detectorLabel;
       const perfIndicatorLabels = this.perfIndicatorTags.map(
@@ -586,7 +595,10 @@ export default {
 
       this.setKeywordInUserbar(keywords);
       this.setSearchOnFirstTime(true);
-      this.openHelpCenterDialog();
+    },
+    setStormKeyswords() {
+      this.setKeywordInUserbar("广播风暴");
+      this.setSearchOnFirstTime(true);
     },
     tinymceLoadFinish() {
       this.addKbData.tinymceLoading = false;
