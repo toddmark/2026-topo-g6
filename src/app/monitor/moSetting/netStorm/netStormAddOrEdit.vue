@@ -302,13 +302,13 @@
                   <hite-col :span="4">
                     <hite-input
                       :readonly="true"
-                      :value="`${testResultForm.errorRate}%`"
+                      :value="testResultForm.errorRate != null? testResultForm.errorRate: ''"
                     />
                   </hite-col>
                   <hite-col :span="20">
                     <hite-input
                       :readonly="true"
-                      :value="`${testResultForm.errorCount}/${testResultForm.stormCount}`"
+                      :value="testResultForm.errorCount != null && testResultForm.stormCount != null? (testResultForm.errorCount + '/' + testResultForm.stormCount): ''"
                     />
                   </hite-col>
                 </hite-form-item>

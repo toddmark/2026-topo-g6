@@ -341,6 +341,14 @@ export default {
       });
     },
     testEvent() {
+      const checked = this.indicatorCheckList.some(item => this.form[item.key])
+      if(!checked) {
+        this.$message({
+          message: "请勾选设备指标",
+          type: "warning",
+        });
+        return;
+      }
       this.testLoading = true;
       this.testResult = true;
       this.testBeeperResult = Date.now();
