@@ -4,11 +4,7 @@ import { getArray } from "@/utils/index";
 import { getValueByLabel } from "./config";
 import { formatList } from "./util";
 
-let categoryList = [];
-
-export const queryCategory = async ({ useCache }) => {
-  useCache({ categoryList });
-
+export const queryCategory = async () => {
   const result = { res: null, categoryList: [] };
 
   try {
@@ -40,8 +36,6 @@ export const queryCategory = async ({ useCache }) => {
         value: allKnowledgeValue,
         list: [],
       });
-
-      categoryList = JSON.parse(JSON.stringify(result.categoryList));
     }
 
     result.res = res;

@@ -317,6 +317,7 @@ export default {
     ...mapActions({
       openHelpCenterDialog: 'app/openHelpCenterDialog',
       setKeywordInUserbar: 'app/setKeywordInUserbar',
+      setSearchOnFirstTime: 'app/setSearchOnFirstTime',
     }),
     getAlarm() {
       alarmService.getAlarm(this.form.id).then(res => {
@@ -584,6 +585,7 @@ export default {
         .join(" ");
 
       this.setKeywordInUserbar(keywords);
+      this.setSearchOnFirstTime(true);
       this.openHelpCenterDialog();
     },
     tinymceLoadFinish() {

@@ -46,7 +46,15 @@ export default {
     },
   },
   created() {
-    this.queryCategory();
+    this.queryCategory().then(() => {
+      // 默认选中第一项
+      this.selectedCategory = this.categoryList[0].value;
+
+      // 首次加载自动搜索
+      if (this.searchOnFirstTime) {
+        this.search();
+      }
+    });
   },
   mounted() {
     this.$refs.wordInput.focus();
@@ -56,24 +64,9 @@ export default {
   },
   methods: {
     async queryCategory() {
-      const { categoryList } = await queryCategory({
-        useCache: ({ categoryList }) => {
-          this.categoryList = categoryList;
-
-          // 用缓存时，判断有值，那么先选中第一项
-          if (this.categoryList.length > 0) {
-            this.selectedCategory = this.categoryList[0].value;
-          }
-        },
-      });
+      const { categoryList } = await queryCategory();
 
       this.categoryList = categoryList;
-
-      // 如果当前没有选中项
-      if (this.category == null) {
-        // 默认选中第一项
-        this.selectedCategory = this.categoryList[0].value;
-      }
     },
     search: debounce(async function () {
       this.searchKnowledge({ selectedCategory: this.selectedCategory });

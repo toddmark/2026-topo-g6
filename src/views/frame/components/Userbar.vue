@@ -189,9 +189,21 @@
     </hite-dialog>
     <user-prefer :visible="dialogUserPreferVisible" @update:visible="newVal => dialogUserPreferVisible = newVal"
                  @close="newVal => dialogUserPreferVisible = newVal"/>
-    <hite-dialog class="helper-center-dialog__userbar" title="搜索" :visible="showHelpCenterDialog" width="1000px"
-                 :showClose="true" closeOnPressEscape :before-close="handleBeforeClose">
-      <help-center v-if="showHelpCenterDialog" :keyword="keywordInUserbar" @select-card="handleCardSelect"/>
+    <hite-dialog
+      class="helper-center-dialog__userbar"
+      title="搜索"
+      :visible="showHelpCenterDialog"
+      width="1000px"
+      :showClose="true"
+      closeOnPressEscape
+      :before-close="handleBeforeClose"
+    >
+      <help-center
+        v-if="showHelpCenterDialog"
+        :keyword="keywordInUserbar"
+        :searchOnFirstTime="searchOnFirstTime"
+        @select-card="handleCardSelect"
+      />
     </hite-dialog>
   </div>
 </template>
@@ -313,6 +325,7 @@ export default {
     ...mapState({
       showHelpCenterDialog: state => state.app.showHelpCenterDialog,
       keywordInUserbar: state => state.app.keywordInUserbar,
+      searchOnFirstTime: state => state.app.searchOnFirstTime,
     }),
     ...mapGetters([
       'sidebar',
@@ -334,6 +347,7 @@ export default {
       openHelpCenterDialog: 'app/openHelpCenterDialog',
       closeHelpCenterDialog: 'app/closeHelpCenterDialog',
       clearKeywordInUserbar: 'app/clearKeywordInUserbar',
+      setSearchOnFirstTime: 'app/setSearchOnFirstTime',
     }),
     async openUserInfoDialog() {
       this.dialogUserInfoVisible = true;
@@ -513,6 +527,7 @@ export default {
     handleBeforeClose() {
       this.closeHelpCenterDialog();
       this.clearKeywordInUserbar();
+      this.setSearchOnFirstTime(false);
     },
     handleCardSelect(info) {
       const {_data} = info.data;
