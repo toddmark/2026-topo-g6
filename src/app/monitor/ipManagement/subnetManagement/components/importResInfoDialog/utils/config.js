@@ -2,7 +2,7 @@ export const getTableConfig = ({ vm }) => {
   return {
     selectMode: false,
     columns: [
-      { name: "ip", label: "IP地址", width: 150, widthFixed: true },
+      { name: "ip", label: "管理IP", width: 150, widthFixed: true },
       { name: "label", label: "资源名称" },
     ],
   };
