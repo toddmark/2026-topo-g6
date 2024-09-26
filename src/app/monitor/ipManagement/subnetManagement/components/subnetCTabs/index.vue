@@ -31,7 +31,6 @@
 .subnet-c-tabs-container {
   height: 100%;
   .subnet-c-tabs {
-    user-select: none;
     height: 100%;
     display: flex;
     flex-direction: column;

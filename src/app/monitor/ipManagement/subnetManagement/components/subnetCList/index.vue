@@ -13,15 +13,12 @@
           @click="exportResource"
           >导出</hite-button
         >
-        <upload-excel
-          class="import-btn"
-          key="importResourceExcel"
-          :onSuccess="importSuccess"
+        <hite-button
+          :loading="importResInfoLoading"
+          key="importResInfo"
+          @click="openImportResInfoDialog"
+          >更新资产信息</hite-button
         >
-          <hite-button :loading="importResourceLoading" key="importResource"
-            >更新资产信息</hite-button
-          >
-        </upload-excel>
         <hite-button
           class="ip-allocation"
           key="ipAllocation"
@@ -85,12 +82,13 @@
         </template></template
       >
     </hite-main-table>
-    <import-dialog
-      v-if="importDialogConfig.visible"
-      :visible="importDialogConfig.visible"
-      :list="importDialogConfig.list"
-      @close="closeImportDialog"
-    ></import-dialog>
+    <import-res-info-dialog
+      v-if="importResInfoDialogConfig.visible"
+      :visible="importResInfoDialogConfig.visible"
+      :model="currentSearchModel"
+      :subnet="subnet"
+      @close="closeImportResInfoDialog"
+    ></import-res-info-dialog>
 
     <ip-allocate-dialog
       v-if="ipAllocateDialogConfig.visible"
@@ -188,17 +186,6 @@
 
 .unknown-column {
   color: #467fee;
-}
-
-::v-deep {
-  .el-dialog {
-    border-radius: 8px;
-
-    .el-dialog__body {
-      border-bottom-left-radius: 8px;
-      border-bottom-right-radius: 8px;
-    }
-  }
 }
 
 .dialog-wrapper {
