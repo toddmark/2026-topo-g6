@@ -1,7 +1,7 @@
 <template>
   <!-- <div class="userbar"> -->
   <div class="userbar-container">
-    <el-tooltip content="知识搜索" effect="dark" placement="bottom">
+    <el-tooltip content="知识查询" effect="dark" placement="bottom">
       <div
         v-if="$$hiteConfig.global.config.helpCenter"
         class="search-wrapper"
@@ -191,7 +191,7 @@
                  @close="newVal => dialogUserPreferVisible = newVal"/>
     <hite-dialog
       class="helper-center-dialog__userbar"
-      title="搜索"
+      title="知识查询"
       :visible="showHelpCenterDialog"
       width="1000px"
       :showClose="true"

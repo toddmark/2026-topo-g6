@@ -10,7 +10,7 @@ export default {
         partitionId: null,
       },
       tableConfig: {
-        selectMode: "multi",
+        selectMode: false,
         refresh: {
           topics: ["ip_data_change", "ip_scan_switch_config"],
         },
