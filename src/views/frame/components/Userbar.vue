@@ -1,7 +1,7 @@
 <template>
   <!-- <div class="userbar"> -->
   <div class="userbar-container">
-    <el-tooltip content="知识搜索" effect="dark" placement="bottom">
+    <el-tooltip content="知识查询" effect="dark" placement="bottom">
       <div
         v-if="$$hiteConfig.global.config.helpCenter"
         class="search-wrapper"
