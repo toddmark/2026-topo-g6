@@ -35,7 +35,7 @@ export default {
     };
   },
   methods: {
-    async queryList() {
+    async queryList(config) {
       let now = new Date().getTime();
       let endTime = moment(now).format("YYYY-MM-DD HH:mm:ss");
       let startTime = moment(now - 24 * 3600 * 1000).format("YYYY-MM-DD HH:mm:ss");
@@ -52,7 +52,9 @@ export default {
       }
       ringChangeService.queryRingChangeList(query).then(res => {
         if (res.status === 200) {
-          this.page = res.data;
+          const startIndex = (config.pageNum - 1) * config.pageSize;
+          const endIndex = startIndex + config.pageSize;
+          this.page = res.data.slice(startIndex, endIndex);
           this.tableConfig.total = res.data.size;
         } else {
           this.$errorTip(res.message);
