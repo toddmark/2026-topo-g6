@@ -191,7 +191,7 @@
                  @close="newVal => dialogUserPreferVisible = newVal"/>
     <hite-dialog
       class="helper-center-dialog__userbar"
-      title="搜索"
+      title="知识查询"
       :visible="showHelpCenterDialog"
       width="1000px"
       :showClose="true"
