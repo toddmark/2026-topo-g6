@@ -24,13 +24,20 @@ function adjustColumnWidth(table) {
     const max = Math.max(...widthList);
     colWidth[clsName] = max
   });
+  const minCol = Math.min(...Object.values(colWidth))
+  const maxCol = Math.max(...Object.values(colWidth))
+  if(maxCol / minCol > 10) { // 最大宽度列比最小宽度列大10倍以上，就限制最大宽度比例
+    const zoomCale = maxCol / minCol / 10
+    for(const [clsName, clsWidth] of Object.entries(colWidth)) {
+      colWidth[clsName] = minCol + (clsWidth - minCol) / zoomCale
+    }
+  }
   const tableWidth =  table.offsetWidth
   const wholeMax = Object.values(colWidth).reduce((total, val) => {
     return total + val
   }, 0)
-  const len = Object.keys(colWidth).length
   for(let [clsName, max] of Object.entries(colWidth)) {
-    let dis = (tableWidth - wholeMax) / len + max
+    let dis = max / wholeMax * tableWidth
     table.querySelectorAll(`col[name=${clsName}]`).forEach((el) => {
       el.setAttribute("width", dis);
     });
@@ -189,7 +196,6 @@ export default {
                     propLabel.push({
                       name: colName,
                       label: col.text,
-                      width: col.width || 100,
                       sortable: false
                     })
                   })
@@ -399,7 +405,6 @@ export default {
                   propLabel.push({
                     name: colName,
                     label: col.text,
-                    width: col.width || 100,
                     sortable: false
                   })
                 })
