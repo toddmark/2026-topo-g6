@@ -51,6 +51,7 @@ export default {
       .then((res) => {
         if (res.status == 200) {
           this.form = res.data;
+          this.initObjectValue(this.object, this.form.elements)
         } else {
         }
       })
@@ -60,6 +61,7 @@ export default {
   methods: {
     toggleVisible(params) {
       this.visible = !this.visible;
+      this.initObjectValue(this.object, this.form.elements)
       if (params.fromId && params.toId) {
         this.object.fromId = params.fromId;
         this.object.toId = params.toId;
@@ -68,7 +70,6 @@ export default {
 
     close() {
       this.visible = false;
-      this.object = { metaClass: "PhysicalLink", fromId: null, toId: null };
     },
     confirm() {
       this.$refs.form
@@ -97,6 +98,16 @@ export default {
           console.log(ex);
         });
     },
+    initObjectValue(object, elements) {
+      if(elements && elements.length > 0) {
+        elements.forEach(ele => {
+          if(ele.property != null && ele.property !== '' && ele.property != 'metaClass') {
+            this.$set(object, ele.property, null)
+          }
+          this.initObjectValue(object, ele.children)
+        })
+      }
+    }
   },
 };
 </script>
