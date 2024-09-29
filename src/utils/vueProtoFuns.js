@@ -277,6 +277,14 @@ export default {
       return null;
     }
   },
+  __getMetaClassByLabel({ label }) {
+    let metaClass = meta.getMetaClassByLabel({ label });
+    if (metaClass != null) {
+      return JSON.parse(JSON.stringify(metaClass));
+    } else {
+      return null;
+    }
+  },
   __getMetaLabel(name, template) {
     if (name == null || name == '') {
       return ''

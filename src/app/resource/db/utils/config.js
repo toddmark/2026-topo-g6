@@ -1,7 +1,5 @@
 import Vue from "vue";
 
-const BUSSINESS_TYPE = "bussiness_type";
-
 export const getImportDialogConfig = () => {
   return {
     visible: false,
@@ -16,15 +14,32 @@ export const getImportDialogConfig = () => {
         }
       },
       columns: [
-        { name: "ip", label: "管理IP", width: 130 },
-        { name: "bizUser", label: "使用人", width: 80 },
-        { name: "bizDepartment", label: "使用部门", type: "organization" },
+        {
+          name: "metaClass",
+          label: "资源类型",
+          type: "meta",
+          width: 100,
+        },
+        { name: "label", label: "资源名称", width: 100 },
+        {
+          name: "releaseVersion",
+          label: "发行版本",
+          type: "organization",
+          width: 100,
+        },
+        { name: "ip", label: "管理IP", width: 100 },
+        {
+          name: "servicePort",
+          label: "服务端口",
+          width: 100,
+        },
+        { name: "instanceName", label: "实例名", width: 100 },
         {
           name: "bizBusiness",
           label: "业务分类",
-          type: "enum",
-          enum: BUSSINESS_TYPE,
+          width: 100,
         },
+        { name: "host", label: "承载主机", width: 100 },
       ],
     },
     list: [],
@@ -32,24 +47,42 @@ export const getImportDialogConfig = () => {
 };
 
 export const label2KeyOfImport = {
-  ["管理IP"]: {
-    key: "ip",
-  },
-  ["业务分类"]: {
-    key: "bizBusiness",
+  ["资源类型"]: {
+    key: "metaClass",
     getValue: (params = {}) => {
       let value = "";
       const { originalValue } = params;
       if (!originalValue) return value;
 
       let vueIns = new Vue();
-      const label = vueIns._getEnumValueByLabel(BUSSINESS_TYPE, originalValue);
+      const metaClass = vueIns.__getMetaClassByLabel({ label: originalValue });
 
-      value = label == null ? "" : label;
+      value = metaClass == null ? "" : metaClass.name;
 
       vueIns = null;
       return value;
     },
+  },
+  ["资源名称"]: {
+    key: "label",
+  },
+  ["发行版本"]: {
+    key: "releaseVersion",
+  },
+  ["管理IP"]: {
+    key: "ip",
+  },
+  ["服务端口"]: {
+    key: "servicePort",
+  },
+  ["实例名"]: {
+    key: "instanceName",
+  },
+  ["业务分类"]: {
+    key: "bizBusiness",
+  },
+  ["承载主机"]: {
+    key: "host",
   },
 };
 

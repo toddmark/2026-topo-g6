@@ -12,6 +12,28 @@ function getMetaClass(name, template) {
   return metaClass;
 }
 
+function findByLabel({ meta, label }) {
+  const metaKeys = Object.keys(meta);
+  const metaKey = metaKeys.find((key) => {
+    const metaObj = meta[key];
+    return metaObj.label === label;
+  });
+  
+  return metaKey ? meta[metaKey] : null;
+}
+
+function getMetaClassByLabel({ label, template }) {
+  let metaClass;
+  if (template == "ASSET" || template == "asset") {
+    metaClass = findByLabel({ meta: store.getters.assetMeta, label });
+  } else if (template == "COMPONENT" || template == "component") {
+    metaClass = findByLabel({ meta: store.getters.componentMeta, label });
+  } else {
+    metaClass = findByLabel({ meta: store.getters.resourceMeta, label });
+  }
+  return metaClass;
+}
+
 function is(name, target, template) {
   if(name == target){
     return true;
@@ -69,6 +91,7 @@ function getMMIcon(manufacturer, model) {
 
 export default {
   getMetaClass,
+  getMetaClassByLabel,
   is,
   getBloods,
   getMMIcon,

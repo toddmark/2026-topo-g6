@@ -398,7 +398,6 @@ export default {
         this.importDialogConfig.list = ipList;
 
         if (res.status === 200) {
-          this.importBtnLoading = false;
           this.importDialogConfig.visible = true;
         } else {
           this.$errorTip(res.message || "查询失败");
@@ -406,6 +405,8 @@ export default {
       } catch (err) {
         console.error(err);
       }
+      
+      this.importBtnLoading = false;
     },
     closeImportDialog() {
       this.importDialogConfig = getImportDialogConfig();

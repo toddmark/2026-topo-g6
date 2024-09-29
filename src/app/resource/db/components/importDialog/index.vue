@@ -3,7 +3,7 @@
     class="common-dialog import-dialog"
     :visible.sync="dialog.visible"
     :title="dialog.title"
-    width="800px"
+    width="1200px"
     top="9vh"
     @close="close"
   >
