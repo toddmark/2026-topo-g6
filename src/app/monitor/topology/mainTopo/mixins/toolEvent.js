@@ -131,6 +131,10 @@ export default {
           this.globalConfig();
           break;
 
+        case "lldpView":
+          this.lldpView();
+          break;
+
         case "zoomOut":
           this.graph.zoom(1.1);
           break;
