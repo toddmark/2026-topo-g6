@@ -115,7 +115,7 @@ export const linkLabelOptions = [
 ];
 
 export const topoNodeData = {
-  type: "topo-node",
+  type: "lldp-topo-node",
   width: 50,
   height: 50,
   style: {
@@ -126,7 +126,7 @@ export const topoNodeData = {
   labelCfg: {},
   img: "topology_node_default",
   config: {
-    nodeType: "topo-node",
+    nodeType: "lldp-topo-node",
     tipInfo: [],
     contextMenuInfo: [],
     performance: {},

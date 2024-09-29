@@ -236,8 +236,8 @@ export default {
       Object.keys(edgesCollect).forEach(item => {
         if (edgesCollect[item].length > 1) {
           edgesCollect[item] = edgesCollect[item].map(edge => {
-            edge.type = 'topo-quadratic';
-            edge.shape = 'topo-quadratic';
+            edge.type = 'lldp-topo-quadratic';
+            edge.shape = 'lldp-topo-quadratic';
             edge.config = {
               ...edge.config,
               disableLineShape: true,
@@ -247,10 +247,10 @@ export default {
 
 
           // if (!edgesCollect[item].some(item => item.config.hasParallelEdges)) {
-          G6.Util.processParallelEdges(edgesCollect[item], 60, "topo-quadratic");
+          G6.Util.processParallelEdges(edgesCollect[item], 60, "lldp-topo-quadratic");
           // }
 
-        } else if (edgesCollect[item].length === 1 && edgesCollect[item][0].type === 'topo-quadratic') {
+        } else if (edgesCollect[item].length === 1 && edgesCollect[item][0].type === 'lldp-topo-quadratic') {
           //* item: 资源id ${model.source}-${model.target}
           // 当且仅当两点之间只有一条边，且边类型为二次曲线时
           // edgesCollect[item][0].type = "line";
@@ -275,8 +275,8 @@ export default {
 
     createNode(evt, type, model) {
       const typeStyle = {
-        'normal': "topo-node",
-        'card': "topo-node-card",
+        'normal': "lldp-topo-node",
+        'card': "lldp-topo-node-card",
       }
       let tempModel = {
         ...topoNodeData,
@@ -443,7 +443,7 @@ export default {
         // const edges = graph.getEdges();
         // edges.forEach((item) => {
         //   const { type } = item.getModel();
-        //   if (type === 'topo-polyline') {
+        //   if (type === 'lldp-topo-polyline') {
         //     this.$nextTick(() => {
         //       item.update({})
         //     })

@@ -456,7 +456,7 @@ export default {
     },
     // 导出LLDP数据
     exportLldpData() {
-      console.log('导出LLDP数据');
+      this.$emit("exportLLDPView");
     }
   },
 };
