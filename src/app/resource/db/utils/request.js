@@ -33,7 +33,8 @@ export const getByIp = async ({ list, metaClass }) => {
             (subItem) => subItem.servicePort === item.servicePort
           );
 
-          if (targetData) {
+          // 如果不存在，才不去划线
+          if (!targetData) {
             newItem = { ...targetData, ...newItem, _hasIpData: true };
           }
         } else {
