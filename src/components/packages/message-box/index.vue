@@ -184,9 +184,6 @@ export default {
 
 <style lang="scss">
 .message-box-dialog {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   .dialog-wrapper {
     padding: 10px 15px;
     color: var(--basic-font-color);
