@@ -1,4 +1,4 @@
-import MessageBox from '@/components/packages/message-box/index.js';
+import MessageBox from "@/components/packages/message-box/index.js";
 import { batchUpdate } from "./utils/request";
 import { getArray, getObject, getNumber } from "@/utils/index";
 
@@ -39,17 +39,21 @@ export default {
         const total = getNumber(data.total);
         const success = getNumber(data.success);
 
-        if (total === success) {
-          this.$success("导入成功");
-          this.close();
-        } else {
-          const errList = Object.keys(errorMsg).reduce((errList, key) => {
-            const message = errorMsg[key];
-            errList.push(`第${key}行导入失败，失败原因：${message}；`);
+        if (res.status === 200) {
+          if (total === success) {
+            this.$success("导入成功");
+            this.close();
+          } else {
+            const errList = Object.keys(errorMsg).reduce((errList, key) => {
+              const message = errorMsg[key];
+              errList.push(`第${key}行导入失败，失败原因：${message}；`);
 
-            return errList;
-          }, []);
-          this.$importResult(errList);
+              return errList;
+            }, []);
+            this.$importResult(errList);
+          }
+        } else {
+          this.$errorTip(res.message);
         }
       } catch (err) {
         console.error(err);
