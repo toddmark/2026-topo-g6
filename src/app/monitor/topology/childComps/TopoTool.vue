@@ -578,6 +578,13 @@
         </span>
       </el-tooltip>
 
+      <!-- LLDP -->
+      <el-tooltip key="lldpView" content="LLDP视图" placement="bottom" v-if="!isEdit && isWholeNetTopo(toolConfig.name)">
+        <span class="tools-item" @click="clickToolItem('lldpView')">
+          <hite-svg-theme :icon="'#icon-LLDPshitu'" />
+        </span>
+      </el-tooltip>
+
       <!-- 快捷帮助 -->
       <el-tooltip key="help-topo" content="快捷帮助" placement="bottom">
         <span class="tools-item">
